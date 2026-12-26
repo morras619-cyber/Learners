@@ -1,11 +1,12 @@
 /**
  * The questions of each day in counts: how many the child did alone (and how many of those were
  * right) and how many with help. "Alone" is the one independence rule, already decided on each
- * answer (own-work.ts, independence.ts): nothing is judged here. A question counts once, on its
+ * answer (src/evidence/classes.ts): nothing is judged here. A question counts once, on its
  * first try; tries after help are left out, so an answer given with help is never counted as alone.
  */
-import type { Tally } from "./parent-progress";
+import type { Count, Tally } from "./parent-progress";
 import { saDay } from "@/diagnosis/evidence";
+import type { EvidenceClass } from "@/evidence/classes";
 
 export type DayWork = {
   day: string;
@@ -21,8 +22,23 @@ export type DayWork = {
   helpedUnmarked: number;
   /** Right on another try after help, at a question already counted: no question, only a fact. */
   after: number;
+  /** Of the marked questions above: straight after teaching, and right. */
+  taught: number;
+  taughtRight: number;
+  /** Alone after a break with no practice of it in between, and right. */
+  later: number;
+  laterRight: number;
+  /** Counted "with help" because the records cannot tell. */
+  unsure: number;
 };
-type Answered = { at: Date; subject: string; own: boolean; correct: boolean | null; again?: true };
+type Answered = {
+  at: Date;
+  subject: string;
+  own: boolean;
+  correct: boolean | null;
+  again?: true;
+  how?: EvidenceClass;
+};
 
 export function workOf(answers: readonly Answered[]): DayWork[] {
   const by = new Map<string, DayWork>();
@@ -39,6 +55,11 @@ export function workOf(answers: readonly Answered[]): DayWork[] {
       helpedRight: 0,
       helpedUnmarked: 0,
       after: 0,
+      taught: 0,
+      taughtRight: 0,
+      later: 0,
+      laterRight: 0,
+      unsure: 0,
     };
     if (a.again) {
       if (a.correct) w.after++;
@@ -51,12 +72,25 @@ export function workOf(answers: readonly Answered[]): DayWork[] {
       if (a.correct) w.helpedRight++;
       if (a.correct === null) w.helpedUnmarked++;
     }
+    if (!a.again && a.how === "not_known") w.unsure++;
+    if (!a.again && a.correct !== null && a.how === "after_teaching") {
+      w.taught++;
+      if (a.correct) w.taughtRight++;
+    }
+    if (!a.again && a.correct !== null && a.own && a.how === "after_break") {
+      w.later++;
+      if (a.correct) w.laterRight++;
+    }
     by.set(key, w);
   }
   return [...by.values()].sort((a, b) => a.day.localeCompare(b.day));
 }
 
-export type Counted = Tally & { unmarked: number };
+export type Counted = Tally & {
+  unmarked: number;
+  /** What some of the same questions can show; never questions on top of them. */
+  kinds: { taught: Count; later: Count; unsure: number };
+};
 /**
  * The same questions as the bars, counted right and not: one number means one thing everywhere.
  * An answer that is not marked yet is neither, so it is counted apart and never looks wrong.
@@ -68,5 +102,10 @@ export function countedOf(work: readonly Omit<DayWork, "day" | "subject">[]): Co
     helped: { right: sum("helpedRight"), of: sum("helped") - sum("helpedUnmarked") },
     after: sum("after"),
     unmarked: sum("unmarked") + sum("helpedUnmarked"),
+    kinds: {
+      taught: { right: sum("taughtRight"), of: sum("taught") },
+      later: { right: sum("laterRight"), of: sum("later") },
+      unsure: sum("unsure"),
+    },
   };
 }

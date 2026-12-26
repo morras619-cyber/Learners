@@ -857,6 +857,7 @@ export function Ready({ d }) {
             <T key={x}>{x}</T>
           ))}
           {c.metBefore > 0 && <T kind="small">{t.metBefore(c.metBefore, d.child.nickname)}</T>}
+          {c.notAlone > 0 && <T kind="small">{t.notAlone(c.notAlone)}</T>}
           {c.shortOfDays && <T>{t.short}</T>}
           <Fold label={t.meaning}>
             {["ready", "nearly", "needs_work"].map((k) => (

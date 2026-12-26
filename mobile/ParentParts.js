@@ -472,6 +472,9 @@ export function Answers({ answers }) {
     <Card title={p.answers}>
       <AnswerBars answers={answers} />
       <BarKey />
+      {(answers.kinds ?? []).map((x) => (
+        <T key={x}>{"\u2022 "}{x}</T>
+      ))}
       <Fold label={p.how}>
         <T kind="small">{p.answersNote}</T>
       </Fold>

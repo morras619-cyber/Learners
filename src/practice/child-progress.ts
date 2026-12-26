@@ -5,7 +5,7 @@
  * It concludes nothing new. It reads two existing, cautious sources and says it in child words:
  * - Grade 6 fractions, skill by skill: the Learning Brain's own level (src/learning/brain.ts);
  * - every other topic: the approved progress rules (mastery), from the child's own answers to
- *   questions new to them (src/exams/own-work.ts);
+ *   questions new to them, not straight after teaching (src/evidence/child.ts);
  * - a skill outside those fractions that Wraggies teaches step by step: the teaching journey's own
  *   outcome (sitting.ts finishedWord), so weeks of lessons never read "nothing to show yet".
  * "On my own" is said only when EVERY part of the topic that can be practised is there.
@@ -14,7 +14,8 @@
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
-import { ownProgress, type OwnProgress } from "@/exams/own-work";
+import { progressFromOwnWork, type EvidenceAnswer } from "@/evidence/child";
+import type { OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { finishedWord } from "@/learning/engine/sitting";
 import { historyOf, QUESTIONS_CHANGED } from "@/learning/engine/store";
@@ -85,7 +86,12 @@ export async function childProgress(db: Db, child: Child, opts: { allowDraftCont
 }
 
 /** Every subject of the child, with what the existing rules can say about it (may be nothing). */
-export async function learningProgress(db: Db, child: Child, opts: { allowDraftContent: boolean }) {
+export async function learningProgress(
+  db: Db,
+  child: Child,
+  /** `evidence`: this child's own, where the page has read it already. */
+  opts: { allowDraftContent: boolean; evidence?: readonly EvidenceAnswer[] },
+) {
   const options = learnerOptions(child, opts.allowDraftContent);
   const { subjects } = await subjectsForGrade(db, options);
   const lists = (
@@ -93,7 +99,7 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
   ).filter((x) => x !== null);
   const ids = lists.flatMap((l) => l.terms.flatMap((t) => t.topics.map((x) => x.id)));
   const [rows, questions, brains, taught] = await Promise.all([
-    ownProgress(db, child.id, ids),
+    progressFromOwnWork(db, child.id, ids, opts.evidence),
     db.question.findMany({
       where: practiceQuestionWhere(child, ids, opts.allowDraftContent),
       select: { objectiveId: true, objective: { select: { topicId: true } } },

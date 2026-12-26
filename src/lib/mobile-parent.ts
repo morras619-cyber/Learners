@@ -38,11 +38,13 @@ import {
 } from "@/dashboard/parent-story";
 import { parentMonth, parentWeek, type ParentWeek } from "@/dashboard/parent-week";
 import { countedIn, filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
+import type { Counted } from "@/dashboard/day-work";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
 import { checkedTestReport, checkedTestsForParent } from "@/exams/checked-answers";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
 import { helpLessons, lessonLines } from "@/i18n/help-lessons";
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { waitingWords } from "@/i18n/waiting-answers";
@@ -188,13 +190,17 @@ function storyOf(
 }
 /** The questions of the bars, right and not; `after` and `note` are lines of words (story.ts). */
 const countedFor = (
-  { own, helped, after, unmarked = 0 }: Tally & { unmarked?: number },
+  { own, helped, after, unmarked = 0, kinds }: Tally & Partial<Counted>,
   language: ParentLanguage,
 ) => ({
   own,
   helped,
   after: after > 0 ? storyWords(language).rightAfter(after) : null,
   note: unmarked > 0 ? storyWords(language).unmarked(unmarked) : null,
+  /** What the answers can and cannot show, in words (older apps leave it out). */
+  ...(kinds && {
+    kinds: evidenceLines({ own, helped, after, unmarked, kinds }, language),
+  }),
 });
 /** This week, for one child of the family; null before the first work. */
 const weekStory = (p: ParentProgress, today: string) => {
@@ -645,6 +651,7 @@ export const parentReady = (db: Db, parentId: string, eventId: string, o: Mobile
         check: marks(r.card.check),
         rehearsal: marks(r.card.dressRehearsal),
         metBefore: r.card.dressRehearsal?.metBefore ?? 0,
+        notAlone: r.card.dressRehearsal?.notAlone ?? 0,
       },
       help: r.help && {
         topic: displayTitle(r.help.topic.title),

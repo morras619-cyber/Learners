@@ -21,6 +21,11 @@ const work = (...days: [number, number][]): WorkBars => ({
       helpedRight: 0,
       helpedUnmarked: 0,
       after: 0,
+      taught: 0,
+      taughtRight: 0,
+      later: 0,
+      laterRight: 0,
+      unsure: 0,
       ahead: n > 3,
       now: n === 3,
     };

@@ -48,7 +48,7 @@ const EN = {
   right: (right: number, of: number) => (of === 0 ? "no answers" : `${right} of ${of} right`),
   key: { right: "right", notYet: "not right yet" },
   answersNote:
-    "Alone: a first try, with no help, on a question that was new. With help: everything else, such as after a hint, after a lesson that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
+    "Alone: a first try, with no help, on a question that was new. With help: everything else, such as after a hint, after a lesson or an explanation that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
 
   improvedTitle: "Now shown alone",
   improved: (n: string, x: string, day: string, level: Level) =>
@@ -176,7 +176,7 @@ const AF: ProgressWords = {
   right: (right, of) => (of === 0 ? "geen antwoorde nie" : `${right} van ${of} reg`),
   key: { right: "reg", notYet: "nog nie reg nie" },
   answersNote:
-    "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp: alles anders, soos ná 'n wenk, ná 'n les daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
+    "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp: alles anders, soos ná 'n wenk, ná 'n les of 'n verduideliking daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
 
   improvedTitle: "Nou self gewys",
   improved: (n, x, day, level) =>

@@ -6,7 +6,7 @@
  * - what the child can do alone, is learning, or we cannot tell: the SAME source as the child's
  *   own My Progress (src/practice/child-progress.ts): the Learning Brain for Grade 6 fractions,
  *   the approved progress rules elsewhere;
- * - answers alone and answers with help: the one independence rule (independence.ts);
+ * - answers alone and answers with help: the one classification (src/evidence/classes.ts);
  * - how teaching went: the teaching journeys' own words, or teaching-record.ts for a lesson
  *   outside a journey;
  * - what comes next: the one shared planner.
@@ -20,15 +20,15 @@ import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { saDay } from "@/diagnosis/evidence";
-import { practiceAnswers, repeatedInTests } from "@/exams/own-work";
+import { evidenceOf, testAnswerId, workedBeforeCheck, type EvidenceAnswer } from "@/evidence/child";
+import { isOwn, type EvidenceClass } from "@/evidence/classes";
 import { checkedTestsForParent } from "@/exams/checked-answers";
 import { answersToCheck } from "@/exams/practice-test";
 import { classifyAnswers, type Level } from "@/learning/brain";
-import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import { ACTIVITY_KINDS, answerUsesOf, type FractionsSkillBrain } from "@/learning/fractions-brain";
+import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { plannerFacts } from "@/learning/planner/facts";
 import { plan } from "@/learning/planner/plan";
 import type { ChosenBy, Purpose, Situation } from "@/learning/planner/types";
@@ -43,8 +43,6 @@ import {
   activityOf,
   checkupsDone,
   testAnswers,
-  triesAfterHelp,
-  tryKey,
   type Activity,
   type CheckupsDone,
 } from "./parent-activity";
@@ -60,7 +58,14 @@ export type Group = (typeof GROUPS)[number];
  * One answer. `own`: first try, no help, a question new to the child. `again`: another try after
  * help at a question already counted (so it is an answer, but not one more question).
  */
-export type Answer = { at: Date; correct: boolean; own: boolean; again?: true };
+export type Answer = {
+  at: Date;
+  correct: boolean;
+  own: boolean;
+  again?: true;
+  /** What it can show (src/evidence/classes.ts); `own` is worked out from it. */
+  how?: EvidenceClass;
+};
 export type Count = { right: number; of: number };
 /** `after`: right on another try after help, at a question already counted in `own` or `helped`. */
 export type Tally = { own: Count; helped: Count; after: number };
@@ -144,7 +149,7 @@ export type TestResult = {
   of: number;
   /** Written answers the parent still has to check: the marks are not final. */
   waiting: number;
-  /** Questions the child had met before this test (own-work.ts): not new work. */
+  /** Questions the child had met before this test: not new work. */
   metBefore: number;
 };
 
@@ -234,106 +239,35 @@ export function bornOut(
 export const aloneSince = (u: FractionsSkillBrain["understanding"]): string | null =>
   u.history.findLast((h) => h.level === "can_do_alone")?.day ?? null;
 
-const answersOf = (s: FractionsSkillBrain): Answer[] => [
+/**
+ * The Brain's own answers on a skill. Never more often "alone" than the Brain says, and not where
+ * the one classification saw teaching of the same work in ordinary practice, which it cannot see.
+ */
+const answersOf = (s: FractionsSkillBrain, hows: ReadonlyMap<string, EvidenceClass>): Answer[] => [
   ...classifyAnswers(s.input.history, s.input.familiar).map((use, i) => {
     const a = s.input.history.answers[i];
-    return { at: a.at, correct: a.correct, own: use === "independent" };
+    // The Brain's history carries each answer's row id (fractions-brain.ts LoadedAnswer).
+    const how = hows.get((a as { attemptId?: string }).attemptId ?? "") ?? "not_known";
+    return {
+      at: a.at,
+      correct: a.correct,
+      own: use === "independent" && isOwn(how),
+      how,
+    };
   }),
   ...s.input.history.helpTries
     .filter((t) => !t.gaveUp)
     .map((t) => ({ at: t.at, correct: t.correct, own: false, again: true as const })),
 ];
 
-/**
- * The answers of a child's teaching sittings. The Brain leaves them to the journey's own account,
- * so without this the page said "with help: no answers yet" of a child taught for weeks. Which of
- * them were the child's own work is the engine's one rule (own-work.ts). Call after getChild.
- */
-async function sittingAnswers(db: Db, childId: string) {
-  const attempts = await db.attempt.findMany({
-    where: { learnerProfileId: childId, practiceSession: { kind: "journey" } },
-    orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
-    select: {
-      answeredAt: true,
-      isCorrect: true,
-      hintShown: true,
-      shown: true,
-      questionIndex: true,
-      skill: { select: { code: true, topicId: true } },
-      practiceSession: { select: { plan: true } },
-      helpTries: {
-        where: { gaveUp: false },
-        select: { answeredAt: true, isCorrect: true },
-      },
-    },
-  });
-  return attempts.flatMap((a) => {
-    if (!a.skill) return [];
-    const about = { skill: a.skill.code, topicId: a.skill.topicId };
-    const own = ownWork((a.practiceSession.plan ?? {}) as unknown as SittingPlan, a);
-    return [
-      { ...about, at: a.answeredAt, correct: a.isCorrect, own },
-      ...a.helpTries.map((t) => ({
-        ...about,
-        at: t.answeredAt,
-        correct: t.isCorrect,
-        own: false,
-        again: true as const,
-      })),
-    ];
-  });
-}
-
-/**
- * Check-up and skill-practice answers on skills whose Brain does not give them already
- * (`counted`): without them the parent read "84 of 84 right alone" of a child whose check-up
- * answers were wrong. Which were the child's own work is the Brain's one rule (answerUsesOf).
- */
-async function checkAnswers(db: Db, childId: string, counted: ReadonlySet<string>) {
-  const attempts = await db.attempt.findMany({
-    where: {
-      learnerProfileId: childId,
-      skillId: { not: null },
-      category: { not: null },
-      diagnosticItemId: { not: null },
-      practiceSession: { kind: { in: [...ACTIVITY_KINDS] } },
-    },
-    orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
-    select: {
-      id: true,
-      answeredAt: true,
-      isCorrect: true,
-      skill: { select: { id: true, code: true, topicId: true } },
-      helpTries: { where: { gaveUp: false }, select: { answeredAt: true, isCorrect: true } },
-    },
-  });
-  const mine = attempts.flatMap((a) =>
-    a.skill && !counted.has(a.skill.id) ? [{ ...a, skill: a.skill }] : [],
-  );
-  const uses = await answerUsesOf(
-    db,
-    childId,
-    new Map(mine.map((a) => [a.skill.id, a.skill.topicId])),
-  );
-  return mine.flatMap((a) => {
-    const about = { skill: a.skill.code, topicId: a.skill.topicId };
-    return [
-      {
-        ...about,
-        at: a.answeredAt,
-        correct: a.isCorrect,
-        own: uses.get(a.id) === "independent",
-      },
-      ...a.helpTries.map((t) => ({
-        ...about,
-        at: t.answeredAt,
-        correct: t.isCorrect,
-        own: false,
-        again: true as const,
-      })),
-    ];
-  });
-}
+/** One stored answer as the page counts it, then any other tries at it after help. */
+const asAnswers = (a: EvidenceAnswer) => {
+  const about = { skill: a.skillCode, topicId: a.topicId };
+  return [
+    { ...about, at: a.at, correct: a.correct === true, own: isOwn(a.how), how: a.how },
+    ...a.tries.map((t) => ({ ...about, ...t, own: false, again: true as const })),
+  ];
+};
 
 /**
  * The lessons on one skill, newest first, each with its own record. A day of teaching is one
@@ -427,15 +361,18 @@ export async function parentProgress(
   const now = o.now ?? new Date();
   const af = o.language === "af";
   const drafts = { allowDraftContent: o.allowDraftContent };
+  const evidence = await evidenceOf(db, child.id);
+  const hows = new Map(evidence.map((a) => [a.id, a.how]));
   const [progress, learning, toCheck, planned, tested, activity, checkups, helpLessons] =
     await Promise.all([
-      learningProgress(db, child, drafts),
+      learningProgress(db, child, { ...drafts, evidence }),
       learningPageData(db, parentId, childId, {
         language: o.language,
         today: todayInSA(now),
         allowDraftContent: o.allowDraftContent,
         teachingEngine: o.teachingEngine,
         now,
+        evidence,
       }),
       answersToCheck(db, parentId, childId),
       whatNext(db, parentId, childId, { ...drafts, now }),
@@ -448,23 +385,16 @@ export async function parentProgress(
   const inBrain = new Set(
     progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
   );
-  const [practised, inJourneys, inChecks, repeated, inTests, tries] = await Promise.all([
-    practiceAnswers(db, child.id, topicIds),
-    sittingAnswers(db, child.id),
-    checkAnswers(db, child.id, inBrain),
-    repeatedInTests(
-      db,
-      child.id,
-      tested.tests.map((t) => t.id),
-    ),
-    testAnswers(db, child.id),
-    triesAfterHelp(db, child.id, topicIds),
-  ]);
-  const practice = practised.map((a) =>
-    !a.own && tries.has(tryKey(a.topicId, a.at)) ? { ...a, again: true as const } : a,
-  );
-
-  const sittings = [...inJourneys, ...inChecks];
+  const practice = evidence
+    .filter((a) => a.kind === "practice" && topicIds.includes(a.topicId))
+    .flatMap(asAnswers);
+  // The Brain leaves the answers of teaching sittings to the journey's own account, and check-up
+  // answers outside its skills to nobody: without them "with help: no answers yet" was said of a
+  // child taught for weeks, and "84 of 84 right alone" of one whose check-up went wrong.
+  const sittings = evidence
+    .filter((a) => a.kind === "journey" || (a.kind === "skill" && !inBrain.has(a.skillId ?? "")))
+    .flatMap(asAnswers);
+  const inTests = await testAnswers(db, child.id);
 
   // While all we can say is "we don't know yet" or "needs more teaching": also what was done, in
   // counts (parent-facts.ts).
@@ -558,7 +488,7 @@ export async function parentProgress(
           slippedSince: slippedSince(x.skill.understanding)!,
         }),
       answers: x.skill
-        ? [...answersOf(x.skill), ...sittings.filter((a) => a.skill === x.skill?.code)]
+        ? [...answersOf(x.skill, hows), ...sittings.filter((a) => a.skill === x.skill?.code)]
         : x.taught
           ? sittings.filter((a) => a.skill === x.taught?.code)
           : practice.filter((p) => p.topicId === x.topicId),
@@ -566,7 +496,7 @@ export async function parentProgress(
     items.sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group));
     const answers = [
       ...practice.filter((p) => s.topicIds.includes(p.topicId)),
-      ...s.items.flatMap((x) => (x.skill ? answersOf(x.skill) : [])),
+      ...s.items.flatMap((x) => (x.skill ? answersOf(x.skill, hows) : [])),
       ...sittings.filter((a) => s.topicIds.includes(a.topicId)),
     ];
     if (items.length === 0 && answers.length === 0) return [];
@@ -658,11 +588,22 @@ export async function parentProgress(
       })
     ).map((j) => j.skill.code),
   );
-  const keptSince = (s: { code: string; understanding: FractionsSkillBrain["understanding"] }) => {
+  const workedBefore = await workedBeforeCheck(
+    db,
+    evidence,
+    skills.map((s) => s.skillId),
+  );
+  const keptSince = (s: {
+    skillId: string;
+    code: string;
+    understanding: FractionsSkillBrain["understanding"];
+  }) => {
     const check = lastCheck.get(s.code);
     if (!check || again.has(s.code) || !KEPT.some((k) => k === check.kind)) return undefined;
     const day = check.decidedOn.toISOString().slice(0, 10);
-    return stillKept(day, s.understanding.laterCheck) ? day : undefined;
+    return stillKept(day, s.understanding.laterCheck) && !workedBefore(s.skillId, day)
+      ? day
+      : undefined;
   };
   const aloneNow = new Set(
     progress.subjects.flatMap((s) =>
@@ -682,7 +623,7 @@ export async function parentProgress(
             ...(record.verdict === "improved_after_teaching" &&
               !bornOut(
                 record,
-                answersOf(s),
+                answersOf(s, hows),
                 subjects.flatMap((x) => x.items).find((x) => x.id === s.skillId)?.group,
               ) && { mixed: true as const }),
           })),
@@ -713,15 +654,28 @@ export async function parentProgress(
     subjects,
     improved: skills
       .flatMap((s) => {
-        const day = improvedOn(s.understanding);
+        const u = s.understanding;
         const keptOn = keptSince(s);
+        // "Still remembered" needs a break without practice before the check (#106); else only
+        // that it was shown alone is said, with that day.
+        const noBreak =
+          u.level === "remembers_it" &&
+          !keptOn &&
+          u.laterCheck !== null &&
+          workedBefore(s.skillId, u.laterCheck.day);
+        const up = improvedOn(u);
+        const day = up && noBreak ? (aloneSince(u) ?? up) : up;
         return day
           ? [
               {
                 subject: s.subject,
                 title: skillName(s),
                 day: s.understanding.level === "can_do_alone" && keptOn ? keptOn : day,
-                level: keptOn ? ("remembers_it" as const) : s.understanding.level,
+                level: keptOn
+                  ? ("remembers_it" as const)
+                  : noBreak
+                    ? ("can_do_alone" as const)
+                    : u.level,
                 aloneOn: aloneBefore(aloneSince(s.understanding), keptOn),
               },
             ]
@@ -750,7 +704,9 @@ export async function parentProgress(
                 marks: t.marksAwarded,
                 of: t.marksChecked,
                 waiting: t.waitingCount,
-                metBefore: repeated.get(t.id)?.size ?? 0,
+                metBefore: evidence.filter(
+                  (a) => a.kind === "test" && a.session === t.id && a.how === "supported",
+                ).length,
               },
             ]
           : [],
@@ -770,11 +726,10 @@ export async function parentProgress(
     activity,
     work: workOf([
       ...subjects.flatMap((x) => x.answers.map((a) => ({ ...a, subject: x.code }))),
-      // No help is given in a practice test; a question met before is not new work (own-work.ts).
-      ...inTests.map(({ testId, index, ...a }) => ({
-        ...a,
-        own: !repeated.get(testId)?.has(index),
-      })),
+      ...inTests.map(({ testId, index, ...a }) => {
+        const how = hows.get(testAnswerId(testId, index)) ?? "not_known";
+        return { ...a, own: isOwn(how), how };
+      }),
     ]),
     helpLessons,
     checkups: checkups.map((c) => ({ ...c, title: topicName(c.topicId) })),

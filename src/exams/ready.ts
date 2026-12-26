@@ -13,6 +13,8 @@ import type { Language } from "@/i18n/languages";
 import { planFor } from "@/lib/study";
 import type { PlanTopic } from "@/lib/study-plan";
 import { helpTonight, helpTopic } from "./help-tonight";
+import { evidenceOf, notOwnInTests, progressFromOwnWork } from "@/evidence/child";
+import { getConfig } from "@/lib/config";
 import { notCountedInTests, progressForReady } from "./ready-evidence";
 import {
   planSentence,
@@ -36,6 +38,8 @@ type Marks = {
   waiting: number;
   /** Marks on questions the child had met before: in the score, never towards "Ready". */
   metBefore: number;
+  /** Marks on work taught just before, or where the records cannot tell: as metBefore. */
+  notAlone: number;
   finishedAt: Date;
 };
 
@@ -46,9 +50,34 @@ export class ReadyNotFoundError extends Error {
   }
 }
 
-/** Mastery evidence per topic, as ready-evidence.ts gives it: sessions, levels, the cautious "needs practice" flag. */
-async function masteryByTopic(db: Db, learnerId: string, topicIds: string[]) {
-  const rows = await progressForReady(db, learnerId, topicIds);
+/**
+ * What the card reads of the child's answers. With INTELLIGENT_HOME only the child's own work, not
+ * straight after teaching (src/evidence, FD-0096 #94); without it what Stage 47 always read
+ * (question 361).
+ */
+async function readFor(db: Db, learnerId: string) {
+  if (!getConfig().intelligentHome)
+    return {
+      progress: (topicIds: string[]) => progressForReady(db, learnerId, topicIds),
+      notCounted: async (testIds: string[]) =>
+        new Map(
+          [...(await notCountedInTests(db, learnerId, testIds))].map(([id, at]) => [
+            id,
+            new Map([...at].map((i) => [i, "supported" as const])),
+          ]),
+        ),
+    };
+  const evidence = await evidenceOf(db, learnerId);
+  return {
+    progress: (topicIds: string[]) => progressFromOwnWork(db, learnerId, topicIds, evidence),
+    notCounted: (testIds: string[]) => notOwnInTests(db, learnerId, testIds, evidence),
+  };
+}
+type Reader = Awaited<ReturnType<typeof readFor>>;
+
+/** Mastery evidence per topic: sessions, levels, the cautious "needs practice" flag. */
+async function masteryByTopic(read: Reader, topicIds: string[]) {
+  const rows = await read.progress(topicIds);
   const out = new Map<string, Omit<TopicEvidence, "test">>();
   for (const id of topicIds) {
     const mine = rows.filter((r) => r.topicId === id);
@@ -82,9 +111,9 @@ async function workedOn(db: Db, learnerId: string, topicIds: string[]) {
 
 /**
  * The latest finished practice test of each kind for these events. The score is the test's own;
- * the marks per topic, which can make a topic "Ready", leave out what ready-evidence.ts leaves out.
+ * the marks per topic, which can make a topic "Ready", leave out what is not the child's own work.
  */
-async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
+async function testsFor(db: Db, read: Reader, learnerId: string, eventIds: string[]) {
   const tests = await db.practiceTest.findMany({
     where: {
       learnerProfileId: learnerId,
@@ -108,18 +137,14 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
       },
     },
   });
-  const repeated = await notCountedInTests(
-    db,
-    learnerId,
-    tests.map((t) => t.id),
-  );
+  const notCounted = await read.notCounted(tests.map((t) => t.id));
   const out = new Map<
     string,
     {
       check?: Marks;
       full?: Marks;
       fullByTopic?: Map<string, { got: number; of: number }>;
-      /** Topics whose only checked answers were questions met before: tried, but nothing to say. */
+      /** Topics whose only checked answers do not count (met before, just taught): nothing to say. */
       triedOnly?: Set<string>;
     }
   >();
@@ -127,9 +152,16 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
     if (!t.calendarEventId) continue;
     const entry = out.get(t.calendarEventId) ?? {};
     if (entry[t.kind]) continue; // the latest of each kind only
-    const marks: Marks = { got: 0, of: 0, waiting: 0, metBefore: 0, finishedAt: t.completedAt! };
+    const marks: Marks = {
+      got: 0,
+      of: 0,
+      waiting: 0,
+      metBefore: 0,
+      notAlone: 0,
+      finishedAt: t.completedAt!,
+    };
     const byTopic = new Map<string, { got: number; of: number }>();
-    const metBefore = new Set<string>();
+    const leftOut = new Set<string>();
     for (const a of t.answers) {
       if (a.markedBy === "waiting") {
         marks.waiting++;
@@ -137,9 +169,12 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
       }
       marks.got += a.marksAwarded ?? 0;
       marks.of += a.marks;
-      if (repeated.get(t.id)!.has(a.questionIndex)) {
-        marks.metBefore += a.marks;
-        metBefore.add(a.topicId);
+      const why = notCounted.get(t.id)!.get(a.questionIndex);
+      if (why) {
+        // In a test nothing is explained or hinted, so "supported" is a question met before.
+        if (why === "supported") marks.metBefore += a.marks;
+        else marks.notAlone += a.marks;
+        leftOut.add(a.topicId);
         continue;
       }
       const m = byTopic.get(a.topicId) ?? { got: 0, of: 0 };
@@ -150,7 +185,7 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
     entry[t.kind] = marks;
     if (t.kind === "full") {
       entry.fullByTopic = byTopic;
-      entry.triedOnly = new Set([...metBefore].filter((id) => !byTopic.has(id)));
+      entry.triedOnly = new Set([...leftOut].filter((id) => !byTopic.has(id)));
     }
     out.set(t.calendarEventId, entry);
   }
@@ -186,11 +221,13 @@ async function cardsFromPlan(
 ) {
   const tests = data.tests.filter((t) => eventIds.includes(t.eventId));
   const topicIds = [...new Set(tests.flatMap((t) => t.topics.map((x) => x.id)))];
+  const read = await readFor(db, child.id);
   const [mastery, worked, practice] = await Promise.all([
-    masteryByTopic(db, child.id, topicIds),
+    masteryByTopic(read, topicIds),
     workedOn(db, child.id, topicIds),
     testsFor(
       db,
+      read,
       child.id,
       tests.map((t) => t.eventId),
     ),

@@ -163,6 +163,15 @@ function sampleParent() {
     if (!c) throw Error("not_found");
     return c;
   };
+  /** The website's own lines (src/i18n/parent/evidence.ts; phone-words.test.ts keeps them equal). */
+  const kindsOf = (w) => [
+    w([
+      "After a break, with no practice of it in between: nothing to see yet.",
+      "Ná 'n blaaskans, sonder om dit intussen te oefen: nog niks te sien nie.",
+    ]),
+    w(["In a new kind of task: Wraggies cannot see this yet.", "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie."]),
+    w(["School results: Wraggies has none.", "Skoolpunte: Wraggies het geen nie."]),
+  ];
   const sum = (rows) =>
     rows.reduce(
       (t, [, r, n, hr, hn]) => ({
@@ -172,6 +181,7 @@ function sampleParent() {
       }),
       { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 }, after: null, note: null },
     );
+  const withKinds = (t, w) => ({ ...t, kinds: t.own.of + t.helped.of > 0 ? kindsOf(w) : [] });
   const isNeo = (c) => c.id === "sample-neo";
   const isLwazi = (c) => c.id === "sample-lwazi";
   /** Neo's topics between two days (everything when no first day is given). */
@@ -410,7 +420,7 @@ function sampleParent() {
       taught: mine.length,
       helpLessons: null,
       topics: items.map((x) => ({ id: x.id, title: x.title, official: null, subject: w(SUBJECTS[x.code]) })),
-      answers: sum(items.flatMap((x) => x.rows)),
+      answers: withKinds(sum(items.flatMap((x) => x.rows)), w),
       story: story(c, w, month ? weeksOf(from, to) : weekOf(from, w), "", now),
       improved: improved(c, w, from, to),
       lessons: mine,
@@ -521,7 +531,7 @@ function sampleParent() {
                 answers: sum(x.rows),
               })),
           })),
-        answers: sum(items.flatMap((x) => x.rows)),
+        answers: withKinds(sum(items.flatMap((x) => x.rows)), w),
         answer: answer(c, w),
         story: story(c, w, weekOf("2027-03-01", w), w(THIS_WEEK), true),
         next: nextFor(c, w),
@@ -721,6 +731,7 @@ function sampleParent() {
           check: { got: 6, of: 10, waiting: 0 },
           rehearsal: null,
           metBefore: 0,
+          notAlone: 0,
         },
         help: {
           topic: w(["Decimal fractions", "Desimale breuke"]),

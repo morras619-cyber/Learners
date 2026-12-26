@@ -109,7 +109,14 @@ async function practise(
     for (const d of days) {
       const at = new Date(Date.now() - d * day + n * 3_600_000);
       const s = await db.practiceSession.create({
-        data: { learnerProfileId: learnerId, topicId, startedAt: at, completedAt: at },
+        // A round of today keeps `allowDraft` in its plan; without it help was not recorded yet.
+        data: {
+          learnerProfileId: learnerId,
+          topicId,
+          startedAt: at,
+          completedAt: at,
+          plan: { allowDraft: true },
+        },
       });
       await db.attempt.createMany({
         data: [0, 1, 2, 3, 4].map((i) => ({

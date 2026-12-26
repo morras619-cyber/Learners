@@ -12,6 +12,7 @@ import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
 import { namesForParent } from "@/curriculum/browse";
 import { getChild } from "@/lib/learners";
+import { progressFromOwnWork } from "@/evidence/child";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
 import { closedByApp, type SittingPlan } from "@/learning/engine/own-work";
 import { journeyTaught } from "@/learning/fractions-brain";
@@ -176,6 +177,16 @@ export async function childProgress(
     }),
   ]);
 
+  // A label is never higher than the child's own work gives (src/evidence): right answers straight
+  // after a lesson, or on a question met before, do not make a topic "Strong".
+  const own = new Map(
+    (
+      await progressFromOwnWork(db, child.id, [
+        ...new Set(mastery.map((m) => m.objective.topic.id)),
+      ])
+    ).map((r) => [r.objectiveId, r.level]),
+  );
+
   // Group objectives into topics, topics into subject + term.
   type TopicRow = {
     id: string;
@@ -207,7 +218,7 @@ export async function childProgress(
       };
       byTopic.set(t.id, entry);
     }
-    entry.levels.push(m.level);
+    entry.levels.push(own.get(m.objectiveId) ?? m.level);
     entry.row.objectivesPractised++;
   }
   // Topics where the child passed a mastery challenge (Stage 34; worked out, not stored).

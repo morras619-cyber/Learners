@@ -48,12 +48,13 @@ import { startSkillSitting } from "@/learning/engine/sitting";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { resetConfigForTests } from "@/lib/config";
 import { createEvent, mondayOf, todayInSA } from "@/lib/calendar";
+import { evidenceOf } from "@/evidence/child";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
 import { parentChildProgress } from "@/lib/mobile-parent";
 import { planFor } from "@/lib/study";
 import { childProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
-import { testAnswers, triesAfterHelp } from "./parent-activity";
+import { testAnswers } from "./parent-activity";
 import { parentProgress, tally } from "./parent-progress";
 import { parentMonth, parentWeek } from "./parent-week";
 
@@ -119,7 +120,14 @@ async function practise(
     for (const d of days) {
       const at = new Date(now.getTime() - d * DAY + n * 60_000);
       const s = await db.practiceSession.create({
-        data: { learnerProfileId: childId, topicId: topic.id, startedAt: at, completedAt: at },
+        // A round of today keeps `allowDraft` in its plan; without it help was not recorded yet.
+        data: {
+          learnerProfileId: childId,
+          topicId: topic.id,
+          startedAt: at,
+          completedAt: at,
+          plan: { allowDraft: true },
+        },
       });
       await db.attempt.createMany({
         data: [0, 1, 2, 3, 4].map((i) => ({
@@ -223,14 +231,16 @@ describe("How it is going", () => {
     const { parts } = await practise(f.childId, [1], { right: 2 });
     await practise(f.childId, [2], { right: 5, hint: true });
     const p = await parentProgress(db, f.parentId, f.childId, opts());
+    // Of 5 answers the third is the first mistake. It is explained, so the last two (also wrong) came
+    // straight after that explanation: with help, where this said "alone" before (gap 7).
     expect(tally(p.subjects[0].answers)).toEqual({
-      own: { right: 2 * parts, of: 5 * parts },
-      helped: { right: 5 * parts, of: 5 * parts },
+      own: { right: 2 * parts, of: 3 * parts },
+      helped: { right: 5 * parts, of: 7 * parts },
       after: 0,
     });
     const page = await html(f.childId, f.parentId);
-    expect(words(page)).toContain(`Alone: ${2 * parts} of ${5 * parts} right`);
-    expect(words(page)).toContain(`With help: ${5 * parts} of ${5 * parts} right`);
+    expect(words(page)).toContain(`Alone: ${2 * parts} of ${3 * parts} right`);
+    expect(words(page)).toContain(`With help: ${5 * parts} of ${7 * parts} right`);
   });
 
   it("only work with help: we don't know yet, never 'can do alone'", async () => {
@@ -248,14 +258,14 @@ describe("How it is going", () => {
       db,
       f.childId,
       "FR6-EQUIV",
-      new Date(NOW.getTime() - 9 * DAY),
+      new Date(NOW.getTime() - 19 * DAY),
       {
         answers: 6,
         right: 1,
         days: 3,
       },
     );
-    const taught = new Date(NOW.getTime() - 8 * DAY);
+    const taught = new Date(NOW.getTime() - 18 * DAY);
     await db.practiceSession.create({
       data: {
         learnerProfileId: f.childId,
@@ -270,7 +280,7 @@ describe("How it is going", () => {
     expect(before.lessons.map((l) => l.record.verdict)).toEqual(["not_checked_another_day"]);
     expect(await html(f.childId, f.parentId)).toContain("so we cannot say how it went");
 
-    for (const ago of [5, 4, 3, 2]) {
+    for (const ago of [15, 14, 13, 12]) {
       const at = (m: number) => ({
         allowDraftContent: true,
         now: new Date(NOW.getTime() - ago * DAY + m * 60_000),
@@ -330,6 +340,33 @@ describe("How it is going", () => {
     expect(shown(await parentProgress(db, f.parentId, f.childId, opts()))).toEqual([
       ["remembers_it", "2027-03-01"],
     ]);
+    // Everyday practice of the same work three days before that check: then it followed practice,
+    // not a break, and only "shown alone" is said (#106).
+    const { objectiveId } = await db.diagnosticSkillObjective.findFirstOrThrow({
+      where: { skillId: skill.id },
+    });
+    const between = await db.practiceSession.create({
+      data: {
+        learnerProfileId: f.childId,
+        topicId: skill.topicId,
+        plan: { allowDraft: true },
+        attempts: {
+          create: {
+            learnerProfileId: f.childId,
+            objectiveId,
+            questionIndex: 0,
+            shown: { prompt: "In between" },
+            answerGiven: "1",
+            isCorrect: true,
+            answeredAt: new Date("2027-02-26T10:00:00Z"),
+          },
+        },
+      },
+    });
+    expect(shown(await parentProgress(db, f.parentId, f.childId, opts()))[0][0]).toBe(
+      "can_do_alone",
+    );
+    await db.practiceSession.delete({ where: { id: between.id } });
     // Being taught again: the older check is no longer said of it.
     const second = await journey(true, first.id, []);
     const levels = async () =>
@@ -380,9 +417,10 @@ describe("How it is going", () => {
     await sitting(f.childId, skillId, 1);
     const p = await parentProgress(db, f.parentId, f.childId, opts());
     const all = tally(p.subjects.flatMap((x) => x.answers));
-    // Guided practice, a hint first and a repeat: help. One was all their own. The try after help is
-    // one more try, not one more question, so it is not counted (one count everywhere).
-    expect(all).toEqual({ own: { right: 1, of: 1 }, helped: { right: 2, of: 3 }, after: 1 });
+    // Guided practice, a hint first and a repeat: help. The last came a second after help in the same
+    // sitting, so it is not alone either (gap 7; it was before). The try after help is one more try,
+    // not one more question, so it is not counted (one count everywhere).
+    expect(all).toEqual({ own: { right: 0, of: 0 }, helped: { right: 3, of: 4 }, after: 1 });
     const item = p.subjects.flatMap((x) => x.items).find((x) => tally(x.answers).helped.of > 0);
     if (item) expect(tally(item.answers)).toEqual(all);
     expect(await html(f.childId, f.parentId)).not.toContain("With help:</strong> no answers");
@@ -669,7 +707,7 @@ describe("One subject and one period (LE8.37)", () => {
     // Something today: only that is counted, and the choice stays in the other links.
     await practise(f.childId, [0], { now, right: 2 });
     const today = await open(f.childId, { subject: "MATH", period: "week", lang: "af" });
-    expect(own(today.replace(/ van /g, " of "))).toBe(`${2 * parts} of ${5 * parts}`);
+    expect(own(today.replace(/ van /g, " of "))).toBe(`${2 * parts} of ${3 * parts}`);
     expect(today).toContain(`href="${base}?subject=MATH&amp;period=month&amp;lang=af"`);
     // The other language, with the same choice (kept for every parent page: LE8.25).
     expect(today).toContain(`name="back" value="${base}?subject=MATH&amp;period=week"`);
@@ -1250,7 +1288,10 @@ describe("The bars and what went well (parent-story.ts)", () => {
         },
       });
     const p = await parentProgress(db, f.parentId, f.childId, opts());
-    const none = { unmarked: 0, helpedUnmarked: 0, after: 0 };
+    const none = {
+      ...{ unmarked: 0, helpedUnmarked: 0, after: 0, unsure: 0 },
+      ...{ taught: 0, taughtRight: 0, later: 0, laterRight: 0 },
+    };
     expect(p.work).toEqual([
       {
         day: "2027-03-01",
@@ -1264,26 +1305,28 @@ describe("The bars and what went well (parent-story.ts)", () => {
       {
         day: "2027-03-02",
         subject: "MATH",
-        alone: 5 * parts,
+        // The first mistake is explained: the two answers after it are not alone any more.
+        alone: 3 * parts,
         right: 2 * parts,
-        helped: 0,
+        helped: 2 * parts,
         helpedRight: 0,
         ...none,
         after: 3 * parts,
+        taught: 2 * parts,
       },
     ]);
     // The bars and the line above them count the same questions.
     expect(sum(p.work)).toBe(p.activity!.questions);
     // So do "right" and "not right yet", here and on each topic: a try after help is told apart.
     const counted = {
-      own: { right: 2 * parts, of: 5 * parts },
-      helped: { right: 5 * parts, of: 5 * parts },
+      own: { right: 2 * parts, of: 3 * parts },
+      helped: { right: 5 * parts, of: 7 * parts },
       after: 3 * parts,
     };
     expect(tally(p.subjects[0].answers)).toEqual(counted);
     const page = words(await html(f.childId, f.parentId));
-    expect(page).toContain(`Alone: ${2 * parts} of ${5 * parts} right`);
-    expect(page).toContain(`With help: ${5 * parts} of ${5 * parts} right`);
+    expect(page).toContain(`Alone: ${2 * parts} of ${3 * parts} right`);
+    expect(page).toContain(`With help: ${5 * parts} of ${7 * parts} right`);
   });
 
   it("only this child's own answers, never another child's or another family's", async () => {
@@ -1296,7 +1339,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
     await expect(parentProgress(db, f.parentId, other.childId, opts())).rejects.toThrow(
       ChildNotFoundError,
     );
-    expect(await triesAfterHelp(db, f.childId, [])).toEqual(new Set());
+    expect(await evidenceOf(db, f.childId)).toEqual([]);
     expect(await testAnswers(db, f.childId)).toEqual([]);
   });
 

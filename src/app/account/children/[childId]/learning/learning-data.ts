@@ -7,6 +7,7 @@
 import "server-only";
 import type { Db } from "@/db/client";
 import { visibleStatuses } from "@/curriculum/status";
+import { evidenceOf, workedBeforeCheck, type EvidenceAnswer } from "@/evidence/child";
 import { boxInAfrikaans, type BoxSkill } from "@/learning/engine/parent-box-af";
 import { parentJourneyBoxes } from "@/learning/engine/parent-boxes";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
@@ -41,12 +42,20 @@ export async function learningPageData(
     allowDraftContent: boolean;
     teachingEngine: boolean;
     now?: Date;
+    /** This child's own, where the page has read it already. */
+    evidence?: readonly EvidenceAnswer[];
   },
 ): Promise<Omit<LearningViewProps, "pretendDay" | "oneNextStep"> & { hasJourneys: boolean }> {
   const { child, topics } = await parentFractionsBrain(db, parentId, childId, {
     allowDraftContent: o.allowDraftContent,
     now: o.now,
   });
+  const all = topics.flatMap((t) => t.skills);
+  const workedBefore = await workedBeforeCheck(
+    db,
+    o.evidence ?? (await evidenceOf(db, child.id)),
+    all.map((s) => s.skillId),
+  );
   // The one parent projection (A-B51-3, F2): the same boxes as before, built in one place.
   const { rows, boxOf, boxesOf } = await parentJourneyBoxes(
     db,
@@ -114,6 +123,13 @@ export async function learningPageData(
       journeys: journeysOf(k),
     })),
     journeysOf,
+    practisedBefore: new Set(
+      all.flatMap((s) =>
+        s.understanding.laterCheck && workedBefore(s.skillId, s.understanding.laterCheck.day)
+          ? [s.skillId]
+          : [],
+      ),
+    ),
     showsDraft:
       topics.some((t) => t.showsDraft) ||
       otherSkills.length > 0 ||

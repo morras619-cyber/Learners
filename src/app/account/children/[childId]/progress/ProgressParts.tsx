@@ -21,6 +21,7 @@ import {
   type YouCan,
 } from "@/dashboard/parent-progress";
 import type { Counted } from "@/dashboard/day-work";
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { storyWords } from "@/i18n/parent/story";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
@@ -683,6 +684,11 @@ export function Answers({ counted, language }: { counted: Counted; language: Par
       </h2>
       <AnswerBars t={counted} language={language} />
       <BarKey language={language} />
+      <ul className="flex list-disc flex-col gap-1 pl-5 text-base" data-testid="answer-kinds">
+        {evidenceLines(counted, language).map((x) => (
+          <li key={x}>{x}</li>
+        ))}
+      </ul>
       <Fold title={w.how}>
         <p className="text-sm">{w.answersNote}</p>
       </Fold>

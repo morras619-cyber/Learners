@@ -384,7 +384,14 @@ describe("My Progress on the phone", () => {
       for (const ago of [4, 1]) {
         const when = new Date(Date.now() - ago * 86_400_000);
         const s = await db.practiceSession.create({
-          data: { learnerProfileId: kid.id, topicId, startedAt: when, completedAt: when },
+          // A round of today keeps `allowDraft` in its plan; without it help was not recorded yet.
+          data: {
+            learnerProfileId: kid.id,
+            topicId,
+            startedAt: when,
+            completedAt: when,
+            plan: { allowDraft: true },
+          },
         });
         await db.attempt.createMany({
           data: [0, 1, 2, 3, 4].map((i) => ({

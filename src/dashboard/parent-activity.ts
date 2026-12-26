@@ -124,23 +124,3 @@ export async function testAnswers(db: Db, childId: string) {
     correct: r.marksAwarded === null ? null : r.isCorrect,
   }));
 }
-
-/**
- * When this child tried an everyday-practice question again after help, as "topic time". Such a try
- * is an answer, but not one more question (day-work.ts).
- */
-export async function triesAfterHelp(db: Db, childId: string, topicIds: string[]) {
-  const rows = await db.helpTry.findMany({
-    where: {
-      learnerProfileId: childId,
-      gaveUp: false,
-      attempt: {
-        practiceSession: { kind: "practice" },
-        objective: { topicId: { in: topicIds } },
-      },
-    },
-    select: { answeredAt: true, attempt: { select: { objective: { select: { topicId: true } } } } },
-  });
-  return new Set(rows.map((t) => tryKey(t.attempt.objective.topicId, t.answeredAt)));
-}
-export const tryKey = (topicId: string, at: Date) => `${topicId} ${at.getTime()}`;

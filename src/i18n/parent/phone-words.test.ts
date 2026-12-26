@@ -12,6 +12,7 @@ import {
 import { periodWords } from "@/app/account/children/[childId]/week/period-words";
 import { messagesFor } from "@/i18n";
 import { parentWords } from ".";
+import { evidenceLines } from "./evidence";
 
 const load = createRequire(import.meta.url);
 const { WORDS } = load("../../../mobile/parentWords.cjs") as { WORDS: Record<string, object>[] };
@@ -19,6 +20,11 @@ const phone = load("../../../mobile/parentView.cjs") as {
   nextText: (next: unknown, n: string, w: object, lang: number) => string;
   youText: (you: unknown, n: string, w: object) => string;
   shortDay: (day: string, lang: number) => string;
+};
+
+type Answers = Record<"own" | "helped", { right: number; of: number }> & { kinds?: string[] };
+const { sampleParent } = load("../../../mobile/parentSample.cjs") as {
+  sampleParent: () => { load: (name: string, q: object) => Promise<{ answers: Answers }> };
 };
 
 /** Functions are compared by what they say, for one and for more, for each kind of value. */
@@ -112,5 +118,14 @@ describe.each([
       expect(phone.youText(you, "Neo", WORDS[i]), JSON.stringify(you)).toBe(
         youText(you as Parameters<typeof youText>[0], "Neo", w),
       );
+  });
+
+  it("the sample family's lines about what answers show are the website's own", async () => {
+    const page = await sampleParent().load("progress", { language, childId: "sample-neo" });
+    const none = { right: 0, of: 0 };
+    const counted = { ...page.answers, after: 0, unmarked: 0 };
+    expect(page.answers.kinds).toEqual(
+      evidenceLines({ ...counted, kinds: { taught: none, later: none, unsure: 0 } }, language),
+    );
   });
 });

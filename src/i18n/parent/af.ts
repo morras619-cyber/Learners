@@ -306,6 +306,8 @@ export const parentAf: ParentWords = {
       `${of === 0 && waiting > 0 ? "Nog geen punte nie" : `${got} uit ${of}`}${waiting > 0 ? ` (${s(waiting, "antwoord", "antwoorde")} moet nog nagegaan word)` : ""}`,
     metBefore: (marks, n) =>
       `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
+    notAlone: (marks) =>
+      `${s(marks, "punt", "punte")} van die kleedrepetisie was vir werk wat net voor die toets verduidelik is, of ons is nie seker nie. Dit tel in die punt, maar nie vir "Gereed" nie.`,
     short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",
     addDay: "Voeg 'n studiedag by",
     all: "Sien elke onderwerp en hoe om vanaand te help",

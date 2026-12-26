@@ -24,7 +24,11 @@ const day = (v) => typeof v === "string" && DAY.test(v);
 const must = (ok) => (ok ? undefined : bad());
 const each = (v, ok) => must(Array.isArray(v) && v.every(ok));
 const count = (c) => whole(c?.right) && whole(c.of) && c.right <= c.of;
-const tally = (t) => count(t?.own) && count(t.helped);
+/** `kinds`: lines about what the answers can show; an older server sends none. */
+const tally = (t) =>
+  count(t?.own) &&
+  count(t.helped) &&
+  (t.kinds === undefined || (Array.isArray(t.kinds) && t.kinds.every(text)));
 const you = (y) =>
   YOU.includes(y?.kind) &&
   (!["asked", "try_together"].includes(y.kind) || text(y.title)) &&

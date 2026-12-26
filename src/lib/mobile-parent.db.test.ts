@@ -62,6 +62,7 @@ import * as weekRoute from "@/app/api/mobile/v1/parent/children/[childId]/week/r
 import * as readyRoute from "@/app/api/mobile/v1/parent/events/[eventId]/ready/route";
 import * as homeRoute from "@/app/api/mobile/v1/parent/home/route";
 import { countedOf, type Counted } from "@/dashboard/day-work";
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { parentWeek } from "@/dashboard/parent-week";
 import { seedCurriculum } from "@/db/seed";
@@ -157,6 +158,8 @@ const learntAt = (at: string) => ({
   [`${at}.youCan`]: ASKED,
   [`${at}.alsoAsked[]`]: ASKED,
   ...countedAt(`${at}.answers`),
+  // What the answers of the whole period can and cannot show, in words.
+  [`${at}.answers`]: "after helped kinds note own",
   ...storyAt(at),
 });
 const PERIOD =
@@ -185,7 +188,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.child": "id nickname",
   "ready.event": "day id title",
   "ready.card":
-    "check childId day eventId kind metBefore ready rehearsal sentence shortOfDays subjectName title topics",
+    "check childId day eventId kind metBefore notAlone ready rehearsal sentence shortOfDays subjectName title topics",
   "ready.card.topics[]": TOPIC,
   "ready.card.check": "got of waiting",
   "ready.card.rehearsal": "got of waiting",
@@ -556,8 +559,9 @@ describe("what the parent reads", () => {
     const now = new Date();
     const web = await parentProgress(db, f.parentId, f.childId, { ...opts(), now });
     const phone = await parentChildProgress(db, f.parentId, f.childId, { ...opts(), now });
-    const asSent = ({ unmarked, after, ...x }: Counted) => ({
+    const asSent = ({ unmarked, after, kinds, ...x }: Counted) => ({
       ...x,
+      kinds: evidenceLines({ unmarked, after, kinds, ...x }, "en"),
       after: after ? expect.any(String) : null,
       note: unmarked ? expect.any(String) : null,
     });

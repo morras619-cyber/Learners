@@ -105,7 +105,13 @@ async function metBefore(learnerId: string, topicId: string, testId: string) {
     ).map((q) => [q.id, q.objectiveId]),
   );
   const session = await db.practiceSession.create({
-    data: { learnerProfileId: learnerId, topicId, startedAt: ago(3), completedAt: ago(3) },
+    data: {
+      learnerProfileId: learnerId,
+      topicId,
+      startedAt: ago(3),
+      completedAt: ago(3),
+      plan: { allowDraft: true },
+    },
   });
   await db.attempt.createMany({
     data: answers.map((a, i) => ({
@@ -184,7 +190,13 @@ describe("everyday practice", () => {
     });
     for (const day of [5, 2]) {
       const session = await db.practiceSession.create({
-        data: { learnerProfileId: f.child.id, topicId, startedAt: ago(day), completedAt: ago(day) },
+        data: {
+          learnerProfileId: f.child.id,
+          topicId,
+          startedAt: ago(day),
+          completedAt: ago(day),
+          plan: { allowDraft: true },
+        },
       });
       await db.attempt.createMany({
         data: [0, 1, 2, 3, 4].map((i) => ({
