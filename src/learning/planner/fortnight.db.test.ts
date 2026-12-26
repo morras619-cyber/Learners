@@ -14,7 +14,7 @@ import { createChild, getChild } from "@/lib/learners";
 import { startMemory } from "@/practice/activities";
 import { startHelpRound, topicRounds } from "@/practice/help-round";
 import { seededRng } from "@/practice/numbers";
-import { startPractice } from "@/practice/session";
+import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
 import type { TutorStep } from "../tutor";
 import { adviceFromTutor } from "./brain-v43";
 import { hardObjectives, helpFacts } from "./difficulty";
@@ -75,6 +75,8 @@ type Story = {
   right: (s: Sitting, helped: HelpWay[]) => number;
   /** This child opens "Show me how" with every question, and is right after it. */
   leans?: boolean;
+  /** Every answer goes through submitAnswer, which writes mastery and its flags as in the app. */
+  real?: true;
 };
 
 const skillOf = async (topicId: string) =>
@@ -111,6 +113,26 @@ async function play(s: Story) {
     const p = row.plan as unknown as { items: { objectiveId: string; questionId: string }[] };
     const helped = p.items.map((_, i) => all || (opened && i === 0));
     const alone = helped.filter((h) => !h).length;
+    if (s.real && share !== null) {
+      await db.practiceSession.update({
+        where: { id: sessionId },
+        data: { plan: { ...p, exampleBefore: helped.flatMap((h, i) => (h ? [i] : [])) } as never },
+      });
+      for (let i = 0, n = 0; i < p.items.length; i++) {
+        const right = helped[i] || n++ < Math.round(share * alone);
+        const answer = await scriptedAnswer(db, sessionId, i, right);
+        const input = { sessionId, index: i, answer, hintShown: false };
+        const now = new Date(at.getTime() + i * 20_000);
+        await submitAnswer(db, id, input as never, now, seededRng(seed++));
+        // A wrong first answer opens help: the child leaves it, as a page closed and opened again.
+        await db.$executeRaw`UPDATE app.practice_sessions SET plan = plan - 'pending' WHERE id = ${sessionId}::uuid`;
+      }
+      await db.practiceSession.updateMany({
+        where: { id: sessionId, completedAt: null },
+        data: { completedAt: at, questionCount: p.items.length },
+      });
+      return;
+    }
     const topicOf = new Map(
       (
         await db.objective.findMany({
@@ -472,6 +494,26 @@ const TABLE: [string, Story, string[]][] = [
       "9: ENG round [adults: tried] | look back [adults: tried]",
       "10-14: ENG round [adults: tried] | ENG round [adults: tried]",
     ],
+  ],
+  [
+    "nothing helps yet, every answer really given",
+    { before: twice("DIV"), sittings: 2, inClass: ["ENG"], right: never, real: true },
+    ["to be read from the run"],
+  ],
+  [
+    "a slip in a good round, then one bad round, every answer really given",
+    {
+      before: [
+        ["DIV", 9, 10],
+        ["DIV", 5, 9],
+        ["DIV", 1, 1],
+      ],
+      sittings: 1,
+      inClass: ["ENG"],
+      right: well,
+      real: true,
+    },
+    ["1-14: ENG round"],
   ],
   [
     "a test on the hard topic on day 5",

@@ -63,6 +63,7 @@ type Story = {
   /** Rounds the child chose before the week: [topic code, days before]. */
   earlier: [string, number][];
   ability: Ability;
+  days?: number;
 };
 type Line = {
   day: number;
@@ -194,7 +195,7 @@ async function play(s: Story, withHelp: boolean): Promise<Line[]> {
   }
 
   const lines: Line[] = [];
-  for (let day = 0; day < DAYS; day++) {
+  for (let day = 0; day < (s.days ?? DAYS); day++) {
     for (const turn of [0, 1]) {
       const at = new Date(START + day * DAY + turn * 3_600_000);
       const facts = await plannerFacts(db, parent.id, child.id, { ...drafts, now: at });
@@ -267,6 +268,16 @@ const STORIES: Story[] = [
     ability: (code, helped) => (code === "G7-T2-03" ? (helped >= 1 ? 8 : 2) : 7),
   },
   {
+    name: "Grade 6, fractions never right: no check-up day after day",
+    grade: 6,
+    days: 14,
+    earlier: [
+      ["G6-T2-05", 2],
+      ["G6-T2-05", 1],
+    ],
+    ability: (code) => (code === "G6-T2-05" ? 0 : 8),
+  },
+  {
     name: "Grade 2 in Afrikaans, everything goes well",
     grade: 2,
     language: "af",
@@ -298,6 +309,13 @@ describe("ten days of invitations", () => {
         const today = after.filter((y) => y.day === x.day && y.what.includes("help ("));
         expect(today.length).toBeLessThanOrEqual(1);
       });
+      // A check-up that went badly leads once more as help, never day after day.
+      for (const code of new Set(after.map((x) => x.code))) {
+        const bad = after.filter(
+          (x) => x.code === code && x.right < 0.5 && x.what.includes(": checkup, diagnose"),
+        );
+        expect(bad.length, code).toBeLessThanOrEqual(2);
+      }
       expect(after.some((x) => x.what.includes("nothing ["))).toBe(false);
     },
     600_000,
