@@ -47,6 +47,7 @@ const native = {
     resolveAssetSource: () => ({ width: 400, height: 500 }),
   }),
   ImageBackground: host("ImageBackground"),
+  Modal: host("Modal"),
   Animated: {
     Value,
     View: host("View"),
@@ -92,6 +93,7 @@ const STAND_INS = {
   "react-native": native,
   "react-native-safe-area-context": {
     SafeAreaView: host("SafeAreaView"),
+    SafeAreaProvider: host("SafeAreaProvider"),
     useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
   },
   "@expo/vector-icons": { Ionicons: host("Icon") },
@@ -109,6 +111,7 @@ const STAND_INS = {
   ),
   // Moving pictures: nothing a child reads or taps to get on.
   "./BuddyPortrait": { default: () => null },
+  "../BuddyPortrait": { default: () => null },
   "./Sunbird": { default: () => null },
 };
 for (const x of Object.values(STAND_INS)) if (x.default) x.__esModule = true;
@@ -200,8 +203,11 @@ const renderer = Reconciler({
   resetFormInstance: () => {},
 });
 
-/** Render a screen; resolves once its first replies have come in. */
-async function render(element) {
+/**
+ * Render a screen; resolves once its first replies have come in. `caught`: gets the errors the
+ * screen itself catches and shows something else for; without it they fail the test as well.
+ */
+async function render(element, { caught } = {}) {
   const root = { children: [] };
   const failures = [];
   const fail = (e) => failures.push(e);
@@ -213,7 +219,7 @@ async function render(element) {
     null,
     "",
     fail,
-    fail,
+    caught ?? fail,
     fail,
     null,
   );
