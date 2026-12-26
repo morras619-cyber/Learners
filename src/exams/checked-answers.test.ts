@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkedMarks, waitingWords } from "@/i18n/waiting-answers";
+import { parentWords } from "@/i18n/parent";
 import { onlyChecked } from "./checked-answers";
 
 const answer = (topicId: string, marks: number, marksAwarded: number | null) => ({
@@ -45,6 +46,22 @@ describe("only checked answers count (audit WMI3, B1 and T4)", () => {
       for (const text of [w.waiting(1), w.waiting(4), w.restsOn, w.notKnown("Matter")])
         expect(text).not.toMatch(/%|wrong|struggl|verkeerd|sukkel/i);
     }
+  });
+});
+
+describe("the lines around waiting answers (review C5)", () => {
+  it("'Ready for the test?' counts answers, and never says 0 out of 0 while all wait", () => {
+    const en = parentWords("en").ready;
+    const af = parentWords("af").ready;
+    expect(en.marks(0, 0, 1)).toBe("No marks yet (1 answer still to check)");
+    expect(en.marks(3, 5, 2)).toBe("3 out of 5 (2 answers still to check)");
+    expect(en.marks(3, 5, 0)).toBe("3 out of 5");
+    expect(af.marks(0, 0, 2)).toBe("Nog geen punte nie (2 antwoorde moet nog nagegaan word)");
+  });
+  it("one mark is '1 mark'", () => {
+    expect(parentWords("en").report.waiting(1, 1)).toMatch(/\(worth 1 mark, not/);
+    expect(parentWords("en").report.waiting(1, 3)).toMatch(/\(worth 3 marks, not/);
+    expect(parentWords("af").report.waiting(1, 1)).toMatch(/\(1 punt werd, nog/);
   });
 });
 

@@ -8,10 +8,13 @@
  * waiting answers apart. Every page and the phone use these, never the report below them.
  */
 import type { Db } from "@/db/client";
-import { practiceTestReport, practiceTestsForParent, testResult } from "./practice-test";
+import { practiceTestReport, practiceTestsForParent, readPlan, testResult } from "./practice-test";
 import { isRealSlip, testsLanguageItself } from "./slip-note";
 
-/** This many checked answers on a topic before anything is suggested (the project's own rule). */
+/**
+ * This many checked answers on a topic before anything is suggested. The number is the one of
+ * Stage 31d; what is new is that they must be checked. Not yet confirmed: open question 70.
+ */
 export const MIN_CHECKED = 2;
 
 type Report = NonNullable<Awaited<ReturnType<typeof practiceTestReport>>>;
@@ -43,11 +46,35 @@ export function onlyChecked<
   };
 }
 
+/** The sections of a practice exam, each with the number of its answers that still wait. */
+async function withWaiting<S>(
+  db: Db,
+  id: string,
+  sections: S[],
+  answers: (Counted & { index: number })[],
+) {
+  // practiceTestReport has already checked that this is the parent's own child's test.
+  const { plan } = await db.practiceTest.findUniqueOrThrow({
+    where: { id },
+    select: { plan: true },
+  });
+  const { items, paper } = readPlan(plan);
+  return sections.map((s, i) => ({
+    ...s,
+    waiting: answers.filter((a) => waits(a) && items[a.index].section === paper?.sections[i].key)
+      .length,
+  }));
+}
+
 /** One practice test for its parent (only their own child: practiceTestReport checks that). */
 export async function checkedTestReport(...args: Parameters<typeof practiceTestReport>) {
   const r = await practiceTestReport(...args);
   if (!r) return null;
   const c = onlyChecked(r);
+  const exam = r.exam && {
+    ...r.exam,
+    sections: await withWaiting(args[0], r.test.id, r.exam.sections, r.answers),
+  };
   const ofLanguage = await testsLanguageItself(
     args[0],
     r.answers.flatMap((a) => (a.nearMiss ? [r.asked[a.index].questionId] : [])),
@@ -55,6 +82,7 @@ export async function checkedTestReport(...args: Parameters<typeof practiceTestR
   return {
     ...r,
     test: { ...r.test, marksChecked: c.marksChecked },
+    exam,
     perTopic: c.perTopic,
     workOnNext: c.workOnNext,
     // A practice exam concludes nothing, so it also has nothing "not known yet".

@@ -310,7 +310,7 @@ const WORDS = [
         check: "Where are we? check",
         rehearsal: "Dress rehearsal",
         marks: (got, of, waiting) =>
-          `${got} out of ${of}${waiting > 0 ? ` (${waiting} still to check)` : ""}`,
+          `${of === 0 && waiting > 0 ? "No marks yet" : `${got} out of ${of}`}${waiting > 0 ? ` (${s(waiting, "answer", "answers")} still to check)` : ""}`,
         metBefore: (marks, n) =>
           `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on questions ${n} had seen before. They count in the mark, but not towards "Ready".`,
         short: "There are not enough study days left for every topic.",
@@ -353,7 +353,7 @@ const WORDS = [
         shaped: (x) => ` · shaped like: ${x}`,
         notFinished: (n, of) => `Not finished: ${n} of ${of} answered`,
         waiting: (n, marks) =>
-          `${n === 1 ? "1 written answer is waiting for you to check" : `${n} written answers are waiting for you to check`} (worth ${marks} marks, not counted yet).`,
+          `${n === 1 ? "1 written answer is waiting for you to check" : `${n} written answers are waiting for you to check`} (worth ${s(marks, "mark", "marks")}, not counted yet).`,
         taken: (n, about) => `Time taken: ${s(n, "minute", "minutes")} (suggested about ${about}).`,
         suggested: (about) => `Suggested time: about ${about} minutes.`,
         guide:
@@ -655,7 +655,7 @@ const WORDS = [
         check: "Waar staan ons?-toets",
         rehearsal: "Kleedrepetisie",
         marks: (got, of, waiting) =>
-          `${got} uit ${of}${waiting > 0 ? ` (${waiting} moet nog nagegaan word)` : ""}`,
+          `${of === 0 && waiting > 0 ? "Nog geen punte nie" : `${got} uit ${of}`}${waiting > 0 ? ` (${s(waiting, "antwoord", "antwoorde")} moet nog nagegaan word)` : ""}`,
         metBefore: (marks, n) =>
           `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
         short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",

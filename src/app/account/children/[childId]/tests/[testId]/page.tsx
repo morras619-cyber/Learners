@@ -238,7 +238,10 @@ async function Report({
                 {exam.sections.map((s) => (
                   <li key={s.title}>
                     {s.title} {x.parent.ofSchool(s.schoolMarks)}:{" "}
-                    <strong>{marks(s.marksAwarded, s.marksChecked)}</strong>
+                    <strong>
+                      {checkedMarks(language, marks, s.marksAwarded, s.marksChecked, s.waiting)}
+                    </strong>
+                    {test.completed && s.waiting > 0 && ` · ${ww.waiting(s.waiting)}`}
                   </li>
                 ))}
               </ul>
@@ -274,7 +277,7 @@ async function Report({
               <strong>
                 {checkedMarks(language, marks, p.marksAwarded, p.marksChecked, p.waiting)}
               </strong>
-              {p.waiting > 0 && ` · ${ww.waiting(p.waiting)}`}
+              {test.completed && p.waiting > 0 && ` · ${ww.waiting(p.waiting)}`}
               {p.answered < p.questions && t.notAnswered(p.questions - p.answered)}
             </li>
           ))}

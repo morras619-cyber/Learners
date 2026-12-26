@@ -11,7 +11,7 @@ import { ChildNotFoundError, createChild } from "@/lib/learners";
 import { readWrittenFile, writtenFiles } from "@/questions/import-written";
 import { writtenKey, writtenMemo } from "@/questions/written";
 import { checkedTestReport, checkedTestResult, checkedTestsForParent } from "./checked-answers";
-import { checkTestAnswer, practiceTestReport } from "./practice-test";
+import { checkTestAnswer, practiceTestReport, type Plan } from "./practice-test";
 import { sameTypedAnswer, submitTypedAnswer } from "./typed-answer";
 
 const db = testDb();
@@ -153,6 +153,35 @@ describe("what waits is not counted", () => {
   });
 });
 
+it("a practice exam names what waits in each section, never 0 out of 0 (review C5)", async () => {
+  const f = await family("a@example.com");
+  const testId = await testOf(f.childId, pair());
+  const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
+  const p = plan as unknown as Plan;
+  p.items.forEach((item, i) => (item.section = i === 0 ? "a" : "b"));
+  p.paper = {
+    kind: "exam",
+    term: 2,
+    covers: [1, 2],
+    sections: ["a", "b"].map((key) => ({ key, title: { en: key, af: key }, schoolMarks: 10 })),
+    schoolMarks: 20,
+    missingSections: [],
+    otherTermSections: [],
+    notAskedTopicIds: [],
+    leftOut: false,
+  };
+  await db.practiceTest.update({
+    where: { id: testId },
+    data: { plan: JSON.parse(JSON.stringify(p)) },
+  });
+  await answer(f.childId, testId, ["zebra", "something about it"]);
+  const r = (await checkedTestReport(db, f.parentId, f.childId, testId))!;
+  expect(r.exam!.sections).toMatchObject([
+    { title: "a", marksChecked: 1, waiting: 0 },
+    { title: "b", marksChecked: 0, waiting: 1 },
+  ]);
+});
+
 describe("the slip note", () => {
   const note = async (key: string, typed: string, language: "en" | "af" = "en") => {
     const f = await family(`${key}${language}@example.com`.toLowerCase());
@@ -213,6 +242,46 @@ describe("signs in a typed answer", () => {
     expect(await send("x".repeat(121))).toMatchObject({ ok: false, reason: "too_long" });
     expect(await send("  ")).toMatchObject({ ok: false, reason: "empty" });
     expect(await db.practiceTestAnswer.count({ where: { practiceTestId: testId } })).toBe(0);
+    // An answer that fits the box is not "too long" because of its signs (review C2).
+    const full = "Winter 12°, 14°, 11°; summer 28°, 31°, 30°: 17° hotter, 60% more rain, 5% snow";
+    expect(await send(full)).toMatchObject({ ok: true });
+    const row = await db.practiceTestAnswer.findFirstOrThrow({ where: { practiceTestId: testId } });
+    expect(row.answerGiven).toBe(full);
+  });
+
+  it("the line is in the child's own language, not the question's (review C7)", async () => {
+    const key = "AFRFAL-G7-T4-04-04-W1";
+    for (const [language, line] of [
+      ["en", /private/],
+      ["af", /privaat/],
+    ] as const) {
+      const f = await family(`${language}@example.com`);
+      await db.learnerProfile.update({ where: { id: f.childId }, data: { language } });
+      const testId = await testOf(f.childId, [key], "af");
+      const answer = "082+555+1234";
+      expect(await submitTypedAnswer(db, f.childId, { testId, index: 0, answer })).toMatchObject({
+        ok: false,
+        line: expect.stringMatching(line),
+      });
+      // Review C1, through the real door: "=" does not stand for "is".
+      expect(
+        await submitTypedAnswer(db, f.childId, { testId, index: 0, answer: "Ruan = nie bang nie" }),
+      ).toMatchObject({ ok: false, reason: "not_allowed" });
+      expect(await db.practiceTestAnswer.count({ where: { practiceTestId: testId } })).toBe(0);
+    }
+  });
+
+  it("still in words (the second step not done yet), the same answer is known", async () => {
+    const f = await family("a@example.com");
+    const testId = await testOf(f.childId, ["ENGHL-G7-T1-02-01-W3"]);
+    const input = { testId, index: 0, answer: "2%" };
+    await submitTypedAnswer(db, f.childId, input);
+    await db.practiceTestAnswer.updateMany({
+      where: { practiceTestId: testId },
+      data: { answerGiven: "2 per cent" },
+    });
+    expect(await sameTypedAnswer(db, f.childId, input)).toEqual({ finished: true });
+    expect(await sameTypedAnswer(db, f.childId, { ...input, answer: "3%" })).toBeNull();
   });
 });
 

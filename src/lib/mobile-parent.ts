@@ -454,7 +454,7 @@ export const parentTestReport = (
         of: t.marksChecked,
         notAnswered: t.questions - t.answered,
         waiting: t.waiting,
-        waitingText: t.waiting > 0 ? ww.waiting(t.waiting) : null,
+        waitingText: test.completed && t.waiting > 0 ? ww.waiting(t.waiting) : null,
       })),
       workOnNext: test.completed ? r.workOnNext.map((t) => t.title) : [],
       /** What that advice rests on, and the topics nothing can be said about yet. */
