@@ -1,7 +1,7 @@
 /**
  * Add and subtract (Grades 1-6). Up to 20: jumps, through the ten where the child's sum goes past
  * one. Two digits, and all of Grade 3: break up the second number and jump; then the places apart.
- * From 100 in Grade 4: places apart first. Grades 5 and 6 from 1 000: columns first. Numbers close
+ * From 100 in Grade 4: counters that are swapped, with columns (exchange.ts). Numbers close
  * together: count up. The example has the same shape as the child's sum (shapeOf).
  */
 import { randomInt } from "../numbers";
@@ -21,7 +21,7 @@ import {
   tok,
   upTo,
 } from "./kit";
-import { inColumns } from "./columns";
+import { withCounters } from "./exchange";
 import type { HowTo, Setting } from "./kit";
 
 type Sum = { x: number; y: number; add: boolean; answer: number };
@@ -450,13 +450,13 @@ export function howToAddSubtract(s: Setting): HowTo | null {
   const max = Math.min(biggest(s.params, 20), room);
   const small = big <= 20;
   const close = !add && isClose(own[0], own[1]);
-  // CAPS and the ATP list the column method from Grade 5.
-  const columns = !close && s.grade >= 5 && Math.max(...own) >= 1000;
+  // From 100 in Grade 4: counters in a place value table, with the digits in columns under them.
+  const trades = !close && s.grade >= 4 && Math.max(big, ...own) >= 100;
   const picked = close
     ? pickClose(s, max, own)
     : small
       ? pickSmall(s, add, max, own)
-      : pickLike(s, add, max, own, columns ? 4 : 3);
+      : pickLike(s, add, max, own, trades ? 4 : 3);
   if (!picked) return null;
   const { x, y, answer } = picked;
   const passes = passesTen(x, y, add);
@@ -471,8 +471,8 @@ export function howToAddSubtract(s: Setting): HowTo | null {
       ? splitJumps(s, picked)
       : small && y < 10
         ? smallSticks(s, picked)
-        : columns
-          ? inColumns(s, picked)
+        : trades
+          ? withCounters(s, picked)
           : add
             ? addApart(s, picked)
             : takeApart(s, picked);

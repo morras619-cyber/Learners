@@ -17,8 +17,12 @@ import { handsOn, type DoStep, type HandsOn } from "@/practice/how-to/act";
 import { showsAnswer } from "@/practice/how-to/own-answer";
 import { YOUNG_LIMIT, YOUNG_TABLES } from "./families";
 import { showSum, solve, type Exact } from "./help";
-import { isMore } from "./kinds";
+import { perimeterSides } from "./help-more";
+import { isMore, showAmount } from "./kinds";
 import type { Sum } from "./read";
+import type { Visual } from "@/practice/visuals";
+import type { HowTo } from "@/practice/how-to/kit";
+import { under } from "@/practice/how-to/under";
 
 /** `own`: the child's sum, shown again at "Now you". */
 export type HandsOnExample = {
@@ -53,7 +57,15 @@ function answers(x: Exact): string[] {
   }
 }
 
-type Ask = { key: string; prompt: string; params: Record<string, unknown>; says?: string[] };
+type Ask = {
+  key: string;
+  prompt: string;
+  params: Record<string, unknown>;
+  says?: string[];
+  visual?: Visual;
+  /** 3/4 □ 5/8: the lesson finds the bigger one; then the sign is still to be chosen. */
+  sign?: { choices: [string, string]; bigger: string };
+};
 
 /** The same question as practice asks it; null where the drafted lessons do not fit (yet). */
 function asPractice(sum: Sum, grade: number, m: Messages): Ask | null {
@@ -101,12 +113,19 @@ function asPractice(sum: Sum, grade: number, m: Messages): Ask | null {
         return calc({ maxWhole: 20 });
       case "multiply":
       case "divide": {
-        // The times tables only; bigger numbers and remainders have no drafted lesson here yet.
         const table =
           sum.kind === "multiply"
             ? sum.a <= 10 && sum.b >= 2 && sum.b <= 10
             : sum.b >= 2 && sum.b <= 10 && sum.a % sum.b === 0 && sum.a / sum.b <= 10;
-        return table ? { key: "times-table", prompt: `${shown} = □`, params: {} } : null;
+        if (table) return { key: "times-table", prompt: `${shown} = □`, params: {} };
+        // Bigger numbers: the lessons of Grade 4 and up.
+        if (grade < 4) return null;
+        const rest = sum.kind === "divide" && sum.a % sum.b > 0;
+        return {
+          key: rest ? "divide-remainder" : sum.kind,
+          prompt: `${shown} = ${rest ? "?" : "□"}`,
+          params: {},
+        };
       }
       default:
         return null;
@@ -131,7 +150,7 @@ function asPractice(sum: Sum, grade: number, m: Messages): Ask | null {
             prompt: q.whichSign(f(sum.a.n), f(sum.b.n)),
             params: { max: Math.max(max, 9999) },
           }
-        : null; // the lessons on fractions and decimals ask which is bigger, not which sign
+        : bigger(sum);
     case "power":
       return sum.exp === 2 || sum.exp === 3
         ? { key: "squares-cubes", prompt: `${shown} = □`, params: {} }
@@ -142,6 +161,27 @@ function asPractice(sum: Sum, grade: number, m: Messages): Ask | null {
       return { key: "integers", prompt: `${shown} = ?`, params: {} };
     case "decimal-divide":
       return calc();
+    case "perimeter": {
+      const sides = perimeterSides(sum);
+      const shape = sum.shape === "triangle" ? "scaleneTriangle" : sum.shape;
+      return {
+        key: "perimeter",
+        prompt: q.perimeterOf("cm"),
+        params: {},
+        visual: { kind: "shape", shape, sideLabels: sides.map((n) => `${f(n)} cm`) },
+      };
+    }
+    case "area": {
+      const [l, b] = [sum.sides[0], sum.sides[1] ?? sum.sides[0]].map(f);
+      return {
+        key: "area-formula",
+        prompt:
+          sum.shape === "triangle"
+            ? q.triangleArea(l, b)
+            : q.rectangleArea(sum.shape === "square", l, b),
+        params: {},
+      };
+    }
     case "round-decimal":
       return {
         ...calc(),
@@ -169,6 +209,46 @@ function asPractice(sum: Sum, grade: number, m: Messages): Ask | null {
   }
 }
 
+/** Two fractions or two decimals: the lesson that finds the bigger one. */
+function bigger(sum: Extract<Sum, { kind: "compare" }>): Ask | null {
+  const { a, b } = sum;
+  const fractions = a.t === "fraction" && b.t === "fraction";
+  if (!fractions && a.t !== "decimal" && b.t !== "decimal") return null;
+  const [x, y] = [showAmount(a), showAmount(b)];
+  const { sign } = solve(sum) as { sign: string };
+  return {
+    key: fractions ? "compare-fractions" : "decimal-compare",
+    prompt: showSum(sum, "of"),
+    params: { denominators: [2, 3, 4, 5, 6, 8, 10, 12] },
+    sign: { choices: [x, y], bigger: sign === "<" ? y : x },
+  };
+}
+
+/** The lesson "which is bigger?" as the question the child has: which sign? */
+function asSign(x: HowTo, m: Messages): HowTo {
+  const texts = x.prompt.match(/\d+(?:\/\d+|,\d+)?/g)!.slice(-2) as [string, string];
+  return {
+    prompt: `${texts[0]} □ ${texts[1]}`,
+    answer: x.answer === texts[0] ? ">" : "<",
+    steps: withSign(x.steps, texts, x.answer, m),
+    another: withSign(x.another, texts, x.answer, m),
+  };
+}
+
+/** "5/6 is bigger than 1/3": the last thing before the child's own two numbers. */
+function withSign(steps: DoStep[], texts: [string, string], right: string, m: Messages): DoStep[] {
+  const [a, b] = texts;
+  const sign = right === a ? ">" : "<";
+  const last = steps[steps.length - 2];
+  const say = m.mq.signStep(a, sign, b);
+  const line = `${a} ${sign} ${b}`;
+  const body =
+    steps.length < 7
+      ? [...steps.slice(0, -1), under({ say, scene: last.scene, draw: last.draw }, line)]
+      : [...steps.slice(0, -2), under({ ...last, say: `${last.say} ${say}` }, line)];
+  return [...body, steps[steps.length - 1]];
+}
+
 export function handsOnLesson(
   sum: Sum,
   grade: number,
@@ -180,17 +260,27 @@ export function handsOnLesson(
   if (!ask) return null;
   const h = howToMessagesFor(language);
   const [answer, ...others] = answers(solve(sum));
-  const own = { prompt: ask.prompt, answer, choices: undefined, says: ask.says ?? [] };
+  const own = {
+    prompt: ask.prompt,
+    answer: ask.sign?.bigger ?? answer,
+    choices: ask.sign?.choices,
+    says: ask.says ?? [],
+    visual: ask.visual,
+  };
   for (let i = 0; i < 20; i++) {
-    const x = howToLesson(ask.key, { own, params: ask.params, grade, rng, m, h });
-    if (!x) return null;
+    const made = howToLesson(ask.key, { own, params: ask.params, grade, rng, m, h });
+    if (!made) return null;
+    const x = ask.sign ? asSign(made, m) : made;
     if (others.some((o) => showsAnswer(x, { ...own, answer: o }))) continue;
     return {
       prompt: x.prompt,
       steps: x.steps,
       ...(x.another.length > 0 ? { another: x.another } : {}),
       handsOn: handsOn(x.steps, grade, true, answer),
-      own: ask.prompt,
+      own:
+        ask.visual || ask.key === "area-formula"
+          ? showSum(sum, language === "af" ? "van" : "of")
+          : ask.prompt,
       ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}),
     };
   }

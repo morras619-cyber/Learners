@@ -117,6 +117,15 @@ export const howTo6En = {
       "Multiply by your units first. What is the next digit worth? Then how many zeros do you write first?",
   },
 
+  /** × and ÷ by 10, 100 and 1 000: the digits move in a table of places. */
+  moving: {
+    which: "Which number is it now?",
+    filled: (n: S) => `A 0 fills each empty place. Now it says ${n}.`,
+    gone: (n: S) => `The zeros went out past the units. Now it says ${n}.`,
+    needZeros: "Without a 0 in each empty place, nobody sees that the digits moved.",
+    countZeros: "Look at the table again. In which column does each digit stand?",
+  },
+
   /** Divide. */
   divide: {
     altBar: (n: S, d: S) => `A bar of ${n}. We take groups of ${d} out of it.`,
@@ -160,7 +169,7 @@ export const howTo6En = {
     turn: (d: S, n: S) => `Another way: × undoes ÷. So ask: how many times ${d} makes ${n}?`,
     turnRest: (d: S, n: S) =>
       `Another way: × undoes ÷. How many times ${d} comes closest to ${n}, but not over it?`,
-    tapTry: (k: S) => `Tap to try ${k} times.`,
+    tapTry: (k: S) => `Tap to try ${k} ${k === "1" ? "time" : "times"}.`,
     little: (sum: S) => `${sum}. That is too little.`,
     much: (sum: S) => `${sum}. That is too much.`,
     fits: (lo: S, hi: S, sum: S) => `So it is between ${lo} and ${hi}. ${sum}: that fits.`,

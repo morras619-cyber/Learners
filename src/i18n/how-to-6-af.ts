@@ -109,6 +109,14 @@ export const howTo6Af: HowTo6Messages = {
       "Maal eers met jou eenhede. Wat is die volgende syfer werd? Hoeveel nulle skryf jy dan eerste?",
   },
 
+  moving: {
+    which: "Watter getal is dit nou?",
+    filled: (n) => `'n 0 vul elke leë plek. Nou staan daar ${n}.`,
+    gone: (n) => `Die nulle het verby die eenhede uitgeskuif. Nou staan daar ${n}.`,
+    needZeros: "Sonder 'n 0 in elke leë plek sien niemand dat die syfers geskuif het nie.",
+    countZeros: "Kyk weer na die tabel. In watter kolom staan elke syfer?",
+  },
+
   divide: {
     altBar: (n, d) => `'n Balk van ${n}. Ons haal groepe van ${d} daaruit.`,
     asks: (n, d) => `${n} ÷ ${d} vra: hoeveel groepe van ${d} pas in ${n}?`,
