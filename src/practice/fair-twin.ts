@@ -17,10 +17,10 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
-import { fairTape, replay, type Tape } from "./fair-sum";
+import { fairTape, replay, type Known, type Tape } from "./fair-sum";
 import { helpAllowed } from "./help";
 import { TOP_LEVEL, type Level } from "./levels";
-import { allKeys, questionKey, servedKey } from "./no-repeats";
+import { allKeys, givenBefore, servedKey } from "./no-repeats";
 import type { Rng } from "./numbers";
 import {
   answeredResult,
@@ -143,12 +143,12 @@ async function roundAt(db: Db, learnerId: string, sessionId: string, plan: Plan,
     where: { learnerProfileId: learnerId, step: "twin", attempt: { practiceSessionId: sessionId } },
     select: { shown: true },
   });
-  const asked = [
-    ...items.slice(0, index + 1).map(servedKey),
-    ...given.map((g) => questionKey((g.shown ?? {}) as Partial<Variant>)),
-  ];
-  const later = items.slice(index + 1).flatMap(allKeys);
-  return { slot, own, level, m: messagesFor(toLanguage(plan.language)), asked, later };
+  const keys = new Set(items.slice(0, index + 1).map(servedKey));
+  const explained = givenBefore(given.map((g) => g.shown));
+  const later = new Set(items.slice(index + 1).flatMap(allKeys));
+  const asked: Known = { has: (key, q) => keys.has(key) || explained(q) };
+  const askedOrLater: Known = { has: (key, q) => later.has(key) || asked.has(key, q) };
+  return { slot, own, level, m: messagesFor(toLanguage(plan.language)), asked, askedOrLater };
 }
 
 /**
@@ -166,7 +166,7 @@ async function putSecond(db: Db, learnerId: string, at: At, rng: Rng = Math.rand
   const plan = s?.plan as Plan | undefined;
   if (!s || !plan || plan.pending || !helpAllowed(plan)) return false;
   if (s._count.attempts !== at.index + 1 || !plan.items?.[at.index]?.templateKey) return false;
-  const { slot, own, level, m, asked, later } = await roundAt(
+  const { slot, own, level, m, asked, askedOrLater } = await roundAt(
     db,
     learnerId,
     at.sessionId,
@@ -179,9 +179,8 @@ async function putSecond(db: Db, learnerId: string, at: At, rng: Rng = Math.rand
   });
   if (!q?.templateKey) return false;
   const kind = { key: q.templateKey, params: q.params, level };
-  const look = (known: string[]) =>
-    fairTape(kind, own, new Set(known), m, { afterwards: true, rng });
-  const tape = look([...asked, ...later]) ?? look(asked);
+  const look = (known: Known) => fairTape(kind, own, known, m, { afterwards: true, rng });
+  const tape = look(askedOrLater) ?? look(asked);
   if (!tape) return false;
   const second = templateVariant(kind.key, kind.params as never, level, replay(tape), m);
   const twin = { questionId: slot.questionId, templateKey: kind.key, ...second };
@@ -207,7 +206,7 @@ async function fairSums(
   index: number,
   rng: Rng,
 ): Promise<Fair> {
-  const { slot, own, level, m, asked, later } = await roundAt(
+  const { slot, own, level, m, asked, askedOrLater } = await roundAt(
     db,
     learnerId,
     sessionId,
@@ -228,10 +227,10 @@ async function fairSums(
           if (!args.select?.params || args.where?.id !== slot.questionId || !q?.templateKey)
             return q;
           const kind = { key: q.templateKey, params: q.params, level };
-          const look = (known: string[]): Tape | null =>
-            fairTape(kind, own, new Set(known), m, { afterBoard, rng });
+          const look = (known: Known): Tape | null =>
+            fairTape(kind, own, known, m, { afterBoard, rng });
           // Best one that does not come later in the round either; no-repeats.ts sees to the rest.
-          const tape = look([...asked, ...later]) ?? look(asked);
+          const tape = look(askedOrLater) ?? look(asked);
           if (!tape) return null;
           now = replay(tape);
           return q;

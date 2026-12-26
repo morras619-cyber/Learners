@@ -2,7 +2,14 @@
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
 import { LEVELS, nextLevel, type Level } from "./levels";
-import { kindsApart, questionKey, servedKey, withoutRepeats, type Asked } from "./no-repeats";
+import {
+  givenBefore,
+  kindsApart,
+  questionKey,
+  servedKey,
+  withoutRepeats,
+  type Asked,
+} from "./no-repeats";
 import { seededRng, shuffle, type Rng } from "./numbers";
 import { SESSION_LENGTH, templateVariant } from "./session";
 import { SETTINGS } from "./true-draws";
@@ -49,7 +56,7 @@ function round(topic: string, rng: Rng, language: "en" | "af", fresh: boolean, r
       const next = [1, level.level, nextLevel(level, true).level, nextLevel(level, false).level];
       items = withoutRepeats(
         items,
-        { shown: c + 1, before: [], next: [...new Set(next)].map((l) => l - 1) },
+        { shown: c + 1, next: [...new Set(next)].map((l) => l - 1) },
         draw,
       );
     }
@@ -94,7 +101,7 @@ describe("the rules", () => {
     templateKey,
     ...q(prompt),
   });
-  const at = { shown: 1, before: [], next: [0] };
+  const at = { shown: 1, next: [0] };
 
   it("a hand-written question that comes again gives its place to a sum, or goes", () => {
     const own = slot("a", "What is a habitat?");
@@ -126,11 +133,27 @@ describe("the rules", () => {
   });
   it("a second question after help is not asked again later in the round", () => {
     const items = [slot("a", "x"), slot("b", "2 + 5"), slot("c", "y")];
-    const before = [questionKey(q("2 + 5"))];
-    expect(withoutRepeats(items, { ...at, before }, () => null).map((s) => s.questionId)).toEqual([
+    const given = givenBefore([{ prompt: "2 + 5", correctAnswer: "7" }]);
+    expect(withoutRepeats(items, { ...at, given }, () => null).map((s) => s.questionId)).toEqual([
       "a",
       "c",
     ]);
+  });
+  it("a picture that was just explained is the same question, although the record has no picture", () => {
+    const given = givenBefore([{ prompt: "How many apples?", correctAnswer: "4" }]);
+    const apples = (n: number) => ({
+      prompt: "How many apples?",
+      visual: { n },
+      answer: String(n),
+    });
+    expect(given(apples(4))).toBe(true);
+    expect(given(apples(5))).toBe(false);
+    expect(given({ prompt: "2 + 2", answer: "4" })).toBe(false);
+  });
+  it("work the child has begun keeps its number of questions", () => {
+    const items = [slot("a", "x"), slot("b", "y"), slot("b", "y"), slot("c", "z")];
+    expect(withoutRepeats(items, at, () => null)).toHaveLength(3);
+    expect(withoutRepeats(items, { ...at, keepAll: true }, () => null)).toEqual(items);
   });
   it("kinds stand apart where they can, and the first question stays first", () => {
     const of = (ks: string) => [...ks].map((k, i) => slot(`${k}${i}`, "", k));

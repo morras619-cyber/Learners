@@ -16,6 +16,8 @@ import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { Prisma } from "@/generated/prisma/client";
+import { blueprintsFor } from "@/exams/blueprints";
+import { itemMarks, suggestedMinutes, type Item } from "@/exams/practice-test";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
 import { LEVELS, nextLevel, TOP_LEVEL, type Level } from "./levels";
@@ -26,6 +28,8 @@ export type Asked = {
   prompt?: string;
   choices?: string[] | null;
   visual?: unknown;
+  answer?: unknown;
+  authoredKey?: string;
   tap?: { passage?: unknown; picture?: unknown; options?: { text: string }[] };
 };
 
@@ -46,6 +50,32 @@ export function questionKey(q: Asked): string {
     parts.map((x) => x ?? null),
     inOrder,
   );
+}
+
+/** What the record of a second question after help keeps (session.ts): its words, never its picture. */
+type Shown = Asked & { correctAnswer?: unknown };
+const oneLine = (x: unknown) =>
+  String(x ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/**
+ * Did the child just meet this one as a second question after help? It was explained, so it can
+ * never come back as an own question. Where there is a picture the record has only the words and
+ * the answer: the same words with the same answer then count as the same question, although the
+ * picture may have been another one.
+ */
+export function givenBefore(shown: readonly unknown[]): (q: Asked) => boolean {
+  const list = shown.map((x) => (x ?? {}) as Shown);
+  const keys = new Set(list.map(questionKey));
+  const authored = new Set(list.flatMap((x) => x.authoredKey ?? []));
+  const words = (prompt: unknown, answer: unknown) =>
+    JSON.stringify([oneLine(prompt), oneLine(answer)]);
+  const said = new Set(list.map((x) => words(x.prompt, x.correctAnswer)));
+  return (q) =>
+    keys.has(questionKey(q)) ||
+    (!!q.authoredKey && authored.has(q.authoredKey)) ||
+    (!!q.visual && said.has(words(q.prompt, q.answer)));
 }
 
 type Slot = {
@@ -75,18 +105,26 @@ const DRAWS = 60;
 /** `draw`: a new question of this made-by-code slot at place `i`, or null when it has none. */
 export function withoutRepeats<S extends Slot>(
   items: readonly S[],
-  at: { shown: number; before: readonly string[]; next: readonly number[] },
+  at: {
+    shown: number;
+    next: readonly number[];
+    /** Second questions after help in this round (givenBefore). */
+    given?: (q: Asked) => boolean;
+    /** Work the child has begun: a place with nothing new keeps its question, none is taken away. */
+    keepAll?: boolean;
+  },
   draw: (slot: S, i: number) => Asked | null,
 ): S[] {
   const shown = items.slice(0, at.shown);
-  const used = new Set([...at.before, ...shown.map(servedKey)]);
+  const used = new Set(shown.map(servedKey));
+  const met = (x: Asked) => used.has(questionKey(x)) || !!at.given?.(x);
   const seen: Set<string>[] = LEVELS.map(() => new Set());
 
   /** New numbers wherever this slot repeats something; `bad`: the places where none are left. */
   function settle(slot: S, all = false) {
     const bad: number[] = [];
     const qs = asked(slot).map((q, i) => {
-      const taken = (x: Asked) => used.has(questionKey(x)) || seen[i].has(questionKey(x));
+      const taken = (x: Asked) => met(x) || seen[i].has(questionKey(x));
       if (!all && !taken(q)) return q;
       for (let n = 0; n < DRAWS; n++) {
         const other = draw(slot, i);
@@ -126,15 +164,16 @@ export function withoutRepeats<S extends Slot>(
     // Nothing new at any level: this one would certainly repeat.
     const gone = settled.bad.length === asked(item).length;
     const slot = gone ? another(item, later, (bad) => bad.length === 0) : settled.slot;
-    if (!slot) continue;
-    later.push(slot);
-    allKeys(slot).forEach((k, i) => seen[i].add(k));
+    if (!slot && !at.keepAll) continue;
+    later.push(slot ?? item);
+    allKeys(slot ?? item).forEach((k, i) => seen[i].add(k));
   }
+  if (at.keepAll) return [...shown, ...later];
 
   // The very next one is new at whatever level the child has by then.
   const fits = (s: S) => {
-    const keys = allKeys(s);
-    return keys.length === 1 ? !used.has(keys[0]) : at.next.every((i) => !used.has(keys[i]));
+    const qs = asked(s);
+    return qs.length === 1 ? !met(qs[0]) : at.next.every((i) => !met(qs[i]));
   };
   while (later.length > 0 && !fits(later[0])) {
     const j = later.findIndex(fits);
@@ -174,6 +213,8 @@ type Plan = {
   fixedLevel?: Level;
   activity?: string;
   pending?: unknown;
+  /** Questions whose lesson was opened before the answer: the child has seen those. */
+  exampleBefore?: number[];
 };
 
 /** Makes new questions for the kinds in this plan; the settings are read once. */
@@ -230,19 +271,31 @@ export async function freshRound(
     where: { learnerProfileId: learnerId, step: "twin", attempt: { practiceSessionId: sessionId } },
     select: { shown: true },
   });
-  const before = twins.map((t) => questionKey((t.shown ?? {}) as Asked));
-  if (hasRepeat(items) || before.length > 0) {
+  const given = givenBefore(twins.map((t) => t.shown));
+  let ends = false;
+  if (hasRepeat(items) || twins.length > 0) {
     const { draw } = await drawer(db, plan, rng);
     const now = plan.level ?? { level: 1 as Level, streak: 0 };
     // Level 1 too: after an answer with a hint session.ts leaves the next level open.
     const next = plan.fixedLevel
       ? [plan.fixedLevel]
       : [1, now.level, nextLevel(now, true).level, nextLevel(now, false).level];
+    // The help on the last answer has just closed: its second question can be this very one, and the
+    // child has not seen this one yet. (Opened again later it is new, so it stays as it is.)
+    const current = items[answered];
+    if (current && given(servedOf(current)) && !plan.exampleBefore?.includes(answered))
+      items = withoutRepeats(
+        items,
+        { shown: answered, given, next: [current.variants ? (current.level ?? 1) - 1 : 0] },
+        draw,
+      );
     items = withoutRepeats(
       items,
-      { shown: answered + 1, before, next: [...new Set(next)].map((l) => l - 1) },
+      { shown: answered + 1, given, next: [...new Set(next)].map((l) => l - 1) },
       draw,
     );
+    // Nothing new to ask any more: finished with what was answered (as in open-work.ts).
+    ends = answered > 0 && items.length <= answered;
   }
   if (!moved && JSON.stringify(items) === JSON.stringify(plan.items)) return false;
   const r = await db.practiceSession.updateMany({
@@ -252,13 +305,50 @@ export async function freshRound(
       learnerProfileId: learnerId,
       completedAt: null,
       plan: { equals: s.plan as Prisma.InputJsonValue },
+      attempts: { none: { questionIndex: { gte: answered } } },
     },
-    data: { plan: stored({ ...plan, items }) },
+    data: { plan: stored({ ...plan, items }), ...(ends && { completedAt: new Date() }) },
   });
   return r.count === 1;
 }
 
-/** The same for this child's own practice test, check or practice exam. */
+type Kind = { templateKey: string | null; params: unknown };
+type TestItem = Omit<Slot, "templateKey">;
+
+/** The questions of a test without repeats. `answered`: null for a test nobody has begun yet. */
+export function freshItems<T extends TestItem>(
+  items: readonly T[],
+  kinds: ReadonlyMap<string, Kind>,
+  opts: { language?: string; rng: Rng; answered?: number },
+): T[] {
+  if (!hasRepeat(items)) return [...items];
+  const { answered = 0, rng } = opts;
+  const m = messagesFor(toLanguage(opts.language));
+  const keyed = items.map((s) => ({
+    ...s,
+    templateKey: kinds.get(s.questionId)?.templateKey ?? undefined,
+  }));
+  return withoutRepeats(
+    keyed,
+    { shown: answered + 1, next: [0], keepAll: answered > 0 },
+    ({ questionId }) => {
+      const k = kinds.get(questionId);
+      return k?.templateKey
+        ? templateVariant(k.templateKey, k.params as never, TOP_LEVEL, rng, m)
+        : null;
+    },
+  ).map(({ templateKey, ...s }) => {
+    void templateKey;
+    return s as unknown as T;
+  });
+}
+
+/**
+ * The same for this child's own practice test, check or practice exam. Before the first answer a
+ * test with too few different questions gets shorter, and its time with it. Once the child has
+ * begun, its length is a promise: repeats get another question where there is one, and stay where
+ * there is none.
+ */
 export async function freshTest(
   db: Db,
   learnerId: string,
@@ -268,32 +358,41 @@ export async function freshTest(
   if (!z.uuid().safeParse(testId).success) return false;
   const t = await db.practiceTest.findFirst({
     where: { id: testId, learnerProfileId: learnerId, completedAt: null },
-    select: { plan: true, _count: { select: { answers: true } } },
+    select: {
+      plan: true,
+      blueprintId: true,
+      subject: { select: { code: true } },
+      learnerProfile: { select: { gradeNumber: true } },
+      _count: { select: { answers: true } },
+    },
   });
   const plan = t?.plan as Plan | undefined;
   if (!t || !plan?.items || !hasRepeat(plan.items)) return false;
-  const { draw, kinds } = await drawer(db, plan, rng);
-  const keyed = plan.items.map((s) => ({
-    ...s,
-    templateKey: kinds.get(s.questionId)?.templateKey ?? undefined,
-  }));
-  const items = withoutRepeats(
-    keyed,
-    { shown: t._count.answers + 1, before: [], next: [0] },
-    draw,
-  ).map(({ templateKey, ...s }) => {
-    void templateKey;
-    return s;
-  });
+  const answered = t._count.answers;
+  const { kinds } = await drawer(db, plan, rng);
+  const items = freshItems(plan.items, kinds, { language: plan.language, rng, answered });
   if (JSON.stringify(items) === JSON.stringify(plan.items)) return false;
+  const blueprint =
+    blueprintsFor(t.subject.code, t.learnerProfile.gradeNumber).find(
+      (b) => b.id === t.blueprintId,
+    ) ?? null;
+  const isExam = !!(plan as { paper?: unknown }).paper;
+  const size = isExam
+    ? (items as unknown as Item[]).reduce((n, i) => n + itemMarks(i), 0)
+    : items.length;
   const r = await db.practiceTest.updateMany({
     where: {
       id: testId,
       learnerProfileId: learnerId,
       completedAt: null,
       plan: { equals: t.plan as Prisma.InputJsonValue },
+      // An answer that arrived meanwhile: then the question on the screen is another one.
+      answers: { none: { questionIndex: { gte: answered } } },
     },
-    data: { plan: stored({ ...plan, items }) },
+    data: {
+      plan: stored({ ...plan, items }),
+      ...(items.length < plan.items.length && { minutes: suggestedMinutes(size, blueprint) }),
+    },
   });
   return r.count === 1;
 }

@@ -33,19 +33,22 @@ function kindOf(key: string, q: Variant, m: Messages): string {
   return JSON.stringify([task, hardOf(key, q)]);
 }
 
+/** Questions this round has asked: by key (no-repeats.ts), or by the question itself. */
+export type Known = { has(key: string, q: Variant): boolean };
+
 /** Is `second` a fair new question after help with `own`? `known`: questions of this round. */
 export function isFairSecond(
   key: string,
   own: Variant,
   second: Variant,
-  known: ReadonlySet<string>,
+  known: Known,
   m: Messages,
 ): boolean {
   const key2 = questionKey(second);
   return (
     second.answer !== own.answer &&
     key2 !== questionKey(own) &&
-    !known.has(key2) &&
+    !known.has(key2, second) &&
     kindOf(key, second, m) === kindOf(key, own, m)
   );
 }
@@ -65,7 +68,7 @@ export function replay(tape: Tape): Rng {
 export function fairTape(
   k: Kind,
   own: Variant,
-  known: ReadonlySet<string>,
+  known: Known,
   m: Messages,
   opts: { afterBoard?: boolean; afterwards?: boolean; rng?: Rng } = {},
 ): Tape | null {

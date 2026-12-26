@@ -161,6 +161,8 @@ it("a sum is followed by the same kind of sum, and no question comes twice in a 
             isFairSecond(slot.templateKey!, own, twin, new Set(seen), m),
             `${own.prompt} -> ${twin.prompt}`,
           ).toBe(true);
+          // Explained now: it may never come back as the child's own question.
+          seen.push(questionKey(twin));
         }
         const next = await scriptedHelpAnswer(db, id, false);
         if (!next) break;
@@ -168,7 +170,7 @@ it("a sum is followed by the same kind of sum, and no question comes twice in a 
         await submitHelp(again.db, kid.id, { sessionId: id, ...next }, new Date(), again.rng);
       }
     }
-    asked += seen.length;
+    asked += (await full(id)).items.length;
   }
   expect(asked).toBeGreaterThan(100);
   expect(twins).toBeGreaterThan(50);
