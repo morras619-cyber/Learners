@@ -494,7 +494,11 @@ describe("PIN tries per device", () => {
       const kids = [];
       for (let i = 0; i < n; i++)
         kids.push(
-          await createChild(db, parent.id, { ...lindi, nickname: `Kid${i}`, pin: `${1000 + i}` }),
+          await createChild(db, parent.id, {
+            ...lindi,
+            nickname: `Kid ${"ABCDEF"[i]}`,
+            pin: `${1000 + i}`,
+          }),
         );
       const { token, device } = await createFamilyDevice(db, parent.id);
       const count = async () =>

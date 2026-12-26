@@ -307,7 +307,7 @@ test("the child's main screens fit every size (LE9.26)", async ({ browser }) => 
   await go("/kids/progress");
   await look("my progress", visible(page.getByRole("main").getByRole("link")));
   await go("/kids/calendar");
-  await look("calendar", button(page, "Try a practice test"));
+  await look("calendar", button(page, /^(Quick check|Try a practice test)/));
   await go("/kids/exams");
   await look("exam centre", link(page, /Mathematics/));
   await go("/kids/exams/MATH");

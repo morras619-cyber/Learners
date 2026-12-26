@@ -6,6 +6,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { createElement, type ReactElement, type ReactNode } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -97,7 +98,11 @@ async function child(gradeNumber: number, language: "en" | "af") {
     topics.map((t) => t.id),
     true,
   );
-  const topicId = topics.find((t) => work.has(t.id))!.id;
+  // Without a check-up: that panel streams in by itself, which this simple renderer cannot do.
+  const checkups = new Set(
+    (await db.diagnosticSkill.findMany({ select: { topicId: true } })).map((k) => k.topicId),
+  );
+  const topicId = topics.find((t) => work.has(t.id) && !checkups.has(t.id))!.id;
   const id = (await startPractice(db, learner, topicId, { allowDraftContent: true, size: 5 }))!;
   await submitAnswer(db, c.id, {
     sessionId: id,
@@ -109,9 +114,16 @@ async function child(gradeNumber: number, language: "en" | "af") {
 
 const at = (params: object) =>
   ({ params: Promise.resolve(params), searchParams: Promise.resolve({}) }) as never;
+/** The Pizza page has one more layer (its frame is chosen per request): open that one first. */
+async function PizzaPart() {
+  const outer = Pizza(at({})) as unknown as { props: { children: ReactElement<object> } };
+  const { type, props } = outer.props.children;
+  const inner = (await (type as (p: object) => Promise<ReactNode>)(props)) as ReactElement<object>;
+  return (inner.type as (p: object) => Promise<ReactNode>)(inner.props);
+}
 const pages = (topicId: string, grade: number) =>
   Object.entries({
-    home: Home(),
+    home: (Home() as unknown as { props: { children: ReactNode } }).props.children,
     subject: Subject(at({ code: "MATH" })),
     topic: Topic(at({ topicId })),
     exams: ExamCentre(),
@@ -121,7 +133,7 @@ const pages = (topicId: string, grade: number) =>
     }),
     homework: Homework(),
     progress: Progress(),
-    world: Pizza(at({})),
+    world: createElement("div", null, createElement(PizzaPart)),
   });
 
 describe.each([

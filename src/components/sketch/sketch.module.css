@@ -1060,6 +1060,11 @@
   min-height: 140px;
 }
 
+/* A term of many names: no empty paper above a short one. */
+.paper[data-grades="young"] .short .note {
+  min-height: 104px;
+}
+
 .paper[data-grades="young"] .note > svg {
   width: 52px;
   height: 52px;

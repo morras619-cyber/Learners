@@ -211,10 +211,18 @@ describe("the child's own choice, said calmly", () => {
     const page = await subjectPage("MATH");
     expect(page).toContain('href="/kids/exams/MATH/2"');
     expect(page).toContain('href="/kids/exams/MATH/4"');
-    expect(page).toContain("Only if you want to.");
+    // The topics come first; the exams, only by name, are below them.
+    expect(page.indexOf("/kids/exams/MATH/2")).toBeGreaterThan(page.indexOf('type="submit"'));
     expect(page).toContain("You choose the topics.");
     const start = await startPage("MATH", 4);
-    expect(start).toMatch(/20 questions · \d+ marks · About \d+ minutes/);
+    // What a child needs to decide comes first; every other fact is there, behind one tap.
+    const [first, facts] = start.split('data-testid="exam-facts"');
+    expect(first.replace(/<!-- -->/g, "")).toMatch(/20 questions · About \d+ minutes/);
+    expect(first).toContain('type="submit"');
+    expect(first).toContain("Not now");
+    expect(facts).toContain("<summary>What is in this paper?</summary>");
+    expect(facts).toMatch(/\d+ marks/);
+    expect(facts).toContain("Only if you want to.");
     expect(start).toContain("End-of-year practice exam");
     expect(start).toContain("Questions from the whole year&#x27;s work.");
     expect(start).toContain("Not every topic is in this paper.");

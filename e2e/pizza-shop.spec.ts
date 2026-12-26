@@ -54,8 +54,37 @@ test("a child plays an order in the Pizza Shop with the server's question and he
 
   if (await kicker.isVisible()) {
     await expect(kicker).toContainText("1 / 5");
+    const own = await frame.locator(".mf-choice").count();
     // While the question is open, the order ticket waits for it.
     await expect(frame.locator("#guest article")).toBeHidden();
+    // Every answer lies inside its card (night review, item 3): with four choices the first and the
+    // last were cut off. Also with four, whatever this question has, and in landscape.
+    const card = frame.locator("#modal");
+    for (const four of [false, true]) {
+      if (four)
+        await frame.locator(".mf-choices").evaluate((row) => {
+          while (row.children.length < 4) row.append(row.children[0].cloneNode(true));
+        });
+      for (const [width, height] of [
+        [320, 640],
+        [390, 664],
+        [740, 360],
+        [1366, 768],
+      ]) {
+        await page.setViewportSize({ width, height });
+        const box = (await card.boundingBox())!;
+        for (const choice of await frame.locator(".mf-choice").all()) {
+          const b = (await choice.boundingBox())!;
+          const at = `${four ? "four" : "own"} choices at ${width}`;
+          expect(b.x, at).toBeGreaterThanOrEqual(box.x);
+          expect(b.x + b.width, at).toBeLessThanOrEqual(box.x + box.width);
+          expect(b.height, at).toBeGreaterThanOrEqual(48);
+        }
+      }
+    }
+    await frame.locator(".mf-choices").evaluate((row, n) => {
+      while (row.children.length > n) row.lastElementChild!.remove();
+    }, own);
     // Help, step by step: two hints, then the worked answer with the right choice ringed.
     await frame.locator("[data-a=pz-help]").click();
     // The first reply can be slow while the server warms up.

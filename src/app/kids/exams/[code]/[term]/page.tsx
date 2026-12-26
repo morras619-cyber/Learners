@@ -87,9 +87,11 @@ async function Start({ params }: Props) {
           </>
         )}
         {exam && (
-          <Link href={topics} className={`${sk.other} w-full`}>
-            {x.notNow}
-          </Link>
+          <div>
+            <Link href={topics} className={`${sk.other} w-full`}>
+              {x.notNow}
+            </Link>
+          </div>
         )}
         {exam && paper && (
           <details className={`${sk.more} w-full text-left`} data-testid="exam-facts">
@@ -137,6 +139,7 @@ async function Start({ params }: Props) {
               )}
               {paper.schoolMarks > paper.marks && <p>{x.shorter(paper.schoolMarks)}</p>}
               <p>{x.notTheRealOne}</p>
+              <p>{x.onlyIfYouWant}</p>
               <p>{x.takeYourTime}</p>
               <p>{x.noHints}</p>
             </div>

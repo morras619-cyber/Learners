@@ -144,6 +144,37 @@ test.describe("switch on", () => {
     await expect(home.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
   });
 
+  // Night review, 26 December 2026, item 9: "0" and delete were below the edge of a small phone.
+  test("the whole PIN pad is on a small phone's screen, also after a wrong PIN", async ({
+    page,
+  }) => {
+    await childAtHome(page, "ihomepin", "2");
+    await page.context().clearCookies({ name: /child/ });
+    await page.setViewportSize({ width: 390, height: 664 });
+    await page.goto("/kids");
+    await page.getByRole("link", { name: /Lindi/ }).click();
+    await expect(page.getByRole("heading", { name: "Hi Lindi!" })).toBeVisible();
+    const whole = async (at: string) => {
+      for (const name of ["0", "7", "Delete"])
+        await expect(
+          page.getByRole("button", { name, exact: name !== "Delete" }),
+          at,
+        ).toBeInViewport({ ratio: 1 });
+    };
+    await whole("before");
+    for (const d of "0000") await page.getByRole("button", { name: d, exact: true }).click();
+    await expect(page.getByRole("alert").filter({ hasText: /\S/ })).toBeVisible();
+    await whole("after a wrong PIN");
+  });
+
+  test("Learn from another page opens the subject list at once", async ({ page }) => {
+    await childAtHome(page, "ihomelearn", "2");
+    await page.goto("/kids/exams");
+    await page.getByTestId("no-test").getByRole("link").click();
+    await expect(page.getByRole("dialog").getByRole("link", { name: /Mathematics/ })).toBeVisible();
+    await expect(page).toHaveURL(/\/kids\/home$/);
+  });
+
   test("the Exam Centre: a practice test on my own topics, with no calendar event", async ({
     page,
   }) => {
@@ -749,7 +780,12 @@ test.describe("switch on", () => {
     await expect(page.locator('a[href="/kids/study"]')).toHaveCount(0);
 
     // A practice test: calm and structured, on my own, no hints, a still and neutral buddy.
-    await page.goto("/kids/calendar");
+    // The calendar's test card has one button, the quick check; the practice test itself is under
+    // the same test in the Exam Centre.
+    await expect(
+      page.locator('a[href="/kids/exams"]').filter({ visible: true }).first(),
+    ).toBeVisible();
+    await page.goto("/kids/exams");
     await page
       .getByRole("button", { name: "Try a practice test" })
       .filter({ visible: true })

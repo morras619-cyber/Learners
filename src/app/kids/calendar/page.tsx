@@ -125,8 +125,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         /** Everything on this day is already shown above, so it is never called an empty day. */
         shownAbove: all.length > onDay.length,
         planned: suggested.filter((d) => d.day === day),
-        // In a school holiday the line above the days has said it.
-        holiday: sketch && isHoliday(activeDayKind(day)) && period?.kind !== "holiday",
+        holiday: sketch && isHoliday(activeDayKind(day)),
       };
     })
     .filter(
@@ -134,7 +133,8 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         !sketch ||
         d.onDay.length > 0 ||
         d.planned.length > 0 ||
-        d.holiday ||
+        // In a school holiday the line above the days has said it for every day.
+        (d.holiday && period?.kind !== "holiday") ||
         (d.day === today && !d.shownAbove),
     );
   const grades = gradeGroup(learner.gradeNumber);
@@ -223,6 +223,10 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           </li>
         ))}
       </ol>
+      {/* With a session today its own card says this; else it stands below the suggested days. */}
+      {!session && listed.some((d) => d.planned.length > 0) && (
+        <p className={sk.free}>{cp.missedDay}</p>
+      )}
       <nav className="grid w-full grid-cols-2 gap-3">
         {monday > addDays(thisMonday, -7) ? (
           <Link href={`/kids/calendar?week=${addDays(monday, -7)}`} className={quiet}>
