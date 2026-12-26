@@ -148,7 +148,7 @@ export const whyEn = {
 
   // Shapes
   round: "It has one round edge. It has no straight sides and no corners.",
-  square: "It has 4 straight sides that are all equal, and 4 square corners.",
+  square: "All 4 sides are equal. It has 4 square corners.",
   rectangle:
     "It has 4 straight sides and 4 square corners. Two sides are longer than the other two.",
   parallelogram:

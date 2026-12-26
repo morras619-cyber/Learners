@@ -1307,10 +1307,10 @@ they are next relied on.
 ### FD-0095 · Nine dashboard decisions of 26 December, first group
 
 - Date: 26 December 2026 · Category: product, education, integration · Status: Recorded; in force for
-  development on branches. The hosted step in #80 waits (see below).
+  development. The hosted step in #80 is approved, with conditions (see below).
 - Source: comments of 14:32 UTC on each issue, written by ChatGPT from the repository owner's account,
   saying that the founder authorised ChatGPT to decide these nine on their behalf. The full conditions
-  are in those comments. The founder has not repeated this delegation in the development chat.
+  are in those comments.
 
 | Issue | Decision                                                                                                                                                                                                |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1324,9 +1324,16 @@ they are next relied on.
 | #91   | The three stricter evidence rules (open questions 334, 339, 341), in the new Brain only, switched off                                                                                                   |
 | #113  | Extra protection for the preview: notice, no search engines, restricted sign-up, safe demo sign-in; never claim it is protected before that is verified                                                 |
 
-- Kept back on purpose: the founder asked on 25 December for their own explicit approval of the exact
-  content version before `deploy/database-approval.json` changes or the hosted preview database is
-  updated. That step waits for the founder's own words. Everything before it goes ahead.
+- **Confirmed by the founder in the development chat, 26 December 2026 (about 15:20 UTC):** "Yes, I
+  explicitly approve #80 and the update of the hosted preview database to content version
+  2d31c570d30494d23886d0589d42d179390d5ae561dae2161eaf9f8913e18f4a, for synthetic test families only."
+  Conditions: join the latest `integration` and keep every improvement of #126; all required checks and
+  the read-only check of the exact candidate pass; accounts, learners, answers, marks and progress stay;
+  the recovery point and the way back are recorded; any other fingerprint or database change needs a new
+  approval. Then the preview may be updated and #77 merged.
+- In the same message: "I also personally confirm the other 28 decisions communicated by ChatGPT,
+  including their modifications and conditions." This covers FD-0095 and FD-0096. "No production release,
+  additional expenditure or unvalidated Educational Brain activation is authorised."
 
 ### FD-0096 · Twenty dashboard decisions of 26 December, second group
 

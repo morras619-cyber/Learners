@@ -107,7 +107,7 @@ export const waysEn = {
   // First steps, where no example is safe
   digitOne: [
     "Look at the chart. Which column is your digit in?",
-    "The name of that column tells what the digit is worth.",
+    "The column's name says what the digit is worth.",
   ],
   /** Where "give every child 1" would say the answer. */
   share: [

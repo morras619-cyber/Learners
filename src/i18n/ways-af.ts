@@ -97,7 +97,7 @@ export const waysAf: WaysMessages = {
 
   digitOne: [
     "Kyk na die tabel. In watter kolom staan jou syfer?",
-    "Die naam van daardie kolom sê wat die syfer werd is.",
+    "Die kolom se naam sê wat die syfer werd is.",
   ],
   share: [
     "Deel hulle in rondtes uit, vir elke kind ewe veel.",

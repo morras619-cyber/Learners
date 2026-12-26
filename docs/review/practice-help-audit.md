@@ -315,10 +315,9 @@ step of every example is now a check that fits its kind ("Put your number in the
 longer "Can my answer be right?". `src/practice/why/like.test.ts` holds a test for each.
 
 Counted on 1 782 new questions (18 of each of the 99 kinds): no example has more than 7 steps and none ends in
-the words meant for an unknown kind. **Not reached:** in Grades 1 to 3 a bubble should have ten words or fewer.
-The examples are cut to that where a sentence ends (one longer sentence may stay whole). The drafted lessons are
-not: with them, about 1 015 of 2 408 bubbles for these grades (42%) are longer. Their steps carry the pictures
-and taps, so they must be rewritten one by one (fix, next round; a teacher must say if ten words is right).
+the words meant for an unknown kind. In Grades 1 to 3 a bubble should have ten words or fewer. After the drafted
+lessons were shortened as well (a separate change), about 70 of 2 408 bubbles for these grades (3%) are still
+longer. Most are a sum written out; numbers and signs count as words here. A teacher must say if ten words is right.
 
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.

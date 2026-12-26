@@ -96,8 +96,7 @@ export function howToStory(s: Setting): HowTo | null {
     const [ownFirst, ownSecond] = numbersIn(s.own.prompt);
     const ownStops = add ? viaTen(ownFirst, ownFirst + ownSecond) : viaTen(ownSecond, ownFirst);
     // R203 + R6 885 is the same story as R8 + R6, but nobody jumps that far on a line.
-    const big =
-      Math.max(ownFirst, ownSecond) > 20 && (s.grade > 3 ? h.yoursBigWhy : h.yoursBig)(op === "+");
+    const big = Math.max(ownFirst, ownSecond) > 20 && h.yoursBig(op === "+");
     const yoursLine = say(big || (ownStops.length > 2 ? h.yoursTen : h.yoursFar));
     if (add) {
       const sum = `${f(part)} + ${f(other)} = ${f(whole)}`;
@@ -201,6 +200,7 @@ export function howToStory(s: Setting): HowTo | null {
   const { k, r, left } = got;
   const dealt = k * r;
   const n = dealt + left;
+  const sign = `${f(n)} ÷ ${f(k)} = ${f(r)}`;
   const back = `${[...Array.from({ length: k }, () => r), ...(left ? [left] : [])].map(f).join(" + ")} = ${f(n)}`;
   const sharers = money ? h.friends : h.children;
   const rounds = (total: number): Scene => ({ kind: "groups", total, size: k });
@@ -225,9 +225,10 @@ export function howToStory(s: Setting): HowTo | null {
               sharers,
               left === 1,
             )
-          : h.shareWhy(f(r), sharers, signs ? `${f(n)} ÷ ${f(k)} = ${f(r)}` : ""),
+          : h.shareWhy(f(r), sharers),
         n,
       ),
+      ...(signs && !left ? [say(h.timesSign(sign), line(sign))] : []),
       say(h.shareCheck(back), line(back)),
       say(left ? h.yoursLeft : h.yoursShare),
     ],

@@ -127,7 +127,7 @@ export const whyAf: WhyMessages = {
   stopAt: (ans) => `Stop by die sirkel. Dit is ${ans}.`,
 
   round: "Dit het een ronde rand. Dit het geen reguit sye en geen hoeke nie.",
-  square: "Dit het 4 reguit sye wat almal ewe lank is, en 4 regte hoeke.",
+  square: "Al 4 sye is ewe lank. Dit het 4 regte hoeke.",
   rectangle: "Dit het 4 reguit sye en 4 regte hoeke. Twee sye is langer as die ander twee.",
   parallelogram:
     "Albei pare teenoorstaande sye is ewewydig. Die sye is nie almal ewe lank nie, en die hoeke is nie regte hoeke nie.",

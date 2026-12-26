@@ -100,7 +100,7 @@ export const beginEn = {
   ],
   tallyMore: "Do that for both. Then see how many more the bigger one has.",
   week: [
-    "Say the days in order. Begin with Monday and put up a finger for each day.",
+    "Say the days in order. Begin with Monday. Put up a finger for each day.",
     "Stop just before you say Monday again. Count your fingers.",
   ],
   year: [

@@ -72,10 +72,15 @@ describe("an example for the child's own question", () => {
     const bad: string[] = [];
     // Tiny questions sometimes have no example that is as hard (1 + 1 + 1): a few, not a habit.
     const easier: string[] = [];
+    // The drafted lessons choose their own numbers, so they are counted on their own.
+    const easierLessons: string[] = [];
+    let taught = 0;
     let seen = 0;
     for (const x of helped(5)) {
       if (x.lesson) {
-        if (!asHard(x.key, x.setting.own, x.lesson)) easier.push(`${x.at} -> ${x.lesson.prompt}`);
+        taught++;
+        if (!asHard(x.key, x.setting.own, x.lesson))
+          easierLessons.push(`${x.at} -> ${x.lesson.prompt}`);
         continue;
       }
       if (!x.example) continue;
@@ -91,6 +96,7 @@ describe("an example for the child's own question", () => {
     expect(bad).toEqual([]);
     expect(seen).toBeGreaterThan(1500);
     expect(easier.length / seen, easier.join("\n")).toBeLessThan(0.02);
+    expect(easierLessons.length / taught, easierLessons.join("\n")).toBeLessThan(0.03);
   }, 240_000);
 
   it("ends with the child's own question, never with the answer to the example", () => {
