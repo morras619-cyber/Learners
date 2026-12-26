@@ -9,6 +9,7 @@
  */
 import type { Db } from "@/db/client";
 import { practiceTestReport, practiceTestsForParent, testResult } from "./practice-test";
+import { isRealSlip, testsLanguageItself } from "./slip-note";
 
 /** This many checked answers on a topic before anything is suggested (the project's own rule). */
 export const MIN_CHECKED = 2;
@@ -47,6 +48,10 @@ export async function checkedTestReport(...args: Parameters<typeof practiceTestR
   const r = await practiceTestReport(...args);
   if (!r) return null;
   const c = onlyChecked(r);
+  const ofLanguage = await testsLanguageItself(
+    args[0],
+    r.answers.flatMap((a) => (a.nearMiss ? [r.asked[a.index].questionId] : [])),
+  );
   return {
     ...r,
     test: { ...r.test, marksChecked: c.marksChecked },
@@ -54,6 +59,13 @@ export async function checkedTestReport(...args: Parameters<typeof practiceTestR
     workOnNext: c.workOnNext,
     // A practice exam concludes nothing, so it also has nothing "not known yet".
     notKnownYet: r.exam ? [] : c.notKnownYet,
+    answers: r.answers.map((a) => ({
+      ...a,
+      nearMiss:
+        a.nearMiss && !ofLanguage.has(r.asked[a.index].questionId) && isRealSlip(a)
+          ? a.nearMiss
+          : null,
+    })),
   };
 }
 
