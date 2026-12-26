@@ -147,6 +147,32 @@ describe("ordinary mistakes stay small", () => {
   });
 });
 
+describe("the quiet hours, when a few mistakes came after a wait (security review)", () => {
+  const few = async (f: Awaited<ReturnType<typeof family>>, n: number, minutes: number) => {
+    const out: string[] = [];
+    for (let i = 0; i < n; i++)
+      out.push(said(await childLogin(db, f.tablet.token, f.lindi.id, "9999", at(minutes))));
+    return out;
+  };
+  const MONTH = 30 * 1440;
+
+  it("one typo a month later is a first mistake, not an hour's wait", async () => {
+    const f = await family();
+    expect(await f.wrong(0)).toEqual(FIVE(15));
+    expect(await few(f, 4, 16)).toEqual(["4 left", "3 left", "2 left", "1 left"]);
+    expect(await few(f, 1, MONTH)).toEqual(["4 left"]);
+    expect(await f.row()).toMatchObject({ pinFailedAttempts: 1, pinLockedUntil: null });
+    expect(await few(f, 4, MONTH)).toEqual(["3 left", "2 left", "1 left", "closed 15"]);
+  });
+
+  it("control: before the quiet hours are over the fifth mistake still closes for an hour", async () => {
+    const f = await family();
+    await f.wrong(0);
+    await few(f, 4, 16);
+    expect(await few(f, 1, 15 + PIN_CALM_HOURS * 60 - 1)).toEqual(["closed 60"]);
+  });
+});
+
 describe("no way around it", () => {
   it("20 guesses at the same moment: 5 are checked, also for the second wait", async () => {
     const f = await family();

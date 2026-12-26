@@ -35,8 +35,9 @@ export const MAX_PIN_TRIES = 5;
  * parent's "Open it now" starts again from the first.
  */
 export const PIN_WAITS = [15, 60];
-/** This long after a lock ended without another try, the next mistakes start again from the first
- * wait. Longer than the longest wait, so waiting for it never gives anybody more guesses. */
+/** This long after the last lock ended, the next mistake is the first again, also when there were a
+ * few mistakes in between. Much longer than the longest wait, so waiting for it never gives anybody
+ * more guesses. */
 export const PIN_CALM_HOURS = 12;
 export const DEVICE_COOKIE_DAYS = 180;
 
@@ -255,6 +256,7 @@ export type ChildLoginResult =
  *
  * `pinFailedAttempts` counts every wrong PIN since the last right one, so it also says which wait is
  * next (5: the first, 10: the second, ...). After a lock there are always five new tries.
+ * `pinLockedUntil` stays when a wait is over: it says how long ago that was, for the quiet hours.
  */
 async function claimPinTry(db: Db, childId: string, now: Date) {
   // The columns hold UTC time without a zone, as Prisma stores it.
@@ -264,12 +266,13 @@ async function claimPinTry(db: Db, childId: string, now: Date) {
     UPDATE "app"."learner_profiles" SET
       "pinFailedAttempts" = CASE WHEN "pinLockedUntil" <= ${calm}::timestamp(3) THEN 1
                                  ELSE "pinFailedAttempts" + 1 END,
-      "pinLockedUntil" = CASE WHEN "pinLockedUntil" IS NULL
-                                AND ("pinFailedAttempts" + 1) % ${MAX_PIN_TRIES}::int = 0
+      "pinLockedUntil" = CASE WHEN "pinLockedUntil" <= ${calm}::timestamp(3) THEN NULL
+                              WHEN ("pinFailedAttempts" + 1) % ${MAX_PIN_TRIES}::int = 0
                               THEN ${at}::timestamp(3) + make_interval(mins =>
                                 (${PIN_WAITS}::int[])[LEAST(
                                   ("pinFailedAttempts" + 1) / ${MAX_PIN_TRIES}::int,
-                                  ${PIN_WAITS.length}::int)]) END
+                                  ${PIN_WAITS.length}::int)])
+                              ELSE "pinLockedUntil" END
     WHERE "id" = ${childId}::uuid
       AND ("pinLockedUntil" IS NULL OR "pinLockedUntil" <= ${at}::timestamp(3))
     RETURNING "pinFailedAttempts" AS "tries", "pinHash"`;
