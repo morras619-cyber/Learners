@@ -642,7 +642,7 @@ export function Tests({ d }) {
           </T>
           <T>
             {x.subjectName} ·{" "}
-            {x.completed ? t.marks(x.marks, x.of) : t.notFinished(x.answered, x.total)}
+            {x.completed ? v.checkedMarks(t.marks, x, w) : t.notFinished(x.answered, x.total)}
           </T>
           {x.completed && x.waiting > 0 && <T kind="strong">{t.toCheck(x.waiting)}</T>}
         </Pressable>
@@ -708,7 +708,7 @@ export function TestReport({ d }) {
           {d.shapedLike ? r.shaped(d.shapedLike) : ""}
         </T>
         <T kind="h1" accessibilityRole="text">
-          {d.completed ? marks(d.marks, d.of) : r.notFinished(d.answers.length, d.total)}
+          {d.completed ? v.checkedMarks(marks, { ...d, waiting: waiting.length }, w) : r.notFinished(d.answers.length, d.total)}
         </T>
         {d.completed && waiting.length > 0 && (
           <>
@@ -738,10 +738,15 @@ export function TestReport({ d }) {
         r.perTopic,
         d.perTopic.map(
           (t) =>
-            `${t.title}: ${marks(t.marks, t.of)}${t.notAnswered > 0 ? r.notAnswered(t.notAnswered) : ""}`,
+            `${t.title}: ${v.checkedMarks(marks, t, w)}${t.waitingText ? ` · ${t.waitingText}` : ""}${t.notAnswered > 0 ? r.notAnswered(t.notAnswered) : ""}`,
         ),
       )}
-      {list(r.next, d.workOnNext, r.nextNote(n))}
+      {list(r.next, d.workOnNext, `${r.nextNote(n)} ${d.restsOn ?? ""}`.trim())}
+      {d.notKnownYet ? (
+        <Card title={d.workOnNext.length > 0 ? undefined : r.next}>
+          <T>{d.notKnownYet}</T>
+        </Card>
+      ) : null}
       {list(
         r.mistakes,
         d.mixUps.map((x) => `${x.text}${x.count > 1 ? r.times(x.count) : ""}`),

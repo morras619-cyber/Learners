@@ -252,6 +252,9 @@ function testResults(tests) {
     hidden: final.length > shown.length,
   };
 }
+/** Marks from checked answers only; "No marks yet" while every answer waits for the parent. */
+const checkedMarks = (marks, x, w) =>
+  x.of === 0 && x.waiting > 0 ? w.own.noneChecked : marks(x.marks, x.of);
 /** What stands under the columns, in one line. */
 const testNotes = (r, w) =>
   [
@@ -429,6 +432,7 @@ module.exports = {
   childBar,
   testResults,
   testNotes,
+  checkedMarks,
   stepsOf,
   stepsText,
   seen,

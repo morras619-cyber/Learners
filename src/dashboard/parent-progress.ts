@@ -21,7 +21,8 @@ import type { Db } from "@/db/client";
 import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { saDay } from "@/diagnosis/evidence";
 import { practiceAnswers, repeatedInTests } from "@/exams/own-work";
-import { answersToCheck, practiceTestsForParent } from "@/exams/practice-test";
+import { checkedTestsForParent } from "@/exams/checked-answers";
+import { answersToCheck } from "@/exams/practice-test";
 import { classifyAnswers, type Level } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
@@ -402,7 +403,7 @@ export async function parentProgress(
       }),
       answersToCheck(db, parentId, childId),
       whatNext(db, parentId, childId, { ...drafts, now }),
-      practiceTestsForParent(db, parentId, childId, o.language),
+      checkedTestsForParent(db, parentId, childId, o.language),
       activityOf(db, child.id, { language: o.language, now }),
       checkupsDone(db, child.id),
       lessonsOpened(db, child.id, {}),
@@ -681,7 +682,7 @@ export async function parentProgress(
                 subjectName: t.subject.name,
                 at: t.completedAt,
                 marks: t.marksAwarded,
-                of: t.marksTotal,
+                of: t.marksChecked,
                 waiting: t.waitingCount,
                 metBefore: repeated.get(t.id)?.size ?? 0,
               },

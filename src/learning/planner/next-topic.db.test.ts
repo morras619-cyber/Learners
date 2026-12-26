@@ -118,12 +118,7 @@ const TWELVE_DAYS = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
 /** Every check-up question right, alone, on several days, until the Brain itself says done. */
 async function allRight(kid: Kid, topicId: string, days = TWELVE_DAYS) {
   for (const n of days) await kit.checkup(kid.learner, topicId, daysAgo(n), () => "right");
-}
-/** A child whose class topic the Brain calls done. */
-async function finished(gradeNumber = 6, topicId = addSub) {
-  const kid = await child(gradeNumber);
-  await inClass(kid, topicId);
-  await allRight(kid, topicId);
+  if (days !== TWELVE_DAYS) return;
   // The questions are drawn by chance: now and then one skill was asked too seldom, and the Brain
   // rightly wants more ("more_evidence"). Then the child does what it asks, all right again.
   for (let n = 0; n < 6; n++) {
@@ -136,6 +131,12 @@ async function finished(gradeNumber = 6, topicId = addSub) {
       () => "right",
     );
   }
+}
+/** A child whose class topic the Brain calls done. */
+async function finished(gradeNumber = 6, topicId = addSub) {
+  const kid = await child(gradeNumber);
+  await inClass(kid, topicId);
+  await allRight(kid, topicId);
   expect(await tutor.tutorStepInTopic(db, kid.learner, topicId, opts)).toMatchObject({
     kind: "rest",
     why: "well_done",

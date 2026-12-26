@@ -285,7 +285,7 @@ export const parentEn = {
     check: "Where are we? check",
     rehearsal: "Dress rehearsal",
     marks: (got: number, of: number, waiting: number) =>
-      `${got} out of ${of}${waiting > 0 ? ` (${waiting} still to check)` : ""}`,
+      `${of === 0 && waiting > 0 ? "No marks yet" : `${got} out of ${of}`}${waiting > 0 ? ` (${s(waiting, "answer", "answers")} still to check)` : ""}`,
     metBefore: (marks: number, n: string) =>
       `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on questions ${n} had seen before. They count in the mark, but not towards "Ready".`,
     short: "There are not enough study days left for every topic.",
@@ -391,7 +391,7 @@ export const parentEn = {
     shaped: (x: string) => ` · shaped like: ${x}`,
     notFinished: (n: number, of: number) => `Not finished: ${n} of ${of} answered`,
     waiting: (n: number, marks: number) =>
-      `${n === 1 ? "1 written answer is waiting for you to check" : `${n} written answers are waiting for you to check`} (worth ${marks} marks, not counted yet).`,
+      `${n === 1 ? "1 written answer is waiting for you to check" : `${n} written answers are waiting for you to check`} (worth ${s(marks, "mark", "marks")}, not counted yet).`,
     taken: (n: number, about: number) =>
       `Time taken: ${s(n, "minute", "minutes")} (suggested about ${about}).`,
     suggested: (about: number) => `Suggested time: about ${about} minutes.`,

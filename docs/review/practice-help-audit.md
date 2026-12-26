@@ -327,7 +327,7 @@ for a highest common factor stops a common factor that is too small; stages abov
 usual mistake is right as well (2², 4⁴, x² with x = 2, a side of 2 made 2 times as long); a four-sided shape gets
 another four-sided shape as its example (not in the Grade 5 set that has the square only) and ends with
 comparing the sides; angles answer their own two questions. `src/practice/why/checks.test.ts` and
-`src/practice/fair-draw*.test.ts` hold a test for each. For a teacher: open questions 473 to 475.
+`src/practice/fair-draw*.test.ts` hold a test for each. For a teacher: open questions 473, 475 and 476.
 
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.

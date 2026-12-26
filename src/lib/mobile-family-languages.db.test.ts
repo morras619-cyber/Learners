@@ -1070,7 +1070,11 @@ describe("practice tests: what the app marks, and what only a parent can", () =>
       const { progress } = parentRead[k.name][LAST_DAY].en;
       for (const t of mine)
         expect(progress.tests.find((x: Reply) => x.id === t.testId)).toMatchObject({
-          ...{ subject: t.subject, marks: t.result.marksAwarded, of: t.result.marksTotal },
+          ...{ subject: t.subject, marks: t.result.marksAwarded },
+          // Only checked answers are in "out of": what waits is not lost marks.
+          of: t.result.answers
+            .filter((a: Reply) => a.markedBy !== "waiting")
+            .reduce((n: number, a: Reply) => n + a.marks, 0),
           waiting: t.result.waitingCount,
         });
       if (k === Ruan)
