@@ -98,6 +98,13 @@ describe("languageAsk", () => {
       ask({ language: "af", prompt: "'Ek slaap as ek moeg is.' Watter soort bysin is dit?" }),
     ],
     ["myself, only said louder", gap("en", "We made the cake ___.", ["ourselves", "us", "our"])],
+    [
+      "what somebody said, without their exact words",
+      ask({
+        format: "true_false",
+        prompt: "The sentence 'Ma said that lunch was late.' needs inverted commas.",
+      }),
+    ],
     ["the young grades", { ...gap("en", "We ran ___ it rained.", ["because", "or"]), grade: 3 }],
   ])("is not sure about %s", (_, q) => {
     expect(languageAsk(q)).toBeNull();
@@ -225,6 +232,8 @@ describe("next to every question", () => {
     expect(seen).toBeGreaterThan(20);
     const af = LANGUAGE_LESSONS_AF.filter((l) => l.kind === "split-word").map(lines);
     expect(af.some((t) => t.includes("met l of r agteraan"))).toBe(true);
+    const en = LANGUAGE_LESSONS_EN.filter((l) => l.kind === "split-word").map(lines);
+    expect(en.some((t) => t.includes("check the first piece"))).toBe(true);
   });
 
   it("'as soft as ___' asks what fits, not what it means", () => {

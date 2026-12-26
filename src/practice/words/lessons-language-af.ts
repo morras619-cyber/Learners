@@ -345,7 +345,7 @@ const wordMeaning: WordLesson[] = [
       ]),
       tell("Jou eie woorde is al klaar die betekenis.", "my hande [hou vas] → vasgeklem"),
       tell(
-        "Nou jy. Speel dit of sien dit in jou kop. Watter antwoord kom die naaste aan jou eie woorde?",
+        "Nou jy. Lees rondom jou woord. Dink jy is daar: wat sien jy? Watter antwoord kom die naaste?",
       ),
     ],
   },
@@ -393,31 +393,29 @@ const wordMeaning: WordLesson[] = [
     ],
     another: [
       tryOut(
-        "'n Ander manier: draai dit om. Ouma se skooljare was NIE swaar nie. Hoe was dit dan?",
+        "'n Ander manier: soek dieselfde 'swaar' in 'n ander sin. Waar beteken dit dieselfde?",
         [
           card(
-            "Alles het maklik gegaan.",
+            "Dit was 'n swaar jaar vir die span.",
             true,
-            "Nie swaar nie is dus maklik. Draai dit nou weer terug.",
+            "Die jaar was moeilik, net soos Ouma se skooljare. Dieselfde betekenis.",
           ),
+          card("Die sak is swaar.", false, "Hier gaan dit oor gewig. Jare kan jy nie weeg nie."),
           card(
-            "Haar sak was lig.",
+            "Die trok is te swaar vir die brug.",
             false,
-            "Dit is weer die gewig van 'n ding. Jare het nie gewig nie.",
-          ),
-          card(
-            "Sy was altyd honger.",
-            false,
-            "Dan was dit juis swaar. Ons het gesê: nie swaar nie.",
+            "Weer gewig. By Ouma se skooljare pas dit nie.",
           ),
         ],
       ),
       tell(
-        "Draai dit terug, en jy het die betekenis.",
-        "nie swaar nie → maklik",
-        "swaar → [moeilik]",
+        "Een woord kan ander werk doen. Kyk wat daarby staan.",
+        "'n swaar [jaar] → moeilik",
+        "'n swaar [sak] → weeg baie",
       ),
-      tell("Nou jy. Sit 'nie' by jou woord. Wat verander? Draai dit dan terug."),
+      tell(
+        "Nou jy. Sê nog 'n sin met jou woord. Beteken dit daar dieselfde? Toets dan elke antwoord in albei.",
+      ),
     ],
   },
 ];
@@ -649,7 +647,7 @@ const saying: WordLesson = {
       card("Lebo vra nog roomys.", false, "Sy eet met lus. Dit is net die teenoorgestelde."),
       card("Oupa het tandpyn.", false, "Dit gaan oor 'n regte tand. Die uitdrukking nie."),
     ]),
-    tell("Kan jy dit in jou eie lewe gebruik, dan weet jy wat dit beteken."),
+    tell("Die woorde bly dieselfde. Net die mens en die kos verander."),
     tell("Nou jy. Wie sou jou uitdrukking sê, en wanneer? Wat wil daardie mens vertel?"),
   ],
 };
@@ -863,7 +861,7 @@ const clauses: WordLesson[] = [
         card(
           "En die hond nies, Zodwa lag.",
           false,
-          "Dit breek. 'En' en 'maar' staan tussen twee hoofsinne en bly in die middel.",
+          "Dit breek. 'En', 'maar' en 'want' staan tussen twee hoofsinne en bly in die middel.",
         ),
       ]),
       tell("Nou jy. Watter deel kan met sy voegwoord na voor skuif?"),
@@ -916,10 +914,10 @@ const sinsdele = (gesegde: boolean): WordLesson => ({
           ],
         ),
     tell(
-      "Begin altyd by die werkwoord. Vra dan die regte vraag.",
-      "[wie of wat] doen dit? → onderwerp",
+      "Begin altyd by die werkwoord. Vra dan die regte vraag, soos: sy verkoop wat?",
+      "[wie of wat] + werkwoord? → onderwerp",
       ...(gesegde ? ["al die [werkwoorde] saam → gesegde"] : []),
-      "doen dit met [wie of wat]? → voorwerp",
+      "onderwerp + werkwoord + [wie of wat]? → voorwerp",
     ),
     tell("Nou jy. Soek die werkwoord. Watter vraag moet jy vra?"),
   ],
@@ -949,14 +947,14 @@ const sinsdele = (gesegde: boolean): WordLesson => ({
           card(
             "my tannie",
             true,
-            "Sy verkoop warm vetkoek. 'Ek', 'hy', 'sy' en 'ons' staan in die onderwerp se plek.",
+            "Sy verkoop warm vetkoek. 'Ek', 'hy' en 'sy' staan in die onderwerp se plek.",
           ),
           card("warm vetkoek", false, "My tannie verkoop sy? Nee, ons sê: my tannie verkoop dit."),
         ]),
         tell(
           "Die klein woordjie wys jou die werk.",
-          "[ek, hy, sy, ons] → onderwerp",
-          "[my, hom, haar, ons] → voorwerp",
+          "[ek, hy, sy] → onderwerp",
+          "[my, hom, haar] → voorwerp",
         ),
         tell("Nou jy. Ruil elke deel met 'hy' of 'sy', en dan met 'hom' of 'haar'. Wat pas?"),
       ],
@@ -1376,7 +1374,7 @@ const joining: WordLesson[] = [
           card(
             "want",
             false,
-            "Nou is die rivier die rede dat die kraan breek! En dan was dit: want ons haal.",
+            "Nou is die rivier die rede dat die kraan breek! En ná 'want' sê ons 'ons haal', nie 'haal ons' nie.",
           ),
           card("of", false, "'Of' gee 'n keuse. Hier gebeur albei dinge."),
         ],
@@ -1588,18 +1586,22 @@ const mainIdea: WordLesson = {
 const capitals: WordLesson = {
   kind: "capitals",
   band: "4-7",
-  prompt: "'by die dam het ons hond wagter geblaf.' Watter woorde kry 'n hoofletter?",
+  prompt: "'in junie het ons hond wagter weggeloop.' Watter woorde kry 'n hoofletter?",
   steps: [
     tell(
       "Vra by elke woord: is dit die eerste woord, of die eie naam van een?",
-      "by die dam het ons hond wagter geblaf.",
+      "in junie het ons hond wagter weggeloop.",
     ),
     keep(
-      "by die dam het ons hond wagter geblaf.",
-      "Toets elke woord. Watter woorde kry 'n hoofletter? Daar is twee.",
+      "in junie het ons hond wagter weggeloop.",
+      "Toets elke woord. Watter woorde kry 'n hoofletter? Daar is drie.",
       [
-        card("by", true, "Dit is die eerste woord van die sin. Dus: By."),
-        card("dam", false, "Enige dam is 'n dam. Net 'n dam se eie naam kry een."),
+        card("in", true, "Dit is die eerste woord van die sin. Dus: In."),
+        card(
+          "junie",
+          true,
+          "Dit is die naam van een maand. Dae en maande kry altyd 'n hoofletter: Junie.",
+        ),
         card("hond", false, "Enige hond is 'n hond. Dit is nie 'n eie naam nie."),
         card("wagter", true, "So heet net hierdie hond. Dus: Wagter."),
       ],
@@ -1621,7 +1623,7 @@ const capitals: WordLesson = {
         "Nou het die sin geen hoofletter nie. Gee dit aan die woord ná 'n.",
       ),
     ]),
-    tell("Nou jy. Is dit die eerste woord? Is dit die eie naam van 'n mens, dier, plek of taal?"),
+    tell("Nou jy. Is dit die eerste woord? Is dit die naam van 'n mens, plek, taal, dag of maand?"),
   ],
 };
 const quotes: WordLesson = {
@@ -1647,7 +1649,7 @@ const quotes: WordLesson = {
       card(
         'Naledi sê: "Wag vir my."',
         true,
-        "Dit begin voor 'Wag' en eindig ná die punt. Net haar woorde is binne.",
+        "Die tekens begin voor 'Wag' en eindig ná die punt. Net haar woorde is binne.",
       ),
       card(
         '"Naledi sê: Wag vir my."',
@@ -1669,7 +1671,7 @@ const quotes: WordLesson = {
       card(
         "roep Sipho",
         true,
-        "Dit sê wie praat. Daarom sluit die tekens daarvoor en open weer daarna.",
+        "Dit sê wie praat. Die tekens sluit voor 'roep' en begin weer ná 'Sipho'.",
       ),
       card("Maak gou", false, "Dit roep Sipho self. Dit hoort by die spreker."),
       card("die taxi is hier", false, "Dit sê Sipho ook. Dit hoort by die spreker."),
@@ -1678,7 +1680,7 @@ const quotes: WordLesson = {
       "Alles wat die spreker lees, staan tussen die tekens.",
       '["Maak gou,"] roep Sipho, ["die taxi is hier."]',
     ),
-    tell("Nou jy. Lees dit in twee stemme. Die tekens staan waar die stem verander."),
+    tell("Nou jy. Lees dit met twee stemme. Die tekens staan waar die stem verander."),
   ],
 };
 const negative: WordLesson[] = [
@@ -1693,34 +1695,38 @@ const negative: WordLesson[] = [
         card(
           "Lwazi eet nie vis nie.",
           true,
-          "Die eerste nie staan hier ná die werkwoord. Die tweede sluit die sin.",
+          "Die eerste 'nie' staan hier ná die werkwoord. Die tweede sluit die sin.",
         ),
-        card("Lwazi eet nie vis.", false, "Die sin is nog oop. Sit nog 'n nie heel aan die einde."),
+        card(
+          "Lwazi eet nie vis.",
+          false,
+          "Die sin is nog oop. Sit nog 'n 'nie' heel aan die einde.",
+        ),
         card(
           "Lwazi nie eet vis nie.",
           false,
-          "Die eerste nie kom te vroeg. 'Eet' moet eerste staan.",
+          "Die eerste 'nie' kom te vroeg. 'Eet' moet eerste staan.",
         ),
       ]),
       keep("Lwazi het vis geëet.", "En met 'het'? Watter een is reg?", [
         card(
           "Lwazi het nie vis geëet nie.",
           true,
-          "Nou staan die eerste nie ná 'het', en die tweede sluit weer die sin.",
+          "Nou staan die eerste 'nie' ná 'het', en die tweede sluit weer die sin.",
         ),
         card(
           "Lwazi het vis geëet nie.",
           false,
-          "Hier is net die laaste nie. Die eerste een makeer ná 'het'.",
+          "Hier is net die laaste 'nie'. Die eerste een makeer ná 'het'.",
         ),
-        card("Lwazi het nie vis geëet.", false, "Die sin is nog oop. Die laaste nie makeer."),
+        card("Lwazi het nie vis geëet.", false, "Die sin is nog oop. Die laaste 'nie' makeer."),
       ]),
       tell(
-        "Is die sin baie kort, dan is een nie genoeg.",
+        "As niks meer ná die eerste 'nie' kom nie, is net een 'nie' genoeg.",
         "Lwazi eet [nie].",
         "Lwazi eet [nie] vis [nie].",
       ),
-      tell("Nou jy. Die eerste nie kom gewoonlik ná die werkwoord of 'het'. Sluit dan die sin."),
+      tell("Nou jy. Die eerste 'nie' kom gewoonlik ná die werkwoord of 'het'. Sluit dan die sin."),
     ],
   },
   {
@@ -1739,17 +1745,17 @@ const negative: WordLesson[] = [
         card(
           "Zodwa het niks gesien nie.",
           true,
-          "'Niks' neem die eerste nie se plek. Die laaste nie sluit nog die sin.",
+          "'Niks' neem die eerste 'nie' se plek. Die laaste 'nie' sluit steeds die sin.",
         ),
-        card("Zodwa het niks gesien.", false, "Die sin is nog oop. Die laaste nie makeer."),
+        card("Zodwa het niks gesien.", false, "Die sin is nog oop. Die laaste 'nie' makeer."),
         card(
           "Zodwa het nie iets gesien nie.",
           false,
           "So praat ons gewoonlik nie. 'Iets' het sy eie nee-woord.",
         ),
       ]),
-      tell("So tel jy: een nee-woord, en een nie aan die einde.", "[niks] gesien [nie]"),
-      tell("Nou jy. Watter woord in jou sin kry 'n n voor? Sluit dan die sin met nie."),
+      tell("So tel jy: een nee-woord, en een 'nie' aan die einde.", "[niks] gesien [nie]"),
+      tell("Nou jy. Watter woord in jou sin kry 'n n voor? Sluit dan die sin met 'nie'."),
     ],
   },
 ];

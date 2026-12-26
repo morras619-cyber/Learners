@@ -339,7 +339,9 @@ const wordMeaning: WordLesson[] = [
         ),
       ]),
       tell("Your own words are already the meaning.", "my hands [held on] → clutched"),
-      tell("Now you. Act it or picture it. Say it in your own words. Which answer comes nearest?"),
+      tell(
+        "Now you. Read the sentences around your word. Picture yourself there. What do you do? Which answer comes nearest?",
+      ),
     ],
   },
   {
@@ -381,25 +383,26 @@ const wordMeaning: WordLesson[] = [
       tell("Now you. Read what is around your word. Then try each answer in its place."),
     ],
     another: [
-      tryOut("Another way: turn it around. The plan is NOT sound. What does the builder do?", [
-        card(
-          "He does not build with it.",
-          true,
-          "So a plan that is not sound is not safe. Now turn it back.",
-        ),
-        card("He starts at once.", false, "Then it would be a good plan. We said: not sound."),
-        card(
-          "He covers his ears.",
-          false,
-          "That is the noise meaning again. A plan makes no noise.",
-        ),
-      ]),
-      tell(
-        "Turn it back, and you have the meaning.",
-        "not sound → not safe",
-        "sound → [safe to use]",
+      tryOut(
+        "Another way: find the same 'sound' somewhere else. Which sentence uses it like our plan?",
+        [
+          card(
+            "The bridge is old, but it is sound.",
+            true,
+            "You can trust the bridge, like the plan. The same meaning.",
+          ),
+          card("A loud sound woke me.", false, "Here it is something you hear. A plan is not."),
+          card("Sound the alarm!", false, "Here it is something you do. A plan is not."),
+        ],
       ),
-      tell("Now you. Put 'not' in front of your word. What changes? Then turn it back."),
+      tell(
+        "One word can do different work. See what stands with it.",
+        "a sound [plan], a sound [bridge] → safe to trust",
+        "a loud [sound] → you hear it",
+      ),
+      tell(
+        "Now you. Say another sentence with your word. Does it mean the same there? Then test each answer in both.",
+      ),
     ],
   },
 ];
@@ -748,7 +751,9 @@ const saying: WordLesson = {
         "He needs the name of a day. The saying is not about that.",
       ),
     ]),
-    tell("If you can use a saying in your own life, you know what it means."),
+    tell(
+      "The words stay the same. The people change: painters, a class, a family that wants to stop.",
+    ),
     tell("Now you. Who would say your saying, and when? What does that person want to tell you?"),
   ],
 };
@@ -806,41 +811,41 @@ const image: WordLesson[] = [
   {
     kind: "image",
     band: "4-7",
-    prompt: "'At six in the morning our kitchen was a train station.' What does this mean?",
+    prompt: "'By Friday my school bag was a rubbish bin.' What does this mean?",
     when: asks("meaning"),
     steps: [
       tell(
         "Two things are put side by side. Find them first.",
-        "[our kitchen]  and  [a train station]",
+        "[my school bag]  and  [a rubbish bin]",
       ),
       keep(
-        "[our kitchen]  and  [a train station]",
+        "[my school bag]  and  [a rubbish bin]",
         "What do they share? Take what is true of both.",
         [
           card(
-            "people rush in and out",
+            "full of old papers and peels",
             true,
-            "True of a station all day. In a kitchen before school too.",
+            "True of a bin. By Friday true of my bag too.",
           ),
-          card("trains stop there", false, "True of a station. No train stops in a kitchen."),
-          card("it has a stove", false, "True of a kitchen. A station does not need one."),
+          card("it has straps", false, "True of a bag. A bin has no straps."),
+          card("it stands at the gate", false, "True of a bin. My bag goes to school with me."),
         ],
       ),
       tryOut("Take what they share back to the sentence. What does it say?", [
         card(
-          "Everybody was rushing about.",
+          "My bag was full of rubbish.",
           true,
-          "That is what the kitchen and the station share. That is the meaning.",
+          "That is what the bag and the bin share. That is the meaning.",
         ),
         card(
-          "A train came into the kitchen.",
+          "Somebody threw my bag away.",
           false,
           "That takes the words exactly. It is only a picture.",
         ),
         card(
-          "Everybody was still asleep.",
+          "My bag was neat and clean.",
           false,
-          "Is a busy station asleep? No, so they cannot share this.",
+          "Is a rubbish bin neat and clean? No, so they cannot share this.",
         ),
       ]),
       tell("Now you. Which two things are put together? What is true of both?"),
@@ -1187,7 +1192,7 @@ const splitWord: WordLesson[] = [
         ],
       ),
       tell(
-        "Now you. Say the word and count the vowel sounds. A silent e, as in 'cake', does not count.",
+        "Now you. Count the vowel sounds. The e in 'cake' is silent, but 'ta-ble' has two beats.",
       ),
     ],
   },
@@ -1557,14 +1562,14 @@ const aOrAn: WordLesson = {
     tell(
       "Do not look at the first letter. Say the word aloud and listen to its first sound.",
       "[?] umbrella",
-      "[?] unicorn",
+      "[?] useful tool",
     ),
-    tryOut("Which word starts with an open sound, like a, e, i, o or u?", [
+    tryOut("Which one starts with an open sound, like a, e, i, o or u?", [
       card("umbrella", true, "You say 'uh': an open sound. So: an umbrella. That is easy to say."),
       card(
-        "unicorn",
+        "useful tool",
         false,
-        "It is written with u, but you say 'yoo'. That is a y sound. So: a unicorn.",
+        "It is written with u, but you say 'yoo'. That is a y sound. So: a useful tool.",
       ),
       card("blanket", false, "It starts with the sound b. Your lips close. So: a blanket."),
     ]),
@@ -1624,9 +1629,11 @@ const selfWord = (e: {
       `${e.who} cut ___ with the knife.`,
     ),
     tell(
-      "The same person twice? Then use the word that ends in 'self' or 'selves'.",
+      "The same person twice? Use the word with 'self' or 'selves'.",
+      "I → my[self]",
       "he → him[self]",
       "she → her[self]",
+      "it → it[self]",
       "we → our[selves]",
       "they → them[selves]",
     ),
@@ -1680,7 +1687,7 @@ const capitals: WordLesson = {
       card(
         "mountain",
         false,
-        "There are many. But one mountain can have its own name, with capitals.",
+        "There are many. But the name of one gets capitals, every word of it: Table Mountain.",
       ),
     ]),
     tell("Now you. Is it the first word? Is it the special name of a person, place, day or month?"),
@@ -1726,9 +1733,10 @@ const quotes: WordLesson = {
       ),
     ]),
     tell(
-      "The comma, question mark or exclamation mark of the spoken words stays inside.",
+      "The comma, full stop, question mark or exclamation mark of the spoken words stays inside.",
       '"Wait for me[,]" said Naledi.',
       '"Will you wait[?]" asked Naledi.',
+      'Naledi said[,] "Wait for me[.]"',
     ),
     tell("Now you. Draw the bubble in your head. Which exact words are in it?"),
   ],

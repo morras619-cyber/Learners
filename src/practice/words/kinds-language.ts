@@ -358,7 +358,9 @@ function byTerm(q: Ask): LanguageAsk | null {
       (speech && /punctuat|leestekens/.test(bare))) &&
     (one(q) || tf) &&
     !q.passage &&
-    !/\b(why|hoekom|title of|hoofletter|storie)\b/.test(bare)
+    !/\b(why|hoekom|title of|hoofletter|storie)\b/.test(bare) &&
+    // "Mama said that ...": nobody's exact words, so the speech bubble would mislead.
+    !/\b(said|told \w+|asked \w+|sê|gesê|vertel) (that|dat)\b/.test(q.prompt)
   )
     return { kind: "quotes", ask: tf ? "judge" : "find" };
   if (
