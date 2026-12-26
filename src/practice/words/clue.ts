@@ -152,7 +152,7 @@ function lines(text: string, room: number) {
  * Would the fullest step need scrolling on a small phone (390 x 664)? Measured from the real
  * screens: the room left under Wraggies' words, and the height of a line in each box.
  */
-const ROOM = 325;
+const ROOM = 305; // 325 before the prototype notice stood at the foot
 function tooTall(q: Ask): boolean {
   const clue = 25 * lines(q.hint, 30) + 24;
   const button = (text: string) => Math.max(56, 25 * lines(text, 32) + 20);

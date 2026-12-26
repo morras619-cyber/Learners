@@ -15,7 +15,7 @@ import {
   type Explained,
   type HelpResult,
 } from "@/practice/session";
-import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
+import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
@@ -94,15 +94,22 @@ async function ownSteps(learnerId: string, at: At, r: AnswerResult | HelpResult)
   return { ...(await teach(r)), help };
 }
 
-/** After a mistake a new question may come: is there a word lesson for it? (Draft lessons only.) */
-type WithLesson<T> = T & { twinLesson?: boolean };
+/**
+ * After a first mistake: how to start (from the draft lesson for this question). After a second one
+ * a new question comes: is there a word lesson for it? (Draft lessons only.)
+ */
+type WithLesson<T> = T & { twinLesson?: boolean; firstMove?: string | null };
 async function withLesson<T extends AnswerResult | HelpResult>(
   learnerId: string,
   at: At,
   r: T,
 ): Promise<WithLesson<T>> {
-  if (!r.ok || r.help?.step !== "twin") return r;
-  const drafts = getConfig().allowDraftContent;
+  if (!r.ok || !r.help) return r;
+  const { allowDraftContent: drafts, intelligentHome } = getConfig();
+  if (r.help.step === "again")
+    return intelligentHome
+      ? { ...r, firstMove: await firstMoveFor(getDb(), learnerId, at.sessionId, { drafts }) }
+      : r;
   return {
     ...r,
     twinLesson: await wordLessonOffered(getDb(), learnerId, at.sessionId, { drafts }),
