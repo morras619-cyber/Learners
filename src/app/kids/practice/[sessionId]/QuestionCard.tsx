@@ -2,7 +2,9 @@
 
 import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
+import { choiceColumns } from "@/components/kids/choice-columns";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
@@ -141,12 +143,15 @@ export function QuestionCard(props: Props) {
     if (index + 1 < total) keepHintNote(tabStore(), sessionId, index + 1, false);
     else dropHintNote(tabStore(), sessionId);
   };
-  const [loadingLesson, startLoadingLesson] = useTransition();
+  const lessonSend = useSend();
+  const loadingLesson = lessonSend.pending;
   const router = useRouter();
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
-  const [pending, startTransition] = useTransition();
+  const { pending, lost, send: sending, moveOn } = useSend();
+  /** The next question, or this one as the server has it. */
+  const refresh = () => moveOn(() => router.refresh());
   // When the question appeared, to record roughly how long the child took (no other tracking).
   const shownAt = useRef<number | null>(null);
   useEffect(() => {
@@ -155,7 +160,7 @@ export function QuestionCard(props: Props) {
 
   /** "Show me how": the tutor works through a similar example (not this question). */
   function showExample() {
-    startLoadingLesson(async () => {
+    lessonSend.send(async () => {
       const ex = await tutorExampleAction(sessionId);
       if (ex) setLesson({ heading: m.tutorUi.example, prompt: ex.prompt, steps: ex.steps });
     });
@@ -202,7 +207,7 @@ export function QuestionCard(props: Props) {
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else router.refresh();
+      else refresh();
       return;
     }
     if (r.outcome === "twin" && r.help) {
@@ -220,7 +225,7 @@ export function QuestionCard(props: Props) {
   function send(answer: string) {
     if (pending || feedback || done) return;
     setMessage(null);
-    startTransition(async () => {
+    sending(async () => {
       if (help) {
         handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
         return;
@@ -247,14 +252,14 @@ export function QuestionCard(props: Props) {
         if (!r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else router.refresh(); // already answered (e.g. another tap) - show the current question
+      else refresh(); // already answered (e.g. another tap) - show the current question
     });
   }
 
   /** "Show me the answer": the help ends at once. */
   function giveUp() {
     if (pending || !help) return;
-    startTransition(async () => {
+    sending(async () => {
       handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
     });
   }
@@ -513,7 +518,7 @@ export function QuestionCard(props: Props) {
       {answering && type === "multiple_choice" && (
         <div
           key={tryKey}
-          className={`grid w-full gap-3 ${choices?.length === 3 ? "grid-cols-1" : "grid-cols-2"}`}
+          className={`grid w-full gap-3 ${choiceColumns(choices)}`}
           data-testid="choices"
         >
           {choices?.map((c, i) => {
@@ -601,7 +606,7 @@ export function QuestionCard(props: Props) {
           <button
             type="button"
             autoFocus={!lesson}
-            onClick={() => router.refresh()}
+            onClick={refresh}
             className={look?.next ?? BTN_PRIMARY}
           >
             {done.finished ? t.seeResults : t.next}
@@ -660,7 +665,7 @@ export function QuestionCard(props: Props) {
           <button
             type="button"
             autoFocus={!lesson}
-            onClick={() => router.refresh()}
+            onClick={refresh}
             className={look?.next ?? BTN_PRIMARY}
           >
             {feedback.finished ? t.seeResults : t.next}
@@ -668,6 +673,11 @@ export function QuestionCard(props: Props) {
         </div>
       )}
 
+      <AnswerWait
+        pending={pending || loadingLesson}
+        lost={lost || lessonSend.lost}
+        language={props.language}
+      />
       <SavedNote text={t.progressSaved} />
 
       {lesson && (

@@ -1,7 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
+import { choiceColumns } from "@/components/kids/choice-columns";
 import { Check } from "@/components/kids/icons";
 import { BTN_CHECK, CHOICE, FractionText, HelperBubble, StatusRow } from "@/components/kids/ui";
 import { Visual } from "@/components/kids/Visual";
@@ -43,7 +45,9 @@ export function TestQuestion(props: Props) {
   const look = useQuestionLook();
   const [typed, setTyped] = useState("");
   const [message, setMessage] = useState<string | null>(null);
-  const [pending, startTransition] = useTransition();
+  const { pending, lost, send: sending, moveOn } = useSend();
+  /** Busy until the next question is here. */
+  const refresh = () => moveOn(() => router.refresh());
   const shownAt = useRef<number | null>(null);
   useEffect(() => {
     shownAt.current = performance.now();
@@ -52,19 +56,19 @@ export function TestQuestion(props: Props) {
   function send(answer: string) {
     if (pending) return;
     setMessage(null);
-    startTransition(async () => {
+    sending(async () => {
       const r = await testAnswerAction({
         testId,
         index,
         answer,
         timeTakenMs: shownAt.current === null ? undefined : performance.now() - shownAt.current,
       });
-      if (r.ok) router.refresh();
+      if (r.ok) refresh();
       else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
       else if (r.reason in m.test.typed)
         setMessage(m.test.typed[r.reason as keyof typeof m.test.typed]);
-      else router.refresh();
+      else refresh();
     });
   }
 
@@ -174,10 +178,7 @@ export function TestQuestion(props: Props) {
       )}
 
       {type === "multiple_choice" && (
-        <div
-          className={`grid w-full gap-3 ${choices?.length === 3 ? "grid-cols-1" : "grid-cols-2"}`}
-          data-testid="choices"
-        >
+        <div className={`grid w-full gap-3 ${choiceColumns(choices)}`} data-testid="choices">
           {choices?.map((c, i) => (
             <button
               key={c}
@@ -197,6 +198,7 @@ export function TestQuestion(props: Props) {
           {message}
         </p>
       )}
+      <AnswerWait pending={pending} lost={lost} language={props.language} />
     </div>
   );
 }

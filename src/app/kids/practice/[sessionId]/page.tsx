@@ -188,7 +188,8 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const fresh = view.index === 0 && (await justStarted(getDb(), learner.id, view.sessionId));
   const question = view.current && (
     <QuestionCard
-      key={view.index}
+      // The help step too: after a lost reply the page comes back with help the card did not have.
+      key={`${view.index}-${view.help?.step ?? ""}`}
       sessionId={view.sessionId}
       index={view.index}
       total={view.total}

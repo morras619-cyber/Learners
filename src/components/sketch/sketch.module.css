@@ -86,7 +86,7 @@
   font-weight: 900;
   line-height: 1.1;
   letter-spacing: -0.01em;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .title svg,
@@ -845,6 +845,8 @@
 /* One topic to tick, with its own Practise link beside it (Exam Centre). */
 .pick {
   display: flex;
+  /* Big text: the link goes under the topic, never off the screen. */
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 8px;
 }
