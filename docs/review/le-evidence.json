@@ -1,5 +1,5 @@
 {
-  "asOf": "b64c5b9",
+  "asOf": "2030c7b",
   "asOfDate": "2026-12-25",
   "files": {
     "e2e/activities.spec.ts": {
@@ -163,6 +163,12 @@
       "date": "2026-12-25",
       "green": "same",
       "integration": "same"
+    },
+    "scripts/build/pizza-game.test.ts": {
+      "commit": "3709484",
+      "date": "2026-12-25",
+      "green": "new",
+      "integration": "new"
     },
     "scripts/review/le-trace.test.ts": {
       "commit": "b64c5b9",
@@ -704,6 +710,12 @@
       "green": "same",
       "integration": "same"
     },
+    "src/lib/mobile-family-journey.db.test.ts": {
+      "commit": "3709484",
+      "date": "2026-12-25",
+      "green": "new",
+      "integration": "new"
+    },
     "src/lib/mobile-p1.db.test.ts": {
       "commit": "7ec473d",
       "date": "2026-12-25",
@@ -771,10 +783,10 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "ffbb4c3",
+      "commit": "3709484",
       "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "green": "changed",
+      "integration": "changed"
     },
     "src/practice/session-end.db.test.ts": {
       "commit": "f82a5c5",

@@ -20,6 +20,9 @@ export const DOCS_READ_BY_TESTS = [
   "docs/specs/cra5e1/",
   "docs/specs/cra5c1-source-reconciliation.md",
   "docs/recovery/",
+  // One record per LE requirement (scripts/review/le-trace.test.ts).
+  "docs/reconciliation/car1/",
+  "docs/specs/learner-experience/",
   // MIF1.1: the research reference check (src/teaching/reference-check.test.ts).
   "docs/research/",
   // G4.1: scripts/review/g4-base-ten.test.ts reads the base-ten generator and masters.
