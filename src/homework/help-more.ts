@@ -9,6 +9,7 @@
 import { compareFractions, formatFraction, frac, gcd, type Fraction } from "@/diagnosis/fractions";
 import { messagesFor, type Messages } from "@/i18n";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { roundWordsFor } from "@/i18n/homework-round";
 import { decimal, power, shortDecimal, signed } from "@/practice/maths/kit";
 import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { explain, type Step } from "@/practice/tutor";
@@ -66,7 +67,7 @@ export function moreAnswerKind(s: More, grade: number): AnswerKind {
 const isWholeUnits = (s: Of<"units">) =>
   s.a.places === 0 && (s.down || s.a.units % 10 ** UNITS[s.pair].tens === 0);
 
-const perimeterSides = ({ shape, sides: [a, b, c] }: { shape: string; sides: number[] }) =>
+export const perimeterSides = ({ shape, sides: [a, b, c] }: { shape: string; sides: number[] }) =>
   shape === "square" ? [a, a, a, a] : shape === "rectangle" ? [a, b, a, b] : [a, b, c];
 const total = (ns: number[]) => ns.reduce((x, y) => x + y, 0);
 const areaSides = ({ shape, sides }: Of<"area">) =>
@@ -353,6 +354,7 @@ const padded = (d: Decimal, places: number) => decimal(d.units * 10 ** (places -
 function stepsFor(s: Exclude<More, { kind: "story" }>, m: Messages): Step[] {
   const k = homeworkKindsFor(languageOf(m));
   const q = m.mq;
+  const why = roundWordsFor(languageOf(m)).why;
   const line = (say: string, show?: string): TutorLine => (show ? { say, show } : { say });
   const steps = (...lines: TutorLine[]) => explain({ kind: "steps", steps: lines }, m).steps;
   switch (s.kind) {
@@ -414,6 +416,7 @@ function stepsFor(s: Exclude<More, { kind: "story" }>, m: Messages): Step[] {
           say: q.commonFactor(f(by)),
           visual: { kind: "fractionStrips", strips: [{ n: s.n, d: s.d }] },
         },
+        line(why.biggerParts(f(by))),
         line(q.simplifyStep(f(by), eq), `${s.n} ÷ ${by} = ${other.n}\n${s.d} ÷ ${by} = ${other.d}`),
       );
     }
@@ -533,6 +536,7 @@ function stepsFor(s: Exclude<More, { kind: "story" }>, m: Messages): Step[] {
           say: q.commonFactor(f(by)),
           visual: { kind: "fractionStrips", strips: [{ n: s.n, d: s.d }] },
         },
+        line(why.biggerParts(f(by))),
         line(
           q.simplifyStep(f(by), `${s.n}/${s.d} = ${n}/${d}`),
           `${s.n} ÷ ${by} = ${n}\n${s.d} ÷ ${by} = ${d}`,
@@ -590,6 +594,8 @@ function stepsFor(s: Exclude<More, { kind: "story" }>, m: Messages): Step[] {
       const work = `${s.sides.map(f).join(" × ")} = ${f(l * w * h)}`;
       return steps(
         { say: q.volumeRule, visual: { kind: "cuboid", l, w, h, cubes: false } },
+        line(why.layer(`${f(l)} × ${f(w)} = ${f(l * w)}`), `${f(l)} × ${f(w)} = ${f(l * w)}`),
+        line(why.layers(f(h), `${f(h)} × ${f(l * w)} = ${f(l * w * h)}`)),
         line(q.volumeStep(work), work),
       );
     }
@@ -603,6 +609,7 @@ function stepsFor(s: Exclude<More, { kind: "story" }>, m: Messages): Step[] {
           : Array.from({ length: Math.min(8, ans / n + 1) }, (_, i) => n * (i + 1));
       const say = hcf ? q.listFactors : q.listMultiples;
       return steps(
+        line(hcf ? why.factor : why.multiple),
         line(say(f(s.a)), list(s.a).map(f).join(", ")),
         line(say(f(s.b)), list(s.b).map(f).join(", ")),
         line(q.lcmHcfStep(hcf, f(ans))),

@@ -28,6 +28,8 @@ vi.mock("next/navigation", async (importOriginal) => ({
 import { POST as answerRoute } from "@/app/api/mobile/v1/checkups/[sessionId]/answer/route";
 import { GET as viewRoute } from "@/app/api/mobile/v1/checkups/[sessionId]/route";
 import { POST as startRoute } from "@/app/api/mobile/v1/checkups/route";
+import { POST as answerTestRoute } from "@/app/api/mobile/v1/tests/[testId]/answer/route";
+import { GET as testRoute } from "@/app/api/mobile/v1/tests/[testId]/route";
 import { GET as resultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
 import { POST as startTestRoute } from "@/app/api/mobile/v1/tests/route";
 import { GET as stepsRoute } from "@/app/api/mobile/v1/topics/[topicId]/steps/route";
@@ -307,6 +309,91 @@ describe('the "Where are we?" check (#95)', () => {
       await resultRoute(phone(`tests/${started.testId}/result`), at("testId", started.testId))
     ).json();
     expect(end.skipped).toBe(SKIP);
+  });
+
+  /** One answer given, the stopped skill on the screen now, other questions left. */
+  async function onScreen(email: string) {
+    const k = await child(email);
+    state.learner = k.learner;
+    const other = await db.topic.findFirstOrThrow({
+      where: {
+        subject: { code: "MATH" },
+        grade: { number: 6 },
+        kind: "topic",
+        id: { not: k.topicId },
+        objectives: { some: { questions: { some: { source: "template" } } } },
+      },
+    });
+    const eventId = await event(k, [k.topicId, other.id]);
+    for (;;) {
+      const id = testIdOf(await went(startCheckAction(eventId)));
+      const all = await planOf(id);
+      const mine = all.filter((i) => k.held.has(i.objectiveId));
+      const rest = all.filter((i) => !k.held.has(i.objectiveId));
+      if (mine.length === 0 || rest.length < 2) {
+        await db.practiceTest.delete({ where: { id } });
+        continue;
+      }
+      const row = await db.practiceTest.findUniqueOrThrow({ where: { id } });
+      await db.practiceTest.update({
+        where: { id },
+        data: {
+          plan: { ...(row.plan as object), items: [rest[0], ...mine, ...rest.slice(1)] } as never,
+        },
+      });
+      expect(await testAnswerAction({ testId: id, index: 0, answer: "0" })).toMatchObject({
+        ok: true,
+      });
+      await k.stop();
+      return { k, id, eventId, rest, phone: await phoneOf(db, k.parentId, k.learner.id) };
+    }
+  }
+  const answers = (id: string) => db.practiceTestAnswer.count({ where: { practiceTestId: id } });
+
+  it("opened with the resting skill on the screen: that question goes, the check stays open", async () => {
+    const c = await onScreen("open@example.test");
+    const seen = await (await testRoute(c.phone(`tests/${c.id}`), at("testId", c.id))).json();
+    expect(seen).toMatchObject({ completed: false, index: 1, screen: 1, total: c.rest.length });
+    expect(await planOf(c.id)).toEqual(c.rest);
+    // Not used up: the calendar still offers to carry on with it.
+    expect(await went(startCheckAction(c.eventId))).toBe(`to:/kids/test/${c.id}`);
+    // The answer from the screen before is refused, never marked against the next question.
+    const old = { index: 1, answer: "0" };
+    const refused = await answerTestRoute(c.phone(`tests/${c.id}/answer`, old), at("testId", c.id));
+    expect(refused.status).toBe(404);
+    expect(await testAnswerAction({ testId: c.id, ...old })).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+    expect(await answers(c.id)).toBe(1);
+    // Control: the question on the screen now is answered as always, on the website and the phone.
+    expect(await testAnswerAction({ testId: c.id, ...old, screen: 1 })).toMatchObject({ ok: true });
+    expect(await answers(c.id)).toBe(2);
+  });
+
+  it("an answer already sent for it is refused, and the check stays open too", async () => {
+    const c = await onScreen("sent@example.test");
+    expect(await testAnswerAction({ testId: c.id, index: 1, answer: "0" })).toEqual({
+      ok: false,
+      reason: "not_found",
+    });
+    expect(await answers(c.id)).toBe(1);
+    const row = await db.practiceTest.findUniqueOrThrow({ where: { id: c.id } });
+    expect(row.completedAt).toBeNull();
+    expect(await planOf(c.id)).toEqual(c.rest);
+    const mine = await phoneOf(db, c.k.parentId, c.k.learner.id);
+    const sent = { index: 1, answer: "0", screen: 1 };
+    const ok = await answerTestRoute(mine(`tests/${c.id}/answer`, sent), at("testId", c.id));
+    expect(ok.status).toBe(200);
+  });
+
+  it("another family cannot open it, and takes nothing out of it", async () => {
+    const c = await onScreen("theirs@example.test");
+    const before = await planOf(c.id);
+    const other = await makeFamily(db, "mine@example.test");
+    const phone = await phoneOf(db, other.parentId, other.childId);
+    expect((await testRoute(phone(`tests/${c.id}`), at("testId", c.id))).status).toBe(404);
+    expect(await planOf(c.id)).toEqual(before);
   });
 
   it("control: without a stop the skill can be asked", async () => {

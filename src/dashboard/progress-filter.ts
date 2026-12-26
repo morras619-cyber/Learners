@@ -6,6 +6,7 @@
  */
 import { saDay } from "@/diagnosis/evidence";
 import { mondayOf } from "@/lib/calendar";
+import { countedOf } from "./day-work";
 import type { ReportTerm } from "@/lib/school-calendar";
 import type { ParentProgress } from "./parent-progress";
 
@@ -33,22 +34,35 @@ export function readFilter(
   };
 }
 
+/** First and last day of a period; null: no limit on that side. */
+function spanOf(period: Period, today: string, term: ReportTerm | null) {
+  if (period === "week") return { from: mondayOf(today), to: null };
+  if (period === "month") return { from: `${today.slice(0, 8)}01`, to: null };
+  // Work done in the holiday is not work of the term before it.
+  if (period === "term") return { from: term?.start ?? null, to: term?.end ?? null };
+  return { from: null, to: null };
+}
+
+/** The questions of the chosen period, right and not: the same count as the bars. */
+export const countedIn = (
+  p: ParentProgress,
+  period: Period,
+  today: string,
+  term: ReportTerm | null = null,
+) => {
+  const { from, to } = spanOf(period, today, term);
+  return countedOf(
+    p.work.filter((w) => (from === null || w.day >= from) && (to === null || w.day <= to)),
+  );
+};
+
 export function filterProgress(
   p: ParentProgress,
   { subject, period }: ProgressFilter,
   today: string,
   term: ReportTerm | null = null,
 ): ParentProgress {
-  const from =
-    period === "week"
-      ? mondayOf(today)
-      : period === "month"
-        ? `${today.slice(0, 8)}01`
-        : period === "term"
-          ? (term?.start ?? null)
-          : null;
-  // Work done in the holiday is not work of the term before it.
-  const to = period === "term" ? (term?.end ?? null) : null;
+  const { from, to } = spanOf(period, today, term);
   const inSubject = (x: { subject: string }) => subject === null || x.subject === subject;
   const since = (day: string) => (from === null || day >= from) && (to === null || day <= to);
   const recent = <T extends { at: Date }>(xs: T[]) => xs.filter((x) => since(saDay(x.at)));
@@ -65,6 +79,8 @@ export function filterProgress(
   return {
     ...p,
     subjects,
+    // Never cut to the period: the bars themselves are about one week or month.
+    work: p.work.filter(inSubject),
     improved: p.improved.filter((x) => inSubject(x) && since(x.day)),
     lessons: p.lessons.filter((x) => inSubject(x) && since(saDay(x.record.taughtAt))),
     tests: recent(p.tests.filter(inSubject)),

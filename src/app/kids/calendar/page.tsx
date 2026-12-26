@@ -8,7 +8,9 @@ import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
+import { wayToLearn } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
+import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { homeMessagesFor } from "@/i18n/home";
 import { childPageWordsFor } from "@/i18n/child-pages";
 import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
@@ -148,6 +150,13 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
   const h2 = sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]";
   const quiet = sketch ? sk.other : BTN_QUIET;
+  // #105: a young child's coming test always has something to do.
+  const toLearn = (e: { id: string; day: string }) => {
+    const offer = e.day >= today && offers.get(e.id);
+    return offer && wayToLearn(learner, offer)
+      ? examCentreMessagesFor(learner.language).toSubject
+      : undefined;
+  };
   const frame = (children: ReactNode) =>
     sketch ? (
       <SketchPage grades={grades} draft={draft}>
@@ -219,6 +228,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                 back={back}
                 canTest={!!offers.get(e.id)?.canTest && e.day >= today}
                 check={offers.get(e.id)?.check ?? null}
+                toLearn={toLearn(e)}
                 sketch={sketch}
               />
             ))}
@@ -316,6 +326,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                     back={back}
                     canTest={!!offers.get(e.id)?.canTest && e.day >= today}
                     check={offers.get(e.id)?.check ?? null}
+                    toLearn={toLearn(e)}
                     sketch={sketch}
                   />
                 </li>

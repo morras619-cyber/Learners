@@ -211,6 +211,8 @@ describe("The parent's own pages in the parent's language", () => {
       // The language choice names each language in itself, and a panda is a panda.
       "English",
       "Panda",
+      // The app's own name, in the header.
+      "Wraggies",
     ]).filter((x) => !/^Do\. \d+ \S+?(, \d\d:\d\d)?$/.test(x)); // "Do. 24 Des.", with or without a time: Donderdag
 
     expect(

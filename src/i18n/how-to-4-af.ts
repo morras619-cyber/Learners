@@ -331,7 +331,7 @@ export const howTo4Af: HowTo4Messages = {
     divideBoth: (done, g, answer) =>
       `Vat elke keer ${g} klein dele saam. Dan is ${done} dieselfde as ${answer}.`,
     yoursPart:
-      "Maal die onderstes: al die klein dele. Maal die boonstes: die dele wat jy vat. Eenvoudiger?",
+      "Maal die onderste getalle: al die klein dele. Maal die boonste getalle: jou dele. Eenvoudiger?",
     onePiece: (second, unit, b) =>
       `'n Ander manier: ${second} is ingekleur. Sny elke ${unit} in ${b} klein stukke.`,
     tapCut: "Tik om al die dele kleiner te sny.",

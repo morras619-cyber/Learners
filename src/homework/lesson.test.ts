@@ -80,6 +80,12 @@ const LESSONS: [string, number][] = [
   ["7 × 8", 4],
   ["15 ÷ 5", 3],
   ["42 ÷ 6", 5],
+  ["34 × 6", 4],
+  ["97 ÷ 4", 4],
+  ["96 ÷ 4", 4],
+  ["347 × 28", 6],
+  ["1 200 ÷ 100", 5],
+  ["#compare:3/4:5/8", 5],
   ["#story-join:5:3:altogether", 1],
   ["#story-take:20:6:left", 2],
   ["#story-groups:4:5:altogether", 2],
@@ -135,9 +141,6 @@ describe("the example that the child does", () => {
       });
 
   it.each([
-    ["34 × 6", 4],
-    ["97 ÷ 4", 4],
-    ["#compare:3/4:5/8", 5],
     ["#story-more:35:12:more", 2],
     ["#volume:4:3:2", 6],
   ])("%s keeps the worked example, acted out", (text, grade) => {

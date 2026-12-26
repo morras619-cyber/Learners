@@ -151,11 +151,15 @@ describe("playback safety", () => {
     }
   });
 
-  it("the question screen reads only the prompt", () => {
+  it("the question screen reads only the prompt, and two fixed lines when help opens (#109)", () => {
     const card = readFileSync("src/app/kids/practice/[sessionId]/QuestionCard.tsx", "utf8");
     const uses = card.match(/<ReadToMe[\s\S]*?\/>/g) ?? [];
-    expect(uses.length).toBe(1);
-    expect(uses[0]).toMatch(/text=\{prompt\}/);
+    const text = (u: string) => /text=\{([^}]*)\}/.exec(u)?.[1];
+    const prompts = uses.filter((u) => !u.includes("part="));
+    expect(prompts.map(text)).toEqual(["prompt"]);
+    const others = uses.filter((u) => u.includes("part="));
+    expect(others.every((u) => u.includes('part="help"'))).toBe(true);
+    expect(others.map(text).sort()).toEqual(["h.notQuite", "h.nowYou"]);
   });
 
   it("never plays a clip whose approval was for other words (stale approval)", () => {

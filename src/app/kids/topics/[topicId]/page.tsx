@@ -1,3 +1,4 @@
+import { ReadToMe } from "@/components/kids/ReadToMe";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -135,6 +136,7 @@ async function Topic({
               {resting}
             </p>
           )}
+          {resting && <ReadToMe text={resting} language={learner.language} part="mascot" />}
           {canPractise ? (
             <section className={sk.taped}>
               <form action={startPracticeAction.bind(null, topic.id)}>
@@ -247,7 +249,7 @@ async function Topic({
             {a.starLabel}
           </p>
         )}
-        {resting && <HelperBubble>{resting}</HelperBubble>}
+        {resting && <HelperBubble readIn={learner.language}>{resting}</HelperBubble>}
         {canPractise ? (
           <form action={startPracticeAction.bind(null, topic.id)} className="w-full">
             <button type="submit" className={`${BTN_PRIMARY} min-h-20`}>
@@ -255,7 +257,8 @@ async function Topic({
             </button>
           </form>
         ) : (
-          !hasCheckup && !today.resting && <HelperBubble>{t.noQuestions}</HelperBubble>
+          !hasCheckup &&
+          !today.resting && <HelperBubble readIn={learner.language}>{t.noQuestions}</HelperBubble>
         )}
         {lesson && (
           <form action={startWithLessonAction.bind(null, topic.id)} className="w-full">
@@ -277,7 +280,7 @@ async function Topic({
               />
             )}
             {offers.masteryTriedToday && !offers.star && (
-              <HelperBubble>{a.masteryTomorrow}</HelperBubble>
+              <HelperBubble readIn={learner.language}>{a.masteryTomorrow}</HelperBubble>
             )}
             {offers.puzzle && (
               <ActivityCard

@@ -102,6 +102,11 @@ function Study({ data, w, busy, act }) {
   );
 }
 
+/** Grades 1 to 3 (#105): a coming test with no short check now leads to the child's next step. */
+const ToLearn = ({ w, busy, act }) => (
+  <Action primary label={w.exams.toLearn} disabled={busy} onPress={act.learn} />
+);
+
 function CalendarEvent({ event, w, busy, act }) {
   const times = [event.startTime, event.endTime].filter(Boolean).join(" – ");
   return (
@@ -130,6 +135,7 @@ function CalendarEvent({ event, w, busy, act }) {
       {event.canPractise && (
         <Action label={w.test.start} disabled={busy} onPress={() => act.test(event.id)} />
       )}
+      {event.toLearn && <ToLearn w={w} busy={busy} act={act} />}
     </View>
   );
 }
@@ -216,6 +222,15 @@ function Exams({ data, w, lang, busy, act }) {
               {x.canPractise && (
                 <Action label={w.test.start} disabled={busy} onPress={() => act.test(x.eventId)} />
               )}
+              {x.check && (
+                <Action
+                  primary
+                  label={x.check.continueTestId ? w.test.checkContinue : w.test.checkStart}
+                  disabled={busy}
+                  onPress={() => act.check(x.eventId, x.check)}
+                />
+              )}
+              {x.toLearn && <ToLearn w={w} busy={busy} act={act} />}
             </View>
           ))}
         </View>
@@ -592,6 +607,8 @@ export default function LiveCentre({ page, connection, lang, intro }) {
               ? { checkupId: id, topicId }
               : { sittingId: id, source: kind },
       ),
+    /** The tutor's own next step, as from the home page. */
+    learn: () => setOpen({ learn: true }),
     tick: (eventId, done) =>
       run(async () => {
         await api.calendarDone(token, eventId, done);
@@ -666,7 +683,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         onExpired={onExpired}
       />
     );
-  if (open?.step)
+  if (open?.step || open?.learn)
     return (
       <LiveTutor
         api={api}

@@ -140,7 +140,10 @@ async function withLesson<T extends AnswerResult | HelpResult>(
       : r;
   return {
     ...r,
-    twinLesson: await wordLessonOffered(getLearnerDb(), learnerId, at.sessionId, { drafts }),
+    twinLesson: await wordLessonOffered(getLearnerDb(), learnerId, at.sessionId, {
+      drafts,
+      pictures: true,
+    }),
   };
 }
 
@@ -177,6 +180,7 @@ export async function wordLessonAction(sessionId: string) {
   // openWordLesson checks the session belongs to THIS child and records that they had help.
   return openWordLesson(getLearnerDb(), learner.id, sessionId, {
     drafts: getConfig().allowDraftContent,
+    pictures: true,
   });
 }
 

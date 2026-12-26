@@ -1,5 +1,6 @@
 "use client";
 
+import { AskToRead } from "@/components/kids/AskToRead";
 import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -12,6 +13,7 @@ import { intoView, useNewQuestion, withQuestion } from "@/components/kids/into-v
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
+import { SubjectTutor } from "@/components/kids/SubjectTutor";
 import { WordTutor } from "@/components/kids/WordTutor";
 import { workedSteps } from "@/components/kids/worked-steps";
 import { helpEndMessagesFor } from "@/i18n/help-end";
@@ -569,6 +571,7 @@ export function QuestionCard(props: Props) {
           <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
             {h.nowYou}
           </p>
+          <ReadToMe text={h.nowYou} language={props.language} part="help" />
         </div>
       )}
 
@@ -629,6 +632,18 @@ export function QuestionCard(props: Props) {
           label={t.readToMe}
         />
       )}
+      {answering && (
+        <AskToRead
+          grade={props.grade}
+          prompt={prompt}
+          language={props.language}
+          ownLanguage={q.tap?.language}
+          stored={!!q.tap}
+          passage={!!q.tap?.passage}
+          picture={!!visual}
+          noHints={!!props.noHints}
+        />
+      )}
 
       {q.tap?.picture && (
         <p
@@ -683,6 +698,7 @@ export function QuestionCard(props: Props) {
           ) : (
             <>
               <p className="text-2xl font-extrabold">{h.notQuite}</p>
+              <ReadToMe text={h.notQuite} language={props.language} part="help" />
               {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
             </>
           )}
@@ -987,7 +1003,14 @@ export function QuestionCard(props: Props) {
           }}
         />
       )}
-      {wordLesson && (
+      {wordLesson?.subject && (
+        <SubjectTutor
+          lesson={{ ...wordLesson, subject: wordLesson.subject }}
+          language={props.language}
+          onClose={closeLesson}
+        />
+      )}
+      {wordLesson && !wordLesson.subject && (
         <WordTutor lesson={wordLesson} language={props.language} onClose={closeLesson} />
       )}
       {lesson && !lesson.handsOn && (
