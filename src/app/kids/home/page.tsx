@@ -52,6 +52,7 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
+import { pizzaGameReady } from "@/games/pizza/payload";
 import { invitationLibrary } from "@/i18n/invitations";
 import { gradeGroup } from "@/lib/grade-group";
 import { inviterFor } from "@/lib/inviter";
@@ -165,9 +166,16 @@ async function ChildHome() {
           buddyName={buddyName(m, learner.avatarKey)}
           greeting={t.hi(learner.nickname)}
           grades={grades}
-          ready={words.ready}
           grade={t.grade(learner.gradeNumber)}
           {...board}
+          subject={
+            grades === "young" && board.subject
+              ? {
+                  name: board.subject.name,
+                  icon: <SubjectIcon code={board.subject.code} className="h-11 w-11" />,
+                }
+              : undefined
+          }
           calendar={due.length ? m.calendar.dontForget : m.calendar.comingUp}
           calendarDue={due.length > 0}
           warning={showsDraft && m.prototype}
@@ -177,7 +185,7 @@ async function ChildHome() {
           pinned={words.pinned}
           le2={destinations(
             h,
-            getConfig().pizzaShop,
+            getConfig().pizzaShop && (await pizzaGameReady()),
             childProgressMessagesFor(learner.language).note,
             // Draft help: only where drafts may be shown (the page itself checks the same).
             getConfig().allowDraftContent ? homeworkMessagesFor(learner.language).note : null,
@@ -561,7 +569,7 @@ async function nextStepTopics(learner: Learner): Promise<Item[]> {
 export default function KidsHomePage() {
   return (
     <main className="bg-brand-cream w-full">
-      <Suspense fallback={<p className="text-xl">Loading...</p>}>
+      <Suspense fallback={<p className="text-xl">...</p>}>
         <ErrorOnPreview render={() => ChildHome()} />
       </Suspense>
     </main>

@@ -9,7 +9,13 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
-import { doubleText, freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  doubleText,
+  freshVisitor,
+  signUpConfirmedParent,
+  topicInItsTerm,
+  uniqueEmail,
+} from "./helpers";
 import type { Round } from "./seed-question-rounds";
 import type { Stored } from "./stored-answers";
 
@@ -228,11 +234,7 @@ test("other challenges, a puzzle, a practice test and a check-up: one progress s
   }
 
   await page.goto("/kids/subjects/MATH");
-  await page
-    .locator('a[href^="/kids/topics/"]')
-    .filter({ hasText: /common fractions/i, visible: true })
-    .first()
-    .click();
+  await (await topicInItsTerm(page, /common fractions/i)).click();
   await page
     .getByRole("button", { name: /check-up/i })
     .filter({ visible: true })
