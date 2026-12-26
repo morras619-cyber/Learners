@@ -19,6 +19,8 @@ export const LIMITS = {
   linkCodesPerParent: { max: 10, windowSeconds: 60 * 60 },
   /** Tries to use a phone-link code, for everyone together (no IP addresses stored). */
   linkCodeTries: { max: 120, windowSeconds: 10 * 60 },
+  /** Tries of a signed-in parent's own password, to delete the account or change its log-in. */
+  passwordChecksPerParent: { max: 5, windowSeconds: 15 * 60 },
   /** Password-reset emails per parent account, whoever asks (so nobody can flood an inbox). */
   passwordResetPerParent: { max: 3, windowSeconds: 60 * 60 },
 } satisfies Record<string, Limit>;

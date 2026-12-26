@@ -181,6 +181,8 @@ export type ChildLoginResult =
  * Takes one of the child's 5 tries BEFORE the PIN is looked at, in one atomic statement, so many
  * guesses at the same moment cannot all slip past the lock. The fifth try sets the lock itself; a
  * right PIN takes it off again. Null: the child is locked, and nothing may be checked.
+ * If the server stops between this and the answer, the lock stands (15 minutes, the safe side)
+ * without its line in the audit log.
  */
 async function claimPinTry(db: Db, childId: string, now: Date, until: Date) {
   // The columns hold UTC time without a zone, as Prisma stores it.
@@ -239,6 +241,18 @@ export async function childLogin(
     });
     if (claim.tries < MAX_PIN_TRIES)
       return { ok: false, reason: "wrong_pin", triesLeft: MAX_PIN_TRIES - claim.tries };
+    // This try set the lock. A new PIN from the parent, or a right PIN at the same moment, may
+    // have taken it off since: then the child is not locked, and no lock is written down.
+    const lockNow = await db.learnerProfile.findUnique({
+      where: { id: child.id },
+      select: { pinFailedAttempts: true, pinLockedUntil: true },
+    });
+    if (lockNow && !lockNow.pinLockedUntil)
+      return {
+        ok: false,
+        reason: "wrong_pin",
+        triesLeft: MAX_PIN_TRIES - lockNow.pinFailedAttempts,
+      };
     await audit(db, {
       action: "learner.locked",
       actorType: "system",

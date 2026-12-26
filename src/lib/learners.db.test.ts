@@ -2,7 +2,7 @@
  * Child profiles, family devices and children's PIN log-in, against the test database.
  * Includes attempts by one family to see or change another family's children.
  */
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { PRIVACY_NOTICE_VERSION } from "@/legal/versions";
 import { giveAccountConsent, withdrawAccountConsent } from "./consent";
@@ -26,6 +26,33 @@ import {
   resetChildPin,
   updateChild,
 } from "./learners";
+
+/** Holds a log-in still between its PIN check and what follows, to test what happens meanwhile. */
+const hold = vi.hoisted(() => ({
+  pins: new Map<string, { checked: () => void; go: Promise<void> }>(),
+}));
+vi.mock("./pin", async (original) => {
+  const real = await original<typeof import("./pin")>();
+  return {
+    ...real,
+    verifyPin: async (hash: string, pin: string) => {
+      const right = await real.verifyPin(hash, pin);
+      const h = hold.pins.get(pin);
+      hold.pins.delete(pin);
+      h?.checked();
+      await h?.go;
+      return right;
+    },
+  };
+});
+/** The next check of this PIN stops when done: `checked` tells when, `resume` lets it go on. */
+function holdNext(pin: string) {
+  let checked!: () => void;
+  let resume!: () => void;
+  const done = new Promise<void>((r) => (checked = r));
+  hold.pins.set(pin, { checked, go: new Promise<void>((r) => (resume = r)) });
+  return { checked: done, resume };
+}
 
 const db = testDb();
 
@@ -631,15 +658,49 @@ describe("PIN tries per device", () => {
       expect(reason(said[4])).toBe("locked");
     });
 
-    it("the old PIN never signs in after a parent changed it, also at the same moment", async () => {
-      for (let i = 0; i < 5; i++) {
-        await resetDb(db);
-        const f = await oneChild();
-        await Promise.all([f.login("1234"), resetChildPin(db, f.parent.id, f.child.id, "5678")]);
-        // Either it signed in first and the change ended that session, or it was refused.
-        expect(await db.learnerSession.count({ where: { revokedAt: null } })).toBe(0);
-        expect(reason(await f.login("5678"))).toBe("ok");
-      }
+    const locks = () => db.auditLog.count({ where: { action: "learner.locked" } });
+
+    it("the old PIN never signs in after a parent changed it while it was being checked", async () => {
+      const f = await oneChild();
+      const h = holdNext("1234");
+      const old = f.login("1234");
+      await h.checked;
+      await resetChildPin(db, f.parent.id, f.child.id, "5678");
+      h.resume();
+      expect(reason(await old)).toBe("wrong_pin");
+      expect(await db.learnerSession.count()).toBe(0);
+      expect(reason(await f.login("5678"))).toBe("ok");
+    });
+
+    it("a fifth wrong try is not called a lock when the parent changed the PIN meanwhile", async () => {
+      const f = await oneChild();
+      for (let i = 0; i < 4; i++) await f.login("9999");
+      const h = holdNext("9999");
+      const fifth = f.login("9999");
+      await h.checked;
+      await resetChildPin(db, f.parent.id, f.child.id, "5678");
+      h.resume();
+      expect(await fifth).toEqual({ ok: false, reason: "wrong_pin", triesLeft: 5 });
+      expect(await locks()).toBe(0);
+      expect(await f.failed()).toBe(5);
+    });
+
+    it("nor when a right PIN of the same moment took the lock off", async () => {
+      const f = await oneChild();
+      const right = holdNext("1234");
+      const signsIn = f.login("1234");
+      await right.checked;
+      for (let i = 0; i < 3; i++) await f.login("9999");
+      const wrong = holdNext("9999");
+      const fifth = f.login("9999");
+      await wrong.checked;
+      expect((await f.row()).pinLockedUntil).not.toBeNull();
+      right.resume();
+      expect(reason(await signsIn)).toBe("ok");
+      wrong.resume();
+      expect(reason(await fifth)).toBe("wrong_pin");
+      expect(await locks()).toBe(0);
+      expect((await f.row()).pinLockedUntil).toBeNull();
     });
 
     it("correct log-ins have a generous limit of their own: 120 in 15 minutes", async () => {

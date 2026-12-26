@@ -69,7 +69,8 @@ export async function deleteAccountAction(
     });
   } catch (e) {
     const status = (e as { statusCode?: number; status?: number | string }).statusCode;
-    if (status === 429) return { message: "Too many tries. Please wait a minute." };
+    if (status === 429)
+      return { message: "Too many tries. Please wait 15 minutes. Nothing was deleted." };
     return { message: "That password is not right. Nothing was deleted." };
   }
   redirect("/login?notice=account_deleted");
