@@ -40,7 +40,7 @@ async function Quick() {
         </h1>
       </TopBar>
       {ready.length === 0 ? (
-        <HelperBubble>{m.activity.quickNone}</HelperBubble>
+        <HelperBubble readIn={learner.language}>{m.activity.quickNone}</HelperBubble>
       ) : (
         <section className="flex w-full flex-col gap-3">
           <h2 className="text-left text-xl font-extrabold text-[#1b2540]">

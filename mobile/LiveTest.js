@@ -183,7 +183,12 @@ export default function LiveTest({
     setBusy(true);
     setProblem("");
     try {
-      await api.answerTest(token, testId, { index: view.index, answer: value });
+      await api.answerTest(token, testId, {
+        index: view.index,
+        answer: value,
+        // The question on the screen was taken out before: the server knows an older screen.
+        ...(view.screen > 0 && { screen: view.screen }),
+      });
       // The next question, or the result, always comes from the server.
       setReload((n) => n + 1);
     } catch (e) {
@@ -191,6 +196,8 @@ export default function LiveTest({
       setBusy(false);
       if (e.message === "unauthorized") onExpired();
       else if (TYPED.includes(e.message)) setProblem(e.line ?? w.typed[e.message]);
+      // This question is not asked any more: the test itself shows what comes now.
+      else if (e.message === "not_found") setReload((n) => n + 1);
       else setError(e.message);
     }
   };
@@ -307,7 +314,7 @@ export default function LiveTest({
           </Text>
           {view.current.type === "written" ? (
             <WrittenQuestion
-              key={view.index}
+              key={`${view.index}-${view.screen ?? 0}`}
               written={view.current.written}
               w={w}
               busy={busy}
@@ -317,7 +324,7 @@ export default function LiveTest({
             />
           ) : (
             <Question
-              key={view.index}
+              key={`${view.index}-${view.screen ?? 0}`}
               question={view.current}
               lang={lang}
               busy={busy}

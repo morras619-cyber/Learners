@@ -74,7 +74,8 @@ export function Tap({
     </button>
   );
 }
-function Hand({ under }: { under: boolean }) {
+/** The hand that shows where to tap. It never points at an answer. */
+export function Hand({ under = false }: { under?: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"

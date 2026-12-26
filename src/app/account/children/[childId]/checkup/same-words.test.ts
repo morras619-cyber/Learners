@@ -42,7 +42,7 @@ describe("the word for a skill on the check-up page (M4)", () => {
 });
 
 describe("why something else comes next (M5)", () => {
-  const next = (chosenBy: string, language = "en") =>
+  const next = (chosenBy: string, language = "en", before: object = {}) =>
     renderToStaticMarkup(
       createElement(NextLine, {
         p: p(
@@ -51,7 +51,7 @@ describe("why something else comes next (M5)", () => {
               kind: "offer",
               purpose: "independent_check",
               title: "addition",
-              before: { title: "division", chosenBy },
+              before: { title: "division", why: "needs", chosenBy, ...before },
             },
           },
           language,
@@ -63,9 +63,29 @@ describe("why something else comes next (M5)", () => {
       "It is the class topic now, so it comes first. Division still needs more teaching too.",
     );
     expect(next("open_work")).toContain("It was already started, so it comes first.");
-    expect(next("brain_order")).toContain("Division still needs more teaching too.");
+    expect(next("brain_order")).toContain("Not planned yet: Division.");
     expect(next("brain_order")).not.toMatch(/comes first|null/);
     expect(next("class_topic", "af")).toContain("Dit het ook nog onderrig nodig: Division.");
+  });
+  it("connects what was not right with what comes next, and never promises a lesson", () => {
+    const hard = { why: "notRight" };
+    expect(next("brain_order", "en", hard)).toContain("Not planned yet: Division.");
+    expect(next("brain_order", "af", hard)).toContain("Nog nie beplan nie: Division.");
+    expect(next("class_topic", "en", hard)).toContain(
+      "It is the class topic now, so it comes first. Not planned yet: Division.",
+    );
+    // Only "not planned" where that is true.
+    expect(next("brain_order", "en", { ...hard, where: "choice" })).toContain(
+      "Also there to choose: Division.",
+    );
+    expect(next("brain_order", "af", { ...hard, where: "plan" })).toContain(
+      "In die studieplan vir die toets: Division.",
+    );
+    expect(next("brain_order", "en", hard)).not.toMatch(/lesson/i);
+  });
+  it("says nothing of a next lesson where the teacher is asked about that skill", () => {
+    const offer = { kind: "offer", purpose: "teach", title: "Halves", withTeacher: true };
+    expect(renderToStaticMarkup(createElement(NextLine, { p: p({ next: offer }, "en") }))).toBe("");
   });
   it("never sounds like a task for the parent, beside 'you do not need to do anything'", () => {
     expect(next("open_work")).toContain("Lindi can try addition alone.");

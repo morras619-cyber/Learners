@@ -3,6 +3,7 @@ import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
+import { SubjectTutor } from "./SubjectTutor";
 import { Tutor } from "./Tutor";
 import { TutorDo } from "./TutorDo";
 import { WordTutor } from "./WordTutor";
@@ -31,6 +32,24 @@ const windows: Record<string, (language: "en" | "af") => ReactElement> = {
       handsOn: { grade: 3 },
       onClose,
     } as unknown as Parameters<typeof TutorDo>[0]),
+  SubjectTutor: (language) =>
+    createElement(SubjectTutor, {
+      lesson: {
+        language,
+        prompt: "Why?",
+        steps: [],
+        subject: {
+          kind: "path",
+          prompt: "Why?",
+          grade: 6,
+          question: "A question",
+          choices: [],
+          steps: [{ ask: "Look." }],
+        },
+      },
+      language,
+      onClose,
+    }),
   WordTutor: (language) =>
     createElement(WordTutor, {
       lesson: { language, prompt: "A dog", ways: [], steps: [{ say: "Look." }] },

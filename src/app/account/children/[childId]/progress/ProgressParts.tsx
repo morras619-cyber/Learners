@@ -11,7 +11,6 @@ import { inThePlan } from "@/i18n/topic-names-for-parents";
 import {
   GROUPS,
   tally,
-  type Answer,
   type Group,
   type Improved,
   type Journey,
@@ -21,11 +20,13 @@ import {
   type Tally,
   type YouCan,
 } from "@/dashboard/parent-progress";
+import type { Counted } from "@/dashboard/day-work";
+import { storyWords } from "@/i18n/parent/story";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { Fold } from "./Fold";
-import { calmWords, shortDate, shortNext, shortYou } from "./calm-words";
-import { overviewWords } from "./overview-words";
+import { calmWords, shortDate, shortNext, shortYou, whyNext } from "./calm-words";
+import { plainAnswer } from "./plain-answer";
 import { nextText, progressWords, youText } from "./progress-words";
 
 export const SIGN: Record<Group, string> = {
@@ -35,9 +36,9 @@ export const SIGN: Record<Group, string> = {
   unknown: "?",
 };
 export const TILE: Record<Group, string> = {
-  alone: "bg-green-700 text-white",
-  learning: "bg-sky-700 text-white",
-  needs: "bg-amber-600 text-zinc-950",
+  alone: "bg-brand-teal text-white",
+  learning: "bg-[#4a8fc7] text-[#0c1a24]",
+  needs: "bg-[#e8a33d] text-[#1b2b2a]",
   unknown: "border-2 border-dashed border-zinc-500 bg-white text-zinc-900",
 };
 
@@ -49,10 +50,11 @@ export const withLang = (href: string, language: ParentLanguage) =>
   language === "en" ? href : `${href}${href.includes("?") ? "&" : "?"}lang=${language}`;
 
 /** One box of the dashboard. */
-export const card = "flex flex-col gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3";
+export const card =
+  "flex min-w-0 flex-col gap-3 rounded-2xl border border-[#d5e0de] bg-white p-4 shadow-xs";
 
 export const linkButton =
-  "flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 py-2 text-center text-lg font-semibold";
+  "flex min-h-12 items-center justify-center rounded-xl border border-brand-teal bg-white px-4 py-2 text-center text-base font-semibold text-brand-teal";
 
 /**
  * One equal square for each topic or skill, with the sign of its group: so nothing looks bigger
@@ -65,7 +67,7 @@ export function Bar({ items }: { items: Pick<ParentItem, "group">[] }) {
         <span
           key={i}
           data-square={group}
-          className={`flex h-6 w-6 items-center justify-center rounded text-sm font-bold ${TILE[group]}`}
+          className={`flex h-6 w-6 items-center justify-center rounded text-sm leading-none font-bold ${TILE[group]}`}
         >
           {group === "learning" ? "…" : SIGN[group]}
         </span>
@@ -97,54 +99,46 @@ export const Rows = ({ children }: { children: ReactNode }) => (
  */
 export function PlainAnswer({
   p,
+  short = false,
   growth = false,
   oneLine = false,
+  counts: withCounts = true,
 }: {
   p: ParentProgress;
+  /** One sentence only (a card between other children). */
+  short?: boolean;
   growth?: boolean;
   /** Where the groups follow below with their signs and names: only the numbers, in one line. */
   oneLine?: boolean;
+  /** False where a picture beside it already counts every group. */
+  counts?: boolean;
 }) {
-  const c = calmWords(p.language);
   const w = progressWords(p.language);
   const items = p.subjects.flatMap((s) => s.items);
   const counts = GROUPS.map((g) => ({ g, k: items.filter((x) => x.group === g).length })).filter(
     ({ k }) => k > 0,
   );
   const alone = items.filter((x) => x.group === "alone").length;
-  const early = counts.every(({ g }) => g === "unknown");
-  // Only the Brain's own history of steps shows growth; where there is none, nothing is said.
-  const kept = growth ? p.improved.filter((x) => x.level === "remembers_it").length : 0;
+  const { early, main, activity, checkup, facts, remembered } = plainAnswer(p, short);
   return (
     <div data-testid="answer">
-      {(early || alone > 0) && (
-        <p className="text-lg font-semibold">
-          {items.length === 0
-            ? p.subjects.length + p.tests.length > 0 || p.activity
-              ? w.noItems
-              : w.nothingYet(p.child.nickname)
-            : early
-              ? `${w.group.unknown}. ${overviewWords(p.language).few}`
-              : c.alone(p.child.nickname, alone)}
-        </p>
-      )}
-      {/* What was done is a true fact on the first day too, when nothing can be said yet; and
-          today's work is told of every child, also one whose topics already stand somewhere. */}
-      {(early || p.activity?.today) && p.activity && (
+      {main && <p className="text-xl leading-snug font-semibold">{main}</p>}
+      {activity && !(short && main) && (
         <p className="text-base" data-testid="activity">
-          {c.activity(p.activity)}
+          {activity}
         </p>
       )}
-      {early && p.checkups[0] && (
+      {facts.map((f) => (
+        <p key={f.id} className="pt-1 text-base" data-testid={`fact-${f.id}`}>
+          {f.text}
+        </p>
+      ))}
+      {checkup && !short && (
         <p className="text-base" data-testid="checkup-done">
-          {c.checkUpOn(
-            displayTitle(p.checkups[0].title),
-            shortDate(p.checkups[0].last, p.language),
-            p.checkups[0].questions,
-          )}
+          {checkup}
         </p>
       )}
-      {!early && oneLine && counts.length > (alone > 0 ? 1 : 0) && (
+      {!early && withCounts && oneLine && counts.length > (alone > 0 ? 1 : 0) && (
         <p className="text-base">
           {counts
             .filter(({ g }) => g !== "alone")
@@ -153,7 +147,7 @@ export function PlainAnswer({
         </p>
       )}
       {/* The other groups, each with its sign: that is also the key to the squares. */}
-      {!early && !oneLine && (
+      {!early && withCounts && !oneLine && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-base">
           {counts
             .filter(({ g }) => g !== "alone")
@@ -167,10 +161,10 @@ export function PlainAnswer({
             ))}
         </ul>
       )}
-      {kept > 0 && (
+      {growth && remembered && (
         <p className="text-base" data-testid="remembered">
           <span aria-hidden="true">{SIGN.alone} </span>
-          {c.remembered(kept)}
+          {remembered}
         </p>
       )}
     </div>
@@ -193,23 +187,35 @@ export function GroupPicture({
   items,
   language,
   keyElsewhere = false,
+  signs = false,
 }: {
   items: Pick<ParentItem, "id" | "group">[];
   language: ParentLanguage;
   /** The page has one key for all its pictures: the words are then for a screen reader only. */
   keyElsewhere?: boolean;
+  /** Each group on its own line with its sign, as the key beside the picture. */
+  signs?: boolean;
 }) {
   const w = progressWords(language);
   return (
     <div data-testid="group-picture">
       <Bar items={items} />
-      <ul className={keyElsewhere ? "sr-only" : "mt-1 flex flex-wrap gap-x-4 text-sm"}>
+      <ul
+        className={
+          keyElsewhere
+            ? "sr-only"
+            : signs
+              ? "mt-2 flex flex-col gap-1 text-sm"
+              : "mt-1 flex flex-wrap gap-x-4 text-sm"
+        }
+      >
         {GROUPS.map((g) => ({ g, n: items.filter((x) => x.group === g).length }))
           .filter(({ n }) => n > 0)
           .map(({ g, n }) => (
             <li key={g} data-group={g}>
-              <span aria-hidden="true">{SIGN[g]} </span>
-              {w.group[g]}: <strong>{n}</strong>
+              {signs ? <strong>{n} </strong> : <span aria-hidden="true">{SIGN[g]} </span>}
+              {signs ? w.group[g] : `${w.group[g]}: `}
+              {!signs && <strong>{n}</strong>}
             </li>
           ))}
       </ul>
@@ -223,12 +229,14 @@ export function AnswerBars({
   language,
   short = false,
 }: {
-  t: Tally;
+  /** `unmarked`: written test answers a parent still has to mark: neither right nor wrong. */
+  t: Tally & { unmarked?: number };
   language: ParentLanguage;
-  /** On the overview: no line for help when there was none. The details page always says it. */
+  /** On the overview: no bar for help when there was none. */
   short?: boolean;
 }) {
   const w = progressWords(language);
+  const story = storyWords(language);
   const most = Math.max(t.own.of, t.helped.of, 1);
   const rows = [
     { id: "own", name: w.alone, c: t.own },
@@ -245,13 +253,13 @@ export function AnswerBars({
             <div aria-hidden="true" className="flex h-4 gap-0.5">
               {c.right > 0 && (
                 <span
-                  className="rounded-r bg-blue-700"
+                  className={`rounded-r ${id === "own" ? "bg-brand-teal" : "bg-[#8fb8b2]"}`}
                   style={{ width: `${(100 * c.right) / most}%` }}
                 />
               )}
               {c.of > c.right && (
                 <span
-                  className="rounded-r border-2 border-blue-700 bg-white"
+                  className="border-brand-teal rounded-r border-2 bg-white"
                   style={{ width: `${(100 * (c.of - c.right)) / most}%` }}
                 />
               )}
@@ -259,6 +267,8 @@ export function AnswerBars({
           )}
         </div>
       ))}
+      {t.after > 0 && <p className="text-base">{story.rightAfter(t.after)}</p>}
+      {!!t.unmarked && <p className="text-sm text-zinc-700">{story.unmarked(t.unmarked)}</p>}
     </div>
   );
 }
@@ -269,10 +279,13 @@ export function BarKey({ language }: { language: ParentLanguage }) {
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-700">
       <span className="flex items-center gap-1">
-        <span aria-hidden="true" className="h-4 w-6 bg-blue-700" /> {w.key.right}
+        <span aria-hidden="true" className="bg-brand-teal h-4 w-6 rounded-sm" /> {w.key.right}
       </span>
       <span className="flex items-center gap-1">
-        <span aria-hidden="true" className="h-4 w-6 border-2 border-blue-700 bg-white" />{" "}
+        <span
+          aria-hidden="true"
+          className="border-brand-teal h-4 w-6 rounded-sm border-2 bg-white"
+        />{" "}
         {w.key.notYet}
       </span>
     </p>
@@ -358,7 +371,7 @@ function Message({
     <section
       aria-labelledby={headingId}
       data-testid={`msg-${id}`}
-      className={`rounded-xl border px-4 ${urgent ? "pt-3 pb-1" : "py-3"} ${urgent ? "border-amber-600 bg-amber-50" : "border-zinc-300 bg-white"}`}
+      className={`rounded-2xl border px-4 ${urgent ? "border-[#c98316] bg-[#fff6e3] pt-3 pb-1" : "border-[#d5e0de] bg-white py-3"}`}
     >
       <H id={headingId} className={`font-bold ${level === 2 ? "text-xl" : "text-lg"}`}>
         {title}
@@ -401,16 +414,20 @@ export function WhatImproved({
 /** What comes next; with nothing asked of the parent, also what they can do, in the same box. */
 export function WhatNext({
   p,
+  said,
   withYou = false,
   level,
   allSubjects,
 }: {
   p: ParentProgress;
+  /** What the page already says needs more teaching: not said again. */
+  said?: readonly string[];
   withYou?: boolean;
   level?: 2 | 3;
   /** Said when one subject is chosen: this box is never filtered. */
   allSubjects?: string;
 }) {
+  if (heldForTeacher(p)) return null;
   const H = level === 2 ? "h2" : "h3";
   const w = progressWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
@@ -421,16 +438,19 @@ export function WhatNext({
         {shortNext(next, p.child.nickname, calmWords(p.language), (d) => shortDay(d, p.language)) ??
           nextText(next, p.child.nickname, w, (d) => shortDay(d, p.language))}
       </p>
-      <WhyFirst p={p} />
+      <WhyFirst p={p} said={said} />
       {withYou && (
         <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
           <H className="text-base font-bold">{w.youTitle}</H>
-          <YouSay p={p} idea />
+          <YouSay p={p} />
         </div>
       )}
     </Message>
   );
 }
+
+/** The teacher is asked about this very skill, so nothing is announced on it. */
+const heldForTeacher = (p: ParentProgress) => p.next.kind === "offer" && !!p.next.withTeacher;
 
 const youWords = (as: YouCan, p: ParentProgress) => {
   const you = "title" in as ? { ...as, title: displayTitle(as.title) } : as;
@@ -441,54 +461,69 @@ const youWords = (as: YouCan, p: ParentProgress) => {
 };
 
 /** What comes next in one line, inside another card. */
-export function NextLine({ p }: { p: ParentProgress }) {
+export function NextLine({
+  p,
+  said,
+}: {
+  p: ParentProgress;
+  /** What the page already says needs more teaching: not said again. */
+  said?: readonly string[];
+}) {
+  if (heldForTeacher(p)) return null;
   const c = calmWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
   const day = (d: string) => shortDay(d, p.language);
   return (
     <div data-testid="msg-next" className="text-base">
       <p>
+        <span
+          aria-hidden="true"
+          className="text-brand-teal-dark mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#d9ebe8] text-sm font-bold"
+        >
+          →
+        </span>
         <strong>{c.next}</strong>{" "}
         {shortNext(next, p.child.nickname, c, day) ??
           nextText(next, p.child.nickname, progressWords(p.language), day)}
       </p>
-      <WhyFirst p={p} />
+      <WhyFirst p={p} said={said} />
     </div>
   );
 }
 
-/** Another skill needs more teaching, yet this comes next: one line says why (M5). */
-function WhyFirst({ p }: { p: ParentProgress }) {
-  if (p.next.kind !== "offer" || !p.next.before) return null;
-  const c = calmWords(p.language);
-  const { title, chosenBy } = p.next.before;
-  const x = displayTitle(title);
+/** What was hard, yet something else comes next: one line connects the two (M5). */
+function WhyFirst({ p, said }: { p: ParentProgress; said?: readonly string[] }) {
+  const why = whyNext(p, said);
   return (
-    <p className="text-sm text-zinc-700" data-testid="why-first">
-      {chosenBy && c.whyFirst[chosenBy]} {c.alsoNeeds(x.charAt(0).toUpperCase() + x.slice(1))}
-    </p>
+    why && (
+      <p className="text-sm text-zinc-700" data-testid="why-first">
+        {why}
+      </p>
+    )
   );
 }
 
 /**
- * "Must I do anything?", where nothing is asked: that is said first, and an idea never looks like
- * homework for the parent. Beside teaching that is still open "nothing to do" may not be said
- * (OQ327), so there only the line about a chat stands.
+ * "Must I do anything?", where nothing is asked. "You do not need to do anything" stands alone: not
+ * beside an idea, a topic that needs more teaching, or teaching that is still open (OQ327).
  */
-function YouSay({ p, idea = false }: { p: ParentProgress; idea?: boolean }) {
-  if (p.youCan.kind === "chat") return <p className="text-base">{youWords(p.youCan, p)}</p>;
+function YouSay({ p }: { p: ParentProgress }) {
+  if (p.youCan.kind !== "nothing") return <p className="text-base">{youWords(p.youCan, p)}</p>;
   return (
-    <>
-      <p className="text-base">{progressWords(p.language).you.nothing}</p>
-      {idea && p.youCan.kind === "try_together" && (
-        <p className="text-sm text-zinc-700">{youWords(p.youCan, p)}</p>
-      )}
-    </>
+    <p className="text-base">
+      <span
+        aria-hidden="true"
+        className="text-brand-teal-dark mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#d9ebe8] text-sm font-bold"
+      >
+        ✓
+      </span>
+      {progressWords(p.language).you.nothing}
+    </p>
   );
 }
-export const YouLine = ({ p, idea }: { p: ParentProgress; idea?: boolean }) => (
+export const YouLine = ({ p }: { p: ParentProgress }) => (
   <div data-testid="msg-you">
-    <YouSay p={p} idea={idea} />
+    <YouSay p={p} />
   </div>
 );
 
@@ -521,10 +556,13 @@ export function WhatYouCanDo({
   idPrefix,
   level,
   allSubjects,
+  short = false,
 }: {
   p: ParentProgress;
   idPrefix?: string;
   level?: 2 | 3;
+  /** Between other children: where the teaching stands is on the page the link leads to. */
+  short?: boolean;
   /** Said when one subject is chosen: a request is never filtered away. */
   allSubjects?: string;
 }) {
@@ -553,8 +591,10 @@ export function WhatYouCanDo({
         return (
           <div key={i} data-request={you.kind} className={i > 0 ? "mt-2" : undefined}>
             <p className="text-base">{youWords(you, p)}</p>
-            {/* Why we ask is never left out: where the teaching stands, in the journey's words. */}
-            {you.kind === "asked" && you.status && <p className="text-sm">{you.status}</p>}
+            {/* Why we ask: where the teaching stands, in the journey's words. */}
+            {!short && you.kind === "asked" && you.status && (
+              <p className="text-sm">{you.status}</p>
+            )}
             {link && !more && (
               <Link
                 href={link.href}
@@ -586,7 +626,7 @@ export function Teaching({
   const w = progressWords(p.language);
   const pw = pageWords(p.language);
   return (
-    <section className="flex flex-col gap-2" aria-labelledby="taught" data-testid="taught">
+    <section className={card} aria-labelledby="taught" data-testid="taught">
       <h2 id="taught" className="text-xl font-bold">
         {w.taughtTitle}
       </h2>
@@ -626,14 +666,14 @@ export function Teaching({
 }
 
 /** The answers of a period: the picture, the same in words, and what it does and does not say. */
-export function Answers({ answers, language }: { answers: Answer[]; language: ParentLanguage }) {
+export function Answers({ counted, language }: { counted: Counted; language: ParentLanguage }) {
   const w = progressWords(language);
   return (
     <section className="flex flex-col gap-2" aria-labelledby="answers" data-testid="answers">
       <h2 id="answers" className="text-xl font-bold">
         {w.answers}
       </h2>
-      <AnswerBars t={tally(answers)} language={language} />
+      <AnswerBars t={counted} language={language} />
       <BarKey language={language} />
       <Fold title={w.how}>
         <p className="text-sm">{w.answersNote}</p>

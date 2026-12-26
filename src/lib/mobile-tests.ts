@@ -23,8 +23,14 @@ import { topicsAfterTest } from "@/exams/after-test";
 import { checkedTestResult } from "@/exams/checked-answers";
 import { repeatedInTests } from "@/exams/own-work";
 import { startPracticeTest, testView, topicsOfPlan } from "@/exams/practice-test";
-import { sameTypedAnswer, submitTypedAnswer } from "@/exams/typed-answer";
-import { checkSkips, openTestToday, startCheckToday } from "@/exams/where-are-we";
+import { sameTypedAnswer } from "@/exams/typed-answer";
+import {
+  answerTestToday,
+  checkSkips,
+  openTestToday,
+  startCheckToday,
+  testScreen,
+} from "@/exams/where-are-we";
 import { messagesFor } from "@/i18n";
 import { restingMessagesFor } from "@/i18n/resting";
 import { afterTestMessagesFor } from "@/i18n/after-test";
@@ -69,6 +75,8 @@ const Answer = z
     // A number, a choice, tapped keys, or a typed answer: the server tidies it and checks its
     // length (at most 300 characters after tidying) and characters before anything is stored.
     answer: z.string().max(600),
+    // Which screen of the test it was given on, as GET tests/{testId} said it.
+    screen: z.number().int().min(0).max(99).optional(),
     timeTakenMs: z.number().min(0).max(86_400_000).optional(),
   })
   .strict();
@@ -210,6 +218,7 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
   await openTestToday(getLearnerDb(), auth.session.learner, testId, { allowDraftContent });
   const view = await testView(getLearnerDb(), auth.session.learner.id, testId);
   if (!view) return notFound();
+  const screen = await testScreen(getLearnerDb(), auth.session.learner.id, testId);
   const m = messagesFor(auth.session.learner.language);
   const current = view.current
     ? {
@@ -224,7 +233,7 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
     section: view.exam.section,
     marks: view.exam.marks,
   };
-  return mobileJson({ version: VERSION, ...view, ...(exam && { exam }), current });
+  return mobileJson({ version: VERSION, ...view, ...(exam && { exam }), screen, current });
 }
 
 /**
@@ -242,11 +251,12 @@ export async function mobileTestAnswer(request: Request, ctx: Ctx) {
   const db = getLearnerDb();
   const learnerId = auth.session.learner.id;
   const { allowDraftContent } = getConfig();
-  const taken = await openTestToday(db, auth.session.learner, testId, { allowDraftContent });
-  const result: Awaited<ReturnType<typeof submitTypedAnswer>> =
-    taken === "ended"
-      ? { ok: false, reason: "not_found" }
-      : await submitTypedAnswer(db, learnerId, { testId, ...input.data });
+  const result = await answerTestToday(
+    db,
+    auth.session.learner,
+    { testId, ...input.data },
+    { allowDraftContent },
+  );
   if (result.ok)
     return mobileJson({ version: VERSION, finished: result.finished, replayed: false });
   if (result.reason === "already_answered" || result.reason === "not_found") {

@@ -13,6 +13,7 @@ import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
 import type { StepView, WordLessonView } from "@/practice/words/open";
 import { ArrowRight, BulbIcon, Close } from "./icons";
+import { ReadToMe } from "./ReadToMe";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
 import { Clue, Gap, JudgeAct, WordAct } from "./WordAct";
 
@@ -145,6 +146,7 @@ export function WordTutor({
               </p>
             </div>
           </div>
+          <ReadToMe text={reply ?? step.say} language={lesson.language} part="lesson" />
 
           {(step.show || step.emoji) && (
             <div

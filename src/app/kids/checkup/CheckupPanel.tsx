@@ -7,7 +7,9 @@ import { checkupRests } from "@/diagnosis/checkup-today";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { restingMessagesFor } from "@/i18n/resting";
 import { childSteps } from "@/diagnosis/child-steps";
-import type { SkillPlan, StepKind } from "@/diagnosis/report";
+import type { OpenPlan } from "@/diagnosis/held-steps";
+import type { StepKind } from "@/diagnosis/report";
+import { heldLessonMessagesFor } from "@/i18n/held-lesson";
 import { startCheckupAction, startStepAction } from "./actions";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
 import sk from "@/components/sketch/sketch.module.css";
@@ -76,16 +78,18 @@ export async function CheckupPanel({
             : t.stepRetest;
 
   // A short, kind note on why this round (Stage 24d). Never "you failed" or a label.
-  const whyNote = (p: SkillPlan) =>
-    p.why === "once_more"
-      ? t.whyOnceMore
-      : p.why === "another_way"
-        ? t.whyAnotherWay
-        : p.why === "fell_back"
-          ? t.whyFellBack
-          : p.why === "go_back" && p.stepBackFor
-            ? t.whyGoBack(language === "af" ? p.stepBackFor.childNameAf : p.stepBackFor.childName)
-            : null;
+  const whyNote = (p: OpenPlan) =>
+    p.lessonHeld
+      ? heldLessonMessagesFor(language).why
+      : p.why === "once_more"
+        ? t.whyOnceMore
+        : p.why === "another_way"
+          ? t.whyAnotherWay
+          : p.why === "fell_back"
+            ? t.whyFellBack
+            : p.why === "go_back" && p.stepBackFor
+              ? t.whyGoBack(language === "af" ? p.stepBackFor.childNameAf : p.stepBackFor.childName)
+              : null;
 
   const hasNext =
     plans.some((p) => p.steps.some((s) => s.status === "next")) ||

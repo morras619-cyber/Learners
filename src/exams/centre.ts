@@ -22,6 +22,7 @@ import {
 } from "./practice-test";
 import { examBlueprint, examChoices, startExam } from "./practice-exam";
 import { restingTopics } from "./resting";
+import { checkOfferToday } from "./where-are-we";
 
 type Learner = Parameters<typeof startPracticeTest>[1];
 type Opts = { allowDraftContent: boolean; now?: Date };
@@ -35,6 +36,15 @@ export const COMING_DAYS = 28;
  */
 export const canChooseTest = (learner: { gradeNumber: number }) =>
   learner.gradeNumber >= WRITTEN_MIN_GRADE;
+
+/**
+ * A recorded test in Grades 1 to 3 is never a card without a button (#105): with no short check to
+ * offer now, the way to Learn stands there.
+ */
+export const wayToLearn = (
+  learner: { gradeNumber: number },
+  offer: { canTest: boolean; check: unknown },
+) => !canChooseTest(learner) && !offer.canTest && !offer.check;
 
 /** The front page: recorded tests, tests to carry on with, every subject, finished tests. */
 export async function examCentre(db: Db, learner: Learner, opts: Opts) {
@@ -61,6 +71,11 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     mine.carryOn.flatMap((t) => t.topicIds),
     opts.now,
   );
+  /** Grades 1 to 3: the short check while it is offered, else the way to Learn. */
+  const young = async (eventId: string) => {
+    const check = canChooseTest(learner) ? null : await checkOfferToday(db, learner, eventId, opts);
+    return { check, toLearn: wayToLearn(learner, { canTest: false, check }) };
+  };
   const coming = [];
   for (const e of recorded)
     coming.push({
@@ -68,6 +83,7 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
       title: e.title,
       day: e.day,
       subjectCode: e.subject?.code ?? null,
+      ...(await young(e.id)),
       canTest:
         canChooseTest(learner) &&
         !e.topics.some((t) => resting.has(t.id)) &&
