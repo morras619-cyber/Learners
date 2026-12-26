@@ -9,6 +9,7 @@
  */
 import { formatNumber as f } from "../numbers";
 import type { Scene, Step, Token } from "../tutor";
+import type { Visual } from "../visuals";
 import {
   equationIn,
   equationOf,
@@ -18,17 +19,143 @@ import {
   type Option,
 } from "./wrong-ideas";
 
+type BarGraph = Extract<Visual, { kind: "barGraph" }>;
+type Pictograph = Extract<Visual, { kind: "pictograph" }>;
+
+/**
+ * What the step points at in its picture, when the picture itself does not change: "this row",
+ * "the jumps", "the part that is left". `text` is only what the step says too.
+ */
+export type Mark =
+  /** Number line: the start, where you land, the jumps counted, the way still to go, all of it. */
+  | { on: "start" | "land" | "count" }
+  | { on: "far" | "span"; text: string }
+  /** Pieces of a ruler, each with its length. */
+  | { on: "spans"; spans: { from: number; to: number; text: string }[] }
+  /** Rows of dots: every row counted, one row, or a gap after row `n`. */
+  | { on: "rows"; by?: number }
+  | { on: "row"; text: string }
+  | { on: "split"; n: number }
+  /** Everything together. */
+  | { on: "all"; text: string }
+  /** A bar in parts: the white ones counted; the first; the first `n`. */
+  | { on: "rest" }
+  | { on: "one"; text: string }
+  | { on: "part"; n: number; text: string }
+  /** The same in every piece. */
+  | { on: "each"; text: string }
+  /** Area: the cell that is still open; the numbers on top together. */
+  | { on: "open" | "heads"; text: string }
+  /** Place value table: where to start, the names, the places after, what the digit is worth. */
+  | { on: "left" | "names" | "later" }
+  | { on: "worth"; text: string }
+  /** Tens and ones, each with its name under it. */
+  | { on: "called"; names: string[] }
+  /** A piece of a word. */
+  | { on: "piece"; from: number; to: number }
+  /** Columns of a table, and jumps from one column to another. */
+  | {
+      on: "cols";
+      cols: number[];
+      text?: string;
+      jumps?: { row: "top" | "bottom"; from: number; to: number; text: string }[];
+    }
+  /** Stars in rows of five: the first two rows are ten; one full row; the last number counted. */
+  | { on: "ten" | "five" };
+
 /** Pictures only this layer draws: things that grow while the child works. */
-export type Pic =
-  | Scene
+export type Pic = Drawn & { mark?: Mark };
+type Drawn =
+  | Exclude<Scene, { kind: "jumps" | "dots" }>
+  /** `first`: one row (or, after a turn, one column) in another colour, to follow it. */
+  | (Extract<Scene, { kind: "dots" }> & { first?: "row" | "col" })
+  /** `notes`: a second row under the line, one for each stop (times under minutes). */
+  | (Extract<Scene, { kind: "jumps" }> & { notes?: string[] })
   /** `total` things shared between `kids`; `rounds` have been dealt. */
   | { kind: "sharing"; total: number; kids: number; rounds: number }
   /** `total` loose things; `made` groups of `size` are made (the last may be the leftovers). */
   | { kind: "grouping"; total: number; size: number; made: number }
+  /**
+   * `count` boxes, `filled` of them with `size` dots; under each of the first `said` boxes how many
+   * there are so far. `total`: how many boxes, said once.
+   */
+  | { kind: "plates"; count: number; size: number; filled: number; said?: number; total?: string }
   /** Base-ten blocks that have not been swapped yet, or just have. */
   | { kind: "blocks"; blocks: Blocks; text: string }
   /** The area picture with a box in the next cell. */
-  | { kind: "areaGap"; rowParts: number[]; colParts: number[]; filled: number };
+  | { kind: "areaGap"; rowParts: number[]; colParts: number[]; filled: number }
+  /**
+   * A clock that shows what the step talks about: one hand in `focus`, and numbers printed round the
+   * outside at a minute mark (`at`). `counting`: the child taps those numbers one after the other.
+   */
+  | {
+      kind: "clock";
+      hour: number;
+      minute: number;
+      focus?: "short" | "long";
+      rim: { at: number; n: number }[];
+      counting?: boolean;
+      /** Rounds the long hand has made (half rounds too); `tally`: with their numbers. */
+      turns?: number;
+      tally?: boolean;
+    }
+  /** A bar for the whole and one for each part. `open`: the other part is still a "?". */
+  | {
+      kind: "parts";
+      total: number;
+      part: number;
+      open?: boolean;
+      ring?: "part" | "rest";
+    }
+  /** Two bars laid end to end; the length of both is still a "?". */
+  | { kind: "joined"; parts: { n: number; label: string }[] }
+  | { kind: "stars"; n: number }
+  /**
+   * A bar graph that points: `lit` bars are bright, the others pale; `side` jumps from line to line
+   * along the numbers; a dotted line from the top of every lit bar to the side (`guides`); its
+   * number on top (`tops`); its lines as boxes. `askBar`: the child taps the lit bar first.
+   */
+  | {
+      kind: "graph";
+      graph: BarGraph;
+      lit?: { bar: number; second: boolean }[];
+      askBar?: boolean;
+      side?: number;
+      guides?: boolean;
+      tops?: boolean;
+      boxes?: boolean;
+      key?: boolean;
+    }
+  /**
+   * A pictograph that points: bright rows; the key; pictures from `from` have no partner. A number
+   * under each picture: counted, what one is worth, or counted in that. `totals`: after the row.
+   */
+  | {
+      kind: "picto";
+      graph: Pictograph;
+      lit?: number[];
+      showKey?: boolean;
+      key?: boolean;
+      from?: number;
+      under?: "count" | "each" | "worth";
+      totals?: "count" | "value";
+    }
+  /**
+   * One piece of a bar in a graph, from line `from` to line `to`; `counted` lines are counted. The
+   * lines are counted 1, 2, 3, or in the numbers of the graph (`worth` for each line).
+   */
+  | {
+      kind: "graphPiece";
+      graph: BarGraph;
+      bar: number;
+      second: boolean;
+      from: number;
+      to: number;
+      counted: number;
+      worth?: number;
+      /** A dotted line from the top to the number on the side. */
+      guide?: boolean;
+    };
 export type Blocks = { hundreds: number; tens: number; ones: number };
 type Of<K> = Extract<Scene, { kind: K }>;
 
@@ -38,6 +165,9 @@ export type TapAsk =
   | "deal"
   | "group"
   | "row"
+  | "plate"
+  | "sayPlate"
+  | "turn"
   | "split"
   | "colour"
   | "takeColour"
@@ -58,7 +188,10 @@ export type TapAsk =
   | "right"
   | "findDigit"
   | "gap"
-  | "land";
+  | "land"
+  | "fives"
+  | "line"
+  | "side";
 
 export type Act =
   /** Nothing to do: only a better picture for this step. */
@@ -68,7 +201,7 @@ export type Act =
   /** A question about the example. `spots`: the answers are places in the picture itself. */
   | {
       kind: "pick";
-      ask: "box" | "digit" | "differ" | "find" | "near";
+      ask: "box" | "digit" | "differ" | "find" | "near" | "bar";
       /** The step's own question, when it asks one. */
       question?: string;
       pic: Pic;
@@ -78,8 +211,21 @@ export type Act =
       after: Pic;
     };
 
-/** A step of a sharing story says how many children share, so the picture is dealing, not grouping. */
-export type DoStep = Step & { share?: number };
+export type DoStep = Step & {
+  /** A sharing story: how many children share, so the picture is dealing, not grouping. */
+  share?: number;
+  /** A better picture than `scene`, which only this layer can draw. */
+  draw?: Pic;
+  /** Another number or another look, not a change to the picture before: nothing goes away. */
+  fresh?: boolean;
+};
+export const pictureOf = (s: DoStep): Pic => s.draw ?? s.scene;
+/** The picture without what the step points at: that comes when the thing is done. */
+function bare(pic: Pic): Pic {
+  const rest = { ...pic };
+  delete rest.mark;
+  return rest;
+}
 
 export const MAX_TAPS = 5;
 /** After this many the child has seen how it goes; the rest fills itself in. */
@@ -167,7 +313,7 @@ function barFrames(from: Of<"bar">, to: Of<"bar">): Pic[] {
 }
 
 type Sticks = { tens: number; ones: number };
-const sticksOf = (s: Scene | undefined): Sticks | null =>
+const sticksOf = (s: Pic | undefined): Sticks | null =>
   s?.kind === "visual" && s.visual.kind === "bundles" && !s.visual.hundreds ? s.visual : null;
 const sticks = (tens: number, ones: number): Pic => ({
   kind: "visual",
@@ -318,7 +464,7 @@ function rulerAct(at: number, was: Of<"ruler">, now: Of<"ruler">): Found | null 
 }
 
 /** A row of numbers in counting order, with some of them lit up. */
-function track(s: Scene | undefined) {
+function track(s: Pic | undefined) {
   if (s?.kind !== "lines" || s.lines.length !== 1) return null;
   const nums = s.lines[0].map((t) => whole(t.text));
   if (nums.length < 2 || nums.some((n, i) => n === null || (i > 0 && n !== nums[i - 1]! + 1)))
@@ -329,7 +475,7 @@ function track(s: Scene | undefined) {
   };
 }
 
-function trackAct(at: number, was: Scene | undefined, s: Step): Found | null {
+function trackAct(at: number, was: Pic | undefined, s: Step): Found | null {
   const [a, b] = [track(was), track(s.scene)];
   if (!a || !b || s.scene.kind !== "lines") return null;
   const fresh = b.lit.filter((i) => !a.lit.includes(i));
@@ -395,7 +541,7 @@ const box = (at: number, options: Option[] | null, pic: Pic, after: Pic, weight:
     },
   };
 
-function linesAct(at: number, was: Scene | undefined, s: Step, earlier: number[]): Found | null {
+function linesAct(at: number, was: Pic | undefined, s: Step, earlier: number[]): Found | null {
   const now = s.scene as Of<"lines">;
   const before = was?.kind === "lines" ? was.lines : [];
   const [a, b] = [placesIn(before[0]), placesIn(now.lines[0])];
@@ -460,7 +606,7 @@ function linesAct(at: number, was: Scene | undefined, s: Step, earlier: number[]
   return null;
 }
 
-function visualAct(at: number, was: Scene | undefined, s: Scene): Found | null {
+function visualAct(at: number, was: Pic | undefined, s: Pic): Found | null {
   const [a, b] = [sticksOf(was), sticksOf(s)];
   if (a && b) return sticksAct(at, a, b);
   if (was?.kind !== "visual" || s.kind !== "visual") return null;
@@ -480,8 +626,31 @@ function visualAct(at: number, was: Scene | undefined, s: Scene): Found | null {
 /** What could be done at step `i`, from the picture before it. */
 function find(steps: DoStep[], pics: Pic[], i: number): Found | null {
   const s = steps[i];
-  const now = s.scene;
-  const was = steps[i - 1].scene;
+  if (s.fresh) return null;
+  const now = bare(pictureOf(s));
+  if (now.kind === "graph" && now.askBar && now.lit) {
+    const { bar } = now.lit[0];
+    const after = pics[i];
+    return {
+      at: i,
+      weight: 5,
+      act: {
+        kind: "pick",
+        ask: "bar",
+        question: s.say.replace(/\. .*$/, "."),
+        pic: { ...now, lit: undefined },
+        options: now.graph.bars.map((b, k) => ({
+          text: b.label,
+          ...(k === bar ? {} : { why: "otherBar" as const, n: b.label }),
+        })),
+        right: bar,
+        spots: true,
+        after,
+      },
+    };
+  }
+  if (i === 0) return null;
+  const was = bare(pictureOf(steps[i - 1]));
   const pic = pics[i];
   const before = pics[i - 1];
   if (pic.kind === "sharing") {
@@ -508,18 +677,75 @@ function find(steps: DoStep[], pics: Pic[], i: number): Found | null {
   }
   switch (now.kind) {
     case "jumps": {
-      const from = was.kind === "jumps" && same(was.stops, now.stops) ? was.shown : 0;
+      const before = was.kind === "jumps" && same(was.stops, now.stops) ? was : null;
+      const from = before?.shown ?? 0;
       const end = now.stops.length - 1;
+      // An end that the child knows stays printed; only an end that is looked for is a "?".
+      const hidden = before ? before.hideLast : now.shown === end || now.hideLast;
       return now.shown > from
         ? tap(
             i,
             "jump",
-            upTo(from, now.shown).map((shown) => ({ ...now, shown, hideLast: shown < end })),
+            upTo(from, now.shown).map((shown) => ({
+              ...now,
+              shown,
+              hideLast: hidden && shown < end,
+            })),
+          )
+        : null;
+    }
+    case "clock":
+      return now.counting && now.rim.length > 1
+        ? tap(
+            i,
+            "fives",
+            upTo(0, now.rim.length).map((k) => ({ ...now, rim: now.rim.slice(0, k) })),
+            2,
+          )
+        : null;
+    case "graph":
+      return now.side
+        ? tap(
+            i,
+            "side",
+            upTo(0, now.side).map((side) => ({ ...now, side })),
+            2,
+          )
+        : null;
+    case "graphPiece":
+      return now.counted > 0 && !now.guide
+        ? tap(
+            i,
+            "line",
+            upTo(0, now.counted).map((counted) => ({ ...now, counted })),
+            2,
+          )
+        : null;
+    case "plates": {
+      if (was.kind !== "plates") return null;
+      const said = now.said ?? 0;
+      if (now.filled > was.filled)
+        return tap(
+          i,
+          "plate",
+          upTo(was.filled, now.filled).map((filled) => ({ ...now, filled })),
+          2,
+          now.size,
+        );
+      return said > (was.said ?? 0)
+        ? tap(
+            i,
+            "sayPlate",
+            upTo(was.said ?? 0, said).map((x) => ({ ...now, said: x })),
+            2,
+            now.size,
           )
         : null;
     }
     case "dots": {
       const { rows, cols, splitAt } = now;
+      if (was.kind === "dots" && rows !== cols && was.rows === cols && was.cols === rows)
+        return tap(i, "turn", [was, now], 2);
       if (was.kind !== "dots")
         return tap(
           i,
@@ -566,7 +792,7 @@ function find(steps: DoStep[], pics: Pic[], i: number): Found | null {
 
 /** The picture of every step. Sharing and grouping get a picture that can be acted out. */
 function picturesOf(steps: DoStep[]): Pic[] {
-  const pics: Pic[] = steps.map((s) => s.scene);
+  const pics = steps.map(pictureOf);
   for (let i = 0; i < steps.length;) {
     const s = steps[i].scene;
     if (s.kind !== "groups") {
@@ -618,8 +844,8 @@ export type ActOptions = {
 };
 
 /**
- * What the child does at each step; null: look and go on. The first step is always shown, and so is
- * the first of several alike (the first jump, the first round): I show you, then we do it together.
+ * What the child does at each step; null: look and go on. The first step is shown (only in a graph
+ * the child can find the bar that is asked), and so is the first of several alike (the first jump, the first round): I show you, then we do it together.
  */
 export function actsFor(
   steps: DoStep[],
@@ -628,7 +854,7 @@ export function actsFor(
 ): (Act | null)[] {
   const pics = picturesOf(steps);
   const all = steps
-    .map((_, i) => (i === 0 || (yours && i === steps.length - 1) ? null : find(steps, pics, i)))
+    .map((_, i) => (yours && i === steps.length - 1 ? null : find(steps, pics, i)))
     .filter((x): x is Found => x !== null);
   const best = (list: Found[], count: number) =>
     [...list].sort((a, b) => b.weight - a.weight || a.at - b.at).slice(0, count);
@@ -645,9 +871,12 @@ export function actsFor(
   return steps.map((s, i) => {
     const act = chosen.find((x) => x.at === i)?.act;
     if (!act) return same(pics[i], s.scene) ? null : { kind: "look", pic: pics[i] };
-    if (act.kind === "pick") return act;
+    // What the step points at is shown when the child has done it.
+    const finish = (p: Pic) => (same(p, bare(pics[i])) ? pics[i] : p);
+    if (act.kind === "pick") return { ...act, after: finish(act.after) };
     // Grade 7 does a thing once, not piece by piece.
-    const frames = grade >= 7 ? [act.frames[0], act.frames[act.frames.length - 1]] : act.frames;
+    const end = finish(act.frames[act.frames.length - 1]);
+    const frames = [...(grade >= 7 ? act.frames.slice(0, 1) : act.frames.slice(0, -1)), end];
     const all = frames.length - 1;
     return { ...act, frames, taps: all > MAX_TAPS ? TAPS_WHEN_MANY : all };
   });

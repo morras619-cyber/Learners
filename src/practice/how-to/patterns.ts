@@ -20,7 +20,7 @@ import {
   upTo,
 } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { blocks, chart, openJumps, ruler, words2, yours } from "./kit-2";
+import { blocks, chart, openJumps, point, ruler, words2, yours } from "./kit-2";
 
 export type Rule = { kind: "difference" | "ratio" | "growing"; by: number };
 
@@ -151,22 +151,22 @@ export function howToPattern(s: Setting): HowTo | null {
     const by = [b - a, c - b, d - c];
     const nextBy = by[2] + 1;
     const sum = `${f(d)} + ${f(nextBy)} = ${f(next)}`;
-    const two = (last: string): Scene =>
+    const two = (last: string, more = last !== "□"): Scene =>
       lines(
         [...shown.map((x) => tok(x)), tok(last)],
-        by.concat(last === "□" ? [] : [nextBy]).map((x) => tok(`+${f(x)}`, "tens")),
+        by.concat(more ? [nextBy] : []).map((x) => tok(`+${f(x)}`, "tens")),
       );
     return out(
       [
         say(w.look(f(a), f(b)), jumps(row, 1)),
         say(w.grows(f(a), f(b), f(c), f(d), by.map(f).join(", ")), jumps(row, 3)),
-        say(w.growsNext(f(nextBy)), jumps(row, 3)),
+        point(say(w.growsNext(f(nextBy)), jumps(row, 3)), { on: "far", text: `+${f(nextBy)}` }),
         say(w.growsSum(sum), jumps(row)),
         yours(w.yoursGrows),
       ],
       [
         say(w.under2, two("□")),
-        say(w.row2(by.map(f).join(", "), f(nextBy)), two("□")),
+        say(w.row2(by.map(f).join(", "), f(nextBy)), two("□", true)),
         say(w.growsSum(sum), two(f(next))),
         yours(w.yoursGrows),
       ],
@@ -190,7 +190,22 @@ export function howToPattern(s: Setting): HowTo | null {
     if (every.length <= 21 && !every.includes(mine))
       return out(steps, [
         say(w.all(f(a), f(past[past.length - 1])), track(past, shown)),
-        say(w.skip(size - 1), track(past, shown)),
+        say(
+          w.skip(size - 1),
+          // The numbers left out in the first jump get a colour of their own.
+          lines(
+            past.map((x) =>
+              tok(
+                x,
+                shown.includes(x)
+                  ? "answer"
+                  : x > Math.min(a, b) && x < Math.max(a, b)
+                    ? "tens"
+                    : "muted",
+              ),
+            ),
+          ),
+        ),
         say(w.goOn(f(size - 1), f(next)), track(every, row)),
         yours(w.yoursAll),
       ]);
@@ -283,7 +298,7 @@ export function howToChain(s: Setting): HowTo | null {
   return out(
     [
       first,
-      say(w.more(up, f(row[p]), f(row[p + 1]), f(size)), wide(withBox, [p, p + 1])),
+      say(w.more(up, f(row[p]), f(row[p + 1]), f(size)), openJumps([row[p], row[p + 1]])),
       say(
         w.into(f(before), `${f(before)} ${sign} ${f(size)} = ${f(answer)}`),
         openJumps([before, answer]),
@@ -296,12 +311,21 @@ export function howToChain(s: Setting): HowTo | null {
     ],
     [
       say(
-        w.middle(f(lo), f(hi)),
+        w.middle(f(before), f(after)),
         ruler(lo, hi, [...ends, { at: (lo + hi) / 2, label: "□", tone: "answer" }]),
       ),
-      say(
-        w.apart(f(hi - lo), f(size)),
-        ruler(lo, hi, [...ends, { at: (lo + hi) / 2, label: "□", tone: "answer" }]),
+      point(
+        say(
+          w.apart(f(hi - lo), f(size)),
+          ruler(lo, hi, [...ends, { at: (lo + hi) / 2, label: "□", tone: "answer" }]),
+        ),
+        {
+          on: "spans",
+          spans: [
+            { from: lo, to: (lo + hi) / 2, text: f(size) },
+            { from: (lo + hi) / 2, to: hi, text: f(size) },
+          ],
+        },
       ),
       say(
         w.fromMiddle(`${f(lo)} + ${f(size)} = ${f(answer)}`),
@@ -352,12 +376,26 @@ export function howToTable(s: Setting): HowTo | null {
   const top = say(w.outputs(list(outputs), f(a)), openJumps(outputs));
   const byRule = [
     top,
-    say(w.soTimes(f(a)), rows(null)),
-    say(
-      b ? w.testAdd(`1 × ${f(a)} = ${f(a)}`, f(at(1)), f(b)) : w.test(`1 × ${f(a)} = ${f(a)}`),
-      rows(null),
+    point(say(w.soTimes(f(a)), rows(null)), {
+      on: "cols",
+      cols: [0, 1],
+      jumps: [
+        { row: "top", from: 0, to: 1, text: "+1" },
+        { row: "bottom", from: 0, to: 1, text: `+${f(a)}` },
+      ],
+    }),
+    point(
+      say(
+        b ? w.testAdd(`1 × ${f(a)} = ${f(a)}`, f(at(1)), f(b)) : w.test(`1 × ${f(a)} = ${f(a)}`),
+        rows(null),
+      ),
+      { on: "cols", cols: [0], text: work(1) },
     ),
-    say(w.testLast(work(check)), rows(null)),
+    point(say(w.testLast(work(check)), rows(null)), {
+      on: "cols",
+      cols: [check - 1],
+      text: work(check),
+    }),
     say(w.use(f(x), work(x)), rows(f(at(x)))),
     yours(w.yoursRule),
   ];
@@ -365,8 +403,19 @@ export function howToTable(s: Setting): HowTo | null {
   const byStep = far
     ? [
         top,
-        say(w.howFar("4", f(x), f(k)), rows(null)),
-        say(w.farUp(`${f(k)} × ${f(a)} = ${f(k * a)}`), rows(null)),
+        point(say(w.howFar("4", f(x), f(k)), rows(null)), {
+          on: "cols",
+          cols: [3, 4],
+          jumps: [{ row: "top", from: 3, to: 4, text: `+${f(k)}` }],
+        }),
+        point(say(w.farUp(`${f(k)} × ${f(a)} = ${f(k * a)}`), rows(null)), {
+          on: "cols",
+          cols: [3, 4],
+          jumps: [
+            { row: "top", from: 3, to: 4, text: `+${f(k)}` },
+            { row: "bottom", from: 3, to: 4, text: `+${f(k * a)}` },
+          ],
+        }),
         say(w.farAdd(`${f(at(4))} + ${f(k * a)} = ${f(at(x))}`), openJumps([at(4), at(x)])),
         yours(w.yoursFar),
       ]

@@ -59,6 +59,7 @@ function* lessons(times = 1): Generator<Case> {
               choices: own.type === "multiple_choice" ? own.choices : undefined,
               answer: base.own,
               says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
+              visual: own.visual,
             },
             params,
             grade,
@@ -68,7 +69,7 @@ function* lessons(times = 1): Generator<Case> {
           });
           if (drafted) {
             yield { ...base, steps: drafted.steps, yours: true };
-            yield { ...base, steps: drafted.another, yours: true };
+            if (drafted.another.length) yield { ...base, steps: drafted.another, yours: true };
           }
         }
 }
@@ -86,7 +87,8 @@ describe("every lesson", () => {
       const acts = actsFor(steps, grade, { ask, yours });
       const where = `${c.key} grade ${grade} ${c.lang}`;
       expect(acts.length).toBe(steps.length);
-      expect(doing(acts[0]), where).toBe(false); // first: I show you
+      // First: I show you. Only in a bar graph the child can find the bar that is asked.
+      if (doing(acts[0])) expect(acts[0], where).toMatchObject({ kind: "pick", ask: "bar" });
       if (yours) expect(doing(acts[acts.length - 1]), where).toBe(false); // last: the child's own
       expect(acts.filter(doing).length, where).toBeLessThanOrEqual(maxActs(grade));
       const picks = acts.filter((a) => a?.kind === "pick");
@@ -107,6 +109,12 @@ describe("every lesson", () => {
         }
         questions++;
         const texts = a.options.map((o) => plain(o.text));
+        if (a.ask === "bar" && a.pic.kind === "graph") {
+          // Every bar can be tapped; before that no bar is lit, and the reply names the wrong one.
+          expect(texts, where).toEqual(a.pic.graph.bars.map((b) => plain(b.label)));
+          expect(a.pic.lit, where).toBeUndefined();
+          for (const o of a.options) if (o.why) expect(o.n).toBe(o.text);
+        }
         expect(a.options.length, where).toBeGreaterThanOrEqual(2);
         expect(
           a.options.findIndex((o) => !o.why),
@@ -244,6 +252,46 @@ describe("one kind at a time", () => {
       ask: "makeTen",
       frames: [{ blocks: { tens: 0, ones: 12 } }, { blocks: { tens: 1, ones: 2 } }],
     });
+  });
+
+  it("another number is a new picture: nothing is 'taken away' to get there", () => {
+    const sticks = (tens: number, ones: number): Scene => ({
+      kind: "visual",
+      visual: { kind: "bundles", tens, ones },
+    });
+    const two = [say("Make 15.", sticks(1, 5)), say("Make 5.", sticks(0, 5), { fresh: true })];
+    expect(act(two, 1)).toBeNull();
+    // In every real lesson: sticks are only taken away where something is taken away.
+    for (const { key, steps, grade, yours } of lessons())
+      if (["compare-symbol", "expand-number", "number-names"].includes(key))
+        for (const a of actsFor(steps, grade, { yours }))
+          expect(a && a.kind === "tap" ? a.ask : "", key).not.toMatch(/^take/);
+  });
+
+  it("an end of the line that the child knows stays printed; one we look for is a '?'", () => {
+    const line = (shown: number, hideLast: boolean): Scene => ({
+      kind: "jumps",
+      stops: [93, 97, 100],
+      labels: ["+4", "+3"],
+      shown,
+      hideLast,
+    });
+    const hidden = (list: Step[], i: number) => {
+      const a = act(list, i);
+      return a?.kind === "tap"
+        ? a.frames.map((p) => p.kind === "jumps" && p.hideLast === true)
+        : null;
+    };
+    expect(hidden([say("a", line(0, false)), say("b", line(2, false))], 1)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+    expect(hidden([say("a", line(0, true)), say("b", line(2, false))], 1)).toEqual([
+      true,
+      true,
+      false,
+    ]);
   });
 
   it("shows the blocks that are left, place by place", () => {

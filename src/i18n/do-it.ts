@@ -26,6 +26,9 @@ const en = {
     deal: () => "Tap the pile. Give everyone 1 more.",
     group: (n) => `Tap to make a group of ${n}.`,
     row: (n) => `Tap to put down a row of ${n}.`,
+    plate: (n) => `Tap the empty box. Put in ${n}.`,
+    sayPlate: (n) => `Tap the next box. Count in ${n}s.`,
+    turn: () => "Tap the dots to turn them.",
     split: () => "Tap the dots to split them.",
     colour: (n) => (n === "1" ? "Tap the bar. Colour 1 part." : `Tap the bar. Colour ${n} parts.`),
     takeColour: (n) =>
@@ -49,6 +52,9 @@ const en = {
     findDigit: (n) => `Find the ${n}. Tap it.`,
     gap: () => "Tap the gap.",
     land: () => "Tap where you land.",
+    fives: () => "Count in 5s. Tap the next number.",
+    line: () => "Count the lines. Tap the next one.",
+    side: () => "Look at the numbers on the side. Tap the next one.",
   } satisfies Record<TapAsk, (n: S) => S>,
 
   pick: {
@@ -56,6 +62,8 @@ const en = {
     digit: "Tap the digit.",
     differ: "Start at the left. Tap the first place where the digits are different.",
     find: "Keep counting. Tap your next number.",
+    /** After "Find Pears at the bottom." */
+    bar: "Tap its bar.",
     near: (n: S) => `Which one is ${n} closer to? Tap it.`,
   },
   /** Added to the step's own question when the answer is in the picture. */
@@ -81,6 +89,7 @@ const en = {
     countUp: (n, m) => `Count up from 0. You say ${n} before ${m}. So ${n} is smaller.`,
     half: (n, m) => `Halfway is ${m}. On which side of halfway is ${n}?`,
     notNext: () => "Go one number at a time. Read the question at the top again.",
+    otherBar: (n) => `That is the bar of ${n}. Look at the names under the bars.`,
   } satisfies Record<Why, Reply>,
 
   picture: {
@@ -88,6 +97,9 @@ const en = {
       `Children: ${kids}. Each has ${each}. Still in the pile: ${left}.`,
     blocks: (h: S, t: S, o: S) => `Blocks. Hundreds: ${h}. Tens: ${t}. Ones: ${o}.`,
     dots: (n: S) => `Loose dots: ${n}.`,
+    plates: (all: S, full: S, size: S) =>
+      `Boxes: ${all}. Full: ${full}. Dots in a full box: ${size}.`,
+    said: (run: S) => `Counted: ${run}.`,
   },
 };
 
@@ -106,6 +118,9 @@ const af: DoItMessages = {
     deal: () => "Tik op die hopie. Gee vir elkeen nog 1.",
     group: (n) => `Tik om 'n groep van ${n} te maak.`,
     row: (n) => `Tik om 'n ry van ${n} neer te sit.`,
+    plate: (n) => `Tik op die leë boks. Sit ${n} in.`,
+    sayPlate: (n) => `Tik op die volgende boks. Tel in ${n}'s.`,
+    turn: () => "Tik op die kolletjies om hulle te draai.",
     split: () => "Tik op die kolletjies om hulle te verdeel.",
     colour: (n) =>
       n === "1" ? "Tik op die staaf. Kleur 1 deel in." : `Tik op die staaf. Kleur ${n} dele in.`,
@@ -130,6 +145,9 @@ const af: DoItMessages = {
     findDigit: (n) => `Soek die ${n}. Tik daarop.`,
     gap: () => "Tik op die gaping.",
     land: () => "Tik waar jy land.",
+    fives: () => "Tel in 5'e. Tik op die volgende getal.",
+    line: () => "Tel die lyne. Tik op die volgende een.",
+    side: () => "Kyk na die getalle aan die kant. Tik op die volgende een.",
   },
 
   pick: {
@@ -137,6 +155,7 @@ const af: DoItMessages = {
     digit: "Tik op die syfer.",
     differ: "Begin links. Tik op die eerste plek waar die syfers verskil.",
     find: "Tel verder. Tik op jou volgende getal.",
+    bar: "Tik op sy staaf.",
     near: (n) => `Naaste aan watter een is ${n}? Tik daarop.`,
   },
   tapIt: "Tik daarop.",
@@ -161,6 +180,7 @@ const af: DoItMessages = {
     countUp: (n, m) => `Tel van 0 af. Jy sê ${n} voor ${m}. Dus is ${n} kleiner.`,
     half: (n, m) => `Halfpad is ${m}. Aan watter kant van halfpad is ${n}?`,
     notNext: () => "Gaan een getal op 'n slag. Lees weer die vraag bo.",
+    otherBar: (n) => `Dit is die staaf van ${n}. Kyk na die name onder die stawe.`,
   },
 
   picture: {
@@ -168,6 +188,8 @@ const af: DoItMessages = {
       `Kinders: ${kids}. Elkeen het ${each}. Nog in die hopie: ${left}.`,
     blocks: (h, t, o) => `Blokkies. Honderde: ${h}. Tiene: ${t}. Ene: ${o}.`,
     dots: (n) => `Los kolletjies: ${n}.`,
+    plates: (all, full, size) => `Bokse: ${all}. Vol: ${full}. Kolletjies in 'n vol boks: ${size}.`,
+    said: (run) => `Getel: ${run}.`,
   },
 };
 

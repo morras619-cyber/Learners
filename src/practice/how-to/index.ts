@@ -11,7 +11,7 @@
  *
  * CAPS pages in the lesson files are pages of the PDF file (the printed number is 4 or 5 lower).
  */
-import type { Step } from "../tutor";
+import type { DoStep } from "./act";
 import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToReadClock, howToTimePassed } from "./clock";
@@ -30,6 +30,7 @@ import { howToNeighbours } from "./neighbours";
 import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
+import { howToTimes } from "./times";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -53,6 +54,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "read-pictograph": howToPictograph,
   "percent-of": howToPercent,
   "time-interval": howToTimeInterval,
+  "times-table": howToTimes,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
@@ -62,7 +64,7 @@ export const HOW_TO_KINDS = Object.keys(DRAFTS);
  */
 export const SAYS_BOTH_WAYS = ["compare-symbol"];
 
-const calm = (steps: Step[]): Step[] =>
+const calm = (steps: DoStep[]): DoStep[] =>
   steps.map((s, i) => ({ ...s, mood: i === steps.length - 1 ? "happy" : "thinking" }));
 
 /** The draft lesson for this kind of question, or null: then the template's own lesson is used. */

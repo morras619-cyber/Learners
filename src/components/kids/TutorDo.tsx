@@ -15,25 +15,85 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
 import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
+import { howTo2For } from "@/i18n/how-to-2";
 import { formatNumber as f } from "@/practice/numbers";
 import { placeShortOf } from "@/practice/place-names";
-import { actsFor, blocksOf, type Act, type HandsOn, type Pic } from "@/practice/how-to/act";
-import type { Step } from "@/practice/tutor";
+import {
+  actsFor,
+  blocksOf,
+  pictureOf,
+  type Act,
+  type DoStep,
+  type HandsOn,
+  type Pic,
+} from "@/practice/how-to/act";
+import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
 import { describeScene } from "./scene-words";
 import type { TutorBuddy } from "./Tutor";
 import { AnswerKeys, Picture } from "./TutorPics";
+import { OwnPicture } from "./OwnPicture";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
 /** The rest of a long count goes by itself, slowly enough to follow. */
 const NEXT_FRAME_MS = 420;
 
+/** The picture in words, and what the step points at in it. */
 export function describePic(pic: Pic, language: string, sayOnes: boolean): string {
+  const words = picWords(pic, language, sayOnes);
+  const { mark } = pic;
+  const texts = !mark
+    ? []
+    : mark.on === "spans"
+      ? mark.spans.map((x) => x.text)
+      : mark.on === "called"
+        ? mark.names
+        : mark.on === "cols"
+          ? [...(mark.jumps ?? []).map((x) => x.text), ...(mark.text ? [mark.text] : [])]
+          : "text" in mark && mark.text
+            ? [mark.text]
+            : [];
+  const { shown } = howTo2For(messagesFor(language)).picture;
+  return texts.length ? `${words} ${shown(texts.join(", "))}` : words;
+}
+function picWords(pic: Pic, language: string, sayOnes: boolean): string {
   const p = doItMessagesFor(language).picture;
   const inBlocks = (b: { hundreds: number; tens: number; ones: number }) =>
     p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
+  const more = howTo2For(messagesFor(language)).picture;
   switch (pic.kind) {
+    case "clock": {
+      const { hour, minute, rim } = pic;
+      const clock = { kind: "clock" as const, hour, minute };
+      const words = describeScene({ kind: "visual", visual: clock }, language);
+      return rim.length ? `${words} ${more.rim(rim.map((x) => f(x.n)).join(", "))}` : words;
+    }
+    case "parts":
+      return more.parts(f(pic.total), f(pic.part), pic.open ? "?" : f(pic.total - pic.part));
+    case "joined":
+      return more.joined(pic.parts.map((x) => x.label).join(", "));
+    case "stars":
+      return describeScene(
+        { kind: "visual", visual: { kind: "objects", count: pic.n, thing: "star" } },
+        language,
+      );
+    case "graph":
+    case "picto":
+      return describeScene({ kind: "visual", visual: pic.graph }, language);
+    case "graphPiece": {
+      const { graph, bar, counted, from, worth } = pic;
+      const words = describeScene({ kind: "visual", visual: graph }, language);
+      const run = Array.from({ length: counted }, (_, i) =>
+        f(worth ? (from + i + 1) * worth : i + 1),
+      );
+      return run.length ? `${words} ${more.piece(graph.bars[bar].label, run.join(", "))}` : words;
+    }
+    case "jumps": {
+      const words = describeScene(pic, language);
+      const seen = pic.notes?.slice(0, pic.shown + 1);
+      return seen ? `${words} ${more.times(seen.join(", "))}` : words;
+    }
     case "sharing":
       return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
     case "grouping": {
@@ -41,6 +101,12 @@ export function describePic(pic: Pic, language: string, sayOnes: boolean): strin
       const loose = pic.total - done;
       const groups = describeScene({ kind: "groups", total: done, size: pic.size }, language);
       return [pic.made > 0 ? groups : "", loose > 0 ? p.dots(f(loose)) : ""].join(" ").trim();
+    }
+    case "plates": {
+      const { count, filled, size, said = 0, total } = pic;
+      const run = Array.from({ length: said }, (_, i) => f((i + 1) * size)).join(", ");
+      const words = p.plates(f(count), f(filled), f(size));
+      return run || total ? `${words} ${p.said(run || total!)}` : words;
     }
     case "blocks":
       return `${pic.text}. ${inBlocks(pic.blocks)}`;
@@ -74,6 +140,8 @@ export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessage
       return `${q} ${words.tapIt}`;
     case "find":
       return q ? `${q} ${words.tapIt}` : words.pick.find;
+    case "bar":
+      return `${q} ${words.pick.bar}`;
     default:
       return words.pick[act.ask];
   }
@@ -82,20 +150,34 @@ export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessage
 type Props = {
   heading: string;
   prompt: string;
-  steps: Step[];
-  another?: Step[];
+  steps: DoStep[];
+  /** The second way; empty where there is none. */
+  another?: DoStep[];
   onesHeading?: string;
   buddy: TutorBuddy;
   language: string;
   handsOn: HandsOn;
   /** The child's question on the screen behind, shown again at "Now you". */
   own?: string;
+  /** The picture of that question (a clock, a graph, a table): shown again too. */
+  ownVisual?: VisualData | null;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
 
 export function TutorDo(props: Props) {
-  const { heading, prompt, another, onesHeading, buddy, language, handsOn, own, onClose } = props;
+  const {
+    heading,
+    prompt,
+    another,
+    onesHeading,
+    buddy,
+    language,
+    handsOn,
+    own,
+    ownVisual,
+    onClose,
+  } = props;
   const m = messagesFor(language);
   const ui = m.tutorUi;
   const howTo = howToMessagesFor(language);
@@ -122,15 +204,14 @@ export function TutorDo(props: Props) {
   const last = i === steps.length - 1;
   const act = acts[i];
   const todo = act && act.kind !== "look" && !done.includes(i) ? act : null;
-  const mine =
-    yours &&
-    (last ||
-      (step.scene.kind === "lines" &&
-        step.scene.lines.length === 1 &&
-        step.scene.lines[0][0]?.text === own));
+  const isOwn =
+    step.scene.kind === "lines" &&
+    step.scene.lines.length === 1 &&
+    step.scene.lines[0][0]?.text === own;
+  const mine = yours && (last || isOwn);
   const empty = step.scene.kind === "lines" && step.scene.lines.length === 0;
   const final: Pic = !act
-    ? step.scene
+    ? pictureOf(step)
     : act.kind === "look"
       ? act.pic
       : act.kind === "tap"
@@ -138,6 +219,8 @@ export function TutorDo(props: Props) {
         : act.after;
   const pic = !todo ? final : todo.kind === "tap" ? todo.frames[frame] : todo.pic;
   const wrong = todo?.kind === "pick" ? todo.options[tried[tried.length - 1]] : undefined;
+  // One size for the words of the whole lesson, both ways: they do not jump from step to step.
+  const longest = Math.max(...[...props.steps, ...(another ?? [])].map((s) => s.say.length));
   const say = !todo
     ? step.say
     : wrong?.why
@@ -297,7 +380,7 @@ export function TutorDo(props: Props) {
                 className={`relative text-left font-bold text-[#1b2540] ${
                   older
                     ? "border-brand-teal border-l-4 bg-white px-3 py-2 text-xl"
-                    : `tutor-pop rounded-[22px] bg-white p-3 ${say.length > (mine ? 60 : 75) ? "text-lg" : young ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
+                    : `tutor-pop rounded-[22px] bg-white p-3 ${Math.max(longest, say.length) > 72 ? "text-lg" : young && longest <= 60 ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
                         wrong ? "ring-[#ffc83d]" : "ring-black/5"
                       }`
                 }`}
@@ -319,7 +402,16 @@ export function TutorDo(props: Props) {
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
-            {empty ? (
+            {mine && own && ownVisual && (empty || isOwn) ? (
+              <div data-testid="own-question" className="flex w-full flex-col gap-1.5 self-stretch">
+                <p
+                  className={`text-center leading-tight font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-base" : own.length < 30 ? "text-2xl" : "text-lg"}`}
+                >
+                  <FractionText text={own} />
+                </p>
+                <OwnPicture visual={ownVisual} language={language} />
+              </div>
+            ) : empty ? (
               mine && own ? (
                 <p
                   className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-2xl" : "text-4xl"}`}
@@ -362,7 +454,7 @@ export function TutorDo(props: Props) {
             />
           )}
 
-          {last && another && !doing && (
+          {last && another && another.length > 0 && !doing && (
             <button type="button" onClick={() => restart(!second)} className={BTN_QUIET}>
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>

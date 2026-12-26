@@ -101,6 +101,7 @@ describe("the words for a picture", () => {
               choices: own.type === "multiple_choice" ? own.choices : undefined,
               answer: String(own.answer),
               says: own.facts.kind === "steps" ? own.facts.steps.map((x) => x.say) : [],
+              visual: own.visual,
             },
             params: q.params,
             grade,
