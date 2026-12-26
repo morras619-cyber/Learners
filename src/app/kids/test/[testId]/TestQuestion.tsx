@@ -21,6 +21,8 @@ import { testAnswerAction } from "../actions";
 type Props = {
   testId: string;
   index: number;
+  /** Which screen of the test this is: goes back with the answer. */
+  screen: number;
   total: number;
   type: "numeric" | "multiple_choice" | "tap" | "written";
   prompt: string;
@@ -64,6 +66,7 @@ export function TestQuestion(props: Props) {
       const r = await testAnswerAction({
         testId,
         index,
+        screen: props.screen,
         answer,
         timeTakenMs: shownAt.current === null ? undefined : performance.now() - shownAt.current,
       });

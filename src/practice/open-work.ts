@@ -5,9 +5,13 @@
  *  - A question still to come is taken out; the rest carries on.
  *  - Help still open after a wrong answer closes if it is about such a question (or its twin is
  *    one); the answer stays and the rest carries on.
- *  - The question on the screen now is never swapped for another one (an answer sent from an old
- *    screen would be marked against the wrong question). The work then ends there, with the
- *    answers already given; work with no answer yet is removed, so it can start afresh.
+ *  - The question on the screen now, in a round or a check-up: it is never swapped for another one
+ *    (an answer sent from an old screen would be marked against the wrong question). The work ends
+ *    there, with the answers already given; work with no answer yet is removed, to start afresh.
+ *  - The question on the screen now, in a test: a "Where are we?" check is offered once, so ending
+ *    it would use it up. The question goes, the rest carries on, and the plan counts the new screen
+ *    (`screens`). An answer says which screen it was given on; one from an older screen is refused
+ *    (exams/where-are-we.ts). With nothing left to ask, the test ends as above.
  *
  * Only the child's own unfinished work. No XP, no mark and no decision comes from this.
  */
@@ -23,7 +27,11 @@ export type AskedItem = {
   topicId?: string;
   skillId?: string;
 };
-type Plan = { items?: AskedItem[]; pending?: { index: number; twin?: AskedItem } };
+type Plan = {
+  screens?: number;
+  items?: AskedItem[];
+  pending?: { index: number; twin?: AskedItem };
+};
 
 export type TakenOut =
   /** Nothing to take out (or not this child's unfinished work: its own door says so). */
@@ -70,11 +78,13 @@ export async function takeOut(
     if (!closesHelp && !later.some(out)) return "nothing";
     // The question on the screen now (none while help is open) is never swapped for another.
     const onScreen = help ? undefined : later[0];
-    const left = onScreen && out(onScreen) ? [] : later.filter((i) => !out(i));
+    const swaps = !!onScreen && out(onScreen);
+    const left = swaps && work === "session" ? [] : later.filter((i) => !out(i));
     const next = {
       ...plan,
       items: [...items.slice(0, answered), ...left],
       ...(closesHelp && { pending: undefined }),
+      ...(swaps && left.length > 0 && { screens: screenOf(plan) + 1 }),
     };
     // As after any last question: finished, also while its own help is still open.
     const ends = !row.completedAt && left.length === 0;
@@ -122,3 +132,6 @@ export async function takeOut(
   return "nothing";
 }
 class Changed extends Error {}
+
+/** How often the question on the screen was taken out of this test: 0 for nearly every test. */
+export const screenOf = (plan: unknown): number => (plan as Plan | null)?.screens ?? 0;

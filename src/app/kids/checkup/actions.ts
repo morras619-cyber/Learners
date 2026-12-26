@@ -21,7 +21,8 @@ import {
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { openTogether } from "@/practice/look-together";
-import { startPlannedStep, type StepKind } from "@/diagnosis/report";
+import { startOpenStep } from "@/diagnosis/held-steps";
+import type { StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
 import { openCheckupToday, startCheckupToday } from "@/diagnosis/checkup-today";
 
@@ -50,7 +51,7 @@ export async function startStepAction(topicId: string, skillId: string, kind: St
   const { topicId: t, skillId: id } = input.data;
   // I3: a skill the teaching engine teaches has no separate steps (its journey card instead).
   if ((await journeySkillIds(getLearnerDb(), learner, t)).has(id)) redirect(`/kids/topics/${t}`);
-  const r = await startPlannedStep(getLearnerDb(), learner, t, id, input.data.kind, {
+  const r = await startOpenStep(getLearnerDb(), learner, t, id, input.data.kind, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!r.ok) redirect(`/kids/topics/${t}`);
