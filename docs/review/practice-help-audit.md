@@ -370,6 +370,17 @@ do: they are next, most used first (story sums, times tables, missing numbers, a
 - Independent check after it (a design, not built): "A box makes 12 of 4 and 15 of 5. What does the box say?"
 - Page, looked up by the writer: CAPS Intermediate Phase Mathematics p. 51 (page of the PDF file).
 
+**Story sums, made again (26 December 2026, Grades 1 to 6).** The child used to tap and read; now the child decides.
+
+- What a child may think now: "more" always means plus; the numbers go into the sum as they come; the last number
+  is the answer.
+- First way: the child sees the picture, then chooses the sum that fits the story. From Grade 4 also: do we look for
+  the whole or a part? With something left over: can each child get 1 more?
+- Second way: the number line, and then "Where do you see the answer?" It is where we landed (adding, groups), how
+  far we jumped (taking away) or how many jumps (sharing). The same line, but another answer for each kind of story.
+- Independent check after it (a design, not built): "Make up a story for 15 − 7. Now one for 15 ÷ 3."
+- Page: CAPS Intermediate Phase Mathematics p. 41 to 44 for number sentences; the CAPS specialist must still check it.
+
 **How long a lesson is.** Counted per way: each step, each tap and each question is one screen, over every kind
 with a draft lesson. A times-table example is now about as big as the child's own sum: 3 × 2 gets 2 × 5 (9 screens),
 not 4 × 10. Long runs of taps are cut short, and the rest follows by itself.

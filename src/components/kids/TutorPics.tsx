@@ -540,6 +540,11 @@ function Sharing({
                 />
               ))}
             </div>
+            {pic.mark?.on === "each" && (
+              <span className="text-2xl leading-none font-extrabold text-[#c2410c]">
+                {pic.mark.text}
+              </span>
+            )}
           </div>
         ))}
       </div>

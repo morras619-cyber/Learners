@@ -835,7 +835,14 @@ function picturesOf(steps: DoStep[]): Pic[] {
     totals.forEach((t, k) => {
       const made = Math.ceil(t / s.size);
       pics[i + k] = kids
-        ? { kind: "sharing", total, kids, rounds: Math.floor(t / kids) }
+        ? {
+            kind: "sharing",
+            total,
+            kids,
+            rounds: Math.floor(t / kids),
+            // What every child has, once that is said.
+            ...(steps[i + k].draw?.mark ? { mark: steps[i + k].draw!.mark } : {}),
+          }
         : // First the loose things; the groups are made in the next step.
           {
             kind: "grouping",

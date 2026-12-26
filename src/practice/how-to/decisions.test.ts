@@ -90,7 +90,69 @@ function flowOf(prompt: string) {
   return { start, boxes, end: (x: number) => boxes.reduce((v, box) => box(v), x) };
 }
 
+// ---------- The oldest lessons ----------
+
+/** What the example itself asks for: only its own words and numbers. */
+function storyOf(prompt: string) {
+  const p = plain(prompt);
+  const [a, b] = numbers(p);
+  const sign = /shared|gedeel/.test(p)
+    ? "÷"
+    : /bags with|sakkies met|pens at|penne teen/.test(p)
+      ? "×"
+      : / more| nog /.test(p)
+        ? "+"
+        : "−";
+  const answer = { "+": a + b, "−": a - b, "×": a * b, "÷": Math.floor(a / b) }[sign]!;
+  return { a, b, sign, answer };
+}
+
 const JUDGES: Judge[] = [
+  [
+    /^Which sum fits the story|^Watter som pas by die storie/,
+    (_, a) => {
+      const x = storyOf(a.prompt);
+      return numbers(a.o).join() === [x.a, x.b].join() && a.o.includes(` ${x.sign} `);
+    },
+  ],
+  [
+    /^What do we look for|^Wat soek ons/,
+    (_, a) => /whole|geheel/i.test(a.o) === (storyOf(a.prompt).sign === "+"),
+  ],
+  [
+    /^Which sum fits the rows|^Watter som pas by die rye/,
+    (_, a) => {
+      const x = storyOf(a.prompt);
+      return numbers(a.o).length === x.a && numbers(a.o).every((k) => k === x.b);
+    },
+  ],
+  [
+    /^How many( rand)? did each|^Hoeveel( rand)? het elke/,
+    (_, a) => n(a.o) === storyOf(a.prompt).answer,
+  ],
+  [
+    /get 1 more|nog 1 kry/,
+    (_, a) => {
+      const x = storyOf(a.prompt);
+      return /^(Yes|Ja)$/.test(a.o) === x.a % x.b >= x.b;
+    },
+  ],
+  [
+    /^Where do you see the answer|^Waar sien jy die antwoord/,
+    (_, a) => {
+      // Worked out on the line itself: where the jumps end, how long they are, how many there are.
+      const { scene } = a.step;
+      if (scene.kind !== "jumps") throw new Error("no jumps");
+      const { stops } = scene;
+      const at = /landed|geland/.test(a.o)
+        ? stops.at(-1)!
+        : /How far|Hoe ver/.test(a.o)
+          ? stops.at(-1)! - stops[0]
+          : stops.length - 1;
+      return at === storyOf(a.prompt).answer;
+    },
+  ],
+
   [
     /^How many \S+ are in \d|^Hoeveel \S+ is daar in \d/,
     (_, a) => valueOf(a.o) === measures(a.prompt).a,
@@ -239,6 +301,14 @@ const JUDGES: Judge[] = [
 
   // Older kinds, where the question alone gives the answer
   [
+    new RegExp(`biggest that still fits into ${N}|grootste wat nog in ${N} pas`),
+    (m, a) => {
+      const most = n(m[0]);
+      const fit = a.step.choose!.options.map((o) => valueOf(o.text)!).filter((x) => x <= most);
+      return same(valueOf(a.o), Math.max(...fit));
+    },
+  ],
+  [
     /Which sum fits|Watter som pas/,
     (_, a) => same(valueOf(a.o), numbers(String(a.step.say).split("=").at(-1)!)[0]),
   ],
@@ -284,6 +354,7 @@ const ALL_JUDGED = [
   "perimeter",
   "compare-measures",
   "flow-diagram",
+  "word-problem",
 ];
 /** The question is how to write it, or which part of a sum comes first, so two choices may have the same worth. */
 const ABOUT_THE_FORM =
@@ -361,7 +432,9 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
           ).toEqual([c.right]);
           const right = valueOf(c.options[c.right].text);
           const judge = JUDGES.find(([re]) => re.test(q));
-          if (!judge) open.add(q);
+          // Bigger stories go on with the lesson for × or ÷, which has questions of its own.
+          const long = kind === "word-problem" && Math.max(...numbers(lesson.prompt)) > 20;
+          if (!judge && !long) open.add(q);
           for (const [j, o] of c.options.entries()) {
             const text = plain(o.text);
             const about = `${at} / ${text}: ${plain(o.tip ?? "right")}`;
