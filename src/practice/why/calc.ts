@@ -39,7 +39,7 @@ export function addWhy(w: W, a: number, b: number): string[] {
     const [p, k] = [size(small), small / size(small)];
     const run =
       k === 1 ? `${f(big)} + ${f(p)} = ${f(big + p)}` : list(upTo(k).map((i) => big + i * p));
-    return [...turned, w.stepsOf(f(k), f(p), run, true)];
+    return [...(k === 1 ? turned : []), w.stepsOf(f(big), f(small), f(k), f(p), run, true)];
   }
   const top = Math.max(String(a).length, String(b).length);
   const places = upTo(top).map((i) => 10 ** (top - i));
@@ -53,9 +53,36 @@ export function addWhy(w: W, a: number, b: number): string[] {
     .map((p) => digit(a, p) + digit(b, p));
   const sums = places.map((p) => digit(a, p) + digit(b, p)).filter((x) => x > 0);
   return [
-    ...(both.length ? [w.samePlaces(both.join(", "))] : []),
+    // Six sums in one sentence is a wall: the big places first, then the rest.
+    ...(both.length ? [w.samePlaces(both.slice(0, both.length > 4 ? 3 : 4).join(", "))] : []),
+    ...(both.length > 4 ? [w.samePlacesOn(both.slice(3).join(", "))] : []),
     ...(both.length && alone.length ? [w.onlyOne(alone.map(f))] : []),
     ...(sums.length > 1 ? [w.together(`${plus(sums)} = ${f(a + b)}`)] : []),
+  ];
+}
+
+/** Grades 1 to 3: "First the tens: 20 + 10 = 30. Then the ones: 8 + 7 = 15." `names` from ones up. */
+export function addYoung(w: W, a: number, b: number, names: readonly string[]): string[] {
+  const [big, small] = a >= b ? [a, b] : [b, a];
+  const to = (10 - (big % 10)) % 10;
+  // Counting on, by way of the ten, or in tens: that is short already.
+  if (small <= 5 || (small <= 9 && to > 0 && to <= small)) return addWhy(w, a, b);
+  if (round(small) && big % size(small) === 0) return addWhy(w, a, b);
+  if (round(small) && small === size(small))
+    return [
+      w.stepsOf(f(big), f(small), "1", f(small), `${f(big)} + ${f(small)} = ${f(a + b)}`, true),
+    ];
+  const digit = (n: number, i: number) => Math.floor(n / 10 ** i) % 10;
+  const at = Array.from({ length: String(big).length }, (_, i) => String(big).length - 1 - i);
+  const sums = at.filter((i) => digit(a, i) && digit(b, i));
+  const each = sums.map((i) => {
+    const [x, y] = [digit(a, i) * 10 ** i, digit(b, i) * 10 ** i];
+    return { place: names[i], text: `${f(x)} + ${f(y)} = ${f(x + y)}` };
+  });
+  const pieces = at.map((i) => (digit(a, i) + digit(b, i)) * 10 ** i).filter((x) => x > 0);
+  return [
+    ...each.map((x, k) => (k ? w.young.thenPlace : w.young.firstPlace)(x.place, x.text)),
+    ...(pieces.length > 1 ? [w.together(`${plus(pieces)} = ${f(a + b)}`)] : []),
   ];
 }
 
@@ -77,7 +104,7 @@ export function subWhy(w: W, a: number, b: number): string[] {
     const p = size(b);
     const k = b / p;
     const run = k === 1 ? `${f(a)} − ${f(p)} = ${f(a - p)}` : list(upTo(k).map((i) => a - i * p));
-    return [w.stepsOf(f(k), f(p), run, false)];
+    return [w.stepsOf(f(a), f(b), f(k), f(p), run, false)];
   }
   let at = a;
   const sums = parts(b).map((x) => {
@@ -85,7 +112,11 @@ export function subWhy(w: W, a: number, b: number): string[] {
     at -= x;
     return text;
   });
-  return [w.inParts(f(b), sums.join(", "))];
+  const first = sums.length > 4 ? 3 : 4;
+  return [
+    w.inParts(f(b), sums.slice(0, first).join(", ")),
+    ...(sums.length > 4 ? [w.inPartsOn(sums.slice(first).join(", "))] : []),
+  ];
 }
 
 /** a × b, seen as a groups of b. */

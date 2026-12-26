@@ -108,12 +108,9 @@ describe.each(KINDS)("%s: every lesson", (kind) => {
               : p.is === "circle" || p.is === "text" || p.is === "count"
                 ? [p.at]
                 : [];
-          for (const [x, y] of pts) {
-            expect(x, JSON.stringify(p)).toBeGreaterThanOrEqual(0);
-            expect(x, JSON.stringify(p)).toBeLessThanOrEqual(d.w);
-            expect(y, JSON.stringify(p)).toBeGreaterThanOrEqual(0);
-            expect(y, JSON.stringify(p)).toBeLessThanOrEqual(d.h);
-          }
+          // One check for all its points: a drawing with 90 sticks has thousands.
+          const inside = pts.every(([x, y]) => x >= 0 && x <= d.w && y >= 0 && y <= d.h);
+          if (!inside) expect.fail(`off the page: ${JSON.stringify(p)}`);
         }
         for (const [x, y] of [...(d.taps ?? []), ...(d.spots ?? [])]) {
           expect(x).toBeGreaterThanOrEqual(12);

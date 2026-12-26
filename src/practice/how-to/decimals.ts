@@ -125,7 +125,9 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
   const { rng } = s;
   const w = words4(s).decimals;
   const places = Math.max(ownA.places, ownB.places, 1);
-  const uneven = ownA.places !== ownB.places;
+  // The zeros the child must fill in, and in which number: 12 − 7,8 is 12,0 − 7,8.
+  const fill = 10 ** Math.abs(ownA.places - ownB.places);
+  const short = fill === 1 ? null : ownA.places < ownB.places ? "a" : "b";
   // Is there something to carry or to open, over all the columns?
   const changes = (a: number, b: number) =>
     digitsAt(a, 9).some((d, i) => (op === "+" ? d + digitsAt(b, 9)[i] > 9 : d < digitsAt(b, 9)[i]));
@@ -137,9 +139,12 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
     let a = randomInt(rng, 3 * unit, max * unit);
     let b = randomInt(rng, 2 * unit, max * unit);
     if (op === "−" && b > a) [a, b] = [b, a];
-    // One number a digit shorter, as the child has it: then a 0 is filled in.
-    if (places > 1 && uneven) b -= b % 10;
-    if (a % 10 === 0 || (b % 10 === 0) !== (places > 1 && uneven)) return null;
+    // The same number is shorter as in the child's sum, by just as many digits.
+    if (short === "a") a -= a % fill;
+    if (short === "b") b -= b % fill;
+    const [shorter, longer] = short === "a" ? [a, b] : [b, a];
+    if (longer % 10 === 0 || (short ? fill < unit && shorter % (fill * 10) === 0 : b % 10 === 0))
+      return null;
     const c = op === "+" ? a + b : a - b;
     const [wholeA, wholeB] = [Math.floor(a / unit), Math.floor(b / unit)];
     // Something to change over only if the child has it too, a real answer, and room to count on in
@@ -149,7 +154,11 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
     );
     const fits = ownChange ? change : !changes(a, b);
     const [ra, rb] = [Math.round(a / unit), Math.round(b / unit)];
-    return fits && c % 10 !== 0 && wholeA - wholeB >= 2 && (b % unit) * (a % unit) > 0 && ra > rb
+    return fits &&
+      c % 10 !== 0 &&
+      wholeA - wholeB >= 2 &&
+      (fill === unit || (b % unit) * (a % unit) > 0) &&
+      ra > rb
       ? { a, b, c, ra, rb }
       : null;
   });
@@ -182,17 +191,22 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
       over = borrow;
     }
   }
-  const short = b % 10 === 0;
+  // The 0 that was filled in has the colour of the thing to look at.
+  const filled = (parts: Part[], number: "a" | "b") =>
+    parts.map((p) =>
+      short === number &&
+      p.is === "text" &&
+      upTo(1, places).some((i) => 10 ** (places - i) < fill && p.at[0] === xOf(-i))
+        ? { ...p, ink: "lit" as const }
+        : p,
+    );
   const sheet = drawn(
     190,
     w.altColumns(ta, op, tb),
     [
       ...small2,
-      ...inColumns(da, 48),
-      ...inColumns(db, 92).map((p) =>
-        // The 0 that was filled in has the colour of the thing to look at.
-        short && p.is === "text" && p.at[0] === xOf(-places) ? { ...p, ink: "lit" as const } : p,
-      ),
+      ...filled(inColumns(da, 48), "a"),
+      ...filled(inColumns(db, 92), "b"),
       text([xOf(String(a).length - places) - 8, 92], op, 30),
       open("line", [
         [xOf(String(a).length - places) - 20, 116],
@@ -225,13 +239,20 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
       ]),
     ),
     show(
-      `${w.under}${short ? ` ${w.fillNought(tb, decimal(b, places))}` : ` ${w.sameKind}`}`,
+      `${w.under} ${
+        short
+          ? (fill > 10 ? w.fillNoughts : w.fillNought)(
+              short === "a" ? ta : tb,
+              decimal(short === "a" ? a : b, places),
+            )
+          : w.sameKind
+      }`,
       sheet,
     ),
     show(!ownChange ? w.noChange : op === "+" ? w.carry : w.borrow, upToLit(sheet, cols), {
       tap: w.tapColumns,
     }),
-    under(show(w.fits(tc, right), upToLit(sheet, cols)), tc),
+    under(show(w.fits(tc, right), upToLit(sheet, cols)), w.close(tc, right)),
     show(w.yoursColumns),
   ];
 
@@ -277,10 +298,11 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
   }
 
   // Counting on: to the next whole number, over the whole numbers, and the last bit.
-  const up = (Math.floor(b / unit) + 1) * unit;
+  const up = Math.ceil(b / unit) * unit;
   const top = Math.floor(a / unit) * unit;
-  const stops = [b, up, top, a];
-  const at = [40, 118, 226, 304];
+  // A whole number needs no jump to get to one, or from one.
+  const stops = [...new Set([b, up, top, a])];
+  const at = stops.length === 4 ? [40, 118, 226, 304] : up === b ? [40, 220, 304] : [40, 124, 304];
   const jumps = stops.slice(1).map((v, i) => shortDecimal(v - stops[i], places));
   const line = drawn(
     160,
@@ -291,7 +313,7 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
         [326, 112],
       ]),
       ...stops.map((v, i) =>
-        text([at[i], 136], shortDecimal(v, places), 19, { from: i === 3 ? 0 : i }),
+        text([at[i], 136], shortDecimal(v, places), 19, { from: i === stops.length - 1 ? 0 : i }),
       ),
       ...jumps.flatMap((t, i): Part[] => [
         arrow(
@@ -315,8 +337,16 @@ function addOrTake(s: Setting, op: "+" | "−", ownA: Dec, ownB: Dec): HowTo | n
     steps,
     another: [
       show(w.gap(tb, ta), line),
-      show(w.jumped(shortDecimal(up, places)), upToLit(line, 3), { tap: w.tapJump }),
-      show(w.addJumps(`${jumps[1]} + ${jumps[0]} + ${jumps[2]} = ${tc}`), upToLit(line, 3)),
+      show(w.jumped(shortDecimal(stops[1], places)), upToLit(line, jumps.length), {
+        tap: w.tapJump,
+      }),
+      // The wholes first: they are easy to add the bits to.
+      show(
+        w.addJumps(
+          `${[...jumps].sort((x, y) => Number(x.includes(",")) - Number(y.includes(","))).join(" + ")} = ${tc}`,
+        ),
+        upToLit(line, jumps.length),
+      ),
       show(w.yoursGap),
     ],
   };
@@ -621,11 +651,16 @@ function timesDecimal(s: Setting, ownA: Dec, ownB: Dec): HowTo | null {
 function share(s: Setting, ownA: Dec, ownK: number): HowTo | null {
   const { rng } = s;
   const w = words4(s).decimals;
-  const places = Math.min(3, Math.max(1, ownA.places));
+  const digits = s.own.answer.split(",")[1]?.length ?? 0;
+  const places = Math.min(3, Math.max(1, ownA.places, digits));
   const unit = 10 ** places;
+  // 93 ÷ 6: the child must go on after the last digit, 93,0. Then the example must too.
+  const more = ownA.places < digits;
+  const fill = more ? 10 ** (places - ownA.places) : 1;
   const got = search(() => {
     const k = randomInt(rng, 3, 8);
-    const q = randomInt(rng, 2 * unit, 9 * unit);
+    const q = (randomInt(rng, (2 * unit * k) / fill, (9 * unit * k) / fill) * fill) / k;
+    if (!Number.isInteger(q)) return null;
     const ds = digitsAt(q, places).slice(0, places);
     if (k === ownK || ds.some((d) => d === 0)) return null;
     const a = q * k;
@@ -635,14 +670,12 @@ function share(s: Setting, ownA: Dec, ownK: number): HowTo | null {
       if (left === 0) return null;
       left = (left * 10 + (Math.floor(a / 10 ** i) % 10)) % k;
     }
-    return left === 0 || a % 10 === 0 ? null : { k, q, a };
+    return left === 0 || a % (fill * 10) === 0 ? null : { k, q, a };
   });
   if (!got) return null;
   const { k, q, a } = got;
   // 36 ÷ 3 = 12 has no comma at all; 10 ÷ 8 gets one on the way.
-  const digits = s.own.answer.split(",")[1]?.length ?? 0;
   const noComma = ownA.places === 0 && digits === 0;
-  const more = ownA.places < digits;
   const [ta, tq] = [shortDecimal(a, places), shortDecimal(q, places)];
   const near = Math.round(a / unit / k);
   const [right, big, small] = sizes(near, 0);
@@ -675,8 +708,10 @@ function share(s: Setting, ownA: Dec, ownK: number): HowTo | null {
           [small, w.tenTooSmall],
         ]),
       ),
-      show(w.shareOn, upToLit(table, lines.length), { tap: w.tapShare }),
-      show(w.commaAfter(tq, right), upToLit(table, lines.length)),
+      show(more ? w.shareMore(ta, decimal(a, places)) : w.shareOn, upToLit(table, lines.length), {
+        tap: w.tapShare,
+      }),
+      under(show(w.commaAfter(tq, right), upToLit(table, lines.length)), w.close(tq, right)),
       show(noComma ? w.yoursNoComma : w.yoursShare),
     ],
     another: [

@@ -79,7 +79,7 @@ describe("showMeHow", () => {
     async (lang, words) => {
       const { child, id, own } = await orderRound(6, lang);
       const ex = (await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) }))!;
-      expect(ex.steps[0].say).toContain(words.order.shorter("|", "|").split("|")[0]);
+      expect(ex.steps[0].say).toContain(words.order.shorter("|").split("|")[0]);
       expect(ex.another![0].say).toContain(words.order.lineBetween("|", "|").split("|")[0]);
       expect(JSON.stringify(ex)).not.toContain(own.answer);
     },
@@ -245,8 +245,10 @@ describe("why the answer is right (src/practice/why)", () => {
       lawOf({ templateKey: "number-properties", prompt, answer }, messagesFor("en").mq)?.law;
     const own = law(h.own.prompt, h.own.answer);
     expect(own).toBeDefined();
-    // The last step of the example ends in its own answer: "a + b = b + a."
-    const shown = ex.steps.at(-1)!.say.split(" = ").at(-1)!.replace(/\.$/, "");
+    // The last step goes back to the child's question; the one before it ends in the example's own
+    // answer: "a + b = b + a."
+    expect(ex.steps.at(-1)!.say).toMatch(/^Now your/);
+    const shown = ex.steps.at(-2)!.say.split(" = ").at(-1)!.replace(/\.$/, "");
     expect(law(ex.prompt, shown)).toBe(own);
     expect((await planOf(h.id)).exampleBefore).toEqual([0]);
   });

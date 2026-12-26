@@ -8,6 +8,7 @@ import type { Scene, Step } from "../tutor";
 import { cap, f, line, lines, say, search, ticks, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { mix, mixedLesson, wholesLesson } from "./fractions-wholes";
+import { howToMixedUnlike } from "./mixed-unlike";
 
 type Fr = { n: number; d: number };
 /** Only pieces both languages have a word for. */
@@ -30,8 +31,8 @@ export function howToFractions(s: Setting): HowTo | null {
   const [p, q] = own.map((x) => x.n / x.d);
   const crosses = add ? p + q > 1 - 1e-9 : p < q - 1e-9;
   if (crosses && own[0].d === own[1].d) return wholesLesson(s, [own[0], own[1]], add);
-  // Different sizes AND a whole to open: no lesson yet, the template's own steps stay.
-  if (crosses && !add) return null;
+  // Different sizes: wholes in the child's sum are wholes in the example.
+  if (mixed && own[0].d !== own[1].d) return howToMixedUnlike(s, [own[0], own[1]], add);
   if (mixed && own[0].d === own[1].d) return mixedLesson(s, [own[0], own[1]], add);
   const [d1, d2] = own.map((x) => x.d);
   const same = d1 === d2;

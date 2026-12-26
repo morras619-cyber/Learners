@@ -92,7 +92,7 @@ function byDigits(s: Setting, up: boolean, own: number[]): HowTo | null {
   const shown = [pair[0], short, pair[1]];
 
   const steps: Step[] = [
-    say(o.shorter(f(short), names[top]), chart(shown, top)),
+    say(o.shorter(f(short)), chart(shown, top)),
     ...Array.from({ length: at }, (_, i) =>
       say((i === 0 ? o.left : o.tie)(cap(names[top - i]), String(low)[i]), chart(pair, top - i)),
     ),

@@ -587,7 +587,7 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   // An older app reads `prompt` and `steps`. For a kind without a drafted lesson the old ones can
   // hold the child's own answer, so it gets the checked example too.
   const example =
-    shown && !shown.another
+    shown && !shown.another?.length
       ? { prompt: shown.prompt, steps: shown.steps }
       : (old ?? (shown && { prompt: shown.prompt, steps: words(shown.steps) }));
   if (example) {

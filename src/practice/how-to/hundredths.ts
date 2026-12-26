@@ -92,12 +92,20 @@ export function howToHundredths(s: Setting): HowTo | null {
   const list = (
     (s.params as { denominators?: number[] } | null)?.denominators ?? [4, 5, 10]
   ).filter((d) => d > 2 && d <= 50 && 100 % d === 0);
-  const all = list.length > 1 ? list : [4, 5, 10];
+  // 1/5 may not be taught with 2/5 (see below), so then with tenths: 3/10, 7/10.
+  const fifth = from === "f" && Math.round(mine) === 20;
+  const all = [...(list.length > 1 ? list : [4, 5, 10]), ...(fifth ? [10] : [])];
   const found = search(() => {
     const d = pick(rng, all);
     const n = randomInt(rng, 1, d - 1);
     const h = (n * 100) / d;
-    if (gcd(n, d) > 1 || h === Math.round(mine) || h <= 10 || n > 12 || (from === "f" && d === 10))
+    if (
+      gcd(n, d) > 1 ||
+      h === Math.round(mine) ||
+      h <= 10 ||
+      n > 12 ||
+      (from === "f" && d === 10 && !fifth)
+    )
       return null;
     // 1/5 is 20 squares: then 2/5 ("every part has 20 squares") would work out the child's own.
     if (100 / d === Math.round(mine)) return null;

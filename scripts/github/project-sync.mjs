@@ -98,6 +98,43 @@ export function needsSync(labelNames, onBoard) {
   return onBoard || labelNames.some((n) => Object.keys(FAMILIES).some((p) => n.startsWith(p)));
 }
 
+/**
+ * Compares what the board really shows with the labels.
+ * @param {{ number: number, open: boolean, labels: string[] }[]} issues
+ * @param {Map<number, { archived: boolean, shown: Record<string, string | null> }>} board
+ * @returns {{ differences: string[], waiting: number[] }} `waiting`: open issues whose card
+ *   really shows "Founder Approval"
+ */
+export function compareBoard(issues, board) {
+  const differences = [];
+  const waiting = [];
+  for (const { number, open, labels } of issues) {
+    const card = board.get(number);
+    if (card?.archived) {
+      // The board may archive finished work by itself; an open issue must stay visible.
+      if (open) differences.push(`#${number}: its card is archived; restore it by hand`);
+      continue;
+    }
+    const status = card?.shown.Status ?? "";
+    if (open && normalise(status) === "founder approval") waiting.push(number);
+    if (!needsSync(labels, Boolean(card))) continue;
+    if (!card) {
+      differences.push(`#${number}: not on the board`);
+      continue;
+    }
+    const { wanted } = desiredFields(labels);
+    // The sync keeps a card's Status when its label goes away, so say it when that happens.
+    if (status && !wanted.has("Status"))
+      differences.push(`#${number}: Status shows "${status}", but there is no single status label`);
+    for (const [field, value] of wanted) {
+      const shown = card.shown[field] ?? "";
+      if (normalise(shown) !== normalise(value ?? ""))
+        differences.push(`#${number}: ${field} shows "${shown}", label says "${value ?? ""}"`);
+    }
+  }
+  return { differences, waiting: waiting.sort((x, y) => x - y) };
+}
+
 // ---------- GitHub calls (not used by the tests) ----------
 
 async function graphql(token, query, variables) {
@@ -129,7 +166,50 @@ const ISSUE_QUERY = `query($owner: String!, $repo: String!, $number: Int!) {
 
 const ISSUES_PAGE = `query($owner: String!, $repo: String!, $after: String) {
   repository(owner: $owner, name: $repo) { issues(first: 50, after: $after, states: [OPEN, CLOSED]) {
-    pageInfo { hasNextPage endCursor } nodes { number } } } }`;
+    pageInfo { hasNextPage endCursor } nodes { number state labels(first: 50) { nodes { name } } } } } }`;
+
+// Reads the cards back. Only issues are asked for: a private draft item gives no content here,
+// and nothing about it is ever printed (these logs are public).
+const ONE_VALUE = "{ ... on ProjectV2ItemFieldSingleSelectValue { name } }";
+const BOARD_PAGE = `query($id: ID!, $after: String, $status: String!, $owner: String!,
+  $workstream: String!, $priority: String!) { node(id: $id) { ... on ProjectV2 {
+  items(first: 100, after: $after) { pageInfo { hasNextPage endCursor } nodes { isArchived
+    content { ... on Issue { number repository { nameWithOwner } } }
+    Status: fieldValueByName(name: $status) ${ONE_VALUE}
+    Owner: fieldValueByName(name: $owner) ${ONE_VALUE}
+    Workstream: fieldValueByName(name: $workstream) ${ONE_VALUE}
+    Priority: fieldValueByName(name: $priority) ${ONE_VALUE} } } } } }`;
+
+/** Every question asked for a public log; a test keeps names and texts out of them. */
+export const QUERIES = { ISSUE_QUERY, ISSUES_PAGE, BOARD_PAGE };
+
+/** What the board shows for each issue of this repository (private drafts are left out). */
+async function readBoard(token, ctx) {
+  const board = new Map();
+  // The board's own spelling of each field, matched the same loose way as when writing.
+  const spelled = (name) => ctx.fields.find((f) => normalise(f.name) === normalise(name))?.name;
+  const names = {
+    status: spelled("Status") ?? "Status",
+    owner: spelled("Owner") ?? "Owner",
+    workstream: spelled("Workstream") ?? "Workstream",
+    priority: spelled("Priority") ?? "Priority",
+  };
+  let after = null;
+  do {
+    const data = await graphql(token, BOARD_PAGE, { id: ctx.projectId, after, ...names });
+    const items = data.node.items;
+    for (const item of items.nodes) {
+      const repo = item.content?.repository?.nameWithOwner?.toLowerCase();
+      if (repo !== `${ctx.owner}/${ctx.repo}`.toLowerCase()) continue;
+      const shown = {};
+      for (const f of ["Status", "Owner", "Workstream", "Priority"])
+        shown[f] = item[f]?.name ?? null;
+      board.set(item.content.number, { archived: item.isArchived, shown });
+    }
+    after = items.pageInfo.hasNextPage ? items.pageInfo.endCursor : null;
+  } while (after);
+  return board;
+}
 
 async function syncIssue(token, ctx, number, dryRun) {
   const data = await graphql(token, ISSUE_QUERY, { owner: ctx.owner, repo: ctx.repo, number });
@@ -215,17 +295,23 @@ async function main() {
     fields: project.fields.nodes.filter((f) => f && f.options),
   };
 
-  let numbers = [];
-  if (only !== null) numbers = [only];
-  else {
+  const readIssues = async () => {
+    const all = [];
     let after = null;
     do {
       const page = await graphql(token, ISSUES_PAGE, { owner, repo, after });
       const issues = page.repository.issues;
-      numbers.push(...issues.nodes.map((n) => n.number));
+      for (const n of issues.nodes)
+        all.push({
+          number: n.number,
+          open: n.state === "OPEN",
+          labels: n.labels.nodes.map((l) => l.name),
+        });
       after = issues.pageInfo.hasNextPage ? issues.pageInfo.endCursor : null;
     } while (after);
-  }
+    return all;
+  };
+  const numbers = only !== null ? [only] : (await readIssues()).map((i) => i.number);
 
   let failed = 0;
   for (const n of numbers) {
@@ -241,6 +327,26 @@ async function main() {
     console.log(`${failed} issue(s) need a label fix (see above).`);
     process.exitCode = 1;
   }
+
+  // Read the board back: a run is green only when the cards really show what the labels say.
+  // A run for one issue answers for that issue; another issue may have its own run on the way.
+  const check = async () => {
+    const { differences, waiting } = compareBoard(await readIssues(), await readBoard(token, ctx));
+    const mine = only === null ? differences : differences.filter((d) => d.startsWith(`#${only}:`));
+    return { mine, waiting };
+  };
+  let { mine, waiting } = await check();
+  if (mine.length) {
+    // The board may need a moment, or a label may have changed meanwhile: look once more.
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+    ({ mine, waiting } = await check());
+  }
+  for (const d of mine) console.log(`Board check, ${d}`);
+  console.log(`Board check: ${mine.length} difference(s).`);
+  console.log(
+    `On the board under Founder Approval: ${waiting.length} (${waiting.map((n) => `#${n}`).join(", ") || "none"})`,
+  );
+  if (mine.length) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {

@@ -156,11 +156,11 @@ export const disc = (ink: Ink, at: P, r: number, when: When = {}): Part => ({
 });
 export const text = (at: P, t: string, size = 24, when: When & { ink?: Ink } = {}): Part => ({
   is: "text",
-  ink: "word",
   at,
   t,
   size,
   ...when,
+  ink: when.ink ?? "word",
 });
 export const count = (at: P, n: number | string, when: When = {}): Part => ({
   is: "count",
@@ -171,9 +171,9 @@ export const count = (at: P, n: number | string, when: When = {}): Part => ({
 });
 export const arrow = (pts: P[], when: When & { ink?: Ink } = {}): Part => ({
   is: "arrow",
-  ink: "lit",
   pts,
   ...when,
+  ink: when.ink ?? "lit",
 });
 
 const r1 = (x: number) => Math.round(x * 10) / 10;

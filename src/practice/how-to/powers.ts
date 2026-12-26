@@ -17,15 +17,25 @@ export function howToPowers(s: Setting): HowTo | null {
   const n = search(() => {
     const x = cube ? randomInt(rng, root ? 3 : 4, root ? 6 : 5) : randomInt(rng, 4, 8);
     // Numbers are tried one by one: never the child's own number on the way (triesFrom).
-    return x === mine || (root && x - triesFrom(mine, x) < 1) ? null : x;
+    if (x === mine || (root && x - triesFrom(mine, x, cube ? 3 : 2) < 1)) return null;
+    // 3²: not 4², which begins with 3 × 3; nor 8² for 4², where two rows make 16.
+    if (!cube && !root && mine < x && (mine === x - 1 || mine ** 2 % x === 0)) return null;
+    return x;
   });
   if (!n) return null;
-  if (cube) return root ? cubeRoot(s, n, triesFrom(mine, n)) : cubed(s, n);
-  return root ? squareRoot(s, n, triesFrom(mine, n)) : squared(s, n);
+  if (cube) return root ? cubeRoot(s, n, triesFrom(mine, n, cube ? 3 : 2)) : cubed(s, n);
+  return root ? squareRoot(s, n, triesFrom(mine, n, cube ? 3 : 2)) : squared(s, n);
 }
 
-/** Where to begin when numbers are tried up to `n`: at 2, or just past the child's own answer. */
-const triesFrom = (mine: number, n: number) => (mine < n ? Math.max(2, mine + 1) : 2);
+/**
+ * Where to begin when numbers are tried up to `n`: at 2, or just past the child's own answer. Also
+ * past the number that gives it: 2 × 2 × 2 = 8 would say the answer of ∛512.
+ */
+function triesFrom(mine: number, n: number, k: 2 | 3) {
+  const begin = mine < n ? Math.max(2, mine + 1) : 2;
+  const gives = upTo(begin, n - 1).find((x) => x ** k === mine);
+  return gives ? gives + 1 : begin;
+}
 
 /** What it is about, until the first line is there. */
 const asked = (t: string, y: number) => text([170, y], t, 38, { to: 0 });

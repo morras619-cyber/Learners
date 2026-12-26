@@ -261,6 +261,42 @@ before, because an example must now ask for the same thing. The child then gets 
 question, without the answer ("One more means the next number when you count. Start at 0 and count one
 on."). "Show me how" is never empty: 0 of 126 480 questions, and a test checks it.
 
+**Third correction (26 December 2026).** Two fresh AI reviews failed the examples a third time, while the
+script again said "0 faults". What was wrong stood in several rules in several files, and nobody had written
+down the question that matters: when is another question an example for this one? That is one function now
+(`src/practice/why/like.ts`): the same task, as hard, and no giveaway. The code that picks the examples, the
+tests (new random questions every run; the seed is printed when one fails) and the survey all use it.
+
+Counted with that rule on the old and the new code, 40 questions for each of the 99 kinds and each language:
+
+| Fault in "Show me how"                                                             | Before | Now |
+| ---------------------------------------------------------------------------------- | ------ | --- |
+| Another task (LCM for HCF, × 5 for × 100, the units digit for a thousands digit)   | 155    | 0   |
+| Two names to choose from and only the other one shown, which gives the answer away | 245    | 0   |
+| Easier numbers: no carry, exchange or remainder where the child's question has one | 371    | 29  |
+| Half a sentence on the board as if it was a sum                                    | 452    | 0   |
+| Drafted lessons with easier numbers (stories, money, measures, first sums)         | 68     | 15  |
+
+Before: 5 978 examples. Now 4 188, because more kinds have a lesson of their own. What is left is mostly very
+small numbers (2 + 2 when the question is 5 + 5): there every harder example says the child's answer.
+
+Also new: with two names, both cases are shown; an example always ends with the child's own question and a way
+to check; Grades 1 to 3 get shorter words; an explanation never ends in a label and the whole answer again
+("From biggest to smallest: 9, 5, 1"), but in how to check it. That was so for ordering numbers and for comparing rows.
+
+**Lessons on a small phone (26 December 2026).** 1 206 lessons of all 99 kinds, English and Afrikaans, both
+ways, every step and every question in it: 6 808 screens.
+
+| Size      | Did not fit before | Now |
+| --------- | ------------------ | --- |
+| 390 × 664 | 141                | 0   |
+| 375 × 553 | 3 064              | 1   |
+
+Counted again the same day, after other lessons were added and the wording above changed: 9 870 screens per
+size. Nothing is cut off and no button is covered at either size. On the smallest size 38 screens show the
+child's own shape with letters of 10 to 11 px (perimeter, area and equal fractions). The picture now takes
+the room that is left. `e2e/lesson-fit.spec.ts` plays one lesson of every kind and measures it.
+
 A script counts empty and untrue texts. It cannot say that a text is good: that is for a teacher
 (teacher-review). The phone app, test results and parent pages still show the stored lines, and
 questions such as "How many months are in 1 year(s)?" are stored text (open questions).

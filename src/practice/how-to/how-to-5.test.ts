@@ -254,10 +254,11 @@ describe("integers", () => {
 });
 
 describe("which decimal is bigger", () => {
-  it("names the bigger one; often the shorter one, because longer looks bigger", () => {
+  it("names the bigger one; about as often the shorter one as the longer one", () => {
     const all = [...lessons("decimal-compare", 100)];
     expect(all.length).toBeGreaterThan(1000);
     let shorter = 0;
+    let longer = 0;
     let stops = 0;
     for (const { own, lesson } of all) {
       const [a, b] = plain(lesson.prompt).match(/\d+,\d+/g)!;
@@ -271,15 +272,17 @@ describe("which decimal is bigger", () => {
         p.length !== q.length && (p + q).startsWith(p) && (q.startsWith(p) || p.startsWith(q));
       expect(starts(a, b), `${x} ${y} / ${a} ${b}`).toBe(starts(x, y));
       if (starts(a, b)) stops++;
-      else expect(big.length).toBeLessThanOrEqual(small.length);
-      if (big.length < small.length) shorter++;
+      else if (big.length < small.length) shorter++;
+      else if (big.length > small.length) longer++;
       for (const way of both(lesson)) expect(said(way)).toContain(big);
       const spots = seen(drawings(lesson.another).at(-1)!).flatMap((p) =>
         p.is === "circle" ? [p.at[0]] : [],
       );
       expect(spots[0] > spots[1]).toBe(number(a) > number(b));
     }
-    expect(shorter / all.length).toBeGreaterThan(0.4);
+    // "Shorter is bigger" must not be what a child learns from these; nor "longer is bigger".
+    expect(shorter / (shorter + longer)).toBeGreaterThan(0.4);
+    expect(shorter / (shorter + longer)).toBeLessThan(0.6);
     expect(stops).toBeGreaterThan(20);
   });
 });

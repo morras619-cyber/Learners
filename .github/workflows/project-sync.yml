@@ -22,17 +22,11 @@ on:
         required: false
         default: ""
       dry_run:
-        description: "Only report what would change"
+        description: "Change nothing: check that the board shows what the labels say"
         type: boolean
         default: false
 
 permissions: {}
-
-concurrency:
-  # Several labels added at once give several events; each run reads the issue's current labels,
-  # so only the newest run per issue needs to finish.
-  group: project-sync-${{ github.event.issue.number || inputs.issue || 'all' }}
-  cancel-in-progress: true
 
 jobs:
   sync:
@@ -43,8 +37,15 @@ jobs:
         startsWith(github.event.label.name, 'owner: ') ||
         startsWith(github.event.label.name, 'workstream: ') ||
         startsWith(github.event.label.name, 'priority: ')))
+    # On the job, not the workflow: a label of another kind starts a run whose job is skipped, and
+    # that run must not cancel a sync that is still busy. Several labels added at once give several
+    # runs; each reads the issue's current labels, so only the newest one needs to finish.
+    concurrency:
+      group: project-sync-${{ github.event.issue.number || inputs.issue || 'all' }}
+      # A check only (dry run) waits its turn; it never cancels a sync that is still writing.
+      cancel-in-progress: ${{ !inputs.dry_run }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     environment: project-sync
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

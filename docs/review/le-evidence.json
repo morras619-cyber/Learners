@@ -1,5 +1,5 @@
 {
-  "asOf": "14c5c19",
+  "asOf": "e8130bd",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -135,7 +135,7 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "dbc9739",
+      "commit": "7f16eec",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -201,13 +201,13 @@
       "integration": "same"
     },
     "src/app/account/children/[childId]/progress/overview.test.ts": {
-      "commit": "90f98fb",
+      "commit": "45669cd",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/app/account/parent-language.db.test.ts": {
-      "commit": "90f98fb",
+      "commit": "45669cd",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -261,7 +261,7 @@
       "integration": "same"
     },
     "src/dashboard/parent-progress.db.test.ts": {
-      "commit": "14c5c19",
+      "commit": "45669cd",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -375,7 +375,7 @@
       "integration": "changed"
     },
     "src/homework/homework.test.ts": {
-      "commit": "a3bcdc9",
+      "commit": "14e916a",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -747,7 +747,7 @@
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "f3dea5a",
+      "commit": "bae75ad",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -765,7 +765,7 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "dbc9739",
+      "commit": "5d07ed2",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
