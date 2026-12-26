@@ -5,7 +5,7 @@
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import type { DoStep } from "./act";
-import { biggest, f, jumps, line, numbersIn, say, search } from "./kit";
+import { biggest, f, jumps, line, lines, numbersIn, say, search, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
 
 type Op = "+" | "−" | "×" | "÷";
@@ -25,6 +25,9 @@ function fitsTables(s: Setting, op: "×" | "÷"): boolean {
   const [a, b] = numbersIn(s.own.prompt);
   return op === "×" ? a <= 10 && b <= 10 : b <= 10 && a / b <= 10;
 }
+
+/** Two numbers of the story under each other: on one line "15 5" reads as one number. */
+const two = (a: number, b: number): Scene => lines([tok(a)], [tok(b)]);
 
 /** Up to a round number first, then the rest. */
 function viaTen(from: number, to: number): number[] {
@@ -55,7 +58,7 @@ export function howToStory(s: Setting): HowTo | null {
       const whole = randomInt(rng, Math.max(3, Math.min(11, top - 4)), top);
       const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - 1));
       const other = whole - part;
-      if (other < 2 && max > 5) return null;
+      if ((other < 2 || other === part) && max > 5) return null; // 12 − 6 = 6: which 6 is it?
       // Adding on is easiest from the bigger part.
       if (op === "+" && other > part) return null;
       return notOwn(op === "+" ? whole : other) ? { whole, part, other } : null;
@@ -66,8 +69,17 @@ export function howToStory(s: Setting): HowTo | null {
     const stops = viaTen(part, whole);
     const sizes = stops.slice(1).map((x, i) => x - stops[i]);
     const jumpSteps: Step[] = sizes.map((k, i) =>
-      say(h.jumpTo(f(k), f(stops[i + 1])), jumps(stops, i + 1)),
+      say(
+        // Adding: the second jump is what is left of the number we add.
+        add && i === 1
+          ? h.otherJump(f(other), f(sizes[0]), f(k), f(stops[2]))
+          : h.jumpTo(f(k), f(stops[i + 1])),
+        jumps(stops, i + 1, !add),
+      ),
     );
+    const [ownFirst, ownSecond] = numbersIn(s.own.prompt);
+    const ownStops = add ? viaTen(ownFirst, ownFirst + ownSecond) : viaTen(ownSecond, ownFirst);
+    const yoursLine = say(ownStops.length > 2 ? h.yoursTen : h.yoursFar);
     if (add) {
       const sum = `${f(part)} + ${f(other)} = ${f(whole)}`;
       const picture: Scene = { kind: "bar", d: whole, a: part, b: other };
@@ -77,10 +89,7 @@ export function howToStory(s: Setting): HowTo | null {
           : m.mq.storyAdd(who, f(part), f(other), thing),
         answer: String(whole),
         steps: [
-          say(
-            h.addKnow(amount(part), money ? amount(other) : f(other)),
-            line(`${f(part)}   ${f(other)}`),
-          ),
+          say(h.addKnow(amount(part), money ? amount(other) : f(other)), two(part, other)),
           say(h.addPicture(f(part), f(other)), picture),
           say(h.addWhy(sum), picture),
           say(h.addCheck(f(whole), f(part)), line(sum)),
@@ -90,7 +99,7 @@ export function howToStory(s: Setting): HowTo | null {
           say(h.onFrom(f(part), f(other)), jumps(stops, 0)),
           ...jumpSteps,
           say(h.landed(f(whole)), jumps(stops)),
-          say(h.yoursLine),
+          yoursLine,
         ],
       };
     }
@@ -102,23 +111,21 @@ export function howToStory(s: Setting): HowTo | null {
         : m.mq.storySub(who, f(whole), f(part), thing),
       answer: String(other),
       steps: [
-        say(
-          h.subKnow(amount(whole), money ? amount(part) : f(part)),
-          line(`${f(whole)}   ${f(part)}`),
-        ),
+        say(h.subKnow(amount(whole), money ? amount(part) : f(part)), two(whole, part)),
         say(h.subPicture(f(whole), f(part)), picture),
         say(h.subWhy(sum), picture),
         say(h.subCheck(`${f(other)} + ${f(part)} = ${f(whole)}`), line(sum)),
         say(h.yoursBar),
       ],
       another: [
-        say(h.upFrom(f(part), f(whole)), jumps(stops, 0)),
+        // The child knows where it ends; the jump is what we look for. So no "?" at the end.
+        say(h.upFrom(f(part), f(whole)), jumps(stops, 0, true)),
         ...jumpSteps,
         say(
-          h.jumpsMake(sizes.length > 1 ? `${sizes.map(f).join(" + ")} = ${f(other)}` : f(other)),
+          `${sizes.length > 1 ? h.jumpsMake(`${sizes.map(f).join(" + ")} = ${f(other)}`) : h.oneJump(f(other))} ${h.left(money ? `R${f(other)}` : f(other), money || other === 1)}`,
           jumps(stops),
         ),
-        say(h.yoursLine),
+        yoursLine,
       ],
     };
   }
@@ -126,11 +133,13 @@ export function howToStory(s: Setting): HowTo | null {
   const cap = Math.min(20, params?.groupMax ?? max, max);
   if (op === "×") {
     const sizes = (params?.tables ?? [2, 3, 4, 5]).filter((t) => t <= 5 && 2 * t <= cap);
-    const got = search(() => {
+    const make = (equal: boolean) => () => {
       const b = pick(rng, sizes.length ? sizes : [2]);
       const a = randomInt(rng, 2, Math.max(2, Math.min(4, Math.floor(cap / b))));
-      return a * b <= cap && notOwn(a * b) ? { a, b } : null;
-    });
+      return a * b <= cap && (equal || a !== b) && notOwn(a * b) ? { a, b } : null;
+    };
+    // "3 groups of 3" does not show which 3 is which: equal numbers only if there is no other way.
+    const got = search(make(false)) ?? search(make(true));
     if (!got) return null;
     const { a, b } = got;
     const again = `${Array.from({ length: a }, () => f(b)).join(" + ")} = ${f(a * b)}`;
@@ -140,15 +149,16 @@ export function howToStory(s: Setting): HowTo | null {
       prompt: money ? m.mq.storyTimesMoney(who, f(a), f(b)) : m.mq.storyTimes(f(a), f(b), thing),
       answer: String(a * b),
       steps: [
-        say(h.timesKnow(f(a), amount(b)), line(`${f(a)}   ${f(b)}`)),
-        say(h.timesPicture(f(b)), rows),
+        say(money ? h.penKnow(f(a), amount(b)) : h.timesKnow(f(a), amount(b)), two(a, b)),
+        say(money ? h.penPicture(f(b)) : h.timesPicture(f(b)), rows),
         say(h.timesWhy(f(b), again), rows),
         ...(signs ? [say(h.timesSign(`${f(a)} × ${f(b)} = ${f(a * b)}`), rows)] : []),
-        say(h.yoursTimes),
+        say(money ? h.yoursPens : h.yoursTimes),
       ],
       another: [
-        say(h.groupJumps(f(b), f(a)), jumps(stops, 0)),
+        say(money ? h.penJumps(f(b), f(a)) : h.groupJumps(f(b), f(a)), jumps(stops, 0)),
         ...stops.slice(1).map((x, i) => say(h.jumpTo(f(b), f(x)), jumps(stops, i + 1))),
+        say(money ? h.penLanded(f(a * b)) : h.landedAll(f(a * b)), jumps(stops)),
         say(h.yoursJumps),
       ],
     };
@@ -157,11 +167,12 @@ export function howToStory(s: Setting): HowTo | null {
   const kids = (params?.divisors ?? params?.tables ?? [2, 3, 4, 5]).filter(
     (d) => d >= 2 && d <= 5 && 2 * d <= cap,
   );
-  const got = search(() => {
+  const make = (equal: boolean) => () => {
     const k = pick(rng, kids.length ? kids : [2]);
     const r = randomInt(rng, 2, Math.max(2, Math.min(5, Math.floor(cap / k))));
-    return k * r <= cap && notOwn(r) ? { k, r } : null;
-  });
+    return k * r <= cap && (equal || k !== r) && notOwn(r) ? { k, r } : null;
+  };
+  const got = search(make(false)) ?? search(make(true));
   if (!got) return null;
   const { k, r } = got;
   const n = k * r;
@@ -177,8 +188,8 @@ export function howToStory(s: Setting): HowTo | null {
     prompt: money ? m.mq.storyShareMoney(f(n), f(k)) : m.mq.storyShare(f(n), thing, f(k)),
     answer: String(r),
     steps: [
-      say(h.shareKnow(amount(n), f(k), sharers), line(`${f(n)}   ${f(k)}`)),
-      deal(h.shareRound(f(k), sharers), k),
+      say(h.shareKnow(amount(n), f(k), sharers), two(n, k)),
+      deal(money ? h.moneyRound(f(k)) : h.shareRound(f(k), sharers), k),
       deal(h.shareAgain(f(r), f(n)), n),
       deal(h.shareWhy(f(r), sharers), n),
       ...(signs ? [deal(h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`), n)] : []),
@@ -187,10 +198,11 @@ export function howToStory(s: Setting): HowTo | null {
       ...left,
     ],
     another: [
-      say(h.shareJumps(f(k), f(n)), jumps(stops, 0)),
-      ...stops.slice(1).map((x, i) => say(h.jumpTo(f(k), f(x)), jumps(stops, i + 1))),
+      say(h.shareJumps(f(k), f(n)), jumps(stops, 0, true)),
+      ...stops.slice(1).map((x, i) => say(h.jumpTo(f(k), f(x)), jumps(stops, i + 1, true))),
       say(h.countJumps(f(r), sharers), jumps(stops)),
       say(h.yoursJumps),
+      ...(left.length ? [say(h.yoursPast)] : []),
     ],
   };
 }

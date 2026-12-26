@@ -36,8 +36,12 @@ export const howToEn = {
         ? `${lowDigit} ${place} is less than ${highDigit} ${place}. So ${n} is smaller. You can stop here.`
         : `${highDigit} ${place} is more than ${lowDigit} ${place}. So ${n} is bigger. You can stop here.`,
     write: (up: boolean) => `Now write them down, ${up ? "smallest" : "biggest"} first.`,
-    yours: "Now your numbers. Count the digits first. Same number of digits? Start at the left.",
-    line: "Think of a number line. Numbers get bigger as you go right.",
+    yoursFind: (up: boolean) => {
+      const word = up ? "smallest" : "biggest";
+      return `Now your numbers. Find the ${word} first. Then find the ${word} of the ones that are left.`;
+    },
+    lineBetween: (from: S, to: S) =>
+      `Both longer numbers are between ${from} and ${to}. Draw that piece of the number line.`,
     walk: (from: S, digit: S, place: S, n: S) =>
       `Start at ${from}. Go ${digit} ${place} along, then a bit more. That is ${n}.`,
     walkOnes: (from: S, digit: S, n: S) => `Start at ${from}. Go ${digit} along. That is ${n}.`,
@@ -113,6 +117,13 @@ export const howToEn = {
     now: (parts: S, a: S) => `Count what you have now: ${parts}. That is ${a}.`,
     yoursSticks: "Now you try. Think of your number as tens and ones.",
     yoursFingers: "Now you try. Use sticks or your fingers for your number.",
+    // From 100: which part changes, and counting in tens past a hundred.
+    yoursParts: "Now you try. Think of your number as hundreds, tens and ones. Which part changes?",
+    tensIn: (n: S, parts: S) => `Count all the tens in ${n}: ${parts}.`,
+    tensChange: (add: boolean, t: number, parts: S) =>
+      `${add ? "Add" : "Take away"} ${count(t, "ten", "tens")}. Now there ${parts.startsWith("1 ") ? "is" : "are"} ${parts}.`,
+    tensAre: (a: S) => `10 tens make 1 hundred. So that is ${a}.`,
+    yoursAllTens: "Now you try. Count all the tens in your number. Do not stop at 9 tens.",
     lineTens: (n: S) => `Start on ${n}. Each jump is 10.`,
     runTens: (k: S, t: number, run: S) =>
       `${k} is ${count(t, "ten", "tens")}, so make ${count(t, "jump", "jumps")}: ${run}.`,
@@ -129,8 +140,29 @@ export const howToEn = {
     split: (b: S, parts: S, add: boolean) =>
       `${b} is ${parts}. ${add ? "Add" : "Take away"} one part at a time.`,
     tensPart: (place: S, s: S) => `Do the ${place} first: ${s}.`,
-    toRound: (k: S, round: S, s: S) => `Next, ${k} gets you to ${round}: ${s}.`,
-    rest: (ones: S, k: S, left: S, s: S) => `${ones} is ${k} and ${left}. So ${left} to go: ${s}.`,
+    thenPart: (place: S, s: S) => `Then the ${place}: ${s}.`,
+    firstBit: (ones: S, k: S, left: S, s: S) =>
+      `${ones} is ${k} and ${left}. Jump ${k} first: ${s}.`,
+    otherBit: (left: S, s: S) => `Now jump the other ${left}: ${s}.`,
+    // The second number is the bigger one: 3 + 9.
+    swap: (big: S, small: S) =>
+      `${big} is bigger than ${small}. Start on ${big}. The answer stays the same.`,
+    yoursSwap: "Now you try. Which number is bigger? Start there. Then count the jumps.",
+    yoursSwapSplit:
+      "Now you try. Which number is bigger? Start there. Then break up the other one.",
+    // Numbers close together: 403 − 398.
+    close: (y: S, x: S) =>
+      `These numbers are close together. Start on ${y}. How far is it to ${x}?`,
+    closeOnes: (k: number, run: S) =>
+      `Count the jumps: ${run}. That is ${count(k, "jump", "jumps")}.`,
+    closeSo: (d: S, s: S) => `The jumps make ${d}. So ${s}.`,
+    yoursClose: "Now you try. Start on the smaller number. Jump up to the bigger one.",
+    // The second number is only tens (or only hundreds).
+    yoursOnly: (place: S, add: boolean) =>
+      `Now you try. The second number is only ${place}. Jump ${add ? "on" : "back"} in ${place}.`,
+    left: (d: S, s: S) => `Count what is left: ${d}. So ${s}.`,
+    makeBoth: (x: S, y: S) =>
+      `Make ${x} and ${y} with sticks. Keep tens with tens, and ones with ones.`,
     yoursSplit: "Now you try. Break up the second number. Do the biggest part first.",
     make: (n: S, t: number, o: number) =>
       `Make ${n} with sticks: ${count(t, "ten", "tens")} and ${count(o, "one", "ones")}.`,
@@ -140,14 +172,13 @@ export const howToEn = {
     opened: (t: number, o: number, n: S) =>
       `Now there ${t === 1 ? "is" : "are"} ${count(t, "ten", "tens")} and ${o} ones. It is still ${n}.`,
     enoughOnes: (s: S) => `Start with the ones. There are enough: ${s}.`,
-    onesPart: (s: S) => `Then the ones: ${s}.`,
     noTens: "There are no tens to open. So open one hundred. It gives 10 tens.",
     openHundred: (need: S, have: S, now: S) =>
       `We must take away ${need}. There is only ${have}. Open one hundred. Now the tens make ${now}.`,
     yoursEnough: "Now you try. Start with the ones. Then the tens. Then the parts together.",
     yoursNoTens: "Now you try. Not enough ones, and no tens? Open one hundred first.",
     yoursBig:
-      "Now you try. Start at the right. Not enough in one place? Open one from the next place.",
+      "Now you try. Start at the right. Not enough in one place? Open one from the place on its left. Is that a 0? Go one more place left.",
     yoursRound: "Now you try. Jump to a round number first. Then jump the rest.",
     takeOnes: (s: S) => `Now there are enough ones: ${s}.`,
     takeTens: (s: S) => `Then the tens: ${s}.`,
@@ -163,8 +194,30 @@ export const howToEn = {
     addTens: (s: S) => `Now the tens. Remember the new ten: ${s}.`,
     makeHundred: (s: S) => `That is 100 or more. Swap 10 tens for one hundred: ${s}.`,
     addBig:
-      "Now you try. Start at the right. 10 or more in one place? Swap them for one in the next place.",
+      "Now you try. Start at the right. 10 or more in one place? Swap them for one in the place on the left.",
     yoursAdd: "Now you try. Start with the ones. 10 or more? Make a new ten.",
+  },
+
+  /** The column method, Grades 5 and 6: every column is one part of the number. */
+  columns: {
+    one: ["unit", "ten", "hundred", "thousand", "ten thousand"],
+    split: (x: S, y: S) => `Break up ${x} and ${y}. Every digit is one part of the number.`,
+    write: "Write the parts in columns: units under units, tens under tens. Start with the units.",
+    /** "Tens: 3 + 8 + 1 = 12." */
+    place: (place: S, sum: S) => `${place}: ${sum}.`,
+    so: (s: S) => `So ${s}.`,
+    put: (digit: S, places: S) => `Write ${digit} under the ${places}.`,
+    carry: (digit: S, places: S, next: S, nexts: S) =>
+      `10 ${places} make 1 ${next}. Write ${digit} here and 1 above the ${nexts}.`,
+    open: (place: S, need: S, have: S, next: S, places: S, now: S) =>
+      `${place}: ${have} is less than ${need}. Open 1 ${next}. It gives 10 ${places}. Now there are ${now}.`,
+    openZero: (place: S, need: S, have: S, zeros: S, far: S, next: S, places: S, now: S) =>
+      `${place}: ${have} is less than ${need}. There are no ${zeros}. Open 1 ${far}: 10 ${zeros}. Open 1 ${next}: 10 ${places}. Now there are ${now}.`,
+    yours: "Now you try. Write your numbers in columns. Start with the units. Then go left.",
+    yoursAdd:
+      "Now you try. Write your numbers in columns. 10 or more in one? Swap 10 for 1 in the column on its left.",
+    yoursOpen:
+      "Now you try. Write your numbers in columns. Not enough? Open 1 from the column on its left. Is that a 0? Go one more left.",
   },
 
   /** Add and subtract fractions. */
@@ -178,7 +231,7 @@ export const howToEn = {
     keep: (names: S, d: S) => `The pieces are still ${names}. So the bottom number stays ${d}.`,
     yoursSame: (add: boolean) =>
       `Now you try. Same bottom number? ${add ? "Add" : "Subtract"} only the top numbers.`,
-    yoursWhole: "Yours has whole numbers too. Keep the wholes and the pieces apart.",
+    yoursWhole: "Yours has whole numbers too. Do the pieces first. Then do the wholes.",
     different: (x: S, y: S, add: boolean) =>
       `${x} and ${y} are different sizes. We cannot ${add ? "add" : "subtract"} yet.`,
     cut: (piece: S, k: S, names: S) =>
@@ -190,7 +243,7 @@ export const howToEn = {
     lists: (p: S, ps: S, q: S, qs: S, d: S) =>
       `Count in ${p}s: ${ps}. Count in ${q}s: ${qs}. Both reach ${d}.`,
     times: (from: S, to: S, k: S) =>
-      `${from} × ${k} = ${to}. So do × ${k} on top too. The amount stays the same.`,
+      `${from} × ${k} = ${to}. Each piece is cut into ${k}, so there are ${k} times as many. Do × ${k} on top too.`,
     tops: (s: S, add: boolean) =>
       `The bottom numbers match now. ${add ? "Add" : "Subtract"} only the top numbers: ${s}.`,
     yoursLists: "Now you try. Count in each bottom number. Stop when both reach the same number.",
@@ -215,6 +268,13 @@ export const howToEn = {
     start: (a: S) => `Start on ${a}.`,
     onWholes: (k: S, one: boolean, to: S) =>
       `Go ${k} ${one ? "whole" : "wholes"} further. You land on ${to}.`,
+    backWholes: (k: S, one: boolean, to: S) =>
+      `Go ${k} ${one ? "whole" : "wholes"} back. You land on ${to}.`,
+    onPieces: (b: S, to: S) => `Go ${b} further. You land on ${to}.`,
+    backPieces: (b: S, to: S) => `Go ${b} back. You land on ${to}.`,
+    yoursApart: "Now you try. Do the wholes. Do the pieces. Then write them together.",
+    yoursWalk:
+      "Now you try. Draw a line. Start on your first number. Do the wholes, then the pieces.",
     past: (b: S, whole: S, to: S) => `Go ${b} further. You go past ${whole} and land on ${to}.`,
     yoursPast: "Now you try. Draw the line past the next whole. Count your pieces along it.",
     notEnough: (need: S, have: S, one: boolean) =>
@@ -266,7 +326,8 @@ export const howToEn = {
     timesSign: (s: S) => `The short way to write that is ${s}.`,
     yoursTimes: "Now your story. How many groups? How many in each group?",
     shareKnow: (n: S, k: S, who: Who) => `We know two things: ${n} to share, and ${k} ${who.many}.`,
-    shareRound: (k: S, who: Who) => `Give each ${who.one} 1. That round uses ${k}.`,
+    shareRound: (k: S, who: Who) =>
+      `Give each ${who.one} 1. That round uses ${k}. Each box is one round.`,
     shareAgain: (r: S, n: S) => `Go round again until all ${n} are gone. That is ${r} rounds.`,
     shareWhy: (r: S, who: Who) =>
       `Each round gives each ${who.one} 1. So ${r} rounds means ${r} each.`,
@@ -277,8 +338,23 @@ export const howToEn = {
     onFrom: (a: S, b: S) => `Start at ${a}. We must go ${b} further.`,
     jumpTo: (k: S, to: S) => `Jump ${k}. You land on ${to}.`,
     jumpsMake: (s: S) => `Put the jumps together: ${s}.`,
+    /** Adding past a ten: 9 + 6 goes to 10 first. */
+    otherJump: (all: S, first: S, rest: S, to: S) =>
+      `${all} is ${first} and ${rest}. Jump the other ${rest}. You land on ${to}.`,
+    oneJump: (k: S) => `The jump is ${k}.`,
+    left: (n: S, one: boolean) => `So ${n} ${one ? "is" : "are"} left.`,
+    landedAll: (n: S) => `You landed on ${n}. So there are ${n} altogether.`,
+    // Money: pens that cost the same.
+    penKnow: (a: S, b: S) => `We know two things: ${a} pens, and each pen costs ${b}.`,
+    penPicture: (b: S) => `Draw a row for each pen. Put ${b} in every row, one for each rand.`,
+    penJumps: (b: S, a: S) => `Each pen is one jump of ${b}. Make ${a} jumps.`,
+    penLanded: (n: S) => `You landed on ${n}. So that is R${n} altogether.`,
+    yoursPens: "Now your story. How many pens? How much does each pen cost?",
+    moneyRound: (k: S) => `Give each friend R1. That round uses R${k}. Each box is one round.`,
     landed: (n: S) => `You landed on ${n}. That is the whole.`,
-    yoursLine: "Now your story. Draw a line and jump to a round number first.",
+    yoursTen: "Now your story. Draw a line. Jump to the next ten first.",
+    yoursFar: "Now your story. Draw a line. Where do you start? How far must you go?",
+    yoursPast: "Will the next jump go past your number? Stop. What is left is left over.",
     groupJumps: (b: S, a: S) => `Each group is one jump of ${b}. Make ${a} jumps.`,
     shareJumps: (k: S, n: S) => `One round is a jump of ${k}. Jump until you reach ${n}.`,
     countJumps: (r: S, who: Who) => `Count the jumps: ${r}. So each ${who.one} gets ${r}.`,

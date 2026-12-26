@@ -145,6 +145,17 @@ describe("the tutor's page", () => {
     expect(page(chart, "en", "O")).toContain("ones 5");
   });
 
+  it("a fraction line draws a tick for every piece, and does not read them out", () => {
+    const marks = [0, 1, 2, 3].map((at) => ({
+      at,
+      label: at === 0 ? "0" : at === 3 ? "1" : "",
+      tone: "muted" as const,
+    }));
+    const scene = { kind: "ruler" as const, from: 0, to: 3, marks };
+    expect(page(steps("Line.", scene)).match(/data-tick/g)).toHaveLength(2);
+    expect(describeScene(scene, "en")).toBe("Number line from 0 to 1.");
+  });
+
   it("jumps back go to the left; a bar has its numbers under it, not only colours", () => {
     const x = (html: string, n: string) =>
       Number(html.match(new RegExp(`<text x="(\\d+)"[^>]*>${n}</text>`))![1]);

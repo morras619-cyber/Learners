@@ -5,9 +5,9 @@
  */
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { cap, f, line, lines, say, search, tok } from "./kit";
+import { cap, f, line, lines, say, search, ticks, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { mix, wholesLesson } from "./fractions-wholes";
+import { mix, mixedLesson, wholesLesson } from "./fractions-wholes";
 
 type Fr = { n: number; d: number };
 /** Only pieces both languages have a word for. */
@@ -32,6 +32,7 @@ export function howToFractions(s: Setting): HowTo | null {
   if (crosses && own[0].d === own[1].d) return wholesLesson(s, [own[0], own[1]], add);
   // Different sizes AND a whole to open: no lesson yet, the template's own steps stay.
   if (crosses && !add) return null;
+  if (mixed && own[0].d === own[1].d) return mixedLesson(s, [own[0], own[1]], add);
   const [d1, d2] = own.map((x) => x.d);
   const same = d1 === d2;
   const related = d1 % d2 === 0 || d2 % d1 === 0;
@@ -107,7 +108,12 @@ export function howToFractions(s: Setting): HowTo | null {
       kind: "ruler",
       from: 0,
       to: d,
-      marks: [{ at: 0, label: "0", tone: "muted" }, { at: d, label: "1", tone: "muted" }, ...marks],
+      marks: [
+        ...ticks(0, d, d),
+        { at: 0, label: "0", tone: "muted" },
+        { at: d, label: "1", tone: "muted" },
+        ...marks,
+      ],
     });
     return {
       ...base,
@@ -132,7 +138,7 @@ export function howToFractions(s: Setting): HowTo | null {
         say(h.walk(pieces(a)), ruler(mark(a.n, "units"))),
         say(
           add ? h.walkMore(pieces(b), wr(answer)) : h.walkBack(pieces(b), wr(answer)),
-          ruler(mark(answer.n, "answer")),
+          ruler(mark(a.n, "units"), mark(answer.n, "answer")),
         ),
         say(h.yoursLine, line(s.own.prompt)),
         ...whole,
