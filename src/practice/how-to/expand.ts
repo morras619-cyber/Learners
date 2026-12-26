@@ -7,7 +7,7 @@ import { randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import { biggest, f, jumps, lines, placeNames, say, search, sticks, tok, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { bundles, chart, digitsOf, openJumps, partsOf, plus, words2, yours } from "./kit-2";
+import { bundles, chart, digitsOf, fresh, openJumps, partsOf, plus, words2, yours } from "./kit-2";
 
 /** "342 = 300 + □ + 2" → { n: 342, place: 1, sentence }. */
 export function readExpanded(s: Setting) {
@@ -52,8 +52,8 @@ export function howToExpand(s: Setting): HowTo | null {
       parts,
       [
         say(w.make(f(n), words(n)), sticks(n)),
-        say(w.oneTen, sticks(10)),
-        say(w.ones(f(n % 10)), sticks(n % 10)),
+        fresh(say(w.oneTen, sticks(10))),
+        fresh(say(w.ones(f(n % 10)), sticks(n % 10))),
         say(w.teenSo(f(n), parts), sticks(n)),
         yours(w.yoursTeen),
       ],
@@ -116,9 +116,11 @@ export function howToExpand(s: Setting): HowTo | null {
       f(missing),
       [
         say(w.make(f(n), words(n)), sticks(n)),
-        missingTens
-          ? say(tens === 10 ? w.oneTen : w.tens(tens / 10, f(tens)), sticks(tens))
-          : say(w.ones(f(ones)), sticks(ones)),
+        fresh(
+          missingTens
+            ? say(tens === 10 ? w.oneTen : w.tens(tens / 10, f(tens)), sticks(tens))
+            : say(w.ones(f(ones)), sticks(ones)),
+        ),
         say(w.both(whole), sticks(n)),
         worth,
         yours(w.yoursSticks),
@@ -159,7 +161,7 @@ export function howToExpand(s: Setting): HowTo | null {
             say(w.sayDigits(`${each.slice(0, -1).join(", ")} ${w.and} ${each.at(-1)}`), chart([n])),
           ]),
       say(w.missing(names[place]), chart([n], place)),
-      say(w.value(d, names[place], f(missing)), chart([n], place)),
+      say((place > 0 ? w.value : w.valueOnes)(d, names[place], f(missing)), chart([n], place)),
       say(w.checkAll(whole), chart([n])),
       yours(w.yoursTable),
     ],

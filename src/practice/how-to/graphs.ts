@@ -4,14 +4,17 @@
  * CAPS Foundation Phase p. 40, 60 (one-to-one, "how many more"); Intermediate Phase p. 35-36, 62
  * (many-to-one keys, scales).
  *
- * The numbers on the side of the example's graph go up in the same steps as the child's, so the
- * child's answer can be one of them. It is never the height of a bar, and never said.
+ * The numbers on the side of the example's graph go up in the same steps as on the child's own
+ * graph, so the child's answer can be one of them. It is never the height of a bar, and never said.
  */
+import type { HowTo2Messages } from "@/i18n/how-to-2-en";
 import { pick, randomInt, shuffle } from "../numbers";
 import type { Scene, Step } from "../tutor";
+import type { Visual } from "../visuals";
+import type { DoStep } from "./act";
 import { biggest, f, lines, numbersIn, say, search, tok, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { bar, blocks, openJumps, plus, words2, yours } from "./kit-2";
+import { bar, blocks, drawn, bothKnown, openJumps, plus, words2, yours } from "./kit-2";
 
 type Row = { label: string; k: number };
 type Ask = "value" | "difference" | "total";
@@ -80,12 +83,48 @@ function sizeFor(own: number, ask: Ask, mine: number, sizes: number[]): number {
   );
 }
 
+type Graph = Extract<Visual, { kind: "barGraph" }>;
+/**
+ * The step on the side of the child's own graph. Only when the answer is exactly one step of 10 or
+ * more would "every line is 100" say it: then another step.
+ */
+function stepLikeOwn(s: Setting): number {
+  const seen = s.own.visual?.kind === "barGraph" ? s.own.visual.step : null;
+  const own = seen ?? stepOf(biggest(s.params, 10));
+  const mine = Number(s.own.answer);
+  return mine === own && own >= 10 ? sizeFor(own, "value", mine, [2, 5, 10, 20, 100]) : own;
+}
+/** A piece of one bar on the graph itself, with `counted` of its lines counted. */
+function piece(
+  text: string,
+  graph: Scene,
+  a: { label: string; second: boolean; from: number; to: number },
+  counted = 0,
+  worth?: number,
+): DoStep {
+  const visual = (graph as Extract<Scene, { kind: "visual" }>).visual as Graph;
+  return drawn(say(text, graph), {
+    kind: "graphPiece",
+    graph: visual,
+    bar: visual.bars.findIndex((b) => b.label === a.label),
+    second: a.second,
+    from: a.from,
+    to: a.to,
+    counted,
+    ...(worth ? { worth } : {}),
+  });
+}
+
 const adding = (values: number[]) =>
   values.slice(1).map((v, i) => {
     const before = values.slice(0, i + 1).reduce((a, b) => a + b, 0);
     return `${f(before)} + ${f(v)} = ${f(before + v)}`;
   });
 const written = (texts: string[]): Scene => lines(...texts.map((t) => [tok(t)]));
+
+/** "Count the lines: 6. Each line is 5. So 6 × 5 = 30 more." */
+const gapWords = (w: HowTo2Messages["graph"], k: number, unit: number) =>
+  unit === 1 ? w.gapOnes(f(k)) : w.gap(f(k), f(unit), `${f(k)} × ${f(unit)} = ${f(k * unit)}`);
 
 /** Every way that is the same for one colour of bars. */
 function onBars(
@@ -95,14 +134,17 @@ function onBars(
   unit: number,
   ask: Ask,
   graph: Scene,
-): { steps: Step[]; another: Step[] } | null {
+  second = false,
+): { steps: DoStep[]; another: DoStep[] } | null {
   const w = words2(s).graph;
   const mine = Number(s.own.answer);
   const [a, b] = rows;
   const [x, y] = [a.k * unit, b.k * unit];
+  const times = (k: number) => `${f(k)} × ${f(unit)} = ${f(k * unit)}`;
   if (ask === "value") {
-    const up = climb(s, 0, a.k, unit);
-    if (!up) return null;
+    const whole = { label: a.label, second, from: 0, to: a.k };
+    // Counting in the numbers of the graph may not pass the child's own answer: then count lines.
+    const passes = unit > 1 && upTo(1, a.k).some((i) => i * unit === mine);
     return {
       steps: [
         say(w.find(a.label), graph),
@@ -113,35 +155,33 @@ function onBars(
       ],
       another: [
         say(w.side(f(unit)), graph),
-        say(w.climb(a.label, counted(a.k, unit)), up),
-        say(w.top(f(x)), graph),
+        ...(passes
+          ? [
+              piece(w.climbLines(a.label, f(a.k)), graph, whole, a.k),
+              say(w.eachLine(f(unit), times(a.k)), graph),
+            ]
+          : [
+              piece(w.climb(a.label, counted(a.k, unit)), graph, whole, a.k, unit > 1 ? unit : 0),
+              say(w.top(f(x)), graph),
+            ]),
         yours(w.yoursClimb),
       ],
     };
   }
   if (ask === "difference") {
-    const up = climb(s, b.k, a.k, unit);
-    if (!up) return null;
+    const extra = { label: a.label, second, from: b.k, to: a.k };
     const read = say(w.both(a.label, f(x), b.label, f(y)), graph);
     return {
       steps: [
         read,
-        say(w.extra(a.label), graph),
-        say(
-          w.gap(
-            upTo(b.k + 1, a.k)
-              .map((i) => f(i * unit))
-              .join(", "),
-            f(x - y),
-          ),
-          up,
-        ),
+        piece(w.extra(a.label), graph, extra),
+        piece(gapWords(w, a.k - b.k, unit), graph, extra, a.k - b.k),
         yours(w.yoursGap),
       ],
       another: [
         read,
         say(w.same(f(y)), bar(x, y)),
-        say(w.minus(`${f(x)} − ${f(y)} = ${f(x - y)}`), bar(x, y)),
+        bothKnown(say(w.minus(`${f(x)} − ${f(y)} = ${f(x - y)}`), bar(x, y))),
         yours(w.yoursMinus),
       ],
     };
@@ -172,12 +212,7 @@ export function howToBarGraph(s: Setting): HowTo | null {
   if (!ask) return null;
   const w = words2(s).graph;
   const q = s.m.mq;
-  const unit = sizeFor(
-    stepOf(biggest(s.params, 10)),
-    ask,
-    Number(s.own.answer),
-    [2, 5, 10, 20, 100],
-  );
+  const unit = stepLikeOwn(s);
   for (let i = 0; i < 40; i++) {
     const rows = makeRows(s, unit, ask, ask === "total" ? 5 : 8);
     if (!rows) return null;
@@ -288,7 +323,7 @@ export function howToPictograph(s: Setting): HowTo | null {
           keyed,
           say(w.rows(a.label, f(x), b.label, f(y)), graph),
           say(w.same(f(y)), bar(x, y)),
-          say(w.minus(`${f(x)} − ${f(y)} = ${f(x - y)}`), bar(x, y)),
+          bothKnown(say(w.minus(`${f(x)} − ${f(y)} = ${f(x - y)}`), bar(x, y))),
           yours(w.yoursMinus),
         ],
       };
@@ -333,12 +368,7 @@ export function howToDoubleBarGraph(s: Setting): HowTo | null {
         ? "value"
         : null;
   if (!ask) return null;
-  const unit = sizeFor(
-    stepOf(biggest(s.params, 10)),
-    ask,
-    Number(s.own.answer),
-    [2, 5, 10, 20, 100],
-  );
+  const unit = stepLikeOwn(s);
   const mine = Number(s.own.answer);
   for (let i = 0; i < 40; i++) {
     const rows = makeRows(s, unit, ask, ask === "total" ? 5 : 8);
@@ -368,8 +398,7 @@ export function howToDoubleBarGraph(s: Setting): HowTo | null {
     const [a] = rows;
     if (ask === "difference") {
       const [x, y] = [a.k * unit, rows[1].k * unit];
-      const up = climb(s, rows[1].k, a.k, unit);
-      if (!up) continue;
+      const extra = { label: a.label, second: !blue, from: rows[1].k, to: a.k };
       const read = say(
         blue
           ? w.twoBars(groups[0], f(x), groups[1], f(y))
@@ -382,26 +411,18 @@ export function howToDoubleBarGraph(s: Setting): HowTo | null {
         steps: [
           say(w.findTwo(a.label), graph),
           read,
-          say(
-            w.gap(
-              upTo(rows[1].k + 1, a.k)
-                .map((n) => f(n * unit))
-                .join(", "),
-              f(x - y),
-            ),
-            up,
-          ),
+          piece(gapWords(w, a.k - rows[1].k, unit), graph, extra, a.k - rows[1].k),
           yours(w.yoursGap),
         ],
         another: [
           read,
           say(w.same(f(y)), bar(x, y)),
-          say(w.minus(`${f(x)} − ${f(y)} = ${f(x - y)}`), bar(x, y)),
+          bothKnown(say(w.minus(`${f(x)} − ${f(y)} = ${f(x - y)}`), bar(x, y))),
           yours(w.yoursMinus),
         ],
       };
     }
-    const made = onBars(s, rows, order, unit, ask, graph);
+    const made = onBars(s, rows, order, unit, ask, graph, !blue);
     if (!made) continue;
     const group = groups[g];
     if (ask === "total")

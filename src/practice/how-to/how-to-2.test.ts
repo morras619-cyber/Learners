@@ -4,7 +4,10 @@
  * question, with the same difficulty, and is its answer right? Everything is worked out again.
  */
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { TutorDo } from "@/components/kids/TutorDo";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { howTo2Af } from "@/i18n/how-to-2-af";
@@ -13,8 +16,9 @@ import { questionAtLevel } from "../levels";
 import { seededRng } from "../numbers";
 import type { GeneratedQuestion } from "../template-kit";
 import type { Scene, Step } from "../tutor";
+import { actsFor, pictureOf, type DoStep, type Pic } from "./act";
 import { sameFromLeft } from "./compare";
-import { howToLesson } from "./index";
+import { howToLesson, HOW_TO_KINDS } from "./index";
 import { numbersIn, type HowTo } from "./kit";
 import { inTheBox, readSentence } from "./missing";
 import { findRule, readRow } from "./patterns";
@@ -45,6 +49,7 @@ function* lessons(kind: string, times: number, langs: Lang[] = ["en"]): Generato
               choices: own.type === "multiple_choice" ? own.choices : undefined,
               answer: String(own.answer),
               says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
+              visual: own.visual,
             },
             params: row.params,
             grade: row.grade,
@@ -194,12 +199,15 @@ describe("clocks", () => {
         String(own.answer).includes(":") ? digits : m.clockWords(clock.hour, clock.minute),
       );
       for (const steps of both(lesson))
-        expect(steps.at(-2)!.say, lesson.answer).toContain(lesson.answer);
+        if (steps.length) expect(steps.at(-2)!.say, lesson.answer).toContain(lesson.answer);
       // The last picture is the child's own clock, without its time in words or numbers.
       expect(steps(lesson).every((x) => !x.say.includes(String(own.answer)))).toBe(true);
     }
   });
-  const steps = (x: HowTo) => both(x).map((s) => s.at(-1)!);
+  const steps = (x: HowTo) =>
+    both(x)
+      .filter((s) => s.length > 0)
+      .map((s) => s.at(-1)!);
 
   it("a party: the rounds and halves add up to the time between start and end", () => {
     const at = new Map<string, number>();
@@ -361,5 +369,184 @@ describe("percent-of and time-interval", () => {
         Math.floor(x / 60) === Math.floor(y / 60),
       );
     }
+  });
+});
+
+/** The maths review of 26 December 2026: one test for each HIGH finding, and for those with a rule. */
+describe("corrections after the maths review", () => {
+  const SECOND = HOW_TO_KINDS.filter(
+    (k) =>
+      ![
+        "order-numbers",
+        "number-neighbours",
+        "add-subtract-within",
+        "add-subtract-fractions",
+        "word-problem",
+      ].includes(k),
+  );
+  const pics = (x: HowTo) => both(x).flat().map(pictureOf);
+  const isClock = (p: Pic) => p.kind === "clock";
+  const page = (made: Made, steps: DoStep[]) =>
+    renderToStaticMarkup(
+      createElement(TutorDo, {
+        heading: "An example",
+        prompt: made.lesson.prompt,
+        steps: steps.slice(-1),
+        another: [],
+        language: made.lang,
+        handsOn: { grade: made.row.grade, ask: true },
+        buddy: { avatarKey: "zebra", hat: null, background: null },
+        own: made.own.prompt,
+        ownVisual: made.own.visual,
+        onClose: () => {},
+      }),
+    );
+
+  it("H1: at the last step the child sees the picture of their own question, in every kind", () => {
+    const seen = new Set<string>();
+    for (const kind of HOW_TO_KINDS)
+      for (const made of lessons(kind, 1, ["en", "af"])) {
+        const { visual: own } = made.own;
+        if (!own) continue;
+        for (const steps of both(made.lesson).filter((s) => s.length > 0)) {
+          const html = page(made, steps);
+          expect(html, made.own.prompt).toContain('data-testid="own-question"');
+          expect(html).toContain('role="img"');
+          expect(html).not.toContain('data-testid="act-options"');
+        }
+        seen.add(own.kind);
+      }
+    for (const k of ["clock", "barGraph", "pictograph", "table", "numberLine", "placeValue"])
+      expect([...seen]).toContain(k);
+  });
+
+  it("H2: the hand that is spoken about is in focus, and the numbers said stand at their marks", () => {
+    let counted = 0;
+    for (const { lesson } of lessons("read-clock", 40))
+      for (const s of both(lesson).flat()) {
+        const p = pictureOf(s);
+        if (!isClock(p) || p.kind !== "clock") continue;
+        const short = /short hand/i.test(s.say);
+        const long = /long (red )?hand/i.test(s.say);
+        if (short !== long) expect(p.focus, s.say).toBe(short ? "short" : "long");
+        for (const x of p.rim) expect(x.at).toBe(x.n % 60);
+        if (!p.counting) continue;
+        counted++;
+        const run = p.rim.map((x) => x.n);
+        expect(numbersIn(s.say.split(": ")[1])).toEqual(run);
+        expect(run).toEqual(run.map((_, i) => 5 * (i + 1)));
+        expect(run.at(-1)).toBe(p.minute - (p.minute % 5)); // up to the hand
+      }
+    expect(counted).toBeGreaterThan(100);
+  });
+  it("H2: the child taps the numbers while counting in fives", () => {
+    for (const { lesson, row } of lessons("read-clock", 10)) {
+      const at = lesson.steps.findIndex((s) => {
+        const p = pictureOf(s);
+        return p.kind === "clock" && p.counting && p.rim.length > 1;
+      });
+      if (at < 0) continue;
+      const act = actsFor(lesson.steps, row.grade, { yours: true })[at];
+      expect(act).toMatchObject({ kind: "tap", ask: "fives" });
+      if (act?.kind === "tap" && row.grade < 7)
+        expect(act.frames.map((p) => (p.kind === "clock" ? p.rim.length : -1))).toEqual(
+          act.frames.map((_, i) => i),
+        );
+    }
+  });
+
+  it("H3: from :35 the hour is 'on its way', and the hand near 12 counts from 12", () => {
+    const near = new Set<number>();
+    for (const { lesson, lang } of lessons("read-clock", 60, ["en", "af"])) {
+      const p = pictureOf(lesson.steps[0]);
+      if (p.kind !== "clock" || !lesson.answer.includes(":") || p.minute === 0) continue;
+      const first = lesson.steps[0].say;
+      if (p.minute >= 35) expect(first).toMatch(lang === "en" ? /on its way to/ : /op pad na/);
+      if (lesson.another.length < 5 || p.minute % 15 === 0) continue;
+      // Worked out here: the place the hand is said to be near is really the nearest one.
+      const mark = pictureOf(lesson.another[2]);
+      const place = mark.kind === "clock" ? mark.rim[0].n : -1;
+      const far = (x: number) => Math.abs(x - p.minute);
+      expect(far(place), lesson.answer).toBe(Math.min(...[0, 15, 30, 45, 60].map(far)));
+      near.add(place);
+    }
+    expect([...near].sort((a, b) => a - b)).toEqual([0, 15, 30, 45, 60]);
+  });
+
+  it("H4: 'the middle' is only used where every jump is the same size, with the reason first", () => {
+    let middle = 0;
+    for (const { lesson } of lessons("puzzle.number-chain", 25)) {
+      const text = said(lesson.another);
+      const same = findRule(readRow(lesson.prompt))!.kind === "difference";
+      expect(/middle/.test(text)).toBe(same);
+      if (!same) continue;
+      middle++;
+      expect(lesson.another[0].say).toMatch(/^Every jump is the same size\. So/);
+      expect(lesson.another.at(-1)!.say).toContain("Are all the jumps the same size? Then");
+    }
+    expect(middle).toBeGreaterThan(50);
+  });
+
+  it("H5: once a step says the other part, the bar prints it and has no '?'", () => {
+    let printed = 0;
+    for (const kind of SECOND)
+      for (const { lesson } of lessons(kind, 10))
+        for (const s of both(lesson).flat()) {
+          const p = pictureOf(s);
+          if (p.kind === "parts") printed++;
+          const bar = p.kind === "visual" && p.visual.kind === "barModel" ? p.visual : null;
+          // Two equal parts: the number that is said is the one already printed.
+          if (bar && bar.total !== 2 * bar.part)
+            expect(numbersIn(s.say), s.say).not.toContain(bar.total - bar.part);
+        }
+    expect(printed).toBeGreaterThan(200);
+  });
+
+  it("M1: the side of the graph goes up in the child's own steps", () => {
+    const other: string[] = [];
+    for (const kind of ["read-bar-graph", "read-double-bar-graph"])
+      for (const { own, lesson } of lessons(kind, 25)) {
+        const mine = own.visual?.kind === "barGraph" ? own.visual.step : 0;
+        const graph = pics(lesson)
+          .map((p) => (p.kind === "visual" ? p.visual : null))
+          .find((v) => v?.kind === "barGraph");
+        if (graph?.kind === "barGraph" && graph.step !== mine) other.push(`${mine} ${own.answer}`);
+      }
+    // Only when the child's answer is exactly one line: "every line is 100" would say it.
+    for (const x of other) expect(x.split(" ")[0]).toBe(x.split(" ")[1]);
+  });
+  it("M2: the lines of a piece are counted, and times one line is how many more", () => {
+    let seen = 0;
+    for (const { lesson } of lessons("read-bar-graph", 25))
+      for (const s of both(lesson).flat()) {
+        const p = pictureOf(s);
+        if (p.kind !== "graphPiece" || p.from === 0 || p.counted === 0) continue;
+        seen++;
+        const lines = p.to - p.from;
+        expect(p.counted).toBe(lines);
+        expect(numbersIn(s.say).at(-1)).toBe(lines * p.graph.step);
+        expect(p.graph.bars[p.bar].value).toBe(p.to * p.graph.step);
+      }
+    expect(seen).toBeGreaterThan(50);
+  });
+
+  it("names: another hundred than the child's, and no letters for the number 1", () => {
+    for (const { own, row, lesson } of lessons("number-names", 12)) {
+      const mine = numbersIn(own.prompt)[0] ?? value(String(own.answer));
+      const n = numbersIn(lesson.prompt)[0] ?? value(lesson.answer);
+      if (mine >= 100 && (row.params as { max: number }).max >= 500)
+        expect(Math.floor(n / 100), own.prompt).not.toBe(Math.floor(mine / 100));
+      if (mine === 1 && numbersIn(own.prompt).length) expect(lesson.another).toEqual([]);
+      expect(said(lesson.steps)).not.toMatch(/ones first: (three|five)\./);
+    }
+  });
+
+  it("there is no second way only on the hour and for the number 1", () => {
+    for (const kind of HOW_TO_KINDS)
+      for (const { own, lesson } of lessons(kind, 5)) {
+        if (lesson.another.length > 0) continue;
+        expect(["read-clock", "number-names"]).toContain(kind);
+        expect(String(own.answer)).toMatch(/o'clock|:00|^one$/);
+      }
   });
 });

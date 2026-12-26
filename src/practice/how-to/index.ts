@@ -12,7 +12,6 @@
  * CAPS pages in the lesson files are pages of the PDF file (the printed number is 4 or 5 lower).
  */
 import type { DoStep } from "./act";
-import type { Step } from "../tutor";
 import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToReadClock, howToTimePassed } from "./clock";
@@ -78,7 +77,7 @@ export const HOW_TO_KINDS = Object.keys(DRAFTS);
  */
 export const SAYS_BOTH_WAYS = ["compare-symbol"];
 
-const calm = (steps: Step[]): Step[] =>
+const calm = (steps: DoStep[]): DoStep[] =>
   steps.map((s, i) => ({ ...s, mood: i === steps.length - 1 ? "happy" : "thinking" }));
 
 /** A wrong choice in the example is never the child's own answer; two choices always stay. */

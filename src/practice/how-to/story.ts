@@ -7,6 +7,7 @@ import type { Scene, Step } from "../tutor";
 import type { DoStep } from "./act";
 import { biggest, f, jumps, line, lines, numbersIn, say, search, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
+import { bothKnown } from "./kit-2";
 
 type Op = "+" | "−" | "×" | "÷";
 const OPS: Op[] = ["+", "−", "×", "÷"];
@@ -113,7 +114,7 @@ export function howToStory(s: Setting): HowTo | null {
       steps: [
         say(h.subKnow(amount(whole), money ? amount(part) : f(part)), two(whole, part)),
         say(h.subPicture(f(whole), f(part)), picture),
-        say(h.subWhy(sum), picture),
+        bothKnown(say(h.subWhy(sum), picture)),
         say(h.subCheck(`${f(other)} + ${f(part)} = ${f(whole)}`), line(sum)),
         say(h.yoursBar),
       ],

@@ -2,6 +2,7 @@
 import { howTo2For } from "@/i18n/how-to-2";
 import type { HowTo2Messages } from "@/i18n/how-to-2-en";
 import { countUpJumps, placeParts, type Scene, type Tone } from "../tutor";
+import type { DoStep, Pic } from "./act";
 import { f, jumps, none, numbersIn, say, type Setting } from "./kit";
 
 export const words2 = (s: Setting): HowTo2Messages => howTo2For(s.m);
@@ -26,6 +27,19 @@ export const bar = (total: number, part: number): Scene => ({
   kind: "visual",
   visual: { kind: "barModel", part, total },
 });
+/** A step with a picture that only the hands-on lesson can draw. */
+export const drawn = (step: DoStep, draw: Pic): DoStep => ({ ...step, draw });
+/** A bar whose other part is known now: it is printed, not a "?". */
+export const bothKnown = (step: DoStep): DoStep =>
+  step.scene.kind === "visual" && step.scene.visual.kind === "barModel"
+    ? drawn(step, {
+        kind: "parts",
+        total: step.scene.visual.total,
+        part: step.scene.visual.part,
+      })
+    : step;
+/** Another number, or only a part to look at: nothing is put in or taken away. */
+export const fresh = (step: DoStep): DoStep => ({ ...step, fresh: true });
 /** Blocks for a small whole: `known` coloured, then `rest` in another colour. */
 export const blocks = (d: number, a = 0, b = 0): Scene => ({ kind: "bar", d, a, b });
 export const chart = (numbers: number[], highlight?: number): Scene => ({
@@ -72,6 +86,17 @@ export const digitsOf = (n: number) => ({
   t: Math.floor((n % 100) / 10),
   o: n % 10,
 });
+/** Taking `part` away in parts, to the ten first when the ones run out: 72 − 20, − 2, − 3. */
+export function takeInParts(from: number, part: number): string[] {
+  let at = from;
+  return partsOf(part)
+    .flatMap((v) => (v < 10 && from % 10 < v && from % 10 > 0 ? [from % 10, v - (from % 10)] : [v]))
+    .map((v) => {
+      const text = `${f(at)} − ${f(v)} = ${f(at - v)}`;
+      at -= v;
+      return text;
+    });
+}
 /** Does adding the ones (or taking them away) go past a ten? */
 export const passesTen = (a: number, b: number) => (a % 10) + (b % 10) > 9;
 /** Stops for a + b: to the next ten first when the ones pass it, else in the parts of b. */

@@ -561,22 +561,33 @@ function StickPattern({
 
 // ---------- Data pictures ----------
 
-function BarGraph({
-  bars,
-  step,
-  legend,
-}: {
-  bars: { label: string; value: number; value2?: number }[];
-  step: number;
-  legend?: [string, string];
-}) {
+type GraphBar = { label: string; value: number; value2?: number };
+/** Where everything stands in a bar graph; the lessons draw on top of it (LessonPics.tsx). */
+export function barGraphPlot(bars: GraphBar[], step: number) {
   const top = Math.max(step, ...bars.map((b) => Math.max(b.value, b.value2 ?? 0)));
   const steps = Math.ceil(top / step);
-  const every = steps > 10 ? 2 : 1;
   const [W, H, left, bottom, topPad] = [300, 210, 40, 34, 10];
   const plotH = H - bottom - topPad;
   const slot = (W - left - 10) / bars.length;
   const y = (v: number) => H - bottom - (v / (steps * step)) * plotH;
+  const box = (i: number, second = false) => {
+    const w = bars[i].value2 === undefined ? slot * 0.6 : slot * 0.35;
+    return { x: left + i * slot + slot * 0.2 + (second ? w : 0), w };
+  };
+  return { W, H, left, bottom, topPad, slot, steps, y, box };
+}
+
+export function BarGraph({
+  bars,
+  step,
+  legend,
+}: {
+  bars: GraphBar[];
+  step: number;
+  legend?: [string, string];
+}) {
+  const { W, H, left, bottom, topPad, slot, steps, y, box } = barGraphPlot(bars, step);
+  const every = steps > 10 ? 2 : 1;
   return (
     <SVG w={W} h={H} className="max-w-md">
       {Array.from({ length: steps + 1 }, (_, i) => i)
@@ -602,8 +613,7 @@ function BarGraph({
           </g>
         ))}
       {bars.map((b, i) => {
-        const w = b.value2 === undefined ? slot * 0.6 : slot * 0.35;
-        const x = left + i * slot + slot * 0.2;
+        const { x, w } = box(i);
         return (
           <g key={b.label}>
             <rect

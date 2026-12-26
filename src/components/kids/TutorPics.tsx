@@ -8,6 +8,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { formatNumber as f } from "@/practice/numbers";
 import { blocksOf, type Blocks, type Pic, type TapAsk } from "@/practice/how-to/act";
 import type { Token, Tone } from "@/practice/tutor";
+import { GraphPiece, LessonClock, Parts } from "./LessonPics";
 import { ScenePicture } from "./Tutor";
 import { DrawnPicture } from "./TutorDraws";
 import { Check } from "./icons";
@@ -130,7 +131,7 @@ const at = (x: number, y: number): CSSProperties => ({
 });
 
 function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }) {
-  const { stops, labels, shown } = pic;
+  const { stops, labels, shown, notes, hideLast } = pic;
   const last = stops.length - 1;
   const back = stops[last] < stops[0];
   const whole = Math.abs(stops[last] - stops[0]) || 1;
@@ -185,8 +186,20 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
               fontWeight={800}
               fill={i === shown && i > 0 ? "#1d4ed8" : "#18181b"}
             >
-              {i <= shown ? f(s) : i === last || i === next ? "?" : ""}
+              {i <= shown || (i === last && !hideLast) ? f(s) : i === last || i === next ? "?" : ""}
             </text>
+            {notes && (
+              <text
+                x={x(i)}
+                y={Y + 74}
+                textAnchor="middle"
+                fontSize={Math.min(18, gap / 3)}
+                fontWeight={700}
+                fill="#006d70"
+              >
+                {i <= shown || i === last ? notes[i] : ""}
+              </text>
+            )}
           </g>
         ))}
         {labels.slice(0, Math.max(shown, next)).map((label, i) => {
@@ -256,6 +269,7 @@ function Ruler({
   const x = (at: number) => pad + ((LINE - 2 * pad) * (at - pic.from)) / span;
   const Y = 115;
   const end = (at: number) => at === pic.from || at === pic.to;
+  const named = pic.marks.filter((m) => m.label !== "");
   // The place that is still open: a gap that gets its number, or a mark that is not there yet.
   const target =
     hit && last.kind === "ruler"
@@ -286,9 +300,26 @@ function Ruler({
               strokeWidth={3}
             />
           ))}
+        {/* A mark without a label is only a small line. */}
+        {pic.marks
+          .filter((m) => m.label === "")
+          .map((m) => (
+            <line
+              key={m.at}
+              x1={x(m.at)}
+              x2={x(m.at)}
+              y1={Y - 7}
+              y2={Y + 7}
+              stroke="#71717a"
+              strokeWidth={2}
+            />
+          ))}
       </svg>
-      {pic.marks.map((m) => {
-        const below = m.tone === "muted" || end(m.at);
+      {named.map((m) => {
+        // Where two marks stand in one place ("4" and "end"), the plain one goes below.
+        const below =
+          m.tone === "muted" ||
+          (end(m.at) && !named.some((o) => o !== m && o.at === m.at && o.tone === "muted"));
         const i = m.at === pic.from ? 0 : 1;
         const label = (
           <span
@@ -892,9 +923,23 @@ function Area({
 /** The picture of a step, with the place to tap when there is something to do. */
 export function Picture(props: Props) {
   const { pic, last, hit, spots, headings, language, big } = props;
+  const ring = (className: string, style?: CSSProperties) =>
+    hit && <Tap hit={hit} className={className} style={style} />;
   switch (pic.kind) {
     case "drawn":
       return <DrawnPicture pic={pic} hit={hit} spots={spots} />;
+    case "clock":
+      return (
+        <LessonClock
+          pic={pic}
+          next={hit && last.kind === "clock" ? last.rim[pic.rim.length]?.at : undefined}
+          ring={ring}
+        />
+      );
+    case "parts":
+      return <Parts total={pic.total} part={pic.part} />;
+    case "graphPiece":
+      return <GraphPiece pic={pic} tapping={!!hit} ring={ring} />;
     case "jumps":
       return <Jumps pic={pic} hit={hit} />;
     case "ruler":

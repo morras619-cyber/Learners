@@ -1,15 +1,26 @@
 /** Does an example show the child's own answer? Then other numbers must be picked. */
-import type { Scene, Step } from "../tutor";
 import type { Visual } from "../visuals";
-import type { DoStep } from "./act";
+import { pictureOf, type DoStep, type Pic } from "./act";
 import { printedOn } from "./draw";
 import { numbersIn, type HowTo, type Own } from "./kit";
 
 const plain = (t: string) => t.replace(/\u00a0/g, " ");
 
 /** Every number and text a picture prints. */
-export function printedIn(scene: Scene): string[] {
+export function printedIn(scene: Pic): string[] {
   switch (scene.kind) {
+    case "drawn":
+      return printedOn(scene);
+    case "clock":
+      return scene.rim.map((x) => String(x.n));
+    case "parts":
+      return [scene.total, scene.part, scene.total - scene.part].map(String);
+    case "graphPiece": {
+      // Lines are counted 1, 2, 3; in the numbers of the graph the bar is read out.
+      const { worth, from, to, graph } = scene;
+      const read = worth ? Array.from({ length: to - from }, (_, i) => (from + i + 1) * worth) : [];
+      return [...graphText(graph), ...read.map(String)];
+    }
     case "lines":
       return scene.lines.map((l) => l.map((t) => t.text).join(" | "));
     case "jumps":
@@ -41,12 +52,6 @@ export function printedIn(scene: Scene): string[] {
 const graphText = (v: Extract<Visual, { kind: "barGraph" | "pictograph" }>): string[] =>
   v.kind === "barGraph" ? v.bars.map((b) => b.label) : v.rows.map((r) => r.label);
 
-/** What a drawing prints and what a question of the lesson offers (draw.ts). */
-const drawnOrAsked = ({ draw, choose }: DoStep): string[] => [
-  ...(draw?.kind === "drawn" ? printedOn(draw) : []),
-  ...(choose?.options.map((o) => o.text) ?? []),
-];
-
 /**
  * A whole-number answer may not be printed in the example at all, and from 10 up it may not be
  * said either (small numbers are also used to count jumps and sticks). A fraction or a list may
@@ -67,13 +72,13 @@ export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "anot
   // 1/2 + 4/8 = 1: "1 whole" and the 1 on a number line are not that answer given away.
   if (whole !== null && /\d\/\d/.test(own.prompt)) return plain(x.answer) === answer;
   if (isIt(x.prompt) || isIt(x.answer)) return true;
-  const inSteps = (steps: Step[]) =>
+  const inSteps = (steps: DoStep[]) =>
     steps.some((s) => {
       if (s.scene.kind === "lines" && printedIn(s.scene).some((t) => t === own.prompt))
         return false;
       if (s === steps[steps.length - 1]) return false;
-      if (drawnOrAsked(s).some(isIt)) return true;
-      return printedIn(s.scene).some(isIt) || ((whole === null || whole >= 10) && isIt(s.say));
+      if (s.choose?.options.some((o) => isIt(o.text))) return true;
+      return printedIn(pictureOf(s)).some(isIt) || ((whole === null || whole >= 10) && isIt(s.say));
     });
   return inSteps(x.steps) || inSteps(x.another);
 }

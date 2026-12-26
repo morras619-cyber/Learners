@@ -59,6 +59,7 @@ function* lessons(times = 1): Generator<Case> {
               choices: own.type === "multiple_choice" ? own.choices : undefined,
               answer: base.own,
               says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
+              visual: own.visual,
             },
             params,
             grade,
@@ -68,7 +69,7 @@ function* lessons(times = 1): Generator<Case> {
           });
           if (drafted) {
             yield { ...base, steps: drafted.steps, yours: true };
-            yield { ...base, steps: drafted.another, yours: true };
+            if (drafted.another.length) yield { ...base, steps: drafted.another, yours: true };
           }
         }
 }
@@ -249,6 +250,46 @@ describe("one kind at a time", () => {
       ask: "makeTen",
       frames: [{ blocks: { tens: 0, ones: 12 } }, { blocks: { tens: 1, ones: 2 } }],
     });
+  });
+
+  it("another number is a new picture: nothing is 'taken away' to get there", () => {
+    const sticks = (tens: number, ones: number): Scene => ({
+      kind: "visual",
+      visual: { kind: "bundles", tens, ones },
+    });
+    const two = [say("Make 15.", sticks(1, 5)), say("Make 5.", sticks(0, 5), { fresh: true })];
+    expect(act(two, 1)).toBeNull();
+    // In every real lesson: sticks are only taken away where something is taken away.
+    for (const { key, steps, grade, yours } of lessons())
+      if (["compare-symbol", "expand-number", "number-names"].includes(key))
+        for (const a of actsFor(steps, grade, { yours }))
+          expect(a && a.kind === "tap" ? a.ask : "", key).not.toMatch(/^take/);
+  });
+
+  it("an end of the line that the child knows stays printed; one we look for is a '?'", () => {
+    const line = (shown: number, hideLast: boolean): Scene => ({
+      kind: "jumps",
+      stops: [93, 97, 100],
+      labels: ["+4", "+3"],
+      shown,
+      hideLast,
+    });
+    const hidden = (list: Step[], i: number) => {
+      const a = act(list, i);
+      return a?.kind === "tap"
+        ? a.frames.map((p) => p.kind === "jumps" && p.hideLast === true)
+        : null;
+    };
+    expect(hidden([say("a", line(0, false)), say("b", line(2, false))], 1)).toEqual([
+      false,
+      false,
+      false,
+    ]);
+    expect(hidden([say("a", line(0, true)), say("b", line(2, false))], 1)).toEqual([
+      true,
+      true,
+      false,
+    ]);
   });
 
   it("shows the blocks that are left, place by place", () => {

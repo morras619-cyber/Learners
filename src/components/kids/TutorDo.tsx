@@ -15,6 +15,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { messagesFor } from "@/i18n";
 import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
+import { howTo2For } from "@/i18n/how-to-2";
 import { formatNumber as f } from "@/practice/numbers";
 import { placeShortOf } from "@/practice/place-names";
 import {
@@ -22,10 +23,10 @@ import {
   blocksOf,
   pictureOf,
   type Act,
+  type DoStep,
   type HandsOn,
   type Pic,
 } from "@/practice/how-to/act";
-import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
 import { describeScene } from "./scene-words";
@@ -42,9 +43,31 @@ export function describePic(pic: Pic, language: string, sayOnes: boolean): strin
   const p = doItMessagesFor(language).picture;
   const inBlocks = (b: { hundreds: number; tens: number; ones: number }) =>
     p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
+  const more = howTo2For(messagesFor(language)).picture;
   switch (pic.kind) {
     case "drawn":
       return pic.alt.replaceAll("{n}", f(pic.lit));
+    case "clock": {
+      const { hour, minute, rim } = pic;
+      const clock = { kind: "clock" as const, hour, minute };
+      const words = describeScene({ kind: "visual", visual: clock }, language);
+      return rim.length ? `${words} ${more.rim(rim.map((x) => f(x.n)).join(", "))}` : words;
+    }
+    case "parts":
+      return more.parts(f(pic.total), f(pic.part), f(pic.total - pic.part));
+    case "graphPiece": {
+      const { graph, bar, counted, from, worth } = pic;
+      const words = describeScene({ kind: "visual", visual: graph }, language);
+      const run = Array.from({ length: counted }, (_, i) =>
+        f(worth ? (from + i + 1) * worth : i + 1),
+      );
+      return run.length ? `${words} ${more.piece(graph.bars[bar].label, run.join(", "))}` : words;
+    }
+    case "jumps": {
+      const words = describeScene(pic, language);
+      const seen = pic.notes?.slice(0, pic.shown + 1);
+      return seen ? `${words} ${more.times(seen.join(", "))}` : words;
+    }
     case "sharing":
       return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
     case "grouping": {
@@ -93,23 +116,34 @@ export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessage
 type Props = {
   heading: string;
   prompt: string;
-  steps: Step[];
-  another?: Step[];
+  steps: DoStep[];
+  /** The second way; empty where there is none. */
+  another?: DoStep[];
   onesHeading?: string;
   buddy: TutorBuddy;
   language: string;
   handsOn: HandsOn;
   /** The child's question on the screen behind, shown again at "Now you". */
   own?: string;
-  /** The picture of that question, if it has one: exactly what the child sees behind. */
+  /** The picture of that question (a clock, a graph, a table): shown again too. */
   ownVisual?: VisualData | null;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
 
 export function TutorDo(props: Props) {
-  const { heading, prompt, another, onesHeading, buddy, language, handsOn, own, onClose } = props;
-  const { ownVisual } = props;
+  const {
+    heading,
+    prompt,
+    another,
+    onesHeading,
+    buddy,
+    language,
+    handsOn,
+    own,
+    ownVisual,
+    onClose,
+  } = props;
   const m = messagesFor(language);
   const ui = m.tutorUi;
   const howTo = howToMessagesFor(language);
@@ -136,12 +170,11 @@ export function TutorDo(props: Props) {
   const last = i === steps.length - 1;
   const act = acts[i];
   const todo = act && act.kind !== "look" && !done.includes(i) ? act : null;
-  const mine =
-    yours &&
-    (last ||
-      (step.scene.kind === "lines" &&
-        step.scene.lines.length === 1 &&
-        step.scene.lines[0][0]?.text === own));
+  const isOwn =
+    step.scene.kind === "lines" &&
+    step.scene.lines.length === 1 &&
+    step.scene.lines[0][0]?.text === own;
+  const mine = yours && (last || isOwn);
   const shown = pictureOf(step);
   const empty = shown.kind === "lines" && shown.lines.length === 0;
   const final: Pic = !act
@@ -311,7 +344,7 @@ export function TutorDo(props: Props) {
                 className={`relative text-left font-bold text-[#1b2540] ${
                   older
                     ? "border-brand-teal border-l-4 bg-white px-3 py-2 text-xl"
-                    : `tutor-pop rounded-[22px] bg-white p-3 ${say.length > (mine ? 60 : 75) ? "text-lg" : young ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
+                    : `tutor-pop rounded-[22px] bg-white p-3 ${say.length > (mine ? 60 : 70) ? "text-lg" : young ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
                         wrong ? "ring-[#ffc83d]" : "ring-black/5"
                       }`
                 }`}
@@ -334,20 +367,26 @@ export function TutorDo(props: Props) {
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
-            {empty ? (
-              mine && own ? (
-                <div className="flex w-full flex-col items-center gap-2">
-                  <p
-                    className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${ownVisual ? "text-xl" : own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
-                  >
-                    <FractionText text={own} />
-                  </p>
-                  {ownVisual && (
-                    <div className="w-full [&_svg]:max-h-44">
-                      <Visual visual={ownVisual} language={language} />
-                    </div>
-                  )}
+            {mine && own && ownVisual && (empty || isOwn) ? (
+              <div
+                data-testid="own-question"
+                className="flex w-full flex-col items-center gap-2 px-1"
+              >
+                <p className="text-center text-lg leading-snug font-extrabold whitespace-pre-line text-[#1b2540]">
+                  <FractionText text={own} />
+                </p>
+                {/* Never so high that the buttons fall off a small phone. */}
+                <div className="w-full [&_svg]:mx-auto [&_svg[viewBox]]:max-h-[min(13rem,26dvh)]">
+                  <Visual visual={ownVisual} language={language} />
                 </div>
+              </div>
+            ) : empty ? (
+              mine && own ? (
+                <p
+                  className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
+                >
+                  <FractionText text={own} />
+                </p>
               ) : (
                 <p aria-hidden className="px-3 text-center text-3xl font-extrabold text-[#1b2540]">
                   <FractionText text={prompt} />
@@ -384,7 +423,7 @@ export function TutorDo(props: Props) {
             />
           )}
 
-          {last && another && !doing && (
+          {last && another && another.length > 0 && !doing && (
             <button type="button" onClick={() => restart(!second)} className={BTN_QUIET}>
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>

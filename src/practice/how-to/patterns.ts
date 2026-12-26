@@ -296,7 +296,7 @@ export function howToChain(s: Setting): HowTo | null {
     ],
     [
       say(
-        w.middle(f(lo), f(hi)),
+        w.middle(f(before), f(after)),
         ruler(lo, hi, [...ends, { at: (lo + hi) / 2, label: "□", tone: "answer" }]),
       ),
       say(

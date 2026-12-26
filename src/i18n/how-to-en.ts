@@ -312,7 +312,8 @@ export const howToEn = {
     subKnow: (whole: S, part: S) => `We know two things: ${whole} at the start, and ${part} gone.`,
     subPicture: (whole: S, part: S) =>
       `The long bar is all ${whole}. The blue part is the ${part} gone.`,
-    subWhy: (s: S) => `The ? is what is left. Take the blue part away from the whole: ${s}.`,
+    subWhy: (s: S) =>
+      `The other part is what is left. Take the blue part away from the whole: ${s}.`,
     subCheck: (s: S) => `Check: put it back. ${s}. That fits the story.`,
     addKnow: (a: S, b: S) => `We know two parts: ${a} at the start, and ${b} more.`,
     addPicture: (a: S, b: S) =>

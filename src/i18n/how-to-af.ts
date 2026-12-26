@@ -286,7 +286,7 @@ export const howToAf: HowToMessages = {
     subKnow: (whole, part) => `Ons weet twee dinge: ${whole} aan die begin, en ${part} is weg.`,
     subPicture: (whole, part) =>
       `Die lang staaf is al ${whole}. Die blou deel is die ${part} wat weg is.`,
-    subWhy: (s) => `Die ? is wat oorbly. Neem die blou deel van die geheel weg: ${s}.`,
+    subWhy: (s) => `Die ander deel is wat oorbly. Neem die blou deel van die geheel weg: ${s}.`,
     subCheck: (s) => `Kontroleer: sit dit terug. ${s}. Dit pas by die storie.`,
     addKnow: (a, b) => `Ons weet twee dele: ${a} aan die begin, en nog ${b}.`,
     addPicture: (a, b) =>

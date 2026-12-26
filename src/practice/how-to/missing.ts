@@ -7,7 +7,7 @@ import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import { biggest, f, jumps, line, say, search, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { bar, blocks, gaps, openJumps, plus, upStops, words2, yours } from "./kit-2";
+import { bar, blocks, bothKnown, gaps, openJumps, plus, upStops, words2, yours } from "./kit-2";
 
 type Op = "+" | "−" | "×" | "÷";
 export type Sentence = { x: number | null; op: Op; y: number | null; end: number };
@@ -97,8 +97,8 @@ function parts(s: Setting, own: Sentence): HowTo | null {
     return out(
       [
         say(w.startLost(f(a), f(b)), small ? picture : jumps([b, c], 0)),
-        say(w.putBack(`${f(a)} + ${f(b)} = ${f(c)}`), picture),
-        check(picture),
+        bothKnown(say(w.putBack(`${f(a)} + ${f(b)} = ${f(c)}`), picture)),
+        bothKnown(check(picture)),
         yours(w.yoursBack),
       ],
       [
@@ -144,8 +144,8 @@ function parts(s: Setting, own: Sentence): HowTo | null {
   const minus = `${f(c)} − ${f(a)} = ${f(b)}`;
   return out(byJumps, [
     say(add ? w.partWhole(f(c), f(a)) : w.someGone(f(c), f(a)), bar(c, a)),
-    say(add ? w.takeKnown(minus) : w.gone(minus), bar(c, a)),
-    check(bar(c, a)),
+    bothKnown(say(add ? w.takeKnown(minus) : w.gone(minus), bar(c, a))),
+    bothKnown(check(bar(c, a))),
     yours(add ? w.yoursBar : w.yoursGone),
   ]);
 }
@@ -222,7 +222,12 @@ function groups(s: Setting, own: Sentence): HowTo | null {
   });
   const doubling = [
     say(w.double(f(u)), table(2)),
-    say(w.findTotal(f(lo), f(hi), `${f(lo * u)} + ${f(hi * u)} = ${f(c)}`), table(hi)),
+    say(
+      lost
+        ? w.findTotal(f(k), f(hi), lo, `${f(hi * u)} + ${f(lo * u)} = ${f(c)}`)
+        : w.findGroups(f(c), f(hi), f(hi * u), f(lo * u), lo),
+      table(hi),
+    ),
   ];
 
   if (lost) {
@@ -267,7 +272,7 @@ function groups(s: Setting, own: Sentence): HowTo | null {
       ],
       [
         ...doubling,
-        say(w.addGroups(`${f(lo)} + ${f(hi)} = ${f(k)}`), table(hi)),
+        say(w.addGroups(`${f(hi)} + ${f(lo)} = ${f(k)}`), table(hi)),
         check(table(hi)),
         yours(w.yoursDouble),
       ],
@@ -298,7 +303,13 @@ function groups(s: Setting, own: Sentence): HowTo | null {
   return out(counting, [
     say(w.rows(f(u), f(c)), dots),
     say(w.rowsAre(f(k)), dots),
-    say(w.undo(`${f(k)} × ${f(u)} = ${f(c)}`, `${f(c)} ÷ ${f(u)} = ${f(k)}`), dots),
+    say(
+      (s.grade <= 3 ? w.undo : w.inverse)(
+        `${f(k)} × ${f(u)} = ${f(c)}`,
+        `${f(c)} ÷ ${f(u)} = ${f(k)}`,
+      ),
+      dots,
+    ),
     check(dots),
     yours(w.yoursRows),
   ]);
