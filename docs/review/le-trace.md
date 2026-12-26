@@ -278,7 +278,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
 - **Not in that run:** phone tests (`mobile/tests`; they have their own check, whose result is not recorded here), the engine tests run by hand, and the long family journey.
 
-**Read each date with care.** It is the last commit that changed the test file, read from git at `0154911` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
+**Read each date with care.** It is the last commit that changed the test file, read from git at `26b4e51` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
 
 **In short:** 194 rows name a test file. Of the 137 verified rows among them, 126 have every named file in that run, unchanged. The other 11 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 58 rows, older for 115, and not there for 21.
 
@@ -329,7 +329,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE3.06 | `brain.test.ts` 2d5dd30, 2026-12-08 | Yes, all | Same | Default | Shown for Grade 6 fractions only; other topics follow the ordinary practice rules |
 | LE3.07 | `brain.test.ts` 2d5dd30, 2026-12-08 | Yes, all | Same | Default | Software and invented children only |
 | LE3.08 | `why.test.ts` 4094825, 2026-12-22 | Yes, all | Same | Default | Software and invented children only |
-| LE3.09 | `teaching-journey.spec.ts` 87a7a38, 2026-12-25; `guided-journey.db.test.ts` af81105, 2026-12-22 | Yes, all | Same | Default | Only Grade 6 fractions and seventeen draft journeys (seven of them new: Grades 1, 2, 3, 4 (two), 5 and 7). BLOCKED (teacher approval of content) |
+| LE3.09 | `teaching-journey.spec.ts` 87a7a38, 2026-12-25; `guided-journey.db.test.ts` af81105, 2026-12-22 | Yes, all | Same | Default | Only Grade 6 fractions and fourteen draft journeys (four of them new: Grades 3, 4, 5 and 7, Term 2). BLOCKED (teacher approval of content) |
 | LE3.10 | Names no test file | - | - | Default | BLOCKED (teacher approval of content) |
 | LE3.11 | `history.db.test.ts` c5a0bd6, 2026-12-25; `participation.db.test.ts` b8b0437, 2026-12-25 | Yes, all | Same | `B51_SLICE1`, `INTELLIGENT_HOME` on | (switch: B51_SLICE1). Grade 6 fractions slice only |
 | LE3.12 | `brain-after-teaching.test.ts` 21ae877, 2026-12-20; `independence.test.ts` 4f1c52b, 2026-12-08 | Yes, all | Same | Default | Software and invented children only |
@@ -453,7 +453,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE7.28 | Names no test file | - | - | Default | Software and invented children only |
 | LE7.29 | `devices.spec.ts` 12f4475, 2026-12-26; `guards.test.ts` f3e2599, 2026-12-25 | Yes: `guards.test.ts`. New since: `devices.spec.ts` | Newer here | Default | File size and question speed are checked against proposed limits (395). A cheap phone was never measured, and the game itself was not measured on slow data. The app's own pages were, in a slowed browser on 26 December 2026 (2 seconds to answer, 400 kbit/s, processor 5 times slower): home about 7 s and 108 kB on a first visit |
 | LE7.30 | `guards.test.ts` f3e2599, 2026-12-25 | Yes, all | Newer here | Default | A rule that is kept; it never finishes |
-| LE8.01 | `parentArea.test.cjs` 7f16eec, 2026-12-26; `mobile-parent.db.test.ts` 18fa18b, 2026-12-25 | Yes: `mobile-parent.db.test.ts`. Not part of it: `parentArea.test.cjs` | Not there yet | Default | Nobody can open the phone's parent area with real data: how a parent signs in there waits for the founder and a security review (430). Reading only (433). Not seen on a real phone |
+| LE8.01 | `parentArea.test.cjs` 7f16eec, 2026-12-26; `mobile-parent.db.test.ts` 26b4e51, 2026-12-26 | Changed since: `mobile-parent.db.test.ts`. Not part of it: `parentArea.test.cjs` | Not there yet | Default | Nobody can open the phone's parent area with real data: how a parent signs in there waits for the founder and a security review (430). Reading only (433). Not seen on a real phone |
 | LE8.02 | `children.spec.ts` b62ddee, 2026-12-03; `security.spec.ts` 0ef2596, 2026-12-03 | Yes, all | Same | Default | Software and invented children only |
 | LE8.03 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Yes, all | Newer here | `INTELLIGENT_HOME` on | (switch). VISUAL DESIGN GAP: rebuilt as a compact dashboard on branch `le8-parent-dashboard`; waits for the founder's approval of the pictures |
 | LE8.04 | `dashboard.spec.ts` c7ac78c, 2026-12-23; `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Yes, all | Newer here | Default | Software and invented children only |

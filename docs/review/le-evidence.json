@@ -1,5 +1,5 @@
 {
-  "asOf": "0154911",
+  "asOf": "26b4e51",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -753,9 +753,9 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "18fa18b",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "26b4e51",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
