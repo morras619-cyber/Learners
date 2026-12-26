@@ -39,6 +39,18 @@ This is the permanent register (LE9.03, LE9.36). Update it at every stage: chang
 
 "BUILDABLE NOW" means safe and already approved: no database change, no cost, no teacher or legal decision. "BLOCKED" names who or what is needed. Numbers such as (361) are rows in `docs/open-questions.md`. Short test names are in `src/`, `e2e/` or `mobile/tests/`; "browser test" is `e2e/intelligent-home.spec.ts`.
 
+## The founder tried it: not accepted (25 December 2026)
+
+On an iPhone, on the first combined version (`2ba73a2`). "I feel severely overwhelmed with all the text… I was not having a good experience whatsoever." And: help while learning is generic, sounds like AI, is not teaching advice, and children will not understand it (issue #67, comments 8077134430 and 8077199802).
+
+So **LE2, LE3, LE8 and LE9 are not accepted as an experience**, whatever the table below says. "V" only means that a test looks at the software. Open until the founder closes them:
+
+| Gap                                                                      | Rows                                   |
+| ------------------------------------------------------------------------ | -------------------------------------- |
+| Question screen: too much competes; long answers crammed                 | LE2.10, LE3.15, LE9.20                 |
+| Parent pages: too much text, repeated legends, topics that look the same | LE8.03, LE8.11, LE8.36, LE9.21, LE9.22 |
+| Help says what to find, not how                                          | LE3.09, LE3.10, LE3.11, LE3.15         |
+
 ## Summary
 
 | Area    | V       | I     | P      | M     | D     | A      | Total   | Baseline V / I / P / M / D / A |
