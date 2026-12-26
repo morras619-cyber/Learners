@@ -7,7 +7,7 @@ import { distinctTitles } from "@/components/kids/title";
 import { childTopicName } from "@/lib/topic-name";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { canChooseTest, examTopics } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
@@ -33,7 +33,7 @@ async function Subject({ params, searchParams }: Props) {
   const { note } = await searchParams;
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) notFound();
-  const db = getDb();
+  const db = getLearnerDb();
   const data = await examTopics(db, learner, code, { allowDraftContent });
   if (!data) notFound();
   if (!canChooseTest(learner)) redirect(`/kids/subjects/${data.subject.code}?from=exams`);

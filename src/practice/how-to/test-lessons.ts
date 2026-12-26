@@ -2,6 +2,7 @@
  * Only for tests: every row of the curriculum, at every level, in both languages, with the draft
  * lesson made for it.
  */
+import "@/practice/fair-draw";
 import { readFileSync } from "node:fs";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";

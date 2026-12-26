@@ -3,7 +3,7 @@
  * tutor's "next" route, these name what to open; the phone then opens it through the existing
  * check-up and practice routes, which check everything again.
  */
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import {
   finishWelcome,
   needsWelcome,
@@ -22,7 +22,7 @@ import { phoneNext } from "@/lib/mobile-tutor";
 export async function mobileWelcome(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const needed = await needsWelcome(db, learner);
   return mobileJson({
@@ -38,7 +38,7 @@ export async function mobileWelcomePicks(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   const saved = await saveWelcomePicks(
-    getDb(),
+    getLearnerDb(),
     auth.session.learner,
     await mobileBody(request),
     getConfig().allowDraftContent,
@@ -51,7 +51,7 @@ export async function mobileWelcomePicks(request: Request) {
 export async function mobileWelcomeFirst(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const first = await welcomeFirst(getDb(), auth.session.learner, {
+  const first = await welcomeFirst(getLearnerDb(), auth.session.learner, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   return mobileJson({ version: 1, first });
@@ -61,7 +61,7 @@ export async function mobileWelcomeFirst(request: Request) {
 export async function mobileWelcomeGame(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  return mobileJson({ version: 1, game: await welcomeGame(getDb(), auth.session.learner) });
+  return mobileJson({ version: 1, game: await welcomeGame(getLearnerDb(), auth.session.learner) });
 }
 
 /**
@@ -71,7 +71,7 @@ export async function mobileWelcomeGame(request: Request) {
 export async function mobileWelcomeDone(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const db = getDb();
+  const db = getLearnerDb();
   await finishWelcome(db, auth.session.learner);
   const { next } = await phoneNext(db, auth.session);
   return mobileJson({ version: 1, tomorrow: next.kind !== "none" });

@@ -242,6 +242,14 @@ export const MAX_TAPS = 6;
 /** After this many the child has seen how it goes; the rest fills itself in. */
 const TAPS_WHEN_MANY = 3;
 export const maxActs = (grade: number) => (grade <= 3 ? 3 : 4);
+/**
+ * The most screens one way of a lesson may have: its steps, and every tap that shows a new picture.
+ * A long run of taps is shortened first; the rest of it then follows by itself.
+ */
+export const maxScreens = (grade: number) => (grade <= 3 ? 10 : 12);
+/** How many screens a child goes through: each step, each tap and each question. */
+export const screensOf = (acts: (Act | null)[]) =>
+  acts.reduce((n, a) => n + 1 + (a?.kind === "tap" ? a.taps : a?.kind === "pick" ? 1 : 0), 0);
 export const maxQuestions = (grade: number) => (grade <= 3 ? 1 : 2);
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -882,7 +890,7 @@ export function actsFor(
       !taps.slice(k + 1).some((y) => kindOf(y) === kindOf(x)),
   );
   const chosen = [...questions, ...best(todo, maxActs(grade) - questions.length)];
-  return steps.map((s, i) => {
+  const acts = steps.map((s, i): Act | null => {
     const act = chosen.find((x) => x.at === i)?.act;
     if (!act) return same(pics[i], s.scene) ? null : { kind: "look", pic: pics[i] };
     // What the step points at is shown when the child has done it.
@@ -894,6 +902,14 @@ export function actsFor(
     const all = frames.length - 1;
     return { ...act, frames, taps: all > MAX_TAPS ? TAPS_WHEN_MANY : all };
   });
+  // Too many screens: one tap fewer where there are most, until it fits. One tap always stays.
+  const done = acts.flatMap((a) => (a?.kind === "tap" ? [a] : []));
+  for (let over = screensOf(acts) - maxScreens(grade); over > 0; over--) {
+    const [most] = [...done].sort((a, b) => b.taps - a.taps);
+    if (!most || most.taps < 2) break;
+    most.taps--;
+  }
+  return acts;
 }
 
 /** What the child's screen needs to let the child take part. */

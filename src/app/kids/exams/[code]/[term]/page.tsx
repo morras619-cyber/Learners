@@ -7,7 +7,7 @@ import { childTopicName } from "@/lib/topic-name";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { canChooseTest } from "@/exams/centre";
 import { examStart } from "@/exams/practice-exam";
 import { messagesFor } from "@/i18n";
@@ -33,7 +33,7 @@ async function Start({ params }: Props) {
   const { code, term } = await params;
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome || !allowDraftContent || !/^[1-4]$/.test(term)) notFound();
-  const db = getDb();
+  const db = getLearnerDb();
   const { subjects } = await subjectsForGrade(db, learnerOptions(learner, allowDraftContent));
   const subject = subjects.find((s) => s.code === code);
   if (!subject) notFound();

@@ -65,6 +65,7 @@ test("a Grade 7 child writes Life Orientation answers; the parent checks them", 
   for (const art of ["Visual Arts", "Music"])
     await parent.getByRole("checkbox", { name: art, exact: true }).check();
   await parent.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await parent.locator('input[name="homeLanguage"][value="en"]').check();
   await parent.getByRole("button", { name: "Add child" }).click();
   await expect(parent).toHaveURL(/notice=child_added/);
 
@@ -133,7 +134,7 @@ test("a Grade 7 child writes Life Orientation answers; the parent checks them", 
         await box.fill("me@home");
         await next.click();
         await expect(
-          kid.getByText("Use only letters, numbers and ordinary punctuation."),
+          kid.getByText("Leave out phone numbers and email addresses. They are private."),
         ).toBeVisible();
         await box.fill("He can say no firmly and walk away to find other friends.");
         await shot(kid, info, "1-child-writes");

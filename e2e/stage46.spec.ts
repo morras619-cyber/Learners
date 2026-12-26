@@ -65,6 +65,7 @@ test("a child writes answers on their phone; the parent checks them on theirs", 
   await parent.getByLabel("PIN (4 numbers)").fill("1357");
   await parent.getByLabel("Type the PIN again").fill("1357");
   await parent.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await parent.locator('input[name="homeLanguage"][value="en"]').check();
   await parent.getByRole("button", { name: "Add child" }).click();
   await expect(parent).toHaveURL(/notice=child_added/);
 
@@ -130,7 +131,7 @@ test("a child writes answers on their phone; the parent checks them on theirs", 
         await box.fill("me@home");
         await next.click();
         await expect(
-          kid.getByText("Use only letters, numbers and ordinary punctuation."),
+          kid.getByText("Leave out phone numbers and email addresses. They are private."),
         ).toBeVisible();
         await box.fill("Plants make food from sunlight, water and carbon dioxide");
         await shot(kid, info, "1-child-writes");

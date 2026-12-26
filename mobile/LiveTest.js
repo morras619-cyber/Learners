@@ -92,7 +92,12 @@ function Marks({ result, w }) {
     );
   return (
     <>
-      <Text style={s.label}>{w.marksGot(result.marksAwarded, result.marksTotal)}</Text>
+      {/* Marks that still wait are said apart, never counted as wrong. */}
+      {result.marksTotal > waitingMarks(result) && (
+        <Text style={s.label}>
+          {w.marksGot(result.marksAwarded, result.marksTotal - waitingMarks(result))}
+        </Text>
+      )}
       {waitingMarks(result) > 0 && (
         <Text style={s.body}>{w.waitingMarks(waitingMarks(result))}</Text>
       )}
@@ -185,7 +190,7 @@ export default function LiveTest({
       inFlight.current = false;
       setBusy(false);
       if (e.message === "unauthorized") onExpired();
-      else if (TYPED.includes(e.message)) setProblem(w.typed[e.message]);
+      else if (TYPED.includes(e.message)) setProblem(e.line ?? w.typed[e.message]);
       else setError(e.message);
     }
   };
@@ -239,7 +244,10 @@ export default function LiveTest({
           <View style={s.card}>
             <Text style={s.heading}>{check ? w.checkDone : w.done}</Text>
             {check ? (
-              <Text style={s.body}>{w.checkNext}</Text>
+              <>
+                <Text style={s.body}>{w.checkNext}</Text>
+                {typeof result.skipped === "string" && <Text style={s.body}>{result.skipped}</Text>}
+              </>
             ) : (
               <Marks result={result} w={w} />
             )}

@@ -13,8 +13,9 @@
  * the result already recorded (`replayed: true`), so a phone that lost the first reply can carry
  * on. Contracts: docs/mobile/integration/02-mobile-api-contracts.md.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
@@ -25,11 +26,11 @@ import {
   type PhoneLesson,
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
+import { mendRound } from "@/practice/mend-round";
 import {
   answeredResult,
   boardHelp,
   practiceView,
-  startPractice,
   submitAnswer,
   submitHelp,
   tutorExample,
@@ -41,18 +42,18 @@ import {
 import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import type { Step } from "@/practice/tutor";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
-import {
-  quickSubjects,
-  startMastery,
-  startMemory,
-  startPuzzles,
-  startQuick,
-} from "@/practice/activities";
+import { quickSubjects, startMastery, startMemory, startQuick } from "@/practice/activities";
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
-import { stillAsksHeld } from "@/learning/planner/held-objectives";
+import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { withFairTwins } from "@/practice/fair-twin";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
+import {
+  ownPracticeToday,
+  startOwnPractice,
+  startOwnPuzzles,
+  waitsToday,
+} from "@/practice/todays-holds";
 import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
@@ -63,6 +64,7 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
+import { roundEnding } from "@/practice/round-ending";
 import { topicsWorkedOn } from "@/practice/session-end";
 import type { Visual } from "@/practice/visuals";
 
@@ -80,6 +82,9 @@ const STATUS: Record<string, number> = {
   cannot_mark: 422,
 };
 const refused = (reason: string) => mobileJson({ error: reason }, STATUS[reason] ?? 400);
+
+/** A round that still asks what the child stopped for today (#98): kept, but not opened now. */
+const waiting = () => mobileJson({ error: "not_available" }, 404);
 
 const TopicStart = z
   .object({
@@ -201,7 +206,7 @@ export function mobileStart(kind: Kind) {
     const { allowDraftContent, intelligentHome } = getConfig();
     const opts = { allowDraftContent };
     const raw = await mobileBody(request);
-    const db = getDb();
+    const db = getLearnerDb();
     // #67 gap 13: with the intelligent homepage switch, a challenge never asks about a topic the
     // Brain rests today (the same rests as practice tests, planner decision 1, #38).
     const awake = async (on: Parameters<typeof challengeRests>[2]) =>
@@ -221,7 +226,11 @@ export function mobileStart(kind: Kind) {
           const r = await practiseAfterCheckup(db, learner, after, opts);
           return r?.topicId === topicId ? r.sessionId : null;
         };
-      } else begin = () => startPractice(db, learner, topicId, { ...opts, size });
+      } else {
+        // #98: the child's own round leaves out a skill they stopped for today.
+        rested = { ...opts, heldObjectives: await heldObjectives(db, learner, [topicId]) };
+        begin = () => startOwnPractice(db, learner, topicId, { ...opts, size });
+      }
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
       if (!input.success) return invalid();
@@ -237,11 +246,14 @@ export function mobileStart(kind: Kind) {
       if (!input.success) return invalid();
       const { topicId } = input.data;
       match = { topicId };
-      if (kind === "mastery") rested = await awake({ topicId });
+      rested =
+        kind === "mastery"
+          ? await awake({ topicId })
+          : { ...opts, heldObjectives: await heldObjectives(db, learner, [topicId]) };
       begin = () =>
         kind === "mastery"
           ? startMastery(db, learner, topicId, rested)
-          : startPuzzles(db, learner, topicId, opts);
+          : startOwnPuzzles(db, learner, topicId, opts);
     }
     // The same start sent again after a lost reply: the round it already made.
     const again = await untouchedStart(db, learner.id, kind, match, rested);
@@ -275,7 +287,7 @@ export const OPEN_DAYS = 7;
 export async function mobileOpenPractice(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const learnerId = learner.id;
   const { allowDraftContent, intelligentHome } = getConfig();
@@ -300,8 +312,9 @@ export async function mobileOpenPractice(request: Request) {
   });
   const open = [];
   for (const r of rows) {
-    // A challenge that would still ask what the Brain rests or holds waits (question 373); the
-    // child's own practice rounds always carry on.
+    // #98: any round that still asks a skill the child stopped for today waits.
+    if (await waitsToday(db, learner, r.id)) continue;
+    // A challenge that would still ask what the Brain rests or holds waits (question 373).
     if (intelligentHome && ["quick", "memory", "mastery", "game_check"].includes(r.activity)) {
       const on = { subjectCode: r.topic.subject.code };
       const rests = await challengeRests(db, learner, on, { allowDraftContent });
@@ -329,7 +342,7 @@ export async function mobileQuickSubjects(request: Request) {
   if (!auth.ok) return auth.response;
   const learner = auth.session.learner;
   const { allowDraftContent, intelligentHome } = getConfig();
-  const db = getDb();
+  const db = getLearnerDb();
   const { subjects, showsDraft } = await subjectsForGrade(
     db,
     learnerOptions(learner, allowDraftContent),
@@ -391,7 +404,7 @@ async function withOwnLesson<T extends Explained>(
   at: { sessionId: string; index: number },
   shown: T,
 ): Promise<T & WithLesson> {
-  const own = await ownQuestionSteps(getDb(), learner.id, at, shown, drafts());
+  const own = await ownQuestionSteps(getLearnerDb(), learner.id, at, shown, drafts());
   if (!own.tutor || !own.handsOn) return shown;
   const { tutor: steps, onesHeading, handsOn } = own;
   const lesson = phoneLesson({ prompt: null, steps, onesHeading, handsOn }, learner.language);
@@ -414,7 +427,7 @@ async function openHelpStep(
 
 /** Is there a word lesson for the hand-written question now on the screen? (Draft lessons.) */
 async function wordLessonNow(learnerId: string, sessionId: string) {
-  return (await wordLessonOffered(getDb(), learnerId, sessionId, drafts()))
+  return (await wordLessonOffered(getLearnerDb(), learnerId, sessionId, drafts()))
     ? { wordLesson: true }
     : {};
 }
@@ -425,9 +438,11 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
-  const view = await practiceView(getDb(), auth.session.learner.id, sessionId);
-  if (!view) return notFound();
   const { learner } = auth.session;
+  if (await waitsToday(getLearnerDb(), learner, sessionId)) return waiting();
+  await mendRound(getLearnerDb(), learner.id, sessionId);
+  const view = await practiceView(getLearnerDb(), learner.id, sessionId);
+  if (!view) return notFound();
   const { language } = learner;
   const end = view.completed && !view.help ? await roundEnd(auth.session, view) : null;
   return mobileJson({
@@ -435,7 +450,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
     ...view,
     // The phone has only the old steps (see mobileExample): calm, they wait for a tap there too.
     startWithTutor: view.startWithTutor && !getConfig().intelligentHome,
-    topic: await inChildWords(getDb(), auth.session.learner, view.topic),
+    topic: await inChildWords(getLearnerDb(), auth.session.learner, view.topic),
     xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
     help: await openHelpStep(learner, { sessionId, index: view.index }, view.help),
@@ -455,7 +470,7 @@ async function roundEnd(
 ) {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) return null;
-  const db = getDb();
+  const db = getLearnerDb();
   const { learner } = session;
   const m = messagesFor(learner.language);
   const w = sessionEndMessagesFor(learner.language);
@@ -469,6 +484,17 @@ async function roundEnd(
     topicIds: worked.map((t) => t.id),
   });
   const short = underHalf(view.correctCount, view.total);
+  const topicIds = worked.map((t) => t.id);
+  const { correctCount, total } = view;
+  const equal =
+    (await roundEnding(db, learner, { correctCount, total, topicIds }, { allowDraftContent })) ===
+    "choose";
+  const again =
+    !next &&
+    view.activity === "round" &&
+    (await ownPracticeToday(db, learner, view.topic.id, { allowDraftContent })).practice
+      ? { label: m.kids.practiseAgain, topicId: view.topic.id }
+      : null;
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
@@ -482,9 +508,13 @@ async function roundEnd(
         ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
         : []),
     ],
-    goodStop: w.goodStop,
+    goodStop: equal ? w.choose : w.goodStop,
     stop: w.stop,
-    next: next && { ...next, line: `${w.ifMore} ${next.line}` },
+    next: next && { ...next, line: equal ? next.line : `${w.ifMore} ${next.line}` },
+    // #86, as on the website: `carryOn` is there when carrying on and stopping are equal buttons.
+    ...(equal && { carryOn: w.carryOn }),
+    // No step from the planner: this topic once more, without what the child stopped (#98).
+    again,
   };
 }
 
@@ -496,14 +526,15 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const input = Answer.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const learnerId = learner.id;
   // While help on a question is open, the phone must finish it (POST help) before moving on.
   // The engine would close it silently (the website never skips it), so refuse here.
+  const waits = await waitsToday(db, learner, sessionId);
   const now = await practiceView(db, learnerId, sessionId);
-  if (!now) return notFound();
-  if (now.help && input.data.index !== now.index) return refused("help_open");
+  if (!now) return waits ? waiting() : notFound();
+  if (!waits && now.help && input.data.index !== now.index) return refused("help_open");
   const at = { sessionId, index: input.data.index };
   const reply = async (
     replayed: boolean,
@@ -516,11 +547,13 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
       help: await openHelpStep(learner, at, r.help),
       ...(r.help && (await wordLessonNow(learnerId, sessionId))),
     });
-  const result = await submitAnswer(
-    await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
-    learnerId,
-    { sessionId, ...input.data },
-  );
+  const result: Awaited<ReturnType<typeof submitAnswer>> = waits
+    ? { ok: false, reason: "not_found" }
+    : await submitAnswer(
+        await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
+        learnerId,
+        { sessionId, ...input.data },
+      );
   if (result.ok) return reply(false, result);
   if (result.reason === "already_answered" || result.reason === "not_found") {
     // The same answer sent again (the first reply was lost), or the round already finished:
@@ -534,7 +567,7 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
     );
     if (again.ok) return reply(true, again);
   }
-  return refused(result.reason);
+  return waits ? waiting() : refused(result.reason);
 }
 
 /** POST practice/{sessionId}/help: a try after help, or "Show me the answer" (gaveUp). */
@@ -546,8 +579,9 @@ export async function mobileHelp(request: Request, ctx: Ctx) {
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const { learner } = auth.session;
+  if (await waitsToday(getLearnerDb(), learner, sessionId)) return waiting();
   const result = await submitHelp(
-    await withFairTwins(getDb(), learner.id, { sessionId, index: input.data.index }),
+    await withFairTwins(getLearnerDb(), learner.id, { sessionId, index: input.data.index }),
     learner.id,
     { sessionId, ...input.data },
   );
@@ -576,8 +610,9 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
-  const db = getDb();
+  const db = getLearnerDb();
   const { learner } = auth.session;
+  if (await waitsToday(db, learner, sessionId)) return waiting();
   const old = await tutorExample(db, learner.id, sessionId);
   // The website's lesson. It may be there when `old` is not: then the help was written down, and
   // no example of the template was safe.
@@ -619,7 +654,11 @@ export async function mobileBoard(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const input = Board.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const result = await boardHelp(getDb(), auth.session.learner.id, { sessionId, ...input.data });
+  if (await waitsToday(getLearnerDb(), auth.session.learner, sessionId)) return waiting();
+  const result = await boardHelp(getLearnerDb(), auth.session.learner.id, {
+    sessionId,
+    ...input.data,
+  });
   if (!result.ok) {
     if (result.reason === "not_found") return notFound();
     return mobileJson({ error: result.reason }, result.reason === "stale" ? 409 : 404);

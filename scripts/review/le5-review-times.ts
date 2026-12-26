@@ -73,6 +73,10 @@ const testListDays = fromText(
 const maxPerVisit = fromText("src/learning/engine/sitting-rules.ts", /const MAX_VISITS = (\d+);/);
 const mixUpDays = fromText("src/exams/help-tonight.ts", /const MIX_UP_DAYS = (\d+);/);
 const answersDays = fromText("src/notifications/notify.ts", /const ANSWERS_DAYS = (\d+);/);
+const browserDays = fromText(
+  "src/lib/sign-in-limit.ts",
+  /export const KNOWN_BROWSER_DAYS = (\d+);/,
+);
 const backDays = fromText("src/lib/calendar.ts", /const MAX_DAYS_BACK = (\d+);/);
 const aheadDays = fromText("src/lib/calendar.ts", /const MAX_DAYS_AHEAD = (\d+);/);
 const planChangeDays = fromText("src/lib/study.ts", /day > addDays\(today, (\d+)\)/);
@@ -906,6 +910,14 @@ export const GROUPS: { title: string; intro: string; rows: Row[] }[] = [
         "A message that cannot be delivered in this time is dropped.",
         DEF,
         NONE,
+      ),
+      row(
+        "KNOWN_BROWSER_DAYS",
+        "src/lib/sign-in-limit.ts",
+        `${browserDays} days`,
+        "How long a browser that signed in with the right password keeps its own tries when others guess (#129). It lets nobody in.",
+        DEF,
+        "FD-0096 (#129); security review before real families",
       ),
       row(
         "ASK_MONTHS, LATER_DAYS",

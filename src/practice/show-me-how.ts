@@ -7,6 +7,7 @@
  * (src/practice/how-to); kinds without one get a true "why" (src/practice/why). Marking, evidence
  * and stored questions are untouched.
  */
+import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";

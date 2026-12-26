@@ -4,6 +4,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
+import { LANGUAGES } from "@/i18n/languages";
+import { CHOOSE_HOME_LANGUAGE } from "@/i18n/parent/child-form";
 import { getAuth } from "@/lib/auth";
 import { ConfirmationMismatchError, deleteChild } from "@/lib/child-data";
 import { setDeviceCookie } from "@/lib/child-session";
@@ -65,8 +67,13 @@ const optionalField = (f: FormData, name: string) => {
   return v === null ? undefined : String(v);
 };
 
+/** A choice the parent did not make stays "not made" (undefined), so nothing is filled in for them. */
+const toHomeLanguage = (v: string) => LANGUAGES.find((l) => l === v);
+
 const NewChildForm = ChildDetailsSchema.and(NewPinSchema).and(
   z.object({
+    // #104: the parent says it; never taken from the learning language or the page's language.
+    homeLanguage: z.enum(LANGUAGES, { error: CHOOSE_HOME_LANGUAGE }),
     consent: z.literal("on", {
       error: "Please tick the box to agree to us storing your child's learning data.",
     }),
@@ -80,7 +87,8 @@ export async function addChildAction(_prev: FormState, form: FormData): Promise<
     gradeNumber: field(form, "gradeNumber"),
     avatarKey: field(form, "avatarKey"),
     language: field(form, "language"),
-    homeLanguage: optionalField(form, "homeLanguage"),
+    // Left out or not a language: refused above, with one message.
+    homeLanguage: toHomeLanguage(field(form, "homeLanguage")),
     artForms: form.getAll("artForms").map(String),
     pin: field(form, "pin"),
     pinConfirm: field(form, "pinConfirm"),

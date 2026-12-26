@@ -198,6 +198,12 @@ const get = (query = "") =>
 const FIRST_DAY = Date.parse("2027-04-12T13:00:00Z"); // a Monday, 15:00 in South Africa
 const DAY = 86_400_000;
 const LAST_DAY = 40;
+/**
+ * A child whose skill rested comes back to it later since decision #95: no check-up asks the resting
+ * skill, so what the app needs to know is only collected after the rest. These children go on until
+ * here, to be taught again.
+ */
+const RESTED_UNTIL = 50;
 let today = 0;
 const dateOf = (day: number) =>
   new Date(FIRST_DAY + (day - 1) * DAY).toISOString().slice(0, 10) as string;
@@ -670,6 +676,13 @@ beforeAll(async () => {
       seen[`home${day}`] = await got(parentHomeRoute(new Request(url)));
     }
   }
+  for (let day = LAST_DAY + 1; day <= RESTED_UNTIL; day++) {
+    if (day % 7 === 6 || day % 7 === 0) continue;
+    at15(day);
+    vi.spyOn(Math, "random").mockImplementation(seededRng(1000 + day));
+    await afternoon(Lwazi);
+  }
+  await parentReads(Lwazi);
 }, 600_000);
 afterAll(async () => {
   vi.useRealTimers();
@@ -687,7 +700,9 @@ const askedOn = (k: Kid) => k.ends.filter((e) => e.finished === "grown-up").map(
 /** Every answer on the child's own hard skill. */
 const onSkill = (k: Kid, where?: string) =>
   k.answered.filter((a) => a.skill === k.skill && (!where || a.where === where));
-const lessonsOf = (k: Kid, language: "en" | "af") => readOn(k, LAST_DAY)[language].lessons.lessons;
+/** Lwazi's lessons are read once the grown-up was asked the second time. */
+const lessonsOf = (k: Kid, language: "en" | "af") =>
+  readOn(k, k === Lwazi ? RESTED_UNTIL : LAST_DAY)[language].lessons.lessons;
 const told = (k: Kid, language: "en" | "af" = "en"): string[] =>
   lessonsOf(k, language).flatMap((l: Reply) => l.timeline.map((t: Reply) => t.text));
 
@@ -798,13 +813,12 @@ function restsAndIsTaughtAgain(k: Kid) {
   expect(more).toEqual([]);
   // Both explanations came before a grown-up was asked, each time.
   expect(k.taught[1].day).toBeLessThan(asked);
-  // The rest is the approved 14 days: no lesson, practice or round on the skill. (The topic's
-  // weekly check-up does still ask about it. No written rule says whether it should, so nothing
-  // here holds that either way.)
+  // The rest is the approved 14 days: no lesson, practice or round on the skill, and since
+  // decision #95 no check-up question about it either.
   const back = k.taught[2].day;
   expect(back - asked).toBeGreaterThanOrEqual(14);
   const resting = (day: number) => day > asked && day < asked + 14;
-  expect(onSkill(k).filter((a) => resting(a.day) && a.where !== "checkup")).toEqual([]);
+  expect(onSkill(k).filter((a) => resting(a.day))).toEqual([]);
   const offers = k.offered.filter((o) => resting(o.day));
   expect(offers.filter((o) => o.skill === k.skill)).toEqual([]);
   expect(offers.filter((o) => o.kind === "topic" && o.topicId === k.topicId)).toEqual([]);

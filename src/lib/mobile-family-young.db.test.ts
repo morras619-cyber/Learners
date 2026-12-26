@@ -209,6 +209,12 @@ const get = () => new Request(url, { headers: { authorization: `Bearer ${token}`
 const FIRST_DAY = Date.parse("2027-04-12T13:00:00Z"); // a Monday, 15:00 in South Africa
 const DAY = 86_400_000;
 const LAST_DAY = 40;
+/**
+ * A child whose skill rested comes back to it later since decision #95: no check-up asks the resting
+ * skill, so what the app needs to know is only collected after the rest. These children go on until
+ * here, to be taught again.
+ */
+const RESTED_UNTIL = 50;
 let today = 0;
 const dateOf = (day: number) => new Date(FIRST_DAY + (day - 1) * DAY).toISOString().slice(0, 10);
 /** A child needs time for every answer: no two are given in the same moment. */
@@ -725,6 +731,14 @@ beforeAll(async () => {
       }
     }
   }
+  for (let day = LAST_DAY + 1; day <= RESTED_UNTIL; day++) {
+    if (day % 7 === 6 || day % 7 === 0) continue;
+    today = day;
+    vi.setSystemTime(FIRST_DAY + (day - 1) * DAY);
+    vi.spyOn(Math, "random").mockImplementation(seededRng(1000 + day));
+    await signIn(Mieke);
+    for (let n = 0; n < 3; n++) if (!(await doNext(Mieke))) break;
+  }
 }, 600_000);
 afterAll(async () => {
   vi.useRealTimers();
@@ -987,7 +1001,10 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
         metBefore: metBefore.length,
       };
       const { progress } = seen.testParent[language];
-      expect(progress.tests).toMatchObject([{ ...row, marks: right, waiting }]);
+      expect(progress.tests).toMatchObject([
+        // What waits is not in "out of" yet: it is not lost marks.
+        { ...row, marks: right, of: marks(marked), waiting },
+      ]);
       expect(progress.youCan).toEqual({ kind: "check_answers", count: waiting });
       // After the parent's own marking the mark is final, and nothing more is asked.
       const after = seen.testMarked[language].progress;
@@ -1022,8 +1039,10 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
     expect(asked.length).toBeLessThanOrEqual(20);
     const { progress, tests } = parentRead.Kagiso[LAST_DAY].en;
     expect(tests.tests.map((t: Reply) => t.id)).toContain(testId);
+    const checked = result.answers.filter((a: Reply) => a.markedBy !== "waiting");
     expect(tests.tests.find((t: Reply) => t.id === testId)).toMatchObject({
-      ...{ title: result.exam.title, marks: result.marksAwarded, of: result.marksTotal },
+      ...{ title: result.exam.title, marks: result.marksAwarded },
+      of: checked.reduce((n: number, a: Reply) => n + a.marks, 0),
       waiting: asked.filter((a: Asked) => a.waits).length,
     });
     // Never set beside the other tests, and History, never practised, has no line anywhere.

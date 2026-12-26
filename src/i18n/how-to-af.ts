@@ -172,7 +172,7 @@ export const howToAf: HowToMessages = {
     different: (x, y, add) =>
       `${x} en ${y} is nie ewe groot nie. Ons kan nog nie ${add ? "bymekaartel" : "aftrek"} nie.`,
     cut: (piece, k, names) => `Sny elke ${piece} in ${k} gelyke stukke: ${names}.`,
-    sameAmount: (x, y) => `Dus is ${x} net so veel soos ${y}, net kleiner gesny.`,
+    sameAmount: (x, y) => `Dus is ${x} net soveel soos ${y}, net kleiner gesny.`,
     addPieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} en ${y} maak ${t}.`,
     takePieces: (x, y, t) => `Nou is die stukke ewe groot. ${x} min ${y} is ${t}.`,
     yoursCut: "Nou jy. Is die stukke ewe groot? Indien nie, sny tot hulle ewe groot is.",
@@ -249,6 +249,8 @@ export const howToAf: HowToMessages = {
     timesPicture: (b) => `Teken 'n ry vir elke groep. Elke ry kry ${b}.`,
     timesWhy: (b, s) => `Elke ry is ${b}. Tel hulle bymekaar: ${s}.`,
     timesSign: (s) => `Die kort manier om dit te skryf, is ${s}.`,
+    yoursBig: (add) =>
+      `Jou storie: ${add ? "tel plek vir plek bymekaar" : "trek plek vir plek af"}.`,
     yoursTimes: "Jou storie: hoeveel groepe? Hoeveel in elke groep?",
     shareKnow: (n, k, who) => `Ons weet: ${n} om te deel, en ${k} ${who.many}.`,
     shareRound: (k, who) => `Gee elke ${who.one} 1. Daardie rondte gebruik ${k}.`,

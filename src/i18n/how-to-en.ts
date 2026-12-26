@@ -285,6 +285,8 @@ export const howToEn = {
     timesPicture: (b: S) => `Draw a row for each group. Each row gets ${b}.`,
     timesWhy: (b: S, s: S) => `Every row is ${b}. Add them: ${s}.`,
     timesSign: (s: S) => `The short way to write that is ${s}.`,
+    /** The example is small; the child's own story has numbers in the tens, hundreds or more. */
+    yoursBig: (add: boolean) => `Your story: ${add ? "add" : "take away"} place by place.`,
     yoursTimes: "Your story: how many groups? How many in each?",
     shareKnow: (n: S, k: S, who: Who) => `We know: ${n} to share, and ${k} ${who.many}.`,
     shareRound: (k: S, who: Who) => `Give each ${who.one} 1. That round uses ${k}.`,

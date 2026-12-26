@@ -96,7 +96,7 @@ describe("times-table", () => {
       const [k, all] = op === "×" ? [a, a * b] : [a / b, a];
       if (op === "÷") divides++;
       expect(value(lesson.answer)).toBe(op === "×" ? all : k);
-      expect(k).toBeGreaterThan(2); // never 1 group
+      expect(k).toBeGreaterThan(1); // never 1 group
       expect(k).not.toBe(b); // a turn that shows nothing
       expect(lesson.steps.length).toBeLessThanOrEqual(5);
       for (const s of both(lesson).flat()) {
@@ -113,11 +113,31 @@ describe("times-table", () => {
         const run = Array.from({ length: k }, (_, i) => (i + 1) * b).join(", ");
         const other = Array.from({ length: b }, (_, i) => (i + 1) * k).join(", ");
         expect(words).toContain(run);
-        expect(words).toContain(other);
+        // Counted the other way too, unless the child's own answer is one of those numbers.
+        if (other.split(", ").includes(String(own.answer))) expect(words).not.toContain(other);
+        else expect(words).toContain(other);
       }
       expect(row.grade).toBeGreaterThan(1);
     }
     expect(divides).toBeGreaterThan(20);
+  });
+  it("the example is about as big as the child's own: no 4 × 10 for 3 × 2", () => {
+    let small = 0;
+    for (const { own, lesson, row } of lessons("times-table", 20)) {
+      const dots = (prompt: string) => {
+        const { a, op, b } = read(prompt);
+        return op === "×" ? a * b : a;
+      };
+      const [mine, theirs] = [dots(plain(own.prompt)), dots(plain(lesson.prompt))];
+      const where = `Grade ${row.grade}: ${own.prompt} ${lesson.prompt}`;
+      // 20 is the smallest that is left for a few: 3 × 4 with 2, 3, 4, 6 and 12 shut out.
+      expect(theirs, where).toBeLessThanOrEqual(Math.max(20, 2 * mine));
+      if (mine <= 10 && row.grade <= 3) {
+        small++;
+        expect(theirs, where).toBeLessThanOrEqual(20);
+      }
+    }
+    expect(small).toBeGreaterThan(20);
   });
   it("the child fills the boxes, counts them, and turns the dots", () => {
     for (const { row, lesson, own } of lessons("times-table", 1)) {

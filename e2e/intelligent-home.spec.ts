@@ -25,6 +25,7 @@ async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = fal
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
   // Grade 7 parents choose two Creative Arts forms; the form refuses fewer.
   if (grade === "7")
     for (const name of ["Drama", "Visual Arts"])
@@ -242,6 +243,11 @@ test.describe("switch on", () => {
     }
     await expect(done).toBeVisible();
     await expect(page.getByTestId("went-well").filter({ visible: true })).toBeVisible();
+    // The answers wait behind one tap, so the end of a test stays one calm screen.
+    const folded = page.getByTestId("answers-folded").filter({ visible: true });
+    await expect(folded.getByRole("listitem").first()).toBeHidden();
+    await folded.getByText("Look at my answers").click();
+    await expect(folded.getByRole("listitem").first()).toBeVisible();
     const next = page.getByTestId("next-step").filter({ visible: true });
     await expect(next.getByRole("heading", { name: "What next?" })).toBeVisible();
     await expect(next.locator('a[href^="/kids/topics/"]')).toHaveCount(1);

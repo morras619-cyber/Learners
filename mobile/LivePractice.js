@@ -18,6 +18,7 @@ const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs")
 const { readingLayout } = require("./readingPassage.cjs");
 const { playable, playableWords } = require("./sceneParts/lessonState.cjs");
 const { offeredStep, WORDS: TUTOR } = require("./tutorFlow.cjs");
+const { RESTING } = require("./restingWords.cjs");
 const { createHintStorage } = require("./hintStorage.cjs");
 const hints = createHintStorage(SecureStore);
 /** Best effort: a hint that could not be removed never holds the child up. */
@@ -411,6 +412,13 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
   const t = (en, af) => (lang ? af : en);
   const end = onNext && Array.isArray(view.end?.lines) ? view.end : null;
   const next = end && offeredStep(end.next);
+  // #86: the planner's step, else this topic once more; and whether it stands equal to stopping.
+  const carryOn = next
+    ? { label: next.action, step: next.step }
+    : end?.again?.topicId
+      ? { label: end.again.label, step: { kind: "topic", topicId: end.again.topicId } }
+      : null;
+  const equal = !!(end?.carryOn && carryOn);
   return (
     <View style={s.card}>
       <BuddyPortrait buddy={buddy} excited={celebrates(view)} style={s.mascot} />
@@ -428,15 +436,30 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
       {end ? (
         <>
           <Text style={s.label}>{end.goodStop}</Text>
-          <Button variant="primary" label={end.stop} onPress={onStop} />
+          {equal && next && <Text style={s.body}>{next.line}</Text>}
+          {equal ? (
+            <View style={s.equal}>
+              <View style={s.half}>
+                <Button
+                  label={next ? end.carryOn : carryOn.label}
+                  onPress={() => onNext(carryOn.step)}
+                />
+              </View>
+              <View style={s.half}>
+                <Button label={end.stop} onPress={onStop} />
+              </View>
+            </View>
+          ) : (
+            <Button variant="primary" label={end.stop} onPress={onStop} />
+          )}
         </>
       ) : (
         <Button variant="primary" label={t("Finish", "Voltooi")} onPress={onClose} />
       )}
-      {next && (
+      {carryOn && !equal && (
         <>
-          <Text style={s.body}>{next.line}</Text>
-          <Button label={next.action} onPress={() => onNext(next.step)} />
+          {next && <Text style={s.body}>{next.line}</Text>}
+          <Button label={carryOn.label} onPress={() => onNext(carryOn.step)} />
         </>
       )}
     </View>
@@ -733,7 +756,13 @@ export default function LivePractice({
       {ready && !view.completed && isChallenge(view) && !readingShown && !deskShown && (
         <Text style={s.body}>{CHALLENGES[lang ? 1 : 0].noHints}</Text>
       )}
-      {!!error && (
+      {error === "not_available" && (
+        <View style={s.card}>
+          <Text accessibilityRole="alert" style={s.body}>{RESTING[lang ? 1 : 0]}</Text>
+          <Button variant="primary" label={t("Back", "Terug")} onPress={onClose} />
+        </View>
+      )}
+      {!!error && error !== "not_available" && (
         <View style={s.card}>
           <Text accessibilityRole="alert" style={s.body}>
             {t(
@@ -913,6 +942,8 @@ const s = StyleSheet.create({
     flexShrink: 0,
   },
   horizontalButton: { flex: 1 },
+  equal: { flexDirection: "row", gap: 10, alignItems: "stretch" },
+  half: { flex: 1 },
   primary: { backgroundColor: WRAGGIES.teal, borderColor: WRAGGIES.teal },
   primaryLabel: { color: "white" },
   link: { backgroundColor: "transparent", borderWidth: 0 },

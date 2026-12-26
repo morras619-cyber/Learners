@@ -8,6 +8,7 @@
  *
  * Pure: no database, nothing stored. Using it is never evidence about the child (LE6.16).
  */
+import "@/practice/fair-draw";
 import type { Messages } from "@/i18n/en";
 import {
   addFractions,

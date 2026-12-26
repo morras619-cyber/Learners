@@ -270,7 +270,7 @@ describe("the end of a round on the phone", () => {
       const { end } = await view(kid, sessionId);
       const web = words(await renderPage(PracticePage(at({ sessionId }) as never)));
       if (language === "en") expect(end.lines.join()).toContain(displayTitle(a.title));
-      for (const said of [...end.lines, end.goodStop, end.stop, end.next.line, end.next.action])
+      for (const said of [...end.lines, end.goodStop, end.stop, end.next.line, end.carryOn])
         expect(web).toContain(said);
       expect(end.next.step).toEqual({ kind: "checkup", topicId: b.id, resume: false });
     },
@@ -285,8 +285,9 @@ describe("the end of a round on the phone", () => {
     const sessionId = await round(kid, a.id);
     await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: false } });
     expect((await view(kid, sessionId)).end).toMatchObject({
-      goodStop: "This is a good place to stop.",
+      goodStop: "Carry on or stop? You choose.",
       next: null,
+      again: { label: "Practise again", topicId: a.id },
     });
     const stranger = await child();
     const theirs = await roundRoute(get(stranger.token), at({ sessionId }));
