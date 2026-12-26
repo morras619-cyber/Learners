@@ -1,8 +1,10 @@
 /**
  * Never a question with one button, and no fewer choices than the template itself gives. The same
- * questions are drawn twice: first as the templates are, then with fair-draw.ts loaded.
+ * questions are drawn twice: first as the templates are, then with fair-draw.ts loaded. The KABV words
+ * (GGD) come with fair-draw.ts, so they are loaded first: only the choices are compared here.
  */
 import { expect, it } from "vitest";
+import "@/i18n/kabv-terms";
 import { choiceDraws } from "./true-draws";
 
 const seed = Number(process.env.LIKE_SEED ?? Math.floor(Math.random() * 1e9));
