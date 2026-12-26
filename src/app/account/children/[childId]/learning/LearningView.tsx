@@ -5,7 +5,8 @@
  * order in both; only the words differ (page-words.tsx, page-words-af.tsx).
  */
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { ParentBody, ParentHead } from "@/components/parent/ParentPage";
 import { displayTitle } from "@/components/kids/title";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import type { Level, Missing, NextStep } from "@/learning/brain";
@@ -17,7 +18,7 @@ import { needsTeaching, skillState } from "@/practice/brain-states";
 import { calmWords, shortDate } from "../progress/calm-words";
 import { Fold } from "../progress/Fold";
 import { overviewWords } from "../progress/overview-words";
-import { Sign } from "../progress/ProgressParts";
+import { linkButton, Sign } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
 import { LanguageLinks } from "./LanguageLinks";
 import { asksGrownUp, JourneyBox, type JourneyBoxProps, RequestFirst } from "./JourneyBox";
@@ -212,7 +213,7 @@ function Skill({
   if (oneNextStep)
     return (
       <li data-testid="brain-skill" className="flex flex-col gap-2">
-        <details className="rounded-lg border border-zinc-300 px-3 text-base">
+        <details className="rounded-lg border border-zinc-300 bg-white px-3 text-base">
           <summary className="flex min-h-14 cursor-pointer items-center gap-3 py-2">
             <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
               <h3 className="text-lg font-bold">{name}</h3>
@@ -282,113 +283,143 @@ export function LearningView({
       ))}
     </ul>
   );
+  const here = `/account/children/${child.id}/learning`;
+  const Body = oneNextStep ? ParentBody : Fragment;
   return (
     <>
-      {showsDraft && <PrototypeBanner language={language} />}
-      <LanguageLinks language={language} href={`/account/children/${child.id}/learning`} />
-      {w.wordingNote &&
-        (oneNextStep ? (
-          <p className="text-sm text-zinc-700" data-testid="wording-note">
-            {c.draftAfrikaans}
-          </p>
+      {oneNextStep ? (
+        <ParentHead
+          title={w.title}
+          under={child.nickname}
+          back={{ href: `/account/children/${child.id}`, text: child.nickname }}
+          language={language}
+          here={here}
+          draft={showsDraft}
+          width="middle"
+        />
+      ) : (
+        <>
+          {showsDraft && <PrototypeBanner language={language} />}
+          <LanguageLinks language={language} href={here} />
+        </>
+      )}
+      <Body {...(oneNextStep ? { width: "middle" as const } : {})}>
+        {w.wordingNote &&
+          (oneNextStep ? (
+            <p className="text-sm text-zinc-700" data-testid="wording-note">
+              {c.draftAfrikaans}
+            </p>
+          ) : (
+            <p className="rounded-lg bg-amber-50 p-3 text-base" data-testid="wording-note">
+              {w.wordingNote}
+            </p>
+          ))}
+        {!oneNextStep && <h2 className="text-2xl font-bold">{child.nickname}</h2>}
+        {others.length === 0 && previewNote}
+        {oneNextStep ? (
+          topics.length > 0 && <p className="text-base">{c.openSkill(child.nickname)}</p>
         ) : (
-          <p className="rounded-lg bg-amber-50 p-3 text-base" data-testid="wording-note">
-            {w.wordingNote}
+          <p className="rounded-lg bg-sky-50 p-3 text-base">
+            {w.intro(child.nickname, others.length === 0)}
           </p>
-        ))}
-      <h2 className="text-2xl font-bold">{child.nickname}</h2>
-      {others.length === 0 && previewNote}
-      {oneNextStep ? (
-        topics.length > 0 && <p className="text-base">{c.openSkill(child.nickname)}</p>
-      ) : (
-        <p className="rounded-lg bg-sky-50 p-3 text-base">
-          {w.intro(child.nickname, others.length === 0)}
-        </p>
-      )}
-      {/* Every request for a grown-up first, each with the name of its skill (LE8.21). */}
-      {oneNextStep &&
-        [
-          ...topics.flatMap((t) =>
-            t.skills.flatMap((s) =>
-              journeysOf(s).map((j) => ({ j, name: skillName(s, language) })),
+        )}
+        {/* Every request for a grown-up first, each with the name of its skill (LE8.21). */}
+        {oneNextStep &&
+          [
+            ...topics.flatMap((t) =>
+              t.skills.flatMap((s) =>
+                journeysOf(s).map((j) => ({ j, name: skillName(s, language) })),
+              ),
             ),
-          ),
-          ...others.flatMap((k) => k.journeys.map((j) => ({ j, name: k.name }))),
-        ]
-          .filter(({ j }) => asksGrownUp(j))
-          .map(({ j, name }, i) => <RequestFirst key={i} j={j} name={name} language={language} />)}
-      {topics.length === 0
-        ? others.length === 0 && <p className="text-base">{w.onlyFractions}</p>
-        : topics.map((t) => (
-            <section key={t.id} className="flex flex-col gap-3" aria-labelledby={`b-${t.id}`}>
-              <h2 id={`b-${t.id}`} className="text-xl font-bold">
-                {oneNextStep ? displayTitle(t.title) : t.title}
-              </h2>
-              <ul className="flex flex-col gap-3">
-                {t.skills.map((s) => (
-                  <Skill
-                    key={s.skillId}
-                    s={s}
-                    nickname={child.nickname}
-                    journeys={journeysOf(s)}
-                    oneNextStep={oneNextStep}
-                    language={language}
-                  />
-                ))}
-              </ul>
-            </section>
-          ))}
-      {others.length > 0 && (
-        <section className="flex flex-col gap-3" aria-labelledby="other-journeys">
-          <h2 id="other-journeys" className="text-xl font-bold">
-            {w.otherJourneys}
-          </h2>
-          {previewNote}
-          {others.map((k) => (
-            <div key={k.code} className="flex flex-col gap-2" data-testid="other-journey">
-              <h3 className="text-lg font-bold">{k.name}</h3>
-              {k.journeys.map((j, i) =>
-                oneNextStep ? (
-                  <div key={i} className="flex flex-col gap-2">
-                    <Fold boxed title={w.journey.label[j.view.label]}>
-                      <JourneyBox {...j} language={language} />
-                    </Fold>
-                  </div>
-                ) : (
-                  <JourneyBox key={i} {...j} language={language} />
-                ),
-              )}
-            </div>
-          ))}
-        </section>
-      )}
-      {pretendDay && (
-        <form action={pretendDay}>
-          <button
-            type="submit"
-            className="min-h-12 w-full rounded-lg border-2 border-dashed border-zinc-400 bg-zinc-50 px-3 py-2 font-bold text-zinc-700"
-          >
-            {w.previewDay(child.nickname)}
-          </button>
-        </form>
-      )}
-      {oneNextStep ? (
-        <Fold boxed title={w.how.title}>
-          <p>{w.intro(child.nickname, others.length === 0)}</p>
-          {howItems}
-        </Fold>
-      ) : (
-        <details className="rounded-lg border border-zinc-300 p-3 text-base">
-          <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.how.title}</summary>
-          {howItems}
-        </details>
-      )}
-      <Link
-        href={`/account/children/${child.id}/checkup`}
-        className="min-h-12 text-blue-700 underline"
-      >
-        {w.backToReport}
-      </Link>
+            ...others.flatMap((k) => k.journeys.map((j) => ({ j, name: k.name }))),
+          ]
+            .filter(({ j }) => asksGrownUp(j))
+            .map(({ j, name }, i) => (
+              <RequestFirst key={i} j={j} name={name} language={language} />
+            ))}
+        {topics.length === 0
+          ? others.length === 0 && (
+              <>
+                <p className="text-base">{w.onlyFractions}</p>
+                {/* Most children: what is known of them is on "How it is going". */}
+                {oneNextStep && (
+                  <Link href={`/account/children/${child.id}/progress`} className={linkButton}>
+                    {progressWords(language).open(child.nickname)}
+                  </Link>
+                )}
+              </>
+            )
+          : topics.map((t) => (
+              <section key={t.id} className="flex flex-col gap-3" aria-labelledby={`b-${t.id}`}>
+                <h2 id={`b-${t.id}`} className="text-xl font-bold">
+                  {oneNextStep ? displayTitle(t.title) : t.title}
+                </h2>
+                <ul className="flex flex-col gap-3">
+                  {t.skills.map((s) => (
+                    <Skill
+                      key={s.skillId}
+                      s={s}
+                      nickname={child.nickname}
+                      journeys={journeysOf(s)}
+                      oneNextStep={oneNextStep}
+                      language={language}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))}
+        {others.length > 0 && (
+          <section className="flex flex-col gap-3" aria-labelledby="other-journeys">
+            <h2 id="other-journeys" className="text-xl font-bold">
+              {w.otherJourneys}
+            </h2>
+            {previewNote}
+            {others.map((k) => (
+              <div key={k.code} className="flex flex-col gap-2" data-testid="other-journey">
+                <h3 className="text-lg font-bold">{k.name}</h3>
+                {k.journeys.map((j, i) =>
+                  oneNextStep ? (
+                    <div key={i} className="flex flex-col gap-2">
+                      <Fold boxed title={w.journey.label[j.view.label]}>
+                        <JourneyBox {...j} language={language} />
+                      </Fold>
+                    </div>
+                  ) : (
+                    <JourneyBox key={i} {...j} language={language} />
+                  ),
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+        {pretendDay && (
+          <form action={pretendDay}>
+            <button
+              type="submit"
+              className="min-h-12 w-full rounded-lg border-2 border-dashed border-zinc-400 bg-zinc-50 px-3 py-2 font-bold text-zinc-700"
+            >
+              {w.previewDay(child.nickname)}
+            </button>
+          </form>
+        )}
+        {oneNextStep ? (
+          <Fold boxed title={w.how.title}>
+            <p>{w.intro(child.nickname, others.length === 0)}</p>
+            {howItems}
+          </Fold>
+        ) : (
+          <details className="rounded-lg border border-zinc-300 p-3 text-base">
+            <summary className="min-h-12 cursor-pointer py-3 font-semibold">{w.how.title}</summary>
+            {howItems}
+          </details>
+        )}
+        <Link
+          href={`/account/children/${child.id}/checkup`}
+          className="min-h-12 text-blue-700 underline"
+        >
+          {w.backToReport}
+        </Link>
+      </Body>
     </>
   );
 }

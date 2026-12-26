@@ -61,7 +61,8 @@ import * as testsRoute from "@/app/api/mobile/v1/parent/children/[childId]/tests
 import * as weekRoute from "@/app/api/mobile/v1/parent/children/[childId]/week/route";
 import * as readyRoute from "@/app/api/mobile/v1/parent/events/[eventId]/ready/route";
 import * as homeRoute from "@/app/api/mobile/v1/parent/home/route";
-import { parentProgress, tally } from "@/dashboard/parent-progress";
+import { countedOf, type Counted } from "@/dashboard/day-work";
+import { parentProgress } from "@/dashboard/parent-progress";
 import { parentWeek } from "@/dashboard/parent-week";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -135,6 +136,16 @@ const tallyAt = (at: string) => ({
   [`${at}.own`]: "of right",
   [`${at}.helped`]: "of right",
 });
+/** The same with one line about written answers that are not marked yet. */
+const countedAt = (at: string) => ({ ...tallyAt(at), [at]: "after helped note own" });
+/** The bars and what went well or needed help: counts, and the website's own words. */
+const storyAt = (at: string) => ({
+  [`${at}.story`]: "bars key named none questions soFar title",
+  [`${at}.story.bars[]`]: "ahead alone helped label now says",
+  [`${at}.story.key`]: "alone helped",
+  [`${at}.story.named[]`]: "heading id items judged",
+  [`${at}.story.named[].items[]`]: "say title",
+});
 const learntAt = (at: string) => ({
   [`${at}.child`]: "grade id nickname",
   [`${at}.improved[]`]: "aloneOn day level title",
@@ -145,15 +156,18 @@ const learntAt = (at: string) => ({
   [`${at}.next`]: NEXT,
   [`${at}.youCan`]: ASKED,
   [`${at}.alsoAsked[]`]: ASKED,
-  ...tallyAt(`${at}.answers`),
+  ...countedAt(`${at}.answers`),
+  ...storyAt(at),
 });
 const PERIOD =
-  "after alsoAsked answers before child from games helpLessons improved journeys kind language lessons minutes next sessions showsDraft taught tests to toldElsewhere topics version youCan";
+  "after alsoAsked answers before child from games helpLessons improved journeys kind language lessons minutes next sessions showsDraft story taught tests to toldElsewhere topics version youCan";
 const KEYS: Record<string, string | string[]> = {
   home: "children coming reminders showsDraft today version",
   "home.children[]": "avatarKey grade id lastActive learning locked nickname",
   "home.children[].lastActive": "day time",
-  "home.children[].learning": "activity alsoAsked groups youCan",
+  "home.children[].learning": "activity alsoAsked answer groups story youCan",
+  ...storyAt("home.children[].learning"),
+  "home.children[].learning.answer": "facts main more",
   "home.children[].learning.groups[]": "count group",
   "home.children[].learning.youCan": YOU_CAN,
   "home.children[].learning.alsoAsked[]": YOU_CAN,
@@ -179,7 +193,8 @@ const KEYS: Record<string, string | string[]> = {
   "ready.help.questions[]": "answer choices question",
   "ready.help.watchOut": "kind text",
   progress:
-    "aloneBefore alsoAsked answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft subjects tests today version youCan",
+    "aloneBefore alsoAsked answer answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft story subjects tests today version youCan",
+  "progress.answer": "facts main more",
   ...learntAt("progress"),
   "progress.family[]": KID,
   "progress.filter": "period subject",
@@ -188,7 +203,7 @@ const KEYS: Record<string, string | string[]> = {
   "progress.subjects[]": "code items name practised",
   "progress.subjects[].practised": "done of",
   "progress.subjects[].items[]": "answers group id notYetLater official slippedSince steps title",
-  ...tallyAt("progress.subjects[].items[].answers"),
+  ...countedAt("progress.subjects[].items[].answers"),
   "progress.coming[]": COMING,
   "progress.coming[].topics[]": TOPIC,
   week: PERIOD,
@@ -541,7 +556,12 @@ describe("what the parent reads", () => {
     const now = new Date();
     const web = await parentProgress(db, f.parentId, f.childId, { ...opts(), now });
     const phone = await parentChildProgress(db, f.parentId, f.childId, { ...opts(), now });
-    expect(phone?.answers).toEqual(tally(web.subjects.flatMap((s) => s.answers)));
+    const asSent = ({ unmarked, after, ...x }: Counted) => ({
+      ...x,
+      after: after ? expect.any(String) : null,
+      note: unmarked ? expect.any(String) : null,
+    });
+    expect(phone?.answers).toEqual(asSent(countedOf(web.work)));
     expect(phone!.answers.own.of + phone!.answers.helped.of).toBeGreaterThan(0);
     expect(phone?.subjects.map((s) => s.items.map((x) => [x.id, x.group]))).toEqual(
       web.subjects.map((s) => s.items.map((x) => [x.id, x.group])),
@@ -556,7 +576,11 @@ describe("what the parent reads", () => {
     expect(phone?.next.kind).toBe(web.next.kind);
     const week = await parentWeek(db, f.parentId, f.childId, { ...opts(), now });
     const phoneWeek = await parentWeekPage(db, f.parentId, f.childId, { ...opts(), now });
-    expect(phoneWeek?.answers).toEqual(tally(week.answers));
+    expect(phoneWeek?.answers).toEqual(asSent(week.counted));
+    // The bars and the answers count the same questions.
+    const bars = (x: { alone: number; helped: number }[]) =>
+      x.reduce((n, b) => n + b.alone + b.helped, 0);
+    expect(week.counted.own.of + week.counted.helped.of).toBe(bars(week.work.bars));
     expect([phoneWeek?.from, phoneWeek?.to]).toEqual([week.from, week.to]);
     // Sent to the overall page only for a journey that this week's page does not show itself.
     expect(week.after).toBeNull();

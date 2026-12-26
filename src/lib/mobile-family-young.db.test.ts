@@ -113,6 +113,8 @@ type Practised = {
   topicId: string;
   objectiveId: string;
   own: boolean;
+  /** Another try at the same question after help: right or not, never one more question. */
+  again?: true;
   /** First try without a hint, new question or not: what the stored progress counts. */
   unaided: boolean;
   right: boolean;
@@ -321,7 +323,7 @@ async function round(k: Kid, topicId: string, way: Way) {
       expect((await got(practiceHelp(post(token, answer), s()))).outcome).toMatch(
         /^(got_it|twin_right)$/,
       );
-      k.practised.push({ ...last!, own: false, unaided: false, right: true });
+      k.practised.push({ ...last!, own: false, again: true, unaided: false, right: true });
       continue;
     }
     if (v.completed) return sessionId;
@@ -427,6 +429,16 @@ const words = (html: string) =>
     .replaceAll("&amp;", "&")
     .replace(/\s+/g, " ");
 
+/** The line about tries that were right after help, in either language, with the number. */
+const rightAfter = (xs: Practised[]) => {
+  const n = xs.filter((x) => x.again && x.right).length;
+  if (n === 0) return null;
+  return expect.stringMatching(
+    n === 1
+      ? /^(Then right after help: once|Daarna reg ná hulp: een keer)\.$/
+      : new RegExp(`^(Then right after help: ${n} times|Daarna reg ná hulp: ${n} keer)\\.$`),
+  );
+};
 const count = (xs: { right: boolean }[]) => ({
   right: xs.filter((x) => x.right).length,
   of: xs.length,
@@ -434,7 +446,12 @@ const count = (xs: { right: boolean }[]) => ({
 /** The truth about a topic's everyday answers, from the test's own list. */
 const truth = (k: Kid, topicId: string, until = today) => {
   const mine = k.practised.filter((a) => a.topicId === topicId && a.day <= until);
-  return { own: count(mine.filter((a) => a.own)), helped: count(mine.filter((a) => !a.own)) };
+  return {
+    own: count(mine.filter((a) => a.own)),
+    helped: count(mine.filter((a) => !a.own && !a.again)),
+    after: rightAfter(mine),
+    note: null,
+  };
 };
 /**
  * What the approved rules allow the parent to read of a topic so far (src/practice/mastery.ts):
@@ -752,7 +769,10 @@ it("before anything is done, nothing is said about any of them", () => {
     const { progress, lessons, tests } = parentRead[k.name][0].en;
     expect([progress.subjects, progress.improved, progress.tests]).toEqual([[], [], []]);
     expect([progress.journeys, lessons.lessons, tests.tests]).toEqual([[], [], []]);
-    expect(progress.answers).toEqual({ own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } });
+    expect(progress.answers).toEqual({
+      ...{ own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
+      ...{ after: null, note: null },
+    });
   }
 });
 
@@ -915,7 +935,10 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
       expect(real.own.right).toBe(0);
       // Fewer than one for each question: a second question comes only where one of the same idea
       // exists (src/practice/fair-twin.ts); the others end with the explanation.
-      expect(real.helped.right).toBeGreaterThanOrEqual(5);
+      const tries = Mieke.practised.filter(
+        (a) => a.topicId === topic.animals.id && a.day <= day && a.again && a.right,
+      );
+      expect(tries.length).toBeGreaterThanOrEqual(5);
       const item = itemOf(parentRead.Mieke[day].en, topic.animals.id);
       expect(item.answers, `day ${day}`).toEqual(real);
       expect(childItem(Mieke, day, topic.animals.id).state).not.toBe("alone");
@@ -1015,7 +1038,26 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
       right: all.reduce((n, x) => n + x[which].right, 0),
       of: all.reduce((n, x) => n + x[which].of, 0),
     });
-    expect(read.progress.answers).toEqual({ own: sum("own"), helped: sum("helped") });
+    // The totals are the questions of the bars: also those of his practice tests, where a question
+    // met before is not his own new work, and an answer not marked yet is neither right nor wrong.
+    const tests = [
+      // The parent gave every written answer of the first test its marks.
+      ...seen.test.asked.map((a: Asked) => ({
+        own: !seen.test.metBefore.includes(a.questionId),
+        right: a.right || a.waits,
+        waits: false,
+      })),
+      ...seen.exam.asked.map((a: Asked) => ({ own: true, right: a.right, waits: a.waits })),
+    ];
+    const plus = (which: "own" | "helped") => {
+      const t = tests.filter((a) => a.own === (which === "own") && !a.waits);
+      const x = sum(which);
+      return { right: x.right + count(t).right, of: x.of + t.length };
+    };
+    const waiting = tests.filter((a) => a.waits).length;
+    expect(read.progress.answers).toMatchObject({ own: plus("own"), helped: plus("helped") });
+    if (waiting > 0) expect(read.progress.answers.note).toContain(`${waiting} written answer`);
+    else expect(read.progress.answers.note).toBeNull();
   });
 
   it("a practice exam in History shows as an exam, and says nothing about what he can do", () => {

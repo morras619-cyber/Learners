@@ -3,6 +3,7 @@
  * practice, time, topics and games are practicePeriod's (dashboard.ts); everything about learning
  * is parentProgress's, limited to the period. Read-only; another family's child throws ChildNotFoundError.
  */
+import { countedOf, type Counted } from "./day-work";
 import "server-only";
 import { namesForParent } from "@/curriculum/browse";
 import type { Db } from "@/db/client";
@@ -17,6 +18,7 @@ import {
   type ParentProgress,
   type ParentProgressOpts,
 } from "./parent-progress";
+import { monthBars, weekBars, type WorkBars } from "./parent-story";
 import { tellApart } from "./tell-apart";
 
 /** How many weeks back a parent can page. */
@@ -69,7 +71,13 @@ export type ParentWeek = {
   taught: number;
   /** On how many practice questions "Show me how" was opened. */
   helpLessons: number;
+  /** Lessons opened that are not among `taught` (none of them had an answer). */
+  opened: number;
   answers: Answer[];
+  /** The same questions as the bars, right and not. */
+  counted: Counted;
+  /** The questions of each day (or each week of the month). */
+  work: WorkBars;
   improved: ParentProgress["improved"];
   lessons: ParentProgress["lessons"];
 };
@@ -131,6 +139,13 @@ async function parentPeriod(
     gte: saDayStart(from),
     lt: saDayStart(addDays(to, 1)),
   });
+  const started = await db.practiceSession.count({
+    where: {
+      learnerProfileId: childId,
+      kind: "lesson",
+      startedAt: { gte: saDayStart(from), lt: saDayStart(addDays(to, 1)) },
+    },
+  });
   const names = await namesForParent(
     db,
     done.topics.map((t) => t.id),
@@ -159,6 +174,10 @@ async function parentPeriod(
       o.language,
     );
   const within = (day: string) => day >= from && day <= to;
+  const work =
+    period.kind === "month"
+      ? monthBars(p.work, from, to, todayInSA(o.now))
+      : weekBars(p.work, from, todayInSA(o.now));
   return {
     p,
     ...period,
@@ -168,8 +187,11 @@ async function parentPeriod(
     tests: done.tests,
     taught: done.taught,
     helpLessons,
+    opened: done.taught > 0 ? 0 : started,
     topics: topics.map((t) => ({ ...t, title: apart(t.subject).get(t.id) ?? t.title })),
     answers: p.subjects.flatMap((s) => s.answers).filter((a) => within(saDay(a.at))),
+    work,
+    counted: countedOf(work.bars),
     improved: p.improved.filter((x) => within(x.day)),
     lessons: p.lessons.filter((x) => within(saDay(x.record.taughtAt))),
   };

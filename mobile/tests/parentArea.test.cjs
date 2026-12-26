@@ -195,6 +195,15 @@ test("each topic is counted once; thin evidence has no names and is no problem",
     { group: "alone", count: 4, names: ["1", "2", "3"], more: 1 },
     { group: "unknown", count: 1, names: [], more: 0 },
   ]);
+  // Named above with that status already: only counted here.
+  const twice = v.statusNow([{ code: "A", name: "A", items: [x("1", "alone"), x("2", "needs")] }], ["1"]);
+  assert.deepEqual(
+    twice.groups.map((g) => [g.group, g.count, g.names]),
+    [
+      ["alone", 1, []],
+      ["needs", 1, ["2"]],
+    ],
+  );
 });
 
 test("a skill's steps each have their own day; one without a day in the history stays empty", () => {
@@ -406,15 +415,16 @@ for (const [lang, w] of WORDS.entries())
     await app.close();
   });
 
-test("the dashboard: a real request first, then the pictures, each said once in words", async () => {
+test("the dashboard: a real request first, what comes next, then the pictures, each said once in words", async () => {
   const w = WORDS[0];
   const app = await open();
   await app.tap(w.progress.open("Neo"));
   const page = app.text();
   const order = [
     w.progress.youTitle,
-    w.overview.now,
     w.progress.nextTitle,
+    "This week",
+    w.overview.now,
     w.overview.chart,
     w.overview.tests,
     w.overview.coming,
@@ -453,7 +463,7 @@ test("the dashboard: a real request first, then the pictures, each said once in 
     ),
   );
   // The names that do not fit are one tap away, with the group said.
-  await app.tap("2 more: Can do alone");
+  await app.tap(names.find((x) => /^\d more: Can do alone$/.test(x)));
   assert.ok(app.text().includes("Reading comprehension"));
   assert.ok(app.text().includes(w.progress.mixed), "a lesson the numbers do not bear out");
   await app.tap("Taking away fractions. Getting there");
@@ -502,6 +512,58 @@ test("the family home: every request, one small bar, and all of it for a screen 
     assert.doesNotMatch(zanele, /\.\.|undefined|null|false/);
     await app.close();
   }
+});
+
+test("the family home: short cards between children, the whole story for an only child", async () => {
+  const good = sampleParent();
+  const reply = await good.load("home", { language: "en" });
+  const neo = reply.children.find((c) => c.nickname === "Neo");
+  const named = v.namedLines(neo.learning.story);
+  assert.ok(named.length > 0);
+  const show = async (children) => {
+    const app = await open({ source: { load: async () => ({ ...reply, children }) } });
+    const seen = [app.text(), app.buttons().map(app.nameOf).find((n) => n.includes("Neo"))];
+    await app.close();
+    return seen;
+  };
+  for (const text of await show([neo])) for (const n of named) assert.ok(text.includes(n.text), text);
+  for (const text of await show(reply.children))
+    for (const n of named) assert.ok(!text.includes(n.heading), text);
+});
+
+test("facts while nothing is known yet: two on a card between children, all of them on the child's page", () => {
+  const a = { main: "We don't know yet.", facts: ["Today: 9.", "Stuck: 2.", "Lessons: 1."], more: ["More."] };
+  assert.deepEqual(v.shortAnswer(a), ["We don't know yet.", "Today: 9.", "Stuck: 2."]);
+  assert.deepEqual(v.answerLines(a), [a.main, ...a.facts, "More."]);
+  // Without an answer and without facts, the line about what was done; an older server sends no facts.
+  assert.deepEqual(v.shortAnswer({ main: null, more: ["So far: 9 questions."] }), ["So far: 9 questions."]);
+  assert.deepEqual(v.shortAnswer(null), []);
+});
+
+test("the week's bars: alone and with help apart, in words too; an older server sends none", async () => {
+  const d = await sampleParent().load("home", {}, 0);
+  const { story } = d.children.find((c) => c.nickname === "Neo").learning;
+  const bars = v.storyBars(story);
+  assert.equal(bars.length, 7);
+  for (const b of bars) assert.ok(b.a + b.h <= 1 && b.all === b.alone + b.helped);
+  // Four questions are not drawn as a full bar.
+  const few = v.storyBars({ bars: [{ alone: 3, helped: 1 }] })[0];
+  assert.equal(few.a, 0.3);
+  assert.equal(few.h, 0.1);
+  const said = v.storyText(story);
+  assert.equal(said.length, 1 + bars.filter((b) => b.all > 0).length);
+  assert.match(said[1], /\d+ questions?, \d+ alone, \d+ with help/);
+  for (const n of v.namedLines(story)) assert.doesNotMatch(`${n.heading} ${n.text}`, FORBIDDEN);
+
+  const old = structuredClone(d);
+  for (const c of old.children) {
+    delete c.learning.story;
+    delete c.learning.answer;
+  }
+  assert.ok(v.CHECKS.home(old), "an older server's reply still opens");
+  const broken = structuredClone(d);
+  broken.children[0].learning.story.bars[0].alone = -1;
+  assert.throws(() => v.CHECKS.home(broken), /invalid_response/);
 });
 
 test("written answers: the button promises to show which, because marking is on the website", async () => {
@@ -564,7 +626,7 @@ test("choosing a subject, a period and another child changes the page, and back 
   await app.tap("Child: 🦁 Neo");
   await app.tap("🐰 Zanele");
   assert.ok(app.text().includes(w.progress.nothingYet("Zanele")));
-  assert.ok(app.text().includes(w.overview.noChange));
+  assert.ok(!app.text().includes(w.overview.noChange), "nothing yet is said once");
   assert.ok(app.text().includes(w.progress.you.nothing));
   await app.androidBack();
   assert.ok(app.text().includes(w.parent.home.children));

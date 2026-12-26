@@ -7,6 +7,7 @@
 import React from "react";
 import { Pressable, View } from "react-native";
 import {
+  Answer,
   AnswerBars,
   Answers,
   BarKey,
@@ -17,7 +18,11 @@ import {
   ForAll,
   Go,
   Menu,
+  NamedShort,
   Sign,
+  Squares,
+  Story,
+  StoryBars,
   StatusBar,
   StepHeads,
   StepsRow,
@@ -122,13 +127,23 @@ export function Home({ d }) {
       <T kind="h2">{h.children}</T>
       {d.children.length === 0 && <T>{h.noChildren}</T>}
       {d.children.map((c) => {
+        // With more children only the answer, the pictures and "must I do anything?"; what went
+        // well and what needed help is one tap away. An only child has the whole story here.
+        const full = d.children.length === 1;
         const last = c.lastActive
           ? `${v.recentDay(c.lastActive.day, d.today, w, lang)}, ${c.lastActive.time}`
           : h.notYet;
         const asks = v.asksParent(c.learning?.youCan);
         const lines = v.childLines(c, w);
-        const bar = v.childBar(c, w);
-        const about = `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`;
+        const answer = (full ? v.answerLines : v.shortAnswer)(c.learning?.answer);
+        const story = c.learning?.story;
+        // Nothing known yet about anything: the sentence says it, and the facts take the bar's place.
+        const known = (c.learning?.groups ?? []).some((g) => g.group !== "unknown" && g.count > 0);
+        const bar = !full && !known && c.learning?.answer?.facts?.length ? null : v.childBar(c, w);
+        // The bars already tell when the work was done.
+        const about = full || !story
+          ? `${w.parent.grade(c.grade)} · ${h.lastActive}: ${last}`
+          : w.parent.grade(c.grade);
         return (
           <Pressable
             key={c.id}
@@ -138,7 +153,10 @@ export function Home({ d }) {
               w.progress.open(c.nickname),
               c.locked && w.own.locked,
               about,
+              ...answer,
+              ...(story ? v.storyText(story) : []),
               bar && `${bar.name}: ${bar.inWords}`,
+              ...(full ? v.namedLines(story).map((n) => `${n.heading}: ${n.text}`) : []),
               ...lines,
             ]
               .filter(Boolean)
@@ -157,12 +175,27 @@ export function Home({ d }) {
               </View>
               <T style={s.arrow}>›</T>
             </View>
+            {answer.map((x, i) => (
+              <T key={x} kind={i === 0 ? "h3" : undefined} accessibilityRole="text">
+                {x}
+              </T>
+            ))}
+            {story && (
+              <View style={{ gap: 6 }}>
+                <T>
+                  <T kind="strong">{story.title}</T>
+                  {full && story.questions ? ` · ${story.questions}` : ""}
+                </T>
+                {story.questions ? <StoryBars story={story} small /> : <T kind="small">{story.none}</T>}
+              </View>
+            )}
             {bar && (
               <View testID="child-bar">
-                <StatusBar bar={bar} />
+                <Squares parts={bar.parts} />
                 <T kind="small">{bar.inWords}</T>
               </View>
             )}
+            {story && full && <NamedShort story={story} />}
             {lines.map((x) => (
               <T key={x}>{x}</T>
             ))}
@@ -173,7 +206,6 @@ export function Home({ d }) {
       <Columns>
         {d.coming.length > 0 && <Coming key="coming" cards={d.coming} title={h.comingTests} />}
         <Card key="calendar" title={h.calendar}>
-          {d.reminders.length === 0 && <T>{h.noReminders}</T>}
           {d.reminders.map((e) => (
             <Entry key={`${e.id}-${e.day}`} e={e} today={d.today} />
           ))}
@@ -260,7 +292,7 @@ function Seen({ d, onAll }) {
       )}
       {x.answers && (
         <>
-          <AnswerBars answers={d.answers} />
+          <AnswerBars answers={d.answers} short />
           <BarKey />
         </>
       )}
@@ -309,7 +341,9 @@ function TestResults({ d }) {
 function StatusNow({ d, onAll }) {
   const { w } = useParent();
   const o = w.overview;
-  const st = v.statusNow(d.subjects);
+  const st = v.statusNow(d.subjects, v.judgedTitles(d.story));
+  // "We don't know yet" of everything is the plain answer above: not explained again.
+  const allUnknown = st.groups.length === 1 && st.groups[0].group === "unknown";
   const soFar = d.filter.period === "all";
   return (
     <Card title={o.now} testID="status-now">
@@ -329,7 +363,9 @@ function StatusNow({ d, onAll }) {
                   <T>
                     {w.progress.group[g.group]}: <T kind="strong">{g.count}</T>
                   </T>
-                  <T kind="small">{g.group === "unknown" ? o.few : g.names.join(" · ")}</T>
+                  {g.group === "unknown"
+                    ? !allUnknown && <T kind="small">{o.few}</T>
+                    : g.names.length > 0 && <T kind="small">{g.names.join(" · ")}</T>}
                 </View>
                 {g.more > 0 && (
                   <Go
@@ -351,14 +387,15 @@ function StatusNow({ d, onAll }) {
 
 /** One look tells where things stand; the rest is a tap away. */
 export function Dashboard({ d }) {
-  const { w, wide, open } = useParent();
+  const { w, open } = useParent();
   const { subject, period } = d.filter;
   const urgent = v.asksParent(d.youCan);
   const childId = d.child.id;
   const onAll = () => open("details", { childId, subject, period });
   const status = <StatusNow key="status" d={d} onAll={onAll} />;
-  const next = <WhatNext key="next" d={d} withYou={!urgent} />;
-  const seen = <Seen key="seen" d={d} onAll={onAll} />;
+  // Before the first work one line says so, under "Where things stand now".
+  const started = d.practised || d.choices.length > 0 || !!d.story || d.improved.length > 0;
+  const seen = started && <Seen key="seen" d={d} onAll={onAll} />;
   const rest = [
     d.tests.length > 0 && <TestResults key="tests" d={d} />,
     d.coming.length > 0 && (
@@ -367,15 +404,14 @@ export function Dashboard({ d }) {
       </Coming>
     ),
   ].filter(Boolean);
-  // On a phone the next step comes straight after the first picture; on a tablet the two pictures
-  // stand side by side and it follows them.
+  // As on the website: the plain answer with what comes next, then the pictures.
   return (
     <>
       <Choices d={d} />
-      {/* A real request comes before the pictures; an idea or "nothing to do" after them. */}
       {urgent && <WhatYouCanDo d={d} />}
-      <Columns>{wide ? [status, seen] : [status, next, seen]}</Columns>
-      {(wide || rest.length > 0) && <Columns>{wide ? [next, ...rest] : rest}</Columns>}
+      <Answer d={d} />
+      <Columns>{[d.story && <Story key="story" story={d.story} />, status].filter(Boolean)}</Columns>
+      <Columns>{[seen, ...rest].filter(Boolean)}</Columns>
       <Go label={w.overview.detail} onPress={onAll} />
       <Go label={w.progress.week.link} onPress={() => open("week", { childId })} />
       <Go label={w.period.month.link} onPress={() => open("month", { childId })} />
@@ -494,7 +530,7 @@ export function Period({ d }) {
   return (
     <>
       <T kind="h2">{n}</T>
-      <T>{p.week.of(v.shortDay(d.from, lang), v.shortDay(d.to, lang))}</T>
+      {!d.story && <T>{p.week.of(v.shortDay(d.from, lang), v.shortDay(d.to, lang))}</T>}
       <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 24 }}>
         {d.before && <Go plain label={words.before} onPress={() => go(d.before)} />}
         {d.after && <Go plain label={words.after} onPress={() => go(d.after)} />}
@@ -503,6 +539,12 @@ export function Period({ d }) {
         <T>{words.nothing(n)}</T>
       ) : (
         <>
+          {d.story && (
+            <Story
+              story={d.story}
+              title={p.week.of(v.shortDay(d.from, lang), v.shortDay(d.to, lang))}
+            />
+          )}
           <Columns>
             <ShownAlone key="improved" d={d} none={words.improvedNone} />
             <Answers key="answers" answers={d.answers} />

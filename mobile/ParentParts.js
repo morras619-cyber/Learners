@@ -6,10 +6,13 @@
  */
 import React, { createContext, useContext, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { WRAGGIES } from "./brandTheme";
 const {
   SIGN,
   answerBars,
+  answerLines,
+  namedLines,
+  storyBars,
+  storyText,
   asks,
   asksParent,
   nextText,
@@ -25,18 +28,18 @@ export const useParent = () => useContext(Parent);
 const C = {
   ink: "#18181B",
   soft: "#3F3F46",
-  line: "#D4D4D8",
+  line: "#D5E0DE",
   /** Not there yet, or not known: a dashed line, as on the website. */
   open: "#71717A",
-  link: "#1D4ED8",
-  teal: WRAGGIES.teal,
-  green: "#15803D",
-  blue: "#1D4ED8",
+  link: "#105B56",
+  /** One colour, one meaning, as on the website: teal is "alone", light teal "with help". */
+  teal: "#105B56",
+  light: "#CFE3E0",
 };
 const TILE = {
-  alone: { backgroundColor: C.green, color: "#FFFFFF" },
-  learning: { backgroundColor: "#0369A1", color: "#FFFFFF" },
-  needs: { backgroundColor: "#D97706", color: "#09090B" },
+  alone: { backgroundColor: C.teal, color: "#FFFFFF" },
+  learning: { backgroundColor: "#4A8FC7", color: "#0C1A24" },
+  needs: { backgroundColor: "#E8A33D", color: "#1B2B2A" },
   unknown: {
     backgroundColor: "#FFFFFF",
     color: C.ink,
@@ -185,14 +188,11 @@ export function Fold({ label, children }) {
   );
 }
 
-export function Sign({ group, wide = false, children }) {
+export function Sign({ group }) {
   const { color, ...tile } = TILE[group];
   return (
-    <View {...picture} style={[s.sign, wide && s.signWide, tile]}>
-      <Text style={[s.signText, { color }]}>
-        {SIGN[group]}
-        {children}
-      </Text>
+    <View {...picture} style={[s.sign, tile]}>
+      <Text style={[s.signText, { color }]}>{SIGN[group]}</Text>
     </View>
   );
 }
@@ -217,7 +217,7 @@ export function TestColumn({ t, onPress }) {
       </T>
       <View style={s.testBox}>
         <View style={{ flex: t.of - t.marks }} />
-        <View style={{ flex: t.marks, backgroundColor: C.blue }} />
+        <View style={{ flex: t.marks, backgroundColor: C.teal }} />
       </View>
       <T kind="small" style={s.columnText}>
         {day}
@@ -274,8 +274,138 @@ export function StepsRow({ x, nickname }) {
     </View>
   );
 }
+/** One equal square for each topic or skill: no group looks bigger than it is. */
+export const Squares = ({ parts }) => (
+  <View {...picture} style={s.squares}>
+    {parts.flatMap((p) =>
+      Array.from({ length: p.count }, (_, i) => <Sign key={`${p.group}${i}`} group={p.group} />),
+    )}
+  </View>
+);
+
 /**
- * One subject's bar: a part for each group, with its sign and its number. `soFar`: also how much of
+ * The questions of each day of a week (or week of a month): alone, and with help on top. The words
+ * under it, and the sentences for a screen reader, come from the server (parent story).
+ */
+export function StoryBars({ story, small = false }) {
+  const tall = small ? 48 : 104;
+  return (
+    <View accessible accessibilityLabel={storyText(story).join(". ")} style={{ gap: 6 }}>
+      <View {...picture} style={s.days}>
+        {storyBars(story).map((b, i) => (
+          <View key={i} style={s.day}>
+            {b.all > 0 && !small && <T kind="strong">{b.all}</T>}
+            {b.helped > 0 && (
+              <View style={[s.dayBar, s.dayHelp, { height: Math.max(4, tall * b.h) }]} />
+            )}
+            {b.alone > 0 && (
+              <View
+                style={[
+                  s.dayBar,
+                  { height: Math.max(4, tall * b.a), backgroundColor: C.teal },
+                  b.helped > 0 && { marginTop: 2, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
+                ]}
+              />
+            )}
+            <View style={[s.dayLine, b.ahead && { borderStyle: "dashed" }]} />
+            <T kind="small" style={[s.dayName, b.now && s.dayNow]} numberOfLines={1}>
+              {b.label}
+            </T>
+          </View>
+        ))}
+      </View>
+      <View {...picture} style={s.key}>
+        {["alone", "helped"]
+          .filter((k) => story.bars.some((b) => b[k] > 0))
+          .map((k) => (
+            <View key={k} style={s.key}>
+              <View style={[s.keyDot, k === "alone" ? { backgroundColor: C.teal } : s.dayHelp]} />
+              <T kind="small">{story.key[k]}</T>
+            </View>
+          ))}
+      </View>
+    </View>
+  );
+}
+const Mark = ({ id, judged }) => (
+  <View
+    {...picture}
+    style={[s.mark, judged ? { backgroundColor: id === "well" ? C.teal : "#E8A33D" } : s.markFact]}
+  >
+    <Text style={[s.signText, { color: judged && id === "well" ? "#FFFFFF" : C.ink }]}>
+      {judged ? (id === "well" ? "✓" : "✎") : "•"}
+    </Text>
+  </View>
+);
+/** What went well and what needed help, by name: two of each at most. */
+export const Named = ({ story }) =>
+  story.named.map((n) => (
+    <View key={n.id} style={s.bullet}>
+      <Mark id={n.id} judged={n.judged} />
+      <View style={s.shrink}>
+        <T kind="h3">{n.heading}</T>
+        {n.items.map((x) => (
+          <View key={x.title} style={{ paddingBottom: 4 }}>
+            <T>{x.title}</T>
+            <T kind="small">{x.say}</T>
+          </View>
+        ))}
+      </View>
+    </View>
+  ));
+/** The same in one line each, on a child's card. */
+export const NamedShort = ({ story }) =>
+  namedLines(story).map((n) => (
+    <View key={n.id} style={s.bullet}>
+      <Mark id={n.id} judged={n.judged} />
+      <T style={s.shrink}>
+        <T kind="strong">{n.heading}: </T>
+        {n.text}
+      </T>
+    </View>
+  ));
+/** The bars of a week or month in a card, with what they were about. */
+export function Story({ story, title }) {
+  return (
+    <Card title={title ?? story.title} testID="work">
+      <T>{story.questions ?? story.none}</T>
+      {story.questions && <StoryBars story={story} />}
+      {story.named.length > 0 && (
+        <View style={s.under}>
+          {story.soFar && <T kind="small">{story.soFar}</T>}
+          <Named story={story} />
+        </View>
+      )}
+    </Card>
+  );
+}
+/** "How is my child?" first: the plain answer, then what comes next. */
+export function Answer({ d }) {
+  const { w, lang } = useParent();
+  const [first, ...more] = answerLines(d.answer);
+  return (
+    <Card testID="answer">
+      {first && <T kind="h2" accessibilityRole="text">{first}</T>}
+      {more.map((x) => (
+        <T key={x}>{x}</T>
+      ))}
+      <ForAll d={d} />
+      {!asksParent(d.youCan) && (
+        <View testID="msg-you" style={s.stack}>
+          <T kind="h3">{w.progress.youTitle}</T>
+          <Asks d={d} />
+        </View>
+      )}
+      <View style={s.under}>
+        <T kind="h3">{w.progress.nextTitle}</T>
+        <T>{nextText(d.next, d.child.nickname, w, lang)}</T>
+      </View>
+    </Card>
+  );
+}
+
+/**
+ * One subject's squares: one for each topic or skill, with the sign of its group. `soFar`: also how much of
  * the year's topics was practised at all.
  */
 export function StatusBar({ bar, soFar }) {
@@ -288,18 +418,12 @@ export function StatusBar({ bar, soFar }) {
     >
       <T>{bar.name}</T>
       {practised && <T kind="small">{practised}</T>}
-      <View style={s.bar}>
-        {bar.parts.map((p) => (
-          <View key={p.group} style={{ flexGrow: p.count, flexBasis: 0, minWidth: 40 }}>
-            <Sign group={p.group} wide>{` ${p.count}`}</Sign>
-          </View>
-        ))}
-      </View>
+      <Squares parts={bar.parts} />
     </View>
   );
 }
 /** Answers alone and answers with help, one bar each on the same scale. */
-export function AnswerBars({ answers }) {
+export function AnswerBars({ answers, short = false }) {
   const { w } = useParent();
   const p = w.progress;
   return (
@@ -312,13 +436,19 @@ export function AnswerBars({ answers }) {
           </T>
           {b.of > 0 && (
             <View {...picture} style={s.answers}>
-              {b.full > 0 && <View style={{ flex: b.full, backgroundColor: C.blue }} />}
+              {b.full > 0 && (
+                <View
+                  style={{ flex: b.full, backgroundColor: b.id === "own" ? C.teal : "#8FB8B2" }}
+                />
+              )}
               {b.empty > 0 && <View style={[s.notYet, { flex: b.empty }]} />}
               {b.rest > 0 && <View style={{ flex: b.rest }} />}
             </View>
           )}
         </View>
       ))}
+      {answers.after && !short ? <T>{answers.after}</T> : null}
+      {answers.note ? <T kind="small">{answers.note}</T> : null}
     </View>
   );
 }
@@ -327,7 +457,7 @@ export function BarKey() {
   const { key } = useParent().w.progress;
   return (
     <View style={s.key}>
-      <View {...picture} style={[s.keyBox, { backgroundColor: C.blue }]} />
+      <View {...picture} style={[s.keyBox, { backgroundColor: C.teal }]} />
       <T kind="small">{key.right}</T>
       <View {...picture} style={[s.keyBox, s.notYet]} />
       <T kind="small">{key.notYet}</T>
@@ -439,11 +569,11 @@ export const s = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     borderWidth: 1,
     borderColor: C.line,
-    borderRadius: 14,
-    padding: 14,
+    borderRadius: 16,
+    padding: 16,
     gap: 10,
   },
-  urgent: { backgroundColor: "#FFFBEB", borderColor: "#D97706" },
+  urgent: { backgroundColor: "#FFF6E3", borderColor: "#C98316" },
   quiet: { backgroundColor: "#FAFAFA", borderRadius: 10, padding: 12, gap: 4 },
   stack: { gap: 12 },
   columns: { flexDirection: "row", gap: 14, alignItems: "flex-start" },
@@ -455,7 +585,7 @@ export const s = StyleSheet.create({
     justifyContent: "space-between",
     gap: 10,
     borderWidth: 1,
-    borderColor: "#A1A1AA",
+    borderColor: "#A9BDBA",
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -469,7 +599,7 @@ export const s = StyleSheet.create({
     flexGrow: 1,
     flexBasis: 140,
     borderWidth: 1,
-    borderColor: "#A1A1AA",
+    borderColor: "#A9BDBA",
     borderRadius: 10,
     backgroundColor: "#FFFFFF",
     overflow: "hidden",
@@ -492,7 +622,6 @@ export const s = StyleSheet.create({
   },
   fold: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8 },
   sign: { width: 28, height: 28, borderRadius: 6, alignItems: "center", justifyContent: "center" },
-  signWide: { width: "100%" },
   signText: { fontFamily: "NunitoSans_700Bold", fontSize: 14, lineHeight: 19 },
   testColumn: { minWidth: 56, minHeight: 48, alignItems: "center", gap: 4 },
   columnText: { fontSize: 14, lineHeight: 19, textAlign: "center" },
@@ -500,7 +629,7 @@ export const s = StyleSheet.create({
     width: 34,
     height: 84,
     borderWidth: 2,
-    borderColor: C.blue,
+    borderColor: C.teal,
     borderRadius: 5,
     overflow: "hidden",
   },
@@ -511,16 +640,31 @@ export const s = StyleSheet.create({
   step: { flex: 1, alignItems: "center" },
   stopRow: { flexDirection: "row", alignItems: "center", width: "100%" },
   track: { flex: 1, height: 4 },
-  trackSeen: { backgroundColor: C.green },
+  trackSeen: { backgroundColor: C.teal },
   trackOpen: { height: 0, borderTopWidth: 2, borderStyle: "dashed", borderColor: C.open },
   stop: { width: 26, height: 26, borderRadius: 13, alignItems: "center", justifyContent: "center" },
-  stopSeen: { backgroundColor: C.green },
-  stopFirst: { borderWidth: 2, borderColor: C.green, backgroundColor: "#FFFFFF" },
+  stopSeen: { backgroundColor: C.teal },
+  stopFirst: { borderWidth: 2, borderColor: C.teal, backgroundColor: "#FFFFFF" },
   stopOpen: { borderWidth: 2, borderStyle: "dashed", borderColor: C.open, backgroundColor: "#FFFFFF" },
   stopText: { color: "#FFFFFF", fontFamily: "NunitoSans_700Bold", fontSize: 14 },
-  bar: { flexDirection: "row", gap: 2, marginTop: 4 },
+  squares: { flexDirection: "row", flexWrap: "wrap", gap: 4, marginTop: 6 },
+  days: { flexDirection: "row", alignItems: "flex-end" },
+  day: { flex: 1, minWidth: 0, alignItems: "center" },
+  dayBar: {
+    width: "70%",
+    maxWidth: 28,
+    borderTopLeftRadius: 4,
+    borderTopRightRadius: 4,
+  },
+  dayHelp: { backgroundColor: C.light, borderWidth: 1, borderColor: C.teal },
+  dayLine: { width: "100%", height: 0, borderTopWidth: 1, borderColor: "#5F7774" },
+  dayName: { fontSize: 13, paddingTop: 2 },
+  dayNow: { fontFamily: "NunitoSans_700Bold", color: C.ink },
+  keyDot: { width: 14, height: 14, borderRadius: 3 },
+  mark: { width: 26, height: 26, borderRadius: 13, alignItems: "center", justifyContent: "center" },
+  markFact: { borderWidth: 1, borderColor: C.teal, backgroundColor: "#FFFFFF" },
   answers: { flexDirection: "row", height: 16, gap: 2, marginTop: 4 },
-  notYet: { borderWidth: 2, borderColor: C.blue, backgroundColor: "#FFFFFF" },
+  notYet: { borderWidth: 2, borderColor: C.teal, backgroundColor: "#FFFFFF" },
   key: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   keyBox: { width: 24, height: 16 },
 });

@@ -168,8 +168,9 @@ function sampleParent() {
       (t, [, r, n, hr, hn]) => ({
         own: { right: t.own.right + r, of: t.own.of + n },
         helped: { right: t.helped.right + hr, of: t.helped.of + hn },
+        ...{ after: null, note: null },
       }),
-      { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
+      { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 }, after: null, note: null },
     );
   const isNeo = (c) => c.id === "sample-neo";
   const isLwazi = (c) => c.id === "sample-lwazi";
@@ -240,6 +241,96 @@ function sampleParent() {
   const homeLine = (c, w) => {
     const { kind, title, count } = youCan(c, w);
     return { kind, ...(title && { title }), ...(count && { count }) };
+  };
+  /** The bars and names of a week or month, in the shape of the server's own story. */
+  const count = (n, w, one, more) => `${n} ${w(n === 1 ? one : more)}`;
+  const Q = [["question", "vraag"], ["questions", "vrae"]];
+  const story = (c, w, spans, title, now) => {
+    const from = spans[0].from;
+    const to = spans.at(-1).to;
+    const items = work(c, w, from, to);
+    const rows = (a, b) =>
+      items.flatMap((x) => x.rows.filter(([day]) => day >= a && day <= b));
+    const all = (rs) => ({
+      alone: rs.reduce((n, r) => n + r[2], 0),
+      helped: rs.reduce((n, r) => n + r[4], 0),
+    });
+    const sum2 = all(rows(from, to));
+    if (sum2.alone + sum2.helped === 0) return null;
+    const [alone, helped] = [w(["alone", "alleen"]), w(["with help", "met hulp"])];
+    const named = [
+      {
+        id: "well",
+        judged: true,
+        heading: w(["Went well", "Dit het goed gegaan"]),
+        items: items
+          .filter((x) => x.group === "alone")
+          .slice(0, 2)
+          .map((x) => ({ title: x.title, say: w(["can do this alone", "kan dit alleen doen"]) })),
+      },
+      {
+        id: "help",
+        judged: true,
+        heading: w(["Needed help", "Hier was hulp nodig"]),
+        items: items
+          .filter((x) => x.group === "needs")
+          .slice(0, 2)
+          .map((x) => ({
+            title: x.title,
+            say: w(["needs more teaching", "het nog onderrig nodig"]),
+          })),
+      },
+    ].filter((x) => now && x.items.length > 0);
+    return {
+      title,
+      questions: count(sum2.alone + sum2.helped, w, ...Q),
+      none: null,
+      bars: spans.map((x) => {
+        const n = all(rows(x.from, x.to));
+        return {
+          label: x.label,
+          ...n,
+          ahead: x.from > TODAY,
+          now: x.from <= TODAY && x.to >= TODAY,
+          says: `${x.label}: ${count(n.alone + n.helped, w, ...Q)}, ${n.alone} ${alone}, ${n.helped} ${helped}`,
+        };
+      }),
+      key: { alone: `${sum2.alone} ${alone}`, helped: `${sum2.helped} ${helped}` },
+      soFar: null,
+      named,
+    };
+  };
+  const DAYS = [
+    ["Mon", "Ma"],
+    ["Tue", "Di"],
+    ["Wed", "Wo"],
+    ["Thu", "Do"],
+    ["Fri", "Vr"],
+    ["Sat", "Sa"],
+    ["Sun", "So"],
+  ];
+  const weekOf = (monday, w) =>
+    DAYS.map((d, i) => ({ from: add(monday, i), to: add(monday, i), label: w(d) }));
+  /** Both sample months begin on a Monday (February and March 2027). */
+  const weeksOf = (first, last) => {
+    const spans = [];
+    for (let from = first; from <= last; from = add(from, 7)) {
+      const to = add(from, 6) < last ? add(from, 6) : last;
+      spans.push({ from, to, label: `${Number(from.slice(8))}–${Number(to.slice(8))}` });
+    }
+    return spans;
+  };
+  const THIS_WEEK = ["This week", "Hierdie week"];
+  const answer = (c, w) => {
+    const alone = work(c, w).filter((x) => x.group === "alone").length;
+    return {
+      main:
+        alone > 0
+          ? w([`${c.nickname} can do ${alone} things alone.`, `${c.nickname} kan ${alone} dinge alleen doen.`])
+          : null,
+      facts: [],
+      more: [],
+    };
   };
   const nextFor = (c, w) =>
     isNeo(c)
@@ -320,6 +411,7 @@ function sampleParent() {
       helpLessons: null,
       topics: items.map((x) => ({ id: x.id, title: x.title, official: null, subject: w(SUBJECTS[x.code]) })),
       answers: sum(items.flatMap((x) => x.rows)),
+      story: story(c, w, month ? weeksOf(from, to) : weekOf(from, w), "", now),
       improved: improved(c, w, from, to),
       lessons: mine,
       journeys: now ? journeys(c, w) : [],
@@ -359,6 +451,8 @@ function sampleParent() {
             : null,
         learning: {
           activity: null,
+          answer: answer(c, w),
+          story: story(c, w, weekOf("2027-03-01", w), w(THIS_WEEK), true),
           groups: ["alone", "learning", "needs", "unknown"].map((group) => ({
             group,
             count: work(c, w).filter((x) => x.group === group).length,
@@ -428,6 +522,8 @@ function sampleParent() {
               })),
           })),
         answers: sum(items.flatMap((x) => x.rows)),
+        answer: answer(c, w),
+        story: story(c, w, weekOf("2027-03-01", w), w(THIS_WEEK), true),
         next: nextFor(c, w),
         youCan: youCan(c, w),
         alsoAsked: alsoAsked(c, w),

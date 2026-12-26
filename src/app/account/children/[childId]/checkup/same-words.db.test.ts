@@ -148,9 +148,13 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
     expect(report).toContain(language === "af" ? "Volgende:" : "Next:");
     const answer = text(renderToStaticMarkup(createElement(PlainAnswer, { p })));
     expect(answer).toContain(group.unknown);
+    // Told once, with the check-up they were in; not also as "6 questions in Mathematics".
     expect(answer).toMatch(
-      language === "af" ? /6 vrae in Wiskunde\./ : /6 questions in Mathematics\./,
+      language === "af"
+        ? /: 6 vrae oor Gewone breuke \(toets-jouself\)\./
+        : /: 6 questions on Common fractions \(check-up\)\./,
     );
+    expect(answer.match(/6 (questions (on|in)|vrae (oor|in))/g)).toHaveLength(1);
     // Nor is there anything to try for a skill of which the page says that we don't know yet.
     const try5 = await family();
     await checkupAnswers(db, try5.childId, "FR6-EQUIV", now, { answers: 5, right: 1, days: 2 });

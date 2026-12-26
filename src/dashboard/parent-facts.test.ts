@@ -1,0 +1,97 @@
+import { describe, expect, it, vi } from "vitest";
+import { calmWords } from "@/app/account/children/[childId]/progress/calm-words";
+import { factsOf } from "./parent-facts";
+
+vi.mock("server-only", () => ({}));
+
+const NOW = new Date("2027-03-04T10:00:00Z"); // a Thursday
+const row = (topicId: string, day: string, right: boolean | null, o: object = {}) => ({
+  topicId,
+  at: new Date(`${day}T08:00:00Z`),
+  right,
+  helped: false,
+  checkup: false,
+  ...o,
+});
+const FORBIDDEN = /%|percent|master|proven|diagnos|struggl|weak|swak|sukkel|bemeester/i;
+
+describe("facts for a parent while nothing is shown alone yet", () => {
+  it("today first, then this week, then everything; never a day that was not", () => {
+    const early = row("a", "2027-02-10", true);
+    const week = row("b", "2027-03-01", true);
+    const today = row("c", "2027-03-04", true, { checkup: true });
+    const of = (rows: ReturnType<typeof row>[]) => factsOf(rows, [], NOW)!.worked;
+    expect(of([early, week, today])).toEqual({
+      span: "today",
+      topics: [{ topicId: "c", questions: 1, checkup: true }],
+      more: 0,
+    });
+    expect(of([early, week])).toMatchObject({ span: "week", topics: [{ topicId: "b" }] });
+    expect(of([early])).toMatchObject({ span: "soFar", topics: [{ topicId: "a" }] });
+    expect(factsOf([], [], NOW)).toBeNull();
+  });
+  it("the topics with most not right at first, with help told apart, unmarked answers left out", () => {
+    const f = factsOf(
+      [
+        row("a", "2027-03-04", false, { helped: true }),
+        row("a", "2027-03-04", false),
+        row("a", "2027-03-04", true),
+        row("b", "2027-03-04", false),
+        row("c", "2027-03-04", null),
+        row("d", "2027-03-04", true, { helped: false }),
+      ],
+      ["b", "b", "a"],
+      NOW,
+    )!;
+    expect(f.stuck).toEqual([
+      { topicId: "a", notRight: 2, of: 3, helped: 1 },
+      { topicId: "b", notRight: 1, of: 1, helped: 0 },
+    ]);
+    // The unmarked answer was done, but it is neither right nor "not right".
+    expect(f.worked.more).toBe(2);
+    expect(f.lessons).toEqual([
+      { topicId: "b", times: 2 },
+      { topicId: "a", times: 1 },
+    ]);
+  });
+  it("says what every number counts, calmly, in both languages", () => {
+    const at = { topicId: "x", title: "Time" };
+    const two = { topicId: "y", title: "Mass" };
+    for (const [language, worked, stuck, opened] of [
+      [
+        "en",
+        "Today: 20 questions on Time, 16 on Mass (check-up) and 1 more topic.",
+        "So far, got stuck most in: Time (18 of 20 questions not right at first; 7 then right with help), Mass (1 of 16).",
+        "Lessons opened so far: Time (2 times), Mass (once).",
+      ],
+      [
+        "af",
+        "Vandag: 20 vrae oor Time, 16 oor Mass (toets-jouself) en nog 1 onderwerp.",
+        "Tot dusver die meeste vasgehaak by: Time (18 van 20 vrae nie dadelik reg nie; 7 daarna reg met hulp), Mass (1 van 16).",
+        "Lesse tot dusver oopgemaak: Time (2 keer), Mass (1 keer).",
+      ],
+    ] as const) {
+      const c = calmWords(language);
+      const said = [
+        c.worked({
+          span: "today",
+          topics: [
+            { ...at, questions: 20, checkup: false },
+            { ...two, questions: 16, checkup: true },
+          ],
+          more: 1,
+        }),
+        c.stuck([
+          { ...at, notRight: 18, of: 20, helped: 7 },
+          { ...two, notRight: 1, of: 16, helped: 0 },
+        ]),
+        c.opened([
+          { ...at, times: 2 },
+          { ...two, times: 1 },
+        ]),
+      ];
+      expect(said).toEqual([worked, stuck, opened]);
+      expect(said.join(" ")).not.toMatch(FORBIDDEN);
+    }
+  });
+});
