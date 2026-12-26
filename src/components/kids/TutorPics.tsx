@@ -564,10 +564,67 @@ function Grouping({ pic, hit }: { pic: Extract<Pic, { kind: "grouping" }>; hit?:
   );
 }
 
+/** Empty boxes that the child fills, one equal group in each; then one count for every box. */
+function Plates({ pic, hit }: { pic: Extract<Pic, { kind: "plates" }>; hit?: Hit }) {
+  const { count, size, filled, said = 0, total } = pic;
+  const across = size <= 4 ? Math.min(size, 2) : size <= 6 ? 3 : size <= 8 ? 4 : 5;
+  const px = size <= 4 ? 28 : size <= 6 ? 24 : 18;
+  const box = Math.max(76, across * (px + 4) + 22);
+  const perRow = count === 4 || box > 100 ? 2 : 3;
+  const next = hit?.ask === "plate" ? filled : hit ? said : -1;
+  const high = Math.ceil(size / across) * (px + 4) + 16;
+  return (
+    <div className="flex w-full flex-col items-center gap-2">
+      <div
+        className="flex flex-wrap justify-center gap-x-4 gap-y-1"
+        style={{ maxWidth: perRow * (box + 16) }}
+      >
+        {times(count, (i) => (
+          <div key={i} className="flex flex-col items-center">
+            <div className="relative">
+              <span
+                aria-hidden
+                className={`flex flex-wrap content-center items-center justify-center gap-1 rounded-2xl border-4 ${
+                  i < filled ? "border-blue-200" : "border-dashed border-zinc-300"
+                }`}
+                style={{ width: box, height: Math.max(60, high) }}
+              >
+                {i < filled &&
+                  times(size, (k) => (
+                    <span key={k} className="tutor-pop leading-none">
+                      <Dot px={px} />
+                    </span>
+                  ))}
+              </span>
+              {hit && i === next && <Tap hit={hit} className="-inset-1" />}
+            </div>
+            <b aria-hidden className="h-8 text-2xl text-[#c2410c]">
+              {i < said && <span className="tutor-pop inline-block">{(i + 1) * size}</span>}
+            </b>
+          </div>
+        ))}
+      </div>
+      {total && (
+        <b
+          aria-hidden
+          className="tutor-pop rounded-2xl border-4 border-[#c2410c] px-4 text-4xl font-extrabold"
+        >
+          {total}
+        </b>
+      )}
+    </div>
+  );
+}
+
 function Rows({ pic, last, hit }: { pic: Extract<Pic, { kind: "dots" }>; last: Pic; hit?: Hit }) {
-  const rows = last.kind === "dots" ? last.rows : pic.rows;
-  const px = Math.floor(Math.min(30, 280 / pic.cols - 6, 270 / rows - 8));
-  const split = hit?.ask === "split";
+  // Dots that turn: rows become columns, and every dot keeps its size.
+  const turns = last.kind === "dots" && last.cols !== pic.cols;
+  const rows = last.kind === "dots" && !turns ? last.rows : pic.rows;
+  const [long, high] = pic.first
+    ? [Math.max(rows, pic.cols), Math.max(rows, pic.cols)]
+    : [pic.cols, rows];
+  const px = Math.floor(Math.min(30, 280 / long - 6, (pic.first ? 245 : 270) / high - 8));
+  const split = hit?.ask === "split" || hit?.ask === "turn";
   const { mark } = pic;
   return (
     <div
@@ -585,9 +642,9 @@ function Rows({ pic, last, hit }: { pic: Extract<Pic, { kind: "dots" }>; last: P
             {(mark?.on === "rows" || (mark?.on === "row" && r === 0)) && (
               <b
                 aria-hidden
-                className="tutor-pop absolute top-1/2 -left-8 -translate-y-1/2 text-2xl text-[#c2410c]"
+                className="tutor-pop absolute top-1/2 right-full mr-2 -translate-y-1/2 text-2xl text-[#c2410c]"
               >
-                {mark.on === "row" ? mark.text : r + 1}
+                {mark.on === "row" ? mark.text : (r + 1) * (mark.by ?? 1)}
               </b>
             )}
             <div
@@ -601,7 +658,9 @@ function Rows({ pic, last, hit }: { pic: Extract<Pic, { kind: "dots" }>; last: P
                     tone={
                       !there
                         ? "bg-zinc-400"
-                        : pic.splitAt !== undefined && c >= pic.splitAt
+                        : (pic.splitAt !== undefined && c >= pic.splitAt) ||
+                            (pic.first === "row" && r === 0) ||
+                            (pic.first === "col" && c === 0)
                           ? "bg-orange-400"
                           : "bg-blue-500"
                     }
@@ -1172,6 +1231,8 @@ export function Picture(props: Props) {
       return <Sharing pic={pic} hit={hit} big={big} />;
     case "grouping":
       return <Grouping pic={pic} hit={hit} />;
+    case "plates":
+      return <Plates pic={pic} hit={hit} />;
     case "dots":
       return <Rows pic={pic} last={last} hit={hit} />;
     case "bar":

@@ -119,6 +119,32 @@ export const howTo2En = {
     jumpGroups: (a: S, b: S) => `Each group is a jump of ${a}. Make ${b} jumps from 0.`,
   },
 
+  /** Times tables: equal groups, and an array that is turned. k groups, u in each, c in all. */
+  times: {
+    means: (k: S, u: S) => `${k} × ${u} means ${k} groups of ${u}. Here are ${k} empty boxes.`,
+    fill: (k: S, u: S) => `Every box gets ${u}. Now there are ${k} equal groups.`,
+    count: (u: S, run: S) => `Count in ${u}s, one number for each box: ${run}.`,
+    last: (k: S, u: S, c: S) => `You counted ${c} dots. So ${k} groups of ${u} make ${c}.`,
+    yoursGroups: "Now you try. How many groups? How many in each? Then count the groups.",
+    putRows: (k: S, u: S) => `Here are ${k} rows of ${u}. Each row is one group.`,
+    turn: (u: S, k: S) => `Turn the dots. Now you see ${u} rows of ${k}.`,
+    countOther: (k: S, run: S) => `No dot was added or lost. Count in ${k}s: ${run}.`,
+    sameBoth: (k: S, u: S, c: S) => `${k} × ${u} and ${u} × ${k} both make ${c}.`,
+    yoursTurn: "Now you try. Turn it round in your head. Which way is easier to count?",
+    asks: (c: S, u: S) => `${c} ÷ ${u} asks: how many groups of ${u} are in ${c}?`,
+    makeGroups: (u: S) => `Make groups of ${u} until no dots are loose.`,
+    howMany: (k: S, u: S) => `Count the groups: there are ${k}. Each one has ${u}.`,
+    soDivide: (k: S, u: S, c: S) => `${k} groups of ${u} make ${c}. So ${c} ÷ ${u} = ${k}.`,
+    yoursDivide: "Now you try. Look at the number after ÷. How many groups of it can you make?",
+    inRows: (c: S, u: S) => `Here are ${c} dots in rows of ${u}.`,
+    turnShare: (u: S) => `Turn the dots. Now there are ${u} equal rows. How many are in one row?`,
+    inOneRow: (k: S, u: S, c: S) => `There are ${k} in every row: ${u} × ${k} = ${c}.`,
+    undo: (k: S, u: S, c: S) =>
+      `× and ÷ undo each other. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
+    yoursUndo:
+      "Now you try. Think of ×. How many groups of the second number make the first number?",
+  },
+
   /** A number broken up by place value. */
   apart: {
     /** "3 hundreds, 4 tens and 2 ones"; a place with nothing is left out. */

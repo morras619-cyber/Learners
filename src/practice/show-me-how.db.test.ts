@@ -8,11 +8,20 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { howToAf } from "@/i18n/how-to-af";
 import { howToEn } from "@/i18n/how-to-en";
+import { messagesFor } from "@/i18n";
 import type { Prisma } from "@/generated/prisma/client";
 import { actsFor } from "./how-to/act";
 import { seededRng } from "./numbers";
-import { scriptedAnswer, startPractice, submitAnswer, submitHelp, tutorExample } from "./session";
+import {
+  helpedResult,
+  scriptedAnswer,
+  startPractice,
+  submitAnswer,
+  submitHelp,
+  tutorExample,
+} from "./session";
 import { ownQuestionSteps, showMeHow } from "./show-me-how";
+import { lawOf } from "./why/kinds";
 
 const db = testDb();
 type Item = {
@@ -27,12 +36,16 @@ const planOf = async (id: string) =>
 const makeChild = (gradeNumber: number, nickname = "Lindi") =>
   db.learnerProfile.create({ data: { nickname, gradeNumber, avatarKey: "lion", pinHash: "x" } });
 
-/** A round whose first question puts numbers in order. */
+/** ... that puts numbers in order. */
 async function orderRound(grade: number, language = "en") {
+  return roundWith("order-numbers", grade, language);
+}
+/** A round whose first question is of this kind. */
+async function roundWith(templateKey: string, grade: number, language = "en") {
   const child = await makeChild(grade);
   const questions = await db.question.findMany({
     where: {
-      templateKey: "order-numbers",
+      templateKey,
       objective: { topic: { grade: { number: grade } } },
     },
     select: { objective: { select: { topicId: true } } },
@@ -44,11 +57,11 @@ async function orderRound(grade: number, language = "en") {
       rng: seededRng(seed),
     }))!;
     const first = (await planOf(id)).items[0];
-    if (first.templateKey === "order-numbers" && first.variants)
+    if (first.templateKey === templateKey && first.variants)
       return { child, id, own: first.variants[(first.level ?? 1) - 1] };
     await db.practiceSession.delete({ where: { id } });
   }
-  throw new Error("No round starts with numbers to put in order");
+  throw new Error(`No round starts with ${templateKey}`);
 }
 
 beforeAll(async () => {
@@ -163,7 +176,66 @@ describe("ownQuestionSteps: after the second mistake", () => {
     expect(await ownQuestionSteps(db, child.id, at, shown, { drafts: false })).toBe(shown);
     const other = await makeChild(grade, "Sam");
     expect(await ownQuestionSteps(db, other.id, at, shown, { drafts: true })).toBe(shown);
-    const secret = { correctAnswer: "", tutor: null };
+    const secret = { correctAnswer: "", workedStep: "", tutor: null };
     expect(await ownQuestionSteps(db, child.id, at, secret, { drafts: true })).toBe(secret);
+  });
+});
+
+describe("why the answer is right (src/practice/why)", () => {
+  type Hold = { child: { id: string }; id: string };
+  /** The question, then the same words as the screen gets them. */
+  const told = (h: Hold, shown: Parameters<typeof ownQuestionSteps>[3], drafts = true) =>
+    ownQuestionSteps(db, h.child.id, { sessionId: h.id, index: 0 }, shown, { drafts });
+
+  it("after a right answer: the reason with the child's own numbers; drafts off: as stored", async () => {
+    const h = await roundWith("order-of-operations", 6);
+    const answer = await scriptedAnswer(db, h.id, 0, true);
+    const r = await submitAnswer(db, h.child.id, { sessionId: h.id, index: 0, answer });
+    if (!r.ok) throw new Error(r.reason);
+    const before = JSON.stringify(await planOf(h.id));
+    const now = await told(h, r);
+    expect(now.workedStep).not.toBe(r.workedStep);
+    expect(now.workedStep).not.toMatch(/the answer is/);
+    expect(now.workedStep).toContain(r.correctAnswer);
+    expect(now.tutor!.map((s) => s.say).join(" ")).toBe(now.workedStep);
+    expect(now.correctAnswer).toBe(r.correctAnswer);
+    expect(await told(h, r, false)).toBe(r);
+    const other = await makeChild(5, "Sam");
+    expect(await told({ ...h, child: other }, r)).toBe(r);
+    expect(JSON.stringify(await planOf(h.id))).toBe(before);
+  });
+
+  it("the second question after help is explained from its own numbers, live and after a reload", async () => {
+    const h = await roundWith("add", 4);
+    const at = { sessionId: h.id, index: 0 };
+    const wrong = String(Number(h.own.answer) + 1);
+    const pick = h.own.choices ? String(h.own.choices.findIndex((c) => c !== h.own.answer)) : wrong;
+    await submitAnswer(db, h.child.id, { ...at, answer: pick });
+    const again = await submitHelp(db, h.child.id, { ...at, step: "again", answer: pick });
+    if (!again.ok || again.help?.step !== "twin") throw new Error("no second question");
+    const last = await submitHelp(db, h.child.id, { ...at, step: "twin", gaveUp: true });
+    if (!last.ok) throw new Error(last.reason);
+    const live = await told(h, last.explained);
+    expect(live.workedStep).toContain(last.explained.correctAnswer);
+    expect(live.workedStep).not.toBe(last.explained.workedStep);
+    const reloaded = await helpedResult(db, h.child.id, { ...at, step: "twin" });
+    if (!reloaded.ok) throw new Error(reloaded.reason);
+    expect(reloaded.explained.tutor).toBeNull();
+    const later = await told(h, reloaded.explained);
+    expect(later.workedStep).toBe(live.workedStep);
+    expect(later).not.toHaveProperty("handsOn");
+  });
+
+  it("the example for a number law is about the same law, and still counts as help", async () => {
+    const h = await roundWith("number-properties", 5);
+    const ex = (await showMeHow(db, h.child.id, h.id, { drafts: true, rng: seededRng(4) }))!;
+    const law = (prompt: string, answer: string) =>
+      lawOf({ templateKey: "number-properties", prompt, answer }, messagesFor("en").mq)?.law;
+    const own = law(h.own.prompt, h.own.answer);
+    expect(own).toBeDefined();
+    // The last step of the example ends in its own answer: "a + b = b + a."
+    const shown = ex.steps.at(-1)!.say.split(" = ").at(-1)!.replace(/\.$/, "");
+    expect(law(ex.prompt, shown)).toBe(own);
+    expect((await planOf(h.id)).exampleBefore).toEqual([0]);
   });
 });

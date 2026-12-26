@@ -33,7 +33,7 @@ export type Mark =
   /** Pieces of a ruler, each with its length. */
   | { on: "spans"; spans: { from: number; to: number; text: string }[] }
   /** Rows of dots: every row counted, one row, or a gap after row `n`. */
-  | { on: "rows" }
+  | { on: "rows"; by?: number }
   | { on: "row"; text: string }
   | { on: "split"; n: number }
   /** Everything together. */
@@ -66,13 +66,20 @@ export type Mark =
 /** Pictures only this layer draws: things that grow while the child works. */
 export type Pic = Drawn & { mark?: Mark };
 type Drawn =
-  | Exclude<Scene, { kind: "jumps" }>
+  | Exclude<Scene, { kind: "jumps" | "dots" }>
+  /** `first`: one row (or, after a turn, one column) in another colour, to follow it. */
+  | (Extract<Scene, { kind: "dots" }> & { first?: "row" | "col" })
   /** `notes`: a second row under the line, one for each stop (times under minutes). */
   | (Extract<Scene, { kind: "jumps" }> & { notes?: string[] })
   /** `total` things shared between `kids`; `rounds` have been dealt. */
   | { kind: "sharing"; total: number; kids: number; rounds: number }
   /** `total` loose things; `made` groups of `size` are made (the last may be the leftovers). */
   | { kind: "grouping"; total: number; size: number; made: number }
+  /**
+   * `count` boxes, `filled` of them with `size` dots; under each of the first `said` boxes how many
+   * there are so far. `total`: how many boxes, said once.
+   */
+  | { kind: "plates"; count: number; size: number; filled: number; said?: number; total?: string }
   /** Base-ten blocks that have not been swapped yet, or just have. */
   | { kind: "blocks"; blocks: Blocks; text: string }
   /** The area picture with a box in the next cell. */
@@ -158,6 +165,9 @@ export type TapAsk =
   | "deal"
   | "group"
   | "row"
+  | "plate"
+  | "sayPlate"
+  | "turn"
   | "split"
   | "colour"
   | "takeColour"
@@ -711,8 +721,31 @@ function find(steps: DoStep[], pics: Pic[], i: number): Found | null {
             2,
           )
         : null;
+    case "plates": {
+      if (was.kind !== "plates") return null;
+      const said = now.said ?? 0;
+      if (now.filled > was.filled)
+        return tap(
+          i,
+          "plate",
+          upTo(was.filled, now.filled).map((filled) => ({ ...now, filled })),
+          2,
+          now.size,
+        );
+      return said > (was.said ?? 0)
+        ? tap(
+            i,
+            "sayPlate",
+            upTo(was.said ?? 0, said).map((x) => ({ ...now, said: x })),
+            2,
+            now.size,
+          )
+        : null;
+    }
     case "dots": {
       const { rows, cols, splitAt } = now;
+      if (was.kind === "dots" && rows !== cols && was.rows === cols && was.cols === rows)
+        return tap(i, "turn", [was, now], 2);
       if (was.kind !== "dots")
         return tap(
           i,

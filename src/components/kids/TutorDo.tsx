@@ -102,6 +102,12 @@ function picWords(pic: Pic, language: string, sayOnes: boolean): string {
       const groups = describeScene({ kind: "groups", total: done, size: pic.size }, language);
       return [pic.made > 0 ? groups : "", loose > 0 ? p.dots(f(loose)) : ""].join(" ").trim();
     }
+    case "plates": {
+      const { count, filled, size, said = 0, total } = pic;
+      const run = Array.from({ length: said }, (_, i) => f((i + 1) * size)).join(", ");
+      const words = p.plates(f(count), f(filled), f(size));
+      return run || total ? `${words} ${p.said(run || total!)}` : words;
+    }
     case "blocks":
       return `${pic.text}. ${inBlocks(pic.blocks)}`;
     case "areaGap":

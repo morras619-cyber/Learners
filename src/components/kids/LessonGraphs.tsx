@@ -405,15 +405,21 @@ export function PictoSvg({
   size: Size;
   look?: Partial<Omit<Extract<Pic, { kind: "picto" }>, "kind" | "graph">>;
 }) {
-  const { w } = size;
   const { lit, showKey, key, from, under, totals } = look;
   const counts = graph.rows.map((r) => Math.round(r.count / graph.per));
-  const text = 15;
+  // Two rows named by their own number ("4 and 3"): big, and in the middle of the picture.
+  const rows = graph.rows.length === 2 && graph.rows.every((r) => r.label === f(r.count));
+  const text = rows ? 28 : 15;
   const left = Math.max(...graph.rows.map((r) => wide(r.label, text))) + 20;
   const right = totals ? 38 : 4;
-  const cell = Math.min(38, (w - left - right) / Math.max(1, ...counts));
+  const most = Math.max(1, ...counts);
+  const cell = Math.min(rows ? 56 : 38, (size.w - left - right) / most);
+  const w = rows ? left + right + most * cell + 6 : size.w;
   const top = showKey ? 40 : 4;
-  const row = Math.min(66, Math.max(cell + (under ? 24 : 8), (size.h - top) / counts.length));
+  const row = Math.min(
+    rows ? 80 : 66,
+    Math.max(cell + (under ? 24 : 8), (size.h - top) / counts.length),
+  );
   const h = top + row * counts.length;
   const number = (k: number) =>
     under === "each" ? graph.per : under === "worth" ? (k + 1) * graph.per : k + 1;
@@ -456,7 +462,7 @@ export function PictoSvg({
             )}
             <text
               x={left - 6}
-              y={middle + 5}
+              y={middle + text / 3}
               textAnchor="end"
               fontSize={text}
               fontWeight={lit && on ? 800 : 600}

@@ -30,6 +30,7 @@ import { howToNeighbours } from "./neighbours";
 import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
+import { howToTimes } from "./times";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -53,6 +54,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "read-pictograph": howToPictograph,
   "percent-of": howToPercent,
   "time-interval": howToTimeInterval,
+  "times-table": howToTimes,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

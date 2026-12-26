@@ -1,0 +1,330 @@
+/**
+ * DRAFT words for "why" explanations (src/practice/why): what the child reads after the answer, in
+ * place of a stored line that only repeated the answer. Our wording; for a teacher to review.
+ * why-af.ts has the same shape. Numbers arrive formatted; every sum is worked out by code.
+ */
+type S = string;
+
+export const whyEn = {
+  // Adding and taking away
+  countOn: (a: S, k: S, list: S) => `Start at ${a}. Count on ${k}: ${list}.`,
+  countBack: (a: S, k: S, list: S) => `Start at ${a}. Count back ${k}: ${list}.`,
+  biggerFirst: (a: S, b: S) => `Begin with the bigger number. ${a} + ${b} is just as much.`,
+  addNothing: (n: S) => `0 is nothing. Nothing is added, so ${n} stays ${n}.`,
+  takeNothing: (n: S) => `0 is nothing. Nothing is taken away, so ${n} stays ${n}.`,
+  takeAll: (n: S) => `All ${n} are taken away. Nothing is left: 0.`,
+  tenFirst: (sum: S) => `Go to the next ten first: ${sum}.`,
+  addRest: (r: S, sum: S) => `Then add the other ${r}: ${sum}.`,
+  backToTen: (sum: S) => `Go back to the ten first: ${sum}.`,
+  takeRest: (r: S, sum: S) => `Then take away the other ${r}: ${sum}.`,
+  close: (b: S, a: S, list: S, steps: number) =>
+    `${b} and ${a} are close. Count on from ${b}: ${list}. That is ${steps} ${steps === 1 ? "step" : "steps"}.`,
+  samePlaces: (sums: S) => `Add what is in the same place: ${sums}.`,
+  together: (sum: S) => `Put the parts together: ${sum}.`,
+  inParts: (n: S, sums: S) => `Take ${n} away in parts: ${sums}.`,
+  stepsOf: (k: S, size: S, list: S, on: boolean) =>
+    k === "1"
+      ? `Go one ${size} ${on ? "on" : "back"}: ${list}.`
+      : `Count ${on ? "on" : "back"} ${k} times in ${size}s: ${list}.`,
+
+  // Multiplying and dividing
+  groupsMean: (a: S, b: S) => `${a} × ${b} means ${a} groups of ${b}.`,
+  noGroups: "0 groups, or groups of 0, make nothing: 0.",
+  oneGroup: (n: S) => `One group of ${n} is just ${n}.`,
+  onesEach: (n: S) => `${n} groups with 1 in each make ${n}.`,
+  countIn: (n: S, times: S, list: S) => `Count in ${n}s, ${times} times: ${list}.`,
+  turnRound: (a: S, b: S) => `${a} groups of ${b} is as much as ${b} groups of ${a}.`,
+  tensMake: (n: S, ans: S) => `Ten groups of ${n} are ${n} tens: ${ans}.`,
+  firstGroups: (sum: S) => `Start with 5 groups: ${sum}.`,
+  moreGroups: (n: S, sum: S) => (n === "1" ? `1 more group: ${sum}.` : `${n} more groups: ${sum}.`),
+  breakUp: (n: S, parts: S) => `Break up ${n}: ${parts}.`,
+  eachPart: (by: S, sums: S) => `Multiply each part by ${by}: ${sums}.`,
+  noZeros: (sum: S) => `Leave the zeros out first: ${sum}.`,
+  timesBig: (what: S, k: S, ans: S) => `${what} is ${k} times as much: ${ans}.`,
+  howManyGroups: (d: S, n: S) => `How many groups of ${d} fit into ${n}?`,
+  exactlyOne: (n: S) => `Exactly 1 group of ${n} fits. Nothing is left over.`,
+  groupsOfOne: (n: S) => `With 1 in each group you get ${n} groups.`,
+  countGroups: (d: S, list: S, q: number) =>
+    `Count in ${d}s: ${list}. That is ${q} ${q === 1 ? "group" : "groups"}.`,
+  groupsMake: (q: S, sum: S) => `${q} groups: ${sum}.`,
+  stillLeft: (left: S) => `${left} is still left.`,
+  leftFit: (sum: S) => `That is ${sum}.`,
+  groupsTogether: (sum: S) => `All the groups together: ${sum}.`,
+  leftOver: (r: S, d: S) => `${r} left over. That is too few for another group of ${d}.`,
+
+  // Stories
+  comesTogether: "The amounts come together, so we add.",
+  goesAway: "A part goes away, so we take away.",
+  equalGroups: (a: S, b: S) => `There are ${a} equal groups of ${b}.`,
+  sharedOut: (n: S, k: S) => `${n} is shared into ${k} equal parts.`,
+  giveOut: (k: S, each: S, used: S) =>
+    `Give everyone 1 at a time. ${k} times ${each} each uses up ${used}.`,
+  leftInBox: (r: S) => `${r} left over. That is not enough for another round.`,
+  allGone: "Now nothing is left over.",
+  bothPrices: (sum: S) => `Put the prices together: ${sum}.`,
+  change: (sum: S) => `Your change is what you paid too much: ${sum}.`,
+  newPriceUp: (sum: S) => `The price goes up by that much: ${sum}.`,
+  newPriceDown: (sum: S) => `The price goes down by that much: ${sum}.`,
+
+  // Numbers
+  comesAfter: (n: S, ans: S) => `Count one on from ${n}: ${n}, ${ans}.`,
+  comesBefore: (n: S, ans: S) => `Count one back from ${n}: ${n}, ${ans}.`,
+  inBetween: (a: S, ans: S, b: S) =>
+    `Count from ${a}: ${a}, ${ans}, ${b}. Only ${ans} is in between.`,
+  countsFirst: (small: S, big: S) =>
+    `When you count, you say ${small} before ${big}. So ${small} is less.`,
+  moreDigits: (big: S, x: number, small: S, y: number) =>
+    `${big} has ${x} digits. ${small} has only ${y}. So ${big} is more.`,
+  firstDifferent: (place: S, a: S, b: S) =>
+    `Look from the left. The ${place} are the first that differ: ${a} and ${b}.`,
+  digitMore: (x: S, y: S, big: S) => `${x} is more than ${y}, so ${big} is more.`,
+  sayInOrder: (list: S) => `When you count, you say them in this order: ${list}.`,
+  otherWay: (list: S) => `Now the other way round: ${list}.`,
+  fewDigits: (list: S, n: number) =>
+    n === 1
+      ? `${list} has the fewest digits, so it is the smallest.`
+      : `${list} have the fewest digits, so they are the smallest.`,
+  lookFirst: (place: S, digits: S) => `Look at the ${place} from the left: ${digits}.`,
+  startSame: (a: S, b: S, place: S, x: S, y: S) =>
+    `${a} and ${b} start the same. In the ${place}, ${x} is less than ${y}.`,
+  soLess: (n: S) => `So ${n} is less.`,
+  sameAmount: (a: S) => `Both are ${a}. That is the same amount.`,
+  signOpens: (sentence: S) => `The open side of the sign is at the bigger number: ${sentence}.`,
+  equalSign: (sentence: S) => `The same amount gets the equal sign: ${sentence}.`,
+  touchEach: (list: S) => `Touch each one once: ${list}. The last number tells how many.`,
+  bundles: (t: S, sum: S) =>
+    t === "1" ? `1 bundle of ten is ${sum}.` : `${t} bundles of ten are ${sum}.`,
+  bigBundles: (h: S, sum: S) =>
+    h === "1" ? `1 big bundle is ${sum}.` : `${h} big bundles are ${sum}.`,
+  loose: (n: S) => (n === "1" ? "There is 1 loose stick." : `There are ${n} loose sticks.`),
+  nameParts: (n: S, parts: S) => `Break up ${n}: ${parts}.`,
+  isCalled: (n: S, word: S) => `${n} is ${word}.`,
+  countedWord: (n: S, words: S) => `Count to ${n} aloud: ${words}.`,
+
+  // Calendar and place in a row
+  nextInYear: (list: S) => `Say them in order: ${list}.`,
+  startsAgain: (last: S, first: S) => `After ${last} it starts again with ${first}.`,
+  daysOn: (day: S, k: S, list: S) => `Start after ${day} and count ${k} days: ${list}.`,
+  findThen: (x: S, left: boolean, ans: S) =>
+    `Put your finger on ${x}. Go one picture to the ${left ? "left" : "right"}: ${ans}.`,
+  countTo: (list: S) => `Count from the left up to the circled one: ${list}.`,
+
+  // Shapes
+  round: "It has one round edge. It has no straight sides and no corners.",
+  square: "It has 4 straight sides that are all equal, and 4 square corners.",
+  rectangle: "It has 4 straight sides and 4 square corners. Opposite sides are equal.",
+  thatIs: (name: S) => `That is what we call a ${name}.`,
+  countEach: (list: S, corners: boolean) =>
+    `Count each ${corners ? "corner" : "side"} once: ${list}.`,
+  lookSolid: (hint: S) => `Look at it: ${hint}.`,
+  noFold: "However you fold it, the two halves never fit exactly. So it has 0 lines.",
+  folds: (n: number) =>
+    n === 1
+      ? "There is just 1 way to fold it so that the halves fit exactly."
+      : `There are ${n} ways to fold it so that the halves fit exactly.`,
+  rowsCount: (list: S) => `Count the coloured squares in each row: ${list}.`,
+  oneLayer: (sum: S) => `The bottom layer: ${sum} cubes.`,
+  layers: (h: S, sum: S) =>
+    h === "1" ? "There is only 1 layer." : `There are ${h} layers: ${sum}.`,
+  boxLayer: (sum: S) => `One layer, 1 cm high: ${sum} cubes of 1 cm³.`,
+  boxLayers: (h: S, sum: S) =>
+    h === "1"
+      ? "The box is only 1 cm high, so that is all."
+      : `The box is ${h} cm high, so ${h} layers: ${sum}.`,
+  squaresFit: (l: S, b: S) => `${b} rows of ${l} squares of 1 cm² fit in it.`,
+  halfOf: (b: S, h: S, sum: S) => `Draw a rectangle of ${b} by ${h} around it: ${sum}.`,
+  triangleHalf: (sum: S) => `The triangle is exactly half of that: ${sum}.`,
+  threeFaces: (sums: S) => `Three faces: ${sums}.`,
+  facePairs: (sum: S) => `Every face has an equal one opposite it, so twice that: ${sum}.`,
+  growSquares: (n: S, sum: S) =>
+    `Put down 1 stick. Then each square needs 3 more. With ${n} squares: ${sum}.`,
+  growTriangles: (n: S, sum: S) =>
+    `Put down 1 stick. Then each triangle needs 2 more. With ${n} triangles: ${sum}.`,
+  dotRows: (n: S, sum: S) => `There are ${n} rows with ${n} dots in each: ${sum}.`,
+
+  // Time
+  longAt12: "The long hand is at 12. So it is exactly on the hour.",
+  shortAt: (h: S) => `The short hand is at ${h}.`,
+  longAt6: "The long hand is at 6. That is half of the way round.",
+  halfway: (a: S, b: S) => `The short hand is halfway between ${a} and ${b}.`,
+  longAt3: "The long hand is at 3. That is a quarter of the way round.",
+  longAt9: "The long hand is at 9. It still has a quarter to go.",
+  minutesFrom12: (n: S) => `Count the minutes from 12 to the long hand: ${n}.`,
+  shortPast: (h: S) => `The short hand has passed ${h}.`,
+  shortNearly: (h: S) => `The short hand is nearly at ${h}.`,
+  soTime: (t: S) => `So it is ${t}.`,
+  hoursOn: (chain: S) => `Count the hours: ${chain}.`,
+  soLong: (length: S) => `That makes ${length}.`,
+  toHour: (a: S, b: S, n: S) => `From ${a} to ${b} is ${n} minutes.`,
+  fullHours: (a: S, b: S, sum: S) => `From ${a} to ${b} are full hours: ${sum} minutes.`,
+  allMinutes: (sum: S) => `All the minutes together: ${sum}.`,
+  unitOne: {
+    seconds: "second",
+    minutes: "minute",
+    hours: "hour",
+    days: "day",
+    weeks: "week",
+    months: "month",
+    years: "year",
+  } as Record<string, S>,
+  unitMany: {
+    seconds: "seconds",
+    minutes: "minutes",
+    hours: "hours",
+    days: "days",
+    weeks: "weeks",
+    months: "months",
+    years: "years",
+  } as Record<string, S>,
+  oneUnit: (one: S, per: S, small: S) => `1 ${one} has ${per} ${small}.`,
+  manyUnits: (k: S, per: S, sum: S) => `So ${k} times ${per}: ${sum}.`,
+  sameHour: (a: S, b: S, sum: S) => `Only the minutes change, from ${a} to ${b}: ${sum}.`,
+  restOfHour: (a: S, sum: S) => `An hour has 60 minutes and ${a} are gone: ${sum}.`,
+  remember: (fact: S) => `This one is good to remember: ${fact}.`,
+  dayParts: "A new day starts at 00:00. Noon is 12:00.",
+  afterNoon: (h: S, sum: S) =>
+    `${h} p.m. is ${h} ${h === "1" ? "hour" : "hours"} after noon: ${sum}`,
+  morning: (t: S) => `It is before noon, so the hours stay the same: ${t}.`,
+  midnight: (t: S) => `12 a.m. is the start of the day. We write 0 hours: ${t}.`,
+  noon: (t: S) => `12 p.m. is noon itself. The 12 stays: ${t}.`,
+
+  // Fractions
+  cutInto: (n: S, d: S, sum: S) => `Cut ${n} into ${d} equal parts. One part: ${sum}.`,
+  takeParts: (k: S, sum: S) => `Take ${k} of the parts: ${sum}.`,
+  takeOne: (one: S) => `You need just 1 part: ${one}.`,
+  samePieces: (one: S) => `The pieces are all the same size: every piece is ${one}.`,
+  soMore: (a: S, b: S, big: S) => `${a} pieces are more than ${b}. So ${big} is bigger.`,
+  smallerParts: (k: S) => `Cut every part into ${k} equal smaller parts.`,
+  stillSame: (eq: S) => `There are more parts now, but they are smaller. It stays as much: ${eq}.`,
+  countThem: (list: S) => `Count the small parts: ${list}.`,
+  joinParts: (k: S) =>
+    `Put every ${k} small parts together as 1 bigger part. Then there are fewer parts.`,
+  fewerParts: (sums: S, eq: S) => `${sums}. It stays as much: ${eq}.`,
+  asFractions: (eqs: S) => `Write everything as pieces: ${eqs}.`,
+  makeSame: (eqs: S) => `Cut them into pieces of the same size: ${eqs}.`,
+  countPieces: (sum: S, ans: S) => `Now count the pieces: ${sum}. That is ${ans}.`,
+  sameAs: (a: S, b: S) => `${a} is as much as ${b}.`,
+  shareEach: (d: S) => `Cut each one into ${d} equal pieces, a piece for every friend.`,
+  shareGet: (k: S, one: S, ans: S) =>
+    k === "1" ? `Everyone gets 1 piece: ${ans}.` : `Everyone gets ${k} pieces of ${one}: ${ans}.`,
+  timesPieces: (k: S, fr: S, sum: S) => `${k} times ${fr} is ${sum} pieces.`,
+  everyPiece: (one: S, ans: S) => `Every piece is ${one}, so ${ans}.`,
+  partOfPart: (a: S, b: S) => `${a} × ${b} means ${a} of ${b}.`,
+  cutAgain: (d1: S, d2: S, all: S) =>
+    `Cut the whole into ${d2} parts and each part into ${d1}. That makes ${all} small pieces.`,
+  takeSmall: (sum: S, ans: S) => `You take ${sum} of them: ${ans}.`,
+
+  // Percentages and decimals
+  outOf100: (p: S, fr: S) => `${p}% is ${p} out of every 100. That is ${fr}.`,
+  allOfIt: (n: S) => `100% is all of it: ${n}.`,
+  onePart: (d: S, sum: S) => `Cut the amount into ${d} equal parts: ${sum}.`,
+  sameSoFar: (list: S) => `In front they are the same: ${list}.`,
+  decimalPlaceDiffers: (place: S, x: S, y: S, big: S) =>
+    `Look at the ${place}: ${x} is more than ${y}. So ${big} is bigger.`,
+  wholeDiffers: (x: S, y: S, big: S) =>
+    `Look at the whole numbers first: ${x} is more than ${y}. So ${big} is bigger.`,
+  guess: (what: S, est: S) => `First a guess: ${what} is about ${est}.`,
+  lessThan: (a: S, b: S) => `First a guess: ${a} is less than 1, so the answer is less than ${b}.`,
+  asPlaces: (place: S, sum: S) => `Count everything in ${place}: ${sum}.`,
+  backToComma: (n: S, place: S, ans: S) => `${n} ${place} is ${ans}.`,
+  withoutCommas: (sum: S) => `Now multiply without the commas: ${sum}.`,
+  commaByGuess: (est: S, ans: S) =>
+    `The answer must be near ${est}. So the comma goes here: ${ans}.`,
+  commaByTens: (k: S, ans: S) =>
+    `Without the commas the numbers were ${k} times too big together. So make it ${k} times smaller: ${ans}.`,
+  digitsMove: (k: S, bigger: boolean, places: number, ans: S) =>
+    `Every digit becomes worth ${k} times ${bigger ? "more" : "less"}. So it moves ${places} ${places === 1 ? "place" : "places"} to the ${bigger ? "left" : "right"}: ${ans}.`,
+  liesBetween: (n: S, a: S, b: S) => `${n} lies between ${a} and ${b}.`,
+  nextDigit: (d: S, up: boolean) =>
+    d === "5"
+      ? "The next digit is 5. That is exactly in the middle, and then we round up."
+      : `The next digit is ${d}. So it is closer to the ${up ? "bigger" : "smaller"} one.`,
+  soRound: (ans: S) => `Rounded off it is ${ans}.`,
+
+  // Laws, order of operations, powers
+  swapAdd: "It does not matter which amount you put down first. Together it stays as much.",
+  swapTimes: "Turn the rows of dots a quarter turn. The dots stay the same dots.",
+  regroupAdd: "All three numbers are added. So it does not matter which two you add first.",
+  regroupTimes:
+    "All three numbers are multiplied. So it does not matter which two you multiply first.",
+  splitTimes: (a: S, n: S, x: S, y: S) =>
+    `${n} is ${x} + ${y}. So ${a} groups of ${n} is ${a} groups of ${x} and ${a} groups of ${y}.`,
+  brackets: (sum: S) => `Brackets belong together, so do them first: ${sum}.`,
+  powersFirst: (sum: S) => `Powers and roots are short for multiplying. Work them out: ${sum}.`,
+  timesFirst: (sum: S) => `× and ÷ make or share groups. Do that before + and −: ${sum}.`,
+  leftToRight: (sum: S) => `Work from left to right: ${sum}.`,
+  then: (sum: S) => `Then ${sum}.`,
+  meansTimes: (term: S, times: S) => `${term} means ${times}.`,
+  putIn: (x: S, term: S) => `Put ${x} in place of x: ${term}.`,
+
+  timesItself: (b: S, k: S, eq: S) =>
+    `Count how many times ${b} is there: ${k}. That is the small number at the top: ${eq}.`,
+
+  // Integers
+  startOn: (a: S) => `Start at ${a} on the number line.`,
+  goRight: (k: S, ans: S) => `Adding ${k} is moving ${k} to the right: ${ans}.`,
+  goLeft: (k: S, ans: S) => `Taking away ${k} is moving ${k} to the left: ${ans}.`,
+  addNegative: (b: S, k: S, ans: S) =>
+    `Adding ${b} makes it ${k} less. Move ${k} to the left: ${ans}.`,
+  takeNegative: (b: S, k: S, ans: S) =>
+    `Taking away a debt of ${k} makes you ${k} richer. So − ${b} moves ${k} to the right: ${ans}.`,
+  furtherRight: (big: S, small: S) =>
+    `On the number line ${big} is to the right of ${small}. Further right is always bigger.`,
+
+  // Missing numbers
+  partOf: (whole: S, part: S) =>
+    `${whole} is the whole and ${part} is one part. The other part is what is left.`,
+  putBack: (part: S, left: S) =>
+    `${part} was taken away and ${left} is left. Put them back together.`,
+  groupsBack: (q: S, d: S) => `If ${d} goes in ${q} times, it was ${q} groups of ${d}.`,
+  shareBack: (n: S, q: S) => `How many times does ${q} go into ${n}? That is the number you need.`,
+  check: (sentence: S) => `It fits: ${sentence}.`,
+
+  // Graphs and data
+  topOfBar: (label: S, n: S) =>
+    `Go from the top of the bar of ${label} straight to the side: ${n}.`,
+  picturesOf: (label: S, k: number, per: S, sum: S) =>
+    `${label} has ${k} ${k === 1 ? "picture" : "pictures"}, and each one is worth ${per}: ${sum}.`,
+  tallyOf: (label: S, sum: S) =>
+    `${label}: count the bundles of 5 first, then the loose marks. ${sum}.`,
+  difference: (sum: S) => `How many more is the difference: ${sum}.`,
+  allTogether: (sum: S) => `Put them all together: ${sum}.`,
+  onePiece: (n: S, d: S, sum: S) => `The circle has ${d} equal parts. One part is ${sum} learners.`,
+  piecesOf: (label: S, k: S, sum: S) =>
+    k === "1" ? `${label} has 1 part: ${sum}.` : `${label} has ${k} parts: ${sum}.`,
+  modeCount: (n: S, k: S) => `${n} is there ${k} times. Every other number is there fewer times.`,
+  sortFirst: (list: S) => `Put them in order: ${list}.`,
+  middle: (each: S, ans: S) => `${ans} is in the middle: ${each} numbers on each side.`,
+  addAll: (sum: S) => `Put everything together: ${sum}.`,
+  shareAll: (k: S, sum: S) => `Share it equally over the ${k} numbers: ${sum}.`,
+  biggestSmallest: (sum: S) =>
+    `The range is how far it is from the smallest to the biggest: ${sum}.`,
+  sides: { coin: "heads or tails", dice: "1, 2, 3, 4, 5 or 6" },
+  canGet: (list: S, n: S) => `You can get ${list}: that is ${n}.`,
+  spinnerGets: (n: S) => `The spinner can stop on each of its ${n} parts.`,
+  eachWithEach: (a: S, b: S, sum: S) =>
+    `The first has ${a} results. With each of them the second can still give ${b}: ${sum}.`,
+
+  // Ratio, rate, interest
+  onePen: (k: S, sum: S) => `${k} pens cost the same each, so 1 pen: ${sum}.`,
+  manyPens: (k: S, sum: S) => `${k} pens: ${sum}.`,
+  allParts: (sum: S) => `Count all the parts: ${sum}.`,
+  onePartIs: (sum: S) => `One part: ${sum}.`,
+  getsParts: (who: S, k: S, sum: S) => `${who} gets ${k} ${k === "1" ? "part" : "parts"}: ${sum}.`,
+  oneYear: (p: S, r: S, sum: S) => `1% of ${p} is ${p} ÷ 100. So ${r}% is ${sum}.`,
+  moreYears: (y: S, sum: S) =>
+    y === "1"
+      ? "It is saved for 1 year, so that is all."
+      : `That comes every year. ${y} years: ${sum}.`,
+
+  // Factors
+  smallPrimes: (sums: S) => `Divide by the smallest prime that fits, again and again: ${sums}.`,
+  allPrimes: (last: S, product: S) => `${last} is prime, so stop. Together: ${product}.`,
+  factorsOf: (n: S, list: S) => `Factors of ${n}: ${list}.`,
+  multiplesOf: (n: S, list: S) => `Multiples of ${n}: ${list}.`,
+  inBothBiggest: (list: S, ans: S) => `In both lists: ${list}. The biggest is ${ans}.`,
+  inBothFirst: (ans: S) => `${ans} is the first number in both lists.`,
+  ruleFits: (rule: S) => `The rule ${rule} fits every column.`,
+  useRule: (x: S, sum: S) => `For ${x}: ${sum}.`,
+};
+export type WhyMessages = typeof whyEn;

@@ -83,6 +83,59 @@ describe("the words of the second set", () => {
   });
 });
 
+describe("times-table", () => {
+  const read = (prompt: string) => {
+    const [, a, op, b] = /^(\d+) ([×÷]) (\d+) = □$/.exec(plain(prompt))!;
+    return { a: Number(a), op, b: Number(b) };
+  };
+  it("every number is right, in groups and in the turned dots", () => {
+    let divides = 0;
+    for (const { own, row, lesson } of lessons("times-table", 4, ["en", "af"])) {
+      const { a, op, b } = read(lesson.prompt);
+      expect(op).toBe(read(own.prompt).op);
+      const [k, all] = op === "×" ? [a, a * b] : [a / b, a];
+      if (op === "÷") divides++;
+      expect(value(lesson.answer)).toBe(op === "×" ? all : k);
+      expect(k).toBeGreaterThan(2); // never 1 group
+      expect(k).not.toBe(b); // a turn that shows nothing
+      expect(lesson.steps.length).toBeLessThanOrEqual(5);
+      for (const s of both(lesson).flat()) {
+        const p = pictureOf(s);
+        if (p.kind === "plates") expect([p.count, p.size]).toEqual([k, b]);
+        if (p.kind === "groups") expect([p.total, p.size]).toEqual([all, b]);
+        if (p.kind === "dots") expect([p.rows, p.cols].sort()).toEqual([k, b].sort());
+        for (const [x, y, z, w] of plain(s.say).matchAll(/(\d+) × (\d+) = (\d+)/g))
+          expect(Number(y) * Number(z), x).toBe(Number(w));
+      }
+      const words = both(lesson).map(said).join("\n");
+      expect(words).toContain(String(all));
+      if (op === "×") {
+        const run = Array.from({ length: k }, (_, i) => (i + 1) * b).join(", ");
+        const other = Array.from({ length: b }, (_, i) => (i + 1) * k).join(", ");
+        expect(words).toContain(run);
+        expect(words).toContain(other);
+      }
+      expect(row.grade).toBeGreaterThan(1);
+    }
+    expect(divides).toBeGreaterThan(20);
+  });
+  it("the child fills the boxes, counts them, and turns the dots", () => {
+    for (const { row, lesson, own } of lessons("times-table", 1)) {
+      const does = both(lesson).map((steps) =>
+        actsFor(steps, row.grade, { ask: true, yours: true }).flatMap((a) =>
+          a?.kind === "tap" ? [a.ask] : [],
+        ),
+      );
+      const first = own.prompt.includes("×") ? ["plate", "sayPlate"] : ["group"];
+      expect(does).toEqual([first, ["turn"]]);
+    }
+  });
+  it("every times-table question in the files gets the lesson", () => {
+    const asked = ROWS.filter((r) => r.templateKey === "times-table").length * 3 * 10;
+    expect([...lessons("times-table", 10)].length).toBe(asked);
+  });
+});
+
 describe("compare-symbol", () => {
   it("says it both ways every time, so it does not point at the child's sign or words", () => {
     for (const { own, lang, lesson } of lessons("compare-symbol", 5, ["en", "af"])) {

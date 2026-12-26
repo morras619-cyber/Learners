@@ -26,6 +26,9 @@ const en = {
     deal: () => "Tap the pile. Give everyone 1 more.",
     group: (n) => `Tap to make a group of ${n}.`,
     row: (n) => `Tap to put down a row of ${n}.`,
+    plate: (n) => `Tap the empty box. Put in ${n}.`,
+    sayPlate: (n) => `Tap the next box. Count in ${n}s.`,
+    turn: () => "Tap the dots to turn them.",
     split: () => "Tap the dots to split them.",
     colour: (n) => (n === "1" ? "Tap the bar. Colour 1 part." : `Tap the bar. Colour ${n} parts.`),
     takeColour: (n) =>
@@ -94,6 +97,9 @@ const en = {
       `Children: ${kids}. Each has ${each}. Still in the pile: ${left}.`,
     blocks: (h: S, t: S, o: S) => `Blocks. Hundreds: ${h}. Tens: ${t}. Ones: ${o}.`,
     dots: (n: S) => `Loose dots: ${n}.`,
+    plates: (all: S, full: S, size: S) =>
+      `Boxes: ${all}. Full: ${full}. Dots in a full box: ${size}.`,
+    said: (run: S) => `Counted: ${run}.`,
   },
 };
 
@@ -112,6 +118,9 @@ const af: DoItMessages = {
     deal: () => "Tik op die hopie. Gee vir elkeen nog 1.",
     group: (n) => `Tik om 'n groep van ${n} te maak.`,
     row: (n) => `Tik om 'n ry van ${n} neer te sit.`,
+    plate: (n) => `Tik op die leë boks. Sit ${n} in.`,
+    sayPlate: (n) => `Tik op die volgende boks. Tel in ${n}'s.`,
+    turn: () => "Tik op die kolletjies om hulle te draai.",
     split: () => "Tik op die kolletjies om hulle te verdeel.",
     colour: (n) =>
       n === "1" ? "Tik op die staaf. Kleur 1 deel in." : `Tik op die staaf. Kleur ${n} dele in.`,
@@ -179,6 +188,8 @@ const af: DoItMessages = {
       `Kinders: ${kids}. Elkeen het ${each}. Nog in die hopie: ${left}.`,
     blocks: (h, t, o) => `Blokkies. Honderde: ${h}. Tiene: ${t}. Ene: ${o}.`,
     dots: (n) => `Los kolletjies: ${n}.`,
+    plates: (all, full, size) => `Bokse: ${all}. Vol: ${full}. Kolletjies in 'n vol boks: ${size}.`,
+    said: (run) => `Getel: ${run}.`,
   },
 };
 

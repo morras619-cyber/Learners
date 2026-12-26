@@ -114,6 +114,31 @@ export const howTo2Af: HowTo2Messages = {
     jumpGroups: (a, b) => `Elke groep is 'n sprong van ${a}. Maak ${b} spronge van 0 af.`,
   },
 
+  times: {
+    means: (k, u) => `${k} × ${u} beteken ${k} groepe van ${u}. Hier is ${k} leë bokse.`,
+    fill: (k, u) => `Elke boks kry ${u}. Nou is daar ${k} gelyke groepe.`,
+    count: (u, run) => `Tel in ${u}'s, een getal vir elke boks: ${run}.`,
+    last: (k, u, c) => `Jy het ${c} kolletjies getel. ${k} groepe van ${u} maak dus ${c}.`,
+    yoursGroups: "Probeer nou self. Hoeveel groepe? Hoeveel in elkeen? Tel dan die groepe.",
+    putRows: (k, u) => `Hier is ${k} rye van ${u}. Elke ry is een groep.`,
+    turn: (u, k) => `Draai die kolletjies. Nou sien jy ${u} rye van ${k}.`,
+    countOther: (k, run) => `Geen kolletjie het bygekom of weggeraak nie. Tel in ${k}'s: ${run}.`,
+    sameBoth: (k, u, c) => `${k} × ${u} en ${u} × ${k} maak albei ${c}.`,
+    yoursTurn: "Probeer nou self. Draai dit om in jou kop. Watter kant toe tel jy makliker?",
+    asks: (c, u) => `${c} ÷ ${u} vra: hoeveel groepe van ${u} is daar in ${c}?`,
+    makeGroups: (u) => `Maak groepe van ${u} totdat geen kolletjies los is nie.`,
+    howMany: (k, u) => `Tel die groepe: daar is ${k}. Elkeen het ${u}.`,
+    soDivide: (k, u, c) => `${k} groepe van ${u} maak ${c}. Dus is ${c} ÷ ${u} = ${k}.`,
+    yoursDivide: "Probeer nou self. Kyk na die getal ná ÷. Hoeveel groepe daarvan kan jy maak?",
+    inRows: (c, u) => `Hier is ${c} kolletjies in rye van ${u}.`,
+    turnShare: (u) => `Draai die kolletjies. Nou is daar ${u} gelyke rye. Hoeveel is in een ry?`,
+    inOneRow: (k, u, c) => `Daar is ${k} in elke ry: ${u} × ${k} = ${c}.`,
+    undo: (k, u, c) =>
+      `× en ÷ maak mekaar ongedaan. ${u} × ${k} = ${c}, dus is ${c} ÷ ${u} = ${k}.`,
+    yoursUndo:
+      "Probeer nou self. Dink aan ×. Hoeveel groepe van die tweede getal maak die eerste getal?",
+  },
+
   apart: {
     parts: (h, t, o) =>
       [

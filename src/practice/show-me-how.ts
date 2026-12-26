@@ -4,20 +4,24 @@
  * example exactly as before: that checks the round belongs to this child, refuses rounds without
  * hints, and records that the child had help (so the answer counts as supported). Only then, and
  * only where draft content may be shown, a draft lesson that teaches how takes its place
- * (src/practice/how-to). Marking, evidence and stored questions are untouched.
+ * (src/practice/how-to); kinds without one get a true "why" (src/practice/why). Marking, evidence
+ * and stored questions are untouched.
  */
 import type { Db } from "@/db/client";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
-import type { Facts } from "./template-kit";
+import type { Facts, GeneratedQuestion } from "./template-kit";
 import { howToLesson } from "./how-to";
 import { handsOn, type HandsOn } from "./how-to/act";
-import { numbersIn } from "./how-to/kit";
+import { numbersIn, type Setting } from "./how-to/kit";
 import { orderOwn } from "./how-to/order";
+import { questionAtLevel, type Level } from "./levels";
 import type { Rng } from "./numbers";
 import { tutorExample } from "./session";
-import type { Step } from "./tutor";
+import { explain, type Step } from "./tutor";
 import type { Visual } from "./visuals";
+import { whyFor, type Why } from "./why";
+import { lawOf } from "./why/kinds";
 
 export type Example = {
   prompt: string;
@@ -33,6 +37,8 @@ type Shown = {
   prompt?: string;
   choices?: string[];
   answer?: string;
+  type?: string;
+  workedStep?: string;
   facts?: Facts;
   visual?: Visual;
 };
@@ -72,7 +78,7 @@ export async function showMeHow(
   if (!question?.templateKey) return example;
   const grade = question.objective.topic.grade.number;
   const h = howToMessagesFor(plan.language);
-  const lesson = howToLesson(question.templateKey, {
+  const setting: Setting = {
     own: {
       prompt: own.prompt,
       choices: own.choices,
@@ -85,8 +91,14 @@ export async function showMeHow(
     rng,
     m: messagesFor(plan.language),
     h,
-  });
-  if (!lesson) return { ...example, handsOn: handsOn(example.steps, grade, false, own.answer) };
+  };
+  const lesson = howToLesson(question.templateKey, setting);
+  if (!lesson) {
+    const same =
+      freshExample(question.templateKey, setting, (slot.level ?? 1) as Level, own, plan.language) ??
+      example;
+    return { ...same, handsOn: handsOn(same.steps, grade, false, own.answer) };
+  }
   return {
     prompt: lesson.prompt,
     steps: lesson.steps,
@@ -96,14 +108,103 @@ export async function showMeHow(
   };
 }
 
-type HasTutor = { correctAnswer: string; tutor: Step[] | null };
+type Lines = NonNullable<Why["steps"]>;
+/** Why-steps as pictures: words, with their sums next to them. */
+const stepsOf = (steps: Lines, setting: Pick<Setting, "m">): Step[] =>
+  explain({ kind: "steps", steps }, setting.m).steps;
+
+/** 11 ÷ 11 teaches nothing about dividing ("That's 1 jumps"). */
+const oneGroup = (key: string, answer: string) =>
+  ["divide", "times-table"].includes(key) && answer === "1";
+
+/**
+ * The example for a kind without a draft lesson: made as before (another question of the same kind,
+ * never the child's own or its answer), but it says why, a "same answer" example is about the same
+ * law as the child's question, and dividing does not end in 1. Null: the usual example stays.
+ */
+export function freshExample(
+  key: string,
+  s: Setting,
+  level: Level,
+  own: Shown,
+  language: string | undefined,
+): { prompt: string; steps: Step[] } | null {
+  const law = lawOf({ templateKey: key, prompt: s.own.prompt, answer: s.own.answer }, s.m.mq);
+  const like = (q: GeneratedQuestion, answer: string, strict: boolean) => {
+    if (answer === s.own.answer || q.prompt === s.own.prompt || oneGroup(key, answer)) return false;
+    if (strict && s.own.choices?.includes(answer)) return false;
+    if (!law) return true;
+    const its = lawOf({ templateKey: key, prompt: q.prompt, answer }, s.m.mq);
+    return its?.law === law.law && its.op === law.op;
+  };
+  const tries = law ? 400 : 60;
+  for (let i = 0; i < tries; i++) {
+    const q = questionAtLevel(key, s.params, level, s.rng, s.m);
+    const answer = String(q.answer);
+    if (!like(q, answer, i < tries / 2)) continue;
+    // Several questions of one kind can ask for different things: the same picture kind at least.
+    if (i < tries / 2 && q.visual?.kind !== own.visual?.kind) continue;
+    const why = whyFor({ ...q, templateKey: key, answer }, language);
+    const { steps } = explain(q.facts, s.m);
+    return { prompt: q.prompt, steps: why?.steps ? stepsOf(why.steps, s) : steps };
+  }
+  return null;
+}
+
+type HasTutor = { correctAnswer: string; workedStep: string; tutor: Step[] | null };
+
+/** The question that was just explained: the child's own, or the second one made after help. */
+async function finishedQuestion(
+  db: Db,
+  learnerId: string,
+  at: { sessionId: string; index: number },
+  slot: Plan["items"][number],
+  key: string,
+  shown: HasTutor,
+): Promise<{ key: string; q: Shown } | null> {
+  const own = slot.variants ? slot.variants[(slot.level ?? 1) - 1] : slot;
+  const all = [own, ...(slot.variants ?? [])];
+  const mine = all.find((v) => v?.workedStep === shown.workedStep);
+  if (mine) return { key, q: mine };
+  const tried = await db.helpTry.findFirst({
+    where: {
+      learnerProfileId: learnerId,
+      step: "twin",
+      attempt: { practiceSessionId: at.sessionId, questionIndex: at.index },
+    },
+    select: { shown: true },
+  });
+  const twin = tried?.shown as {
+    prompt?: string;
+    correctAnswer?: string;
+    workedStep?: string;
+    templateKey?: string | null;
+    choices?: string[] | null;
+  } | null;
+  if (!twin?.templateKey || twin.workedStep !== shown.workedStep) return null;
+  // Its picture is not kept with the try: only the words can change.
+  const wordsOnly =
+    own?.facts?.kind === "steps" && shown.tutor?.every((x) => x.scene.kind === "lines");
+  return {
+    key: twin.templateKey,
+    q: {
+      prompt: twin.prompt,
+      answer: twin.correctAnswer,
+      workedStep: twin.workedStep,
+      choices: twin.choices ?? undefined,
+      ...(wordsOnly && {
+        facts: { kind: "steps", steps: shown.tutor!.map((x) => ({ say: x.say })) },
+      }),
+    },
+  };
+}
 
 /**
  * The steps for the child's OWN question, after it is finished and the answer is shown (after the
- * second mistake, for example). Numbers in order only, as an example for the founder: the same
- * method as the drafted lesson. Every other kind keeps its steps. In all of them the child acts the
- * steps out; nothing is asked, because the answer is on the screen already. Nothing is stored or
- * marked here.
+ * second mistake, for example). The line under the answer says why (src/practice/why), and so do the
+ * steps that were only words; drawn steps stay. Numbers in order use the same method as the drafted
+ * lesson. The child acts the steps out; nothing is asked, because the answer is on the screen
+ * already. Nothing is stored or marked here.
  */
 export async function ownQuestionSteps<T extends HasTutor>(
   db: Db,
@@ -112,16 +213,16 @@ export async function ownQuestionSteps<T extends HasTutor>(
   shown: T,
   opts: { drafts: boolean },
 ): Promise<T & { onesHeading?: string; handsOn?: HandsOn }> {
-  if (!opts.drafts || !shown.tutor) return shown;
+  if (!opts.drafts || !shown.workedStep) return shown;
   const s = await db.practiceSession.findFirst({
     where: { id: at.sessionId, learnerProfileId: learnerId },
     select: { plan: true },
   });
   const plan = s?.plan as unknown as Plan | undefined;
-  const questionId = plan?.items[at.index]?.questionId;
-  if (!questionId) return shown;
+  const slot = plan?.items[at.index];
+  if (!slot?.questionId) return shown;
   const question = await db.question.findUnique({
-    where: { id: questionId },
+    where: { id: slot.questionId },
     select: {
       templateKey: true,
       objective: { select: { topic: { select: { grade: { select: { number: true } } } } } },
@@ -129,14 +230,24 @@ export async function ownQuestionSteps<T extends HasTutor>(
   });
   if (!question?.templateKey) return shown;
   const grade = question.objective.topic.grade.number;
-  const acting = { ...shown, handsOn: { grade, ask: false } };
+  const m = messagesFor(plan?.language);
+  const done = await finishedQuestion(db, learnerId, at, slot, question.templateKey, shown);
+  const { prompt, answer, workedStep } = done?.q ?? {};
+  const why =
+    done && prompt && answer !== undefined && workedStep
+      ? whyFor({ ...done.q, templateKey: done.key, prompt, answer, workedStep }, plan?.language)
+      : null;
+  const told = why ? { ...shown, workedStep: why.workedStep } : shown;
+  if (!told.tutor) return told;
+  const steps = why?.steps;
+  const acting = {
+    ...told,
+    ...(steps ? { tutor: stepsOf(steps, { m }) } : {}),
+    handsOn: { grade, ask: false },
+  };
   if (question.templateKey !== "order-numbers") return acting;
   const h = howToMessagesFor(plan?.language);
-  const steps = orderOwn(numbersIn(shown.correctAnswer), {
-    grade,
-    m: messagesFor(plan?.language),
-    h,
-  });
-  if (!steps) return acting;
-  return { ...acting, tutor: steps, ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}) };
+  const inOrder = orderOwn(numbersIn(shown.correctAnswer), { grade, m, h });
+  if (!inOrder) return acting;
+  return { ...acting, tutor: inOrder, ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}) };
 }
