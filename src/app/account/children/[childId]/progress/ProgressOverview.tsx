@@ -21,6 +21,7 @@ import {
   tally,
 } from "@/dashboard/parent-progress";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
+import { storyWords } from "@/i18n/parent/story";
 import { calmWords, shortDate } from "./calm-words";
 import { overviewWords } from "./overview-words";
 import { Fold } from "./Fold";
@@ -61,16 +62,18 @@ function Steps({
         <span
           key={s.id}
           aria-hidden="true"
-          className="flex flex-col items-center text-sm leading-tight text-zinc-700"
+          className={`relative flex flex-col items-center text-sm leading-tight text-zinc-700 ${s.id === "now" ? `before:absolute before:top-3 before:left-1/2 before:w-[calc(100%+0.25rem)] before:border-t-2 ${later ? "before:border-brand-teal" : "before:border-dashed before:border-zinc-400"}` : ""}`}
         >
           <span
-            className={`flex h-6 w-6 items-center justify-center rounded-full font-bold ${
-              s.seen ? "bg-green-700 text-white" : "border-2 border-dashed border-zinc-500 bg-white"
+            className={`relative flex h-6 w-6 items-center justify-center rounded-full font-bold ${
+              s.seen
+                ? "bg-brand-teal text-white"
+                : "border-2 border-dashed border-zinc-500 bg-white"
             }`}
           >
             {s.seen && "✓"}
           </span>
-          {s.day}
+          {s.day || "\u00a0"}
         </span>
       ))}
       <span className="sr-only">
@@ -118,8 +121,8 @@ export function TestResults({ p }: { p: ParentProgress }) {
               {t.marks}/{t.of}
             </strong>
           </span>
-          <span className="flex h-4 overflow-hidden rounded border-2 border-blue-700">
-            <span className="bg-blue-700" style={{ width: `${(t.marks / t.of) * 100}%` }} />
+          <span className="border-brand-teal flex h-4 overflow-hidden rounded border-2">
+            <span className="bg-brand-teal" style={{ width: `${(t.marks / t.of) * 100}%` }} />
           </span>
         </Link>
       )}
@@ -180,11 +183,16 @@ export function SeenChart({
   return (
     <section aria-labelledby="msg-improved" data-testid="msg-improved" className={card}>
       <h2 id="msg-improved" className="text-xl font-bold">
-        {o.chart}
+        {shown.length > 0
+          ? o.skills
+          : !steps && answers.length > 0
+            ? period
+              ? c.periodAnswers
+              : c.allAnswers
+            : o.chart}
       </h2>
       {shown.length > 0 && (
         <div>
-          <h3 className="sr-only">{o.skills}</h3>
           <div
             aria-hidden="true"
             className={`${ROW} pb-1 text-center text-xs leading-tight font-semibold`}
@@ -227,12 +235,13 @@ export function SeenChart({
       {!steps && answers.length > 0 && (
         <>
           {/* Every answer, not the reason for a status: that looks at recent work, part by part. */}
-          <div>
-            <h3 className="text-base font-bold">{period ? c.periodAnswers : c.allAnswers}</h3>
-            <p className="text-sm text-zinc-700">{c.notMark}</p>
-          </div>
+          <p className="-mt-3 text-sm text-zinc-700">{c.notMark}</p>
           <AnswerBars t={tally(answers)} language={p.language} short />
           <BarKey language={p.language} />
+          {/* What a fair "better" would need: said once, never drawn from other questions. */}
+          <p className="text-sm text-zinc-700" data-testid="growth-needs">
+            {storyWords(p.language).growthNeeds}
+          </p>
         </>
       )}
       {shown.length + again.length === 0 && (steps || answers.length === 0) && (

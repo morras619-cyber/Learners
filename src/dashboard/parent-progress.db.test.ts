@@ -4,7 +4,7 @@
  * work, say "we don't know yet" when evidence is thin, show teaching without claiming a cause,
  * read fully in English and Afrikaans, and never show another family's child.
  */
-import { createElement } from "react";
+import { createElement, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,6 +27,7 @@ import { ProgressView } from "@/app/account/children/[childId]/progress/Progress
 import ProgressPage from "@/app/account/children/[childId]/progress/page";
 import { WeekView } from "@/app/account/children/[childId]/week/WeekView";
 import MonthPage from "@/app/account/children/[childId]/month/page";
+import LearningPage from "@/app/account/children/[childId]/learning/page";
 import WeekPage from "@/app/account/children/[childId]/week/page";
 import { englishIn, textsOf } from "@/app/account/children/[childId]/learning/bilingual-check";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
@@ -50,6 +51,7 @@ import { ChildNotFoundError, getChild } from "@/lib/learners";
 import { planFor } from "@/lib/study";
 import { childProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
+import { testAnswers, triesAfterHelp } from "./parent-activity";
 import { parentProgress, tally } from "./parent-progress";
 import { parentMonth, parentWeek } from "./parent-week";
 
@@ -1205,4 +1207,84 @@ describe("The switch", () => {
   };
   const renderToAccount = () => inPage(AccountPage(props("")));
   const childPage = (childId: string) => inPage(ChildPage(props(childId)));
+});
+
+describe("The bars and what went well (parent-story.ts)", () => {
+  const CLAIMS = /master|proven|diagnos|struggl|lazy|thanks to/i;
+  const sum = (w: { alone: number; helped: number }[]) =>
+    w.reduce((n, x) => n + x.alone + x.helped, 0);
+
+  it("alone and with help apart; another try after help is not one more question", async () => {
+    const f = await family();
+    const { parts } = await practise(f.childId, [1], { right: 2 });
+    await practise(f.childId, [2], { hint: true });
+    const wrong = await db.attempt.findMany({
+      where: { learnerProfileId: f.childId, isCorrect: false },
+      include: { objective: { select: { topicId: true } } },
+    });
+    expect(wrong.length).toBe(3 * parts);
+    for (const a of wrong)
+      await db.helpTry.create({
+        data: {
+          attemptId: a.id,
+          learnerProfileId: f.childId,
+          step: "again",
+          help: "example",
+          answerGiven: "1",
+          isCorrect: true,
+          answeredAt: new Date(a.answeredAt.getTime() + 30_000),
+        },
+      });
+    const p = await parentProgress(db, f.parentId, f.childId, opts());
+    expect(p.work).toEqual([
+      { day: "2027-03-01", subject: "MATH", alone: 0, right: 0, unmarked: 0, helped: 5 * parts },
+      {
+        day: "2027-03-02",
+        subject: "MATH",
+        alone: 5 * parts,
+        right: 2 * parts,
+        unmarked: 0,
+        helped: 0,
+      },
+    ]);
+    // The bars and the line above them count the same questions.
+    expect(sum(p.work)).toBe(p.activity!.questions);
+  });
+
+  it("only this child's own answers, never another child's or another family's", async () => {
+    const f = await family();
+    const other = await family("Sipho");
+    await practise(other.childId, [1]);
+    const mine = await parentProgress(db, f.parentId, f.childId, opts());
+    expect(mine.work).toEqual([]);
+    expect(await html(f.childId, f.parentId)).not.toContain('data-testid="work-chart"');
+    await expect(parentProgress(db, f.parentId, other.childId, opts())).rejects.toThrow(
+      ChildNotFoundError,
+    );
+    expect(await triesAfterHelp(db, f.childId, [])).toEqual(new Set());
+    expect(await testAnswers(db, f.childId)).toEqual([]);
+  });
+
+  it("the family page, the child's page and the learning page have one header and one draft notice", async () => {
+    const f = await family();
+    await practise(f.childId, [1], { now: new Date() });
+    as(f.parentId);
+    const props = {
+      params: Promise.resolve({ childId: f.childId }),
+      searchParams: Promise.resolve({}),
+    } as never;
+    for (const Open of [AccountPage, ChildPage, ProgressPage, WeekPage, MonthPage, LearningPage]) {
+      const frame = Open(props) as ReactElement<{ children: ReactElement }>;
+      // The family page and the child's page have <ParentPage> around <Suspense>.
+      const page = await renderPage(
+        Open === AccountPage || Open === ChildPage ? frame.props.children : frame,
+      );
+      expect(page.match(/<h1/g), Open.name).toHaveLength(1);
+      expect(
+        page.match(/Prototype - content not yet teacher-reviewed/g)?.length ?? 0,
+        Open.name,
+      ).toBeLessThanOrEqual(1);
+      expect(page, Open.name).not.toMatch(CLAIMS);
+    }
+  });
 });

@@ -13,7 +13,7 @@ import {
 } from "@/dashboard/progress-filter";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { avatarFor } from "@/lib/avatars";
-import { LanguageLinks } from "../learning/LanguageLinks";
+import { ParentHead } from "@/components/parent/ParentPage";
 import { calmWords } from "./calm-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
@@ -48,14 +48,14 @@ function Menu({ label, choices, wide }: { label: string; choices: Choice[]; wide
       name="choice"
       className={`relative min-w-0 ${wide ? "flex-1 sm:flex-none" : ""}`}
     >
-      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-lg border border-zinc-400 bg-white px-3 text-base">
+      <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#a9bdba] bg-white px-3 text-base text-[#1b2b2a]">
         <span className="min-w-0">
           <span className="block text-xs text-zinc-700">{label}</span>
           <span className="block font-semibold">{chosen}</span>
         </span>
         <span aria-hidden="true">▾</span>
       </summary>
-      <div className="absolute z-10 mt-1 w-max max-w-72 min-w-full rounded-lg border border-zinc-400 bg-white shadow-lg">
+      <div className="absolute z-10 mt-1 w-max max-w-72 min-w-full rounded-xl border border-[#a9bdba] bg-white text-[#1b2b2a] shadow-lg">
         {choices.map((c, i) => (
           <div key={c.title ?? i} className={i > 0 ? "border-t border-zinc-300" : undefined}>
             {c.title && <p className="px-3 pt-2 text-sm text-zinc-700">{c.title}</p>}
@@ -96,99 +96,106 @@ export function DraftNote({ language }: { language: ParentLanguage }) {
   );
 }
 
-export function ProgressTop({
+/** The top of the dashboard and of its details page: this child, or another one. */
+export function ProgressHead({
   p,
+  title,
   filter,
   family = [],
   page,
+  back,
 }: {
-  /** Everything, not yet filtered. */
   p: ParentProgress;
+  title: string;
   filter: ProgressFilter;
   /** The parent's own children, to change from one to another. */
   family?: FamilyChild[];
   /** The page's own part of the address: "progress" or "progress/details". */
   page: string;
+  back: { href: string; text: string };
 }) {
-  const c = calmWords(p.language);
-  const fw = filterWords(p.language);
   const o = overviewWords(p.language);
   const at = (childId: string, f: ProgressFilter) =>
     hrefOf(`/account/children/${childId}/${page}`, f);
-  const to = (f: ProgressFilter) => withLang(at(p.child.id, f), p.language);
   const others = family.length > 1;
-  const subjects = subjectsWorked(p);
-  const me = family.find((c) => c.id === p.child.id);
   return (
-    <>
-      {/* One row on a phone: which child, what is shown, and the other language. Large text wraps. */}
-      <div className="flex flex-wrap items-center gap-2">
-        {others ? (
-          <nav aria-label={o.children} data-testid="child-switch" className="max-w-full shrink-0">
-            <Menu
-              label={o.grade(p.child.grade)}
-              choices={[
+    <ParentHead
+      title={title}
+      avatar={avatarFor(p.child.avatarKey).emoji}
+      under={others ? undefined : `${p.child.nickname} · ${o.grade(p.child.grade)}`}
+      back={back}
+      language={p.language}
+      here={at(p.child.id, filter)}
+      draft={p.showsDraft}
+    >
+      {others && (
+        <nav aria-label={o.children} data-testid="child-switch" className="max-w-full shrink-0">
+          <Menu
+            label={o.grade(p.child.grade)}
+            choices={[
+              {
+                options: family.map((c) => ({
+                  key: c.id,
+                  name: c.nickname,
+                  href: withLang(at(c.id, EVERYTHING), p.language),
+                  on: c.id === p.child.id,
+                })),
+              },
+            ]}
+          />
+        </nav>
+      )}
+    </ParentHead>
+  );
+}
+
+/** Which subject and period the pictures below are about. */
+export function ProgressChoice({
+  p,
+  filter,
+  page,
+}: {
+  /** Everything, not yet filtered. */
+  p: ParentProgress;
+  filter: ProgressFilter;
+  page: string;
+}) {
+  const c = calmWords(p.language);
+  const fw = filterWords(p.language);
+  const to = (f: ProgressFilter) =>
+    withLang(hrefOf(`/account/children/${p.child.id}/${page}`, f), p.language);
+  const subjects = subjectsWorked(p);
+  if (subjects.length === 0) return null;
+  return (
+    <nav aria-label={fw.show} data-testid="progress-filter" className="flex min-w-0 sm:self-start">
+      <Menu
+        wide
+        label={c.show}
+        choices={[
+          ...(subjects.length > 1
+            ? [
                 {
-                  options: family.map((c) => ({
-                    key: c.id,
-                    name: `${avatarFor(c.avatarKey).emoji} ${c.nickname}`,
-                    href: withLang(at(c.id, EVERYTHING), p.language),
-                    on: c.id === p.child.id,
+                  title: fw.subject,
+                  options: [null, ...subjects].map((s) => ({
+                    key: s?.code ?? "all",
+                    name: s?.name ?? fw.allSubjects,
+                    href: to({ ...filter, subject: s?.code ?? null }),
+                    on: filter.subject === (s?.code ?? null),
                   })),
                 },
-              ]}
-            />
-          </nav>
-        ) : (
-          <p className="flex min-w-0 shrink-0 flex-col leading-tight">
-            <span className="text-xs text-zinc-700">{o.grade(p.child.grade)}</span>
-            <strong className="text-base">
-              {me && <span aria-hidden="true">{avatarFor(me.avatarKey).emoji} </span>}
-              {p.child.nickname}
-            </strong>
-          </p>
-        )}
-        {subjects.length > 0 && (
-          <nav
-            aria-label={fw.show}
-            data-testid="progress-filter"
-            className="flex min-w-0 grow basis-30 sm:grow-0 sm:basis-auto"
-          >
-            <Menu
-              wide
-              label={c.show}
-              choices={[
-                ...(subjects.length > 1
-                  ? [
-                      {
-                        title: fw.subject,
-                        options: [null, ...subjects].map((s) => ({
-                          key: s?.code ?? "all",
-                          name: s?.name ?? fw.allSubjects,
-                          href: to({ ...filter, subject: s?.code ?? null }),
-                          on: filter.subject === (s?.code ?? null),
-                        })),
-                      },
-                    ]
-                  : []),
-                {
-                  title: fw.period,
-                  options: PERIODS.map((period: Period) => ({
-                    key: period,
-                    name: fw.periods[period],
-                    href: to({ ...filter, period }),
-                    on: filter.period === period,
-                  })),
-                },
-              ]}
-            />
-          </nav>
-        )}
-        {/* The page is plainly in one language: on a phone only the other one is offered. */}
-        <div className="ml-auto shrink-0 max-sm:[&_strong]:hidden">
-          <LanguageLinks language={p.language} href={at(p.child.id, filter)} />
-        </div>
-      </div>
-    </>
+              ]
+            : []),
+          {
+            title: fw.period,
+            options: PERIODS.map((period: Period) => ({
+              key: period,
+              name: fw.periods[period],
+              href: to({ ...filter, period }),
+              on: filter.period === period,
+            })),
+          },
+        ]}
+      />
+    </nav>
   );
 }

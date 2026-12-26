@@ -10,6 +10,7 @@ import {
   ParentLanguageSwitch,
   parentTitle,
 } from "@/components/ParentLanguage";
+import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { familyOverview } from "@/dashboard/dashboard";
@@ -33,7 +34,7 @@ import { removeDeviceAction, setUpDeviceAction } from "./children/actions";
 import { Fold } from "./children/[childId]/progress/Fold";
 import {
   asksParent,
-  GroupPicture,
+  card as box,
   NextLine,
   PlainAnswer,
   requestsFirst,
@@ -41,6 +42,7 @@ import {
   WhatYouCanDo,
   YouLine,
 } from "./children/[childId]/progress/ProgressParts";
+import { Glance } from "./children/[childId]/progress/Glance";
 import { calmWords } from "./children/[childId]/progress/calm-words";
 import { GradeYearCard } from "./children/GradeYearCard";
 
@@ -219,17 +221,20 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
     const sorted = requestsFirst(children, (c) => asks(c.id));
     return (
       <InLanguage language={language}>
-        {/* Two columns on a computer once there is more than one child (Page, wide="content"). */}
-        <div data-wide={children.length > 1 ? "" : undefined} className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-x-4">
-            <ParentLanguageSwitch language={language} back="/account" />
-            <a
-              href="#settings"
-              className="flex min-h-12 items-center text-base text-blue-700 underline"
-            >
-              {calm.settings}
-            </a>
-          </div>
+        <ParentHead
+          title={calm.family}
+          language={language}
+          here="/account"
+          draft={ready.showsDraft || shown.some((p) => p.showsDraft)}
+        >
+          <a
+            href="#settings"
+            className="flex min-h-12 items-center text-base underline underline-offset-4"
+          >
+            {calm.settings}
+          </a>
+        </ParentHead>
+        <ParentBody>
           {notice && t.notices[notice] && <Alert kind="info">{t.notices[notice]}</Alert>}
           {parent.role === "admin" && (
             <Link href="/admin" className="text-lg font-semibold text-blue-700 underline">
@@ -241,9 +246,6 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
             <h2 id="children" className="text-xl font-bold">
               {t.children}
             </h2>
-            {(ready.showsDraft || shown.some((p) => p.showsDraft)) && (
-              <PrototypeBanner language={language} />
-            )}
             {shown.some((p) => p.subjects.some((s) => s.items.length > 0)) && (
               <p className="text-sm text-zinc-700">{calm.squares}</p>
             )}
@@ -254,18 +256,23 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 <li
                   key={c.id}
                   data-testid="child-card"
-                  className="relative flex min-w-0 flex-col gap-2 rounded-xl border border-zinc-300 bg-white p-4"
+                  className="relative flex min-w-0 flex-col gap-3 rounded-2xl border border-[#d5e0de] bg-white p-4 shadow-xs"
                 >
                   <Link
                     href={`/account/children/${c.id}`}
                     className="flex min-h-12 items-center gap-x-3 after:absolute after:inset-0 after:rounded-xl"
                   >
-                    <span className="text-4xl" aria-hidden>
+                    <span
+                      className="bg-brand-cream flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-3xl"
+                      aria-hidden
+                    >
                       {avatarFor(c.avatarKey).emoji}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="flex flex-wrap items-baseline gap-x-2">
-                        <strong className="text-lg">{c.nickname}</strong>
+                        <strong className="text-brand-teal-dark font-(family-name:--font-display) text-xl">
+                          {c.nickname}
+                        </strong>
                         <span className="text-sm text-zinc-700">{w.grade(c.gradeNumber)}</span>
                       </span>
                       {/* When the work was last done: where things stand may rest on older work. */}
@@ -285,14 +292,17 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                       {calm.lockedHere(c.nickname)}
                     </p>
                   )}
-                  {learning.has(c.id) && <Learning p={learning.get(c.id)!} />}
+                  {learning.has(c.id) && (
+                    <Learning p={learning.get(c.id)!} today={calendar.today} />
+                  )}
                 </li>
               ))}
             </ul>
             <Link
               href="/account/children/new"
-              className="flex min-h-12 items-center justify-center rounded-lg bg-blue-700 px-4 text-lg font-semibold text-white"
+              className="border-brand-teal text-brand-teal flex min-h-12 items-center justify-center rounded-xl border bg-white px-4 text-base font-semibold"
             >
+              <span aria-hidden="true">+&nbsp;</span>
               {t.add}
             </Link>
           </section>
@@ -300,12 +310,12 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
             className={`grid gap-4 ${children.length > 1 && comingTests ? "md:grid-cols-2" : ""}`}
           >
             {comingTests}
-            {calendarBox}
+            {calendarBox && <div className={box}>{calendarBox}</div>}
           </div>
           <section
             id="settings"
             aria-labelledby="settings-title"
-            className="flex flex-col gap-3 rounded-xl border border-zinc-300 bg-white p-4"
+            className="flex flex-col gap-3 rounded-2xl border border-[#d5e0de] bg-white p-4"
           >
             <h2 id="settings-title" className="text-xl font-bold">
               {calm.settings}
@@ -358,7 +368,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
               <span lang="en-ZA">Delete my account</span>
             </Link>
           </section>
-        </div>
+        </ParentBody>
       </InLanguage>
     );
   }
@@ -475,12 +485,11 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
  * One child in a plain answer, the same as one equal square for each topic or skill, and whether
  * the parent must do something (LE8.03, LE8.42).
  */
-function Learning({ p }: { p: ParentProgress }) {
-  const items = p.subjects.flatMap((s) => s.items);
+function Learning({ p, today }: { p: ParentProgress; today: string }) {
   return (
-    <div className="flex flex-col gap-2">
-      <PlainAnswer p={p} />
-      {items.length > 0 && <GroupPicture items={items} language={p.language} keyElsewhere />}
+    <div className="flex flex-col gap-3">
+      <PlainAnswer p={p} counts={false} />
+      <Glance p={p} today={today} level={4} />
       {asksParent(p) ? (
         // Above the card's own link, so that the request's link can be tapped.
         <div className="relative z-10">
@@ -489,27 +498,30 @@ function Learning({ p }: { p: ParentProgress }) {
       ) : (
         <YouLine p={p} />
       )}
-      <NextLine p={p} />
+      {/* Why it comes first is on the child's own page. */}
+      <NextLine p={p} why={false} />
     </div>
   );
 }
 
-/** With INTELLIGENT_HOME the page is the family's; known only once the request is read. */
 async function Title() {
   const language = await parentLanguage();
-  return (
-    <ParentTitle language={language}>
-      {getConfig().intelligentHome ? calmWords(language).family : parentWords(language).home.title}
-    </ParentTitle>
-  );
+  return <ParentTitle language={language}>{parentWords(language).home.title}</ParentTitle>;
 }
 const ParentTitle = ({ language, children }: { language: Language; children: string }) =>
   language === "en" ? children : <span lang={htmlLang(language)}>{children}</span>;
 
 export default function AccountPage({ searchParams }: PageProps<"/account">) {
+  if (getConfig().intelligentHome)
+    return (
+      <ParentPage>
+        <Suspense fallback={<p className="p-6 text-base">Loading...</p>}>
+          <AccountPanel searchParams={searchParams as Promise<Search>} />
+        </Suspense>
+      </ParentPage>
+    );
   return (
     <Page
-      wide="content"
       title={
         <Suspense fallback={parentWords("en").home.title}>
           <Title />

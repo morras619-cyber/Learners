@@ -25,7 +25,7 @@ import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import { Fold } from "./Fold";
 import { calmWords, shortDate, shortNext, shortYou } from "./calm-words";
-import { overviewWords } from "./overview-words";
+import { plainAnswer } from "./plain-answer";
 import { nextText, progressWords, youText } from "./progress-words";
 
 export const SIGN: Record<Group, string> = {
@@ -35,9 +35,9 @@ export const SIGN: Record<Group, string> = {
   unknown: "?",
 };
 export const TILE: Record<Group, string> = {
-  alone: "bg-green-700 text-white",
-  learning: "bg-sky-700 text-white",
-  needs: "bg-amber-600 text-zinc-950",
+  alone: "bg-brand-teal text-white",
+  learning: "bg-[#4a8fc7] text-[#0c1a24]",
+  needs: "bg-[#e8a33d] text-[#1b2b2a]",
   unknown: "border-2 border-dashed border-zinc-500 bg-white text-zinc-900",
 };
 
@@ -49,10 +49,11 @@ export const withLang = (href: string, language: ParentLanguage) =>
   language === "en" ? href : `${href}${href.includes("?") ? "&" : "?"}lang=${language}`;
 
 /** One box of the dashboard. */
-export const card = "flex flex-col gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-3";
+export const card =
+  "flex min-w-0 flex-col gap-3 rounded-2xl border border-[#d5e0de] bg-white p-4 shadow-xs";
 
 export const linkButton =
-  "flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 py-2 text-center text-lg font-semibold";
+  "flex min-h-12 items-center justify-center rounded-xl border border-brand-teal bg-white px-4 py-2 text-center text-base font-semibold text-brand-teal";
 
 /**
  * One equal square for each topic or skill, with the sign of its group: so nothing looks bigger
@@ -65,7 +66,7 @@ export function Bar({ items }: { items: Pick<ParentItem, "group">[] }) {
         <span
           key={i}
           data-square={group}
-          className={`flex h-6 w-6 items-center justify-center rounded text-sm font-bold ${TILE[group]}`}
+          className={`flex h-6 w-6 items-center justify-center rounded text-sm leading-none font-bold ${TILE[group]}`}
         >
           {group === "learning" ? "…" : SIGN[group]}
         </span>
@@ -99,52 +100,36 @@ export function PlainAnswer({
   p,
   growth = false,
   oneLine = false,
+  counts: withCounts = true,
 }: {
   p: ParentProgress;
   growth?: boolean;
   /** Where the groups follow below with their signs and names: only the numbers, in one line. */
   oneLine?: boolean;
+  /** False where a picture beside it already counts every group. */
+  counts?: boolean;
 }) {
-  const c = calmWords(p.language);
   const w = progressWords(p.language);
   const items = p.subjects.flatMap((s) => s.items);
   const counts = GROUPS.map((g) => ({ g, k: items.filter((x) => x.group === g).length })).filter(
     ({ k }) => k > 0,
   );
   const alone = items.filter((x) => x.group === "alone").length;
-  const early = counts.every(({ g }) => g === "unknown");
-  // Only the Brain's own history of steps shows growth; where there is none, nothing is said.
-  const kept = growth ? p.improved.filter((x) => x.level === "remembers_it").length : 0;
+  const { early, main, activity, checkup, remembered } = plainAnswer(p);
   return (
     <div data-testid="answer">
-      {(early || alone > 0) && (
-        <p className="text-lg font-semibold">
-          {items.length === 0
-            ? p.subjects.length + p.tests.length > 0 || p.activity
-              ? w.noItems
-              : w.nothingYet(p.child.nickname)
-            : early
-              ? `${w.group.unknown}. ${overviewWords(p.language).few}`
-              : c.alone(p.child.nickname, alone)}
-        </p>
-      )}
-      {/* What was done is a true fact on the first day too, when nothing can be said yet; and
-          today's work is told of every child, also one whose topics already stand somewhere. */}
-      {(early || p.activity?.today) && p.activity && (
+      {main && <p className="text-xl leading-snug font-semibold">{main}</p>}
+      {activity && (
         <p className="text-base" data-testid="activity">
-          {c.activity(p.activity)}
+          {activity}
         </p>
       )}
-      {early && p.checkups[0] && (
+      {checkup && (
         <p className="text-base" data-testid="checkup-done">
-          {c.checkUpOn(
-            displayTitle(p.checkups[0].title),
-            shortDate(p.checkups[0].last, p.language),
-            p.checkups[0].questions,
-          )}
+          {checkup}
         </p>
       )}
-      {!early && oneLine && counts.length > (alone > 0 ? 1 : 0) && (
+      {!early && withCounts && oneLine && counts.length > (alone > 0 ? 1 : 0) && (
         <p className="text-base">
           {counts
             .filter(({ g }) => g !== "alone")
@@ -153,7 +138,7 @@ export function PlainAnswer({
         </p>
       )}
       {/* The other groups, each with its sign: that is also the key to the squares. */}
-      {!early && !oneLine && (
+      {!early && withCounts && !oneLine && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-base">
           {counts
             .filter(({ g }) => g !== "alone")
@@ -167,10 +152,10 @@ export function PlainAnswer({
             ))}
         </ul>
       )}
-      {kept > 0 && (
+      {growth && remembered && (
         <p className="text-base" data-testid="remembered">
           <span aria-hidden="true">{SIGN.alone} </span>
-          {c.remembered(kept)}
+          {remembered}
         </p>
       )}
     </div>
@@ -193,23 +178,35 @@ export function GroupPicture({
   items,
   language,
   keyElsewhere = false,
+  signs = false,
 }: {
   items: Pick<ParentItem, "id" | "group">[];
   language: ParentLanguage;
   /** The page has one key for all its pictures: the words are then for a screen reader only. */
   keyElsewhere?: boolean;
+  /** Each group on its own line with its sign, as the key beside the picture. */
+  signs?: boolean;
 }) {
   const w = progressWords(language);
   return (
     <div data-testid="group-picture">
       <Bar items={items} />
-      <ul className={keyElsewhere ? "sr-only" : "mt-1 flex flex-wrap gap-x-4 text-sm"}>
+      <ul
+        className={
+          keyElsewhere
+            ? "sr-only"
+            : signs
+              ? "mt-2 flex flex-col gap-1 text-sm"
+              : "mt-1 flex flex-wrap gap-x-4 text-sm"
+        }
+      >
         {GROUPS.map((g) => ({ g, n: items.filter((x) => x.group === g).length }))
           .filter(({ n }) => n > 0)
           .map(({ g, n }) => (
             <li key={g} data-group={g}>
-              <span aria-hidden="true">{SIGN[g]} </span>
-              {w.group[g]}: <strong>{n}</strong>
+              {signs ? <strong>{n} </strong> : <span aria-hidden="true">{SIGN[g]} </span>}
+              {signs ? w.group[g] : `${w.group[g]}: `}
+              {!signs && <strong>{n}</strong>}
             </li>
           ))}
       </ul>
@@ -245,13 +242,13 @@ export function AnswerBars({
             <div aria-hidden="true" className="flex h-4 gap-0.5">
               {c.right > 0 && (
                 <span
-                  className="rounded-r bg-blue-700"
+                  className={`rounded-r ${id === "own" ? "bg-brand-teal" : "bg-[#8fb8b2]"}`}
                   style={{ width: `${(100 * c.right) / most}%` }}
                 />
               )}
               {c.of > c.right && (
                 <span
-                  className="rounded-r border-2 border-blue-700 bg-white"
+                  className="border-brand-teal rounded-r border-2 bg-white"
                   style={{ width: `${(100 * (c.of - c.right)) / most}%` }}
                 />
               )}
@@ -269,10 +266,13 @@ export function BarKey({ language }: { language: ParentLanguage }) {
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-700">
       <span className="flex items-center gap-1">
-        <span aria-hidden="true" className="h-4 w-6 bg-blue-700" /> {w.key.right}
+        <span aria-hidden="true" className="bg-brand-teal h-4 w-6 rounded-sm" /> {w.key.right}
       </span>
       <span className="flex items-center gap-1">
-        <span aria-hidden="true" className="h-4 w-6 border-2 border-blue-700 bg-white" />{" "}
+        <span
+          aria-hidden="true"
+          className="border-brand-teal h-4 w-6 rounded-sm border-2 bg-white"
+        />{" "}
         {w.key.notYet}
       </span>
     </p>
@@ -358,7 +358,7 @@ function Message({
     <section
       aria-labelledby={headingId}
       data-testid={`msg-${id}`}
-      className={`rounded-xl border px-4 ${urgent ? "pt-3 pb-1" : "py-3"} ${urgent ? "border-amber-600 bg-amber-50" : "border-zinc-300 bg-white"}`}
+      className={`rounded-2xl border px-4 ${urgent ? "border-[#c98316] bg-[#fff6e3] pt-3 pb-1" : "border-[#d5e0de] bg-white py-3"}`}
     >
       <H id={headingId} className={`font-bold ${level === 2 ? "text-xl" : "text-lg"}`}>
         {title}
@@ -441,18 +441,24 @@ const youWords = (as: YouCan, p: ParentProgress) => {
 };
 
 /** What comes next in one line, inside another card. */
-export function NextLine({ p }: { p: ParentProgress }) {
+export function NextLine({ p, why = true }: { p: ParentProgress; why?: boolean }) {
   const c = calmWords(p.language);
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
   const day = (d: string) => shortDay(d, p.language);
   return (
     <div data-testid="msg-next" className="text-base">
       <p>
+        <span
+          aria-hidden="true"
+          className="text-brand-teal-dark mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#d9ebe8] text-sm font-bold"
+        >
+          →
+        </span>
         <strong>{c.next}</strong>{" "}
         {shortNext(next, p.child.nickname, c, day) ??
           nextText(next, p.child.nickname, progressWords(p.language), day)}
       </p>
-      <WhyFirst p={p} />
+      {why && <WhyFirst p={p} />}
     </div>
   );
 }
@@ -479,7 +485,15 @@ function YouSay({ p, idea = false }: { p: ParentProgress; idea?: boolean }) {
   if (p.youCan.kind === "chat") return <p className="text-base">{youWords(p.youCan, p)}</p>;
   return (
     <>
-      <p className="text-base">{progressWords(p.language).you.nothing}</p>
+      <p className="text-base">
+        <span
+          aria-hidden="true"
+          className="text-brand-teal-dark mr-2 inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#d9ebe8] text-sm font-bold"
+        >
+          ✓
+        </span>
+        {progressWords(p.language).you.nothing}
+      </p>
       {idea && p.youCan.kind === "try_together" && (
         <p className="text-sm text-zinc-700">{youWords(p.youCan, p)}</p>
       )}
@@ -586,7 +600,7 @@ export function Teaching({
   const w = progressWords(p.language);
   const pw = pageWords(p.language);
   return (
-    <section className="flex flex-col gap-2" aria-labelledby="taught" data-testid="taught">
+    <section className={card} aria-labelledby="taught" data-testid="taught">
       <h2 id="taught" className="text-xl font-bold">
         {w.taughtTitle}
       </h2>
