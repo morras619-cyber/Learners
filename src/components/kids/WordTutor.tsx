@@ -15,13 +15,13 @@ import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
 import { WordAct } from "./WordAct";
 
 /** One line on the board; [square brackets] light up a part. */
-function BoardLine({ text }: { text: string }) {
+function BoardLine({ text, longest }: { text: string; longest: number }) {
   return (
     <p
       className={
-        text.length > 34
+        longest > 34
           ? "text-xl font-bold"
-          : text.length > 16
+          : longest > 16
             ? "text-2xl font-extrabold"
             : "text-3xl font-extrabold"
       }
@@ -90,7 +90,7 @@ export function WordTutor({
       data-testid="word-tutor"
       className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0b3f3b]/60 p-2 backdrop-blur-[2px]"
     >
-      <div className="bg-brand-cream flex min-h-full w-full max-w-md flex-col gap-3 overflow-hidden rounded-[32px] shadow-2xl">
+      <div className="bg-brand-cream flex min-h-full w-full max-w-md flex-col gap-2 overflow-hidden rounded-[32px] shadow-2xl">
         <div className="bg-brand-teal flex items-start justify-between gap-2 px-4 py-3 text-white">
           <div className="text-left">
             <h2 id="word-tutor-title" className="flex items-center gap-2 text-2xl font-black">
@@ -113,7 +113,7 @@ export function WordTutor({
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-3 px-4 pb-4">
+        <div className="flex flex-1 flex-col gap-2 px-4 pb-3">
           <div className="flex items-center gap-1">
             <Mascot className="h-14 w-14 shrink-0 self-end" />
             {/* The live region stays; only its words change, so each reply is read out. */}
@@ -140,14 +140,18 @@ export function WordTutor({
                 </span>
               )}
               {step.show?.map((line) => (
-                <BoardLine key={line} text={line} />
+                <BoardLine
+                  key={line}
+                  text={line}
+                  longest={Math.max(...step.show!.map((l) => l.length))}
+                />
               ))}
             </div>
           )}
           {read && (
             <p
               lang={lesson.language}
-              className="rounded-[20px] bg-white/70 p-3 text-lg leading-snug font-semibold text-[#1b2540] ring-1 ring-black/5"
+              className="rounded-[20px] bg-white/70 px-3 py-2 text-lg leading-snug font-semibold text-[#1b2540] ring-1 ring-black/5"
             >
               {read.act!.cards.map((c) => c.text).join(" ")}
             </p>

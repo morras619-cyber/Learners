@@ -56,15 +56,15 @@ export function WordAct({
   const columns =
     longest > 14
       ? "grid-cols-1"
-      : act.cards.length === 3 && longest <= 7
+      : act.cards.length === 3 && longest <= 6
         ? "grid-cols-3"
         : "grid-cols-2";
   return (
-    <div className="flex flex-col gap-3" data-testid="word-act">
+    <div className="flex flex-col gap-2" data-testid="word-act">
       {act.frame && (
         <p
           data-testid="word-frame"
-          className="rounded-[24px] bg-white p-4 text-center text-2xl leading-normal font-extrabold text-[#1b2540] ring-1 ring-black/5"
+          className="rounded-[24px] bg-white px-4 py-2 text-center text-2xl leading-normal font-extrabold text-[#1b2540] ring-1 ring-black/5"
         >
           {before}
           <span
@@ -74,10 +74,12 @@ export function WordAct({
             {now === null ? <span className="sr-only">...</span> : act.cards[now].text}
             {now === null && <span aria-hidden>&nbsp;</span>}
           </span>
+          {/* The full stop never stands alone on a line. */}
+          {/^[.,!?]/.test(after) && "\u2060"}
           {after}
         </p>
       )}
-      <div className={`grid gap-3 ${columns}`}>
+      <div className={`grid ${longest > 14 ? "gap-2" : "gap-3"} ${columns}`}>
         {act.cards.map((c, i) => (
           <button
             key={c.text}

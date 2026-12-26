@@ -120,6 +120,17 @@ describe("wordKind", () => {
       },
     ],
     [
+      "what a whole text is mainly about",
+      {
+        grade: 5,
+        format: "choose_one",
+        passage: "A trip to the zoo.",
+        prompt: "What is the email mainly about?",
+        options: ["a trip to the zoo", "lunch", "a bus"],
+        right: ["a trip to the zoo"],
+      },
+    ],
+    [
       "how many more: that is a sum",
       {
         format: "choose_one",
