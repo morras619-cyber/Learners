@@ -1,12 +1,12 @@
 {
-  "asOf": "2e8a060",
+  "asOf": "d20087d",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
-      "commit": "00671a3",
-      "date": "2026-12-08",
-      "green": "same",
-      "integration": "same"
+      "commit": "d20087d",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/calendar.spec.ts": {
       "commit": "fb54586",
@@ -45,9 +45,9 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "0d3c9f1",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "d20087d",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "e2e/le-parent.spec.ts": {
@@ -105,10 +105,10 @@
       "integration": "same"
     },
     "e2e/teaching-journey.spec.ts": {
-      "commit": "87a7a38",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "d20087d",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/young-readers.spec.ts": {
       "commit": "997b0e0",
@@ -123,9 +123,9 @@
       "integration": "changed"
     },
     "mobile/tests/childScreens.test.cjs": {
-      "commit": "955f480",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "d20087d",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "mobile/tests/journeyCards.test.cjs": {
@@ -663,9 +663,9 @@
       "integration": "same"
     },
     "src/lib/calm-rewards.db.test.ts": {
-      "commit": "24e3e0f",
+      "commit": "d20087d",
       "date": "2026-12-26",
-      "green": "same",
+      "green": "changed",
       "integration": "new"
     },
     "src/lib/child-data.db.test.ts": {
@@ -741,7 +741,7 @@
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "c6b264a",
+      "commit": "d20087d",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
