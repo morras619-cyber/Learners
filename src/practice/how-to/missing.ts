@@ -13,6 +13,7 @@ import {
   bothKnown,
   filledIn,
   gaps,
+  hopsOf,
   openJumps,
   plus,
   point,
@@ -101,6 +102,13 @@ function parts(s: Setting, own: Sentence): HowTo | null {
       f(stops[i + 1]),
     );
 
+  /** Every jump its own step; more than two: the first, and then the others together. */
+  const hopSteps = (stops: number[], scene: (shown: number) => Scene) => {
+    const n = stops.length - 1;
+    if (n <= 2) return upTo(1, n).map((i) => say(hopWords(stops, i - 1), scene(i)));
+    return [say(hopWords(stops, 0), scene(1)), say(w.more(hopsOf(stops).slice(1)), scene(n))];
+  };
+
   if (startLost) {
     // Something went away and something is left: together that was the start.
     const picture = small ? blocks(c, a, b) : bar(c, a);
@@ -121,7 +129,7 @@ function parts(s: Setting, own: Sentence): HowTo | null {
       [
         point(say(w.wentBack(f(a), f(b)), jumps(stops, 0)), { on: "far", text: `+${f(a)}` }),
         ...(!ones
-          ? stops.slice(1).map((x, i) => say(hopWords(stops, i), jumps(stops, i + 1)))
+          ? hopSteps(stops, (shown) => jumps(stops, shown))
           : [say(w.jumps(stops.length - 1, stops.slice(1).map(f).join(", ")), jumps(stops))]),
         point(say(w.landed(f(c)), jumps(stops)), { on: "land" }),
         check,
@@ -143,7 +151,7 @@ function parts(s: Setting, own: Sentence): HowTo | null {
     }),
     ...(single
       ? [say(w.jumps(b, stops.slice(1).map(f).join(", ")), openJumps(stops))]
-      : hops.map((_, i) => say(hopWords(stops, i), openJumps(stops, i + 1)))),
+      : hopSteps(stops, (shown) => openJumps(stops, shown))),
     ...(!single && hops.length > 1
       ? [
           point(say(w.together(`${plus(hops)} = ${f(b)}`), openJumps(stops)), {

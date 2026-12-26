@@ -39,6 +39,7 @@ import {
   type HelpView,
 } from "@/practice/session";
 import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
+import type { Step } from "@/practice/tutor";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import {
   quickSubjects,
@@ -559,9 +560,19 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const db = getDb();
   const { learner } = auth.session;
-  const example = await tutorExample(db, learner.id, sessionId);
+  const old = await tutorExample(db, learner.id, sessionId);
+  // The website's lesson. It may be there when `old` is not: then the help was written down, and
+  // no example of the template was safe.
+  const shown = drafts().drafts ? await showMeHow(db, learner.id, sessionId, drafts()) : null;
+  const words = (steps: Step[]) =>
+    steps.map(({ say }) => ({ say, scene: { kind: "lines" as const, lines: [] } }));
+  // An older app reads `prompt` and `steps`. For a kind without a drafted lesson the old ones can
+  // hold the child's own answer, so it gets the checked example too.
+  const example =
+    shown && !shown.another
+      ? { prompt: shown.prompt, steps: shown.steps }
+      : (old ?? (shown && { prompt: shown.prompt, steps: words(shown.steps) }));
   if (example) {
-    const shown = drafts().drafts && (await showMeHow(db, learner.id, sessionId, drafts()));
     const lesson: PhoneLesson | null =
       shown && shown.handsOn
         ? phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language)

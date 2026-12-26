@@ -378,7 +378,7 @@ test("everything a step can point at is drawn without breaking a picture", async
   const by = {
     start: jumps, land: jumps, count: jumps, far: jumps, span: jumps, spans: ruler, rows: dots, row: dots, split: dots, all: dots,
     rest: bar, one: bar, part: bar, each: strips, open: area, heads: area, left: chart, names: chart, later: chart, worth: chart,
-    called: visual, piece: lines, cols: SILENT.table, ten: stars, five: stars,
+    called: visual, piece: lines, cols: SILENT.table, ten: stars, five: stars, sum: PICTURES.drawn,
   };
   assert.deepEqual(Object.keys(by).sort(), [...MARKS].sort());
   const more = {
@@ -388,7 +388,7 @@ test("everything a step can point at is drawn without breaking a picture", async
   for (const [on, picture] of Object.entries(by)) {
     const app = await show(lessonOf([step(pic({ ...picture, mark: { on, text: "MARK", ...more[on] } })), step(null)]));
     await app.layout(375, 667);
-    if (["far", "span", "spans", "row", "all", "one", "part", "each", "open", "heads", "worth", "called", "cols"].includes(on))
+    if (["far", "span", "spans", "row", "all", "one", "part", "each", "open", "heads", "worth", "called", "cols", "sum"].includes(on))
       assert.match(app.text(), /MARK/, on);
     if (on === "rows") assert.match(app.text(), /14/);
     await app.close();

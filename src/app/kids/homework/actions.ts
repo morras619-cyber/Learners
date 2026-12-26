@@ -4,13 +4,13 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import {
-  exampleFor,
+  doExampleFor,
   freshFor,
   lessonFor,
   markFor,
   practiceTopic,
   readSum,
-  type ExampleResult,
+  type DoExampleResult,
   type FreshResult,
   type MarkResult,
   type ReadResult,
@@ -44,12 +44,12 @@ export async function readSumAction(input: string): Promise<ReadResult> {
   return sum.success ? readSum(getDb(), learner, sum.data, opts) : { ok: false, why: "not_maths" };
 }
 
-export async function exampleAction(input: string): Promise<ExampleResult> {
+export async function exampleAction(input: string): Promise<DoExampleResult> {
   const { learner } = await requireChild();
   const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success
-    ? exampleFor(getDb(), learner, sum.data, { ...opts, rng: Math.random })
+    ? doExampleFor(getDb(), learner, sum.data, { ...opts, rng: Math.random })
     : { ok: false, why: "not_maths" };
 }
 

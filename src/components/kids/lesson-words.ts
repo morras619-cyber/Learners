@@ -27,7 +27,9 @@ export function describePic(pic: Pic, language: string, sayOnes: boolean): strin
             ? [mark.text]
             : [];
   const { shown } = howTo2For(messagesFor(language)).picture;
-  return texts.length ? `${words} ${shown(texts.join(", "))}` : words;
+  if (!texts.length) return words;
+  const { gap } = howToMessagesFor(language).picture;
+  return `${words} ${shown(texts.join(", ").replace(/□/g, gap))}`;
 }
 function picWords(pic: Pic, language: string, sayOnes: boolean): string {
   const p = doItMessagesFor(language).picture;
@@ -35,6 +37,8 @@ function picWords(pic: Pic, language: string, sayOnes: boolean): string {
     p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
   const more = howTo2For(messagesFor(language)).picture;
   switch (pic.kind) {
+    case "drawn":
+      return pic.alt.replaceAll("{n}", f(pic.lit));
     case "clock": {
       const { hour, minute, rim } = pic;
       const clock = { kind: "clock" as const, hour, minute };
@@ -121,4 +125,4 @@ export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessage
 
 /** What is said after a wrong tap: why that answer does not fit. Nothing for the right one. */
 export const replyWords = (o: Option, words: DoItMessages): string | undefined =>
-  o.why && words.why[o.why](o.n ?? "", o.m ?? "");
+  o.tip ?? (o.why && words.why[o.why](o.n ?? "", o.m ?? ""));

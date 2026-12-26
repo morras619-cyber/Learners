@@ -8,7 +8,9 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
-import { Tutor, type TutorBuddy } from "@/components/kids/Tutor";
+import type { HandsOnExample } from "@/homework/lesson";
+import type { TutorBuddy } from "@/components/kids/Tutor";
+import { TutorDo } from "@/components/kids/TutorDo";
 import { topicNameFor } from "@/i18n/young-topics";
 import { FractionText } from "@/components/kids/ui";
 import sk from "@/components/sketch/sketch.module.css";
@@ -23,7 +25,6 @@ import { isRepeat, wrongTry, type Visit } from "@/homework/visit";
 import { homeworkMessagesFor, type HomeworkMessages } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { homeworkNextFor, wayOn } from "@/i18n/homework-next";
-import type { Step } from "@/practice/tutor";
 import {
   answerAction,
   exampleAction,
@@ -45,7 +46,7 @@ const refusal = (why: Refusal, h: HomeworkMessages) =>
         : h.problem[why];
 
 type Marked = Extract<MarkResult, { ok: true }>;
-type Example = { prompt: string; steps: Step[] };
+type Example = HandsOnExample;
 
 /** Short sums large; a question in words smaller, on its own lines. */
 const sumSize = (shown: string) =>
@@ -146,7 +147,7 @@ export function HomeworkDesk({
       setHelping(true);
       setAlone(false);
       setSeen((s) => [...s, r.prompt].slice(-50));
-      setExample({ prompt: r.prompt, steps: r.steps });
+      setExample(r);
       if (!topic) setTopic(await practiceTopicAction(sum));
       if (!lesson) setLesson(await lessonAction(sum));
     });
@@ -519,10 +520,9 @@ export function HomeworkDesk({
         </div>
       )}
       {example && (
-        <Tutor
+        <TutorDo
+          {...example}
           heading={h.exampleTitle}
-          prompt={example.prompt}
-          steps={example.steps}
           buddy={buddy}
           language={language}
           onClose={() => setExample(null)}

@@ -1,0 +1,57 @@
+/**
+ * A step that works something out while its drawing stays the same: the sum it says is written under
+ * the drawing, so that there is something new to look at. Only what the step itself says.
+ */
+import { pictureOf, type DoStep } from "./act";
+
+const NUM = "[−∛√]?\\d(?:[\\d\\u00a0 ]*\\d)?(?:[,/]\\d+)?[²³°%]?";
+const GAP = "[ \\u00a0]";
+const SUM = new RegExp(
+  `${NUM}(?:${GAP}[+−×÷]${GAP}${NUM})*${GAP}=${GAP}${NUM}(?:${GAP}(?:cm²|cm|m)(?!\\p{L}))?`,
+  "gu",
+);
+/** A line longer than this is reading, not looking. */
+const SHORT = 38;
+
+/**
+ * "4 + 1 = 5" (one sum only); else what comes after the ":" ("a cylinder"); else a conclusion that
+ * names a number or a picture ("√49 is 7"). Never half a sentence of talking ("Look at the ends").
+ */
+export function sumSaid(say: string): string | null {
+  const parts = say.replace(/\.$/, "").split(/[.?] /);
+  const sums = say.match(SUM) ?? [];
+  if (sums.length === 1) return sums[0];
+  const inWords = parts.find((x) => x.includes(" = ") && x.length <= SHORT);
+  if (!sums.length && inWords) return inWords;
+  const last = parts.at(-1)!;
+  const after = last.split(": ").at(-1)!;
+  if (after !== last) return after.length <= SHORT ? after : null;
+  const so = last.replace(/^(?:So|Dus) /, "");
+  if (so.length > SHORT || (parts.length === 1 && so === last)) return null;
+  if (!/[\d\u{1F300}-\u{1FFFF}⭐]/u.test(so)) return null;
+  const fact = so.replace(/^(?:Again|Weer) /, "");
+  return fact[0].toUpperCase() + fact.slice(1);
+}
+
+/** The same, chosen by the lesson itself. */
+export const under = (step: DoStep, text: string): DoStep => ({
+  ...step,
+  draw: { ...pictureOf(step), mark: { on: "sum", text } },
+});
+
+/** The answer that the child chose, if it is the name of something: not "Yes". */
+const named = ({ choose }: DoStep): string | undefined => {
+  const text = choose?.options[choose.right].text;
+  return text && !/^(?:yes|no|ja|nee)$/i.test(text) ? text : undefined;
+};
+
+export const withSums = (steps: DoStep[]): DoStep[] =>
+  steps.map((s, i) => {
+    if (i === 0 || i === steps.length - 1) return s;
+    const pic = pictureOf(s);
+    if (pic.kind !== "drawn" || pic.mark) return s;
+    if (JSON.stringify(pic) !== JSON.stringify(pictureOf(steps[i - 1]))) return s;
+    // A step with a question: its answer, once the child has found it.
+    const text = sumSaid(s.say) ?? named(s);
+    return text ? { ...s, draw: { ...pic, mark: { on: "sum", text } } } : s;
+  });

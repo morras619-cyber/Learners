@@ -83,6 +83,9 @@ export const plus = (nums: number[]) => nums.map(f).join(" + ");
 export const partsOf = (n: number) => placeParts(n).map((p) => p.value);
 /** How far each jump goes. */
 export const gaps = (stops: number[]) => stops.slice(1).map((s, i) => Math.abs(s - stops[i]));
+/** The same jumps for the words: how far, and where that is. */
+export const hopsOf = (stops: number[]) =>
+  gaps(stops).map((k, i) => ({ k: f(k), to: f(stops[i + 1]) }));
 /**
  * The last step: back to the child's own question. Words only: with a picture as well, the buttons
  * below "Show me another way" fall off a small phone (390 x 664).

@@ -22,7 +22,7 @@ type Kind = (q: Q) => string[] | null;
 
 // ---------- Reading a question ----------
 
-const NUM = String.raw`\d+(?:[ \u00a0]\d{3})*`;
+export const NUM = String.raw`\d+(?:[ \u00a0]\d{3})*`;
 const whole = (text: string) => Number(text.replace(/\D/g, ""));
 const numbersIn = (text: string) =>
   [...text.matchAll(new RegExp(NUM, "g"))].map((x) => whole(x[0]));
@@ -33,7 +33,7 @@ const firstSay = (q: Q) => (q.facts?.kind === "steps" ? (q.facts.steps[0]?.say ?
 const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 /** What stands in the place of the text in a question made by `make`. */
-const inside = (prompt: string, make: (x: string) => string): string | null => {
+export const inside = (prompt: string, make: (x: string) => string): string | null => {
   const [before, after] = make("§").split("§");
   return prompt.startsWith(before) &&
     prompt.endsWith(after) &&
@@ -76,16 +76,21 @@ const story: Kind = (q) => {
           w.equalGroups(f(a), f(b)),
           ...mulWhy(w, a, b).filter((s) => s !== w.groupsMean(f(a), f(b))),
         ]
-      : [w.sharedOut(f(a), f(b)), ...divWhy(w, a, b)];
+      : [
+          (q.templateKey === "measure-story" ? w.cutUp : w.sharedOut)(f(a), f(b)),
+          ...divWhy(w, a, b),
+          // Back to the story: the groups were rounds of sharing.
+          (q.templateKey === "measure-story" ? w.eachPartHas : w.roundsEach)(f(Math.floor(a / b))),
+        ];
   if (kind.op === "×")
     return [w.equalGroups(f(a), f(b)), w.countIn(f(b), f(a), list(upTo(a).map((i) => i * b)))];
   const each = Math.floor(a / b);
   const left = a - each * b;
+  if (!each) return null;
   return [
-    w.sharedOut(f(left ? each * b : a), f(b)),
-    w.giveOut(f(b), f(each), f(each * b)),
-    left ? w.leftInBox(f(left)) : w.allGone,
-  ].slice(left ? 1 : 0);
+    w.giveOut(f(b), list(upTo(each).map((i) => i * b)), each),
+    ...(left ? [w.leftInBox(f(left))] : []),
+  ];
 };
 const money: Kind = (q) => {
   const { w } = q;
@@ -94,11 +99,9 @@ const money: Kind = (q) => {
   const [a, b, paid] = nums;
   const total = a + b;
   const both = w.bothPrices(`R${f(a)} + R${f(b)} = R${f(total)}`);
-  if (paid === undefined)
-    return answerOf(q) === total ? [w.comesTogether, both, ...addWhy(w, a, b)] : null;
+  if (paid === undefined) return answerOf(q) === total ? [w.addPrices, ...addWhy(w, a, b)] : null;
   if (answerOf(q) !== paid - total) return null;
-  const change = w.change(`R${f(paid)} − R${f(total)} = R${f(paid - total)}`);
-  return [both, change, ...(paid > total ? subWhy(w, paid, total) : [])];
+  return [both, w.change, ...subWhy(w, paid, total)];
 };
 
 // ---------- Numbers ----------
@@ -213,6 +216,7 @@ const names: Kind = (q) => {
   const n = Number.isNaN(answerOf(q)) ? numbersIn(q.prompt)[0] : answerOf(q);
   if (n === undefined || n > 999_999) return null;
   const word = mq.numberName(n);
+  if (n === 0) return [w.zeroName(word)];
   if (n <= 10) return [w.countedWord(f(n), upTo(n).map(mq.numberName).join(", "))];
   const low = n % 100;
   const parts = [
@@ -292,11 +296,37 @@ const missing: Kind = (q) => {
 
 // ---------- Shapes and measuring ----------
 
+const POLYGONS: Record<string, number> = {
+  triangle: 3,
+  irregularQuadrilateral: 4,
+  pentagon: 5,
+  irregularPentagon: 5,
+  hexagon: 6,
+  irregularHexagon: 6,
+  heptagon: 7,
+  octagon: 8,
+};
 const nameShape: Kind = ({ visual, w, answer }) => {
   if (visual?.kind !== "shape") return null;
   const { shape } = visual;
-  if (shape !== "circle" && shape !== "square" && shape !== "rectangle") return null;
-  return [w[shape === "circle" ? "round" : shape], w.thatIs(answer)];
+  if (shape === "circle") return [w.round, w.thatIs(answer)];
+  // Four sides is not enough: the other names to choose from have four sides too.
+  if (
+    shape === "square" ||
+    shape === "rectangle" ||
+    shape === "parallelogram" ||
+    shape === "rhombus" ||
+    shape === "trapezium" ||
+    shape === "kite"
+  )
+    return [w[shape], w.thatIs(answer)];
+  const n = POLYGONS[shape];
+  if (!n) return null;
+  return [
+    w.countEach(list(upTo(n)), false),
+    w.sidesName(f(n), answer),
+    ...(shape === "irregularQuadrilateral" ? [w.fourSided] : []),
+  ];
 };
 const countSides: Kind = (q) => {
   const n = answerOf(q);
@@ -304,10 +334,31 @@ const countSides: Kind = (q) => {
   return [q.w.countEach(list(upTo(n)), q.prompt === q.mq.howManyCorners)];
 };
 const solid: Kind = ({ visual, mq, w, answer }) =>
-  visual?.kind === "solid" ? [w.lookSolid(mq.solidHint[visual.solid]), w.thatIs(answer)] : null;
+  visual?.kind === "solid"
+    ? [
+        w.lookSolid(mq.solidHint[visual.solid]),
+        ...(visual.solid === "rectangularPrism" ? [w.notCube] : []),
+        w.thatIs(answer),
+      ]
+    : null;
 const symmetry: Kind = (q) => {
   const n = answerOf(q);
-  return [firstSay(q), n ? q.w.folds(n) : q.w.noFold].filter(Boolean);
+  const { w } = q;
+  const shape = q.visual?.kind === "shape" ? q.visual.shape : "";
+  /** Where the folds are, not only how many. */
+  const where: Record<string, () => string> = {
+    square: () => w.foldBoth,
+    rectangle: () => w.foldFlat,
+    rhombus: () => w.foldCorners,
+    kite: () => w.foldTop,
+    isoscelesTriangle: () => w.foldTop,
+    equilateralTriangle: () => w.foldOdd("3"),
+    pentagon: () => w.foldOdd("5"),
+    hexagon: () => w.foldEven("3", "3 + 3 = 6"),
+    octagon: () => w.foldEven("4", "4 + 4 = 8"),
+  };
+  const how = Object.hasOwn(where, shape) ? [where[shape]()] : [];
+  return [firstSay(q), ...(n ? [...how, w.folds(n)] : [w.noFold])].filter(Boolean);
 };
 const areaCount: Kind = (q) => {
   if (q.visual?.kind !== "grid") return null;
@@ -329,14 +380,14 @@ const volume: Kind = (q) => {
   const layer = `${f(l)} × ${f(b)} = ${f(l * b)}`;
   const all = `${f(h)} × ${f(l * b)} = ${f(l * b * h)}`;
   return visual?.kind === "cuboid" && visual.cubes
-    ? [w.oneLayer(layer), w.layers(f(h), all)]
-    : [w.boxLayer(layer), w.boxLayers(f(h), all)];
+    ? [w.oneLayer(layer, l * b === 1), w.layers(f(h), all)]
+    : [w.boxLayer(layer, l * b === 1), w.boxLayers(f(h), all)];
 };
 const area: Kind = (q) => {
   const { w } = q;
   const [a, b] = numbersIn(q.prompt);
   const ans = answerOf(q);
-  if (b === undefined) return null;
+  if (b === undefined) return a * a === ans ? [w.squaresFit(f(a), f(a)), ...mulWhy(w, a, a)] : null;
   if (a * b === ans) return [w.squaresFit(f(a), f(b)), ...mulWhy(w, b, a)];
   if (a * b !== 2 * ans) return null;
   return [
@@ -392,8 +443,12 @@ const clock: Kind = ({ visual, w, mq, answer }) => {
 const timePassed: Kind = (q) => {
   const chain = shows(q)[0];
   if (!chain) return null;
+  const [from, ...hours] = chain.split(" → ");
+  if (!hours.length) return [q.w.noFullHour];
   const rest = q.facts?.kind === "steps" ? q.facts.steps.slice(1, -1).map((s) => s.say) : [];
-  return [q.w.hoursOn(chain.split(" → ").join(", ")), ...rest, q.w.soLong(q.answer)];
+  // The number stands next to each hour that is over: the hour of starting is not counted.
+  const counted = hours.map((h, i) => `${h} ${i + 1}`).join(", ");
+  return [q.w.hoursOn(from, counted), ...rest, q.w.soLong(q.answer)];
 };
 const interval: Kind = (q) => {
   const { w } = q;
@@ -434,13 +489,15 @@ const timeUnits: Kind = (q) => {
   return null;
 };
 const clock24: Kind = ({ prompt, answer, w }) => {
-  const digital = /\b\d\d:\d\d\b/.exec(`${/\d\d:\d\d/.test(answer) ? answer : ""} ${prompt}`)?.[0];
+  // Only the question: "10:05" inside the answer "10:05 p.m." is not a 24-hour time.
+  const digital = /(?<![\d:])\d\d:\d\d(?!\d)/.exec(prompt)?.[0];
   const to24 = /^\d\d:\d\d$/.test(answer);
   const t = to24 ? answer : digital;
   if (!t) return null;
   const h = Number(t.slice(0, 2));
   const shown = to24 ? t : answer;
-  if (h === 0) return [w.dayParts, w.midnight(shown.replace(/\.$/, ""))];
+  if (h === 0)
+    return to24 ? [w.dayParts, w.midnight(t)] : [w.midnightBack(shown.replace(/\.$/, ""))];
   if (h < 12) return [w.dayParts, w.morning(shown.replace(/\.$/, ""))];
   if (h === 12) return [w.dayParts, w.noon(shown.replace(/\.$/, ""))];
   const text = to24 ? `12 + ${h - 12} = ${h}` : `${h} − 12 = ${h - 12}`;
@@ -459,6 +516,22 @@ const fractions = (text: string): Fr[] =>
   );
 const same = (a: Fr, n: number, d: number) => a.n * d === n * a.d;
 const over = (n: number, d: number) => `${n}/${d}`;
+/** From 44/12 to 3 2/3: the wholes first, then bigger pieces. Nothing when it is there already. */
+const inShortest = (w: W, n: number, d: number, answer: string): string[] => {
+  if (answer === over(n, d)) return [];
+  const k = Math.floor(n / d);
+  const left = n - k * d;
+  if (k > 0 && !answer.includes("/")) return [w.wholes(over(n, d), k, "")];
+  const [end] = /\d+\/\d+$/.exec(answer) ?? [];
+  const last = over(left, d);
+  return [
+    ...(k && /[ \u00a0]/.test(answer) ? [w.wholes(over(k * d, d), k, last)] : []),
+    ...(end && end !== last
+      ? [w.divideBoth(f(gcd(left, d)), `${last} = ${over(left / gcd(left, d), d / gcd(left, d))}`)]
+      : []),
+    ...(k ? [w.soItIs(answer)] : []),
+  ];
+};
 const addFractions: Kind = (q) => {
   const { w } = q;
   const op = / ([+−]) /.exec(q.prompt)?.[1];
@@ -471,13 +544,18 @@ const addFractions: Kind = (q) => {
   if (!same(ans, n, d)) return null;
   const rewritten = [a, b]
     .filter((z) => z.text !== over(z.n, z.d) || z.d !== d)
-    .map((z) => `${z.text} = ${over((z.n * d) / z.d, d)}`);
+    .map((z) =>
+      // 4 1/4 = 17/4 = 51/12: no step is left out.
+      [...new Set([z.text, over(z.n, z.d), over((z.n * d) / z.d, d)])]
+        .filter((t) => z.d > 1 || t !== over(z.n, 1))
+        .join(" = "),
+    );
   return [
     ...(rewritten.length
       ? [(a.d === b.d ? w.asFractions : w.makeSame)([...new Set(rewritten)].join(", "))]
       : [w.samePieces(over(1, d))]),
     w.countPieces(`${f(x)} ${op} ${f(y)} = ${f(n)}`, over(n, d)),
-    ...(q.answer !== over(n, d) ? [w.sameAs(over(n, d), q.answer)] : []),
+    ...inShortest(w, n, d, q.answer),
   ];
 };
 const timesFraction: Kind = (q) => {
@@ -486,7 +564,7 @@ const timesFraction: Kind = (q) => {
   const [ans] = fractions(q.answer);
   if (!b || !ans || !q.prompt.includes("×") || !same(ans, a.n * b.n, a.d * b.d)) return null;
   const [n, d] = [a.n * b.n, a.d * b.d];
-  const end = q.answer !== over(n, d) ? [w.sameAs(over(n, d), q.answer)] : [];
+  const end = inShortest(w, n, d, q.answer);
   if (a.d === 1 || b.d === 1) {
     const [k, fr] = a.d === 1 ? [a, b] : [b, a];
     return [
@@ -534,7 +612,14 @@ const equivalent: Kind = (q) => {
   }
   const [n, d, x, y] = eq.slice(1).map(Number);
   if (n * y !== d * x || y % d !== 0 || y === d) return null;
-  return [w.smallerParts(f(y / d)), w.stillSame(`${over(n, d)} = ${over(x, y)}`)];
+  return [
+    // From the two numbers the child can see.
+    w.whereFrom(
+      q.prompt.includes("/□") ? `${x} ÷ ${n} = ${x / n}` : `${y} ÷ ${d} = ${y / d}`,
+      f(y / d),
+    ),
+    w.stillSame(`${over(n, d)} = ${over(x, y)}`),
+  ];
 };
 const simplify: Kind = ({ w, workedStep, answer }) => {
   const eq = /(\d+)\/(\d+) = (\d+)\/(\d+)/.exec(workedStep);
@@ -543,6 +628,7 @@ const simplify: Kind = ({ w, workedStep, answer }) => {
   const k = d / y;
   if (over(x, y) !== answer || n !== x * k || !Number.isInteger(k)) return null;
   return [
+    w.dividesBoth(f(k), f(n), f(d)),
     w.joinParts(f(k)),
     w.fewerParts(`${n} ÷ ${k} = ${x}, ${d} ÷ ${k} = ${y}`, `${over(n, d)} = ${answer}`),
   ];
@@ -556,24 +642,161 @@ const share: Kind = (q) => {
   return [
     w.shareEach(f(people)),
     w.shareGet(f(things), over(1, people), fr),
-    ...(q.answer !== fr ? [w.sameAs(fr, q.answer)] : []),
+    ...inShortest(w, things, people, q.answer),
   ];
 };
 
+const SUPER = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const POWER = /^(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)$/;
+/** 2⁴ is 2 written four times, not "times itself four times" (that would be 2⁵). */
+const whyPower = (q: Q, [, base, small]: string[]): string[] | null => {
+  const { w, mq } = q;
+  const e = Number([...small].map((c) => SUPER.indexOf(c)).join(""));
+  const b = Number(base);
+  if (e < 2 || b ** e !== answerOf(q)) return null;
+  const eq = `${Array(e).fill(f(b)).join(" × ")} = ${f(b ** e)}`;
+  if (q.templateKey === "squares-cubes" && e === 2 && b > 1)
+    return [w.squareMeans(`${base}${small}`, f(b), eq)];
+  if (e === 3 && q.templateKey === "squares-cubes")
+    return [w.cubeMeans(`${base}${small}`, f(b), eq)];
+  return [w.powerSays(f(b), f(e), mq.numberName(e), eq)];
+};
+const squaresCubes: Kind = (q) => {
+  const line = q.prompt.split(" = ")[0];
+  const power = POWER.exec(line);
+  if (power) return whyPower(q, power);
+  const root = new RegExp(`^([√∛])(${NUM})$`).exec(line);
+  const r = answerOf(q);
+  const k = root?.[1] === "√" ? 2 : 3;
+  if (!root || r ** k !== whole(root[2])) return null;
+  const eq = `${Array(k).fill(f(r)).join(" × ")} = ${f(r ** k)}`;
+  return [q.w.rootAsks(f(r ** k), k === 3, eq), q.w.soItIs(f(r))];
+};
 const powerForm: Kind = (q) => {
+  const power = POWER.exec(q.prompt.split(" = ")[0]);
+  if (power) return whyPower(q, power);
   const product = inside(q.prompt, q.mq.exponentForm);
   if (!product) return null;
   const same = numbersIn(product.replace(/ × /g, ";"));
   return [q.w.timesItself(f(same[0]), f(same.length), `${product} = ${q.answer}`)];
 };
+/** "13 = 10 + □": how many tens and ones, not only the sum again. */
+const expand: Kind = (q) => {
+  const n = numbersIn(q.prompt.split("\n").at(-1) ?? "")[0];
+  if (!(n > 10 && n < 100) || n % 10 === 0) return null;
+  const [t, o] = [Math.floor(n / 10), n % 10];
+  return answerOf(q) === o || answerOf(q) === t * 10
+    ? [q.w.tensOnes(f(n), f(t), f(o), f(t * 10))]
+    : null;
+};
+const prime: Kind = (q) => {
+  const [n] = numbersIn(q.prompt);
+  if (!n || q.answer !== q.mq.prime) return null;
+  const small = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31];
+  const tried = small.filter((p) => p * p <= n);
+  const stop = small[tried.length];
+  if (!stop || tried.some((p) => n % p === 0)) return null;
+  return [
+    firstSay(q),
+    ...(tried.length ? [q.w.tryPrimes(list(tried), f(n), tried.length > 1)] : []),
+    q.w.enoughTried(`${stop} × ${stop} = ${f(stop * stop)}`, f(n)),
+    q.mq.isPrimeStep(f(n)),
+  ];
+};
+/** What the word means, and how it differs from the word it is mixed up with. */
+const circlePart: Kind = (q) =>
+  q.visual?.kind === "circle" ? [q.workedStep, q.w.otherCircle[q.visual.part]] : null;
+const nameLines: Kind = (q) =>
+  q.visual?.kind === "lines" ? [q.workedStep, q.w.otherLines[q.visual.lines]] : null;
+/** kg to g and back: how much of the small unit is in one big one, and then why × or ÷. */
+const units: Kind = (q) => {
+  const { w } = q;
+  const same = new RegExp(`1 (\\p{L}+) = (${NUM}) (\\p{L}+)`, "u").exec(q.workedStep);
+  if (!same) return null;
+  const [, big, perText, small] = same;
+  const per = whole(perText);
+  const line = q.prompt.split("\n").at(-1) ?? "";
+  const down = new RegExp(`^(?:(${NUM}))?(?:[ \u00a0]?(\\d+)/(\\d+))? ${big} = □`, "u").exec(line);
+  if (down && /^\d+\/\d+ /.test(line)) {
+    const [k, d] = line.split(" ")[0].split("/").map(Number);
+    return halfUnits(w, 0, k, d, big, small, per, answerOf(q));
+  }
+  if (down?.[1]) {
+    const n = whole(down[1]);
+    if (n === 1 && !down[2]) return null;
+    if (down[2]) return halfUnits(w, n, +down[2], +down[3], big, small, per, answerOf(q));
+    if (n * per !== answerOf(q)) return null;
+    return [
+      w.everyBig(big, f(per), small),
+      w.soManyBig(f(n), big, `${f(n)} × ${f(per)} = ${f(n * per)}`, small),
+    ];
+  }
+  const up = new RegExp(` ÷ ${perText} = ([\\d \u00a0,]+)\\.$`).exec(q.workedStep);
+  const [n] = numbersIn(q.prompt.split("\n").at(-1) ?? "");
+  if (!up || !n) return null;
+  return [
+    w.fillsBig(f(per), small, big),
+    w.howOften(f(per), f(n), `${f(n)} ÷ ${f(per)} = ${up[1]}`),
+  ];
+};
+const halfUnits = (
+  w: W,
+  n: number,
+  k: number,
+  d: number,
+  big: string,
+  small: string,
+  per: number,
+  ans: number,
+) => {
+  const one = per / d;
+  if (!Number.isInteger(one) || n * per + k * one !== ans) return null;
+  const more = k > 1 ? w.takeSome(f(k), `${f(k)} × ${f(one)} = ${f(k * one)}`) : "";
+  return [
+    w.everyBig(big, f(per), small),
+    ...(n > 1 ? [w.soManyBig(f(n), big, `${f(n)} × ${f(per)} = ${f(n * per)}`, small)] : []),
+    w.partOfBig(over(k, d), big, f(d), `${f(per)} ÷ ${f(d)} = ${f(one)}`, more),
+    ...(n ? [w.together(`${f(n * per)} + ${f(k * one)} = ${f(ans)}`)] : []),
+  ];
+};
 /** "1 kg = □ g": nothing to work out. */
 const oneUnitOnly: Kind = (q) => {
   const line = q.prompt.split("\n").at(-1) ?? "";
   const n = answerOf(q);
-  return line.startsWith("1 ") && !Number.isNaN(n) ? [q.w.remember(line.replace("□", f(n)))] : null;
+  return /^1 \p{L}/u.test(line) && !Number.isNaN(n)
+    ? [q.w.remember(line.replace("□", f(n)))]
+    : null;
 };
 /** The answer in its simplest form, where the stored line stops at the form it began with. */
 const threeForms: Kind = (q) => {
+  const { w, mq, prompt, answer } = q;
+  // From the child's own number: to hundredths, and on to what is asked.
+  const to = (["f", "d", "p"] as const).find((x) => inside(prompt, (t) => mq.writeAs(t, x)));
+  const from = to && inside(prompt, (t) => mq.writeAs(t, to));
+  if (from) {
+    const fr = /^(\d+)\/(\d+)$/.exec(from);
+    const dec = /^(\d+),(\d{1,2})$/.exec(from);
+    const n = fr
+      ? (100 * +fr[1]) / +fr[2]
+      : dec
+        ? +dec[1] * 100 + +dec[2].padEnd(2, "0")
+        : /^\d+%$/.test(from)
+          ? parseInt(from)
+          : NaN;
+    const hundred = over(n, 100);
+    if (Number.isInteger(n) && n > 0) {
+      const start = fr
+        ? fr[2] === "100"
+          ? []
+          : [w.cutHundred(`${from} = ${hundred}`)]
+        : [dec ? w.inHundredths(from, hundred) : w.percentIs(from, hundred)];
+      if (to === "p" && answer === `${n}%`) return [...start, w.asPercent(f(n), answer)];
+      if (to === "d" && answer === shortDecimal(n, 2)) return [...start, w.asDecimal(f(n), answer)];
+      const g = gcd(n, 100);
+      if (to === "f" && answer === over(n / g, 100 / g))
+        return [...start, ...(g > 1 ? [w.divideBoth(f(g), `${hundred} = ${answer}`)] : [])];
+    }
+  }
   if (!/^\d+\/\d+$/.test(q.answer) || q.workedStep.includes(q.answer)) return null;
   const [ans] = fractions(q.answer);
   const [other] = fractions(q.workedStep);
@@ -620,11 +843,15 @@ const compareDecimals: Kind = (q) => {
   if (big.text !== q.answer || big.units === small.units) return null;
   const s = 10 ** places;
   const [x, y] = [Math.floor(big.units / s), Math.floor(small.units / s)];
+  const short = all
+    .filter((z) => z.places < places)
+    .map((z) => `${z.text} = ${z.places ? z.text : `${z.text},`}${"0".repeat(places - z.places)}`);
   if (x !== y) return [q.w.wholeDiffers(f(x), f(y), big.text)];
   const digits = [big, small].map((z) => String(z.units % s).padStart(places, "0"));
   const i = [...digits[0]].findIndex((c, k) => c !== digits[1][k]);
   const front = `${f(x)}${i ? `,${digits[0].slice(0, i)}` : ""}`;
   return [
+    ...(short.length ? [q.w.fillPlaces(short.join(", "))] : []),
     q.w.sameSoFar(front),
     q.w.decimalPlaceDiffers(q.mq.decimalPlace(i), digits[0][i], digits[1][i], big.text),
   ];
@@ -767,7 +994,20 @@ const flow: Kind = (q) => {
     return text;
   });
   if (at !== answerOf(q)) return null;
-  return [q.mq.flowStart(v.input), ...sums.map((s, i) => (i ? q.w.then(s) : `${s}.`))];
+  // The box says what to do; what comes out goes into the next one.
+  const [, sign, by] = new RegExp(`^([+−×÷]) ?(${NUM})$`).exec(v.ops[0]) ?? [];
+  if (sums.length === 1 && by)
+    return [
+      q.w.goesIn(v.input, v.ops[0]),
+      ...opWhy(q.w, whole(v.input), sign, whole(by)),
+      ...(opWhy(q.w, whole(v.input), sign, whole(by)).join().includes(sums[0])
+        ? []
+        : [`${sums[0]}.`]),
+    ];
+  return sums.flatMap((s, i) => [
+    i ? q.w.nextBox(sums[i - 1].split(" = ")[1], v.ops[i]) : q.w.goesIn(v.input!, v.ops[0]),
+    `${s}.`,
+  ]);
 };
 const substitute: Kind = (q) => {
   const { w } = q;
@@ -828,7 +1068,10 @@ const readGraph: Kind = (q) => {
             return {
               label: r.label,
               n: r.count,
-              text: w.picturesOf(r.label, k, f(v.per), `${f(k)} × ${f(v.per)} = ${f(r.count)}`),
+              text:
+                v.per === 1
+                  ? w.oneEach(r.label, f(k))
+                  : w.picturesOf(r.label, k, f(v.per), `${f(k)} × ${f(v.per)} = ${f(r.count)}`),
             };
           })
         : v?.kind === "tally"
@@ -840,7 +1083,10 @@ const readGraph: Kind = (q) => {
                   : fives
                     ? `${f(fives)} × 5 = ${f(r.count)}`
                     : f(r.count);
-              return { label: r.label, n: r.count, text: w.tallyOf(r.label, text) };
+              const say = fives
+                ? w.tallyOf(r.label, text)
+                : w.tallyLoose(r.label, list(upTo(ones)));
+              return { label: r.label, n: r.count, text: say };
             })
           : [];
   const find = (made: (x: Bar) => string) =>
@@ -885,7 +1131,7 @@ const pie: Kind = (q) => {
   if (!it || (n / d) * it.parts !== answerOf(q)) return null;
   const one = n / d;
   return [
-    q.w.onePiece(f(n), f(d), `${f(n)} ÷ ${f(d)} = ${f(one)}`),
+    q.w.onePiece(f(n), f(d), `${f(n)} ÷ ${f(d)} = ${f(one)}`, one === 1),
     q.w.piecesOf(it.label, f(it.parts), `${f(it.parts)} × ${f(one)} = ${f(it.parts * one)}`),
   ];
 };
@@ -898,11 +1144,12 @@ const summary: Kind = (q) => {
     prompt.split("\n")[0] === mq.statQuestion(s, "").split("\n")[0];
   if (asks("mode"))
     return [
+      w.modeIs,
       w.sortFirst(list(sorted)),
       w.modeCount(f(ans), f(nums.filter((x) => x === ans).length)),
     ];
   if (asks("median"))
-    return [w.sortFirst(list(sorted)), w.middle(f((nums.length - 1) / 2), f(ans))];
+    return [w.medianIs, w.sortFirst(list(sorted)), w.middle(f((nums.length - 1) / 2), f(ans))];
   if (asks("range")) {
     const [lo, hi] = [sorted[0], sorted.at(-1)!];
     return [w.biggestSmallest(`${f(hi)} − ${f(lo)} = ${f(hi - lo)}`)];
@@ -1021,7 +1268,151 @@ const tableRule: Kind = (q) => {
   if (v?.kind !== "table" || !rule?.includes("□")) return null;
   const x = v.columns.find((c) => c[0] === null || c[1] === null)?.[0];
   if (!x) return null;
-  return [q.w.ruleFits(rule), q.w.useRule(x, `${rule.replace("□", x)} = ${f(answerOf(q))}`)];
+  const { w } = q;
+  const use = w.useRule(x, `${rule.replace("□", x)} = ${f(answerOf(q))}`);
+  // Where the rule comes from: how much the bottom row grows, and then one column to test it.
+  const parts = new RegExp(`^(${NUM}) × □(?: ([+−]) (${NUM}))?$`).exec(rule);
+  const known = v.columns.filter((c) => c[0] && c[1]).map((c) => [whole(c[0]!), whole(c[1]!)]);
+  const [first, next] = known;
+  if (!parts || !next || next[0] - first[0] !== 1) return [w.ruleFits(rule), use];
+  const by = whole(parts[1]);
+  if (next[1] - first[1] !== by) return [w.ruleFits(rule), use];
+  const test = `${f(by)} × ${f(first[0])} = ${f(by * first[0])}`;
+  return [
+    w.goesUpBy(f(by)),
+    parts[2] ? w.goesDownNot(test, f(first[1]), `${parts[2]} ${parts[3]}`) : w.fitsToo(test),
+    use,
+  ];
+};
+/** Halfway between the two round numbers, and on which side the number lies. */
+const roundOff: Kind = (q) => {
+  const { w } = q;
+  const [n, unit] = numbersIn(q.prompt);
+  const low = Math.floor(n / unit) * unit;
+  if (!unit || n === low) return null;
+  const middle = low + unit / 2;
+  const ans = n >= middle ? low + unit : low;
+  if (answerOf(q) !== ans) return null;
+  return [
+    w.liesBetween(f(n), f(low), f(low + unit)),
+    ...(n === middle
+      ? [w.onMiddle(f(n), f(ans))]
+      : [w.middleOf(f(middle)), w.pastMiddle(f(n), n > middle, f(ans))]),
+  ];
+};
+/** What happens from one number to the next, done on the numbers next to the gap. */
+const pattern: Kind = (q) => {
+  const { w } = q;
+  const row = q.prompt.split("\n").at(-1)!.split(", ");
+  const gap = row.indexOf("□");
+  const ans = answerOf(q);
+  if (gap < 0 || row.length < 4 || Number.isNaN(ans)) return null;
+  const nums = row.map((x) => (x === "□" ? ans : whole(x)));
+  const steps = nums.slice(1).map((n, i) => n - nums[i]);
+  const all = (test: (i: number) => boolean) => steps.every((_, i) => test(i));
+  const [a, b] = nums;
+  const tell = (op: "+" | "−" | "×" | "÷", k: number) => {
+    if (gap) return [w.eachTime(op, f(k), `${f(nums[gap - 1])} ${op} ${f(k)} = ${f(ans)}`)];
+    const undo = ({ "+": "−", "−": "+", "×": "÷", "÷": "×" } as const)[op];
+    return [w.goBack(op, f(k), `${f(b)} ${undo} ${f(k)} = ${f(ans)}`)];
+  };
+  if (all((i) => steps[i] === steps[0]) && steps[0])
+    return tell(steps[0] > 0 ? "+" : "−", Math.abs(steps[0]));
+  if (a && b % a === 0 && all((i) => nums[i + 1] === (nums[i] * b) / a)) return tell("×", b / a);
+  if (b && a % b === 0 && all((i) => nums[i] === (nums[i + 1] * a) / b)) return tell("÷", a / b);
+  const grow = steps[1] - steps[0];
+  if (!gap || !all((i) => i === 0 || steps[i] - steps[i - 1] === grow)) return null;
+  const jump = steps[gap - 1];
+  const op = jump > 0 ? "+" : "−";
+  const sum = `${f(nums[gap - 1])} ${op} ${f(Math.abs(jump))} = ${f(ans)}`;
+  return [
+    w.jumpGrows(f(Math.abs(grow)), Math.sign(grow) === Math.sign(jump), f(Math.abs(jump)), sum),
+  ];
+};
+const codeBreaker: Kind = (q) => {
+  const [, first, second] = q.prompt.split("\n");
+  const twice = new RegExp(`^(\\S+) \\+ \\1 = (${NUM})$`, "u").exec(first ?? "");
+  const more = new RegExp(`^(\\S+) × (${NUM}) = (${NUM})$`, "u").exec(first ?? "");
+  const [x, k, n] = twice
+    ? [twice[1], 2, whole(twice[2])]
+    : more
+      ? [more[1], whole(more[2]), whole(more[3])]
+      : ["", 0, 0];
+  const both = new RegExp(`^(\\S+) \\+ (\\S+) = (${NUM})$`, "u").exec(second ?? "");
+  if (!k || !both || both[1] !== x) return null;
+  const one = n / k;
+  const total = whole(both[3]);
+  if (total - one !== answerOf(q)) return null;
+  return [
+    q.w.shapesMake(f(k), x, f(n), `${f(n)} ÷ ${f(k)} = ${f(one)}`),
+    q.w.thenShape(both[2], `${f(total)} − ${f(one)} = ${f(total - one)}`),
+  ];
+};
+const repeated: Kind = (q) => {
+  const nums = numbersIn(q.prompt.split(" = ")[0].replace(/ \+ /g, ";"));
+  if (nums.length < 2 || new Set(nums).size > 1 || sum(nums) !== answerOf(q)) return null;
+  const run = list(upTo(nums.length).map((i) => i * nums[0]));
+  return [
+    q.w.equalGroups(f(nums.length), f(nums[0])),
+    q.w.countIn(f(nums[0]), f(nums.length), run),
+  ];
+};
+const enlarge: Kind = ({ w, workedStep }) => {
+  const s = new RegExp(`(${NUM}) ([×÷]) (${NUM}) = (${NUM})`).exec(workedStep);
+  return s && [(s[2] === "×" ? w.enlarged : w.reduced)(s[3], s[0])];
+};
+/** Only what is asked, counted round the solid: never all three numbers at once. */
+const solidParts: Kind = (q) => {
+  const { w, mq, visual } = q;
+  if (visual?.kind !== "solid") return null;
+  const name = mq.solidName[visual.solid];
+  const what = (["faces", "edges", "vertices"] as const).find(
+    (x) => mq.howManyParts(x, name) === q.prompt,
+  );
+  const base = {
+    cube: 4,
+    rectangularPrism: 4,
+    triangularPrism: 3,
+    squarePyramid: 4,
+    tetrahedron: 3,
+  }[visual.solid as string];
+  if (!what || !base) return null;
+  const pyramid = visual.solid === "squarePyramid" || visual.solid === "tetrahedron";
+  const nums = pyramid
+    ? { faces: [1, base], edges: [base, base], vertices: [base, 1] }[what]
+    : { faces: [2, base], edges: [base, base, base], vertices: [base, base] }[what];
+  if (sum(nums) !== answerOf(q)) return null;
+  const s = `${plus(nums)} = ${f(sum(nums))}`;
+  const k = f(base);
+  const say = pyramid
+    ? { faces: w.pyramidFaces, edges: w.pyramidEdges, vertices: w.pyramidCorners }[what](k, s)
+    : {
+        faces: () => w.solidEnds("2", k, s),
+        edges: () => w.solidEdges(k, k, s),
+        vertices: () => w.solidCorners(k, s),
+      }[what]();
+  return [mq.partMeaning(what), say];
+};
+const oddEven: Kind = (q) => {
+  const [n] = numbersIn(q.prompt);
+  if (n === undefined) return null;
+  const d = n % 10;
+  return [
+    q.w.inPairs,
+    ...(n > 9 ? [q.w.tensPair] : []),
+    q.w.onesPair(f(d), Math.floor(d / 2), d % 2 === 1),
+    q.w.soItIs(q.answer.toLowerCase()),
+  ];
+};
+const moreMeasure: Kind = (q) => {
+  // The stored line ends "So 1 694 g is more.": first the two numbers that show it.
+  const says = q.workedStep.split(/(?<=\.) /);
+  const turned = new RegExp(` = (${NUM}) \\p{L}+`, "u").exec(q.workedStep);
+  const other = q.choices?.map((c) => new RegExp(`^(${NUM}) \\p{L}+$`, "u").exec(c)).find(Boolean);
+  if (says.length < 2 || !turned || !other) return null;
+  const [x, y] = [whole(turned[1]), whole(other[1])];
+  if (x === y) return null;
+  return [...says.slice(0, -1), q.w.moreOf(f(Math.max(x, y)), f(Math.min(x, y))), says.at(-1)!];
 };
 const smallMissing: Kind = (q) => {
   const [a, total] = numbersIn(q.prompt.split("\n").at(-1) ?? "");
@@ -1037,7 +1428,22 @@ export const KINDS: Record<string, Kind> = {
   "compare-numbers": whichNumber,
   "order-numbers": inOrder,
   exponents: powerForm,
-  "convert-units": oneUnitOnly,
+  "squares-cubes": squaresCubes,
+  "round-off": roundOff,
+  "number-pattern": pattern,
+  "puzzle.number-chain": pattern,
+  "puzzle.code-breaker": codeBreaker,
+  "repeated-addition": repeated,
+  enlargement: enlarge,
+  "solid-properties": solidParts,
+  "odd-even": oddEven,
+  "compare-measures": moreMeasure,
+  "convert-units": (q) => oneUnitOnly(q) ?? units(q),
+  "convert-decimal-units": units,
+  "expand-number": expand,
+  "prime-composite": prime,
+  "circle-part": circlePart,
+  "name-lines": nameLines,
   "fraction-decimal-percent": threeForms,
   add: sumKind,
   subtract: sumKind,

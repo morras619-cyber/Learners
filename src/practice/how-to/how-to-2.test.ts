@@ -413,15 +413,24 @@ describe("percent-of and time-interval", () => {
   it("the minutes between two times, past the hour only when the child's times do that", () => {
     const times = (x: string) =>
       [...x.matchAll(/(\d\d):(\d\d)/g)].map((t) => Number(t[1]) * 60 + Number(t[2]));
+    let oneHour = 0;
     for (const { own, lesson } of lessons("time-interval", 60)) {
       const [a, b] = times(lesson.prompt);
       const [x, y] = times(own.prompt);
       expect(value(lesson.answer)).toBe(b - a);
+      if (y - x === 60) {
+        // Every example with a full hour in it says 60: a shorter one that crosses the hour.
+        expect(b - a).toBeLessThan(60);
+        expect(Math.floor(b / 60)).toBe(Math.floor(a / 60) + 1);
+        oneHour++;
+        continue;
+      }
       expect(b % 60 < a % 60).toBe(y % 60 < x % 60);
       expect(Math.floor(a / 60) === Math.floor(b / 60)).toBe(
         Math.floor(x / 60) === Math.floor(y / 60),
       );
     }
+    expect(oneHour).toBeGreaterThan(0);
   });
 });
 
