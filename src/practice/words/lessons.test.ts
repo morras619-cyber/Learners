@@ -91,11 +91,13 @@ describe("each lesson", () => {
     const [en, af] = [has(LESSONS_EN), has(LESSONS_AF)];
     // English verbs and plurals change with who and how many; Afrikaans verbs do not.
     expect([...en].filter((k) => !af.has(k)).sort()).toEqual([
+      "a-an 4-7",
       "agree 4-7",
       "gap-many 1-3",
       "gap-who 1-3",
       "plural-y 1-3",
       "plural-y 4-7",
+      "self-word 4-7",
       "time-verb 4-7",
     ]);
     expect([...af].filter((k) => !en.has(k))).toEqual([

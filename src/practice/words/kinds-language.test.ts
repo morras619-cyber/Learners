@@ -97,6 +97,7 @@ describe("languageAsk", () => {
       "the kind of clause",
       ask({ language: "af", prompt: "'Ek slaap as ek moeg is.' Watter soort bysin is dit?" }),
     ],
+    ["myself, only said louder", gap("en", "We made the cake ___.", ["ourselves", "us", "our"])],
     ["the young grades", { ...gap("en", "We ran ___ it rained.", ["because", "or"]), grade: 3 }],
   ])("is not sure about %s", (_, q) => {
     expect(languageAsk(q)).toBeNull();
@@ -168,5 +169,69 @@ describe("next to every question", () => {
       .flatMap((l) => l.steps)
       .flatMap((s) => (s.act?.kind === "try" ? [s.act.cards.findIndex((c) => c.fits)] : []));
     expect(places.filter((p) => p === 0).length / places.length).toBeLessThan(0.5);
+  });
+
+  // ---- the four checks of the first independent review (26 December 2026)
+  const lines = (l: (typeof found)[number]["lessons"][number]) => textOf(l).toLowerCase();
+
+  it("a comparison never uses a picture of the child's own question", () => {
+    // The thing it is compared with: "is a beehive", "like honey", "soos 'n mas".
+    const thing = /\b(?:is|was|were|like|soos)\b (?:an?|'n|the|die)? ?(?:\w+ )?(\p{L}{4,})['.,]/iu;
+    let seen = 0;
+    for (const { q, kind, lessons } of found) {
+      const own = kind === "image" ? thing.exec(q.prompt)?.[1].toLowerCase() : undefined;
+      if (!own) continue;
+      seen++;
+      expect(lessons.length, q.prompt).toBeGreaterThan(0);
+      for (const l of lessons) expect(lines(l).split(/[^\p{L}]+/u), q.prompt).not.toContain(own);
+    }
+    expect(seen).toBeGreaterThan(8);
+  });
+
+  it("'What a ...!' is never the pattern of the example", () => {
+    const start = (s: string) => s.toLowerCase().split(/\s+/).slice(0, 2).join(" ");
+    for (const { q, lessons } of found) {
+      if (languageAsk(q)?.kind !== "sentence-job" || languageAsk(q)?.ask !== "!") continue;
+      const own = [q.prompt, ...q.right].map(start);
+      for (const l of lessons) for (const c of cardsOf(l)) expect(own).not.toContain(start(c.text));
+    }
+  });
+
+  it("the rule for the consonants in the middle never throws out the right split", () => {
+    /** What the lesson says: one goes on, two part, but a second l or r stays with its partner. */
+    const breaks = (word: string, language: "en" | "af") => {
+      const vowels = language === "en" ? /[aeiouy]/ : /[aeiouyêëéïôöûü]/;
+      const pieces = word.split("-");
+      return pieces.slice(1).some((next, i) => {
+        const end = /[^aeiouyêëéïôöûü]*$/.exec(pieces[i])![0];
+        const begin = /^[^aeiouyêëéïôöûü]*/.exec(next)![0];
+        if (!vowels.test(pieces[i]) || !vowels.test(next)) return true;
+        const middle = end + begin;
+        if (middle.length !== 2) return false;
+        // Two letters for one sound (elephant) stay together as well.
+        const stays = /^([bdfgkptc][lr]|[pst]h|ch)$/.test(middle);
+        return stays ? end !== "" : end.length !== 1;
+      });
+    };
+    expect(breaks("bib-li-o-teek", "af")).toBe(true);
+    expect(breaks("ba-sket", "en")).toBe(true);
+    let seen = 0;
+    for (const { q } of found) {
+      const a = languageAsk(q);
+      if (a?.kind !== "split-word" || a.ask !== "split") continue;
+      seen++;
+      expect(breaks(q.right[0], q.language), q.right[0]).toBe(false);
+    }
+    expect(seen).toBeGreaterThan(20);
+    const af = LANGUAGE_LESSONS_AF.filter((l) => l.kind === "split-word").map(lines);
+    expect(af.some((t) => t.includes("met l of r agteraan"))).toBe(true);
+  });
+
+  it("'as soft as ___' asks what fits, not what it means", () => {
+    for (const { q, kind } of found)
+      if (/\bas \w+ as\b.*___|\bso \p{L}+ soos\b.*___/u.test(q.prompt)) {
+        expect(kind, q.prompt).toBe("image");
+        expect(languageAsk(q)!.ask, q.prompt).toBe("finish");
+      }
   });
 });

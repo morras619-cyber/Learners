@@ -48,6 +48,8 @@ const FEW_ANSWERS: WordKind[] = [
   "clauses",
   "who-does",
   "split-word",
+  "a-an",
+  "self-word",
 ];
 
 /**

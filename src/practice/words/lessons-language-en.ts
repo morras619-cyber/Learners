@@ -30,13 +30,21 @@ const both =
 const askSimile = asks("name simile", "find simile");
 const askOther = (q: Ask) => !askSimile(q);
 const figureTests: WordStep = tell(
-  "Three questions find it. Ask them one by one.",
+  "Three questions find it. Start at the top. Stop at the first yes.",
   "Does it compare with [like] or [as]? → simile",
   "Does it say one thing [IS] another? → metaphor",
   "Does a thing [act like a person]? → personification",
 );
-const figureEnd = tell("Now you. Ask the three questions. Which one gets a yes?");
+const figureEnd = tell(
+  "Now you. Ask the three questions about each sentence you see. Stop at the first yes.",
+);
 
+/** The other way round: from the plain meaning to the picture. */
+const plainFirst = (line: string, cards: Card[], ...pictures: string[]): WordStep[] => [
+  keep(line, "Another way: say it in plain words first. What does this really tell you?", cards),
+  tell("Now look how the picture was added to the plain words.", ...pictures),
+  tell("Now you. Find the plain meaning. Then see how the picture was added."),
+];
 const figure: WordLesson[] = [
   {
     kind: "figure",
@@ -81,26 +89,16 @@ const figure: WordLesson[] = [
       ),
       figureEnd,
     ],
-    another: [
-      tryOut(
-        "Another way: say it in plain words first. What does 'Sizwe ran like the wind' mean?",
-        [
-          card(
-            "Sizwe ran very fast.",
-            true,
-            "That is the plain meaning. 'The wind' is the picture.",
-          ),
-          card("It was windy.", false, "That takes the words too exactly. It is about how he ran."),
-        ],
-      ),
-      tell(
-        "Now look how the picture was added to the plain words.",
-        "ran [like the] wind → simile",
-        "[was the] wind → metaphor",
-        "the wind [raced] → personification",
-      ),
-      tell("Now you. Find the plain meaning. Then see how the picture was added."),
-    ],
+    another: plainFirst(
+      "Sizwe ran like the wind.",
+      [
+        card("Sizwe ran very fast.", true, "That is the plain meaning. 'The wind' is the picture."),
+        card("It was windy.", false, "That takes the words too exactly. It is about how he ran."),
+      ],
+      "ran [like the] wind → simile",
+      "[was the] wind → metaphor",
+      "the wind [raced] → personification",
+    ),
   },
   {
     kind: "figure",
@@ -141,6 +139,24 @@ const figure: WordLesson[] = [
       ]),
       figureEnd,
     ],
+    another: plainFirst(
+      "The old gate groaned.",
+      [
+        card(
+          "The gate made a low noise.",
+          true,
+          "That is what really happened. The groaning is the picture.",
+        ),
+        card(
+          "The gate was in pain.",
+          false,
+          "A gate feels nothing. That takes the words too exactly.",
+        ),
+      ],
+      "groaned [like] an old man → simile",
+      "[was] an old man → metaphor",
+      "the gate [groaned] → personification",
+    ),
   },
   {
     kind: "figure",
@@ -189,6 +205,20 @@ const figure: WordLesson[] = [
       ),
       figureEnd,
     ],
+    another: plainFirst(
+      "The news spread like spilt milk.",
+      [
+        card("Soon everybody knew.", true, "That is the plain meaning. The milk is the picture."),
+        card(
+          "Somebody dropped the milk.",
+          false,
+          "That takes the words too exactly. It is about the news.",
+        ),
+      ],
+      "spread [like] milk → simile",
+      "[was] a flood → metaphor",
+      "[knocked] on doors → personification",
+    ),
   },
   {
     kind: "figure",
@@ -229,16 +259,36 @@ const figure: WordLesson[] = [
       ]),
       figureEnd,
     ],
+    another: plainFirst(
+      "The exam was a mountain.",
+      [
+        card(
+          "The exam was very hard.",
+          true,
+          "That is the plain meaning. The mountain is the picture.",
+        ),
+        card(
+          "We wrote it on a hill.",
+          false,
+          "That takes the words too exactly. It is about how the exam felt.",
+        ),
+      ],
+      "felt [like] a mountain → simile",
+      "[was] a mountain → metaphor",
+      "the exam [stared] at me → personification",
+    ),
   },
 ];
 
 // ---- the meaning of a word in a text
+/** The word is asked as it is used here: it may have another meaning the child knows better. */
+const twoMeanings = both(older, (q) => /\bhere\b|in this sentence|mean in '/i.test(q.prompt));
 const wordMeaning: WordLesson[] = [
   {
     kind: "word-meaning",
     band: "4-7",
     prompt: "What does 'clutched' mean?",
-    when: young,
+    when: (q) => !twoMeanings(q),
     steps: [
       tell("Cover the word you do not know. Read what is around it.", "Gogo [ ... ] her bag."),
       inTheText("Which sentence shows best what Gogo did with her bag?", [
@@ -270,12 +320,33 @@ const wordMeaning: WordLesson[] = [
       ),
       tell("Now you. Find your clue. Then put each answer in the place of the word."),
     ],
+    another: [
+      tryOut("Another way: act it. You are Gogo in the full taxi. What do your hands do?", [
+        card(
+          "They hold on to the bag.",
+          true,
+          "Feel it: your fingers close. Now say in your own words what you did.",
+        ),
+        card(
+          "They wave to a friend.",
+          false,
+          "Then the bag hangs loose. But nobody could pull it away.",
+        ),
+        card(
+          "They look for money.",
+          false,
+          "Then the bag is open. That is not safe in a full taxi.",
+        ),
+      ]),
+      tell("Your own words are already the meaning.", "my hands [held on] → clutched"),
+      tell("Now you. Act it or picture it. Say it in your own words. Which answer comes nearest?"),
+    ],
   },
   {
     kind: "word-meaning",
     band: "4-7",
     prompt: "What does 'sound' mean here?",
-    when: older,
+    when: twoMeanings,
     steps: [
       tell(
         "You may know a word and still be caught. Many words have more than one meaning.",
@@ -309,6 +380,27 @@ const wordMeaning: WordLesson[] = [
       ),
       tell("Now you. Read what is around your word. Then try each answer in its place."),
     ],
+    another: [
+      tryOut("Another way: turn it around. The plan is NOT sound. What does the builder do?", [
+        card(
+          "He does not build with it.",
+          true,
+          "So a plan that is not sound is not safe. Now turn it back.",
+        ),
+        card("He starts at once.", false, "Then it would be a good plan. We said: not sound."),
+        card(
+          "He covers his ears.",
+          false,
+          "That is the noise meaning again. A plan makes no noise.",
+        ),
+      ]),
+      tell(
+        "Turn it back, and you have the meaning.",
+        "not sound → not safe",
+        "sound → [safe to use]",
+      ),
+      tell("Now you. Put 'not' in front of your word. What changes? Then turn it back."),
+    ],
   },
 ];
 
@@ -322,8 +414,8 @@ const sentenceJob: WordLesson[] = [
       tell(
         "Say it aloud and ask: what must the listener do?",
         "[answer] it → question",
-        "[do] it → command",
-        "[feel] it with me → exclamation",
+        "[do] it → command (imperative)",
+        "[feel] it with me, or watch out → exclamation",
         "just [know] it → statement",
       ),
       tryOut("The marks are gone. Which one waits for an answer?", [
@@ -341,12 +433,16 @@ const sentenceJob: WordLesson[] = [
       ]),
       tryOut("Which one bursts out with a strong feeling?", [
         card(
-          "What a mess this is",
+          "How heavy this bag is",
           true,
-          "It starts with 'what', but nobody must answer. It is an exclamation: it ends with !",
+          "You hear the feeling, and nobody must answer. It is an exclamation: it ends with !",
         ),
-        card("What is this", false, "Now somebody must answer. That is a question."),
-        card("The desk is not tidy", false, "It just tells you something. That is a statement."),
+        card(
+          "How heavy is this bag",
+          false,
+          "Now 'is' comes before 'this bag': somebody must answer. That is a question.",
+        ),
+        card("This bag is heavy", false, "It just tells you something. That is a statement."),
       ]),
       tell(
         "'Please' does not make a question. It makes a command polite.",
@@ -429,7 +525,7 @@ const timeVerb: WordLesson[] = [
     days: [
       card("Two days ago", true, "Two days ago is over, and so is 'drank'. They agree."),
       card("Next Sunday", false, "Next Sunday is still to come, but 'drank' is over. They clash."),
-      card("Soon", false, "'Soon' still has to come. 'Drank' is over."),
+      card("Later this week", false, "That still has to come. 'Drank' is over."),
     ],
   }),
   time({
@@ -451,7 +547,7 @@ const timeVerb: WordLesson[] = [
     ),
     frame2: "___ Gogo will buy a new stove.",
     days: [
-      card("One day", true, "One day still has to come, and 'will' points there too."),
+      card("Next winter", true, "Next winter still has to come, and 'will' points there too."),
       card("Yesterday", false, "Yesterday is over. 'Will' points the other way."),
       card("Last month", false, "That is over. Then we say: Gogo bought one."),
     ],
@@ -506,11 +602,14 @@ const wordParts: WordLesson[] = [
         ),
       ]),
       tell(
-        "Two checks for the stem. Sometimes one letter changed: lazi-ness, lazy.",
+        "Two checks after every cut. Both yes? Then try to cut again.",
         "1. Is it a [real word]?",
-        "2. Does it still have the [same meaning] inside?",
+        "2. Is the [meaning] still inside?",
+        "Sometimes a letter changed: lazi-ness → lazy",
       ),
-      tell("Now you. Peel the front, then the end. Do both checks."),
+      tell(
+        "Now you. Keep cutting, front and end. Stop when the next cut breaks the word or its meaning.",
+      ),
     ],
     another: [
       tryOut("Another way: think of its family. Which word belongs with 'replanted'?", [
@@ -542,7 +641,7 @@ const wordParts: WordLesson[] = [
         card("early in the day", false, "Then the sun is just up. Midday is at twelve o'clock."),
         card("every day", false, "Think of twelve o'clock. How far is the day then?"),
       ]),
-      tryOut("The same piece does the same job. So what does 'midweek' mean?", [
+      tryOut("The same piece mostly does the same job. So what does 'midweek' mean?", [
         card("in the middle of the week", true, "Like midday, but with a week. About Wednesday."),
         card("a short week", false, "'Mid-' says nothing about long or short."),
         card("after the week", false, "Midday is not after the day. So this does not fit."),
@@ -561,6 +660,34 @@ const wordParts: WordLesson[] = [
         ),
       ]),
       tell("Now you. Think of another word with that same piece. What do they share?"),
+    ],
+    another: [
+      keep(
+        "week → [mid]week",
+        "Another way: leave the piece off, then put it on. What did the piece change?",
+        [
+          card(
+            "Only the middle is meant.",
+            true,
+            "A week has seven days. With 'mid-' you think only of the middle ones.",
+          ),
+          card(
+            "The week gets longer.",
+            false,
+            "Midweek is a part of the week. It is shorter, not longer.",
+          ),
+          card(
+            "It is no week any more.",
+            false,
+            "A piece like 'non-' says no. Midweek is still in the week.",
+          ),
+        ],
+      ),
+      tell(
+        "What changes in the meaning is the job of the piece.",
+        "child → child[hood]: the time when you are a child",
+      ),
+      tell("Now you. Say your word with the piece. Then leave the piece off. What changed?"),
     ],
   },
 ];
@@ -602,6 +729,27 @@ const saying: WordLesson = {
       "[call it a day] = stop working",
     ),
     tell("Now you. Which answer takes the words too exactly? Then ask: when do people say this?"),
+  ],
+  another: [
+    tryOut("Another way: use it yourself. Who would say 'Let's call it a day'?", [
+      card(
+        "a team that has painted for nine hours",
+        true,
+        "They are tired and want to stop. The saying fits them.",
+      ),
+      card(
+        "a team that is just starting",
+        false,
+        "They want to begin. This saying is for the end of the work.",
+      ),
+      card(
+        "a boy who forgot which day it is",
+        false,
+        "He needs the name of a day. The saying is not about that.",
+      ),
+    ]),
+    tell("If you can use a saying in your own life, you know what it means."),
+    tell("Now you. Who would say your saying, and when? What does that person want to tell you?"),
   ],
 };
 const proverb: WordLesson = {
@@ -654,38 +802,77 @@ const proverb: WordLesson = {
     tell("Now you. What happens in the picture? What advice stays if you take the picture away?"),
   ],
 };
-const image: WordLesson = {
-  kind: "image",
-  band: "4-7",
-  prompt: "'Before the concert the hall was a beehive.' What does this mean?",
-  when: asks("meaning"),
-  steps: [
-    tell("Two things are put side by side. Find them first.", "[the hall]  and  [a beehive]"),
-    keep("[the hall]  and  [a beehive]", "What do they share? Take what is true of both.", [
-      card("busy and humming", true, "Bees buzz and move all the time. A full hall does that too."),
-      card("full of honey", false, "True of a beehive. But there is no honey in the hall."),
-      card("has a stage", false, "True of a hall. A beehive has no stage."),
-    ]),
-    tryOut("Take what they share back to the sentence. What does it say?", [
-      card(
-        "Everybody was busy and talking.",
-        true,
-        "That is what the hall and the beehive share. That is the meaning.",
+const image: WordLesson[] = [
+  {
+    kind: "image",
+    band: "4-7",
+    prompt: "'At six in the morning our kitchen was a train station.' What does this mean?",
+    when: asks("meaning"),
+    steps: [
+      tell(
+        "Two things are put side by side. Find them first.",
+        "[our kitchen]  and  [a train station]",
       ),
-      card(
-        "Bees flew into the hall.",
-        false,
-        "That takes the words exactly. It is only a picture.",
+      keep(
+        "[our kitchen]  and  [a train station]",
+        "What do they share? Take what is true of both.",
+        [
+          card(
+            "people rush in and out",
+            true,
+            "True of a station all day. In a kitchen before school too.",
+          ),
+          card("trains stop there", false, "True of a station. No train stops in a kitchen."),
+          card("it has a stove", false, "True of a kitchen. A station does not need one."),
+        ],
       ),
-      card(
-        "It was quiet before the concert.",
-        false,
-        "Is a beehive quiet? No, so this cannot be shared.",
+      tryOut("Take what they share back to the sentence. What does it say?", [
+        card(
+          "Everybody was rushing about.",
+          true,
+          "That is what the kitchen and the station share. That is the meaning.",
+        ),
+        card(
+          "A train came into the kitchen.",
+          false,
+          "That takes the words exactly. It is only a picture.",
+        ),
+        card(
+          "Everybody was still asleep.",
+          false,
+          "Is a busy station asleep? No, so they cannot share this.",
+        ),
+      ]),
+      tell("Now you. Which two things are put together? What is true of both?"),
+    ],
+  },
+  {
+    kind: "image",
+    band: "4-7",
+    prompt: "The wet floor was as slippery as ___.",
+    when: asks("finish"),
+    steps: [
+      tell(
+        "Look at the word between 'as' and 'as'. That is what they share.",
+        "as [slippery] as ...",
       ),
-    ]),
-    tell("Now you. Which two things are put together? What is true of both?"),
-  ],
-};
+      tryOut(
+        "What is that also true of? Ask each time: is it slippery?",
+        [
+          card("soap", true, "Wet soap slides out of your hand. Slippery, just like the floor."),
+          card("sandpaper", false, "Sandpaper is rough. Your foot would stop."),
+          card("a chair", false, "You can sit on it, but nobody thinks of 'slippery'."),
+        ],
+        "The floor was as slippery as ___.",
+      ),
+      tell(
+        "The best choice is something everybody knows for that. Then they see the picture at once.",
+        "Everybody knows: wet soap is [slippery].",
+      ),
+      tell("Now you. Which word stands between 'as' and 'as'? What is that most true of?"),
+    ],
+  },
+];
 
 // ---- parts of a sentence
 const clauseNames = [
@@ -708,7 +895,11 @@ const clauses: WordLesson = {
         false,
         "What happened then? You wait for more. It cannot stand alone.",
       ),
-      card("Neo swept the yard.", true, "You wait for nothing more. It can stand alone."),
+      card(
+        "Neo swept the yard.",
+        true,
+        "You wait for nothing more. It can stand alone. That is the main clause.",
+      ),
     ]),
     tryOut("In which sentence can both parts stand alone?", [
       card(
@@ -727,7 +918,7 @@ const clauses: WordLesson = {
         "'Because it was dirty' waits for more. One part leans on the other: complex.",
       ),
     ]),
-    tell("So count the parts, then let each one stand alone.", ...clauseNames),
+    tell("Our sentence had one part that cannot stand alone. So it is complex.", ...clauseNames),
     tell("Now you. Find the verbs, cut the sentence, and say each part alone."),
   ],
   another: [
@@ -741,7 +932,7 @@ const clauses: WordLesson = {
       card(
         "And Zodwa washed the car, Neo swept the yard.",
         false,
-        "It breaks. 'And', 'but' and 'or' stay in the middle, between two equal parts: compound.",
+        "It breaks. 'And', 'but', 'or' and 'so' stay in the middle, between two equal parts: compound.",
       ),
     ]),
     tell("Now you. Is there a joining word? Can it move to the front with its part?"),
@@ -771,6 +962,11 @@ const whoDoes: WordLesson = {
       ),
       card("My aunt", false, "She is the one who sells. She does not get sold!"),
     ]),
+    tryOut("The subject is not always first. 'At six my aunt sells vetkoek.' Who sells?", [
+      card("my aunt", true, "She still does it. She is the subject."),
+      card("at six", false, "That tells when. Six o'clock sells nothing."),
+      card("vetkoek", false, "That is what she sells: the object."),
+    ]),
     tell(
       "The verb stands in the middle of your two questions.",
       "[who or what] + verb → subject",
@@ -787,7 +983,11 @@ const whoDoes: WordLesson = {
       ),
       card("My aunt", false, "'Them sells' is not right. 'She sells' is. So she is the subject."),
     ]),
-    tell("Little words show the job.", "[he, she, they] → subject", "[him, her, them] → object"),
+    tell(
+      "Little words show the job.",
+      "[he, she, they] → subject",
+      "[him, her, them] right after the verb → object",
+    ),
     tell("Now you. Try 'he' or 'they', then 'him' or 'them'. Which one fits there?"),
   ],
 };
@@ -905,9 +1105,9 @@ const abc: WordLesson[] = [
         ),
       ]),
       tell(
-        "Long or short does not count. Only the first letter that differs counts.",
-        "tra[p]",
-        "tra[y]",
+        "The first letter that differs counts, not the length. One word stops first? Then it comes first.",
+        "tra[p] → tra[y]",
+        "car → car[t]",
       ),
       tell("Now you. Put your finger on the first letter that is not the same."),
     ],
@@ -945,7 +1145,7 @@ const abc: WordLesson[] = [
 // ---- syllables
 const countParts: WordStep = tell(
   "Say it slowly. Put a hand under your chin: it drops once for each part.",
-  "cat · er · pil · lar",
+  "caterpillar",
 );
 const splitWord: WordLesson[] = [
   {
@@ -967,6 +1167,28 @@ const splitWord: WordLesson[] = [
         "r[oo]f · t[o]p → 2 parts",
       ),
       tell("Now you. Say your word slowly, hand under your chin. Count the drops."),
+    ],
+    another: [
+      tell("Another way: do not feel the beats. Look for the vowel sounds.", "c[a]t[er]p[i]ll[ar]"),
+      tryOut(
+        "Two vowels next to each other often make one sound. How many vowel sounds has 'raincoat'?",
+        [
+          card(
+            "two sounds",
+            true,
+            "'Ai' is one sound and 'oa' is one sound. So two parts: rain, coat.",
+          ),
+          card(
+            "four sounds",
+            false,
+            "You counted four vowel letters. Say it aloud: you hear only two sounds.",
+          ),
+          card("eight sounds", false, "Those are all the letters. Count only the vowel sounds."),
+        ],
+      ),
+      tell(
+        "Now you. Say the word and count the vowel sounds. A silent e, as in 'cake', does not count.",
+      ),
     ],
   },
   {
@@ -991,7 +1213,12 @@ const splitWord: WordLesson[] = [
         card("hamm-er", false, "Both went to one side. Let each side have one."),
       ]),
       tell("So listen first, then look at the letters in the middle.", "na[p-k]in", "ha[m-m]er"),
-      tell("Now you. Clap the beats. Then say each piece aloud. Can you say them all?"),
+      tell(
+        "Now check the first piece. It must sound as it does in the word.",
+        "[sis]-ter",
+        "si-ster → 'si' sounds like 'sigh'",
+      ),
+      tell("Now you. Clap the beats. Say each piece. Does the first one still sound right?"),
     ],
   },
 ];
@@ -1080,10 +1307,22 @@ const compare: WordLesson = {
       ],
       "Of the ten pots this one is the ___.",
     ),
-    tell("A few words change completely, like 'good' and 'bad'. Those you learn by heart."),
+    tell(
+      "A few words change completely. Look at the end: -st still means one above all the others.",
+      "little → less → lea[st]",
+      "far → furth[er] → furth[est]",
+    ),
     tell("Now you. Do you compare with one other, or with all the others?"),
   ],
 };
+const jobs = [
+  "a reason → because",
+  "a result → so",
+  "a surprise or a difference → but",
+  "a choice → or",
+  "a time → when, until",
+  "a purpose → so that",
+];
 const joining: WordLesson = {
   kind: "joining",
   band: "4-7",
@@ -1099,32 +1338,24 @@ const joining: WordLesson = {
       card(
         "No, it surprises me.",
         true,
-        "With a cold you expect bad singing. The second part turns it around.",
+        "With a cold you expect bad singing. So the second part surprises you.",
       ),
       card("Yes, the cold helped him.", false, "A cold makes singing harder, not easier."),
       card("He had to choose.", false, "Nothing here lets him choose one of two things."),
     ]),
     tryOut(
-      "Which word shows that turn? Try them all.",
+      "Which word shows that surprise? Try them all.",
       [
         card("but", true, "'But' warns you: here comes something you did not expect."),
-        card(
-          "because",
-          false,
-          "'Because' brings a reason. He did not have a cold through singing.",
-        ),
+        card("because", false, "'Because' brings a reason. Singing does not give anybody a cold."),
         card("or", false, "'Or' gives a choice. Both things happened here."),
       ],
       "Kagiso had a cold, ___ he sang beautifully.",
     ),
+    tell("Each joining word does its own job.", ...jobs),
     tell(
-      "Each joining word does its own job.",
-      "a reason → because",
-      "a result → so",
-      "a turn → but",
-      "a choice → or",
+      "Now you. What does the second part give: reason, result, surprise, choice, time or purpose?",
     ),
-    tell("Now you. What does the second part give: a reason, a result, a turn, a choice, a time?"),
   ],
 };
 const joiningBut: WordLesson = {
@@ -1152,14 +1383,10 @@ const joiningBut: WordLesson = {
       ],
       "The tap was broken, ___ we fetched water.",
     ),
+    tell("Each joining word does its own job.", ...jobs),
     tell(
-      "Each joining word does its own job.",
-      "a reason → because",
-      "a result → so",
-      "a turn → but",
-      "a choice → or",
+      "Now you. What does the second part give: reason, result, surprise, choice, time or purpose?",
     ),
-    tell("Now you. Is the second part a reason, a result, a turn or a choice?"),
   ],
 };
 const passive: WordLesson[] = [
@@ -1170,7 +1397,7 @@ const passive: WordLesson[] = [
     when: asks("passive", "judge"),
     steps: [
       tell(
-        "First see what happens. Somebody does it, and something gets it.",
+        "First see what happens. One does something, and it happens to the other.",
         "The goat [ate] the mealies.",
       ),
       keep("The goat [ate] the mealies.", "What gets eaten?", [
@@ -1200,11 +1427,11 @@ const passive: WordLesson[] = [
       ),
       tell(
         "So three things must be right.",
-        "What gets it [comes first]",
+        "What it happens to [comes first]",
         "was or were + verb + [by] + who does it",
         "The [time] stays the same",
       ),
-      tell("Now you. Who does it, and what gets it? Which one stands first?"),
+      tell("Now you. Who does it, and what does it happen to? Which one stands first?"),
     ],
   },
   {
@@ -1321,6 +1548,256 @@ const mainIdea: WordLesson = {
   ],
 };
 
+// ---- a or an
+const aOrAn: WordLesson = {
+  kind: "a-an",
+  band: "4-7",
+  prompt: "Which words take 'an', and which take 'a'?",
+  steps: [
+    tell(
+      "Do not look at the first letter. Say the word aloud and listen to its first sound.",
+      "[?] umbrella",
+      "[?] unicorn",
+    ),
+    tryOut("Which word starts with an open sound, like a, e, i, o or u?", [
+      card("umbrella", true, "You say 'uh': an open sound. So: an umbrella. That is easy to say."),
+      card(
+        "unicorn",
+        false,
+        "It is written with u, but you say 'yoo'. That is a y sound. So: a unicorn.",
+      ),
+      card("blanket", false, "It starts with the sound b. Your lips close. So: a blanket."),
+    ]),
+    tryOut("The same test with h. Where do you NOT hear the h?", [
+      card("honest man", true, "You say 'onest'. The first sound is open. So: an honest man."),
+      card("hat", false, "You hear the h. So: a hat."),
+      card("happy child", false, "You hear the h. So: a happy child."),
+    ]),
+    tell(
+      "The word right after the gap decides, even if it is not the noun.",
+      "open sound → [an]:  an old bus",
+      "any other sound → [a]:  a red apple",
+    ),
+    tell("Now you. Say the word right after the gap. Is its first sound open or not?"),
+  ],
+};
+
+// ---- himself, herself
+const selfWord = (e: {
+  who: string;
+  he: string;
+  him: string;
+  self: string;
+  wrong: string;
+  wrongWhy: string;
+  not: (right: string) => boolean;
+}): WordLesson => ({
+  kind: "self-word",
+  band: "4-7",
+  prompt: `${e.who} cut ___ with the bread knife.`,
+  when: (q) => e.not(q.right[0].toLowerCase()),
+  steps: [
+    tell("Ask two things: who does it, and who does it happen to?", `[${e.who}] cut ...`),
+    keep(
+      `${e.who} cut ___ with the bread knife.`,
+      `Nobody else was in the kitchen. Who got hurt?`,
+      [
+        card(
+          e.who,
+          true,
+          `${e.who} did the cutting, and ${e.who} got hurt. The same person both times.`,
+        ),
+        card("a friend", false, "Nobody else was there. So it cannot be a friend."),
+      ],
+    ),
+    tryOut(
+      "Try each word. Which one points back to the same person?",
+      [
+        card(e.self, true, `It points back to ${e.who}. The same person did it and got hurt.`),
+        card(
+          e.him,
+          false,
+          `Then ${e.he} cut somebody else. '${e.him[0].toUpperCase()}${e.him.slice(1)}' points to another person.`,
+        ),
+        card(e.wrong, false, e.wrongWhy),
+      ],
+      `${e.who} cut ___ with the knife.`,
+    ),
+    tell(
+      "The same person twice? Then use the word with -self or -selves.",
+      "he → himself,  she → herself,  it → itself",
+      "I → myself,  we → ourselves,  they → themselves",
+    ),
+    tell("Now you. Who does it, and who does it happen to? Is that the same person or animal?"),
+  ],
+});
+const selfWords: WordLesson[] = [
+  selfWord({
+    who: "Uncle Dan",
+    he: "he",
+    him: "him",
+    self: "himself",
+    wrong: "hisself",
+    wrongWhy: "Some people say this. In school English it is built from 'him'.",
+    not: (right) => right !== "himself",
+  }),
+  selfWord({
+    who: "Aunt Rose",
+    he: "she",
+    him: "her",
+    self: "herself",
+    wrong: "sheself",
+    wrongWhy: "This word does not exist. It is built from 'her', not from 'she'.",
+    not: (right) => right === "himself",
+  }),
+];
+
+// ---- capital letters, quotation marks
+const capitals: WordLesson = {
+  kind: "capitals",
+  band: "4-7",
+  prompt: "'in march our dog wagter ran away.' Which words need a capital letter?",
+  steps: [
+    tell(
+      "Ask of each word: is it the first word, or the special name of one?",
+      "in march our dog wagter ran away.",
+    ),
+    keep(
+      "in march our dog wagter ran away.",
+      "Test each word. Which ones need a capital letter? There are three.",
+      [
+        card("in", true, "It is the first word of the sentence. That always gets one: In."),
+        card("march", true, "It is the name of one month. English gives it a capital: March."),
+        card("dog", false, "Any dog is a dog. It is not a special name."),
+        card("wagter", true, "That is the name of this one dog. So: Wagter."),
+      ],
+    ),
+    tryOut("Try it with places. Which one is a special name?", [
+      card("limpopo", true, "Only one province is called that. So: Limpopo."),
+      card("province", false, "There are nine of them. It is not a special name."),
+      card(
+        "mountain",
+        false,
+        "There are many. But one mountain can have its own name, with capitals.",
+      ),
+    ]),
+    tell("Now you. Is it the first word? Is it the special name of a person, place, day or month?"),
+  ],
+};
+const quotes: WordLesson = {
+  kind: "quotes",
+  band: "4-7",
+  prompt: "Wait for me said Naledi. Where do the quotation marks go?",
+  steps: [
+    tell(
+      "Think of a speech bubble. Only what comes out of the mouth goes in it.",
+      "Naledi: ( ... )",
+    ),
+    tryOut("What did Naledi's friends hear her say?", [
+      card(
+        "Wait for me",
+        true,
+        "Those are her exact words. The marks go round them, like the bubble.",
+      ),
+      card("said Naledi", false, "She did not say that. The writer tells us who is speaking."),
+      card(
+        "Wait for me said Naledi",
+        false,
+        "Would she say her own name like that? Only the first part is hers.",
+      ),
+    ]),
+    tryOut("Which one puts the marks round her words only?", [
+      card(
+        '"Wait for me," said Naledi.',
+        true,
+        "The marks open before 'Wait' and close after the comma. Only her words are inside.",
+      ),
+      card(
+        '"Wait for me, said Naledi."',
+        false,
+        "Now 'said Naledi' is in the bubble too. She did not say that.",
+      ),
+      card(
+        'Wait for me, "said Naledi."',
+        false,
+        "Now the marks are round the writer's words. Hers are outside.",
+      ),
+    ]),
+    tell(
+      "The comma, question mark or exclamation mark of the spoken words stays inside.",
+      '"Wait for me[,]" said Naledi.',
+      '"Will you wait[?]" asked Naledi.',
+    ),
+    tell("Now you. Draw the bubble in your head. Which exact words are in it?"),
+  ],
+  another: [
+    tell("Another way: act it with a friend. One is the speaker, one is the storyteller."),
+    tryOut("'Hurry up, called Sipho, the taxi is here.' What does the storyteller read?", [
+      card(
+        "called Sipho",
+        true,
+        "Those words tell who speaks. So the marks close before them and open again after them.",
+      ),
+      card("Hurry up", false, "Sipho shouts that. It belongs to the speaker."),
+      card("the taxi is here", false, "Sipho says that too. It belongs to the speaker."),
+    ]),
+    tell(
+      "Everything the speaker reads stands inside the marks.",
+      '["Hurry up,"] called Sipho, ["the taxi is here."]',
+    ),
+    tell("Now you. Read it in two voices. The marks stand where the voice changes."),
+  ],
+};
+const negative: WordLesson = {
+  kind: "negative",
+  band: "4-7",
+  prompt: "Make this sentence negative: 'Lwazi eats fish.'",
+  when: asks("do"),
+  steps: [
+    tell(
+      "'Not' needs a helper in front of it. Which helper hides in the verb?",
+      "Lwazi [eats] = Lwazi [does eat]",
+      "They [eat] = They [do eat]",
+      "Lwazi [ate] = Lwazi [did eat]",
+    ),
+    keep("Lwazi eats fish.", "Take the helper out and put 'not' after it. Which one is right?", [
+      card(
+        "Lwazi does not eat fish.",
+        true,
+        "'Does' took the s with it. So the verb is plain again: eat.",
+      ),
+      card(
+        "Lwazi does not eats fish.",
+        false,
+        "The s is there twice: in 'does' and in 'eats'. Once is enough.",
+      ),
+      card(
+        "Lwazi not eats fish.",
+        false,
+        "'Not' stands alone here. It needs the helper 'does' in front.",
+      ),
+      card(
+        "Lwazi don't eat fish.",
+        false,
+        "'Don't' is 'do not'. With he, she or one name we use 'does'.",
+      ),
+    ]),
+    tryOut("Check it with a question. What is the short answer to 'Does he eat fish?'", [
+      card("No, he does not.", true, "The helper of the question comes back in the answer."),
+      card(
+        "No, he eats not.",
+        false,
+        "People spoke like that long ago. Today 'not' needs its helper.",
+      ),
+    ]),
+    tell(
+      "The helper shows the time and who. The verb after it stays plain.",
+      "[do / does / did] + not + plain verb",
+    ),
+    tell("Now you. Which helper hides in your verb: do, does or did?"),
+  ],
+};
+
 export const LANGUAGE_LESSONS_EN: WordLesson[] = mixed([
   ...figure,
   ...wordMeaning,
@@ -1329,7 +1806,7 @@ export const LANGUAGE_LESSONS_EN: WordLesson[] = mixed([
   ...wordParts,
   saying,
   proverb,
-  image,
+  ...image,
   clauses,
   whoDoes,
   ...agree,
@@ -1343,4 +1820,9 @@ export const LANGUAGE_LESSONS_EN: WordLesson[] = mixed([
   ...passive,
   factOpinion,
   mainIdea,
+  aOrAn,
+  ...selfWords,
+  capitals,
+  quotes,
+  negative,
 ]);

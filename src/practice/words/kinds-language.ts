@@ -31,6 +31,11 @@ export const LANGUAGE_KINDS = [
   "abc",
   "adj-form",
   "split-word",
+  "a-an",
+  "self-word",
+  "capitals",
+  "quotes",
+  "negative",
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };
@@ -101,6 +106,11 @@ function gapWords(q: Ask): LanguageAsk | null {
   }
 
   if (q.language === "en") {
+    // "We made the cake ourselves" only says it louder: the lesson's test does not fit that.
+    if (/\b(the|a|an) \w+ ___/.test(p) && /sel(f|ves)$/.test(right)) return null;
+    if (/sel(f|ves)$/.test(right)) return { kind: "self-word", ask: right };
+    if (o.includes("a") && o.includes("an") && /^an?$/.test(right))
+      return { kind: "a-an", ask: right };
     if (
       o.some((x) => /(er|est)$/.test(x)) &&
       /^(best|better|worst|worse|\w+er|\w+est)$/.test(right)
@@ -176,6 +186,10 @@ function byTerm(q: Ask): LanguageAsk | null {
   const targets = (q.targets ?? []).map((x) => lower(norm(x)));
   const right = lower(norm(q.right[0] ?? ""));
   const long = q.options.every((x) => x.trim().split(/\s+/).length >= 3);
+
+  // "Finish the simile: as soft as ___": what fits, not what it means.
+  if (one(q) && /\bas \w+ as\b.*___|\bso \p{L}+ soos\b.*___/u.test(p))
+    return { kind: "image", ask: "finish" };
 
   // ---- figures of speech
   if (one(q) && FIGURES.test(right) && o.filter((x) => FIGURES.test(x)).length >= 2)
@@ -256,6 +270,11 @@ function byTerm(q: Ask): LanguageAsk | null {
     const to = /\b(active|bedrywende)\b/.test(bare) ? "active" : "passive";
     return { kind: "passive", ask: tf ? "judge" : to };
   }
+  if (q.format === "choose_one" && long && /\b(negative|ontken\w*|negatiewe)\b/.test(bare)) {
+    if (q.language === "en")
+      return /\b(do|does|did)(n't| not)\b/.test(right) ? { kind: "negative", ask: "do" } : null;
+    return { kind: "negative", ask: /\b(niks|niemand|nooit)\b/.test(right) ? "word" : "nie" };
+  }
   const part =
     /\b(subject|onderwerp)\b/.test(bare) && !/subject line|agree|finite|onderwerpre/.test(bare)
       ? "subject"
@@ -331,6 +350,25 @@ function byTerm(q: Ask): LanguageAsk | null {
     )
   )
     return { kind: "sentence-job", ask: "all" };
+
+  // ---- marks
+  const speech = q.options.filter((x) => /["“].+["”]/.test(x)).length >= 2;
+  if (
+    (/\b(quotation marks|inverted commas|aanhalingstekens)\b/.test(bare) ||
+      (speech && /punctuat|leestekens/.test(bare))) &&
+    (one(q) || tf) &&
+    !q.passage &&
+    !/\b(why|hoekom|title of|hoofletter|storie)\b/.test(bare)
+  )
+    return { kind: "quotes", ask: tf ? "judge" : "find" };
+  if (
+    /\b(capital letters?|hoofletters?)\b/.test(bare) &&
+    pickish(q) &&
+    !q.passage &&
+    !long &&
+    !/\b(why|hoekom|waarom|effect|effek|leestekens|aanhalingstekens)\b/.test(bare)
+  )
+    return { kind: "capitals", ask: "find" };
 
   // ---- dictionary, syllables
   if (/\b(dictionary|alphabetical|alfabetiese|woordeboek)\b/.test(bare)) {
