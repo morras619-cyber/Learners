@@ -52,13 +52,13 @@ label (question 444). Nothing breaks.
 
 ## Evidence
 
-| Check                                                                                               | Result                                                                                                       |
-| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Read-only check against the hosted preview database                                                 | Runs on this exact version through #78; its result is posted on pull request #77 before the founder is asked |
-| Local rehearsal, four times, last on this exact version: today's version first, then this one on it | 39 migrations, none waiting. 59 tables compared: 107 rows added, 0 existing rows changed or removed          |
-| A made-up child's open teaching journey in the rehearsal                                            | Still open and unchanged                                                                                     |
-| Second run of the same version                                                                      | Recognised as unchanged, import skipped                                                                      |
-| Independent review of the whole version                                                             | Accepted with follow-ups; the follow-ups were corrected and reviewed again: accepted                         |
+| Check                                                                                               | Result                                                                                                                          |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Read-only check against the hosted preview database                                                 | Passed on this exact version (run 51899984116, 26 December, 05:00 UTC): no conflicts, 0 new or changed questions, 39 migrations |
+| Local rehearsal, four times, last on this exact version: today's version first, then this one on it | 39 migrations, none waiting. 59 tables compared: 107 rows added, 0 existing rows changed or removed                             |
+| A made-up child's open teaching journey in the rehearsal                                            | Still open and unchanged                                                                                                        |
+| Second run of the same version                                                                      | Recognised as unchanged, import skipped                                                                                         |
+| Independent review of the whole version                                                             | Accepted with follow-ups; the follow-ups were corrected and reviewed again: accepted                                            |
 
 ## Answers, marks, progress and accounts
 
