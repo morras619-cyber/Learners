@@ -20,11 +20,12 @@ import { ModeTag, SketchActivityTop, SketchFinish } from "@/components/sketch/Te
 import sk from "@/components/sketch/sketch.module.css";
 import { childTopicName } from "@/lib/topic-name";
 import { learnerOptions, topicTitles } from "@/curriculum/browse";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
+import { canChooseTest } from "@/exams/centre";
 import { topicsAfterTest } from "@/exams/after-test";
 import { repeatedInTests } from "@/exams/own-work";
 import { testResult, testView } from "@/exams/practice-test";
-import { checkSkips, openCheckToday } from "@/exams/where-are-we";
+import { checkSkips, openTestToday } from "@/exams/where-are-we";
 import { restingMessagesFor } from "@/i18n/resting";
 import { messagesFor, type Messages } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
@@ -164,10 +165,10 @@ function Review({ r, m }: { r: Result; m: Messages }) {
 async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const { learner, deviceId } = await requireChild();
   const { testId } = await params;
-  const db = getDb();
+  const db = getLearnerDb();
   // #95: a "Where are we?" check begun before never asks a skill that rests or was stopped today.
   const { allowDraftContent } = getConfig();
-  const taken = await openCheckToday(db, learner, testId, { allowDraftContent });
+  const taken = await openTestToday(db, learner, testId, { allowDraftContent });
   // Only this child's own tests; anything else is "not found".
   const view = await testView(db, learner.id, testId);
   // Nothing answered and nothing left to ask in it: it was taken away, so back to the calendar.

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { Buddy } from "@/components/kids/Buddy";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { rewardsHidden } from "@/lib/calm-rewards";
 import { requireChild } from "@/lib/child-session";
 import { BACKGROUNDS, backgroundFor, HATS } from "@/lib/outfits";
@@ -37,7 +37,7 @@ async function DressUp({ searchParams }: { searchParams: Promise<{ changed?: str
   const m = messagesFor(learner.language);
   const t = m.kids;
   const name = (key: string) => m.names[key] ?? key;
-  const xp = await totalXp(getDb(), learner.id);
+  const xp = await totalXp(getLearnerDb(), learner.id);
   const hat = learner.outfitHat ?? "none";
   const background = backgroundFor(learner.outfitBackground).key;
 

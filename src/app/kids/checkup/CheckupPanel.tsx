@@ -1,4 +1,4 @@
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { getConfig } from "@/lib/config";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
@@ -49,13 +49,13 @@ export async function CheckupPanel({
   /** Show the topic name (on the home page, where several topics could be listed). */
   showTitle?: string;
 }) {
-  const steps = await childSteps(getDb(), learner, topicId, {
+  const steps = await childSteps(getLearnerDb(), learner, topicId, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!steps) return null;
   const { d, cards, plans } = steps;
   // #95: without a skill that rests or was stopped today; the rest is asked as always.
-  const rests = await checkupRests(getDb(), learner, topicId, {
+  const rests = await checkupRests(getLearnerDb(), learner, topicId, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   const language = toLanguage(learner.language);

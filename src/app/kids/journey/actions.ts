@@ -7,7 +7,7 @@
  */
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import type { DxAnswerResult, DxHelpResult } from "@/diagnosis/checkup";
@@ -34,7 +34,7 @@ export async function stopJourneyAction(topicId: string, sessionId: string) {
     .object({ topicId: z.uuid(), sessionId: z.uuid() })
     .safeParse({ topicId, sessionId });
   if (!ids.success) notFound();
-  await stopJourneySitting(getDb(), learner.id, ids.data.sessionId);
+  await stopJourneySitting(getLearnerDb(), learner.id, ids.data.sessionId);
   redirect(`/kids/topics/${ids.data.topicId}`);
 }
 
@@ -44,7 +44,7 @@ export async function startJourneyAction(topicId: string, skillId: string) {
   if (!getConfig().teachingEngine) notFound();
   const ids = z.object({ topicId: z.uuid(), skillId: z.uuid() }).safeParse({ topicId, skillId });
   if (!ids.success) notFound();
-  const r = await startSkillSitting(getDb(), learner, ids.data.skillId);
+  const r = await startSkillSitting(getLearnerDb(), learner, ids.data.skillId);
   if (!r.ok) redirect(`/kids/topics/${ids.data.topicId}`);
   redirect(`/kids/journey/${r.sessionId}`);
 }
@@ -58,7 +58,7 @@ export async function startExtraPracticeAction(topicId: string, skillId: string)
   if (!getConfig().teachingEngine) notFound();
   const ids = z.object({ topicId: z.uuid(), skillId: z.uuid() }).safeParse({ topicId, skillId });
   if (!ids.success) notFound();
-  const r = await startExtraPractice(getDb(), learner, ids.data.skillId);
+  const r = await startExtraPractice(getLearnerDb(), learner, ids.data.skillId);
   if (!r.ok) redirect(`/kids/topics/${ids.data.topicId}`);
   redirect(`/kids/journey/${r.sessionId}`);
 }
@@ -80,10 +80,10 @@ export async function journeyAnswerAction(
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!getConfig().teachingEngine || !parsed.success) return { ok: false, reason: "not_found" };
-  const r = await submitJourneyAnswer(getDb(), learner, parsed.data);
+  const r = await submitJourneyAnswer(getLearnerDb(), learner, parsed.data);
   // Refused: it is on record already, or the sitting ended with it.
   if (parsed.data.resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
-    return answeredJourney(getDb(), learner.id, parsed.data);
+    return answeredJourney(getLearnerDb(), learner.id, parsed.data);
   return r;
 }
 
@@ -100,9 +100,9 @@ export async function journeyHelpAction(input: z.infer<typeof HelpInput>): Promi
   const { learner } = await requireChild();
   const parsed = HelpInput.safeParse(input);
   if (!getConfig().teachingEngine || !parsed.success) return { ok: false, reason: "not_found" };
-  const r = await submitJourneyHelp(getDb(), learner, parsed.data);
+  const r = await submitJourneyHelp(getLearnerDb(), learner, parsed.data);
   if (parsed.data.resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
-    return helpedJourney(getDb(), learner.id, parsed.data);
+    return helpedJourney(getLearnerDb(), learner.id, parsed.data);
   return r;
 }
 
@@ -110,7 +110,7 @@ export async function journeyHelpAction(input: z.infer<typeof HelpInput>): Promi
 export async function finishJourneyLessonAction(sessionId: string, explanation: number) {
   const { learner } = await requireChild();
   if (!getConfig().teachingEngine || !z.uuid().safeParse(sessionId).success) notFound();
-  await finishJourneyLesson(getDb(), learner, sessionId, Number(explanation));
+  await finishJourneyLesson(getLearnerDb(), learner, sessionId, Number(explanation));
   redirect(`/kids/journey/${sessionId}`);
 }
 
@@ -127,6 +127,6 @@ export async function pretendDayPassedAction(returnTo: string) {
   const { learner } = await requireChild();
   const back = PreviewReturn.safeParse(returnTo);
   if (!previewDayShiftOn() || !back.success) notFound();
-  await pretendDayPassed(getDb(), learner.id, { type: "learner" });
+  await pretendDayPassed(getLearnerDb(), learner.id, { type: "learner" });
   redirect(back.data);
 }

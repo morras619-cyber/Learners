@@ -5,6 +5,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import { takeOutHeld } from "@/curriculum/held-content";
 import { leaveOut } from "@/db/leave-out";
 import { restingObjectives } from "@/learning/planner/resting-skills";
 import { takeOut } from "@/practice/open-work";
@@ -37,7 +38,7 @@ export async function startCheckToday(
 ): Promise<{ testId: string; resumed: boolean } | null> {
   let offer = await checkOfferToday(db, learner, eventId, opts);
   if (offer?.continueId) {
-    if ((await openCheckToday(db, learner, offer.continueId, opts)) !== "ended")
+    if ((await openTestToday(db, learner, offer.continueId, opts)) !== "ended")
       return { testId: offer.continueId, resumed: true };
     offer = await checkOfferToday(db, learner, eventId, opts);
   }
@@ -53,11 +54,13 @@ export async function startCheckToday(
 }
 
 /**
- * A check under way, opened or answered now: what rests is taken out first (open-work.ts).
- * "ended": the question on the screen was one of those, so nothing is marked.
+ * A test under way, opened or answered now. Any test: a question no child may be asked any more
+ * (#114) is taken out first; a check: what rests too (open-work.ts). "ended": the question on the
+ * screen was one of those, so nothing is marked.
  */
-export async function openCheckToday(db: Db, learner: Learner, testId: string, opts: Opts) {
+export async function openTestToday(db: Db, learner: Learner, testId: string, opts: Opts) {
   if (!z.uuid().safeParse(testId).success) return "nothing";
+  if ((await takeOutHeld(db, learner.id, "test", testId, opts.now)) === "ended") return "ended";
   const t = await db.practiceTest.findFirst({
     where: { id: testId, learnerProfileId: learner.id, kind: "check", completedAt: null },
     select: { plan: true },

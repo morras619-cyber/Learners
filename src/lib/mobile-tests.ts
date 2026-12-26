@@ -13,7 +13,7 @@
  * shows (the parent's memo points are never sent to the child's phone).
  */
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
@@ -29,7 +29,7 @@ import {
   testView,
   topicsOfPlan,
 } from "@/exams/practice-test";
-import { checkSkips, openCheckToday, startCheckToday } from "@/exams/where-are-we";
+import { checkSkips, openTestToday, startCheckToday } from "@/exams/where-are-we";
 import { messagesFor } from "@/i18n";
 import { restingMessagesFor } from "@/i18n/resting";
 import { afterTestMessagesFor } from "@/i18n/after-test";
@@ -152,7 +152,7 @@ export async function mobileTests(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   return mobileJson(
-    await testsForChild(getDb(), auth.session.learner, getConfig().allowDraftContent),
+    await testsForChild(getLearnerDb(), auth.session.learner, getConfig().allowDraftContent),
   );
 }
 
@@ -170,7 +170,7 @@ export async function mobileStartTest(request: Request) {
   const kind = input.data.kind ?? "full";
   const learner = auth.session.learner;
   const allowDraftContent = getConfig().allowDraftContent;
-  const db = getDb();
+  const db = getLearnerDb();
   const resumed = (testId: string) =>
     mobileJson({ version: VERSION, testId, kind, resumed: true }, 200);
 
@@ -212,8 +212,8 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
   const testId = await testIdOf(ctx);
   if (!testId) return notFound();
   const { allowDraftContent } = getConfig();
-  await openCheckToday(getDb(), auth.session.learner, testId, { allowDraftContent });
-  const view = await testView(getDb(), auth.session.learner.id, testId);
+  await openTestToday(getLearnerDb(), auth.session.learner, testId, { allowDraftContent });
+  const view = await testView(getLearnerDb(), auth.session.learner.id, testId);
   if (!view) return notFound();
   const m = messagesFor(auth.session.learner.language);
   const current = view.current
@@ -244,10 +244,10 @@ export async function mobileTestAnswer(request: Request, ctx: Ctx) {
   if (!testId) return notFound();
   const input = Answer.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learnerId = auth.session.learner.id;
   const { allowDraftContent } = getConfig();
-  const taken = await openCheckToday(db, auth.session.learner, testId, { allowDraftContent });
+  const taken = await openTestToday(db, auth.session.learner, testId, { allowDraftContent });
   const result: Awaited<ReturnType<typeof submitTestAnswer>> =
     taken === "ended"
       ? { ok: false, reason: "not_found" }
@@ -271,13 +271,15 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const testId = await testIdOf(ctx);
   if (!testId) return notFound();
-  const r = await testResult(getDb(), auth.session.learner.id, testId);
+  const r = await testResult(getLearnerDb(), auth.session.learner.id, testId);
   if (!r) return mobileJson({ error: "not_finished" }, 404);
   // Stage 47: the "Where are we?" check shows no score and no answers (it only shapes the study
   // plan), exactly as the website's result page.
   if (r.kind === "check") {
     const { allowDraftContent } = getConfig();
-    const skips = await checkSkips(getDb(), auth.session.learner, testId, { allowDraftContent });
+    const skips = await checkSkips(getLearnerDb(), auth.session.learner, testId, {
+      allowDraftContent,
+    });
     return mobileJson({
       version: VERSION,
       id: r.id,
@@ -342,7 +344,7 @@ async function afterTest(
 ) {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) return null;
-  const db = getDb();
+  const db = getLearnerDb();
   const { learner } = session;
   const m = messagesFor(learner.language);
   const w = afterTestMessagesFor(learner.language);

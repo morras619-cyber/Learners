@@ -2,9 +2,9 @@
 
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { startPracticeTest, submitTestAnswer, type TestAnswerResult } from "@/exams/practice-test";
-import { openCheckToday, startCheckToday } from "@/exams/where-are-we";
+import { openTestToday, startCheckToday } from "@/exams/where-are-we";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { eventPracticeHeld } from "@/learning/planner/test-holds";
@@ -25,7 +25,7 @@ export async function startTestAction(eventId: string) {
   if (typeof eventId !== "string" || eventId.length > 64) notFound();
   await refuseHeld(learner, eventId);
   // startPracticeTest only uses the child's own calendar.
-  const id = await startPracticeTest(getDb(), learner, eventId, {
+  const id = await startPracticeTest(getLearnerDb(), learner, eventId, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!id) notFound();
@@ -41,7 +41,7 @@ export async function startCheckAction(eventId: string) {
   if (typeof eventId !== "string" || eventId.length > 64) notFound();
   const allowDraftContent = getConfig().allowDraftContent;
   // #95: without a skill that rests or was stopped today. Nothing to ask: back to the calendar.
-  const check = await startCheckToday(getDb(), learner, eventId, { allowDraftContent });
+  const check = await startCheckToday(getLearnerDb(), learner, eventId, { allowDraftContent });
   redirect(check ? `/kids/test/${check.testId}` : "/kids/calendar");
 }
 
@@ -62,9 +62,10 @@ export async function testAnswerAction(
   if (!parsed.success) return { ok: false, reason: "not_found" };
   const { allowDraftContent } = getConfig();
   if (
-    (await openCheckToday(getDb(), learner, parsed.data.testId, { allowDraftContent })) === "ended"
+    (await openTestToday(getLearnerDb(), learner, parsed.data.testId, { allowDraftContent })) ===
+    "ended"
   )
     return { ok: false, reason: "not_found" };
   // submitTestAnswer checks the test belongs to THIS child.
-  return submitTestAnswer(getDb(), learner.id, parsed.data);
+  return submitTestAnswer(getLearnerDb(), learner.id, parsed.data);
 }

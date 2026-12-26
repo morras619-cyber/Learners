@@ -19,7 +19,7 @@
  * docs/mobile/integration/02-mobile-api-contracts.md.
  */
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import type { Db } from "@/db/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import {
@@ -216,7 +216,7 @@ export async function mobileTopicSteps(request: Request, ctx: Params<"topicId">)
   const topicId = await uuidParam(ctx, "topicId");
   if (!topicId) return notFound();
   const r = await childTopicSteps(
-    getDb(),
+    getLearnerDb(),
     auth.session.learner,
     topicId,
     getConfig().allowDraftContent,
@@ -233,7 +233,7 @@ export async function mobileStartCheckup(request: Request) {
   if (!auth.ok) return auth.response;
   const input = StartCheckup.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const { topicId } = input.data;
   const before = await checkupStatus(db, learner.id, topicId);
@@ -258,7 +258,7 @@ export async function mobileStartStep(request: Request, ctx: Params<"topicId">) 
   if (!topicId) return notFound();
   const input = Step.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const { skillId, kind } = input.data;
   // A skill the teaching engine teaches has no separate steps (its journey card instead).
@@ -276,7 +276,9 @@ export async function mobileStartStep(request: Request, ctx: Params<"topicId">) 
 /** A topic's name as this child reads it. */
 async function topicTitleFor(learner: MobileLearner, topicId: string) {
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
-  return childTopicName(learner)((await topicTitles(getDb(), [topicId], opts)).get(topicId) ?? "");
+  return childTopicName(learner)(
+    (await topicTitles(getLearnerDb(), [topicId], opts)).get(topicId) ?? "",
+  );
 }
 
 /** GET checkups/{sessionId}: the current question (never its answer), progress and open help. */
@@ -287,19 +289,21 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
   if (!sessionId) return notFound();
   const { learner } = auth.session;
   // #95: a skill that rests or was stopped today is not asked, also in a check-up begun before.
-  const today = await openCheckupToday(getDb(), learner, sessionId, {
+  const today = await openCheckupToday(getLearnerDb(), learner, sessionId, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (today.waits) return refused("not_available");
-  const view = await dxView(getDb(), learner.id, sessionId);
+  const view = await dxView(getLearnerDb(), learner.id, sessionId);
   if (!view) return notFound();
   const { language } = learner;
   // The last screen in the website's own words; a check-up's never says how it went.
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   const ended = !view.current;
   const after =
-    ended && view.kind === "checkup" ? await afterEnd(getDb(), learner, view, opts) : undefined;
-  const end = ended ? await stepEnd(getDb(), learner, view, opts, after) : null;
+    ended && view.kind === "checkup"
+      ? await afterEnd(getLearnerDb(), learner, view, opts)
+      : undefined;
+  const end = ended ? await stepEnd(getLearnerDb(), learner, view, opts, after) : null;
   return mobileJson({
     version: VERSION,
     sessionId: view.sessionId,
@@ -414,7 +418,7 @@ export async function mobileCheckupAnswer(request: Request, ctx: Params<"session
   if (!sessionId) return notFound();
   const input = Answer.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const language = learner.language;
   const opts = { allowDraftContent: getConfig().allowDraftContent };
@@ -478,7 +482,7 @@ export async function mobileCheckupHelp(request: Request, ctx: Params<"sessionId
   if (!sessionId) return notFound();
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   const today = await openCheckupToday(db, learner, sessionId, opts);
@@ -525,7 +529,7 @@ export async function mobileCheckupReason(request: Request, ctx: Params<"session
   if (!sessionId) return notFound();
   const input = Reason.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const r = await recordCheckupReason(getDb(), auth.session.learner.id, {
+  const r = await recordCheckupReason(getLearnerDb(), auth.session.learner.id, {
     sessionId,
     ...input.data,
   });
@@ -580,7 +584,7 @@ export async function mobileLesson(request: Request, ctx: Params<"skillId">) {
   if (!skillId) return notFound();
   const asked = new URL(request.url).searchParams.get("way") === "2" ? 2 : 1;
   const learner = auth.session.learner;
-  const db = getDb();
+  const db = getLearnerDb();
   // A-B51-3 (G6; off unless B51_SLICE1): never an explanation that failed for this child.
   const way = await lessonWay(db, learner.id, skillId, asked);
   if (way === null) return refused("not_available");
@@ -612,7 +616,7 @@ export async function mobileLessonDone(request: Request, ctx: Params<"skillId">)
   if (!skillId) return notFound();
   const input = LessonDone.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const allowDraftContent = getConfig().allowDraftContent;
   // The lesson really shown: a skill without a second explanation shows the first one.

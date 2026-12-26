@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import {
@@ -25,7 +25,7 @@ export async function startPracticeAction(topicId: string) {
   const { learner } = await requireChild();
   const topic = Id.parse(topicId);
   // #98: never a skill the child stopped for today. Nothing left: the topic's page says so kindly.
-  const id = await startOwnPractice(getDb(), learner, topic, {
+  const id = await startOwnPractice(getLearnerDb(), learner, topic, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
@@ -40,7 +40,7 @@ export async function startQuickAction(subjectCode: string) {
   const { learner } = await requireChild();
   const code = Code.parse(subjectCode);
   const id = await startQuick(
-    getDb(),
+    getLearnerDb(),
     learner,
     code,
     await restedOpts(learner, { subjects: [code] }),
@@ -52,21 +52,21 @@ export async function startMemoryAction(subjectCode: string) {
   const { learner } = await requireChild();
   const code = Code.parse(subjectCode);
   const opts = await restedOpts(learner, { subjects: [code] });
-  const id = await startMemory(getDb(), learner, { subjectCode: code }, opts);
+  const id = await startMemory(getLearnerDb(), learner, { subjectCode: code }, opts);
   redirect(id ? `/kids/practice/${id}` : `/kids/subjects/${encodeURIComponent(code)}`);
 }
 
 export async function startMasteryAction(topicId: string) {
   const { learner } = await requireChild();
   const topic = Id.parse(topicId);
-  const id = await startMastery(getDb(), learner, topic, await restedOpts(learner, topic));
+  const id = await startMastery(getLearnerDb(), learner, topic, await restedOpts(learner, topic));
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
 }
 
 export async function startPuzzlesAction(topicId: string) {
   const { learner } = await requireChild();
   const topic = Id.parse(topicId);
-  const id = await startOwnPuzzles(getDb(), learner, topic, {
+  const id = await startOwnPuzzles(getLearnerDb(), learner, topic, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
@@ -89,7 +89,8 @@ async function ownSteps(learnerId: string, at: At, r: HelpResult): Promise<HelpR
 async function ownSteps(learnerId: string, at: At, r: AnswerResult | HelpResult) {
   if (!r.ok) return r;
   const opts = { drafts: getConfig().allowDraftContent };
-  const teach = <T extends Explained>(x: T) => ownQuestionSteps(getDb(), learnerId, at, x, opts);
+  const teach = <T extends Explained>(x: T) =>
+    ownQuestionSteps(getLearnerDb(), learnerId, at, x, opts);
   const help = r.help?.step === "twin" ? { ...r.help, first: await teach(r.help.first) } : r.help;
   // Only the steps change; the rest of the result stays as it was.
   if ("explained" in r) return { ...r, help, explained: await teach(r.explained) };
@@ -110,11 +111,11 @@ async function withLesson<T extends AnswerResult | HelpResult>(
   const { allowDraftContent: drafts, intelligentHome } = getConfig();
   if (r.help.step === "again")
     return intelligentHome
-      ? { ...r, firstMove: await firstMoveFor(getDb(), learnerId, at.sessionId, { drafts }) }
+      ? { ...r, firstMove: await firstMoveFor(getLearnerDb(), learnerId, at.sessionId, { drafts }) }
       : r;
   return {
     ...r,
-    twinLesson: await wordLessonOffered(getDb(), learnerId, at.sessionId, { drafts }),
+    twinLesson: await wordLessonOffered(getLearnerDb(), learnerId, at.sessionId, { drafts }),
   };
 }
 
@@ -126,13 +127,13 @@ export async function answerAction(
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // #98: a round that still asks what the child stopped today waits (another tab, or a round left
   // open): nothing is marked, and the page then goes back to the topic.
-  const waits = await waitsToday(getDb(), learner, parsed.data.sessionId);
+  const waits = await waitsToday(getLearnerDb(), learner, parsed.data.sessionId);
   if (waits && !parsed.data.resend) return { ok: false, reason: "not_found" };
   // submitAnswer checks the session belongs to THIS child.
   const r: AnswerResult = waits
     ? { ok: false, reason: "not_found" }
     : await submitAnswer(
-        await withFairTwins(getDb(), learner.id, parsed.data),
+        await withFairTwins(getLearnerDb(), learner.id, parsed.data),
         learner.id,
         parsed.data,
       );
@@ -142,7 +143,7 @@ export async function answerAction(
     return ownSteps(
       learner.id,
       parsed.data,
-      await answeredResult(getDb(), learner.id, sessionId, index, answer),
+      await answeredResult(getLearnerDb(), learner.id, sessionId, index, answer),
     );
   return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));
 }
@@ -151,18 +152,22 @@ export async function answerAction(
 export async function wordLessonAction(sessionId: string) {
   const { learner } = await requireChild();
   if (typeof sessionId !== "string" || sessionId.length > 64) return null;
-  if (await waitsToday(getDb(), learner, sessionId)) return null;
+  if (await waitsToday(getLearnerDb(), learner, sessionId)) return null;
   // openWordLesson checks the session belongs to THIS child and records that they had help.
-  return openWordLesson(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
+  return openWordLesson(getLearnerDb(), learner.id, sessionId, {
+    drafts: getConfig().allowDraftContent,
+  });
 }
 
 /** "Show me how": a worked example like the current question (never the question itself). */
 export async function tutorExampleAction(sessionId: string) {
   const { learner } = await requireChild();
   if (typeof sessionId !== "string" || sessionId.length > 64) return null;
-  if (await waitsToday(getDb(), learner, sessionId)) return null;
+  if (await waitsToday(getLearnerDb(), learner, sessionId)) return null;
   // showMeHow checks the session belongs to THIS child.
-  return showMeHow(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
+  return showMeHow(getLearnerDb(), learner.id, sessionId, {
+    drafts: getConfig().allowDraftContent,
+  });
 }
 
 const HelpInput = z.object({
@@ -182,17 +187,21 @@ export async function helpAction(
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // #98, as in answerAction.
-  const waits = await waitsToday(getDb(), learner, parsed.data.sessionId);
+  const waits = await waitsToday(getLearnerDb(), learner, parsed.data.sessionId);
   if (waits && !parsed.data.resend) return { ok: false, reason: "not_found" };
   // submitHelp checks the session belongs to THIS child and that this help step is open.
   const r: HelpResult = waits
     ? { ok: false, reason: "already_answered" }
     : await submitHelp(
-        await withFairTwins(getDb(), learner.id, parsed.data),
+        await withFairTwins(getLearnerDb(), learner.id, parsed.data),
         learner.id,
         parsed.data,
       );
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")
-    return ownSteps(learner.id, parsed.data, await helpedResult(getDb(), learner.id, parsed.data));
+    return ownSteps(
+      learner.id,
+      parsed.data,
+      await helpedResult(getLearnerDb(), learner.id, parsed.data),
+    );
   return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));
 }

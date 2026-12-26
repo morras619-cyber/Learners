@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
@@ -51,20 +51,25 @@ async function Topic({
   const a = m.activity;
   const { allowDraftContent } = getConfig();
   // Only topics for the child's own grade, in the active curriculum, with a visible status.
-  const topic = await topicForLearner(getDb(), topicId, learnerOptions(learner, allowDraftContent));
+  const topic = await topicForLearner(
+    getLearnerDb(),
+    topicId,
+    learnerOptions(learner, allowDraftContent),
+  );
   if (!topic) notFound();
   // #98: without a skill the child stopped for today; the rest of the topic stays open.
-  const today = await ownPracticeToday(getDb(), learner, topic.id, { allowDraftContent });
+  const today = await ownPracticeToday(getLearnerDb(), learner, topic.id, { allowDraftContent });
   const canPractise = today.practice;
   // Said only when needed: nothing else is left here, or a round of this topic had to wait.
   const resting =
     today.resting || (await searchParams).resting === "1"
       ? childProgressMessagesFor(learner.language).resting
       : null;
-  const hasCheckup = !!(await topicContent(getDb(), learner, topic.id, allowDraftContent));
-  const inClass = (await classTopicIds(getDb(), learner.id)).get(topic.subject.code) === topic.id;
+  const hasCheckup = !!(await topicContent(getLearnerDb(), learner, topic.id, allowDraftContent));
+  const inClass =
+    (await classTopicIds(getLearnerDb(), learner.id)).get(topic.subject.code) === topic.id;
   const offers = {
-    ...(await topicOffers(getDb(), learner, topic.id, await restedOpts(learner, topic.id))),
+    ...(await topicOffers(getLearnerDb(), learner, topic.id, await restedOpts(learner, topic.id))),
     puzzle: today.puzzles,
   };
   const subjectPage = `/kids/subjects/${topic.subject.code}`;

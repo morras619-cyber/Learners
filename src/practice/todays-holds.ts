@@ -9,6 +9,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import { takeOutHeld } from "@/curriculum/held-content";
 import { leaveOut } from "@/db/leave-out";
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { startPuzzles, topicOffers } from "./activities";
@@ -63,6 +64,7 @@ export async function ownPracticeToday(
 /**
  * Does this child's own unfinished round still ask something held today? Then it waits: gives the
  * topic to go back to, else null. Nothing is deleted; the round is open again when the hold ends.
+ * A question no child may be asked any more (#114) is taken out of it first.
  */
 export async function waitsToday(
   db: Db,
@@ -71,11 +73,22 @@ export async function waitsToday(
   now?: Date,
 ): Promise<string | null> {
   if (!z.uuid().safeParse(sessionId).success) return null;
+  const mine = { id: sessionId, learnerProfileId: learner.id, kind: "practice" as const };
+  const topic = await db.practiceSession.findFirst({ where: mine, select: { topicId: true } });
+  if (!topic) return null;
+  await takeOutHeld(db, learner.id, "session", sessionId, now);
   const s = await db.practiceSession.findFirst({
-    where: { id: sessionId, learnerProfileId: learner.id, kind: "practice", completedAt: null },
-    select: { topicId: true, plan: true, _count: { select: { attempts: true } } },
+    where: mine,
+    select: {
+      topicId: true,
+      completedAt: true,
+      plan: true,
+      _count: { select: { attempts: true } },
+    },
   });
-  if (!s) return null;
+  // Nothing was answered and nothing may be asked: it was taken away, back to its topic.
+  if (!s) return topic.topicId;
+  if (s.completedAt) return null;
   const plan = s.plan as { topicIds?: string[]; pending?: { index: number } } | null;
   const held = await heldObjectives(db, learner, plan?.topicIds ?? [s.topicId], now);
   // A question with its help still open is not finished either.

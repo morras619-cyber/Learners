@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { Buddy } from "@/components/kids/Buddy";
 import { SoundToggle } from "@/components/kids/SoundToggle";
@@ -52,26 +52,27 @@ export const metadata: Metadata = { title: "Practice - Wraggies" };
 async function somethingLeft(learner: Parameters<typeof restedOpts>[0], topicId: string) {
   const { allowDraftContent, resting, heldObjectives } = await restedOpts(learner, topicId);
   if (resting?.has(topicId)) return false;
-  return hasPracticeQuestions(getDb(), learner, topicId, allowDraftContent, heldObjectives);
+  return hasPracticeQuestions(getLearnerDb(), learner, topicId, allowDraftContent, heldObjectives);
 }
 
 async function Practice({ params }: { params: Promise<{ sessionId: string }> }) {
   const { learner, deviceId } = await requireChild();
   const topicName = childTopicName(learner);
   const { sessionId } = await params;
-  // Only this child's own sessions; anything else is "not found".
-  const view = await practiceView(getDb(), learner.id, sessionId);
-  if (!view) notFound();
   // #98: it still asks what the child stopped today, so it waits; the topic's page says so.
-  const waits = await waitsToday(getDb(), learner, sessionId);
+  // (#114: a question no child may be asked any more is taken out here, before it is read.)
+  const waits = await waitsToday(getLearnerDb(), learner, sessionId);
   if (waits) redirect(`/kids/topics/${waits}?resting=1`);
   // Opened again on the second question: the first one's steps teach how, as they did before.
+  // Only this child's own sessions; anything else is "not found".
+  const view = await practiceView(getLearnerDb(), learner.id, sessionId);
+  if (!view) notFound();
   const help =
     view.help?.step === "twin"
       ? {
           ...view.help,
           first: await ownQuestionSteps(
-            getDb(),
+            getLearnerDb(),
             learner.id,
             { sessionId, index: view.index },
             view.help.first,
@@ -83,16 +84,16 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Opened again after a first mistake: the same tip as before.
   const firstMove =
     getConfig().intelligentHome && view.help?.step === "again"
-      ? await firstMoveFor(getDb(), learner.id, sessionId, lessons)
+      ? await firstMoveFor(getLearnerDb(), learner.id, sessionId, lessons)
       : null;
   // Calm: only a real lesson opens by itself on a new topic. The old steps wait for a tap.
   const startWithTutor =
     view.startWithTutor &&
     (!getConfig().intelligentHome ||
-      (await hasDraftLesson(getDb(), learner.id, sessionId, lessons)));
+      (await hasDraftLesson(getLearnerDb(), learner.id, sessionId, lessons)));
   const wordLesson =
     !!view.current &&
-    (await wordLessonOffered(getDb(), learner.id, sessionId, {
+    (await wordLessonOffered(getLearnerDb(), learner.id, sessionId, {
       drafts: getConfig().allowDraftContent,
     }));
   const m = messagesFor(learner.language);
@@ -100,13 +101,13 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const buddy = buddyOf(learner);
 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
-  const topic = await topicForLearner(getDb(), view.topic.id, opts);
+  const topic = await topicForLearner(getLearnerDb(), view.topic.id, opts);
   // A finished round that did a step of today's adventure leads back to it.
   // With the intelligent homepage there is no mission screen to go back to: the board leads.
   const inMission =
     !view.current &&
     !getConfig().intelligentHome &&
-    (await roundInMission(getDb(), learner.id, view.sessionId));
+    (await roundInMission(getLearnerDb(), learner.id, view.sessionId));
   const a = m.activity;
   const activity = view.activity;
   // Quick and memory challenges can mix topics: they belong to the subject.
@@ -134,7 +135,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // #98: "again" only where something is left today, without what the child stopped.
   const left =
     !view.current && !mixed
-      ? await ownPracticeToday(getDb(), learner, view.topic.id, {
+      ? await ownPracticeToday(getLearnerDb(), learner, view.topic.id, {
           allowDraftContent: getConfig().allowDraftContent,
         })
       : null;
@@ -174,10 +175,10 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // one step from the shared planner (its rests and rules), said last and never pushed.
   const end = sessionEndMessagesFor(learner.language);
   const done = sketch && !view.current;
-  const worked = done ? await topicsWorkedOn(getDb(), learner.id, view.sessionId, opts) : [];
+  const worked = done ? await topicsWorkedOn(getLearnerDb(), learner.id, view.sessionId, opts) : [];
   const next = done
     ? await subjectInvitation(
-        getDb(),
+        getLearnerDb(),
         deviceId,
         learner,
         view.topic.subject.code,
@@ -265,7 +266,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       )}
     </>
   );
-  const fresh = view.index === 0 && (await justStarted(getDb(), learner.id, view.sessionId));
+  const fresh = view.index === 0 && (await justStarted(getLearnerDb(), learner.id, view.sessionId));
   const question = view.current && (
     <QuestionCard
       // The help step too: after a lost reply the page comes back with help the card did not have.
@@ -403,7 +404,7 @@ async function Unlocks({
   m: Messages;
 }) {
   const name = (key: string) => m.names[key] ?? key;
-  const xp = await totalXp(getDb(), learnerId);
+  const xp = await totalXp(getLearnerDb(), learnerId);
   const unlocked = newlyUnlocked(xp - earned, xp);
   const next = nextUnlock(xp);
   if (unlocked.length > 0) {

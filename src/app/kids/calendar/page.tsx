@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { childTopicName } from "@/lib/topic-name";
 import { PushButton } from "@/components/PushButton";
@@ -41,7 +41,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const topicName = childTopicName(learner);
   const m = messagesFor(learner.language);
   const c = m.calendar;
-  const db = getDb();
+  const db = getLearnerDb();
   const today = todayInSA();
   const thisMonday = mondayOf(today);
   // The week to show: this week, or a Monday up to 8 weeks ahead (or the week before).

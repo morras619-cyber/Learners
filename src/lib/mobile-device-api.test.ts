@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 vi.mock("@/lib/config", () => ({ getConfig: vi.fn() }));
 vi.mock("@/db/client", () => ({ getDb: vi.fn() }));
+vi.mock("@/db/learner-db", () => ({ getLearnerDb: vi.fn() }));
 vi.mock("@/lib/family-device", () => ({
   childrenForDevice: vi.fn(),
   childLogin: vi.fn(),

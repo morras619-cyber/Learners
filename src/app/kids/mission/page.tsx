@@ -17,7 +17,7 @@ import {
   SOFT_SHADOW,
   TopBar,
 } from "@/components/kids/ui";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { messagesFor, type Messages } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
@@ -136,18 +136,18 @@ async function Mission({ searchParams }: { searchParams: Promise<{ after?: strin
   // no second list of recommendations, so the mission screen sends the child to the board.
   if (getConfig().intelligentHome) redirect("/kids/home");
   const opts = { allowDraftContent: getConfig().allowDraftContent };
-  const view = await todaysMission(getDb(), learner, opts);
+  const view = await todaysMission(getLearnerDb(), learner, opts);
   // Missions turned off by the parent: the home screen has Today's session instead.
   if (!view) redirect("/kids/home");
   const m = messagesFor(learner.language);
   const t = m.mission;
   const buddy = buddyOf(learner);
   const { after } = await searchParams;
-  const reaction = await stepReaction(getDb(), learner.id, after);
+  const reaction = await stepReaction(getLearnerDb(), learner.id, after);
 
   if (view.done) {
-    const end = await missionEnd(getDb(), learner, opts);
-    const xp = await totalXp(getDb(), learner.id);
+    const end = await missionEnd(getLearnerDb(), learner, opts);
+    const xp = await totalXp(getLearnerDb(), learner.id);
     const next = nextUnlock(xp);
     return (
       <div lang={htmlLang(learner.language)} className="contents">
