@@ -120,11 +120,15 @@ function NumberPad({
   /** The "next box" key (fraction answers only). */
   next?: { label: string; disabled: boolean; onPress: () => void };
 }) {
-  // Two rows, so the question, the keys and Check fit on a small phone together.
+  // Two rows, so the question, the keys and Check fit on a small phone together. The narrowest
+  // phones get five keys a row, so that every key stays big enough to tap (48px).
   const keys = ["1", "2", "3", "4", "5", "delete", "6", "7", "8", "9", "0"];
   const look = useQuestionLook();
   return (
-    <div className="grid w-full grid-cols-6 gap-1.5" data-testid="number-pad">
+    <div
+      className="grid w-full grid-cols-5 gap-1.5 min-[360px]:grid-cols-6"
+      data-testid="number-pad"
+    >
       {keys.map((k) => (
         <button
           key={k}
@@ -134,10 +138,10 @@ function NumberPad({
           className={
             look
               ? k === "delete"
-                ? look.keyDelete
+                ? `${look.keyDelete} order-last min-[360px]:order-none`
                 : look.key
               : `flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
-                  k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
+                  k === "delete" ? "order-last bg-[#f3f1fb] min-[360px]:order-none" : "bg-white"
                 }`
           }
         >
