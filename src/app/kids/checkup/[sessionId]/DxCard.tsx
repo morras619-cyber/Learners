@@ -317,7 +317,8 @@ export function DxCard({
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      {total === null ? (
+      {/* Calm: the page says "Question 2 of 5" at the top, and nothing else counts. */}
+      {look ? null : total === null ? (
         <div className="flex w-full items-center justify-between gap-2">
           <Chip className="text-brand-teal bg-[#dcefe9]">{t.grade(grade)}</Chip>
           {xp !== null && <XpBadge xp={xp} label={`${xp} XP`} />}
@@ -426,10 +427,14 @@ export function DxCard({
             <button
               type="button"
               onClick={() => setShowHint(true)}
-              className="mx-auto flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] pr-4 pl-3 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
+              className={
+                look
+                  ? `${look.help} mx-auto`
+                  : "mx-auto flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] pr-4 pl-3 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
+              }
             >
               <BulbIcon className="h-8 w-8" /> {t.needHint}
-              <Chevron className="h-5 w-5" />
+              {!look && <Chevron className="h-5 w-5" />}
             </button>
           )}
         </div>
@@ -452,7 +457,7 @@ export function DxCard({
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(c.key)}
-                className={`${look?.choice ?? CHOICE} ${tried ? "line-through opacity-40" : ""}`}
+                className={`${look ? `${look.choice} text-2xl` : CHOICE} ${tried ? "line-through opacity-40" : ""}`}
               >
                 <FractionText text={c.label} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -739,7 +744,8 @@ export function DxCard({
           </button>
         </div>
       )}
-      <SavedNote text={t.progressSaved} />
+      {/* Calm: only said when an answer could not be sent (AnswerWait). */}
+      {!look && <SavedNote text={t.progressSaved} />}
       <AnswerWait pending={pending} lost={answering && lost} language={language} />
     </div>
   );

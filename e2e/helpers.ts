@@ -52,6 +52,17 @@ export async function logIn(page: Page, email: string) {
   await page.getByRole("button", { name: "Log in" }).click();
 }
 
+/** Every piece of text twice as large, as a person with weak eyes sets it on the phone. */
+export async function doubleText(page: Page) {
+  await page.evaluate(() => {
+    const sizes = [...document.body.querySelectorAll<HTMLElement>("*")].map(
+      (el) => [el, parseFloat(getComputedStyle(el).fontSize)] as const,
+    );
+    for (const [el, size] of sizes)
+      el.style?.setProperty("font-size", `${size * 2}px`, "important");
+  });
+}
+
 /** Log in as the made-up demo admin, including the two-step code. */
 export async function logInAsDemoAdmin(page: Page) {
   await page.goto("/login");

@@ -316,6 +316,24 @@ one" / "Jy het hulp met hierdie een gekry"; `showsSupported` in
 unchanged. Formal assessments (the check-up) stay calm, offer no hint before answering, and have
 no help tag.
 
+### The question screen, quieter (founder on a real iPhone, 25 December 2026)
+
+> "I feel severely overwhelmed with all the text."
+
+Behind the same switch, looks only. A question screen shows the question, its answers, one optional
+help and one progress sign ("Question 2 of 5", beside the ✕).
+
+- **Gone from the question:** progress bar, grade, difficulty stars, challenge badge, subject name and
+  "Your answers are saved as you go". The challenge and subject are the page's heading for screen
+  readers; saving is mentioned only when an answer could not be sent.
+- **Waits:** in practice the buddy appears once there is an answer. "No hints in this challenge" is
+  said on the first question. The practice test's clock is a small line after the answers.
+- **Kept:** prototype notice, ✕, the "with help" / "on my own" tag (now on the top line) and the still
+  buddy (smaller) in check-ups, teaching sittings and tests (FD-0077).
+- **Answers:** side by side only when each whole answer fits on one line there. Lists and sentences are
+  20px, from the left, digits of one width. Help comes after the answers. No pin on the answers.
+- `e2e/question-calm.spec.ts` checks inside every card, with the longest answers in the bank.
+
 ### Parent Centre: future visual direction (founder, 24 December 2026)
 
 > "Regarding the parent pages: do not apply the full Sketchbook design to them. The Parent

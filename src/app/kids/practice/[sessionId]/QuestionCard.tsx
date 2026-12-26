@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import { ChoiceText } from "@/components/kids/ChoiceText";
-import { choiceColumns } from "@/components/kids/choice-columns";
+import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
@@ -132,6 +132,7 @@ export function QuestionCard(props: Props) {
   // A new key starts the answer area afresh for each try.
   const [tryKey, setTryKey] = useState(0);
   const { type, prompt, choices, visual, level } = q;
+  const notes = look && calmChoices(choices);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [hintOpen, setHintOpen] = useState(false);
   // Unknown counts as "with a hint", until the note in this tab says what happened.
@@ -289,27 +290,77 @@ export function QuestionCard(props: Props) {
     setTyped((t) => (key === "delete" ? t.slice(0, -1) : t.length < 7 ? t + key : t));
   }
 
+  /** The one optional help before answering: a hint, or "Show me how". */
+  const optionalHelp = (
+    <>
+      {answering && q.tap && !props.noHints && help?.step !== "again" && (
+        <div className="flex w-full flex-col items-center gap-2">
+          <button
+            type="button"
+            aria-expanded={hintOpen}
+            onClick={() => {
+              hintUsed.current = true;
+              keepHintNote(tabStore(), sessionId, index, true);
+              setHintOpen((o) => !o);
+            }}
+            className={
+              look?.help ??
+              "flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
+            }
+          >
+            <BulbIcon className="h-8 w-8" /> {t.hint}
+          </button>
+          {hintOpen && (
+            <p
+              data-testid="hint"
+              className="w-full rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
+            >
+              {q.tap.hint}
+            </p>
+          )}
+        </div>
+      )}
+
+      {answering && !q.tap && !props.noHints && !help && (
+        <button
+          type="button"
+          onClick={showExample}
+          disabled={loadingLesson}
+          className={
+            look?.help ??
+            "flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
+          }
+        >
+          <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
+        </button>
+      )}
+    </>
+  );
+
   return (
     <div className="flex w-full flex-col items-center gap-3" data-format={q.tap?.format}>
-      <StatusRow
-        grade={t.grade(props.grade)}
-        done={index + (feedback || done ? 1 : 0)}
-        total={total}
-        text={t.questionOf(index + 1, total)}
-        label={t.progress}
-        right={
-          level !== null && (
-            <p
-              role="img"
-              aria-label={t.levelOf(level)}
-              className="flex min-h-9 shrink-0 items-center text-2xl tracking-tight text-[#ffc83d]"
-            >
-              {"★".repeat(level)}
-              <span className="text-[#e6e0d2]">{"★".repeat(3 - level)}</span>
-            </p>
-          )
-        }
-      />
+      {/* Calm: the page says "Question 2 of 5" at the top, and nothing else counts. */}
+      {!look && (
+        <StatusRow
+          grade={t.grade(props.grade)}
+          done={index + (feedback || done ? 1 : 0)}
+          total={total}
+          text={t.questionOf(index + 1, total)}
+          label={t.progress}
+          right={
+            level !== null && (
+              <p
+                role="img"
+                aria-label={t.levelOf(level)}
+                className="flex min-h-9 shrink-0 items-center text-2xl tracking-tight text-[#ffc83d]"
+              >
+                {"★".repeat(level)}
+                <span className="text-[#e6e0d2]">{"★".repeat(3 - level)}</span>
+              </p>
+            )
+          }
+        />
+      )}
 
       {/* Stage 49a: before a twin, the first question explained. */}
       {help?.step === "twin" && answering && (
@@ -355,15 +406,17 @@ export function QuestionCard(props: Props) {
       )}
 
       {look ? (
-        // Calm Sketchbook: the question on a plain paper note, the buddy beside it.
+        // Calm Sketchbook: the question on a plain paper note, across the whole width.
         <div className={look.question}>
           <p className={look.questionText} data-testid="prompt">
             {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
           </p>
-          {/* Calm: the buddy's happy face is the praise; no burst of stars over the question. */}
-          <div className="shrink-0">
-            <Buddy {...buddy} mood={mood} size="sm" />
-          </div>
+          {/* The buddy waits until there is an answer: its happy face is the praise. */}
+          {!answering && (
+            <div className="shrink-0">
+              <Buddy {...buddy} mood={mood} size="sm" />
+            </div>
+          )}
         </div>
       ) : (
         <HelperBubble
@@ -437,34 +490,12 @@ export function QuestionCard(props: Props) {
         </div>
       )}
 
-      {answering && !help && props.noHints && (
+      {/* Calm: said once, on the first question. */}
+      {answering && !help && props.noHints && (!look || index === 0) && (
         <p className="text-lg font-semibold text-zinc-600">{m.activity.noHints}</p>
       )}
 
-      {answering && q.tap && !props.noHints && help?.step !== "again" && (
-        <div className="flex w-full flex-col items-center gap-2">
-          <button
-            type="button"
-            aria-expanded={hintOpen}
-            onClick={() => {
-              hintUsed.current = true;
-              keepHintNote(tabStore(), sessionId, index, true);
-              setHintOpen((o) => !o);
-            }}
-            className="flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
-          >
-            <BulbIcon className="h-8 w-8" /> {t.hint}
-          </button>
-          {hintOpen && (
-            <p
-              data-testid="hint"
-              className="w-full rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
-            >
-              {q.tap.hint}
-            </p>
-          )}
-        </div>
-      )}
+      {!look && optionalHelp}
 
       {answering && q.tap && (
         <TapAnswer
@@ -476,17 +507,6 @@ export function QuestionCard(props: Props) {
           ruledOut={ruledOut}
           triedLabel={h.alreadyTried}
         />
-      )}
-
-      {answering && !q.tap && !props.noHints && !help && (
-        <button
-          type="button"
-          onClick={showExample}
-          disabled={loadingLesson}
-          className="flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
-        >
-          <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
-        </button>
       )}
 
       {answering && type === "numeric" && (
@@ -534,7 +554,7 @@ export function QuestionCard(props: Props) {
       {answering && type === "multiple_choice" && (
         <div
           key={tryKey}
-          className={`grid w-full gap-3 ${choiceColumns(choices)}`}
+          className={`grid w-full gap-3 ${notes?.columns ?? choiceColumns(choices)}`}
           data-testid="choices"
         >
           {choices?.map((c, i) => {
@@ -546,7 +566,7 @@ export function QuestionCard(props: Props) {
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(String(i))}
-                className={`${look?.choice ?? CHOICE} text-3xl ${tried ? "line-through opacity-40" : ""}`}
+                className={`${look?.choice ?? CHOICE} ${notes?.words ?? "text-3xl"} ${tried ? "line-through opacity-40" : ""}`}
               >
                 <ChoiceText text={c} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -555,6 +575,9 @@ export function QuestionCard(props: Props) {
           })}
         </div>
       )}
+
+      {/* Calm: the question and its answers stand together; the one optional help comes after. */}
+      {look && optionalHelp}
 
       {help && answering && (
         <button
@@ -694,7 +717,8 @@ export function QuestionCard(props: Props) {
         lost={answering && (lost || lessonSend.lost)}
         language={props.language}
       />
-      <SavedNote text={t.progressSaved} />
+      {/* Calm: only said when an answer could not be sent (AnswerWait). */}
+      {!look && <SavedNote text={t.progressSaved} />}
 
       {lesson && (
         <Tutor

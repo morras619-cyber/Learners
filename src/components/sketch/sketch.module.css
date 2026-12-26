@@ -57,6 +57,33 @@
   gap: 12px;
 }
 
+/* During questions: ✕, "Question 2 of 5" and, where there is one, the kind of step. */
+.topLine {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topLine .tag {
+  align-self: center;
+  gap: 6px;
+  padding: 4px 8px 4px 6px;
+  font-size: 15px;
+}
+
+.topLine .tag svg {
+  width: 22px;
+  height: 22px;
+}
+
+.progress {
+  flex: 1 0 auto;
+  margin: 0;
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
 .back {
   display: inline-flex;
   flex: none;
@@ -558,8 +585,8 @@
   color: #1b2540;
 }
 
-/* An answer: a flat sticky note in one soft colour (colour never means anything here). The
-   screen sets the text size, which depends on the answer's length. */
+/* An answer: a flat sticky note in one soft colour (colour never means anything here), without
+   a pin: a dot on every answer was one more thing to look at. The screen sets the text size, which depends on the answer's length. */
 .answer {
   position: relative;
   width: 100%;
@@ -567,7 +594,8 @@
   border: 0;
   border-radius: 3px;
   background: #fff1bf;
-  padding: 18px 12px 12px;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
   font-family: inherit;
   font-weight: 800;
   color: #1b2540;
@@ -576,21 +604,33 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.answer::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  width: 12px;
-  height: 12px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-}
-
 .answer:disabled {
   cursor: default;
+}
+
+/* The one optional help before answering: easy to find, quieter than the question and answers. */
+.help {
+  display: inline-flex;
+  margin-top: 6px;
+  min-height: 48px;
+  align-items: center;
+  gap: 6px;
+  border: 2px dashed #8b80e8;
+  border-radius: 12px;
+  background: transparent;
+  padding: 4px 14px 4px 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #3d3480;
+}
+
+.help svg {
+  width: 24px;
+  height: 24px;
+}
+
+.help:disabled {
+  opacity: 0.6;
 }
 
 /* The number keys and the typed answer: plain paper with an ink edge. */
