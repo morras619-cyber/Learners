@@ -9,12 +9,11 @@
 import { useEffect, useRef, useState } from "react";
 import type { Judge } from "@/practice/words/lesson";
 import type { CardAct, CardView } from "@/practice/words/open";
+import { cardLook } from "./card-look";
 import { BulbIcon } from "./icons";
 
 const CARD =
   "min-h-14 rounded-[18px] bg-white px-3 py-2 text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 ring-[#d9d4ec] transition active:translate-y-0.5";
-const FITS = "bg-yellow-100! ring-4! ring-brand-teal!";
-const ASIDE = "opacity-60 ring-dashed";
 
 export function WordAct({
   act,
@@ -33,8 +32,7 @@ export function WordAct({
     setTapped((t) => (t.includes(i) ? t : [...t, i]));
     onTap(act.cards[i].reply, act.cards[i].fits);
   };
-  const look = (i: number) =>
-    tapped.includes(i) ? (act.cards[i].fits ? FITS : i === now ? "" : ASIDE) : "";
+  const look = (i: number) => cardLook(act.cards[i], tapped.includes(i), i === now);
 
   if (act.kind === "text")
     return (
@@ -45,7 +43,7 @@ export function WordAct({
             type="button"
             aria-pressed={tapped.includes(i)}
             onClick={() => tap(i)}
-            className={`min-h-12 rounded-[14px] px-3 py-2 text-left text-xl leading-snug font-semibold text-[#1b2540] ring-1 ring-[#d9d4ec] active:bg-yellow-50 ${look(i)}`}
+            className={`min-h-12 rounded-[14px] px-3 py-2 text-left text-xl leading-snug font-semibold text-[#1b2540] ring-1 ring-[#d9d4ec] active:bg-yellow-50 ${look(i).classes}`}
           >
             {c.text}
           </button>
@@ -88,8 +86,17 @@ export function WordAct({
             type="button"
             aria-pressed={tapped.includes(i)}
             onClick={() => tap(i)}
-            className={`${CARD} ${longest > 14 ? "text-xl leading-snug font-bold" : "text-2xl font-extrabold"} ${look(i)}`}
+            className={`${CARD} ${longest > 14 ? "text-xl leading-snug font-bold" : "text-2xl font-extrabold"} relative ${look(i).classes}`}
           >
+            {look(i).sign && (
+              <span
+                aria-hidden
+                data-testid="card-sign"
+                className="absolute -top-2 -right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#1b2540] text-xl leading-none font-black text-white"
+              >
+                {look(i).sign}
+              </span>
+            )}
             {c.emoji && (
               <span aria-hidden className="block text-5xl leading-tight">
                 {c.emoji}

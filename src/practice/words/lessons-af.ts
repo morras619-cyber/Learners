@@ -1109,14 +1109,22 @@ const parts = (e: {
   prompt: `Waar of onwaar? ${e.prompt}`,
   steps: [
     tell("Hierdie sin sê twee dinge. Knip dit in twee.", e.cut),
-    tryOut("Toets elke deel alleen. Tik op 'n deel.", e.tries),
+    tryOut(
+      "Toets elke deel alleen. Tik op 'n deel.",
+      e.tries.map((c) => ({ ...c, mark: c.fits ? "yes" : "no" })),
+    ),
     tell(e.so, e.sum),
     tell("Nou jy. Knip jou sin in twee. Toets elke deel."),
   ],
 });
+/** In a false sentence the card to find breaks it; in a true one, the others do not count. */
+const signOf = (c: Card, holds: boolean): Pick<Card, "mark"> =>
+  holds ? (c.fits ? { mark: "yes" } : {}) : { mark: c.fits ? "no" : "yes" };
 const all = (e: {
   band: "1-3" | "4-7";
   prompt: string;
+  /** Is the sentence true? */
+  holds: boolean;
   word: string;
   ask: string;
   tries: Card[];
@@ -1127,7 +1135,10 @@ const all = (e: {
   prompt: `Waar of onwaar? ${e.prompt}`,
   steps: [
     tell(`Die woord '${e.word}' beteken elkeen. Een wat nie pas nie, maak die sin onwaar.`, e.ask),
-    tryOut("Toets 'n paar voorbeelde. Tik op elkeen.", e.tries),
+    tryOut(
+      "Toets 'n paar voorbeelde. Tik op elkeen.",
+      e.tries.map((c) => ({ ...c, ...signOf(c, e.holds) })),
+    ),
     tell(e.so),
     tell("Nou jy. Soek een wat nie pas nie. Kry jy niks? Dan kan dit waar wees."),
   ],
@@ -1188,6 +1199,7 @@ const truth: WordLesson[] = [
   all({
     band: "1-3",
     prompt: "Alle vrugte is rooi.",
+    holds: false,
     word: "alle",
     ask: "[Alle] vrugte is rooi.",
     tries: [
@@ -1200,6 +1212,7 @@ const truth: WordLesson[] = [
   all({
     band: "1-3",
     prompt: "Alle voëls het vere.",
+    holds: true,
     word: "alle",
     ask: "[Alle] voëls het vere.",
     tries: [
@@ -1212,6 +1225,7 @@ const truth: WordLesson[] = [
   all({
     band: "4-7",
     prompt: "Alle voëls kan vlieg.",
+    holds: false,
     word: "alle",
     ask: "[Alle] voëls kan vlieg.",
     tries: [
@@ -1224,6 +1238,7 @@ const truth: WordLesson[] = [
   all({
     band: "4-7",
     prompt: "Alle insekte het ses pote.",
+    holds: true,
     word: "alle",
     ask: "[Alle] insekte het ses pote.",
     tries: [
