@@ -261,6 +261,12 @@ before, because an example must now ask for the same thing. The child then gets 
 question, without the answer ("One more means the next number when you count. Start at 0 and count one
 on."). "Show me how" is never empty: 0 of 126 480 questions, and a test checks it.
 
+**Pictures measured on a phone (390 × 664), 910 examples of 81 kinds, 1 820 steps:** 105 steps are a little too
+tall or too wide (symmetry 44, equal fractions 28, pie chart 15, others 18). Mostly the empty frame or the
+"Prototype" line is cut and the buttons stay in sight. Two are worse: in big sums the third answer button runs
+off the side, and with equal fractions the box to fill lies partly behind the buttons (**fix**, in the lesson
+screen).
+
 A script counts empty and untrue texts. It cannot say that a text is good: that is for a teacher
 (teacher-review). The phone app, test results and parent pages still show the stored lines, and
 questions such as "How many months are in 1 year(s)?" are stored text (open questions).

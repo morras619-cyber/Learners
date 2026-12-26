@@ -6,7 +6,7 @@
 import { numbersIn, type Setting } from "../how-to/kit";
 import { questionAtLevel, type Level } from "../levels";
 import type { Facts, GeneratedQuestion } from "../template-kit";
-import { explain, type Step } from "../tutor";
+import { explain, type Scene, type Step } from "../tutor";
 import type { Visual } from "../visuals";
 import { beginFor, beginSteps, goOn } from "./begin";
 import { givesAway, readableIn } from "./gives-away";
@@ -163,6 +163,18 @@ export const withPicture = (steps: Step[], v: Visual | undefined): Step[] =>
   !needsPicture(v) || steps.some((s) => s.scene.kind !== "lines")
     ? steps
     : steps.map((s, i) => (i && isSum(s) ? s : { ...s, scene: { kind: "visual", visual: v } }));
+/** The number square stays a square, three rows, beside words without a picture of their own. */
+const withSquare = (steps: Step[], prompt = ""): Step[] => {
+  const rows = prompt.split("\n").filter((x) => / \| .+ \| /.test(x) && !/\p{L}/u.test(x));
+  if (rows.length < 3) return steps;
+  const square: Scene = {
+    kind: "lines",
+    lines: rows.map((r) => r.split(/ +/).map((text) => ({ text, tone: "plain" }))),
+  };
+  return steps.map((s) =>
+    s.scene.kind === "lines" && s.scene.lines.length === 0 ? { ...s, scene: square } : s,
+  );
+};
 /** Old template steps: "colour 1 parts". */
 const oneOnly = (say: string) =>
   say.replace(/\b1 (more )?parts\b/g, "1 $1part").replace(/\b1 (nog )?dele\b/g, "1 $1deel");
@@ -230,7 +242,7 @@ export function freshExample(
           .map((x) => ({ ...x, say: oneOnly(x.say) }));
     const example = {
       prompt: withChoices(key, shown, s.m),
-      steps: withPicture(steps, q.visual),
+      steps: withSquare(withPicture(steps, q.visual), q.prompt),
     };
     if (givesAway(readableIn(example), { templateKey: key, answer: s.own.answer })) continue;
     return example;
@@ -253,12 +265,15 @@ export function firstMoves(
   const safe = (say: string) => !givesAway([say], { templateKey: key, answer });
   const stepsFor = (says: string[]) =>
     // The lesson covers the question: its picture is in it, so that there is something to look at.
-    withPicture(
-      stepsOf(
-        says.map((say) => ({ say })),
-        s,
+    withSquare(
+      withPicture(
+        stepsOf(
+          says.map((say) => ({ say })),
+          s,
+        ),
+        own.visual,
       ),
-      own.visual,
+      prompt,
     );
   const way = beginSteps(key, { prompt, visual: own.visual, m: s.m });
   if (way?.every(safe)) return stepsFor(way);

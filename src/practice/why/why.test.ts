@@ -336,6 +336,21 @@ describe("second review of 26 December 2026", () => {
     expect(seen).toBeGreaterThan(2000);
   }, 180_000);
 
+  it("a number square stays a square of three rows, not one line of numbers", () => {
+    let seen = 0;
+    for (const x of asked(4)) {
+      if (x.row.templateKey !== "puzzle.number-square") continue;
+      const steps = example(x)?.steps ?? [];
+      expect(steps.length).toBeGreaterThan(0);
+      for (const { scene } of steps) {
+        if (scene.kind !== "lines") throw new Error(scene.kind);
+        expect(scene.lines.length).toBeGreaterThan(0);
+        if (scene.lines.length === 3 && scene.lines[0].length === 5) seen++;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
   it("the checker sees a missing picture, missing choices and another task", () => {
     const ex = (prompt: string, say: string, kind = "lines") => ({
       prompt,
