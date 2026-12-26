@@ -11,6 +11,8 @@ export const INK = "#1b2540";
 export const TEAL = "#105b56";
 export const LAVENDER = "#8b80e8";
 export const ORANGE = "#f59e2b";
+/** What a step points at. */
+export const POINT = "#c2410c";
 export const BOLD = "NunitoSans_800ExtraBold";
 const TONE = {
   thousands: "#6d28d9",

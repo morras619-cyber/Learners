@@ -8,7 +8,7 @@
  * Nothing here reads the database, marks or stores anything. The caller gives a lesson only where
  * draft lessons may be shown, and only for the signed-in child (src/lib/mobile-practice.ts).
  */
-import { describeScene } from "@/components/kids/scene-words";
+import { askWords, describePic, replyWords } from "@/components/kids/lesson-words";
 import { messagesFor } from "@/i18n";
 import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
@@ -18,12 +18,12 @@ import {
   blocksOf,
   type Act,
   type Blocks,
+  pictureOf,
   type HandsOn,
+  type DoStep,
   type Pic,
 } from "@/practice/how-to/act";
-import { formatNumber as f } from "@/practice/numbers";
 import { placeShortOf } from "@/practice/place-names";
-import type { Step } from "@/practice/tutor";
 import type { StepView, WordLessonView } from "@/practice/words/open";
 
 /** How the lesson looks: bigger for Grades 1 to 3, plain and without a character in Grade 7. */
@@ -100,6 +100,8 @@ export type PhoneWordLesson = {
   /** The language of the lesson: that of the question. */
   language: "en" | "af";
   prompt: string;
+  /** Made from the child's own question and hint: it is not "An example". */
+  own?: true;
   ways: (StepView & { count: string })[][];
   words: LessonWords;
 };
@@ -121,62 +123,11 @@ function lessonWords(language: unknown): LessonWords {
   };
 }
 
-/** The picture in words. The same as describePic in TutorDo.tsx (a client file; tested equal). */
-export function pictureWords(pic: Pic, language: string, sayOnes: boolean): string {
-  const p = doItMessagesFor(language).picture;
-  const inBlocks = (b: Blocks) => p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
-  switch (pic.kind) {
-    case "sharing":
-      return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
-    case "grouping": {
-      const done = Math.min(pic.total, pic.made * pic.size);
-      const loose = pic.total - done;
-      const groups = describeScene({ kind: "groups", total: done, size: pic.size }, language);
-      return [pic.made > 0 ? groups : "", loose > 0 ? p.dots(f(loose)) : ""].join(" ").trim();
-    }
-    case "blocks":
-      return `${pic.text}. ${inBlocks(pic.blocks)}`;
-    case "areaGap":
-      return "";
-    default: {
-      const blocks = blocksOf(pic);
-      const words = describeScene(pic, language, sayOnes).replace(
-        /□/g,
-        howToMessagesFor(language).picture.gap,
-      );
-      return blocks ? `${words}. ${inBlocks(blocks)}` : words;
-    }
-  }
-}
-
-/** What the child is asked to do. The same as askWords in TutorDo.tsx (tested equal). */
-export function askLine(act: Exclude<Act, { kind: "look" }>, language: string): string {
-  const words = doItMessagesFor(language);
-  if (act.kind === "tap") return words.tap[act.ask](act.n ?? "");
-  const q = act.question;
-  switch (act.ask) {
-    case "box":
-      return !q
-        ? words.pick.box
-        : q.includes("□")
-          ? `${q.replace(/ /g, "\u00a0")} ${words.pick.box}`
-          : q;
-    case "near":
-      return words.pick.near(q ?? "");
-    case "digit":
-      return `${q} ${words.tapIt}`;
-    case "find":
-      return q ? `${q} ${words.tapIt}` : words.pick.find;
-    default:
-      return words.pick[act.ask];
-  }
-}
-
 export function phoneLesson(
   x: {
     prompt: string | null;
-    steps: Step[];
-    another?: Step[];
+    steps: DoStep[];
+    another?: DoStep[];
     onesHeading?: string;
     handsOn: HandsOn;
     /** "Your question", when the steps are about it and not about another example. */
@@ -193,11 +144,11 @@ export function phoneLesson(
   if (x.onesHeading) headings[0] = x.onesHeading;
   const shown = (picture: Pic): PhonePicture => {
     const blocks = blocksOf(picture);
-    return { picture, words: pictureWords(picture, language, sayOnes), ...(blocks && { blocks }) };
+    return { picture, words: describePic(picture, language, sayOnes), ...(blocks && { blocks }) };
   };
   const doing = (act: Act | null): PhoneAct | undefined => {
     if (!act || act.kind === "look") return undefined;
-    const say = askLine(act, language);
+    const say = askWords(act, words);
     if (act.kind === "tap")
       return {
         kind: "tap",
@@ -211,16 +162,16 @@ export function phoneLesson(
       ask: act.ask,
       say,
       before: shown(act.pic),
-      options: act.options.map((o) => ({
-        text: o.text,
-        ...(o.why && { reply: words.why[o.why](o.n ?? "", o.m ?? "") }),
-      })),
+      options: act.options.map((o) => {
+        const reply = replyWords(o, words);
+        return { text: o.text, ...(reply && { reply }) };
+      }),
       right: act.right,
       spots: act.spots,
       goOn: act.ask === "digit",
     };
   };
-  const way = (steps: Step[], second: boolean): PhoneStep[] => {
+  const way = (steps: DoStep[], second: boolean): PhoneStep[] => {
     // The second way works out the same example: its answers are known, so it only acts out.
     const acts = actsFor(steps, grade, { ask: x.handsOn.ask && !second, yours });
     const first = acts.findIndex((a) => a && a.kind !== "look");
@@ -228,7 +179,7 @@ export function phoneLesson(
       const act = acts[i];
       const end =
         !act || act.kind === "look"
-          ? (act?.pic ?? step.scene)
+          ? (act?.pic ?? pictureOf(step))
           : act.kind === "tap"
             ? act.frames[act.frames.length - 1]
             : act.after;
@@ -250,7 +201,7 @@ export function phoneLesson(
     prompt: x.prompt,
     yours,
     headings,
-    ways: [way(x.steps, false), ...(x.another ? [way(x.another, true)] : [])],
+    ways: [way(x.steps, false), ...(x.another?.length ? [way(x.another, true)] : [])],
     words: {
       ...ui,
       you: words.you,
@@ -272,6 +223,7 @@ export function phoneWordLesson(
     band: bandOf(learner.gradeNumber),
     language: lesson.language,
     prompt: lesson.prompt,
+    ...(lesson.own && { own: true as const }),
     ways: [way(lesson.steps), ...(lesson.another ? [way(lesson.another)] : [])],
     words: lessonWords(learner.language),
   };

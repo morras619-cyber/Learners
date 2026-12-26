@@ -126,6 +126,21 @@ function keys(v: unknown, out = new Set<string>()): Set<string> {
     }
   return out;
 }
+/**
+ * In a lesson `mark` is also what a step points at in its picture ({on: "start"}) or a tick or a
+ * cross on a card of the example. Nothing else may go by that name: never a question's marking.
+ */
+function onlyLessonMarks(v: unknown, where: string) {
+  if (Array.isArray(v)) return v.forEach((x) => onlyLessonMarks(x, where));
+  if (!v || typeof v !== "object") return;
+  for (const [k, x] of Object.entries(v)) {
+    if (k === "mark" && x !== "yes" && x !== "no") {
+      expect(typeof (x as { on?: unknown }).on, where).toBe("string");
+      expect("kind" in v, where).toBe(true); // it stands in a picture
+    }
+    onlyLessonMarks(x, where);
+  }
+}
 const SECRET_KEYS = ["answer", "mark", "facts", "correctAnswer", "workedStep", "tutor", "plan"];
 
 describe("phone practice: the website's engine, no answers before answering", () => {
@@ -386,13 +401,9 @@ describe("phone practice: the website's engine, no answers before answering", ()
         const example = await (await exampleRoute(post(token, {}), params(id))).json();
         const where = `${key} grade ${grade}: ${own.prompt}`;
         expect(example.lesson, where).toBeTruthy();
-        // A picture may say where it points ("mark", act.ts): a place, never how to mark.
-        const sent = JSON.parse(JSON.stringify(example), (key, value) =>
-          key === "mark" && typeof value?.on === "string" && !("answer" in value)
-            ? undefined
-            : value,
-        );
-        for (const secret of SECRET_KEYS) expect(keys(sent).has(secret), secret).toBe(false);
+        for (const secret of SECRET_KEYS.filter((k) => k !== "mark"))
+          expect(keys(example).has(secret), secret).toBe(false);
+        onlyLessonMarks(example, where);
         expect(example.prompt, where).not.toBe(own.prompt);
         expect(example.lesson.prompt, where).not.toBe(own.prompt);
         const answer = plain(String(own.answer));
@@ -542,15 +553,21 @@ describe("phone practice: the website's engine, no answers before answering", ()
         const opened = await (await exampleRoute(post(token, {}), params(id))).json();
         const { wordLesson } = opened;
         expect(wordLesson).toMatchObject({ band: "young", language: "en" });
-        expect(wordLesson.prompt).not.toBe(v.current.tap.prompt);
+        // "Put the words in order." is the task, not the question: there the cards count (below).
+        const order = v.current.tap.format === "order";
+        if (!order) expect(wordLesson.prompt).not.toBe(v.current.tap.prompt);
         expect(opened.steps[0]).toEqual({ say: wordLesson.ways[0][0].say });
-        for (const secret of SECRET_KEYS) expect(keys(opened).has(secret), secret).toBe(false);
+        for (const secret of SECRET_KEYS.filter((k) => k !== "mark"))
+          expect(keys(opened).has(secret), secret).toBe(false);
+        onlyLessonMarks(opened, wordLesson.prompt);
         const { tap, mark } = before.items[0];
         const right = tap!.options.find((o) => o.key === mark!.answer)?.text;
         const tapped = (wordLesson.ways as { act?: { cards: { text: string }[] } }[][])
           .flat()
           .flatMap((s) => s.act?.cards.map((c) => c.text) ?? []);
         if (right && v.current.tap.format === "choose_one") expect(tapped).not.toContain(right);
+        const mine = tap!.options.map((o) => o.text);
+        if (order) expect(mine.every((x) => tapped.includes(x))).toBe(false);
         await answer(token, id, {
           index: 0,
           answer: await scriptedAnswer(db, id, 0, true),

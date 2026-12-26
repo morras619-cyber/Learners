@@ -8,12 +8,16 @@ import { View } from "react-native";
 import PracticeVisual from "../PracticeVisual";
 import { Bar, Equivalent, Strips } from "./Bars";
 import { BlockRow, blocksTake, Sticks } from "./Blocks";
+import { Drawn } from "./Drawn";
+import { GraphPiece, LessonGraph, Picto, Table } from "./Graphs";
 import { INK, T, Tap, Words } from "./kit";
 import { Jumps, openMark, Ruler } from "./NumberLines";
 import { Area, Chart, Lines } from "./Numbers";
-import { Grouping, Rows, Sharing } from "./Things";
+import { Joined, LessonClock, nextOnRim, PartsOfWhole, Stars, Under } from "./Pointing";
+import { Grouping, Plates, Rows, Sharing } from "./Things";
 const { SCENE_KINDS, VISUAL_KINDS } = require("./lessonState.cjs");
 
+const list = (x) => Array.isArray(x) && x.length > 0;
 const sticks = (v) => v?.kind === "bundles" && !v.hundreds;
 const known = ({ picture: p }) =>
   SCENE_KINDS.includes(p.kind) &&
@@ -41,8 +45,18 @@ function hasPlace(show, last, ask) {
       return ask === "deal";
     case "grouping":
       return ask === "group" && p.made * p.size < p.total;
+    case "clock":
+      return ask === "fives" && nextOnRim(p, last) !== undefined;
+    case "graph":
+      return ask === "side";
+    case "graphPiece":
+      return ask === "line" && p.counted < p.to - p.from;
+    case "plates":
+      return (ask === "plate" && p.filled < p.count) || (ask === "sayPlate" && (p.said ?? 0) < p.count);
+    case "drawn":
+      return ask === "drawn";
     case "dots":
-      return ask === "split" || (ask === "row" && last?.kind === "dots" && p.rows < last.rows);
+      return ask === "split" || ask === "turn" || (ask === "row" && last?.kind === "dots" && p.rows < last.rows);
     case "bar":
       return ["colour", "takeColour"].includes(ask);
     case "blocks":
@@ -63,12 +77,15 @@ function hasPlace(show, last, ask) {
 }
 /** Can the answers be tapped in the picture itself? Else they are buttons under it. */
 export const spotsInPicture = (show) =>
-  !!show && known(show) && ["ruler", "lines", "chart"].includes(show.picture.kind);
+  !!show && known(show) &&
+  (["ruler", "lines", "chart", "graph"].includes(show.picture.kind) ||
+    (show.picture.kind === "drawn" && list(show.picture.spots)));
 
+/** Question pictures that a lesson draws itself, because a step can point at something in them. */
+const drawnHere = (v) => sticks(v) || ["fractionStrips", "table"].includes(v?.kind);
 /** PracticeVisual says its own words to a child who listens; every other picture needs them said. */
 export const saysItself = (show) =>
-  !!show && known(show) && show.picture.kind === "visual" &&
-  !sticks(show.picture.visual) && show.picture.visual.kind !== "fractionStrips";
+  !!show && known(show) && show.picture.kind === "visual" && !drawnHere(show.picture.visual);
 
 function Drawing({ show, last, hit, spots, headings, big, room, high, lang }) {
   const pic = show.picture;
@@ -84,6 +101,24 @@ function Drawing({ show, last, hit, spots, headings, big, room, high, lang }) {
       return <Grouping {...size} pic={pic} hit={hit} />;
     case "groups":
       return <Grouping {...size} pic={{ ...pic, made: Math.ceil(pic.total / pic.size) }} />;
+    case "clock":
+      return <LessonClock {...size} pic={pic} last={last} hit={hit} />;
+    case "parts":
+      return <PartsOfWhole {...size} pic={pic} />;
+    case "joined":
+      return <Joined {...size} pic={pic} />;
+    case "stars":
+      return <Stars {...size} pic={pic} />;
+    case "graph":
+      return <LessonGraph {...size} pic={pic} hit={hit} spots={spots} />;
+    case "graphPiece":
+      return <GraphPiece {...size} pic={pic} hit={hit} />;
+    case "picto":
+      return <Picto {...size} graph={pic.graph} look={pic} />;
+    case "plates":
+      return <Plates {...size} pic={pic} hit={hit} />;
+    case "drawn":
+      return <Drawn {...size} pic={pic} hit={hit} spots={spots} />;
     case "dots":
       return <Rows {...size} pic={pic} last={last} hit={hit} />;
     case "bar":
@@ -106,12 +141,16 @@ function Drawing({ show, last, hit, spots, headings, big, room, high, lang }) {
       return <Equivalent {...size} anim={pic.anim} hit={hit} />;
     default:
       if (sticks(pic.visual))
-        return <Sticks {...size} tens={pic.visual.tens} ones={pic.visual.ones} hit={hit} big={big} />;
+        return <Sticks {...size} tens={pic.visual.tens} ones={pic.visual.ones} hit={hit} big={big}
+          called={pic.mark?.on === "called" ? pic.mark.names : undefined} />;
       if (pic.visual.kind === "fractionStrips")
-        return <Strips {...size} strips={pic.visual.strips} last={last} hit={hit} />;
+        return <Strips {...size} strips={pic.visual.strips} last={last} hit={hit}
+          each={pic.mark?.on === "each" ? pic.mark.text : undefined} />;
+      if (pic.visual.kind === "table") return <Table {...size} table={pic.visual} mark={pic.mark} />;
       return (
         <View style={{ width: room - 8 }}>
           <PracticeVisual visual={pic.visual} description={show.words} lang={lang} />
+          <Under text={pic.mark?.on === "called" ? pic.mark.names.join(" ") : undefined} />
         </View>
       );
   }

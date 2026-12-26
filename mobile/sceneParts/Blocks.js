@@ -2,16 +2,24 @@
 import React from "react";
 import { Pressable, View } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
-import { Pop, range, Tap } from "./kit";
+import { POINT, Pop, range, T, Tap } from "./kit";
 
-export function Sticks({ tens, ones, hit, big, room, high }) {
+/** `called`: the name of the tens and of the ones. */
+export function Sticks({ tens, ones, hit, big, called, room, high }) {
+  const named = (i, heapOf) =>
+    called?.[i] ? (
+      <View style={{ alignItems: "center" }}>
+        {heapOf}
+        <Pop><T size={23} color={POINT}>{called[i]}</T></Pop>
+      </View>
+    ) : heapOf;
   const onTens = hit && ["openTen", "addTens", "takeTens"].includes(hit.ask);
   // An empty place where loose sticks must come is a row too.
   const fives = Math.ceil(ones / 5) || (hit && !onTens ? 1 : 0);
   // How many rows there will be: a bundle is 72 wide with its space, five loose ones 77.
   const inRows = (n, wide) => Math.ceil(n / Math.max(1, Math.floor(room / wide)));
   const rows = tens * 72 + fives * 77 + 24 <= room ? 1 : inRows(tens, 72) + inRows(fives, 77);
-  const tall = Math.max(64, Math.min(big ? 130 : 110, high / rows - 24));
+  const tall = Math.max(64, Math.min(big ? 130 : 110, high / rows - 24 - (called ? 36 : 0)));
   const stick = (k) => <View key={k} style={{ width: 5, height: tall, borderRadius: 3, backgroundColor: "#b45309" }} />;
   const all = { top: -8, bottom: -8, left: -8, right: -8 };
   const heap = { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", minHeight: tall, minWidth: 56, maxWidth: room - 16 };
@@ -22,7 +30,7 @@ export function Sticks({ tens, ones, hit, big, room, high }) {
         columnGap: 24, rowGap: 20, maxWidth: room,
       }}
     >
-      {(tens > 0 || onTens) && (
+      {(tens > 0 || onTens) && named(0,
         <View style={[heap, { gap: 12 }]}>
           {range(tens).map((i) => (
             <Pop key={i} style={{ flexDirection: "row", gap: 1 }}>
@@ -36,9 +44,9 @@ export function Sticks({ tens, ones, hit, big, room, high }) {
             </Pop>
           ))}
           {onTens && <Tap hit={hit} style={all} />}
-        </View>
+        </View>,
       )}
-      {(ones > 0 || (hit && !onTens)) && (
+      {(ones > 0 || (hit && !onTens)) && named(1,
         <View style={[heap, { columnGap: 20, rowGap: 8 }]}>
           {/* In fives, so a child can count them. */}
           {range(Math.ceil(ones / 5)).map((g) => (
@@ -49,7 +57,7 @@ export function Sticks({ tens, ones, hit, big, room, high }) {
             </View>
           ))}
           {hit && !onTens && <Tap hit={hit} style={all} />}
-        </View>
+        </View>,
       )}
     </View>
   );
