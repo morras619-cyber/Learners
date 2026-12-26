@@ -31,6 +31,7 @@ import { howToCirclePart, howToCountSides, howToSymmetry } from "./flat-shapes";
 import { howToNameFraction, howToShareEqually } from "./parts-of-a-whole";
 import { howToNameSolid, howToSolidParts } from "./solids";
 import type { HowTo, Setting } from "./kit";
+import { howToAreaCount, howToAreaFormula, howToPerimeter } from "./measure-shapes";
 import { howToMeasure } from "./measure";
 import { howToTimeInterval } from "./minutes";
 import { howToPercent } from "./percent";
@@ -80,6 +81,9 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "equivalent-fraction": howToEquivalent,
   "compare-fractions": howToCompareFractions,
   "multiply-fractions": howToMultiplyFractions,
+  perimeter: howToPerimeter,
+  "area-count": howToAreaCount,
+  "area-formula": howToAreaFormula,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

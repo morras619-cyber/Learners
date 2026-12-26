@@ -10,6 +10,8 @@ import { howTo3Af } from "@/i18n/how-to-3-af";
 import { howTo3En } from "@/i18n/how-to-3-en";
 import { howTo4Af } from "@/i18n/how-to-4-af";
 import { howTo4En } from "@/i18n/how-to-4-en";
+import { howTo5Af } from "@/i18n/how-to-5-af";
+import { howTo5En } from "@/i18n/how-to-5-en";
 import { actsFor, pictureOf, type DoStep } from "./act";
 import type { Drawn } from "./draw";
 import { cornersOf, SOLID, type Flat } from "./figures";
@@ -44,6 +46,9 @@ const KINDS = [
   "equivalent-fraction",
   "compare-fractions",
   "multiply-fractions",
+  "perimeter",
+  "area-count",
+  "area-formula",
 ];
 
 describe("the words of the third set", () => {
@@ -56,6 +61,7 @@ describe("the words of the third set", () => {
   it("English and Afrikaans have the same shape", () => {
     expect(shape(howTo3Af)).toEqual(shape(howTo3En));
     expect(shape(howTo4Af)).toEqual(shape(howTo4En));
+    expect(shape(howTo5Af)).toEqual(shape(howTo5En));
   });
 });
 
