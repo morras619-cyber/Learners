@@ -275,12 +275,34 @@ function byDoubling(s: Setting, a: number, b: number, said?: string): DoStep[] {
   const go = stepOn(d);
   const all = plusOf(used.map((k) => a * k));
   const whole = said ?? `${f(a)} × ${f(b)} = ${f(a * b)}`;
+  // What the child decides: which lines to add, or how the last line comes from an easier one.
+  const others = list.filter((k) => !used.includes(k));
+  const swapped = [...used.slice(0, -1), others.at(-1) ?? 0].filter((k) => k > 0);
+  const sum = (ks: number[]) => ks.reduce((p, q) => p + q, 0);
+  const wrongPicks = [used.slice(0, -1), swapped]
+    .filter((ks) => ks.length > 0 && sum(ks) !== b)
+    .map((ks): [string, string] => [plusOf(ks), w.together(f(b), f(sum(ks)))]);
+  const last = list[n - 1];
+  const from = last === 5 ? 10 : last === 50 ? 5 : last / 2;
+  const line = (k: number) => `${k} × ${f(a)} = ${f(a * k)}`;
+  const lines = w.lines(list.includes(5), list.includes(10));
   return [
     go(w.double(f(a)), 0),
-    go(w.lines(list.includes(5), list.includes(10)), n - 1, { tap: w.tapDouble }),
-    go(used.length > 1 ? w.pick(f(b), plusOf(used)) : w.pickOne(f(b)), n - 1 + order.length, {
-      tap: w.tapPick,
-    }),
+    ...(used.length === 1 && n > 2 && last !== 50
+      ? [
+          go(lines, n - 2, { tap: w.tapDouble }),
+          go(w.lastLine(line(last)), n - 1, {
+            ...ask(s.rng, w.askLast(line(from), `${last} × ${f(a)}`), f(a * last), [
+              last === 5 ? [f(a * 20), w.halfOfTen] : [f(a * from + a), w.doubleAll],
+            ]),
+          }),
+        ]
+      : [go(lines, n - 1, { tap: w.tapDouble })]),
+    go(
+      used.length > 1 ? w.pick(f(b), plusOf(used)) : w.pickOne(f(b)),
+      n - 1 + order.length,
+      used.length > 1 ? ask(s.rng, w.askPick(f(b)), plusOf(used), wrongPicks) : { tap: w.tapPick },
+    ),
     go(used.length > 1 ? w.total(all, whole) : w.so(whole), n - 1 + order.length),
     show(w.yoursDouble),
   ];
@@ -365,6 +387,23 @@ function inColumns(s: Setting, a: number, b: number): DoStep[] {
     x.i === 2
       ? w.hundredsRow(String(x.d), f(x.d * 100), sum(x))
       : w.tensRow(String(x.d), f(x.d * 10), sum(x));
+  /** The next digit of the second number: what is it worth? */
+  const worth = (x: (typeof rows)[number]) =>
+    ask(s.rng, w.askWorth(String(x.d), f(b)), f(x.d * 10 ** x.i), [
+      [String(x.d), w.looksOnly(String(x.d))],
+      [
+        f(x.d * 10 ** (x.i === 1 ? 2 : 1)),
+        x.i === 1 ? w.tooBig(String(x.d)) : w.looksOnly(String(x.d)),
+      ],
+    ]);
+  const units = as[0] * first.d;
+  const write1 =
+    !sums && first.i === 0 && units >= 10
+      ? ask(s.rng, w.askWrite(`${as[0]} × ${first.d} = ${units}`), String(units % 10), [
+          [String(units), w.oneDigit],
+          [String(Math.floor(units / 10)), w.thoseTens],
+        ])
+      : null;
   return [
     go(w.under(f(b)), 0),
     go(
@@ -372,9 +411,11 @@ function inColumns(s: Setting, a: number, b: number): DoStep[] {
         ? (carries ? w.firstRow : w.firstRowPlain)(String(first.d), sum(first))
         : said(first),
       last,
-      { tap: w.tapDigits },
+      write1 ?? (first.i ? worth(first) : { tap: w.tapDigits }),
     ),
-    ...rows.slice(1).map((x, k) => go(said(x), last + 1 + k, { tap: w.tapNext })),
+    ...rows
+      .slice(1)
+      .map((x, k) => go(said(x), last + 1 + k, k === 0 ? worth(x) : { tap: w.tapNext })),
     sums ? go(w.addRows(whole), lit, { tap: w.tapTotal }) : go(w.so(whole), lit),
     show(numbersIn(s.own.prompt)[1] > 9 ? w.yoursColumns : w.yoursColumnsOne),
   ];

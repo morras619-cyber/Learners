@@ -105,11 +105,12 @@ function withPart(
   const allowed = (s.params as { fractions?: number[] } | null)?.fractions ?? [2, 4, 5, 10];
   const simple = (n: number, d: number) => [2, 3, 5, 7].every((q) => n % q > 0 || d % q > 0);
   const total = (x: Amount) => x.whole * per + (per / x.d) * x.n;
+  // A quarter is found by halving, so its example halves too (not tenths).
+  const fits = allowed.filter((q) => per % q === 0);
+  const halving = fits.filter((q) => q % 5 > 0 && (own.n > 1 || q !== own.d));
+  const from = own.d % 4 === 0 && halving.length ? halving : fits;
   const x = search(() => {
-    const d = pick(
-      s.rng,
-      allowed.filter((q) => per % q === 0),
-    );
+    const d = pick(s.rng, from);
     const n = own.n === 1 ? 1 : randomInt(s.rng, 2, Math.max(2, d - 1));
     const whole = own.whole
       ? randomInt(s.rng, own.whole < 10 ? 2 : 10, own.whole < 10 ? 9 : 19)
@@ -214,7 +215,7 @@ function withPart(
         ? [lines(w.fromList(f(n), `${n} × ${f(each)} = ${f(part)}`), ++at, { tap: w.tapList })]
         : []),
       ...(whole ? [lines(w.lastLine(sum), ++at, { tap: w.tapList })] : []),
-      show(w.yoursList),
+      show(own.d === 4 ? w.yoursQuarter : w.yoursList),
     ],
   };
 }

@@ -41,6 +41,8 @@ export const howTo6En = {
     askSwap: (place: S, sum: S) => `${place}: ${sum}. Must we swap here?`,
     onlyTen: (sum: S) => `We swap only when there are 10 or more. Here are ${sum}.`,
     seeEnough: (places: S, have: S) => `Count the ${places} in the picture: ${have}.`,
+    askTen: (sum: S, places: S) => `${sum} ${places}. Is that enough for a new ten?`,
+    tenNeeds: (sum: S) => `A ten needs 10. Here are ${sum}.`,
     askLand: (sum: S) => `Where do we land? ${sum}`,
     wrongWay: "That is the wrong way. Look at the line: do the numbers go up or down?",
     place: (n: S, d: S, places: S) => `${n} is ${d} ${places}. Look at that place again.`,
@@ -116,6 +118,18 @@ export const howTo6En = {
     lines: (half: boolean, tens: boolean) =>
       `Two times as many is double.${tens ? " 10 times is easy as well." : ""}${half ? " 5 times is half of that." : ""}`,
     pick: (b: S, parts: S) => `${b} is ${parts}. So we need only those lines.`,
+    askPick: (b: S) => `Which of these lines together make ${b}?`,
+    together: (b: S, wrong: S) => `Those make ${wrong}, not ${b}.`,
+    askLast: (known: S, next: S) => `${known}. How much is ${next}?`,
+    doubleAll: "Double means the whole line two times, not one more group.",
+    halfOfTen: "5 is half of 10, so take half of that line, not double.",
+    lastLine: (sum: S) => `So the last line is ${sum}.`,
+    askWorth: (d: S, b: S) => `Next is the ${d} in ${b}. What do we multiply by?`,
+    looksOnly: (d: S) => `Look at the place where the ${d} stands. It is worth more than ${d}.`,
+    tooBig: (d: S) => `Look at the place where the ${d} stands. That is too much.`,
+    askWrite: (sum: S) => `${sum}. Which digit do we write under the units?`,
+    oneDigit: "Only one digit fits in a column. The tens go above the next digit.",
+    thoseTens: "Those are the tens. They go above the next digit.",
     pickOne: (b: S) => `The line for ${b} is in the list already.`,
     tapPick: "Tap the lines that we need.",
     yoursDouble:
@@ -182,6 +196,10 @@ export const howTo6En = {
       `${all} ${places}: each part gets ${each}. ${left} left over: open into ${made}.`,
     tooFewOpen: (all: S, places: S, d: S, made: S) =>
       `${all} ${places}: too few for ${d} parts. So open into ${made}.`,
+    askEach: (all: S, places: S, d: S) =>
+      `${all} ${places} for ${d} parts. How many does each part get?`,
+    eachMuch: (sum: S, all: S) => `${sum}. That is more than ${all}.`,
+    eachFew: (left: S, d: S) => `Then ${left} are left. That is enough for ${d} parts again.`,
     sharedRest: (all: S, places: S, each: S, r: S) =>
       `${all} ${places}: each part gets ${each}. ${r} cannot be shared.`,
     yoursShare:
@@ -195,6 +213,9 @@ export const howTo6En = {
     little: (sum: S) => `${sum}. That is too little.`,
     much: (sum: S) => `${sum}. That is too much.`,
     fits: (lo: S, hi: S, sum: S) => `So it is between ${lo} and ${hi}. ${sum}: that fits.`,
+    askBetween: (lo: S, hi: S) => `${lo} is too little, ${hi} is too much. What do we try now?`,
+    stillLess: (lo: S) => `${lo} was too little already.`,
+    stillMore: (hi: S) => `${hi} was too much already.`,
     fitsRest: (lo: S, hi: S, sum: S, left: S) =>
       `So it is between ${lo} and ${hi}. ${sum}. ${left} stays over.`,
     yoursTry:

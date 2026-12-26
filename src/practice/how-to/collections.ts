@@ -33,6 +33,7 @@ export function howToCollections(s: Setting): HowTo | null {
             (k) => mq.whoHas[k] === question,
           ) ?? "more");
   const w = words7(s).collections;
+  const { compare } = words7(s);
   const rows = v.rows.length;
   const taken = v.rows.map((r) => r.label);
   const names = shuffle(
@@ -188,10 +189,23 @@ export function howToCollections(s: Setting): HowTo | null {
       tell(w.count, 0),
       tell(w.counted(people.map((p) => f(p.n)).join(", ")), rows, { tap: w.tapCount }),
       // Without the pictures now: how far each number is when we count.
-      say(
-        which === "same" ? w.twice(f(twins[0].n)) : w.later(f(most.n), f(least.n)),
-        inARow(which === "same" ? [twins[0].n] : [least.n, most.n]),
-      ),
+      which === "same"
+        ? {
+            ...say(w.twice(f(twins[0].n)), inARow([twins[0].n])),
+            ...ask(
+              s.rng,
+              w.askTwice,
+              f(twins[0].n),
+              people
+                .filter((p) => !twins.includes(p))
+                .map((p): [string, string] => [f(p.n), w.once(f(p.n))]),
+            ),
+          }
+        : {
+            ...say(w.later(f(most.n), f(least.n)), inARow([least.n, most.n])),
+            ...ask(s.rng, compare.askLater, f(most.n), [[f(least.n), compare.lookLater]]),
+            before: inARow([]),
+          },
       say(
         rows === 2 ? w.two(most.name, least.name) : ending,
         lines(...[...up].reverse().map((p) => [tok(p.name), tok(p.n, "answer")])),

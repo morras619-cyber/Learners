@@ -35,6 +35,8 @@ export const howTo6Af: HowTo6Messages = {
     askSwap: (place, sum) => `${place}: ${sum}. Moet ons hier ruil?`,
     onlyTen: (sum) => `Ons ruil net as daar 10 of meer is. Hier is ${sum}.`,
     seeEnough: (places, have) => `Tel die ${places} in die prent: ${have}.`,
+    askTen: (sum, places) => `${sum} ${places}. Is dit genoeg vir 'n nuwe tien?`,
+    tenNeeds: (sum) => `'n Tien het 10 nodig. Hier is ${sum}.`,
     askLand: (sum) => `Waar land ons? ${sum}`,
     wrongWay: "Dit is die verkeerde kant toe. Kyk na die lyn: word die getalle meer of minder?",
     place: (n, d, places) => `${n} is ${d} ${places}. Kyk weer na daardie plek.`,
@@ -103,6 +105,18 @@ export const howTo6Af: HowTo6Messages = {
     lines: (half, tens) =>
       `Twee keer soveel is dubbel.${tens ? " 10 keer is ook maklik." : ""}${half ? " 5 keer is die helfte daarvan." : ""}`,
     pick: (b, parts) => `${b} is ${parts}. Ons het dus net daardie reëls nodig.`,
+    askPick: (b) => `Watter van hierdie reëls maak saam ${b}?`,
+    together: (b, wrong) => `Daardie reëls maak ${wrong}, nie ${b} nie.`,
+    askLast: (known, next) => `${known}. Hoeveel is ${next}?`,
+    doubleAll: "Verdubbel is die hele reël twee keer, nie net een groep meer nie.",
+    halfOfTen: "5 is die helfte van 10. Vat dus die helfte van daardie reël, nie dubbel nie.",
+    lastLine: (sum) => `Die laaste reël is dus ${sum}.`,
+    askWorth: (d, b) => `Nou die ${d} in ${b}. Waarmee maal ons?`,
+    looksOnly: (d) => `Kyk na die plek waar die ${d} staan. Dit is meer as ${d} werd.`,
+    tooBig: (d) => `Kyk na die plek waar die ${d} staan. Dit is te veel.`,
+    askWrite: (sum) => `${sum}. Watter syfer skryf ons onder die eenhede?`,
+    oneDigit: "Net een syfer pas in 'n kolom. Die tiene gaan bo die volgende syfer.",
+    thoseTens: "Dit is die tiene. Hulle gaan bo die volgende syfer.",
     pickOne: (b) => `Die reël vir ${b} staan klaar in die lys.`,
     tapPick: "Tik op die reëls wat ons nodig het.",
     yoursDouble:
@@ -165,6 +179,9 @@ export const howTo6Af: HowTo6Messages = {
       `${all} ${places}: elke deel kry ${each}. ${left} bly oor: maak los in ${made}.`,
     tooFewOpen: (all, places, d, made) =>
       `${all} ${places}: te min vir ${d} dele. Maak dus los in ${made}.`,
+    askEach: (all, places, d) => `${all} ${places} vir ${d} dele. Hoeveel kry elke deel?`,
+    eachMuch: (sum, all) => `${sum}. Dit is meer as ${all}.`,
+    eachFew: (left, d) => `Dan bly ${left} oor. Dit is weer genoeg vir ${d} dele.`,
     sharedRest: (all, places, each, r) =>
       `${all} ${places}: elke deel kry ${each}. ${r} kan nie verdeel word nie.`,
     yoursShare:
@@ -178,6 +195,9 @@ export const howTo6Af: HowTo6Messages = {
     little: (sum) => `${sum}. Dit is te min.`,
     much: (sum) => `${sum}. Dit is te veel.`,
     fits: (lo, hi, sum) => `Dit is dus tussen ${lo} en ${hi}. ${sum}: dit pas.`,
+    askBetween: (lo, hi) => `${lo} is te min, ${hi} is te veel. Wat probeer ons nou?`,
+    stillLess: (lo) => `${lo} was klaar te min.`,
+    stillMore: (hi) => `${hi} was klaar te veel.`,
     fitsRest: (lo, hi, sum, left) => `Dit is dus tussen ${lo} en ${hi}. ${sum}. ${left} bly oor.`,
     yoursTry:
       "Draai jou som om in 'n maalsom. Probeer 'n maklike getal. Te min of te veel? Probeer weer.",

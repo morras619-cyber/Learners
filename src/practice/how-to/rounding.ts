@@ -24,7 +24,16 @@ export function howToRound(s: Setting): HowTo | null {
   /** The kinds of difficulty: exactly halfway; a 9 that becomes 10. */
   const shape = (n: number) =>
     [n % unit === half, n % unit >= half && digit(n, place) === 9, n < unit].join();
+  // 96 to the nearest 10 is 100, and only 95 to 99 are like it: then a longer one, 396.
+  const tops = Math.floor(own / unit);
+  const longer =
+    tops > 0 && /^9+$/.test(String(tops)) && own % unit >= half && own < 1000
+      ? () =>
+          (randomInt(s.rng, 1, 8) * 10 ** String(tops).length + tops) * unit +
+          (own % unit === half ? half : randomInt(s.rng, half, unit - 1))
+      : null;
   const n = search(() => {
+    if (longer) return longer();
     const x = likeNumber(s, own);
     // Exactly in the middle only when the child's number is; the rest is any number.
     const y =
@@ -291,6 +300,10 @@ export function howToOddEven(s: Setting): HowTo | null {
       lit: 4,
       parts: [box("glow", x(n % 10) - 17, 54, 34, 42), ...line.parts],
     }) as DoStep["draw"];
+  const twos = (n: number) => ({
+    before: { ...line, lit: 4 } as DoStep["draw"],
+    ...askEither(w.askLand(f(n), f(n % 10)), [w.landOn, w.jumpOver], n % 2 ? 1 : 0, w.lookTwos),
+  });
   return {
     prompt: w.prompt(f(even), f(odd)),
     answer: w.answer(f(even), f(odd)),
@@ -306,8 +319,9 @@ export function howToOddEven(s: Setting): HowTo | null {
     another: [
       hop(w.twos, 0),
       hop(w.lands, 4, { tap: w.tapTwos }),
-      show(w.onIt(f(even), f(even % 10)), showing(even)),
-      show(w.over(f(odd), f(odd % 10)), showing(odd)),
+      // Both are asked, in the same words, so that neither points at the child's own number.
+      show(w.onIt(f(even), f(even % 10)), showing(even), twos(even)),
+      show(w.over(f(odd), f(odd % 10)), showing(odd), twos(odd)),
       show(w.yoursTwos),
     ],
   };

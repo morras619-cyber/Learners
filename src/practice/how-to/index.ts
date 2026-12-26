@@ -54,6 +54,7 @@ import { howToCommon } from "./common";
 import { howToAddZero, howToLaws } from "./laws";
 import { howToUnitComma } from "./unit-comma";
 import { asHard, LESSONS } from "../why/like";
+import { deciding } from "./exchange";
 import { howToMultiply } from "./multiply";
 import { howToDivide } from "./divide";
 import { howToCollections } from "./collections";
@@ -115,8 +116,8 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   transformation: howToMoves,
   "times-table": howToTimes,
   // The sixth set: whole numbers in Grades 4 to 7, and the everyday number kinds.
-  add: howToAddSubtract,
-  subtract: howToAddSubtract,
+  add: deciding(howToAddSubtract),
+  subtract: deciding(howToAddSubtract),
   multiply: howToMultiply,
   divide: howToDivide,
   "divide-remainder": howToDivide,

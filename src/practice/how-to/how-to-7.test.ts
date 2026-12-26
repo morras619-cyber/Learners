@@ -5,7 +5,11 @@
  */
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
+import { howToMessagesFor } from "@/i18n/how-to";
 import { UNITS } from "@/homework/kinds";
+import { seededRng } from "../numbers";
+import { howToLesson } from "./index";
+import { actsFor, asksIn, handsOn } from "./act";
 import { ROWS, both, lessons, plain, said, value, type Made } from "./test-lessons";
 
 const nums = (t: string) =>
@@ -192,6 +196,80 @@ describe("the seventh set", () => {
       expect(value(lesson.answer), said(lesson.steps)).toBe(
         smaller(own.prompt) ? Math.min(...last) : Math.max(...last),
       );
+    }
+  });
+
+  it("both ways of these kinds leave a real question to the child", () => {
+    const often: [string, number][] = [
+      ["add", 0.8],
+      ["subtract", 0.8],
+      ["multiply", 0.7],
+      ["divide", 0.7],
+      ["divide-remainder", 0.95],
+      ["odd-even", 1],
+      ["tally", 0.9],
+      ["angle-type", 1],
+      ["compare-collections", 1],
+    ];
+    for (const [kind, least] of often) {
+      let n = 0;
+      const chosen = [0, 0];
+      for (const { own, row, lesson } of lessons(kind, 6)) {
+        n++;
+        const hands = handsOn(lesson.steps, row.grade, true, String(own.answer), lesson.another);
+        both(lesson).forEach((way, k) => {
+          const acts = actsFor(way, row.grade, { ask: asksIn(hands, k === 1), yours: true });
+          if (acts.some((a) => a?.kind === "pick")) chosen[k]++;
+        });
+      }
+      for (const c of chosen) expect(c / n, kind).toBeGreaterThanOrEqual(least);
+    }
+  });
+
+  it("5 000 − 1 467 gets an example with the same zeros, and it is worked out right", () => {
+    let zeros = 0;
+    for (const { own, lesson } of lessons("subtract", 60)) {
+      const [a] = nums(own.prompt);
+      const [x, y] = nums(lesson.prompt);
+      expect(value(lesson.answer), lesson.prompt).toBe(x - y);
+      if (!/00/.test(String(a)) || !/^[1-9]0+$/.test(String(a)) || !lesson.steps[0].draw) continue;
+      if (lesson.steps[0].draw.kind !== "drawn" || nums(own.prompt)[1] % 100 === 0) continue;
+      zeros++;
+      expect(String(x), own.prompt).toMatch(/^[1-9]0+$/);
+    }
+    expect(zeros).toBeGreaterThan(3);
+    // The hardest one: every place is empty until the thousand is opened.
+    for (const lang of ["en", "af"] as const)
+      for (let seed = 1; seed <= 30; seed++) {
+        const lesson = howToLesson("subtract", {
+          own: { prompt: "5 000 − 1 467 = □", answer: "3533", says: [], visual: undefined },
+          params: { max: 10000 },
+          grade: 5,
+          rng: seededRng(seed),
+          m: messagesFor(lang),
+          h: howToMessagesFor(lang),
+        })!;
+        const [x, y] = nums(lesson.prompt);
+        expect(plain(lesson.prompt)).toMatch(/^[1-9] 000 − /);
+        expect(value(lesson.answer)).toBe(x - y);
+        expect(lesson.steps.length).toBeLessThanOrEqual(7);
+      }
+  });
+
+  it("a number that rounds to a longer one gets a longer example; a quarter is halved", () => {
+    let longer = 0;
+    for (const { own, lesson } of lessons("round-off", 60)) {
+      const [n, unit] = nums(own.prompt);
+      const longerAnswer = String(value(String(own.answer))).length > String(n).length;
+      if (n >= 1000 || n < unit || !longerAnswer) continue;
+      longer++;
+      expect(String(nums(lesson.prompt)[0]).length).toBe(String(n).length + 1);
+    }
+    expect(longer).toBeGreaterThan(0);
+    for (const { own, lesson } of lessons("convert-units", 30)) {
+      if (!/\b1\/4 /.test(plain(own.prompt))) continue;
+      expect(plain(lesson.prompt)).toMatch(/1\/[28] /);
+      expect(said(lesson.another)).toMatch(/A quarter is half of that|Kwart is weer die helfte/);
     }
   });
 });
