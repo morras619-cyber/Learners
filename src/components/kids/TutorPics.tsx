@@ -67,7 +67,7 @@ function Tap({
       aria-label={hit.label}
       onClick={hit.onTap}
       style={style}
-      className={`act-hint border-brand-orange absolute z-10 min-h-12 min-w-12 rounded-2xl border-4 outline-none focus-visible:border-[#105b56] ${className}`}
+      className={`act-hint border-brand-orange absolute z-10 min-h-[var(--tap,3rem)] min-w-[var(--tap,3rem)] rounded-2xl border-4 outline-none focus-visible:border-[#105b56] ${className}`}
     >
       <Hand under={under} />
     </button>
@@ -100,7 +100,7 @@ function Spot({ spots, i, children }: { spots: Spots; i: number; children: React
       aria-label={spots.labels[i]}
       disabled={tried}
       onClick={() => spots.onPick(i)}
-      className={`min-h-12 min-w-12 rounded-2xl bg-white ring-2 ring-[#8b80e8] transition active:scale-95 ${
+      className={`min-h-[var(--tap,3rem)] min-w-[var(--tap,3rem)] rounded-2xl bg-white ring-2 ring-[#8b80e8] transition active:scale-95 ${
         tried ? "opacity-35" : "shadow-[0_3px_0_#d9d4ec]"
       }`}
     >
@@ -128,14 +128,15 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
   const whole = top - low || 1;
   // A jump too far and then back again ("125, that is 25 too much"): only true distances work.
   const turns = low < Math.min(stops[0], stops[last]) || top > Math.max(stops[0], stops[last]);
-  const pad = 26;
+  // Half of "7 221" stands outside its mark on the line.
+  const longest = Math.max(...stops.map((s) => f(s).length));
+  const pad = Math.min(44, Math.max(26, longest * 7.6));
   const room = LINE - 2 * pad;
   const sizes = stops.slice(1).map((s, i) => Math.abs(s - stops[i]));
   // True distances where they can be seen; else equal ones, with a break in the long jumps.
   const real = turns || Math.min(...sizes) / whole >= 40 / room || new Set(sizes).size === 1;
   const share = (i: number) => (real ? (stops[i] - low) / whole : back ? 1 - i / last : i / last);
   const x = (i: number) => pad + room * share(i);
-  const longest = Math.max(...stops.map((s) => f(s).length));
   const gap = Math.min(...sizes.map((_, i) => Math.abs(x(i + 1) - x(i))));
   const size = Math.min(28, Math.max(15, (gap - 4) / (longest * 0.6)));
   // Long numbers close together stand on two levels.
@@ -1113,6 +1114,9 @@ function Area({
   gap: boolean;
   mark?: Mark;
 }) {
+  // "1 200 000" must fit in one of three boxes next to each other.
+  const longest = f(Math.max(...rowParts) * Math.max(...colParts)).length;
+  const letters = Math.min(24, (290 / colParts.length - 10) / (longest * 0.58));
   return (
     <div className="w-full">
       {mark?.on === "heads" && (
@@ -1145,6 +1149,7 @@ function Area({
             return (
               <span
                 key={`${ri}-${ci}-${done}`}
+                style={{ fontSize: letters }}
                 className={`flex min-h-20 items-center justify-center rounded-xl border-4 ${
                   done ? "border-green-500 bg-green-100" : "border-zinc-300 bg-white"
                 } ${cell === filled - 1 ? "tutor-pop" : ""} ${
@@ -1306,23 +1311,29 @@ export function AnswerKeys({
   onPick: (i: number) => void;
   label: string;
 }) {
+  // "1 197 000" three times next to each other: smaller letters, so that no button leaves the screen.
+  const long = Math.max(...options.map((x) => x.length)) * options.length;
+  const text =
+    long <= 15 ? "text-3xl" : long <= 20 ? "text-2xl" : long <= 25 ? "text-xl" : "text-lg";
   return (
-    <div role="group" aria-label={label} className="flex gap-3" data-testid="act-options">
-      {options.map((text, i) => {
+    <div role="group" aria-label={label} className="flex gap-2.5" data-testid="act-options">
+      {options.map((option, i) => {
         const gone = tried.includes(i);
         return (
           <button
-            key={text}
+            key={option}
             type="button"
             data-act="key"
             disabled={gone || right !== null}
             onClick={() => onPick(i)}
-            className={`flex min-h-16 flex-1 items-center justify-center gap-1 rounded-[20px] bg-white px-2 text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
+            className={`flex min-h-16 min-w-0 flex-1 items-center justify-center gap-0.5 rounded-[20px] bg-white px-1 font-extrabold [@media(max-height:600px)]:min-h-12 ${text} text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
               right === i ? "ring-green-500" : "ring-[#8b80e8]"
             } ${gone ? "opacity-35" : ""}`}
           >
-            {right === i && <Check className="h-6 w-6 text-green-600" />}
-            <FractionText text={text} />
+            {right === i && (
+              <Check className={`shrink-0 text-green-600 ${long > 20 ? "h-4 w-4" : "h-6 w-6"}`} />
+            )}
+            <FractionText text={option} />
           </button>
         );
       })}

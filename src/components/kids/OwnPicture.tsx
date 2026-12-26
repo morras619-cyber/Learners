@@ -45,6 +45,7 @@ export function OwnPicture({ visual, language }: { visual: VisualData; language:
             graph={visual}
             emoji={m.mq.thingEmoji[visual.thing]}
             size={{ w: size.w, h: size.h }}
+            low
           />
         );
       case "table":

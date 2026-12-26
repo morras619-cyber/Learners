@@ -261,11 +261,16 @@ before, because an example must now ask for the same thing. The child then gets 
 question, without the answer ("One more means the next number when you count. Start at 0 and count one
 on."). "Show me how" is never empty: 0 of 126 480 questions, and a test checks it.
 
-**Pictures measured on a phone (390 × 664), 910 examples of 81 kinds, 1 820 steps:** 105 steps are a little too
-tall or too wide (symmetry 44, equal fractions 28, pie chart 15, others 18). Mostly the empty frame or the
-"Prototype" line is cut and the buttons stay in sight. Two are worse: in big sums the third answer button runs
-off the side, and with equal fractions the box to fill lies partly behind the buttons (**fix**, in the lesson
-screen).
+**Lessons on a small phone (26 December 2026).** 1 206 lessons of all 99 kinds, English and Afrikaans, both
+ways, every step and every question in it: 6 808 screens.
+
+| Size      | Did not fit before | Now |
+| --------- | ------------------ | --- |
+| 390 × 664 | 141                | 0   |
+| 375 × 553 | 3 064              | 1   |
+
+The one left: the caption of a number line stands 4 px outside its white box; it can be read. The picture
+now takes the room that is left. `e2e/lesson-fit.spec.ts` plays one lesson of every kind and measures it.
 
 A script counts empty and untrue texts. It cannot say that a text is good: that is for a teacher
 (teacher-review). The phone app, test results and parent pages still show the stored lines, and

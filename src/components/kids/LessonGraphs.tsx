@@ -26,7 +26,7 @@ const share = (x: number, y: number, { w, h }: Size): CSSProperties => ({
 
 // ---------- Bar graphs ----------
 
-const TEXT = 13;
+const TEXT = 14.5;
 /** `gutter`: room on the left for the jumps from line to line. */
 export function plot(graph: Of<"barGraph">, { w, h }: Size, gutter = 0) {
   const { bars, step, legend } = graph;
@@ -398,12 +398,15 @@ export function PictoSvg({
   emoji,
   size,
   look = {},
+  low,
 }: {
   graph: Of<"pictograph">;
   emoji: string;
   /** `h` is only a wish: the rows are never higher than they need to be. */
   size: Size;
   look?: Partial<Omit<Extract<Pic, { kind: "picto" }>, "kind" | "graph">>;
+  /** Little room: smaller pictures, so that the names stay big enough to read. */
+  low?: boolean;
 }) {
   const { lit, showKey, key, from, under, totals } = look;
   const counts = graph.rows.map((r) => Math.round(r.count / graph.per));
@@ -413,7 +416,11 @@ export function PictoSvg({
   const left = Math.max(...graph.rows.map((r) => wide(r.label, text))) + 20;
   const right = totals ? 38 : 4;
   const most = Math.max(1, ...counts);
-  const cell = Math.min(rows ? 56 : 38, (size.w - left - right) / most);
+  const cell = Math.min(
+    rows ? 56 : 38,
+    (size.w - left - right) / most,
+    low ? Math.max(20, (size.h - 4) / counts.length - 8) : Infinity,
+  );
   const w = rows ? left + right + most * cell + 6 : size.w;
   const top = showKey ? 40 : 4;
   const row = Math.min(
