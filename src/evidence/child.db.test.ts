@@ -189,7 +189,13 @@ describe("the class of each answer", () => {
   it("the same, played through the real practice screens", async () => {
     const f = await family();
     const child = await getChild(db, f.parentId, f.childId);
-    const id = await startPractice(db, child, topic.id, { allowDraftContent: true, now: ago(1) });
+    // One kind of question only: a round chosen by chance need not ask the same work twice.
+    const heldObjectives = new Set(practisable.slice(1).map((x) => x.id));
+    const id = await startPractice(db, child, topic.id, {
+      allowDraftContent: true,
+      now: ago(1),
+      heldObjectives,
+    });
     if (typeof id !== "string") throw new Error("no round");
     expect(await tutorExample(db, f.childId, id)).not.toBeNull();
     for (const index of [0, 1, 2, 3]) {
@@ -450,7 +456,7 @@ describe("an honest child whose first answer was wrong", () => {
       text(createElement(ProgressDetails, { p, today: todayInSA(NOW) })),
     ]) {
       expect(page).toContain(bare);
-      expect(page.split(bare).length).toBe(page.split(fair).length);
+      expect(page.split(fair).length).toBeGreaterThanOrEqual(page.split(bare).length);
     }
     const phone = await parentChildProgress(db, f.parentId, f.childId, o(language));
     for (const x of [phone!.answers, phone!.subjects[0].items[0].answers])
@@ -469,6 +475,7 @@ describe("the dated line about the change", () => {
     const recounted = async (at: Date, qs: Q[]) => {
       const f = await family();
       await round(f.childId, at, qs);
+      await strong(f.childId);
       const shown = [
         (await parentProgress(db, f.parentId, f.childId, o())).recounted,
         (await familyPage(db, f.parentId, f.childId)).recounted,

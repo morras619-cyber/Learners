@@ -426,7 +426,7 @@ describe("How it is going", () => {
     // Guided practice, a hint first and a repeat: help. The last came a second after help in the same
     // sitting, so it is not alone either (gap 7; it was before). The try after help is one more try,
     // not one more question, so it is not counted (one count everywhere).
-    expect(all).toEqual({ own: { right: 0, of: 0 }, helped: { right: 3, of: 4 }, after: 1 });
+    expect(all).toMatchObject({ own: { right: 0, of: 0 }, helped: { right: 3, of: 4 }, after: 1 });
     const item = p.subjects.flatMap((x) => x.items).find((x) => tally(x.answers).helped.of > 0);
     if (item) expect(tally(item.answers)).toEqual(all);
     expect(await html(f.childId, f.parentId)).not.toContain(

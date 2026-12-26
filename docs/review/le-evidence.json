@@ -1,5 +1,5 @@
 {
-  "asOf": "09f20c2",
+  "asOf": "6d92ee7",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -135,7 +135,7 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "d9c93c0",
+      "commit": "6d92ee7",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -153,7 +153,7 @@
       "integration": "changed"
     },
     "mobile/tests/practiceExam.test.cjs": {
-      "commit": "8891278",
+      "commit": "3d89b8c",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -219,7 +219,7 @@
       "integration": "changed"
     },
     "src/app/kids/home/grade-groups.db.test.ts": {
-      "commit": "87d7b95",
+      "commit": "3d89b8c",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -261,7 +261,7 @@
       "integration": "changed"
     },
     "src/dashboard/parent-progress.db.test.ts": {
-      "commit": "09f20c2",
+      "commit": "6d92ee7",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -735,7 +735,7 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "09f20c2",
+      "commit": "6d92ee7",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -765,7 +765,7 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "09f20c2",
+      "commit": "6d92ee7",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
