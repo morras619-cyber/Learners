@@ -1,0 +1,32 @@
+DIFFER H01-eq-tap-plus-one-constructed  EQ-001 expected: undefined got: possible open: isolated-error
+DIFFER H02-eq-isolated-slip  EQ-001 expected: undefined got: not supported open: isolated-error
+DIFFER H03-eq-same-question-six-times  EQ-001 expected: undefined got: no conclusion open: isolated-error
+DIFFER H04-eq-wrong-only-with-help  EQ-001 expected: undefined got: no conclusion open: isolated-error
+DIFFER H05-eq-adds-all-pattern  EQ-001 expected: undefined got: no conclusion open: EQ-ADDS-ALL,FLU-001,guessing-on-choices,reading-the-question,isolated-error
+DIFFER H06-eq-lucky-taps-only  EQ-001 expected: undefined got: no conclusion open: EQ-ADDS-ALL,FLU-001,guessing-on-choices,reading-the-question,isolated-error
+DIFFER H07-eq-mixed-after-rule  EQ-001 expected: undefined got: possible 
+DIFFER H08-pv-everything-one-day  PV-001 expected: undefined got: possible 
+DIFFER H09-pv-and-sub-together  PV-001 expected: undefined got: likely 
+DIFFER H09-pv-and-sub-together  SUB-001 expected: undefined got: possible open: PV-001
+DIFFER H10-sub-rival-same-answer-but-separated  SUB-001 expected: undefined got: persistent 
+DIFFER H11-dec-grown-out  DEC-001 expected: undefined got: resolved 
+DIFFER H12-dec-one-wrong-one-lucky-tap  DEC-001 expected: undefined got: no conclusion open: isolated-error
+DIFFER H13-dec-grown-out-in-one-sitting  DEC-001 expected: undefined got: persistent 
+DIFFER H14-wp-wordy-only  WP-001 expected: undefined got: possible open: LANG-001,reading-the-question
+DIFFER H15-language-barrier  OP-001 expected: undefined got: possible open: LANG-001,WP-001,reading-the-question,isolated-error
+DIFFER H15-language-barrier  WP-001 expected: undefined got: no conclusion open: LANG-001,reading-the-question,isolated-error
+DIFFER H16-cnt-inconsistent-recent-rights  CNT-001 expected: undefined got: persistent 
+DIFFER H17-eq-and-flu-together  EQ-001 expected: undefined got: persistent 
+DIFFER H17-eq-and-flu-together  FLU-001 expected: undefined got: likely 
+DIFFER H18-fluent-child  FLU-001 expected: undefined got: not supported open: reading-the-question,isolated-error
+DIFFER H19-cnt-right-only-after-teaching  CNT-001 expected: undefined got: likely 
+DIFFER H20-meas-single-probe  MEAS-001 expected: undefined got: possible open: isolated-error
+
+--- scores ---
+exact stage agreement 0/23 (0%)
+targeted-teaching conclusions (likely/persistent): precision 0/7 (0%) recall n/a false positives 7
+appropriate uncertainty (expected no conclusion/possible, reader also open) n/a
+resolution accuracy n/a premature 'resolved' 1
+developmental: stillDeveloping matches 0/23 (0%) ; proposed questions above the child's grade 0
+efficiency: answers per case 5.0 ; 'possible' readings with a next separating question 5/7 (71%)
+by scenario: ? 0/23

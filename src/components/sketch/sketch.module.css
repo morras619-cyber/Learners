@@ -1,0 +1,1395 @@
+/*
+ * The shared Sketchbook parts (founder, 24 December 2026: "It needs to look like 1 solid
+ * platform"; docs/design/visual-direction.md): squared paper, the taped lined note, pinned
+ * sticky notes, and the ink buttons. Every child page that uses the Sketchbook look builds from
+ * these classes, so the pages cannot drift apart. Mobile first; every tap target is at least
+ * 48px; all movement sits inside prefers-reduced-motion: no-preference.
+ */
+.paper {
+  --ink: #105b56;
+  /* At least 5:1 on the paper and on every sticky-note colour. */
+  --ink-soft: #2f5f5b;
+  --paper: #fffdf6;
+  --grid: rgba(16, 91, 86, 0.07);
+  --amber: #ffb84d;
+  --highlight: #ffd99a;
+  --lavender: #8b80e8;
+  --coral: #e98270;
+  position: relative;
+  width: 100%;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.paper :focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+/* A page of the sketchbook: the frame for every child page in this look. */
+.page {
+  display: flex;
+  width: 100%;
+  min-height: 100dvh;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px 16px 32px;
+  text-align: left;
+  /* A tilted note's corner must never make the page scroll sideways. */
+  overflow-x: clip;
+}
+
+.page > * {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+/* The top line of a page: a dashed Back button and the page's own title. */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* During questions: ✕, "Question 2 of 5" and, where there is one, the kind of step. */
+.topLine {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topLine .tag {
+  align-self: center;
+  gap: 6px;
+  padding: 4px 8px 4px 6px;
+  font-size: 15px;
+}
+
+.topLine .tag svg {
+  width: 22px;
+  height: 22px;
+}
+
+.progress {
+  flex: 1 0 auto;
+  margin: 0;
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.back {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 48px;
+  min-height: 48px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: transparent;
+  padding: 8px 14px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.title {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: clamp(28px, 8vw, 44px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.title svg,
+.titleIcon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.eyebrow svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* A section heading with the highlighter under it. */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.heading mark,
+.mark {
+  background: linear-gradient(transparent 55%, var(--highlight) 55%);
+  color: inherit;
+}
+
+/* The main message on a lined note with a red margin line and a strip of tape. */
+.taped {
+  position: relative;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent 22px, rgba(233, 130, 112, 0.7) 22px, transparent 24px),
+    repeating-linear-gradient(transparent 0 31px, rgba(16, 91, 86, 0.1) 31px 32px);
+  padding: 28px 18px 20px 36px;
+  box-shadow: 0 10px 24px rgba(16, 91, 86, 0.12);
+  transform: rotate(-0.6deg);
+}
+
+.taped::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(139, 128, 232, 0.45);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b50c8;
+}
+
+.tapedLine {
+  margin: 8px 0 0;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 900;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+/* The ink buttons: "go" is the one main action, "other" an equal plain choice. */
+.go,
+.other {
+  display: inline-flex;
+  /* Basis auto, not a fixed size: in a column a fixed basis would become a tall height. */
+  flex: 1 1 auto;
+  min-width: min(140px, 100%);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 18px 14px 20px;
+  padding: 8px 16px;
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.go {
+  width: 100%;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 3px 4px 0 #0b3f3b;
+}
+
+.other {
+  background: #fff;
+  color: var(--ink);
+}
+
+/* A plain paper card for quieter things (notes for grown-ups, a status line). */
+.card {
+  border: 2px solid rgba(16, 91, 86, 0.25);
+  border-radius: 10px 14px 10px 16px;
+  background: #fff;
+  padding: 12px 16px;
+}
+
+/* Pinned sticky notes. Put them in a .grid so each gets its tilt, pin colour and turn. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 14px;
+  margin: 0;
+  padding: 10px 2px 6px;
+  list-style: none;
+}
+
+.note {
+  --tilt: -1.5deg;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 124px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 0;
+  border-radius: 2px;
+  padding: 22px 14px 14px;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: 0 6px 12px rgba(16, 91, 86, 0.13);
+  rotate: var(--tilt);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grid > li:nth-child(even) .note {
+  --tilt: 1.5deg;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--coral);
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.25);
+}
+
+.grid > li:nth-child(3n + 2) .note::before {
+  background: var(--ink);
+}
+
+.grid > li:nth-child(3n) .note::before {
+  background: var(--amber);
+}
+
+/* A line icon drawn in ink. */
+.note > svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A coloured picture icon (subjects). */
+.noteIcon {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.noteIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.note strong {
+  margin-top: auto;
+  font-size: clamp(15px, 4.1vw, 18px);
+  font-weight: 900;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.note small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* A badge in the note's top right corner (a star, a pin). */
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.mint {
+  background: #bfe6df;
+}
+
+.amber {
+  background: #ffe2b0;
+}
+
+.lavender {
+  background: #ddd8fb;
+}
+
+.coral {
+  background: #f8d0c8;
+}
+
+.white {
+  background: #fff;
+}
+
+.yellow {
+  background: #fff1bf;
+}
+
+/* Shorter notes for lists of names (topics), so short names do not float in empty paper. */
+.short .note {
+  min-height: 92px;
+}
+
+/* A note that is marked (in class now): a ring of ink. */
+.marked {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* On a wide screen a button stays button-sized, not a bar across the page. */
+@media (min-width: 640px) {
+  .go,
+  .other {
+    max-width: 420px;
+  }
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding: 24px 32px 40px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .six {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Very narrow phones (320px). */
+@media (max-width: 360px) {
+  .back {
+    padding: 8px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taped {
+    animation: tape-down 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+
+  .note {
+    animation: pin-on 460ms cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards;
+    transition:
+      translate 160ms ease,
+      scale 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  /* A closed term's notes wait: they are pinned on when the child opens it. */
+  :global(details:not([open])) .note {
+    animation: none;
+  }
+
+  .grid > li:nth-child(1) .note {
+    animation-delay: 120ms;
+  }
+
+  .grid > li:nth-child(2) .note {
+    animation-delay: 180ms;
+  }
+
+  .grid > li:nth-child(3) .note {
+    animation-delay: 240ms;
+  }
+
+  .grid > li:nth-child(4) .note {
+    animation-delay: 300ms;
+  }
+
+  .grid > li:nth-child(5) .note {
+    animation-delay: 360ms;
+  }
+
+  .grid > li:nth-child(6) .note {
+    animation-delay: 420ms;
+  }
+
+  .grid > li:nth-child(n + 7) .note {
+    animation-delay: 480ms;
+  }
+
+  .go,
+  .other,
+  .back {
+    transition:
+      translate 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .note:hover {
+    translate: 0 -4px;
+    box-shadow: 0 12px 18px rgba(16, 91, 86, 0.18);
+  }
+
+  .go:hover,
+  .other:hover {
+    translate: 0 -2px;
+  }
+
+  .go:active {
+    translate: 3px 4px;
+    box-shadow: 0 0 0 #0b3f3b;
+  }
+
+  .other:active,
+  .back:active,
+  .note:active {
+    scale: 0.96;
+  }
+
+  /* Tapped: the note wiggles on its pin before its page opens. */
+  .note[data-tapped] {
+    animation: wiggle 300ms ease-in-out;
+  }
+
+  .note[data-tapped]::before {
+    animation: pin-pop 300ms ease-out;
+  }
+}
+
+@keyframes tape-down {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-3deg);
+  }
+}
+
+@keyframes pin-on {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+    scale: 1.08;
+    rotate: calc(var(--tilt) * -3);
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    rotate: calc(var(--tilt) - 5deg);
+    scale: 1.06;
+  }
+
+  50% {
+    rotate: calc(var(--tilt) + 4deg);
+    scale: 1.06;
+  }
+
+  75% {
+    rotate: calc(var(--tilt) - 2deg);
+    scale: 1.03;
+  }
+}
+
+@keyframes pin-pop {
+  50% {
+    scale: 1.5;
+  }
+}
+
+/*
+ * Calm Sketchbook, for practice, teaching and assessment screens (founder, 24 December 2026:
+ * "calm, focused, accessible and educationally effective"). The same paper, ink and sticky
+ * notes, but no tilt, no opening animation, no wiggle and fainter squares: nothing moves or
+ * competes with the question. Answers respond at once.
+ */
+.calm {
+  --grid: rgba(16, 91, 86, 0.045);
+}
+
+/* The question on a plain paper note with a strip of tape (no movement). */
+.question {
+  position: relative;
+  display: flex;
+  width: 100%;
+  margin-top: 12px;
+  align-items: flex-end;
+  gap: 8px;
+  border-radius: 4px;
+  background: #fff;
+  padding: 22px 16px 16px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(16, 91, 86, 0.1);
+}
+
+.question::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 84px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: rgba(139, 128, 232, 0.35);
+}
+
+.questionText {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(22px, 5.6vw, 28px);
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  color: #1b2540;
+}
+
+/* An answer: a flat sticky note in one soft colour (colour never means anything here), without
+   a pin: a dot on every answer was one more thing to look at. The screen sets the text size, which depends on the answer's length. */
+.answer {
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  border: 0;
+  border-radius: 3px;
+  background: #fff1bf;
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-weight: 800;
+  color: #1b2540;
+  box-shadow: 0 3px 8px rgba(16, 91, 86, 0.14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer:disabled {
+  cursor: default;
+}
+
+/* The one optional help before answering: easy to find, quieter than the question and answers. */
+.help {
+  display: inline-flex;
+  margin-top: 6px;
+  min-height: 48px;
+  align-items: center;
+  gap: 6px;
+  border: 2px dashed #8b80e8;
+  border-radius: 12px;
+  background: transparent;
+  padding: 4px 14px 4px 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #3d3480;
+}
+
+.help svg {
+  width: 24px;
+  height: 24px;
+}
+
+.help:disabled {
+  opacity: 0.6;
+}
+
+/* Under the one main action at the end of a round: words to tap, not more buttons. */
+.quietLinks {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 20px;
+}
+
+.quietLinks a,
+.quietLinks button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* The number keys and the typed answer: plain paper with an ink edge. */
+.key {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(16, 91, 86, 0.35);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  color: #1b2540;
+}
+
+.keyDelete {
+  background: #f4f1e6;
+}
+
+.answerInput {
+  width: 100%;
+  min-height: 64px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #1b2540;
+  outline: none;
+}
+
+.answerInput::placeholder {
+  color: #c9c4b4;
+}
+
+.check {
+  composes: go;
+  min-height: 60px;
+  font-size: 22px;
+}
+
+.check:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The close button at the top of a question screen. */
+.close {
+  composes: back;
+  font-size: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .answer,
+  .key {
+    transition:
+      scale 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .answer:active:not(:disabled),
+  .key:active {
+    scale: 0.97;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------
+   Teaching screens: lessons, check-ups and teaching journeys (founder, 24 December 2026).
+   Calm like the question screens. The child's own buddy is the teacher, pictures get a
+   large board, and "with help" and "on my own" always look different.
+   --------------------------------------------------------------------------------------- */
+
+/* The buddy explains a step in a speech note beside it. */
+.teacher {
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.teacher > :first-child {
+  flex: none;
+}
+
+.speech {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  border: 2px solid rgba(16, 91, 86, 0.2);
+  border-radius: 18px 22px 18px 6px;
+  background: #fff;
+  padding: 16px 18px;
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1b2540;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  box-shadow: 0 6px 16px rgba(16, 91, 86, 0.08);
+}
+
+/* The little tail pointing at the buddy. */
+.speech::before {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 2px solid rgba(16, 91, 86, 0.2);
+  border-left: 2px solid rgba(16, 91, 86, 0.2);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+/* A big plain board for a teaching picture or interactive model: room to see and touch. */
+.board {
+  width: 100%;
+  border: 2px solid rgba(16, 91, 86, 0.2);
+  border-radius: 12px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(16, 91, 86, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 91, 86, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  padding: clamp(12px, 3vw, 24px);
+  overflow-x: auto;
+}
+
+/* A lesson step: stacked on phones and tablets; explanation beside a big picture on computers. */
+.lesson {
+  display: grid;
+  width: 100%;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .lessonWide {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+/* What kind of step this is. "With help" (dashed lavender, a bulb) and "on my own"
+   (solid ink, a pencil) never look alike, so a child always knows which one it is. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 6px 12px 6px 10px;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.tag svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.tagHelp {
+  border: 2px dashed #8b80e8;
+  background: #efedfd;
+  color: #3d3480;
+}
+
+.tagAlone {
+  border: 2px solid var(--ink);
+  background: #e3f4ef;
+  color: var(--ink);
+}
+
+.tagExtra {
+  border: 2px solid #f2c14e;
+  background: #fff4d9;
+  color: #5c4300;
+}
+
+/* A worked example: help, so it is dashed lavender like the "with help" tag. */
+.example {
+  width: 100%;
+  border: 2px dashed #8b80e8;
+  border-radius: 12px;
+  background: #f6f4ff;
+  padding: 16px;
+  text-align: left;
+  color: #1b2540;
+}
+
+/* FD-0077: the buddy beside a question stays still and neutral (no bob, no reactions). */
+.quiet :global([class*="buddy-"]),
+.quiet :global(.star-pop) {
+  animation: none !important;
+}
+
+/*
+ * A dated event in My Calendar (SK-4): a plain paper card with a coloured edge for its kind.
+ * Recorded school dates are cards; suggested study is a taped note, so the two stay distinct
+ * (LE5 section 2).
+ */
+.event {
+  composes: card;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left-width: 8px;
+}
+
+.event[data-tone="yellow"] {
+  border-left-color: #f2c94c;
+}
+
+.event[data-tone="lavender"] {
+  border-left-color: #8b80e8;
+}
+
+.event[data-tone="mint"] {
+  border-left-color: #4fbf9f;
+}
+
+.event[data-tone="coral"] {
+  border-left-color: #e98270;
+}
+
+.event[data-done] {
+  opacity: 0.7;
+}
+
+.dayHead {
+  margin: 6px 0 0;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--ink-soft);
+}
+
+.dayHead[data-today] {
+  color: var(--ink);
+}
+
+.free {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/* One topic to tick (Exam Centre). */
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 2px solid rgba(16, 91, 86, 0.25);
+  border-radius: 10px 14px 10px 16px;
+  background: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pick span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.pick:has(input:checked) {
+  border-color: var(--ink);
+  background: #eaf7f1;
+}
+
+.pick input {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  accent-color: var(--ink);
+}
+
+.pick small {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Grade 7: the same rows, closer together. */
+.paper[data-grades="senior"] .pick {
+  min-height: 48px;
+  padding: 4px 12px;
+  border-width: 1.5px;
+  font-size: 17px;
+}
+
+/* The page's one button, always in view while the list above it moves. */
+.stay {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-inline: -4px;
+  padding: 10px 4px 14px;
+  background: linear-gradient(transparent, var(--paper) 10px);
+}
+
+/* A suggested study day (LE5 section 2): dashed, never like a recorded school date. */
+.suggested {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 2px dashed rgba(16, 91, 86, 0.4);
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: left;
+  color: var(--ink);
+}
+
+.suggested span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Child picker and PIN (SK-5, 24 December 2026). */
+.childNote {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.childNote strong {
+  margin-top: 4px;
+  font-size: clamp(18px, 5vw, 22px);
+}
+
+.pinScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.pinScreen > .top {
+  align-self: stretch;
+}
+
+.pinAvatar {
+  display: flex;
+  width: 72px;
+  height: 72px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #bfe6df;
+}
+
+.pinDot {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.pinDot[data-filled] {
+  background: var(--ink);
+}
+
+.pinKey {
+  min-height: 64px;
+}
+
+.pinKey:disabled {
+  opacity: 0.5;
+}
+
+/* The buddy beside its own invitation inside a subject: greeting, hook, then what it is. */
+.inviter {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.inviter img {
+  flex: none;
+  width: auto;
+  height: 84px;
+}
+
+.inviter div {
+  min-width: 0;
+}
+
+.says {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #5b50c8;
+  overflow-wrap: break-word;
+}
+
+.about {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+/* One term of topics that opens with a tap (Grades 1-3). */
+.term {
+  border-top: 2px dashed rgba(16, 91, 86, 0.35);
+}
+
+.term > summary {
+  min-height: 64px;
+  padding: 16px 4px;
+  font-size: 24px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+/* The term stays a heading for screen readers, on one line with the small arrow. */
+.term > summary :is(h2, h3) {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}
+
+/*
+ * The three grade groups (LE1.08, LE3.15): the same paper, ink and pictures, and the same
+ * choices. Grades 4 to 6 are the look above. Grades 1 to 3: pictures lead, bigger words and
+ * bigger places to tap. Grade 7: straight notes and smaller pictures, nothing that wobbles.
+ */
+.paper[data-grades="young"] .go,
+.paper[data-grades="young"] .other {
+  min-height: 64px;
+  font-size: 22px;
+}
+
+.paper[data-grades="young"] .back {
+  min-height: 56px;
+  font-size: 18px;
+}
+
+.paper[data-grades="young"] .tapedLine {
+  font-size: clamp(24px, 7.5vw, 34px);
+}
+
+.paper[data-grades="young"] .says,
+.paper[data-grades="young"] .about {
+  font-size: 20px;
+}
+
+.paper[data-grades="young"] .inviter img {
+  height: 104px;
+}
+
+.paper[data-grades="young"] .note {
+  min-height: 140px;
+}
+
+/* A term of many names: no empty paper above a short one. */
+.paper[data-grades="young"] .short .note {
+  min-height: 104px;
+}
+
+.paper[data-grades="young"] .note > svg {
+  width: 52px;
+  height: 52px;
+}
+
+.paper[data-grades="young"] .noteIcon {
+  width: 64px;
+  height: 64px;
+}
+
+.paper[data-grades="young"] .note strong {
+  font-size: clamp(17px, 5vw, 24px);
+}
+
+.paper[data-grades="young"] .note small {
+  font-size: 16px;
+}
+
+.paper[data-grades="senior"] {
+  --grid: rgba(16, 91, 86, 0.045);
+}
+
+.paper[data-grades="senior"] .taped {
+  transform: none;
+}
+
+.paper[data-grades="senior"] .taped::before {
+  display: none;
+}
+
+.paper[data-grades="senior"] .title {
+  font-size: clamp(26px, 6vw, 36px);
+}
+
+.paper[data-grades="senior"] .tapedLine {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 800;
+}
+
+.paper[data-grades="senior"] .inviter img {
+  height: 64px;
+}
+
+.paper[data-grades="senior"] .grid {
+  gap: 14px;
+}
+
+.paper[data-grades="senior"] .grid > li .note {
+  --tilt: 0deg;
+  min-height: 96px;
+  padding-top: 16px;
+  box-shadow: 0 2px 6px rgba(16, 91, 86, 0.12);
+}
+
+.paper[data-grades="senior"] .grid > li .note::before {
+  display: none;
+}
+
+/* The question screens for the three groups. Grades 1 to 3: bigger places to tap and bigger words. */
+.paper[data-grades="young"] .questionText {
+  font-size: clamp(25px, 6.6vw, 32px);
+}
+
+.paper[data-grades="young"] .answer {
+  min-height: 76px;
+}
+
+.paper[data-grades="young"] .key {
+  min-height: 64px;
+  font-size: 34px;
+}
+
+.paper[data-grades="young"] .help {
+  min-height: 56px;
+  font-size: 20px;
+}
+
+/* Grade 7: plain paper cards with an ink edge, no tape and no sticky-note yellow. */
+.paper[data-grades="senior"] .question {
+  margin-top: 0;
+  border-left: 5px solid var(--ink);
+  padding-top: 16px;
+  box-shadow: none;
+}
+
+.paper[data-grades="senior"] .question::before {
+  display: none;
+}
+
+.paper[data-grades="senior"] .answer {
+  border: 2px solid rgba(16, 91, 86, 0.35);
+  border-radius: 10px;
+  background: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+@media (min-width: 960px) {
+  .paper[data-grades="young"] .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper[data-grades="senior"] .taped,
+  .paper[data-grades="senior"] .grid > li .note {
+    animation: none;
+  }
+}
+
+/* The short "Prototype" word at the top of a page, as on the home page; the full notice is at
+   the foot of the same page. */
+.draftWord {
+  flex: none;
+  margin-left: auto;
+  border-radius: 999px;
+  background: var(--highlight);
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* As wide as the page's own content above it. */
+.page > .foot {
+  max-width: none;
+}
+
+.foot {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* Something that opens with a tap and is not the page's own work (topics done in class only,
+   what is in a paper, the week for the youngest). */
+.more {
+  border-top: 2px dashed rgba(16, 91, 86, 0.35);
+}
+
+.more > summary {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.more > summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-right: 10px;
+  border-block: 6px solid transparent;
+  border-inline-start: 9px solid currentColor;
+}
+
+.more[open] > summary::before {
+  rotate: 90deg;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.names {
+  margin: 4px 0 12px;
+  padding-left: 22px;
+  list-style: disc;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Grade 7: a whole term as one compact list, to look over and choose from freely. */
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0 0 12px;
+  list-style: none;
+}
+
+.rows a,
+.rows .row {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1.5px solid rgba(16, 91, 86, 0.2);
+  padding: 6px 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rows a > :first-child {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: break-word;
+}
+
+.rows a:hover {
+  background: rgba(255, 217, 154, 0.35);
+}
+
+@media (min-width: 600px) {
+  .rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+  }
+}
+
+@media (min-width: 960px) {
+  .rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rows small {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.rows .row {
+  margin: 0;
+}
+
+.rows .row > :first-child {
+  min-width: 0;
+  flex: 1;
+}
+
+.rows span small {
+  display: block;
+}
+
+/* A short phone (a browser with its bars open): the question, the keys and Check together. */
+@media (max-height: 700px) and (orientation: portrait) {
+  .key,
+  .paper[data-grades="young"] .key {
+    min-height: 50px;
+  }
+
+  .answerInput {
+    min-height: 54px;
+    font-size: 32px;
+  }
+
+  .check {
+    min-height: 54px;
+  }
+
+  .paper:not([data-grades="young"]) .questionText {
+    font-size: clamp(20px, 5.2vw, 26px);
+  }
+}

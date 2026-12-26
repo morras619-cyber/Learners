@@ -1,0 +1,112 @@
+name: IPS5 illustration batch importer
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths:
+      - "illustration-inbox/*.zip"
+      - "scripts/illustrations/**"
+      - ".github/workflows/illustration-import.yml"
+permissions:
+  contents: write
+concurrency:
+  group: ips5-illustration-import
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # A queued run must use the latest development branch, not a stale upload commit.
+          ref: learners-mobile-development
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow==12.3.0
+      - run: python -m unittest discover -s scripts/illustrations -p "test_*.py"
+      - name: Validate and stage every pending approved batch
+        id: batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/learners-mobile-development
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts/illustrations")
+          from import_batch import read_archive, read_json, require, sha
+
+          registry_path = Path("mobile/storyIllustrationRegistry.json")
+          identity = lambda e: (e["source"], e["key"], e["language"])
+          applied = 0
+          for archive in sorted(Path("illustration-inbox").glob("*.zip")):
+              require(re.fullmatch(r"[a-zA-Z0-9-]+\.zip", archive.name), "Invalid archive filename")
+              batch, images = read_archive(archive)
+              registry = {identity(e): e for e in read_json(registry_path.read_bytes())}
+              entries = batch["entries"]
+              require(len({identity(e) for e in entries}) == len(entries), "Duplicate passage in batch")
+              matches = [identity(e) in registry for e in entries]
+              if any(matches):
+                  require(all(matches), "Partially registered archive; manual review required: " + archive.name)
+                  for e in entries:
+                      saved = registry[identity(e)]
+                      require(e.get("visualApproved") is True
+                              and saved["filename"] == e["filename"]
+                              and saved["batchId"] == batch["batchId"]
+                              and saved["exactContentSha256"] == e["exactContentSha256"]
+                              and saved["approvedQuestionSetSha256"] == e["questionSetSha256"]
+                              and saved["approvedInputSha256"] == e["approvedInputSha256"]
+                              and sha(images[e["inputFile"]]) == e["approvedInputSha256"],
+                              "Registered archive differs from approval: " + archive.name)
+                      delivery = Path("mobile/assets/story-illustrations") / saved["filename"]
+                      require(sha(delivery.read_bytes()) == saved["sha256"],
+                              "Registered image changed: " + saved["filename"])
+                  print("Already integrated and verified:", archive.name)
+                  continue
+              result = subprocess.check_output(
+                  [sys.executable, "scripts/illustrations/import_batch.py", str(archive), "--apply"],
+                  text=True)
+              print(result)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+                  report.write("### " + archive.name + "\n\n```json\n" + result + "```\n\n")
+              applied += 1
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("import=" + ("true" if applied else "false") + "\n")
+          print("Newly staged archives:", applied)
+          PY
+      - uses: actions/setup-node@v4
+        if: steps.batch.outputs.import == 'true'
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Validate mobile integration
+        if: steps.batch.outputs.import == 'true'
+        working-directory: mobile
+        run: |
+          npm ci
+          npm run lint
+          npm test
+          npx expo export --platform ios --output-dir dist-ios
+          npx expo export --platform android --output-dir dist-android
+      - name: Publish validated batch to mobile development only
+        if: steps.batch.outputs.import == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/learners-mobile-development
+          git add mobile/assets/story-illustrations mobile/storyIllustrationRegistry.json mobile/StoryReading.js
+          git diff --cached --quiet && exit 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "IPS5: integrate validated approved illustration batch"
+          git -c credential.helper= -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/learners-mobile-development

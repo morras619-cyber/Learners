@@ -1,0 +1,19 @@
+A-CAL-1 local rehearsal, part 1: app database tests on the academic-calendar branch
+Branch origin/learners-cra5a-academic-calendar at fbaa85c, separate worktree, sharing the
+candidate's node_modules (package-lock.json is identical).
+Database: learners_test_calrehearse on the local PostgreSQL 16.15 server (localhost:5432).
+No shared, preview, Neon or hosted database was touched.
+
+== 2026-12-24T03:49:46Z
+npx vitest run --project db \
+  src/db/seed-activation.db.test.ts src/lib/calendar.db.test.ts src/missions/mission.db.test.ts \
+  src/learning/engine/store-version.db.test.ts src/db/content-version.db.test.ts \
+  src/curriculum/import.db.test.ts src/db/schema.db.test.ts
+
+ Test Files  7 passed (7)
+      Tests  77 passed (77)
+
+Afterwards, learners_test_calrehearse records 37 migrations in _prisma_migrations, all finished.
+They include the two held CRA release migrations:
+  20270601090100_curriculum_activation_guard  finished
+  20270601090000_curriculum_verification      finished

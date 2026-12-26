@@ -1,0 +1,2487 @@
+{
+  "schema": "mtl.authoring/0.4",
+  "interfaceTarget": "rc.2 provisional; group, line, mixed and grid models require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4b-advanced.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-008",
+  "skillId": "FR6-OF",
+  "lessonId": "LESSON-FR-008-A",
+  "lessonRevision": "fractions-of-quantities-review-1",
+  "entryFrame": "whole",
+  "tasks": [
+    {
+      "id": "fr6.quantity.model.3-4.of.20",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Share twenty into four groups and select three.",
+        "af": "Deel twintig in vier groepe en kies drie."
+      }
+    },
+    {
+      "id": "fr6.quantity.model.2-3.of.18",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Share eighteen into three groups and select two.",
+        "af": "Deel agtien in drie groepe en kies twee."
+      }
+    },
+    {
+      "id": "fr6.quantity.3-5.of.25",
+      "role": "independent",
+      "demand": "fraction-of-quantity",
+      "facts": {
+        "fraction": "3/5",
+        "whole": 25
+      },
+      "prompt": {
+        "en": "3/5 of 25 = ?",
+        "af": "3/5 van 25 = ?"
+      },
+      "answer": "15",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.quantity.2-4.of.16",
+      "role": "independent",
+      "demand": "fraction-of-quantity",
+      "facts": {
+        "fraction": "2/4",
+        "whole": 16
+      },
+      "prompt": {
+        "en": "2/4 of 16 = ?",
+        "af": "2/4 van 16 = ?"
+      },
+      "answer": "8",
+      "responseFormat": "fraction-equivalent"
+    }
+  ],
+  "independentTasks": [
+    "fr6.quantity.3-5.of.25",
+    "fr6.quantity.2-4.of.16"
+  ],
+  "historicalTasks": [],
+  "frames": [
+    {
+      "id": "whole",
+      "stepId": "whole",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 20 and the bottom number 4.",
+        "af": "Kyk na 20 en die onderste getal 4."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Share all twenty counters into four equal groups.",
+            "af": "Verdeel al twintig tellers in vier gelyke groepe."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "×"
+        },
+        {
+          "id": "math2",
+          "symbol": "20"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4",
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9",
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14",
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Twenty is the whole amount. Four tells us to share it equally into four groups.",
+            "af": "Twintig is die hele hoeveelheid. Vier sê ons moet dit gelykop in vier groepe deel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Twenty is the whole amount. Four tells us to share it equally into four groups.",
+            "af": "Twintig is die hele hoeveelheid. Vier sê ons moet dit gelykop in vier groepe deel."
+          }
+        }
+      ],
+      "action": {
+        "kind": "regroup",
+        "object": "counters",
+        "groups": [
+          {
+            "id": "counters.group.0",
+            "members": [
+              "counters.token.0",
+              "counters.token.1",
+              "counters.token.2",
+              "counters.token.3",
+              "counters.token.4"
+            ]
+          },
+          {
+            "id": "counters.group.1",
+            "members": [
+              "counters.token.5",
+              "counters.token.6",
+              "counters.token.7",
+              "counters.token.8",
+              "counters.token.9"
+            ]
+          },
+          {
+            "id": "counters.group.2",
+            "members": [
+              "counters.token.10",
+              "counters.token.11",
+              "counters.token.12",
+              "counters.token.13",
+              "counters.token.14"
+            ]
+          },
+          {
+            "id": "counters.group.3",
+            "members": [
+              "counters.token.15",
+              "counters.token.16",
+              "counters.token.17",
+              "counters.token.18",
+              "counters.token.19"
+            ]
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Share into four groups",
+          "af": "Verdeel in vier groepe"
+        },
+        "to": "divide"
+      }
+    },
+    {
+      "id": "divide",
+      "stepId": "divide",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 20 ÷ 4.",
+        "af": "Kyk na 20 ÷ 4."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "How many counters are in each group?",
+            "af": "Hoeveel tellers is in elke groep?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "20"
+        },
+        {
+          "id": "math1",
+          "symbol": "÷"
+        },
+        {
+          "id": "math2",
+          "symbol": "4"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We divide by four because four equal groups make up all twenty. We are not finding all three groups yet.",
+            "af": "Ons deel deur vier omdat vier gelyke groepe al twintig vorm. Ons bereken nog nie al drie groepe nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "We divide by four because four equal groups make up all twenty. We are not finding all three groups yet.",
+            "af": "Ons deel deur vier omdat vier gelyke groepe al twintig vorm. Ons bereken nog nie al drie groepe nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We divide by four because four equal groups make up all twenty. We are not finding all three groups yet.",
+            "af": "Ons deel deur vier omdat vier gelyke groepe al twintig vorm. Ons bereken nog nie al drie groepe nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.0"
+          ],
+          "why": {
+            "en": "Count the members in one of the four equal groups.",
+            "af": "Tel die lede van een van die vier gelyke groepe."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "4",
+            "label": {
+              "en": "4",
+              "af": "4"
+            }
+          },
+          {
+            "id": "5",
+            "label": {
+              "en": "5",
+              "af": "5"
+            }
+          },
+          {
+            "id": "15",
+            "label": {
+              "en": "15",
+              "af": "15"
+            }
+          }
+        ],
+        "correct": "5",
+        "onCorrect": "select",
+        "onOther": "divide-coach"
+      }
+    },
+    {
+      "id": "divide-coach",
+      "stepId": "divide",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count one group. Each group has five; four groups of five makes twenty.",
+            "af": "Tel een groep. Elke groep het vyf; vier groepe van vyf maak twintig."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "20"
+        },
+        {
+          "id": "math1",
+          "symbol": "÷"
+        },
+        {
+          "id": "math2",
+          "symbol": "4"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We divide by four because four equal groups make up all twenty. We are not finding all three groups yet.",
+            "af": "Ons deel deur vier omdat vier gelyke groepe al twintig vorm. Ons bereken nog nie al drie groepe nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "We divide by four because four equal groups make up all twenty. We are not finding all three groups yet.",
+            "af": "Ons deel deur vier omdat vier gelyke groepe al twintig vorm. Ons bereken nog nie al drie groepe nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We divide by four because four equal groups make up all twenty. We are not finding all three groups yet.",
+            "af": "Ons deel deur vier omdat vier gelyke groepe al twintig vorm. Ons bereken nog nie al drie groepe nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "select"
+      }
+    },
+    {
+      "id": "select",
+      "stepId": "select",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3 in 3/4. Each group has five.",
+        "af": "Kyk na die 3 in 3/4. Elke groep het vyf."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select one of the equal groups.",
+            "af": "Kies een van die gelyke groepe."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "× 20",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "20"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.0"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectGroup",
+        "object": "counters",
+        "groupId": "counters.group.0",
+        "id": "act",
+        "label": {
+          "en": "Select one group",
+          "af": "Kies een groep"
+        },
+        "to": "select-1"
+      }
+    },
+    {
+      "id": "select-1",
+      "stepId": "select",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3 in 3/4. Each group has five.",
+        "af": "Kyk na die 3 in 3/4. Elke groep het vyf."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select one of the equal groups.",
+            "af": "Kies een van die gelyke groepe."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "× 20",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "20"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "counters.group.0"
+          ],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.1"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectGroup",
+        "object": "counters",
+        "groupId": "counters.group.1",
+        "id": "act",
+        "label": {
+          "en": "Select one group",
+          "af": "Kies een groep"
+        },
+        "to": "select-2"
+      }
+    },
+    {
+      "id": "select-2",
+      "stepId": "select",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3 in 3/4. Each group has five.",
+        "af": "Kyk na die 3 in 3/4. Elke groep het vyf."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select one of the equal groups.",
+            "af": "Kies een van die gelyke groepe."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "× 20",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "20"
+            }
+          ]
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "counters.group.0",
+            "counters.group.1"
+          ],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.2"
+          ],
+          "why": {
+            "en": "Three tells us how many of the four groups we need. Five is just one quarter, not three quarters.",
+            "af": "Drie sê hoeveel van die vier groepe ons nodig het. Vyf is net een kwart, nie drie kwarte nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectGroup",
+        "object": "counters",
+        "groupId": "counters.group.2",
+        "id": "act",
+        "label": {
+          "en": "Select one group",
+          "af": "Kies een groep"
+        },
+        "to": "multiply"
+      }
+    },
+    {
+      "id": "multiply",
+      "stepId": "multiply",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 3 groups of 5.",
+        "af": "Kyk na 3 groepe van 5."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Calculate 3 × 5.",
+            "af": "Bereken 3 × 5."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "×"
+        },
+        {
+          "id": "math2",
+          "symbol": "5"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We multiply by three because each selected group contains five counters. We can also add five three times.",
+            "af": "Ons vermenigvuldig met drie omdat elke gekose groep vyf tellers bevat. Ons kan ook vyf drie keer bymekaar tel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "We multiply by three because each selected group contains five counters. We can also add five three times.",
+            "af": "Ons vermenigvuldig met drie omdat elke gekose groep vyf tellers bevat. Ons kan ook vyf drie keer bymekaar tel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We multiply by three because each selected group contains five counters. We can also add five three times.",
+            "af": "Ons vermenigvuldig met drie omdat elke gekose groep vyf tellers bevat. Ons kan ook vyf drie keer bymekaar tel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "why": {
+            "en": "Count the members of the selected groups, not the whole set.",
+            "af": "Tel die lede van die gekose groepe, nie die hele versameling nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "5",
+            "label": {
+              "en": "5",
+              "af": "5"
+            }
+          },
+          {
+            "id": "15",
+            "label": {
+              "en": "15",
+              "af": "15"
+            }
+          },
+          {
+            "id": "20",
+            "label": {
+              "en": "20",
+              "af": "20"
+            }
+          }
+        ],
+        "correct": "15",
+        "onCorrect": "check",
+        "onOther": "multiply-coach"
+      }
+    },
+    {
+      "id": "multiply-coach",
+      "stepId": "multiply",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count only the three selected groups: 5 + 5 + 5 = 15.",
+            "af": "Tel net die drie gekose groepe: 5 + 5 + 5 = 15."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "3"
+        },
+        {
+          "id": "math1",
+          "symbol": "×"
+        },
+        {
+          "id": "math2",
+          "symbol": "5"
+        },
+        {
+          "id": "math3",
+          "symbol": "="
+        },
+        {
+          "id": "math4",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0"
+          ],
+          "why": {
+            "en": "We multiply by three because each selected group contains five counters. We can also add five three times.",
+            "af": "Ons vermenigvuldig met drie omdat elke gekose groep vyf tellers bevat. Ons kan ook vyf drie keer bymekaar tel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math1"
+          ],
+          "why": {
+            "en": "We multiply by three because each selected group contains five counters. We can also add five three times.",
+            "af": "Ons vermenigvuldig met drie omdat elke gekose groep vyf tellers bevat. Ons kan ook vyf drie keer bymekaar tel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "We multiply by three because each selected group contains five counters. We can also add five three times.",
+            "af": "Ons vermenigvuldig met drie omdat elke gekose groep vyf tellers bevat. Ons kan ook vyf drie keer bymekaar tel."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "check"
+      }
+    },
+    {
+      "id": "check",
+      "stepId": "check",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the selected fifteen and the remaining five.",
+        "af": "Kyk na die gekose vyftien en die oorblywende vyf."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Which amount is three quarters of twenty?",
+            "af": "Watter hoeveelheid is driekwart van twintig?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "× 20 =",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "20"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "="
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "15"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Three quarters of a positive amount is less than the whole, but greater than one quarter. Fifteen plus five gives twenty again.",
+            "af": "Drie kwarte van 'n positiewe hoeveelheid is minder as die geheel, maar meer as een kwart. Vyftien plus vyf gee weer twintig."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "why": {
+            "en": "Count the members of the selected groups, not the whole set.",
+            "af": "Tel die lede van die gekose groepe, nie die hele versameling nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "5",
+            "label": {
+              "en": "5",
+              "af": "5"
+            }
+          },
+          {
+            "id": "15",
+            "label": {
+              "en": "15",
+              "af": "15"
+            }
+          }
+        ],
+        "correct": "15",
+        "onCorrect": "check-new-example",
+        "onOther": "check-coach"
+      }
+    },
+    {
+      "id": "check-coach",
+      "stepId": "check",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Five represents only one of the four groups. We need three.",
+            "af": "Vyf verteenwoordig net een van die vier groepe. Ons het drie nodig."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "× 20 =",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "20"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "="
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "15"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math2"
+          ],
+          "why": {
+            "en": "Three quarters of a positive amount is less than the whole, but greater than one quarter. Fifteen plus five gives twenty again.",
+            "af": "Drie kwarte van 'n positiewe hoeveelheid is minder as die geheel, maar meer as een kwart. Vyftien plus vyf gee weer twintig."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "check-new-example"
+      }
+    },
+    {
+      "id": "check-new-example",
+      "stepId": "check",
+      "task": "fr6.quantity.model.3-4.of.20",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the selected fifteen and the remaining five.",
+        "af": "Kyk na die gekose vyftien en die oorblywende vyf."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example.",
+            "af": "Kom ons gebruik 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "3",
+          "d": "4"
+        },
+        {
+          "id": "math1",
+          "symbol": "× 20 =",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "20"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "="
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "15"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "counters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "counters.group.0",
+              "members": [
+                "counters.token.0",
+                "counters.token.1",
+                "counters.token.2",
+                "counters.token.3",
+                "counters.token.4"
+              ]
+            },
+            {
+              "id": "counters.group.1",
+              "members": [
+                "counters.token.5",
+                "counters.token.6",
+                "counters.token.7",
+                "counters.token.8",
+                "counters.token.9"
+              ]
+            },
+            {
+              "id": "counters.group.2",
+              "members": [
+                "counters.token.10",
+                "counters.token.11",
+                "counters.token.12",
+                "counters.token.13",
+                "counters.token.14"
+              ]
+            },
+            {
+              "id": "counters.group.3",
+              "members": [
+                "counters.token.15",
+                "counters.token.16",
+                "counters.token.17",
+                "counters.token.18",
+                "counters.token.19"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "counters.group.0",
+            "counters.group.1",
+            "counters.group.2"
+          ],
+          "label": {
+            "en": "Twenty counters",
+            "af": "Twintig tellers"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided-share"
+      }
+    },
+    {
+      "id": "guided-share",
+      "stepId": "guided",
+      "task": "fr6.quantity.model.2-3.of.18",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 18 ÷ 3, then at 2 × 6.",
+        "af": "Kyk na 18 ÷ 3, dan na 2 × 6."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Share eighteen equally between three groups.",
+            "af": "Deel agtien gelykop tussen drie groepe."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5",
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11",
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14",
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Eighteen counters",
+            "af": "Agtien tellers"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "regroup",
+        "object": "guidedCounters",
+        "groups": [
+          {
+            "id": "guidedCounters.group.0",
+            "members": [
+              "guidedCounters.token.0",
+              "guidedCounters.token.1",
+              "guidedCounters.token.2",
+              "guidedCounters.token.3",
+              "guidedCounters.token.4",
+              "guidedCounters.token.5"
+            ]
+          },
+          {
+            "id": "guidedCounters.group.1",
+            "members": [
+              "guidedCounters.token.6",
+              "guidedCounters.token.7",
+              "guidedCounters.token.8",
+              "guidedCounters.token.9",
+              "guidedCounters.token.10",
+              "guidedCounters.token.11"
+            ]
+          },
+          {
+            "id": "guidedCounters.group.2",
+            "members": [
+              "guidedCounters.token.12",
+              "guidedCounters.token.13",
+              "guidedCounters.token.14",
+              "guidedCounters.token.15",
+              "guidedCounters.token.16",
+              "guidedCounters.token.17"
+            ]
+          }
+        ],
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "guided-select-0"
+      }
+    },
+    {
+      "id": "guided-select-0",
+      "stepId": "guided",
+      "task": "fr6.quantity.model.2-3.of.18",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 18 ÷ 3, then at 2 × 6.",
+        "af": "Kyk na 18 ÷ 3, dan na 2 × 6."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select one of the equal groups.",
+            "af": "Kies een van die gelyke groepe."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14",
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17"
+              ]
+            }
+          ],
+          "selectedGroupIds": [],
+          "label": {
+            "en": "Eighteen counters",
+            "af": "Agtien tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "guidedCounters.group.0"
+          ],
+          "why": {
+            "en": "Three equal groups make the whole, so each group has six. The numerator two tells us to select two groups.",
+            "af": "Drie gelyke groepe vorm die geheel, dus het elke groep ses. Die teller twee sê ons moet twee groepe kies."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectGroup",
+        "object": "guidedCounters",
+        "groupId": "guidedCounters.group.0",
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "guided-select-1"
+      }
+    },
+    {
+      "id": "guided-select-1",
+      "stepId": "guided",
+      "task": "fr6.quantity.model.2-3.of.18",
+      "mode": "guided",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 18 ÷ 3, then at 2 × 6.",
+        "af": "Kyk na 18 ÷ 3, dan na 2 × 6."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select one of the equal groups.",
+            "af": "Kies een van die gelyke groepe."
+          }
+        }
+      ],
+      "math": [],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14",
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "guidedCounters.group.0"
+          ],
+          "label": {
+            "en": "Eighteen counters",
+            "af": "Agtien tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "guidedCounters.group.1"
+          ],
+          "why": {
+            "en": "Three equal groups make the whole, so each group has six. The numerator two tells us to select two groups.",
+            "af": "Drie gelyke groepe vorm die geheel, dus het elke groep ses. Die teller twee sê ons moet twee groepe kies."
+          }
+        }
+      ],
+      "action": {
+        "kind": "selectGroup",
+        "object": "guidedCounters",
+        "groupId": "guidedCounters.group.1",
+        "id": "act",
+        "label": {
+          "en": "Continue with the model",
+          "af": "Gaan voort met die model"
+        },
+        "to": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.quantity.model.2-3.of.18",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at 18 ÷ 3, then at 2 × 6.",
+        "af": "Kyk na 18 ÷ 3, dan na 2 × 6."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "How many counters are selected?",
+            "af": "Hoeveel tellers is gekies?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "18 ÷ 3 = 6",
+          "components": [
+            {
+              "id": "math0.part.0",
+              "value": "18"
+            },
+            {
+              "id": "math0.part.1",
+              "value": "÷"
+            },
+            {
+              "id": "math0.part.2",
+              "value": "3"
+            },
+            {
+              "id": "math0.part.3",
+              "value": "="
+            },
+            {
+              "id": "math0.part.4",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "id": "math1",
+          "symbol": "2 × 6",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "2"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "="
+        },
+        {
+          "id": "math3",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14",
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "guidedCounters.group.0",
+            "guidedCounters.group.1"
+          ],
+          "label": {
+            "en": "Eighteen counters",
+            "af": "Agtien tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math1.part.0",
+            "math1.part.1",
+            "math1.part.2"
+          ],
+          "why": {
+            "en": "Three equal groups make the whole, so each group has six. The numerator two tells us to select two groups.",
+            "af": "Drie gelyke groepe vorm die geheel, dus het elke groep ses. Die teller twee sê ons moet twee groepe kies."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedCounters.group.0",
+            "guidedCounters.group.1"
+          ],
+          "why": {
+            "en": "Count the members of the selected groups, not the whole set.",
+            "af": "Tel die lede van die gekose groepe, nie die hele versameling nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "choose",
+        "id": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "6",
+            "label": {
+              "en": "6",
+              "af": "6"
+            }
+          },
+          {
+            "id": "12",
+            "label": {
+              "en": "12",
+              "af": "12"
+            }
+          },
+          {
+            "id": "18",
+            "label": {
+              "en": "18",
+              "af": "18"
+            }
+          }
+        ],
+        "correct": "12",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.quantity.model.2-3.of.18",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two groups of six makes twelve. Six is just one group.",
+            "af": "Twee groepe van ses maak twaalf. Ses is net een groep."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "18 ÷ 3 = 6",
+          "components": [
+            {
+              "id": "math0.part.0",
+              "value": "18"
+            },
+            {
+              "id": "math0.part.1",
+              "value": "÷"
+            },
+            {
+              "id": "math0.part.2",
+              "value": "3"
+            },
+            {
+              "id": "math0.part.3",
+              "value": "="
+            },
+            {
+              "id": "math0.part.4",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "id": "math1",
+          "symbol": "2 × 6",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "2"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "="
+        },
+        {
+          "id": "math3",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14",
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "guidedCounters.group.0",
+            "guidedCounters.group.1"
+          ],
+          "label": {
+            "en": "Eighteen counters",
+            "af": "Agtien tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math1.part.0",
+            "math1.part.1",
+            "math1.part.2"
+          ],
+          "why": {
+            "en": "Three equal groups make the whole, so each group has six. The numerator two tells us to select two groups.",
+            "af": "Drie gelyke groepe vorm die geheel, dus het elke groep ses. Die teller twee sê ons moet twee groepe kies."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.quantity.model.2-3.of.18",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions independently, or leave the lesson.",
+            "af": "Probeer twee ander vrae onafhanklik, of verlaat die les."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "18 ÷ 3 = 6",
+          "components": [
+            {
+              "id": "math0.part.0",
+              "value": "18"
+            },
+            {
+              "id": "math0.part.1",
+              "value": "÷"
+            },
+            {
+              "id": "math0.part.2",
+              "value": "3"
+            },
+            {
+              "id": "math0.part.3",
+              "value": "="
+            },
+            {
+              "id": "math0.part.4",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "id": "math1",
+          "symbol": "2 × 6",
+          "components": [
+            {
+              "id": "math1.part.0",
+              "value": "2"
+            },
+            {
+              "id": "math1.part.1",
+              "value": "×"
+            },
+            {
+              "id": "math1.part.2",
+              "value": "6"
+            }
+          ]
+        },
+        {
+          "id": "math2",
+          "symbol": "="
+        },
+        {
+          "id": "math3",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "kind": "groups",
+          "id": "guidedCounters",
+          "unit": "counter",
+          "unitValue": 1,
+          "groups": [
+            {
+              "id": "guidedCounters.group.0",
+              "members": [
+                "guidedCounters.token.0",
+                "guidedCounters.token.1",
+                "guidedCounters.token.2",
+                "guidedCounters.token.3",
+                "guidedCounters.token.4",
+                "guidedCounters.token.5"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.1",
+              "members": [
+                "guidedCounters.token.6",
+                "guidedCounters.token.7",
+                "guidedCounters.token.8",
+                "guidedCounters.token.9",
+                "guidedCounters.token.10",
+                "guidedCounters.token.11"
+              ]
+            },
+            {
+              "id": "guidedCounters.group.2",
+              "members": [
+                "guidedCounters.token.12",
+                "guidedCounters.token.13",
+                "guidedCounters.token.14",
+                "guidedCounters.token.15",
+                "guidedCounters.token.16",
+                "guidedCounters.token.17"
+              ]
+            }
+          ],
+          "selectedGroupIds": [
+            "guidedCounters.group.0",
+            "guidedCounters.group.1"
+          ],
+          "label": {
+            "en": "Eighteen counters",
+            "af": "Agtien tellers"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math1.part.0",
+            "math1.part.1",
+            "math1.part.2"
+          ],
+          "why": {
+            "en": "Three equal groups make the whole, so each group has six. The numerator two tells us to select two groups.",
+            "af": "Drie gelyke groepe vorm die geheel, dus het elke groep ses. Die teller twee sê ons moet twee groepe kies."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}

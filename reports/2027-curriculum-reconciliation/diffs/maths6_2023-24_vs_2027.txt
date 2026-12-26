@@ -1,0 +1,102 @@
+OLD docs/sources/2023-24_ATP_Mathematics_Grade_6.pdf: 152 items
+NEW docs/sources/2027/2027_ATP_Mathematics_Grade_6.pdf: 148 items
+
+## Only in OLD
+- 202324 annual teaching plans mathematics grade 6 1 202324 annual teaching plans mathematics grade 6 term 1 term 1 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 hours per topic 9 hrs 12 hrs 12 hrs 3 hrs 12 hrs 36 hrs 63 hrs topics concepts and skills revision of grade 5 work to be integrated into the topics accordingly whole numbers counting ordering comparing representing and place value 69digit numbers
+- order compare and represent numbers up to at least 9digit numbers
+- recognize the place value of digits in whole numbers to at least 9digit numbers
+- round off to the nearest 5 10 100 and 1 000 whole numbers addition and subtraction number range for calculations
+- addition and subtraction of whole numbers with at least 5digit and 6digit numbers calculation techniques
+- use any two of the range of techniques to perform and check written and mental calculations with whole numbers including  estimation  adding subtracting in columns  building up and breaking down numbers  rounding off and compensating  using a number line  using addition and subtraction as inverse operations  using a calculator note
+- recognise and use the commutative associative distributive properties of whole numbers
+- 0 in terms of its additive property solving problems
+- solve problems involving whole numbers including  financial contexts  measurement contexts whole numbers multiplication number range for calculations
+- use any two of the range of techniques to perform and check written and mental calculations with whole numbers including  estimation  multiplying in columns  building up and breaking down numbers  doubling and halving  using multiplication and division as inverse operations  using a calculator note
+- prime factors of numbers to at least 100 properties of whole numbers
+- recognise and use the commutative associative distributive properties of whole numbers
+- solve problems involving whole numbers including  financial contexts  measurement contexts  comparing two or more quantities of the same kind ratio  comparing two quantities of different kinds rate formal assessment task assignment whole numbers
+- use any two of the range of techniques to perform and check written and mental calculations with whole numbers including  estimation  long division  building up and breaking down numbers  using multiplication and division as inverse operations  using a calculator note
+- solve problems involving whole numbers including  financial contexts  measurement contexts  comparing two or more quantities of the same kind ratio  comparing two quantities of different kinds rate  grouping and equal sharing with remainders revision formal assessment task test all topics prerequisite skill or preknowledge
+- represent odd and even numbers to at least 1 000
+- properties of operations with whole numbers 202324 annual teaching plans mathematics grade 6 2 202324 annual teaching plans mathematics grade 6 term 2 term 2 3 hrs week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 hours per topic 6 hrs 6 hrs 6 hrs 15 hrs 12 hrs 4 hrs 6 hrs topics concepts and skills formal assessment task investigation note administer an investigation on any one of the term 2 topics before teaching it number sentences
+- check solutions by substitution numeric patterns investigate and extend patterns
+- determine input values output values and rules for the patterns and relationships using  flow diagrams  tables equivalent forms
+- determine equivalence of different descriptions of the same relationship or rule presented  verbally  in a flow diagram  in a table  by a number sentence geometric patterns investigate and extend patterns
+- determine input values output values and rules for the patterns and relationships using  flow diagrams  tables equivalent forms
+- determine equivalence of different descriptions of the same relationship or rule presented  verbally  in a flow diagram  in a table  by a number sentence common fractions describing and ordering fractions
+- find percentages of whole numbers equivalent forms
+- recognise and use equivalent forms of common fractions with 1digit or 2digit denominators fractions in which one denominator is a multiple of another
+- recognise equivalence between common fraction and percentage forms of the same number decimal fractions recognising ordering and place value of decimal fractions
+- solve problems in context involving decimal fractions equivalent forms
+- recognise equivalence between common fraction decimal fraction and percentage forms of the same number revision of term 1  2 work assessment task test all term 1  2 topics prerequisite skill or preknowledge number sentences at the level of grade 5
+- fractions of whole numbers equivalence
+- fractions of whole numbers equivalence 202324 annual teaching plans mathematics grade 6 3 202324 annual teaching plans mathematics grade 5 term 3 term 3 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 hours per topic 6 hrs 12 hrs 9 hrs 6 hrs 9 hrs 6 hrs 4 hrs topics concepts and skills formal assessment task project note the project must cover a combination of topics from term 13 and must be completed before the end of term 3 length practical measuring
+- convert between millimetres mm centimetres cm metres m and kilometres km
+- conversions should include common fractions and decimal fractions forms to 2 decimal places properties of 2d shapes range of shapes
+- describe sort and compare 2d shapes in terms of  number of sides  length of sides  size of angles  acute  right  obtuse  straight  reflex  revolution further activities
+- recognise and name the following angles in 2d shapes  acute  right  obtuse  straight  reflex  revolution symmetry recognize draw and describe lines of symmetry in 2d shapes transformations 6 hrs use transformations to make composite shapes
+- make composite 2d shapes including shapes with line symmetry by tracing and moving a 2d shape in one or more of the following ways  by rotation  by translation  by reflection use transformations to make tessellations
+- make tessellated patterns including some patterns with line symmetry by tracing and moving 2d shapes in one or more of the following ways  by rotation  by translation  by reflection describe patterns
+- draw enlargement and reductions of 2d shapes to compare size and shape of  triangles  quadrilaterals properties of 3d objects range of objects
+- make 3d models using  drinking straws toothpicks etc  nets area perimeter and volume perimeter
+- continue to find areas of regular and irregular shapes by counting squares on grids
+- develop an understanding of why the volume of rectangular prisms is given by length multiplied by width multiplied by height investigate
+- relationship between surface area and volume of rectangular prisms revision formal assessment tasks test all term 3 topics 202324 annual teaching plans mathematics grade 6 4 term 3 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 hours per topic 6 hrs 12 hrs 9 hrs 6 hrs 9 hrs 6 hrs 4 hrs prerequisite skill or preknowledge
+- describe sort and compare 2d shapes in terms of  straight and curved sides  number of sides  lengths of sides  angles in shapes limited to right angles angles smaller than right angles and angles greater than right angles
+- describe sort and compare 3d objects in terms of  shape of faces  number of faces  flat and curved surfaces 202324 annual teaching plans mathematics grade 6 5 202324 annual teaching plans mathematics grade 6 term 4 term 4 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 9 hrs 6 hrs 6 hrs 12 hrs 6 hrs 6 hrs 6 hrs 3 hrs topics concepts and skills mass practical measuring
+- convert between grams and kilograms to include fraction and decimal forms to 2 decimal places time reading time and time instruments
+- read time zone maps and calculating time differences based on time zones
+- calculation of time intervals where time is given in  seconds andor minutes  minutes andor hours  hours and or days  days andor weeks andor months  years andor decades  centuries andor decades andor years capacity and volume practical measuring
+- convert between kilolitres litres and millilitres to include fraction and decimal forms to 2 decimal places data handling collecting and organising data collect data
+- summarise data verbally and in short written paragraphs that include  drawing conclusions about the data  making predictions based on the data use all four basic operations to solve problems in context solving problems
+- solve problems in contexts involving whole numbers and fractions including  financial contexts  measurement contexts  fractions including grouping and equal sharing  comparing two or more quantities of the same kind ratio  comparing two quantities of different kinds rate revision formal assessment task test term 3  4 topics and fundamental topics of term 1  2 prerequisite skill or preknowledge
+- calculation of time intervals where time is given in minutes or hours only
+
+## Only in NEW
+- 1 2027 annual teaching plans english mathematics grade 6 term 1 term 1 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 9 6 10 10 3 10 8 topics concepts and skills revision of grade 5 work to be integrated into the topics accordingly whole numbers number range for counting ordering comparing and representing and place value of digits
+- order compare and represent numbers to at least 9digit numbers
+- recognise the place value of digits in whole numbers to at least 9digit numbers
+- round off to the nearest 5  10 number sentences
+- check solution by substitution properties of whole numbers
+- recognize and use the commutative associative and distributive properties of operations with whole numbers  0 in terms of its additive property  1 in terms of its multiplicative property whole numbers addition and subtraction number range for calculations
+- addition and subtraction of whole numbers of at least 6digits calculation techniques
+- use any two techniques to perform and check written and mental calculations of whole numbers including  estimation  adding and subtracting in columns  building up and breaking down numbers  rounding off and compensating  using a number line  using addition and subtraction as inverse operations whole numbers multiplication number range for calculations
+- use any two techniques to perform and check written and mental calculations of whole numbers including  estimation  multiplying in columns  building up and breaking down numbers  doubling and halving  using multiplication and division as inverse operations  using a calculator note formal assessment task assignment whole numbers
+- use any two of the range of techniques to perform and check written and mental calculations with whole numbers including  estimation  long division  building up and breaking down numbers  using multiplication and revision  formal assessment task test all topics 2 100 1 000 100 000 and 1 000 000  using a calculator note
+- calculator must only be used to check the correctness of the solution solving problems
+- solve problems involving whole numbers including  financial contexts  measurement contexts
+- prime factors of numbers to at least 100 solving problems
+- solve problems involving whole numbers including  financial contexts  measurement contexts  comparing two or more quantities of the same kind ratio  comparing two quantities of different kinds rate division as inverse operations  using a calculator note
+- solve problems involving whole numbers including  financial contexts  measurement contexts  comparing two or more quantities of the same kind ratio 3  comparing two quantities of different kinds rate  grouping and equal sharing with remainders prerequisite skill or preknowledge
+- represent odd and even numbers to at least 1 000 number sentences at the level of grade 5
+- properties of operations with whole numbers 4 2027 annual teaching plans english mathematics grade 6 term 2 term 2 3 week 1 week 2 week 3 wee k 4 week 5 week 6 week 7 week 8 week 9 week 10 week 11 week 12 hours per topic 6 6 16 12 6 9 topics concep ts and skills formal assessme nt task investiga tion note administer an investigatio n on any one of the term 2 topics before teaching it geometric patterns investigate and extend patterns
+- determine input values output values and rules for the patterns and relationships using numeric patterns investigate and extend patterns
+- determine input values output values and rules for the patterns and relationships using  flow diagrams  tables common fractions describing and ordering fractions
+- find percentages of whole numbers decimal fractions recognising ordering and place value of decimal fractions
+- solve problems in context involving decimal fractions time reading time and time instruments
+- read time zone maps and calculating time revision assessment task test all term 1 and 2 topics 5  flow diagrams  tables equivalent forms
+- determine equivalence of different descriptions of the same relationship or rule presented  verbally  in a flow diagram  in a table  by a number sentence equivalent forms
+- determine equivalence of different descriptions of the same relationship or rule presented  verbally  in a flow diagram  in a table  by a number sentence equivalent forms
+- recognise and use equivalent forms of common fractions with 1digit or 2digit denominators fractions in which one denominator is a multiple of another  recognise equivalence between common fraction and percentage forms of the same number equivalent forms
+- recognise equivalence between common fraction decimal fraction and percentage forms of the same number differences based on time zones
+- calculation of time intervals where time is given in  seconds andor minutes  minutes andor hours  hours and or days  days andor weeks andor months  years andor decades  centuries andor decades andor years prereq uisite skill or preknowle dge
+- fractions of whole numbers
+- fractions of whole numbers
+- calculation of time intervals where time is given in minutes or hours only 6 2027 annual teaching plans english mathematics grade 6 term 3 term 3 week 1 week 2 week 3 week 4 week 5 week 6 week 7 week 8 week 9 week 10 hours per topic 6 12 9 6 12 6 3 topics concept s and skills formal assessme nt task project note the project must cover a combination of topics from term 1 to 3 and must be completed before the end of term 3 length practical measuring
+- convert between millimetres mm centimetres cm metres m and properties of 2d shapes range of shapes
+- describe sort and compare 2d shapes in terms of  number of sides  length of sides  size of angles  acute  right  obtuse  straight  reflex  revolution symmetry recognize draw and describe lines of symmetry in 2d shapes transformations 6 hrs describe patterns
+- draw enlargement and reductions of 2d shapes to compare size and shape of  triangles properties of 3d objects range of objects
+- make 3d models using area perimeter and volume perimeter
+- continue to find areas of regular and irregular
+- shapes by counting squares on grids
+- develop an understanding of why the volume of rectangular prisms is given by length multiplied by width multiplied by height revision formal assessment task test all term 3 topics 7 kilometres km conversions should include common fractions and decimal fractions forms to 2 decimal places further activities
+- recognise and name the following angles in 2d shapes  acute  right  obtuse  straight  reflex  revolution  quadrilaterals  drinking straws toothpicks etc  nets investigate
+- relationship between surface area and volume of rectangular prisms prerequi site skill or preknowled ge
+- describe sort and compare 2d shapes in terms of  straight and curved sides  number of sides  lengths of sides
+- describe sort and compare 3d objects in terms of  shape of faces  number of faces  flat and curved surfaces 8
+- angles in shapes limited to right angles angles smaller than right angles and angles greater than right angles 9 2027 annual teaching plans english mathematics grade 6 term 4 term 4 week 1 week 2 week 3 week 4 week 5 week 6 wee k 7 week 8 week 9 week 10 hours per topic 6 6 15 21 topics concepts and skills capacity and volume practical measuring
+- convert between kilolitres litres and millilitres to include fraction and decimal forms to 2 decimal places  mass practical measuring
+- convert between grams and kilograms to include fraction and decimal forms to 2 decimal places data handling collecting and organising data collect data
+- summarise data verbally and in short written paragraphs that include  drawing conclusions about the data  making predictions based on the data revision formal assessment task test term 1 4 topics 10 probability probability experiments
+- perform simple repeated events and list possible outcomes for experiments such as  tossing a coin  rolling a die  spinning a spinner
+- count and compare the frequency of actual outcomes for a series of trials up to 50 trials prerequi site skill or preknowled ge

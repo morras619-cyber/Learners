@@ -1,0 +1,45 @@
+{
+  "version": "IPS3.7-v1",
+  "date": "2026-12-14",
+  "priority": 7,
+  "passageId": "[\"data/questions/engfal/grade6.json\",\"t1-story\",\"en\"]",
+  "title": "The Phone",
+  "textSha256": "510ebd427da43385e508795062adf45a761fc144963e019ac323f375381efe49",
+  "exactContentSha256": "793c97fa4b7074a14c8f0836b4630296cd2f1a183ff3cd8518479a0a5f8289f9",
+  "linkedQuestionCount": 4,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "exact generated artwork; user said 'Perfect. It’s approved'",
+    "generationId": "80605c23-c0e3-4497-89d5-23877f478ec0"
+  },
+  "master": {
+    "filename": "a_vibrant_high_detail_3d_animated_scene_at_a_bus.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2702703,
+    "sha256": "93316305dd4ef790d8964acbd435101caee38ec0ccf7ecc3dfcf7803f1253db2",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "the-phone-v01.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 147456,
+    "sha256": "3620e9820f070dd91d3a85e7e3ae87c3d55ceec64b7f13d7eef18109723e159c",
+    "webpQuality": 78,
+    "opaque": true,
+    "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
+  },
+  "qualityReview": {
+    "status": "visual-approved-runtime-pending",
+    "findings": [
+      "Lwazi and Junior discovering phone on bench; no resolution, reward or caller text shown.",
+      "Phone discovery and character decision are assessed; supported-reading-only.",
+      "Background vehicle and pedestrian, clothes, character appearances and scenery are design choices. Vehicle visible despite preference for no arriving/departing bus; review possible missed-bus distractor cue before release."
+    ]
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Visual approval only; backend exposure/evidence safeguards and runtime asset integration remain pending."
+}

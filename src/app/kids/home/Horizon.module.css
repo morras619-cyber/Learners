@@ -1,0 +1,401 @@
+.stage {
+  width: 100%;
+  height: 100dvh;
+  min-height: max(320px, 20rem);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #062c29;
+  font:
+    600 1rem/1.12 var(--font-display),
+    sans-serif;
+  text-align: center;
+  background: #fff7e6;
+}
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    min-height: max(540px, 34rem);
+  }
+}
+.stage > *:not(dialog) {
+  position: absolute;
+}
+.box {
+  max-width: none;
+}
+.stage a,
+.stage button {
+  cursor: pointer;
+}
+.stage :focus-visible {
+  outline: 4px solid white;
+  box-shadow: 0 0 0 7px #075353;
+}
+.actor {
+  position: absolute;
+  inset: 0;
+  top: auto;
+  height: 100%;
+  animation: breath 3.9s ease-in-out infinite;
+}
+.actor img {
+  object-fit: contain;
+  object-position: bottom;
+}
+.actor img:last-child {
+  opacity: 0;
+  animation: blink 4.8s infinite;
+}
+.bird {
+  animation: flight 18s infinite;
+}
+.bird img:last-child {
+  opacity: 0;
+  animation: wings 18s infinite;
+}
+.bird img:first-child {
+  animation: perch 18s infinite;
+}
+@keyframes breath {
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes blink {
+  0%,
+  46%,
+  51%,
+  100% {
+    opacity: 0;
+  }
+  48%,
+  49% {
+    opacity: 1;
+  }
+}
+@keyframes flight {
+  0%,
+  37%,
+  63%,
+  100% {
+    transform: none;
+  }
+  43% {
+    transform: translate(-30vw, -12vh) scale(0.45);
+  }
+  49% {
+    transform: translate(-78vw, -17vh) scale(0.15);
+    opacity: 1;
+  }
+  49.1%,
+  50.9% {
+    opacity: 0;
+  }
+  51% {
+    transform: translate(72vw, -14vh) scale(0.2);
+    opacity: 1;
+  }
+  58% {
+    transform: translate(16vw, -9vh) scale(0.62);
+  }
+}
+@keyframes perch {
+  0%,
+  37%,
+  63%,
+  100% {
+    opacity: 1;
+  }
+  38%,
+  62% {
+    opacity: 0;
+  }
+}
+@keyframes wings {
+  0%,
+  37%,
+  63%,
+  100% {
+    opacity: 0;
+  }
+  38%,
+  62% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .bird,
+  .stage .actor,
+  .stage .actor img,
+  .stage .bird img {
+    animation: none;
+  }
+}
+.sign > *:not(img) {
+  position: absolute;
+  display: grid;
+  align-content: center;
+}
+.sign h1 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.05;
+  top: 26%;
+  left: 16%;
+  width: 68%;
+  height: 33%;
+  color: #fff7e6;
+  overflow-wrap: anywhere;
+}
+.sign span {
+  top: 60%;
+  height: 21%;
+  width: 100%;
+}
+.account button,
+.notice button {
+  background: #fdcb7e;
+  border: 2px solid #fff7e6;
+  border-radius: 18px;
+  width: 100%;
+  height: 100%;
+  min-height: 48px;
+}
+.account form {
+  height: 100%;
+}
+.warning {
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  background: #062c29;
+  border-radius: 8px;
+  padding: 2px 0;
+}
+.mission > div {
+  position: absolute;
+  inset: 11% 6% 12% 33%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff7e6;
+}
+.mission strong {
+  text-transform: uppercase;
+  color: #ffda83;
+}
+.mission div > span,
+.calendar small {
+  font:
+    700 max(14px, 0.8em) / 1.1 var(--font-nunito-sans),
+    sans-serif;
+}
+.mission b {
+  position: relative;
+  height: 40%;
+  display: grid;
+  place-items: center;
+  font-size: 0.89em;
+  color: #062c29;
+}
+.short strong {
+  white-space: nowrap;
+}
+.short > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.short b {
+  font-size: 1em;
+}
+.mission b span {
+  position: relative;
+}
+/* A-PLN-2 (INTELLIGENT_HOME only): the invitation and "something else", side by side.
+   The words use more of the board so two 48px buttons and the title fit even on a short
+   landscape phone (568x320), where the board is only about 72px tall. */
+.invite > div {
+  inset: 5% 5% 5% 31%;
+}
+.invite > div.roomy {
+  inset: 10% 8% 14% 31%;
+}
+/* A long topic line shows at most two lines here (the full words stay for screen readers and
+   on the topic page), so it cannot push the buttons off the board on a 320px-wide phone. */
+.invite > div > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* One line for the title, cut with an ellipsis rather than spilling off the board. */
+.invite strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.choices {
+  display: flex;
+  gap: 4%;
+  flex: none;
+  min-height: 48px;
+  margin: 0;
+}
+.choices > a {
+  position: relative;
+  flex: 1 1 0;
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  font-size: 0.89em;
+  text-align: center;
+  line-height: 1.05;
+}
+.go {
+  flex-grow: 1.4;
+  color: #062c29;
+}
+.go span {
+  position: relative;
+}
+.other {
+  border: 2px solid #ffda83;
+  border-radius: 999px;
+  color: #fff7e6;
+  font-weight: 700;
+}
+.invite:hover {
+  filter: none;
+  box-shadow: none;
+}
+.choices > a:hover,
+.choices > a:focus-visible {
+  filter: brightness(1.06);
+  outline: 2px solid #ffd481;
+  outline-offset: 1px;
+  border-radius: 16px;
+}
+.tile > a,
+.tile > button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #ffedc4;
+  border-bottom: 4px solid #ca8843;
+  border-radius: 18%;
+  overflow: hidden;
+  background: #fff7e6;
+  box-shadow: 0 3px 6px #32100480;
+}
+.tile img {
+  width: 100%;
+  height: 73%;
+  object-fit: cover;
+}
+.tile span {
+  margin: auto;
+  padding: 0 4%;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.calendar,
+.nav {
+  display: flex;
+  background: #fff7e6;
+  border-radius: 18px;
+  align-items: center;
+  justify-content: center;
+}
+.calendar {
+  gap: 4%;
+  padding: 0 3%;
+}
+.calendar img {
+  border-radius: 10%;
+  object-fit: cover;
+}
+.calendar small {
+  display: block;
+}
+.nav > * {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  place-content: center;
+}
+.nav svg {
+  width: 1.6em;
+  height: 1.6em;
+  margin: 0 auto 0.15em;
+  color: #075353;
+}
+.nav a:first-child {
+  border-radius: 18px;
+  background: #dcefe9;
+}
+.notice {
+  margin: auto;
+  background: #fff7e6;
+  border-radius: 18px;
+  padding: 24px;
+}
+.notice p {
+  padding: 16px;
+}
+.notice::backdrop {
+  background: #062c29aa;
+}
+
+.stage:empty {
+  background: #fff7e6 url("../../../../mobile/assets/horizon/landscape.webp") center / cover
+    no-repeat;
+}
+@media (orientation: portrait) {
+  .stage:empty {
+    background-image: url("../../../../mobile/assets/horizon/portrait.webp");
+  }
+}
+@media (hover: hover) {
+  .tile a:hover,
+  .tile button:hover,
+  .mission:hover,
+  .nav > *:hover,
+  .account button:hover,
+  .calendar:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 0 0 2px #ffd481;
+    border-radius: 16px;
+  }
+}
+
+.notice[open] {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  max-height: 92dvh;
+  max-width: 92vw;
+  overflow-y: auto;
+  font-size: 18px;
+}
+.notice img {
+  margin-bottom: 12px;
+  border-radius: 24px;
+}
+.notice form {
+  width: 100%;
+}
+@media (min-width: 560px) and (orientation: landscape) {
+  .notice[open] {
+    grid-template-columns: auto 1fr;
+    column-gap: 20px;
+  }
+  .notice img {
+    grid-row: 1 / 4;
+    margin: 0;
+  }
+}

@@ -1,0 +1,386 @@
+/**
+ * The Learning Brain for Grade 6 fractions (Stage 49b): reads one child's learning history from
+ * the database and asks the Brain (brain.ts) what it can conclude, skill by skill.
+ *
+ * Scope (founder, 8 December 2026): Grade 6 fractions ONLY, until the foundation is validated.
+ * Other grades and subjects are not connected, even where the code could serve them.
+ *
+ * Every query is scoped to one child, and the parent's view first checks that the child is in
+ * the parent's family (getChild).
+ */
+import type { Db } from "@/db/client";
+import { checkupTopicIds, topicContent, type Learner } from "@/diagnosis/checkup";
+import { getChild } from "@/lib/learners";
+import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
+import { questionCouldShow } from "@/diagnosis/could-show";
+import {
+  classifyAnswers,
+  familiarFlags,
+  activity,
+  understandSkill,
+  type ActivityKind,
+  type AnswerUse,
+  type HistoryAnswer,
+  type HistoryHelpTry,
+  type HistorySession,
+  type SkillBrain,
+  type SkillHistory,
+} from "./brain";
+import { closedByApp } from "@/learning/engine/own-work";
+
+// ---------------------------------------------------------------------------------------
+// The learning history, as the Brain reads it (MIF1.2). Read by the Brain below and by the
+// check-up report (report.ts, through answerUses), so both classify the same answers with the
+// same rule (founder, 20 December 2026: one authoritative evidence classification). Every query
+// is scoped to one child (learnerId); callers check the family first.
+
+export const ACTIVITY_KINDS: readonly ActivityKind[] = [
+  "checkup",
+  "guided",
+  "independent",
+  "retest",
+];
+
+type Shown = {
+  prompt?: unknown;
+  choices?: unknown;
+  correctAnswer?: unknown;
+  generatorKey?: unknown;
+};
+
+/**
+ * The exact question as shown: same kind, words, choices and answer. A record that stored no
+ * question (no kind and no words) cannot show that the question was seen before, so it gets
+ * `unknown`, a key of its own (never familiar), instead of matching every other such record.
+ */
+export function questionKey(shown: unknown, unknown = ""): string {
+  const s = (shown ?? {}) as Shown;
+  if (unknown && s.generatorKey == null && s.prompt == null) return `unknown:${unknown}`;
+  return JSON.stringify([
+    s.generatorKey ?? null,
+    s.prompt ?? null,
+    s.choices ?? null,
+    s.correctAnswer ?? null,
+  ]);
+}
+
+/**
+ * MIF1.2: a journey sitting is teaching for the Brain only if it taught: a lesson, a teaching
+ * scene, a worked example or a help level for guided practice. A sitting that only checked (a
+ * memory check, a check alone) is not teaching: it must not push back "Remembers it" (review
+ * pass 2, finding 3).
+ */
+export function journeyTaught(plan: unknown): boolean {
+  if (!plan || typeof plan !== "object") return false;
+  const p = plan as Record<string, unknown>;
+  return Boolean(p.lesson || p.scene || p.example || p.support);
+}
+
+type LoadedAnswer = HistoryAnswer & {
+  skillId: string | null;
+  sessionId: string;
+  attemptId: string;
+};
+
+export type TopicHistory = {
+  answers: LoadedAnswer[];
+  familiar: boolean[];
+  tries: (HistoryHelpTry & { skillId: string | null })[];
+  sessions: {
+    id: string;
+    topicId: string;
+    kind: string;
+    skillId: string | null;
+    startedAt: Date;
+    completedAt: Date | null;
+    plan: unknown;
+  }[];
+  before?: Date;
+};
+
+export async function loadTopicHistory(
+  db: Db,
+  learnerId: string,
+  /** Only this topic's teaching and activity sessions; or several topics' at once. */
+  topicId: string | readonly string[],
+  opts: { before?: Date } = {},
+): Promise<TopicHistory> {
+  const [attempts, sessions] = await Promise.all([
+    // Every fractions answer the child ever gave (all skills, all topics), so a question seen
+    // anywhere counts as familiar.
+    db.attempt.findMany({
+      where: {
+        learnerProfileId: learnerId,
+        diagnosticItemId: { not: null },
+        ...(opts.before && { answeredAt: { lt: opts.before } }),
+      },
+      orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+      select: {
+        id: true,
+        skillId: true,
+        practiceSessionId: true,
+        questionIndex: true,
+        shown: true,
+        isCorrect: true,
+        notSure: true,
+        misconceptionCode: true,
+        category: true,
+        hintShown: true,
+        exampleShown: true,
+        answeredAt: true,
+        diagnosticItemId: true,
+        diagnosticItem: { select: { generatorKey: true } },
+        practiceSession: { select: { kind: true } },
+        helpTries: {
+          ...(opts.before && { where: { answeredAt: { lt: opts.before } } }),
+          select: { step: true, shown: true, isCorrect: true, gaveUp: true, answeredAt: true },
+        },
+      },
+    }),
+    db.practiceSession.findMany({
+      where: {
+        learnerProfileId: learnerId,
+        topicId: typeof topicId === "string" ? topicId : { in: [...topicId] },
+        // MIF1.2: journey sittings teach too (their own answers are not Brain evidence).
+        kind: { in: ["lesson", "journey", ...ACTIVITY_KINDS] },
+        ...(opts.before && { startedAt: { lt: opts.before } }),
+      },
+      select: {
+        id: true,
+        topicId: true,
+        kind: true,
+        skillId: true,
+        startedAt: true,
+        completedAt: true,
+        plan: true,
+      },
+    }),
+  ]);
+
+  // The questions exactly as made (each session's plan), so each answer counts only for the
+  // mix-ups its own question could show (src/diagnosis/could-show.ts).
+  const plans = new Map(
+    (
+      await db.practiceSession.findMany({
+        where: {
+          learnerProfileId: learnerId,
+          id: { in: [...new Set(attempts.map((a) => a.practiceSessionId))] },
+        },
+        select: { id: true, plan: true },
+      })
+    ).map((s) => [s.id, s.plan]),
+  );
+  const answers: LoadedAnswer[] = [];
+  const tries: TopicHistory["tries"] = [];
+  for (const a of attempts) {
+    const kind = a.practiceSession.kind;
+    if (!(ACTIVITY_KINDS as readonly string[]).includes(kind) || !a.category) continue;
+    const key = a.diagnosticItem?.generatorKey ?? "";
+    const g = isGeneratorKey(key) ? GENERATORS[key] : null;
+    const qKey = questionKey(a.shown, a.id);
+    answers.push({
+      attemptId: a.id,
+      skillId: a.skillId,
+      sessionId: a.practiceSessionId,
+      at: a.answeredAt,
+      activity: kind as ActivityKind,
+      questionKey: qKey,
+      form: a.diagnosticItemId ?? "",
+      category: a.category,
+      correct: a.isCorrect,
+      notSure: a.notSure,
+      misconception: a.misconceptionCode,
+      couldShow: questionCouldShow(
+        plans.get(a.practiceSessionId),
+        a.questionIndex,
+        key,
+        (a.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
+      ),
+      multipleChoice: g?.type === "multiple_choice",
+      hintBefore: a.hintShown,
+      exampleBefore: a.exampleShown,
+    });
+    for (const t of a.helpTries) {
+      tries.push({
+        skillId: a.skillId,
+        at: t.answeredAt,
+        step: t.step,
+        questionKey: t.step === "twin" ? questionKey(t.shown) : qKey,
+        correct: t.isCorrect,
+        gaveUp: t.gaveUp,
+        sessionId: a.practiceSessionId,
+      });
+    }
+  }
+  return { answers, familiar: familiarFlags(answers, tries), tries, sessions, before: opts.before };
+}
+
+/** One skill's history, in the Brain's shape, with each answer's attempt id. */
+export function skillHistory(
+  t: TopicHistory,
+  skillId: string,
+): {
+  history: SkillHistory;
+  /**
+   * The sessions, without the end of a sitting the app itself closed at a request (question 351):
+   * that end is no sign the child was here. It stays in `history` as teaching time, the careful
+   * side for evidence.
+   */
+  childEnded: HistorySession[];
+  familiar: boolean[];
+  attemptIds: string[];
+} {
+  const idx = t.answers.map((a, i) => i).filter((i) => t.answers[i].skillId === skillId);
+  const mine = idx.map((i) => t.answers[i]);
+  const sessionIds = new Set(mine.map((a) => a.sessionId));
+  const own = t.sessions
+    .filter((x) => x.skillId === skillId || (x.kind === "checkup" && sessionIds.has(x.id)))
+    .filter((x) => x.kind !== "journey" || journeyTaught(x.plan));
+  const sessions: HistorySession[] = own.map((x) => ({
+    kind: x.kind as HistorySession["kind"],
+    startedAt: x.startedAt,
+    completedAt: t.before && x.completedAt && x.completedAt >= t.before ? null : x.completedAt,
+  }));
+  return {
+    history: {
+      answers: mine,
+      helpTries: t.tries.filter((x) => x.skillId === skillId),
+      sessions,
+    },
+    childEnded: sessions.map((s, i) =>
+      closedByApp(own[i].plan) ? { ...s, completedAt: null } : s,
+    ),
+    familiar: idx.map((i) => t.familiar[i]),
+    attemptIds: mine.map((a) => a.attemptId),
+  };
+}
+
+/**
+ * How each answer of the topic may be used as evidence, by attempt id: the Brain's own
+ * classification (brain.ts classifyAnswers), never a second rule.
+ */
+export async function answerUses(
+  db: Db,
+  learnerId: string,
+  topicId: string,
+): Promise<Map<string, AnswerUse>> {
+  const t = await loadTopicHistory(db, learnerId, topicId);
+  const uses = new Map<string, AnswerUse>();
+  for (const skillId of new Set(t.answers.map((a) => a.skillId))) {
+    if (!skillId) continue;
+    const { history, familiar, attemptIds } = skillHistory(t, skillId);
+    classifyAnswers(history, familiar).forEach((u, i) => uses.set(attemptIds[i], u));
+  }
+  return uses;
+}
+
+/**
+ * The same, for skills of several topics, from one read of the child's history. Each skill is read
+ * with its OWN topic's lessons and activities, exactly as answerUses does: with another topic's, an
+ * answer given straight after a lesson would look like the child's own.
+ */
+export async function answerUsesOf(
+  db: Db,
+  learnerId: string,
+  topicOfSkill: ReadonlyMap<string, string>,
+): Promise<Map<string, AnswerUse>> {
+  const uses = new Map<string, AnswerUse>();
+  if (topicOfSkill.size === 0) return uses;
+  const all = await loadTopicHistory(db, learnerId, [...new Set(topicOfSkill.values())]);
+  for (const [skillId, topicId] of topicOfSkill) {
+    const t = { ...all, sessions: all.sessions.filter((s) => s.topicId === topicId) };
+    const { history, familiar, attemptIds } = skillHistory(t, skillId);
+    classifyAnswers(history, familiar).forEach((u, i) => uses.set(attemptIds[i], u));
+  }
+  return uses;
+}
+
+// ---------------------------------------------------------------------------------------
+// The Brain for Grade 6 fractions
+
+/** The only grade connected to the Brain for now. */
+export const BRAIN_GRADES: readonly number[] = [6];
+
+export type FractionsSkillBrain = SkillBrain & {
+  skillId: string;
+  code: string;
+  name: string;
+  childName: string;
+  childNameAf: string;
+  /** The exact history and "seen before" flags the Brain read, so the Test view can give the
+   * same answers to the next diagnosis engine (founder, 10 December 2026). Never shown. */
+  input: { history: SkillHistory; familiar: boolean[]; now: Date };
+};
+
+export type FractionsBrain = {
+  topic: { id: string; title: string };
+  showsDraft: boolean;
+  skills: FractionsSkillBrain[];
+};
+
+/** Everything the Brain concludes about one child's fractions, per target skill. */
+export async function fractionsBrain(
+  db: Db,
+  learner: Learner,
+  topicId: string,
+  opts: { allowDraftContent: boolean; now?: Date; before?: Date },
+): Promise<FractionsBrain | null> {
+  if (!BRAIN_GRADES.includes(learner.gradeNumber)) return null;
+  const now = opts.now ?? new Date();
+  const content = await topicContent(db, learner, topicId, opts.allowDraftContent);
+  if (!content) return null;
+  const [topic, skills, loaded] = await Promise.all([
+    db.topic.findUniqueOrThrow({ where: { id: topicId }, select: { id: true, title: true } }),
+    db.diagnosticSkill.findMany({
+      where: { id: { in: content.skills.map((s) => s.id) }, kind: "target" },
+      orderBy: { sortOrder: "asc" },
+      select: { id: true, code: true, name: true, childName: true, childNameAf: true },
+    }),
+    loadTopicHistory(db, learner.id, topicId, { before: opts.before }),
+  ]);
+
+  return {
+    topic,
+    showsDraft: content.showsDraft,
+    skills: skills.map((s) => {
+      const { history, childEnded, familiar: familiarOwn } = skillHistory(loaded, s.id);
+      const brain = understandSkill(history, familiarOwn, now);
+      return {
+        skillId: s.id,
+        code: s.code,
+        name: s.name,
+        childName: s.childName,
+        childNameAf: s.childNameAf,
+        ...brain,
+        activity: activity({ ...history, sessions: childEnded }),
+        input: { history, familiar: familiarOwn, now },
+      };
+    }),
+  };
+}
+
+/** A parent's view: the Brain for THEIR child's Grade 6 fractions. Throws if not their child. */
+export async function parentFractionsBrain(
+  db: Db,
+  parentId: string,
+  childId: string,
+  opts: { allowDraftContent: boolean; now?: Date },
+) {
+  const child = await getChild(db, parentId, childId);
+  const learner: Learner = child;
+  const topics: FractionsBrain[] = [];
+  if (BRAIN_GRADES.includes(learner.gradeNumber)) {
+    // Fractions only: other check-up topics (the D2 decimals draft) have no Brain wording yet.
+    const ids = await checkupTopicIds(db, learner, opts.allowDraftContent);
+    const fractions = await db.topic.findMany({
+      where: { id: { in: ids }, code: "G6-T2-05" },
+      select: { id: true },
+    });
+    const keep = new Set(fractions.map((t) => t.id));
+    for (const id of ids.filter((i) => keep.has(i))) {
+      const b = await fractionsBrain(db, learner, id, opts);
+      if (b) topics.push(b);
+    }
+  }
+  return { child, topics };
+}

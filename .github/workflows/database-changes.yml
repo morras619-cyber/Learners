@@ -1,0 +1,118 @@
+# A2 PREPARATION (founder review before merge). Changes the shared database WITHOUT Vercel ever
+# holding the database owner's password. See docs/specs/cra5e3/a2-database-changes.md.
+#
+# - Started by hand only (workflow_dispatch). GitHub offers that button only once this file is on
+#   the default branch, so on any other branch it never runs.
+# - preview may be run only from integration, production only from main.
+# - The owner password lives only in the GitHub environment of the target
+#   ("database-changes-preview" or "database-changes-production"). GitHub releases it to the job
+#   only after the founder approves that run (environment "Required reviewers").
+# - Order: approval file -> founder approves the run -> migrations -> content import -> read-only
+#   check that the database now matches this commit. Nothing is ever reset, dropped or wiped.
+# - The first run that applies the curriculum-verification release candidate follows the extra
+#   steps in docs/specs/cra5e3-execution-safety.md (A3 recovery branch, A4, A5), not just this file.
+name: Database changes
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "preview (from integration) or production (from main)"
+        required: true
+        type: choice
+        options: [preview, production]
+      recovery_point:
+        description: "Neon recovery branch name and time, created by the founder just before this run"
+        required: true
+        type: string
+      confirm_commit:
+        description: "Full commit SHA being applied (must equal the commit this run checked out)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-writes # one database change at a time
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    # No secrets in this job: it only reads the repository.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Only from the branch that belongs to the target, only the confirmed commit
+        # Inputs reach the script as environment variables, never pasted into it (no injection).
+        env:
+          TARGET: ${{ inputs.target }}
+          CONFIRM: ${{ inputs.confirm_commit }}
+          RECOVERY: ${{ inputs.recovery_point }}
+          REF: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          case "$TARGET:$REF" in
+            preview:integration|production:main) ;;
+            *) echo "refused: $TARGET may only be changed from its own branch"; exit 1 ;;
+          esac
+          test "$CONFIRM" = "$SHA" || { echo "refused: commit mismatch"; exit 1; }
+          test -n "$(printf '%s' "$RECOVERY" | tr -d '[:space:]')" || { echo "refused: no recovery point"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Founder approval file names this commit's content version for the target
+        env:
+          TARGET: ${{ inputs.target }}
+        run: npx tsx scripts/build/check-database-approval.ts "$TARGET"
+
+  apply:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The ONLY place the owner password exists. Required reviewer: the founder.
+    environment: database-changes-${{ inputs.target }}
+    env:
+      # The same settings the website uses for this target (environment variables and secrets of
+      # the GitHub environment). The import refuses to run if any is missing or unsafe.
+      APP_ENV: ${{ inputs.target }}
+      APP_URL: ${{ vars.APP_URL }}
+      ALLOW_DRAFT_CONTENT: ${{ vars.ALLOW_DRAFT_CONTENT }}
+      DATABASE_URL: ${{ secrets.OWNER_DATABASE_URL }}
+      DATABASE_URL_UNPOOLED: ${{ secrets.OWNER_DATABASE_URL }}
+      AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      - name: Record the recovery point given by the founder
+        env:
+          RECOVERY_POINT: ${{ inputs.recovery_point }}
+        run: |
+          printf 'Recovery point: %s\n' "$RECOVERY_POINT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Apply migrations
+        run: npx prisma migrate deploy
+      - name: Import content (same import, locks and question preflight as the build used)
+        run: npx tsx scripts/db/seed.ts
+      - name: Made-up preview test family (preview only; skipped when its settings are not set)
+        if: inputs.target == 'preview'
+        env:
+          MAIL_TRANSPORT: memory
+          TEST_FAMILY_PARENT_EMAIL: ${{ secrets.TEST_FAMILY_PARENT_EMAIL }}
+          TEST_FAMILY_PARENT_PASSWORD: ${{ secrets.TEST_FAMILY_PARENT_PASSWORD }}
+          TEST_FAMILY_CHILD_PIN: ${{ secrets.TEST_FAMILY_CHILD_PIN }}
+          TEST_FAMILY_CHILD_NICKNAME: ${{ vars.TEST_FAMILY_CHILD_NICKNAME }}
+        run: npx tsx scripts/db/test-family.ts
+      - name: Read-only check that the database now matches this commit
+        run: npx tsx scripts/build/check-database-ready.ts

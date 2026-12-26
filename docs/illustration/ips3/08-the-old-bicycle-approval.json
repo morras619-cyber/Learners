@@ -1,0 +1,47 @@
+{
+  "version": "IPS3.8-v2",
+  "date": "2026-12-14",
+  "priority": 8,
+  "passageId": "[\"data/questions/engfal/grade7.json\",\"t3-story\",\"en\"]",
+  "title": "The Old Bicycle",
+  "textSha256": "26a7970d71963fceb21464cd28edac2ed85442aed21cdbb1ff2931078cf0f6b2",
+  "exactContentSha256": "723e7cd25ce7c31e0732b972ae6f0bf0783b56a6ef4bb7ccc36bca92fc570332",
+  "linkedQuestionCount": 4,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "Corrected ring-free artwork; user said 'This is approved. Thank you'",
+    "generationId": "77f322e6-276b-435c-bfff-f9530d64ec4f",
+    "previousGenerationId": "3da1b335-8dcc-4651-9ccc-03134eeb5566"
+  },
+  "master": {
+    "filename": "a_crisp_highly_detailed_vibrant_3d_cgi_illustrat.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 3004915,
+    "sha256": "55eb897e282d2036a495e14cf6bd2db1ce09c9a5f1cf0003a5e87cd0239670a1",
+    "exception": "Native master below proposed 1920x960 minimum; no artificial upscaling."
+  },
+  "delivery": {
+    "filename": "the-old-bicycle-v02.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 151220,
+    "sha256": "31601330caff3259524778ed3c51cbb0f63a53a59b7c6015880fbac126563ff5",
+    "webpQuality": 63,
+    "opaque": true,
+    "repositoryBinaryStatus": "not uploaded; optimized file prepared in conversation"
+  },
+  "qualityReview": {
+    "status": "visual-approved-runtime-pending",
+    "resolved": ["Father's ring removed"],
+    "findings": [
+      "Musa and his father with rusty bicycle and tools; scene suggests the repair period rather than the moment of initial disappointment. No restored yellow bicycle shown.",
+      "Musa's smile must not be interpreted as evidence of his initial emotional state. Supported-reading-only, with exposure safeguards pending.",
+      "Background, clothing and character design are creative choices; geographic location not established by the source."
+    ]
+  },
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Visual approval only. No automatic sharing or runtime integration. Founder-approved diversity direction retained."
+}

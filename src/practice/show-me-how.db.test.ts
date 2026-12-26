@@ -1,0 +1,277 @@
+/**
+ * The draft "how to" lessons behind "Show me how", against the test database. The lesson may
+ * change; what must not: it counts as help, it belongs to this child only, a round without hints
+ * stays without, the child's own answer never appears, and with drafts off nothing is different.
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { howToAf } from "@/i18n/how-to-af";
+import { howToEn } from "@/i18n/how-to-en";
+import { messagesFor } from "@/i18n";
+import type { Prisma } from "@/generated/prisma/client";
+import { actsFor } from "./how-to/act";
+import { seededRng } from "./numbers";
+import {
+  helpedResult,
+  scriptedAnswer,
+  startPractice,
+  submitAnswer,
+  submitHelp,
+  tutorExample,
+} from "./session";
+import { ownQuestionSteps, showMeHow } from "./show-me-how";
+import { lawOf } from "./why/kinds";
+
+const db = testDb();
+type Item = {
+  templateKey?: string;
+  level?: number;
+  variants?: { prompt: string; answer: string; choices?: string[] }[];
+};
+type Plan = { items: Item[]; exampleBefore?: number[]; noHints?: boolean };
+const planOf = async (id: string) =>
+  (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as unknown as Plan;
+
+const makeChild = (gradeNumber: number, nickname = "Lindi") =>
+  db.learnerProfile.create({ data: { nickname, gradeNumber, avatarKey: "lion", pinHash: "x" } });
+
+/** ... that puts numbers in order. */
+async function orderRound(grade: number, language = "en") {
+  return roundWith("order-numbers", grade, language);
+}
+/** A round whose first question is of this kind. */
+async function roundWith(templateKey: string, grade: number, language = "en") {
+  const child = await makeChild(grade);
+  const questions = await db.question.findMany({
+    where: {
+      templateKey,
+      objective: { topic: { grade: { number: grade } } },
+    },
+    select: { objective: { select: { topicId: true } } },
+  });
+  for (let seed = 1; seed < 400; seed++) {
+    const topicId = questions[seed % questions.length].objective.topicId;
+    const id = (await startPractice(db, { id: child.id, gradeNumber: grade, language }, topicId, {
+      allowDraftContent: true,
+      rng: seededRng(seed),
+    }))!;
+    const first = (await planOf(id)).items[0];
+    if (first.templateKey === templateKey && first.variants)
+      return { child, id, own: first.variants[(first.level ?? 1) - 1] };
+    await db.practiceSession.delete({ where: { id } });
+  }
+  throw new Error(`No round starts with ${templateKey}`);
+}
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 240_000);
+afterAll(() => db.$disconnect());
+
+describe("showMeHow", () => {
+  it.each([
+    ["en", howToEn],
+    ["af", howToAf],
+  ])(
+    "teaches how, in the child's language, and never shows the answer (%s)",
+    async (lang, words) => {
+      const { child, id, own } = await orderRound(6, lang);
+      const ex = (await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) }))!;
+      expect(ex.steps[0].say).toContain(words.order.shorter("|", "|").split("|")[0]);
+      expect(ex.another![0].say).toContain(words.order.lineBetween("|", "|").split("|")[0]);
+      expect(JSON.stringify(ex)).not.toContain(own.answer);
+    },
+  );
+
+  it("counts as help: the first answer is then supported, not independent", async () => {
+    const { child, id } = await orderRound(6);
+    await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) });
+    expect((await planOf(id)).exampleBefore).toEqual([0]);
+    const answer = await scriptedAnswer(db, id, 0, true);
+    expect((await submitAnswer(db, child.id, { sessionId: id, index: 0, answer })).ok).toBe(true);
+    const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+    expect(a).toMatchObject({ exampleShown: true, isCorrect: true });
+    const m = await db.mastery.findFirstOrThrow({
+      where: { learnerProfileId: child.id, objectiveId: a.objectiveId },
+    });
+    expect(m).toMatchObject({ attemptsCount: 0, correctCount: 0 });
+  });
+
+  it("lets the child do the steps; the child's own answer is never an option", async () => {
+    const { child, id, own } = await orderRound(6);
+    const ex = (await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) }))!;
+    expect(ex.handsOn).toEqual({ grade: 6, ask: true });
+    const acts = actsFor(ex.steps, 6, { ask: true, yours: true });
+    expect(acts.some((a) => a && a.kind !== "look")).toBe(true);
+    expect(JSON.stringify([ex, acts])).not.toContain(own.answer);
+    const off = await showMeHow(db, child.id, id, { drafts: false, rng: seededRng(3) });
+    expect(off).not.toHaveProperty("handsOn");
+  });
+
+  it("another child gets nothing, and nothing is stored", async () => {
+    const { id } = await orderRound(6);
+    const other = await makeChild(6, "Sam");
+    const before = await planOf(id);
+    expect(await showMeHow(db, other.id, id, { drafts: true })).toBeNull();
+    expect(await planOf(id)).toEqual(before);
+  });
+
+  it("a round without hints stays without", async () => {
+    const { child, id } = await orderRound(6);
+    const plan = { ...(await planOf(id)), noHints: true };
+    await db.practiceSession.update({
+      where: { id },
+      data: { plan: plan as unknown as Prisma.InputJsonValue },
+    });
+    expect(await showMeHow(db, child.id, id, { drafts: true })).toBeNull();
+    expect((await planOf(id)).exampleBefore).toBeUndefined();
+  });
+
+  it("where draft content is off, the lesson is exactly the one from before", async () => {
+    const { child, id } = await orderRound(6);
+    const now = await showMeHow(db, child.id, id, { drafts: false, rng: seededRng(9) });
+    expect(now).toEqual(await tutorExample(db, child.id, id, seededRng(9)));
+    expect(now).not.toHaveProperty("another");
+  });
+});
+
+describe("ownQuestionSteps: after the second mistake", () => {
+  /** A first question answered wrong, and wrong again: the answer is on the screen. */
+  async function wrongTwice(grade: number) {
+    const { child, id } = await orderRound(grade);
+    const wrong = async () => {
+      const p = (await planOf(id)).items[0];
+      const q = p.variants![(p.level ?? 1) - 1];
+      return q.choices!.findIndex((c) => c !== q.answer);
+    };
+    const answer = String(await wrong());
+    const first = await submitAnswer(db, child.id, { sessionId: id, index: 0, answer });
+    if (!first.ok) throw new Error(first.reason);
+    expect(first.tutor).toBeNull(); // still a secret after the first mistake
+    const second = await submitHelp(db, child.id, {
+      sessionId: id,
+      index: 0,
+      step: "again",
+      answer,
+    });
+    if (!second.ok) throw new Error(second.reason);
+    const shown = second.help?.step === "twin" ? second.help.first : second.explained;
+    return { child, id, shown };
+  }
+
+  it.each([2, 6])("uses the new method on the child's own numbers (Grade %i)", async (grade) => {
+    const { child, id, shown } = await wrongTwice(grade);
+    const at = { sessionId: id, index: 0 };
+    const before = JSON.stringify(await planOf(id));
+    const now = await ownQuestionSteps(db, child.id, at, shown, { drafts: true });
+    expect(now.tutor).not.toEqual(shown.tutor);
+    expect([howToEn.order.count, howToEn.order.sayAll]).toContain(now.tutor![0].say);
+    expect(now.onesHeading).toBe(grade <= 3 ? "O" : undefined);
+    expect(now.handsOn).toEqual({ grade, ask: false }); // the answer is known: act out, no guessing
+    expect(now.correctAnswer).toBe(shown.correctAnswer);
+    expect(JSON.stringify(await planOf(id))).toBe(before); // nothing stored
+    // Drafts off, another child, or no steps to show: exactly as before.
+    expect(await ownQuestionSteps(db, child.id, at, shown, { drafts: false })).toBe(shown);
+    const other = await makeChild(grade, "Sam");
+    expect(await ownQuestionSteps(db, other.id, at, shown, { drafts: true })).toBe(shown);
+    const secret = { correctAnswer: "", workedStep: "", tutor: null };
+    expect(await ownQuestionSteps(db, child.id, at, secret, { drafts: true })).toBe(secret);
+  });
+});
+
+describe("why the answer is right (src/practice/why)", () => {
+  type Hold = { child: { id: string }; id: string };
+  /** The question, then the same words as the screen gets them. */
+  const told = (h: Hold, shown: Parameters<typeof ownQuestionSteps>[3], drafts = true) =>
+    ownQuestionSteps(db, h.child.id, { sessionId: h.id, index: 0 }, shown, { drafts });
+
+  it("after a right answer: the reason with the child's own numbers; drafts off: as stored", async () => {
+    const h = await roundWith("order-of-operations", 6);
+    const answer = await scriptedAnswer(db, h.id, 0, true);
+    const r = await submitAnswer(db, h.child.id, { sessionId: h.id, index: 0, answer });
+    if (!r.ok) throw new Error(r.reason);
+    const before = JSON.stringify(await planOf(h.id));
+    const now = await told(h, r);
+    expect(now.workedStep).not.toBe(r.workedStep);
+    expect(now.workedStep).not.toMatch(/the answer is/);
+    expect(now.workedStep).toContain(r.correctAnswer);
+    expect(now.tutor!.map((s) => s.say).join(" ")).toBe(now.workedStep);
+    expect(now.correctAnswer).toBe(r.correctAnswer);
+    expect(await told(h, r, false)).toBe(r);
+    const other = await makeChild(5, "Sam");
+    expect(await told({ ...h, child: other }, r)).toBe(r);
+    expect(JSON.stringify(await planOf(h.id))).toBe(before);
+  });
+
+  // The stored line of a decimal sum has no numbers: it is the same for both questions.
+  it.each([
+    ["add", 4],
+    ["decimal-calc", 7],
+  ])(
+    "the second question after help (%s) is explained from its own numbers",
+    async (kind, grade) => {
+      const h = await roundWith(kind, grade);
+      const at = { sessionId: h.id, index: 0 };
+      const wrong = String(Number(h.own.answer) + 1);
+      const pick = h.own.choices
+        ? String(h.own.choices.findIndex((c) => c !== h.own.answer))
+        : wrong;
+      await submitAnswer(db, h.child.id, { ...at, answer: pick });
+      const again = await submitHelp(db, h.child.id, { ...at, step: "again", answer: pick });
+      if (!again.ok || again.help?.step !== "twin") throw new Error("no second question");
+      const last = await submitHelp(db, h.child.id, { ...at, step: "twin", gaveUp: true });
+      if (!last.ok) throw new Error(last.reason);
+      const live = await told(h, last.explained);
+      expect(live.workedStep).toContain(last.explained.correctAnswer);
+      expect(live.workedStep).not.toBe(last.explained.workedStep);
+      // Never the first question's numbers under the second one.
+      if (last.explained.correctAnswer !== h.own.answer)
+        expect(live.workedStep).not.toContain(`= ${h.own.answer}.`);
+      const reloaded = await helpedResult(db, h.child.id, { ...at, step: "twin" });
+      if (!reloaded.ok) throw new Error(reloaded.reason);
+      expect(reloaded.explained.tutor).toBeNull();
+      const later = await told(h, reloaded.explained);
+      expect(later.workedStep).toBe(live.workedStep);
+      expect(later).not.toHaveProperty("handsOn");
+    },
+  );
+
+  it("the example for a number law is about the same law, and still counts as help", async () => {
+    const h = await roundWith("number-properties", 5);
+    const ex = (await showMeHow(db, h.child.id, h.id, { drafts: true, rng: seededRng(4) }))!;
+    const law = (prompt: string, answer: string) =>
+      lawOf({ templateKey: "number-properties", prompt, answer }, messagesFor("en").mq)?.law;
+    const own = law(h.own.prompt, h.own.answer);
+    expect(own).toBeDefined();
+    // The last step goes back to the child's question; the one before it ends in the example's own
+    // answer: "a + b = b + a."
+    expect(ex.steps.at(-1)!.say).toMatch(/^Now your/);
+    const shown = ex.steps.at(-2)!.say.split(" = ").at(-1)!.replace(/\.$/, "");
+    expect(law(ex.prompt, shown)).toBe(own);
+    expect((await planOf(h.id)).exampleBefore).toEqual([0]);
+  });
+
+  it("no safe example: the first steps of the child's own question, never its answer, and still help", async () => {
+    const h = await roundWith("ordinal", 1);
+    // Every example would count from the 1st: so the first in the row gets no example.
+    const plan = await planOf(h.id);
+    const item = plan.items[0];
+    const own = item.variants![(item.level ?? 1) - 1];
+    Object.assign(own, {
+      prompt: "Which place is the circled one in the row?",
+      answer: "1st",
+      visual: { kind: "row", things: Array(7).fill("flower"), marked: 1 },
+    });
+    await db.practiceSession.update({
+      where: { id: h.id },
+      data: { plan: plan as unknown as Prisma.InputJsonValue },
+    });
+    const ex = (await showMeHow(db, h.child.id, h.id, { drafts: true, rng: seededRng(5) }))!;
+    expect(ex.heading).toBe(messagesFor("en").tutorUi.yourQuestion);
+    expect(ex.steps.length).toBeGreaterThan(0);
+    expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b1(st)?\b/);
+    expect((await planOf(h.id)).exampleBefore).toEqual([0]);
+  });
+});

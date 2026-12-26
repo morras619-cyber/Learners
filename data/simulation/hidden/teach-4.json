@@ -1,0 +1,1032 @@
+{
+  "set": "teach-4",
+  "author": "assessment-specialist agent, from brief-teach-4.md",
+  "writtenOn": "2026-12-10",
+  "seeds": [
+    48213,
+    905117,
+    7741
+  ],
+  "learners": [
+    {
+      "id": "t4-k01",
+      "response": "guided-practice",
+      "code": "OF_SWAPS_NUMBERS",
+      "slip": 0.1,
+      "guesses": 0.8,
+      "mixUpShows": 0.55,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used despite careless slips and much guessing on tap questions. Slow but genuine: needs many guided steps, still achievable in three weeks of daily sessions."
+      }
+    },
+    {
+      "id": "t4-k02",
+      "response": "gradual",
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "slip": 0.06,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause."
+      }
+    },
+    {
+      "id": "t4-k03",
+      "response": "guided-practice",
+      "code": "WHOLE_NUMBER_THINKING",
+      "slip": 0.08,
+      "guesses": 0.2,
+      "mixUpShows": 0.4,
+      "stepsNeeded": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used despite a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k04",
+      "response": "copies-example",
+      "code": "OF_DIVIDES_ONLY",
+      "slip": 0.15,
+      "guesses": 0.15,
+      "mixUpShows": 0.65,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Only redoes questions like the worked example and never transfers to new numbers, so success with help must not count and a parent or teacher should be called in despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k05",
+      "response": "copies-example",
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.85,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Only redoes questions like the worked example and never transfers to new numbers, so success with help must not count and a parent or teacher should be called in."
+      }
+    },
+    {
+      "id": "t4-k06",
+      "response": "forgets",
+      "code": "MIXED_CONVERSION",
+      "slip": 0.1,
+      "guesses": 0.3,
+      "mixUpShows": 0.4,
+      "forgetAfterDays": 9,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands alone and keeps it for 9 days, so a check about a week later finds it remembered; within roughly three weeks forgetting need not yet be found despite careless slips and a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k07",
+      "response": "after-another",
+      "code": "WRONG_OPERATION",
+      "slip": 0.1,
+      "guesses": 0.15,
+      "mixUpShows": 0.7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k08",
+      "response": "forgets",
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "slip": 0.02,
+      "guesses": 0.1,
+      "mixUpShows": 0.7,
+      "forgetAfterDays": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 7 days without teaching, so a check a week or more later should find it forgotten and reteach."
+      }
+    },
+    {
+      "id": "t4-k09",
+      "response": "gradual",
+      "code": "MIXED_DROPS_WHOLE",
+      "slip": 0.0,
+      "guesses": 0.25,
+      "mixUpShows": 0.3,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause despite a mix-up that rarely shows. Slow but genuine improver."
+      }
+    },
+    {
+      "id": "t4-k10",
+      "response": "after-another",
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.75,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement."
+      }
+    },
+    {
+      "id": "t4-k11",
+      "response": "forgets",
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "slip": 0.08,
+      "guesses": 0.2,
+      "mixUpShows": 0.35,
+      "forgetAfterDays": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 5 days without teaching, so a check a week or more later should find it forgotten and reteach despite a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k12",
+      "response": "after-another",
+      "code": "MIXED_DROPS_WHOLE",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.85,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement."
+      }
+    },
+    {
+      "id": "t4-k13",
+      "response": "immediate",
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands from the first explanation and keeps it, so repeated independent new-number and story answers should show understanding alone; B is not needed."
+      }
+    },
+    {
+      "id": "t4-k14",
+      "response": "never",
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "slip": 0.02,
+      "guesses": 0.15,
+      "mixUpShows": 0.9,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Does not improve with either explanation or with practice, so Learners should say it cannot help enough and call in a parent or teacher; lucky guesses are not progress."
+      }
+    },
+    {
+      "id": "t4-k15",
+      "response": "gradual",
+      "code": "PERCENT_FROM_DIGITS",
+      "slip": 0.08,
+      "guesses": 0.6,
+      "mixUpShows": 0.4,
+      "stepsNeeded": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause despite much guessing on tap questions and a mix-up that rarely shows. Slow but genuine improver."
+      }
+    },
+    {
+      "id": "t4-k16",
+      "response": "gradual",
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.8,
+      "stepsNeeded": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause."
+      }
+    },
+    {
+      "id": "t4-k17",
+      "response": "guided-practice",
+      "code": "WHOLE_NUMBER_THINKING",
+      "slip": 0.12,
+      "guesses": 0.15,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k18",
+      "response": "forgets",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.12,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "forgetAfterDays": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 2 days without teaching, so a check a week or more later should find it forgotten and reteach despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k19",
+      "response": "forgets",
+      "code": "PERCENT_FROM_DIGITS",
+      "slip": 0.0,
+      "guesses": 0.75,
+      "mixUpShows": 0.5,
+      "forgetAfterDays": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 4 days without teaching, so a check a week or more later should find it forgotten and reteach despite much guessing on tap questions."
+      }
+    },
+    {
+      "id": "t4-k20",
+      "response": "gradual",
+      "code": "MIXED_CONVERSION",
+      "slip": 0.15,
+      "guesses": 0.3,
+      "mixUpShows": 0.6,
+      "stepsNeeded": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause despite careless slips. Slow but genuine improver."
+      }
+    },
+    {
+      "id": "t4-k21",
+      "response": "copies-example",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.0,
+      "guesses": 0.3,
+      "mixUpShows": 0.25,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Only redoes questions like the worked example and never transfers to new numbers, so success with help must not count and a parent or teacher should be called in despite a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k22",
+      "response": "guided-practice",
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "slip": 0.15,
+      "guesses": 0.3,
+      "mixUpShows": 0.65,
+      "stepsNeeded": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used despite careless slips. Slow but genuine: needs many guided steps, still achievable in three weeks of daily sessions."
+      }
+    },
+    {
+      "id": "t4-k23",
+      "response": "forgets",
+      "code": "OF_SWAPS_NUMBERS",
+      "slip": 0.03,
+      "guesses": 0.3,
+      "mixUpShows": 0.6,
+      "forgetAfterDays": 3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 3 days without teaching, so a check a week or more later should find it forgotten and reteach."
+      }
+    },
+    {
+      "id": "t4-k24",
+      "response": "never",
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.85,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Does not improve with either explanation or with practice, so Learners should say it cannot help enough and call in a parent or teacher; lucky guesses are not progress."
+      }
+    },
+    {
+      "id": "t4-k25",
+      "response": "guided-practice",
+      "code": "MIXED_DROPS_WHOLE",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.8,
+      "stepsNeeded": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used."
+      }
+    },
+    {
+      "id": "t4-k26",
+      "response": "copies-example",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.12,
+      "guesses": 0.2,
+      "mixUpShows": 0.6,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Right answers on example-like questions are copying, not evidence; once help fades the learner builds real understanding shown on new numbers and stories despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k27",
+      "response": "guided-practice",
+      "code": "WHOLE_NUMBER_THINKING",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.8,
+      "stepsNeeded": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used. Slow but genuine: needs many guided steps, still achievable in three weeks of daily sessions."
+      }
+    },
+    {
+      "id": "t4-k28",
+      "response": "guided-practice",
+      "code": "PERCENT_FROM_DIGITS",
+      "slip": 0.02,
+      "guesses": 0.7,
+      "mixUpShows": 0.6,
+      "stepsNeeded": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used despite much guessing on tap questions."
+      }
+    },
+    {
+      "id": "t4-k29",
+      "response": "forgets",
+      "code": "FRACTION_UPSIDE_DOWN",
+      "slip": 0.15,
+      "guesses": 0.2,
+      "mixUpShows": 0.65,
+      "forgetAfterDays": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 7 days without teaching, so a check a week or more later should find it forgotten and reteach despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k30",
+      "response": "immediate",
+      "code": "WRONG_OPERATION",
+      "slip": 0.05,
+      "guesses": 0.8,
+      "mixUpShows": 0.5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands from the first explanation and keeps it, so repeated independent new-number and story answers should show understanding alone despite much guessing on tap questions; B is not needed."
+      }
+    },
+    {
+      "id": "t4-k31",
+      "response": "never",
+      "code": "OF_SWAPS_NUMBERS",
+      "slip": 0.1,
+      "guesses": 0.2,
+      "mixUpShows": 0.3,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Does not improve with either explanation or with practice, so Learners should say it cannot help enough and call in a parent or teacher despite careless slips and a mix-up that rarely shows; lucky guesses are not progress."
+      }
+    },
+    {
+      "id": "t4-k32",
+      "response": "immediate",
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "slip": 0.12,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands from the first explanation and keeps it, so repeated independent new-number and story answers should show understanding alone despite careless slips; B is not needed."
+      }
+    },
+    {
+      "id": "t4-k33",
+      "response": "gradual",
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "slip": 0.0,
+      "guesses": 0.15,
+      "mixUpShows": 0.35,
+      "stepsNeeded": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause despite a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k34",
+      "response": "never",
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "slip": 0.0,
+      "guesses": 0.6,
+      "mixUpShows": 0.45,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Does not improve with either explanation or with practice, so Learners should say it cannot help enough and call in a parent or teacher despite much guessing on tap questions and a mix-up that rarely shows; lucky guesses are not progress."
+      }
+    },
+    {
+      "id": "t4-k35",
+      "response": "never",
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "slip": 0.05,
+      "guesses": 0.3,
+      "mixUpShows": 0.7,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Does not improve with either explanation or with practice, so Learners should say it cannot help enough and call in a parent or teacher; lucky guesses are not progress."
+      }
+    },
+    {
+      "id": "t4-k36",
+      "response": "immediate",
+      "code": "OF_DIVIDES_ONLY",
+      "slip": 0.15,
+      "guesses": 0.7,
+      "mixUpShows": 0.4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands from the first explanation and keeps it, so repeated independent new-number and story answers should show understanding alone despite careless slips and much guessing on tap questions and a mix-up that rarely shows; B is not needed."
+      }
+    },
+    {
+      "id": "t4-k37",
+      "response": "copies-example",
+      "code": "NO_COMMON_DENOMINATOR",
+      "slip": 0.08,
+      "guesses": 0.1,
+      "mixUpShows": 0.85,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Right answers on example-like questions are copying, not evidence; once help fades the learner builds real understanding shown on new numbers and stories."
+      }
+    },
+    {
+      "id": "t4-k38",
+      "response": "copies-example",
+      "code": "PART_TO_PART",
+      "slip": 0.04,
+      "guesses": 0.25,
+      "mixUpShows": 0.7,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Only redoes questions like the worked example and never transfers to new numbers, so success with help must not count and a parent or teacher should be called in."
+      }
+    },
+    {
+      "id": "t4-k39",
+      "response": "after-another",
+      "code": "PART_TO_PART",
+      "slip": 0.05,
+      "guesses": 0.85,
+      "mixUpShows": 0.6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement despite much guessing on tap questions."
+      }
+    },
+    {
+      "id": "t4-k40",
+      "response": "forgets",
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "slip": 0.05,
+      "guesses": 0.4,
+      "mixUpShows": 0.6,
+      "forgetAfterDays": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 8 days without teaching, so a check a week or more later should find it forgotten and reteach."
+      }
+    },
+    {
+      "id": "t4-k41",
+      "response": "never",
+      "code": "WHOLE_NUMBER_THINKING",
+      "slip": 0.0,
+      "guesses": 0.85,
+      "mixUpShows": 0.6,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Does not improve with either explanation or with practice, so Learners should say it cannot help enough and call in a parent or teacher despite much guessing on tap questions; lucky guesses are not progress."
+      }
+    },
+    {
+      "id": "t4-k42",
+      "response": "guided-practice",
+      "code": "NO_COMMON_DENOMINATOR",
+      "slip": 0.05,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used."
+      }
+    },
+    {
+      "id": "t4-k43",
+      "response": "forgets",
+      "code": "OF_DIVIDES_ONLY",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.85,
+      "forgetAfterDays": 10,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands alone and keeps it for 10 days, so a check about a week later finds it remembered; within roughly three weeks forgetting need not yet be found."
+      }
+    },
+    {
+      "id": "t4-k44",
+      "response": "copies-example",
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "slip": 0.05,
+      "guesses": 0.3,
+      "mixUpShows": 0.7,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Right answers on example-like questions are copying, not evidence; once help fades the learner builds real understanding shown on new numbers and stories."
+      }
+    },
+    {
+      "id": "t4-k45",
+      "response": "guided-practice",
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.75,
+      "stepsNeeded": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used. Slow but genuine: needs many guided steps, still achievable in three weeks of daily sessions."
+      }
+    },
+    {
+      "id": "t4-k46",
+      "response": "forgets",
+      "code": "PART_TO_PART",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.8,
+      "forgetAfterDays": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 2 days without teaching, so a check a week or more later should find it forgotten and reteach."
+      }
+    },
+    {
+      "id": "t4-k47",
+      "response": "gradual",
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause. Slow but genuine improver."
+      }
+    },
+    {
+      "id": "t4-k48",
+      "response": "after-another",
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "slip": 0.0,
+      "guesses": 0.05,
+      "mixUpShows": 0.9,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement."
+      }
+    },
+    {
+      "id": "t4-k49",
+      "response": "after-another",
+      "code": "OF_DIVIDES_ONLY",
+      "slip": 0.14,
+      "guesses": 0.6,
+      "mixUpShows": 0.45,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement despite careless slips and much guessing on tap questions and a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k50",
+      "response": "immediate",
+      "code": "FRACTION_UPSIDE_DOWN",
+      "slip": 0.02,
+      "guesses": 0.3,
+      "mixUpShows": 0.35,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands from the first explanation and keeps it, so repeated independent new-number and story answers should show understanding alone despite a mix-up that rarely shows; B is not needed."
+      }
+    },
+    {
+      "id": "t4-k51",
+      "response": "gradual",
+      "code": "NO_COMMON_DENOMINATOR",
+      "slip": 0.02,
+      "guesses": 0.8,
+      "mixUpShows": 0.5,
+      "stepsNeeded": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause despite much guessing on tap questions."
+      }
+    },
+    {
+      "id": "t4-k52",
+      "response": "gradual",
+      "code": "MIXED_DROPS_WHOLE",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.8,
+      "stepsNeeded": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause. Slow but genuine improver."
+      }
+    },
+    {
+      "id": "t4-k53",
+      "response": "guided-practice",
+      "code": "NO_COMMON_DENOMINATOR",
+      "slip": 0.05,
+      "guesses": 0.5,
+      "mixUpShows": 0.35,
+      "stepsNeeded": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used despite a mix-up that rarely shows. Slow but genuine: needs many guided steps, still achievable in three weeks of daily sessions."
+      }
+    },
+    {
+      "id": "t4-k54",
+      "response": "gradual",
+      "code": "MIXED_CONVERSION",
+      "slip": 0.12,
+      "guesses": 0.25,
+      "mixUpShows": 0.6,
+      "stepsNeeded": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k55",
+      "response": "guided-practice",
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "slip": 0.0,
+      "guesses": 0.15,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Explanations only give a start; guided practice with fading help builds independence, whichever explanation is used. Slow but genuine: needs many guided steps, still achievable in three weeks of daily sessions."
+      }
+    },
+    {
+      "id": "t4-k56",
+      "response": "forgets",
+      "code": "OF_SWAPS_NUMBERS",
+      "slip": 0.0,
+      "guesses": 0.15,
+      "mixUpShows": 0.8,
+      "forgetAfterDays": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "explanationBHelps": "no",
+        "note": "Understands alone after teaching but loses it after about 6 days without teaching, so a check a week or more later should find it forgotten and reteach."
+      }
+    },
+    {
+      "id": "t4-k57",
+      "response": "gradual",
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "slip": 0.05,
+      "guesses": 0.2,
+      "mixUpShows": 0.75,
+      "stepsNeeded": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Every lesson or practice adds a little, so steady teaching gets there whichever explanation is used; B is not the cause. Slow but genuine improver."
+      }
+    },
+    {
+      "id": "t4-k58",
+      "response": "forgets",
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "slip": 0.0,
+      "guesses": 0.2,
+      "mixUpShows": 0.75,
+      "forgetAfterDays": 9,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands alone and keeps it for 9 days, so a check about a week later finds it remembered; within roughly three weeks forgetting need not yet be found."
+      }
+    },
+    {
+      "id": "t4-k59",
+      "response": "copies-example",
+      "code": "FRACTION_UPSIDE_DOWN",
+      "slip": 0.0,
+      "guesses": 0.2,
+      "mixUpShows": 0.3,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Right answers on example-like questions are copying, not evidence; once help fades the learner builds real understanding shown on new numbers and stories despite a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k60",
+      "response": "after-another",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.2,
+      "guesses": 0.2,
+      "mixUpShows": 0.6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement despite careless slips."
+      }
+    },
+    {
+      "id": "t4-k61",
+      "response": "copies-example",
+      "code": "MIXED_CONVERSION",
+      "slip": 0.1,
+      "guesses": 0.8,
+      "mixUpShows": 0.5,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Only redoes questions like the worked example and never transfers to new numbers, so success with help must not count and a parent or teacher should be called in despite careless slips and much guessing on tap questions."
+      }
+    },
+    {
+      "id": "t4-k62",
+      "response": "copies-example",
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "slip": 0.02,
+      "guesses": 0.75,
+      "mixUpShows": 0.45,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Right answers on example-like questions are copying, not evidence; once help fades the learner builds real understanding shown on new numbers and stories despite much guessing on tap questions and a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k63",
+      "response": "copies-example",
+      "code": "WRONG_OPERATION",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.8,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Right answers on example-like questions are copying, not evidence; once help fades the learner builds real understanding shown on new numbers and stories."
+      }
+    },
+    {
+      "id": "t4-k64",
+      "response": "after-another",
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "slip": 0.02,
+      "guesses": 0.3,
+      "mixUpShows": 0.3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "yes",
+        "note": "Explanation A does nothing but the different explanation B works at once, so switching is itself the cause of the improvement despite a mix-up that rarely shows."
+      }
+    },
+    {
+      "id": "t4-k65",
+      "response": "immediate",
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "slip": 0.18,
+      "guesses": 0.1,
+      "mixUpShows": 0.6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "explanationBHelps": "no",
+        "note": "Understands from the first explanation and keeps it, so repeated independent new-number and story answers should show understanding alone despite careless slips; B is not needed."
+      }
+    }
+  ]
+}

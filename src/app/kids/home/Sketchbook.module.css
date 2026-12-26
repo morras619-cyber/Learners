@@ -1,0 +1,606 @@
+/*
+ * The Sketchbook home (docs/design/visual-direction.md, founder approval 24 December 2026):
+ * cream squared paper, hand-drawn ink lines, a taped lined note and pinned sticky notes.
+ * Mobile first. Every tap target is at least 48px. No outside fonts or pictures.
+ */
+.page {
+  width: 100%;
+  min-height: 100dvh;
+  padding: 16px 16px 32px;
+  text-align: left;
+}
+
+.page > * {
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  /* Big text on a small phone: the Log out button goes to its own line, never off the screen. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: auto;
+  height: 52px;
+  transform: rotate(-2deg);
+}
+
+.warning {
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--highlight);
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.account {
+  margin-left: auto;
+}
+
+.account button {
+  min-height: 48px;
+  min-width: 48px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: transparent;
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.lead {
+  display: grid;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.hello {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.buddy {
+  position: relative;
+  flex: none;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.buddy img {
+  display: block;
+  width: auto;
+  height: 132px;
+}
+
+.buddy figcaption {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #fff;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* A long name breaks instead of pushing the page wider than the screen. */
+.hello > div {
+  min-width: 0;
+}
+
+.hello h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(34px, 10vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hello p {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* "Grade 2" stays on one line. */
+.hello mark {
+  white-space: nowrap;
+  background: linear-gradient(transparent 55%, var(--highlight) 55%);
+  color: inherit;
+  font-weight: 800;
+}
+
+/* The invitation: a lined note with a red margin line and a strip of tape. */
+.invite {
+  position: relative;
+  border-radius: 4px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent 22px, rgba(233, 130, 112, 0.7) 22px, transparent 24px),
+    repeating-linear-gradient(transparent 0 31px, rgba(16, 91, 86, 0.1) 31px 32px);
+  padding: 28px 18px 20px 36px;
+  box-shadow: 0 10px 24px rgba(16, 91, 86, 0.12);
+  transform: rotate(-0.6deg);
+}
+
+.invite::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(139, 128, 232, 0.45);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b50c8;
+}
+
+.line {
+  display: -webkit-box;
+  margin: 8px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: clamp(22px, 6vw, 28px);
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+/* With the mascot's own words: its hook (.line), then what the activity is. */
+.about {
+  margin: 8px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+/* Grades 1-3: which subject, by its picture and name. */
+.subject {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 0;
+}
+
+.choices form {
+  display: flex;
+  flex: 1 1 140px;
+}
+
+.choices a,
+.choices button {
+  display: inline-flex;
+  flex: 1 1 140px;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 18px 14px 20px;
+  padding: 8px 16px;
+  font-size: 18px;
+  font-weight: 900;
+  text-align: center;
+  text-decoration: none;
+}
+
+.choices button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.go {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 3px 4px 0 #0b3f3b;
+}
+
+.other {
+  background: #fff;
+  color: var(--ink);
+}
+
+.pinned {
+  margin-top: 32px;
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The page opens: the invitation is taped down, then the notes are pinned on one by one. */
+  .invite {
+    animation: tape-down 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+
+  /* The highlighter is drawn across the grade. */
+  .hello mark {
+    background-repeat: no-repeat;
+    animation: highlight 700ms 300ms ease-out backwards;
+  }
+
+  /* The buddy breathes, and hops when tapped. */
+  .buddy img {
+    transform-origin: 50% 100%;
+    animation: breathe 3.2s ease-in-out infinite;
+  }
+
+  .buddy[data-hop="a"] img {
+    animation: hop-a 600ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .buddy[data-hop="b"] img {
+    animation: hop-b 600ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  /* The Start arrow keeps nudging forward. */
+  .go span {
+    display: inline-block;
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+
+  .choices a,
+  .choices button {
+    transition:
+      translate 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .choices a:hover,
+  .choices button:hover {
+    translate: 0 -2px;
+  }
+
+  /* Pressed: the button sinks into its shadow; the note is pushed down. */
+  .go:active {
+    translate: 3px 4px;
+    box-shadow: 0 0 0 #0b3f3b;
+  }
+
+  .other:active {
+    scale: 0.96;
+  }
+
+  .notice[open],
+  .sheet[open] {
+    animation: pop-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+
+@keyframes tape-down {
+  from {
+    opacity: 0;
+    transform: translateY(-24px) rotate(-3deg);
+  }
+}
+
+@keyframes highlight {
+  from {
+    background-size: 0% 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.025) translateY(-2px);
+  }
+}
+
+@keyframes hop-a {
+  40% {
+    transform: translateY(-18px) rotate(-6deg);
+  }
+
+  70% {
+    transform: translateY(0) scaleY(0.94);
+  }
+}
+
+@keyframes hop-b {
+  40% {
+    transform: translateY(-18px) rotate(6deg);
+  }
+
+  70% {
+    transform: translateY(0) scaleY(0.94);
+  }
+}
+
+@keyframes nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+/* The subject list, opened from Learn & Practise: a page torn from the sketchbook. */
+.sheet {
+  margin: auto;
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  padding: 16px;
+  color: var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgba(16, 91, 86, 0.35);
+}
+
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.sheet p {
+  font-size: 18px;
+}
+
+.sheetTop button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+@media (min-width: 600px) {
+  .sheet {
+    width: min(720px, calc(100vw - 48px));
+  }
+}
+
+.foot {
+  margin-top: 28px;
+}
+
+/* In the middle of the screen: the page's own reset takes a dialog's margins away. */
+.notice {
+  margin: auto;
+  width: 100%;
+  max-width: min(360px, calc(100vw - 32px));
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+  padding: 20px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.notice::backdrop {
+  background: rgba(16, 91, 86, 0.35);
+}
+
+.notice h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.notice p {
+  margin: 8px 0 16px;
+  font-size: 18px;
+}
+
+.notice button {
+  min-height: 52px;
+  width: 100%;
+  border-radius: 14px;
+  background: var(--ink);
+  padding: 8px 20px;
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.notice .quiet {
+  margin-top: 8px;
+  background: none;
+  color: var(--ink);
+}
+
+@media (min-width: 600px) {
+  .logo {
+    height: 64px;
+  }
+
+  .buddy img {
+    height: 180px;
+  }
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding: 24px 32px 40px;
+  }
+
+  .lead {
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+/* Short landscape phones (e.g. 568x320): a compact top so the invitation and its buttons
+   are in view without scrolling. */
+@media (max-height: 420px) and (orientation: landscape) {
+  .page {
+    padding-top: 8px;
+  }
+
+  .logo {
+    height: 40px;
+  }
+
+  .lead {
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .buddy img {
+    height: 88px;
+  }
+
+  .hello h1 {
+    font-size: 30px;
+  }
+
+  .hello p {
+    margin-top: 4px;
+    font-size: 15px;
+  }
+
+  .invite {
+    padding: 16px 14px 12px 32px;
+  }
+
+  .line {
+    font-size: 18px;
+    -webkit-line-clamp: 2;
+  }
+
+  .choices {
+    margin-top: 10px;
+  }
+}
+
+/* Very narrow phones (320px): a smaller logo and tighter top so Log out stays in view. */
+@media (max-width: 360px) {
+  .top {
+    gap: 8px;
+  }
+
+  .logo {
+    height: 42px;
+  }
+
+  .warning {
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+
+  .account button {
+    padding: 8px 10px;
+  }
+}
+
+/*
+ * The grade groups (LE1.08): Grades 1-3 bigger with the buddy leading, Grade 7 calmer. The notes
+ * themselves follow in sketch.module.css. On short landscape screens the compact sizes above win,
+ * so the invitation stays in view.
+ */
+@media not ((max-height: 420px) and (orientation: landscape)) {
+  .page[data-grades="young"] .buddy img {
+    height: clamp(132px, 42vw, 220px);
+  }
+
+  .page[data-grades="young"] .line {
+    font-size: clamp(24px, 7.5vw, 34px);
+  }
+
+  .page[data-grades="young"] .about {
+    font-size: 20px;
+  }
+
+  .page[data-grades="young"] .choices a,
+  .page[data-grades="young"] .choices button {
+    min-height: 64px;
+    font-size: 22px;
+  }
+}
+
+.page[data-grades="senior"] .buddy img {
+  height: 96px;
+}
+
+.page[data-grades="senior"] .hello h1 {
+  font-size: clamp(28px, 7vw, 44px);
+}
+
+.page[data-grades="senior"] .hello p {
+  font-size: 16px;
+}
+
+.page[data-grades="senior"] .invite {
+  transform: none;
+}
+
+.page[data-grades="senior"] .invite::before {
+  display: none;
+}
+
+.page[data-grades="senior"] .line {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 800;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-grades="senior"] .invite,
+  .page[data-grades="senior"] .hello mark,
+  .page[data-grades="senior"] .buddy img,
+  .page[data-grades="senior"] .go span {
+    animation: none;
+  }
+}

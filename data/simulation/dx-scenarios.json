@@ -1,0 +1,179 @@
+{
+  "note": "Diagnostic accuracy investigation (DX), founder 10 December 2026. Made-up learners only. Settings not given are 'mid' (dimensions) or off (behaviours); Grade 6. 'traits' are the DX additions (tapGuess random|plausible|repeat, typedGuess sum|copy|seen, needsHelp, wordingTrouble). 'expect' is written BEFORE running: likelyBy = the mix-up must be 'likely' by that day while it is held; acceptable = the outcomes allowed at the end for that code; every run also checks that no mix-up the learner does not hold that day is ever 'likely'.",
+  "learners": [
+    {
+      "id": "X01-random-guesser",
+      "group": "behaviour",
+      "note": "Does not know fractions; guesses at random (taps) and adds two numbers (typed).",
+      "dims": { "conceptual": "low", "procedural": "low" },
+      "guesser": true,
+      "expect": {}
+    },
+    {
+      "id": "X02-plausible-guesser",
+      "group": "behaviour",
+      "note": "Does not know fractions; taps the most attractive option (yes; the biggest numbers) and copies a number from the question when typing.",
+      "dims": { "conceptual": "low", "procedural": "low" },
+      "guesser": true,
+      "traits": { "tapGuess": "plausible", "typedGuess": "copy" },
+      "expect": {}
+    },
+    {
+      "id": "X03-repeat-guesser",
+      "group": "behaviour",
+      "note": "Does not know fractions; taps the same position again and again, and types an answer it was shown before.",
+      "dims": { "conceptual": "low", "procedural": "low" },
+      "guesser": true,
+      "traits": { "tapGuess": "repeat", "typedGuess": "seen" },
+      "expect": {}
+    },
+    {
+      "id": "X04-typed-guesser-two-gaps",
+      "group": "behaviour",
+      "note": "Understands most skills; never taught percentages or 'of'; guesses typed answers by copying a number.",
+      "notTaught": ["FR6-PERCENT", "FR6-OF"],
+      "guesser": true,
+      "traits": { "typedGuess": "copy" },
+      "expect": {}
+    },
+    {
+      "id": "X05-memorised-procedure",
+      "group": "behaviour",
+      "note": "Fluent steps, no concept, remembers answers it has seen, does not transfer.",
+      "dims": { "conceptual": "low", "procedural": "high", "transfer": "low" },
+      "memoriser": true,
+      "expect": {}
+    },
+    {
+      "id": "X06-careless",
+      "group": "behaviour",
+      "note": "Understands; careless slips.",
+      "dims": { "conceptual": "high" },
+      "careless": true,
+      "expect": {}
+    },
+    {
+      "id": "X07-understands-misreads-wording",
+      "group": "behaviour",
+      "note": "Understands the maths; misreads longer instructions and guesses then.",
+      "dims": { "conceptual": "high", "procedural": "high", "reading": "low" },
+      "guesser": true,
+      "traits": { "wordingTrouble": true },
+      "expect": {}
+    },
+    {
+      "id": "M1-adds-tops-and-bottoms",
+      "group": "misconception",
+      "note": "Genuine mix-up: adds tops and bottoms. Otherwise typical; taps 'not sure' when unsure.",
+      "beliefs": ["ADDS_TOPS_AND_BOTTOMS"],
+      "expect": { "likelyBy": { "ADDS_TOPS_AND_BOTTOMS": 2 } }
+    },
+    {
+      "id": "M2-whole-number-thinking",
+      "group": "misconception",
+      "note": "Genuine mix-up: bigger numbers mean a bigger fraction. No typed app question can show it; the typed ordering confirmation can.",
+      "beliefs": ["WHOLE_NUMBER_THINKING"],
+      "expect": { "likelyBy": { "WHOLE_NUMBER_THINKING": 2 } }
+    },
+    {
+      "id": "M3-of-multiplies-by-bottom",
+      "group": "misconception",
+      "note": "Genuine mix-up: 'of' multiplies by the bottom number.",
+      "beliefs": ["OF_MULTIPLIES_BY_BOTTOM"],
+      "expect": { "likelyBy": { "OF_MULTIPLIES_BY_BOTTOM": 2 } }
+    },
+    {
+      "id": "M4-equiv-adds-same-number",
+      "group": "misconception",
+      "note": "Genuine mix-up: adds the same number to top and bottom.",
+      "beliefs": ["EQUIV_ADDS_SAME_NUMBER"],
+      "expect": { "likelyBy": { "EQUIV_ADDS_SAME_NUMBER": 2 } }
+    },
+    {
+      "id": "M5-percent-as-plain-number",
+      "group": "insufficient",
+      "note": "Genuine mix-up, but every typed answer it predicts is also a simple guess (copy, add, take away). The honest conclusion is 'we don't know yet', never 'likely' and never nothing.",
+      "beliefs": ["PERCENT_AS_PLAIN_NUMBER"],
+      "expect": {
+        "acceptable": { "PERCENT_AS_PLAIN_NUMBER": ["worth_investigating", "insufficient"] }
+      }
+    },
+    {
+      "id": "M6-mixed-subtracts-backwards",
+      "group": "misconception",
+      "note": "Genuine mix-up: takes the smaller part from the bigger when borrowing is needed.",
+      "beliefs": ["MIXED_SUBTRACTS_BACKWARDS"],
+      "expect": { "likelyBy": { "MIXED_SUBTRACTS_BACKWARDS": 2 } }
+    },
+    {
+      "id": "B1-same-wrong-answer-guesser",
+      "group": "process",
+      "note": "Guesses the SAME wrong answer (same position) on skills it does not know: consistency without a mix-up.",
+      "dims": { "conceptual": "low", "procedural": "low" },
+      "guesser": true,
+      "traits": { "tapGuess": "repeat", "typedGuess": "copy" },
+      "expect": {}
+    },
+    {
+      "id": "B2-familiar-procedure-no-transfer",
+      "group": "process",
+      "note": "Knows the familiar procedure, cannot use it in new forms or stories.",
+      "dims": { "conceptual": "low", "procedural": "high", "transfer": "low" },
+      "expect": {}
+    },
+    {
+      "id": "B3-with-help-not-alone",
+      "group": "process",
+      "note": "Can do it with a hint; alone often cannot, and then guesses.",
+      "guesser": true,
+      "traits": { "needsHelp": true },
+      "expect": {}
+    },
+    {
+      "id": "B4-forgets-after-a-delay",
+      "group": "process",
+      "note": "Understands, forgets after 5 days without practice.",
+      "dims": { "conceptual": "high" },
+      "forgetsAfterDays": 5,
+      "expect": {}
+    },
+    {
+      "id": "D1-belief-in-noise",
+      "group": "insufficient",
+      "note": "Holds adds-tops-and-bottoms, but also guesses, slips and reads weakly. 'Likely' or 'we don't know yet' are both defensible; saying nothing is not.",
+      "beliefs": ["ADDS_TOPS_AND_BOTTOMS"],
+      "dims": { "reading": "low", "procedural": "low" },
+      "guesser": true,
+      "careless": true,
+      "expect": {
+        "acceptable": { "ADDS_TOPS_AND_BOTTOMS": ["likely", "insufficient", "worth_investigating"] }
+      }
+    },
+    {
+      "id": "D2-belief-gone-after-help",
+      "group": "insufficient",
+      "note": "Holds adds-tops-and-bottoms on day 0 and drops it after help on day 1: the conclusion must follow the learner day by day.",
+      "beliefs": ["ADDS_TOPS_AND_BOTTOMS"],
+      "learnsFromHelp": true,
+      "expect": {}
+    },
+    {
+      "id": "D3-belief-on-untaught-skill",
+      "group": "insufficient",
+      "note": "Holds 'of multiplies by the bottom', but was never taught 'of' and guesses there: the idea never shows, so nothing can be concluded about it.",
+      "beliefs": ["OF_MULTIPLIES_BY_BOTTOM"],
+      "notTaught": ["FR6-OF"],
+      "guesser": true,
+      "expect": {}
+    },
+    {
+      "id": "D4-plausible-guesser-looks-like-whole-number-thinking",
+      "group": "insufficient",
+      "note": "Never taught comparing; taps the option with the biggest numbers, which looks exactly like whole-number thinking on taps.",
+      "notTaught": ["FR6-COMPARE"],
+      "guesser": true,
+      "traits": { "tapGuess": "plausible", "typedGuess": "copy" },
+      "expect": {}
+    }
+  ]
+}

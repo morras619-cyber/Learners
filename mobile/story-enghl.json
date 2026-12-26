@@ -1,0 +1,2925 @@
+[
+  {
+    "passageId": "ENGHL-G1-CORE-RED-BALL-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "red-ball",
+    "language": "en",
+    "title": "The red ball",
+    "text": "Sipho has a red ball. He kicks it up. The ball is in the tree! Dad gets it.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "3123cf433644ae052ac5dac9816584336b883dd19d5498248a3e4ca53b161d86",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T2-03-05-Q1",
+        "format": "choose_one",
+        "prompt": "What colour is the ball?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-05-Q2",
+        "format": "choose_one",
+        "prompt": "Where is the ball?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-05-Q3",
+        "format": "choose_one",
+        "prompt": "Who gets the ball?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-07-Q3",
+        "format": "choose_one",
+        "prompt": "What does Sipho kick?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-BIKE-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "bike",
+    "language": "en",
+    "title": "The bike",
+    "text": "Thabo rides his bike fast down the hill. He falls off. Mom puts a plaster on his knee. Now Thabo rides slowly.",
+    "subtype": "short_narrative",
+    "art": "the-bike-v02.webp",
+    "passageSha256": "a804053922f007ee4da261b4f43e37f6a3bc399ef2dc7e8778f407f355402dd6",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-02-Q1",
+        "format": "choose_one",
+        "prompt": "Who rides a bike?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q1",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q2",
+        "format": "choose_one",
+        "prompt": "Why did Thabo fall off?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q3",
+        "format": "choose_one",
+        "prompt": "Where does Thabo ride?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-PARTY-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "party",
+    "language": "en",
+    "title": "The party",
+    "text": "Ayesha is six today. Her friends come to her party. They eat cake and play games. Ayesha says thank you.",
+    "subtype": "short_narrative",
+    "art": "the-party-v02.webp",
+    "passageSha256": "b58fa80f1a9c16a0d704f3e5e3ca979079835c967579de71c4fbbc71d82c33f9",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-03-Q1",
+        "format": "choose_one",
+        "prompt": "Who is six today?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "What do they eat?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q3",
+        "format": "choose_one",
+        "prompt": "What is the story about?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q1",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q2",
+        "format": "choose_one",
+        "prompt": "Why do her friends come?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q3",
+        "format": "choose_one",
+        "prompt": "How old is Ayesha?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-LUNCH-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "lunch",
+    "language": "en",
+    "title": "Naledi's lunch",
+    "text": "Naledi puts her lunch on the step. A dog runs past. The dog eats the lunch! Naledi is sad. Musa gives her half of his apple.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "ee3bb42d913ce80d45f7333aef0a98654cdc0222c6f6b4b95d1d42e57e59d996",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T4-03-03-Q1",
+        "format": "choose_one",
+        "prompt": "What is the problem?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "Who eats the lunch?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-03-Q3",
+        "format": "choose_one",
+        "prompt": "Who helps Naledi?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-04-Q1",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G1-T4-03-04-Q2",
+        "format": "choose_one",
+        "prompt": "Why is Naledi sad?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-04-Q3",
+        "format": "choose_one",
+        "prompt": "What does Musa give her?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-06-Q2",
+        "format": "choose_one",
+        "prompt": "Why does Musa share his apple?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Where does Naledi put her lunch?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-HEN-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "hen",
+    "language": "en",
+    "title": "The hen",
+    "text": "A hen sits on her eggs. One egg cracks. Out comes a little chick. The chick says peep!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "2657a66b4729b6d8a65cff756dbe1c08f7f9dcfb08cc08223ad1717bd4db5ae5",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T1-03-03-Q7",
+        "format": "choose_one",
+        "prompt": "What is the story about?"
+      },
+      {
+        "id": "ENGHL-G1-T1-03-03-Q8",
+        "format": "choose_one",
+        "prompt": "What comes out of the egg?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-WET-DAY-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "wet-day",
+    "language": "en",
+    "title": "The wet day",
+    "text": "It is raining. Zola has a red umbrella. Her friend Ben has no umbrella. Zola says, 'Come under my umbrella!' Now they are both dry.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "877d552abb5a0846ddd844c1004f24b74a6efbd90fec3a0319ef70981635cf85",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T2-03-05-Q4",
+        "format": "choose_one",
+        "prompt": "Who has no umbrella?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-05-Q5",
+        "format": "choose_one",
+        "prompt": "Why are they both dry?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-05-Q6",
+        "format": "choose_one",
+        "prompt": "Which picture fits this story?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-05-Q7",
+        "format": "true_false",
+        "prompt": "Zola shares her umbrella."
+      },
+      {
+        "id": "ENGHL-G1-T2-03-05-Q8",
+        "format": "choose_one",
+        "prompt": "What is Zola like?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-GOAT-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "goat",
+    "language": "en",
+    "title": "Gogo's goat",
+    "text": "Gogo has a goat called Nono. Nono eats everything. One day Nono eats Gogo's hat! Gogo laughs and gets a new hat.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "919ba683318f6cfbbf91716c8fbe73c156d618e9962d0d060d421c312ccf011e",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T2-03-06-Q5",
+        "format": "choose_one",
+        "prompt": "What is the story about?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-06-Q6",
+        "format": "choose_one",
+        "prompt": "Who eats the hat?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-06-Q7",
+        "format": "choose_one",
+        "prompt": "Why does Gogo need a hat?"
+      },
+      {
+        "id": "ENGHL-G1-T2-03-06-Q8",
+        "format": "true_false",
+        "prompt": "Gogo is cross with Nono."
+      },
+      {
+        "id": "ENGHL-G1-T2-03-07-Q6",
+        "format": "choose_one",
+        "prompt": "Who has a goat?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-GARDEN-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "garden",
+    "language": "en",
+    "title": "The garden",
+    "text": "Lindiwe and Gogo plant seeds. They water the seeds every day. Soon little green plants come up. Lindiwe is very happy.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "3045db84f6ab9fad395b3f575d65507fe7d50ec965bb8438f48f1523d870c210",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-02-Q4",
+        "format": "choose_one",
+        "prompt": "What do they plant?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-02-Q5",
+        "format": "choose_one",
+        "prompt": "Why do the plants come up?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-02-Q6",
+        "format": "choose_one",
+        "prompt": "How does Lindiwe feel?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-02-Q7",
+        "format": "best_explanation",
+        "prompt": "Why does Gogo start with G?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-02-Q8",
+        "format": "true_false",
+        "prompt": "Gogo plants the seeds alone."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-SOCK-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "sock",
+    "language": "en",
+    "title": "Where is the sock?",
+    "text": "Arjun has one blue sock. Where is the other one? He looks under the bed. The cat is sleeping on the sock!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "0d5a835a962ed8cba6b7cfefe01d27856c5c1956eee6c4c5972a708a6a384aa3",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-03-Q4",
+        "format": "choose_one",
+        "prompt": "Who is looking for a sock?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q5",
+        "format": "choose_one",
+        "prompt": "What is the story about?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q7",
+        "format": "true_false",
+        "prompt": "The cat is on the sock."
+      },
+      {
+        "id": "ENGHL-G1-T3-03-03-Q8",
+        "format": "choose_one",
+        "prompt": "Where does Arjun look?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-BEACH-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "beach",
+    "language": "en",
+    "title": "At the beach",
+    "text": "Ayanda and Sam make a sandcastle. Then a big wave comes. It washes the sandcastle away. They laugh and make a new one.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "9f7dac3b79ef795d435a16eff38e543007806c2ff2a8a1ed64f2376a66d62101",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-04-Q4",
+        "format": "choose_one",
+        "prompt": "Where are they?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q5",
+        "format": "choose_one",
+        "prompt": "Why is the sandcastle gone?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q6",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q7",
+        "format": "true_false",
+        "prompt": "They are sad at the end."
+      },
+      {
+        "id": "ENGHL-G1-T3-03-04-Q8",
+        "format": "choose_one",
+        "prompt": "What happens last?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-KITE-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "kite",
+    "language": "en",
+    "title": "The kite",
+    "text": "Liam makes a kite. He runs on the hill. The wind lifts the kite up high. Then the string breaks! The kite flies away.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "33416f0ba6318a5bb92b064c17f85b6acfee34892e1721dd3dec59b61313e948",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T3-03-05-Q4",
+        "format": "choose_one",
+        "prompt": "Where does Liam run?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q5",
+        "format": "choose_one",
+        "prompt": "Why does the kite fly away?"
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q6",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q7",
+        "format": "true_false",
+        "prompt": "Last, the kite flies away."
+      },
+      {
+        "id": "ENGHL-G1-T3-03-05-Q8",
+        "format": "choose_one",
+        "prompt": "What lifts the kite up?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-FLAT-TYRE-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "flat-tyre",
+    "language": "en",
+    "title": "The flat tyre",
+    "text": "Dad and Zinhle drive to the shop. Bang! The car has a flat tyre. Zinhle helps Dad change it. Then they drive on.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "8c0f7954c5e09bec30666dbdc5a024cf50a11006006a1c0939576970c5c719de",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T4-03-03-Q4",
+        "format": "choose_one",
+        "prompt": "What is the problem?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-03-Q5",
+        "format": "choose_one",
+        "prompt": "What made the bang?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-03-Q6",
+        "format": "choose_one",
+        "prompt": "Who helps Dad?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-03-Q7",
+        "format": "true_false",
+        "prompt": "They walk home at the end."
+      },
+      {
+        "id": "ENGHL-G1-T4-03-03-Q8",
+        "format": "choose_one",
+        "prompt": "Where are they going?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-PAINT-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "paint",
+    "language": "en",
+    "title": "The paint",
+    "text": "Amy paints a picture. Her cat jumps on the table. The paint spills on the floor. Amy and Mom clean it up.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c7b0464dbab2027a66580e331482a0179b9fa56a652556e66f9fa3e989cae53f",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T4-03-04-Q4",
+        "format": "choose_one",
+        "prompt": "Why does the paint spill?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-04-Q5",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G1-T4-03-04-Q6",
+        "format": "choose_one",
+        "prompt": "What does Amy do first?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-04-Q7",
+        "format": "true_false",
+        "prompt": "The cat made the paint spill."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G1-CORE-WASHING-EN",
+    "source": "data/questions/enghl/grade1.json",
+    "key": "washing",
+    "language": "en",
+    "title": "Wet washing",
+    "text": "Mama hangs the washing outside. Then dark clouds come. Rain falls on the washing! Tumi runs to help Mama bring it in.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "138ed8ca652551ed6288e7dfb7d5585bfbe7afed3257042c63f56c9d98dbdaca",
+    "questions": [
+      {
+        "id": "ENGHL-G1-T4-03-05-Q7",
+        "format": "choose_one",
+        "prompt": "What is the problem?"
+      },
+      {
+        "id": "ENGHL-G1-T4-03-05-Q8",
+        "format": "true_false",
+        "prompt": "Tumi helps Mama."
+      },
+      {
+        "id": "ENGHL-G1-T4-03-06-Q4",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G1-T4-03-06-Q5",
+        "format": "choose_one",
+        "prompt": "Why does Tumi run?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-GARDEN-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "garden",
+    "language": "en",
+    "title": "Gogo's garden",
+    "text": "Zinhle helps Gogo in the garden. First they dig a hole. Then Zinhle puts in a seed. Gogo gives it water. Every day Zinhle looks at the soil. After two weeks, a little green plant comes up! Zinhle is very happy.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "4d593b768beb2f233527cc92c0c3a0701560d17af4b03ece361c9abb5ce10e02",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T1-03-06-Q1",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G2-T1-03-06-Q2",
+        "format": "choose_one",
+        "prompt": "What do they do first?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Who gives the seed water?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-06-Q4",
+        "format": "choose_one",
+        "prompt": "What does Zinhle check every day?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-06-Q7",
+        "format": "true_false",
+        "prompt": "Gogo puts in the seed."
+      },
+      {
+        "id": "ENGHL-G2-T1-03-07-Q3",
+        "format": "choose_one",
+        "prompt": "Why is Zinhle happy?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-07-Q4",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-08-Q2",
+        "format": "choose_one",
+        "prompt": "When does the plant come up?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-SPOT-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "spot",
+    "language": "en",
+    "title": "Muddy Spot",
+    "text": "Sophie's dog, Spot, ran into the mud. He was dirty from his nose to his tail. Sophie put Spot in a bath. Spot shook himself, and Sophie got wet too! They both laughed.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "5a73d4dba6d55b68ae972778127e142d1c5a34327684168004698935b289c9d9",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T1-03-03-Q3",
+        "format": "choose_one",
+        "prompt": "Why did Spot need a bath?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-06-Q5",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G2-T1-03-06-Q6",
+        "format": "choose_one",
+        "prompt": "What happened in the bath?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-07-Q1",
+        "format": "choose_one",
+        "prompt": "Why did Sophie get wet?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-07-Q2",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-08-Q1",
+        "format": "choose_one",
+        "prompt": "What is the dog's name?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-LION-MOUSE-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "lion-mouse",
+    "language": "en",
+    "title": "The lion and the mouse",
+    "text": "A big lion caught a little mouse. \"Please let me go,\" said the mouse. \"One day I will help you.\" The lion laughed, but he let her go. Later, the lion was caught in a net. The mouse chewed the rope and set him free.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "4d4861905a9c77a2170536dc92679c16ce31b079715e4cb3be7d227d94f11261",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T2-03-03-Q1",
+        "format": "choose_one",
+        "prompt": "Why did she chew the rope?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-03-Q4",
+        "format": "best_explanation",
+        "prompt": "Why did the mouse help him?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-04-Q1",
+        "format": "choose_one",
+        "prompt": "Who are the two animals?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-04-Q2",
+        "format": "choose_one",
+        "prompt": "Who was caught in a net?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-04-Q3",
+        "format": "choose_one",
+        "prompt": "How did the mouse help?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-05-Q3",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G2-T2-03-07-Q1",
+        "format": "choose_one",
+        "prompt": "How is the mouse different?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-07-Q3",
+        "format": "choose_one",
+        "prompt": "How did the lion answer?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-07-Q4",
+        "format": "best_explanation",
+        "prompt": "Why did the lion laugh?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-07-Q8",
+        "format": "choose_one",
+        "prompt": "What does the story teach us?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-LOST-HAT-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "lost-hat",
+    "language": "en",
+    "title": "The lost hat",
+    "text": "On a windy day, Tumi and Ravi went to the park. The wind blew Tumi's hat into a tree. Ravi got a long stick. He poked the hat, and it fell down. Tumi put her hat back on. Then they went home for lunch.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "47e0a6b549569e21fc4275f3e1496dd0e0750a0dcf3ca6b9a4d139725b98164e",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T3-03-01-Q1",
+        "format": "choose_one",
+        "prompt": "Where were Tumi and Ravi?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-01-Q2",
+        "format": "choose_one",
+        "prompt": "What was the weather like?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-01-Q3",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G2-T3-03-01-Q4",
+        "format": "choose_one",
+        "prompt": "What happened first?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-03-Q4",
+        "format": "choose_one",
+        "prompt": "What if Ravi had no stick?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-03-Q5",
+        "format": "choose_one",
+        "prompt": "What if it was not windy?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-BEACH-DAY-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "beach-day",
+    "language": "en",
+    "title": "A day at the beach",
+    "text": "Early one morning, Gogo took Neo and Amahle to the beach. First they built a sandcastle. Next they swam in the sea. After that, they ate oranges under an umbrella. When the sun went down, they walked home.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "1312b7daac430b3c68af309b831f620a0a0184dee6224d91319f99bd174174b0",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T3-03-01-Q5",
+        "format": "choose_one",
+        "prompt": "Where did they go?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-01-Q6",
+        "format": "choose_one",
+        "prompt": "When did the trip start?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-01-Q7",
+        "format": "order",
+        "prompt": "Put the beach day in order."
+      },
+      {
+        "id": "ENGHL-G2-T3-03-01-Q8",
+        "format": "choose_one",
+        "prompt": "What did they do after swimming?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-UMBRELLA-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "umbrella",
+    "language": "en",
+    "title": "Arjun's umbrella",
+    "text": "Arjun saw dark clouds in the sky. He took his umbrella to school. On the way home, it rained hard. Arjun opened his umbrella. His friend Lwazi had no umbrella, so they shared. They both got home dry.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "e462c9c885a89ce93aa9855be964cd12b786c70d531ef8926f372cfb4bd05b9a",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T2-03-07-Q7",
+        "format": "true_false",
+        "prompt": "Lwazi got wet in the rain."
+      },
+      {
+        "id": "ENGHL-G2-T3-03-03-Q1",
+        "format": "choose_one",
+        "prompt": "What if Arjun forgot his umbrella?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "Why did Arjun take his umbrella?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-03-Q3",
+        "format": "choose_one",
+        "prompt": "What if they did not share?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-ICE-LOLLY-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "ice-lolly",
+    "language": "en",
+    "title": "Ice lollies",
+    "text": "Fatima made ice lollies with juice. She put them in the freezer. After lunch, she gave one to her brother Yusuf. They sat in the hot sun. Yusuf licked very slowly, and his lolly melted down his arm!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "b3abfcc5fa0feee940d247d1a3bc30d26302c33e6a830a4b92c9c30a7057a5a0",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T3-03-03-Q6",
+        "format": "choose_one",
+        "prompt": "Why did the lolly melt?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-03-Q7",
+        "format": "choose_one",
+        "prompt": "What if the day was cold?"
+      },
+      {
+        "id": "ENGHL-G2-T3-03-03-Q8",
+        "format": "choose_one",
+        "prompt": "What if there was no freezer?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-TRAIN-WAIT-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "train-wait",
+    "language": "en",
+    "title": "Waiting for the train",
+    "text": "Ayesha and her dad wait for the train. It is late. Rain drips on the roof. Ayesha plays a game with her toy car. At last the train comes. \"Hooray!\" she shouts.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "a947b5d89a65cbde050443c660ddbacc234932eb011fef74592ec5a9bebea1b7",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T3-02-10-Q7",
+        "format": "choose_one",
+        "prompt": "What does Ayesha play with?"
+      },
+      {
+        "id": "ENGHL-G2-T3-02-10-Q8",
+        "format": "choose_one",
+        "prompt": "What drips on the roof?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-KITE-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "kite",
+    "language": "en",
+    "title": "Lindiwe's kite",
+    "text": "Lindiwe made a kite with paper and sticks. She tied on a long string. Then she ran across the field. The wind lifted the kite up high. Lindiwe laughed and waved at the sky.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "8e2ef17fcde053778474dad3085778202e7acc8b856061efe03f09d44211f021",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T1-03-02-Q8",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G2-T1-03-03-Q7",
+        "format": "best_explanation",
+        "prompt": "Why did the kite go up?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-HAIRCUT-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "haircut",
+    "language": "en",
+    "title": "Sipho's haircut",
+    "text": "Sipho's hair was long. He went to the barber with his uncle. First the barber cut the top. Next he cut the sides. Then he brushed off the hair. Sipho looked in the mirror and smiled.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "92e8f62701511e3485d3631b89573c91cfcb27e65b148044e208c00203b125b0",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T1-03-06-Q8",
+        "format": "choose_one",
+        "prompt": "What did the barber cut first?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-07-Q5",
+        "format": "choose_one",
+        "prompt": "Why did Sipho visit the barber?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-07-Q6",
+        "format": "best_explanation",
+        "prompt": "Why did Sipho smile?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-LUNCH-BOX-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "lunch-box",
+    "language": "en",
+    "title": "Nomsa's lunch box",
+    "text": "Nomsa could not find her lunch box. She looked in her bag. She looked under her desk. Then Pieter came in. \"Is this yours?\" he asked. He had found it on the bench outside. Nomsa said thank you.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "3509c1f2749c52d508f0f8c3634b5ab09fb25610d6aaf5f23fd8633b1486b7ae",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T1-03-07-Q7",
+        "format": "choose_one",
+        "prompt": "What is this story mostly about?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-07-Q8",
+        "format": "true_false",
+        "prompt": "Pieter found the lunch box."
+      },
+      {
+        "id": "ENGHL-G2-T1-03-08-Q4",
+        "format": "choose_one",
+        "prompt": "What is the title?"
+      },
+      {
+        "id": "ENGHL-G2-T1-03-08-Q7",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G2-T1-03-08-Q8",
+        "format": "true_false",
+        "prompt": "Pieter found it under the desk."
+      },
+      {
+        "id": "ENGHL-G2-T2-03-07-Q6",
+        "format": "choose_one",
+        "prompt": "Why did Nomsa say thank you?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-FRUIT-STALL-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "fruit-stall",
+    "language": "en",
+    "title": "At the fruit stall",
+    "text": "Mama Thoko sells fruit at the taxi rank. Every morning she puts mangoes and bananas on her table. Today a big wind blew her hat away. A boy called Jabu ran after it. He gave it back, and Mama Thoko gave him a mango.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "796348865872edd84ad83a034588499802c0eacf0b30e137334fb13c647cd635",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T2-03-04-Q4",
+        "format": "choose_one",
+        "prompt": "Where does the story happen?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-04-Q5",
+        "format": "choose_all",
+        "prompt": "Who is in the story?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-04-Q6",
+        "format": "choose_one",
+        "prompt": "Why did Jabu run?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-04-Q7",
+        "format": "best_explanation",
+        "prompt": "Why did Jabu get a mango?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-04-Q8",
+        "format": "true_false",
+        "prompt": "Jabu sells fruit at the rank."
+      },
+      {
+        "id": "ENGHL-G2-T2-03-05-Q7",
+        "format": "choose_one",
+        "prompt": "What happened because of the wind?"
+      },
+      {
+        "id": "ENGHL-G2-T2-03-07-Q5",
+        "format": "choose_one",
+        "prompt": "What was Jabu like?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-JOE-BOAT-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "joe-boat",
+    "language": "en",
+    "title": "Joe's boat",
+    "text": "Joe has a red boat. He takes it to the lake. He ties a rope to it. The boat floats on the water. Joe smiles. What a good day!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "c1fa9a3ea6e7e6090f2e5b41f609500bfa059bf56932b824f179d80a7c340b78",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T2-02-06-Q8",
+        "format": "choose_one",
+        "prompt": "What is tied to the boat?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G2-CORE-STORM-EN",
+    "source": "data/questions/enghl/grade2.json",
+    "key": "storm",
+    "language": "en",
+    "title": "The storm",
+    "text": "A dark cloud came over the farm. The wind began to blow. Kim ran to the barn with her goat. Soon the rain stopped, and the sun came out. Kim saw a rainbow!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "d039e2ea11ef26cc5604366795889beacd59ae2c8e56eed5e016282f68cb315e",
+    "questions": [
+      {
+        "id": "ENGHL-G2-T4-02-06-Q6",
+        "format": "choose_one",
+        "prompt": "Where did Kim run?"
+      },
+      {
+        "id": "ENGHL-G2-T4-02-06-Q8",
+        "format": "true_false",
+        "prompt": "Kim ran with her dog."
+      },
+      {
+        "id": "ENGHL-G2-T4-03-02-Q5",
+        "format": "choose_one",
+        "prompt": "What if Kim did not run?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-02-Q6",
+        "format": "choose_one",
+        "prompt": "Where is Kim in the story?"
+      },
+      {
+        "id": "ENGHL-G2-T4-03-02-Q7",
+        "format": "order",
+        "prompt": "Put the story in order."
+      },
+      {
+        "id": "ENGHL-G2-T4-03-02-Q8",
+        "format": "true_false",
+        "prompt": "Kim saw a rainbow last."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-NEW-GIRL-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "new-girl",
+    "language": "en",
+    "title": "The new girl",
+    "text": "A new girl came to our class. She stood by the door and looked at the floor. \"Hello, I'm Lerato,\" she said softly.\n\nAt break, Thabo saw her sitting alone. \"Do you want to play ball with us?\" he asked.\n\nLerato smiled. \"Yes, please!\" she said. Soon everyone was laughing and playing. Lerato wasn't sad any more.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "8e79b85d4f67ca32ece965a552b994d0812965737198e667a75ba3c318c3e996",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-04-Q1",
+        "format": "choose_one",
+        "prompt": "Which words did Thabo say?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-04-Q2",
+        "format": "choose_one",
+        "prompt": "What does wasn't mean?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "What might happen the next day?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-06-Q2",
+        "format": "choose_one",
+        "prompt": "Why did Lerato look down?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-06-Q4",
+        "format": "true_false",
+        "prompt": "Thabo was kind to Lerato."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-08-Q1",
+        "format": "choose_one",
+        "prompt": "Who is the story mostly about?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-08-Q2",
+        "format": "choose_one",
+        "prompt": "What is the main idea?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-08-Q4",
+        "format": "choose_one",
+        "prompt": "Which words are inside speech marks?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q8",
+        "format": "best_explanation",
+        "prompt": "Why is Lerato the main character?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-HELP-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "help",
+    "language": "en",
+    "title": "Who will help?",
+    "text": "Aaliyah had a big bucket of water to carry home. \"Who will help me?\" she asked.\n\n\"Not me,\" said Brother. \"I am busy.\"\n\n\"Not me,\" said Sister. \"I am tired.\"\n\nSo Aaliyah carried it alone, step by step. That night, she made sweet tea with the water. \"Who wants tea?\" she asked.\n\n\"Me!\" said everyone.\n\nAaliyah laughed. \"Next time, help me carry the water!\"",
+    "subtype": "moral_tale",
+    "art": null,
+    "passageSha256": "2238966fa5af215a251b3c53f370dec0e7e86f6a0102c8885125764dcbe743c8",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-08-Q3",
+        "format": "word_bank",
+        "prompt": "The main character in this story is ___."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q1",
+        "format": "choose_one",
+        "prompt": "Who said, \"I am tired\"?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q2",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q3",
+        "format": "choose_one",
+        "prompt": "What does Aaliyah make?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-10-Q1",
+        "format": "choose_one",
+        "prompt": "Which word has ee like tree?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-10-Q2",
+        "format": "choose_one",
+        "prompt": "What does carried mean here?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-10-Q3",
+        "format": "choose_one",
+        "prompt": "Why did Aaliyah carry it alone?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-10-Q4",
+        "format": "word_bank",
+        "prompt": "Aaliyah carried the water step by ___."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-11-Q1",
+        "format": "choose_one",
+        "prompt": "Which words come again and again?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-11-Q2",
+        "format": "choose_one",
+        "prompt": "Which question does Aaliyah ask twice?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q1",
+        "format": "choose_one",
+        "prompt": "What lesson does Aaliyah teach?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q2",
+        "format": "choose_one",
+        "prompt": "At the end, how is Aaliyah?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-BRIDGE-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "bridge",
+    "language": "en",
+    "title": "The grumpy goat",
+    "text": "A grumpy goat lived by a bridge. Every day he shouted at people who crossed. \"Go away! This is my bridge!\"\n\nOne day, a small girl came with a heavy bag of oranges. \"Please may I cross?\" she asked. The goat said no.\n\nThe girl sat down and peeled an orange. She gave half to the goat. He ate it slowly. \"Thank you,\" he said, and he let her cross.\n\nFrom that day, the goat was kind.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "b667b880268589cebad8bbcc14c2850e8b5a7c93c2fb5df9ff0d59ae29edbec3",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-12-Q3",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "How would you describe the goat?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-03-Q3",
+        "format": "order",
+        "prompt": "Put what happened in order."
+      },
+      {
+        "id": "ENGHL-G3-T2-03-07-Q2",
+        "format": "choose_one",
+        "prompt": "Why did the goat become kind?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-07-Q4",
+        "format": "word_bank",
+        "prompt": "At first, the goat was ___ to people."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-SURPRISE-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "surprise",
+    "language": "en",
+    "title": "The surprise",
+    "text": "It was Nandi's birthday, but nobody said anything. Mom went to work. Dad went to the shop. Even Gran was quiet. Nandi felt sad all day.\n\nAfter school, she walked into the kitchen. \"Surprise!\" shouted everyone. There was a big chocolate cake and all her friends!\n\nGran gave her a hug. \"We wanted to surprise you,\" she said. Nandi laughed and cried at the same time.",
+    "subtype": "short_narrative",
+    "art": "the-surprise-v02.webp",
+    "passageSha256": "bbac1765174c1ea6ca81e9211482bfbc06b84ff224ea091aa058a61342686ce7",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Why was Gran so quiet?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q4",
+        "format": "true_false",
+        "prompt": "Nandi is the main character."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-12-Q6",
+        "format": "choose_one",
+        "prompt": "What is the main idea?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q1",
+        "format": "choose_one",
+        "prompt": "Who is the main character?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "Why did nobody say anything?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q3",
+        "format": "choose_one",
+        "prompt": "Should they have told her?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-SHOP-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "shop",
+    "language": "en",
+    "title": "The open door",
+    "text": "Mr Dlamini had a small shop. One night he forgot to lock the door.\n\nA boy named Kagiso walked past and saw it open. Inside were sweets, toys and money. Kagiso did not take anything. He ran to Mr Dlamini's house and knocked. \"Your shop is open!\" he said.\n\nMr Dlamini locked the shop and thanked him. The next day, he gave Kagiso a job after school.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "f84c4efe7c298c1c676a3c9e1e60e592503424938e77c54320a5df3b3e79659b",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T4-03-02-Q7",
+        "format": "choose_one",
+        "prompt": "Who is the main character?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-02-Q8",
+        "format": "order",
+        "prompt": "Put what happened in order."
+      },
+      {
+        "id": "ENGHL-G3-T4-03-03-Q1",
+        "format": "choose_one",
+        "prompt": "What was the story's problem?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-03-Q2",
+        "format": "choose_one",
+        "prompt": "What does Kagiso teach us?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-03-Q3",
+        "format": "choose_one",
+        "prompt": "What if nobody saw the door?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-05-Q1",
+        "format": "choose_one",
+        "prompt": "Why did Kagiso get a job?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-06-Q1",
+        "format": "choose_one",
+        "prompt": "How did Kagiso feel when thanked?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-06-Q3",
+        "format": "choose_one",
+        "prompt": "Why did Kagiso get a job?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-SHOE-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "shoe",
+    "language": "en",
+    "title": "Where is the shoe?",
+    "text": "Priya couldn't find her shoe. \"Where is it?\" she asked.\n\nShe looked under Dad's bed. It wasn't there. She looked in the bath. It wasn't there.\n\nThen she saw the dog's basket. \"There it is!\" she laughed. Rex was fast asleep on her shoe.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "583439c41eb3d8c57cab1966f7336fd8f3ca7f2b3ba18ea1f6d4fefc7d2e2fa4",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-04-Q4",
+        "format": "choose_one",
+        "prompt": "What does couldn't mean?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-04-Q5",
+        "format": "choose_one",
+        "prompt": "What does Dad's bed mean?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-04-Q6",
+        "format": "choose_all",
+        "prompt": "Tap the words Priya says."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-08-Q7",
+        "format": "choose_one",
+        "prompt": "What is this story's title?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-08-Q8",
+        "format": "true_false",
+        "prompt": "Rex is the main character."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q4",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q6",
+        "format": "choose_one",
+        "prompt": "Which words come twice?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q8",
+        "format": "true_false",
+        "prompt": "The shoe was in the bath."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-11-Q8",
+        "format": "word_bank",
+        "prompt": "She looked in the bath. It ___ there."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-KITE-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "kite",
+    "language": "en",
+    "title": "Liam's kite",
+    "text": "Liam made a kite from paper and two sticks. He ran with it, but it fell down.\n\n\"Add a long tail,\" said his sister Sophie.\n\nLiam tied old ribbons to the kite. He ran again. This time the wind lifted the kite high into the sky.\n\n\"It flies!\" Liam shouted. Sophie clapped her hands.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "2354ae83d5fe6f63c675beca66e627b1f27848e53a31ece82904aa483c63c471",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-06-Q5",
+        "format": "choose_one",
+        "prompt": "Why did the kite fall down?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-06-Q6",
+        "format": "choose_one",
+        "prompt": "What might Liam do tomorrow?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-06-Q7",
+        "format": "best_explanation",
+        "prompt": "Why did Sophie clap her hands?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-06-Q8",
+        "format": "true_false",
+        "prompt": "Sophie gave Liam a good idea."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-08-Q5",
+        "format": "choose_one",
+        "prompt": "Who is the main character?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-08-Q6",
+        "format": "choose_one",
+        "prompt": "What is the story mostly about?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q5",
+        "format": "choose_all",
+        "prompt": "Tap the words someone says."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-09-Q7",
+        "format": "word_bank",
+        "prompt": "Sophie is Liam's ___."
+      },
+      {
+        "id": "ENGHL-G3-T1-03-10-Q5",
+        "format": "choose_one",
+        "prompt": "Which word has ck in it?"
+      },
+      {
+        "id": "ENGHL-G3-T1-03-10-Q6",
+        "format": "choose_one",
+        "prompt": "What does lifted mean here?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-PUDDLE-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "puddle",
+    "language": "en",
+    "title": "The big puddle",
+    "text": "On Saturday, Lindi and Gogo walked to the market. It had rained in the night, so the road was muddy.\n\nLindi saw a big puddle. She jumped in it. Splash! Her new white shoes turned brown.\n\nAt home, Lindi and Gogo washed the shoes together. By Sunday, the shoes were white again.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "d1bb6b1b40d78596534b60f3c63bdf4aca9a6310ecc6ca04e9cd37f15d50adc8",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-12-Q5",
+        "format": "choose_one",
+        "prompt": "Who is the main character?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-03-Q4",
+        "format": "choose_one",
+        "prompt": "Where did Lindi and Gogo go?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-03-Q5",
+        "format": "best_explanation",
+        "prompt": "Why was the road muddy?"
+      },
+      {
+        "id": "ENGHL-G3-T2-03-03-Q6",
+        "format": "order",
+        "prompt": "Put what happened in order."
+      },
+      {
+        "id": "ENGHL-G3-T2-03-03-Q8",
+        "format": "choose_one",
+        "prompt": "How would you describe Gogo?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-06-Q7",
+        "format": "choose_one",
+        "prompt": "What if Lindi missed the puddle?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-CUP-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "cup",
+    "language": "en",
+    "title": "The blue cup",
+    "text": "Maya knocked Gran's blue cup off the table. It broke into three pieces.\n\nMaya hid the pieces in the bin. Later, Gran looked everywhere for her cup. Maya felt bad.\n\n\"Gran, I broke your cup,\" she said quietly.\n\nGran gave her a hug. \"Thank you for telling me. We can glue it together.\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "966c8fd50d88cc6f0394c44c6e95e295c9cae2bc8bf4c3bacd887436e39fee2b",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T1-03-12-Q7",
+        "format": "true_false",
+        "prompt": "The story is mostly about Gran."
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q5",
+        "format": "choose_one",
+        "prompt": "What is the main idea?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q6",
+        "format": "best_explanation",
+        "prompt": "Why was telling Gran good?"
+      },
+      {
+        "id": "ENGHL-G3-T3-03-03-Q7",
+        "format": "order",
+        "prompt": "Put what happened in order."
+      },
+      {
+        "id": "ENGHL-G3-T3-03-05-Q7",
+        "format": "choose_one",
+        "prompt": "How did Maya feel after hiding?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G3-CORE-BALL-EN",
+    "source": "data/questions/enghl/grade3.json",
+    "key": "ball",
+    "language": "en",
+    "title": "Whose ball?",
+    "text": "Arjun and Pule found a ball in the park. \"It's mine!\" said Arjun. \"No, I saw it first!\" said Pule. They pulled and pulled.\n\nA girl came past. \"That's my ball,\" she said. \"But you can both play with me.\"\n\nSo the three children played together until the sun went down.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "9b9a1aba9d8570cef71bd2dd313f439d3de317dde8395ab6ea2b3fec02296074",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T4-03-03-Q4",
+        "format": "choose_one",
+        "prompt": "What problem do the boys have?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-03-Q5",
+        "format": "choose_one",
+        "prompt": "What does the story teach?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-03-Q6",
+        "format": "choose_one",
+        "prompt": "What if she took her ball?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-03-Q7",
+        "format": "true_false",
+        "prompt": "The ball belonged to Arjun."
+      },
+      {
+        "id": "ENGHL-G3-T4-03-04-Q6",
+        "format": "choose_one",
+        "prompt": "What will they do tomorrow?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-04-Q7",
+        "format": "choose_one",
+        "prompt": "How would you describe the girl?"
+      },
+      {
+        "id": "ENGHL-G3-T4-03-05-Q6",
+        "format": "choose_one",
+        "prompt": "How does the story end?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T1-NOVELETTE-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t1-novelette",
+    "language": "en",
+    "title": "From 'Sipho and the Big Match' - Chapter 3",
+    "text": "Sipho tied his laces twice. His hands were shaking. Today was the final, and the whole school was watching.\n\n\"You can do it,\" said his best friend, Kagiso. \"Just play like you do at break.\"\n\nThe whistle blew. Sipho ran onto the field. The grass was wet, and the ball was quick and slippery. In the first minute he fell on his bottom, and some children laughed.\n\nSipho stood up and wiped the mud off his knees. He remembered Kagiso's words. He took a deep breath and ran after the ball again.",
+    "subtype": "novel_extract",
+    "art": "g4-enghl-sipho-and-the-big-match-v01.webp",
+    "passageSha256": "2a2bfc0c01bdbf9d4e33d794e193a6f33abd9d0213c95e26bfaf4dbc09fdf676",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "How does Sipho feel at the start of the extract?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q2",
+        "format": "match",
+        "prompt": "Use the summary questions. Match each question to its answer."
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q3",
+        "format": "best_explanation",
+        "prompt": "Why did Sipho get up and run after the ball again?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Why did some children laugh during the match?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T1-STORY-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Clever Hen",
+    "text": "A hen lived on a farm near Bloemfontein. Every night a jackal came to the farm, looking for a meal.\n\nOne night the jackal saw the hen sitting high on the roof. \"Come down, friend,\" said the jackal sweetly. \"All the animals are friends now. There is a new rule.\"\n\nThe hen looked down the road. \"How wonderful!\" she said. \"Then you will not mind the farmer's dogs. They are running this way to tell you the good news.\"\n\nThe jackal's ears went flat. \"I must go,\" he said quickly, and he ran away into the dark.\n\nThe hen smiled and went to sleep.",
+    "subtype": "fable",
+    "art": "g4-enghl-the-clever-hen-v01.webp",
+    "passageSha256": "e9420a9a3b60bba4f6822839b025990df6d914eaf7b59efef0b697f8437068af",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Who is the main character in the story?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "In the story, the jackal speaks 'sweetly'. What does 'sweetly' mean here?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Why did the jackal run away?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T3-MYTH-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-myth",
+    "language": "en",
+    "title": "How the Zebra Got Its Stripes",
+    "text": "Long ago, when the world was new, all the animals were plain. Zebra was pure white, and he was very proud of his clean coat.\n\nOne hot day, Baboon guarded the only waterhole. He had made a big fire next to it. \"This water is mine!\" he shouted.\n\nZebra was thirsty. \"Let me drink!\" he said, and he kicked Baboon so hard that Baboon flew onto the rocks. But Zebra stumbled back through the fire. The flames burnt black lines all over his white coat.\n\nFrom that day on, Zebra has had black stripes. And Baboon still has a bare, red patch where he landed on the hot rocks.",
+    "subtype": "myth",
+    "art": "g4-enghl-how-the-zebra-got-its-stripes-v01.webp",
+    "passageSha256": "988f01b9d530189ae8ecfc6ad0cb68c36e70c89caebb19a4b76aeaf0be95f35c",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What does this myth explain?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Where does most of the story happen?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q3",
+        "format": "true_false",
+        "prompt": "True or false: A zebra really got its stripes from walking through a fire."
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: In the myth, Baboon shared the waterhole with the other animals."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T4-STORY-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-story",
+    "language": "en",
+    "title": "The New Girl",
+    "text": "On Monday a new girl came to Grade 4. Her name was Amahle, and she had moved from Mthatha. She sat alone at break and looked at her shoes.\n\nNaledi saw her. Naledi's friends were playing skipping, and they were laughing loudly. Naledi wanted to play too. But she remembered her first day at school, when nobody spoke to her.\n\nNaledi walked over to Amahle. \"Do you want to skip with us?\" she asked.\n\nAmahle looked up and smiled. \"Yes, please!\"\n\nBy Friday, Amahle could skip faster than anyone in the class.",
+    "subtype": "short_narrative",
+    "art": "g4-enghl-the-new-girl-v01.webp",
+    "passageSha256": "e00bd1aabc0b6bf34d01497195d158f258c7273e201200bfc2670ae19b95eccc",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Why did Naledi go to talk to Amahle?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Where does the story happen?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "What is the message of the story?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: In 'The New Girl', Amahle sat alone at break for the whole week."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T1-KITE-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t1-kite",
+    "language": "en",
+    "title": "The Kite on the Hill",
+    "text": "Zanele made a kite from newspaper, two thin sticks and a long piece of string. Her little brother Ayanda watched her glue on the tail.\n\nOn Saturday the wind was strong. They climbed the hill behind their houses. Zanele held the string tightly, and Ayanda ran with the kite. Up, up it soared, high above the roofs.\n\nSuddenly the wind dropped. The kite dived down towards a tall blue gum tree and got stuck in its branches.\n\nAyanda's lip started to wobble. Zanele looked at the tree, then at her brother. \"Never mind,\" she said. \"We still have newspaper at home. Tomorrow you can make the next kite, and I will show you how.\"\n\nAyanda wiped his eyes and grinned.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "da1fce3bf70a2c643ff49814447290fb5540b37b12382dbcfc37a75828fcf2dd",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "You see only the title, 'The Kite on the Hill'. Which prediction makes the most sense?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "'Up, up it soared, high above the roofs.' What does 'soared' mean?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q6",
+        "format": "best_explanation",
+        "prompt": "Why did Zanele say Ayanda could make the next kite?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "'Ayanda's lip started to wobble.' This shows that Ayanda was ..."
+      },
+      {
+        "id": "ENGHL-G4-T1-02-03-Q8",
+        "format": "order",
+        "prompt": "Put the events of the story in order."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T3-TORTOISE-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t3-tortoise",
+    "language": "en",
+    "title": "Why Tortoise Carries Her House",
+    "text": "Long ago, in the dry hills of the Karoo, Tortoise had no shell. She lived in a little hut made of grass, and she loved it very much.\n\nOne day Eagle invited all the animals to a feast on top of the mountain. \"Come early!\" he called. \"The best food goes first.\"\n\nThe other animals ran up the mountain at once. But Tortoise did not want to leave her home behind. \"What if the wind blows my hut away?\" she worried.\n\nSo she lifted the little hut onto her back and began to climb. It was heavy, and she was very slow. By the time she reached the top, the feast was over.\n\nEagle laughed, but the old Mountain rumbled kindly. \"You love your home so much,\" it said, \"that you may keep it with you forever.\"\n\nAnd from that day, Tortoise has carried her house on her back.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "a55977077ebd7fae76e12c8bee481ecf44acae28313ac981ad4c996923c95845",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Why was Tortoise late for the feast?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q5",
+        "format": "choose_all",
+        "prompt": "Choose ALL the events that could NOT happen in real life."
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Where does Eagle hold the feast?"
+      },
+      {
+        "id": "ENGHL-G4-T3-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "Why did the Mountain let Tortoise keep her house forever?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G4-CORE-T4-DARK-EN",
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-dark",
+    "language": "en",
+    "title": "The Night the Lights Went Out",
+    "text": "At seven o'clock the lights went off. The whole street was dark. Priya's little cousin, Ravi, grabbed her hand. \"I can't see anything!\" he whispered.\n\nPriya found a torch in the kitchen drawer. Its light was dim, so she had an idea. She shone it on the wall and made her hand into the shape of a dog. The shadow dog opened its mouth and \"barked\".\n\nRavi giggled. Soon he was making a shadow bird that flapped its wings across the ceiling. Their grandmother lit a candle and told them a story about the stars.\n\nWhen the lights came back on at nine o'clock, Ravi groaned. \"Can we switch them off again?\" he asked.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "33e61b82205737ed9529b9e0f296d8b80fc7b9deb17b99d6aaf1511f249cbe8f",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Why did Priya make a shadow dog on the wall?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "How did Ravi feel at the end of the story?"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q6",
+        "format": "order",
+        "prompt": "Retell the story. Put the events in order."
+      },
+      {
+        "id": "ENGHL-G4-T4-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "'Ravi groaned.' What does 'groaned' show here?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T1-NOVELLA-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-novella",
+    "language": "en",
+    "title": "From 'The Secret of Kalahari Rock' - Chapter 2",
+    "text": "The wind howled across the sand, and Tumelo pulled his scarf over his nose. Behind him, his little sister Lesedi struggled to keep up.\n\n\"How much further?\" she called.\n\nTumelo pointed at a great red rock rising out of the desert like a sleeping giant. \"Grandpa said the cave is under that rock. The map ends there.\"\n\nHe felt the folded map in his pocket. Grandpa had drawn it with a shaking hand, the night before he went to hospital. \"Find what I left there,\" he had whispered. \"It belongs to both of you.\"\n\nLesedi stopped. \"Tumelo... what if it's just an empty cave?\"\n\nTumelo did not answer. He was wondering the same thing.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "907bc70b17075d3a3d8c4a7fdc1b028f6297e23946d0ee783d6907478e1d808a",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Who drew the map?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "The rock rises 'like a sleeping giant'. What does this help you picture?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-02-Q3",
+        "format": "best_explanation",
+        "prompt": "Why does Tumelo not answer Lesedi's question?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "'The wind howled across the sand.' What does 'howled' tell you about the wind?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Why did Tumelo most likely pull his scarf over his nose?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "The extract is called 'Chapter 2'. What does that tell you about the text?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T1-STORY-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "Two Seeds",
+    "text": "Mrs Khoza gave each learner a bean seed and a paper cup of soil. \"Look after it for three weeks,\" she said.\n\nBongani watered his seed every morning and put the cup on the sunny windowsill. Lindo forgot about his cup in a dark cupboard.\n\nAfter a week, Bongani's seed had a small green shoot. Lindo's soil was dry and bare.\n\nLindo felt embarrassed. That afternoon, he asked Bongani what he had done. Bongani showed him: a little water each day, and plenty of light.\n\nLindo moved his cup to the windowsill. Two weeks later, a pale shoot pushed through his soil. It was smaller than Bongani's, but it was growing.",
+    "subtype": "short_narrative",
+    "art": "two-seeds-v02.webp",
+    "passageSha256": "c8d655d3891bc6059b3a3774915263554784d5c4c651fde151d91c5f408379ff",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What is the setting of the story?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q2",
+        "format": "order",
+        "prompt": "Put the events of the plot in order."
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "What is the central idea of the story?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "In 'Two Seeds', Bongani's seed had 'a small green shoot'. What does 'shoot' mean here?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T3-LEGEND-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-legend",
+    "language": "en",
+    "title": "The Legend of the Lake Guardian",
+    "text": "Long ago, a village stood beside a deep blue lake. The people believed a great python lived at the bottom and guarded the water.\n\nEvery year the people thanked the guardian with songs. They never took more fish than they needed, and they kept the water clean.\n\nOne year a greedy chief ordered his men to catch every fish in the lake and sell them at the market. That night the lake grew dark and still. In the morning, the fish were gone, and the water had sunk far below the reeds.\n\nThe people sang for many nights. Slowly the water rose again, and the fish returned. From then on, the villagers say, no one has ever taken more than they need.",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "9bb23cd7660d6a927ac00b06469dc6a396151fa97121dbde8b1c1548bbfd4de4",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What did the greedy chief do?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-01-Q2",
+        "format": "best_explanation",
+        "prompt": "What is the theme (message) of the legend?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Which words describe the setting?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: In 'The Legend of the Lake Guardian', the water rose again after the people sang for many nights."
+      },
+      {
+        "id": "ENGHL-G5-T3-02-02-Q7",
+        "format": "order",
+        "prompt": "Put the events of 'The Legend of the Lake Guardian' into a sequence chart."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T4-FOLK-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t4-folk",
+    "language": "en",
+    "title": "Why the Hare Has a Split Lip",
+    "text": "Long ago, Moon wanted to send a message to the people on Earth. \"Tell them,\" Moon said to Tortoise, \"that just as I grow thin and then grow full again, they too will grow tired and then grow strong again.\"\n\nTortoise set off, but he was very slow. Hare saw him and laughed. \"Give me the message. I will run there in no time.\"\n\nHare raced to Earth, but in his hurry he mixed up the words. \"Moon says,\" he shouted, \"that just as Moon grows thin and stays thin, you too will grow tired and never be strong again.\"\n\nWhen Moon heard this, she was so angry that she struck Hare on the face with a stick. And that, the old people say, is why the hare has a split lip to this day.",
+    "subtype": "folktale",
+    "art": null,
+    "passageSha256": "fcd2ea458d4b798c3bc5a470fa59aa4625d4a5c85496002b9d59286000a8d96f",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Why did Hare take the message from Tortoise?"
+      },
+      {
+        "id": "ENGHL-G5-T4-02-01-Q2",
+        "format": "best_explanation",
+        "prompt": "What lesson can we learn from this story?"
+      },
+      {
+        "id": "ENGHL-G5-T4-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "What does this folktale explain?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T1-KITE-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-kite",
+    "language": "en",
+    "title": "Kagiso and the Kite",
+    "text": "Kagiso spent a whole Saturday building a kite from newspaper, thin sticks and string. His older sister, Naledi, laughed. \"That thing will never fly,\" she said.\n\nOn Sunday the wind blew strongly across the soccer field. Kagiso ran as fast as he could, and the kite rose higher and higher until it was a tiny dot above the trees.\n\nThen the string snapped. The kite drifted away over the rooftops. Kagiso's shoulders drooped, and he walked home slowly.\n\nThat evening Naledi knocked on his door. She was holding a bundle of sticks and a new ball of string. \"Your kite flew better than I thought,\" she said. \"Shall we build two this time?\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "b406f1a9cc19503b0d7673e31e41537dfcb1c565e540e1ec597055a75e89bc7c",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "'Kagiso's shoulders drooped.' How was Kagiso feeling?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "What caused the kite to drift away?"
+      },
+      {
+        "id": "ENGHL-G5-T1-02-03-Q6",
+        "format": "best_explanation",
+        "prompt": "Why does Naledi bring sticks and string at the end of the story?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T3-SUNBIRD-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t3-sunbird",
+    "language": "en",
+    "title": "Why the Sunbird Has Bright Feathers",
+    "text": "Long ago, all the birds of the veld were plain and brown. One summer no rain fell for months, and the flowers began to droop.\n\nThe tiny sunbird flew from flower to flower, carrying drops of dew in her beak to keep them alive. The bigger birds laughed at her. \"You are far too small to save a whole veld,\" said Hornbill.\n\nBut the sunbird did not stop. Day after day she worked, until her wings ached.\n\nWhen the rain finally came, the flowers burst open in every colour. To thank the sunbird, each flower gave her a little of its colour: red from the aloe, gold from the daisy and green from the leaves.\n\nAnd that, the old people say, is why the sunbird shines like a jewel to this day.",
+    "subtype": "myth",
+    "art": null,
+    "passageSha256": "e747e0607544d9ca86b1e025df429760ef52dad45b7df083bf46e2a812d98b3e",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Before reading: the title starts with 'Why the Sunbird...'. What will the story most likely do?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-01-Q5",
+        "format": "best_explanation",
+        "prompt": "Why does the sunbird keep carrying dew, even when Hornbill laughs at her?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "The flowers began to 'droop'. What does 'droop' mean here?"
+      },
+      {
+        "id": "ENGHL-G5-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "What is the theme (message) of this myth?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G5-CORE-T4-HONEYGUIDE-EN",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t4-honeyguide",
+    "language": "en",
+    "title": "Honeyguide's Secret",
+    "text": "Long ago, in the hot, dusty bushveld, Honeyguide was the only animal who knew where the wild bees hid their honey. She would flutter from tree to tree, calling \"Chitik! Chitik!\", and lead her friends to the hives.\n\nOne morning she led Honey Badger to a hollow marula tree. \"Break open the hive,\" she chirped, \"and leave a little wax for me.\"\n\nBadger tore open the tree with his strong claws and gobbled every drop of honey and every scrap of wax. Honeyguide got nothing.\n\nThe next day Badger came looking for her. \"Show me another hive,\" he growled. Honeyguide led him on and on, through thorn bushes and over sharp stones, until the sun sank and Badger's paws were sore. There was no hive at the end at all.\n\nFrom that day, the old people say, Honeyguide shows the way only to those who share.",
+    "subtype": "folktale",
+    "art": null,
+    "passageSha256": "35d25161aa95d53c1e132890ca394d8ce24e4e4d52429ac8b13667739fd88de0",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "The writer describes the bushveld as 'hot' and 'dusty'. Why?"
+      },
+      {
+        "id": "ENGHL-G5-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Which word best describes Badger in this story?"
+      },
+      {
+        "id": "ENGHL-G5-T4-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "'...until the sun sank.' What does this tell you?"
+      },
+      {
+        "id": "ENGHL-G5-T4-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "Why does Honeyguide lead Badger to a place with no hive?"
+      },
+      {
+        "id": "ENGHL-G5-T4-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: The lesson of this folktale is that those who share are helped in return."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-NOVEL-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-novel",
+    "language": "en",
+    "title": "From the novel 'The Night Train' - Chapter 1",
+    "text": "Lerato pressed her face against the cold window. Outside, the veld rushed past in the moonlight, silver and empty. Somewhere behind her, Gogo was snoring softly under a grey blanket.\n\n\"Ma will be waiting at the station,\" Gogo had said before she fell asleep. But Lerato had not seen Ma for two whole years, and her stomach felt as if it was full of moths.\n\nShe took the crumpled photograph out of her pocket. Ma was smiling in it, but the photo was old now. What if Ma looked different? What if Ma did not recognise her?\n\nThe train gave a long, lonely whistle. Lerato folded the photograph carefully and held it against her heart.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "d5ef39c4723c27c4ad4935e4580aae6d1f2811db298447bf70a10949da7be4a0",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "How does Lerato feel in this extract?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "In this extract, what does 'veld' mean?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-02-Q3",
+        "format": "best_explanation",
+        "prompt": "What is most likely to happen next in the story?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "What is the central idea of this extract from 'The Night Train'?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T1-02-02-W1",
+        "format": "written",
+        "prompt": "How does Lerato feel about meeting Ma? Quote words from the text that show this.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-02-W2",
+        "format": "written",
+        "prompt": "Why does Lerato hold the photograph \"against her heart\"? What does this show?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-STORY-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Borrowed Bicycle",
+    "text": "Every afternoon Thabo watched his neighbour, Mr Mokoena, ride a shiny red bicycle down their dusty street in Soweto. Thabo had never owned a bicycle.\n\nOne Saturday, Mr Mokoena knocked on the door. \"I must visit my sister in Pretoria for a week,\" he said. \"Will you look after my bicycle? You may ride it, but take care of it.\"\n\nThabo rode the bicycle every day. On Wednesday he raced his friends and hit a rock. The front wheel bent and the bell fell off.\n\nThabo did not sleep that night. On Thursday he took all the money from his savings tin to the bicycle shop. The wheel was fixed, but the money was gone.\n\nWhen Mr Mokoena came home, Thabo told him everything. Mr Mokoena was quiet for a long time. Then he smiled. \"Anyone can make a mistake,\" he said. \"Not everyone tells the truth about it. Keep the bicycle on Saturdays - it needs a rider.\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "6c2c7085ad5a3c1f000151eb0b540e515dd7aab1f179038a5e30a74856c86482",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Where is the story set?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-04-Q2",
+        "format": "order",
+        "prompt": "Put these events in the order they happen in the story."
+      },
+      {
+        "id": "ENGHL-G6-T1-02-04-Q3",
+        "format": "best_explanation",
+        "prompt": "What is the main message (theme) of the story?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-04-Q8",
+        "format": "true_false",
+        "prompt": "True or false: Mr Mokoena is the main character of 'The Borrowed Bicycle'."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T1-02-04-W1",
+        "format": "written",
+        "prompt": "What lesson does \"The Borrowed Bicycle\" teach? Use the story to explain.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T2-STORY-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t2-story",
+    "language": "en",
+    "title": "The Drum That Would Not Sound",
+    "text": "In a village near the Drakensberg lived a girl named Nandi who wanted to play the big drum at the harvest festival. But every time she beat it, the drum gave only a dull thud.\n\n\"Hit it harder,\" said her cousin. Nandi hit it harder. Thud.\n\n\"Hit it faster,\" said her uncle. Nandi hit it faster. Thud, thud, thud.\n\nThen old Gogo Mavuso sat down beside her. \"A drum is like a friend,\" she said. \"You cannot shout at it. Listen to it first.\"\n\nNandi closed her eyes. She tapped the drum gently, then a little stronger, feeling where it hummed. Slowly a deep, warm sound rolled out across the hills.\n\nOn the night of the festival, everyone danced to Nandi's drum.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "dfd3076bbcea33ca299012b8ff31bb0af24a5b93ff6a69d05654a55a78f22022",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T2-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "What does 'a dull thud' tell you about the sound of the drum?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-02-Q2",
+        "format": "best_explanation",
+        "prompt": "Why did the drum finally make a good sound?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "What is the message of the story?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-02-Q8",
+        "format": "true_false",
+        "prompt": "True or false: In 'The Drum That Would Not Sound', the advice from Nandi's cousin and uncle did not make the drum sound better."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T2-02-02-W1",
+        "format": "written",
+        "prompt": "What did Gogo Mavuso mean when she said, \"A drum is like a friend. You cannot shout at it\"?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-02-W2",
+        "format": "written",
+        "prompt": "Describe how Nandi changes from the beginning to the end of the story.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T3-FABLE-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t3-fable",
+    "language": "en",
+    "title": "Why the Tortoise Has a Cracked Shell (a fable)",
+    "text": "Long ago, Tortoise heard that the birds were going to a great feast in the sky. \"Take me with you,\" he begged. The kind birds each lent him a feather, and soon Tortoise could fly.\n\nOn the way, Tortoise said, \"At feasts in the sky, everyone takes a new name. Mine is All of You.\"\n\nAt the feast, the host said, \"This food is for all of you.\" Tortoise shouted, \"That means me!\" and he ate everything while the birds went hungry.\n\nThe angry birds took back their feathers. Tortoise was left alone on the edge of the sky. \"Tell my wife to put soft things on the ground!\" he called. But the birds told her to put out stones and pots instead.\n\nTortoise jumped. He landed with a CRACK, and his shell has been cracked ever since.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "52b36fff85d45e81f41be120679eb714106dc90f29eeb50ee9759b845a799172",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Which kind of folklore is this story?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-01-Q2",
+        "format": "best_explanation",
+        "prompt": "What lesson does the fable teach?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Why did Tortoise choose the name 'All of You'?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: At the end of 'Why the Tortoise Has a Cracked Shell', Tortoise's wife puts soft things on the ground for him."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T3-02-01-W1",
+        "format": "written",
+        "prompt": "Describe Tortoise's character. Give one action from the fable that shows it.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-01-W2",
+        "format": "written",
+        "prompt": "A fable often explains something or teaches a lesson. What does this fable explain, and what lesson does it teach?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T4-LEGEND-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t4-legend",
+    "language": "en",
+    "title": "The Legend of the Rain Queen",
+    "text": "High in the green hills of Limpopo, the people tell of a queen who could call the rain.\n\nLong ago, a dry season lasted so long that the rivers became dust. Cattle grew thin, and children forgot the smell of wet earth. The people climbed to the queen's village to ask for help.\n\nThe queen did not dance or shout. She sat alone in the sacred forest for three days, speaking softly to the clouds. On the fourth morning, the sky turned grey, and rain fell for seven days.\n\nSince then, people say, each new queen is born with the gift. When the land is thirsty, the people still walk up the hill to the Rain Queen.",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "ebd6dcda0a0cfb43d902a77310a0877c747fc0780f455bcc2b32869c83442f1e",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Where is this legend set?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "What is the conflict (problem) in the legend?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Why is this story called a legend?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-01-Q8",
+        "format": "true_false",
+        "prompt": "True or false: In 'The Legend of the Rain Queen', the queen calls the rain by dancing and shouting."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G6-T4-02-01-W1",
+        "format": "written",
+        "prompt": "Give two features that show \"The Legend of the Rain Queen\" is a legend.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-01-W2",
+        "format": "written",
+        "prompt": "How was the queen's way of calling the rain different from what people might expect?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-NOVEL2-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-novel2",
+    "language": "en",
+    "title": "From the novel 'The Secret of Kloof Farm' - Chapter 6",
+    "text": "The storeroom door creaked open. Inside it was dark and smelled of dust and old apples. Kagiso held up the torch with a trembling hand.\n\nSomething moved behind the sacks of mealie meal. Something small, and then something else.\n\n\"Who's there?\" she whispered. Her voice sounded thin and far away.\n\nA soft scratching answered her. Then a tiny squeak.\n\nFor three nights the farm had been full of strange sounds. Oupa Jan said it was the wind. Her brother Neo said it was a ghost. Kagiso had decided to find out for herself.\n\nShe took one step closer and lifted the corner of a sack. Five pairs of bright eyes looked up at her. A mother cat lay curled in a nest of straw, and four kittens were tumbling over one another.\n\nKagiso laughed so loudly that the kittens froze. \"So you are the ghost,\" she said.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "43e00ea5ed373dd4f78000e8bf9f31fd57ba81e5f1b872c6629e16b0cf26f33e",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Which sentence from the extract builds suspense (makes the reader wonder and worry about what will happen)?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-02-Q5",
+        "format": "best_explanation",
+        "prompt": "Why is the end of this extract a twist?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "'Her voice sounded thin and far away.' What does 'thin' mean in this sentence?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-02-Q7",
+        "format": "order",
+        "prompt": "Put these events in the order they happen in the extract."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T1-STORY2-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-story2",
+    "language": "en",
+    "title": "Short story: Mrs Petersen's Wall",
+    "text": "Every child in Bloekom Street knew that Mrs Petersen was the grumpiest person in Mitchells Plain. She never smiled. She shouted when balls flew over her wall. Her gate was always locked, and a sign on it said KEEP OUT in thick red paint.\n\nOne windy afternoon, Riaan's soccer ball sailed over the wall again. The others ran away, but Riaan knew he had to fetch it. His heart thumped as he knocked.\n\nThe gate opened slowly. Mrs Petersen stood there in muddy boots, holding his ball. Behind her, Riaan saw rows and rows of cabbages, carrots and beans.\n\n\"You may as well come in,\" she said. \"I need young hands.\"\n\nFor two hours Riaan helped her pick vegetables and pack them into boxes. She told him that every Friday she took the boxes to the soup kitchen at the church hall.\n\n\"Why do you shout at us, then?\" Riaan asked.\n\nMrs Petersen almost smiled. \"Because your balls flatten my beans,\" she said. \"Hungry people cannot eat flat beans.\"\n\nOn Friday, Riaan was at her gate at seven o'clock, and this time he brought two friends.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "8ee4f268f13f2108a40bc3ef9a8f1b57bef997930064967baafeb4781b1f0880",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "At the start of the story, how does the writer make readers think that Mrs Petersen is unkind?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-04-Q5",
+        "format": "best_explanation",
+        "prompt": "Which is the best explanation of the story's hidden message?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Why did Riaan most likely bring two friends on Friday?"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "Which value does Mrs Petersen show by taking vegetables to the soup kitchen?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T2-STORY2-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t2-story2",
+    "language": "en",
+    "title": "Busi's Shoebox Library",
+    "text": "Busi had read every book in her house at least four times. The covers were torn, and the pages were dog-eared from being folded down so often.\n\nOne day she noticed Mrs Khoza's grandchildren waiting outside the spaza shop, bored, while their gogo queued. Busi had an idea. She filled an old shoebox with her books, painted LIBRARY on the side and left it on the bench outside the shop with a note: Take one. Bring one back.\n\nFor a week nothing happened. Busi's brother laughed. \"Nobody wants your old books,\" he said.\n\nBut on Monday the box had a new book inside: a thick story about a horse. On Wednesday there were three new books, and a letter in careful handwriting: Thank you. My children read every night now.\n\nBy the end of the month, Busi needed a second shoebox. Then a third. The shop owner, Mr Dube, reluctantly made space on his counter. Two weeks later, he was the one adding books.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "75f3b130a7fde85284a2bb007f30c6596b728fadb99c1ca4735abff49582102d",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T2-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "What does 'dog-eared' mean in this story?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "'Mr Dube reluctantly made space on his counter.' What does 'reluctantly' tell you about Mr Dube?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-02-Q6",
+        "format": "best_explanation",
+        "prompt": "Why did Busi need a second shoebox?"
+      },
+      {
+        "id": "ENGHL-G6-T2-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Which message does the story give?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T3-WEAVER-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t3-weaver",
+    "language": "en",
+    "title": "How Weaver Learned to Build (a fable)",
+    "text": "Long ago, when all the animals still spoke one language, Weaver and Mousebird lived in the same thorn tree beside a river in the Lowveld.\n\nWeaver worked from sunrise to sunset. He tore long strips of grass with his beak and knotted them, one by one, into a round nest with a door at the bottom. When it was finished, he looked at it carefully, pulled it apart and began again.\n\nMousebird laughed from her branch. \"Why build ten nests when one will do?\" She pushed a few sticks together in one afternoon and went to sleep.\n\nThat night, a great storm swept up the river. The wind tore at the tree. Mousebird's sticks scattered into the dark water, but Weaver's tightly knotted nest swung and swung and did not fall.\n\nAt dawn, Mousebird sat shivering on a bare branch. Weaver called from his doorway, \"Come in. There is room for two.\"\n\nFrom that day, Mousebird has never laughed at Weaver. And Weaver still builds nest after nest, so that each one is better than the last.",
+    "subtype": "fable",
+    "art": null,
+    "passageSha256": "62a93922ccf0ee7cc183fa966bce5d7da3330a17dac8e2c28a9b276ce39b8b1e",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "What does this fable explain?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-01-Q5",
+        "format": "best_explanation",
+        "prompt": "Which is the best description of Mousebird's character at the start of the fable?"
+      },
+      {
+        "id": "ENGHL-G6-T3-02-01-Q6",
+        "format": "order",
+        "prompt": "Put these events from the fable in order."
+      },
+      {
+        "id": "ENGHL-G6-T3-02-01-Q7",
+        "format": "choose_one",
+        "prompt": "Picture Weaver's nest as the fable describes it. Which description matches it?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G6-CORE-T4-GIANT-EN",
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t4-giant",
+    "language": "en",
+    "title": "The Sleeping Giant (a legend from the valley)",
+    "text": "My grandmother told me this story every winter, when the wind howled down from the north.\n\nLong ago, she said, our valley had no mountain. Every winter, icy winds rushed across the open land. Crops froze, and the people shivered in their huts.\n\nA gentle giant named Ntaba lived among them. He was so tall that birds rested on his shoulders. Ntaba hated to see the children cold. One night he walked to the northern edge of the valley, lay down on his side and said, \"I will be your wall.\"\n\nIn the morning the people found a great mountain where the giant had been. Behind it the wind was quiet. That spring, the maize grew taller than ever before.\n\nToday, if you look at the mountain at sunset, you can still see his shoulder, his head and his bent knees. My grandmother says that when you hear thunder in the hills, it is only Ntaba snoring.",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "2e9e70a92b7749e14803e5cdccc44d088dba5dac3149d34df9941258bb049a2f",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Who is the narrator of this legend (the one telling it)?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Which detail best shows that Ntaba is caring?"
+      },
+      {
+        "id": "ENGHL-G6-T4-02-01-Q6",
+        "format": "order",
+        "prompt": "Put these sentences in order to make a short summary of the legend."
+      },
+      {
+        "id": "ENGHL-G6-T4-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "Which is the best explanation of the legend's theme?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-STORY-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-story",
+    "language": "en",
+    "title": "The Last Bus",
+    "text": "Sipho had missed the last bus to Soweto. He stood alone at the empty stop while the streetlights flickered on one by one.\n\nHe checked his phone: two per cent battery. His mother would be worried, and it was his own fault. He had stayed behind at the mall, showing off his new skateboard tricks to people he hardly knew.\n\nA minibus taxi pulled up. The driver, an old man with a grey beard, leaned out. \"Where are you going, boy?\"\n\nSipho hesitated. His mother always said, \"Never get into a stranger's car.\" But the night was cold, and the taxi rank was far away.\n\n\"Thank you, but my uncle is coming,\" Sipho lied. The old man nodded slowly and drove off.\n\nSipho walked the two kilometres to the taxi rank, his skateboard under his arm. By the time he reached home, his feet ached - but his mother's hug told him he had made the right choice.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "825a52dac5c366458d4b6cbdfda8f2a52d77e8c0a82d2d439d493017c1d9cbd0",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "What is the main conflict Sipho faces in the story?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Which word best describes Sipho at the end of the story?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "Why did Sipho say his uncle was coming?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-Q4",
+        "format": "order",
+        "prompt": "Put the events of the plot in order."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T1-02-01-W1",
+        "format": "written",
+        "prompt": "Why did Sipho miss the last bus? What does this show about him?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-W2",
+        "format": "written",
+        "prompt": "“Thank you, but my uncle is coming,” Sipho lied. Why did he lie, and do you think it was the right choice? Give a reason.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-W3",
+        "format": "type_short",
+        "prompt": "How much battery did Sipho's phone have left?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-NOVEL-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-novel",
+    "language": "en",
+    "title": "From 'River of Stones' - Chapter 1",
+    "text": "Nobody in Mthatha believed Ayanda when she said she had seen the boat.\n\n\"Boats don't come up the Mthatha River,\" laughed her brother Luthando. \"It's too shallow.\"\n\nBut Ayanda knew what she had seen: a long wooden boat with a red sail, gliding upstream at dawn without a single person on board.\n\nThat night she could not sleep. She lay listening to the river and wondering. Where had the boat come from? Who had sailed it? And why had nobody else seen it?\n\nBefore the sun rose, Ayanda slipped out of the house with a torch and her grandmother's old shawl around her shoulders. She was going to find that boat - even if she had to follow the river all the way to the mountains.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "7772cb15aaa3df3279c9ff512ba7b8f33af1b760c0f84cf36f965f630ad01249",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Who is telling the story?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "What do you predict Ayanda will do next?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-03-Q3",
+        "format": "true_false",
+        "prompt": "True or false: Luthando believes Ayanda's story about the boat."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T1-02-03-W1",
+        "format": "written",
+        "prompt": "Why did nobody believe Ayanda? Give the reason Luthando gives.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-03-W2",
+        "format": "written",
+        "prompt": "How can the reader tell that Ayanda is determined? Give two clues from the extract.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-MARKET-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-market",
+    "language": "en",
+    "title": "Market Day",
+    "text": "Every Saturday, Mama Tshabalala sells vetkoek at the market in Polokwane. She arrives at five in the morning and sets up her stall under a large blue umbrella.\n\n\"My vetkoek are the best in Limpopo,\" she tells every customer with a wink.\n\nHer neighbour, Mr Mokoena, sells fruit. He thinks the market is too noisy, but he has come every week for twenty years.\n\nThis Saturday, rain clouds gathered. Customers hurried past with their heads down. By noon, Mama Tshabalala had sold only half her vetkoek.\n\nThen a school bus stopped. Forty hungry learners climbed out after a sports match. Within ten minutes, every vetkoek was gone - and Mr Mokoena had sold all his bananas too.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "a34904ad230403c98da3402bdfebea84e77714ef2212501655ea95d376bcf59f",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Which sentence is an OPINION?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-04-Q2",
+        "format": "choose_all",
+        "prompt": "Choose ALL the FACTS from the story."
+      },
+      {
+        "id": "ENGHL-G7-T1-02-04-Q3",
+        "format": "choose_one",
+        "prompt": "What can you infer about why the customers hurried past?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T1-02-04-W1",
+        "format": "written",
+        "prompt": "“My vetkoek are the best in Limpopo.” Is this a fact or an opinion? Give a reason.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-04-W2",
+        "format": "written",
+        "prompt": "How did the weather nearly spoil Mama Tshabalala's day, and what saved it?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T2-NOVEL-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-novel",
+    "language": "en",
+    "title": "From 'The Drummer of Kuruman' - Chapter 5",
+    "text": "The hall was packed. Every seat was filled, and people stood along the walls. Kabelo's hands were slippery with sweat as he gripped his drumsticks.\n\nHe looked for his father in the crowd. The seat in the third row was empty.\n\n\"He promised,\" Kabelo whispered. His chest felt tight.\n\nThe music teacher tapped the stand. One, two, three, four - and the band began. At first Kabelo's beat wobbled. Then he closed his eyes and thought of the evenings he had practised on upturned buckets in the backyard, while his father clapped along.\n\nHis hands grew steady. The drums thundered. When the last note died away, the hall erupted in applause.\n\nKabelo opened his eyes. In the doorway, still in his overalls, stood his father, clapping harder than anyone.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "d8166892a955defdb2230907208819ca3e85026c4108a792864de1c3a318f7de",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "How does Kabelo feel at the start of the extract?"
+      },
+      {
+        "id": "ENGHL-G7-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Why did Kabelo's father arrive late? Choose the best inference."
+      },
+      {
+        "id": "ENGHL-G7-T2-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Which is the best summary of the extract?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T2-02-03-W1",
+        "format": "written",
+        "prompt": "How does Kabelo feel when he sees the empty seat in the third row? Quote words that show this.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G7-T2-02-03-W2",
+        "format": "written",
+        "prompt": "Explain why the ending of the extract is a surprise and why it is important to Kabelo.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-FOLK-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-folk",
+    "language": "en",
+    "title": "Why the Tortoise Has a Cracked Shell (a folktale)",
+    "text": "Long ago, Tortoise had a shell as smooth as a river stone. But Tortoise was greedy.\n\nOne day the birds were invited to a feast in the sky. Tortoise begged them, \"Lend me some feathers, friends, so I can come too.\" The kind birds each gave him a feather.\n\nOn the way, Tortoise said, \"At feasts in the sky, everyone takes a new name. My name will be 'All of You'.\" The birds agreed.\n\nAt the feast, the host said, \"This food is for all of you.\" Tortoise shouted, \"That means me!\" and ate everything while the birds went hungry.\n\nAngry, the birds took back their feathers. Tortoise was stuck in the sky. \"Tell my wife to put soft things outside for me to land on!\" he cried. But the parrot told his wife to put out hard things instead.\n\nTortoise fell, and his smooth shell cracked into pieces. That is why, to this day, his shell is covered in patches.",
+    "subtype": "folktale",
+    "art": null,
+    "passageSha256": "1407ff1664b11d25a63839b62eed4c769cbb9e990c194756204ca86233193c82",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "What is the main lesson (moral) of the folktale?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-03-Q2",
+        "format": "order",
+        "prompt": "Put the events of the folktale in order."
+      },
+      {
+        "id": "ENGHL-G7-T3-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Why does this story count as a folktale?"
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T3-02-03-W1",
+        "format": "written",
+        "prompt": "How did Tortoise trick the birds?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-03-W2",
+        "format": "written",
+        "prompt": "What does this folktale explain, and what lesson does it teach?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-STORY-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-story",
+    "language": "en",
+    "title": "The Gift",
+    "text": "Every morning on her way to school, Palesa passed old Mr Abrahams sitting on his stoep. He never smiled, and children whispered that he was mean.\n\nOne rainy day, Palesa slipped and her books fell into a puddle. Before she could cry, Mr Abrahams was beside her with an umbrella. He helped her pick up the books and dried them with a cloth.\n\n\"My wife was a teacher,\" he said softly. \"She loved books.\"\n\nAfter that, Palesa greeted him every day. Sometimes she read to him on the stoep. When she finished primary school, he gave her a parcel wrapped in brown paper. Inside was a worn copy of his wife's favourite novel, with a note: \"For the reader who made an old man smile again.\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "918f8a677efd5cf8dcc52efdd3aa3d565d30ada4ed822079650d8d3164458f06",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "What is the setting at the start of the story?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "What is the theme of the story?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-04-Q3",
+        "format": "true_false",
+        "prompt": "True or false: The children's idea that Mr Abrahams was mean turned out to be correct."
+      }
+    ],
+    "held": [
+      {
+        "id": "ENGHL-G7-T3-02-04-W1",
+        "format": "written",
+        "prompt": "Why did the children think Mr Abrahams was mean, and how did Palesa find out he was kind?",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-BICYCLE-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-bicycle",
+    "language": "en",
+    "title": "Short story: The Borrowed Bicycle",
+    "text": "I only meant to ride to the end of the road and back. That is what I told myself when I wheeled my cousin Thabo's new red bicycle out of the yard in Giyani. Thabo was at soccer practice, and the bicycle was just standing there, shining in the winter sun.\n\nAt the end of the road, I decided to go a little further, down to the river. The path was rocky. Halfway down, the front wheel hit a stone and the chain came off. I could not get it back on. My hands were black with grease, and the sun was already low.\n\nI pushed the bicycle all the way home. With every step I practised what I would say. Maybe I could pretend I had found it like that.\n\nThabo was waiting at the gate with his arms folded. For a long moment, neither of us spoke.\n\n\"I took it,\" I said at last. \"I'm sorry. The chain came off.\"\n\nHe looked at my black hands, then at the bicycle. Then he sighed and fetched his toolbox. \"Come,\" he said. \"I'll show you how to fix a chain. Next time, just ask.\"\n\nThat evening we sat on the stoep until dark, and he taught me everything he knew about bicycles.",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "0ec7de4f95c064716cf49af971b0237870c8f466180450393cef02156d53076f",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Who tells this story?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Which sentence shows the narrator's inner conflict (a struggle inside the mind)?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "Why does the writer show Thabo fetching his toolbox instead of shouting?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Which theme does the story show best?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-LIGHTHOUSE-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-lighthouse",
+    "language": "en",
+    "title": "From the novel 'The Keeper's Bottle' - Chapter 3",
+    "text": "The storm had blown for two days when Amahle found the bottle.\n\nIt lay wedged between two rocks below the lighthouse, its green glass glinting in the grey light. Inside was a rolled-up piece of paper.\n\nAmahle carried it up the hundred and twelve steps to the lamp room, where Grandpa Bheki was polishing the great glass lens.\n\n\"Look, Grandpa! A message!\"\n\nGrandpa Bheki put down his cloth. He turned the bottle over in his rough hands, and his face went very still.\n\n\"Where did you find this?\" he asked quietly.\n\n\"On the rocks. Why? Do you know who sent it?\"\n\nHe did not answer. Instead he walked to the window and stared out at the sea for a long time. When he finally turned around, his eyes were shining with tears.\n\n\"Fifty years ago,\" he said, \"I threw a bottle into the sea from these rocks. I was eleven years old.\"\n\nAmahle looked down at the paper in her hands. The ink had faded, but she could still read the first words: My name is Bheki...",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "ca7ea8ed11be3e1bde9db72c85a1b5ef0c4a12f62f77fb692d547cf0cf57aa49",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "What will the rest of the message most likely be about?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-03-Q5",
+        "format": "best_explanation",
+        "prompt": "Why do Grandpa Bheki's eyes shine with tears?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-03-Q6",
+        "format": "true_false",
+        "prompt": "True or false: Grandpa Bheki stays silent for a long time before he tells Amahle about the bottle."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T1-SCONES-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t1-scones",
+    "language": "en",
+    "title": "Short story: The Scone Girl",
+    "text": "Lerato wanted running shoes for the inter-schools race in Bloemfontein. They cost R450, and her mother had said, gently, that there was no money for them this month.\n\nSo Lerato made a plan. Every afternoon after school, she baked a batch of scones in Gogo's old oven and sold them at the taxi rank for R5 each. On the first day she sold only six. \"People don't know you yet,\" Gogo said. \"Be patient.\"\n\nBy the second week, the taxi drivers were waiting for her. One driver, Bra Sello, bought ten scones every Friday for the drivers in his queue.\n\nEvery night Lerato counted her coins into a jam jar. On the days when the scones burnt, she wanted to give up. But the race was coming.\n\nTwo days before the race, she had R460. She bought the shoes and spent the last R10 on butter for the next batch.\n\nShe did not win the race. She came fourth. But as she crossed the line, she heard a loud cheer from the side of the track. There stood Bra Sello and three other taxi drivers, holding up a sign: GO, SCONE GIRL!",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "faa5a7eba4ff752a1d3fc2a0a8c411e0c26c88d03482663e71819dee238f00a1",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T1-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Which picture best matches the last scene of the story?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-04-Q5",
+        "format": "best_explanation",
+        "prompt": "Why are the taxi drivers at the race?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "'She baked a batch of scones.' What does 'batch' mean here?"
+      },
+      {
+        "id": "ENGHL-G7-T1-02-04-Q7",
+        "format": "choose_all",
+        "prompt": "You are summarising the story. Choose ALL the sentences that are MAIN ideas."
+      },
+      {
+        "id": "ENGHL-G7-T1-02-04-Q8",
+        "format": "word_bank",
+        "prompt": "Lerato sold scones at the taxi rank ___ she could buy running shoes."
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T2-CHESS-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t2-chess",
+    "language": "en",
+    "title": "From the novel 'The Last Move' - Chapter 9",
+    "text": "Daniel stared at the chessboard until the pieces blurred. Across the table, the champion from Kimberley drummed her fingers. Tap. Tap. Tap.\n\nTwenty minutes left on the clock. One careless move and it would all be over.\n\nHe thought of the old board at home, its missing knight replaced by a bottle cap. He thought of Mr Fortuin, who had stayed after school every Tuesday for two years to teach the chess club, even on the days when only three learners came.\n\nDaniel's fingers hovered over his bishop. Then he saw it: a gap, as small as a keyhole, in her defence.\n\nHe moved. The girl from Kimberley stopped drumming. She leaned forward, frowning. A minute passed. Then another.\n\nAt last she looked up, smiled, and held out her hand. \"Well played,\" she said.\n\nAt the back of the hall, Mr Fortuin was already on his feet.",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "20a322137dc4c05a51b989484f13843cea7acc317e1bc7e0cc1edf2fa259f000",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "'Tap. Tap. Tap.' What effect do these short sentences have?"
+      },
+      {
+        "id": "ENGHL-G7-T2-02-03-Q5",
+        "format": "best_explanation",
+        "prompt": "Why does the writer tell us that Mr Fortuin came every Tuesday for two years?"
+      },
+      {
+        "id": "ENGHL-G7-T2-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Why does the girl from Kimberley hold out her hand and say 'Well played'?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-HARE-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-hare",
+    "language": "en",
+    "title": "Folktale: Why Hare Has Long Ears",
+    "text": "Long ago, Hare had small, round ears like a mouse. But Hare was curious about everything. He wanted to hear every secret in the bush.\n\nOne evening, Hare heard that Lion was holding a meeting of the big animals under the marula tree. Small animals were not invited.\n\nHare crept close and hid in the long grass. But he could not hear a word. So he took hold of his ears with his front paws and pulled. He pulled and pulled until his ears stretched long and tall above the grass.\n\nNow he could hear everything! But Lion could also see two long ears sticking up out of the grass.\n\n\"Who is listening to our secrets?\" Lion roared. Hare ran so fast that his feet hardly touched the ground.\n\nHe got away, but his ears never shrank back. And that is why, to this day, Hare has long ears and runs at the smallest sound.",
+    "subtype": "folktale",
+    "art": null,
+    "passageSha256": "fbf5f5071f20cbc89d716fdc28e10bac8b753a747e66e44a990735da5d000d90",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-03-Q7",
+        "format": "choose_one",
+        "prompt": "Which word best describes Hare's character?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-03-Q8",
+        "format": "choose_one",
+        "prompt": "What is the main conflict in the folktale?"
+      }
+    ],
+    "held": []
+  },
+  {
+    "passageId": "ENGHL-G7-CORE-T3-SOLO-EN",
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t3-solo",
+    "language": "en",
+    "title": "Short story: The Solo",
+    "text": "Bongani had a voice like warm honey, but he only sang when nobody was listening: in the garden, in the shower, and on the long walk to school along the dusty road outside Thaba Nchu.\n\nWhen Mrs Mahlangu announced auditions for the solo in the school choir, his friends pushed him forward. \"Go on, Bongi! You're the best singer in Grade 7.\"\n\nBongani shook his head. Two years earlier, at a school concert, his voice had cracked in the middle of a song. A few learners had laughed, and he had never forgotten the sound.\n\nThat afternoon he stayed behind after the others had gone and stood outside the music room. Through the window he could hear Mrs Mahlangu playing the piano. He took a deep breath, opened the door and asked, \"May I try?\"\n\nShe nodded. He sang. When he finished, the room was silent.\n\nThen Mrs Mahlangu wiped her eyes and smiled. \"Rehearsal is on Thursday,\" she said. \"Don't be late, soloist.\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "1596be2b02f89c527a5cb4f49c0f1c855c3cba17fe1a870902c57c3582b23e9d",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T3-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Which detail gives BACKGROUND that explains why Bongani is afraid to sing?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-04-Q5",
+        "format": "choose_one",
+        "prompt": "What is the theme of the story?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-04-Q6",
+        "format": "best_explanation",
+        "prompt": "Why is the conflict in this story mainly an inner conflict?"
+      },
+      {
+        "id": "ENGHL-G7-T3-02-04-Q7",
+        "format": "order",
+        "prompt": "Put the events of the plot in order."
+      },
+      {
+        "id": "ENGHL-G7-T3-02-04-Q8",
+        "format": "true_false",
+        "prompt": "True or false: The story is told by a narrator outside the story, who calls Bongani 'he'."
+      }
+    ],
+    "held": []
+  }
+]

@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "dimensions": {
+    "width": 546,
+    "height": 656,
+    "unit": "px",
+    "orientation": "portrait",
+    "format": "webp",
+    "aspectRatio": "273:328",
+    "renderMode": "contain"
+  },
+  "directory": "mobile/assets/reading/newspaper",
+  "passages": [
+    {
+      "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+      "title": "Learners turn old bottles into a garden",
+      "language": "en",
+      "filename": "newspaper-bottle-garden.webp",
+      "status": "approved-uploaded"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-NEWS-EN",
+      "title": "School wins tree prize",
+      "language": "en",
+      "filename": "newspaper-enghl-g3-core-news-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RIVER-EN",
+      "title": "Children clean up the river",
+      "language": "en",
+      "filename": "newspaper-enghl-g3-core-river-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-NEWS-EN",
+      "title": "Young swimmer wins gold",
+      "language": "en",
+      "filename": "newspaper-enghl-g4-core-t4-news-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-NEWS-EN",
+      "title": "Two schools, one goal: clean water",
+      "language": "en",
+      "filename": "newspaper-enghl-g5-core-t1-news-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-BENCH-EN",
+      "title": "Learners build bench from bottle bricks",
+      "language": "en",
+      "filename": "newspaper-enghl-g5-core-t1-bench-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "title": "Learners turn plastic into a school garden",
+      "language": "en",
+      "filename": "newspaper-enghl-g6-core-t1-news-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS2-EN",
+      "title": "Volunteers clear the river, and the birds come back",
+      "language": "en",
+      "filename": "newspaper-enghl-g6-core-t1-news2-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+      "title": "Learners turn plastic into bricks",
+      "language": "en",
+      "filename": "newspaper-enghl-g7-core-t1-article-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G6-WRITTEN-SUMMARY-T1-EN",
+      "title": "Learners turn plastic into a garden",
+      "language": "en",
+      "filename": "newspaper-enghl-g6-written-summary-t1-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGHL-G7-WRITTEN-SUMMARY-T1-EN",
+      "title": "Learners turn plastic into bricks",
+      "language": "en",
+      "filename": "newspaper-enghl-g7-written-summary-t1-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-NEWS-EN",
+      "title": "Learners plant 100 trees",
+      "language": "en",
+      "filename": "newspaper-engfal-g4-core-t4-news-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+      "title": "Learners collect 500 blankets for winter",
+      "language": "en",
+      "filename": "newspaper-engfal-g4-core-t4-blankets-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-NEWS-EN",
+      "title": "Library opens in Khayelitsha",
+      "language": "en",
+      "filename": "newspaper-engfal-g5-core-t1-news-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "title": "Learners clean up river",
+      "language": "en",
+      "filename": "newspaper-engfal-g5-core-t1-river-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "title": "Girls' team goes to the national finals",
+      "language": "en",
+      "filename": "newspaper-engfal-g6-core-t1-news-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+      "title": "Learners clean up the river",
+      "language": "en",
+      "filename": "newspaper-engfal-g6-core-t1-news-river-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "title": "Learners grow food for their school",
+      "language": "en",
+      "filename": "newspaper-engfal-g7-core-t1-news-garden-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "ENGFAL-G6-WRITTEN-T1-SUMMARY-EN",
+      "title": "Learners grow food for their village",
+      "language": "en",
+      "filename": "newspaper-engfal-g6-written-t1-summary-en.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BOME-AF",
+      "title": "Skool plant 100 bome",
+      "language": "af",
+      "filename": "newspaper-afrhl-g2-core-bome-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT-AF",
+      "title": "Leerders plant 100 bome",
+      "language": "af",
+      "filename": "newspaper-afrhl-g4-core-t4-koerant-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+      "title": "Skoolspan wen skaaktrofee",
+      "language": "af",
+      "filename": "newspaper-afrhl-g4-core-t4-koerant2-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-KOERANT-AF",
+      "title": "Jong uitvinder wen toekenning",
+      "language": "af",
+      "filename": "newspaper-afrhl-g5-core-t1-koerant-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+      "title": "Leerders plant 500 bome",
+      "language": "af",
+      "filename": "newspaper-afrhl-g5-core-t1-bome-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "title": "Graad 6's bou 'n hotel vir bye",
+      "language": "af",
+      "filename": "newspaper-afrhl-g6-core-t1-koerant-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+      "title": "Boekbus bring stories na plaasskole",
+      "language": "af",
+      "filename": "newspaper-afrhl-g6-core-t1-boekbus-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
+      "title": "Koerantberig",
+      "language": "af",
+      "filename": "newspaper-afrhl-g7-core-t1-berig-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRHL-G7-WRITTEN-OPSOM-MIS-AF",
+      "title": "Water uit die mis",
+      "language": "af",
+      "filename": "newspaper-afrhl-g7-written-opsom-mis-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-KOERANT-AF",
+      "title": "Skool plant 50 bome",
+      "language": "af",
+      "filename": "newspaper-afrfal-g4-core-t4-koerant-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+      "title": "Jong boer kweek groente op die dak",
+      "language": "af",
+      "filename": "newspaper-afrfal-g4-core-t4-daktuin-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "title": "Leerders maak strand skoon",
+      "language": "af",
+      "filename": "newspaper-afrfal-g5-core-t1-koerant-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "title": "Erfenisdag: leerders deel hul voedsel en kultuur",
+      "language": "af",
+      "filename": "newspaper-afrfal-g6-core-t1-koerant-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+      "title": "Tuin vol groente, hande vol werk",
+      "language": "af",
+      "filename": "newspaper-afrfal-g6-core-t1-tuinberig-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRFAL-G4-WRITTEN-OPSOM-BOME-AF",
+      "title": "Leerders plant 50 bome by hul skool",
+      "language": "af",
+      "filename": "newspaper-afrfal-g4-written-opsom-bome-af.webp",
+      "status": "coming-soon"
+    },
+    {
+      "passageId": "AFRFAL-G7-WRITTEN-OPSOM-HOUER-AF",
+      "title": "'n Biblioteek in 'n houer",
+      "language": "af",
+      "filename": "newspaper-afrfal-g7-written-opsom-houer-af.webp",
+      "status": "coming-soon"
+    }
+  ]
+}

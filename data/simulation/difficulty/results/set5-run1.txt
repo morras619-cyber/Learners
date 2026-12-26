@@ -1,0 +1,75 @@
+AGREE  S501 a PV-001 expected: likely got: likely   origin expected: undetermined got: undetermined
+AGREE  S501 a DEC-001 expected: likely got: likely   origin expected: both present got: both present
+AGREE  S502 a PV-001 expected: likely got: likely   origin expected: undetermined got: undetermined
+AGREE  S502 a SUB-001 expected: no conclusion got: no conclusion open: FLU-001,guessing-on-choices,LANG-001  origin expected: prerequisite gap got: prerequisite gap
+AGREE  S503 k PV-001 expected: persistent got: persistent   origin expected: undetermined got: undetermined
+AGREE  S503 k SUB-001 expected: no conclusion got: no conclusion open: FLU-001,guessing-on-choices,LANG-001  origin expected: prerequisite gap got: prerequisite gap
+AGREE  S504 c SUB-001 expected: likely got: likely   origin expected: current concept got: current concept
+AGREE  S504 c PV-001 expected: no conclusion got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  S505 c FLU-001 expected: likely got: likely   origin expected: current concept got: current concept
+AGREE  S505 c CNT-001 expected: no conclusion got: no conclusion open: CNT-ONE-TO-ONE,LANG-001,guessing-on-choices 
+AGREE  S506 c DEC-001 expected: likely got: likely   origin expected: undetermined got: undetermined
+AGREE  S506 c OP-001 expected: likely got: likely   origin expected: both present got: both present
+AGREE  S507 k DEC-001 expected: no conclusion got: no conclusion open: isolated-error  origin expected: undetermined got: undetermined
+AGREE  S507 k PV-001 expected: not supported got: not supported open: LANG-001,guessing-on-choices 
+AGREE  S508 b DEC-001 expected: possible got: possible   origin expected: undetermined got: undetermined
+AGREE  S508 b DEC-002 expected: possible got: possible open: guessing-on-choices,isolated-error  origin expected: undetermined got: undetermined
+AGREE  S509 b SUB-001 expected: possible got: possible   origin expected: current concept got: current concept
+AGREE  S509 b PV-001 expected: no conclusion got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  S510 b EQ-001 expected: possible got: possible  
+AGREE  S510 b EQ-002 expected: no conclusion got: no conclusion open: EQ-001,FLU-001,guessing-on-choices,LANG-001 
+AGREE  S511 d EQ-002 expected: not supported got: not supported open: isolated-error 
+AGREE  S511 d EQ-001 expected: not supported got: not supported open: EQ-002,FLU-001,guessing-on-choices,LANG-001 
+AGREE  S511 d MEAS-001 expected: no conclusion got: no conclusion open: isolated-error 
+AGREE  S512 l EQ-001 expected: possible got: possible open: EQ-002,guessing-on-choices,isolated-error 
+AGREE  S513 i CNT-001 expected: likely got: likely  
+AGREE  S514 j EQ-001 expected: likely got: likely  
+AGREE  S514 j PV-001 expected: no conclusion got: no conclusion open: isolated-error  origin expected: undetermined got: undetermined
+AGREE  S515 e WP-001 expected: likely got: likely  
+AGREE  S516 f EQ-001 expected: persistent got: persistent  
+AGREE  S517 f PV-001 expected: persistent got: persistent   origin expected: undetermined got: undetermined
+AGREE  S518 g FLU-001 expected: resolved got: resolved   origin expected: current concept got: current concept
+AGREE  S518 g CNT-001 expected: no conclusion got: no conclusion open: CNT-ONE-TO-ONE,LANG-001,guessing-on-choices 
+AGREE  S519 g MEAS-001 expected: likely got: likely  
+AGREE  S520 g DEC-001 expected: not supported got: not supported open: guessing-on-choices,isolated-error  origin expected: undetermined got: undetermined
+AGREE  S521 g WP-001 expected: not supported got: not supported open: LANG-001,FLU-001,guessing-on-choices 
+AGREE  S522 h LANG-001 expected: likely got: likely open: WP-001,guessing-on-choices 
+AGREE  S522 language expected: reading comprehension likely got: reading comprehension likely
+AGREE  S523 h LANG-001 expected: no conclusion got: no conclusion open: WP-001,guessing-on-choices 
+AGREE  S523 h WP-001 expected: no conclusion got: no conclusion open: LANG-001,isolated-error 
+AGREE  S523 language expected: mathematical vocabulary likely got: mathematical vocabulary likely
+AGREE  S524 h LANG-001 expected: possible got: possible open: WP-001,guessing-on-choices 
+AGREE  S524 language expected: language of the story possible got: language of the story possible
+AGREE  S525 h OPS-001 expected: likely got: likely open: WP-001,LANG-001,guessing-on-choices 
+AGREE  S525 h LANG-001 expected: no conclusion got: no conclusion open: WP-001,guessing-on-choices 
+AGREE  S525 language expected: operation selection likely got: operation selection likely
+AGREE  S526 h LANG-001 expected: no conclusion got: no conclusion open: WP-001,guessing-on-choices 
+AGREE  S526 language expected: null no conclusion got: null no conclusion
+AGREE  S527 h LANG-001 expected: possible got: possible open: WP-001,guessing-on-choices 
+AGREE  S527 language expected: reading comprehension possible got: reading comprehension possible
+AGREE  S528 k WP-001 expected: likely got: likely  
+AGREE  S529 k DEC-002 expected: likely got: likely   origin expected: undetermined got: undetermined
+AGREE  S529 k DEC-001 expected: no conclusion got: no conclusion open: DEC-002,guessing-on-choices,LANG-001 
+AGREE  S530 k EQ-002 expected: no conclusion got: no conclusion open: isolated-error 
+EFFICIENCY S503 adaptive: not reached in 2; fixed order: not reached in 8
+EFFICIENCY S507 adaptive: not reached in 8; fixed order: not reached in 8
+EFFICIENCY S528 adaptive: not reached in 0; fixed order: not reached in 5
+EFFICIENCY S529 adaptive: not reached in 2; fixed order: not reached in 8
+EFFICIENCY S530 adaptive: not reached in 8; fixed order: not reached in 8
+
+--- scores (policy r2) ---
+readings scored 47 ; field stage
+exact stage agreement 47/47 (100%)
+precision (likely/persistent) 18/18 (100%) ; recall 18/18 (100%)
+false-positive RATE, FP / (FP + TN) 0/29 (0%)
+false DISCOVERY proportion, FP / (TP + FP) = 1 - precision 0/18 (0%)
+appropriate uncertainty (expected open, reader open) 23/23 (100%)
+coverage: expected definite conclusions reached 24/24 (100%) ; readings with any definite conclusion 24/47 (51%)
+resolution 1/1 (100%) ; premature 'resolved' 0
+stillDeveloping matches 47/47 (100%) ; proposed questions above the child's grade 0
+efficiency: answers per case 3.9 ; 'possible' readings with an informative next question 2/7 (29%)
+efficiency (profile cases): adaptive reached the target 0/5 (0%) with 4.0 questions per case; fixed order 0/5 (0%) with 7.4
+prerequisite reasoning: origin agreement 19/19 (100%) ; coexistence read as a gap 0 ; causal claims 0
+language contrasts: explanation and stage agreement 6/6 (100%)
+provisional engineering targets (internal, not validated effectiveness): precision>=95% meets; recall>=85% meets; FP rate<=5% meets; uncertainty>=95% meets
+by scenario: a 4/4; k 8/8; c 6/6; b 6/6; d 3/3; l 1/1; i 1/1; j 2/2; e 1/1; f 2/2; g 5/5; h 8/8

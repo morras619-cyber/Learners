@@ -1,0 +1,193 @@
+/**
+ * The native app's Learning Centre (Phase 4, founder priority 12 December 2026).
+ *
+ * Every function here makes exactly the service calls the website's child pages make, with the
+ * same learner options, and only reshapes the result as JSON:
+ * - subjects:      /kids/home               (subjectsForGrade)
+ * - subject page:  /kids/subjects/[code]    (topicsForSubject, classTopicIds, subjectOffers,
+ *                                            masteryStars)
+ * - topic page:    /kids/topics/[topicId]   (topicForLearner, hasPracticeQuestions,
+ *                                            topicContent, classTopicIds, topicOffers)
+ *
+ * So grade, Home Language and First Additional Language, Grade 7 Creative Arts choices, the
+ * active curriculum version, approval status and the child's language are decided once, on the
+ * server, by the same code for both apps. Nothing here adds or removes a curriculum rule.
+ */
+import { distinctTitles } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
+import type { Db } from "@/db/client";
+import {
+  learnerOptions,
+  subjectsForGrade,
+  topicForLearner,
+  topicsForSubject,
+} from "@/curriculum/browse";
+import { topicContent } from "@/diagnosis/checkup";
+import { classTopicIds } from "@/lib/class-topics";
+import { challengeRests } from "@/learning/planner/practice-rests";
+import { getConfig } from "@/lib/config";
+import { inviterFor } from "@/lib/inviter";
+import { phoneSubjectStep } from "@/lib/mobile-tutor";
+import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
+import { hasPracticeQuestions } from "@/practice/session";
+import { topicsWithWork } from "@/practice/topics-with-work";
+
+/**
+ * #67 gap 13: with the intelligent homepage switch the phone also shows the challenges, left out
+ * where the Brain rests a topic today. Null with the switch off: the phone then shows none, and
+ * the older `offers` and `activities` stay exactly as they were.
+ */
+async function restsFor(
+  db: Db,
+  learner: MobileLearner,
+  on: Parameters<typeof challengeRests>[2],
+  allowDraftContent: boolean,
+) {
+  return getConfig().intelligentHome
+    ? challengeRests(db, learner, on, { allowDraftContent })
+    : null;
+}
+
+/** The signed-in child, exactly as findLearnerSession returns it for both apps. */
+export type MobileLearner = {
+  id: string;
+  gradeNumber: number;
+  language: string;
+  homeLanguage: string;
+  artForms: string[];
+};
+
+/** The subjects this child takes, in the child's language (the website's home page list). */
+export async function mobileSubjects(db: Db, learner: MobileLearner, allowDraftContent: boolean) {
+  const { subjects, showsDraft } = await subjectsForGrade(
+    db,
+    learnerOptions(learner, allowDraftContent),
+  );
+  return {
+    version: 1,
+    gradeNumber: learner.gradeNumber,
+    subjects: subjects.map((s) => ({ code: s.code, name: s.name })),
+    showsDraft,
+  };
+}
+
+/**
+ * One subject's terms and topics, with the in-class pin, offers and stars; null if not taken.
+ * With the intelligent homepage switch, also the planner's one `invitation` in this subject (the
+ * website's subject page); `deviceId` is the child's own signed-in phone.
+ */
+export async function mobileSubject(
+  db: Db,
+  learner: MobileLearner,
+  code: string,
+  allowDraftContent: boolean,
+  deviceId?: string,
+) {
+  const data = await topicsForSubject(db, code, learnerOptions(learner, allowDraftContent));
+  if (!data) return null;
+  const marked = (await classTopicIds(db, learner.id)).get(data.subject.code) ?? null;
+  const allTopics = data.terms.flatMap((term) => term.topics);
+  const offers = await subjectOffers(db, learner, data.subject.code, { allowDraftContent });
+  const rests = await restsFor(db, learner, { subjectCode: data.subject.code }, allowDraftContent);
+  const challenges =
+    rests && rests.resting.size + rests.heldObjectives.size > 0
+      ? await subjectOffers(db, learner, data.subject.code, { allowDraftContent, ...rests })
+      : offers;
+  const invitation = deviceId
+    ? await phoneSubjectStep(db, { deviceId, learner }, data.subject.code, {
+        inviter: inviterFor(learner),
+      })
+    : null;
+  const stars = await masteryStars(
+    db,
+    learner.id,
+    allTopics.map((t) => t.id),
+  );
+  // As on the website's subject page: only topics with something to do (with the switch).
+  const work = getConfig().intelligentHome
+    ? await topicsWithWork(
+        db,
+        learner,
+        allTopics.map((t) => t.id),
+        allowDraftContent,
+      )
+    : null;
+  const terms = data.terms
+    .map((term) => ({ ...term, topics: term.topics.filter((t) => !work || work.has(t.id)) }))
+    .filter((term) => !work || term.topics.length > 0);
+  return {
+    version: 1,
+    subject: { code: data.subject.code, name: data.subject.name },
+    inClassTopicId: terms.some((x) => x.topics.some((t) => t.id === marked)) ? marked : null,
+    offers: { quick: offers.quick, memory: offers.memory },
+    ...(rests && { challenges: { quick: challenges.quick, memory: challenges.memory } }),
+    ...(invitation && { invitation }),
+    terms: terms.map((term) => {
+      // As on the website: two topics of one term never stand there under one name.
+      const names = distinctTitles(term.topics, childTopicName(learner));
+      return {
+        number: term.number,
+        topics: term.topics.map((t) => ({
+          id: t.id,
+          title: names.get(t.id)!,
+          weeks: t.weeks,
+          inClass: t.id === marked,
+          star: stars.has(t.id),
+        })),
+      };
+    }),
+    showsDraft: data.showsDraft,
+  };
+}
+
+/** One topic: objectives and the activities available; null if this child may not see it. */
+export async function mobileTopic(
+  db: Db,
+  learner: MobileLearner,
+  topicId: string,
+  allowDraftContent: boolean,
+) {
+  const topic = await topicForLearner(db, topicId, learnerOptions(learner, allowDraftContent));
+  if (!topic) return null;
+  const canPractise = await hasPracticeQuestions(db, learner, topic.id, allowDraftContent);
+  const hasCheckup = !!(await topicContent(db, learner, topic.id, allowDraftContent));
+  const inClass = (await classTopicIds(db, learner.id)).get(topic.subject.code) === topic.id;
+  const offers = await topicOffers(db, learner, topic.id, { allowDraftContent });
+  const rests = await restsFor(db, learner, { topicId: topic.id }, allowDraftContent);
+  const rested =
+    rests && (await topicOffers(db, learner, topic.id, { allowDraftContent, ...rests }));
+  return {
+    version: 1,
+    topic: {
+      id: topic.id,
+      title: childTopicName(learner)(topic.title),
+      subject: topic.subject,
+      term: topic.term.number,
+    },
+    objectives: topic.objectives.map((o) => ({
+      id: o.id,
+      concept: o.concept,
+      text: o.text,
+      /** No official wording in the child's language yet, so the English is shown. */
+      shownInEnglish: o.english,
+      /** The wording is Afrikaans (for the screen reader's language). */
+      afrikaans: o.afrikaans,
+    })),
+    activities: {
+      practice: canPractise,
+      checkup: hasCheckup,
+      mastery: offers.mastery,
+      masteryTriedToday: offers.masteryTriedToday,
+      puzzles: offers.puzzle,
+    },
+    ...(rested && {
+      challenges: {
+        mastery: rested.mastery,
+        masteryTriedToday: offers.masteryTriedToday,
+      },
+    }),
+    star: offers.star,
+    inClass,
+    showsDraft: topic.showsDraft,
+  };
+}

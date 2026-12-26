@@ -1,0 +1,1887 @@
+{
+  "sourceCommit": "8375f411d88026d97202217cf67f4137a64e2d54",
+  "files": 38,
+  "records": 847,
+  "uniqueIds": 847,
+  "questions": 3867,
+  "uniqueQuestions": 3867,
+  "sourceIntegrityErrors": [],
+  "registeredIllustrationsChecked": 31,
+  "illustrationPassageHashMismatches": 0,
+  "structuralSignalCoverage": 111,
+  "questionCueCoverage": 18,
+  "targetedGenreReviewed": 847,
+  "targetedQuestionRows": 3867,
+  "remainingSemanticPassages": 0,
+  "remainingSemanticQuestions": 0,
+  "genreChanges": [
+    {
+      "id": "ENGFAL-G7-WRITTEN-T1-SUMMARY-EN",
+      "title": "The library that comes to you",
+      "from": "magazine",
+      "to": "information",
+      "reason": "The written task calls it an article and separates main ideas from the writer's opinion. Publication medium is unspecified; do not invent a magazine, reporter or issue date."
+    },
+    {
+      "id": "ENGFAL-G7-WRITTEN-T2-SUMMARY-EN",
+      "title": "From kitchen scraps to rich compost",
+      "from": "instructions",
+      "to": "mixed",
+      "reason": "The written summary expects environmental context, compost benefits and the procedural steps. Preserve both functions."
+    },
+    {
+      "id": "AFRHL-G2-CORE-REENDAG-AF",
+      "title": "Ná die reën",
+      "from": "story",
+      "to": "description",
+      "reason": "Description of conditions and consequences following rain; the questions test causes and effects, not a developed plot. A descriptive layout is preferable."
+    },
+    {
+      "id": "ENGHL-G3-CORE-FLOAT-EN",
+      "title": "Will it float?",
+      "from": "instructions",
+      "to": "mixed",
+      "reason": "Experiment includes materials, action and observed results; questions ask about results and the result heading."
+    },
+    {
+      "id": "AFRHL-G1-CORE-MAX-AF",
+      "title": "Max",
+      "from": "story",
+      "to": "description",
+      "reason": "Describes Lisa's cat, without a developed sequence of events; align with English Max."
+    },
+    {
+      "id": "AFRHL-G1-CORE-VIS-AF",
+      "title": "Ben se vis",
+      "from": "story",
+      "to": "description",
+      "reason": "Describes Ben's fish and habitual feeding; questions ask about routine and characteristics."
+    },
+    {
+      "id": "AFRHL-G2-CORE-MAATS-AF",
+      "title": "Goeie maats",
+      "from": "story",
+      "to": "description",
+      "reason": "Habitual behaviours and conditional examples describe good friendship, not a single event sequence."
+    },
+    {
+      "id": "AFRHL-G2-CORE-SEETOE-AF",
+      "title": "Ons gaan see toe",
+      "from": "story",
+      "to": "recount",
+      "reason": "First-person sequence of a beach outing with closing reaction."
+    },
+    {
+      "id": "AFRHL-G3-CORE-KRAP-AF",
+      "title": "By die see",
+      "from": "story",
+      "to": "dialogue",
+      "reason": "Entire piece is spoken dialogue with prose attributions, not a staged script. Preserve quotation punctuation."
+    },
+    {
+      "id": "AFRHL-G3-CORE-BIBLIOTEEK-AF",
+      "title": "Kom lees by die biblioteek!",
+      "from": "notice",
+      "to": "advertisement",
+      "reason": "Questions explicitly call it an advertisement and ask what it wants children to do."
+    },
+    {
+      "id": "AFRFAL-G2-CORE-G2T3-KLEIPOT-AF",
+      "title": "Ouma se kleipot",
+      "from": "story",
+      "to": "information",
+      "reason": "Two paragraphs convey pottery process and celebration customs; questions ask both, not a plot resolution."
+    },
+    {
+      "id": "ENGHL-G4-CORE-T3-ADVERT-EN",
+      "title": "SUPER-SPLASH WATER PARK",
+      "from": "story",
+      "to": "advertisement",
+      "reason": "Promotional claims, opening hours and target audience; linked questions explicitly identify an advertisement."
+    },
+    {
+      "id": "ENGHL-G4-CORE-T3-BIKES-EN",
+      "title": "ZOOM BIKES",
+      "from": "story",
+      "to": "advertisement",
+      "reason": "Product sales copy, price, deadline and persuasive devices; linked prompts call it an advert."
+    },
+    {
+      "id": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+      "title": "Too much screen time?",
+      "from": "magazine",
+      "to": "information",
+      "reason": "Informational article with a stated personal viewpoint, but neither the stored text nor linked prompts identify a magazine. Use neutral article presentation; do not invent a publication, issue or date."
+    }
+  ],
+  "genreCounts": {
+    "advertisement": 37,
+    "broadcast": 1,
+    "comic": 13,
+    "data": 35,
+    "description": 7,
+    "dialogue": 11,
+    "diary": 8,
+    "directions": 9,
+    "drama": 31,
+    "email": 9,
+    "form": 5,
+    "information": 79,
+    "instructions": 40,
+    "letter": 6,
+    "map": 7,
+    "message": 4,
+    "mindmap": 3,
+    "minutes": 5,
+    "mixed": 10,
+    "newspaper": 35,
+    "notice": 24,
+    "poetry": 82,
+    "recipe": 20,
+    "recount": 6,
+    "reference": 9,
+    "report": 8,
+    "review": 7,
+    "schedule": 7,
+    "social_media": 4,
+    "speech": 2,
+    "story": 290,
+    "weather": 24,
+    "cartoon": 3,
+    "infographic": 2,
+    "rubric": 1,
+    "rules": 2,
+    "magazine": 1
+  },
+  "subjects": [
+    {
+      "subject": "enghl",
+      "files": 9,
+      "inventory": 252,
+      "records": 252,
+      "questionRows": 1051,
+      "errors": [],
+      "flagged": 0,
+      "structuralPass": 252,
+      "targetedGenreReviewed": 252,
+      "semanticPending": 0,
+      "targetedQuestionRows": 1051,
+      "originalFlagged": 0,
+      "currentFlagged": 0,
+      "genreCounts": {
+        "advertisement": 14,
+        "broadcast": 1,
+        "comic": 5,
+        "data": 14,
+        "description": 1,
+        "dialogue": 4,
+        "diary": 3,
+        "directions": 4,
+        "drama": 8,
+        "email": 2,
+        "form": 2,
+        "information": 13,
+        "instructions": 11,
+        "letter": 4,
+        "map": 3,
+        "message": 1,
+        "mindmap": 1,
+        "minutes": 2,
+        "mixed": 4,
+        "newspaper": 11,
+        "notice": 10,
+        "poetry": 26,
+        "recipe": 9,
+        "recount": 1,
+        "reference": 5,
+        "report": 2,
+        "review": 2,
+        "schedule": 5,
+        "social_media": 2,
+        "speech": 1,
+        "story": 74,
+        "weather": 7
+      }
+    },
+    {
+      "subject": "engfal",
+      "files": 9,
+      "inventory": 194,
+      "records": 194,
+      "questionRows": 860,
+      "errors": [],
+      "flagged": 3,
+      "structuralPass": 191,
+      "targetedGenreReviewed": 194,
+      "semanticPending": 0,
+      "targetedQuestionRows": 860,
+      "originalFlagged": 3,
+      "currentFlagged": 0,
+      "genreCounts": {
+        "advertisement": 6,
+        "cartoon": 2,
+        "comic": 3,
+        "data": 11,
+        "dialogue": 2,
+        "diary": 2,
+        "directions": 1,
+        "drama": 8,
+        "email": 3,
+        "form": 2,
+        "infographic": 1,
+        "information": 14,
+        "instructions": 9,
+        "letter": 1,
+        "map": 2,
+        "mindmap": 1,
+        "minutes": 1,
+        "mixed": 2,
+        "newspaper": 8,
+        "notice": 4,
+        "poetry": 17,
+        "recipe": 4,
+        "recount": 2,
+        "report": 2,
+        "review": 2,
+        "social_media": 1,
+        "story": 77,
+        "weather": 6
+      }
+    },
+    {
+      "subject": "afrhl",
+      "files": 9,
+      "inventory": 261,
+      "records": 261,
+      "questionRows": 1226,
+      "errors": [],
+      "flagged": 1,
+      "structuralPass": 260,
+      "targetedGenreReviewed": 261,
+      "semanticPending": 0,
+      "targetedQuestionRows": 1226,
+      "originalFlagged": 1,
+      "currentFlagged": 0,
+      "genreCounts": {
+        "advertisement": 13,
+        "cartoon": 1,
+        "comic": 2,
+        "data": 6,
+        "description": 5,
+        "dialogue": 3,
+        "diary": 1,
+        "directions": 2,
+        "drama": 8,
+        "email": 2,
+        "infographic": 1,
+        "information": 42,
+        "instructions": 14,
+        "map": 2,
+        "message": 1,
+        "mindmap": 1,
+        "minutes": 1,
+        "newspaper": 9,
+        "notice": 7,
+        "poetry": 24,
+        "recipe": 3,
+        "recount": 2,
+        "reference": 4,
+        "report": 2,
+        "review": 1,
+        "rubric": 1,
+        "rules": 2,
+        "schedule": 2,
+        "social_media": 1,
+        "speech": 1,
+        "story": 90,
+        "weather": 7
+      }
+    },
+    {
+      "subject": "afrfal",
+      "files": 11,
+      "inventory": 140,
+      "records": 140,
+      "questionRows": 730,
+      "errors": [],
+      "flagged": 1,
+      "structuralPass": 139,
+      "targetedGenreReviewed": 140,
+      "semanticPending": 0,
+      "targetedQuestionRows": 730,
+      "originalFlagged": 1,
+      "currentFlagged": 0,
+      "genreCounts": {
+        "advertisement": 4,
+        "comic": 3,
+        "data": 4,
+        "description": 1,
+        "dialogue": 2,
+        "diary": 2,
+        "directions": 2,
+        "drama": 7,
+        "email": 2,
+        "form": 1,
+        "information": 10,
+        "instructions": 6,
+        "letter": 1,
+        "magazine": 1,
+        "message": 2,
+        "minutes": 1,
+        "mixed": 4,
+        "newspaper": 7,
+        "notice": 3,
+        "poetry": 15,
+        "recipe": 4,
+        "recount": 1,
+        "report": 2,
+        "review": 2,
+        "story": 49,
+        "weather": 4
+      }
+    }
+  ],
+  "rg2b": {
+    "sourceCommit": "23803a67657b99c15a8d0aa03eb6bbea4610a9a4",
+    "scope": "Grades 1–7 across all four language subjects and associated written banks",
+    "perGrade": {
+      "1": {
+        "records": 85,
+        "questions": 363,
+        "newlyReviewed": 85
+      },
+      "2": {
+        "records": 128,
+        "questions": 634,
+        "newlyReviewed": 124
+      },
+      "3": {
+        "records": 109,
+        "questions": 582,
+        "newlyReviewed": 107
+      },
+      "4": {
+        "records": 129,
+        "questions": 503,
+        "newlyReviewed": 127
+      },
+      "5": {
+        "records": 118,
+        "questions": 502,
+        "newlyReviewed": 116
+      },
+      "6": {
+        "records": 122,
+        "questions": 622,
+        "newlyReviewed": 120
+      },
+      "7": {
+        "records": 156,
+        "questions": 661,
+        "newlyReviewed": 149
+      }
+    },
+    "newlyReviewed": 828,
+    "newlyReviewedQuestions": 3783,
+    "primaryGenreChanges": [
+      {
+        "id": "ENGHL-G3-CORE-FLOAT-EN",
+        "title": "Will it float?",
+        "from": "instructions",
+        "to": "mixed",
+        "reason": "Experiment includes materials, action and observed results; questions ask about results and the result heading."
+      },
+      {
+        "id": "AFRHL-G1-CORE-MAX-AF",
+        "title": "Max",
+        "from": "story",
+        "to": "description",
+        "reason": "Describes Lisa's cat, without a developed sequence of events; align with English Max."
+      },
+      {
+        "id": "AFRHL-G1-CORE-VIS-AF",
+        "title": "Ben se vis",
+        "from": "story",
+        "to": "description",
+        "reason": "Describes Ben's fish and habitual feeding; questions ask about routine and characteristics."
+      },
+      {
+        "id": "AFRHL-G2-CORE-MAATS-AF",
+        "title": "Goeie maats",
+        "from": "story",
+        "to": "description",
+        "reason": "Habitual behaviours and conditional examples describe good friendship, not a single event sequence."
+      },
+      {
+        "id": "AFRHL-G2-CORE-SEETOE-AF",
+        "title": "Ons gaan see toe",
+        "from": "story",
+        "to": "recount",
+        "reason": "First-person sequence of a beach outing with closing reaction."
+      },
+      {
+        "id": "AFRHL-G3-CORE-KRAP-AF",
+        "title": "By die see",
+        "from": "story",
+        "to": "dialogue",
+        "reason": "Entire piece is spoken dialogue with prose attributions, not a staged script. Preserve quotation punctuation."
+      },
+      {
+        "id": "AFRHL-G3-CORE-BIBLIOTEEK-AF",
+        "title": "Kom lees by die biblioteek!",
+        "from": "notice",
+        "to": "advertisement",
+        "reason": "Questions explicitly call it an advertisement and ask what it wants children to do."
+      },
+      {
+        "id": "AFRFAL-G2-CORE-G2T3-KLEIPOT-AF",
+        "title": "Ouma se kleipot",
+        "from": "story",
+        "to": "information",
+        "reason": "Two paragraphs convey pottery process and celebration customs; questions ask both, not a plot resolution."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T3-ADVERT-EN",
+        "title": "SUPER-SPLASH WATER PARK",
+        "from": "story",
+        "to": "advertisement",
+        "reason": "Promotional claims, opening hours and target audience; linked questions explicitly identify an advertisement."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T3-BIKES-EN",
+        "title": "ZOOM BIKES",
+        "from": "story",
+        "to": "advertisement",
+        "reason": "Product sales copy, price, deadline and persuasive devices; linked prompts call it an advert."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+        "title": "Too much screen time?",
+        "from": "magazine",
+        "to": "information",
+        "reason": "Informational article with a stated personal viewpoint, but neither the stored text nor linked prompts identify a magazine. Use neutral article presentation; do not invent a publication, issue or date."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T3-INFOGRAFIKA-AF",
+        "title": "Infografika: Water in Suid-Afrika",
+        "from": "infographic",
+        "to": "mixed",
+        "reason": "Questions assess both the infographic and the distinct attributed tweet. Use the established mixed-text primary genre, preserving the two source components."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T4-KAART-AF",
+        "title": "Kaart van die skoolkamp",
+        "from": "map",
+        "to": "mixed",
+        "reason": "Questions separately assess map orientation and the explicitly headed KAMPREËLS block. Use mixed primary genre; preserve both."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-NAVORSING-AF",
+        "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
+        "from": "information",
+        "to": "mindmap",
+        "reason": "Source explicitly has a central topic and four labelled branches; linked questions directly assess the mindmap structure and branch placement. Use mindmap primary genre, not generic information."
+      }
+    ],
+    "subtypeChanges": [
+      {
+        "id": "ENGHL-G1-CORE-MAX-EN",
+        "title": "Max",
+        "genre": "description",
+        "from": null,
+        "to": "character_profile",
+        "reason": "Static character description; parallel Afrikaans text uses same structure."
+      },
+      {
+        "id": "ENGHL-G2-CORE-LION-MOUSE-EN",
+        "title": "The lion and the mouse",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Talking animals and explicit moral; questions assess the lesson and sequence."
+      },
+      {
+        "id": "ENGHL-G2-CORE-GET-WELL-EN",
+        "title": "A card for Kabelo",
+        "genre": "letter",
+        "from": null,
+        "to": "greeting_card",
+        "reason": "Get-well card with salutation and sender."
+      },
+      {
+        "id": "ENGHL-G2-CORE-POSTCARD-EN",
+        "title": "A postcard",
+        "genre": "letter",
+        "from": null,
+        "to": "postcard",
+        "reason": "Explicit postcard; preserve sender/recipient and original message."
+      },
+      {
+        "id": "ENGHL-G2-CORE-DISH-SONG-EN",
+        "title": "The dish song",
+        "genre": "poetry",
+        "from": null,
+        "to": "song",
+        "reason": "Rhyming song with a question about ordering song lines."
+      },
+      {
+        "id": "ENGHL-G2-CORE-THANK-CARD-EN",
+        "title": "A card for Uncle Sam",
+        "genre": "letter",
+        "from": null,
+        "to": "greeting_card",
+        "reason": "Thank-you card, not a formal letter."
+      },
+      {
+        "id": "ENGHL-G3-CORE-HELP-EN",
+        "title": "Who will help?",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "moral_tale",
+        "reason": "Narrative with repeated refusals and an explicit moral; preserve original dialogue."
+      },
+      {
+        "id": "ENGHL-G3-CORE-BRIDGE-EN",
+        "title": "The grumpy goat",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Talking goat and moral transformation after kindness."
+      },
+      {
+        "id": "ENGHL-G3-CORE-MAP-EN",
+        "title": "Our school map",
+        "genre": "directions",
+        "from": null,
+        "to": "spatial_description",
+        "reason": "Map described through route and relative positions; questions assess spatial relationships."
+      },
+      {
+        "id": "ENGHL-G3-CORE-TUCK-EN",
+        "title": "Tuck shop prices",
+        "genre": "data",
+        "from": null,
+        "to": "price_list",
+        "reason": "Price list rather than quantitative survey; preserve currency and comparison."
+      },
+      {
+        "id": "ENGHL-G3-CORE-RIDDLE-EN",
+        "title": "What am I?",
+        "genre": "poetry",
+        "from": null,
+        "to": "verse_riddle",
+        "reason": "Rhyming riddle; never illustrate the solution before answer."
+      },
+      {
+        "id": "ENGFAL-G1-CORE-BEACH-EN",
+        "title": "At the beach",
+        "genre": "recount",
+        "from": null,
+        "to": "present_tense_experience",
+        "reason": "First-person beach visit with sensory description and finding a shell."
+      },
+      {
+        "id": "AFRHL-G1-CORE-PLAKKAAT-AF",
+        "title": "Wat het plante nodig?",
+        "genre": "information",
+        "from": null,
+        "to": "factual_poster",
+        "reason": "Questions explicitly identify a poster; the purpose is to convey facts, not advertise."
+      },
+      {
+        "id": "AFRHL-G1-CORE-GOUELOKKIES-AF",
+        "title": "Gouelokkies",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fairy_tale",
+        "reason": "Retelling of Goldilocks, not a generic original short story."
+      },
+      {
+        "id": "AFRHL-G1-CORE-PLANTE-GEE-AF",
+        "title": "Hoekom het ons plante nodig?",
+        "genre": "information",
+        "from": null,
+        "to": "factual_list",
+        "reason": "Four items in an informative list; question asks number of items."
+      },
+      {
+        "id": "AFRHL-G1-CORE-SOORTE-HUISE-AF",
+        "title": "Soorte huise",
+        "genre": "information",
+        "from": null,
+        "to": "factual_poster",
+        "reason": "Question explicitly refers to a poster; preserve three house/material pairs."
+      },
+      {
+        "id": "AFRHL-G2-CORE-WATER-AF",
+        "title": "Spaar water!",
+        "genre": "instructions",
+        "from": null,
+        "to": "advice_list",
+        "reason": "Water-saving tips are independent imperatives rather than ordered steps."
+      },
+      {
+        "id": "AFRHL-G2-CORE-HENNETJIE-AF",
+        "title": "Die klein rooi hennetjie",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "folktale",
+        "reason": "Traditional Little Red Hen retelling."
+      },
+      {
+        "id": "AFRHL-G2-CORE-WENKE-AF",
+        "title": "Wenke om water te spaar",
+        "genre": "instructions",
+        "from": null,
+        "to": "advice_list",
+        "reason": "Numbered independent water-saving tips; not a sequence to execute."
+      },
+      {
+        "id": "AFRHL-G2-CORE-GRONDSOORTE-AF",
+        "title": "Drie soorte grond",
+        "genre": "information",
+        "from": null,
+        "to": "comparison_table",
+        "reason": "Question refers to a table; three soil types and properties must remain distinct."
+      },
+      {
+        "id": "AFRHL-G3-CORE-KAMEELPERD-AF",
+        "title": "Die trotse kameelperd",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Personified animals and an explicit moral about cooperation."
+      },
+      {
+        "id": "AFRHL-G3-CORE-TUMI-AF",
+        "title": "Tumi se nuus",
+        "genre": "recount",
+        "from": null,
+        "to": "editing_sample",
+        "reason": "Past first-person account used to assess deliberate spelling, capitals and punctuation errors. Never auto-correct."
+      },
+      {
+        "id": "AFRFAL-G2-CORE-G2T4-VERLEDE-AF",
+        "title": "Oupa se storie",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "framed_historical_narrative",
+        "reason": "Oupa's story about barter is framed by conversation; questions identify the story and its historical setting, without independent factual verification."
+      },
+      {
+        "id": "AFRFAL-G2-CORE-G2T4-KAARTJIE-AF",
+        "title": "'n Kaartjie vir Ouma",
+        "genre": "letter",
+        "from": null,
+        "to": "greeting_card",
+        "reason": "Get-well card with salutation, message and sign-off."
+      },
+      {
+        "id": "AFRFAL-G3-CORE-G3T4-VAKANSIE-AF",
+        "title": "Die vakansie",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "prospective_narrative",
+        "reason": "Third-person preparation and anticipation of a trip; not a completed recount."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T1-TABLE-EN",
+        "title": "Our class pets",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Survey data plus introductory and concluding prose."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T1-STORY-EN",
+        "title": "The Clever Hen",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "fable",
+        "reason": "Talking animals and trickster resolution; not a realistic short narrative."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T2-LIMERICK-EN",
+        "title": "A Limerick",
+        "genre": "poetry",
+        "from": null,
+        "to": "limerick",
+        "reason": "Five-line limerick; questions assess rhyme and short lines."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T1-FUNRUN-EN",
+        "title": "Poster",
+        "genre": "notice",
+        "from": null,
+        "to": "event_poster",
+        "reason": "Source title and linked questions identify poster; event invitation rather than product sales."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T2-RAINSONG-EN",
+        "title": "Rain on the Roof (a song)",
+        "genre": "poetry",
+        "from": null,
+        "to": "song",
+        "reason": "Title and questions explicitly identify song."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T3-TORTOISE-EN",
+        "title": "Why Tortoise Carries Her House",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Origin narrative explains why tortoises carry shells, with supernatural events."
+      },
+      {
+        "id": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+        "title": "Learners turn old bottles into a garden",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original byline and bracketed picture description; questions assess photo purpose."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T1-TABLE-EN",
+        "title": "Our class pets",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Survey table of class pet votes."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T1-POSTER-EN",
+        "title": "Poster: School Fun Day",
+        "genre": "notice",
+        "from": null,
+        "to": "event_poster",
+        "reason": "School event information and invitation."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T1-TRANSPORT-EN",
+        "title": "How Grade 4 learners get to school",
+        "genre": "data",
+        "from": null,
+        "to": "illustrated_survey_table",
+        "reason": "Original picture description identifies row icons; questions assess their purpose."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T2-LIMERICK-EN",
+        "title": "The Monkey (a limerick)",
+        "genre": "poetry",
+        "from": null,
+        "to": "limerick",
+        "reason": "Five-line humorous limerick; questions assess lines 1, 2 and 5."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T2-JERSEY-EN",
+        "title": "The Lost Jersey (a dialogue)",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Explicit dialogue with a parenthetical transition."
+      },
+      {
+        "id": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+        "title": "Learners collect 500 blankets for winter",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original headline, byline, lead and picture description; no invented publication information."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T1-TABEL-AF",
+        "title": "Ons klas se gunstelingvrugte",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Fruit preference survey."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T1-VERVOER-AF",
+        "title": "Hoe kom Graad 4B skool toe?",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Transport survey with conclusion about pedestrian crossing."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T1-PLAKKAAT-AF",
+        "title": "Plakkaat",
+        "genre": "notice",
+        "from": null,
+        "to": "community_poster",
+        "reason": "Community action invitation; questions identify a poster."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T2-DIALOOG2-AF",
+        "title": "By die markstalletjie",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Questions refer to dialogue and parenthetical actions."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T4-TONEEL2-AF",
+        "title": "Waar is Gemmer?",
+        "genre": "drama",
+        "from": "stage",
+        "to": "multi_scene_stage",
+        "reason": "Two labelled scenes; keep cast and scenes in source order."
+      },
+      {
+        "id": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+        "title": "Skoolspan wen skaaktrofee",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original byline and Foto line, even without brackets; preserve wording."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T1-TABEL-AF",
+        "title": "Ons klas se troeteldiere",
+        "genre": "data",
+        "from": null,
+        "to": "survey_table",
+        "reason": "Pet ownership survey."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T2-LIED-AF",
+        "title": "Die reën kom",
+        "genre": "poetry",
+        "from": null,
+        "to": "song",
+        "reason": "Linked question explicitly calls it a lied; preserve stanzas."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T2-DIALOOG-AF",
+        "title": "By die snoepie",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Dialogue with speaker labels and brief directions; retain dialogue classification."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T1-GROENTE-AF",
+        "title": "Ons groentetuin",
+        "genre": "data",
+        "from": null,
+        "to": "inventory_table",
+        "reason": "Table counts plants, embedded in a garden report."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T1-PLAKKAAT-AF",
+        "title": "Plakkaat",
+        "genre": "notice",
+        "from": null,
+        "to": "fundraising_poster",
+        "reason": "Fundraising event notice with price and call to action."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T2-BEURSIE-AF",
+        "title": "Die beursie onder die rak",
+        "genre": "dialogue",
+        "from": null,
+        "to": "scripted_dialogue",
+        "reason": "Questions explicitly call it a dialogue; parenthetical directions are part of source, not a reason to recategorise as stage drama."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T3-UIL-AF",
+        "title": "Hoekom die uil snags roep",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Origin narrative explains owl's nocturnal call; linked research notes explicitly identify this example as a myth."
+      },
+      {
+        "id": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+        "title": "Jong boer kweek groente op die dak",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original headline, byline and photo description."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T2-REPORT-EN",
+        "title": "Report: How Grade 5 gets to school",
+        "genre": "report",
+        "from": null,
+        "to": "survey_report",
+        "reason": "Survey results and interpretation in report format."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T4-DIAGRAM-EN",
+        "title": "The life cycle of a frog",
+        "genre": "information",
+        "from": null,
+        "to": "process_diagram",
+        "reason": "Original diagram describes four lifecycle stages; preserve count and wording."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T1-SMS-EN",
+        "title": "SMS from Aunt Nomsa",
+        "genre": "message",
+        "from": null,
+        "to": "sms",
+        "reason": "Single message with abbreviations explicitly assessed."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T2-LITTER-EN",
+        "title": "Report: Litter collected on Clean-Up Day",
+        "genre": "report",
+        "from": null,
+        "to": "report_with_graph",
+        "reason": "Report interprets litter graph, with recommendation."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T3-SUNBIRD-EN",
+        "title": "Why the Sunbird Has Bright Feathers",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Explains the origin of the sunbird's colours; question explicitly calls it a myth."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T3-MARKET-EN",
+        "title": "Flyer: Sunbird Spring Market",
+        "genre": "notice",
+        "from": null,
+        "to": "event_flyer",
+        "reason": "Source and questions explicitly identify a fundraising flyer."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T4-HONEYGUIDE-EN",
+        "title": "Honeyguide's Secret",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "folktale",
+        "reason": "Question explicitly identifies folktale; talking animals and moral about sharing."
+      },
+      {
+        "id": "ENGHL-G5-CORE-T4-BOOKS-EN",
+        "title": "Pictograph: Books borrowed from the class library",
+        "genre": "data",
+        "from": null,
+        "to": "pictograph",
+        "reason": "One book symbol equals five books; preserve key and counts."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T2-REPORT-EN",
+        "title": "Report: Our favourite fruit",
+        "genre": "report",
+        "from": null,
+        "to": "survey_report",
+        "reason": "Survey results plus recommendation."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T4-DIAGRAM-EN",
+        "title": "The water cycle (with a diagram)",
+        "genre": "information",
+        "from": null,
+        "to": "process_diagram",
+        "reason": "Water cycle explanation with original arrow description."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T4-GRAPH-EN",
+        "title": "Bar graph: Books read in a month",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Source explicitly identifies bar graph."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T1-FARM-EN",
+        "title": "From 'A Summer on Kloof Farm'",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "book_extract",
+        "reason": "Source title says From a named work; novel length is not established by the source."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T2-RAIN-EN",
+        "title": "Rain on the Tin Roof (the last line is missing)",
+        "genre": "poetry",
+        "from": null,
+        "to": "incomplete_poem",
+        "reason": "Final line intentionally omitted for assessment; never supply it in artwork or render."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T2-LITTER-EN",
+        "title": "Report: Litter on Clean-Up Day (with a bar graph)",
+        "genre": "report",
+        "from": null,
+        "to": "report_with_graph",
+        "reason": "Graph description and table embedded in report."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T4-FROG-EN",
+        "title": "The life cycle of a frog (with a diagram)",
+        "genre": "information",
+        "from": null,
+        "to": "process_diagram",
+        "reason": "Five distinct lifecycle stages; differs from the English HL four-stage version."
+      },
+      {
+        "id": "ENGFAL-G5-CORE-T4-TREES-EN",
+        "title": "Arbor Day: trees planted by each grade",
+        "genre": "data",
+        "from": null,
+        "to": "table_and_pictograph",
+        "reason": "Table and equivalent pictograph; one icon equals three trees."
+      },
+      {
+        "id": "AFRHL-G5-CORE-T2-VERSLAG-AF",
+        "title": "Verslag: Hoe kom ons leerders skool toe?",
+        "genre": "report",
+        "from": null,
+        "to": "survey_report",
+        "reason": "Survey, interpretation, recommendation."
+      },
+      {
+        "id": "AFRHL-G5-CORE-T4-SIKLUS-AF",
+        "title": "Die lewensiklus van 'n skoenlapper",
+        "genre": "information",
+        "from": null,
+        "to": "process_diagram",
+        "reason": "Four butterfly lifecycle stages, circular arrows."
+      },
+      {
+        "id": "AFRHL-G5-CORE-T1-SMS-AF",
+        "title": "Sms-gesprek",
+        "genre": "message",
+        "from": null,
+        "to": "sms_conversation",
+        "reason": "Preserve timestamps and abbreviated words."
+      },
+      {
+        "id": "AFRHL-G5-CORE-T2-LEES-AF",
+        "title": "Verslag: Hoeveel boeke het ons in die leesweek gelees?",
+        "genre": "report",
+        "from": null,
+        "to": "report_with_graph",
+        "reason": "Graph description and conclusion."
+      },
+      {
+        "id": "AFRHL-G5-CORE-T3-UIL-AF",
+        "title": "Hoekom die uil snags wakker bly",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Origin narrative explaining nocturnal behaviour, with talking animals and Sun."
+      },
+      {
+        "id": "AFRHL-G5-CORE-T4-NOLWAZI-AF",
+        "title": "Die meisie wat vir die reën gesing het",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "legend",
+        "reason": "Heroine and named local place, narrated as a traditional story; no independent factual verification."
+      },
+      {
+        "id": "AFRHL-G5-CORE-T4-TENK-AF",
+        "title": "Hoe 'n reënwatertenk werk",
+        "genre": "information",
+        "from": null,
+        "to": "system_diagram",
+        "reason": "Explanation of tank components and water flow, not build instructions."
+      },
+      {
+        "id": "AFRFAL-G5-CORE-T1-SMS-AF",
+        "title": "SMS'e tussen Emma en Ma",
+        "genre": "message",
+        "from": null,
+        "to": "sms_conversation",
+        "reason": "Preserve timestamps and alternating speakers."
+      },
+      {
+        "id": "AFRFAL-G5-CORE-T2-VERSLAG-AF",
+        "title": "Verslag: Hoe kom Graad 5 by die skool?",
+        "genre": "report",
+        "from": null,
+        "to": "survey_report",
+        "reason": "Survey, interpretation, recommendation."
+      },
+      {
+        "id": "AFRFAL-G5-CORE-T3-VOLKSVERHAAL-AF",
+        "title": "Hoekom die uil snags wakker is",
+        "genre": "story",
+        "from": "folktale",
+        "to": "myth",
+        "reason": "Linked comprehension calls it a folktale and research-notes question identifies it specifically as a myth."
+      },
+      {
+        "id": "AFRFAL-G5-CORE-T4-PADDA-AF",
+        "title": "Die lewensiklus van 'n padda",
+        "genre": "information",
+        "from": null,
+        "to": "process_diagram",
+        "reason": "Five labelled stages; preserve original arrow sequence."
+      },
+      {
+        "id": "AFRFAL-G5-CORE-T4-GRAFIEK-AF",
+        "title": "Graad 5B se gunsteling-vrugte",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Each square equals one learner; preserve exact symbol counts."
+      },
+      {
+        "id": "AFRFAL-G5-WRITTEN-OPSOM-MELKPLAAS-AF",
+        "title": "Verslag: Ons besoek aan 'n melkplaas",
+        "genre": "report",
+        "from": null,
+        "to": "visit_recount_report",
+        "reason": "Explicit report title, byline and written summary prompt; includes chronological visit account."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-GENRE-EN",
+        "title": "Research notes: What is a poem made of?",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Expository research notes explaining poetry devices, rather than an example poem."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-REVIEW-EN",
+        "title": "Review: 'The Lion Who Lost His Roar' at the Market Theatre",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Rating, evaluation of performance and recommendation identify a theatre review."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T1-NEWS2-EN",
+        "title": "Volunteers clear the river, and the birds come back",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Source contains a PHOTO description and linked prompt explicitly assesses the photograph's viewpoint; preserve exact caption and article."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T1-PLAY2-EN",
+        "title": "The Radio Competition (a short play)",
+        "genre": "drama",
+        "from": "radio",
+        "to": "stage",
+        "reason": "Despite radio in the title, the script uses physical stage directions, actors, and fading lights; a linked question explicitly assesses stage direction."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T2-SALADS-EN",
+        "title": "Two recipes for fruit salad",
+        "genre": "recipe",
+        "from": null,
+        "to": "paired_recipes",
+        "reason": "Two recipes with distinct ingredient/method structures and registers; linked questions compare both. Preserve the informal second recipe without adding quantities or steps."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-NOTES2-EN",
+        "title": "Research notes: Comparing a fable and a legend",
+        "genre": "information",
+        "from": null,
+        "to": "comparative_research_notes",
+        "reason": "Headings FABLE, LEGEND and BOTH explicitly compare features; questions require the comparison. Do not pre-complete the requested Venn diagram or mind map."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T3-REVIEW2-EN",
+        "title": "Two reviews of the school play 'Gogo's Kitchen'",
+        "genre": "review",
+        "from": null,
+        "to": "paired_theatre_reviews",
+        "reason": "Two attributed theatre reviews give different ratings; preserve both voices and their separate evaluations."
+      },
+      {
+        "id": "ENGHL-G6-CORE-T4-FEEDERS-EN",
+        "title": "Two sets of instructions: bird feeders",
+        "genre": "instructions",
+        "from": null,
+        "to": "paired_instructions",
+        "reason": "Two alternative procedures, one structured and one informal; questions compare features, warning and order. Preserve both sets."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T1-PERSUADE-EN",
+        "title": "Letter: Let us have a longer break!",
+        "genre": "letter",
+        "from": null,
+        "to": "persuasive_letter",
+        "reason": "Formal salutation, sign-off and ordered argument request a longer school break."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T2-MAP-EN",
+        "title": "Weather map (described in words)",
+        "genre": "weather",
+        "from": null,
+        "to": "weather_map_description",
+        "reason": "Explicit map description and symbol key; questions assess map symbols and locations."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-NOTES-EN",
+        "title": "Research notes: Parts of a play",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Expository definitions of play features rather than a dramatic script."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-REVIEW-EN",
+        "title": "Review: 'Mama's Kitchen' at the Civic Theatre",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Performance review with evaluation and rating."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+        "title": "Learners clean up the river",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Original bracketed photo description and linked questions assess the photo's framing."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T1-POSTER-SPLASH-EN",
+        "title": "Poster: Dassie Dash Splash Park (described in words)",
+        "genre": "advertisement",
+        "from": null,
+        "to": "advertising_poster",
+        "reason": "Describes the poster's exact lettering, placement, colour, picture, claims, prices and rules; linked questions assess design."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T2-WEATHER-WEEKEND-EN",
+        "title": "Weekend weather",
+        "genre": "weather",
+        "from": null,
+        "to": "forecast_with_table",
+        "reason": "Forecast includes an explicitly described town-by-day table; preserve all values and row/column relationships."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-NOTES-FOLKLORE-EN",
+        "title": "Research notes: Kinds of folklore",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Defines four types of folklore; questions ask about the definitions and choice of graphic organiser."
+      },
+      {
+        "id": "ENGFAL-G6-CORE-T3-REVIEW-LION-EN",
+        "title": "Review: 'The Lion Who Lost His Roar'",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Review of a stage performance with duration, rating, critique and recommendation."
+      },
+      {
+        "id": "AFRHL-G6-CORE-T2-WEER-AF",
+        "title": "Weerberig vir môre, Woensdag",
+        "genre": "weather",
+        "from": null,
+        "to": "forecast_with_table",
+        "reason": "Forecast narrative, explicit city/weather/minimum/maximum table and warning; linked questions assess table organisation and values."
+      },
+      {
+        "id": "AFRHL-G6-CORE-T3-NAVORSING-AF",
+        "title": "Navorsingsnotas: volksverhale",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Headings, bulleted definitions, features and named sources; not a folktale itself."
+      },
+      {
+        "id": "AFRHL-G6-CORE-T3-RESENSIE-AF",
+        "title": "Resensie: 'Die Towerpot'",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Named reviewer, production, star rating, appraisal and criticism of a stage performance."
+      },
+      {
+        "id": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+        "title": "Boekbus bring stories na plaasskole",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Explicit photo caption is part of the article and directly assessed by linked matching question."
+      },
+      {
+        "id": "AFRHL-G6-CORE-T1-PLAKKAAT-AF",
+        "title": "Plakkaat",
+        "genre": "notice",
+        "from": null,
+        "to": "event_poster",
+        "reason": "Community clean-up notice with date, meeting place, supplies and persuasive design; not a sales advert. Linked questions compare it to the commercial advertisement."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+        "title": "Erfenisdag: leerders deel hul voedsel en kultuur",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Photo description is part of the original article and linked prompts explicitly assess the photographer's choice."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T2-WEER-AF",
+        "title": "Die weer: Saterdag 15 Junie",
+        "genre": "weather",
+        "from": null,
+        "to": "weather_map_description",
+        "reason": "Source explicitly describes a South African map with weather symbols and adds temperature ranges, warning and sunrise/sunset times."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-NAVORSING-AF",
+        "title": "Navorsingsnotas: Die drama",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Expository definitions of drama and staging techniques; not a drama script."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-RESENSIE-AF",
+        "title": "Resensie: 'Koning Kobus van die Klein-Karoo'",
+        "genre": "review",
+        "from": null,
+        "to": "theatre_review",
+        "reason": "Named reviewer assesses acting, costumes, music and pacing, with star rating."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T4-AANWYSINGS-AF",
+        "title": "Hoe kom ek by die biblioteek?",
+        "genre": "directions",
+        "from": null,
+        "to": "paired_directions",
+        "reason": "Two versions of directions, precise numbered steps versus deliberately vague prose; comparison is directly assessed."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+        "title": "Tuin vol groente, hande vol werk",
+        "genre": "newspaper",
+        "from": null,
+        "to": "article_with_picture_description",
+        "reason": "Bracketed photograph description directly assessed by prediction and photo-choice questions."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T1-BOEKRUIL-AF",
+        "title": "Plakkaat: Boekruildag",
+        "genre": "notice",
+        "from": null,
+        "to": "event_poster",
+        "reason": "Book exchange announcement, conditions, date and persuasive visual features; no commercial sale."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T2-TWEERESEPTE-AF",
+        "title": "Twee resepte",
+        "genre": "recipe",
+        "from": null,
+        "to": "paired_recipes",
+        "reason": "Two recipes with separate ingredients and methods; linked questions compare shared features."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-SUIKERBEKKIE-AF",
+        "title": "Hoekom die suikerbekkie so mooi blink",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "myth",
+        "reason": "Origin story explicitly explains the sugarbird's plumage; two linked prompts call it a myth."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-GEDIGNOTAS-AF",
+        "title": "Navorsingsnotas: Die gedig",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Definitions of poetry features and visual techniques with a mind-map tip; not a poem or completed mind map."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T3-TWEERESENSIES-AF",
+        "title": "Twee resensies: 'Die wolkie wat nie wou reën nie'",
+        "genre": "review",
+        "from": null,
+        "to": "paired_theatre_reviews",
+        "reason": "Two attributed reviews with distinct ratings and contrasting opinions of stage decor."
+      },
+      {
+        "id": "AFRFAL-G6-CORE-T4-KLIPBRUG-AF",
+        "title": "Die klipbrug van twee dorpe",
+        "genre": "story",
+        "from": "short_narrative",
+        "to": "legend",
+        "reason": "Traditional account of the origin of a bridge and continuing custom; all three linked prompts call it a legend."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T2-FORM-EN",
+        "title": "Library membership form",
+        "genre": "form",
+        "from": null,
+        "to": "membership_application",
+        "reason": "Explicit membership application with required and optional fields and parent signature. Render only as static reading material; never collect real personal data."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-RESEARCH-EN",
+        "title": "Research notes: The Big Five",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes separate facts from a stated opinion."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-TWEETS-EN",
+        "title": "Posts about Water Week",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_infographic",
+        "reason": "Thread of posts with handles, replies and an embedded infographic description; questions assess both registers and infographic values."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-MAP-EN",
+        "title": "Directions to the sports day",
+        "genre": "map",
+        "from": null,
+        "to": "map_with_directions",
+        "reason": "Original map description plus numbered route directions; linked questions assess spatial relationships and sequence."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-FLYER-EN",
+        "title": "Flyer: Spring Fun Run",
+        "genre": "notice",
+        "from": null,
+        "to": "event_flyer",
+        "reason": "Fundraising event invitation with date, location, entry conditions and registration."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-GRAPH-EN",
+        "title": "Bar graph (described in words): Learners' favourite sports",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Explicit bar graph description with four categories and exact counts."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T1-WIND-EN",
+        "title": "Poem: Wind in the Karoo",
+        "genre": "poetry",
+        "from": null,
+        "to": "typographic_poem",
+        "reason": "Intentional spacing in s l o w l y is explicitly assessed; preserve whitespace and line breaks."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T1-RESEARCH-STEPS-EN",
+        "title": "Information text: Steps in a research project",
+        "genre": "instructions",
+        "from": null,
+        "to": "research_procedure",
+        "reason": "Seven imperative research steps and a plagiarism warning; linked prompts assess the procedure, despite the information-text title."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T1-SPEECH-EN",
+        "title": "A speech at the school assembly",
+        "genre": "speech",
+        "from": null,
+        "to": "persuasive_speech",
+        "reason": "Formal assembly greeting, evidence, argument and call to action."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T2-TVNEWS-EN",
+        "title": "Television news report (the script)",
+        "genre": "broadcast",
+        "from": null,
+        "to": "television_news_script",
+        "reason": "Presenter and reporter dialogue, on-screen descriptions and news ticker distinguish TV news from radio or stage drama."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T2-SURVEY-EN",
+        "title": "School library survey",
+        "genre": "form",
+        "from": null,
+        "to": "survey_questionnaire",
+        "reason": "Anonymous survey with tick boxes and open response; questions contrast it with membership application."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-BAOBAB-EN",
+        "title": "Research notes: The baobab tree",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes with facts, opinions and a reliability check."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T3-BOOKDRIVE-EN",
+        "title": "Posts about the Big Book Drive",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_infographic",
+        "reason": "Social-media posts include an embedded progress infographic; preserve cumulative counts and goal."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-SEAVIEW-EN",
+        "title": "Map of Gullrock village (described in words)",
+        "genre": "map",
+        "from": null,
+        "to": "map_description",
+        "reason": "Original compass, street relationships and symbol key directly assessed."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-PIE-EN",
+        "title": "Pie chart (described in words): How learners get to school",
+        "genre": "data",
+        "from": null,
+        "to": "pie_chart",
+        "reason": "Explicit pie-chart description with exact totals and proportions."
+      },
+      {
+        "id": "ENGHL-G7-CORE-T4-EMAIL-EN",
+        "title": "Email: A request to the principal",
+        "genre": "email",
+        "from": null,
+        "to": "formal_request_email",
+        "reason": "Formal email headers, request, reasons and deadline; linked questions assess register and subject line."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T1-MAGAZINE-EN",
+        "title": "Too much screen time?",
+        "genre": "information",
+        "from": null,
+        "to": "opinion_article",
+        "reason": "Informational article with a stated personal viewpoint, but neither the stored text nor linked prompts identify a magazine. Use neutral article presentation; do not invent a publication, issue or date."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T2-POSTER-EN",
+        "title": "Poster: Stop bullying!",
+        "genre": "notice",
+        "from": null,
+        "to": "advocacy_poster",
+        "reason": "Anti-bullying awareness poster gives action advice, slogan and support number; not commercial or an event announcement."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T2-FORM-EN",
+        "title": "School sports registration form",
+        "genre": "form",
+        "from": null,
+        "to": "sports_registration_form",
+        "reason": "Registration fields, sport selection and parental permission; render static fictional content only."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-RESEARCH-EN",
+        "title": "Research notes: Penguins of Boulders Beach",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes and research question about African penguins."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-INFOGRAPHIC-EN",
+        "title": "Infographic: Save electricity at home",
+        "genre": "infographic",
+        "from": null,
+        "to": "infographic_with_social_post",
+        "reason": "Instructional infographic tips followed by a distinct attributed social-media engagement post; both are assessed."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-MAP-EN",
+        "title": "Map of the town centre (described in words)",
+        "genre": "map",
+        "from": null,
+        "to": "map_description",
+        "reason": "Spatial map description with compass orientation and named roads; linked prompts assess relationships."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-EMAIL-EN",
+        "title": "Email to a pen pal",
+        "genre": "email",
+        "from": null,
+        "to": "informal_email",
+        "reason": "Friendly pen-pal email with informal greeting and sign-off; linked prompts assess register."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-GRAPH-EN",
+        "title": "Graph (described in words): Rainfall in Durban",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Explicit bar graph with four rainfall values."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T1-RESEARCH-STEPS-EN",
+        "title": "How to do a research project",
+        "genre": "instructions",
+        "from": null,
+        "to": "research_procedure",
+        "reason": "Numbered research steps and an explicitly labelled opinion tip; linked questions distinguish order and opinion."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T2-LIBRARY-FORM-EN",
+        "title": "Library membership application form",
+        "genre": "form",
+        "from": null,
+        "to": "membership_application",
+        "reason": "Explicit application sections, required fields and parent consent; static fictional reading only."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-RESEARCH-BAOBAB-EN",
+        "title": "Research notes: The baobab tree",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Source-labelled notes and research question; fact and opinion distinguished."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T3-POSTS-WATER-EN",
+        "title": "Posts on a town's social media page",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_notice_and_advert",
+        "reason": "Three posts use different registers and functions: official notice, complaint and promotional response. Preserve all three in original order."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-MAP-VILLAGE-EN",
+        "title": "Map of a village and directions to the clinic",
+        "genre": "map",
+        "from": null,
+        "to": "map_with_directions",
+        "reason": "Explicit map description and separately headed directions; both assessed, including the speaker's opinion."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-PIE-TRAVEL-EN",
+        "title": "Pie chart (described in words): How learners travel to school",
+        "genre": "data",
+        "from": null,
+        "to": "pie_chart",
+        "reason": "Explicit pie chart with fractions and total of 200; do not add computed quantities absent from the passage."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-FLYER-CLEANUP-EN",
+        "title": "Flyer: Community clean-up day",
+        "genre": "notice",
+        "from": null,
+        "to": "event_flyer",
+        "reason": "Event invitation with time, place, supplies and conditions."
+      },
+      {
+        "id": "ENGFAL-G7-CORE-T4-LINE-TEMP-EN",
+        "title": "Line graph (described in words): Temperature on one day",
+        "genre": "data",
+        "from": null,
+        "to": "line_graph",
+        "reason": "Explicit time-series line graph; retain exact temperatures and times."
+      },
+      {
+        "id": "ENGFAL-G7-WRITTEN-T4-SUMMARY-EN",
+        "title": "Email: Beach clean-up",
+        "genre": "email",
+        "from": null,
+        "to": "event_invitation_email",
+        "reason": "Email requesting participation in supervised beach clean-up, with safety rules and consent deadline."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T1-TOESPRAAK-AF",
+        "title": "Toespraak deur die hoofleier",
+        "genre": "speech",
+        "from": null,
+        "to": "persuasive_speech",
+        "reason": "Speech addresses listeners and argues for action."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T2-PLAKKAAT-AF",
+        "title": "Plakkaat",
+        "genre": "advertisement",
+        "from": null,
+        "to": "advertising_poster",
+        "reason": "Paid club membership promotion with persuasive claims."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T2-VORM-AF",
+        "title": "Hoe om 'n aansoekvorm in te vul",
+        "genre": "instructions",
+        "from": null,
+        "to": "form_completion_instructions",
+        "reason": "Numbered directions about completing a form, not a form itself."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-NAVORSING-AF",
+        "title": "Navorsingsnotas: Die radiodrama (breinkaart)",
+        "genre": "mindmap",
+        "from": null,
+        "to": "mind_map_notes",
+        "reason": "Source explicitly has a central topic and four labelled branches; linked questions directly assess the mindmap structure and branch placement. Use mindmap primary genre, not generic information."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-TWIETS-AF",
+        "title": "Twiets van die munisipaliteit",
+        "genre": "social_media",
+        "from": null,
+        "to": "posts_with_notice_and_reply",
+        "reason": "Timestamped notice, advice, complaint, reply and update."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-KAART-AF",
+        "title": "Kaart van die natuurreservaat, in woorde",
+        "genre": "map",
+        "from": null,
+        "to": "map_description",
+        "reason": "Map described through routes, directions, symbols and seasonal restrictions."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-STROOIBILJET-AF",
+        "title": "Strooibiljet",
+        "genre": "notice",
+        "from": null,
+        "to": "event_flyer",
+        "reason": "Event invitation with venue, time, offers and fundraising purpose."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-GRAFIEK-AF",
+        "title": "Opname: Hoe ons Graad 7's tuis lees (staafgrafiek in woorde)",
+        "genre": "data",
+        "from": null,
+        "to": "bar_graph",
+        "reason": "Explicit bar graph with values and labels."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-GEDIG-AF",
+        "title": "Die wind",
+        "genre": "poetry",
+        "from": null,
+        "to": "typographic_poem",
+        "reason": "Letter spacing and capitalisation are meaningful and explicitly assessed."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T3-VOLKSVERHALE-AF",
+        "title": "Navorsingsnotas: Volksverhale",
+        "genre": "information",
+        "from": null,
+        "to": "research_notes",
+        "reason": "Notes distinguish explanation from personal opinion."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-KENNISGEWING-AF",
+        "title": "Kennisgewing",
+        "genre": "notice",
+        "from": null,
+        "to": "meeting_notice",
+        "reason": "Meeting announcement includes attendance instructions."
+      },
+      {
+        "id": "AFRHL-G7-CORE-T4-EPOS-AF",
+        "title": "E-pos",
+        "genre": "email",
+        "from": null,
+        "to": "formal_request_email",
+        "reason": "Formal salutation, subject, request and closing."
+      },
+      {
+        "id": "AFRHL-G7-WRITTEN-OPSOM-VORM-AF",
+        "title": "Hoe vul jy 'n vorm reg in?",
+        "genre": "instructions",
+        "from": null,
+        "to": "form_completion_instructions",
+        "reason": "Procedural guidance rather than a fillable form."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T1-ARTIKEL-AF",
+        "title": "Skermtyd: is dit regtig so sleg?",
+        "genre": "magazine",
+        "from": null,
+        "to": "opinion_article",
+        "reason": "Explicit magazine byline and reasoned personal viewpoint; retain magazine primary genre."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T2-PLAKKAAT-AF",
+        "title": "Advertensie: SUPERSAP",
+        "genre": "advertisement",
+        "from": null,
+        "to": "advertising_poster",
+        "reason": "Product promotion with explicit visual layout, persuasive claims and small-print disclaimer."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T2-VORM-AF",
+        "title": "Aansoekvorm: Skoolkoor",
+        "genre": "form",
+        "from": null,
+        "to": "membership_application",
+        "reason": "Structured choir membership application with fields, options and parental consent; reading only."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T3-VOLKSVERHAAL-AF",
+        "title": "Die jakkals en die wolf se stryd oor die vis",
+        "genre": "story",
+        "from": "folktale",
+        "to": "fable",
+        "reason": "Talking animals and a concluding moral; linked revision question expressly identifies fable."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T3-INFOGRAFIKA-AF",
+        "title": "Infografika: Water in Suid-Afrika",
+        "genre": "mixed",
+        "from": null,
+        "to": "infographic_with_social_post",
+        "reason": "Questions assess both the infographic and the distinct attributed tweet. Use the established mixed-text primary genre, preserving the two source components."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T4-KAART-AF",
+        "title": "Kaart van die skoolkamp",
+        "genre": "mixed",
+        "from": null,
+        "to": "map_description_with_rules",
+        "reason": "Questions separately assess map orientation and the explicitly headed KAMPREËLS block. Use mixed primary genre; preserve both."
+      },
+      {
+        "id": "AFRFAL-G7-CORE-T4-EPOS-AF",
+        "title": "E-pos",
+        "genre": "email",
+        "from": null,
+        "to": "formal_request_email",
+        "reason": "Formal request with sender, recipient, subject and attachment label."
+      },
+      {
+        "id": "AFRFAL-G7-WRITTEN-OPSOM-AANSLUITVORM-AF",
+        "title": "Hoe vul jy 'n aansluitingsvorm in?",
+        "genre": "instructions",
+        "from": null,
+        "to": "form_completion_instructions",
+        "reason": "Instructional guidance, not an actual form."
+      },
+      {
+        "id": "AFRFAL-G7-WRITTEN-OPSOM-NOTULE-AF",
+        "title": "Hoe skryf jy 'n notule?",
+        "genre": "instructions",
+        "from": null,
+        "to": "minutes_writing_instructions",
+        "reason": "Explains how to write minutes rather than presenting minutes themselves."
+      }
+    ],
+    "questionContentFlags": {
+      "AFRHL-G2-CORE-WATER-AF": [
+        {
+          "note": "The source says reënwater is collected in an emmer, but one linked question resolves to blikkie. Verify actual question ID and marking separately."
+        }
+      ],
+      "ENGHL-G3-CORE-HELP-EN": [
+        {
+          "note": "The question 'Which question does Aaliyah ask twice?' resolves to 'Who will...?', but the source questions are 'Who will help me?' and 'Who wants tea?'. Review separately; no marking change."
+        }
+      ],
+      "ENGFAL-G6-CORE-T4-INSTR-SPEKBOOM-EN": [
+        {
+          "note": "ENGFAL-G6-T4-02-02-Q7: prompt compares the spekboom instructions to Lerato's party directions, but the actual Grade 6 ENGFAL party directions are titled Directions to Sophie's party. Review name consistency separately; no source or marking change."
+        }
+      ],
+      "ENGHL-G7-CORE-T3-POEM-EN": [
+        {
+          "note": "ENGHL-G7-T3-02-01-Q8: City Night has six lines with three rhyming pairs (aabbcc); keyed answer says each pair rhymes (aabb). The prose description is correct but the notation omits the final pair. Review separately; no marking change."
+        }
+      ],
+      "AFRHL-G7-CORE-T1-GEDIG-AF": [
+        {
+          "note": "AFRHL-G7-T1-02-02-Q1: asks which line repeats in every stanza, but the final stanza changes 'die son is op' to 'die son kom op'. Written companion W2 correctly says '(amper) herhaal'. Review wording separately; no source or marking change."
+        }
+      ],
+      "AFRHL-G7-CORE-T4-GRAFIEK-AF": [
+        {
+          "note": "AFRHL-G7-T4-02-04-W1 calls 14/32 the majority (largest category, not a majority); Q3 and W1 imply daily reading frequency, but the survey asks what learners read most at home. Review separately."
+        }
+      ],
+      "AFRHL-G7-CORE-T4-KENNISGEWING-AF": [
+        {
+          "note": "AFRHL-G7-T4-02-02-Q8 compares this notice with the separate Ekoklub minutes. Verify both passages are available at question time; no source or marking change."
+        }
+      ]
+    },
+    "remainingGrades": []
+  }
+}

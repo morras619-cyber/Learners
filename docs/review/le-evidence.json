@@ -1,0 +1,852 @@
+{
+  "asOf": "e8130bd",
+  "asOfDate": "2026-12-26",
+  "files": {
+    "e2e/activities.spec.ts": {
+      "commit": "d20087d",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "e2e/calendar.spec.ts": {
+      "commit": "fb54586",
+      "date": "2026-12-06",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/children.spec.ts": {
+      "commit": "b62ddee",
+      "date": "2026-12-03",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/curriculum.spec.ts": {
+      "commit": "c7ac78c",
+      "date": "2026-12-23",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/dashboard.spec.ts": {
+      "commit": "c7ac78c",
+      "date": "2026-12-23",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/devices.spec.ts": {
+      "commit": "bc629e8",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "e2e/full-journey.spec.ts": {
+      "commit": "5baa0fc",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "e2e/intelligent-home.spec.ts": {
+      "commit": "dc84f8c",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "e2e/le-parent.spec.ts": {
+      "commit": "45669cd",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "e2e/parent-account.spec.ts": {
+      "commit": "0d3c9f1",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "e2e/pizza-shop.spec.ts": {
+      "commit": "5baa0fc",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "e2e/privacy.spec.ts": {
+      "commit": "c7ac78c",
+      "date": "2026-12-23",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/security.spec.ts": {
+      "commit": "0ef2596",
+      "date": "2026-12-03",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/stage41.spec.ts": {
+      "commit": "1e5e352",
+      "date": "2026-12-22",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/stage46.spec.ts": {
+      "commit": "d5aae7a",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/stage47.spec.ts": {
+      "commit": "c07896b",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/study-plan.spec.ts": {
+      "commit": "7d6f2bd",
+      "date": "2026-12-06",
+      "green": "same",
+      "integration": "same"
+    },
+    "e2e/teaching-journey.spec.ts": {
+      "commit": "d20087d",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "e2e/young-readers.spec.ts": {
+      "commit": "997b0e0",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "mobile/tests/api-contract.test.cjs": {
+      "commit": "9fda941",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "mobile/tests/childScreens.test.cjs": {
+      "commit": "d20087d",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "mobile/tests/journeyCards.test.cjs": {
+      "commit": "931bf30",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "mobile/tests/parentArea.test.cjs": {
+      "commit": "7f16eec",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "mobile/tests/pizza-bridge.test.cjs": {
+      "commit": "4768d9d",
+      "date": "2026-12-18",
+      "green": "same",
+      "integration": "same"
+    },
+    "mobile/tests/planView.test.cjs": {
+      "commit": "9fda941",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "mobile/tests/practiceExam.test.cjs": {
+      "commit": "955f480",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "mobile/tests/topicSteps.test.cjs": {
+      "commit": "931bf30",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "mobile/tests/tutorFlow.test.cjs": {
+      "commit": "9d7d73d",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "scripts/build/pizza-game.test.ts": {
+      "commit": "24e3e0f",
+      "date": "2026-12-26",
+      "green": "same",
+      "integration": "new"
+    },
+    "scripts/review/le-trace.test.ts": {
+      "commit": "a5629bb",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "scripts/review/le4-exam-analysis.test.ts": {
+      "commit": "b332c1d",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "scripts/review/le5-review-times.test.ts": {
+      "commit": "b41829e",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/app/account/children/[childId]/learning/bilingual.db.test.ts": {
+      "commit": "fa9dd1a",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/app/account/children/[childId]/progress/overview.test.ts": {
+      "commit": "45669cd",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/app/account/parent-language.db.test.ts": {
+      "commit": "45669cd",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/app/kids/calendar/calendar-study.db.test.ts": {
+      "commit": "f3e2599",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/app/kids/home/grade-groups.db.test.ts": {
+      "commit": "87d7b95",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/app/kids/home/open-invitation.db.test.ts": {
+      "commit": "8a092c6",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/app/kids/practice/challenge-rests.db.test.ts": {
+      "commit": "0f3ed02",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/app/kids/world/pizza/after-game.db.test.ts": {
+      "commit": "f432493",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/authorization.db.test.ts": {
+      "commit": "6bd83b0",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/components/kids/tutor-buddy.test.ts": {
+      "commit": "5c6ce2a",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "src/curriculum/cra-inactive.test.ts": {
+      "commit": "f3d8695",
+      "date": "2026-12-17",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/dashboard/parent-progress.db.test.ts": {
+      "commit": "45669cd",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/dashboard/parent-progress.test.ts": {
+      "commit": "45669cd",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/exams/after-test.db.test.ts": {
+      "commit": "5509e6c",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/exams/blueprints.test.ts": {
+      "commit": "5ba0695",
+      "date": "2026-12-06",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/exams/centre.db.test.ts": {
+      "commit": "8ca76bf",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/exams/exam-paper.test.ts": {
+      "commit": "daaded0",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "src/exams/own-work.db.test.ts": {
+      "commit": "295dc85",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/exams/practice-exam.db.test.ts": {
+      "commit": "8ca76bf",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/exams/practice-test.db.test.ts": {
+      "commit": "1ad323b",
+      "date": "2026-12-06",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/exams/readiness.test.ts": {
+      "commit": "5509e6c",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/exams/ready.db.test.ts": {
+      "commit": "bdb1d70",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/exams/written-answers.db.test.ts": {
+      "commit": "b5170d4",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/games/pizza/check-rests.db.test.ts": {
+      "commit": "0d3c9f1",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/games/pizza/decor.test.ts": {
+      "commit": "dc83368",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "src/games/pizza/game.db.test.ts": {
+      "commit": "c6161e1",
+      "date": "2026-12-22",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/games/pizza/kitchen.test.ts": {
+      "commit": "4768d9d",
+      "date": "2026-12-18",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/games/pizza/orders.test.ts": {
+      "commit": "6d0c217",
+      "date": "2026-12-18",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/guards.test.ts": {
+      "commit": "f3e2599",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/homework/homework.db.test.ts": {
+      "commit": "c15d661",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/homework/homework.test.ts": {
+      "commit": "14e916a",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/homework/kinds.test.ts": {
+      "commit": "8867c1e",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "src/homework/own-answer.test.ts": {
+      "commit": "75ece13",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "src/i18n/invitations/library.test.ts": {
+      "commit": "c468f35",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "src/i18n/parent/phone-words.test.ts": {
+      "commit": "45669cd",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/i18n/phone-plan-words.test.ts": {
+      "commit": "9fda941",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/learning/brain-after-teaching.test.ts": {
+      "commit": "21ae877",
+      "date": "2026-12-20",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/brain.test.ts": {
+      "commit": "2d5dd30",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/b51-d3-d5.test.ts": {
+      "commit": "b8b0437",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/b51-demo.engine-regression.test.ts": {
+      "commit": "d0e53c5",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/b51-learners.engine-regression.test.ts": {
+      "commit": "e19ece9",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/b51-routes.engine-regression.test.ts": {
+      "commit": "996d106",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/b51-slice1-checks.test.ts": {
+      "commit": "c5a0bd6",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/b51-slice1.db.test.ts": {
+      "commit": "204041b",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/b51-slice1.engine-regression.test.ts": {
+      "commit": "996d106",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/chronology.test.ts": {
+      "commit": "b12f6ea",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/corrected-checks.test.ts": {
+      "commit": "0e80d40",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/default-known-defects.engine-regression.test.ts": {
+      "commit": "3c17b49",
+      "date": "2026-12-24",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/default.db.test.ts": {
+      "commit": "3c17b49",
+      "date": "2026-12-24",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/demo-family.engine-regression.test.ts": {
+      "commit": "e19ece9",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/known-defects-guard.db.test.ts": {
+      "commit": "c4b1f5a",
+      "date": "2026-12-24",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/newer.engine-regression.test.ts": {
+      "commit": "af81105",
+      "date": "2026-12-22",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine-regression/practice-block-cases.test.ts": {
+      "commit": "88cfc72",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/choose.test.ts": {
+      "commit": "f5538c1",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/delivery.test.ts": {
+      "commit": "9760ac3",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/earlier-first.db.test.ts": {
+      "commit": "1694b16",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/history.db.test.ts": {
+      "commit": "c5a0bd6",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/parent-update.db.test.ts": {
+      "commit": "21da423",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/parent-update.test.ts": {
+      "commit": "623a091",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/participation.db.test.ts": {
+      "commit": "b8b0437",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/policy-second-review.test.ts": {
+      "commit": "57e78de",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/practice-stop.db.test.ts": {
+      "commit": "c6d0e92",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/learning/engine/b51/stop.db.test.ts": {
+      "commit": "1694b16",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/engine/b51/transfer.db.test.ts": {
+      "commit": "f7c8eeb",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/fractions-brain.db.test.ts": {
+      "commit": "2d5dd30",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/guided-journey.db.test.ts": {
+      "commit": "af81105",
+      "date": "2026-12-22",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/independence.test.ts": {
+      "commit": "4f1c52b",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/planner/b51-holds.db.test.ts": {
+      "commit": "daaded0",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/learning/planner/home.db.test.ts": {
+      "commit": "61d1214",
+      "date": "2026-12-24",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/planner/home.test.ts": {
+      "commit": "c468f35",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/learning/planner/next-topic.db.test.ts": {
+      "commit": "1f910cb",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/learning/planner/plan.test.ts": {
+      "commit": "1f910cb",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/learning/planner/planner.db.test.ts": {
+      "commit": "a6169b7",
+      "date": "2026-12-24",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/planner/study-holds.db.test.ts": {
+      "commit": "e901763",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/planner/subject-page.db.test.ts": {
+      "commit": "08fe21a",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/learning/planner/terms.db.test.ts": {
+      "commit": "f3e2599",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "new"
+    },
+    "src/learning/timing-is-not-evidence.db.test.ts": {
+      "commit": "4bc6769",
+      "date": "2026-12-24",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/learning/why.test.ts": {
+      "commit": "4094825",
+      "date": "2026-12-22",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/calendar.db.test.ts": {
+      "commit": "fb54586",
+      "date": "2026-12-06",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/calm-rewards.db.test.ts": {
+      "commit": "2f6c4e1",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/lib/child-data.db.test.ts": {
+      "commit": "00671a3",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/class-topics.db.test.ts": {
+      "commit": "b58ec80",
+      "date": "2026-12-04",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/config.b51.test.ts": {
+      "commit": "d779273",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/config.test.ts": {
+      "commit": "fcf8952",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/lib/day-kind.test.ts": {
+      "commit": "f3e2599",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/lib/grade-year.db.test.ts": {
+      "commit": "b0b3444",
+      "date": "2026-12-24",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/holidays.db.test.ts": {
+      "commit": "911b1a6",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/mobile-calendar.db.test.ts": {
+      "commit": "abc7816",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/lib/mobile-challenges.db.test.ts": {
+      "commit": "97b1766",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/mobile-curriculum.db.test.ts": {
+      "commit": "42045e4",
+      "date": "2026-12-12",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/mobile-family-journey.db.test.ts": {
+      "commit": "f3dea5a",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/lib/mobile-family-languages.db.test.ts": {
+      "commit": "f3dea5a",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/lib/mobile-family-screens.db.test.ts": {
+      "commit": "bae75ad",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/lib/mobile-family-young.db.test.ts": {
+      "commit": "f3dea5a",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/lib/mobile-p1.db.test.ts": {
+      "commit": "7ec473d",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/mobile-parent.db.test.ts": {
+      "commit": "5d07ed2",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/lib/mobile-practice.db.test.ts": {
+      "commit": "3a14332",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/lib/mobile-same-as-web.db.test.ts": {
+      "commit": "c7c0f96",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/lib/mobile-welcome.db.test.ts": {
+      "commit": "2addaaa",
+      "date": "2026-12-22",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/phone-link.db.test.ts": {
+      "commit": "890751b",
+      "date": "2026-12-07",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/study-brain.db.test.ts": {
+      "commit": "fa2855e",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/study-plan.test.ts": {
+      "commit": "e901763",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/study.db.test.ts": {
+      "commit": "3900d6f",
+      "date": "2026-12-08",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/lib/test-scope.db.test.ts": {
+      "commit": "5509e6c",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/notifications/notify.db.test.ts": {
+      "commit": "52e9e94",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/practice/child-progress.db.test.ts": {
+      "commit": "d870f38",
+      "date": "2026-12-26",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/practice/session-end.db.test.ts": {
+      "commit": "f82a5c5",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
+    },
+    "src/questions/ls-holds.db.test.ts": {
+      "commit": "988ff51",
+      "date": "2026-12-22",
+      "green": "same",
+      "integration": "same"
+    },
+    "src/questions/marking-lock.test.ts": {
+      "commit": "5fd6866",
+      "date": "2026-12-12",
+      "green": "same",
+      "integration": "same"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "item": 1,
+  "case": "S05-dec-mixed",
+  "difficulty": "DEC-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 2,
+  "case": "S07-language-g7",
+  "difficulty": "LANG-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 3,
+  "case": "S06-language-g4",
+  "difficulty": "LANG-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 4,
+  "case": "S06-language-g4",
+  "difficulty": "WP-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 5,
+  "case": "S18-ruler-resolved",
+  "difficulty": "MEAS-001",
+  "X": "engine",
+  "Y": "expected"
+ },
+ {
+  "item": 6,
+  "case": "S11-pv-under-sub",
+  "difficulty": "SUB-001",
+  "X": "expected",
+  "Y": "engine"
+ },
+ {
+  "item": 7,
+  "case": "S03-pv-mixed",
+  "difficulty": "PV-001",
+  "X": "expected",
+  "Y": "engine"
+ }
+]

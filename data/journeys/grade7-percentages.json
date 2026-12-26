@@ -1,0 +1,521 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade7-percentages",
+    "label": "Grade 7 percentages of amounts and percentage increase or decrease, skill gaps only (DRAFT, for teacher review)",
+    "grades": [7],
+    "poolVersion": "j7-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G7-T1-03",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 7",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_7.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'. Whether the retention covers Senior Phase Mathematics is open (open question 285)."
+  },
+  "note": "DRAFT, for teacher review (Term 1 batch 2, data-driven journey, 22 December 2026). One skill gap from Grade 7 Term 1 'Common fractions' (2023/24 ATP Grade 7, Term 1, p.1: 'Calculate percentage increase or decrease of whole numbers'; 'Solve problems in contexts involving percentages'), with fractions of whole numbers (p.1) as the earlier skill, which has its own lessons A and B. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Simple interest (p.1, financial contexts) is tagged for transfer: the journey's teaching and checks never use it. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
+  "skills": [
+    {
+      "code": "PCT7-CHANGE",
+      "kind": "target",
+      "gradeLabel": "Grade 7",
+      "name": "Percentages of amounts and percentage increase or decrease",
+      "description": "Finds a percentage of a whole-number amount (20% of R450) and increases or decreases an amount by a percentage (R450 up by 20% is R540), by finding 10% first or by writing the percentage as a fraction.",
+      "childName": "Percentages of amounts",
+      "childNameAf": "Persentasies van bedrae",
+      "objectiveCodes": ["G7-T1-03-08", "G7-T1-03-10", "G7-T1-03-07"],
+      "earlier": ["FRA7-OF"],
+      "learnAfter": [],
+      "workOnNext": "Percentages of amounts: 10% is the amount divided by 10; build other percentages from it (20% = 2 × 10%), or write the percentage as a fraction (25% = 1/4). For an increase add the part; for a decrease subtract it.",
+      "tryTogether": "Look at a sale sign (for example 20% off R450). Work out 10%, then 20%, then the sale price. Check by writing 20% as 1/5.",
+      "source": {
+        "page": 1,
+        "quote": "Calculate percentage increase or decrease of whole numbers"
+      },
+      "range": {
+        "max": 9000,
+        "basis": "2023/24 ATP Grade 7 Term 1 p.1: 'Calculate percentage increase or decrease of whole numbers' and 'Solve problems in contexts involving percentages': amounts to 5 000 increased by at most 75% (the question-template file's own settings)."
+      },
+      "transfer": [
+        {
+          "form": "j-g7-interest",
+          "note": "Simple interest over several years: a new financial application of percentages (ATP p.1 financial contexts) that the journey's teaching and checks never use."
+        }
+      ]
+    },
+    {
+      "code": "FRA7-OF",
+      "kind": "earlier",
+      "gradeLabel": "Grade 7 (common fractions, Term 1)",
+      "name": "Fractions of whole numbers",
+      "description": "Finds a fraction of a whole number (3/4 of 24, 2/5 of 350) by dividing by the denominator and multiplying by the numerator, and writes fractions in simplest or equivalent forms.",
+      "childName": "Fractions of amounts",
+      "childNameAf": "Breuke van bedrae",
+      "objectiveCodes": ["G7-T1-03-09", "G7-T1-03-05", "G7-T1-03-06"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Fractions of amounts: divide by the denominator to find one part, then multiply by the numerator. 3/4 of 24: 24 ÷ 4 = 6, then 3 × 6 = 18.",
+      "tryTogether": "Share 24 sweets (or beans) into 4 equal groups. How many in 3 of the groups? That is 3/4 of 24.",
+      "source": {
+        "page": 1,
+        "quote": "Solve problems in contexts involving common fractions and mixed numbers, including grouping and sharing; and finding fractions of whole numbers"
+      },
+      "range": {
+        "max": 1000,
+        "basis": "2023/24 ATP Grade 7 Term 1 p.1: 'finding fractions of whole numbers'; amounts to 1 000 (the question-template file's own setting)."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g7-pct-of",
+      "skill": "PCT7-CHANGE",
+      "category": "procedural",
+      "objectiveCode": "G7-T1-03-08",
+      "template": "percent-of",
+      "params": {
+        "percents": [10, 20, 25, 50],
+        "max": 2000,
+        "change": false
+      },
+      "hint": {
+        "en": "Find 10% first, or write the percentage as a fraction.",
+        "af": "Kry eers 10%, of skryf die persentasie as 'n breuk."
+      },
+      "worked": "percent-of"
+    },
+    {
+      "id": "j-g7-pct-change",
+      "skill": "PCT7-CHANGE",
+      "category": "application",
+      "objectiveCode": "G7-T1-03-08",
+      "template": "percent-of",
+      "params": {
+        "percents": [5, 10, 20, 25, 50],
+        "max": 2000,
+        "change": true
+      },
+      "hint": {
+        "en": "Find the percentage of the amount first. Then add it for an increase, or subtract it for a decrease.",
+        "af": "Kry eers die persentasie van die bedrag. Tel dit dan by vir 'n verhoging, of trek dit af vir 'n verlaging."
+      },
+      "worked": "percent-change",
+      "only": "change",
+      "beyondLink": "Only increase and decrease questions are kept (review N4): the new amount after an increase can be above the template file's sample answers; the starting amounts stay in the linked range."
+    },
+    {
+      "id": "j-g7-fp",
+      "skill": "PCT7-CHANGE",
+      "category": "conceptual",
+      "objectiveCode": "G7-T1-03-07",
+      "template": "fraction-decimal-percent",
+      "params": {
+        "pairs": ["fp"],
+        "denominators": [2, 4, 5, 10, 20, 25, 50, 100]
+      },
+      "hint": {
+        "en": "Percent means out of 100.",
+        "af": "Persent beteken uit 100."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g7-pct-check",
+      "skill": "PCT7-CHANGE",
+      "category": "procedural",
+      "objectiveCode": "G7-T1-03-08",
+      "template": "percent-of",
+      "params": {
+        "percents": [5, 15, 30, 40],
+        "max": 2000,
+        "change": false
+      },
+      "hint": {
+        "en": "Find 10% first, or write the percentage as a fraction.",
+        "af": "Kry eers 10%, of skryf die persentasie as 'n breuk."
+      },
+      "use": "recheck",
+      "worked": "percent-of"
+    },
+    {
+      "id": "j-g7-pct-problems",
+      "skill": "PCT7-CHANGE",
+      "category": "application",
+      "objectiveCode": "G7-T1-03-10",
+      "template": "percent-of",
+      "params": {
+        "percents": [10, 12, 15, 20, 25, 40, 75],
+        "max": 5000,
+        "change": true
+      },
+      "hint": {
+        "en": "Find the percentage of the amount first. Then add it for an increase, or subtract it for a decrease.",
+        "af": "Kry eers die persentasie van die bedrag. Tel dit dan by vir 'n verhoging, of trek dit af vir 'n verlaging."
+      },
+      "use": "recheck",
+      "worked": "percent-change",
+      "only": "change",
+      "beyondLink": "Only increase and decrease questions are kept (review N4): the new amount after an increase can be above the template file's sample answers; the starting amounts stay in the linked range."
+    },
+    {
+      "id": "j-g7-interest",
+      "skill": "PCT7-CHANGE",
+      "category": "application",
+      "objectiveCode": "G7-T1-03-10",
+      "template": "simple-interest",
+      "params": {
+        "maxAmount": 5000,
+        "maxYears": 3
+      },
+      "hint": {
+        "en": "Work out the interest for one year, then multiply by the number of years.",
+        "af": "Bereken die rente vir een jaar, en vermenigvuldig dan met die aantal jare."
+      },
+      "use": "recheck",
+      "beyondLink": "Simple interest is linked to G7-T1-01-06 (financial contexts) in the question-template file; it is filed here as a percentage problem in context for the transfer check."
+    },
+    {
+      "id": "j-g7-frac-of",
+      "skill": "FRA7-OF",
+      "category": "procedural",
+      "objectiveCode": "G7-T1-03-09",
+      "template": "fraction-of",
+      "params": {
+        "denominators": [2, 3, 4, 5, 6, 8, 10],
+        "max": 1000
+      },
+      "hint": {
+        "en": "Divide by the denominator, then multiply by the numerator.",
+        "af": "Deel deur die noemer, vermenigvuldig dan met die teller."
+      }
+    },
+    {
+      "id": "j-g7-frac-of-check",
+      "skill": "FRA7-OF",
+      "category": "procedural",
+      "objectiveCode": "G7-T1-03-09",
+      "template": "fraction-of",
+      "params": {
+        "denominators": [3, 4, 5, 10],
+        "max": 600
+      },
+      "hint": {
+        "en": "Divide by the denominator, then multiply by the numerator.",
+        "af": "Deel deur die noemer, vermenigvuldig dan met die teller."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g7-simplify",
+      "skill": "FRA7-OF",
+      "category": "conceptual",
+      "objectiveCode": "G7-T1-03-05",
+      "template": "simplify-fraction",
+      "params": {
+        "denominators": [4, 6, 8, 10, 12],
+        "maxFactor": 6
+      },
+      "hint": {
+        "en": "Divide the numerator and the denominator by the same number.",
+        "af": "Deel die teller en die noemer deur dieselfde getal."
+      },
+      "use": "recheck"
+    },
+    {
+      "id": "j-g7-equivalent",
+      "skill": "FRA7-OF",
+      "category": "conceptual",
+      "objectiveCode": "G7-T1-03-06",
+      "template": "equivalent-fraction",
+      "params": {
+        "denominators": [2, 3, 4, 5, 6, 8, 10],
+        "maxFactor": 6
+      },
+      "hint": {
+        "en": "Multiply or divide the numerator and the denominator by the same number.",
+        "af": "Vermenigvuldig of deel die teller en die noemer met dieselfde getal."
+      },
+      "use": "recheck",
+      "picture": "none"
+    }
+  ],
+  "lessonExamples": [
+    "450 ÷ 10",
+    "2 × 45",
+    "450 + 90",
+    "450 − 90",
+    "360 ÷ 4",
+    "360 ÷ 2",
+    "360 − 90",
+    "24 ÷ 4",
+    "3 × 6",
+    "350 ÷ 5",
+    "70 × 2"
+  ],
+  "lessons": [
+    {
+      "skill": "PCT7-CHANGE",
+      "explanation": 1,
+      "representation": "a hundred grid with the percentage coloured",
+      "strategy": "find 10% by dividing by 10, build the percentage from it, then add it (increase) or subtract it (decrease)",
+      "screens": [
+        {
+          "en": "20% means 20 out of every 100: 20 squares of the 100 are coloured.",
+          "af": "20% beteken 20 uit elke 100: 20 van die 100 blokkies is ingekleur.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 20
+          }
+        },
+        {
+          "en": "Work out 20% of R450. First find 10%: 450 ÷ 10 = 45.",
+          "af": "Bereken 20% van R450. Kry eers 10%: 450 ÷ 10 = 45.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 10
+          }
+        },
+        {
+          "en": "20% is 2 lots of 10%: 2 × 45 = 90. So 20% of R450 is R90.",
+          "af": "20% is 2 keer 10%: 2 × 45 = 90. Dus is 20% van R450 gelyk aan R90.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 20
+          }
+        },
+        {
+          "en": "Increase R450 by 20%: add the part, 450 + 90 = 540. The new price is R540.",
+          "af": "Verhoog R450 met 20%: tel die deel by, 450 + 90 = 540. Die nuwe prys is R540.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 20
+          }
+        },
+        {
+          "en": "Decrease R450 by 20%: subtract the part, 450 − 90 = 360. The sale price is R360.",
+          "af": "Verlaag R450 met 20%: trek die deel af, 450 − 90 = 360. Die uitverkoopprys is R360.",
+          "picture": {
+            "kind": "hundredGrid",
+            "coloured": 20
+          }
+        }
+      ]
+    },
+    {
+      "skill": "PCT7-CHANGE",
+      "explanation": 2,
+      "representation": "a table of the calculation with the percentage written as a fraction",
+      "strategy": "write the percentage as a simple fraction (25% = 1/4, 50% = 1/2) and divide the amount by the denominator",
+      "screens": [
+        {
+          "en": "Another way: write the percentage as a fraction. 25% = 25/100 = 1/4.",
+          "af": "Nog 'n manier: skryf die persentasie as 'n breuk. 25% = 25/100 = 1/4."
+        },
+        {
+          "en": "25% of R360 is one quarter of 360: 360 ÷ 4 = 90.",
+          "af": "25% van R360 is een kwart van 360: 360 ÷ 4 = 90.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["360 ÷ 4", "90"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["360 ÷ 4", "90"]]
+          }
+        },
+        {
+          "en": "50% = 1/2, so 50% of R360 is half of 360: 360 ÷ 2 = 180.",
+          "af": "50% = 1/2, dus is 50% van R360 die helfte van 360: 360 ÷ 2 = 180.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["360 ÷ 2", "180"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["360 ÷ 2", "180"]]
+          }
+        },
+        {
+          "en": "Decrease R360 by 25%: 360 − 90 = 270. The new price is R270.",
+          "af": "Verlaag R360 met 25%: 360 − 90 = 270. Die nuwe prys is R270.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["360", "360"],
+              ["−", "−"],
+              ["360 ÷ 4", "90"],
+              ["=", "="],
+              ["", "270"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["360", "360"],
+              ["−", "−"],
+              ["360 ÷ 4", "90"],
+              ["=", "="],
+              ["", "270"]
+            ]
+          }
+        },
+        {
+          "en": "Check: 270 + 90 = 360, the price we started with.",
+          "af": "Kontroleer: 270 + 90 = 360, die prys waarmee ons begin het.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["270", "270"],
+              ["+", "+"],
+              ["90", "90"],
+              ["=", "="],
+              ["", "360"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["270", "270"],
+              ["+", "+"],
+              ["90", "90"],
+              ["=", "="],
+              ["", "360"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FRA7-OF",
+      "explanation": 1,
+      "representation": "rows of dots, one row for each equal part",
+      "strategy": "share the amount into as many equal rows as the denominator, then count the rows the numerator asks for",
+      "screens": [
+        {
+          "en": "Work out 3/4 of 24. Share 24 dots into 4 equal rows.",
+          "af": "Bereken 3/4 van 24. Verdeel 24 kolle in 4 gelyke rye.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 6
+          }
+        },
+        {
+          "en": "Each row is one quarter: 24 ÷ 4 = 6 in each row.",
+          "af": "Elke ry is een kwart: 24 ÷ 4 = 6 in elke ry.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 6
+          }
+        },
+        {
+          "en": "3/4 is three of the four rows: 3 × 6 = 18 in those rows.",
+          "af": "3/4 is drie van die vier rye: 3 × 6 = 18 in daardie rye.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 6
+          }
+        },
+        {
+          "en": "So 3/4 of 24 is 18.",
+          "af": "Dus is 3/4 van 24 gelyk aan 18.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 6
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FRA7-OF",
+      "explanation": 2,
+      "representation": "a table of the two calculations",
+      "strategy": "divide by the denominator, then multiply by the numerator, written as calculations without a picture to count",
+      "screens": [
+        {
+          "en": "Another way for 2/5 of 350: divide by the denominator, 5.",
+          "af": "Nog 'n manier vir 2/5 van 350: deel deur die noemer, 5."
+        },
+        {
+          "en": "350 ÷ 5 = 70. That is one fifth.",
+          "af": "350 ÷ 5 = 70. Dit is een vyfde.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["350 ÷ 5", "70"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["350 ÷ 5", "70"]]
+          }
+        },
+        {
+          "en": "Multiply by the numerator, 2: 70 × 2 = 140.",
+          "af": "Vermenigvuldig met die teller, 2: 70 × 2 = 140.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["70 × 2", "140"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["70 × 2", "140"]]
+          }
+        },
+        {
+          "en": "So 2/5 of 350 is 140.",
+          "af": "Dus is 2/5 van 350 gelyk aan 140.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["350 ÷ 5 × 2", "140"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["350 ÷ 5 × 2", "140"]]
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A builds percentages from 10%; lesson B writes the percentage as a fraction. For 5%, 12% or 15% (in some questions) only lesson A's way works easily: is that acceptable?",
+    "Simple interest is used only as the transfer check (a new financial application). Is it fair to expect it after a percentage journey?",
+    "The 2023/24 Grade 7 ATP is cited; whether it applies in 2026 for Senior Phase Mathematics is open question 285.",
+    "First-language reviewer to confirm all Afrikaans (KABV: 'teller', 'noemer', 'verhoging', 'verlaging').",
+    "The simple-interest template says 'year(s)' / 'jaar' for any number of years (frozen wording; proposal in open question 286).",
+    "Some amounts are small (R8 up by 25%): should Grade 7 percentage questions start at R100?",
+    "Filing (review N5, open question 294): 'x% of y' is filed under G7-T1-03-08 and fraction-percentage equivalence under G7-T1-03-07; both are ATP p.1 prerequisites without codes, and no question asks 03-07's own skill. Right?"
+  ]
+}

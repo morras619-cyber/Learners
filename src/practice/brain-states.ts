@@ -1,0 +1,91 @@
+/**
+ * What the Learning Brain says of a child's skills, in the three states of My Progress, and the
+ * study plan's reading of the same states. Apart from child-progress.ts because the study plan is
+ * loaded by the database import: a change to the pages must not look like a change of content.
+ * Read-only, and only this child's records.
+ */
+import type { learnerOptions } from "@/curriculum/browse";
+import type { Db } from "@/db/client";
+import { checkupTopicIds } from "@/diagnosis/checkup";
+import type { SkillBrain } from "@/learning/brain";
+import { BRAIN_GRADES, fractionsBrain } from "@/learning/fractions-brain";
+
+export type ProgressState = "alone" | "learning" | "unknown";
+
+/** One skill, from the Brain's level. Null: nothing done on it yet. */
+export function skillState(
+  b: Pick<SkillBrain, "activity" | "understanding">,
+): ProgressState | null {
+  const { level, pattern } = b.understanding;
+  if (b.activity.questionsAnswered === 0) return null;
+  if (level === "can_do_alone" || level === "remembers_it")
+    return pattern === "pattern" ? "learning" : "alone";
+  if (level === "getting_it" || pattern === "pattern") return "learning";
+  return "unknown";
+}
+
+type Child = Parameters<typeof learnerOptions>[0] & { id: string; language: string };
+
+/**
+ * LE5.09: how much study time a topic needs, for the topics the Brain knows, in the study plan's
+ * own words (study-plan.ts). No new rule: the same states as My Progress. "difficult" is the
+ * cautious flag the parent's page calls "still needs teaching"; "strong" only when EVERY skill of
+ * the topic is "on my own". A topic with nothing done on it is not in the map: the plan then
+ * reads it as it reads every other topic.
+ */
+export async function brainStudyNeed(
+  db: Db,
+  child: Pick<Child, "id" | "gradeNumber" | "language" | "homeLanguage" | "artForms">,
+  topicIds: readonly string[],
+  opts: { allowDraftContent: boolean; now?: Date },
+) {
+  const out = new Map<
+    string,
+    { evidence: "difficult" | "in_progress" | "strong"; lastPractised: Date | null }
+  >();
+  if (topicIds.length === 0) return out;
+  for (const [topicId, brain] of await brainsOf(db, child, opts, topicIds)) {
+    const states = brain.skills.map(skillState);
+    if (states.every((s) => s === null)) continue;
+    const last = brain.skills
+      .flatMap((s) => (s.activity.lastActive ? [s.activity.lastActive.getTime()] : []))
+      .sort((a, b) => b - a)[0];
+    out.set(topicId, {
+      evidence: brain.skills.some((s, i) => needsTeaching(s, states[i]))
+        ? "difficult"
+        : states.every((s) => s === "alone")
+          ? "strong"
+          : "in_progress",
+      lastPractised: last ? new Date(last) : null,
+    });
+  }
+  return out;
+}
+
+/** The existing cautious flag: a pattern of mistakes over days, never one bad day. */
+export const needsTeaching = (s: Pick<SkillBrain, "understanding">, state: ProgressState | null) =>
+  state === "learning" && s.understanding.pattern === "pattern";
+
+/** The Learning Brain where it is connected: Grade 6 fractions only (founder scope). */
+export async function brainsOf(
+  db: Db,
+  child: Child,
+  opts: { allowDraftContent: boolean; now?: Date },
+  only?: readonly string[],
+) {
+  const out = new Map<string, NonNullable<Awaited<ReturnType<typeof fractionsBrain>>>>();
+  if (!BRAIN_GRADES.includes(child.gradeNumber)) return out;
+  const topics = await db.topic.findMany({
+    where: {
+      id: { in: await checkupTopicIds(db, child, opts.allowDraftContent) },
+      code: "G6-T2-05",
+    },
+    select: { id: true },
+  });
+  for (const { id } of topics) {
+    if (only && !only.includes(id)) continue;
+    const b = await fractionsBrain(db, child, id, opts);
+    if (b) out.set(id, b);
+  }
+  return out;
+}

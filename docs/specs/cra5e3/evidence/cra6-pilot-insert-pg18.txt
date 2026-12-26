@@ -1,0 +1,16 @@
+# run-cra6-pilot-insert.sh, 2026-12-17, local throwaway database after the A2 release-candidate rehearsal (37 migrations + seed). One transaction, always rolled back.
+# The three ERROR lines are deliberate refusal checks: a key with a digit, a cross-subject link, a verified link to an unapproved skill.
+== CRA6 pilot insert check on 18.7, database learners_a2_rehearsal_test (rolled back)
+skills inserted: 10
+links inserted: 25, with a missing source: 0
+still proposed: true
+active curriculum versions: 1
+psql:line 44: ERROR:  new row for relation "learning_skills" violates check constraint "learning_skills_key_check"
+DETAIL:  Failing row contains (2a815b2a-3aa8-45bf-b8f9-6455d9aee581, maths.fractions.grade6, MATH, x digit, x, proposed, null, null, null, null, 2026-12-17 11:20:29.233, null).
+ROLLBACK
+psql:line 45: ERROR:  a learning skill link cannot cross subjects (ENGFAL row, MATH skill)
+ROLLBACK
+psql:line 46: ERROR:  only an approved learning skill can receive a verified link
+ROLLBACK
+ROLLBACK
+after rollback, learning skills: 0

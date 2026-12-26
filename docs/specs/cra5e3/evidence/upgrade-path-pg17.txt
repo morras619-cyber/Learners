@@ -1,0 +1,27 @@
+== 1. Existing database, built by the code before the release candidate (37802ac)
+NOTICE:  database "learners_cra5e3_upgrade_test" does not exist, skipping
+server: 17.12
+migrations before: 35
+PASS  old seed left exactly one active version
+active before: 559efbf3-e522-4649-8696-7f7b8958095e|2026 ATP
+learner/parent rows recorded: 585 lines
+== 2. Upgrade with this checkout (working tree on learners-cra5a-academic-calendar)
+  Applying migration `20270601090000_curriculum_verification`
+  Applying migration `20270601090100_curriculum_activation_guard`
+  The following migration(s) have been applied:
+  All migrations have been successfully applied.
+PASS  migrate deploy applied exactly the two release-candidate migrations
+PASS  after migrate: the active version is still active (the guard only fires on turning active)
+legacy hash: 61442939b2912aa63ba6c1aeb079891b8c1f8e36cd13242edb7f173e97f00c68, version rows: 1
+PASS  backfill applied
+PASS  backfill run twice: one audit row, no second change
+active facts: legacy-2026-atp-db|2026|draft|t|61442939b2912aa63ba6c1aeb079891b8c1f8e36cd13242edb7f173e97f00c68
+PASS  active 2026 ATP carries exactly the legacy facts
+PASS  new seed (forced full import) ran
+PASS  version ids, names, isActive and createdAt unchanged
+PASS  seed did not touch the active version's facts
+PASS  the same version is active as before the upgrade
+PASS  2027 is not active
+PASS  learner and parent data identical before and after the upgrade
+PASS  no schema drift between the upgraded database and prisma/schema.prisma
+ALL UPGRADE CHECKS PASSED

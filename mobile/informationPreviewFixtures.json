@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ENGHL-G5-T1-02-01-Q6",
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t1-baobab",
+    "language": "en",
+    "format": "best_explanation",
+    "prompt": "Why is the picture of the bare baobab a good choice for this text?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Because it shows the bats visiting the white flowers"
+      },
+      {
+        "key": "b",
+        "text": "Because it shows how much water the trunk can store"
+      },
+      {
+        "key": "c",
+        "text": "Because it shows why people call it the upside-down tree"
+      },
+      {
+        "key": "d",
+        "text": "Because it shows people making a drink from the dry fruit pulp"
+      }
+    ],
+    "hint": "Read what the picture shows, then find the part of the text it matches."
+  }
+]

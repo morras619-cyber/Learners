@@ -1,0 +1,48 @@
+{
+  "recordedFrom": "rc/journeys 07d1fb3: the hand-written packs (grade2-place-value.ts, grade6-decimals.ts, grade7-operations.ts) and data/diagnostics files",
+  "D1": {
+    "file": "9e8bd6f3c1564eb658e1e011e9c92dc62a83b2ed2f0c77584a330420dedbf6f2",
+    "lessons": "23f084e2bfc5a5c0fe3d68bec2cc0a90c8fc18d719501dc461715c4f1b76b648",
+    "questions": "ab9c1a621790c2c1f9f250b9d01672de63cba8ad3db6dd966a9651b4f02f8c8b",
+    "pack": "a654bce9bee7e23e9d9670f5f4436e2b4cf9724cd2707636c49aabd7770110b0",
+    "chosen": "53b879bdcae30e8c9d6485e800515cf79d9dbdc3a6f795e2335aa8f231740f8a",
+    "journeys": "20fdcad4cf92de89786f1a70833bd6d9a4f0ea34c79f4f1c8704c60c24745392",
+    "counts": {
+      "skills": 2,
+      "items": 12,
+      "lessonRows": 6,
+      "journeys": 120,
+      "decisions": 424
+    }
+  },
+  "D2": {
+    "file": "ff1d12b136028e1f07cde6041931bc1f86cf00571f36f7ba0992f9d1470508dc",
+    "lessons": "c5a02979805af52148090c6c3ec3ad2a18b39744fc0c42d5a6bb20e311bac236",
+    "questions": "7a651515ea8e596e731759823a2665e07c58b167e7fd1dc74b516b6e59fa6e8a",
+    "pack": "67b1f4cba47275db296fb24f945040b5a7327e344c915afc27bf0c8e9ce34b5a",
+    "chosen": "137a228f6b19bdc7047cd26b5a4a3aa043e52b58a847cd37d692f0720cb11cd8",
+    "journeys": "945c8efbc1fdc6a8c081b9d87ed4cb79382ce9e002272692d0bcea88097d13e4",
+    "counts": {
+      "skills": 2,
+      "items": 12,
+      "lessonRows": 6,
+      "journeys": 120,
+      "decisions": 424
+    }
+  },
+  "D3": {
+    "file": "fe704edace0a0507928c9fd3bb63df4c8563102e0884a7f465f987e13f51d0bc",
+    "lessons": "9bf896d5ca816d410cd7aace42742f058f6ee9f0ae6951b9165be2daaf434221",
+    "questions": "8584575db4a35468f51f83e7600a1b98378251d0e84ec1746308ac80f63dc94e",
+    "pack": "14241dbec396411f4c1f7c20a71d3f57952f6bdccc336570b966a82b8b18465e",
+    "chosen": "1cdabcf75c793d9fbb3329f638a1c348e975ba04fdc3ccce9688d0fc2709211e",
+    "journeys": "76741e04a2fb52c19b1c0f1b1d321dce9aa20155f8ade9d5eda201545de0cd89",
+    "counts": {
+      "skills": 1,
+      "items": 7,
+      "lessonRows": 4,
+      "journeys": 120,
+      "decisions": 424
+    }
+  }
+}

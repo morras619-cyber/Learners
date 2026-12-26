@@ -1,0 +1,86 @@
+{
+  "en": {
+    "example": "An example",
+    "own": "Your question",
+    "headings": [
+      "U",
+      "T",
+      "H",
+      "Th",
+      "TTh",
+      "HTh",
+      "M"
+    ],
+    "watch": "I show you",
+    "words": {
+      "title": "Let's learn!",
+      "example": "An example",
+      "yourQuestion": "Your question",
+      "next": "Next",
+      "back": "Back",
+      "again": "Watch again",
+      "done": "I'm ready!",
+      "close": "Close",
+      "anotherWay": "Show me another way",
+      "firstWay": "Back to the first way",
+      "you": "Now you",
+      "showMe": "Show me",
+      "choose": "Choose an answer",
+      "open": "Show me the steps"
+    },
+    "wordLesson": {
+      "title": "Let's learn!",
+      "example": "An example",
+      "yourQuestion": "Your question",
+      "next": "Next",
+      "back": "Back",
+      "again": "Watch again",
+      "done": "I'm ready!",
+      "close": "Close",
+      "anotherWay": "Show me another way",
+      "firstWay": "Back to the first way"
+    }
+  },
+  "af": {
+    "example": "'n Voorbeeld",
+    "own": "Jou vraag",
+    "headings": [
+      "E",
+      "T",
+      "H",
+      "D",
+      "TD",
+      "HD",
+      "M"
+    ],
+    "watch": "Ek wys jou",
+    "words": {
+      "title": "Kom ons leer!",
+      "example": "'n Voorbeeld",
+      "yourQuestion": "Jou vraag",
+      "next": "Volgende",
+      "back": "Terug",
+      "again": "Kyk weer",
+      "done": "Ek is reg!",
+      "close": "Maak toe",
+      "anotherWay": "Wys my 'n ander manier",
+      "firstWay": "Terug na die eerste manier",
+      "you": "Nou jy",
+      "showMe": "Wys my",
+      "choose": "Kies 'n antwoord",
+      "open": "Wys my die stappe"
+    },
+    "wordLesson": {
+      "title": "Kom ons leer!",
+      "example": "'n Voorbeeld",
+      "yourQuestion": "Jou vraag",
+      "next": "Volgende",
+      "back": "Terug",
+      "again": "Kyk weer",
+      "done": "Ek is reg!",
+      "close": "Maak toe",
+      "anotherWay": "Wys my 'n ander manier",
+      "firstWay": "Terug na die eerste manier"
+    }
+  }
+}

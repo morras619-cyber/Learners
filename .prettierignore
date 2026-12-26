@@ -1,0 +1,38 @@
+node_modules
+.next
+coverage
+playwright-report
+test-results
+package-lock.json
+AGENTS.md
+src/generated
+
+# Sealed hidden test sets: byte-exact, fingerprinted; never reformat.
+data/simulation/hidden/set-*.json
+!data/simulation/hidden/set-*.seal.json
+data/simulation/hidden/teach-*.json
+!data/simulation/hidden/teach-*.seal.json
+
+# The native app and its review snapshots keep the mobile branch's exact bytes: mobile tests
+# freeze source text and registries (mobile/tests/*.test.cjs), and mobile has its own lint check.
+/mobile/
+/review/
+/scripts/pizza-preview/
+/docs/specs/master-teaching-library/
+# Doc 28 carries a zero-context recovery diff that must stay byte-exact to apply (WUI5c).
+/docs/mobile/integration/28-native-teaching-handover.md
+src/teaching/scene-library.json
+# Built by scripts/curriculum/build-maths-skill-map.ts; a test checks it matches the builder (MIF1).
+data/curriculum/skill-map/maths-skill-map.json
+# MIF2 permanent held-out records: byte-exact, checksummed in records.sha256; never reformat.
+data/simulation/difficulty/heldout-cases-*.json
+data/simulation/difficulty/heldout-4-brief.md
+data/simulation/difficulty/results/
+data/simulation/difficulty/adjudication/
+data/simulation/difficulty/development/
+data/simulation/difficulty/heldout-5-brief.md
+data/simulation/difficulty/freeze-r2.sha256
+data/simulation/difficulty/records-r2.sha256
+
+# Astra G2 approved teaching compositions (7781c54): byte-exact, checksummed in SHA256SUMS; never reformat.
+/docs/design/intelligent-teaching/

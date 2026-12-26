@@ -1,0 +1,21 @@
+{
+  "set": "teach-3",
+  "file": "data/simulation/hidden/teach-3.json",
+  "sha256": "493b6849667c4cba4077cf9596ac2d84df65c86577ce66bf79482d90c7bf1593",
+  "author": "assessment-specialist agent, from brief-teach-3.md",
+  "sealedOn": "2026-12-10",
+  "counts": {
+    "learners": 55,
+    "seeds": 3,
+    "byType": {
+      "immediate": 5,
+      "after-another": 6,
+      "guided-practice": 9,
+      "copies-example": 10,
+      "gradual": 10,
+      "forgets": 9,
+      "never": 6
+    }
+  },
+  "status": "sealed, not yet run. The developer has not read the file. To be run once, after the teaching engine is built."
+}

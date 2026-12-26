@@ -1,0 +1,33 @@
+{
+  "version": "2026-12 (P3, draft)",
+  "status": "draft",
+  "about": "How long a practice exam is and what kinds of questions it has, per grade group. For a teacher to review (open question 410). No number here is an official requirement: marks, sections and times come from data/exams/blueprints.json, which cites its sources. The software refuses a paper longer than the approved practice-test length of 20 questions, and any exam in Grades 1 to 3.",
+  "groups": [
+    {
+      "grades": [1, 2, 3],
+      "practiceExam": false,
+      "maxQuestions": 6,
+      "why": "No exam for young children. The most they get is today's short check of 6 questions, with no marks shown and no clock."
+    },
+    {
+      "grades": [4, 5, 6],
+      "practiceExam": true,
+      "maxQuestions": 20,
+      "writtenShare": 0.5,
+      "maxParentChecks": 8,
+      "maxOnPaper": 1,
+      "questionsPerText": 4,
+      "why": "The approved practice-test length and limits, unchanged. About half the questions are written where the app has written questions."
+    },
+    {
+      "grades": [7],
+      "practiceExam": true,
+      "maxQuestions": 20,
+      "writtenShare": 0.5,
+      "maxParentChecks": 8,
+      "maxOnPaper": 1,
+      "questionsPerText": 4,
+      "why": "The same as Grades 4 to 6 until a teacher decides whether Grade 7 may have a longer paper."
+    }
+  ]
+}

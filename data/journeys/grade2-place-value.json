@@ -1,0 +1,460 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade2-place-value",
+    "label": "Grade 2 tens and ones, skill gaps only (DRAFT, for teacher review)",
+    "grades": [2],
+    "poolVersion": "d1-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G2-T2-06",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 2",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_2.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
+  },
+  "note": "DRAFT, for teacher review (D1 demonstration). Our breakdown of the Grade 2 'Place value' objectives (2023/24 ATP Grade 2, Term 2, p.4, verbatim: 'Place value: Recognise place value of number between 11 and 50'; 'Identify and state the value of each digit'; 'Decompose two-digit numbers into multiples of tens and units, ones to 50'; the app says 'ones' for the ATP's 'units') into one skill that can be checked and taught, plus one earlier skill (counting objects, G2-T2-03, the same term). Curriculum placement from the MIF3.2 check (Grade 2 Term 2, CAPS FP 2011 PDF p.62). Nothing here adds a CAPS requirement. Every number a child sees, wrong options included, is 50 or less (D1 catalogue termRanges, Term 2). No question points to a mix-up: the D1 catalogue's PV-001 to PV-005 are draft research, so every journey here is a general skill-gap journey (decision 268). Lessons are built by scripts/teaching/build-d-lessons.cjs from the MIF3 D1 draft (d1-place-value.cjs, written by Claude for founder review): A (tens and ones: making bundles of ten), B (big jumps of ten and small jumps on a number line), C (counting, for the earlier skill). The library's blocks are drawn as the app's bundles of sticks, so the words say sticks. The earlier skill has one lesson only, so there is no step back yet (as D2); no transfer form (sticks and beads are the same idea in a new setting, not a new application). LATER GRAPHICS ITEM: a number line with big and small jumps in one picture. TEACHER REVIEW (open): 1. Number lines and jumps of ten are CAPS calculation techniques; using them for place value is our design. 2. Short reading only, but a Grade 2 child may still need the words read aloud. 3. All Afrikaans needs a first-language reviewer (AI-checked only; the KABV Grondslagfase document is not in docs/sources). 4. 'Which is the same as' (pv-split): a wrong option such as '50 + 9' adds up to more than the number range (50) although each number shown is 50 or less: acceptable as a wrong option? 5. Lessons are split into short screens (one idea, at most 8 words a sentence): is that right for Grade 2, or should a grown-up read longer screens aloud? No teacher has reviewed anything here.",
+  "skills": [
+    {
+      "code": "PV2-TENS",
+      "kind": "target",
+      "gradeLabel": "Grade 2",
+      "name": "Tens and ones in numbers to 50",
+      "description": "Knows what each digit of a two-digit number to 50 stands for (the 4 in 46 is 4 tens, 40) and builds or breaks a number into tens and ones (46 = 40 + 6).",
+      "childName": "Tens and ones",
+      "childNameAf": "Tiene en ene",
+      "objectiveCodes": ["G2-T2-06-02", "G2-T2-06-04"],
+      "earlier": ["CNT2-COUNT"],
+      "learnAfter": [],
+      "workOnNext": "Tens and ones: in 46 the 4 stands for 4 tens (40) and the 6 for 6 ones. 40 and 6 make 46.",
+      "tryTogether": "Count out 46 dry beans or matches. Make groups of 10 (put each group in a cup or tie it with a band). How many groups of ten? How many loose? Write the number and say what each digit stands for.",
+      "source": {
+        "page": 4,
+        "quote": "Identify and state the value of each digit"
+      },
+      "range": {
+        "max": 50,
+        "basis": "ATP Grade 2 Term 2 p.4: place value of numbers between 11 and 50 (D1 catalogue termRanges, Term 2: 50)"
+      },
+      "transfer": []
+    },
+    {
+      "code": "CNT2-COUNT",
+      "kind": "earlier",
+      "gradeLabel": "Grade 2 (counting objects, Term 2)",
+      "name": "Counting objects and groups of ten",
+      "description": "Counts objects one by one and says how many (the last number counted), and counts bundles of ten in tens.",
+      "childName": "Count and say how many",
+      "childNameAf": "Tel en sê hoeveel",
+      "objectiveCodes": ["G2-T2-03-01"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Counting: touch each object once as you count; the last number you say tells how many. Ten loose objects can be grouped into one ten.",
+      "tryTogether": "Put out up to 20 spoons, pegs or stones. Your child touches each one and counts aloud, then says how many. Then make a group of 10 and count on from 10.",
+      "source": {
+        "page": 4,
+        "quote": "Count concrete objects reliably to 100"
+      },
+      "range": {
+        "max": 50,
+        "basis": "D1 counting questions stay at 20 or less, bundles of ten to 50 (Term 2 range 50, CAPS FP Mathematics Gr 1-3 (2011), printed p.57 (PDF p.62))"
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "pv-digit-worth",
+      "skill": "PV2-TENS",
+      "category": "conceptual",
+      "objectiveCode": "G2-T2-06-02",
+      "use": "practice",
+      "generator": "pv-digit-worth",
+      "params": {}
+    },
+    {
+      "id": "pv-count-bundles",
+      "skill": "PV2-TENS",
+      "category": "procedural",
+      "objectiveCode": "G2-T2-06-04",
+      "use": "practice",
+      "generator": "pv-count-bundles",
+      "params": {}
+    },
+    {
+      "id": "pv-tens-ones",
+      "skill": "PV2-TENS",
+      "category": "procedural",
+      "objectiveCode": "G2-T2-06-04",
+      "use": "practice",
+      "generator": "pv-tens-ones",
+      "params": {}
+    },
+    {
+      "id": "pv-story",
+      "skill": "PV2-TENS",
+      "category": "application",
+      "objectiveCode": "G2-T2-06-04",
+      "use": "practice",
+      "generator": "pv-story",
+      "params": {}
+    },
+    {
+      "id": "pv-which-number",
+      "skill": "PV2-TENS",
+      "category": "conceptual",
+      "objectiveCode": "G2-T2-06-02",
+      "use": "recheck",
+      "generator": "pv-which-number",
+      "params": {}
+    },
+    {
+      "id": "pv-split",
+      "skill": "PV2-TENS",
+      "category": "conceptual",
+      "objectiveCode": "G2-T2-06-04",
+      "use": "recheck",
+      "generator": "pv-split",
+      "params": {}
+    },
+    {
+      "id": "pv-tens-in",
+      "skill": "PV2-TENS",
+      "category": "procedural",
+      "objectiveCode": "G2-T2-06-02",
+      "use": "recheck",
+      "generator": "pv-tens-in",
+      "params": {}
+    },
+    {
+      "id": "cnt-objects",
+      "skill": "CNT2-COUNT",
+      "category": "procedural",
+      "objectiveCode": "G2-T2-03-01",
+      "use": "practice",
+      "generator": "cnt-objects",
+      "params": {}
+    },
+    {
+      "id": "cnt-tens",
+      "skill": "CNT2-COUNT",
+      "category": "conceptual",
+      "objectiveCode": "G2-T2-03-01",
+      "use": "practice",
+      "generator": "cnt-tens",
+      "params": {}
+    },
+    {
+      "id": "cnt-dots",
+      "skill": "CNT2-COUNT",
+      "category": "procedural",
+      "objectiveCode": "G2-T2-03-01",
+      "use": "recheck",
+      "generator": "cnt-dots",
+      "params": {}
+    },
+    {
+      "id": "cnt-pairs",
+      "skill": "CNT2-COUNT",
+      "category": "procedural",
+      "objectiveCode": "G2-T2-03-01",
+      "use": "recheck",
+      "generator": "cnt-pairs",
+      "params": {}
+    },
+    {
+      "id": "cnt-ten-and-more",
+      "skill": "CNT2-COUNT",
+      "category": "conceptual",
+      "objectiveCode": "G2-T2-03-01",
+      "use": "recheck",
+      "generator": "cnt-ten-and-more",
+      "params": {}
+    }
+  ],
+  "lessonExamples": [],
+  "lessons": [
+    {
+      "skill": "PV2-TENS",
+      "explanation": 1,
+      "representation": "bundles of ten sticks and loose sticks, then a place-value chart",
+      "strategy": "make groups of ten and count the tens and the ones",
+      "screens": [
+        {
+          "en": "Count the sticks: 10 sticks!",
+          "af": "Tel die stokkies: 10 stokkies!",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 10
+          }
+        },
+        {
+          "en": "Make 1 ten. 10 sticks make 1 ten.",
+          "af": "Maak 1 tien. 10 stokkies maak 1 tien.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 0
+          }
+        },
+        {
+          "en": "4 tens make 40.",
+          "af": "4 tiene maak 40.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 0
+          }
+        },
+        {
+          "en": "Now 6 more. That makes 46!",
+          "af": "Nou nog 6. Dit maak 46!",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 6
+          }
+        },
+        {
+          "en": "The 4 stands for 4 tens: 40.",
+          "af": "Die 4 staan vir 4 tiene: 40.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 6
+          }
+        },
+        {
+          "en": "The 6 stands for 6 ones. 40 and 6 make 46.",
+          "af": "Die 6 staan vir 6 ene. 40 en 6 maak 46.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 6
+          }
+        },
+        {
+          "en": "Make tens from 23 sticks. 3 left over.",
+          "af": "Maak tiene van 23 stokkies. 3 bly oor.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 3
+          }
+        },
+        {
+          "en": "23 is 2 tens and 3 ones.",
+          "af": "23 is 2 tiene en 3 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 3
+          }
+        },
+        {
+          "en": "What is the 2 in 23 worth?",
+          "af": "Wat is die 2 in 23 werd?",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [23],
+            "highlightPlace": 1
+          }
+        },
+        {
+          "en": "It is 2 tens: 20. 23 is 20 and 3.",
+          "af": "Dit is 2 tiene: 20. 23 is 20 en 3.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [23],
+            "highlightPlace": 1
+          }
+        }
+      ]
+    },
+    {
+      "skill": "PV2-TENS",
+      "explanation": 2,
+      "representation": "a number line with big jumps of ten and small jumps of one",
+      "strategy": "jump in tens, then in ones, along a line",
+      "screens": [
+        {
+          "en": "We start at 0. One big jump is 10.",
+          "af": "Ons begin by 0. Een groot sprong is 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 10],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Count in tens with me. 4 big jumps make 40.",
+          "af": "Tel saam met my in tiene. 4 groot spronge maak 40.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20, 30, 40],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now one jump of 6 ones. We are on 46!",
+          "af": "Nou een sprong van 6 ene. Ons is by 46!",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 46],
+            "step": 6,
+            "forwards": true
+          }
+        },
+        {
+          "en": "The 4 stands for 4 tens: 40.",
+          "af": "Die 4 staan vir 4 tiene: 40.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 46],
+            "step": 6,
+            "forwards": true
+          }
+        },
+        {
+          "en": "The 6 stands for 6 ones. 40 and 6 make 46.",
+          "af": "Die 6 staan vir 6 ene. 40 en 6 maak 46.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 46],
+            "step": 6,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Let's jump to 28 together. 10, 20.",
+          "af": "Kom ons spring saam na 28. 10, 20.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Then one jump of 8 ones. We are on 28!",
+          "af": "Dan een sprong van 8 ene. Ons is by 28!",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "en": "How many big jumps to 28?",
+          "af": "Hoeveel groot spronge tot by 28?",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "The 2 in 28 stands for 2 tens. 2 big jumps.",
+          "af": "Die 2 in 28 staan vir 2 tiene. 2 groot spronge.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "How many ones from 20 to 28?",
+          "af": "Hoeveel ene van 20 tot by 28?",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "en": "One jump of 8 ones.",
+          "af": "Een sprong van 8 ene.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "en": "The 8 in 28 stands for 8 ones.",
+          "af": "Die 8 in 28 staan vir 8 ene.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 28],
+            "step": 8,
+            "forwards": true
+          }
+        }
+      ]
+    },
+    {
+      "skill": "CNT2-COUNT",
+      "explanation": 1,
+      "representation": "bundles of ten sticks",
+      "strategy": "count one by one, then group ten loose objects into one ten",
+      "screens": [
+        {
+          "en": "Watch me count the sticks.",
+          "af": "Kyk hoe ek die stokkies tel.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 7
+          }
+        },
+        {
+          "en": "The last number says how many: 7.",
+          "af": "Die laaste getal sê hoeveel: 7.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 7
+          }
+        },
+        {
+          "en": "Count each stick: 10 sticks!",
+          "af": "Tel elke stokkie: 10 stokkies!",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 10
+          }
+        },
+        {
+          "en": "Make 1 ten. 10 sticks make 1 ten.",
+          "af": "Maak 1 tien. 10 stokkies maak 1 tien.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 0
+          }
+        },
+        {
+          "en": "Let's count in tens. 3 tens make 30.",
+          "af": "Kom ons tel in tiene. 3 tiene maak 30.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 3,
+            "ones": 0
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": []
+}
