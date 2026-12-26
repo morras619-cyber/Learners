@@ -994,10 +994,10 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
       expect(after.youCan.kind).not.toBe("check_answers");
     }
     const { progress: page } = seen.testMarked.en.site;
-    expect(page).toContain("Practice test results");
+    expect(page).toContain("Latest practice test");
     const [{ marks: got, of }] = seen.testMarked.en.progress.tests;
     expect(page).toContain(`${got}/${of}`);
-    expect(page).toContain(`${metBefore.length} questions in these tests were not new`);
+    expect(page).toContain(`${metBefore.length} questions in the latest test were not new`);
   });
 
   it("a test changes nothing on My Progress, and gives no practice answers", () => {

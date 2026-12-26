@@ -761,8 +761,12 @@ describe("Anika, Grade 4, in Afrikaans: needs the second explanation", () => {
     for (const d of planned) expect(d.day < dateOf(24)).toBe(true);
     // And her home then invites her to practise for it, up to the day itself.
     const practised = Anika.offered.filter((o) => o.kind === "topic");
-    expect(practised.length).toBeGreaterThan(0);
-    expect(practised.every((o) => o.topicId === Anika.topicId && o.day <= 24)).toBe(true);
+    const before = practised.filter((o) => o.day <= 24);
+    expect(before.length).toBeGreaterThan(0);
+    for (const o of before) expect(o.topicId, `day ${o.day}`).toBe(Anika.topicId);
+    // After the test she is not sent back to a topic she has finished: her home goes on.
+    for (const o of practised.filter((x) => x.day > 24))
+      expect(o.topicId, `day ${o.day}`).not.toBe(Anika.topicId);
     expect(seen.offered).toMatchObject({ canPractise: true, day: dateOf(24) });
   });
 
