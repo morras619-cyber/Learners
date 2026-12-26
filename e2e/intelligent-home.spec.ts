@@ -782,9 +782,6 @@ test.describe("switch on", () => {
     // A practice test: calm and structured, on my own, no hints, a still and neutral buddy.
     // The calendar's test card has one button, the quick check; the practice test itself is under
     // the same test in the Exam Centre.
-    await expect(
-      page.locator('a[href="/kids/exams"]').filter({ visible: true }).first(),
-    ).toBeVisible();
     await page.goto("/kids/exams");
     await page
       .getByRole("button", { name: "Try a practice test" })

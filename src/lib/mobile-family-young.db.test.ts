@@ -840,7 +840,9 @@ describe("Zola, Grade 1: understands after the first explanation", () => {
       await got(examStart(post(token, { subjectCode: "LS", topicIds })), 404);
       state.learner = await getChild(db, k.parentId, k.id);
       const html = await renderPage(ExamCentrePage());
-      expect(html).toContain('href="/kids/subjects/LS?from=exams"');
+      // Only recorded tests or the way to Learn: never a list of subjects, never a test to make.
+      expect(html).not.toContain("?from=exams");
+      expect(html).toContain('href="/kids/home');
       expect(html).not.toContain('href="/kids/exams/');
     }
     expect(seen.zolaOffer).toMatchObject({ title: "Our school", check: { offered: true } });

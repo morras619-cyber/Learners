@@ -81,7 +81,13 @@ async function Picker() {
     <>
       {/* Before a child is chosen we do not know their language: say it in both. */}
       {/* The Sketchbook look goes straight to the children: no slogan or second lion above them. */}
-      {!sketch || children.length === 0 ? <Welcome /> : <Logo className="mx-auto" />}
+      {!sketch || children.length === 0 ? (
+        <Welcome />
+      ) : (
+        <div className="flex justify-center">
+          <Logo />
+        </div>
+      )}
       <div className={sketch ? "flex flex-col items-center text-center" : undefined}>
         <h1 className={sketch ? sk.title : "text-3xl font-black text-[#1b2540]"}>
           Who is learning?

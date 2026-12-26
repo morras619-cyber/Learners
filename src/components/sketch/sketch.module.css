@@ -1149,6 +1149,11 @@
   white-space: nowrap;
 }
 
+/* As wide as the page's own content above it. */
+.page > .foot {
+  max-width: none;
+}
+
 .foot {
   margin-top: auto;
   padding-top: 12px;

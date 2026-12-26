@@ -150,7 +150,7 @@ describe.each([
       const html = await renderPage(page);
       const pill = html.indexOf(`aria-label="${full}"`);
       expect(pill, `${name}: at the top`).toBeGreaterThan(-1);
-      expect(html.slice(pill, pill + full.length + 80), name).toContain(`>${short}<`);
+      expect(html.slice(html.indexOf(">", pill)), name).toMatch(new RegExp(`^>${short}<`));
       const foot = html.lastIndexOf(`${full}<`);
       expect(foot, `${name}: at the foot`).toBeGreaterThan(pill);
       expect(html.slice(html.lastIndexOf("<footer")), name).toContain(`${full}<`);
