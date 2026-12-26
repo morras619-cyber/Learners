@@ -16,7 +16,7 @@ const en = {
   /** Where no score is shown, "more" has nothing to add to. */
   withHelp: (n: number) => `You worked out ${n} with help.`,
   /** One kind of question (i18n/kind-names.ts): what went well alone, and what a lesson may help. */
-  managed: (kind: string) => `You did this by yourself: ${kind}.`,
+  managed: (kind: string) => `You worked this out by yourself: a question about ${kind}.`,
   mayHelp: "This may help next:",
   lookAgain: (kind: string) => `Look again: ${kind}`,
 };
@@ -29,8 +29,8 @@ const af: SessionEndMessages = {
   choose: "Gaan aan of stop? Jy kies.",
   carryOn: "Gaan aan",
   withHelp: (n) => `Jy het ${n} met hulp uitgewerk.`,
-  managed: (kind) => `Dit het jy self gedoen: ${kind}.`,
-  mayHelp: "Dit kan dalk volgende help:",
+  managed: (kind) => `Dit het jy self uitgewerk: ’n vraag oor ${kind}.`,
+  mayHelp: "Dit help dalk volgende:",
   lookAgain: (kind) => `Kyk weer: ${kind}`,
 };
 export const sessionEndMessagesFor = (language: string): SessionEndMessages =>

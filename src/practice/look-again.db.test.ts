@@ -33,6 +33,7 @@ import { childOnSkill, phoneOf, stopSwitches } from "@/learning/planner/__fixtur
 import { resetConfigForTests } from "@/lib/config";
 import { opensWithLesson } from "./lesson-first";
 import { roundWords, startLookAgain } from "./look-again";
+import { seededRng } from "./numbers";
 import {
   createSession,
   questionsForTopics,
@@ -40,6 +41,7 @@ import {
   submitAnswer,
   submitHelp,
 } from "./session";
+import { showMeHow } from "./show-me-how";
 
 const db = testDb();
 state.db = db;
@@ -59,6 +61,7 @@ afterEach(() => {
 });
 afterAll(() => db.$disconnect());
 
+type PlanItemOf = { variants: object[] };
 type Child = Parameters<typeof roundWords>[1] & Parameters<typeof createSession>[1];
 
 /** A finished round of these kinds, in this order; `right` says how each first answer went. */
@@ -177,6 +180,94 @@ it("an answer after a lesson or a hint is never 'by yourself'", async () => {
     data: { exampleShown: true },
   });
   expect((await roundWords(db, learner, id, opts)).managed).toBeNull();
+});
+
+it("nothing is 'by yourself' when any answer of that kind had help, or was one of two", async () => {
+  const learner = (await childOnSkill(db, "helped@example.test")).learner as Child;
+  const { topicId, a, b } = await twoKinds(learner);
+  const kinds: [string, boolean][] = [
+    [a, true],
+    [a, true],
+    [b, false],
+  ];
+  const managed = async (id: string) => (await roundWords(db, learner, id, opts)).managed;
+  const id = await finished(learner, topicId, kinds);
+  expect(await managed(id)).toBe(kindNameFor(a, "en"));
+  // The lesson with the first one: the next one of that kind is not the child's own either.
+  const first = { practiceSessionId: id, questionIndex: 0 };
+  for (const help of [{ exampleShown: true }, { hintShown: true }]) {
+    await db.attempt.updateMany({ where: first, data: help });
+    expect(await managed(id)).toBeNull();
+    await db.attempt.updateMany({ where: first, data: { exampleShown: false, hintShown: false } });
+  }
+  const row = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+  const plan = row.plan as { items: { variants: object[] }[] };
+  const put = (more: object) =>
+    db.practiceSession.update({ where: { id }, data: { plan: { ...plan, ...more } as never } });
+  await put({ board: { "0": 1 } });
+  expect(await managed(id)).toBeNull();
+  // Right on one of two choices can be a guess.
+  const two = (i: PlanItemOf) => ({
+    ...i,
+    variants: i.variants.map((v) => ({ ...v, choices: ["1", "2"] })),
+  });
+  await put({ items: [two(plan.items[0]), two(plan.items[1]), plan.items[2]] });
+  expect(await managed(id)).toBeNull();
+  await put({});
+  expect(await managed(id)).toBe(kindNameFor(a, "en"));
+});
+
+it("explains in the second way next, and after both ways failed not again today", async () => {
+  const k = await childOnSkill(db, "ways@example.test");
+  const learner = k.learner as Child;
+  state.learner = learner;
+  const { topicId, a, b } = await twoKinds(learner);
+  const name = kindNameFor(b, "en");
+  const phone = await phoneOf(db, k.parentId, learner.id);
+  const on = { drafts: true, rng: seededRng(3) };
+  let id = await finished(learner, topicId, [
+    [a, true],
+    [b, false],
+  ]);
+  const planOf = async (of: string) =>
+    (await db.practiceSession.findUniqueOrThrow({ where: { id: of } })).plan as {
+      helpWay?: string;
+      secondWay?: boolean;
+      items: object[];
+    };
+  for (const way of ["lesson", "second_way"]) {
+    expect((await roundWords(db, learner, id, opts)).again).toBe(name);
+    // By the phone's door, sent twice after a lost reply: the same round, and only that one.
+    const ask = async (body: object) =>
+      (await (await startRoute(phone("practice", body))).json()).sessionId as string;
+    const next = await ask({ topicId, lookAgain: id });
+    expect(await ask({ topicId, lookAgain: id })).toBe(next);
+    expect(await ask({ topicId, size: 5, lesson: true })).not.toBe(next);
+    const plan = await planOf(next);
+    expect(plan.helpWay).toBe(way);
+    expect(!!plan.secondWay).toBe(way === "second_way");
+    // One question is enough here: the lesson is opened, and the answer is wrong all the same.
+    await db.practiceSession.update({
+      where: { id: next },
+      data: { plan: { ...plan, items: plan.items.slice(0, 1) } as never },
+    });
+    expect(await showMeHow(db, learner.id, next, on)).not.toBeNull();
+    const answer = await scriptedAnswer(db, next, 0, false);
+    const r = await submitAnswer(db, learner.id, { sessionId: next, index: 0, answer });
+    if (r.ok && r.help)
+      await submitHelp(db, learner.id, {
+        sessionId: next,
+        index: 0,
+        step: r.help.step,
+        gaveUp: true,
+      });
+    id = next;
+  }
+  expect((await roundWords(db, learner, id, opts)).again).toBeNull();
+  expect(await startLookAgain(db, learner, id, opts)).toBeNull();
+  // Tomorrow it may be offered again.
+  const tomorrow = { ...opts, now: new Date(Date.now() + 86_400_000) };
+  expect((await roundWords(db, learner, id, tomorrow)).again).toBe(name);
 });
 
 it("after 'stop for today' the skill is not offered again, by this door either", async () => {

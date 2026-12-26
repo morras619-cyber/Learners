@@ -162,7 +162,11 @@ async function untouchedStart(
   db: Db,
   learnerId: string,
   kind: Kind,
-  match: { topicId: string; size?: number; lesson?: boolean } | { subjectCode: string },
+  match:
+    | { topicId: string; size?: number; lesson?: boolean }
+    | { subjectCode: string }
+    /** "Look again" after this round: only the round it made itself, whatever its topic is. */
+    | { lookAgainOf: string },
   rests: Rests = {},
   now = new Date(),
 ) {
@@ -173,9 +177,11 @@ async function untouchedStart(
     completedAt: null,
     startedAt: { gte: new Date(now.getTime() - START_REUSE_MS) },
     attempts: { none: {} },
-    ...("topicId" in match
-      ? { topicId: match.topicId }
-      : { topic: { subject: { code: match.subjectCode } } }),
+    ...("lookAgainOf" in match
+      ? { plan: { path: ["lookAgainOf"], equals: match.lookAgainOf } }
+      : "topicId" in match
+        ? { topicId: match.topicId }
+        : { topic: { subject: { code: match.subjectCode } } }),
   };
   const rows = await db.practiceSession.findMany({
     where,
@@ -187,7 +193,9 @@ async function untouchedStart(
   const same = rows.find(
     (r) =>
       (kind !== "topic" ||
-        (((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted &&
+        "lookAgainOf" in match ||
+        (!(r.plan as { lookAgainOf?: string }).lookAgainOf &&
+          ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted &&
           !!(r.plan as { lessonFirst?: boolean }).lessonFirst ===
             ("lesson" in match && !!match.lesson))) &&
       !asksRested(r, 0, rests),
@@ -227,9 +235,7 @@ export function mobileStart(kind: Kind) {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
       const { topicId, size, after, lesson, lookAgain } = input.data;
-      match = lookAgain
-        ? { topicId, size: SHORT_SESSION_LENGTH, lesson: true }
-        : { topicId, size, lesson };
+      match = lookAgain ? { lookAgainOf: lookAgain } : { topicId, size, lesson };
       if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () => {
