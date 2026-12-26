@@ -55,7 +55,7 @@ export const parentAf: ParentWords = {
     children: "U kinders",
     noChildren: "Nog geen kinders bygevoeg nie.",
     progress: "Vordering",
-    locked: "Gesluit (te veel verkeerde PIN's). Maak Vordering oop om 'n nuwe PIN te stel.",
+    locked: "'n Ruk lank gesluit ná te veel verkeerde PIN's. U kan dit nou oopmaak by Vordering.",
     lastActive: "Laas besig",
     notYet: "Het nog nie geoefen nie",
     sessions: "Sessies hierdie week",

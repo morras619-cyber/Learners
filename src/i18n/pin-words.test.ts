@@ -1,6 +1,8 @@
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from ".";
+import { calmWords } from "@/app/account/children/[childId]/progress/calm-words";
+import { parentWords } from "./parent";
 import { pinWords } from "./pin-words";
 
 const { PIN, pinMessage } = createRequire(import.meta.url)("../../mobile/pinWords.cjs") as {
@@ -34,6 +36,22 @@ describe.each([
     expect(pinMessage("locked:60", i)).toBe(w.child.closed(w.time(60)));
     expect(pinMessage("device_busy", i)).toBe(kids.pinDeviceBusy);
     expect(pinMessage("bad_code", i)).toBeNull();
+  });
+
+  it("the parent's pages and phone say it can be opened now, not that a new PIN is needed", () => {
+    const own = [
+      calmWords(language as "en" | "af").lockedHere("Neo"),
+      parentWords(language as "en" | "af").home.locked,
+      createRequire(import.meta.url)("../../mobile/parentWords.cjs").WORDS[i].own.locked,
+    ];
+    for (const text of own) {
+      expect(text).toMatch(
+        i
+          ? /^'n Ruk lank gesluit ná te veel verkeerde PIN's\. .*nou oop/
+          : /^Closed for a while after too many wrong PINs\. .*[Oo]pen it now/,
+      );
+      expect(text).not.toMatch(/new PIN|nuwe PIN/);
+    }
   });
 
   it("a child reads at most twelve words, and nobody is blamed", () => {

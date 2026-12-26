@@ -56,7 +56,8 @@ const EN = {
       : `${k} questions in the latest test were not new to your child.`,
   family: "Your family",
   lastActive: "Last active:",
-  lockedHere: (n: string) => `Locked (too many wrong PINs). Open ${n}'s page to set a new PIN.`,
+  lockedHere: (n: string) =>
+    `Closed for a while after too many wrong PINs. You can open it now on ${n}'s page.`,
   settings: "Settings",
   settingsFor: (n: string) => `Settings for ${n}`,
   school: "School",
@@ -199,7 +200,7 @@ const AF: CalmWords = {
   family: "U gesin",
   lastActive: "Laas besig:",
   lockedHere: (n) =>
-    `Gesluit (te veel verkeerde PIN's). Maak ${n} se bladsy oop om 'n nuwe PIN te stel.`,
+    `'n Ruk lank gesluit ná te veel verkeerde PIN's. U kan dit nou oopmaak op ${n} se bladsy.`,
   settings: "Instellings",
   settingsFor: (n) => `Instellings vir ${n}`,
   school: "Skool",
