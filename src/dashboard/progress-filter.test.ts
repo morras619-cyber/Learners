@@ -40,6 +40,11 @@ const p = {
     { subject: "MATH", title: "open", open: true },
     { subject: "MATH", title: "ended", open: false },
   ],
+  tests: [
+    { id: "old", subject: "MATH", at: at("2027-02-10") },
+    { id: "new", subject: "MATH", at: at("2027-03-02") },
+    { id: "s", subject: "NST", at: at("2027-03-02") },
+  ],
   next: { kind: "off" },
   youCan: { kind: "asked", title: "x" },
 } as unknown as ParentProgress;
@@ -67,6 +72,9 @@ describe("the filter", () => {
     expect(f.improved.map((x) => x.title)).toEqual(["a"]);
     expect(f.lessons.map((x) => x.title)).toEqual(["2027-03-02"]);
     expect(f.journeys.map((x) => x.title)).toEqual(["open"]);
+    expect(f.tests.map((x) => x.id)).toEqual(["new", "s"]);
+    const maths = filterProgress(p, { subject: "MATH", period: "all" }, today);
+    expect(maths.tests.map((x) => x.id)).toEqual(["old", "new"]);
   });
 
   it("this month starts on the first: the last day of the month before is out", () => {

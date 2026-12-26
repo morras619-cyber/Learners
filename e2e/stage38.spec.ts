@@ -73,7 +73,9 @@ async function startTopic(page: Page, subject: string, topic: RegExp) {
 /** A money sum seen for the first time opens with "Let's learn!" (a worked example): close it. */
 async function closeTutor(page: Page) {
   const tutor = page.getByRole("dialog", { name: "Let's learn!" });
-  await tutor.waitFor({ timeout: 1_500 }).catch(() => {});
+  // Only a sum opens it, a moment after the question; a hand-written question needs no wait.
+  if ((await page.locator("[data-format]").count()) === 0)
+    await tutor.waitFor({ timeout: 1_500 }).catch(() => {});
   if (await tutor.isVisible()) await tutor.getByRole("button", { name: "Close" }).click();
 }
 
@@ -116,7 +118,7 @@ const shot = (page: Page, info: TestInfo, name: string) =>
   page.screenshot({ path: info.outputPath(`stage38-${name}.png`), fullPage: true });
 
 test("Grade 7: EMS money sums worked out by the code, and Music theory", async ({ page }, info) => {
-  test.setTimeout(300_000);
+  test.setTimeout(480_000);
   await childSignsIn(page, "Kagiso", "7", "3917", ["Music", "Visual Arts"]);
 
   // EMS: keep practising "Income and expenses" until a money sum (no tap format) comes up.
@@ -124,7 +126,9 @@ test("Grade 7: EMS money sums worked out by the code, and Music theory", async (
   await restart();
   let sum = false;
   let tap = false;
-  for (let n = 0; n < 40 && !(sum && tap); n++) {
+  // Two of this topic's 26 questions are sums, so a round of 10 has none about once in three, and
+  // a wrong answer brings a second question. 120 steps are some six rounds; 40 were too few.
+  for (let n = 0; n < 120 && !(sum && tap); n++) {
     // A tap question has data-format; a money sum shows choices or the number pad.
     const card = page.locator("[data-format], [data-testid='choices'], [data-testid='number-pad']");
     const finish = page.getByRole("button", { name: "Practise again" });

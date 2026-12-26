@@ -1,8 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState, type ReactNode } from "react";
+import { AnswerWait, connectionLost, useSend } from "@/components/kids/AnswerWait";
+import { ExplainFirst } from "@/components/kids/ExplainFirst";
+import { intoView, startHere, useNewQuestion } from "@/components/kids/into-view";
 import { playRight, playTryAgain } from "@/components/kids/sounds";
+import { workedSteps } from "@/components/kids/worked-steps";
 import { messagesFor } from "@/i18n";
 import { reasonMessagesFor } from "@/i18n/reason";
 import type { ReasonCode } from "@/learning/fractions-ideas";
@@ -45,7 +49,8 @@ type Props = {
   question: DxScreenQuestion;
   language: string;
   grade: number;
-  xp: number;
+  /** The child's XP, or null to show none (LE1.09: the intelligent homepage). */
+  xp: number | null;
   /** Stage 49a: help still open on this question (after a reload). */
   help?: DxHelpView | null;
   /** A teaching sitting's own server actions (I3); the check-up's by default. */
@@ -55,6 +60,8 @@ type Props = {
   reasonAction?: typeof dxReasonAction;
   /** Show right or wrong after this question (default: in practice only). */
   showFeedback?: boolean;
+  /** Something to look at again while answering (a sitting's worked example), after the answers. */
+  aside?: ReactNode;
 };
 
 type Done = Extract<DxAnswerResult, { ok: true }> & { notSure: boolean };
@@ -168,13 +175,23 @@ export function DxCard({
   const router = useRouter();
   // The calm Sketchbook look, inside <CalmSketchLook>; null keeps the old look.
   const look = useQuestionLook();
-  const [pending, startTransition] = useTransition();
+  const { pending, lost, send: sending, moveOn } = useSend();
+  /** The next question, or this one as the server has it. */
+  const refresh = () => moveOn(() => router.refresh());
   const [message, setMessage] = useState<string | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   // Stage 49a: the open help step, the question on screen (a twin during help), how help ended.
   const [help, setHelp] = useState<DxHelpView | null>(props.help ?? null);
-  const [question, setQuestion] = useState<DxScreenQuestion>(
+  const [asked, setQuestion] = useState<DxScreenQuestion>(
     props.help?.step === "twin" ? props.help.twin : own,
+  );
+  // Calm: after a second mistake first only how it works; the new question when the child is ready.
+  const [ready, setReady] = useState(false);
+  const explaining = look && help?.step === "twin" && !ready ? help.first : null;
+  const question = explaining ? own : asked;
+  const start = useNewQuestion(
+    ready ? 1 : 0,
+    !!look && (ready || (!help && (index > 0 || !!props.aside))),
   );
   const [helpDone, setHelpDone] = useState<HelpDone | null>(null);
   // Decision 271: the reason question after a flagged check-up answer, and what the child did.
@@ -211,7 +228,7 @@ export function DxCard({
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "not_a_fraction") setMessage(dx.typeAFraction);
-      else router.refresh();
+      else refresh();
       return;
     }
     if (r.outcome === "twin" && r.help) {
@@ -229,15 +246,17 @@ export function DxCard({
   function chooseReason(code: ReasonCode | null) {
     if (pending || reasonGiven) return;
     setReasonGiven(code ? "chosen" : "skipped");
-    startTransition(async () => {
-      await reasonAction({ sessionId, index, code });
+    sending(async () => {
+      await reasonAction({ sessionId, index, code }).catch((e) => {
+        if (!connectionLost(e)) throw e;
+      });
     });
   }
 
   /** "Show me the answer": the help ends at once. */
   function giveUp() {
     if (pending || !help) return;
-    startTransition(async () => {
+    sending(async () => {
       handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
     });
   }
@@ -245,7 +264,7 @@ export function DxCard({
   function send(answer: string, notSure = false) {
     if (pending || done || helpDone) return;
     setMessage(null);
-    startTransition(async () => {
+    sending(async () => {
       if (help) {
         handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
         return;
@@ -263,7 +282,7 @@ export function DxCard({
         }
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "not_a_fraction") setMessage(dx.typeAFraction);
-      else router.refresh();
+      else refresh();
     });
   }
 
@@ -284,7 +303,7 @@ export function DxCard({
   }
 
   const practice = props.showFeedback ?? (kind === "guided" || kind === "independent");
-  const answering = !done && !helpDone;
+  const answering = !done && !helpDone && !explaining;
   const ruledOut = help?.step === "again" ? help.ruledOut : [];
   const h = m.help;
   const helpRight = helpDone?.outcome === "got_it" || helpDone?.outcome === "twin_right";
@@ -295,6 +314,9 @@ export function DxCard({
     help: help !== null,
     helpEnded: helpDone !== null,
   });
+  /** Why, after the answer. Calm: never the answer a second time. */
+  const how = (e: { correctAnswer: string; workedStep: string }) =>
+    look ? workedSteps(e.workedStep, e.correctAnswer) : [e.workedStep];
   const canSend =
     question.type === "fraction"
       ? values.top !== "" || values.bottom !== "" || values.whole !== ""
@@ -302,10 +324,11 @@ export function DxCard({
 
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      {total === null ? (
+      {/* Calm: the page says "Question 2 of 5" at the top, and nothing else counts. */}
+      {look ? null : total === null ? (
         <div className="flex w-full items-center justify-between gap-2">
           <Chip className="text-brand-teal bg-[#dcefe9]">{t.grade(grade)}</Chip>
-          <XpBadge xp={xp} label={`${xp} XP`} />
+          {xp !== null && <XpBadge xp={xp} label={`${xp} XP`} />}
         </div>
       ) : (
         <StatusRow
@@ -314,7 +337,7 @@ export function DxCard({
           total={total}
           text={t.questionOf(index + 1, total)}
           label={t.progress}
-          xp={xp}
+          xp={xp ?? undefined}
         />
       )}
       {supported && (
@@ -324,7 +347,7 @@ export function DxCard({
       )}
 
       {/* Stage 49a: before a twin, the first question explained. */}
-      {help?.step === "twin" && answering && (
+      {!look && help?.step === "twin" && answering && (
         <div
           data-testid="help-explained"
           className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
@@ -353,7 +376,7 @@ export function DxCard({
       {look ? (
         // Calm: the question on a still taped note, the child's own buddy beside it.
         <div className={look.question}>
-          <p className={look.questionText} data-testid="prompt">
+          <p ref={start} tabIndex={-1} className={look.questionText} data-testid="prompt">
             <FractionText text={question.prompt} />
           </p>
           {look.teacher && <div className="shrink-0">{look.teacher}</div>}
@@ -373,12 +396,24 @@ export function DxCard({
           <Visual visual={question.visual} language={language} />
         ))}
 
+      {explaining && (
+        <ExplainFirst
+          answer={explaining.correctAnswer}
+          workedStep={explaining.workedStep}
+          mixUp={explaining.mixUp && `${dx.mixUpTitle} ${explaining.mixUp}`}
+          language={language}
+          onReady={() => setReady(true)}
+        />
+      )}
+
       {/* Stage 49a: not quite. What the mix-up was (or a hint), then the same question again. */}
       {help?.step === "again" && answering && (
         <div
           role="status"
           data-testid="help-again"
-          className="w-full rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
+          ref={look ? startHere : undefined}
+          tabIndex={-1}
+          className="w-full scroll-mt-32 rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
         >
           <p className="text-2xl font-extrabold">{h.notQuite}</p>
           {help.given && (
@@ -399,7 +434,8 @@ export function DxCard({
         <div className="w-full">
           {showHint ? (
             <p
-              className="flex items-start gap-2 rounded-[22px] bg-[#efedfd] p-3 text-left text-xl text-[#3d3480] ring-1 ring-[#8b80e8]/40"
+              ref={look ? intoView : undefined}
+              className="flex scroll-my-4 items-start gap-2 rounded-[22px] bg-[#efedfd] p-3 text-left text-xl text-[#3d3480] ring-1 ring-[#8b80e8]/40"
               data-testid="hint"
             >
               <BulbIcon className="h-8 w-8 shrink-0" />
@@ -411,10 +447,14 @@ export function DxCard({
             <button
               type="button"
               onClick={() => setShowHint(true)}
-              className="mx-auto flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] pr-4 pl-3 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
+              className={
+                look
+                  ? `${look.help} mx-auto`
+                  : "mx-auto flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] pr-4 pl-3 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
+              }
             >
               <BulbIcon className="h-8 w-8" /> {t.needHint}
-              <Chevron className="h-5 w-5" />
+              {!look && <Chevron className="h-5 w-5" />}
             </button>
           )}
         </div>
@@ -437,7 +477,7 @@ export function DxCard({
                 disabled={pending || tried}
                 data-tried={tried || undefined}
                 onClick={() => send(c.key)}
-                className={`${look?.choice ?? CHOICE} ${tried ? "line-through opacity-40" : ""}`}
+                className={`${look ? `${look.choice} text-2xl` : CHOICE} ${tried ? "line-through opacity-40" : ""}`}
               >
                 <FractionText text={c.label} />
                 {tried && <span className="sr-only"> ({h.alreadyTried})</span>}
@@ -536,7 +576,7 @@ export function DxCard({
               type="button"
               disabled={pending}
               onClick={() => send("?", true)}
-              className={BTN_QUIET}
+              className={look?.help ?? BTN_QUIET}
             >
               {dx.notSure}
             </button>
@@ -549,11 +589,13 @@ export function DxCard({
           type="button"
           disabled={pending}
           onClick={() => send("?", true)}
-          className={BTN_QUIET}
+          className={look?.help ?? BTN_QUIET}
         >
           {dx.notSure}
         </button>
       )}
+
+      {answering && props.aside}
 
       {help && answering && (
         <button
@@ -608,9 +650,11 @@ export function DxCard({
                   </span>
                 </p>
               )}
-              <p className="mt-2">
-                <FractionText text={done.feedback.workedStep} />
-              </p>
+              {how(done.feedback).map((s, i) => (
+                <p key={i} className="mt-2">
+                  <FractionText text={s} />
+                </p>
+              ))}
             </div>
           ) : (
             <p
@@ -662,7 +706,7 @@ export function DxCard({
               <button
                 type="button"
                 autoFocus
-                onClick={() => router.refresh()}
+                onClick={refresh}
                 className={look?.next ?? BTN_PRIMARY}
               >
                 {done.finished ? t.seeResults : t.next}
@@ -715,21 +759,20 @@ export function DxCard({
                 </span>
               </p>
             )}
-            <p className="mt-2">
-              <FractionText text={helpDone.explained.workedStep} />
-            </p>
+            {how(helpDone.explained).map((s, i) => (
+              <p key={i} className="mt-2">
+                <FractionText text={s} />
+              </p>
+            ))}
           </div>
-          <button
-            type="button"
-            autoFocus
-            onClick={() => router.refresh()}
-            className={look?.next ?? BTN_PRIMARY}
-          >
+          <button type="button" autoFocus onClick={refresh} className={look?.next ?? BTN_PRIMARY}>
             {helpDone.finished ? t.seeResults : t.next}
           </button>
         </div>
       )}
-      <SavedNote text={t.progressSaved} />
+      {/* Calm: only said when an answer could not be sent (AnswerWait). */}
+      {!look && <SavedNote text={t.progressSaved} />}
+      <AnswerWait pending={pending} lost={answering && lost} language={language} />
     </div>
   );
 }

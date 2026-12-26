@@ -7,13 +7,19 @@ import { BulbIcon, PencilIcon, StarIcon, SubjectIcon } from "@/components/kids/i
 import { SketchClose } from "./SketchPage";
 import sk from "./sketch.module.css";
 
-/** The top line of an activity: ✕ back to the topic, and the subject. */
+/**
+ * The top line of an activity: ✕ back to the topic, and the subject. During questions it says how
+ * far the child is instead ("Question 2 of 5"): the one progress signal on the screen (founder's
+ * phone, 25 December 2026: dots, a count, a badge and stars competed with the question).
+ */
 export function SketchActivityTop({
   closeHref,
   closeLabel,
   subjectName,
   subjectCode,
   closeAction,
+  progress,
+  children,
 }: {
   closeHref: string;
   closeLabel: string;
@@ -21,11 +27,21 @@ export function SketchActivityTop({
   closeAction?: () => Promise<void>;
   subjectName?: string;
   subjectCode?: string;
+  /** "Question 2 of 5", in the child's language; shown in place of the subject. */
+  progress?: string;
+  /** What kind of step this is (ModeTag), at the end of the line. */
+  children?: ReactNode;
 }) {
   return (
-    <div className={sk.top}>
+    <div className={progress ? `${sk.top} ${sk.topLine}` : sk.top}>
       <SketchClose href={closeHref} label={closeLabel} action={closeAction} />
-      {subjectName && (
+      {progress && (
+        <p className={sk.progress} data-testid="progress">
+          {progress}
+        </p>
+      )}
+      {children}
+      {!progress && subjectName && (
         <p className={sk.eyebrow}>
           {subjectCode && <SubjectIcon code={subjectCode} className="h-7 w-7" />}
           {subjectName}
@@ -61,21 +77,20 @@ export function ModeTag({
   );
 }
 
-/** The end of an activity on a taped note: the buddy, what happened, the XP, what next. */
+/**
+ * The end of an activity on a taped note: the buddy, what happened, what next. No XP
+ * line and nothing to unlock (LE1.09): this look exists only with the intelligent homepage.
+ */
 export function SketchFinish({
   title,
   heading,
   lines,
-  earnedLabel,
-  xpEarned,
   buddy,
   children,
 }: {
   title: string;
   heading?: string;
   lines: string[];
-  earnedLabel: string;
-  xpEarned: number;
   buddy: ReactNode;
   children: ReactNode;
 }) {
@@ -89,14 +104,6 @@ export function SketchFinish({
           {l}
         </p>
       ))}
-      {xpEarned > 0 && (
-        <p className="flex flex-col items-center gap-1">
-          <span className="text-lg font-semibold text-zinc-600">{earnedLabel}</span>
-          <span className={`${sk.mark} flex items-center gap-2 text-3xl font-black`}>
-            <StarIcon className="h-8 w-8" />+{xpEarned} XP
-          </span>
-        </p>
-      )}
       <div className="mt-2 flex w-full flex-col gap-3">{children}</div>
     </section>
   );

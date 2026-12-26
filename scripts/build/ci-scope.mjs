@@ -20,6 +20,9 @@ export const DOCS_READ_BY_TESTS = [
   "docs/specs/cra5e1/",
   "docs/specs/cra5c1-source-reconciliation.md",
   "docs/recovery/",
+  // One record per LE requirement (scripts/review/le-trace.test.ts).
+  "docs/reconciliation/car1/",
+  "docs/specs/learner-experience/",
   // MIF1.1: the research reference check (src/teaching/reference-check.test.ts).
   "docs/research/",
   // G4.1: scripts/review/g4-base-ten.test.ts reads the base-ten generator and masters.
@@ -36,6 +39,8 @@ export const DOCS_READ_BY_TESTS = [
   // A1 founder decision: the same test checks the reason and Astra's brief are recorded.
   "docs/design/living-mascot-integration.md",
   "docs/open-questions.md",
+  // scripts/review/le-trace.ts reads the decisions, and its test checks the page is up to date.
+  "docs/decisions/register.md",
   // FD-0090: src/lib/feature-switches.test.ts checks that every switch is in the register.
   "docs/release/feature-switches.md",
 ];

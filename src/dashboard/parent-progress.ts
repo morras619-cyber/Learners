@@ -19,22 +19,25 @@ import type { JourneyBoxProps } from "@/app/account/children/[childId]/learning/
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
-import { practiceAnswers } from "@/exams/own-work";
-import { answersToCheck } from "@/exams/practice-test";
+import { practiceAnswers, repeatedInTests } from "@/exams/own-work";
+import { answersToCheck, practiceTestsForParent } from "@/exams/practice-test";
 import { classifyAnswers, type Level } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import type { FractionsSkillBrain } from "@/learning/fractions-brain";
+import { answerUsesOf } from "@/learning/answer-uses-of";
+import { ACTIVITY_KINDS, type FractionsSkillBrain } from "@/learning/fractions-brain";
 import { plannerFacts } from "@/learning/planner/facts";
 import { plan } from "@/learning/planner/plan";
 import type { Purpose, Situation } from "@/learning/planner/types";
 import { teachingRecord, type TeachingRecord } from "@/learning/teaching-record";
 import { todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
+import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
+import { tellApart } from "./tell-apart";
 
 /** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
 export const GROUPS = ["alone", "learning", "needs", "unknown"] as const;
@@ -54,7 +57,18 @@ export const tally = (xs: readonly Answer[]): Tally => ({
   helped: count(xs.filter((x) => !x.own)),
 });
 
-export type ParentItem = { id: string; title: string; group: Group; answers: Answer[] };
+export type ParentItem = {
+  id: string;
+  title: string;
+  group: Group;
+  answers: Answer[];
+  /** The day of a later check that was not all right (the Brain's own check). Never hidden. */
+  notYetLater?: string;
+  /** Shown alone on this day, but the Brain's level has since gone back to "getting it". */
+  slippedSince?: string;
+  /** Followed step by step by the Brain (Grade 6 fractions so far): it has a history. */
+  steps?: true;
+};
 export type ParentSubject = {
   code: string;
   name: string;
@@ -64,10 +78,27 @@ export type ParentSubject = {
   /** Topics practised at all, of the topics Wraggies has for the grade: a count, no judgement. */
   practised: { done: number; of: number };
 };
-/** The Brain's level for a skill went up, and is still there. */
-export type Improved = { subject: string; title: string; day: string; level: Level };
+/**
+ * The child has now shown a skill alone, or still knew it later. That is what was SEEN: the level
+ * also rises when a child who was never wrong has simply answered enough, so it is not called
+ * "improved" (that word belongs to a lesson with a difficulty seen before it, teaching-record.ts).
+ */
+export type Improved = {
+  subject: string;
+  title: string;
+  day: string;
+  level: Level;
+  /** The day it was first shown alone; null when the Brain's history has no such step. */
+  aloneOn: string | null;
+};
 /** A lesson outside a teaching journey, and what the child showed alone before and after it. */
-export type Taught = { subject: string; title: string; record: TeachingRecord<string> };
+export type Taught = {
+  subject: string;
+  title: string;
+  record: TeachingRecord<string>;
+  /** The record says "improved", but the numbers or the skill as it is now do not bear it out. */
+  mixed?: true;
+};
 /** A teaching journey, in the words the parent already sees on "What Wraggies knows". */
 export type Journey = {
   /** The subject's code; "" where the skill's subject is not one of the child's. */
@@ -78,16 +109,36 @@ export type Journey = {
   status: string;
 };
 
+/**
+ * One finished practice test: the child's own work, no hints. Results stand side by side and are
+ * never joined or compared: which tests are alike enough waits for a teacher (open question 370).
+ */
+export type TestResult = {
+  id: string;
+  /** The subject's code. */
+  subject: string;
+  subjectName: string;
+  at: Date;
+  marks: number;
+  of: number;
+  /** Written answers the parent still has to check: the marks are not final. */
+  waiting: number;
+  /** Questions the child had met before this test (own-work.ts): not new work. */
+  metBefore: number;
+};
+
 /** What the one planner would offer next, with the name of what it is about. */
 export type Next =
-  | { kind: "offer"; purpose: Purpose; title: string; testDay?: string }
+  | { kind: "offer"; purpose: Purpose; title: string; testDay?: string; allAlone?: true }
   | { kind: "none"; situation: Situation }
   | { kind: "off" }
   | { kind: "unavailable" };
 
 /** What the parent can do: a real request first, then an optional idea, else nothing. */
 export type YouCan =
-  | { kind: "asked"; title: string }
+  /** `status`: where the teaching stands, in the journey's own words. */
+  /** `teacher`: we ask for a chat with the teacher, not for help at home (box.update.request). */
+  | { kind: "asked"; title: string; status?: string; teacher?: true }
   | { kind: "check_answers"; count: number }
   | { kind: "try_together"; title: string }
   | { kind: "chat" }
@@ -104,6 +155,54 @@ export function improvedOn(u: FractionsSkillBrain["understanding"]): string | nu
     ? last.day
     : null;
 }
+
+/** How a teaching sitting's later check ended: still there, or not. */
+const KEPT = ["remembered", "late_check_passed"] as const;
+const NOT_KEPT = ["forgotten", "late_check_failed", "not_shown_while_practising"] as const;
+
+/** A sitting's good check stands only while the Brain saw no poorer one on that day or later. */
+export const stillKept = (
+  day: string,
+  brain: FractionsSkillBrain["understanding"]["laterCheck"],
+): boolean => !brain || brain.passed || brain.day < day;
+
+/**
+ * The day to show at "shown alone", beside a teaching sitting's later check. The Brain may count
+ * the skill as shown alone only after that check; "alone 18 Dec, still knows it 12 Dec" would make
+ * no sense, so then the step stands without a day.
+ */
+export const aloneBefore = (alone: string | null, keptOn: string | undefined): string | null =>
+  alone && keptOn && alone >= keptOn ? null : alone;
+
+/** The level went back from "can do alone": the day it was last reached. Said, never hidden. */
+export const slippedSince = (u: FractionsSkillBrain["understanding"]): string | null =>
+  u.level === "getting_it" ? aloneSince(u) : null;
+
+/**
+ * May a lesson be called "better alone after it"? The record (teaching-record.ts) looks at the
+ * first three answers on another day. Here nothing is added to its rule; a claim is only held
+ * back: when those answers, or all answers alone since the lesson, are no better than before it,
+ * or when the skill needs more teaching now.
+ */
+export function bornOut(
+  r: Pick<TeachingRecord<string>, "taughtAt" | "before" | "anotherDay">,
+  answers: readonly Answer[],
+  group: Group | undefined,
+): boolean {
+  const since = count(
+    answers.filter((a) => a.own && a.at > r.taughtAt && saDay(a.at) !== saDay(r.taughtAt)),
+  );
+  const better = (right: number, of: number) => right * r.before.answers > r.before.right * of;
+  return (
+    group !== "needs" &&
+    better(r.anotherDay.right, r.anotherDay.answers) &&
+    better(since.right, since.of)
+  );
+}
+
+/** The day of the "can do alone" step that the present level stands on. */
+export const aloneSince = (u: FractionsSkillBrain["understanding"]): string | null =>
+  u.history.findLast((h) => h.level === "can_do_alone")?.day ?? null;
 
 const answersOf = (s: FractionsSkillBrain): Answer[] => [
   ...classifyAnswers(s.input.history, s.input.familiar).map((use, i) => {
@@ -150,6 +249,51 @@ async function sittingAnswers(db: Db, childId: string) {
         correct: t.isCorrect,
         own: false,
       })),
+    ];
+  });
+}
+
+/**
+ * Check-up and skill-practice answers on skills whose Brain does not give them already
+ * (`counted`): without them the parent read "84 of 84 right alone" of a child whose check-up
+ * answers were wrong. Which were the child's own work is the Brain's one rule (answerUsesOf).
+ */
+async function checkAnswers(db: Db, childId: string, counted: ReadonlySet<string>) {
+  const attempts = await db.attempt.findMany({
+    where: {
+      learnerProfileId: childId,
+      skillId: { not: null },
+      category: { not: null },
+      diagnosticItemId: { not: null },
+      practiceSession: { kind: { in: [...ACTIVITY_KINDS] } },
+    },
+    orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+    select: {
+      id: true,
+      answeredAt: true,
+      isCorrect: true,
+      skill: { select: { id: true, code: true, topicId: true } },
+      helpTries: { where: { gaveUp: false }, select: { answeredAt: true, isCorrect: true } },
+    },
+  });
+  const mine = attempts.flatMap((a) =>
+    a.skill && !counted.has(a.skill.id) ? [{ ...a, skill: a.skill }] : [],
+  );
+  const uses = await answerUsesOf(
+    db,
+    childId,
+    new Map(mine.map((a) => [a.skill.id, a.skill.topicId])),
+  );
+  return mine.flatMap((a) => {
+    const about = { skill: a.skill.code, topicId: a.skill.topicId };
+    return [
+      {
+        ...about,
+        at: a.answeredAt,
+        correct: a.isCorrect,
+        own: uses.get(a.id) === "independent",
+      },
+      ...a.helpTries.map((t) => ({ ...about, at: t.answeredAt, correct: t.isCorrect, own: false })),
     ];
   });
 }
@@ -203,8 +347,12 @@ export type ParentProgress = {
   improved: Improved[];
   lessons: Taught[];
   journeys: Journey[];
+  /** Finished practice tests, oldest first. */
+  tests: TestResult[];
   next: Next;
   youCan: YouCan;
+  /** Every other real request, after the one in `youCan`: none may be hidden behind the first. */
+  alsoAsked: YouCan[];
 };
 
 export type ParentProgressOpts = {
@@ -224,7 +372,7 @@ export async function parentProgress(
   const now = o.now ?? new Date();
   const af = o.language === "af";
   const drafts = { allowDraftContent: o.allowDraftContent };
-  const [progress, learning, toCheck, planned] = await Promise.all([
+  const [progress, learning, toCheck, planned, tested] = await Promise.all([
     learningProgress(db, child, drafts),
     learningPageData(db, parentId, childId, {
       language: o.language,
@@ -235,12 +383,30 @@ export async function parentProgress(
     }),
     answersToCheck(db, parentId, childId),
     whatNext(db, parentId, childId, { ...drafts, now }),
+    practiceTestsForParent(db, parentId, childId, o.language),
   ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
-  const [practice, sittings] = await Promise.all([
+  const inBrain = new Set(
+    progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
+  );
+  const [practice, inJourneys, inChecks, codes, repeated] = await Promise.all([
     practiceAnswers(db, child.id, topicIds),
     sittingAnswers(db, child.id),
+    checkAnswers(db, child.id, inBrain),
+    // Each test's subject as a code, for the subject links (the parent's list has only its name).
+    db.practiceTest.findMany({
+      where: { learnerProfileId: child.id },
+      select: { id: true, subject: { select: { code: true } } },
+    }),
+    repeatedInTests(
+      db,
+      child.id,
+      tested.tests.map((t) => t.id),
+    ),
   ]);
+
+  const codeOf = new Map(codes.map((t) => [t.id, t.subject.code]));
+  const sittings = [...inJourneys, ...inChecks];
 
   // Names in the PARENT's language (the child's own language chooses only what counts).
   const nextTopic = planned.kind === "offer" ? planned.topicId : null;
@@ -257,6 +423,11 @@ export async function parentProgress(
         id: true,
         title: true,
         status: true,
+        weeks: true,
+        term: { select: { number: true } },
+        subject: {
+          select: { name: true, names: { where: { language: "af" }, select: { name: true } } },
+        },
         names: {
           where: { language: "af", status: { in: visibleStatuses(o.allowDraftContent) } },
           select: { title: true, status: true },
@@ -274,10 +445,18 @@ export async function parentProgress(
         })
       : null,
   ]);
-  const topicName = (id: string) => {
-    const t = topics.find((x) => x.id === id);
-    return (af ? t?.names[0]?.title : null) ?? t?.title ?? "";
-  };
+  // A name that stands in more than one term says which one it is.
+  const topicNames = tellApart(
+    topics.map((t) => ({
+      id: t.id,
+      title: (af ? t.names[0]?.title : null) ?? t.title,
+      subject: (af ? t.subject.names[0]?.name : null) ?? t.subject.name,
+      term: t.term.number,
+      weeks: t.weeks,
+    })),
+    o.language,
+  );
+  const topicName = (id: string) => topicNames.get(id) ?? "";
   const skillName = (s: { code: string; name: string; childNameAf: string }) =>
     af ? skillNameAf(s.code, s.childNameAf) : s.name;
 
@@ -286,6 +465,14 @@ export async function parentProgress(
       id: x.id,
       title: x.skill ? skillName(x.skill) : topicName(x.topicId),
       group: x.needsTeaching ? ("needs" as const) : x.state,
+      ...(x.skill?.understanding.laterCheck?.passed === false && {
+        notYetLater: x.skill.understanding.laterCheck.day,
+      }),
+      ...(x.skill && { steps: true as const }),
+      ...(x.skill &&
+        slippedSince(x.skill.understanding) && {
+          slippedSince: slippedSince(x.skill.understanding)!,
+        }),
       answers: x.skill
         ? [...answersOf(x.skill), ...sittings.filter((a) => a.skill === x.skill?.code)]
         : practice.filter((p) => p.topicId === x.topicId),
@@ -316,6 +503,13 @@ export async function parentProgress(
     ];
   });
 
+  // The routine check-up also comes when everything in the topic is already shown alone.
+  const inNextTopic = progress.subjects
+    .flatMap((s) => s.items)
+    .filter((x) => x.topicId === nextTopic);
+  const nextAllAlone =
+    inNextTopic.length > 0 && inNextTopic.every((x) => x.state === "alone" && !x.needsTeaching);
+
   const skills = progress.subjects.flatMap((s) =>
     s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),
   );
@@ -343,6 +537,35 @@ export async function parentProgress(
   // A journey keeps its own account of its answers (the Brain does not read them), so a skill
   // with a journey never gets a second, different verdict from teaching-record.ts.
   const inJourney = new Set(boxes.map((b) => b.code));
+  // The Brain does not read a journey's answers, so it cannot know that the journey's own later
+  // checks went well. Without this the overview said "not seen yet" where the details say "still
+  // there at the later checks". Not while the skill is being taught again.
+  // The latest check decides: a skill remembered once and forgotten since is not "still known".
+  const mine = { learnerProfileId: child.id, skillId: { in: skills.map((s) => s.skillId) } };
+  const checks = await db.learningDecision.findMany({
+    where: { journey: mine, kind: { in: [...KEPT, ...NOT_KEPT] } },
+    orderBy: [{ decidedOn: "asc" }, { journey: { episode: "asc" } }, { seq: "asc" }],
+    select: {
+      kind: true,
+      decidedOn: true,
+      journey: { select: { skill: { select: { code: true } } } },
+    },
+  });
+  const lastCheck = new Map(checks.map((c) => [c.journey.skill.code, c]));
+  const again = new Set(
+    (
+      await db.skillJourney.findMany({
+        where: { ...mine, open: true },
+        select: { skill: { select: { code: true } } },
+      })
+    ).map((j) => j.skill.code),
+  );
+  const keptSince = (s: { code: string; understanding: FractionsSkillBrain["understanding"] }) => {
+    const check = lastCheck.get(s.code);
+    if (!check || again.has(s.code) || !KEPT.some((k) => k === check.kind)) return undefined;
+    const day = check.decidedOn.toISOString().slice(0, 10);
+    return stillKept(day, s.understanding.laterCheck) ? day : undefined;
+  };
   const aloneNow = new Set(
     progress.subjects.flatMap((s) =>
       s.items.flatMap((x) => (x.skill && x.state === "alone" ? [x.skill.code] : [])),
@@ -354,10 +577,22 @@ export async function parentProgress(
     ? skills
         .filter((s) => !inJourney.has(s.code))
         .flatMap((s) =>
-          lessonsTaught(s).map((record) => ({ subject: s.subject, title: skillName(s), record })),
+          lessonsTaught(s).map((record) => ({
+            subject: s.subject,
+            title: skillName(s),
+            record,
+            ...(record.verdict === "improved_after_teaching" &&
+              !bornOut(
+                record,
+                answersOf(s),
+                subjects.flatMap((x) => x.items).find((x) => x.id === s.skillId)?.group,
+              ) && { mixed: true as const }),
+          })),
         )
         .sort((a, b) => b.record.taughtAt.getTime() - a.record.taughtAt.getTime())
     : [];
+
+  const notAlone = boxes.filter((b) => !aloneNow.has(b.code));
 
   return {
     language: o.language,
@@ -374,8 +609,17 @@ export async function parentProgress(
     improved: skills
       .flatMap((s) => {
         const day = improvedOn(s.understanding);
+        const keptOn = keptSince(s);
         return day
-          ? [{ subject: s.subject, title: skillName(s), day, level: s.understanding.level }]
+          ? [
+              {
+                subject: s.subject,
+                title: skillName(s),
+                day: s.understanding.level === "can_do_alone" && keptOn ? keptOn : day,
+                level: keptOn ? ("remembers_it" as const) : s.understanding.level,
+                aloneOn: aloneBefore(aloneSince(s.understanding), keptOn),
+              },
+            ]
           : [];
       })
       .sort((a, b) => b.day.localeCompare(a.day)),
@@ -387,6 +631,25 @@ export async function parentProgress(
       label: box.view.label,
       status: box.view.status,
     })),
+    // Full tests only: the short "Where are we?" check finds out where to start, it is no result.
+    tests: tested.tests
+      .flatMap((t) =>
+        t.completedAt && t.kind === "full" && t.marksTotal > 0
+          ? [
+              {
+                id: t.id,
+                subject: codeOf.get(t.id) ?? "",
+                subjectName: t.subject.name,
+                at: t.completedAt,
+                marks: t.marksAwarded,
+                of: t.marksTotal,
+                waiting: t.waitingCount,
+                metBefore: repeated.get(t.id)?.size ?? 0,
+              },
+            ]
+          : [],
+      )
+      .sort((a, b) => a.at.getTime() - b.at.getTime()),
     next:
       planned.kind === "offer"
         ? {
@@ -394,14 +657,12 @@ export async function parentProgress(
             purpose: planned.purpose,
             title: nextSkill ? skillName(nextSkill) : topicName(planned.topicId),
             ...(planned.testDay && { testDay: planned.testDay }),
+            ...(nextAllAlone && { allAlone: true as const }),
           }
         : planned,
     // An old request is not repeated once the child can do that skill alone.
-    youCan: youCan(
-      boxes.filter((b) => !aloneNow.has(b.code)),
-      toCheck,
-      subjects,
-    ),
+    youCan: youCan(notAlone, toCheck, subjects),
+    alsoAsked: requests(notAlone, toCheck).slice(1),
   };
 }
 
@@ -424,20 +685,38 @@ async function whatNext(
     const { purpose, topicId, skillId, testDay } = p.primary;
     return { kind: "offer", purpose, topicId, skillId, testDay };
   } catch (error) {
-    console.error("parent progress: no next step to show", error);
+    logServerError(error, { event: "parent_progress_next" });
     return { kind: "unavailable" };
   }
 }
 
+type Boxes = readonly { title: string; box: JourneyBoxProps }[];
+
+/** Every real request, one for each skill, then the answers only the parent can check. */
+export function requests(boxes: Boxes, toCheck: number): YouCan[] {
+  const asked = boxes.filter(({ box }) => (box.update ? box.update.request : box.view.parentAsked));
+  return [
+    ...asked
+      .filter(
+        (b, i) =>
+          asked.findIndex(
+            (x) => x.title === b.title && !!x.box.update?.request === !!b.box.update?.request,
+          ) === i,
+      )
+      .map(({ title, box }) => ({
+        kind: "asked" as const,
+        title,
+        status: box.view.status,
+        ...(box.update?.request && { teacher: true as const }),
+      })),
+    ...(toCheck > 0 ? [{ kind: "check_answers" as const, count: toCheck }] : []),
+  ];
+}
+
 /** Only a real request asks something of the parent; everything else is optional. */
-export function youCan(
-  boxes: readonly { title: string; box: JourneyBoxProps }[],
-  toCheck: number,
-  subjects: readonly ParentSubject[],
-): YouCan {
-  const asked = boxes.find(({ box }) => (box.update ? box.update.request : box.view.parentAsked));
-  if (asked) return { kind: "asked", title: asked.title };
-  if (toCheck > 0) return { kind: "check_answers", count: toCheck };
+export function youCan(boxes: Boxes, toCheck: number, subjects: readonly ParentSubject[]): YouCan {
+  const [first] = requests(boxes, toCheck);
+  if (first) return first;
   const needs = subjects.flatMap((s) => s.items).find((x) => x.group === "needs");
   if (needs) return { kind: "try_together", title: needs.title };
   // OQ327: where a journey may not say "nothing to do", neither may this page.

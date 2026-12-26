@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { describeError, logLine, logServerError, redact, requestIdFrom } from "./server-log";
 
@@ -55,5 +56,18 @@ describe("server error log", () => {
   it("leaves out empty fields", () => {
     const line = JSON.parse(logLine("info", { event: "x", route: undefined }, new Date(0)));
     expect(line).toEqual({ level: "info", time: "1970-01-01T00:00:00.000Z", event: "x" });
+  });
+});
+
+describe("pages that hold a family's work never log a raw error", () => {
+  // A raw error can carry a name, an answer or a database address: logServerError redacts it.
+  it.each([
+    "src/app/account/page.tsx",
+    "src/app/account/children/[childId]/progress/page.tsx",
+    "src/app/account/children/[childId]/progress/details/page.tsx",
+    "src/app/account/children/[childId]/progress/progress-data.ts",
+    "src/learning/planner/home.ts",
+  ])("%s", (file) => {
+    expect(readFileSync(file, "utf8")).not.toMatch(/console\s*\.\s*\w+\s*\(/);
   });
 });

@@ -19,6 +19,15 @@ vi.mock("@/db/client", async (importOriginal) => {
 vi.mock("@/lib/session", () => ({
   requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
 }));
+/** The school dates are not switched on yet (LE5.04): a test passes them in. */
+const school = vi.hoisted(() => ({ period: null as unknown }));
+vi.mock("@/lib/school-period", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/school-period")>();
+  return {
+    ...real,
+    activeSchoolPeriod: (day: string) => school.period ?? real.activeSchoolPeriod(day),
+  };
+});
 vi.mock("next/headers", () => ({
   cookies: async () => ({
     get: (name: string) =>
@@ -31,8 +40,11 @@ import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { homeworkParentFor } from "@/i18n/homework-parent";
 import { parentWords } from "@/i18n/parent";
-import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
+import { WHAT_WE_ASK } from "@/i18n/parent/child-form";
+import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { addDays, createEvent, eventFormChoices, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -43,14 +55,20 @@ import EditEventPage from "./calendar/event/[eventId]/page";
 import ReadyPage from "./calendar/event/[eventId]/ready/page";
 import CalendarPage from "./calendar/page";
 import StudyPlanPage from "./calendar/plan/[childId]/page";
+import CheckupPage from "./children/[childId]/checkup/page";
 import ClassPage from "./children/[childId]/class/page";
+import EditChildPage from "./children/[childId]/edit/page";
 import { englishIn, partsOf, textsOf } from "./children/[childId]/learning/bilingual-check";
+import HomeworkHelperPage from "./children/[childId]/homework/page";
+import MissionsPage from "./children/[childId]/missions/page";
 import ChildPage from "./children/[childId]/page";
 import ProgressPage from "./children/[childId]/progress/page";
 import TestsPage from "./children/[childId]/tests/page";
+import NewChildPage from "./children/new/page";
 import { setParentLanguageAction } from "./language-action";
 import NotificationsPage from "./notifications/page";
 import AccountPage from "./page";
+import LinkPhonePage from "./phones/new/page";
 
 const db = testDb();
 state.db = db;
@@ -94,6 +112,32 @@ beforeAll(async () => {
     },
     { allowDraftContent: true },
   );
+  // A check-up report with something in it: a mix-up, a skill that needs help, one that is fine.
+  const ago = (days: number) => new Date(Date.now() - days * 86_400_000);
+  await checkupAnswers(db, f.childId, "FR6-ADDSUB", ago(1), {
+    answers: 8,
+    right: 1,
+    days: 4,
+    code: "ADDS_TOPS_AND_BOTTOMS",
+  });
+  await checkupAnswers(db, f.childId, "FR5-ADDSUB", ago(1), { answers: 6, right: 1, days: 3 });
+  await checkupAnswers(db, f.childId, "FR6-EQUIV", ago(1), { answers: 8, right: 8, days: 4 });
+  await db.learnerProfile.update({
+    where: { id: f.childId },
+    data: { pinLockedUntil: new Date(Date.now() + 86_400_000) },
+  });
+  for (const [day, done] of [
+    [1, true],
+    [2, false],
+  ] as const)
+    await db.dailyMission.create({
+      data: {
+        learnerProfileId: f.childId,
+        day: new Date(`${addDays(todayInSA(), -day)}T00:00:00Z`),
+        steps: [],
+        completedAt: done ? ago(day) : null,
+      },
+    });
   eventId = (await db.calendarEvent.findFirstOrThrow({ where: { learnerProfileId: f.childId } }))
     .id;
 }, 600_000);
@@ -124,7 +168,13 @@ const PAGES: Record<string, () => Promise<string>> = {
   tests: () => inside(TestsPage(props())),
   class: () => inside(ClassPage(props())),
   notifications: () => inside(NotificationsPage(props())),
+  newChild: () => inside(NewChildPage()),
+  editChild: () => inside(EditChildPage(props())),
+  linkPhone: () => inside(LinkPhonePage()),
+  checkup: () => inside(CheckupPage(props())),
+  missions: () => inside(MissionsPage(props({ notice: "on" }))),
   progress: () => renderPage(ProgressPage(props())),
+  homework: () => renderPage(HomeworkHelperPage(props())),
 };
 /** The page without what stays English on purpose: consent, privacy and the national patterns. */
 const own = (html: string) => {
@@ -158,13 +208,17 @@ describe("The parent's own pages in the parent's language", () => {
       "p@example.test",
       "Afrikaans",
       "Sport",
-    ]);
+      // The language choice names each language in itself, and a panda is a panda.
+      "English",
+      "Panda",
+    ]).filter((x) => !/^Do\. \d+ \S+?(, \d\d:\d\d)?$/.test(x)); // "Do. 24 Des.", with or without a time: Donderdag
+
     expect(
       leaks.filter((x) => !names.some((n) => x.includes(n)) && /[a-z]/i.test(x)).join("\n"),
     ).toBe("");
   });
 
-  it.each(Object.keys(PAGES).filter((p) => p !== "progress"))(
+  it.each(Object.keys(PAGES).filter((p) => p !== "progress" && p !== "homework"))(
     "%s: with the switch off the cookie changes nothing",
     async (p) => {
       switchTo(false);
@@ -176,6 +230,38 @@ describe("The parent's own pages in the parent's language", () => {
     },
   );
 
+  it("calendar: no school dates until they are switched on; then the term or the holiday, in both languages (LE5.04, LE5.18)", async () => {
+    try {
+      for (const [language, term, holiday, official] of [
+        ["en", "Term 3: ", "School holiday. Term 4 starts on ", "independent school"],
+        ["af", "Kwartaal 3: ", "Skoolvakansie. Kwartaal 4 begin op ", "Onafhanklike skool"],
+      ] as const) {
+        switchTo(true, language);
+        school.period = null;
+        expect(await PAGES.calendar()).not.toContain('data-testid="school-dates"');
+        school.period = { kind: "term", term: 3, start: "2026-07-21", end: "2026-09-23" };
+        const inTerm = await PAGES.calendar();
+        expect(inTerm).toContain(term);
+        expect(inTerm).toContain(official);
+        school.period = { kind: "holiday", next: { term: 4, start: "2026-10-06" } };
+        expect(await PAGES.calendar()).toContain(holiday);
+      }
+    } finally {
+      school.period = null;
+    }
+  });
+
+  it("home: what a tap does and when a child last worked are in sight; requests come first", async () => {
+    switchTo(true);
+    const home = await PAGES.home();
+    // "Set up this device" logs the parent out here: never only behind a fold.
+    const seen = home.replace(/<details[^]*?<\/details>/g, "");
+    expect(seen).toContain("You will be logged out here.");
+    expect(seen).toContain("Last active:");
+    for (const x of ["What you agreed to", "Withdraw my consent and log out", "Delete my account"])
+      expect(home).toContain(x);
+  });
+
   it("consent, privacy and deletion stay English, are read out so, and say why", async () => {
     switchTo(true, "af");
     const home = await PAGES.home();
@@ -183,8 +269,68 @@ describe("The parent's own pages in the parent's language", () => {
     expect(textsOf(home)).toContain(note);
     expect(home).toMatch(/<div lang="en-ZA"[^]*What you agreed to/);
     expect(textsOf(await PAGES.child())).toContain(note);
+    // Adding a child: what we store, and the consent sentence.
+    const add = await PAGES.newChild();
+    expect(add).toContain(`<span lang="en-ZA">${WHAT_WE_ASK}</span>`);
+    expect(add).toMatch(/<span lang="en-ZA">I am this child/);
+    expect(textsOf(add).filter((x) => x === note)).toHaveLength(2);
     switchTo(true);
     expect(textsOf(await PAGES.home())).not.toContain(note);
+  });
+});
+
+it("the check-up report never says 'struggles', also for the one mix-up the bank words so", async () => {
+  await checkupAnswers(db, f.childId, "FR6-ADDSUB", new Date(), {
+    answers: 8,
+    right: 0,
+    days: 4,
+    code: "MIXED_CONVERSION",
+  });
+  switchTo(true);
+  const html = await PAGES.checkup();
+  expect(html).toContain("Mixes up how many parts are in a mixed number");
+  expect(html).not.toMatch(/struggl/i);
+  switchTo(true, "af");
+  expect(await PAGES.checkup()).not.toMatch(/struggl|sukkel/i);
+});
+
+describe("How the Homework Helper works (LE6.25)", () => {
+  it("says what it does and does not do, for the child's grade, without a claim about the child", async () => {
+    for (const lang of ["en", "af"] as const) {
+      switchTo(true, lang);
+      const html = await PAGES.homework();
+      const w = homeworkParentFor(lang);
+      const said = textsOf(html);
+      for (const line of [...w.how, ...w.not, w.wait, w.help]) expect(said).toContain(line);
+      expect(html).toContain("<li>");
+      // The made-up child is in Grade 6: steps are named, Grade 7's powers are not.
+      const about = homeworkKindsFor(lang).about;
+      expect(said).toContain(about.steps);
+      expect(said).not.toContain(about.power);
+      expect(html).toContain(lang === "en" ? "not yet teacher-reviewed" : "Prototipe");
+      expect(html).not.toMatch(/\d ?%|master|proven|diagnos|struggl/i);
+    }
+  });
+
+  it("linked from the child's page only with both switches; else the page is not there", async () => {
+    const link = `/account/children/${f.childId}/homework`;
+    switchTo(true);
+    expect(await PAGES.child()).toContain(link);
+    vi.stubEnv("ALLOW_DRAFT_CONTENT", "false");
+    resetConfigForTests();
+    expect(await PAGES.child()).not.toContain(link);
+    await expect(PAGES.homework()).rejects.toThrow(/NOT_FOUND|404/);
+    switchTo(false);
+    expect(await PAGES.child()).not.toContain(link);
+    await expect(PAGES.homework()).rejects.toThrow(/NOT_FOUND|404/);
+  });
+
+  it("never opens for another family's child", async () => {
+    switchTo(true);
+    const other = await makeFamily(db, "ander@example.test", "Anele");
+    await expect(
+      renderPage(HomeworkHelperPage({ params: Promise.resolve({ childId: other.childId }) })),
+    ).rejects.toThrow(/NOT_FOUND|404/);
   });
 });
 

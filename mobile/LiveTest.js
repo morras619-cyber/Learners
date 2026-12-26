@@ -125,15 +125,18 @@ export default function LiveTest({
   api,
   token,
   testId,
+  subjects,
   lang,
   onClose,
   onAgain,
+  onExam,
   onNext,
   onExpired,
 }) {
   const t = (en, af) => (lang ? af : en);
   const w = WORDS[lang ? 1 : 0].test;
   const study = WORDS[lang ? 1 : 0].study;
+  const x = WORDS[lang ? 1 : 0].exam;
   const [view, setView] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
@@ -188,15 +191,21 @@ export default function LiveTest({
   };
 
   const check = view?.kind === "check";
+  // A practice exam (LE4.02) goes by its own name, while it is asked and in its result.
+  const exam = result?.exam ?? view?.exam;
+  const subject = exam && subjects?.find((s) => s.code === view.subjectCode)?.name;
   const last = view && view.index === view.total - 1;
   const submitLabel = last ? w.finish : w.next;
   return (
     <View style={s.root}>
       <View style={s.top}>
         <Action label={t("Back", "Terug")} onPress={onClose} disabled={busy} />
-        <Text accessibilityRole="header" style={[s.heading, { flex: 1 }]}>
-          {check ? w.checkTitle : w.title}
-        </Text>
+        <View style={{ flex: 1 }}>
+          {!!subject && <Text style={s.label}>{subject}</Text>}
+          <Text accessibilityRole="header" style={s.heading}>
+            {check ? w.checkTitle : (exam?.title ?? w.title)}
+          </Text>
+        </View>
       </View>
       {view?.showsDraft && (
         <Text style={s.notice}>
@@ -235,13 +244,24 @@ export default function LiveTest({
               <Marks result={result} w={w} />
             )}
             <Action primary label={t("Back", "Terug")} onPress={onClose} />
-            {!check && onAgain && <Action label={w.again} onPress={() => onAgain(testId)} />}
+            {/* Another practice exam goes to its calm start page first, as on the website. */}
+            {result.exam
+              ? onExam && (
+                  <Action
+                    label={x.another}
+                    onPress={() =>
+                      onExam(result.subjectCode, result.exam.term, result.exam.title)
+                    }
+                  />
+                )
+              : !check &&
+                onAgain && <Action label={w.again} onPress={() => onAgain(testId)} />}
           </View>
           {!check && (
             <>
               {result.onPaper?.length > 0 && (
                 <View style={s.card}>
-                  <Text style={s.label}>{w.onPaper}</Text>
+                  <Text style={s.label}>{result.exam ? x.onPaper : w.onPaper}</Text>
                   {result.onPaper.map((line) => (
                     <Text key={line} style={s.body}>
                       {line}
@@ -263,7 +283,15 @@ export default function LiveTest({
         <>
           {view.index === 0 && (
             <Text style={s.body}>
-              {check ? w.checkIntro : `${w.noHints} ${study.minutes(view.minutes)}.`}
+              {check ? w.checkIntro : `${exam ? x.noHints : w.noHints} ${study.minutes(view.minutes)}.`}
+            </Text>
+          )}
+          {!!exam?.section && Number.isInteger(exam.marks) && (
+            <Text style={s.label}>
+              {/* A written question says its own marks. */}
+              {view.current.type === "written"
+                ? exam.section
+                : `${exam.section} · ${w.worth(exam.marks)}`}
             </Text>
           )}
           <Text style={s.body}>

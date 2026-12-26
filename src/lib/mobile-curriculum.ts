@@ -13,6 +13,7 @@
  * active curriculum version, approval status and the child's language are decided once, on the
  * server, by the same code for both apps. Nothing here adds or removes a curriculum rule.
  */
+import { displayTitle } from "@/components/kids/title";
 import type { Db } from "@/db/client";
 import {
   learnerOptions,
@@ -24,6 +25,7 @@ import { topicContent } from "@/diagnosis/checkup";
 import { classTopicIds } from "@/lib/class-topics";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
+import { inviterFor } from "@/lib/inviter";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { hasPracticeQuestions } from "@/practice/session";
@@ -90,7 +92,9 @@ export async function mobileSubject(
       ? await subjectOffers(db, learner, data.subject.code, { allowDraftContent, ...rests })
       : offers;
   const invitation = deviceId
-    ? await phoneSubjectStep(db, { deviceId, learner }, data.subject.code)
+    ? await phoneSubjectStep(db, { deviceId, learner }, data.subject.code, {
+        inviter: inviterFor(learner),
+      })
     : null;
   const stars = await masteryStars(
     db,
@@ -108,7 +112,7 @@ export async function mobileSubject(
       number: term.number,
       topics: term.topics.map((t) => ({
         id: t.id,
-        title: t.title,
+        title: displayTitle(t.title),
         weeks: t.weeks,
         inClass: t.id === marked,
         star: stars.has(t.id),
@@ -138,7 +142,7 @@ export async function mobileTopic(
     version: 1,
     topic: {
       id: topic.id,
-      title: topic.title,
+      title: displayTitle(topic.title),
       subject: topic.subject,
       term: topic.term.number,
     },

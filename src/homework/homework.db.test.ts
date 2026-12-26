@@ -28,6 +28,7 @@ import {
   answerAction,
   exampleAction,
   freshAction,
+  lessonAction,
   practiceTopicAction,
   readSumAction,
 } from "@/app/kids/homework/actions";
@@ -35,6 +36,8 @@ import HomeworkPage from "@/app/kids/homework/page";
 import { topicForLearner, learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { scriptedDxAnswer, startCheckup, submitDx } from "@/diagnosis/checkup";
+import { topicDiagnosis } from "@/diagnosis/report";
 import { practiceTopic } from "@/homework/child";
 import { readHomework } from "@/homework/read";
 import * as home from "@/learning/planner/home";
@@ -43,6 +46,9 @@ import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
+import { homeworkMessagesFor } from "@/i18n/homework";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { seededRng } from "@/practice/numbers";
 
 const db = testDb();
 state.db = db;
@@ -119,6 +125,7 @@ describe("the Homework Helper (LE6)", () => {
         /NOT_FOUND|404/,
       );
       await expect(practiceTopicAction("24 + 13")).rejects.toThrow(/NOT_FOUND|404/);
+      await expect(lessonAction("24 + 13")).rejects.toThrow(/NOT_FOUND|404/);
       await expect(freshAction({ sum: "24 + 13", seen: [] })).rejects.toThrow(/NOT_FOUND|404/);
     }
     switchTo(true);
@@ -195,9 +202,43 @@ describe("the Homework Helper (LE6)", () => {
       expect(await readSumAction("24 + 13")).toMatchObject({ ok: true });
     }
     await db.practiceTest.create({
-      data: { learnerProfileId: childId, subjectId: topic.subjectId, minutes: 20, plan: {} },
+      data: {
+        learnerProfileId: childId,
+        subjectId: topic.subjectId,
+        minutes: 20,
+        plan: {},
+      },
     });
     expect(await readSumAction("24 + 13")).toEqual({ ok: false, why: "check_open" });
+  }, 60_000);
+
+  it("a check on a topic the Brain rests still pauses help today, and nobody is told to finish it", async () => {
+    const { childId } = await child();
+    const { topicId, topic } = await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: "FR6-ADDSUB" },
+      select: { topicId: true, topic: { select: { subjectId: true } } },
+    });
+    await referredJourney(db, childId, new Date());
+    expect(await readSumAction("31 + 25")).toMatchObject({ ok: true });
+    const mine = { learnerProfileId: childId, plan: { items: [], missingTopicIds: [] } };
+    for (const activity of ["memory", "mastery", "game_check"] as const) {
+      const s = await db.practiceSession.create({
+        data: { ...mine, topicId, kind: "practice", activity },
+      });
+      expect(await readSumAction("31 + 25"), activity).toEqual({ ok: false, why: "check_open" });
+      await db.practiceSession.delete({ where: { id: s.id } });
+    }
+    for (const kind of ["full", "check"] as const) {
+      const t = await db.practiceTest.create({
+        data: { ...mine, subjectId: topic.subjectId, minutes: 20, kind },
+      });
+      expect(await readSumAction("31 + 25"), kind).toEqual({ ok: false, why: "check_open" });
+      await db.practiceTest.delete({ where: { id: t.id } });
+    }
+    for (const language of ["en", "af"] as const) {
+      expect(homeworkMessagesFor(language).checkOpen).not.toMatch(/finish it first|eers klaar/i);
+      expect(homeworkMessagesFor(language).checkOpen).toMatch(/tomorrow|môre/);
+    }
   }, 60_000);
 
   it("another child's open check-up does not stop this child", async () => {
@@ -276,6 +317,138 @@ describe("the Homework Helper (LE6)", () => {
     expect((await topic())?.id).toBe(first!.id);
     asked.mockRestore();
   }, 60_000);
+
+  it("a word sum in parts: helps, never says which sum or the answer, and keeps nothing", async () => {
+    await child(5);
+    const before = await kept();
+    const sum = "#story-take:712:395:left"; // 317
+    const read = await readSumAction(sum);
+    expect(read).toMatchObject({ ok: true, answer: "story", kind: "story-take" });
+    const said: unknown[] = [read];
+    for (let i = 0; i < 10; i++) said.push(await exampleAction(sum));
+    for (const [tries, answer] of ["+ 1107", "+ 1107", "÷ 2"].entries())
+      said.push(await answerAction({ sum, answer, tries }));
+    expect(said.at(-3)).toMatchObject({ status: "wrong", last: false });
+    // Still the wrong sum: more to think about, never the sign.
+    expect(said.at(-2)).toMatchObject({ say: homeworkKindsFor("en").storyThink, last: false });
+    expect(said.at(-1)).toMatchObject({ status: "wrong", last: true });
+    expect(JSON.stringify(said.slice(-3))).not.toMatch(/−|subtract|take away 395/);
+    expect(JSON.stringify(said).replace(/[\s\u00a0]/g, "")).not.toContain("317");
+    expect(await answerAction({ sum, answer: "− 317", tries: 0 })).toMatchObject({
+      status: "right",
+    });
+    const fresh = await freshAction({ sum, seen: [] });
+    expect(fresh).toMatchObject({ ok: true, answer: "story" });
+    expect(await kept()).toEqual(before);
+    expect(await readSumAction("#story-take:712:395:each")).toEqual({
+      ok: false,
+      why: "find_mismatch",
+    });
+  }, 120_000);
+
+  it("a Grade 1 child who counts on hears that the number is right, never which sign", async () => {
+    await child(1);
+    const sum = "#story-more:35:12:more";
+    expect(await readSumAction(sum)).toMatchObject({ ok: true, answer: "story" });
+    const first = await answerAction({ sum, answer: "+ 23", tries: 0 });
+    expect(first).toMatchObject({ status: "wrong", last: false });
+    expect(first).toMatchObject({ say: homeworkMessagesFor("en").hint.story_sign });
+    expect(await answerAction({ sum, answer: "+ 23", tries: 1 })).toMatchObject({
+      say: homeworkKindsFor("en").storyThink,
+    });
+    expect(await answerAction({ sum, answer: "− 23", tries: 2 })).toMatchObject({
+      status: "right",
+    });
+    expect(await readSumAction("8 − □ = 3")).toMatchObject({ ok: true, answer: "whole" });
+    expect(await readSumAction("2 × □ = 10")).toEqual({ ok: false, why: "later_grade" });
+  }, 60_000);
+
+  it("not with a picked question or a sum with steps that waits in open practice", async () => {
+    const { childId } = await child(7);
+    const topic = await mathsTopic();
+    const item = (templateKey: string, prompt: string, visual?: object) => ({
+      templateKey,
+      variants: [{ prompt, visual }],
+    });
+    await db.practiceSession.create({
+      data: {
+        learnerProfileId: childId,
+        topicId: topic.id,
+        kind: "practice",
+        plan: {
+          items: [
+            item("word-problem", "Sipho has 24 sweets and gives 9 away. How many are left?"),
+            item("order-of-operations", "Work out: 3 + 4 × 2"),
+            item("perimeter", "What is the perimeter?", {
+              kind: "shape",
+              shape: "square",
+              sideLabels: ["7", "7", "7", "7"],
+            }),
+            item("round-off", "Round 347 off to the nearest 10."),
+          ],
+        },
+      },
+    });
+    for (const waiting of [
+      "#story-take:24:9:left",
+      "3 + 4 x 2",
+      "#perimeter-square:7",
+      "#round:347:10",
+    ])
+      expect(await readSumAction(waiting), waiting).toEqual({ ok: false, why: "in_practice" });
+    for (const other of [
+      "#story-take:24:8:left",
+      "3 + 4 x 3",
+      "#perimeter-square:8",
+      "#round:347:100",
+      "24 - 9",
+    ])
+      expect(await readSumAction(other), other).toMatchObject({ ok: true });
+  }, 60_000);
+
+  it("offers the app's own lesson only when the child's plan has it next (LE6.12), never when it rests", async () => {
+    const { learner } = await child(6);
+    const same = "2/3 = □/12";
+    expect(await lessonAction(same)).toBeNull(); // no check-up yet, so no plan
+    const topic = await db.topic.findFirstOrThrow({ where: { code: "G6-T2-05" } });
+    // Two check-ups on two days, wrong on equal fractions only.
+    for (const ago of [2, 1]) {
+      const at = new Date(Date.now() - ago * 86_400_000);
+      const r = await startCheckup(db, learner, topic.id, {
+        allowDraftContent: true,
+        now: at,
+        rng: seededRng(ago),
+      });
+      if (!r.ok) throw new Error(r.reason);
+      for (let i = 0; ; i++) {
+        const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id: r.sessionId } });
+        const item = (plan as { items: { skillCode: string }[] }).items[i];
+        if (!item) break;
+        const how = item.skillCode.endsWith("-EQUIV") ? "wrong" : "right";
+        const answer = await scriptedDxAnswer(db, r.sessionId, i, how);
+        const done = await submitDx(
+          db,
+          learner.id,
+          { sessionId: r.sessionId, index: i, answer, notSure: false },
+          { allowDraftContent: true, now: new Date(+at + i * 30_000), rng: seededRng(i + 1) },
+        );
+        expect(done.ok).toBe(true);
+      }
+    }
+    const before = await kept();
+    const offer = await lessonAction(same);
+    expect(offer).toMatchObject({ topicId: topic.id, title: expect.any(String) });
+    // It is the lesson the plan itself would start.
+    const plan = (await topicDiagnosis(db, learner, topic.id, { allowDraftContent: true }))!.plans;
+    expect(plan.find((p) => p.skillId === offer!.skillId)?.steps[0]).toEqual({
+      kind: "lesson",
+      status: "next",
+    });
+    expect(await lessonAction("1/2 + 1/4")).toBeNull(); // another skill: not next in the plan
+    expect(await kept()).toEqual(before); // only offered: nothing opened, nothing kept
+    await referredJourney(db, learner.id, new Date());
+    expect(await lessonAction(same)).toBeNull();
+  }, 120_000);
 
   it("Afrikaans child: Afrikaans page and words", async () => {
     await child(6, "af");

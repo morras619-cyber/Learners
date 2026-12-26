@@ -183,9 +183,13 @@ export function ActivityHeader({
   return (
     <div className="relative -mx-4 -mt-4 mb-6 self-stretch">
       <div className="bg-brand-teal flex items-center gap-2 px-4 pt-4 pb-3">
-        <Logo light className="mr-auto" />
+        {/* The name stays whole: smaller beside a long subject, only the lion on a tiny phone. */}
+        <Logo
+          light
+          className={`mr-auto shrink-0 whitespace-nowrap ${subject ? "max-[374px]:[&>span:last-child]:hidden max-sm:[&>span:last-child]:text-xl" : ""}`}
+        />
         {subject && (
-          <span className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-3 text-base font-bold text-white ring-1 ring-white/25">
+          <span className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-full bg-white/10 px-3 text-base font-bold text-white ring-1 ring-white/25">
             {subjectCode && <SubjectIcon code={subjectCode} className="h-6 w-6" />}
             <span className="max-w-28 truncate">{subject}</span>
           </span>
@@ -255,7 +259,7 @@ export function StatusRow({
   right?: ReactNode;
 }) {
   return (
-    <div className="flex w-full items-end gap-2">
+    <div className="flex w-full flex-wrap items-end gap-2">
       <Chip className="text-brand-teal bg-[#dcefe9]">{grade}</Chip>
       <ProgressBar done={done} total={total} text={text} label={label} />
       {right ?? (xp !== undefined && <XpBadge xp={xp} label={`${xp} XP`} />)}

@@ -14,6 +14,7 @@ import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { classTopicIds } from "@/lib/class-topics";
+import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { startChosenTestAction } from "../actions";
 
@@ -31,13 +32,13 @@ async function Subject({ params, searchParams }: Props) {
   const db = getDb();
   const data = await examTopics(db, learner, code, { allowDraftContent });
   if (!data) notFound();
-  if (!canChooseTest(learner)) redirect(`/kids/subjects/${data.subject.code}`);
+  if (!canChooseTest(learner)) redirect(`/kids/subjects/${data.subject.code}?from=exams`);
   const m = messagesFor(learner.language);
   const e = examCentreMessagesFor(learner.language);
   const inClass = (await classTopicIds(db, learner.id)).get(data.subject.code);
   const words = note === "pick" ? e.pickOne : note === "other" ? e.notNow : null;
   return (
-    <SketchPage>
+    <SketchPage grades={gradeGroup(learner.gradeNumber)}>
       <div lang={htmlLang(learner.language)} className="contents">
         <PrototypeBanner language={toLanguage(learner.language)} />
         <div className={sk.top}>

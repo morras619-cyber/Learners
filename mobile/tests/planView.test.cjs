@@ -89,3 +89,66 @@ test("My Progress: a list in words, never an unknown state", () => {
   data.subjects[0].items = [{ ...item, state: "weak" }];
   assert.throws(() => v.progressView(data), /invalid_response/);
 });
+
+const PAPER = { questions: 20, marks: 34, minutes: 40, sections: [], lines: ["Take your time."] };
+const START = {
+  version: 1,
+  subjectCode: "MATH",
+  term: 4,
+  title: "End-of-year practice exam",
+  covers: "Questions from the whole year's work",
+  carryOn: null,
+  paper: PAPER,
+  showsDraft: true,
+};
+
+test("a subject's practice exams are checked; an older server sends none", () => {
+  const subject = { version: 1, subject: { code: "MATH", name: "Maths" }, terms: [] };
+  assert.equal(v.examSubjectView(subject), subject);
+  const exam = { term: 4, title: "End-of-year practice exam", line: "Questions" };
+  assert.ok(v.examSubjectView({ ...subject, exams: [] }));
+  assert.ok(v.examSubjectView({ ...subject, exams: [exam] }));
+  for (const exams of [null, [{ ...exam, term: 5 }], [{ ...exam, title: "" }], [{ term: 4 }]])
+    assert.throws(() => v.examSubjectView({ ...subject, exams }), /invalid_response/);
+});
+
+test("a practice exam's start page must be the one asked for, and say what it is", () => {
+  assert.equal(v.examStartView(START, "MATH", 4), START);
+  const carryOn = { testId: "t", answered: 1, total: 20, line: "Carry on: 1 of 20 answered" };
+  assert.ok(v.examStartView({ ...START, carryOn, paper: null }, "MATH", 4));
+  for (const wrong of [
+    null,
+    { ...START, version: 2 },
+    { ...START, term: 2 },
+    { ...START, subjectCode: "NST" },
+    { ...START, title: "" },
+    { ...START, paper: null },
+    { ...START, paper: undefined },
+    { ...START, carryOn: { testId: "t" } },
+    { ...START, paper: { ...PAPER, marks: "34" } },
+    { ...START, paper: { ...PAPER, sections: [{ title: "Part 1" }] } },
+    { ...START, paper: { ...PAPER, lines: [7] } },
+  ])
+    assert.throws(() => v.examStartView(wrong, "MATH", 4), /invalid_response/);
+});
+
+test("a practice exam in a list is named with its subject; no test is ever nameless", () => {
+  const w = WORDS[0];
+  const exam = { title: "June practice exam", subjectName: "Maths", examTerm: 2 };
+  assert.equal(v.testName(exam, w), "Maths · June practice exam");
+  assert.equal(v.testName({ ...exam, subjectName: null }, w), "June practice exam");
+  // An older server: no examTerm.
+  assert.equal(v.testName({ title: "June practice exam", subjectName: "Maths" }, w), "June practice exam");
+  assert.equal(v.testName({ title: "Test 1", subjectName: "Maths", examTerm: null }, w), "Test 1");
+  assert.equal(v.testName({ title: null, subjectName: "Maths", examTerm: null }, w), "Maths");
+  assert.equal(v.testName({ title: null, subjectName: null, examTerm: null }, w), "Practice test");
+});
+
+test("a practice exam's question and result carry its name", () => {
+  const view = { version: 1, id: "t1", index: 0, total: 2, completed: false, current: { type: "tap" } };
+  assert.ok(v.testView({ ...view, exam: { title: "June practice exam", section: null, marks: 1 } }, "t1"));
+  assert.throws(() => v.testView({ ...view, exam: {} }, "t1"), /invalid_response/);
+  const result = { version: 1, id: "t", kind: "full", marksAwarded: 1, marksTotal: 1, answers: [] };
+  assert.ok(v.resultView({ ...result, exam: { term: 2, title: "June practice exam" } }, "t"));
+  assert.throws(() => v.resultView({ ...result, exam: { title: "x" } }, "t"), /invalid_response/);
+});

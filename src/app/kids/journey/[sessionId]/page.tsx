@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { Visual } from "@/components/kids/Visual";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
+import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { formatStoredDay } from "@/lib/calendar";
 import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { journeyMessagesFor } from "@/i18n/journey";
-import { sittingView } from "@/learning/engine/sitting";
+import { questionCalmFor } from "@/i18n/question-calm";
+import { gradeGroup } from "@/lib/grade-group";
+import { sittingNotYet, sittingWithEnd } from "@/learning/went";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { totalXp } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
@@ -27,6 +30,9 @@ import {
   SOFT_SHADOW,
 } from "@/components/kids/ui";
 import { BulbIcon } from "@/components/kids/icons";
+import { workedSteps } from "@/components/kids/worked-steps";
+import { SayOnce, Visit } from "@/components/sketch/Visit";
+import { ExampleAgain, ExampleFirst } from "./ExampleFirst";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
 import { SketchPage } from "@/components/sketch/SketchPage";
 import {
@@ -62,7 +68,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   if (!getConfig().teachingEngine) notFound();
   const { sessionId } = await params;
   // Only this child's own sittings; anything else is "not found".
-  const view = await sittingView(getDb(), learner.id, sessionId);
+  const view = await sittingWithEnd(getDb(), learner.id, sessionId);
   if (!view) notFound();
   // The lesson's own skill: the journey's, or the earlier skill of a v4.4 step back.
   if (view.lesson && view.lessonSkillId)
@@ -71,17 +77,14 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   const m = messagesFor(learner.language);
   const j = journeyMessagesFor(learner.language);
   const language = toLanguage(learner.language);
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
   const topic = await topicForLearner(
     getDb(),
     view.topicId,
     learnerOptions(learner, getConfig().allowDraftContent),
   );
-  const xp = await totalXp(getDb(), learner.id);
+  // LE1.09: no XP beside the questions in the new experience.
+  const xp = rewardsHidden() ? null : await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topicId}`;
   // A-B51-3 (G7): a sitting the child stopped today: back to the topic, nothing to answer.
   if (view.stopped) redirect(topicHref);
@@ -92,8 +95,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   const day = (d: Date) => formatStoredDay(d, language);
   const end = view.end;
   // A day that did not go well yet: "Good try!", no confetti (review B6).
-  const notYet =
-    !!end && !end.finished && (end.howItWent === "another-way" || end.howItWent === "not-yet");
+  const notYet = sittingNotYet(end);
 
   const finishLines = [
     end?.finished === "alone"
@@ -103,7 +105,9 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
         : end?.finished === "not-yet"
           ? j.finishedNotYet
           : view.extra
-            ? j.extraDone
+            ? notYet
+              ? j.notYetDone
+              : j.extraDone
             : end?.again
               ? // v4.5: more can happen today, after a break; never "done for today".
                 end.howItWent === "another-way"
@@ -127,31 +131,78 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
         ]
       : []),
   ];
-  const card = view.current ? (
-    <DxCard
-      key={`${view.index}-${view.help?.step ?? ""}`}
-      sessionId={view.sessionId}
-      kind="journey"
-      index={view.index}
-      total={null}
-      question={view.current}
-      language={learner.language}
-      grade={learner.gradeNumber}
-      xp={xp}
-      help={view.help}
-      showFeedback={view.feedback}
-      answerAction={journeyAnswerAction}
-      helpAction={journeyHelpAction}
-    />
-  ) : null;
+  const question = (aside?: ReactNode) =>
+    view.current && (
+      <DxCard
+        key={`${view.index}-${view.help?.step ?? ""}`}
+        sessionId={view.sessionId}
+        kind="journey"
+        index={view.index}
+        total={null}
+        question={view.current}
+        language={learner.language}
+        grade={learner.gradeNumber}
+        xp={xp}
+        help={view.help}
+        showFeedback={view.feedback}
+        answerAction={journeyAnswerAction}
+        helpAction={journeyHelpAction}
+        aside={aside}
+      />
+    );
+  const card = question();
 
   // The calm Sketchbook look with the intelligent homepage switch (founder, 24 December 2026).
-  if (getConfig().intelligentHome)
+  if (getConfig().intelligentHome) {
+    const calm = questionCalmFor(learner.language);
+    const tone = view.mode ? TONE[view.mode] : undefined;
+    // The whole sentence ("with no hints, so we can see what you know") once for each kind of
+    // step; after that the short tag beside the progress says which kind it is.
+    const kind = tone && (
+      <SayOnce>
+        <p
+          data-testid="journey-mode"
+          data-mode={view.mode}
+          data-tone={tone}
+          className="text-lg font-semibold text-zinc-700"
+        >
+          {j.mode[view.mode!]}
+        </p>
+      </SayOnce>
+    );
+    const example = view.example && (
+      <section
+        data-testid="worked-example"
+        aria-label={j.exampleTitle}
+        className={`${sk.example} text-xl`}
+      >
+        <p className="flex items-center gap-2 text-2xl font-extrabold text-[#2d2670]">
+          <BulbIcon className="h-7 w-7 shrink-0" /> {j.exampleTitle}
+        </p>
+        <p className="mt-2 font-semibold">
+          <FractionText text={view.example.prompt} />
+        </p>
+        {view.example.visual && (
+          <div className={`${sk.board} mt-2`}>
+            <Visual visual={view.example.visual} language={learner.language} />
+          </div>
+        )}
+        <p className="mt-2 font-bold">
+          <FractionText text={j.exampleAnswer(view.example.answer)} />
+        </p>
+        {workedSteps(view.example.workedStep, view.example.answer).map((s, i) => (
+          <p key={i} className="mt-2">
+            <FractionText text={s} />
+          </p>
+        ))}
+      </section>
+    );
     return (
-      <SketchPage calm>
+      <SketchPage calm grades={gradeGroup(learner.gradeNumber)}>
         <CalmSketchLook
-          teacher={<Buddy {...buddy} size="sm" />}
-          tone={view.mode ? TONE[view.mode] : undefined}
+          teacher={<Buddy {...buddy} size="xs" />}
+          tone={tone}
+          grades={gradeGroup(learner.gradeNumber)}
         >
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={language} />}
@@ -161,54 +212,52 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
               closeAction={closeAction}
               subjectName={topic?.subject.name}
               subjectCode={topic?.subject.code}
-            />
-            <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-              <h1 className="text-xl leading-snug font-extrabold">
+              progress={view.current ? calm.question(view.index + 1) : undefined}
+            >
+              {view.current && tone && (
+                <ModeTag tone={tone} testId="step-kind" mode={view.mode ?? undefined}>
+                  {calm.tag[tone]}
+                </ModeTag>
+              )}
+            </SketchActivityTop>
+            <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4">
+              {/* While answering only the question speaks; the lesson's name is for a grown-up
+                  or a screen reader. */}
+              <h1
+                className={view.current ? "sr-only" : "w-full text-xl leading-snug font-extrabold"}
+              >
                 {j.title}
                 {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
               </h1>
               {card ? (
-                <>
-                  {view.mode && (
-                    <ModeTag tone={TONE[view.mode]} testId="journey-mode" mode={view.mode}>
-                      {j.mode[view.mode]}
-                    </ModeTag>
-                  )}
-                  {view.example && (
-                    <section
-                      data-testid="worked-example"
-                      aria-label={j.exampleTitle}
-                      className={`${sk.example} text-xl`}
+                <Visit index={view.index} kind={view.mode ?? ""}>
+                  {example ? (
+                    <ExampleFirst
+                      key={view.index}
+                      language={learner.language}
+                      started={!!view.help}
+                      example={
+                        <>
+                          {kind}
+                          {example}
+                        </>
+                      }
                     >
-                      <p className="flex items-center gap-2 text-2xl font-extrabold text-[#2d2670]">
-                        <BulbIcon className="h-7 w-7 shrink-0" /> {j.exampleTitle}
-                      </p>
-                      <p className="mt-2 font-semibold">
-                        <FractionText text={view.example.prompt} />
-                      </p>
-                      {view.example.visual && (
-                        <div className={`${sk.board} mt-2`}>
-                          <Visual visual={view.example.visual} language={learner.language} />
-                        </div>
-                      )}
-                      <p className="mt-2 font-bold">
-                        <FractionText text={j.exampleAnswer(view.example.answer)} />
-                      </p>
-                      <p className="mt-2">
-                        <FractionText text={view.example.workedStep} />
-                      </p>
-                    </section>
+                      {question(<ExampleAgain example={example} language={learner.language} />)}
+                    </ExampleFirst>
+                  ) : (
+                    <>
+                      {kind}
+                      {card}
+                    </>
                   )}
-                  {card}
-                </>
+                </Visit>
               ) : (
                 <>
                   <SketchFinish
                     title={notYet ? j.goodTry : m.kids.greatWork}
                     lines={finishLines}
-                    earnedLabel={m.kids.youEarned}
-                    xpEarned={view.xpEarned}
-                    buddy={<Buddy {...buddy} mood="happy" size="md" />}
+                    buddy={<Buddy {...buddy} mood={notYet ? "idle" : "happy"} size="md" />}
                   >
                     <Link href={topicHref} className={sk.go}>
                       {j.backToTopic}
@@ -225,6 +274,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
         </CalmSketchLook>
       </SketchPage>
     );
+  }
 
   return (
     <KidsPage compact>
@@ -285,7 +335,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
               lines={finishLines}
               earnedLabel={m.kids.youEarned}
               xpEarned={view.xpEarned}
-              buddy={<Buddy {...buddy} mood="happy" size="md" />}
+              buddy={<Buddy {...buddy} mood={notYet ? "idle" : "happy"} size="md" />}
             >
               <Link href={topicHref} className={BTN_PRIMARY}>
                 {j.backToTopic}

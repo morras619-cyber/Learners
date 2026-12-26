@@ -132,7 +132,8 @@ test("a teaching sitting: the lesson, questions on my own without marks, then co
     await expect(page.getByTestId("right-answer").filter({ visible: true }).first()).toBeVisible();
     await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
   }
-  await expect(visible(page, "You practised well. Well done!")).toBeVisible();
+  // Nothing was right: thanked for trying, never "You practised well. Well done!".
+  await expect(visible(page, "Done for today. Thank you for trying!")).toBeVisible();
   await finished.click();
   await expect(card.getByText("Done for today. Come back tomorrow.")).toBeVisible();
 

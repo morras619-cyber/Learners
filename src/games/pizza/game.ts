@@ -22,6 +22,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { topicFilter } from "@/curriculum/browse";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { classTopicIds } from "@/lib/class-topics";
+import { rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { createSession, questionsForTopics, totalXp } from "@/practice/session";
 import { awardXp, startOfSaDay, XP_DAILY_CAP } from "@/practice/xp";
@@ -145,7 +146,13 @@ async function starsFor(db: Db | Prisma.TransactionClient, learnerId: string, no
 }
 
 /** What the game may see: questions and progress, never an answer it has not earned. */
-export async function gameView(db: Db, learner: Learner, gameId: string, now = new Date()) {
+export async function gameView(
+  db: Db,
+  learner: Learner,
+  gameId: string,
+  now = new Date(),
+  opts: { phone?: boolean } = {},
+) {
   const g = await ownGame(db, learner, gameId);
   if (!g) return null;
   const cards = cardsOf(g.orders);
@@ -155,6 +162,7 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
     where: { gameSessionId: g.id },
     select: { gameSlot: true, amount: true },
   });
+  const check = await checkState(db, learner, g, p, cards, now);
   return {
     version: 1,
     gameId: g.id,
@@ -180,18 +188,35 @@ export async function gameView(db: Db, learner: Learner, gameId: string, now = n
     })),
     total: ORDERS_PER_GAME,
     finished: g.finishedAt !== null,
-    stars: {
-      ...stars,
-      game: given.filter((x) => x.gameSlot !== "bonus").reduce((a, x) => a + x.amount, 0),
-    },
-    skin: g.skin ?? "original",
-    skins: Object.entries(SKINS).map(([key, needs]) => ({
-      key,
-      needs,
-      unlocked: stars.total >= needs,
-    })),
-    check: (await checkState(db, learner, g, p, cards, now)).state,
+    // LE1.09: no star total, and none to come (a limit of 0), with the intelligent homepage.
+    stars: rewardsHidden()
+      ? { total: 0, today: 0, dailyCap: 0, game: 0 }
+      : {
+          ...stars,
+          game: given.filter((x) => x.gameSlot !== "bonus").reduce((a, x) => a + x.amount, 0),
+        },
+    // LE7.18: no decorations with the intelligent homepage. The stored choice is kept.
+    skin: rewardsHidden() ? "original" : (g.skin ?? "original"),
+    skins: rewardsHidden()
+      ? []
+      : Object.entries(SKINS).map(([key, needs]) => ({
+          key,
+          needs,
+          unlocked: stars.total >= needs,
+        })),
+    check: calmCheck(check.state, opts.phone),
   };
+}
+
+/**
+ * While rewards are hidden: a finished check without its double stars, but saying whether it went
+ * well. The game packed in the phone app only knows "bonus stars" or "Keep practising", which is
+ * untrue after a good check: there the shop just says "Well done!" (kind "none").
+ */
+function calmCheck(state: CheckState, phone?: boolean): CheckState {
+  if (state.kind !== "done" || !rewardsHidden()) return state;
+  const passed = state.correct >= CHECK_PASS;
+  return phone && passed ? { kind: "none" } : { ...state, bonus: null, passed };
 }
 
 // ---------------------------------------------------------------- start or carry on
@@ -426,7 +451,14 @@ type CheckState =
   | { kind: "practice"; topicId: string }
   | { kind: "offered"; topicId: string }
   | { kind: "started"; sessionId: string }
-  | { kind: "done"; sessionId: string; correct: number; bonus: number | null };
+  | {
+      kind: "done";
+      sessionId: string;
+      correct: number;
+      bonus: number | null;
+      /** While rewards are hidden: whether the check went well, said apart from any bonus. */
+      passed?: boolean;
+    };
 
 /** The topic whose maths the child played most (evidence cards only), for the check or practice. */
 async function checkTopic(db: Db, g: { grade: number }, cards: Stored[]) {
@@ -621,7 +653,7 @@ export async function lastCheckResult(db: Db, learner: Learner, now = new Date()
   });
   if (!last?.checkSessionId) return null;
   const r = await claimBonus(db, learner, last.id, now);
-  return "error" in r ? null : { correct: r.correct, bonus: r.bonus };
+  return "error" in r ? null : { correct: r.correct, bonus: r.bonus, passed: r.passed };
 }
 
 // ---------------------------------------------------------------- decorations
@@ -636,6 +668,7 @@ export async function chooseSkin(db: Db, learner: Learner, raw: unknown) {
   if (!input.success) return { error: "invalid_request" as const };
   const g = await ownGame(db, learner, input.data.gameId);
   if (!g) return { error: "not_found" as const };
+  if (rewardsHidden()) return { error: "locked" as const };
   if ((await totalXp(db, learner.id)) < SKINS[input.data.skin]) return { error: "locked" as const };
   await db.gameSession.update({ where: { id: g.id }, data: { skin: input.data.skin } });
   return { skin: input.data.skin };

@@ -36,6 +36,8 @@ nothing marked "in class" gets an empty mission in the holidays. Section 3 close
 
 ## 2. What the school calendar governs today (verified, code read)
 
+> **26 December 2026:** no longer true. No screen reads the school calendar today (`src/curriculum/cra-inactive.test.ts`). It waits for the founder (question 375).
+
 The school calendar (`src/lib/school-calendar`) is used in exactly two places:
 
 1. `src/missions/mission.ts`: the "Something new" step (first unstarted topic of the current term,

@@ -19,6 +19,7 @@ import { reconsideredWords } from "./b51/parent-update-words";
 import { mixUpAtRequest } from "./b51/review";
 import {
   headsUpWords,
+  MIX_UP_UNKNOWN,
   journeyFocusWords,
   journeyForParent,
   type ParentJourneyView,
@@ -28,6 +29,8 @@ import { QUESTIONS_CHANGED, parentJourneys } from "./store";
 
 export type ParentJourneyBox = {
   mixUpText: string;
+  /** No mix-up is named: `mixUpText` says what is practised. Absent when one is. */
+  noMixUp?: true;
   doTogether: string;
   /** Which time this is taught (a round stopped because the questions changed is not counted). */
   episode: number;
@@ -100,11 +103,12 @@ export async function parentJourneyBoxes(
     const mixUpText = journeyFocusWords(
       r.basis,
       skillName.toLowerCase(),
-      r.mixUp ? (m?.parentText ?? r.mixUp) : null,
+      r.mixUp ? (m?.parentText ?? MIX_UP_UNKNOWN) : null,
     );
     const view = journeyForParent(r, nickname, today);
     const box: ParentJourneyBox = {
       mixUpText,
+      ...((r.basis === "skill_gap" || !r.mixUp) && { noMixUp: true as const }),
       doTogether: m?.doTogether ?? "Work through a few examples together, away from the screen.",
       // A round stopped because the questions changed is not counted as a time taught.
       episode:
@@ -135,7 +139,8 @@ export async function parentJourneyBoxes(
           : view,
       };
     const changed = changedAt(r);
-    const nowText = changed?.now && mixUps.find((x) => x.code === changed.now)?.parentText;
+    const nowText =
+      changed?.now && (mixUps.find((x) => x.code === changed.now)?.parentText ?? MIX_UP_UNKNOWN);
     const update = parentUpdateOf({
       name: nickname,
       skillName,

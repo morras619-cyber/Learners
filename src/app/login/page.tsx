@@ -14,15 +14,34 @@ const NOTICES: Record<string, string> = {
   account_deleted: "Your account and your children's data have been deleted.",
 };
 
-async function Notice({ searchParams }: { searchParams: Promise<{ notice?: string }> }) {
-  const { notice } = await searchParams;
+/** Where the parent was when the app refused the address. Only these; never a free address. */
+const PAGES: Record<string, { path: string; text: string }> = {
+  signup: {
+    path: "/signup",
+    text: "You cannot sign up at this address, and nothing was saved. Please sign up here:",
+  },
+  forgot: {
+    path: "/forgot-password",
+    text: "You cannot ask for a new password at this address. Please ask for it here:",
+  },
+};
+const LOGIN = {
+  path: "/login",
+  text: "You cannot log in at this address. Your password was not checked. Please log in here:",
+};
+
+type Search = Promise<{ notice?: string; from?: string }>;
+
+async function Notice({ searchParams }: { searchParams: Search }) {
+  const { notice, from } = await searchParams;
   if (notice === "other_address") {
-    const home = getConfig().appUrl;
+    const { path, text } = PAGES[from ?? ""] ?? LOGIN;
+    const url = `${getConfig().appUrl}${path}`;
     return (
       <Alert kind="error">
-        You cannot log in at this address. Your password was not checked. Please log in here:{" "}
-        <a href={`${home}/login`} className="break-all underline">
-          {home}/login
+        {text}{" "}
+        <a href={url} className="break-all underline">
+          {url}
         </a>
       </Alert>
     );
@@ -35,7 +54,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <Page title="Parent log in">
       <Suspense fallback={null}>
-        <Notice searchParams={searchParams as Promise<{ notice?: string }>} />
+        <Notice searchParams={searchParams as Search} />
       </Suspense>
       <LoginForm />
     </Page>

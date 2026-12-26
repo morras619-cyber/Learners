@@ -18,6 +18,10 @@ async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = fal
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  // Grade 7 parents choose two Creative Arts forms; the form refuses fewer.
+  if (grade === "7")
+    for (const name of ["Drama", "Visual Arts"])
+      await page.getByRole("checkbox", { name, exact: true }).check();
   await page.locator("label", { hasText: "Elephant" }).click();
   await page.getByLabel("PIN (4 numbers)").fill("2580");
   await page.getByLabel("Type the PIN again").fill("2580");
@@ -265,10 +269,11 @@ test.describe("switch on", () => {
     await childAtHome(page, "ihomesketch", "4");
     await openSubject(page, /Mathematics/);
     // LE1, LE3: one invitation in this subject, from the shared planner; it opens a topic.
-    await expect(page.getByTestId("subject-invitation").getByRole("link")).toHaveAttribute(
-      "href",
-      /\/kids\/topics\//,
-    );
+    const invitation = page.getByTestId("subject-invitation").getByRole("link");
+    await expect(invitation).toHaveCount(2);
+    await expect(invitation.first()).toHaveAttribute("href", /\/kids\/topics\//);
+    // The equal other choice: the topics just below.
+    await expect(invitation.last()).toHaveAttribute("href", "#topics");
     // Topics are pinned sticky notes, real links, in the same grid as the home page.
     const topics = page.locator('main ul a[href^="/kids/topics/"]');
     // The page streams in: wait for the notes before counting.
@@ -362,19 +367,34 @@ test.describe("switch on", () => {
       const fresh = page.locator('[data-testid="choices"] button:not([data-tried]):visible');
       const box = page.getByLabel("Your answer").filter({ visible: true });
       const show = page.getByTestId("show-answer").filter({ visible: true });
+      // After a second mistake: how it works first, then a new question.
+      const tryNew = page.getByTestId(/^(try-new|next-step-shown)$/).filter({ visible: true });
       const tutorOpen = page.getByRole("dialog", { name: "Let's learn!" });
       if (await tutorOpen.isVisible())
         await tutorOpen.getByRole("button", { name: "Close" }).click();
-      else if (await next.count()) await next.first().click();
+      else if (await next.count())
+        // On a slow machine the button may go as the round ends: the loop then looks again.
+        await next
+          .first()
+          .click({ timeout: 2_000 })
+          .catch(() => undefined);
       else if (await box.count()) {
         await box.fill("12");
-        await page.getByRole("button", { name: "Check" }).filter({ visible: true }).click();
-      } else if (await show.count()) await show.click();
+        // The same as above: the box can go while the last answer is still being marked.
+        await page
+          .getByRole("button", { name: "Check" })
+          .filter({ visible: true })
+          .click({ timeout: 2_000 })
+          .catch(() => undefined);
+      } else if (await tryNew.count()) await tryNew.click();
+      else if (await show.count()) await show.click();
       else if (await fresh.count()) await fresh.first().click();
       await page.waitForTimeout(250);
     }
     await expect(another).toBeVisible();
-    await expect(page.getByRole("heading", { name: /^You got \d+ out of 10/ })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /^You (got \d+ out of 10|answered 10 questions today)/ }),
+    ).toBeVisible();
     // LE1.06: what was worked on, a good place to stop, and at most one step from the planner.
     await expect(page.getByTestId("worked-on").filter({ visible: true })).toContainText(
       /multiplication/i,
@@ -539,6 +559,45 @@ test.describe("switch on", () => {
     await expect(page).toHaveURL(/\/kids\/practice\//);
   });
 
+  // LE1.08, LE2.10: Grades 1-3 get a bigger, shorter home; Grade 7 a calmer one.
+  for (const [grade, look] of [
+    ["1", "young"],
+    ["7", "senior"],
+  ])
+    test(`Grade ${grade}: its own look, the same six choices, fits a 320px phone`, async ({
+      page,
+    }) => {
+      test.setTimeout(120_000);
+      await childAtHome(page, `ihomeg${grade}`, grade);
+      const home = page.getByRole("region", { name: "Home" });
+      await expect(home).toHaveAttribute("data-grades", look);
+      await expect(home.locator("ul:has(#destinations) > li")).toHaveCount(6);
+      const fits = async (name: string) => {
+        for (const width of [390, 320]) {
+          await page.setViewportSize({ width, height: 700 });
+          const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+          expect(wide, `${name} ${width}px`).toBeLessThanOrEqual(width);
+        }
+        await check(page, `${name}, Grade ${grade}`);
+      };
+      await fits("home");
+      const button = (await home
+        .locator("[data-board-choices] :is(a, button)")
+        .first()
+        .boundingBox())!;
+      expect(button.height).toBeGreaterThanOrEqual(look === "young" ? 64 : 48);
+      await openSubject(page, /Mathematics/);
+      await expect(page.locator("#topics a:visible").first()).toBeVisible();
+      await fits("subject");
+      const terms = page.locator("#topics details");
+      if (look === "young") {
+        expect(await terms.count()).toBeGreaterThan(1);
+        await expect(page.locator("#topics details[open]")).toHaveCount(1);
+        await terms.last().locator("summary").click();
+        await expect(terms.last().getByRole("link").first()).toBeVisible();
+      } else await expect(terms).toHaveCount(0);
+    });
+
   test("a parent who turned daily missions off gets the plain choice, which moves to the destinations (decision 5)", async ({
     page,
   }) => {
@@ -553,6 +612,7 @@ test.describe("switch on", () => {
 
     await logIn(page, email);
     await page.getByRole("link", { name: /Lindi/ }).first().click();
+    await page.getByText("Settings for Lindi").click();
     await page.getByRole("button", { name: "Turn suggestions off" }).click();
     await expect(page.getByRole("button", { name: "Turn suggestions on" })).toBeVisible();
 
@@ -834,9 +894,11 @@ test.describe("switch on", () => {
     const email = await childAtHome(page, "parent-progress");
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account/);
+    await page.getByTestId("child-card").getByRole("link").first().click();
+    await expect(page.getByRole("heading", { level: 1, name: "Lindi" })).toBeVisible();
     await page.locator('a[href$="/progress"]').first().click();
     await expect(page.getByRole("heading", { level: 1, name: "How it is going" })).toBeVisible();
-    await expect(page.getByTestId("msg-next")).toBeVisible();
+    await expect(page.getByTestId("msg-next").filter({ visible: true })).toBeVisible();
     // LE8.37: no choice of subject or period while there is nothing to choose from; an address
     // with a period still opens the page, and what the parent can do is never filtered away.
     await expect(page.getByTestId("progress-filter")).toHaveCount(0);
@@ -855,7 +917,7 @@ test.describe("switch on", () => {
     await page.getByRole("link", { name: "Sien die week" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Een week" })).toBeVisible();
     await page.goto("/account");
-    await expect(page.getByRole("heading", { level: 1, name: "U rekening" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "U gesin" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "U kinders" })).toBeVisible();
     await page.goto("/account/calendar");
     await expect(page.getByRole("heading", { level: 1, name: "Kalender" })).toBeVisible();
@@ -864,7 +926,7 @@ test.describe("switch on", () => {
     // And back to English, on the page the parent is on.
     await page.goto("/account");
     await page.getByRole("button", { name: "English" }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Your account" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Your family" })).toBeVisible();
   });
 
   test("My Calendar opens the child's calendar", async ({ page }) => {
@@ -899,7 +961,7 @@ test.describe("Homework Helper (LE6)", () => {
     await page.getByRole("button", { name: "Yes, help me" }).click();
     // An example with other numbers; the child's own answer is not on the page.
     await expect(page.getByText("One like yours")).toBeVisible();
-    await expect(page.locator("body")).not.toContainText("612");
+    await expect(page.locator("body")).not.toContainText(/\b612\b/);
     // The speech bubble fades in; look at the settled page.
     await expect(page.getByTestId("tutor-says")).toHaveCSS("opacity", "1");
     await check(page, "homework helper");
@@ -935,6 +997,76 @@ test.describe("Homework Helper (LE6)", () => {
     await expect(page).toHaveURL(/\/kids\/subjects\/MATH$/);
   });
 
+  test("a word sum in parts, a sum with steps, and the grown-up's page about it", async ({
+    page,
+  }) => {
+    const email = await childAtHome(page, "ihomeworkpick");
+    await page.goto("/kids/homework");
+    // LE6.03: the child says what happens, what we know and what must be found.
+    await page.getByRole("button", { name: "A word sum" }).click();
+    await page.getByLabel("Some go away").check();
+    await page.getByLabel("How many at the start").fill("712");
+    await page.getByLabel("How many go away").fill("395");
+    await page.getByLabel("How many for each one?").check();
+    await check(page, "homework helper, a word sum");
+    await page.getByRole("button", { name: "Look at my question" }).click();
+    await expect(page.getByTestId("homework-message")).toContainText("don't fit together");
+    await page.getByLabel("How many are left?").check();
+    await page.getByRole("button", { name: "Look at my question" }).click();
+    await expect(page.getByTestId("homework-sum")).toContainText("How many go away: 395");
+    await page.getByRole("button", { name: "Yes, help me" }).click();
+    await expect(page.getByText("One like yours")).toBeVisible();
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    const which = page.getByRole("group", { name: "Which sum will you do?" });
+    await which.getByRole("button", { name: "+" }).click();
+    await page.getByLabel("My answer").fill("317");
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    // The number is right but "+" does not fit the word sum: the review's own message (75ece13).
+    await expect(page.getByTestId("homework-feedback")).toContainText(
+      "Your number is right. Now look at the sum again: does it fit your word sum?",
+    );
+    await check(page, "homework helper, which sum");
+    await page.screenshot({ path: "test-results/homework-story.png", fullPage: true });
+    await which.getByRole("button", { name: "−" }).click();
+    await page.getByRole("button", { name: "Check my answer" }).click();
+    await expect(page.getByTestId("homework-feedback")).toContainText("You worked it out");
+    await page.getByRole("button", { name: "Another sum" }).click();
+
+    // Two different sums with steps go wrong: the topic is offered, from this open page only.
+    const box = page.getByLabel("Type one sum from your homework");
+    for (const [sum, wrong] of [
+      ["3 + 4 x 2", "14"],
+      ["2 + 5 x 3", "21"],
+    ]) {
+      await expect(page.getByTestId("homework-repeat")).toHaveCount(0);
+      await box.fill(sum);
+      await page.getByRole("button", { name: "Look at my sum" }).click();
+      await page.getByRole("button", { name: "Yes, help me" }).click();
+      await page.getByRole("button", { name: "Close", exact: true }).click();
+      await page.getByLabel("My answer").fill(wrong);
+      await page.getByRole("button", { name: "Check my answer" }).click();
+      await expect(page.getByTestId("homework-feedback")).toContainText("Which part comes first?");
+      if (sum.startsWith("2")) break;
+      await page.getByLabel("My answer").fill("11");
+      await page.getByRole("button", { name: "Check my answer" }).click();
+      await page.getByRole("button", { name: "Another sum" }).click();
+    }
+    await expect(page.getByTestId("homework-repeat")).toBeVisible();
+
+    // LE6.25: the parent reads how it works; nothing about this child's homework is there.
+    await page.context().clearCookies();
+    await logIn(page, email);
+    await expect(page).toHaveURL(/\/account$/);
+    await page.locator('a[href^="/account/children/"]').first().click();
+    await page.getByText("Settings for").click();
+    await page.getByRole("link", { name: "How the Homework Helper works" }).click();
+    await expect(page.getByRole("heading", { name: "What it does not do" })).toBeVisible();
+    // The made-up email holds clock digits, which can be 712 by chance: only that is left out.
+    const words = (await page.locator("body").textContent()) ?? "";
+    expect(words.replaceAll(email, "")).not.toContain("712");
+    await check(page, "how the homework helper works");
+  });
+
   // LE9.19: an Afrikaans child, and the Afrikaans parent of that child, in one journey.
   test("an Afrikaans child does homework; the parent reads the month in Afrikaans", async ({
     page,
@@ -958,6 +1090,7 @@ test.describe("Homework Helper (LE6)", () => {
     await logIn(page, email);
     await expect(page).toHaveURL(/\/account$/);
     await page.getByRole("button", { name: "Afrikaans", exact: true }).click();
+    await page.getByTestId("child-card").getByRole("link").first().click();
     await page.locator('a[href*="/progress"]').filter({ visible: true }).first().click();
     await page.getByRole("link", { name: "Sien die maand" }).click();
     await expect(page.getByRole("heading", { name: "Een maand" })).toBeVisible();

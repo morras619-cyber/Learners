@@ -1,6 +1,7 @@
 /**
  * Words for the phone's calendar, study plan, Exam Centre and practice tests (#67 Q6-b), the same
- * as the website's (src/i18n/en.ts, af.ts, calendar-plan.ts, exam-centre.ts). A website test
+ * as the website's (src/i18n/en.ts, af.ts, calendar-plan.ts, exam-centre.ts,
+ * practice-exam.ts). A website test
  * (src/i18n/phone-plan-words.test.ts) fails when the two differ. [English, Afrikaans].
  */
 const WORDS = [
@@ -92,6 +93,25 @@ const WORDS = [
       notNow: "Choose other topics for now.",
       done: "Finished practice tests",
     },
+    exam: {
+      heading: "Practice exam",
+      onlyIfYouWant: "Only if you want to. It is longer than a test on one topic.",
+      questions: (n) => (n === 1 ? "1 question" : `${n} questions`),
+      parts: "In this paper",
+      noHints: "There are no hints. You see your marks at the end.",
+      onPaper:
+        "The draft pattern we follow also has parts on paper. They are not in this practice exam:",
+      open: "Open the practice exam",
+      startNew: "Or open a new one",
+      notNow: "Not now",
+      none: "This practice exam is not here now. You can still choose topics.",
+      chooseTopics: "Choose topics",
+      another: "Another practice exam",
+      noneForSubject:
+        "There is no practice exam for this subject now. You can still choose topics.",
+      noneForGrade:
+        "There are no practice exams for your grade. You can practise your subjects in the Practice Centre.",
+    },
   },
   {
     today: "Vandag",
@@ -180,6 +200,25 @@ const WORDS = [
       nothingHere: "Nog geen oefentoets hier nie. Jy kan steeds hierdie vak leer en oefen.",
       notNow: "Kies nou eers ander onderwerpe.",
       done: "Klaar met hierdie oefentoetse",
+    },
+    exam: {
+      heading: "Oefeneksamen",
+      onlyIfYouWant: "Net as jy wil. Dit is langer as ’n toets oor een onderwerp.",
+      questions: (n) => (n === 1 ? "1 vraag" : `${n} vrae`),
+      parts: "In hierdie vraestel",
+      noHints: "Daar is geen wenke nie. Jy sien jou punte aan die einde.",
+      onPaper:
+        "Die konsep-patroon wat ons volg, het ook dele op papier. Hulle is nie in hierdie oefeneksamen nie:",
+      open: "Maak die oefeneksamen oop",
+      startNew: "Of maak ’n nuwe een oop",
+      notNow: "Nie nou nie",
+      none: "Hierdie oefeneksamen is nie nou hier nie. Jy kan steeds onderwerpe kies.",
+      chooseTopics: "Kies onderwerpe",
+      another: "Nog ’n oefeneksamen",
+      noneForSubject:
+        "Daar is nie nou ’n oefeneksamen vir hierdie vak nie. Jy kan steeds onderwerpe kies.",
+      noneForGrade:
+        "Daar is geen oefeneksamens vir jou graad nie. Jy kan jou vakke in die Oefensentrum oefen.",
     },
   },
 ];

@@ -40,6 +40,7 @@ import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { ENGLISH, englishIn, numbersOf, partsOf, textsOf } from "./bilingual-check";
 import type { JourneyBoxProps } from "./JourneyBox";
 import { LearningView, type LearningViewProps } from "./LearningView";
+import { pageWords } from "./page-words";
 
 const CHILD = "Lwazi";
 const TODAY = "2027-05-20";
@@ -272,6 +273,37 @@ describe("one next step for a skill with a journey (LE9), with the homepage swit
   });
 });
 
+describe("a request for a grown-up (review of d4dfd93), with the homepage switch only", () => {
+  const r = row({ phase: "revising", decisions: [decision("parent_suggested", ASK)] });
+  it.each([true, false])(
+    "stands above every topic and names its skill (elsewhere: %s)",
+    (elsewhere) => {
+      const html = page("en", {
+        skill: READY,
+        journeys: [englishBox(r, { b51: true, done: [...DONE] })],
+        elsewhere,
+      });
+      const asked = html.indexOf('data-testid="ask-first"');
+      expect(asked).toBeGreaterThan(0);
+      expect(asked).toBeLessThan(html.indexOf('data-testid="brain-skill"'));
+      expect(html.match(/data-testid="ask-first"/g)).toHaveLength(1);
+      const box = html.slice(asked, asked + 700);
+      expect(box).toContain(elsewhere ? "Comparing decimals" : SKILL.name);
+      // The same action as the short line on "How it is going": the teacher, not a lesson at home.
+      expect(box).toContain("teacher");
+    },
+  );
+  it("a skill that needs more teaching says so in the same words as 'How it is going'", () => {
+    const needs = (pattern: string) =>
+      page("en", {
+        skill: brain("getting_it", [], { step: "practise_alone" }, { pattern } as never),
+        journeys: [],
+      });
+    expect(needs("pattern")).toContain("Needs more teaching");
+    expect(needs("none")).not.toContain("Needs more teaching");
+  });
+});
+
 describe.each([
   ["v4.3", false],
   ["v4.3-b51", true],
@@ -500,9 +532,16 @@ describe("the rest of the page: every level, missing step and next step", () => 
 describe("English content from the database has Afrikaans here", () => {
   it("a mix-up never reads as an instruction to do it wrong (no sentence starts with a verb)", () => {
     for (const [code, m] of Object.entries(MIX_UPS_AF))
-      expect(m.parentText, code).toMatch(
-        /^(Die verwarring is om|Om |Wanneer |Dit is nog |Die eerste )/,
-      );
+      expect(m.parentText, code).toMatch(/^(Die verwarring is (om|oor) |Om |Wanneer |Die eerste )/);
+  });
+
+  it("the heading says it is a mix-up; without one it says what is practised", () => {
+    const words = { en: pageWords("en").journey, af: pageWords("af").journey };
+    expect(words.en.heading(1, "Adds.", true)).toBe("Teaching. The mix-up: Adds.");
+    expect(words.en.heading(2, "Adds.", true)).toBe("Teaching again (time 2). The mix-up: Adds.");
+    expect(words.en.heading(1, "Practising.", false)).toBe("Teaching: Practising.");
+    const { af } = box(MIX, row({}));
+    expect(af).toContain(`Ons werk hieraan. ${MIX_UPS_AF[MIX].parentText}`);
   });
 
   it("every mix-up: what it is and what to try together, with the same numbers", () => {

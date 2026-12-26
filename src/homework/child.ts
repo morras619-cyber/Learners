@@ -10,12 +10,17 @@ import type { Db } from "@/db/client";
 import {
   classTopicsForLearner,
   learnerOptions,
+  topicFilter,
   topicForLearner,
   topicsForSubject,
 } from "@/curriculum/browse";
+import { topicDiagnosis } from "@/diagnosis/report";
 import { messagesFor } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
 import { homeworkMessagesFor } from "@/i18n/homework";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { guardPlans } from "@/learning/engine/b51/guard";
+import { journeyCards } from "@/learning/engine/sitting";
 import { subjectInvitation } from "@/learning/planner/home";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
@@ -24,7 +29,7 @@ import { practiceQuestionWhere } from "@/practice/session";
 import type { TemplateKey } from "@/practice/templates";
 import { startOfSaDay } from "@/practice/xp";
 import type { Step } from "@/practice/tutor";
-import { FAMILIES, support, type Family } from "./families";
+import { FAMILIES, lessonSkills, support, type Family } from "./families";
 import {
   answerKind,
   freshSum,
@@ -32,8 +37,10 @@ import {
   showSum,
   startHint,
   workedExample,
+  writeSum,
   type AnswerKind,
 } from "./help";
+import { isMore } from "./kinds";
 import { readHomework, type Problem, type Sum } from "./read";
 
 export type HomeworkChild = {
@@ -52,7 +59,12 @@ export type Refusal = Problem | "later_grade" | "check_open" | "in_practice";
 
 const plain = (t: string) => t.replace(/[=?□\s\u00a0\u202f]/g, "");
 
-/** Is something open today that the child must do without help? */
+/**
+ * Is something open today that the child must do without help? It counts also while the Brain
+ * rests its topic: it can still take answers from an open screen, and its questions cannot all be
+ * recognised one by one. So the message never says "finish it first" (that may not be possible),
+ * but that help is back when it is done, or tomorrow.
+ */
 async function checkOpen(db: Db, childId: string, now: Date): Promise<boolean> {
   const open = {
     learnerProfileId: childId,
@@ -75,8 +87,23 @@ async function checkOpen(db: Db, childId: string, now: Date): Promise<boolean> {
   return session !== null || test !== null;
 }
 
+const signsOnly = (t: string) =>
+  t.replace(/[^\d+−×÷/(),%²³√∛<>^□]/g, "").replace(/^[,()]+|[,()=□]+$/g, "");
+/** The different numbers, in order: a square's drawing says its side four times. */
+const numberSet = (ns: readonly number[]) => [...new Set(ns)].sort((a, b) => a - b).join(" ");
+const numbersIn = (t: string) =>
+  numberSet((t.replace(/[\u00a0\u202f]/g, "").match(/\d+/g) ?? []).map(Number));
+/** Kinds whose words differ from the practice question's: there the numbers are compared. */
+const BY_NUMBERS = new Set(["story", "perimeter", "area", "volume"]);
+
 /** Is this very sum in a practice round the child has open? */
-async function inOpenPractice(db: Db, childId: string, sum: Sum, now: Date): Promise<boolean> {
+async function inOpenPractice(
+  db: Db,
+  childId: string,
+  sum: Sum,
+  family: Family,
+  now: Date,
+): Promise<boolean> {
   const rounds = await db.practiceSession.findMany({
     where: {
       learnerProfileId: childId,
@@ -87,16 +114,28 @@ async function inOpenPractice(db: Db, childId: string, sum: Sum, now: Date): Pro
     select: { plan: true },
   });
   const own = new Set(["of", "van"].map((of) => plain(showSum(sum, of))));
-  let found = false;
-  const walk = (x: unknown) => {
-    if (found || x === null || typeof x !== "object") return;
-    if (Array.isArray(x)) return x.forEach(walk);
-    for (const [key, value] of Object.entries(x)) {
-      if (key === "prompt" && typeof value === "string" && own.has(plain(value))) found = true;
-      else walk(value);
-    }
+  // A question the app words in its own way: the same kind of question with the same numbers.
+  const shown = showSum(sum, "of");
+  const taught = new Set<unknown>(FAMILIES[family].taughtBy.map((t) => t.key));
+  const alike = (prompt: string, visual: unknown) => {
+    if (!isMore(sum)) return false;
+    if (!BY_NUMBERS.has(sum.kind)) return signsOnly(prompt) === signsOnly(shown);
+    const v = (visual ?? {}) as { sideLabels?: unknown[]; l?: number; w?: number; h?: number };
+    const drawn = [...(v.sideLabels ?? []), v.l ?? "", v.w ?? "", v.h ?? ""].join(" ; ");
+    const ours = numberSet("sides" in sum ? sum.sides : sum.kind === "story" ? [sum.a, sum.b] : []);
+    return [prompt, drawn, `${prompt} ${drawn}`].some((t) => numbersIn(t) === ours);
   };
-  rounds.forEach((r) => walk(r.plan));
+  let found = false;
+  const walk = (x: unknown, key: unknown) => {
+    if (found || x === null || typeof x !== "object") return;
+    if (Array.isArray(x)) return x.forEach((y) => walk(y, key));
+    const o = x as Record<string, unknown>;
+    const template = o.templateKey ?? key;
+    if (typeof o.prompt === "string")
+      found = own.has(plain(o.prompt)) || (taught.has(template) && alike(o.prompt, o.visual));
+    Object.values(o).forEach((y) => walk(y, template));
+  };
+  rounds.forEach((r) => walk(r.plan, null));
   return found;
 }
 
@@ -110,17 +149,19 @@ export async function allowed(
   opts: Opts,
 ): Promise<Allowed> {
   const now = opts.now ?? new Date();
-  const read = readHomework(input);
+  const read = readHomework(input, child.gradeNumber);
   if (!read.ok) return { ok: false, why: read.problem };
   const s = support(read.sum, child.gradeNumber);
   if (!s.ok) return { ok: false, why: s.why };
   if (await checkOpen(db, child.id, now)) return { ok: false, why: "check_open" };
-  if (await inOpenPractice(db, child.id, read.sum, now)) return { ok: false, why: "in_practice" };
+  if (await inOpenPractice(db, child.id, read.sum, s.family, now))
+    return { ok: false, why: "in_practice" };
   return { ok: true, sum: read.sum, family: s.family };
 }
 
+/** `kind`: which kind of sum, so the open screen can notice a repeat (visit.ts); never stored. */
 export type ReadResult =
-  { ok: true; shown: string; answer: AnswerKind } | { ok: false; why: Refusal };
+  { ok: true; shown: string; answer: AnswerKind; kind: Family } | { ok: false; why: Refusal };
 export async function readSum(db: Db, child: HomeworkChild, input: string, opts: Opts) {
   const a = await allowed(db, child, input, opts);
   if (!a.ok) return a satisfies ReadResult;
@@ -128,6 +169,7 @@ export async function readSum(db: Db, child: HomeworkChild, input: string, opts:
     ok: true,
     shown: showSum(a.sum, homeworkMessagesFor(child.language).of),
     answer: answerKind(a.sum, child.gradeNumber),
+    kind: a.family,
   } satisfies ReadResult;
 }
 
@@ -142,7 +184,8 @@ export async function exampleFor(
   const a = await allowed(db, child, input, opts);
   if (!a.ok) return a;
   const m = messagesFor(child.language);
-  return { ok: true, ...workedExample(a.sum, a.family, child.gradeNumber, opts.rng, m) };
+  const { prompt, steps } = workedExample(a.sum, a.family, child.gradeNumber, opts.rng, m);
+  return { ok: true, prompt, steps };
 }
 
 /**
@@ -168,8 +211,13 @@ export async function freshFor(
     if (!fresh) return null;
     const shown = showSum(fresh, of);
     // Never a sum that waits in the child's own open practice round.
-    if (!(await inOpenPractice(db, child.id, fresh, opts.now ?? new Date())))
-      return { ok: true, sum: shown, shown, answer: answerKind(fresh, child.gradeNumber) };
+    if (!(await inOpenPractice(db, child.id, fresh, a.family, opts.now ?? new Date())))
+      return {
+        ok: true,
+        sum: writeSum(fresh, of),
+        shown,
+        answer: answerKind(fresh, child.gradeNumber),
+      };
     seen.push(shown);
   }
   return null;
@@ -195,6 +243,14 @@ export async function markFor(
   if (r.status === "right")
     return { ok: true, status: "right", say: r.note === "simplify" ? h.simplify : h.right };
   if (input.tries >= TRIES - 1) return { ok: true, status: "wrong", say: h.stop, last: true };
+  // The wrong sum for the story: more to think about, never which sum it is.
+  if (input.tries === 1 && (r.hint.kind === "story" || r.hint.kind === "story_sign"))
+    return {
+      ok: true,
+      status: "wrong",
+      say: homeworkKindsFor(child.language).storyThink,
+      last: false,
+    };
   if (input.tries === 1) {
     const s = startHint(a.sum, a.family, m);
     return {
@@ -270,4 +326,58 @@ export async function practiceTopic(
   if (!id) return null;
   const topic = await topicForLearner(db, id, lo);
   return topic && { id, title: topic.title };
+}
+
+/**
+ * The app's own lesson for this kind of sum (LE6.12), when the child's plan has it as the next step
+ * now: the same plan the topic page shows, after the Brain's rests. Never a lesson for a skill a
+ * teaching journey is teaching (the journey gives its own). Opened with startStepAction, which
+ * checks the plan again. Null for most sums: then the worked example and the topic are the teaching.
+ */
+export type LessonOffer = { topicId: string; skillId: string; title: string; explanation: 1 | 2 };
+export async function lessonFor(
+  db: Db,
+  child: HomeworkChild,
+  input: string,
+  opts: Opts,
+): Promise<LessonOffer | null> {
+  const a = await allowed(db, child, input, opts);
+  if (!a.ok) return null;
+  const codes = lessonSkills(a.sum, a.family, child.gradeNumber);
+  if (codes.length === 0) return null;
+  const skills = await db.diagnosticSkill.findMany({
+    where: {
+      code: { in: codes },
+      topic: { AND: [topicFilter(learnerOptions(child, opts.allowDraftContent))] },
+    },
+    select: {
+      id: true,
+      code: true,
+      topicId: true,
+      childName: true,
+      childNameAf: true,
+      objectives: { select: { objectiveId: true } },
+    },
+  });
+  if (skills.length === 0) return null;
+  const rests = await challengeRests(db, child, { subjectCode: "MATH" }, opts);
+  for (const skill of codes.flatMap((c) => skills.filter((s) => s.code === c))) {
+    if (rests.resting.has(skill.topicId)) continue;
+    if (skill.objectives.some((o) => rests.heldObjectives.has(o.objectiveId))) continue;
+    if (
+      (await journeyCards(db, child, skill.topicId, opts.now)).some((c) => c.skillId === skill.id)
+    )
+      continue;
+    const d = await topicDiagnosis(db, child, skill.topicId, opts);
+    const plans = d?.plans.filter((p) => p.skillId === skill.id) ?? [];
+    const [plan] = await guardPlans(db, child.id, plans);
+    if (!plan?.steps.some((s) => s.kind === "lesson" && s.status === "next")) continue;
+    return {
+      topicId: skill.topicId,
+      skillId: skill.id,
+      title: child.language === "af" ? skill.childNameAf : skill.childName,
+      explanation: plan.explanation,
+    };
+  }
+  return null;
 }

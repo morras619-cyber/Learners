@@ -13,8 +13,10 @@ import { messagesFor } from "@/i18n";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { childProgress, type ProgressState } from "@/practice/child-progress";
+import { restingInProgress } from "@/practice/progress-rests";
 
 export const metadata: Metadata = { title: "My Progress - Wraggies" };
 
@@ -28,8 +30,9 @@ async function Progress() {
   if (!intelligentHome) notFound();
   const p = childProgressMessagesFor(learner.language);
   const data = await childProgress(getDb(), learner, { allowDraftContent });
+  const resting = await restingInProgress(getDb(), learner, data.subjects, { allowDraftContent });
   return (
-    <SketchPage>
+    <SketchPage grades={gradeGroup(learner.gradeNumber)}>
       <div lang={htmlLang(learner.language)} className="contents">
         {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
         <div className={sk.top}>
@@ -61,6 +64,7 @@ async function Progress() {
                       <span aria-hidden="true">{SIGN[x.state]} </span>
                       {p[x.state]}
                     </small>
+                    {resting.has(x.topicId) && <small data-testid="resting">{p.resting}</small>}
                   </StickyNote>
                 </li>
               ))}

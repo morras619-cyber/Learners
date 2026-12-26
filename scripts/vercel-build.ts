@@ -30,9 +30,15 @@ import { parseConfig } from "@/lib/config";
 import { approvalDecision, readApproval } from "./build/database-approval";
 import { connectionCheck, databaseLabel, databaseWritesAllowed } from "./build/database-branches";
 import { buildDatabaseMode, checkDatabaseFor } from "./build/database-readiness";
+import { prepareGame } from "./build/pizza-game";
 import { contentFingerprint } from "./db/content-fingerprint";
 
 const run = (cmd: string) => execSync(cmd, { stdio: "inherit" });
+
+function buildWebsite() {
+  prepareGame(process.env.VERCEL_ENV, run);
+  run("next build");
+}
 
 function hasRealDatabase(): boolean {
   const url = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
@@ -64,7 +70,7 @@ async function main() {
       "Database changes: made only by the approved GitHub workflow, never by this build.",
     );
     if (hasRealDatabase() && writes.allowed) await checkDatabaseIsReady();
-    run("next build");
+    buildWebsite();
     return;
   }
   if (!hasRealDatabase()) {
@@ -103,7 +109,7 @@ async function main() {
         env: { ...process.env, MAIL_TRANSPORT: "memory" },
       });
   }
-  run("next build");
+  buildWebsite();
 }
 
 /**

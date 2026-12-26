@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type ComponentProps, type ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { Check } from "@/components/kids/icons";
@@ -29,9 +29,12 @@ import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
+import { underHalf } from "@/learning/went";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
+import { gradeGroup } from "@/lib/grade-group";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { anotherChosenTestAction } from "../../exams/actions";
@@ -62,8 +65,22 @@ function ResultLines({ r, m }: { r: Result; m: Messages }) {
         : m.test.lastTime(r.previous.marksAwarded, r.previous.marksTotal),
     );
   }
-  if (r.xpEarned === 0) lines.push(m.kids.dailyCapReached(XP_DAILY_CAP));
+  if (r.xpEarned === 0 && !rewardsHidden()) lines.push(m.kids.dailyCapReached(XP_DAILY_CAP));
   return lines;
+}
+
+/** The end card in either look. The new experience shows no XP (LE1.09). */
+function Finish({
+  sketch,
+  earnedLabel,
+  xpEarned,
+  ...card
+}: ComponentProps<typeof FinishCard> & { sketch: boolean }) {
+  return sketch ? (
+    <SketchFinish {...card} />
+  ) : (
+    <FinishCard {...card} earnedLabel={earnedLabel} xpEarned={xpEarned} />
+  );
 }
 
 function Review({ r, m }: { r: Result; m: Messages }) {
@@ -150,11 +167,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const language = toLanguage(learner.language);
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
   // The calm Sketchbook look with the intelligent homepage switch (FD-0077, LE4.19): a formal
   // sitting stays calm and structured, the buddy still and neutral beside each question, with
   // no hints and nothing that changes with the answer. Looks only: the questions, the gentle
@@ -162,66 +175,73 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const sketch = getConfig().intelligentHome;
   // A test chosen in the Exam Centre goes back there; every other test to the calendar.
   const centre = sketch && !view.onCalendar;
+  const name = view.title ?? m.test.title;
   const backHref = centre ? "/kids/exams" : "/kids/calendar";
-  const Fin = sketch ? SketchFinish : FinishCard;
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
   const frame = (children: ReactNode) =>
     sketch ? (
-      <SketchPage calm>
-        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />} tone="alone">
+      <SketchPage calm grades={gradeGroup(learner.gradeNumber)}>
+        <CalmSketchLook teacher={<Buddy {...buddy} size="xs" />} tone="alone">
           <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">{children}</div>
         </CalmSketchLook>
       </SketchPage>
     ) : (
       <KidsPage compact>{children}</KidsPage>
     );
+  const asking = !view.completed && !!view.current;
+  // Every practice test: the test shape and questions are not teacher-reviewed yet.
+  const banner = <PrototypeBanner language={language} />;
   const header = (
     <>
+      {sketch && banner}
       {sketch ? (
         <SketchActivityTop
           closeHref={backHref}
           closeLabel={m.kids.close}
-          subjectName={view.title ?? m.test.title}
+          subjectName={name}
           subjectCode={view.subjectCode ?? undefined}
-        />
+          progress={asking ? m.kids.questionOf(view.index + 1, view.total) : undefined}
+        >
+          {asking && (
+            <ModeTag tone="alone" testId="step-kind" mode={view.kind}>
+              {view.kind === "check" ? m.test.checkTitle : m.test.title}
+            </ModeTag>
+          )}
+        </SketchActivityTop>
       ) : (
         <ActivityHeader
-          subject={view.title ?? m.test.title}
+          subject={name}
           subjectCode={view.subjectCode}
           closeHref="/kids/calendar"
           closeLabel={m.kids.close}
         />
       )}
-      {/* Every practice test: the test shape and questions are not teacher-reviewed yet. */}
-      <PrototypeBanner language={language} />
+      {!sketch && banner}
     </>
   );
 
   if (!view.completed && view.current) {
     const intro = view.kind === "check" ? m.test.checkIntro : m.test.noHints;
+    // Stage 47: the "Where are we?" check has no clock.
+    const clock = view.kind !== "check" && (
+      <GentleClock
+        startedAt={view.startedAt.toISOString()}
+        minutes={view.minutes}
+        language={learner.language}
+        quiet={sketch}
+      />
+    );
     return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
-        <h1 className="sr-only">{m.test.title}</h1>
+        <h1 className="sr-only">{sketch ? name : m.test.title}</h1>
         {sketch ? (
-          <>
-            <ModeTag tone="alone" testId="step-kind" mode={view.kind}>
-              {view.kind === "check" ? m.test.checkTitle : m.test.title}
-            </ModeTag>
-            {view.index === 0 && <p className="text-lg font-bold">{intro}</p>}
-          </>
+          <>{view.index === 0 && <p className="text-lg font-bold">{intro}</p>}</>
         ) : (
           view.index === 0 && <HelperBubble>{intro}</HelperBubble>
         )}
-        {/* Stage 47: the "Where are we?" check has no clock. */}
-        {view.kind !== "check" && (
-          <GentleClock
-            startedAt={view.startedAt.toISOString()}
-            minutes={view.minutes}
-            language={learner.language}
-          />
-        )}
+        {!sketch && clock}
         <TestQuestion
           key={view.index}
           testId={view.id}
@@ -236,6 +256,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           language={learner.language}
           grade={learner.gradeNumber}
         />
+        {/* Calm: the time is there for who looks for it, after the answers. */}
+        {sketch && clock}
       </div>,
     );
   }
@@ -247,19 +269,20 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     return frame(
       <div lang={htmlLang(learner.language)} className="contents">
         {header}
-        <Fin
+        <Finish
+          sketch={sketch}
           title={m.test.checkTitle}
           heading={m.test.checkDone}
           lines={[
             m.test.checkNext,
-            ...(r.xpEarned === 0 ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
+            ...(r.xpEarned === 0 && !sketch ? [m.kids.dailyCapReached(XP_DAILY_CAP)] : []),
           ]}
           earnedLabel={m.kids.youEarned}
           xpEarned={r.xpEarned}
           buddy={<Buddy {...buddy} mood="happy" size="md" />}
         >
           {null}
-        </Fin>
+        </Finish>
         {/* LE5.02: with the switch on, today's session is in My Calendar, so one way there. */}
         {!sketch && (
           <Link href="/kids/study" className={primary}>
@@ -304,10 +327,13 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     : centre && r.topicIds.length > 0
       ? anotherChosenTestAction.bind(null, r.id)
       : null;
+  // Fewer than half of the marks: the same honest result, with no celebration around it.
+  const short = underHalf(r.marksAwarded, r.marksTotal - waitingMarks(r));
   return frame(
     <div lang={htmlLang(learner.language)} className="contents">
       {header}
-      <Fin
+      <Finish
+        sketch={sketch}
         title={m.test.done}
         heading={
           r.marksTotal > waitingMarks(r)
@@ -315,9 +341,10 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             : m.test.done
         }
         lines={ResultLines({ r, m })}
+        confetti={!short}
         earnedLabel={m.kids.youEarned}
         xpEarned={r.xpEarned}
-        buddy={<Buddy {...buddy} mood="happy" size="md" />}
+        buddy={<Buddy {...buddy} mood={short ? "idle" : "happy"} size="md" />}
       >
         {sketch && (
           <div className="w-full text-left text-lg text-zinc-700" data-testid="went-well">
@@ -353,7 +380,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             </ul>
           </div>
         )}
-      </Fin>
+      </Finish>
       <Review r={r} m={m} />
       {nextOn && (
         <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">

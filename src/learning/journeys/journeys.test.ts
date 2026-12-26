@@ -8,6 +8,7 @@ import { readdirSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { readTopicMap, type TopicMap } from "@/curriculum/topic-map";
 import { markDx } from "@/diagnosis/generators";
+import { checkDiagnosticFile } from "@/diagnosis/import";
 import { generateAny, isAnyGeneratorKey, revealsOf } from "@/diagnosis/registry";
 import { messagesFor } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
@@ -44,6 +45,14 @@ describe("journey files", () => {
       expect(validateJourney(j, JOURNEYS)).toEqual([]);
     },
     120_000,
+  );
+
+  // The content import refuses a file that breaks these rules, and with it the whole import.
+  it.each(JOURNEYS.map((j) => [j.file.pack.key, j] as const))(
+    "%s can be imported: enough re-check kinds, every mix-up described",
+    (_, j) => {
+      expect(() => checkDiagnosticFile(j.diagnostics)).not.toThrow();
+    },
   );
 
   it.each(JOURNEYS.map((j) => [j.file.pack.key, j] as const))(

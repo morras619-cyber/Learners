@@ -15,7 +15,7 @@ import OpenPractice from "./OpenPractice";
 import SubjectOverview from "./SubjectOverview";
 import ChallengeCard from "./ChallengeCard";
 const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
-const { offeredStep } = require("./tutorFlow.cjs");
+const { offeredStep, topicWork, WORDS: TUTOR } = require("./tutorFlow.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
   english: require("./assets/subjects/english.webp"),
@@ -53,6 +53,10 @@ export default function LiveLearningCentre({
   }, [subject, sessionId, checkupId, step, onRootChange]);
   const [diagnostic, setDiagnostic] = useState(null);
   const [diagnosticError, setDiagnosticError] = useState(null);
+  // The server has no check-up or steps for this topic.
+  const [nothing, setNothing] = useState(null);
+  // The step the child chose could not be opened any more.
+  const [changed, setChanged] = useState(false);
   const diagnosticRequest = useRef(0);
   const currentDiagnostic =
     diagnostic?.topic === topic && diagnostic?.token === token && diagnostic?.retry === retry
@@ -63,8 +67,9 @@ export default function LiveLearningCentre({
     diagnosticError?.token === token &&
     diagnosticError?.retry === retry;
 
-  const openSession = (id, code = subject) => {
-    setSession({ id, subjectCode: code });
+  // `fresh`: the server says it has just made this round; otherwise it is carried on.
+  const openSession = (id, code = subject, fresh = false) => {
+    setSession({ id, subjectCode: code, fresh: fresh === true });
     onPracticeChange?.(true);
   };
   const [starting, setStarting] = useState(false);
@@ -120,18 +125,26 @@ export default function LiveLearningCentre({
       .catch((e) => {
         if (!live || request !== diagnosticRequest.current) return;
         if (e.message === "unauthorized") expired();
-        else if (e.message !== "not_available") setDiagnosticError({ topic, token, retry });
+        else if (e.message === "not_available") setNothing({ topic, token, retry });
+        else setDiagnosticError({ topic, token, retry });
       });
     return () => {
       live = false;
     };
   }, [api, token, topic, retry, profile.gradeNumber]);
   const data = isCurrent(result) ? result.data : null;
+  // The child's own journeys and steps on this topic. Known: the server answered, or it has none.
+  const known =
+    !!currentDiagnostic ||
+    profile.gradeNumber !== 6 ||
+    (nothing?.topic === topic && nothing.token === token && nothing.retry === retry);
+  const work = topicWork(currentDiagnostic, topic, lang, !!data?.activities?.practice);
   const error = isCurrent(failure);
   const back = () => {
     E(null);
     if (starting) return;
     setStartError(false);
+    setChanged(false);
     if (topic) Q(null);
     else if (term) T(null);
     else S(null);
@@ -157,7 +170,7 @@ export default function LiveLearningCentre({
       const round = await api.startPractice(token, topic);
       if (round.version !== 1 || typeof round.sessionId !== "string")
         throw Error("invalid_response");
-      openSession(round.sessionId);
+      openSession(round.sessionId, subject, round.resumed === false);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
       else setStartError(true);
@@ -181,7 +194,7 @@ export default function LiveLearningCentre({
           : api.startMastery(token, topic));
       if (round.version !== 1 || typeof round.sessionId !== "string")
         throw Error("invalid_response");
-      openSession(round.sessionId);
+      openSession(round.sessionId, subject, round.resumed === false);
     } catch (e) {
       if (e.message === "unauthorized") onExpired();
       else if (e.message === "not_available") R((n) => n + 1);
@@ -192,8 +205,29 @@ export default function LiveLearningCentre({
     }
   };
   const w = CHALLENGES[lang];
+  const words = TUTOR[lang];
+  /** A journey or a skill's next step: its name, a short line, and the one thing to do now. */
+  const cardOf = (c) => (
+    <View key={c.skillId} style={{ gap: 6 }}>
+      <Text style={s.body}>{c.name}</Text>
+      {c.why && <Text style={s.body}>{c.why}</Text>}
+      {c.line && <Text style={s.body}>{c.line}</Text>}
+      {c.action && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`${c.action.label}: ${c.name}`}
+          disabled={starting}
+          onPress={() => openStep(c.action.step)}
+          style={[s.button, { minHeight: 48 }]}
+        >
+          <Text style={s.label}>{c.action.label}</Text>
+        </Pressable>
+      )}
+    </View>
+  );
   const openStep = (offered) => {
     setSession(null);
+    setChanged(false);
     setStep(offered);
     onPracticeChange?.(true);
   };
@@ -226,7 +260,8 @@ export default function LiveLearningCentre({
         buddy={buddy}
         step={step}
         onExpired={onExpired}
-        onClose={() => {
+        onClose={(why) => {
+          setChanged(why === "changed");
           setStep(null);
           onPracticeChange?.(false);
           R((n) => n + 1);
@@ -259,6 +294,7 @@ export default function LiveLearningCentre({
         api={api}
         token={token}
         sessionId={sessionId}
+        fresh={session.fresh}
         entrySubject={session.subjectCode}
         lang={lang}
         buddy={buddy}
@@ -378,6 +414,11 @@ export default function LiveLearningCentre({
                     {t("No objectives available.", "Geen leerdoelwitte beskikbaar nie.")}
                   </Text>
                 )}
+                {changed && (
+                  <Text accessibilityRole="alert" style={s.body}>
+                    {words.topic.changed}
+                  </Text>
+                )}
                 {currentDiagnostic && (
                   <View style={s.diagnostic}>
                     <Text style={s.label}>{t("Learning check-up", "Leerkontrole")}</Text>
@@ -389,10 +430,7 @@ export default function LiveLearningCentre({
                     </Text>
                     {currentDiagnostic.checkup.doneToday ? (
                       <Text style={s.body}>
-                        {t(
-                          "Done for today. Come back tomorrow.",
-                          "Klaar vir vandag. Kom môre terug.",
-                        )}
+                        {work.limit ?? words.card.waitTomorrow}
                       </Text>
                     ) : (
                       <Pressable
@@ -408,30 +446,20 @@ export default function LiveLearningCentre({
                         </Text>
                       </Pressable>
                     )}
-                    {currentDiagnostic.steps.length > 0 && (
-                      <View style={s.diagnostic}>
-                        <Text style={s.label}>{t("Next steps", "Volgende stappe")}</Text>
-                        {currentDiagnostic.steps.map((skill) => (
-                          <View key={skill.skillId}>
-                            <Text style={s.body}>{skill.name}</Text>
-                            {!!skill.whyText && <Text style={s.body}>{skill.whyText}</Text>}
-                          </View>
-                        ))}
-                        <Text style={s.body}>
-                          {t(
-                            "Personalised lesson activities are not connected yet.",
-                            "Persoonlike lesaktiwiteite is nog nie gekoppel nie.",
-                          )}
-                        </Text>
+                    {work.steps.length > 0 && (
+                      <View style={s.diagnostic} testID="next-steps">
+                        <Text style={s.label}>{words.steps.title}</Text>
+                        {work.limit && !currentDiagnostic.checkup.doneToday && (
+                          <Text style={s.body}>{work.limit}</Text>
+                        )}
+                        {work.steps.map(cardOf)}
                       </View>
                     )}
-                    {!!currentDiagnostic.journeys?.length && (
-                      <Text style={s.body}>
-                        {t(
-                          "Your teaching journey is available on the website. Mobile journeys are coming later.",
-                          "Jou leerreis is op die webwerf beskikbaar. Mobiele leerreise volg later.",
-                        )}
-                      </Text>
+                    {work.journeys.length > 0 && (
+                      <View style={s.diagnostic} testID="journey-cards">
+                        <Text style={s.label}>{words.card.title}</Text>
+                        {work.journeys.map(cardOf)}
+                      </View>
                     )}
                   </View>
                 )}
@@ -443,6 +471,8 @@ export default function LiveLearningCentre({
                     {button(t("Try again", "Probeer weer"), () => R((n) => n + 1))}
                   </View>
                 )}
+                {known && work.other && <Text style={s.body}>{work.other.text}</Text>}
+                {known && work.other?.how === "choose" && button(words.topic.chooseButton, back)}
                 {data.activities?.practice && (
                   <Pressable
                     accessibilityRole="button"
@@ -477,12 +507,6 @@ export default function LiveLearningCentre({
                     )}
                   </Text>
                 )}
-                <Text style={s.body}>
-                  {t(
-                    "Interactive lessons are not connected yet.",
-                    "Interaktiewe lesse is nog nie gekoppel nie.",
-                  )}
-                </Text>
               </View>
             ) : term ? (
               <View style={s.panel}>

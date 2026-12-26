@@ -5,6 +5,8 @@ const {
   subjectChallenges,
   masteryState,
   finishTitle,
+  roundNotYet,
+  celebrates,
   isChallenge,
 } = require("../challengeWords.cjs");
 
@@ -27,6 +29,12 @@ test("the end says what happened: a mastery challenge not passed is never called
   assert.equal(finishTitle(end("memory", 3), 0), "You remembered 3 things from earlier!");
   assert.equal(finishTitle(end("round", 3), 0), null);
   assert.equal(finishTitle(end("quick", 3), 0), null);
+  // Fewer than half right is no reason to celebrate; nor is a mastery challenge not passed.
+  const round = (correctCount, more) => ({ activity: "round", total: 10, correctCount, ...more });
+  assert.deepEqual([0, 4, 5, 10].map((n) => roundNotYet(round(n))), [true, true, false, false]);
+  assert.deepEqual([0, 4, 5, 10].map((n) => celebrates(round(n))), [false, false, true, true]);
+  assert.equal(celebrates(round(8, { activity: "mastery", passMark: 9 })), false);
+  assert.equal(celebrates(round(9, { activity: "mastery", passMark: 9 })), true);
   assert.equal(isChallenge({ activity: "memory" }), true);
   assert.equal(isChallenge({ activity: "quick" }), false);
 });

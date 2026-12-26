@@ -10,6 +10,8 @@ const {
   calendarView,
   examsView,
   examSubjectView,
+  examStartView,
+  testName,
   progressView,
   whenWords,
   dayWords,
@@ -21,6 +23,8 @@ const { homeworkView } = require("./homeworkView.cjs");
  * "Not connected yet." card, and so do these where the server says it is switched off. */
 const LOAD = {
   calendar: (api, token, week) => api.calendar(token, week).then(calendarView),
+  // The home's My Calendar tile (LE2.14). The server answers only where the study plan is part of
+  // My Calendar, so this is the same page.
   plan: (api, token, week) => api.calendar(token, week).then(calendarView),
   exams: (api, token) => api.exams(token).then(examsView),
   club: (api, token) => api.progress(token).then(progressView),
@@ -139,14 +143,13 @@ const Suggested = ({ day, w }) =>
     </Text>
   ));
 
-function Calendar({ data, plan, w, lang, busy, act }) {
+function Calendar({ data, w, lang, busy, act }) {
   // Today's session belongs to this week, as on the website.
   const thisWeek = data.days.some((d) => d.day === data.today);
-  const days = plan ? data.days.filter((d) => d.suggested.length > 0) : data.days;
+  const { days } = data;
   return (
     <>
       {thisWeek && <Study data={data} w={w} busy={busy} act={act} />}
-      {plan && !(thisWeek && data.study) && !days.length && <Text style={s.label}>{w.free}</Text>}
       {days.map((d) => (
         <View key={d.day} style={s.card}>
           <Text accessibilityRole="header" style={s.label}>
@@ -154,10 +157,11 @@ function Calendar({ data, plan, w, lang, busy, act }) {
             {dayWords(d.day, lang)}
           </Text>
           {d.holiday && <Text style={s.body}>{w.plan.holiday}</Text>}
-          {!plan &&
-            d.events.map((e) => <CalendarEvent key={e.id} event={e} w={w} busy={busy} act={act} />)}
+          {d.events.map((e) => (
+            <CalendarEvent key={e.id} event={e} w={w} busy={busy} act={act} />
+          ))}
           <Suggested day={d} w={w} />
-          {!plan && !d.holiday && !d.events.length && !d.suggested.length && (
+          {!d.holiday && !d.events.length && !d.suggested.length && (
             <Text style={s.body}>{w.free}</Text>
           )}
         </View>
@@ -181,7 +185,7 @@ const Heading = ({ children }) => (
   </Text>
 );
 
-function Exams({ data, w, busy, act }) {
+function Exams({ data, w, lang, busy, act }) {
   const e = w.exams;
   return (
     <>
@@ -193,7 +197,7 @@ function Exams({ data, w, busy, act }) {
               key={x.testId}
               primary
               disabled={busy}
-              label={`${x.title} · ${e.answered(x.answered, x.total)}`}
+              label={`${testName(x, w)} · ${e.answered(x.answered, x.total)}`}
               onPress={() => act.open(x.testId)}
             />
           ))}
@@ -215,6 +219,12 @@ function Exams({ data, w, busy, act }) {
           ))}
         </View>
       )}
+      {data.canChooseTest === false && (
+        <View style={s.card}>
+          <Heading>{w.exam.heading}</Heading>
+          <Text style={s.body}>{w.exam.noneForGrade}</Text>
+        </View>
+      )}
       {data.canChooseTest && (
         <View style={s.card}>
           <Heading>{e.choose}</Heading>
@@ -234,7 +244,7 @@ function Exams({ data, w, busy, act }) {
           {data.done.map((x) => (
             <Action
               key={x.testId}
-              label={x.title}
+              label={`${testName(x, w)} · ${dayWords(x.day, lang)}`}
               disabled={busy}
               onPress={() => act.open(x.testId)}
             />
@@ -267,11 +277,16 @@ function Progress({ data, w, busy, act, refused }) {
               <Text style={s.body} accessibilityLabel={x.says}>
                 {SIGN[x.state]} {x.says}
               </Text>
-              <Action
-                label={`${w.exams.practise}: ${x.title}`}
-                disabled={busy}
-                onPress={() => act.practise(x.topicId, subject.code)}
-              />
+              {/* Resting: the server's line in place of the button, never why. */}
+              {x.resting ? (
+                <Text style={s.body}>{x.resting}</Text>
+              ) : (
+                <Action
+                  label={`${w.exams.practise}: ${x.title}`}
+                  disabled={busy}
+                  onPress={() => act.practise(x.topicId, subject.code)}
+                />
+              )}
             </View>
           ))}
           {!!subject.note && <Text style={s.body}>{subject.note}</Text>}
@@ -281,10 +296,118 @@ function Progress({ data, w, busy, act, refused }) {
   );
 }
 
+/**
+ * A whole practice exam of this subject, only if the child wants one (LE4.02). An older server
+ * sends no list, and then nothing is said; with no topic to practise either, the topics' own
+ * "nothing here yet" says it.
+ */
+function PracticeExams({ data, w, busy, act }) {
+  if (!data.exams || !data.terms.length) return null;
+  const x = w.exam;
+  return (
+    <View style={s.card}>
+      <Heading>{x.heading}</Heading>
+      <Text style={s.body}>{data.exams.length ? x.onlyIfYouWant : x.noneForSubject}</Text>
+      {data.exams.map((exam) => (
+        <Action
+          key={exam.term}
+          label={`${exam.title} · ${exam.line}`}
+          disabled={busy}
+          onPress={() => act.exam(data.subject.code, exam.term, exam.title)}
+        />
+      ))}
+    </View>
+  );
+}
+
+/**
+ * The calm start page of one practice exam, as on the website: how long, how many marks, what is
+ * in it and what is left out, in the server's words, before anything starts. Looking stores
+ * nothing, and "Not now" is always there. Without a `page` the server has no such exam now.
+ */
+function ExamStart({ exam, subjectName, w, busy, act }) {
+  const x = w.exam;
+  const { code, term, title, page } = exam;
+  const paper = page?.paper;
+  return (
+    <View style={s.card}>
+      {!!subjectName && <Text style={s.label}>{subjectName}</Text>}
+      <Heading>{page?.title ?? title}</Heading>
+      {!page && (
+        <>
+          <Text accessibilityLiveRegion="polite" style={s.body}>
+            {x.none}
+          </Text>
+          <Action
+            primary
+            label={x.chooseTopics}
+            disabled={busy}
+            onPress={() => act.leaveExam(code)}
+          />
+        </>
+      )}
+      {page?.carryOn && (
+        <Action
+          primary
+          label={page.carryOn.line}
+          disabled={busy}
+          onPress={() => act.open(page.carryOn.testId, true)}
+        />
+      )}
+      {paper && (
+        <>
+          {page.carryOn && <Text style={s.label}>{x.startNew}</Text>}
+          <Text style={s.label}>
+            {[
+              x.questions(paper.questions),
+              w.test.worth(paper.marks),
+              w.study.minutes(paper.minutes),
+            ].join(" · ")}
+          </Text>
+          <Text style={s.body}>{page.covers}.</Text>
+          {paper.sections.length > 1 && (
+            <View style={s.stack}>
+              <Text accessibilityRole="header" style={s.label}>
+                {x.parts}
+              </Text>
+              {paper.sections.map((part) => (
+                <Text key={part.title} style={s.body}>
+                  {part.title}: {x.questions(part.questions)}, {w.test.worth(part.marks)}
+                </Text>
+              ))}
+            </View>
+          )}
+          {paper.lines.map((line) => (
+            <Text key={line} style={s.body}>
+              {line}
+            </Text>
+          ))}
+          {paper.tips?.length > 0 && (
+            <View accessibilityRole="list" style={{ gap: 6 }}>
+              {paper.tips.map((tip) => (
+                <Text key={tip} style={[s.body, { textAlign: "left" }]}>
+                  {"•  "}
+                  {tip}
+                </Text>
+              ))}
+            </View>
+          )}
+          <Action
+            primary={!page.carryOn}
+            label={x.open}
+            disabled={busy}
+            onPress={() => act.startExam(code, term, title)}
+          />
+        </>
+      )}
+      {page && <Action label={x.notNow} disabled={busy} onPress={() => act.leaveExam(code)} />}
+    </View>
+  );
+}
+
 /** One subject: tick topics for a practice test, or practise one of them. Always the child's choice. */
-function ExamSubject({ data, w, busy, act, refused }) {
+function ExamSubject({ data, chosen, setChosen, w, busy, act, refused }) {
   const e = w.exams;
-  const [chosen, setChosen] = useState([]);
   const topics = data.terms.flatMap((term) => term.topics);
   return (
     <View style={s.card}>
@@ -331,7 +454,7 @@ function ExamSubject({ data, w, busy, act, refused }) {
 }
 
 /**
- * The live page of My Calendar, My Plan, the Exam Centre, My Progress or the Homework Helper. The server plans, chooses and marks;
+ * The live page of My Calendar, the Exam Centre, My Progress or the Homework Helper. The server plans, chooses and marks;
  * this only shows its reply and sends the child's taps. `intro` wraps the lists in the centre's
  * own card; with nothing inside, that card says "Not connected yet." (the feature is switched off).
  */
@@ -341,6 +464,10 @@ export default function LiveCentre({ page, connection, lang, intro }) {
   const w = WORDS[lang ? 1 : 0];
   const [data, setData] = useState(null);
   const [subject, setSubject] = useState(null);
+  // The ticked topics of that subject: they stay while the child looks at a practice exam.
+  const [ticked, setTicked] = useState([]);
+  // The practice exam whose start page is open: { code, term, title, page }.
+  const [exam, setExam] = useState(null);
   const [week, setWeek] = useState(null);
   const [open, setOpen] = useState(null);
   const [error, setError] = useState("");
@@ -389,13 +516,22 @@ export default function LiveCentre({ page, connection, lang, intro }) {
       setBusy(false);
     }
   };
-  const openTest = (reply) => {
+  const openTest = (reply, isExam = false) => {
     if (reply?.version !== 1 || typeof reply.testId !== "string") throw Error("invalid_response");
-    setOpen({ testId: reply.testId });
+    setOpen({ testId: reply.testId, isExam });
+  };
+  /** The start page, or the calm "not here now" when the server has no such practice exam. */
+  const orNoExam = async (code, term, title, action) => {
+    try {
+      await action();
+    } catch (e) {
+      if (e.message !== "not_available" && e.message !== "not_found") throw e;
+      setExam({ code, term, title, page: null });
+    }
   };
   const act = {
     week: setWeek,
-    open: (testId) => setOpen({ testId }),
+    open: (testId, isExam = false) => setOpen({ testId, isExam }),
     test: (eventId) => run(async () => openTest(await api.startTest(token, eventId))),
     check: (eventId, check) =>
       check.continueTestId
@@ -404,13 +540,35 @@ export default function LiveCentre({ page, connection, lang, intro }) {
     chosen: (body) => run(async () => openTest(await api.startChosenTest(token, body))),
     again: (againTestId) =>
       run(async () => openTest(await api.startChosenTest(token, { againTestId }))),
-    subject: (code) => run(async () => setSubject(examSubjectView(await api.examSubject(token, code)))),
+    exam: (code, term, title) =>
+      run(() =>
+        orNoExam(code, term, title, async () => {
+          const page = examStartView(await api.examStart(token, code, term), code, term);
+          setExam({ code, term, title, page });
+        }),
+      ),
+    startExam: (subjectCode, examTerm, title) =>
+      run(() =>
+        orNoExam(subjectCode, examTerm, title, async () =>
+          openTest(await api.startChosenTest(token, { subjectCode, examTerm }), true),
+        ),
+      ),
+    /** Back to the subject's own page, as on the website. */
+    leaveExam: (code) => {
+      setExam(null);
+      if (subject?.subject.code !== code) act.subject(code);
+    },
+    subject: (code) =>
+      run(async () => {
+        setSubject(examSubjectView(await api.examSubject(token, code)));
+        setTicked([]);
+      }),
     practise: (topicId, subjectCode) =>
       run(async () => {
         const round = await api.startPractice(token, topicId);
         if (round?.version !== 1 || typeof round.sessionId !== "string")
           throw Error("invalid_response");
-        setOpen({ sessionId: round.sessionId, subjectCode });
+        setOpen({ sessionId: round.sessionId, fresh: round.resumed === false, subjectCode });
       }),
     tick: (eventId, done) =>
       run(async () => {
@@ -424,6 +582,12 @@ export default function LiveCentre({ page, connection, lang, intro }) {
       }),
   };
   const close = () => {
+    // After a practice exam: the Exam Centre's front page, where it can be carried on with.
+    if (open?.isExam) {
+      setExam(null);
+      setSubject(null);
+    }
+    setTicked([]);
     setOpen(null);
     refresh();
   };
@@ -435,10 +599,19 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         api={api}
         token={token}
         testId={open.testId}
+        subjects={data?.subjects}
         lang={lang}
         onClose={close}
         onAgain={page === "exams" ? act.again : undefined}
-        onNext={(step) => setOpen({ step })}
+        onExam={
+          page === "exams"
+            ? (...of) => {
+                close();
+                act.exam(...of);
+              }
+            : undefined
+        }
+        onNext={(step) => setOpen({ step, isExam: open.isExam })}
         onExpired={onExpired}
       />
     );
@@ -461,6 +634,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         api={api}
         token={token}
         sessionId={open.sessionId}
+        fresh={open.fresh}
         entrySubject={open.subjectCode}
         lang={lang}
         buddy={buddy}
@@ -483,7 +657,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         <ActivityIndicator accessibilityLabel={t("Loading", "Laai")} />
       ) : (
         <>
-          {data.showsDraft && (
+          {(data.showsDraft || subject?.showsDraft || exam?.page?.showsDraft) && (
             <Text style={s.notice}>
               {t(
                 "Prototype - content not yet teacher-reviewed",
@@ -499,14 +673,22 @@ export default function LiveCentre({ page, connection, lang, intro }) {
           ) : page === "club" ? (
             <Progress data={data} w={w} busy={busy} act={act} refused={refused} />
           ) : page !== "exams" ? (
-            <Calendar
-              data={data}
-              plan={page === "plan"}
-              w={w}
-              lang={lang}
-              busy={busy}
-              act={act}
-            />
+            <Calendar data={data} w={w} lang={lang} busy={busy} act={act} />
+          ) : exam ? (
+            <>
+              <Action
+                label={t("Back", "Terug")}
+                disabled={busy}
+                onPress={() => act.leaveExam(exam.code)}
+              />
+              <ExamStart
+                exam={exam}
+                subjectName={data.subjects?.find((x) => x.code === exam.code)?.name}
+                w={w}
+                busy={busy}
+                act={act}
+              />
+            </>
           ) : subject ? (
             <>
               <Action
@@ -517,9 +699,12 @@ export default function LiveCentre({ page, connection, lang, intro }) {
                   setRefused(false);
                 }}
               />
+              <PracticeExams data={subject} w={w} busy={busy} act={act} />
               <ExamSubject
                 key={subject.subject.code}
                 data={subject}
+                chosen={ticked}
+                setChosen={setTicked}
                 w={w}
                 busy={busy}
                 act={act}
@@ -527,7 +712,7 @@ export default function LiveCentre({ page, connection, lang, intro }) {
               />
             </>
           ) : (
-            <Exams data={data} w={w} busy={busy} act={act} />
+            <Exams data={data} w={w} lang={lang} busy={busy} act={act} />
           )}
         </>
       )}

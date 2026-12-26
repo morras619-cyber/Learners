@@ -1,0 +1,1062 @@
+{
+  "about": "Facts copied by hand from the DBE papers and reports that are kept on one computer and never committed (docs/sources/past-papers.md; the copyright stays with the DBE). Facts only: no question is copied. Pages are PDF pages. Read on 26 December 2026. The page docs/review/le4-exam-analysis.md is made from this file and data/exams/blueprints.json by scripts/review/le4-exam-analysis.ts.",
+  "tests": [
+    {
+      "year": 2013,
+      "grade": 4,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "multipleChoice": 6,
+      "otherQuestions": 18,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2014,
+      "grade": 4,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "multipleChoice": 6,
+      "otherQuestions": 20,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2015,
+      "grade": 4,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "multipleChoice": 9,
+      "otherQuestions": 15,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2012,
+      "grade": 4,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 4,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 20,
+      "language": 15,
+      "writing": 15,
+      "pages": "8, 10, 12"
+    },
+    {
+      "year": 2014,
+      "grade": 4,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 20,
+      "language": 15,
+      "writing": 15,
+      "pages": "9, 12, 15"
+    },
+    {
+      "year": 2015,
+      "grade": 4,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "writing": 10,
+      "pages": "14"
+    },
+    {
+      "year": 2012,
+      "grade": 4,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 4,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 25,
+      "language": 15,
+      "writing": 10,
+      "pages": "11, 15, 16"
+    },
+    {
+      "year": 2014,
+      "grade": 4,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 25,
+      "language": 15,
+      "writing": 10,
+      "pages": "11, 15, 17"
+    },
+    {
+      "year": 2015,
+      "grade": 4,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "writing": 10,
+      "pages": "14"
+    },
+    {
+      "year": 2012,
+      "grade": 4,
+      "subject": "AFRHL",
+      "held": "paper only",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 4,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 20,
+      "language": 15,
+      "writing": 15,
+      "pages": "8, 10, 12"
+    },
+    {
+      "year": 2014,
+      "grade": 4,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 20,
+      "language": 15,
+      "writing": 15,
+      "pages": "9, 12, 15"
+    },
+    {
+      "year": 2015,
+      "grade": 4,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "writing": 10,
+      "pages": "14"
+    },
+    {
+      "year": 2012,
+      "grade": 4,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 4,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 25,
+      "language": 15,
+      "writing": 10,
+      "pages": "11, 15, 16"
+    },
+    {
+      "year": 2014,
+      "grade": 4,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "reading": 25,
+      "language": 15,
+      "writing": 10,
+      "pages": "11, 15, 17"
+    },
+    {
+      "year": 2015,
+      "grade": 4,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": 50,
+      "minutes": 90,
+      "writing": 10,
+      "pages": "14"
+    },
+    {
+      "year": 2013,
+      "grade": 5,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "multipleChoice": 8,
+      "otherQuestions": 20,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2014,
+      "grade": 5,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "multipleChoice": 8,
+      "otherQuestions": 21,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2015,
+      "grade": 5,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "multipleChoice": 9,
+      "otherQuestions": 17,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2012,
+      "grade": 5,
+      "subject": "ENGHL",
+      "held": "memo only",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 5,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "reading": 24,
+      "language": 16,
+      "writing": 20,
+      "pages": "9, 11, 13"
+    },
+    {
+      "year": 2014,
+      "grade": 5,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "reading": 23,
+      "language": 22,
+      "writing": 15,
+      "pages": "8, 11, 13"
+    },
+    {
+      "year": 2015,
+      "grade": 5,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "writing": 15,
+      "pages": "14-15"
+    },
+    {
+      "year": 2012,
+      "grade": 5,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 5,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "reading": 20,
+      "language": 25,
+      "writing": 15,
+      "pages": "7, 10, 11"
+    },
+    {
+      "year": 2014,
+      "grade": 5,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "reading": 20,
+      "language": 25,
+      "writing": 15,
+      "pages": "8, 13, 16"
+    },
+    {
+      "year": 2015,
+      "grade": 5,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "writing": 15,
+      "pages": "14-15"
+    },
+    {
+      "year": 2012,
+      "grade": 5,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2014,
+      "grade": 5,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "reading": 23,
+      "language": 22,
+      "writing": 15,
+      "pages": "8, 11, 13"
+    },
+    {
+      "year": 2015,
+      "grade": 5,
+      "subject": "AFRHL",
+      "held": "memo only",
+      "marks": 60,
+      "minutes": null
+    },
+    {
+      "year": 2012,
+      "grade": 5,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 5,
+      "subject": "AFRFAL",
+      "held": "paper only",
+      "marks": 60,
+      "minutes": 90,
+      "reading": 20,
+      "language": 25,
+      "writing": 15,
+      "pages": "7, 10, 11"
+    },
+    {
+      "year": 2014,
+      "grade": 5,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "reading": 20,
+      "language": 25,
+      "writing": 15,
+      "pages": "8, 13, 16"
+    },
+    {
+      "year": 2015,
+      "grade": 5,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": 60,
+      "minutes": 90,
+      "writing": 15,
+      "pages": "14-15"
+    },
+    {
+      "year": 2013,
+      "grade": 6,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 75,
+      "minutes": 90,
+      "multipleChoice": 10,
+      "otherQuestions": 29,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2014,
+      "grade": 6,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 75,
+      "minutes": 90,
+      "multipleChoice": 10,
+      "otherQuestions": 27,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2015,
+      "grade": 6,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 75,
+      "minutes": 90,
+      "multipleChoice": 10,
+      "otherQuestions": 27,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2012,
+      "grade": 6,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 6,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 75,
+      "minutes": 90,
+      "reading": 32,
+      "language": 28,
+      "writing": 15,
+      "pages": "8, 12, 13"
+    },
+    {
+      "year": 2014,
+      "grade": 6,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 70,
+      "minutes": 90,
+      "reading": 29,
+      "language": 26,
+      "writing": 15,
+      "pages": "8, 12, 13"
+    },
+    {
+      "year": 2015,
+      "grade": 6,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 70,
+      "minutes": 90,
+      "writing": 15,
+      "pages": "15"
+    },
+    {
+      "year": 2012,
+      "grade": 6,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 6,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 75,
+      "minutes": 90,
+      "reading": 19,
+      "language": 41,
+      "writing": 15,
+      "pages": "7, 12, 13"
+    },
+    {
+      "year": 2014,
+      "grade": 6,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 70,
+      "minutes": 90,
+      "reading": 22,
+      "language": 34,
+      "writing": 14,
+      "pages": "7, 11, 13"
+    },
+    {
+      "year": 2015,
+      "grade": 6,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 70,
+      "minutes": 90,
+      "writing": 15,
+      "pages": "15"
+    },
+    {
+      "year": 2012,
+      "grade": 6,
+      "subject": "AFRHL",
+      "held": "paper only",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 6,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": 75,
+      "minutes": 90,
+      "reading": 32,
+      "language": 28,
+      "writing": 15,
+      "pages": "8, 12, 13"
+    },
+    {
+      "year": 2014,
+      "grade": 6,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": 70,
+      "minutes": 90,
+      "reading": 29,
+      "language": 26,
+      "writing": 15,
+      "pages": "8, 12, 13"
+    },
+    {
+      "year": 2012,
+      "grade": 6,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": null,
+      "minutes": null
+    },
+    {
+      "year": 2013,
+      "grade": 6,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": 75,
+      "minutes": 90,
+      "reading": 19,
+      "language": 41,
+      "writing": 15,
+      "pages": "7, 12, 13"
+    },
+    {
+      "year": 2014,
+      "grade": 6,
+      "subject": "AFRFAL",
+      "held": "paper and memo",
+      "marks": 70,
+      "minutes": 90,
+      "reading": 22,
+      "language": 34,
+      "writing": 14,
+      "pages": "7, 11, 13"
+    },
+    {
+      "year": 2015,
+      "grade": 6,
+      "subject": "AFRFAL",
+      "held": "paper only",
+      "marks": 70,
+      "minutes": 90,
+      "writing": 15,
+      "pages": "15"
+    },
+    {
+      "year": 2015,
+      "grade": 7,
+      "subject": "MATH",
+      "held": "paper and memo",
+      "marks": 100,
+      "minutes": 120,
+      "multipleChoice": 10,
+      "otherQuestions": 7,
+      "pages": "1 (cover)"
+    },
+    {
+      "year": 2015,
+      "grade": 7,
+      "subject": "ENGHL",
+      "held": "paper and memo",
+      "marks": 80,
+      "minutes": 120,
+      "writing": 20,
+      "pages": "20"
+    },
+    {
+      "year": 2015,
+      "grade": 7,
+      "subject": "ENGFAL",
+      "held": "paper and memo",
+      "marks": 80,
+      "minutes": 120,
+      "writing": 15,
+      "pages": "19"
+    },
+    {
+      "year": 2015,
+      "grade": 7,
+      "subject": "AFRHL",
+      "held": "paper and memo",
+      "marks": 80,
+      "minutes": 120,
+      "writing": 20,
+      "pages": "20"
+    },
+    {
+      "year": 2015,
+      "grade": 7,
+      "subject": "AFRFAL",
+      "held": "memo only",
+      "marks": 80,
+      "minutes": null
+    }
+  ],
+  "topicsTested": [
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "24, 27-30",
+      "what": "Numbers: place value, rounding off, ratio, multiples, factors, the distributive property, money problems, number sentences, fractions, the four operations. Patterns: number patterns, a flow diagram. Shape: grid references, reflection, 2-D shapes, 3-D objects. Measurement: time, converting units, volume. Data: a bar graph."
+    },
+    {
+      "grade": 5,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "30, 33-35",
+      "what": "Numbers: place value, multiples, rounding, comparing fractions, factors, operations, adding and subtracting fractions. Patterns: number and geometric patterns. Shape: 2-D, 3-D, position and views, reflection. Measurement: mass, distance, time, converting units, temperature. Data: a pictograph."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "37, 39-42",
+      "what": "Numbers: rounding to the nearest 100 000, factors, fractions, number symbols, place value, operations, word problems, percentages. Patterns: number patterns, flow-diagram rules, geometric patterns. Shape: views, angles, 2-D, 3-D, symmetry, reduction. Measurement: area, perimeter, capacity, converting units, time. Data: median, mode, a bar graph."
+    },
+    {
+      "grade": 4,
+      "subject": "HL",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "73-74",
+      "what": "A story, an information text and a menu; writing a story of two paragraphs."
+    },
+    {
+      "grade": 4,
+      "subject": "FAL",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "88-89",
+      "what": "A story, a poem and an advertisement; writing a story about a best friend."
+    },
+    {
+      "grade": 5,
+      "subject": "HL",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "76-77",
+      "what": "A story, an information text and a poem; writing a diary entry."
+    },
+    {
+      "grade": 5,
+      "subject": "FAL",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "92-93",
+      "what": "A story, a poem and an information text; retelling something that happened."
+    },
+    {
+      "grade": 6,
+      "subject": "HL",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "79-80",
+      "what": "A story, an information text and an advertisement; writing a diary entry."
+    },
+    {
+      "grade": 6,
+      "subject": "FAL",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "96-97",
+      "what": "A story, a graph and an information text; writing a letter."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "11",
+      "what": "Weak areas named by the report: time intervals; symmetry; capacity problems; money problems; comparing fractions; grouping and sharing; division; input and output values; number sentences; properties of 2-D shapes and 3-D objects; converting units."
+    },
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "17-18",
+      "what": "Equal fractions drawn in different diagrams were not seen as equal."
+    },
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "19",
+      "what": "A division sum was set out as an addition sum."
+    },
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "20",
+      "what": "A number sentence was left half finished."
+    },
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "22",
+      "what": "A growing pattern was continued as a repeating one."
+    },
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "23-24",
+      "what": "Faces of an object were named, not counted; sides were counted when the shape's name was asked."
+    },
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "24",
+      "what": "A fraction was thought to be larger because its denominator is larger."
+    },
+    {
+      "grade": 4,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "29",
+      "what": "Metres and centimetres were added without converting first."
+    },
+    {
+      "grade": 5,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "13",
+      "what": "Weak areas named by the report: open number sentences; multiples; number patterns; division by the factor method; transformations; rounding to the nearest 5; 3-digit by 2-digit multiplication; properties of 2-D and 3-D shapes; hours and minutes; ordering units; perimeter of rectangles."
+    },
+    {
+      "grade": 5,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "30",
+      "what": "In long multiplication the tens digit was multiplied as if it were units."
+    },
+    {
+      "grade": 5,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "31",
+      "what": "Rounded to the nearest 10 when the nearest 5 was asked."
+    },
+    {
+      "grade": 5,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "36",
+      "what": "A triangular prism was called a triangle."
+    },
+    {
+      "grade": 5,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "37",
+      "what": "Only two sides of a rectangle were added for the perimeter."
+    },
+    {
+      "grade": 5,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "32",
+      "what": "Denominators were added when adding fractions."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "15",
+      "what": "Weak areas named by the report: time zones; rectangle and parallelogram; converting units; pattern problems; multiples; sharing with remainders; long division; number patterns; 2-D and 3-D properties; 4-digit by 2-digit multiplication."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "43",
+      "what": "The remainder was given with the answer, without deciding what it means in the story."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "45",
+      "what": "The rule of a flow diagram was guessed as \"times 2\" or \"divide by 2\"."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2014 diagnostic report (Mathematics)",
+      "pages": "51",
+      "what": "Kilograms were changed to grams by the wrong power of ten."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "37",
+      "what": "Numerators and denominators were added when adding fractions."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "39",
+      "what": "Prime numbers were confused with odd numbers."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2013 diagnostic report",
+      "pages": "41",
+      "what": "Perimeter was confused with area."
+    },
+    {
+      "grade": 6,
+      "subject": "MATH",
+      "source": "ANA 2012 diagnostic report",
+      "pages": "20",
+      "what": "Rounding to the nearest 5 went wrong."
+    },
+    {
+      "grade": 4,
+      "subject": "HL",
+      "source": "ANA 2014 diagnostic report (Languages)",
+      "pages": "58",
+      "what": "Weak areas named by the report: an opinion with a reason; synonyms and antonyms; tense; adjectives; dialogue; story writing."
+    },
+    {
+      "grade": 4,
+      "subject": "FAL",
+      "source": "ANA 2014 diagnostic report (Languages)",
+      "pages": "10",
+      "what": "Weak areas named by the report: finding information in the text; synonyms; tense; story writing."
+    },
+    {
+      "grade": 5,
+      "subject": "HL",
+      "source": "ANA 2014 diagnostic report (Languages)",
+      "pages": "59",
+      "what": "Weak areas named by the report: synonyms; true or false with a reason; spelling and punctuation; abbreviations; negative and question forms; direct to indirect speech."
+    },
+    {
+      "grade": 5,
+      "subject": "FAL",
+      "source": "ANA 2014 diagnostic report (Languages)",
+      "pages": "11",
+      "what": "Weak areas named by the report: true or false with a reason; punctuation and capital letters for names; the main idea; rhyme; the simple present tense; superlatives."
+    },
+    {
+      "grade": 6,
+      "subject": "HL",
+      "source": "ANA 2014 diagnostic report (Languages)",
+      "pages": "60",
+      "what": "Weak areas named by the report: words in context; prefixes and suffixes; figures of speech; summary; conditional forms; an advertisement; direct to indirect speech; spelling and punctuation; parts of speech; splitting a complex sentence into two."
+    },
+    {
+      "grade": 6,
+      "subject": "FAL",
+      "source": "ANA 2014 diagnostic report (Languages)",
+      "pages": "12",
+      "what": "Weak areas named by the report: vocabulary; open questions; setting and characters; figures of speech; the negative form; antonyms and synonyms; parts of speech."
+    }
+  ],
+  "itemBanks": [
+    {
+      "year": 2021,
+      "grade": "3",
+      "what": "Mathematics (English, Afrikaans), English HL, Afrikaans HL"
+    },
+    {
+      "year": 2021,
+      "grade": "6",
+      "what": "English HL, English FAL, Afrikaans HL, Mathematics (Afrikaans only)"
+    },
+    {
+      "year": 2023,
+      "grade": "3",
+      "what": "Mathematics (English, Afrikaans), English HL, Afrikaans HL"
+    },
+    {
+      "year": 2023,
+      "grade": "6",
+      "what": "English HL, English FAL, Mathematics (English, Afrikaans)"
+    },
+    {
+      "year": 2024,
+      "grade": "3",
+      "what": "Mathematics (English, Afrikaans)"
+    },
+    {
+      "year": 2024,
+      "grade": "6",
+      "what": "English HL, English FAL, Afrikaans HL, Afrikaans FAL, Mathematics (English, Afrikaans)"
+    }
+  ],
+  "sampleCheck": [
+    {
+      "fact": "Mathematics Grades 4-6: weights 50 / 10 / 15 / 15 / 10",
+      "source": "CAPS Mathematics Grades 4-6 (2011)",
+      "page": "17"
+    },
+    {
+      "fact": "Mathematics Grades 4-6: exams in Term 2 and at the end of the year",
+      "source": "CAPS Mathematics Grades 4-6 (2011)",
+      "page": "299"
+    },
+    {
+      "fact": "Mathematics Grades 4-6: thinking levels 25 / 45 / 20 / 10",
+      "source": "CAPS Mathematics Grades 4-6 (2011)",
+      "page": "301"
+    },
+    {
+      "fact": "Mathematics Grade 7: weights 30 / 25 / 25 / 10 / 10",
+      "source": "KABV (Afrikaans CAPS), Mathematics Grades 7-9",
+      "page": "17"
+    },
+    {
+      "fact": "Mathematics Grade 7: the same four thinking levels",
+      "source": "KABV (Afrikaans CAPS), Mathematics Grades 7-9",
+      "page": "169"
+    },
+    {
+      "fact": "Social Sciences Grades 4-6: thinking levels 30 / 50 / 20",
+      "source": "KABV (Afrikaans CAPS), Social Sciences Grades 4-6",
+      "page": "53"
+    },
+    {
+      "fact": "Natural Sciences and Technology Grade 4: tests of 15 and 40 marks, 60 minutes for the exam",
+      "source": "KABV (Afrikaans CAPS), Natural Sciences and Technology Grades 4-6",
+      "page": "75"
+    },
+    {
+      "fact": "Natural Sciences and Technology Grade 5: 45 marks",
+      "source": "KABV (Afrikaans CAPS), Natural Sciences and Technology Grades 4-6",
+      "page": "76"
+    },
+    {
+      "fact": "Natural Sciences Grade 7: tests of 30 and 60 marks",
+      "source": "KABV (Afrikaans CAPS), Natural Sciences Grades 7-9",
+      "page": "101"
+    },
+    {
+      "fact": "EMS Grade 7: exam of 150 marks in four parts, 40 / 30 / 50 / 30",
+      "source": "KABV (Afrikaans CAPS), EMS Grades 7-9",
+      "page": "31"
+    },
+    {
+      "fact": "EMS Grade 7: tests of 60 minutes",
+      "source": "KABV (Afrikaans CAPS), EMS Grades 7-9",
+      "page": "29"
+    },
+    {
+      "fact": "Technology Grade 7: exam of 60 marks in 60 minutes",
+      "source": "KABV (Afrikaans CAPS), Technology Grades 7-9",
+      "page": "52"
+    },
+    {
+      "fact": "Life Orientation Grade 7: 70 marks in parts of 25 / 25 / 20",
+      "source": "KABV (Afrikaans CAPS), Life Orientation Grades 7-9",
+      "page": "33"
+    },
+    {
+      "fact": "English Home Language Grade 4: June test of 40 marks",
+      "source": "ATP English Home Language Grade 4",
+      "page": "11"
+    },
+    {
+      "fact": "English Home Language Grade 7: 60 marks in parts of 20 / 10 / 10 / 20",
+      "source": "ATP English Home Language Grade 7",
+      "page": "9"
+    },
+    {
+      "fact": "Social Sciences Grade 5: 10 + 20 = 30 marks",
+      "source": "ATP Social Sciences Grade 5",
+      "page": "5"
+    },
+    {
+      "fact": "Mathematics Grade 4: 50 marks in 1½ hours",
+      "source": "ANA 2013, 2014 and 2015 papers, Grade 4 Mathematics",
+      "page": "1"
+    },
+    {
+      "fact": "Mathematics Grade 7: 100 marks in 2 hours",
+      "source": "ANA 2015 paper, Grade 7 Mathematics",
+      "page": "1"
+    }
+  ],
+  "mismatches": [
+    {
+      "where": "EMS Grade 7",
+      "ours": "`data/exams/blueprints.json` follows CAPS: a test of 75 marks in 60 minutes, an exam of 150 marks over the whole year, thinking levels 30 / 40 / 30.",
+      "source": "The 2023/24 ATP: a mid-year test of 100 marks in 90 minutes (PDF page 2); an exam of 100 marks in 90 minutes on Terms 3 and 4, in parts of 25 / 25 / 50, thinking levels 30 / 50 / 20 (page 4)."
+    },
+    {
+      "where": "Technology Grade 7",
+      "ours": "One exam of 60 marks (CAPS), no thinking levels, and no mid-year exam.",
+      "source": "The ATP: a mid-year exam of 30 marks (page 3) and an end-of-year exam of 30 marks (page 7). CAPS gives thinking levels 30 / 40 / 30 (PDF page 48)."
+    },
+    {
+      "where": "Life Skills Grades 4-6",
+      "ours": "One part of 30 marks.",
+      "source": "The ATP: Section A of 15 marks and Section B of 15 marks (pages 2 and 4)."
+    },
+    {
+      "where": "Life Orientation Grade 7, end of year",
+      "ours": "Covers the whole year.",
+      "source": "The ATP: Terms 3 and 4 (page 4)."
+    },
+    {
+      "where": "\"A bigger denominator means a bigger fraction\"",
+      "ours": "`docs/research/exam-blueprints.md` named the 2012 and 2014 reports, Grades 4-6 (corrected 26 December 2026).",
+      "source": "The 2012 report says it for Grade 3 (page 11) and the 2013 report for Grade 4 (page 24). It was not found in the 2014 report."
+    },
+    {
+      "where": "Language weak areas",
+      "ours": "`data/exams/national-mistakes.json` uses all 13 areas for every language and for all of Grades 4-6.",
+      "source": "The 2014 tables name each area for some grades and levels only. For example, the main idea: only Grade 5 FAL; direct to indirect speech: only Grades 5 and 6 HL. \"Help tonight\" may therefore tell a parent about a pattern the report does not state for that grade."
+    },
+    {
+      "where": "DBE test items",
+      "ours": "`docs/sources/past-papers.md` said (corrected 26 December 2026) that Grade 6 has all four languages and Mathematics in both languages for 2021, 2023 and 2024.",
+      "source": "True for 2024 only. See table 4."
+    },
+    {
+      "where": "Wrong files",
+      "ours": "`docs/sources/past-papers.md` listed five files with the wrong content (the other seven were added on 26 December 2026).",
+      "source": "Seven more were found: 2012 Grade 4 Afrikaans HL memo (is Grade 5's); 2013 Grade 4 Afrikaans Mathematics paper (is its memo); 2013 Grade 5 Afrikaans FAL memo (is English FAL's); 2013 Grade 5 Afrikaans HL memo (is Grade 6's); 2015 Grade 4 English Mathematics memo (is the Afrikaans one); 2015 Grade 6 Afrikaans FAL memo (is English FAL's); 2015 Grade 6 Afrikaans HL memo (is English HL's, so that English memo is held after all)."
+    }
+  ]
+}

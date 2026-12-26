@@ -25,8 +25,8 @@ memos. Mathematics and languages only; the DBE did not set ANA tests for other s
 | 2015           | 4-7    | English HL and FAL, Afrikaans HL and FAL, Mathematics (English and Afrikaans)   |
 
 DBE Diagnostic Test Items (2021, 2023 and 2024): question banks with memos and notes on what each
-item tests. Grade 6 English HL and FAL, Afrikaans HL and FAL, Mathematics (English and
-Afrikaans). (Grades 3 and 9 were downloaded too, for later.)
+item tests. For Grade 6, English HL and FAL, Afrikaans HL and FAL and Mathematics (English and
+Afrikaans) are all there for 2024 only; 2021 and 2023 are incomplete. (Grades 3 and 9 were downloaded too, for later.)
 
 ANA reports: the 2012, 2013 and 2014 diagnostic reports (2014 in two parts: Intermediate and
 Senior Phase, and First Additional Language). They describe, question by question, what
@@ -41,6 +41,12 @@ Some files are mislabelled on the DBE site: the 2015 "Grade 6 Afrikaans HL" pape
 HL paper; the 2015 "Grade 6 English HL memo" is the Grade 7 memo; the 2015 "Grade 5 Afrikaans HL"
 paper is its memo; the 2015 "Grade 7 Afrikaans FAL" paper is the HL paper; the 2013 "Grade 5
 Afrikaans HL" paper is the FAL paper.
+
+Seven more were found on 26 December 2026 (list and check: `docs/review/le4-exam-analysis.md`):
+the 2012 Grade 4 Afrikaans HL memo is Grade 5's; the 2013 Grade 4 Afrikaans Mathematics paper is
+its memo; the 2013 Grade 5 Afrikaans FAL memo is English FAL's; the 2013 Grade 5 Afrikaans HL memo
+is Grade 6's; the 2015 Grade 4 English Mathematics memo is the Afrikaans one; the 2015 Grade 6
+Afrikaans FAL memo is English FAL's; the 2015 Grade 6 Afrikaans HL memo is English HL's.
 
 ## What is not there (yet)
 

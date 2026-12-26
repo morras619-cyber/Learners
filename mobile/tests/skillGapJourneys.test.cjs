@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { pictureFits, looseGroups, barWidth, JOURNEY_KINDS } = require("../lessonPictures.cjs");
-const { endLines, endTitle, sessionView, dayText } = require("../tutorFlow.cjs");
+const { endLines, endTitle, notYetToday, sessionView, dayText } = require("../tutorFlow.cjs");
 const { reasonAskOf, REASON_WORDS } = require("../liveCheckup.cjs");
 
 const root = path.join(__dirname, "..", "..");
@@ -166,6 +166,39 @@ test("finish words match the website: on your own, good try, another way", () =>
   assert.equal(endLines(done, 0).length, 2);
 });
 
+test("a journey that ends with a grown-up or 'not yet', and extra practice that went badly: good try", () => {
+  const ended = (how) => finished({ finished: how, nextOn: null, memoryCheck: false, howItWent: null });
+  const lines = [
+    ["grown-up", "Let's do this one with a grown-up next.", "Kom ons doen hierdie een saam met 'n grootmens."],
+    ["not-yet", "We'll come back to this one another time.", "Ons kom later weer na hierdie een terug."],
+  ];
+  for (const [how, ...line] of lines)
+    for (const lang of [0, 1]) {
+      assert.equal(endTitle(ended(how), lang), ["Good try!", "Mooi probeer!"][lang]);
+      assert.equal(endLines(ended(how), lang)[0], line[lang]);
+      assert.equal(notYetToday(ended(how)), true);
+    }
+  assert.equal(notYetToday(ended("alone")), false);
+  const extra = (howItWent) =>
+    finished({ finished: null, nextOn: null, memoryCheck: false, howItWent }, { extra: true });
+  assert.equal(endTitle(extra("not-yet"), 0), "Good try!");
+  assert.equal(endLines(extra("not-yet"), 0)[0], "Done for today. Thank you for trying!");
+  assert.equal(endTitle(extra(null), 0), "Great work!");
+  assert.equal(endLines(extra(null), 0)[0], "You practised well. Well done!");
+});
+
+test("a planned step ends in the server's words; without them (an older server) as before", () => {
+  const step = (end) =>
+    sessionView({ version: 1, sessionId: id, kind: "retest", index: 3, completed: true, end }, id, "step");
+  const said = step({ title: "Good effort!", lines: ["Not yet, and that's OK."], celebrate: false });
+  assert.equal(endTitle(said, 0), "Good effort!");
+  assert.deepEqual(endLines(said, 0), ["Not yet, and that's OK."]);
+  assert.equal(notYetToday(said), true);
+  assert.equal(endTitle(step(undefined), 1), "Puik werk!");
+  assert.deepEqual(endLines(step(undefined), 1), ["Klaar vir vandag. Mooi so!"]);
+  assert.equal(notYetToday(step(undefined)), false);
+});
+
 test("a stored day from the server is that same South African day", () => {
   assert.match(dayText("2027-03-08T00:00:00.000Z", 0), /^Monday,? 0?8 March$/);
   assert.equal(dayText("2027-03-08T00:00:00.000Z", 0), dayText("2027-03-08", 0));
@@ -215,11 +248,34 @@ test("finish words are the website's own (journey-en.ts and journey-af.ts)", () 
     const src = read(f);
     for (const k of ["goodTry", "notYetDone", "sittingDone", "extraDone"])
       assert.ok(src.includes(JSON.stringify(WORDS[i][k])), `${f} ${k}`);
+    for (const w of Object.values(WORDS[i].card)) assert.ok(src.includes(JSON.stringify(w)), w);
     const d = "DAY";
     for (const k of ["improvedAlone", "anotherWayOn"]) {
       const text = WORDS[i][k](d).replace(d, "${date}");
       assert.ok(src.replace(/\s+/g, " ").includes(text), `${f} ${k}: ${text}`);
     }
+  }
+});
+
+test("the topic page's step words are the website's own (dx-en.ts and dx-af.ts)", () => {
+  const { WORDS } = require("../tutorFlow.cjs");
+  for (const [i, f] of [
+    [0, "src/i18n/dx-en.ts"],
+    [1, "src/i18n/dx-af.ts"],
+  ]) {
+    const src = read(f);
+    const { steps } = WORDS[i];
+    for (const [k, name] of Object.entries({
+      title: "nextSteps",
+      lesson: "stepLesson",
+      otherWay: "learnOtherWay",
+      guided: "stepGuided",
+      independent: "stepIndependent",
+      retest: "stepRetest",
+      tomorrow: "stepRetestTomorrow",
+    }))
+      assert.ok(src.includes(`${name}: ${JSON.stringify(steps[k])}`), `${f} ${k}`);
+    assert.equal(Object.keys(steps).length, 7);
   }
 });
 

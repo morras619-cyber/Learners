@@ -1,5 +1,7 @@
 # Unified Recommendation Planner (A-PLN-1, #38): shadow foundation
 
+> **26 December 2026:** out of date. The planner now drives the home, subject pages and session ends when `INTELLIGENT_HOME` is on. The status below describes the first version.
+
 Status: **shadow only, not active.** No screen, route or phone call uses it. Today's tutor,
 welcome and Today's Mission stay authoritative until a separately approved switch.
 
@@ -53,12 +55,35 @@ stopped, unavailable), that the topic is done, or that it does not lead the topi
 | `assessment_vs_other_order`     | No approved order between a recorded test and any other learning. A class topic or open work still leads (FD-0064). Otherwise the Brain's order stands, and the test stays a direct choice.                                                                                                  |
 | `between_class_topics_order`    | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                                                                                                                            |
 | `b51_policy`                    | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. Meanwhile the approved rest holds (a skill rests 14 days, whatever the journey type), and calendar practice for a test is withheld on any held topic or skill.                                   |
-| `next_topic_after_completion`   | FD-0064 behaviour 4 (move on to the next topic in sequence once a topic is done) is not built yet. A finished topic only ends in "completed".                                                                                                                                                |
+| `next_topic_after_completion`   | Only when the next topic in the sequence is in a term after both the calendar's and the finished topic's: it is then not added on the home, only inside the subject the child chose (question 462).                                                                                          |
 | `test_topic_not_led`            | A recorded test on a topic the Brain offers no activity for in the planner (v4.3 does not lead it). The adapter asks the Brain about every test topic and keeps only its holds there, so a hold is always honoured. Test practice is then offered as today, and this is recorded for review. |
 | `brain_priority_not_comparable` | A later Brain gave ranks that do not compare (only some ranked, different scopes, or not a finite number). Its own list order is kept.                                                                                                                                                       |
 
 No new threshold, time window or educational rule was added. The test-soon window is the existing
 `RULES.testSoonDays` of Today's Mission.
+
+## The next topic after a finished one (FD-0064, behaviour 4; 26 December 2026)
+
+Built behind `INTELLIGENT_HOME`, for the home, the subject page, the end of a session and the phone.
+
+- Only the Brain's own "done" moves on. "Nothing due today", a rest, or a finished lesson do not.
+- The order of the Brain's own steps never changes. Teaching, memory checks, open work, a recorded
+  test and the Brain's first check-up in another topic all come before the next topic. It leads only
+  when nothing else can; otherwise it is one more choice, so it can never keep a check-up waiting.
+- It is the next topic of the same subject and grade in the teaching plan's order that the child may
+  see and practise. A topic that is done, or held, is passed over. Past a topic that has a step of
+  its own, or where the Brain only has nothing due today, no next topic is added.
+- The parent's class topic leads while it has something to offer, and is never changed by the app.
+  Once it is done, the child goes on from there. With no class topic, the next topic is the first
+  gap after the first finished topic in the plan. An earlier topic that is not done does not stop
+  this. On a day such a topic has a step, that step leads and no next topic is added, so the next
+  topic does not move with a check-up that is due.
+- After a round or a test on the next topic, it still waits behind whatever the Brain has due.
+- A next topic in a later term than both the calendar's and the finished topic's is added only
+  inside the subject the child chose, not on the home. The Brain's own steps are not limited by term.
+- It is an ordinary practice invitation in the existing words. At the end of the year's sequence no
+  next topic is added.
+- What FD-0064 leaves open is question 462.
 
 ## Review fixes (24 December 2026)
 
@@ -193,31 +218,32 @@ serves every surface until the screens are wired.
 
 ## #38 verification scenarios
 
-| Scenario                                                                                                                                                                                                   | Where                |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
-| rapid progress through a term (partial: moving to the next topic is FD-0064 behaviour 4, still pending)                                                                                                    | `scenarios.test.ts`  |
-| a school covering earlier-term content                                                                                                                                                                     | `planner.db.test.ts` |
-| a school covering later-term content                                                                                                                                                                       | `planner.db.test.ts` |
-| different pacing between subjects                                                                                                                                                                          | `planner.db.test.ts` |
-| transitions between terms (selection kept)                                                                                                                                                                 | `planner.db.test.ts` |
-| returning to automatic                                                                                                                                                                                     | both                 |
-| learning ahead (within the grade only)                                                                                                                                                                     | `planner.db.test.ts` |
-| missing prerequisite within the topic, as #38 scopes it (a real v4.3 look-back step)                                                                                                                       | `scenarios.test.ts`  |
-| several overdue retention checks                                                                                                                                                                           | `scenarios.test.ts`  |
-| parent changes the class topic                                                                                                                                                                             | `planner.db.test.ts` |
-| child chooses another subject                                                                                                                                                                              | both                 |
-| older mastery values never change the plan (the planner reads no mastery); a child with newer independent evidence that contradicts mastery still needs a fixture, and Today's Mission still reads mastery | `planner.db.test.ts` |
-| return after a long absence                                                                                                                                                                                | `planner.db.test.ts` |
-| drafts off                                                                                                                                                                                                 | `planner.db.test.ts` |
-| another family refused                                                                                                                                                                                     | `planner.db.test.ts` |
-| determinism: one plan for every surface. FD-0064 behaviour 8 is proved only per screen, once wired                                                                                                         | both                 |
+| Scenario                                                                                                                                                                                                   | Where                                                        |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| rapid progress through a term, and the next topic after a finished one                                                                                                                                     | `scenarios.test.ts`, `plan.test.ts`, `next-topic.db.test.ts` |
+| a school covering earlier-term content                                                                                                                                                                     | `planner.db.test.ts`                                         |
+| a school covering later-term content                                                                                                                                                                       | `planner.db.test.ts`                                         |
+| different pacing between subjects                                                                                                                                                                          | `planner.db.test.ts`                                         |
+| transitions between terms (selection kept)                                                                                                                                                                 | `planner.db.test.ts`                                         |
+| returning to automatic                                                                                                                                                                                     | both                                                         |
+| learning ahead (within the grade only)                                                                                                                                                                     | `planner.db.test.ts`                                         |
+| missing prerequisite within the topic, as #38 scopes it (a real v4.3 look-back step)                                                                                                                       | `scenarios.test.ts`                                          |
+| several overdue retention checks                                                                                                                                                                           | `scenarios.test.ts`                                          |
+| parent changes the class topic                                                                                                                                                                             | `planner.db.test.ts`                                         |
+| child chooses another subject                                                                                                                                                                              | both                                                         |
+| older mastery values never change the plan (the planner reads no mastery); a child with newer independent evidence that contradicts mastery still needs a fixture, and Today's Mission still reads mastery | `planner.db.test.ts`                                         |
+| return after a long absence                                                                                                                                                                                | `planner.db.test.ts`                                         |
+| drafts off                                                                                                                                                                                                 | `planner.db.test.ts`                                         |
+| another family refused                                                                                                                                                                                     | `planner.db.test.ts`                                         |
+| determinism: one plan for every surface. FD-0064 behaviour 8 is proved only per screen, once wired                                                                                                         | both                                                         |
 
 All families are made up. Scenarios that are the Brain's own behaviour use synthetic advice,
 because the planner adds no rule to them.
 
 ## Not yet covered
 
-- The next topic after completion (see `pending`).
+- A topic the Brain does not lead is never called done, so after it the child stays with practice
+  on that topic until the class topic changes or the child chooses something else.
 - Wiring to any screen (A-PLN-2 and later).
 - Today's Mission moving to the independent-evidence record (it still reads mastery in
   `missionFacts`).

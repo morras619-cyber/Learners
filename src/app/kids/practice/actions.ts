@@ -6,13 +6,16 @@ import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import {
+  answeredResult,
   startPractice,
   submitAnswer,
   submitHelp,
-  tutorExample,
   type AnswerResult,
+  type Explained,
   type HelpResult,
 } from "@/practice/session";
+import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
+import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
 
@@ -72,22 +75,72 @@ const AnswerInput = z.object({
   answer: z.string().max(50), // a number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word
   timeTakenMs: z.number().min(0).max(86_400_000).optional(),
   hintShown: z.boolean().optional(),
+  /** The last send was lost on the way: if it did arrive, give back what was recorded. */
+  resend: z.boolean().optional(),
 });
 
-export async function answerAction(input: z.infer<typeof AnswerInput>): Promise<AnswerResult> {
+type At = { sessionId: string; index: number };
+/** Once the answer is shown, the steps for the child's own question teach how (draft, one kind). */
+async function ownSteps(learnerId: string, at: At, r: AnswerResult): Promise<AnswerResult>;
+async function ownSteps(learnerId: string, at: At, r: HelpResult): Promise<HelpResult>;
+async function ownSteps(learnerId: string, at: At, r: AnswerResult | HelpResult) {
+  if (!r.ok) return r;
+  const opts = { drafts: getConfig().allowDraftContent };
+  const teach = <T extends Explained>(x: T) => ownQuestionSteps(getDb(), learnerId, at, x, opts);
+  const help = r.help?.step === "twin" ? { ...r.help, first: await teach(r.help.first) } : r.help;
+  // Only the steps change; the rest of the result stays as it was.
+  if ("explained" in r) return { ...r, help, explained: await teach(r.explained) };
+  return { ...(await teach(r)), help };
+}
+
+/** After a mistake a new question may come: is there a word lesson for it? (Draft lessons only.) */
+type WithLesson<T> = T & { twinLesson?: boolean };
+async function withLesson<T extends AnswerResult | HelpResult>(
+  learnerId: string,
+  at: At,
+  r: T,
+): Promise<WithLesson<T>> {
+  if (!r.ok || r.help?.step !== "twin") return r;
+  const drafts = getConfig().allowDraftContent;
+  return {
+    ...r,
+    twinLesson: await wordLessonOffered(getDb(), learnerId, at.sessionId, { drafts }),
+  };
+}
+
+export async function answerAction(
+  input: z.infer<typeof AnswerInput>,
+): Promise<WithLesson<AnswerResult>> {
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitAnswer checks the session belongs to THIS child.
-  return submitAnswer(getDb(), learner.id, parsed.data);
+  const r = await submitAnswer(getDb(), learner.id, parsed.data);
+  const { sessionId, index, answer, resend } = parsed.data;
+  // Refused: it is on record already, or the round ended with it.
+  if (resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
+    return ownSteps(
+      learner.id,
+      parsed.data,
+      await answeredResult(getDb(), learner.id, sessionId, index, answer),
+    );
+  return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));
+}
+
+/** "Show me how" for hand-written questions: a draft strategy lesson with a fresh example. */
+export async function wordLessonAction(sessionId: string) {
+  const { learner } = await requireChild();
+  if (typeof sessionId !== "string" || sessionId.length > 64) return null;
+  // openWordLesson checks the session belongs to THIS child and records that they had help.
+  return openWordLesson(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
 }
 
 /** "Show me how": a worked example like the current question (never the question itself). */
 export async function tutorExampleAction(sessionId: string) {
   const { learner } = await requireChild();
   if (typeof sessionId !== "string" || sessionId.length > 64) return null;
-  // tutorExample checks the session belongs to THIS child.
-  return tutorExample(getDb(), learner.id, sessionId);
+  // showMeHow checks the session belongs to THIS child.
+  return showMeHow(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
 }
 
 const HelpInput = z.object({
@@ -99,10 +152,13 @@ const HelpInput = z.object({
 });
 
 /** Stage 49a: a try after help, or "Show me the answer". */
-export async function helpAction(input: z.infer<typeof HelpInput>): Promise<HelpResult> {
+export async function helpAction(
+  input: z.infer<typeof HelpInput>,
+): Promise<WithLesson<HelpResult>> {
   const { learner } = await requireChild();
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitHelp checks the session belongs to THIS child and that this help step is open.
-  return submitHelp(getDb(), learner.id, parsed.data);
+  const r = await submitHelp(getDb(), learner.id, parsed.data);
+  return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));
 }

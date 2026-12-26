@@ -7,14 +7,16 @@ import { Buddy } from "@/components/kids/Buddy";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { dxView } from "@/diagnosis/checkup";
-import { topicDiagnosis } from "@/diagnosis/report";
+import { stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
 import { DxCard } from "./DxCard";
 import { ActivityHeader, BTN_PRIMARY, FinishCard } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
+import { gradeGroup } from "@/lib/grade-group";
 import { totalXp } from "@/practice/session";
 import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -37,11 +39,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   if (!view) notFound();
   const m = messagesFor(learner.language);
   const dx = m.dx.ui;
-  const buddy = {
-    avatarKey: learner.avatarKey,
-    hat: learner.outfitHat,
-    background: learner.outfitBackground,
-  };
+  const buddy = buddyOf(learner);
   const heading =
     view.kind === "checkup"
       ? dx.checkupTitle
@@ -53,32 +51,15 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
 
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const topic = await topicForLearner(getDb(), view.topic.id, opts);
-  const xp = await totalXp(getDb(), learner.id);
+  // LE1.09: no XP beside the questions in the new experience.
+  const xp = rewardsHidden() ? null : await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topic.id}`;
 
-  // After "show what you learnt": what happens next for this skill (Stage 24d). Kind words
-  // only; the child never sees a score or a label.
-  let retestLine: string | null = null;
-  let notYet = false;
-  if (!view.current && view.kind === "retest" && view.skillId) {
-    const d = await topicDiagnosis(getDb(), learner, view.topic.id, {
-      allowDraftContent: getConfig().allowDraftContent,
-    });
-    const skill = d?.skills.find((s) => s.id === view.skillId);
-    const loop = skill?.loop;
-    notYet = !!loop && loop.phase !== "learnt";
-    retestLine = !loop
-      ? null
-      : loop.phase === "learnt"
-        ? dx.retestLearnt
-        : loop.phase === "paused"
-          ? dx.retestBreak
-          : loop.phase === "go_back"
-            ? dx.retestGoBack
-            : loop.why === "once_more"
-              ? dx.retestNearly
-              : dx.retestAnotherWay;
-  }
+  // The end: calm and the same for every child after a check-up; kind words after a step. The
+  // child never sees a score or a label.
+  const end = view.current
+    ? null
+    : await stepEnd(getDb(), learner, view, { allowDraftContent: getConfig().allowDraftContent });
 
   // Stage 49b: the "Never gave up" sticker this session earned, if any (THIS child's only).
   const sticker = view.current
@@ -93,7 +74,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
 
   const card = view.current ? (
     <DxCard
-      key={view.index}
+      key={`${view.index}-${view.help?.step ?? ""}`}
       sessionId={view.sessionId}
       kind={view.kind}
       index={view.index}
@@ -105,11 +86,6 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
       help={view.help}
     />
   ) : null;
-  const finishLines = [
-    retestLine ?? dx.checkupFinished,
-    ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
-    ...(view.kind === "checkup" ? [dx.checkupThanks] : []),
-  ];
   const stickerNote = sticker && (
     <NeverGaveUpSticker
       name={m.sticker.name}
@@ -124,9 +100,21 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   // "with help" tag; the check-up, "on my own" and "show what you learnt" the "on my own" tag.
   if (getConfig().intelligentHome) {
     const tone: StepTone = view.kind === "guided" ? "help" : "alone";
+    const tag = (
+      <ModeTag tone={tone} testId="step-kind" mode={view.kind}>
+        {heading}
+        {!view.current && view.skillName && (
+          <span className="font-semibold"> · {view.skillName}</span>
+        )}
+      </ModeTag>
+    );
     return (
-      <SketchPage calm>
-        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />} tone={tone}>
+      <SketchPage calm grades={gradeGroup(learner.gradeNumber)}>
+        <CalmSketchLook
+          teacher={<Buddy {...buddy} size="xs" />}
+          tone={tone}
+          grades={gradeGroup(learner.gradeNumber)}
+        >
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
             <SketchActivityTop
@@ -134,19 +122,25 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
               closeLabel={m.kids.close}
               subjectName={topic?.subject.name}
               subjectCode={view.topic.subject.code}
-            />
+              progress={view.current ? m.kids.questionOf(view.index + 1, view.total) : undefined}
+            >
+              {view.current && tag}
+            </SketchActivityTop>
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-              <ModeTag tone={tone} testId="step-kind" mode={view.kind}>
-                {heading}
-                {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
-              </ModeTag>
-              {card ?? (
+              {view.current ? (
+                // The skill's name is for a grown-up or a screen reader; the question speaks.
+                <h1 className="sr-only">
+                  {[heading, topic?.subject.name, view.skillName].filter(Boolean).join(", ")}
+                </h1>
+              ) : (
+                tag
+              )}
+              {card}
+              {end && (
                 <SketchFinish
-                  title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
-                  lines={finishLines}
-                  earnedLabel={m.kids.youEarned}
-                  xpEarned={view.xpEarned}
-                  buddy={<Buddy {...buddy} mood="happy" size="md" />}
+                  title={end.title}
+                  lines={end.lines}
+                  buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
                 >
                   {stickerNote}
                   <Link href={topicHref} className={sk.go}>
@@ -175,13 +169,15 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           {heading}
           {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
         </h1>
-        {card ?? (
+        {card}
+        {end && (
           <FinishCard
-            title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
-            lines={finishLines}
+            title={end.title}
+            lines={end.lines}
+            confetti={end.celebrate}
             earnedLabel={m.kids.youEarned}
             xpEarned={view.xpEarned}
-            buddy={<Buddy {...buddy} mood="happy" size="md" />}
+            buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
           >
             {stickerNote}
             <Link href={topicHref} className={BTN_PRIMARY}>

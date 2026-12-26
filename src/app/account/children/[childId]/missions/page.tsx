@@ -1,25 +1,19 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { missionsWords } from "@/i18n/parent/missions";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { missionsForParent } from "@/missions/mission";
 import { reasonWords, STEP_NAMES } from "@/missions/reasons";
 import { MissionsSwitch } from "./MissionsSwitch";
 
-export const metadata: Metadata = { title: "Daily missions - Wraggies" };
-
-const dayWords = (day: string) =>
-  new Intl.DateTimeFormat("en-ZA", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  }).format(new Date(`${day}T00:00:00Z`));
+export const generateMetadata = () => parentTitle((w) => w.titles.missions);
 
 async function Missions({
   params,
@@ -38,19 +32,18 @@ async function Missions({
   });
   const { child } = p;
   const own = getConfig().intelligentHome;
+  const language = await parentLanguage(); // always English while the homepage switch is off
+  const t = missionsWords(language);
   return (
-    <>
+    <InLanguage language={language}>
       {(notice === "on" || notice === "off") && (
         <Alert kind="info">
-          {own ? "Suggestions" : "Daily missions"} are {notice}.
+          {own ? t.notice(notice === "on") : `Daily missions are ${notice}.`}
         </Alert>
       )}
       {/* No daily mission is made with the intelligent homepage: say so, and show the old ones. */}
       {own ? (
-        <p className="text-base">
-          Wraggies no longer makes a daily mission. The home page suggests one thing to do instead.
-          The missions from the last 14 days, if there were any, stay here.
-        </p>
+        <p className="text-base">{t.intro}</p>
       ) : (
         <p className="text-base">
           Each day {child.nickname} gets a short &quot;adventure&quot; of 1 to 4 steps, chosen from
@@ -64,6 +57,7 @@ async function Missions({
         nickname={child.nickname}
         on={p.missionsOn}
         from="missions"
+        language={language}
       />
 
       {!own && (
@@ -96,10 +90,10 @@ async function Missions({
 
       <section className="flex flex-col gap-2" aria-labelledby="history">
         <h2 id="history" className="text-xl font-bold">
-          The last 14 days
+          {t.last14}
         </h2>
         {p.days.length === 0 ? (
-          <p className="text-base text-zinc-700">No missions yet.</p>
+          <p className="text-base text-zinc-700">{t.none}</p>
         ) : (
           <ul className="flex flex-col gap-1">
             {p.days.map((d) => (
@@ -107,13 +101,13 @@ async function Missions({
                 key={d.day}
                 className="flex justify-between gap-2 rounded-lg border-2 border-zinc-300 p-3 text-base"
               >
-                <span>{dayWords(d.day)}</span>
+                <span>{t.day(d.day)}</span>
                 <span>
                   {d.steps === 0
-                    ? "No mission (a day off or nothing due)"
+                    ? t.noMission
                     : d.finished
-                      ? `Finished: all ${d.steps} steps`
-                      : `${d.done} of ${d.steps} steps done`}
+                      ? t.finished(d.steps)
+                      : t.some(d.done, d.steps)}
                 </span>
               </li>
             ))}
@@ -121,9 +115,9 @@ async function Missions({
         )}
       </section>
       <Link href={`/account/children/${child.id}`} className="min-h-12 text-blue-700 underline">
-        Back to {child.nickname}&apos;s progress
+        {t.back(child.nickname)}
       </Link>
-    </>
+    </InLanguage>
   );
 }
 
@@ -132,7 +126,7 @@ export default function MissionsPage({
   searchParams,
 }: PageProps<"/account/children/[childId]/missions">) {
   return (
-    <Page title="Daily missions">
+    <Page title={<ParentText of={(w) => w.titles.missions} />}>
       <Suspense fallback={<p>Loading...</p>}>
         <Missions params={params} searchParams={searchParams as Promise<{ notice?: string }>} />
       </Suspense>

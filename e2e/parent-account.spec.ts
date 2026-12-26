@@ -20,6 +20,26 @@ test("logging in at another address says so and links to the right one", async (
   await expect(page.getByLabel("Email")).toBeVisible();
 });
 
+for (const [from, path, words] of [
+  ["signup", "/signup", "You cannot sign up at this address"],
+  ["forgot", "/forgot-password", "You cannot ask for a new password at this address"],
+] as const)
+  test(`${path} refused at another address: its own words and link`, async ({ page }) => {
+    // The app refuses these pages at another address only when the browser holds a cookie.
+    const other = "http://127.0.0.1:3100";
+    await page.context().addCookies([{ name: "visit", value: "1", url: other }]);
+    await page.goto(other + path);
+    await page.getByLabel("Email").fill("someone@example.com");
+    if (from === "signup") {
+      await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
+      await page.getByRole("checkbox", { name: /terms/i }).check();
+      await page.getByRole("checkbox", { name: /privacy notice/i }).check();
+    }
+    await page.locator("button[type=submit]").click();
+    await expect(page.getByText(words)).toBeVisible();
+    await expect(page.getByRole("link", { name: `http://localhost:3100${path}` })).toBeVisible();
+  });
+
 test("a refusal that never reached the password does not blame the password", async ({ page }) => {
   // What a preview's own sign-in page answers when its visit has run out.
   await page.route("**/api/auth/sign-in/email", (route) =>

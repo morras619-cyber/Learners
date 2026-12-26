@@ -7,7 +7,10 @@
  * needs another way, and stops and comes back. These tests show the rules hold; they say nothing
  * about whether real children learn better.
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { giveAccountConsent } from "@/lib/consent";
@@ -29,6 +32,7 @@ import {
 import { parentJourneys } from "./store";
 import { questionsLeftToday } from "./daily-limit";
 import { topicDiagnosis } from "@/diagnosis/report";
+import { childTopicSteps } from "@/lib/mobile-checkups";
 import { journeyForParent } from "./parent-words";
 import { wrongAnswer } from "../../../scripts/test-environment/journey-children";
 import { syntheticChildren, type Child } from "../../../scripts/test-environment/synthetic-child";
@@ -553,6 +557,11 @@ describe("v4.5 review fixes (22 December 2026)", () => {
       now: at(0, 5),
     });
     expect(panel!.checkups.dailyLimit).toBe(true);
+    // The phone's topic page is told the same, so it offers nothing more here; not tomorrow.
+    const phone = async (now: Date) =>
+      (await childTopicSteps(db, learner as never, skill.topicId, true, now))!.checkup;
+    expect(await phone(at(0, 5))).toMatchObject({ doneToday: true, dailyLimit: true });
+    expect(await phone(at(1))).not.toHaveProperty("dailyLimit");
     const other = await startCheckup(db, learner, skill.topicId, {
       allowDraftContent: true,
       now: at(0, 5),

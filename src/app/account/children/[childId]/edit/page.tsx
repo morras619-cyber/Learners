@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { childFormWords } from "@/i18n/parent/child-form";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { resetPinAction, updateChildAction } from "../../actions";
 import { ChildForm, ResetPinForm } from "../../ChildForm";
 
-export const metadata: Metadata = { title: "Child profile - Wraggies" };
+export const generateMetadata = () => parentTitle((w) => w.titles.childProfile);
 
 async function EditChild({ params }: { params: Promise<{ childId: string }> }) {
   const parent = await requireParent();
@@ -19,36 +21,39 @@ async function EditChild({ params }: { params: Promise<{ childId: string }> }) {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
+  const language = await parentLanguage();
+  const t = childFormWords(language);
   const locked = child.pinLockedUntil && child.pinLockedUntil > new Date();
   return (
-    <>
-      <ChildForm action={updateChildAction.bind(null, child.id)} mode="edit" initial={child} />
+    <InLanguage language={language}>
+      <ChildForm
+        action={updateChildAction.bind(null, child.id)}
+        mode="edit"
+        initial={child}
+        language={language}
+      />
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Change PIN</h2>
-        {locked && (
-          <Alert kind="error">
-            {child.nickname}&apos;s profile is locked after too many wrong PINs. Set a new PIN to
-            unlock it now, or wait 15 minutes.
-          </Alert>
-        )}
-        <ResetPinForm action={resetPinAction.bind(null, child.id)} />
+        <h2 className="text-xl font-bold">{t.changePin}</h2>
+        {locked && <Alert kind="error">{t.locked(child.nickname)}</Alert>}
+        <ResetPinForm action={resetPinAction.bind(null, child.id)} language={language} />
       </section>
-    </>
+    </InLanguage>
   );
 }
 
 async function BackLink({ params }: { params: Promise<{ childId: string }> }) {
   const { childId } = await params;
+  const language = await parentLanguage();
   return (
     <Link href={`/account/children/${childId}`} className="min-h-12 text-blue-700 underline">
-      Back to progress
+      <InLanguage language={language}>{childFormWords(language).back}</InLanguage>
     </Link>
   );
 }
 
 export default function ChildPage({ params }: PageProps<"/account/children/[childId]/edit">) {
   return (
-    <Page title="Child profile">
+    <Page title={<ParentText of={(w) => w.titles.childProfile} />}>
       <Suspense fallback={<p>Loading...</p>}>
         <EditChild params={params} />
       </Suspense>

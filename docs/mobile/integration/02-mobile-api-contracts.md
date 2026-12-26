@@ -2,6 +2,11 @@
 
 Status (13 December 2026): **the routes in "Implemented routes" below exist on the `integration` branch (commit 42045e4) and are the authoritative contract.** The handler files are the final word: where this document and a handler disagree, the handler is right and this document is corrected. Everything under "Proposed" is not built.
 
+> **Not on this branch (`preview-now`, 26 December 2026):** practice exams (`GET exams/{code}/{term}`,
+> `POST exams` with `examTerm`, the `exams` list) and every `/parent/` route. They belong to the larger
+> version that waits for card #80. A left-out `hintShown` counts here as **no hint**, as on the live version:
+> the app must always send it (it does).
+
 ## Implemented routes: the real contract
 
 Source files:
@@ -47,12 +52,12 @@ Until then, ChatGPT can build screens against the exact response shapes below. T
 
 ### Child data (session token; 401 `unauthorized` if missing, expired or revoked)
 
-| Method and path        | Same services as the website page                                                                                    | Success (200)                                                                                                                                                                                                                  | Other answers                                                                           |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| GET `profile`          | `findLearnerSession`                                                                                                 | `{version: 1, profile: {id, nickname, gradeNumber, avatarKey, language, homeLanguage, outfitHat, outfitBackground}, expiresAt}`                                                                                                |                                                                                         |
-| GET `subjects`         | `subjectsForGrade` (`/kids/home`)                                                                                    | `{version: 1, gradeNumber, subjects: [{code, name}], showsDraft}`                                                                                                                                                              |                                                                                         |
-| GET `subjects/{code}`  | `topicsForSubject`, `classTopicIds`, `subjectOffers`, `masteryStars` (`/kids/subjects/[code]`)                       | `{version: 1, subject: {code, name}, inClassTopicId, offers: {quick, memory}, terms: [{number, topics: [{id, title, weeks, inClass, star}]}], showsDraft}`                                                                     | 404 `not_found`: unknown code, malformed code, or a subject this child does not take    |
-| GET `topics/{topicId}` | `topicForLearner`, `hasPracticeQuestions`, `topicContent`, `classTopicIds`, `topicOffers` (`/kids/topics/[topicId]`) | `{version: 1, topic: {id, title, subject: {code, name}, term}, objectives: [{id, concept, text, shownInEnglish, afrikaans}], activities: {practice, checkup, mastery, masteryTriedToday, puzzles}, star, inClass, showsDraft}` | 404 `not_found`: not a UUID, another grade's topic, a subject not taken, or not visible |
+| Method and path        | Same services as the website page                                                                                    | Success (200)                                                                                                                                                                                                                                                                                             | Other answers                                                                           |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| GET `profile`          | `findLearnerSession`                                                                                                 | `{version: 1, profile: {id, nickname, gradeNumber, avatarKey, language, homeLanguage, outfitHat, outfitBackground}, expiresAt}`, and `studyInCalendar: true` with the intelligent homepage switch only: the study plan is inside My Calendar, so the home shows a My Calendar tile and no Study plan tile |                                                                                         |
+| GET `subjects`         | `subjectsForGrade` (`/kids/home`)                                                                                    | `{version: 1, gradeNumber, subjects: [{code, name}], showsDraft}`                                                                                                                                                                                                                                         |                                                                                         |
+| GET `subjects/{code}`  | `topicsForSubject`, `classTopicIds`, `subjectOffers`, `masteryStars` (`/kids/subjects/[code]`)                       | `{version: 1, subject: {code, name}, inClassTopicId, offers: {quick, memory}, terms: [{number, topics: [{id, title, weeks, inClass, star}]}], showsDraft}`                                                                                                                                                | 404 `not_found`: unknown code, malformed code, or a subject this child does not take    |
+| GET `topics/{topicId}` | `topicForLearner`, `hasPracticeQuestions`, `topicContent`, `classTopicIds`, `topicOffers` (`/kids/topics/[topicId]`) | `{version: 1, topic: {id, title, subject: {code, name}, term}, objectives: [{id, concept, text, shownInEnglish, afrikaans}], activities: {practice, checkup, mastery, masteryTriedToday, puzzles}, star, inClass, showsDraft}`                                                                            | 404 `not_found`: not a UUID, another grade's topic, a subject not taken, or not visible |
 
 Field notes:
 
@@ -105,7 +110,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
   - `build_word`: the keys of the tapped tiles (`tap.options`), in order, separated by commas;
   - `spell`: the word typed on the letter keyboard (`wordLanguage` says which letters).
     An answer the code cannot read (unfinished, unknown key) gets 422 `cannot_mark` and is not counted.
-- `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). `timeTakenMs` is stored for the parent's minutes.
+- `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). **Left out counts as `true`** (in the larger version; here as `false`): send `false` only when the phone knows the hint was not opened (it noted that when the question opened; a round is new only when its start answered `resumed: false`). `timeTakenMs` is stored for the parent's minutes.
 
 **Answer result** (`POST answer`): `{version, replayed, correct, correctAnswer, workedStep, tutor, finished, levelUp, xp?, help}`.
 
@@ -420,8 +425,11 @@ The website's own calendar, study plan and Exam Centre for the phone. **Only wit
 | `GET exams`                            | Tests coming up, tests to carry on with, every subject, finished tests (no marks)                                              |
 | `GET exams/{code}`                     | The subject's topics that can be in a practice test now, by term                                                               |
 | `POST exams` `{subjectCode, topicIds}` | 201 `{testId}`: a practice test on the child's own choice (1 to 40 topics)                                                     |
+| `GET exams/{code}/{term}`              | The start page of one practice exam (see below)                                                                                |
+| `POST exams` `{subjectCode, examTerm}` | 201 `{testId}`: that practice exam                                                                                             |
 | `POST exams` `{againTestId}`           | 201 `{testId}`: another one like their own earlier test, new questions first                                                   |
 
+- **Practice exams (LE4.02).** Only where draft content may be shown, Grades 4 to 7. `GET exams/{code}` adds `exams: [{term, title, line}]` (`[]` where there are none). `GET exams/{code}/{term}` is the calm start page, ready to show: `{subjectCode, term, title, covers, carryOn, paper, showsDraft}`, where `paper` is `{questions, marks, minutes, sections: [{title, questions, marks}], lines[], tips[]}` or `null`, and `carryOn` is `{testId, answered, total, line}` or `null`. `lines` also says when not every topic is asked, and names topics with no questions. `tips` are the three short sentences on how it works, for a list of their own. Looking stores nothing. `POST exams {subjectCode, examTerm}` opens it: 201 `{testId}` (the same untouched paper again after a lost reply). A practice exam's `GET tests/{testId}` adds `exam: {title, section, marks}` and its result `exam: {term, title}`; its `previous` is always `null`. Other tests have no `exam` field. In `GET exams`, each `carryOn` and `done` entry has `examTerm` (1 to 4 for a practice exam, else `null`), so the phone can name it with its subject. From an older server, with no `exams` list, the phone offers no practice exam and says nothing about them; with no `examTerm` it shows the title alone.
 - `days[].events` are what a parent recorded; `days[].suggested` is the study plan's suggestion and is always shown as such. Suggestions are only for coming days: a day that went by is never sent as missed.
 - A topic the Brain rests is not listed, not planned and not startable. The phone gets `not_available` and no reason; it says "Choose other topics for now".
 - With the switch on, `GET tests` and `POST tests` follow the same rests (`canPractise: false`, `openTestId: null`, 404 `not_available`). The "Where are we?" check keeps its own rule.
@@ -437,10 +445,16 @@ is what to open (`checkup`, `journey`, `step`, `practice` or `topic`, as in `nex
 - `GET tests/{testId}/result` adds `after: {score, lines[], notYet, next}`: the marks, what went
   well, questions met before, topics not asked, and one step or null.
 - `GET practice/{sessionId}` adds, once the round is over, `end: {lines[], goodStop, stop, next}`.
+  Fewer than half right: the first line is "You answered 10 questions today." in place of the
+  score, and the phone's heading is "Good try!" with nothing celebrating. `topic.title`, here and
+  in `practice/open`, is the topic's name in the child's language and in sentence case.
+- `GET checkups/{sessionId}` adds, once a planned step (not a check-up) is over, `end: {title,
+lines[], celebrate}`. A check-up has no `end`: its last screen is the same for every child.
 - `GET subjects/{code}` adds `invitation` (a step) when the planner has one in this subject.
 - `POST welcome/done`: `tomorrow` asks what `GET next` asks (the planner; the tutor when off).
 - `GET progress`: `{none, subjects: [{code, name, items: [{id, topicId, title, state, says}],
-note}], showsDraft}`; `state` is `alone`, `learning` or `unknown`. Never a score.
+note}], showsDraft}`; `state` is `alone`, `learning` or `unknown`. Never a score. An item whose
+  topic rests also has `resting`, a line to show in place of its "Practise" button.
 - `GET homework`: `{words, signs, maxLength, showsDraft}`. Also needs draft content allowed.
 - `POST homework`: `{do: "read", sum}`, `{do: "example", sum}` or `{do: "answer", sum, answer,
 tries}`. `{ok: false, say}` when it cannot help now. The right answer is never sent, and nothing is
@@ -491,7 +505,7 @@ The same session view and answer routes serve the check-up and the three practic
 }
 ```
 
-- `checkup`: `doneToday: true` means no button until tomorrow ("Done for today"); `unfinished: true` means "Carry on"; `firstTime: true` shows the short introduction.
+- `checkup`: `doneToday: true` means no button until tomorrow ("Done for today"); `unfinished: true` means "Carry on"; `firstTime: true` shows the short introduction. `dailyLimit: true` (absent otherwise): enough questions for today, so the topic page offers no check-up, journey or step until tomorrow.
 - `steps`: what the website's topic panel lists under "Next steps". `status` is `done`, `next` (the only one with a button), `later` or `tomorrow` ("show what you learnt" never on the day of practising). `why` is `once_more`, `another_way`, `fell_back`, `go_back` or `null`; `whyText` is the website's kind sentence for it, already in the child's language (show it as a note). `explanation: 2` means the lesson button reads "Learn it another way".
 - The child never sees a label such as "needs help", a score or the parent's findings: those are parent-only (tested: no `findings`, `evidence`, `overall` or `parentText` in any child reply).
 - Next steps appear only after enough check-up evidence over more than one day: one session never decides (the rule "never flag a child from one session").
@@ -618,7 +632,7 @@ Tests: `src/lib/mobile-skill-gap.db.test.ts` (through the real route files, made
 - **Check-up reason question (decision 271)**, as the website: `POST checkups/{sessionId}/answer` now also returns `reasonAsk`: `null`, or `{choices: [{code, label}]}` in the child's language. It never says right or wrong and is asked only after the answer is stored. The phone shows "How did you choose your answer?" with the choices and **Skip**, then sends `POST checkups/{sessionId}/reason` (table above). Saved or not, the check-up carries on. Observation only: the answer, its mark and the evidence never change.
 - **Lessons carry `explore`** (`GET lessons/{skillId}` and a sitting's `lesson`): `true` only for the Grade 6 fractions lessons, where the phone adds its hands-on fraction explorer. The skill-gap lessons (D1 sticks, D2 decimals, D3 rows of dots) send `false`: a dots picture there is a multiplication array, not a fraction.
 - **Skill-gap journeys** (D1 Grade 2 tens and ones `PV2-TENS`, D2 Grade 6 decimals `DEC6-COMPARE`, D3 Grade 7 order of operations `OPS7-ORDER`; engine v4.4, `TEACHING_ENGINE` + draft content + `RETEACH_V44`, all refused in production) use the journey routes below unchanged. Their lesson pictures arrive as `bundles` (sticks; the phone draws loose sticks in groups of five), `numberLine`, `placeValue`, `bars` (D2's decimal bars: one whole is 10 units, drawn on the website's fixed scale), `grid` (hundred grids), `dots` (up to 10 x 12) and `table` (D3 Terms/Number). There is no teaching scene for them (`scene: null`): lesson A, then lesson B "another way" when the engine asks.
-- **The end of a sitting**: the phone words `end` exactly as the website's journey page: `howItWent: "alone"` with `nextOn` gives "You did these on your own. We'll check again on {day} to see if it stays."; `"another-way"` or `"not-yet"` gives the heading "Good try!" (no celebration) and "Next time ({day}): another way." or "Next time: {day}". `nextOn` is a stored South African day (midnight UTC); the phone shows that same day.
+- **The end of a sitting**: the phone words `end` exactly as the website's journey page: `howItWent: "alone"` with `nextOn` gives "You did these on your own. We'll check again on {day} to see if it stays."; `"another-way"` or `"not-yet"` (also sent for extra practice, `extra: true`, with fewer than half right), and any `finished` other than `"alone"`, gives the heading "Good try!" (no celebration) and "Next time ({day}): another way." or "Next time: {day}". `nextOn` is a stored South African day (midnight UTC); the phone shows that same day.
 
 ### Teaching journeys (built 13 December 2026, Priority 2; only where `TEACHING_ENGINE` is on, never in production)
 
@@ -627,7 +641,7 @@ Source: `src/lib/mobile-journeys.ts`; tests: `src/lib/mobile-p2.db.test.ts`. Wit
 | Method and path                         | Body                                             | Success                                                                                                                                                                      | Errors                                                                                                               |
 | --------------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | POST `journeys`                         | `{skillId}`                                      | 200 `{version, sessionId}`: today's sitting, or the one under way (tapping again carries on)                                                                                 | 409 `{error: "wait", on}` (come back on that day); 404 `not_available`                                               |
-| POST `journeys/extra`                   | `{skillId}`                                      | 200 `{version, sessionId}`: "Practise more" when the card says `wait` and has no `stopped` (the child stopped there today). **Never evidence**: the journey does not move on | 409 `wait`; 404                                                                                                      |
+| POST `journeys/extra`                   | `{skillId}`                                      | 200 `{version, sessionId}`: "Practise more" when the card says `wait` and has no `stopped` (stopped today, or any `pause`). **Never evidence**: the journey does not move on | 409 `wait`; 404                                                                                                      |
 | GET `journeys/{sessionId}`              |                                                  | 200 the sitting view (below)                                                                                                                                                 | 404                                                                                                                  |
 | POST `journeys/{sessionId}/answer`      | `{index, answer, notSure?, hintShown?}`          | 200 `{version, replayed, finished, feedback, help, xp}`                                                                                                                      | 409 `lesson_first` (read the lesson first), `help_open`, `already_answered`; 422; 404                                |
 | POST `journeys/{sessionId}/help`        | `{index, step, answer?, gaveUp?}`                | 200 `{version, outcome, explained, help, finished}`                                                                                                                          | 409 `already_answered`; 422; 404                                                                                     |
@@ -695,6 +709,17 @@ After `POST lesson-done {explanation: 1}` (real reply): `{"version":1,"done":tru
 - `journeys[]` (only with the engine on): `mixUpText`, `doTogether`, and `view` = the website's plain sentences (`label`, `status`, `next`, `parentAsked`, `practice`, `timeline`, `seenElsewhere`). Real example: `"status":"Lindi is learning this: a short lesson, then a few questions to try alone. If one way doesn't help, we try another."`.
 
 Codes such as `overall`, `word` and `level` are worded on the phone exactly as the website's parent pages word them (`src/app/account/children/[childId]/checkup/page.tsx` and `/learning/page.tsx`).
+
+### Parent area (LE8.01; built, **switched off, and no way in from the phone**)
+
+`GET` routes to read only, under `/api/mobile/v1/parent/` (they record nothing; `home` and `calendar`, like the website's calendar, also remove the family's own calendar events, study days and missions that are past their keeping time): `home`, `calendar?weeks=4|12`, `events/{eventId}/ready`, and for one child `children/{childId}/` + `progress?subject=&period=all|month|week`, `week?week=YYYY-MM-DD`, `month?month=YYYY-MM`, `lessons`, `tests`, `tests/{testId}`. All take `?language=en|af`. Every reply has `version: 1`; its exact shape is checked by `CHECKS` in `mobile/parentView.cjs`, and the figures come from the website's own functions (`src/lib/mobile-parent.ts`).
+
+On `home` each child's `learning` has `groups` (how many topics stand where), `youCan` and `alsoAsked` (every further request, without how the teaching stands). In `lessons`, `mixUp: true` means that `about` names a mix-up; otherwise it says what is practised.
+
+- `404 not_available` unless `MOBILE_PARENT_AREA` **and** `INTELLIGENT_HOME` are on. Both are off by default and refused in production.
+- Only the website's own parent sign-in counts, with current consent (`403 consent_needed` without it). Any `Authorization` header is refused with 401, so a child's session or a linked phone's token can never open these routes.
+- Another family's child, test or event: `404 not_found`.
+- The phone app does not call them. How a parent signs in on the phone (D2) is open question 430; the app shows the screens only in a preview build, with a made-up family (`mobile/parentSample.cjs`).
 
 **Authorisation (check-up, lesson and journey routes).** As for practice: the signed-in child only. Another family's child and a brother or sister get 404 on every check-up, help, lesson and journey route, and nothing is stored (tested); no token or a made-up one gets 401.
 

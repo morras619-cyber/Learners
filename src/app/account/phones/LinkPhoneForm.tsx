@@ -3,6 +3,8 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { Alert, Button } from "@/components/ui";
+import type { Language } from "@/i18n/languages";
+import { linkPhoneWords } from "@/i18n/parent/link-phone";
 import { createLinkCodeAction, type LinkCodeState } from "./actions";
 
 type Child = { id: string; nickname: string };
@@ -14,7 +16,8 @@ const time = (iso: string) =>
     timeZone: "Africa/Johannesburg",
   });
 
-export function LinkPhoneForm({ kids }: { kids: Child[] }) {
+export function LinkPhoneForm({ kids, language = "en" }: { kids: Child[]; language?: Language }) {
+  const t = linkPhoneWords(language);
   const [state, action, pending] = useActionState<LinkCodeState, FormData>(
     createLinkCodeAction,
     undefined,
@@ -23,35 +26,30 @@ export function LinkPhoneForm({ kids }: { kids: Child[] }) {
   if (state?.code) {
     return (
       <div className="flex flex-col gap-4">
-        <p className="text-base">
-          On your child&apos;s phone, open the Wraggies Kids page and either:
-        </p>
+        <p className="text-base">{t.open}</p>
         <ol className="flex list-decimal flex-col gap-1 pl-6 text-base">
-          <li>point the phone&apos;s camera at this QR code and open the link, or</li>
-          <li>tap &quot;I have a code&quot; and type the code below.</li>
+          <li>{t.camera}</li>
+          <li>{t.type}</li>
         </ol>
         <div
           className="mx-auto w-64 max-w-full rounded-lg border border-zinc-300 bg-white p-2"
           role="img"
-          aria-label="QR code that links your child's phone"
+          aria-label={t.qr}
           // Our own SVG, made by the qrcode library on our server from our own link.
           dangerouslySetInnerHTML={{ __html: state.qrSvg }}
         />
         <p className="text-center">
-          <span className="block text-sm text-zinc-600">Code</span>
+          <span className="block text-sm text-zinc-600">{t.code}</span>
           <strong data-testid="link-code" className="font-mono text-4xl tracking-wider">
             {state.code}
           </strong>
         </p>
-        <Alert kind="info">
-          The code works once, until {time(state.expiresAt)}. Only show it to your child. Their
-          phone will show only the children you ticked.
-        </Alert>
+        <Alert kind="info">{t.until(time(state.expiresAt))}</Alert>
         <Link
           href="/account"
           className="flex min-h-12 items-center justify-center rounded-lg border-2 border-zinc-400 px-4 text-lg font-semibold"
         >
-          Done
+          {t.done}
         </Link>
       </div>
     );
@@ -59,12 +57,10 @@ export function LinkPhoneForm({ kids }: { kids: Child[] }) {
 
   return (
     <form action={action} className="flex flex-col gap-4">
-      {state?.error && <Alert kind="error">{state.error}</Alert>}
+      {state?.error && <Alert kind="error">{t.errors[state.error] ?? state.error}</Alert>}
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-base font-semibold">Who will use this phone?</legend>
-        <p className="text-sm text-zinc-600">
-          Tick one child for their own phone, or several for a shared tablet.
-        </p>
+        <legend className="mb-1 text-base font-semibold">{t.who}</legend>
+        <p className="text-sm text-zinc-600">{t.whoHint}</p>
         {kids.map((k) => (
           <label
             key={k.id}
@@ -82,7 +78,7 @@ export function LinkPhoneForm({ kids }: { kids: Child[] }) {
         ))}
       </fieldset>
       <Button type="submit" disabled={pending}>
-        {pending ? "Making the code..." : "Show the code"}
+        {pending ? t.making : t.show}
       </Button>
     </form>
   );

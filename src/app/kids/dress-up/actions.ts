@@ -4,12 +4,14 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
+import { rewardsHidden } from "@/lib/calm-rewards";
 import { requireChild } from "@/lib/child-session";
 import { chooseOutfit, LockedItemError } from "@/lib/choose-outfit";
 
 /** The signed-in child changes their own animal's outfit (only unlocked items); the animal cheers. */
 export async function chooseOutfitAction(form: FormData) {
   const { learner } = await requireChild();
+  if (rewardsHidden()) redirect("/kids/home");
   try {
     await chooseOutfit(getDb(), learner.id, {
       hat: form.get("hat"),

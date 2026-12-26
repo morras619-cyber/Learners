@@ -61,4 +61,24 @@ const { questions } =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1"
     ? require("./sampleQuestions.cjs")
     : { questions: [] };
-module.exports = { centres, questions };
+/**
+ * LE2.04, LE2.14: with the intelligent home on the server (`studyInCalendar` in the profile reply)
+ * the study plan is inside My Calendar, as on the website, so the home has a My Calendar tile and
+ * no Study plan tile. The home screens are pinned and read this one list, so the row in it is
+ * changed. The id stays "plan": the home's layout and picture use it.
+ */
+const PLAN = centres.findIndex((c) => c[0] === "plan");
+const STUDY_PLAN = centres[PLAN];
+const MY_CALENDAR = [
+  "plan",
+  "📅",
+  "My Calendar",
+  "My kalender",
+  "School dates and your study plan.",
+  "Skooldatums en jou studieplan.",
+  "#E2EFF9",
+];
+function studyInCalendar(on) {
+  centres[PLAN] = on ? MY_CALENDAR : STUDY_PLAN;
+}
+module.exports = { centres, questions, studyInCalendar };

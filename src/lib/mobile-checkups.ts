@@ -38,6 +38,7 @@ import {
 } from "@/diagnosis/checkup";
 import { markDx, type DxQuestion } from "@/diagnosis/generators";
 import { startPlannedStep, topicDiagnosis, type SkillPlan } from "@/diagnosis/report";
+import { stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engine/sitting";
@@ -45,6 +46,7 @@ import { guardPlans, lessonAllowed, lessonWay } from "@/learning/engine/b51/guar
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
 import { awardSticker } from "@/learning/stickers";
 import { checkupFocus } from "@/learning/tutor";
+import { rewardsHidden, shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -127,11 +129,10 @@ export function cardForPhone(c: JourneyCard, language: Language) {
     on: c.on,
     memoryCheck: c.memoryCheck,
     finished: c.finished,
-    // No "Practise more" on the phone: the child stopped here today (G7), or the last practice
-    // had nothing right (b51/practice-stop.ts). Absent otherwise.
-    ...((c.stopped || c.practiceStopped || c.pause === "earlier-first") && {
-      stopped: true as const,
-    }),
+    // No "Practise more" on the phone, as on the website's card: the child stopped here today
+    // (G7), the last practice had nothing right (b51/practice-stop.ts), or a pause. Absent otherwise.
+    ...((c.stopped || c.practiceStopped || c.pause) && { stopped: true as const }),
+    ...(c.pause && { pause: c.pause }),
   };
 }
 
@@ -145,14 +146,15 @@ export async function childTopicSteps(
   learner: MobileLearner,
   topicId: string,
   allowDraftContent: boolean,
+  now?: Date,
 ) {
-  const d = await topicDiagnosis(db, learner, topicId, { allowDraftContent });
+  const d = await topicDiagnosis(db, learner, topicId, { allowDraftContent, now });
   if (!d) return null;
   const language = toLanguage(learner.language);
   const t = messagesFor(language).dx.ui;
   // Skills the teaching engine teaches show one journey card instead of the four steps. Empty
   // when the TEACHING_ENGINE switch is off (never on in production).
-  const cards = await journeyCards(db, learner, topicId);
+  const cards = await journeyCards(db, learner, topicId, now);
   const inJourney = new Set(cards.map((c) => c.skillId));
   const why = (p: SkillPlan) =>
     p.why === "once_more"
@@ -173,6 +175,8 @@ export async function childTopicSteps(
       // v4.5: at the daily question limit there is no check-up today either.
       doneToday: (d.checkups.doneToday || d.checkups.dailyLimit) && !d.checkups.unfinished,
       unfinished: d.checkups.unfinished,
+      // v4.5: enough questions for today: the phone offers nothing more here. Absent otherwise.
+      ...(d.checkups.dailyLimit && { dailyLimit: true as const }),
       firstTime: d.checkups.finished === 0 && !d.checkups.unfinished,
     },
     journeys: cards.map((c) => cardForPhone(c, language)),
@@ -266,9 +270,16 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
   if (!auth.ok) return auth.response;
   const sessionId = await uuidParam(ctx, "sessionId");
   if (!sessionId) return notFound();
-  const view = await dxView(getDb(), auth.session.learner.id, sessionId);
+  const { learner } = auth.session;
+  const view = await dxView(getDb(), learner.id, sessionId);
   if (!view) return notFound();
-  const language = auth.session.learner.language;
+  const { language } = learner;
+  // A finished step's last screen in the website's own words. A check-up never says how it went, so
+  // there the phone has one screen for every child and is sent nothing.
+  const end =
+    view.current || view.kind === "checkup"
+      ? null
+      : await stepEnd(getDb(), learner, view, { allowDraftContent: getConfig().allowDraftContent });
   return mobileJson({
     version: VERSION,
     sessionId: view.sessionId,
@@ -280,10 +291,11 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
     total: view.total,
     index: view.index,
     completed: view.completed,
-    xpEarned: view.xpEarned,
+    xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
     help: helpForPhone(view.help, language),
     rightWithHelp: view.rightWithHelp,
+    ...(end && { end }),
   });
 }
 
@@ -400,7 +412,7 @@ export async function mobileCheckupAnswer(request: Request, ctx: Params<"session
       finished: r.finished,
       feedback: r.feedback,
       help: helpForPhone(r.help, language),
-      xp: r.xp ?? null,
+      xp: rewardsHidden() ? null : (r.xp ?? null),
       sticker,
       // The reason question's words and choices, or null. Never says right or wrong.
       reasonAsk: ("reasonAsk" in r && r.reasonAsk) || null,

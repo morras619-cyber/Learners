@@ -33,6 +33,8 @@ import {
   submitJourneyHelp,
   submitSceneAction,
 } from "@/learning/engine/sitting";
+import { sittingWithEnd } from "@/learning/went";
+import { rewardsHidden, shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import {
@@ -113,7 +115,7 @@ export async function sittingForPhone(
   learner: { id: string; gradeNumber: number; language: string },
   sessionId: string,
 ) {
-  const view = await sittingView(db, learner.id, sessionId);
+  const view = await sittingWithEnd(db, learner.id, sessionId);
   if (!view) return null;
   let lesson = null;
   if (view.lesson && view.lessonSkillId) {
@@ -143,7 +145,7 @@ export async function sittingForPhone(
     ...(view.canStop && { canStop: true }),
     ...(view.stopped && { stopped: true }),
     completed: view.completed,
-    xpEarned: view.xpEarned,
+    xpEarned: shownXp(view.xpEarned),
     /** The explanation to read before any question (1, or 2 for "another way"), or null. */
     lessonExplanation: view.lesson,
     lesson: view.scene ? null : lesson,
@@ -295,7 +297,7 @@ export async function mobileJourneyAnswer(request: Request, ctx: Ctx) {
       finished: r.finished,
       feedback: r.feedback,
       help: helpForPhone(r.help, learner.language),
-      xp: r.xp ?? null,
+      xp: rewardsHidden() ? null : (r.xp ?? null),
     });
   }
   if (r.reason === "already_answered" || r.reason === "not_found") {

@@ -15,6 +15,7 @@
  */
 import { z } from "zod";
 import { getDb } from "@/db/client";
+import { shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -37,19 +38,20 @@ import {
   startPuzzles,
   startQuick,
 } from "@/practice/activities";
-import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
+import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { displayTitle } from "@/components/kids/title";
 import { messagesFor } from "@/i18n";
+import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { topicsWorkedOn } from "@/practice/session-end";
-import { XP_DAILY_CAP } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 
 const VERSION = 1;
@@ -228,6 +230,17 @@ export function mobileStart(kind: Kind) {
   };
 }
 
+/** A round's topic as the child reads it everywhere else: their language, in sentence case. */
+async function inChildWords<T extends { id: string; title: string }>(
+  db: Db,
+  learner: MobileLearner,
+  topic: T,
+): Promise<T> {
+  const opts = learnerOptions(learner, getConfig().allowDraftContent);
+  const titles = await topicTitles(db, [topic.id], opts);
+  return { ...topic, title: displayTitle(titles.get(topic.id) ?? topic.title) };
+}
+
 /** How far back unfinished rounds are offered to carry on with. */
 export const OPEN_DAYS = 7;
 
@@ -276,7 +289,7 @@ export async function mobileOpenPractice(request: Request) {
     open.push({
       sessionId: v.sessionId,
       activity: v.activity,
-      topic: v.topic,
+      topic: await inChildWords(db, learner, v.topic),
       startedAt: r.startedAt,
       index: v.index,
       total: v.total,
@@ -361,6 +374,8 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...view,
+    topic: await inChildWords(getDb(), auth.session.learner, view.topic),
+    xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
     help: withTwinText(view.help, language),
     ...(end && { end }),
@@ -369,7 +384,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
 
 /**
  * The calm end of a round (LE1.06), in the website's own words (its practice page): what was
- * worked on, that this is a good place to stop, and at most the planner's one step, said last.
+ * worked on (no XP line, LE1.09), that this is a good place to stop, and at most the planner's one step, said last.
  * Null with the intelligent homepage switch off: the phone then ends a round as before.
  */
 async function roundEnd(
@@ -393,12 +408,14 @@ async function roundEnd(
   });
   return {
     lines: [
-      m.kids.youGot(view.correctCount, view.total),
+      // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
+      underHalf(view.correctCount, view.total)
+        ? journeyMessagesFor(learner.language).answered(view.total)
+        : m.kids.youGot(view.correctCount, view.total),
       ...(worked.length > 0
         ? [`${w.workedOn} ${worked.map((t) => displayTitle(t.title)).join("; ")}`]
         : []),
       ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
-      ...(view.xpEarned > 0 ? [] : [m.kids.dailyCapReached(XP_DAILY_CAP)]),
     ],
     goodStop: w.goodStop,
     stop: w.stop,
@@ -479,6 +496,8 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
+  // The draft lessons (src/practice/how-to) point at pictures and have a second way. The phone app
+  // shows only words, so it keeps the steps from before until it can draw them (audit, PH-11).
   const example = await tutorExample(getDb(), auth.session.learner.id, sessionId);
   if (!example) return mobileJson({ error: "not_available" }, 404);
   return mobileJson({ version: VERSION, ...example });

@@ -15,14 +15,15 @@ import {
   solve,
   startHint,
   workedExample,
+  writeSum,
   type Exact,
 } from "./help";
 import { readHomework, type Sum } from "./read";
 
 const en = messagesFor("en");
 const af = messagesFor("af");
-const sumOf = (t: string): Sum => {
-  const r = readHomework(t);
+const sumOf = (t: string, grade = 0): Sum => {
+  const r = readHomework(t, grade);
   if (!r.ok) throw new Error(`${t}: ${r.problem}`);
   return r.sum;
 };
@@ -33,12 +34,18 @@ const typed = (x: Exact): string =>
       ? x.r
         ? `${x.q} r ${x.r}`
         : String(x.q)
-      : x.kind === "fraction"
+      : x.kind === "fraction" || x.kind === "simplest"
         ? formatFraction(x.f)
-        : (() => {
-            const s = String(x.d.units).padStart(x.d.places + 1, "0");
-            return x.d.places ? `${s.slice(0, -x.d.places)},${s.slice(-x.d.places)}` : s;
-          })();
+        : x.kind === "integer"
+          ? String(x.n)
+          : x.kind === "compare"
+            ? x.sign
+            : x.kind === "story"
+              ? `${x.sign} ${typed(x.inner)}`
+              : (() => {
+                  const s = String(x.d.units).padStart(x.d.places + 1, "0");
+                  return x.d.places ? `${s.slice(0, -x.d.places)},${s.slice(-x.d.places)}` : s;
+                })();
 
 describe("reading one typed sum", () => {
   it.each([
@@ -109,8 +116,23 @@ describe("which grade gets help with which sum", () => {
               (t) => t.key === (r.template_key ?? r.templateKey) && t.when(r.params ?? {}),
             ),
           );
-      expect([1, 2, 3, 4, 5, 6, 7].find(teaches)).toBe(f.fromGrade);
+      const links = [1, 2, 3, 4, 5, 6, 7].find(teaches);
+      expect(links).toBe(f.caps?.links ?? f.fromGrade);
+      if (f.caps) expect(f.fromGrade).toBeLessThan(f.caps.links);
     });
+  // Read in CAPS_FP_Mathematics_Gr1-3_2011_English.pdf: p.22 "Use appropriate symbols", with the
+  // box; p.105 (Grade 1, Term 1) "How many more bananas does Nosisi have than Themba?".
+  it("only these start earlier than the app's own links, each with its CAPS page", () => {
+    const early = Object.entries(FAMILIES).flatMap(([k, f]) =>
+      f.caps ? [[k, f.fromGrade, f.caps.page]] : [],
+    );
+    expect(early).toEqual([
+      ["missing-take", 1, 22],
+      ["missing-times", 2, 22],
+      ["missing-divide", 3, 22],
+      ["story-more", 1, 105],
+    ]);
+  });
   it.each([
     ["1/4 + 2/4", 3, "later_grade"],
     ["1/4 of 20", 3, "later_grade"],
@@ -130,6 +152,7 @@ describe("which grade gets help with which sum", () => {
 /** Real homework of each kind and grade. */
 const CASES: [string, number][] = [
   ["3 + 4", 1],
+  ["2 × □ = 10", 2],
   ["15 - 8", 1],
   ["45 + 38", 2],
   ["5 × 4", 2],
@@ -151,6 +174,51 @@ const CASES: [string, number][] = [
   ["2/3 + 1/4", 7],
   ["2/3 × 3/5", 7],
   ["2,5 × 4", 7],
+  // hw-2
+  ["3 + 4 × 2", 6],
+  ["(12 − 4) × 5", 6],
+  ["100 − 36 ÷ 4 + 7", 7],
+  ["7 + □ = 15", 1],
+  ["□ + 25 = 60", 2],
+  ["□ − 350 = 275", 4],
+  ["28 ÷ □ = 4", 5],
+  ["2/3 = □/12", 4],
+  ["12/16 = 3/□", 5],
+  ["#compare:405:450", 3],
+  ["#compare:3/4:5/8", 5],
+  ["#compare:0,7:0,65", 6],
+  ["8²", 7],
+  ["2^5", 7],
+  ["√81", 7],
+  ["∛27", 7],
+  ["4 − 9", 7],
+  ["−5 + 3", 7],
+  ["2 − (−6)", 7],
+  ["2,35 × 10", 6],
+  ["1,2 × 0,4", 7],
+  ["7,2 ÷ 4", 7],
+  ["45,6 ÷ 100", 7],
+  ["#round:347:10", 4],
+  ["#round-decimal:3,456:1", 7],
+  ["#simplify:12/18", 7],
+  ["#units:3:km-m", 4],
+  ["#units:4000:g-kg", 5],
+  ["#units:2,5:kg-g", 6],
+  ["#time:3:week-day", 3],
+  ["#time:4:h-min", 5],
+  ["#perimeter-rectangle:8:5", 4],
+  ["#perimeter-triangle:3:4:5", 5],
+  ["#area-square:6", 6],
+  ["#area-triangle:5:7", 7],
+  ["#volume:4:3:2", 6],
+  ["#hcf:12:18", 7],
+  ["#lcm:4:6", 7],
+  ["#story-join:5:3:altogether", 1],
+  ["#story-take:20:6:left", 2],
+  ["#story-more:35:12:more", 2],
+  ["#story-groups:4:5:altogether", 2],
+  ["#story-share:20:5:each", 3],
+  ["#story-pack:26:4:groups", 5],
 ];
 
 describe("help never gives the child's own answer", () => {
@@ -160,7 +228,7 @@ describe("help never gives the child's own answer", () => {
       ["af", af],
     ] as const)
       it(`${text} (Grade ${grade}, ${lang})`, () => {
-        const sum = sumOf(text);
+        const sum = sumOf(text, grade);
         const s = support(sum, grade);
         if (!s.ok) throw new Error(s.why);
         const answer = typed(solve(sum));
@@ -187,12 +255,23 @@ describe("help never gives the child's own answer", () => {
 describe("marking the child's own answer, exactly", () => {
   for (const [text, grade] of CASES)
     it(`${text}: its own answer is right, others are not`, () => {
-      const sum = sumOf(text);
+      const sum = sumOf(text, grade);
       expect(markOwn(sum, grade, typed(solve(sum)), en).status).toBe("right");
-      expect(markOwn(sum, grade, "977", en).status).toBe("wrong");
+      const kind = answerKind(sum, grade);
+      const other = {
+        compare: solve(sum).kind === "compare" && typed(solve(sum)) === "=" ? "<" : "=",
+        story: "+ 977",
+      };
+      expect(
+        markOwn(sum, grade, kind === "compare" || kind === "story" ? other[kind] : "977", en)
+          .status,
+      ).toBe("wrong");
       expect(markOwn(sum, grade, "abc", en).status).toBe("unreadable");
       expect(markOwn(sum, grade, "", en).status).toBe("unreadable");
-      expect(["whole", "remainder", "fraction", "decimal"]).toContain(answerKind(sum, grade));
+      expect([
+        ...["whole", "remainder", "fraction", "decimal"],
+        ...["integer", "compare", "story"],
+      ]).toContain(kind);
     });
   const mark = (t: string, g: number, a: string) => markOwn(sumOf(t), g, a, en);
   it("equal fractions are right; only Grade 7 is asked for the simplest form", () => {
@@ -218,7 +297,7 @@ describe("marking the child's own answer, exactly", () => {
   });
   it("every family has at least one real case above", () => {
     const seen = new Set(
-      CASES.map(([t, g]) => support(sumOf(t), g)).map((s) => (s.ok ? s.family : null)),
+      CASES.map(([t, g]) => support(sumOf(t, g), g)).map((s) => (s.ok ? s.family : null)),
     );
     expect((Object.keys(FAMILIES) as Family[]).filter((f) => !seen.has(f))).toEqual([]);
   });
@@ -227,7 +306,7 @@ describe("marking the child's own answer, exactly", () => {
 describe("a fresh sum to do alone (LE6.17)", () => {
   for (const [text, grade] of CASES)
     it(`${text} (Grade ${grade}): the same kind, new numbers, one the app can read and mark`, () => {
-      const sum = sumOf(text);
+      const sum = sumOf(text, grade);
       const s = support(sum, grade);
       if (!s.ok) throw new Error(s.why);
       const flat = (t: string) => t.replace(/^\D+|\D+$|[\s\u00a0]/g, "");
@@ -239,7 +318,7 @@ describe("a fresh sum to do alone (LE6.17)", () => {
         expect(support(fresh, grade)).toEqual({ ok: true, family: s.family });
         for (const of of ["of", "van"]) {
           expect(flat(showSum(fresh, of))).not.toBe(flat(showSum(sum, of)));
-          expect(readHomework(showSum(fresh, of))).toEqual({ ok: true, sum: fresh });
+          expect(readHomework(writeSum(fresh, of), grade)).toEqual({ ok: true, sum: fresh });
         }
         expect(flat(showSum(fresh, "of"))).not.toBe(flat(shown));
         expect(markOwn(fresh, grade, typed(solve(fresh)), en).status).toBe("right");

@@ -219,5 +219,8 @@ own checks.
   - that pointer can appear for a guided sitting the other page does not tell about;
   - the explanation of "Nearly there" speaks of two practice sessions, also for a child who showed it
     in check-ups.
+  - _26 December 2026: all four are corrected on `le-next`. The pointer now shows only when the other
+    page tells of a journey this page does not (`week/elsewhere.ts`). One case is left: a guided
+    sitting without a journey, for a child who also has another, finished journey._
   - Before a second curriculum version with the same skill codes is loaded: decide which name an
     older journey shows.

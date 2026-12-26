@@ -64,10 +64,9 @@ export function ParentLanguageSwitch({ language, back }: { language: Language; b
   return (
     <nav
       aria-label={label}
-      className="flex items-center gap-4 text-base"
+      className="flex flex-wrap items-center gap-x-4 text-base"
       data-testid="page-language"
     >
-      <span>{label}:</span>
       {LANGUAGES.map((l) =>
         l === language ? (
           <strong key={l} aria-current="true" lang={htmlLang(l)}>

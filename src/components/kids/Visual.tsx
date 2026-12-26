@@ -138,41 +138,43 @@ function Picture({ v, m }: { v: VisualData; m: Messages }) {
       const places = Math.max(...v.numbers.map((n) => String(n).length));
       const order = Array.from({ length: places }, (_, i) => places - 1 - i);
       return (
-        <table className="border-collapse text-xl font-bold">
-          <thead>
-            <tr>
-              {order.map((p) => (
-                <th
-                  key={p}
-                  className={`border-2 border-zinc-300 px-3 py-1 text-base ${
-                    p === v.highlightPlace ? "bg-yellow-200" : "bg-zinc-100"
-                  }`}
-                >
-                  {placeShortOf(m)[p]}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {v.numbers.map((n, r) => {
-              const digits = String(n).padStart(places, " ");
-              return (
-                <tr key={r}>
-                  {order.map((p, i) => (
-                    <td
-                      key={p}
-                      className={`border-2 border-zinc-300 px-3 py-1 text-center ${
-                        p === v.highlightPlace ? "bg-yellow-100" : ""
-                      }`}
-                    >
-                      {digits[i].trim()}
-                    </td>
-                  ))}
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="max-w-full overflow-x-auto">
+          <table className="border-collapse text-xl font-bold">
+            <thead>
+              <tr>
+                {order.map((p) => (
+                  <th
+                    key={p}
+                    className={`border-2 border-zinc-300 px-3 py-1 text-base ${
+                      p === v.highlightPlace ? "bg-yellow-200" : "bg-zinc-100"
+                    }`}
+                  >
+                    {placeShortOf(m)[p]}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {v.numbers.map((n, r) => {
+                const digits = String(n).padStart(places, " ");
+                return (
+                  <tr key={r}>
+                    {order.map((p, i) => (
+                      <td
+                        key={p}
+                        className={`border-2 border-zinc-300 px-3 py-1 text-center ${
+                          p === v.highlightPlace ? "bg-yellow-100" : ""
+                        }`}
+                      >
+                        {digits[i].trim()}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       );
     }
 

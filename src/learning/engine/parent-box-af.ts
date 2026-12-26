@@ -118,6 +118,7 @@ export function boxInAfrikaans(
   const withheld = view.parentAsked !== null && box.view.parentAsked === null;
   return {
     mixUpText,
+    ...((row.basis === "skill_gap" || !row.mixUp) && { noMixUp: true as const }),
     doTogether: mixUp?.doTogether ?? DO_TOGETHER_AF,
     episode: box.episode,
     view: withheld

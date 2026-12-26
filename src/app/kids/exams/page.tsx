@@ -14,6 +14,7 @@ import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { formatDay } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
+import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { whenWords } from "../calendar/EventCard";
 import { startTestAction } from "../test/actions";
@@ -30,8 +31,11 @@ async function Centre() {
   const lang = toLanguage(learner.language);
   const data = await examCentre(getDb(), learner, { allowDraftContent });
   const nameOf = (code: string | null) => data.subjects.find((s) => s.code === code)?.name;
+  /** A recorded test's own name, or the subject. */
+  const titleOf = (t: { title: string | null; subjectCode: string }) =>
+    t.title ?? nameOf(t.subjectCode) ?? m.test.title;
   return (
-    <SketchPage>
+    <SketchPage grades={gradeGroup(learner.gradeNumber)}>
       <div lang={htmlLang(learner.language)} className="contents">
         {/* The school-test patterns are drafts, so the centre always says it is a prototype. */}
         <PrototypeBanner language={lang} />
@@ -49,7 +53,7 @@ async function Centre() {
               {data.carryOn.map((t, i) => (
                 <li key={t.id}>
                   <StickyNote index={i + 1} href={`/kids/test/${t.id}`}>
-                    <strong>{t.title ?? nameOf(t.subjectCode) ?? m.test.title}</strong>
+                    <strong>{titleOf(t)}</strong>
                     <small>{e.answered(t.answered, t.total)}</small>
                   </StickyNote>
                 </li>
@@ -96,7 +100,9 @@ async function Centre() {
                 <StickyNote
                   index={i}
                   href={
-                    canChooseTest(learner) ? `/kids/exams/${s.code}` : `/kids/subjects/${s.code}`
+                    canChooseTest(learner)
+                      ? `/kids/exams/${s.code}`
+                      : `/kids/subjects/${s.code}?from=exams`
                   }
                 >
                   <span className={sk.noteIcon} aria-hidden="true">
@@ -118,7 +124,7 @@ async function Centre() {
               {data.done.map((t) => (
                 <li key={t.id}>
                   <Link href={`/kids/test/${t.id}`} className={`${sk.other} w-full`}>
-                    {t.title ?? nameOf(t.subjectCode) ?? m.test.title} · {formatDay(t.day, lang)}
+                    {titleOf(t)} · {formatDay(t.day, lang)}
                   </Link>
                 </li>
               ))}

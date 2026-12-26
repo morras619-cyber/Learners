@@ -242,14 +242,13 @@ export default function LiveCheckup({
         </View>
       ) : view.completed ? (
         <View style={s.card}>
-          <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
-          <Text style={s.heading}>
-            {t("Well done! Check-up complete.", "Mooi so! Kontrole voltooi.")}
-          </Text>
+          {/* The same for every child: a check-up never says how it went. */}
+          <Mascot source={mascotExpression(buddy, "neutral")} style={s.mascot} />
+          <Text style={s.heading}>{t("Thank you for trying!", "Dankie dat jy probeer het!")}</Text>
           <Text style={s.body}>
             {t(
-              "Thank you for trying your best. Come back to see your next steps.",
-              "Dankie dat jy jou bes probeer het. Kom terug om jou volgende stappe te sien.",
+              "Check-up finished. Come back to see your next steps.",
+              "Klaar! Kom terug om jou volgende stappe te sien.",
             )}
           </Text>
           <Action primary label={t("Finish", "Klaar")} onPress={onClose} disabled={busy} />
@@ -275,7 +274,7 @@ export default function LiveCheckup({
 export const s = StyleSheet.create({
   root: { padding: 18, gap: 18, flex: 1, backgroundColor: "#FFF7E6" },
   top: { flexDirection: "row", alignItems: "center", gap: 16 },
-  close: { minWidth: 44, minHeight: 44, justifyContent: "center", alignItems: "center" },
+  close: { minWidth: 48, minHeight: 48, justifyContent: "center", alignItems: "center" },
   stack: { gap: 14 },
   card: { backgroundColor: "white", padding: 20, borderRadius: 22, gap: 16 },
   heading: {
@@ -323,7 +322,7 @@ export const s = StyleSheet.create({
   keys: { flexDirection: "row", flexWrap: "wrap", gap: 8, justifyContent: "center" },
   key: {
     width: "29%",
-    minHeight: 46,
+    minHeight: 48,
     padding: 10,
     backgroundColor: "white",
     borderRadius: 12,

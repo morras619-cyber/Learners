@@ -6,7 +6,8 @@ import BuddyPicker from "./BuddyPicker";
 import { buddies, mascotExpression } from "./mascotAssets";
 import LiveCheckup, { Action, s } from "./LiveCheckup";
 import LivePractice from "./LivePractice";
-const { words, togglePick, firstActivity, gameTopic, MAX_PICKS } = require("./welcomeFlow.cjs");
+const { centres } = require("./model.cjs");
+const { words, tourStops, togglePick, firstActivity, gameTopic, MAX_PICKS } = require("./welcomeFlow.cjs");
 
 const TOUR_ART = {
   practice: require("./assets/adventure/academy.webp"),
@@ -76,7 +77,12 @@ export default function Welcome({
           first.kind === "checkup"
             ? await api.startCheckup(token, first.topicId)
             : await api.startPractice(token, first.topicId);
-        setOpen({ kind: first.kind, topicId: first.topicId, sessionId: r.sessionId });
+        setOpen({
+          kind: first.kind,
+          topicId: first.topicId,
+          sessionId: r.sessionId,
+          fresh: r.resumed === false,
+        });
       } catch (e) {
         // Already answered today (a welcome cut short): on to the game.
         if (["done_today", "not_found", "nothing_to_practise"].includes(e?.message))
@@ -99,7 +105,13 @@ export default function Welcome({
         if (e?.message === "unauthorized") throw e;
         r = await api.startPractice(token, topicId);
       }
-      setOpen({ kind: "practice", topicId, sessionId: r.sessionId, game: true });
+      setOpen({
+        kind: "practice",
+        topicId,
+        sessionId: r.sessionId,
+        fresh: r.resumed === false,
+        game: true,
+      });
     });
 
   const finish = () =>
@@ -133,6 +145,7 @@ export default function Welcome({
         api={api}
         token={token}
         sessionId={open.sessionId}
+        fresh={open.fresh}
         lang={lang}
         buddy={buddy}
         onExpired={onExpired}
@@ -244,13 +257,14 @@ export default function Welcome({
   } else if (step === "game") {
     body = (
       <>
-        {say(w.gameAsk, "excited")}
+        {say(w.gameAsk)}
         <Action primary label={w.play} disabled={busy} onPress={startGame} />
         <Action label={w.skip} disabled={busy} onPress={() => setStep("tour")} />
       </>
     );
   } else if (step === "tour") {
-    const [key, title, text] = w.tour[tour];
+    const stops = tourStops(lang, centres);
+    const [key, title, text] = stops[tour];
     body = (
       <>
         <Text style={s.notice}>{w.tourTitle}</Text>
@@ -268,7 +282,7 @@ export default function Welcome({
           primary
           label={w.next}
           disabled={busy}
-          onPress={() => (tour + 1 < w.tour.length ? setTour(tour + 1) : finish())}
+          onPress={() => (tour + 1 < stops.length ? setTour(tour + 1) : finish())}
         />
       </>
     );

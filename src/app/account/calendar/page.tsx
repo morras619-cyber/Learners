@@ -11,6 +11,7 @@ import { getDb } from "@/db/client";
 import { parentWords } from "@/i18n/parent";
 import { addDays, familyCalendar, formatDay } from "@/lib/calendar";
 import { EventLine } from "./EventLine";
+import { activeSchoolPeriod } from "@/lib/school-period";
 import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 
@@ -29,6 +30,7 @@ async function Calendar({
   const showWeeks = weeks === "12" ? 12 : 4;
   // Only this parent's own children and their events.
   const cal = await familyCalendar(getDb(), parent.userId, { days: showWeeks * 7, language });
+  const period = activeSchoolPeriod(cal.today);
   const days = [...new Set(cal.items.map((i) => i.day))];
   return (
     <InLanguage language={language}>
@@ -62,6 +64,33 @@ async function Calendar({
             </Link>
           ))}
         </div>
+      )}
+
+      {period && (
+        <section
+          className="flex flex-col gap-1"
+          aria-labelledby="school-dates"
+          data-testid="school-dates"
+        >
+          <h2 id="school-dates" className="text-xl font-bold">
+            {t.schoolDates}
+          </h2>
+          <p className="text-base">
+            {period.kind === "term"
+              ? t.term(
+                  period.term,
+                  formatDay(period.start, language),
+                  formatDay(period.end, language),
+                )
+              : [
+                  t.holiday,
+                  period.next && t.back(period.next.term, formatDay(period.next.start, language)),
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+          </p>
+          <p className="text-sm text-zinc-600">{t.official}</p>
+        </section>
       )}
 
       {cal.reminders.length > 0 && (

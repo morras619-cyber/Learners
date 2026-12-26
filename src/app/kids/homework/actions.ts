@@ -6,6 +6,7 @@ import { getDb } from "@/db/client";
 import {
   exampleFor,
   freshFor,
+  lessonFor,
   markFor,
   practiceTopic,
   readSum,
@@ -61,7 +62,7 @@ export async function answerAction(input: z.infer<typeof Answer>): Promise<MarkR
     : { ok: false, why: "not_maths" };
 }
 
-const Fresh = z.object({ sum: SumText, seen: z.array(z.string().max(80)).max(50) });
+const Fresh = z.object({ sum: SumText, seen: z.array(z.string().max(300)).max(50) });
 /** After help: a fresh sum of the same kind, done alone (LE6.17). Marked by answerAction. */
 export async function freshAction(input: z.infer<typeof Fresh>): Promise<FreshResult> {
   const { learner } = await requireChild();
@@ -77,4 +78,12 @@ export async function practiceTopicAction(input: string) {
   const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success ? practiceTopic(getDb(), learner, sum.data, { ...opts, deviceId }) : null;
+}
+
+/** The app's own lesson for this kind of sum, if the child's plan has it next (LE6.12). */
+export async function lessonAction(input: string) {
+  const { learner } = await requireChild();
+  const opts = open();
+  const sum = SumText.safeParse(input);
+  return sum.success ? lessonFor(getDb(), learner, sum.data, opts) : null;
 }

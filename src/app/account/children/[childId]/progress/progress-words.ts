@@ -30,10 +30,10 @@ const EN = {
   } satisfies Record<Group, string> as Record<Group, string>,
   groupMeans: {
     alone: (n: string) => `${n} has shown this without help, more than once.`,
-    learning: (n: string) => `${n} is learning this, but cannot yet do all of it alone.`,
+    learning: (n: string) => `${n} is learning this, but has not yet shown all of it alone.`,
     needs: () =>
       "Several answers on this were not right yet, so it needs more teaching. That is normal.",
-    unknown: () => "There are too few answers to say. This is not a problem.",
+    unknown: () => "We cannot say yet. We need more answers alone, on more than one day.",
   } as Record<Group, (n: string) => string>,
   nothingYet: (n: string) =>
     `There is nothing to show yet. When ${n} has done a few activities, we can start to tell you more.`,
@@ -45,18 +45,18 @@ const EN = {
   answers: "Answers",
   alone: "Alone",
   helped: "With help",
-  right: (right: number, of: number) => (of === 0 ? "no answers yet" : `${right} of ${of} right`),
+  right: (right: number, of: number) => (of === 0 ? "no answers" : `${right} of ${of} right`),
   key: { right: "right", notYet: "not right yet" },
   answersNote:
-    "Alone: a first try, with no help, on a question that was new. With help: everything else, such as after a hint, after a lesson that day, or a question seen before. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
+    "Alone: a first try, with no help, on a question that was new. With help: everything else, such as after a hint, after a lesson that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
 
-  improvedTitle: "What improved",
+  improvedTitle: "Now shown alone",
   improved: (n: string, x: string, day: string, level: Level) =>
     level === "remembers_it"
       ? `${x}: ${n} still remembered it at a later check (${day}).`
-      : `${x}: ${n} can now do this alone (seen on ${day}). Before that, not yet.`,
-  improvedNone: "It is too early to say what has improved.",
-  improvedNoneWeek: "We cannot say from this week alone what has improved.",
+      : `${x}: ${n} has now shown this alone (${day}).`,
+  improvedNone: "It is too early to say.",
+  improvedNoneWeek: "Nothing new was shown alone this week. That is fine.",
 
   taughtTitle: "What was taught, and how it went",
   taughtNone: "No lessons to report yet.",
@@ -71,6 +71,8 @@ const EN = {
     no_gap_before: () =>
       "Going well. We had not seen a difficulty before the lesson, so we cannot say it improved.",
   } as Record<TeachingRecord["verdict"], (n: string) => string>,
+  /** The first answers after the lesson looked better, but the numbers do not bear it out. */
+  mixed: "The answers since the lesson are mixed, so we cannot say yet that it got better.",
   laterGood: "Still right at a later check.",
   whole: "See everything Wraggies knows",
 
@@ -88,6 +90,8 @@ const EN = {
       `Next, Wraggies will offer practice on ${x}${day ? ` for the test on ${day}` : ""}.`,
     explore: (_n, x) => `Next, Wraggies will offer something new to explore: ${x}.`,
   } satisfies Record<Purpose, OfferWords> as Record<Purpose, OfferWords>,
+  /** The routine check-up on a topic already shown alone: no "to see where they are". */
+  checkUp: (x: string) => `Next, Wraggies will offer a short check-up on ${x}, to keep it fresh.`,
   choice: (n: string) => `${n} chooses whether to do it, or something else.`,
   none: {
     first_login: (n) => `Next, ${n} can choose any subject to begin.`,
@@ -106,12 +110,15 @@ const EN = {
   you: {
     asked: (_n: string, x: string) =>
       `Please help a little with this: ${x}. We explain what to do. There is no rush.`,
+    /** Wraggies has done what it can: the teacher is asked, never a lesson from the parent. */
+    askedTeacher: (n: string, x: string) =>
+      `Please have a short chat with ${n}'s teacher about this: ${x}. There is no rush.`,
     askedLink: "See how you can help",
     check: (n: string, count: number) =>
       `${s(count, "written answer", "written answers")} from ${n} can only be checked by you.`,
     checkLink: "Check the answers",
     together: (n: string, x: string) =>
-      `If you like, ask ${n} to show you one example of this and talk about it: ${x}. A few minutes is enough. You do not have to.`,
+      `If you like, ask ${n} to show you one example of this and talk about it: ${x}. A few minutes is enough.`,
     chat: (n: string) => `If you like, ask ${n} to tell you about something new they learnt.`,
     nothing: "You do not need to do anything now.",
   },
@@ -122,12 +129,16 @@ const EN = {
     all: "See how it is going overall",
     before: "The week before",
     after: "The next week",
-    nothing: (n: string) => `There is nothing of ${n} to show for this week. A break is fine.`,
+    nothing: (n: string) => `Nothing to show for ${n} this week. A break is fine.`,
     did: "Topics practised",
     context: (sessions: number, minutes: number) =>
       `${s(sessions, "session", "sessions")}, about ${s(minutes, "minute", "minutes")}. Time spent is not the same as learning.`,
     taughtNone: "No lessons this week.",
   },
+  notYetLater: (day: string) =>
+    `At a later check (${day}) this was not all right yet. That can happen. It may need a little more practice.`,
+  slipped: (day: string) =>
+    `This was shown alone on ${day}, but not in the latest answers. That can happen, and Wraggies keeps an eye on it.`,
   how: "What do these words mean?",
   open: (n: string) => `How ${n} is getting on`,
 };
@@ -146,10 +157,11 @@ const AF: ProgressWords = {
   },
   groupMeans: {
     alone: (n) => `${n} het dit al meer as een keer sonder hulp gewys.`,
-    learning: (n) => `${n} leer dit nou, maar kan nog nie alles alleen doen nie.`,
+    learning: (n) => `${n} leer dit nou, maar het nog nie alles alleen gewys nie.`,
     needs: () =>
       "Verskeie antwoorde hieroor was nog nie reg nie, so dit het nog onderrig nodig. Dit is normaal.",
-    unknown: () => "Daar is te min antwoorde om iets te sê. Dit is nie 'n probleem nie.",
+    unknown: () =>
+      "Ons kan nog nie sê nie. Ons het nog antwoorde sonder hulp nodig, op meer as een dag.",
   },
   nothingYet: (n) =>
     `Daar is nog niks om te wys nie. Wanneer ${n} 'n paar aktiwiteite gedoen het, kan ons u meer begin vertel.`,
@@ -161,23 +173,23 @@ const AF: ProgressWords = {
   answers: "Antwoorde",
   alone: "Alleen",
   helped: "Met hulp",
-  right: (right, of) => (of === 0 ? "nog geen antwoorde nie" : `${right} van ${of} reg`),
+  right: (right, of) => (of === 0 ? "geen antwoorde nie" : `${right} van ${of} reg`),
   key: { right: "reg", notYet: "nog nie reg nie" },
   answersNote:
-    "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp: alles anders, soos ná 'n wenk, ná 'n les daardie dag, of 'n vraag wat al gesien is. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
+    "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp: alles anders, soos ná 'n wenk, ná 'n les daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
 
-  improvedTitle: "Wat verbeter het",
+  improvedTitle: "Nou self gewys",
   improved: (n, x, day, level) =>
     level === "remembers_it"
-      ? `${x}: ${n} het dit met 'n latere toets steeds onthou (${day}).`
-      : `${x}: ${n} kan dit nou alleen doen (gesien op ${day}). Voor dit nog nie.`,
-  improvedNone: "Dit is nog te vroeg om te sê wat verbeter het.",
-  improvedNoneWeek: "Ons kan nie net uit hierdie week sê wat verbeter het nie.",
+      ? `${x}: ${n} het dit met 'n latere kontrole steeds onthou (${day}).`
+      : `${x}: ${n} het dit nou alleen gewys (${day}).`,
+  improvedNone: "Dit is nog te vroeg om te sê.",
+  improvedNoneWeek: "Niks nuuts is hierdie week alleen gewys nie. Dit is reg so.",
 
-  taughtTitle: "Wat ons geleer het, en hoe dit gegaan het",
+  taughtTitle: "Watter onderrig gegee is, en hoe dit gegaan het",
   taughtNone: "Nog geen lesse om van te vertel nie.",
   taught: (x, day) => `${x}: 'n les op ${day}.`,
-  before: "Alleen, voor die les:",
+  before: "Alleen, vóór die les:",
   after: "Alleen, op 'n ander dag daarna:",
   verdict: {
     improved_after_teaching: (n) => `${n} het ná die les beter alleen gevaar.`,
@@ -187,17 +199,19 @@ const AF: ProgressWords = {
     no_gap_before: () =>
       "Dit gaan goed. Ons het nie voor die les 'n probleem gesien nie, so ons kan nie sê dit het verbeter nie.",
   },
-  laterGood: "Steeds reg met 'n latere toets.",
+  mixed: "Die antwoorde sedert die les is gemeng, dus kan ons nog nie sê dit het beter gegaan nie.",
+  laterGood: "Steeds reg met 'n latere kontrole.",
   whole: "Sien alles wat Wraggies weet",
 
-  nextTitle: "Wat Wraggies volgende doen",
+  nextTitle: "Wat Wraggies volgende gaan doen",
   offer: {
     resume: (n, x) => `Volgende kan ${n} aangaan met ${x}.`,
     diagnose: (n, x) =>
       `Volgende bied Wraggies 'n paar vrae aan om te sien waar ${n} nou is met ${x}.`,
     teach: (_n, x) => `Volgende bied Wraggies 'n kort les aan oor ${x}.`,
     independent_check: (n, x) => `Volgende laat Wraggies ${n} alleen probeer met ${x}.`,
-    retention_check: (n, x) => `Volgende bied Wraggies 'n kort toets aan: weet ${n} dit nog? ${x}.`,
+    retention_check: (n, x) =>
+      `Volgende bied Wraggies 'n kort kontrole aan: weet ${n} dit nog? ${x}.`,
     transfer_check: (n, x) =>
       `Volgende laat Wraggies ${n} dit in 'n nuwe soort vraag gebruik: ${x}.`,
     practice: (_n, x) => `Volgende bied Wraggies oefening aan met ${x}.`,
@@ -205,7 +219,8 @@ const AF: ProgressWords = {
       `Volgende bied Wraggies oefening aan met ${x}${day ? ` vir die toets op ${day}` : ""}.`,
     explore: (_n, x) => `Volgende bied Wraggies iets nuuts aan om te verken: ${x}.`,
   },
-  choice: (n) => `${n} kies self of hulle dit wil doen, of iets anders.`,
+  checkUp: (x) => `Volgende bied Wraggies 'n kort kontrole oor ${x} aan, om dit vars te hou.`,
+  choice: (n) => `${n} kies self: dit, of iets anders.`,
   none: {
     first_login: (n) => `Volgende kan ${n} enige vak kies om mee te begin.`,
     completed: () => "Alles wat ons beplan het, is vir eers klaar.",
@@ -223,12 +238,14 @@ const AF: ProgressWords = {
   you: {
     asked: (_n, x) =>
       `Help asseblief 'n bietjie hiermee: ${x}. Ons verduidelik wat om te doen. Daar is geen haas nie.`,
+    askedTeacher: (n, x) =>
+      `Gesels asseblief kortliks met ${n} se onderwyser hieroor: ${x}. Daar is geen haas nie.`,
     askedLink: "Sien hoe u kan help",
     check: (n, count) =>
       `Net u kan ${s(count, "geskrewe antwoord", "geskrewe antwoorde")} van ${n} nagaan.`,
     checkLink: "Gaan die antwoorde na",
     together: (n, x) =>
-      `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}. 'n Paar minute is genoeg. U hoef nie.`,
+      `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}. 'n Paar minute is genoeg.`,
     chat: (n) => `As u wil, vra ${n} om u te vertel van iets nuuts wat hulle geleer het.`,
     nothing: "U hoef nou niks te doen nie.",
   },
@@ -245,6 +262,10 @@ const AF: ProgressWords = {
       `${s(sessions, "sessie", "sessies")}, omtrent ${s(minutes, "minuut", "minute")}. Tyd is nie dieselfde as leer nie.`,
     taughtNone: "Geen lesse hierdie week nie.",
   },
+  notYetLater: (day) =>
+    `Met 'n latere kontrole (${day}) was dit nog nie heeltemal reg nie. Dit kan gebeur. Dit het dalk nog 'n bietjie oefening nodig.`,
+  slipped: (day) =>
+    `Dit is op ${day} self gewys, maar nie in die jongste antwoorde nie. Dit kan gebeur, en Wraggies hou dit dop.`,
   how: "Wat beteken hierdie woorde?",
   open: (n) => `Hoe dit met ${n} gaan`,
 };
@@ -255,7 +276,11 @@ export const progressWords = (language: ParentLanguage): ProgressWords =>
 export function nextText(next: Next, n: string, w: ProgressWords, date: (day: string) => string) {
   switch (next.kind) {
     case "offer":
-      return `${w.offer[next.purpose](n, next.title, next.testDay ? date(next.testDay) : null)} ${w.choice(n)}`;
+      return `${
+        next.purpose === "diagnose" && next.allAlone
+          ? w.checkUp(next.title)
+          : w.offer[next.purpose](n, next.title, next.testDay ? date(next.testDay) : null)
+      } ${w.choice(n)}`;
     case "none":
       return (w.none[next.situation] ?? w.noneOther)(n);
     case "off":
@@ -268,7 +293,7 @@ export function nextText(next: Next, n: string, w: ProgressWords, date: (day: st
 export function youText(you: YouCan, n: string, w: ProgressWords) {
   switch (you.kind) {
     case "asked":
-      return w.you.asked(n, you.title);
+      return (you.teacher ? w.you.askedTeacher : w.you.asked)(n, you.title);
     case "check_answers":
       return w.you.check(n, you.count);
     case "try_together":

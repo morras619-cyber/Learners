@@ -14,6 +14,7 @@ const en = {
   wayOn: "You can also do this now:",
   topics: "See my Maths topics",
   open: "Go to what I have open",
+  home: "Go to my page",
 };
 export type HomeworkNextMessages = typeof en;
 const af: HomeworkNextMessages = {
@@ -25,6 +26,7 @@ const af: HomeworkNextMessages = {
   wayOn: "Jy kan ook nou dít doen:",
   topics: "Kyk na my Wiskunde-onderwerpe",
   open: "Gaan na wat ek oop het",
+  home: "Gaan na my bladsy",
 };
 export const homeworkNextFor = (language: unknown): HomeworkNextMessages =>
   language === "af" ? af : en;
@@ -35,7 +37,9 @@ export const homeworkNextFor = (language: unknown): HomeworkNextMessages =>
  * to look at the typed sum again.
  */
 export function wayOn(why: Refusal, m: HomeworkNextMessages): { href: string; say: string } | null {
-  if (why === "check_open" || why === "in_practice") return { href: "/kids/home", say: m.open };
+  // What is open may be resting, so the home page does not always show it.
+  if (why === "check_open") return { href: "/kids/home", say: m.home };
+  if (why === "in_practice") return { href: "/kids/home", say: m.open };
   if (why === "later_grade" || why === "too_big" || why === "not_yet")
     return { href: "/kids/subjects/MATH", say: m.topics };
   return null;

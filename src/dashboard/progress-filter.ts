@@ -13,13 +13,20 @@ export const PERIODS = ["all", "month", "week"] as const;
 export type Period = (typeof PERIODS)[number];
 export type ProgressFilter = { subject: string | null; period: Period };
 
+/** Every subject with practice or a finished practice test: a child may have done only tests. */
+export function subjectsWorked(p: Pick<ParentProgress, "subjects" | "tests">) {
+  const all = new Map(p.subjects.map((s) => [s.code, s.name]));
+  for (const t of p.tests) if (!all.has(t.subject)) all.set(t.subject, t.subjectName);
+  return [...all].map(([code, name]) => ({ code, name }));
+}
+
 /** From the address of the page. Anything unknown means "everything". */
 export function readFilter(
   q: { subject?: unknown; period?: unknown },
-  p: Pick<ParentProgress, "subjects">,
+  p: Pick<ParentProgress, "subjects" | "tests">,
 ): ProgressFilter {
   return {
-    subject: p.subjects.find((s) => s.code === q.subject)?.code ?? null,
+    subject: subjectsWorked(p).find((s) => s.code === q.subject)?.code ?? null,
     period: PERIODS.find((x) => x === q.period) ?? "all",
   };
 }
@@ -49,6 +56,7 @@ export function filterProgress(
     subjects,
     improved: p.improved.filter((x) => inSubject(x) && since(x.day)),
     lessons: p.lessons.filter((x) => inSubject(x) && since(saDay(x.record.taughtAt))),
+    tests: recent(p.tests.filter(inSubject)),
     // A journey has no single date here: in a period only the open ones, as on the weekly page.
     journeys: p.journeys.filter((x) => inSubject(x) && (from === null || x.open)),
   };

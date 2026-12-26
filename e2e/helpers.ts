@@ -52,6 +52,17 @@ export async function logIn(page: Page, email: string) {
   await page.getByRole("button", { name: "Log in" }).click();
 }
 
+/** Every piece of text twice as large, as a person with weak eyes sets it on the phone. */
+export async function doubleText(page: Page) {
+  await page.evaluate(() => {
+    const sizes = [...document.body.querySelectorAll<HTMLElement>("*")].map(
+      (el) => [el, parseFloat(getComputedStyle(el).fontSize)] as const,
+    );
+    for (const [el, size] of sizes)
+      el.style?.setProperty("font-size", `${size * 2}px`, "important");
+  });
+}
+
 /** Log in as the made-up demo admin, including the two-step code. */
 export async function logInAsDemoAdmin(page: Page) {
   await page.goto("/login");
@@ -66,12 +77,16 @@ export async function logInAsDemoAdmin(page: Page) {
 /**
  * Stage 49a: after a wrong answer in practice the child gets help and tries again. Tests that
  * answer at random finish the help the quickest way a child can: "Show me the answer" (English
- * or Afrikaans). Waits until the answer is marked; does nothing after a right answer.
+ * or Afrikaans). Waits until the answer is marked; does nothing after a right answer. The calm
+ * screens explain a second mistake first, and give the new question after a tap.
  */
 export async function finishHelp(page: Page) {
   const result = page.locator("[data-result]").filter({ visible: true });
   const showAnswer = page.getByTestId("show-answer").filter({ visible: true });
-  await expect(result.or(showAnswer).first()).toBeVisible();
+  const tryNew = page.getByTestId("try-new").or(page.getByTestId("next-step-shown"));
+  const ready = tryNew.filter({ visible: true });
+  await expect(result.or(showAnswer).or(ready).first()).toBeVisible();
+  for (let i = 0; i < 8 && (await ready.isVisible()); i++) await ready.click();
   if (await showAnswer.isVisible()) await showAnswer.click();
   await expect(result).toBeVisible();
 }

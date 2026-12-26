@@ -12,6 +12,8 @@ import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
 import type { HomeMessages } from "@/i18n/home-en";
+import { logServerError } from "@/lib/server-log";
+import { invitationFor, type Inviter } from "@/i18n/invitations";
 import { missionsOn } from "@/missions/mission";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
@@ -19,7 +21,15 @@ import { isHoliday, type Candidate, type Situation } from "./types";
 import { childView, type ChildView } from "./view";
 
 /** What the wooden board shows. */
-export type Board = { title: string; mission: string; action: string; target: string };
+export type Board = {
+  title: string;
+  mission: string;
+  action: string;
+  target: string;
+  /** Only with the draft mascot library (`inviter`): `title` is then its curiosity hook. Its
+   *  greeting by nickname (not for Grades 1-3), and its words for the equal other choice. */
+  mascot?: { greeting?: string; other: { short: string; name: string } };
+};
 
 /** Where "Choose" and "I'd like to do something else" lead: the six destinations. */
 export const DESTINATIONS_ANCHOR = "#destinations";
@@ -49,15 +59,28 @@ export function boardFor(
   view: ChildView | null,
   topic: { title: string; subjectName: string } | null,
   m: HomeMessages,
+  inviter?: Inviter,
 ): Board {
   const invitation = view?.invitation;
   if (invitation && topic) {
-    const words = m.invitation[invitation.continues ? "resume" : invitation.purpose];
+    const purpose = invitation.continues ? "resume" : invitation.purpose;
+    const target = `/kids/topics/${invitation.topicId}`;
+    if (inviter) {
+      const w = invitationFor(inviter, purpose, displayTitle(topic.title), topic.subjectName);
+      return {
+        title: w.hook,
+        mission: w.purpose,
+        action: w.action,
+        target,
+        mascot: { greeting: w.greeting, other: w.other },
+      };
+    }
+    const words = m.invitation[purpose];
     return {
       title: words.title,
       mission: words.line(displayTitle(topic.title), topic.subjectName),
       action: words.action,
-      target: `/kids/topics/${invitation.topicId}`,
+      target,
     };
   }
   const words = m.noInvitation[NO_INVITATION[view?.situation ?? "unavailable"]];
@@ -96,7 +119,9 @@ export async function subjectInvitation(
   return (await subjectStep(db, deviceId, child, subjectCode, m, opts))?.board ?? null;
 }
 
-type SubjectOpts = FactsOpts & {
+/** `inviter`: speak with the draft mascot library (src/lib/inviter.ts); absent, today's words. */
+type HomeOpts = FactsOpts & { inviter?: Inviter };
+type SubjectOpts = HomeOpts & {
   topicIds?: readonly string[];
   notYetIds?: readonly string[];
 };
@@ -124,7 +149,10 @@ export async function subjectStep(
     if (isHoliday(facts.dayKind)) return null;
     const p = plan(facts, "subject", subjectCode);
     const steps = p.primary ? [p.primary, ...p.alternatives] : [];
-    const on = (ids?: readonly string[]) => steps.find((s) => ids?.includes(s.topicId));
+    // A next topic after a finished one is reached only through its own (last) place: a round on it
+    // never puts it before a memory check or teaching that is due (FD-0064, behaviour 4).
+    const on = (ids?: readonly string[]) =>
+      steps.find((s) => s.source !== "next_topic" && ids?.includes(s.topicId));
     const step = on(opts.notYetIds) ?? on(opts.topicIds) ?? steps[0];
     if (!step) return null;
     const topic = await topicForLearner(
@@ -137,10 +165,11 @@ export async function subjectStep(
       childView({ ...p, primary: step }),
       { title: topic.title, subjectName: topic.subject.name },
       m,
+      opts.inviter,
     );
     return { board, activity: step };
   } catch (error) {
-    console.error("subject invitation: left out", error);
+    logServerError(error, { event: "subject_invitation" });
     return null;
   }
 }
@@ -155,7 +184,7 @@ export async function homeBoard(
   deviceId: string,
   child: Child,
   m: HomeMessages,
-  opts: FactsOpts,
+  opts: HomeOpts,
 ): Promise<Board> {
   return (await homeInvitation(db, deviceId, child, m, opts)).board;
 }
@@ -170,7 +199,7 @@ export async function homeInvitation(
   deviceId: string,
   child: Child,
   m: HomeMessages,
-  opts: FactsOpts,
+  opts: HomeOpts,
 ): Promise<{ board: Board; activity: Candidate | null }> {
   const none = { board: boardFor(null, null, m), activity: null };
   try {
@@ -184,11 +213,16 @@ export async function homeInvitation(
       ? await topicForLearner(db, id, learnerOptions(child, opts.allowDraftContent))
       : null;
     return {
-      board: boardFor(view, topic && { title: topic.title, subjectName: topic.subject.name }, m),
+      board: boardFor(
+        view,
+        topic && { title: topic.title, subjectName: topic.subject.name },
+        m,
+        opts.inviter,
+      ),
       activity: topic ? p.primary : null,
     };
   } catch (error) {
-    console.error("intelligent home: falling back to the plain board", error);
+    logServerError(error, { event: "intelligent_home" });
     return none;
   }
 }

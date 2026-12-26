@@ -9,6 +9,7 @@ import { startCheckupAction, startStepAction } from "./actions";
 import { journeyCards } from "@/learning/engine/sitting";
 import { guardPlans } from "@/learning/engine/b51/guard";
 import { JourneyCardItem } from "../journey/JourneyCardItem";
+import sk from "@/components/sketch/sketch.module.css";
 import { BTN_PRIMARY, BTN_QUIET, IconTile, SOFT_SHADOW, type Tone } from "@/components/kids/ui";
 import {
   BookIcon,
@@ -52,6 +53,7 @@ export async function CheckupPanel({
   });
   if (!d) return null;
   const language = toLanguage(learner.language);
+  const sketch = getConfig().intelligentHome;
   const t = messagesFor(language).dx.ui;
   const j = journeyMessagesFor(language);
   // I3: skills the shared teaching engine teaches this child show one journey card instead of
@@ -95,14 +97,21 @@ export async function CheckupPanel({
 
   return (
     <section
-      className={`flex w-full flex-col gap-4 rounded-[28px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`}
+      className={
+        sketch
+          ? `${sk.card} flex w-full flex-col gap-4 text-left`
+          : `flex w-full flex-col gap-4 rounded-[28px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`
+      }
       aria-labelledby={`checkup-${topicId}`}
     >
       <div className="flex items-center gap-3">
         <IconTile tone="coral">
           <TargetIcon className="h-9 w-9" />
         </IconTile>
-        <h2 id={`checkup-${topicId}`} className="text-2xl font-black text-[#1b2540]">
+        <h2
+          id={`checkup-${topicId}`}
+          className={`font-black ${sketch ? "text-xl" : "text-2xl text-[#1b2540]"}`}
+        >
           {t.checkupTitle}
           {showTitle && <span className="block text-lg font-semibold">{showTitle}</span>}
         </h2>
@@ -119,7 +128,7 @@ export async function CheckupPanel({
             <p className="text-lg text-zinc-700">{t.checkupIntro}</p>
           )}
           <form action={startCheckupAction.bind(null, topicId)} className="w-full">
-            <button type="submit" className={hasNext ? BTN_QUIET : BTN_PRIMARY}>
+            <button type="submit" className={sketch ? sk.other : hasNext ? BTN_QUIET : BTN_PRIMARY}>
               {d.checkups.unfinished ? t.continueCheckup : t.startCheckup}
             </button>
           </form>
@@ -128,7 +137,7 @@ export async function CheckupPanel({
 
       {cards.length > 0 && (
         <div className="flex flex-col gap-3" data-testid="journey-cards">
-          <h3 className="text-xl font-extrabold text-[#1b2540]">{j.title}</h3>
+          <h3 className={`text-xl font-extrabold ${sketch ? "" : "text-[#1b2540]"}`}>{j.title}</h3>
           {cards.map((c) => (
             <JourneyCardItem key={c.skillId} card={c} topicId={topicId} language={language} />
           ))}
@@ -137,7 +146,9 @@ export async function CheckupPanel({
 
       {plans.length > 0 && (
         <div className="flex flex-col gap-3">
-          <h3 className="text-xl font-extrabold text-[#1b2540]">{t.nextSteps}</h3>
+          <h3 className={`text-xl font-extrabold ${sketch ? "" : "text-[#1b2540]"}`}>
+            {t.nextSteps}
+          </h3>
           {plans.map((p) => (
             <div key={p.skillId} className="flex flex-col gap-2">
               <p className="text-lg font-bold text-zinc-600">
@@ -153,6 +164,7 @@ export async function CheckupPanel({
                   className="absolute top-7 bottom-7 left-7 w-1 -translate-x-1/2 rounded-full bg-[#ece6d8]"
                   aria-hidden
                 />
+                {/* At the daily limit nothing more is offered here, as on the phone (question 435). */}
                 {p.steps.map((s) => {
                   const Icon = STEP_ICON[s.kind];
                   const label = stepLabel(s.kind, s.status, p.explanation);
@@ -170,11 +182,15 @@ export async function CheckupPanel({
                   );
                   return (
                     <li key={s.kind} className="relative">
-                      {s.status === "next" ? (
+                      {s.status === "next" && !d.checkups.dailyLimit ? (
                         <form action={startStepAction.bind(null, topicId, p.skillId, s.kind)}>
                           <button
                             type="submit"
-                            className={`ring-brand-teal flex min-h-16 w-full items-center gap-3 rounded-[22px] bg-white pr-3 text-left text-xl font-extrabold text-[#1b2540] ring-2 transition active:scale-[0.99] ${SOFT_SHADOW}`}
+                            className={
+                              sketch
+                                ? "flex min-h-16 w-full items-center gap-3 rounded-xl border-2 border-current bg-white pr-3 text-left text-xl font-extrabold active:scale-[0.99]"
+                                : `ring-brand-teal flex min-h-16 w-full items-center gap-3 rounded-[22px] bg-white pr-3 text-left text-xl font-extrabold text-[#1b2540] ring-2 transition active:scale-[0.99] ${SOFT_SHADOW}`
+                            }
                           >
                             {tile}
                             <span className="flex-1">{label}</span>

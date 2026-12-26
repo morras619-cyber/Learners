@@ -41,7 +41,9 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { startChosen } from "@/exams/centre";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
+import { formsFor } from "@/homework/forms";
 import { homeworkMessagesFor } from "@/i18n/homework";
+import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { REFERRED_SKILL, referredJourney } from "@/learning/planner/__fixtures__/referred";
 import * as tutor from "@/learning/tutor";
 import { setClassTopic } from "@/lib/class-topics";
@@ -532,6 +534,85 @@ describe("the Homework Helper on the phone", () => {
     expect((await json(ask(young, { do: "read", sum: "1/2 + 1/3" }))).say).toBe(
       homeworkMessagesFor("en").laterGrade,
     );
+  }, 120_000);
+
+  it("version 2: more kinds, the forms, a fresh sum and the repeat; an older app is refused kindly", async () => {
+    const kid = await child(7);
+    const six = await child(6);
+    const before = await kept();
+    const h = homeworkMessagesFor("en");
+    const page = await json(homeworkGet(get(kid.token)));
+    expect(page).toMatchObject({ version: 1, leftOver: true, forms: formsFor(7, "en") });
+    const story = "#story-share:96:4:each"; // 24
+    for (const sum of [story, "3 - 8", "#compare:0,7:0,65"]) {
+      for (const body of [
+        { do: "read", sum },
+        { do: "example", sum },
+        { do: "answer", sum, answer: "1", tries: 0 },
+      ])
+        expect(await json(ask(kid, body))).toEqual({
+          version: 1,
+          ok: false,
+          say: h.problem.not_yet,
+        });
+      expect(await json(ask(kid, { do: "read", sum, version: 2 }))).toMatchObject({ ok: true });
+    }
+    // A new kind with an answer box every app has is there for all of them, in the old shape.
+    expect(await json(ask(kid, { do: "read", sum: "3 + 4 × 2" }))).toEqual({
+      version: 1,
+      ok: true,
+      shown: "3 + 4 × 2",
+      answer: "whole",
+    });
+    // Taking away in Grade 7: a − button in a newer app, the plain box an older app always had.
+    for (const [version, answer] of [
+      [1, "whole"],
+      [2, "integer"],
+    ] as const)
+      expect(
+        await json(
+          ask(kid, { do: "read", sum: "500 - 248", ...(version === 2 ? { version } : {}) }),
+        ),
+      ).toMatchObject({
+        ok: true,
+        answer,
+      });
+    expect(
+      await json(ask(kid, { do: "answer", sum: "500 - 248", answer: "252", tries: 0 })),
+    ).toMatchObject({ ok: true, status: "right" });
+    // Grade 7 has no topic of its own with word sums, so none is named there.
+    const repeated = { do: "answer", sum: story, answer: "÷ 23", tries: 0, version: 2, missed: 2 };
+    expect(await json(ask(kid, repeated))).toMatchObject({ status: "wrong", repeat: null });
+    const said: unknown[] = [];
+    const v2 = async (body: object) => {
+      const r = await json(ask(six, { ...body, version: 2 }));
+      said.push(r);
+      return r;
+    };
+    expect(await v2({ do: "read", sum: story })).toMatchObject({
+      answer: "story",
+      kind: "story-share",
+    });
+    const example = await v2({ do: "example", sum: story });
+    expect(example).toMatchObject({ topic: { id: expect.any(String) }, lesson: null });
+    expect(example.steps[0].scene.kind).toBe("lines");
+    const wrong = { do: "answer", sum: story, answer: "÷ 23", tries: 0 };
+    expect(await v2(wrong)).toMatchObject({ status: "wrong", repeat: null });
+    expect(await v2({ ...wrong, missed: 1 })).toMatchObject({ repeat: null });
+    expect(await v2({ ...wrong, missed: 2 })).toMatchObject({
+      repeat: { say: homeworkKindsFor("en").repeat, topic: example.topic },
+    });
+    const { fresh } = await v2({ do: "fresh", sum: story, seen: [example.prompt] });
+    expect(fresh).toMatchObject({ answer: "story", shown: expect.any(String) });
+    expect(await v2({ do: "read", sum: fresh.sum })).toMatchObject({ shown: fresh.shown });
+    expect(JSON.stringify(said.filter((_, i) => i !== 1))).not.toMatch(/÷ ?24\b/);
+    expect(await kept()).toEqual(before);
+    for (const body of [
+      { do: "read", sum: "1+1", version: 3 },
+      { do: "fresh", sum: "1+1" },
+      { do: "answer", sum: "1+1", answer: "2", tries: 0, missed: -1 },
+    ])
+      expect((await ask(kid, body)).status).toBe(400);
   }, 120_000);
 
   it("wrong requests are refused; only where drafts may be shown", async () => {

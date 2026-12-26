@@ -8,6 +8,7 @@ import { messagesFor } from "@/i18n";
 import { homeworkMessagesFor } from "@/i18n/homework";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
+import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { HomeworkDesk } from "./HomeworkDesk";
 
@@ -31,11 +32,7 @@ async function Homework() {
         <HomeworkDesk
           language={learner.language}
           grade={learner.gradeNumber}
-          buddy={{
-            avatarKey: learner.avatarKey,
-            hat: learner.outfitHat,
-            background: learner.outfitBackground,
-          }}
+          buddy={buddyOf(learner)}
         />
       </div>
     </SketchPage>

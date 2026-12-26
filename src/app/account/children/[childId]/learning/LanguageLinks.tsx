@@ -13,7 +13,7 @@ export function LanguageLinks({ language, href }: { language: ParentLanguage; hr
   return (
     <nav
       aria-label={pageWords(language).languageLabel}
-      className="flex items-center gap-4 text-base"
+      className="flex flex-wrap items-center gap-x-4 text-base"
       data-testid="page-language"
     >
       <span>{pageWords(language).languageLabel}:</span>
