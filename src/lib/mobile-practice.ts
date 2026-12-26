@@ -26,11 +26,11 @@ import {
   startPractice,
   submitAnswer,
   submitHelp,
-  tutorExample,
   SHORT_SESSION_LENGTH,
   SESSION_LENGTH,
   type HelpView,
 } from "@/practice/session";
+import { showMeHow } from "@/practice/show-me-how";
 import {
   quickSubjects,
   startMastery,
@@ -482,7 +482,9 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
-  const example = await tutorExample(getDb(), auth.session.learner.id, sessionId);
+  const example = await showMeHow(getDb(), auth.session.learner.id, sessionId, {
+    drafts: getConfig().allowDraftContent,
+  });
   if (!example) return mobileJson({ error: "not_available" }, 404);
   return mobileJson({ version: VERSION, ...example });
 }

@@ -11,10 +11,10 @@ import {
   startPractice,
   submitAnswer,
   submitHelp,
-  tutorExample,
   type AnswerResult,
   type HelpResult,
 } from "@/practice/session";
+import { showMeHow } from "@/practice/show-me-how";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
 
@@ -95,8 +95,8 @@ export async function answerAction(input: z.infer<typeof AnswerInput>): Promise<
 export async function tutorExampleAction(sessionId: string) {
   const { learner } = await requireChild();
   if (typeof sessionId !== "string" || sessionId.length > 64) return null;
-  // tutorExample checks the session belongs to THIS child.
-  return tutorExample(getDb(), learner.id, sessionId);
+  // showMeHow checks the session belongs to THIS child.
+  return showMeHow(getDb(), learner.id, sessionId, { drafts: getConfig().allowDraftContent });
 }
 
 const HelpInput = z.object({

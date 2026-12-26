@@ -1,0 +1,188 @@
+/**
+ * Put numbers in order. Bigger numbers: count the digits; same length: compare from the left, and
+ * the first digit that differs decides. Up to 20: the counting order. Second way: a number line
+ * (or bars).
+ */
+import { randomInt, shuffle } from "../numbers";
+import { placesOf } from "../place-names";
+import type { Scene, Step } from "../tutor";
+import { biggest, cap, f, line, list, lines, say, search, tok, upTo } from "./kit";
+import type { HowTo, Setting } from "./kit";
+
+/** The child's own numbers, in an order that is neither up nor down. */
+function ownNumbers(choices: string[] | undefined): number[] {
+  const up = (choices?.[0] ?? "")
+    .split(", ")
+    .map((x) => Number(x.replace(/\D/g, "")))
+    .sort((a, b) => a - b);
+  return up.length < 3 ? [] : [up[1], ...up.slice(2), up[0]];
+}
+
+/** Lined up under each other, units under units (a chart, or spaces as wide as a digit). */
+function ownScene(nums: number[], names: number): Scene {
+  if (nums.length === 0) return lines();
+  const longest = Math.max(...nums.map((n) => String(n).length));
+  return longest <= Math.min(6, names)
+    ? { kind: "chart", numbers: nums }
+    : lines(...nums.map((n) => [tok(lined(n, f(Math.max(...nums)).length))]));
+}
+const lined = (n: number, width: number) => f(n).padStart(width, "\u2007");
+
+/**
+ * `low` and `high` have the same number of digits. `at` = how many digits from the left are the
+ * same; the digit after them decides. The digits after it point the other way where they can, so
+ * a child sees that they do not matter.
+ */
+export type OrderNumbers = { short: number; low: number; high: number; at: number };
+
+export function pickNumbers(
+  digits: number,
+  max: number,
+  rng: () => number,
+  taken: number[],
+): OrderNumbers | null {
+  return search(() => {
+    const at = randomInt(rng, 1, Math.min(2, digits - 1));
+    const same = Array.from({ length: at }, () => randomInt(rng, 1, 9));
+    const lowDigit = randomInt(rng, 2, 5);
+    const highDigit = randomInt(rng, lowDigit + 3, 8);
+    const after = digits - at - 1;
+    const build = (d: number, lo: number, hi: number) =>
+      Number([...same, d, ...Array.from({ length: after }, () => randomInt(rng, lo, hi))].join(""));
+    const low = build(lowDigit, 6, 9);
+    const high = build(highDigit, 1, 4);
+    const short = randomInt(rng, digits === 2 ? 4 : 8 * 10 ** (digits - 2), 10 ** (digits - 1) - 1);
+    if (high > max || [short, low, high].some((n) => taken.includes(n))) return null;
+    return { short, low, high, at };
+  });
+}
+
+function byDigits(s: Setting, up: boolean, own: number[]): HowTo | null {
+  const { m, rng } = s;
+  const o = s.h.order;
+  const digits = Math.min(4, String(Math.max(...own)).length);
+  const picked = pickNumbers(digits, biggest(s.params, 9999), rng, own);
+  if (!picked) return null;
+  const { short, low, high, at } = picked;
+  const names = placesOf(m);
+  const chart = (numbers: number[], highlight?: number): Scene => ({
+    kind: "chart",
+    numbers,
+    highlight,
+  });
+  const pair = shuffle(rng, [low, high]);
+  const top = digits - 1;
+  const place = top - at;
+  const digit = (n: number) => String(n)[at];
+  const sorted = up ? [short, low, high] : [high, low, short];
+  const shown = [pair[0], short, pair[1]];
+
+  const steps: Step[] = [
+    say(o.count, chart(shown)),
+    say(o.shorter(f(short), names[top]), chart(shown, top)),
+    say(o.left(digits), chart(pair, top)),
+    ...Array.from({ length: at }, (_, i) =>
+      say(o.tie(cap(names[top - i]), String(low)[i]), chart(pair, top - i)),
+    ),
+    say(o.ask(cap(names[place]), digit(pair[0]), digit(pair[1]), up), chart(pair, place)),
+    say(
+      o.decide(digit(low), digit(high), names[place], f(up ? low : high), up),
+      chart(pair, place),
+    ),
+    say(o.write(up), lines(...sorted.map((n) => [tok(n, "answer")]))),
+    say(o.yours, ownScene(own, names.length)),
+  ];
+
+  // The number line: from the shared beginning to the next round number.
+  const span = 10 ** (place + 1);
+  const from = Math.floor(low / span) * span;
+  const roundOf = (n: number) => Math.floor(n / 10 ** place) * 10 ** place;
+  const ruler = (at: number[], round?: number): Scene => ({
+    kind: "ruler",
+    from,
+    to: from + span,
+    marks: [
+      { at: from, label: f(from), tone: "muted" },
+      { at: from + span, label: f(from + span), tone: "muted" },
+      ...(round === undefined ? [] : [{ at: round, label: f(round), tone: "muted" as const }]),
+      ...at.map((n, i) => ({
+        at: n,
+        label: f(n),
+        tone: i === at.length - 1 ? ("answer" as const) : ("units" as const),
+      })),
+    ],
+  });
+  const walk = (n: number) =>
+    place === 0
+      ? o.walkOnes(f(from), digit(n), f(n))
+      : o.walk(f(from), digit(n), names[place], f(n));
+  const another: Step[] = [
+    say(o.line, ruler([])),
+    say(walk(low), ruler([low], place > 0 ? roundOf(low) : undefined)),
+    say(walk(high), ruler([low, high], place > 0 ? roundOf(high) : undefined)),
+    say(o.further(f(high)), ruler([low, high])),
+    say(
+      o.farLeft(f(short), f(from)),
+      lines([tok(short, "answer"), tok("…", "muted"), tok(from, "muted")]),
+    ),
+    say(o.write(up), lines(...sorted.map((n) => [tok(n, "answer")]))),
+    say(o.yoursLine(up), ownScene(own, 0)),
+  ];
+  return {
+    prompt: `${s.own.prompt}\n${list(shown)}`,
+    answer: list(sorted),
+    steps,
+    another,
+  };
+}
+
+function byCounting(s: Setting, up: boolean, own: number[]): HowTo | null {
+  const o = s.h.order;
+  const max = Math.min(20, biggest(s.params, 10));
+  const picked = search(() => {
+    const three = shuffle(s.rng, upTo(1, max)).slice(0, 3);
+    return three.length === 3 && !three.every((n) => own.includes(n)) ? three : null;
+  });
+  if (!picked) return null;
+  const [a, b, c] = [...picked].sort((x, y) => x - y);
+  const shown = [b, c, a];
+  const all = upTo(0, Math.min(max, c + 1));
+  const track = (upToHere: number, marked: number[]): Scene =>
+    lines(
+      all.map((n) => tok(n, marked.includes(n) ? "answer" : n <= upToHere ? "plain" : "muted")),
+    );
+  const sorted = up ? [a, b, c] : [c, b, a];
+  const write = say(o.write(up), line(list(sorted)));
+  const unit = c > 10 ? 2 : 1;
+  const bars = (...nums: number[]): Scene => ({
+    kind: "visual",
+    visual: { kind: "bars", bars: nums.map((n) => ({ label: f(n), length: n / unit })) },
+  });
+  return {
+    prompt: `${s.own.prompt}\n${list(shown)}`,
+    answer: list(sorted),
+    steps: [
+      say(o.say(f(a), f(b), f(c)), track(0, [])),
+      say(o.first(f(a)), track(a, [a])),
+      say(o.then(f(b)), track(b, [a, b])),
+      say(o.last(f(c)), track(c, [a, b, c])),
+      write,
+      say(o.yoursSay, lines(own.map((n) => tok(n)))),
+    ],
+    another: [
+      say(o.bars, bars(...shown)),
+      say(o.shortest(f(a)), bars(a, b, c)),
+      say(o.longest(f(c)), bars(a, b, c)),
+      write,
+      say(o.yoursBars, lines(own.map((n) => tok(n)))),
+    ],
+  };
+}
+
+export function howToOrder(s: Setting): HowTo | null {
+  const up = s.own.prompt === s.m.mq.orderUp;
+  if (!up && s.own.prompt !== s.m.mq.orderDown) return null;
+  const own = ownNumbers(s.own.choices);
+  if (own.length === 0) return null;
+  return Math.max(...own) <= 20 ? byCounting(s, up, own) : byDigits(s, up, own);
+}

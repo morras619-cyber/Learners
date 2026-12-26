@@ -10,6 +10,7 @@
 import { placeShortOf } from "@/practice/place-names";
 import { useEffect, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
+import { howToMessagesFor } from "@/i18n/how-to";
 import { formatNumber as f } from "@/practice/numbers";
 import type { Scene, Step, Token, Tone } from "@/practice/tutor";
 import { Buddy } from "./Buddy";
@@ -333,7 +334,8 @@ export type TutorBuddy = { avatarKey: string; hat: string | null; background: st
 export function Tutor({
   heading,
   prompt,
-  steps,
+  steps: firstWay,
+  another,
   buddy,
   language,
   onClose,
@@ -343,11 +345,16 @@ export function Tutor({
   language: string;
   prompt: string;
   steps: Step[];
+  /** The same example worked in a different way (draft lessons, src/practice/how-to). */
+  another?: Step[];
   buddy: TutorBuddy;
   onClose: () => void;
 }) {
   const m = messagesFor(language);
   const ui = m.tutorUi;
+  const howTo = howToMessagesFor(language);
+  const [second, setSecond] = useState(false);
+  const steps = second && another ? another : firstWay;
   const [i, setI] = useState(0);
   const [round, setRound] = useState(0); // restarts the animations on "Watch again"
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -450,6 +457,20 @@ export function Tutor({
             </div>
           </div>
 
+          {last && another && (
+            <button
+              type="button"
+              onClick={() => {
+                setSecond((x) => !x);
+                setI(0);
+                setRound((r) => r + 1);
+              }}
+              className={BTN_QUIET}
+            >
+              {second ? howTo.firstWay : howTo.anotherWay}
+            </button>
+          )}
+
           <div className="mt-auto grid grid-cols-2 gap-3">
             {last ? (
               <>
@@ -481,9 +502,10 @@ export function Tutor({
                   ref={nextRef}
                   type="button"
                   onClick={() => setI((n) => n + 1)}
-                  className={BTN_PRIMARY}
+                  // "Volgende" is longer than "Next": keep the word whole on a small phone.
+                  className={`${BTN_PRIMARY} gap-2! px-2! whitespace-nowrap`}
                 >
-                  {ui.next} <ArrowRight className="h-6 w-6" />
+                  {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
                 </button>
               </>
             )}

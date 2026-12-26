@@ -73,7 +73,7 @@ type Done = {
   finished: boolean;
 };
 
-type Lesson = { heading: string; prompt: string; steps: Step[] };
+type Lesson = { heading: string; prompt: string; steps: Step[]; another?: Step[] };
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
 
@@ -163,7 +163,7 @@ export function QuestionCard(props: Props) {
   function showExample() {
     lessonSend.send(async () => {
       const ex = await tutorExampleAction(sessionId);
-      if (ex) setLesson({ heading: m.tutorUi.example, prompt: ex.prompt, steps: ex.steps });
+      if (ex) setLesson({ heading: m.tutorUi.example, ...ex });
     });
   }
   const opened = useRef(false);
@@ -701,6 +701,7 @@ export function QuestionCard(props: Props) {
           heading={lesson.heading}
           prompt={lesson.prompt}
           steps={lesson.steps}
+          another={lesson.another}
           buddy={buddy}
           language={props.language}
           onClose={() => setLesson(null)}
