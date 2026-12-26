@@ -130,13 +130,13 @@ export async function showMeHow(
       : draft.lesson;
   if (!lesson) {
     const same = draft.fresh();
-    return { ...same, handsOn: handsOn(same.steps, grade, !!same.another, answer) };
+    return { ...same, handsOn: handsOn(same.steps, grade, !!same.another, answer, same.another) };
   }
   return {
     prompt: lesson.prompt,
     steps: lesson.steps,
     another: lesson.another,
-    handsOn: handsOn(lesson.steps, grade, true, answer),
+    handsOn: handsOn(lesson.steps, grade, true, answer, lesson.another),
     ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}),
   };
 }

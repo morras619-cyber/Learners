@@ -2,6 +2,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
 
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
+vi.mock("@/db/learner-db", () => ({ getLearnerDb: () => ({}) }));
 vi.mock("@/lib/child-session", () => ({ getDeviceToken: async () => "device" }));
 vi.mock("@/lib/family-device", () => ({ childLogin: vi.fn(), endLearnerSession: vi.fn() }));
 

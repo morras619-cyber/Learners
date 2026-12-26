@@ -1,0 +1,487 @@
+"use client";
+
+/**
+ * "Show me how" for the subjects outside maths and languages (DRAFT, src/practice/subjects). The child
+ * runs a circuit or reads a drawn map: decides, sees what happens, hears why, and does a new one alone.
+ * It looks and works like TutorDo.tsx: one bubble, one board, one thing to do.
+ *
+ * Nothing a child does here is sent, stored or marked. A wrong tap says what to look at; after a second
+ * one the lesson shows and explains it. "Show me" does the step for the child, so there is always a
+ * way on. Grade 7: no character.
+ */
+import { useEffect, useRef, useState } from "react";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { messagesFor } from "@/i18n";
+import { doItMessagesFor } from "@/i18n/do-it";
+import { howToMessagesFor } from "@/i18n/how-to";
+import { toLanguage } from "@/i18n/languages";
+import { sceneLines } from "@/practice/subjects/in-words";
+import { next, type TownScene } from "@/practice/subjects/town";
+import type { Do, Scene, Spot, SubjectStep } from "@/practice/subjects/types";
+import { AF } from "@/practice/subjects/words-af";
+import { EN } from "@/practice/subjects/words-en";
+import type { WordLessonView } from "@/practice/words/open";
+import { ArrowLeft, ArrowRight, Close } from "./icons";
+import { ScenePic, sizeOf, spotOf } from "./SubjectPics";
+import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
+
+/** A small phone: everything a little closer together, still 48 px to tap. */
+const SHORT = "[@media(max-height:700px)]:min-h-12! [@media(max-height:700px)]:text-xl!";
+const KEY =
+  "min-h-12 rounded-[16px] bg-white px-3 py-1.5 leading-snug font-bold text-[#1b2540] shadow-[0_3px_0_#d9d4ec] ring-2 ring-[#d9d4ec] active:translate-y-0.5 disabled:active:translate-y-0";
+
+type Subject = NonNullable<WordLessonView["subject"]>;
+type Walked = { at: string; trail: string[] };
+
+export function SubjectTutor({
+  lesson,
+  language,
+  onClose,
+}: {
+  lesson: WordLessonView & { subject: Subject };
+  /** The child's own language, for the buttons. The lesson is in the language of the question. */
+  language: string;
+  onClose: () => void;
+}) {
+  const { subject, language: lang } = lesson;
+  const ui = messagesFor(language).tutorUi;
+  const words = doItMessagesFor(language);
+  const howTo = howToMessagesFor(language);
+  const own = lang === "af" ? AF : EN;
+  const older = subject.grade >= 7;
+
+  const [second, setSecond] = useState(false);
+  const steps: SubjectStep[] = second && subject.another ? subject.another : subject.steps;
+  const [i, setI] = useState(0);
+  const [done, setDone] = useState(false);
+  const [reply, setReply] = useState<string | null>(null);
+  const [tried, setTried] = useState<string[]>([]);
+  /** The guess before the test; how far along the places; where on the map. */
+  const [guess, setGuess] = useState<number | null>(null);
+  const [frame, setFrame] = useState(0);
+  const [walked, setWalked] = useState<Walked | null>(null);
+  /** Counts what was said, so the same words are read out again. */
+  const [said, setSaid] = useState(0);
+
+  const step = steps[i];
+  const act: Do | undefined = step.do;
+  const last = i === steps.length - 1;
+  const doing = !!act && !done;
+  const lastFrame = act?.kind === "trace" ? act.frames[act.frames.length - 1] : undefined;
+
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const card = useRef<HTMLDivElement>(null);
+  // The keyboard goes where the work is: the first thing to tap, then the way on.
+  useEffect(() => {
+    if (!doing) nextRef.current?.focus({ preventScroll: true });
+    else
+      card.current
+        ?.querySelector<HTMLButtonElement>("[data-act]:not(:disabled)")
+        ?.focus({ preventScroll: true });
+  }, [i, doing, second]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  function go(to: number, way = second) {
+    setSecond(way);
+    setI(to);
+    setDone(false);
+    setReply(null);
+    setTried([]);
+    setGuess(null);
+    setFrame(0);
+    setWalked(null);
+  }
+  const say = (text: string | null) => {
+    setReply(text);
+    setSaid((n) => n + 1);
+  };
+  function finish(text: string | null = null) {
+    setDone(true);
+    say(text);
+  }
+  /** Not this one: say what to look at. The second time, show it and explain. */
+  function no(id: string, why: string) {
+    if (tried.length > 0 && !tried.includes(id)) return finish();
+    setTried((t) => [...t, id]);
+    say(why);
+  }
+  function tapSpot(s: Spot) {
+    if (act?.kind === "spots") return s.id === act.right ? finish() : no(s.id, s.reply);
+    if (act?.kind !== "trace") return;
+    const now = act.frames[frame];
+    if (s.id !== now.tap) return say(s.reply);
+    setFrame(frame + 1);
+    if (frame + 1 === act.frames.length) finish(now.say);
+    else say(now.say);
+  }
+  function walk(dir: "N" | "E" | "S" | "W") {
+    if (act?.kind !== "walk" || step.scene?.kind !== "town") return;
+    const from = walked ?? { at: step.scene.walker!, trail: step.scene.trail ?? [] };
+    const to = next(from.at, dir);
+    if (!to) return say(act.edge);
+    setWalked({ at: to, trail: [...from.trail, to] });
+    if (to === act.goal) finish();
+    else say(act.at[to]);
+  }
+
+  const bubble = reply ?? (done ? (step.say ?? lastFrame?.say ?? step.ask) : step.ask);
+  const scene: Scene | undefined = !step.scene
+    ? undefined
+    : act?.kind === "trace" && (done || frame > 0)
+      ? done
+        ? lastFrame!.scene
+        : act.frames[frame - 1].scene
+      : done
+        ? (step.after ?? step.scene)
+        : walked
+          ? { ...(step.scene as TownScene), walker: walked.at, trail: walked.trail }
+          : step.scene;
+  const spots = doing && (act.kind === "spots" || act.kind === "trace") ? act.spots : [];
+  const part = !act ? words.you : step.alone ? own.alone : words.together;
+  const note = step.note?.always ?? (done ? step.note?.after : undefined);
+  const options = act?.kind === "pick" || act?.kind === "guess" ? act.options : null;
+  const short = !!options && Math.max(...options.map((o) => o.text.length)) <= 14;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="subject-tutor-title"
+      data-testid="subject-tutor"
+      data-kind={subject.kind}
+      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-[#0b3f3b]/60"
+    >
+      <div
+        ref={card}
+        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+      >
+        <div className="bg-brand-teal flex items-center gap-2 px-4 py-1.5 text-white">
+          <h2 id="subject-tutor-title" className="min-w-0 flex-1 text-left leading-tight">
+            <span
+              className={`block text-base font-bold text-white/85 ${act ? "[@media(max-height:600px)]:sr-only" : ""}`}
+            >
+              <span className="sr-only">{ui.title} </span>
+              {act ? ui.example : ui.yourQuestion}
+              <span className="sr-only">: </span>
+            </span>
+            {act && (
+              <span lang={lang} className="block text-xl font-extrabold">
+                {subject.prompt}
+              </span>
+            )}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={ui.close}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 active:bg-white/20"
+          >
+            <Close className="h-6 w-6" />
+          </button>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5">
+          <div className="flex items-center gap-3">
+            <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
+              {part}
+            </p>
+            <div className="flex h-2 flex-1 gap-1" aria-hidden>
+              {steps.map((_, k) => (
+                <span
+                  key={k}
+                  className={`flex-1 rounded-full ${k <= i ? "bg-brand-teal" : "bg-[#e0dacb]"}`}
+                />
+              ))}
+            </div>
+            <p className="sr-only" data-testid="tutor-step">
+              {ui.stepOf(i + 1, steps.length)}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1">
+            {!older && (
+              <Mascot className="h-14 w-14 shrink-0 [@media(max-height:700px)]:h-12 [@media(max-height:700px)]:w-12" />
+            )}
+            <div aria-live="polite" aria-atomic lang={lang} className="min-w-0 flex-1">
+              <p
+                key={`${second}-${i}-${said}-${done}`}
+                data-testid="tutor-says"
+                data-state={done ? "say" : tried.length > 0 ? "look-again" : "ask"}
+                className={`text-left text-lg leading-snug font-bold text-[#1b2540] ${
+                  older
+                    ? "border-brand-teal border-l-4 bg-white px-3 py-2"
+                    : `tutor-pop rounded-[20px] bg-white px-3 py-2 ring-1 ${SOFT_SHADOW} ${
+                        !done && tried.length > 0 ? "ring-[#ffc83d]" : "ring-black/5"
+                      }`
+                }`}
+              >
+                {bubble}
+              </p>
+              {scene && (
+                <p className="sr-only" data-testid="tutor-picture-words">
+                  {sceneLines(scene, lang).join(" ")}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {scene ? (
+            <Board scene={scene} lang={lang} older={older}>
+              {spots.map((s) => {
+                const box = spotOf(scene, s.id);
+                const { w, h } = sizeOf(scene);
+                const off = tried.includes(s.id);
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    data-act
+                    data-spot={s.id}
+                    aria-label={s.label}
+                    onClick={() => tapSpot(s)}
+                    className={`absolute rounded-xl focus-visible:outline-4 focus-visible:outline-[#5b4fcf] active:bg-yellow-200/50 ${
+                      off
+                        ? "border-[3px] border-[#c2410c]"
+                        : box.quiet
+                          ? ""
+                          : "border-2 border-dashed border-[#5b4fcf]/60"
+                    }`}
+                    style={{
+                      left: `${(box.x / w) * 100}%`,
+                      top: `${(box.y / h) * 100}%`,
+                      width: `${(box.w / w) * 100}%`,
+                      height: `${(box.h / h) * 100}%`,
+                    }}
+                  />
+                );
+              })}
+            </Board>
+          ) : (
+            <div
+              lang={lang}
+              data-testid="own-question"
+              className={`flex flex-1 flex-col justify-center gap-2 bg-white p-4 text-[#1b2540] ring-1 ring-black/5 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
+            >
+              <p
+                className={`text-center leading-snug font-extrabold ${subject.question.length > 90 ? "text-lg" : "text-2xl"}`}
+              >
+                {subject.question}
+              </p>
+              {subject.choices.length > 0 && (
+                <ul className="flex flex-col gap-1.5 [@media(max-height:600px)]:hidden">
+                  {subject.choices.map((c) => (
+                    <li
+                      key={c}
+                      className="rounded-xl bg-[#f3f4f8] px-3 py-1.5 text-center text-base leading-snug font-bold"
+                    >
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+          {note && (
+            <p
+              lang={lang}
+              data-testid="tutor-note"
+              className="px-1 text-center text-base leading-tight font-semibold text-[#4a5573]"
+            >
+              {note}
+            </p>
+          )}
+
+          {options && (
+            <div
+              lang={lang}
+              role="group"
+              aria-label={words.choose}
+              className={`grid gap-2 ${short ? "grid-cols-2" : "grid-cols-1"}`}
+            >
+              {options.map((o, k) => {
+                const right = done && act?.kind === "pick" && k === act.right;
+                const off = tried.includes(String(k));
+                const mine = guess === k;
+                return (
+                  <button
+                    key={o.text}
+                    type="button"
+                    data-act
+                    aria-pressed={act?.kind === "guess" ? mine : undefined}
+                    disabled={done || off}
+                    onClick={() => {
+                      if (act?.kind === "guess") setGuess(k);
+                      else if (act?.kind === "pick" && k === act.right) finish();
+                      else no(String(k), o.reply);
+                    }}
+                    className={`${KEY} text-lg max-[350px]:text-base ${
+                      short && options.length === 3 && k === 2 ? "col-span-2" : ""
+                    } ${
+                      right
+                        ? "ring-brand-teal! bg-yellow-100!"
+                        : mine
+                          ? "bg-yellow-100! ring-[#5b4fcf]!"
+                          : off || done
+                            ? "opacity-55"
+                            : ""
+                    }`}
+                  >
+                    {right && <span aria-hidden>✓ </span>}
+                    {o.text}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+          {act?.kind === "walk" && doing && (
+            <div className="grid grid-cols-3 gap-2" lang={lang}>
+              {act.buttons.map((b) => (
+                <button
+                  key={b.dir}
+                  type="button"
+                  data-act
+                  data-walk={b.dir}
+                  aria-label={b.label}
+                  onClick={() => walk(b.dir)}
+                  className={`${KEY} text-2xl font-extrabold ${
+                    {
+                      N: "col-start-2",
+                      W: "col-start-1 row-start-2",
+                      S: "row-start-2",
+                      E: "row-start-2",
+                    }[b.dir]
+                  } ${{ N: "", W: "", S: "col-start-2", E: "col-start-3" }[b.dir]}`}
+                >
+                  {b.letter}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {last && subject.another && (
+            <button
+              type="button"
+              onClick={() => go(0, !second)}
+              className={`${BTN_QUIET} ${SHORT}`}
+            >
+              {second ? howTo.firstWay : howTo.anotherWay}
+            </button>
+          )}
+
+          {/* Always in sight: a long step scrolls behind the buttons. */}
+          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-2.5 max-[350px]:-mx-1.5">
+            {last ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => go(0)}
+                  className={`${BTN_QUIET} ${SHORT} flex-1`}
+                >
+                  {ui.again}
+                </button>
+                <button
+                  ref={nextRef}
+                  type="button"
+                  onClick={onClose}
+                  className={`${BTN_DONE} ${SHORT} flex-1 px-2! whitespace-nowrap`}
+                >
+                  {ui.done}
+                </button>
+              </>
+            ) : (
+              <>
+                {i > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => go(i - 1)}
+                    aria-label={ui.back}
+                    className={`${BTN_QUIET} ${SHORT} w-16! shrink-0 px-0!`}
+                  >
+                    <ArrowLeft className="h-7 w-7" />
+                  </button>
+                )}
+                {!doing ? (
+                  <button
+                    ref={nextRef}
+                    type="button"
+                    onClick={() => go(i + 1)}
+                    className={`${BTN_PRIMARY} ${SHORT} whitespace-nowrap`}
+                  >
+                    {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
+                  </button>
+                ) : act.kind === "guess" && guess !== null ? (
+                  <button
+                    type="button"
+                    data-testid="run"
+                    onClick={() => finish(act.options[guess].reply)}
+                    className={`${BTN_PRIMARY} ${SHORT}`}
+                  >
+                    <span lang={lang}>{act.run}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => finish()}
+                    data-testid="act-show-me"
+                    className={`${BTN_QUIET} ${SHORT}`}
+                  >
+                    {words.showMe}
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+        {/* This window covers the page's own notice. */}
+        <PrototypeBanner language={toLanguage(language)} compact />
+      </div>
+    </div>
+  );
+}
+
+/** The picture gets the room that is left, never more; the places to tap lie exactly over it. */
+function Board({
+  scene,
+  lang,
+  older,
+  children,
+}: {
+  scene: Scene;
+  lang: "en" | "af";
+  older: boolean;
+  children: React.ReactNode;
+}) {
+  const { w, h } = sizeOf(scene);
+  return (
+    <div
+      data-testid="tutor-scene"
+      className={`flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media(max-height:600px)]:min-h-36 [@media(max-height:700px)]:min-h-32 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
+    >
+      <div
+        className="flex min-h-0 flex-1 items-center justify-center"
+        style={{ containerType: "size" }}
+      >
+        <div
+          className="relative"
+          style={{
+            width: `min(100cqw, ${((100 * w) / h).toFixed(3)}cqh)`,
+            aspectRatio: `${w} / ${h}`,
+          }}
+        >
+          <svg
+            viewBox={`0 0 ${w} ${h}`}
+            aria-hidden
+            className="block h-full w-full overflow-visible"
+          >
+            <ScenePic scene={scene} lang={lang} />
+          </svg>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}

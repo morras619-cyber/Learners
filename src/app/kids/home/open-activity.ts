@@ -1,6 +1,6 @@
 import "server-only";
 import { redirect } from "next/navigation";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import type { Candidate } from "@/learning/planner/types";
 import type { TutorStep } from "@/learning/tutor";
 import type { requireChild } from "@/lib/child-session";
@@ -39,7 +39,14 @@ export async function openActivity(learner: Learner, activity: Candidate) {
   if (activity.source === "difficulty") return startWithLessonAction(activity.topicId);
   if (activity.source === "look_back") return startMemoryAction(activity.subjectCode);
   // A class topic or a coming test: one ordinary practice round on the topic.
-  if (await hasPracticeQuestions(getDb(), learner, activity.topicId, getConfig().allowDraftContent))
+  if (
+    await hasPracticeQuestions(
+      getLearnerDb(),
+      learner,
+      activity.topicId,
+      getConfig().allowDraftContent,
+    )
+  )
     return startPracticeAction(activity.topicId);
   redirect(topicPage);
 }

@@ -7,6 +7,7 @@
  * where the other page says "Getting there". Its numbers stay, in the fold. No rule is changed.
  */
 import type { ReactNode } from "react";
+import { BeforeAfter } from "@/components/parent/ParentCharts";
 import { displayTitle } from "@/components/kids/title";
 import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import type { Group, ParentProgress } from "@/dashboard/parent-progress";
@@ -14,11 +15,12 @@ import { RULES } from "@/diagnosis/evidence";
 import type { SkillWord } from "@/diagnosis/progression";
 import type { TopicDiagnosis } from "@/diagnosis/report";
 import type { CheckupWords } from "@/i18n/parent/checkup";
+import { storyWords } from "@/i18n/parent/story";
 import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import { calmWords, shortDate } from "../progress/calm-words";
 import { Fold } from "../progress/Fold";
 import { overviewWords } from "../progress/overview-words";
-import { card, InThePlan, NextLine, Sign } from "../progress/ProgressParts";
+import { card, GroupPicture, InThePlan, NextLine, Sign } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
 
 const FROM_CHECKUP: Record<SkillWord, Group> = {
@@ -80,6 +82,13 @@ function Topic({
   );
   const workOnNext = notKnown ? null : d.workOnNext;
   const answered = skills.filter(({ s }) => s.evidence.answers > 0);
+  const story = storyWords(p.language);
+  // What went back is shown first: it is never left behind the fold.
+  const order = ["went_back", "improved", "no_clear_change"];
+  const changed = skills
+    .map(({ s }) => s)
+    .filter((s) => s.change)
+    .sort((a, b) => order.indexOf(a.change!.word) - order.indexOf(b.change!.word));
   const plans = d.plans.filter((x) => !inJourney.has(x.skillId));
   return (
     <section className={card} aria-labelledby={`t-${d.topic.id}`} data-testid="checkup-topic">
@@ -99,23 +108,52 @@ function Topic({
           {w.group.unknown}. {overviewWords(p.language).few}
         </p>
       ) : (
-        <ul className="flex flex-col divide-y divide-zinc-200" data-testid="skills">
-          {CAREFUL.flatMap((g) => known.filter((x) => x.group === g)).map(({ s, group }) => (
-            <li
-              key={s.id}
-              data-skill={s.code}
-              data-group={group}
-              className="flex min-h-12 items-center gap-2 py-2 text-base"
-            >
-              <Sign group={group} />
-              <span className="min-w-0 flex-1">
-                <strong className="font-semibold">{displayTitle(s.name)}</strong>
-                <span className="block text-sm text-zinc-700">{w.group[group]}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <>
+          {new Set(skills.map((x) => x.group)).size > 1 && (
+            <GroupPicture
+              items={skills.map(({ s, group }) => ({ id: s.id, group }))}
+              language={p.language}
+              keyElsewhere
+            />
+          )}
+          <ul className="flex flex-col divide-y divide-zinc-200" data-testid="skills">
+            {CAREFUL.flatMap((g) => known.filter((x) => x.group === g)).map(({ s, group }) => (
+              <li
+                key={s.id}
+                data-skill={s.code}
+                data-group={group}
+                className="flex min-h-12 items-center gap-2 py-2 text-base"
+              >
+                <Sign group={group} />
+                <span className="min-w-0 flex-1">
+                  <strong className="font-semibold">{displayTitle(s.name)}</strong>
+                  <span className="block text-sm text-zinc-700">{w.group[group]}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
+      <div data-testid="change" className="border-t border-zinc-200 pt-3">
+        {changed.length > 0 ? (
+          <>
+            <h3 className="text-base font-bold">{story.changeTitle}</h3>
+            <ul className="divide-y divide-zinc-200">
+              {changed.slice(0, 2).map((s) => (
+                <BeforeAfter
+                  key={s.id}
+                  title={s.name}
+                  change={s.change!}
+                  right={w.right}
+                  language={p.language}
+                />
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="text-sm text-zinc-700">{story.changeNone(RULES.change.before)}</p>
+        )}
+      </div>
       {/* A skill that rests, and that a teacher could help, is never folded away. */}
       {d.resting.length > 0 && (
         <p className="rounded-lg border-2 border-amber-300 p-3 text-base" data-testid="resting">
@@ -234,17 +272,25 @@ export function CalmCheckup({
   const [asks, , , , twice, early] = t.howList(n, { ...RULES.some, before: RULES.change.before });
   const begun = topics.filter((d) => d.checkups.finished > 0);
   const others = topics.filter((d) => d.checkups.finished === 0);
+  // Listed above with "needs more teaching": the line about what comes next does not say it again.
+  const said = begun.flatMap((d) =>
+    d.skills
+      .filter((s) => s.kind === "target" && skillGroup(s, d.topic.id, p) === "needs")
+      .map((s) => s.name),
+  );
   return (
     <>
-      <h2 className="text-2xl font-bold">{n}</h2>
       {topics.length === 0 && <p className="text-base">{t.none(p.child.grade)}</p>}
       {topics.length > 0 && begun.length === 0 && (
-        <p className="text-lg font-semibold">{c.noCheckUp(n)}</p>
+        <section className={card}>
+          <p className="text-lg font-semibold">{c.noCheckUp(n)}</p>
+          <NextLine p={p} />
+        </section>
       )}
       {begun.map((d) => (
         <Topic key={d.topic.id} d={d} p={p} t={t} inJourney={inJourney} />
       ))}
-      <NextLine p={p} />
+      {(topics.length === 0 || begun.length > 0) && <NextLine p={p} said={said} />}
       {others.length > 0 && (
         <p className="text-sm text-zinc-700" data-testid="no-checkup-yet">
           {c.canCheck} {others.map((d) => parentTopicName(reader)(d.topic.title)).join(" · ")}

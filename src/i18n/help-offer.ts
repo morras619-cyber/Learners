@@ -2,7 +2,7 @@
  * The words of the planner's own two offers (FD-0098): help on a topic, always with a change in the
  * teaching, and looking back at older work. They never say that something is hard, went wrong or is
  * being remembered: looking back is not a memory check. Grades 1 to 3 get only the heading and the
- * name. Draft words: the founder and a language reviewer still read them (open question 488).
+ * name. Draft words: the founder and a language reviewer still read them (open question 536).
  */
 import type { HelpWay } from "@/learning/planner/plan";
 import { toLanguage } from "./languages";

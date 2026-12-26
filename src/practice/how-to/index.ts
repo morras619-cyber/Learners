@@ -16,7 +16,7 @@ import type { DoStep } from "./act";
 import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToReadClock, howToTimePassed } from "./clock";
-import { howToCompare } from "./compare";
+import { howToCompare, howToCompareNumbers } from "./compare";
 import { howToDecimalCompare } from "./decimal-order";
 import { howToDecimals } from "./decimals";
 import { howToExpand } from "./expand";
@@ -50,7 +50,21 @@ import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
 import { howToTimes } from "./times";
+import { howToCommon } from "./common";
+import { howToAddZero, howToLaws } from "./laws";
+import { howToUnitComma } from "./unit-comma";
 import { asHard, LESSONS } from "../why/like";
+import { howToMultiply } from "./multiply";
+import { howToDivide } from "./divide";
+import { howToCollections } from "./collections";
+import { howToCountOn } from "./count-on";
+import { howToPlaceValue } from "./place-value";
+import { howToOddEven, howToRound } from "./rounding";
+import { howToTally } from "./tally";
+import { howToTime24 } from "./time-24";
+import { howToUnits } from "./units";
+import { howToOperations } from "./operations";
+import { howToAngle } from "./angles";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -100,6 +114,29 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "prime-factors": howToPrimeFactors,
   transformation: howToMoves,
   "times-table": howToTimes,
+  // The sixth set: whole numbers in Grades 4 to 7, and the everyday number kinds.
+  add: howToAddSubtract,
+  subtract: howToAddSubtract,
+  multiply: howToMultiply,
+  divide: howToDivide,
+  "divide-remainder": howToDivide,
+  // The seventh set: counting on, place value and other kinds a child meets all the time.
+  "count-on": howToCountOn,
+  "compare-collections": howToCollections,
+  "compare-numbers": howToCompareNumbers,
+  "place-value": howToPlaceValue,
+  "round-off": howToRound,
+  "odd-even": howToOddEven,
+  tally: howToTally,
+  "convert-units": howToUnits,
+  "order-of-operations": howToOperations,
+  "time-24h": howToTime24,
+  "angle-type": howToAngle,
+  // The eighth set: what a Grade 4 to 7 child could only watch (third walk, 26 December 2026).
+  "lcm-hcf": howToCommon,
+  "number-properties": howToLaws,
+  "add-zero": howToAddZero,
+  "convert-decimal-units": howToUnitComma,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
@@ -107,7 +144,7 @@ export const HOW_TO_KINDS = Object.keys(DRAFTS);
  * The answer is one of three signs or words that every child sees. These lessons always say it both
  * ways ("7 is more than 4. 4 is less than 7."), so the example does not point at the child's answer.
  */
-export const SAYS_BOTH_WAYS = ["compare-symbol"];
+export const SAYS_BOTH_WAYS = ["compare-symbol", "odd-even", "angle-type"];
 
 const calm = (steps: DoStep[]): DoStep[] =>
   steps.map((s, i) => ({ ...s, mood: i === steps.length - 1 ? "happy" : "thinking" }));
@@ -125,6 +162,20 @@ const withoutOwn = (x: HowTo | null, own: string): HowTo | null => {
   return x && { ...x, steps: clean(x.steps), another: clean(x.another) };
 };
 
+/** Counting in tens passes 10, 20, 30; 1 kg = 1 000 g is the fact itself: that cannot be left out. */
+const COUNTS_PAST = ["count-on", "place-value", "tally", "convert-units", "round-off"];
+/**
+ * "4 shared between 2", "3 bags with 2" and ∛1: there are so few numbers that every example counts
+ * past the child's own small answer, or has it as "2 children". After every other try such an
+ * example is better than none; its own answer is always another one (showsAnswer, `passing`).
+ */
+export const mayPass = (templateKey: string, own: Pick<Setting["own"], "prompt" | "answer">) =>
+  COUNTS_PAST.includes(templateKey) ||
+  (Number(own.answer) <= 10 &&
+    (own.prompt.includes("∛") ||
+      (templateKey === "word-problem" &&
+        /bags|sakkies|shared|gedeel|verdeel|each|elk/.test(own.prompt))));
+
 /** "vieruur", "agtuur": the hyphen of the stored questions stays only after an e ("twee-uur"). */
 const spelled = (x: HowTo): HowTo =>
   JSON.parse(
@@ -140,10 +191,12 @@ export function howToLesson(templateKey: string, s: Setting): HowTo | null {
   // A carry, an exchange or a remainder stays in (why/like.ts), wherever such numbers can be found.
   // Tiny numbers often give nothing: only the kinds with that rule look for long.
   const hard = LESSONS.has(templateKey) ? 160 : 0;
-  for (let i = 0; i < hard + 40; i++) {
+  const extra = mayPass(templateKey, s.own) ? 120 : 0;
+  for (let i = 0; i < hard + 40 + extra; i++) {
     const x = withoutOwn(make(s), s.own.answer);
     if (x && i < hard && !asHard(templateKey, s.own, x)) continue;
-    if (x && x.prompt !== s.own.prompt && (open || !showsAnswer(x, s.own)))
+    const passing = i >= hard + 40;
+    if (x && x.prompt !== s.own.prompt && (open || !showsAnswer(x, s.own, passing)))
       return spelled({
         ...x,
         steps: calm(withSums(x.steps)),

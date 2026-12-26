@@ -1,0 +1,312 @@
+/**
+ * What must be true of every subject lesson (DRAFT): what a picture shows and what the words say are
+ * worked out again here in another way, no lesson holds the child's own answer, and every question on
+ * the list is the question that was read. Whether a lesson helps a child is not something a test shows.
+ */
+import { describe, expect, it } from "vitest";
+import { spotOf, sizeOf } from "@/components/kids/SubjectPics";
+import { askedQuestions } from "../words/bank";
+import { ATTACHED } from "./attached";
+import { ITEMS, works, type CircuitScene } from "./circuit";
+import { asWordSteps, sceneLines } from "./in-words";
+import { MAPS, printOf, subjectLessons } from "./index";
+import { cmOf } from "./scale";
+import { at, COLS, DIRS, direction, ROWS, TOWNS, type TownScene } from "./town";
+import type { Lang, Scene, SubjectKind, SubjectLesson, SubjectStep } from "./types";
+import { AF } from "./words-af";
+import { EN } from "./words-en";
+
+const bank = askedQuestions(process.cwd());
+const mine = bank.filter((q) => ATTACHED[q.id]);
+const made = mine.map((q) => ({ q, name: `${q.id} ${q.language}`, lessons: subjectLessons(q) }));
+/** Every different lesson a child can meet, once. */
+const every = [
+  ...new Map(
+    made.flatMap(({ q, lessons }) =>
+      lessons.map((l) => [JSON.stringify([q.language, l]), { lang: q.language, l }] as const),
+    ),
+  ).values(),
+];
+const of = (kind: SubjectKind) => every.filter((x) => x.l.kind === kind);
+const ways = (l: SubjectLesson) => [l.steps, ...(l.another ? [l.another] : [])];
+const stepsOf = (l: SubjectLesson): SubjectStep[] => ways(l).flat();
+const scenes = (s: SubjectStep): Scene[] => [
+  ...(s.scene ? [s.scene] : []),
+  ...(s.after ? [s.after] : []),
+  ...(s.do?.kind === "trace" ? s.do.frames.map((f) => f.scene) : []),
+];
+/** Every sentence and every button of a step. */
+function said(s: SubjectStep): string[] {
+  const d = s.do;
+  return [
+    s.ask,
+    s.say,
+    s.note?.always,
+    s.note?.after,
+    ...(d?.kind === "guess" || d?.kind === "pick"
+      ? d.options.flatMap((o) => [o.text, o.reply])
+      : []),
+    ...(d?.kind === "spots" || d?.kind === "trace"
+      ? d.spots.flatMap((x) => [x.label, x.reply])
+      : []),
+    ...(d?.kind === "trace" ? d.frames.map((f) => f.say) : []),
+    ...(d?.kind === "walk"
+      ? [...Object.values(d.at), d.edge, ...d.buttons.map((b) => b.label)]
+      : []),
+  ].filter((x): x is string => !!x);
+}
+const count = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+const plain = (s: string) =>
+  ` ${(
+    s
+      .toLocaleLowerCase("en")
+      .replace(/(\d)\s(?=\d{3})/g, "$1")
+      .match(/[\p{L}\p{N}-]+/gu) ?? []
+  ).join(" ")} `;
+
+describe("the list of questions", () => {
+  it("has only questions that exist in both languages, unchanged since they were read", () => {
+    const seen = Object.entries(ATTACHED).map(([id, use]) => {
+      const print = (l: Lang) => printOf(bank.find((q) => q.id === id && q.language === l)!);
+      return [id, { en: print("en"), af: print("af") }, use.read] as const;
+    });
+    for (const [id, now, read] of seen) expect(now, id).toEqual(read);
+    expect(seen.length).toBeGreaterThan(80);
+  });
+  it("gives every question on it a lesson, in the question's own language", () => {
+    for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
+  });
+  it("gives no lesson to a changed question or to one that is not on the list", () => {
+    const q = mine[0];
+    expect(subjectLessons({ ...q, prompt: `${q.prompt} ` + "Not this one." })).toEqual([]);
+    expect(subjectLessons({ ...q, id: undefined })).toEqual([]);
+    expect(subjectLessons(bank.find((x) => !ATTACHED[x.id])!)).toEqual([]);
+  });
+  it("never uses a block, direction or distance that is the child's own answer", () => {
+    for (const { q, name, lessons } of made)
+      for (const l of lessons)
+        for (const a of l.answers)
+          for (const r of q.right) expect(plain(r).includes(plain(a)), `${name}: ${a}`).toBe(false);
+  });
+  it("never says the child's own answer as it stands on the screen", () => {
+    for (const { q, name, lessons } of made)
+      for (const r of q.right) {
+        if (q.format === "true_false" || count(r) < 3) continue;
+        for (const l of lessons)
+          for (const t of stepsOf(l).flatMap(said))
+            expect(plain(t).includes(plain(r)), `${name}: ${t}`).toBe(false);
+      }
+  });
+});
+
+describe("each lesson", () => {
+  it("is short enough to read and answers every tap with a reason", () => {
+    for (const { l } of every)
+      for (const s of stepsOf(l)) {
+        for (const t of said(s)) expect(count(t), t).toBeLessThanOrEqual(16);
+        const d = s.do;
+        if (d?.kind === "pick")
+          d.options.forEach(
+            (o, i) => i !== d.right && expect(count(o.reply), o.text).toBeGreaterThan(2),
+          );
+        if (d?.kind === "spots")
+          for (const x of d.spots)
+            if (x.id !== d.right) expect(count(x.reply), x.id).toBeGreaterThan(2);
+      }
+  });
+  it("lets the child do something in every step, then something new alone, then the own question", () => {
+    for (const { l } of every) {
+      for (const way of ways(l)) {
+        expect(way.at(-1)!.do).toBeUndefined();
+        expect(way.at(-1)!.ask).toMatch(/^(Now|Nou) /);
+        for (const s of way.slice(0, -1)) {
+          expect(s.do && s.scene, s.ask).toBeTruthy();
+          if (s.do!.kind === "pick" || s.do!.kind === "spots") expect(s.say, s.ask).toBeTruthy();
+        }
+      }
+      expect(l.steps.filter((s) => s.alone).length, l.kind).toBe(1);
+      expect(l.steps.at(-2)!.alone, l.kind).toBe(true);
+      // The second way is another thing to do, not the same steps in other words.
+      if (l.another)
+        for (const s of l.another)
+          expect(l.steps.map((x) => x.ask).filter((a) => a === s.ask && s.do)).toEqual([]);
+    }
+  });
+  it("has one right choice that can be tapped, and never two the same", () => {
+    for (const { l } of every)
+      for (const { do: d, scene } of stepsOf(l)) {
+        if (d?.kind === "pick" || d?.kind === "guess")
+          expect(new Set(d.options.map((o) => o.text)).size).toBe(d.options.length);
+        if (d?.kind === "pick") expect(d.options[d.right]).toBeDefined();
+        if (d?.kind === "spots") expect(d.spots.filter((s) => s.id === d.right).length).toBe(1);
+        if (d?.kind === "spots" || d?.kind === "trace")
+          for (const s of d.spots) {
+            // Inside the picture, and at least 48 px on the smallest phone (296 px of picture).
+            const [b, size] = [spotOf(scene!, s.id), sizeOf(scene!)];
+            expect(b.x).toBeGreaterThanOrEqual(0);
+            expect(b.x + b.w).toBeLessThanOrEqual(size.w + 1);
+            expect((b.w * 296) / size.w, `${scene!.kind} ${s.id}`).toBeGreaterThanOrEqual(47.5);
+            expect((b.h * 296) / size.w, `${scene!.kind} ${s.id}`).toBeGreaterThanOrEqual(47.5);
+          }
+      }
+  });
+  it("says in words what the picture shows, and gives a screen without pictures the same choices", () => {
+    for (const { lang, l } of every)
+      for (const way of ways(l)) {
+        for (const s of way)
+          for (const scene of scenes(s))
+            for (const t of sceneLines(scene, lang)) expect(t).not.toMatch(/undefined|null|NaN/);
+        if (MAPS.includes(l.kind)) continue;
+        for (const s of asWordSteps(way, lang)) {
+          if (!s.act || !("cards" in s.act)) continue;
+          expect(s.act.cards.some((c) => c.fits)).toBe(true);
+          expect(s.act.cards.length).toBeLessThanOrEqual(4);
+          for (const c of s.act.cards) expect(c.reply, c.text).toBeTruthy();
+        }
+      }
+  });
+});
+
+/** Follow the wires by hand: from + through the device and back to the other end. */
+const lights = (c: CircuitScene) =>
+  c.cell === "good" &&
+  c.switch !== "open" &&
+  !c.broken &&
+  !c.sameEnd &&
+  (c.test === undefined || (c.test !== "air" && ITEMS[c.test] === "metal"));
+
+describe("circuits", () => {
+  it("light exactly when nothing breaks the path", () => {
+    let seen = 0;
+    for (const { l } of every)
+      for (const x of stepsOf(l).flatMap(scenes))
+        for (const c of x.kind === "circuit" ? [x] : x.kind === "trio" ? x.items : []) {
+          expect(works(c)).toBe(lights(c));
+          seen++;
+        }
+    expect(seen).toBeGreaterThan(100);
+  });
+  it("say 'lights' or 'stays off' as the picture shows", () => {
+    for (const { lang, l } of [...of("path"), ...of("gap")]) {
+      const [on, off] = lang === "en" ? [/lights/, /stays off/] : [/brand!/, /bly af/];
+      for (const s of l.steps)
+        if (s.do?.kind === "guess" && s.after?.kind === "circuit")
+          for (const o of s.do.options) expect(o.reply).toMatch(lights(s.after) ? on : off);
+    }
+  });
+  it("tap the place where the path stops, or the only one that lights", () => {
+    for (const { l } of of("path"))
+      for (const s of stepsOf(l)) {
+        if (s.do?.kind !== "spots") continue;
+        if (s.scene?.kind === "trio") {
+          expect(s.scene.items.map(lights).filter(Boolean).length).toBe(1);
+          expect(lights(s.scene.items[Number(s.do.right)])).toBe(true);
+        } else if (s.scene?.kind === "circuit")
+          expect(s.do.right).toBe(s.scene.switch === "open" ? "left" : s.scene.broken);
+      }
+  });
+  it("test two metals and two other things, hard and shiny ones on both sides", () => {
+    for (const { l } of of("gap")) {
+      const r = l.steps.map((s) => s.scene).find((s) => s?.kind === "results");
+      if (r?.kind !== "results") throw new Error("no results");
+      const metal = r.items.filter((x) => ITEMS[x.item] === "metal");
+      expect([metal.length, r.items.length]).toEqual([2, 4]);
+      expect(r.items.some((x) => x.item === "marble" || x.item === "cup")).toBe(true);
+      const fake = l.steps.at(-2)!.after as CircuitScene;
+      expect(ITEMS[fake.test as keyof typeof ITEMS]).not.toBe("metal");
+      const pair = l.another![0].scene;
+      if (pair?.kind !== "pair") throw new Error("no pair");
+      expect(pair.items.filter((x) => ITEMS[x.item] === "metal").length).toBe(1);
+    }
+  });
+});
+
+describe("maps", () => {
+  it("every town has six places in six blocks, and the lines the lessons need", () => {
+    for (const t of TOWNS) {
+      expect(new Set(Object.values(t)).size).toBe(6);
+      for (const b of Object.values(t)) {
+        expect(at(b).c).toBeLessThan(COLS);
+        expect(at(b).r).toBeLessThan(ROWS);
+      }
+      const main = ["N", "E", "S", "W"];
+      const [a, b] = [direction(t.school, t.dam)!, direction(t.clinic, t.farm)!];
+      expect(main).toContain(a);
+      expect(main).toContain(b);
+      expect("NS".includes(a)).not.toBe("NS".includes(b));
+      expect(direction(t.shop, t.church)).toHaveLength(2);
+    }
+  });
+  it("say the direction, block and side that a ruler on the picture gives", () => {
+    const names = { en: EN, af: AF };
+    let seen = 0;
+    for (const { lang, l } of of("compass"))
+      for (const s of stepsOf(l)) {
+        const town = s.scene as TownScene;
+        if (s.do?.kind !== "pick" || town.kind !== "town" || !town.walker) continue;
+        // The angle on the picture, clockwise from north, against the word on the button.
+        const to = town.places.map((p) => at(p.block));
+        const from = at(town.walker);
+        const spoken = s.do.options[s.do.right].text.toLowerCase();
+        const angles = to
+          .filter((p) => p.c !== from.c || p.r !== from.r)
+          .map((p) => (Math.atan2(p.c - from.c, from.r - p.r) * 180) / Math.PI)
+          .map((a) => (a + 360) % 360);
+        const dir = DIRS.findIndex((d) => names[lang].dir[d].toLowerCase() === spoken);
+        expect(dir, spoken).toBeGreaterThanOrEqual(0);
+        expect(angles.some((a) => Math.abs(a - dir * 45) < 0.01)).toBe(true);
+        seen++;
+      }
+    expect(seen).toBeGreaterThan(20);
+  });
+  it("find a place in the column and row where it is drawn", () => {
+    for (const { l } of of("grid")) {
+      const steps = stepsOf(l);
+      const alone = l.steps.at(-2)!;
+      if (alone.do?.kind !== "pick" || alone.scene?.kind !== "town") throw new Error("no block");
+      const block = alone.do.options[alone.do.right].text;
+      expect(alone.scene.places.some((p) => p.block === block && alone.ask.includes(p.name))).toBe(
+        true,
+      );
+      for (const s of steps)
+        if (s.do?.kind === "spots") expect(sizeOf(s.scene!).w).toBeGreaterThan(300);
+    }
+  });
+});
+
+describe("scale", () => {
+  const km = (s: string) => Number(/([\d  ]+) km/.exec(s)?.[1].replace(/\D/g, ""));
+  it("every number of kilometres is the centimetres times the scale", () => {
+    let seen = 0;
+    for (const { l } of of("scale"))
+      for (const s of stepsOf(l)) {
+        if (s.scene?.kind !== "scale") continue;
+        const { per } = s.scene;
+        if (s.do?.kind === "trace" && !s.scene.strip)
+          s.do.frames.forEach((f, i) => expect(km(f.say)).toBe((i + 1) * per));
+        if (s.alone && s.do?.kind === "pick") {
+          expect(km(s.do.options[s.do.right].text)).toBe(cmOf(s.scene) * per);
+          seen++;
+        }
+        if (s.scene.real !== undefined && s.do?.kind === "pick")
+          expect(parseInt(s.do.options[s.do.right].text) * per).toBe(s.scene.real);
+        if (s.scene.bar !== undefined && s.do?.kind === "spots") {
+          expect(Number(s.do.right)).toBe(cmOf(s.scene));
+          expect(cmOf(s.scene)).toBeLessThanOrEqual(s.scene.bar);
+        }
+      }
+    expect(seen).toBeGreaterThan(5);
+  });
+});
+
+it("the two languages have the same words to fill in, and Afrikaans has no English in it", () => {
+  const shape = (x: unknown): unknown =>
+    x && typeof x === "object"
+      ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, shape(v)]))
+      : typeof x;
+  expect(shape(AF)).toEqual(shape(EN));
+  for (const { lang, l } of every)
+    if (lang === "af")
+      for (const t of stepsOf(l).flatMap(said))
+        expect(t).not.toMatch(/\b(the|and|you|your|bulb|cell|wire|map|north|south|east|does)\b/i);
+});

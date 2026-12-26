@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { childTopicName } from "@/lib/topic-name";
 import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
+import { wayToLearn } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
+import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { homeMessagesFor } from "@/i18n/home";
 import { childPageWordsFor } from "@/i18n/child-pages";
 import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
@@ -28,7 +30,8 @@ import { todaysSession } from "@/lib/study";
 import { studyOffers, testOffer } from "@/lib/test-offers";
 import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
-import { activeDayKind, activeSchoolPeriod, isHoliday } from "@/lib/day-kind";
+import { isHoliday } from "@/lib/day-kind";
+import { shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
 import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { KidsPage } from "../KidsPage";
 import { StudySession } from "../study/StudySession";
@@ -41,7 +44,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const topicName = childTopicName(learner);
   const m = messagesFor(learner.language);
   const c = m.calendar;
-  const db = getDb();
+  const db = getLearnerDb();
   const today = todayInSA();
   const thisMonday = mondayOf(today);
   // The week to show: this week, or a Monday up to 8 weeks ahead (or the week before).
@@ -98,7 +101,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   // phone (it was on the old home page). Gone once the phone has said yes.
   const pushKey = sketch ? getConfig().push?.publicKey : undefined;
   const mayNotify = pushKey ? await deviceMayNotify(db, deviceId) : null;
-  const period = sketch ? activeSchoolPeriod(monday === thisMonday ? today : monday) : null;
+  const period = sketch ? shownSchoolPeriod(monday === thisMonday ? today : monday) : null;
   const weekDays = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   // Seven lines of "Nothing on" say no more than one.
   const emptyWeek =
@@ -107,7 +110,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       (day) =>
         days.some((e) => e.day === day) ||
         suggested.some((d) => d.day === day) ||
-        isHoliday(activeDayKind(day)),
+        isHoliday(shownDayKind(day)),
     );
   // What the page lists. In the Sketchbook look (night review, 26 December 2026): only what is on.
   // An event shown under "Coming up" is not shown again in the week, and a day with nothing on is
@@ -126,7 +129,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
         /** Everything on this day is already shown above, so it is never called an empty day. */
         shownAbove: all.length > onDay.length,
         planned: suggested.filter((d) => d.day === day),
-        holiday: sketch && isHoliday(activeDayKind(day)),
+        holiday: sketch && isHoliday(shownDayKind(day)),
       };
     })
     .filter(
@@ -147,6 +150,13 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   const heading = (text: string) => (sketch ? <mark>{text}</mark> : text);
   const h2 = sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]";
   const quiet = sketch ? sk.other : BTN_QUIET;
+  // #105: a young child's coming test always has something to do.
+  const toLearn = (e: { id: string; day: string }) => {
+    const offer = e.day >= today && offers.get(e.id);
+    return offer && wayToLearn(learner, offer)
+      ? examCentreMessagesFor(learner.language).toSubject
+      : undefined;
+  };
   const frame = (children: ReactNode) =>
     sketch ? (
       <SketchPage grades={grades} draft={draft}>
@@ -218,6 +228,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                 back={back}
                 canTest={!!offers.get(e.id)?.canTest && e.day >= today}
                 check={offers.get(e.id)?.check ?? null}
+                toLearn={toLearn(e)}
                 sketch={sketch}
               />
             ))}
@@ -315,6 +326,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                     back={back}
                     canTest={!!offers.get(e.id)?.canTest && e.day >= today}
                     check={offers.get(e.id)?.check ?? null}
+                    toLearn={toLearn(e)}
                     sketch={sketch}
                   />
                 </li>

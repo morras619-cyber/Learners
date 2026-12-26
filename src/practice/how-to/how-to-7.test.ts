@@ -1,0 +1,157 @@
+/**
+ * The seventh set of draft lessons: counting on, comparing, place value, rounding off, odd and
+ * even, tallies, units, the order of a sum, the 24-hour clock and the names of angles.
+ * The answer of every example is worked out again here, from its question.
+ */
+import { describe, expect, it } from "vitest";
+import { messagesFor } from "@/i18n";
+import { UNITS } from "@/homework/kinds";
+import { ROWS, both, lessons, plain, said, value, type Made } from "./test-lessons";
+
+const nums = (t: string) =>
+  [...plain(t).matchAll(/\d+(?: \d{3})*/g)].map((x) => Number(x[0].replace(/ /g, "")));
+const all = (l: Made["lesson"]) => both(l).map(said).join("\n");
+/** Examples made, of the questions asked, with `times` a level. */
+const asked = (kind: string, times: number) =>
+  ROWS.filter((r) => r.templateKey === kind).length * 3 * times * 2;
+
+const SET_7 = [
+  "count-on",
+  "compare-collections",
+  "compare-numbers",
+  "place-value",
+  "round-off",
+  "odd-even",
+  "tally",
+  "convert-units",
+  "order-of-operations",
+  "time-24h",
+  "angle-type",
+];
+
+describe("the seventh set", () => {
+  it.each(SET_7)("%s: nearly every question has a lesson, and nobody waits for it", (kind) => {
+    const start = performance.now();
+    let made = 0;
+    for (const { own, lesson } of lessons(kind, 12)) {
+      made++;
+      expect(lesson.prompt).not.toBe(own.prompt);
+    }
+    // 1 kg = □ g and exact halves of a unit may have no other example.
+    expect(made / asked(kind, 12)).toBeGreaterThan(0.95);
+    // Once a search inside a search took minutes. An ordinary lesson takes about 1 ms.
+    expect((performance.now() - start) / made).toBeLessThan(150);
+  });
+
+  it("count-on: the same step and direction, and the next number is right", () => {
+    for (const { own, lesson } of lessons("count-on", 20)) {
+      const row = (t: string) => nums(t.split("\n")[1]);
+      const [a, b, c] = row(own.prompt);
+      const [p, q, r] = row(lesson.prompt);
+      expect(q - p).toBe(b - a);
+      expect(r - q).toBe(c - b);
+      expect(value(lesson.answer)).toBe(r + (r - q));
+    }
+  });
+
+  it("place-value: the digit in the same column, and not a unit digit unless it is one", () => {
+    for (const { own, lesson } of lessons("place-value", 20)) {
+      expect(String(value(lesson.answer)).length).toBe(String(value(String(own.answer))).length);
+      const [digit, n] = nums(lesson.prompt);
+      const size = value(lesson.answer);
+      expect(size % 10 ** Math.floor(Math.log10(size))).toBe(0);
+      expect(Math.floor(n / (size / digit)) % 10).toBe(digit);
+    }
+  });
+
+  it("round-off: to the same unit, up or down as it should be", () => {
+    for (const { own, lesson } of lessons("round-off", 20)) {
+      const [n, unit] = nums(lesson.prompt);
+      expect(unit).toBe(nums(own.prompt)[1]);
+      expect(value(lesson.answer)).toBe(Math.floor(n / unit + 0.5) * unit);
+    }
+  });
+
+  it("odd-even: both an odd and an even number, so the example does not point at one", () => {
+    for (const { lesson, lang } of lessons("odd-even", 20)) {
+      const [a, b] = nums(lesson.prompt);
+      expect((a + b) % 2, lesson.prompt).toBe(1);
+      const words = lang === "af" ? [/\bewe\b/i, /\bonewe\b/i] : [/\beven\b/i, /\bodd\b/i];
+      for (const way of both(lesson)) for (const w of words) expect(said(way)).toMatch(w);
+    }
+  });
+
+  it("convert-units: the same two units in the same direction, and the right number", () => {
+    for (const { own, lesson } of lessons("convert-units", 12)) {
+      const read = (t: string) => /^([\d /]+) (\S+) = □ (\S+)$/.exec(plain(t).split("\n").at(-1)!)!;
+      const [, amount, from, to] = read(lesson.prompt);
+      expect([from, to]).toEqual(read(own.prompt).slice(2));
+      const unit = Object.values(UNITS).find(
+        (u) => [from, to].sort().join() === [u.big, u.small].sort().join(),
+      )!;
+      const part = /(\d+)\/(\d+)/.exec(amount);
+      const whole = nums(amount.replace(/\d+\/\d+/, ""))[0] ?? 0;
+      const size = whole + (part ? Number(part[1]) / Number(part[2]) : 0);
+      const per = 10 ** unit.tens;
+      expect(value(lesson.answer)).toBeCloseTo(unit.big === from ? size * per : size / per, 6);
+    }
+  });
+
+  it("order-of-operations: the same signs and brackets, and the right answer", () => {
+    for (const { own, lesson } of lessons("order-of-operations", 20)) {
+      const form = (t: string) => plain(t).replace(/\d+(?: \d{3})*/g, "#");
+      expect(form(lesson.prompt)).toBe(form(own.prompt));
+      const sum = plain(lesson.prompt)
+        .split(" =")[0]
+        .replace(/(\d) (?=\d{3})/g, "$1");
+      const m = /^(\()?(\d+) ([+×]) (\()?(\d+)(\))? ([+×−]) (\d+)\)?$/.exec(sum)!;
+      const [a, b, c] = [m[2], m[5], m[8]].map(Number);
+      const right = m[1] ? (a + b) * c : m[4] ? a * (b + c) : m[3] === "+" ? a + b * c : a * b - c;
+      expect(value(lesson.answer), sum).toBe(right);
+    }
+  });
+
+  it("tally: the total and each row are what the marks say", () => {
+    for (const { lesson, lang } of lessons("tally", 12)) {
+      const sums = [...plain(all(lesson)).matchAll(/(\d+(?: \+ \d+)+) = (\d+)/g)];
+      for (const [, sum, total] of sums) expect(nums(sum).reduce((x, y) => x + y)).toBe(+total);
+      if (plain(lesson.prompt).endsWith(messagesFor(lang).mq.graphTotal))
+        expect(sums.some((x) => x[2] === lesson.answer)).toBe(true);
+    }
+  });
+
+  it("time-24h: 12 hours are added only after noon, and no sentence ends with two full stops", () => {
+    for (const { lesson } of lessons("time-24h", 20)) {
+      const [, h, min, half] = /(\d{1,2}):(\d\d)(?: ([ap]\.m|[vn]m)\.)?/.exec(
+        plain(lesson.prompt),
+      )!;
+      const answer = /(\d{1,2}):(\d\d)(?: ([ap]\.m|[vn]m)\.)?/.exec(plain(lesson.answer))!;
+      expect(answer[2]).toBe(min);
+      const day = (hour: string, part?: string) =>
+        part ? (+hour % 12) + (/^[pn]/.test(part) ? 12 : 0) : +hour;
+      expect(day(answer[1], answer[3])).toBe(day(h, half));
+      expect(all(lesson)).not.toMatch(/\.\./);
+    }
+  });
+
+  it("angle-type: every name is said, so that none of them points at the answer", () => {
+    for (const { lesson, own } of lessons("angle-type", 12)) {
+      const names = plain(said(lesson.another)).toLowerCase();
+      expect(names).toContain(plain(String(own.answer)).toLowerCase().split(" ")[0]);
+      expect(names).toContain(plain(lesson.answer).toLowerCase().split(" ")[0]);
+    }
+  });
+
+  it("compare-numbers: bigger or smaller, as the child is asked; the answer is right", () => {
+    for (const { own, lesson } of lessons("compare-numbers", 20)) {
+      const smaller = (x: string) => /smaller|smallest|kleiner|kleinste/i.test(x);
+      expect(smaller(lesson.prompt)).toBe(smaller(own.prompt));
+      const two = [...new Set(both(lesson).flatMap((way) => nums(said(way))))];
+      expect(two).toContain(value(lesson.answer));
+      const last = nums(said(lesson.steps.slice(-2, -1)));
+      expect(value(lesson.answer), said(lesson.steps)).toBe(
+        smaller(own.prompt) ? Math.min(...last) : Math.max(...last),
+      );
+    }
+  });
+});

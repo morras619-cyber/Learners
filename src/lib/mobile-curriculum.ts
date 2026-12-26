@@ -6,7 +6,7 @@
  * - subjects:      /kids/home               (subjectsForGrade)
  * - subject page:  /kids/subjects/[code]    (topicsForSubject, classTopicIds, subjectOffers,
  *                                            masteryStars)
- * - topic page:    /kids/topics/[topicId]   (topicForLearner, hasPracticeQuestions,
+ * - topic page:    /kids/topics/[topicId]   (topicForLearner, ownPracticeToday,
  *                                            topicContent, classTopicIds, topicOffers)
  *
  * So grade, Home Language and First Additional Language, Grade 7 Creative Arts choices, the
@@ -30,7 +30,8 @@ import { getConfig } from "@/lib/config";
 import { inviterFor } from "@/lib/inviter";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
-import { hasPracticeQuestions } from "@/practice/session";
+import { childProgressMessagesFor } from "@/i18n/child-progress";
+import { ownPracticeToday } from "@/practice/todays-holds";
 import { topicsWithWork } from "@/practice/topics-with-work";
 
 /**
@@ -150,7 +151,8 @@ export async function mobileTopic(
 ) {
   const topic = await topicForLearner(db, topicId, learnerOptions(learner, allowDraftContent));
   if (!topic) return null;
-  const canPractise = await hasPracticeQuestions(db, learner, topic.id, allowDraftContent);
+  // #98: without a skill the child stopped for today; the rest of the topic stays open.
+  const today = await ownPracticeToday(db, learner, topic.id, { allowDraftContent });
   const hasCheckup = !!(await topicContent(db, learner, topic.id, allowDraftContent));
   const inClass = (await classTopicIds(db, learner.id)).get(topic.subject.code) === topic.id;
   const offers = await topicOffers(db, learner, topic.id, { allowDraftContent });
@@ -159,7 +161,8 @@ export async function mobileTopic(
     rests && (await topicOffers(db, learner, topic.id, { allowDraftContent, ...rests }));
   // "Show me first", as on the website's topic page.
   const lessonFirst =
-    canPractise && (await lessonFirstOffer(db, learner, topic.id, { allowDraftContent, ...rests }));
+    today.practice &&
+    (await lessonFirstOffer(db, learner, topic.id, { allowDraftContent, ...rests }));
   return {
     version: 1,
     topic: {
@@ -178,11 +181,11 @@ export async function mobileTopic(
       afrikaans: o.afrikaans,
     })),
     activities: {
-      practice: canPractise,
+      practice: today.practice,
       checkup: hasCheckup,
       mastery: offers.mastery,
       masteryTriedToday: offers.masteryTriedToday,
-      puzzles: offers.puzzle,
+      puzzles: offers.puzzle && today.puzzles,
     },
     ...(rested && {
       challenges: {
@@ -191,6 +194,8 @@ export async function mobileTopic(
       },
     }),
     ...(lessonFirst && { lessonFirst }),
+    // Only when nothing else is left to practise here today (the website's own words).
+    ...(today.resting && { resting: childProgressMessagesFor(learner.language).resting }),
     star: offers.star,
     inClass,
     showsDraft: topic.showsDraft,

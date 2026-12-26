@@ -27,6 +27,17 @@ const en = {
     const names = ["ten", "hundred", "thousand"][zeros - 1];
     return `${many} ${names}${count === 1 ? "" : "s"} is ${n}.`;
   },
+  /** Why the steps of an example work (src/homework/help-more.ts). */
+  why: {
+    biggerParts: (by: S) =>
+      `Put every ${by} parts together. There are fewer parts, but the same amount is coloured.`,
+    layer: (sum: S) => `Think of blocks of 1 by 1 by 1. One layer has ${sum} blocks.`,
+    layers: (n: S, sum: S) => `The box is ${n} layers high: ${sum}.`,
+    factor: "A factor divides a number with nothing left over.",
+    multiple: "Multiples are the numbers you land on when you count in that number.",
+    soMany: (n: S, one: S) =>
+      `${n} × ${one} is ${one} taken ${n} times. The size of the parts stays.`,
+  },
   shareMany: (d: S, zeros: number) =>
     `Divide the ${["tens", "hundreds", "thousands"][zeros - 1]} by ${d}. The answer is also ${["tens", "hundreds", "thousands"][zeros - 1]}.`,
 };
@@ -50,6 +61,15 @@ const af: RoundWords = {
   nowShare: (digit) => `Deel dit nou deur ${digit}.`,
   isMany: (n, many, count, zeros) =>
     `${many} ${(count === 1 ? ["tien", "honderd", "duisend"] : ["tiene", "honderde", "duisende"])[zeros - 1]} is ${n}.`,
+  why: {
+    biggerParts: (by) => `Sit elke ${by} dele saam. Daar is minder dele, maar ewe veel is gekleur.`,
+    layer: (sum) => `Dink aan blokkies van 1 by 1 by 1. Een laag het ${sum} blokkies.`,
+    layers: (n, sum) => `Die boks is ${n} lae hoog: ${sum}.`,
+    factor: "'n Faktor deel 'n getal sonder dat iets oorbly.",
+    multiple: "Veelvoude is die getalle waarop jy land as jy in daardie getal tel.",
+    soMany: (n, one) =>
+      `${n} × ${one} is ${n} keer ${one}. Die grootte van die dele bly dieselfde.`,
+  },
   shareMany: (d, zeros) => {
     const names = ["tiene", "honderde", "duisende"][zeros - 1];
     return `Deel die ${names} deur ${d}. Die antwoord is ook ${names}.`;

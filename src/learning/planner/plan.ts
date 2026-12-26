@@ -438,7 +438,7 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
 }
 
 /**
- * Step 3: the choice. The documented order (FD-0064, FD-0098; open questions 483 to 487):
+ * Step 3: the choice. The documented order (FD-0064, FD-0098; open questions 531 to 535):
  *  0. rests, stops and other holds were already taken out: they always win;
  *  1. open work is not interrupted: it is the invitation, but never forced;
  *  2. a recorded test today or tomorrow (the study plan's own last days, REHEARSAL_DAYS_BEFORE);

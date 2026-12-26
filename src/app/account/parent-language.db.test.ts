@@ -19,13 +19,13 @@ vi.mock("@/db/client", async (importOriginal) => {
 vi.mock("@/lib/session", () => ({
   requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
 }));
-/** The school dates are not switched on yet (LE5.04): a test passes them in. */
+/** The school dates shown (LE5.04, #82): a test passes in the day it is about. */
 const school = vi.hoisted(() => ({ period: null as unknown }));
-vi.mock("@/lib/day-kind", async (importOriginal) => {
-  const real = await importOriginal<typeof import("@/lib/day-kind")>();
+vi.mock("@/lib/school-days", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/school-days")>();
   return {
     ...real,
-    activeSchoolPeriod: (day: string) => school.period ?? real.activeSchoolPeriod(day),
+    shownSchoolPeriod: () => school.period,
   };
 });
 vi.mock("next/headers", () => ({
@@ -211,6 +211,8 @@ describe("The parent's own pages in the parent's language", () => {
       // The language choice names each language in itself, and a panda is a panda.
       "English",
       "Panda",
+      // The app's own name, in the header.
+      "Wraggies",
     ]).filter((x) => !/^Do\. \d+ \S+?(, \d\d:\d\d)?$/.test(x)); // "Do. 24 Des.", with or without a time: Donderdag
 
     expect(

@@ -16,7 +16,8 @@ import { RULES as MISSION_RULES } from "@/missions/plan";
 import { termOf } from "@/missions/mission";
 import { hasPracticeQuestions, topicsWithPracticeQuestions } from "@/practice/session";
 import { topicsWithWork } from "@/practice/topics-with-work";
-import { tutorStepInTopic, tutorTopicOrder } from "../tutor";
+import { checkupRests } from "@/diagnosis/checkup-today";
+import { tutorStepInTopic, tutorTopicOrder, type TutorStep } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import { helpFacts } from "./difficulty";
 import type { HelpFacts, SequenceFacts, SequenceTopic } from "./plan";
@@ -66,7 +67,12 @@ export async function plannerFacts(
     const t = byId.get(id);
     if (!t) continue;
     const paused: string[] = [];
-    const step = await tutorStepInTopic(db, child, id, { ...opts, now, pausedOut: paused });
+    const found = await tutorStepInTopic(db, child, id, { ...opts, now, pausedOut: paused });
+    // #95: a check-up asks nothing that rests; when nothing else is left, none is offered today.
+    const step: TutorStep =
+      found.kind === "checkup" && !(await checkupRests(db, child, id, { ...opts, now })).left
+        ? { kind: "rest", topicId: id, on: null, why: "today" }
+        : found;
     const hasPractice =
       step.kind === "none"
         ? await hasPracticeQuestions(db, child, id, opts.allowDraftContent)

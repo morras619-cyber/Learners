@@ -35,29 +35,46 @@ import type { Purpose, Situation } from "@/learning/planner/types";
 import { teachingRecord, type TeachingRecord } from "@/learning/teaching-record";
 import { todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
+import { planFor } from "@/lib/study";
 import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
 import { lessonsOpened } from "@/practice/what-i-did";
-import { activityOf, checkupsDone, type Activity, type CheckupsDone } from "./parent-activity";
+import {
+  activityOf,
+  checkupsDone,
+  testAnswers,
+  triesAfterHelp,
+  tryKey,
+  type Activity,
+  type CheckupsDone,
+} from "./parent-activity";
+import { factsFor, mostlyNotRight, type Facts } from "./parent-facts";
+import { workOf, type DayWork } from "./day-work";
 import { tellApart } from "./tell-apart";
 
 /** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
 export const GROUPS = ["alone", "learning", "needs", "unknown"] as const;
 export type Group = (typeof GROUPS)[number];
 
-/** One answer. `own`: first try, no help, a question new to the child. */
-export type Answer = { at: Date; correct: boolean; own: boolean };
+/**
+ * One answer. `own`: first try, no help, a question new to the child. `again`: another try after
+ * help at a question already counted (so it is an answer, but not one more question).
+ */
+export type Answer = { at: Date; correct: boolean; own: boolean; again?: true };
 export type Count = { right: number; of: number };
-export type Tally = { own: Count; helped: Count };
+/** `after`: right on another try after help, at a question already counted in `own` or `helped`. */
+export type Tally = { own: Count; helped: Count; after: number };
 
 const count = (xs: readonly Answer[]): Count => ({
   right: xs.filter((x) => x.correct).length,
   of: xs.length,
 });
+/** Questions, as in the bars: another try after help is not one more question (day-work.ts). */
 export const tally = (xs: readonly Answer[]): Tally => ({
-  own: count(xs.filter((x) => x.own)),
-  helped: count(xs.filter((x) => !x.own)),
+  own: count(xs.filter((x) => x.own && !x.again)),
+  helped: count(xs.filter((x) => !x.own && !x.again)),
+  after: xs.filter((x) => x.again && x.correct).length,
 });
 
 export type ParentItem = {
@@ -132,6 +149,18 @@ export type TestResult = {
   metBefore: number;
 };
 
+/**
+ * What was hard and is not what comes next: a topic that needs more teaching, else the one with
+ * most questions not right at first. `chosenBy`: the planner's rule that put the other one first.
+ * `where`: the child can choose it, or a test's study plan has it; else it is not planned yet.
+ */
+export type Before = {
+  title: string;
+  why: "needs" | "notRight";
+  chosenBy: Reason | null;
+  where?: "choice" | "plan";
+};
+
 /** What the one planner would offer next, with the name of what it is about. */
 export type Next =
   | {
@@ -140,10 +169,11 @@ export type Next =
       title: string;
       testDay?: string;
       allAlone?: true;
-      /** Another skill or topic still needs more teaching, and which rule put this one first. */
-      before?: { title: string; chosenBy: Reason | null };
+      before?: Before;
+      /** The teacher is asked about this same skill: "a short lesson next" would contradict it. */
+      withTeacher?: true;
     }
-  | { kind: "none"; situation: Situation }
+  | { kind: "none"; situation: Situation; before?: Before }
   | { kind: "off" }
   | { kind: "unavailable" };
 
@@ -153,8 +183,11 @@ export type YouCan =
   /** `teacher`: we ask for a chat with the teacher, not for help at home (box.update.request). */
   | { kind: "asked"; title: string; status?: string; teacher?: true }
   | { kind: "check_answers"; count: number }
-  /** `tried`: Wraggies has used every way of helping it has here (planner, FD-0098). */
-  | { kind: "try_together"; title: string; tried?: true }
+  /**
+   * `needs`: named because it still needs more teaching. `tried`: Wraggies has used every way of
+   * helping it has here (planner, FD-0098).
+   */
+  | { kind: "try_together"; title: string; needs?: true; tried?: true }
   | { kind: "chat" }
   | { kind: "nothing" };
 
@@ -225,7 +258,7 @@ const answersOf = (s: FractionsSkillBrain): Answer[] => [
   }),
   ...s.input.history.helpTries
     .filter((t) => !t.gaveUp)
-    .map((t) => ({ at: t.at, correct: t.correct, own: false })),
+    .map((t) => ({ at: t.at, correct: t.correct, own: false, again: true as const })),
 ];
 
 /**
@@ -262,6 +295,7 @@ async function sittingAnswers(db: Db, childId: string) {
         at: t.answeredAt,
         correct: t.isCorrect,
         own: false,
+        again: true as const,
       })),
     ];
   });
@@ -307,7 +341,13 @@ async function checkAnswers(db: Db, childId: string, counted: ReadonlySet<string
         correct: a.isCorrect,
         own: uses.get(a.id) === "independent",
       },
-      ...a.helpTries.map((t) => ({ ...about, at: t.answeredAt, correct: t.isCorrect, own: false })),
+      ...a.helpTries.map((t) => ({
+        ...about,
+        at: t.answeredAt,
+        correct: t.isCorrect,
+        own: false,
+        again: true as const,
+      })),
     ];
   });
 }
@@ -353,9 +393,18 @@ export function lessonsTaught(s: Pick<FractionsSkillBrain, "code" | "input">) {
     .reverse();
 }
 
+type WithTitle<T> = T & { title: string };
+export type NamedFacts = {
+  worked: Omit<Facts["worked"], "topics"> & {
+    topics: WithTitle<Facts["worked"]["topics"][number]>[];
+  };
+  stuck: WithTitle<Facts["stuck"][number]>[];
+  right: WithTitle<Facts["right"][number]>[];
+  lessons: WithTitle<Facts["lessons"][number]>[];
+};
 export type ParentProgress = {
   language: ParentLanguage;
-  child: { id: string; nickname: string; grade: number };
+  child: { id: string; nickname: string; grade: number; avatarKey: string };
   showsDraft: boolean;
   subjects: ParentSubject[];
   improved: Improved[];
@@ -367,12 +416,16 @@ export type ParentProgress = {
   youCan: YouCan;
   /** What was done, in counts; null when no question was answered yet. */
   activity: Activity | null;
+  /** The questions of each day, for the bars of a week or month (parent-story.ts). */
+  work: DayWork[];
   /** On how many practice questions "Show me how" was opened so far (never whether it helped). */
   helpLessons: number;
   /** Finished check-ups, one entry for each topic, the latest first. */
   checkups: CheckupsDone[];
   /** Every other real request, after the one in `youCan`: none may be hidden behind the first. */
   alsoAsked: YouCan[];
+  /** What was done, topic by topic, while each is "we don't know yet" or "needs more teaching"; else null. */
+  facts: NamedFacts | null;
 };
 
 export type ParentProgressOpts = {
@@ -413,7 +466,7 @@ export async function parentProgress(
   const inBrain = new Set(
     progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
   );
-  const [practice, inJourneys, inChecks, repeated] = await Promise.all([
+  const [practised, inJourneys, inChecks, repeated, inTests, tries] = await Promise.all([
     practiceAnswers(db, child.id, topicIds),
     sittingAnswers(db, child.id),
     checkAnswers(db, child.id, inBrain),
@@ -422,9 +475,29 @@ export async function parentProgress(
       child.id,
       tested.tests.map((t) => t.id),
     ),
+    testAnswers(db, child.id),
+    triesAfterHelp(db, child.id, topicIds),
   ]);
+  const practice = practised.map((a) =>
+    !a.own && tries.has(tryKey(a.topicId, a.at)) ? { ...a, again: true as const } : a,
+  );
 
   const sittings = [...inJourneys, ...inChecks];
+
+  // While all we can say is "we don't know yet" or "needs more teaching": also what was done, in
+  // counts (parent-facts.ts).
+  const littleKnown = progress.subjects.every((s) =>
+    s.items.every((x) => x.state === "unknown" || x.needsTeaching),
+  );
+  const facts = littleKnown
+    ? await factsFor(db, parentId, childId, {
+        ...drafts,
+        now,
+        tests: tested.tests.flatMap((t) =>
+          t.completedAt ? [{ id: t.id, at: t.completedAt }] : [],
+        ),
+      })
+    : null;
 
   // Names in the PARENT's language (the child's own language chooses only what counts).
   const nextTopic = planned.kind === "offer" ? planned.topicId : null;
@@ -433,6 +506,9 @@ export async function parentProgress(
       ...progress.subjects.flatMap((s) => s.items.map((x) => x.topicId)),
       ...(nextTopic ? [nextTopic] : []),
       ...checkups.map((c) => c.topicId),
+      ...(facts ? [facts.worked.topics, facts.stuck, facts.right, facts.lessons].flat() : []).map(
+        (x) => x.topicId,
+      ),
     ]),
   ];
   const [topics, subjectNames, nextSkill] = await Promise.all([
@@ -513,10 +589,10 @@ export async function parentProgress(
     ];
     if (items.length === 0 && answers.length === 0) return [];
     const n = subjectNames.find((x) => x.code === s.code);
-    // LE8.06: how much of the plan was practised at all. A count, never a judgement.
+    // LE8.06: how much of the plan was practised at all, practice tests too. Never a judgement.
     const done = new Set([
       ...s.items.map((x) => x.topicId),
-      ...[...practice, ...sittings].flatMap((a) =>
+      ...[...practice, ...sittings, ...inTests].flatMap((a) =>
         s.topicIds.includes(a.topicId) ? [a.topicId] : [],
       ),
     ]).size;
@@ -547,8 +623,32 @@ export async function parentProgress(
     (planned.skillId && x.id !== x.topicId
       ? x.id === planned.skillId
       : x.topicId === planned.topicId);
-  const other = planned.kind === "offer" && !needing.some(isNext) ? needing[0] : undefined;
-  const before = other && subjects.flatMap((s) => s.items).find((x) => x.id === other.id);
+  const other = !needing.some(isNext) ? needing[0] : undefined;
+  const hard = facts?.stuck[0];
+  const notNext = other
+    ? {
+        topicId: other.topicId,
+        skillId: other.id === other.topicId ? undefined : other.id,
+        title: subjects.flatMap((s) => s.items).find((x) => x.id === other.id)?.title ?? "",
+        why: "needs" as const,
+      }
+    : hard && !(planned.kind === "offer" && planned.topicId === hard.topicId)
+      ? {
+          topicId: hard.topicId,
+          skillId: undefined,
+          title: topicName(hard.topicId),
+          why: "notRight" as const,
+        }
+      : null;
+  const before: Before | undefined =
+    notNext && notNext.title !== "" && (planned.kind === "offer" || planned.kind === "none")
+      ? {
+          title: notNext.title,
+          why: notNext.why,
+          chosenBy: planned.kind === "offer" ? planned.chosenBy : null,
+          ...(await whereElse(db, child, notNext, planned.others, { ...drafts, now })),
+        }
+      : undefined;
 
   const skills = progress.subjects.flatMap((s) =>
     s.items.flatMap((x) => (x.skill ? [{ ...x.skill, subject: s.code }] : [])),
@@ -632,11 +732,20 @@ export async function parentProgress(
         .sort((a, b) => b.record.taughtAt.getTime() - a.record.taughtAt.getTime())
     : [];
 
+  const named = <T extends { topicId: string }>(xs: T[]) =>
+    xs.map((x) => ({ ...x, title: topicName(x.topicId) })).filter((x) => x.title !== "");
   const notAlone = boxes.filter((b) => !aloneNow.has(b.code));
+  const asked = requests(notAlone, toCheck);
+  const nextTitle = nextSkill ? skillName(nextSkill) : nextTopic ? topicName(nextTopic) : "";
 
   return {
     language: o.language,
-    child: { id: child.id, nickname: child.nickname, grade: child.gradeNumber },
+    child: {
+      id: child.id,
+      nickname: child.nickname,
+      grade: child.gradeNumber,
+      avatarKey: child.avatarKey,
+    },
     showsDraft:
       progress.showsDraft ||
       lessons.length > 0 ||
@@ -696,20 +805,44 @@ export async function parentProgress(
         ? {
             kind: "offer",
             purpose: planned.purpose,
-            title: nextSkill ? skillName(nextSkill) : topicName(planned.topicId),
+            title: nextTitle,
             ...(planned.testDay && { testDay: planned.testDay }),
             ...(nextAllAlone && { allAlone: true as const }),
-            ...(before && { before: { title: before.title, chosenBy: planned.chosenBy } }),
+            ...(before && { before }),
+            ...(teacherAskedAbout(asked, nextTitle) && { withTeacher: true as const }),
           }
-        : planned,
+        : planned.kind === "none"
+          ? { kind: "none", situation: planned.situation, ...(before && { before }) }
+          : planned,
     activity,
+    work: workOf([
+      ...subjects.flatMap((x) => x.answers.map((a) => ({ ...a, subject: x.code }))),
+      // No help is given in a practice test; a question met before is not new work (own-work.ts).
+      ...inTests.map(({ testId, index, ...a }) => ({
+        ...a,
+        own: !repeated.get(testId)?.has(index),
+      })),
+    ]),
     helpLessons,
     checkups: checkups.map((c) => ({ ...c, title: topicName(c.topicId) })),
+    facts: facts && {
+      worked: { ...facts.worked, topics: named(facts.worked.topics) },
+      stuck: named(facts.stuck),
+      right: named(facts.right),
+      lessons: named(facts.lessons),
+    },
     // An old request is not repeated once the child can do that skill alone.
-    youCan: youCan(notAlone, toCheck, subjects, tried),
-    alsoAsked: requests(notAlone, toCheck).slice(1),
+    youCan: withFacts(youCan(notAlone, toCheck, subjects, tried), named(facts?.stuck ?? [])),
+    alsoAsked: asked.slice(1),
   };
 }
+
+/** "You do not need to do anything" is not said beside questions that did not go right yet. */
+const withFacts = (you: YouCan, stuck: NamedFacts["stuck"]): YouCan => {
+  if (you.kind !== "nothing" || stuck.length === 0) return you;
+  const [{ title, notRight, of }] = stuck;
+  return mostlyNotRight(of - notRight, of) ? { kind: "chat" } : { kind: "try_together", title };
+};
 
 type Planned =
   | {
@@ -719,8 +852,30 @@ type Planned =
       skillId?: string;
       testDay?: string;
       chosenBy: Reason | null;
+      others: About[];
     }
-  | Exclude<Next, { kind: "offer" }>;
+  | { kind: "none"; situation: Situation; others: About[] }
+  | Exclude<Next, { kind: "offer" | "none" }>;
+type About = { topicId: string; skillId?: string };
+
+/**
+ * Where the child can meet this topic all the same: among the planner's other choices, or in the
+ * study plan for a test. Without this "not planned yet" could be untrue. Call after getChild.
+ */
+async function whereElse(
+  db: Db,
+  child: Awaited<ReturnType<typeof getChild>>,
+  x: About,
+  others: About[],
+  o: { allowDraftContent: boolean; now: Date },
+): Promise<Pick<Before, "where">> {
+  if (others.some((a) => a.topicId === x.topicId && (!x.skillId || a.skillId === x.skillId)))
+    return { where: "choice" };
+  const study = await planFor(db, child, { ...o, forParent: true });
+  return study.plan.some((d) => d.day >= study.today && d.topics.some((t) => t.id === x.topicId))
+    ? { where: "plan" }
+    : {};
+}
 
 /** The one planner's answer for the home screen, exactly what the child would be invited to. */
 async function whatNext(
@@ -731,14 +886,21 @@ async function whatNext(
 ): Promise<{ planned: Planned; tried: ReadonlySet<string> }> {
   const none: ReadonlySet<string> = new Set();
   try {
-    const p = plan(await plannerFacts(db, parentId, childId, o), "home");
+    const facts = await plannerFacts(db, parentId, childId, o);
+    const p = plan(facts, "home");
     const tried = new Set(p.forAdults.flatMap((a) => (a.reason === WAYS_TRIED ? [a.topicId] : [])));
     // The parent's own switch: the home then offers no topic (planner/home.ts).
     if (!(await missionsOn(db, childId))) return { planned: { kind: "off" }, tried };
-    if (!p.primary) return { planned: { kind: "none", situation: p.situation }, tried };
+    // A hard topic that had its help today waits for tomorrow: "not planned yet" would be untrue.
+    const waiting = (facts.difficulties ?? []).filter((d) => !tried.has(d.topicId));
+    const others: About[] = [
+      ...p.alternatives.map(({ topicId, skillId }) => ({ topicId, skillId })),
+      ...waiting.map(({ topicId }) => ({ topicId })),
+    ];
+    if (!p.primary) return { planned: { kind: "none", situation: p.situation, others }, tried };
     const { purpose, topicId, skillId, testDay } = p.primary;
     return {
-      planned: { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy },
+      planned: { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy, others },
       tried,
     };
   } catch (error) {
@@ -770,6 +932,10 @@ export function requests(boxes: Boxes, toCheck: number): YouCan[] {
   ];
 }
 
+/** "Wraggies has done what it can here", so no lesson on this same skill is announced beside it. */
+export const teacherAskedAbout = (asked: readonly YouCan[], title: string) =>
+  asked.some((x) => x.kind === "asked" && !!x.teacher && x.title === title);
+
 /** Only a real request asks something of the parent; everything else is optional. */
 export function youCan(
   boxes: Boxes,
@@ -780,11 +946,16 @@ export function youCan(
 ): YouCan {
   const [first] = requests(boxes, toCheck);
   if (first) return first;
-  const inNeed = subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
-  const stuck = inNeed.find((x) => tried.has(x.id));
+  const needs = subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
+  const stuck = needs.find((x) => tried.has(x.id));
   if (stuck) return { kind: "try_together", title: stuck.title, tried: true };
-  const [needs] = inNeed;
-  if (needs) return { kind: "try_together", title: needs.title };
+  // Never "ask your child to show you" what was mostly not right: then only a chat.
+  const together = needs.find((x) => {
+    const { right, of } = count(x.answers.filter((a) => !a.again));
+    return !mostlyNotRight(right, of);
+  });
+  if (together) return { kind: "try_together", title: together.title, needs: true };
+  if (needs.length > 0) return { kind: "chat" };
   // OQ327: where a journey may not say "nothing to do", neither may this page.
   if (boxes.some(({ box }) => !showsNothingToDo(box))) return { kind: "chat" };
   return { kind: "nothing" };

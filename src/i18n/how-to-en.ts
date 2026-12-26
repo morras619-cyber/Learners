@@ -185,31 +185,6 @@ export const howToEn = {
     yoursAdd: "Now you. Ones first. 10 or more? Make a ten.",
   },
 
-  /** The column method, Grades 5 and 6: every column is one part of the number. */
-  columns: {
-    one: ["unit", "ten", "hundred", "thousand", "ten thousand"],
-    splitWrite: (x: S, y: S) =>
-      `Break up ${x} and ${y}. Write the parts in columns: units under units. Start with the units.`,
-    /** "Tens: 3 + 8 + 1 = 12." */
-    place: (place: S, sum: S) => `${place}: ${sum}.`,
-    so: (s: S) => `So ${s}.`,
-    put: (digit: S, places: S) => `Write ${digit} under the ${places}.`,
-    carry: (digit: S, places: S, next: S, nexts: S) =>
-      `10 ${places} make 1 ${next}. Write ${digit} here and 1 above the ${nexts}.`,
-    open: (place: S, need: S, have: S, next: S, places: S, now: S) =>
-      `${place}: ${have} is less than ${need}. Open 1 ${next}. It gives 10 ${places}. Now there are ${now}.`,
-    /** Another one to open: short, because the child has just seen why. */
-    openMore: (place: S, need: S, have: S, next: S, now: S, none: S | null) =>
-      `${place}: ${have} is less than ${need}. ${none ? `No ${none}, so open 1 ${next}` : `Open 1 ${next} too`}. Now ${now}.`,
-    openZero: (place: S, need: S, have: S, zeros: S, far: S, next: S, places: S, now: S) =>
-      `${place}: ${have} is less than ${need}. There are no ${zeros}. Open 1 ${far}: 10 ${zeros}. Open 1 ${next}: 10 ${places}. Now there are ${now}.`,
-    yours: "Now you. Write your numbers in columns. Start with the units. Then go left.",
-    yoursAdd:
-      "Now you. Write your numbers in columns. 10 or more in one? Swap 10 for 1 in the column on its left.",
-    yoursOpen:
-      "Now you. Write your numbers in columns. Not enough? Open 1 from the column on its left. Is that a 0? Go one more left.",
-  },
-
   /** Add and subtract fractions. */
   fraction: {
     sameSize: (names: S) =>

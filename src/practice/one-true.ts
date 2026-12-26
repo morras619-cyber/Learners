@@ -105,3 +105,22 @@ export function oneTrueName(
   );
   return choices.flatMap((c) => (also.includes(c) ? spare.splice(0, 1) : [c]));
 }
+
+/**
+ * "Right-angled" stands beside every "equilateral" answer (it takes the place of "isosceles"), so
+ * on its own it would point at that answer. Therefore about half of the questions with two equal
+ * sides offer it too, in the place of one false name. There it is always false: with sides a, a
+ * and c a right angle needs c² = 2a², which whole numbers never give. Not for three different
+ * sides: 3, 4 and 5 make a right angle. Which half comes from the question itself, so the random
+ * numbers of the round stay as they were. Null: nothing changes.
+ */
+export function rightAngledToo(q: Named & { prompt: string }, { mq }: Messages): string[] | null {
+  const { equilateralTriangle, isoscelesTriangle, scaleneTriangle, rightTriangle } = mq.shapeName;
+  const { choices, answer, prompt } = q;
+  if (!choices || answer !== isoscelesTriangle || choices.includes(rightTriangle)) return null;
+  const sides = (prompt.match(/\d+/g) ?? []).map(Number);
+  if (sides.length !== 3 || new Set(sides).size !== 2) return null;
+  const turn = (sides[0] + 2 * sides[1] + 3 * sides[2] + choices.indexOf(answer)) % 4;
+  const out = [equilateralTriangle, scaleneTriangle][turn];
+  return out && choices.includes(out) ? choices.map((c) => (c === out ? rightTriangle : c)) : null;
+}

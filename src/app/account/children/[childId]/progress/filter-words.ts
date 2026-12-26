@@ -10,7 +10,14 @@ const EN = {
   subject: "Subject",
   allSubjects: "All subjects",
   period: "Period",
-  periods: { all: "All so far", month: "This month", week: "This week" } as Record<Period, string>,
+  periods: {
+    all: "All so far",
+    term: "This term",
+    month: "This month",
+    week: "This week",
+  } as Record<Period, string>,
+  /** In a school holiday: the term before it. */
+  lastTerm: "Last term",
   /** The groups are about now, whatever period is chosen. */
   now: "Only topics practised in this period. The labels are about now, from all the work so far.",
   nothing: (n: string) => `No practice answers of ${n} to show for this period. A break is fine.`,
@@ -26,7 +33,13 @@ const AF: FilterWords = {
   subject: "Vak",
   allSubjects: "Alle vakke",
   period: "Tydperk",
-  periods: { all: "Alles tot nou", month: "Hierdie maand", week: "Hierdie week" },
+  periods: {
+    all: "Alles tot nou",
+    term: "Hierdie kwartaal",
+    month: "Hierdie maand",
+    week: "Hierdie week",
+  },
+  lastTerm: "Vorige kwartaal",
   now: "Net onderwerpe wat in hierdie tydperk geoefen is. Die etikette is oor nou, uit al die werk tot dusver.",
   nothing: (n) =>
     `Geen oefenantwoorde van ${n} om vir hierdie tydperk te wys nie. 'n Blaaskans is reg.`,

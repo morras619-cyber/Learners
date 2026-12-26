@@ -16,6 +16,9 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import type { MarkKey, TapView } from "@/questions/formats";
 import { pick, shuffle, type Rng } from "../numbers";
+import { MAPS, subjectLessons } from "../subjects";
+import type { SubjectLesson } from "../subjects/types";
+import { asWordSteps } from "../subjects/in-words";
 import { beginsWithSecondWay, secondWayFirst } from "../second-way";
 import { lessonsFor, wordLesson } from "./choose";
 import type { Ask } from "./kinds";
@@ -40,6 +43,16 @@ export type WordLessonView = {
   prompt: string;
   /** Made from the child's own question and hint, not an example. */
   own?: true;
+  /**
+   * A drawn lesson of the subject itself (src/practice/subjects). The website shows this one; `steps`
+   * holds the same lesson in words, for a screen that cannot draw it (the phone app).
+   */
+  subject?: Omit<SubjectLesson, "answers"> & {
+    grade: number;
+    /** The child's own question and its answers, as on the screen behind: shown again at the end. */
+    question: string;
+    choices: string[];
+  };
   steps: StepView[];
   another?: StepView[];
 };
@@ -89,6 +102,7 @@ async function current(db: Db, learnerId: string, sessionId: string) {
   const question = await db.question.findUnique({
     where: { id: item.questionId },
     select: {
+      authoredKey: true,
       objective: {
         select: {
           topic: {
@@ -99,9 +113,17 @@ async function current(db: Db, learnerId: string, sessionId: string) {
     },
   });
   const topic = question?.objective.topic;
-  const ask = topic && askOf(item, topic.subject.code, topic.grade.number);
+  const asked = topic && askOf(item, topic.subject.code, topic.grade.number);
+  const ask = asked && question.authoredKey ? { ...asked, id: question.authoredKey } : asked;
   return ask ? { s, plan, index, ask } : null;
 }
+
+/**
+ * The subject lessons this screen can show. `pictures`: it draws them (the website). Reading a map
+ * is nothing without the map, so another screen does not get those.
+ */
+const drawnFor = (q: Ask, opts: { pictures?: boolean }): SubjectLesson[] =>
+  subjectLessons(q).filter((l) => opts.pictures || !MAPS.includes(l.kind));
 
 /** Is there a lesson for this question, before it is in a round? */
 export function hasWordLesson(
@@ -110,13 +132,16 @@ export function hasWordLesson(
   grade: number,
 ): boolean {
   const ask = askOf({ questionId: "", ...item }, subject, grade);
-  return !!ask && lessonsFor(ask).length > 0;
+  return !!ask && (drawnFor(ask, {}).length > 0 || lessonsFor(ask).length > 0);
 }
 
-/** The real lessons (never a clue made from the question itself) for a question not asked yet. */
+/** The real lessons (never a clue made from the question itself) for a question not asked yet: the drawn
+ * ones where there are any, as `openWordLesson` does (no maps: the phone cannot draw those). */
 export function wordLessonsFor(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
   const ask = askOf({ questionId: "", ...item }, subject, grade);
-  return ask ? lessonsFor(ask).filter((l) => l.kind !== "clue") : [];
+  if (!ask) return [];
+  const drawn = drawnFor(ask, {});
+  return drawn.length > 0 ? drawn : lessonsFor(ask).filter((l) => l.kind !== "clue");
 }
 
 /** Is there a lesson for the question on the screen? Records nothing. */
@@ -124,11 +149,11 @@ export async function wordLessonOffered(
   db: Db,
   learnerId: string,
   sessionId: string,
-  opts: { drafts: boolean },
+  opts: { drafts: boolean; pictures?: boolean },
 ): Promise<boolean> {
   if (!opts.drafts) return false;
   const now = await current(db, learnerId, sessionId);
-  return !!now && lessonsFor(now.ask).length > 0;
+  return !!now && (drawnFor(now.ask, opts).length > 0 || lessonsFor(now.ask).length > 0);
 }
 
 /**
@@ -165,26 +190,56 @@ function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
   });
 }
 
+/** A drawn subject lesson, with the same lesson in words beside it. */
+function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng): WordLessonView {
+  const { kind, prompt, steps, another } = lesson;
+  const inWords = (list: SubjectLesson["steps"]) =>
+    screenSteps(withBoard(asWordSteps(list, q.language), prompt, q), rng);
+  return {
+    language: q.language,
+    prompt,
+    subject: {
+      kind,
+      prompt,
+      steps,
+      ...(another && { another }),
+      grade: q.grade,
+      question: q.prompt,
+      choices: q.options,
+    },
+    steps: inWords(steps),
+    ...(another && { another: inWords(another) }),
+  };
+}
+
 /** Opens the lesson: records that the child had help, then gives it. Null: nothing to show. */
 export async function openWordLesson(
   db: Db,
   learnerId: string,
   sessionId: string,
-  opts: { drafts: boolean; rng?: Rng },
+  opts: { drafts: boolean; rng?: Rng; pictures?: boolean },
 ): Promise<WordLessonView | null> {
   if (!opts.drafts) return null;
   const rng = opts.rng ?? Math.random;
   for (let tries = 0; tries < 5; tries++) {
     const now = await current(db, learnerId, sessionId);
-    const found = now && wordLesson(now.ask, rng);
-    if (!now || !found) return null;
+    const own = now ? drawnFor(now.ask, opts) : [];
+    const words = now && own.length === 0 ? wordLesson(now.ask, rng) : null;
+    if (!now || !(own.length > 0 || words)) return null;
     // A round that helps in another way begins with the second way, where there is one.
-    const two = lessonsFor(now.ask).filter((l) => l.another?.length);
-    const lesson =
-      two.length > 0 && (await beginsWithSecondWay(db, learnerId, sessionId))
-        ? secondWayFirst(pick(rng, two))
-        : found;
+    const twoWays = <T extends { another?: unknown[] }>(xs: T[]) =>
+      xs.filter((l) => !!l.another?.length);
+    const drawnTwo = twoWays(own);
+    const wordsTwo = own.length > 0 ? [] : twoWays(lessonsFor(now.ask));
+    const second =
+      drawnTwo.length + wordsTwo.length > 0 &&
+      (await beginsWithSecondWay(db, learnerId, sessionId));
+    const drawn =
+      own.length === 0 ? null : second ? secondWayFirst(pick(rng, drawnTwo)) : pick(rng, own);
+    const lesson = second && wordsTwo.length > 0 ? secondWayFirst(pick(rng, wordsTwo)) : words;
     if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again
+    if (drawn) return drawnView(drawn, now.ask, rng);
+    if (!lesson) return null;
     return {
       language: now.ask.language,
       prompt: lesson.prompt,

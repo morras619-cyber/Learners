@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { seededRng } from "../numbers";
-import { HOW_TO_KINDS, SAYS_BOTH_WAYS, howToLesson } from "./index";
+import { HOW_TO_KINDS, SAYS_BOTH_WAYS, howToLesson, mayPass } from "./index";
 import { showsAnswer } from "./own-answer";
 import { drawings, lessons, plain } from "./test-lessons";
 
@@ -68,7 +68,7 @@ describe("every kind: the same task, about as hard, and not the child's own answ
         says: [],
         choices: own.type === "multiple_choice" ? own.choices : undefined,
       };
-      expect(showsAnswer(lesson, mine), both).toBe(false);
+      expect(showsAnswer(lesson, mine, mayPass(kind, mine)), both).toBe(false);
     }
     expect(made).toBeGreaterThan(20);
   });

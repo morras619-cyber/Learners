@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
@@ -22,11 +22,11 @@ async function Quick() {
   const m = messagesFor(learner.language);
   const { allowDraftContent } = getConfig();
   const { subjects, showsDraft } = await subjectsForGrade(
-    getDb(),
+    getLearnerDb(),
     learnerOptions(learner, allowDraftContent),
   );
   const ready = await quickSubjects(
-    getDb(),
+    getLearnerDb(),
     learner,
     subjects,
     await restedOpts(learner, { subjects: subjects.map((s) => s.code) }),
@@ -40,7 +40,7 @@ async function Quick() {
         </h1>
       </TopBar>
       {ready.length === 0 ? (
-        <HelperBubble>{m.activity.quickNone}</HelperBubble>
+        <HelperBubble readIn={learner.language}>{m.activity.quickNone}</HelperBubble>
       ) : (
         <section className="flex w-full flex-col gap-3">
           <h2 className="text-left text-xl font-extrabold text-[#1b2540]">

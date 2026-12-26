@@ -23,6 +23,7 @@ import {
   improvedOn,
   type ParentSubject,
   requests,
+  teacherAskedAbout,
   slippedSince,
   stillKept,
   youCan,
@@ -163,14 +164,29 @@ describe("what comes next", () => {
 describe("what the parent can do", () => {
   const box = (o: object) =>
     ({ title: "Equal fractions", box: { view: { parentAsked: null }, ...o } }) as never;
-  const needs = [{ items: [{ title: "Division", group: "needs" }] }] as ParentSubject[];
+  const did = (right: number, of: number) =>
+    Array.from({ length: of }, (_, i) => ({ at: new Date(0), own: true, correct: i < right }));
+  const needing = (right: number, of: number) =>
+    [
+      { items: [{ title: "Division", group: "needs", answers: did(right, of) }] },
+    ] as unknown as ParentSubject[];
+  const needs = needing(3, 5);
 
   it("a real request first, then answers to check, then an optional idea, else nothing", () => {
     const asked = box({ view: { parentAsked: "Please help" } });
     expect(youCan([asked], 2, needs)).toEqual({ kind: "asked", title: "Equal fractions" });
     expect(youCan([], 2, needs)).toEqual({ kind: "check_answers", count: 2 });
-    expect(youCan([], 0, needs)).toEqual({ kind: "try_together", title: "Division" });
+    expect(youCan([], 0, needs)).toEqual({ kind: "try_together", title: "Division", needs: true });
+    // Never "show your parent an example" of what was mostly not right.
+    expect(youCan([], 0, needing(2, 20))).toEqual({ kind: "chat" });
     expect(youCan([box({})], 0, [])).toEqual({ kind: "nothing" });
+  });
+
+  it("a skill the teacher is asked about is not announced as the next lesson", () => {
+    const teacher = { kind: "asked", title: "Halves", teacher: true } as const;
+    expect(teacherAskedAbout([{ kind: "chat" }, teacher], "Halves")).toBe(true);
+    expect(teacherAskedAbout([teacher], "Mass")).toBe(false);
+    expect(teacherAskedAbout([{ kind: "asked", title: "Halves" }], "Halves")).toBe(false);
   });
 
   it("no real request hides behind another, and each says where the teaching stands", () => {

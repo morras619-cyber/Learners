@@ -9,7 +9,9 @@
  * where the Brain leads, or `topic`: everyday practice on that topic) and `board` holds the
  * board's own words. No exclusion, rest or other reason is ever sent.
  */
-import { getDb, type Db } from "@/db/client";
+import type { Db } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
+import { openTutorStep } from "@/diagnosis/held-steps";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Inviter } from "@/i18n/invitations";
 import { boardFor, homeInvitation, subjectStep, type Board } from "@/learning/planner/home";
@@ -39,7 +41,10 @@ export async function phoneNext(
   { deviceId, learner }: Session,
 ): Promise<{ next: Launch; board?: Board }> {
   const { intelligentHome, allowDraftContent } = getConfig();
-  if (!intelligentHome) return { next: await tutorNextStep(db, learner, { allowDraftContent }) };
+  if (!intelligentHome) {
+    const step = await tutorNextStep(db, learner, { allowDraftContent });
+    return { next: await openTutorStep(db, learner, step, { allowDraftContent }) };
+  }
   const m = homeMessagesFor(learner.language);
   // The parent's daily-mission setting also governs the invitation (founder decision 5, #38).
   const { board, activity } = (await missionsOn(db, learner.id))
@@ -48,7 +53,8 @@ export async function phoneNext(
         inviter: inviterFor(learner),
       })
     : { board: boardFor(null, null, m), activity: null };
-  return { next: withoutReason(launchOf(activity)), board };
+  const next = await openable(db, learner, launchOf(activity));
+  return { next: withoutReason(next), board };
 }
 
 /** One step from the planner as the phone gets it: the board's words, and what the button opens. */
@@ -79,14 +85,15 @@ export async function phoneSubjectStep(
     allowDraftContent,
   });
   if (!found) return null;
+  const next = await openable(db, learner, launchOf(found.activity));
   const { title, mission, action } = found.board;
-  return { title, line: mission, action, step: withoutReason(launchOf(found.activity)) };
+  return { title, line: mission, action, step: withoutReason(next) };
 }
 
 export async function mobileNextStep(request: Request) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
-  const db = getDb();
+  const db = getLearnerDb();
   const learner = auth.session.learner;
   const { next, board } = await phoneNext(db, auth.session);
   let skillName: string | null = null;
@@ -106,6 +113,12 @@ export async function mobileNextStep(request: Request) {
     ...(board && { board: { title: board.title, line: board.mission, action: board.action } }),
   });
 }
+
+/** #114: a held "another way" is offered as the practice that stands in its place. */
+const openable = async (db: Db, learner: MobileLearner, step: Launch): Promise<Launch> =>
+  step.kind === "topic"
+    ? step
+    : openTutorStep(db, learner, step, { allowDraftContent: getConfig().allowDraftContent });
 
 /** The planner's activity as something the phone can open. Its routes check everything again. */
 function launchOf(a: Candidate | null): Launch {

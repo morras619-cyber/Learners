@@ -2,20 +2,21 @@
 
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
-import { checkOffer, startPracticeTest } from "@/exams/practice-test";
-import { submitTypedAnswer, type TypedAnswerResult } from "@/exams/typed-answer";
+import { getLearnerDb } from "@/db/learner-db";
+import { startPracticeTest } from "@/exams/practice-test";
+import type { TypedAnswerResult } from "@/exams/typed-answer";
+import { answerTestToday, startCheckToday } from "@/exams/where-are-we";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
-import { eventPracticeHeld } from "@/learning/planner/test-holds";
+import { practiceWithheld } from "@/lib/test-offers";
 
-/** Planner decision 1 (FD-0077), checked again on the server: never start on a Brain hold. */
-async function refuseHeld(learner: Parameters<typeof eventPracticeHeld>[1], eventId: string) {
-  const { intelligentHome, allowDraftContent } = getConfig();
-  if (
-    intelligentHome &&
-    (await eventPracticeHeld(getDb(), learner, eventId, { allowDraftContent }))
-  )
+/**
+ * Checked again on the server: never start on a Brain hold (planner decision 1, FD-0077), and no
+ * marked test in Grades 1 to 3 (#105).
+ */
+async function refuseHeld(learner: Parameters<typeof practiceWithheld>[1], eventId: string) {
+  const { allowDraftContent } = getConfig();
+  if (await practiceWithheld(getLearnerDb(), learner, eventId, { allowDraftContent }))
     redirect("/kids/calendar");
 }
 
@@ -25,7 +26,7 @@ export async function startTestAction(eventId: string) {
   if (typeof eventId !== "string" || eventId.length > 64) notFound();
   await refuseHeld(learner, eventId);
   // startPracticeTest only uses the child's own calendar.
-  const id = await startPracticeTest(getDb(), learner, eventId, {
+  const id = await startPracticeTest(getLearnerDb(), learner, eventId, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!id) notFound();
@@ -40,15 +41,9 @@ export async function startCheckAction(eventId: string) {
   const { learner } = await requireChild();
   if (typeof eventId !== "string" || eventId.length > 64) notFound();
   const allowDraftContent = getConfig().allowDraftContent;
-  const offer = await checkOffer(getDb(), learner, eventId, { allowDraftContent });
-  if (!offer) notFound();
-  if (offer.continueId) redirect(`/kids/test/${offer.continueId}`);
-  const id = await startPracticeTest(getDb(), learner, eventId, {
-    allowDraftContent,
-    kind: "check",
-  });
-  if (!id) notFound();
-  redirect(`/kids/test/${id}`);
+  // #95: without a skill that rests or was stopped today. Nothing to ask: back to the calendar.
+  const check = await startCheckToday(getLearnerDb(), learner, eventId, { allowDraftContent });
+  redirect(check ? `/kids/test/${check.testId}` : "/kids/calendar");
 }
 
 const AnswerInput = z.object({
@@ -57,6 +52,8 @@ const AnswerInput = z.object({
   // A number, a choice, tapped keys, or (Stage 46) a typed answer: the server checks its length
   // (at most 300 characters after tidying) and characters before anything is stored.
   answer: z.string().max(600),
+  /** Which screen of the test it was given on (exams/where-are-we.ts). */
+  screen: z.number().int().min(0).max(99).optional(),
   timeTakenMs: z.number().min(0).max(86_400_000).optional(),
 });
 
@@ -66,6 +63,7 @@ export async function testAnswerAction(
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
-  // submitTypedAnswer checks the test belongs to THIS child.
-  return submitTypedAnswer(getDb(), learner.id, parsed.data);
+  const { allowDraftContent } = getConfig();
+  // Checks that the test belongs to THIS child, and that this question is still the one asked.
+  return answerTestToday(getLearnerDb(), learner, parsed.data, { allowDraftContent });
 }
