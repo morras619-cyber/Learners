@@ -113,7 +113,7 @@ export const howToEn = {
     yoursFingers: "Now you. Show your number with sticks or fingers.",
     // From 100: which part changes, and counting in tens past a hundred.
     yoursParts: "Now you. Break up your number. Which part changes?",
-    tensIn: (n: S, parts: S) => `The tens in ${n}: ${parts}.`,
+    tensIn: (n: S, parts: S) => `Break up ${n}: ${parts}.`,
     tensChange: (add: boolean, t: number, parts: S) =>
       `${add ? "Add" : "Take away"} ${count(t, "ten", "tens")}. Now: ${parts}.`,
     tensAre: (a: S) => `10 tens make 1 hundred. So that is ${a}.`,
@@ -164,7 +164,7 @@ export const howToEn = {
       `Only ${have}. We need ${need}. Open 1 hundred: ${now}.`,
     yoursEnough: "Now you. First the ones, then the tens.",
     yoursNoTens: "Now you. No tens to open? Open one hundred first.",
-    yoursBig: "Now you. Too few? Open one on its left.",
+    yoursBig: "Now you. Too few? Open a ten or hundred.",
     yoursRound: "Now you. Jump to a round number first.",
     takeOnes: (s: S) => `Now there are enough ones: ${s}.`,
     takeTens: (s: S) => `Then the tens: ${s}.`,
@@ -174,14 +174,14 @@ export const howToEn = {
       `Break up ${x} and ${y} into ${hundreds ? "hundreds, " : ""}tens and ones.`,
     /** Not enough ones, and a ten to open, in one step. */
     fewOpen: (need: S, have: S, newTens: S, newOnes: S) =>
-      `Too few ones. Take 10 from the tens: ${newOnes} ones.`,
-    openLine: (newTens: S, newOnes: S) => `Take 10 from the tens. Now there are ${newOnes} ones.`,
+      `Too few ones. Open one ten: now ${newOnes} ones.`,
+    openLine: (newTens: S, newOnes: S) => `Open one ten. Now there are ${newOnes} ones.`,
     hundreds: (s: S) => `Last, the hundreds: ${s}.`,
     addOnes: (s: S) => `Start with the ones: ${s}.`,
     makeTen: (s: S) => `10 ones or more. Make one ten: ${s}.`,
     addTens: (s: S) => `Now the tens. Remember the new ten: ${s}.`,
     makeHundred: (s: S) => `10 tens or more. Make one hundred: ${s}.`,
-    addBig: "Now you. 10 or more? Make one on the left.",
+    addBig: "Now you. 10 or more? Make a ten or hundred.",
     yoursAdd: "Now you. Ones first. 10 or more? Make a ten.",
   },
 
@@ -325,7 +325,8 @@ export const howToEn = {
     shareNear: (k: S, n: S) => `Each jump is ${k}. How many fit into ${n}?`,
     shareStop: (at: S, n: S, left: S, one: boolean) =>
       `Another jump goes past ${n}. So ${left} ${one ? "is" : "are"} left over.`,
-    shareCheck: (s: S) => `Check: give them all back. ${s}.`,
+    shareCheck: (s: S, left: boolean) =>
+      left ? `Check: also add what is left over. ${s}.` : `Check: give them all back. ${s}.`,
     yoursShare: "Your story: give everyone 1. How many rounds?",
     yoursLeft: "Your story: give everyone 1 until there are too few.",
     upFrom: (part: S, whole: S) => `${part} is gone. How far is it to ${whole}?`,

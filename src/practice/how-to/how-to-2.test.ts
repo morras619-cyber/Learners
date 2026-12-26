@@ -523,7 +523,8 @@ describe("corrections after the maths review", () => {
       const p = pictureOf(lesson.steps[0]);
       if (p.kind !== "clock" || !lesson.answer.includes(":") || p.minute === 0) continue;
       const first = lesson.steps[0].say;
-      if (p.minute >= 35) expect(first).toMatch(lang === "en" ? /still before/ : /nog voor/);
+      if (p.minute >= 35)
+        expect(first).toMatch(lang === "en" ? /^Not at .+ yet/ : /^Nog nie by .+ nie/);
       if (lesson.another.length < 5 || p.minute % 15 === 0) continue;
       // Worked out here: the place the hand is said to be near is really the nearest one.
       const mark = pictureOf(lesson.another[2]);

@@ -102,7 +102,7 @@ export function howToReadClock(s: Setting): HowTo | null {
   const [h, next] = [f(t.h), f(hour12(t.h + 1))];
   const five = Math.floor(t.min / 5) * 5;
   const list = (xs: number[]) => xs.map(f).join(", ");
-  const hour = at((t.min >= 35 ? w.hourLate : w.hourFirst)(h, next), t, { focus: "short" });
+  const hour = at(t.min >= 35 ? w.hourLate(h, next) : w.hourFirst(h), t, { focus: "short" });
   const end = at(w.write(digital(t)), t);
   // From the nearest of 0, 15, 30, 45 and 60: on, or back.
   const below = Math.floor(t.min / 15) * 15;
