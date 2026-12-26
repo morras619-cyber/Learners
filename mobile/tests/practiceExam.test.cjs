@@ -561,7 +561,7 @@ for (const lang of [0, 1]) {
       { ...coming({ check: { offered: true, continueTestId: null }, toLearn: false }), startTest: off },
       2,
     );
-    assert.ok(names().includes(w.test.checkStart) && !names().includes(w.exams.toLearn));
+    assert.ok(names().includes(w.test.checkStart) && !names().includes(w.exams.toSubject));
     assert.ok(!names().includes(w.test.start));
     bigEnough();
     await app.tap(w.test.checkStart);
@@ -575,10 +575,10 @@ for (const lang of [0, 1]) {
       coming({ check: null, toLearn: true }),
       2,
     );
-    assert.ok(names().includes(w.exams.toLearn) && !names().includes(w.test.checkStart));
+    assert.ok(names().includes(w.exams.toSubject) && !names().includes(w.test.checkStart));
     bigEnough();
     const before = calls.filter((c) => c[0] === "next").length;
-    await app.tap(w.exams.toLearn);
+    await app.tap(w.exams.toSubject);
     assert.ok(calls.filter((c) => c[0] === "next").length > before, "the tutor is asked");
     await app.close();
   });

@@ -104,7 +104,7 @@ function Study({ data, w, busy, act }) {
 
 /** Grades 1 to 3 (#105): a coming test with no short check now leads to the child's next step. */
 const ToLearn = ({ w, busy, act }) => (
-  <Action primary label={w.exams.toLearn} disabled={busy} onPress={act.learn} />
+  <Action primary label={w.exams.toSubject} disabled={busy} onPress={act.learn} />
 );
 
 function CalendarEvent({ event, w, busy, act }) {
