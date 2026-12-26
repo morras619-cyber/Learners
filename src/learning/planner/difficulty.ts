@@ -33,7 +33,7 @@ import { EARLY_HELP } from "../early-help";
 import { underHalf } from "../went";
 import { heldObjectives } from "./held-objectives";
 import type { Difficulty, HelpFacts, HelpWay } from "./plan";
-import { ownAnswers } from "./own-work";
+import { helpWayOf, practiceAnswers } from "./own-work";
 import { challengeRests } from "./practice-rests";
 
 type Child = Awaited<ReturnType<typeof getChild>>;
@@ -69,7 +69,7 @@ export function moreThanOneBadSession(all: Answered[]) {
 async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts) {
   const mine = { learnerProfileId: child.id };
   const recent = new Date(now.getTime() - ACTIVITY.memory.daysAgo * 86_400_000);
-  const [flagged, answers, rounds] = await Promise.all([
+  const [flagged, practised, rounds] = await Promise.all([
     db.mastery.findMany({
       where: { ...mine, needsPractice: true },
       select: {
@@ -79,7 +79,7 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
       },
     }),
     // The child's own work only (own-work.ts): a help round never ends or makes a difficulty.
-    ownAnswers(db, child.id, READ),
+    practiceAnswers(db, child.id, READ),
     db.practiceSession.findMany({
       where: {
         ...mine,
@@ -98,6 +98,7 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
     }),
   ]);
 
+  const answers = practised.filter((a) => a.own);
   const out = new Map<string, HardTopic>();
   const add = (topicId: string, persistent: boolean, objectives: string[], at: Date | null) => {
     const t = out.get(topicId) ?? { persistent: false, objectives: new Set(), last: 0 };
@@ -107,9 +108,11 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
     out.set(topicId, t);
   };
   for (const f of flagged) {
-    const own = answers.filter((a) => a.objectiveId === f.objectiveId);
+    const here = practised.filter((a) => a.objectiveId === f.objectiveId);
+    const own = here.filter((a) => a.own);
     // The stored flag counts sessions over all answers (open question 549): one bad round is not it.
-    const oneBadRound = own.length > 0 && !moreThanOneBadSession(own);
+    // A child who only ever worked with help here is judged on those rounds.
+    const oneBadRound = here.length > 0 && !moreThanOneBadSession(own.length > 0 ? own : here);
     add(f.objective.topicId, !oneBadRound, [f.objectiveId], f.lastPractisedAt);
   }
 
@@ -141,13 +144,17 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
     }
   }
 
-  // Newest first, so the first round met on a topic is its last one of the child's own.
+  // Newest first, so the first round met on a topic is the last one the child chose.
   const seen = new Set<string>();
   for (const r of rounds) {
     if (seen.has(r.topicId) || (r.plan as { helpWay?: string } | null)?.helpWay) continue;
-    seen.add(r.topicId);
     const right = r.attempts.filter((a) => a.isCorrect).length;
-    if (r.attempts.length >= EARLY_HELP.meaningfulAnswers && underHalf(right, r.attempts.length))
+    const bad =
+      r.attempts.length >= EARLY_HELP.meaningfulAnswers && underHalf(right, r.attempts.length);
+    // "Show me first" that went well is not the child alone yet: the round before it still counts.
+    if (!bad && helpWayOf(r.plan)) continue;
+    seen.add(r.topicId);
+    if (bad)
       add(
         r.topicId,
         false,
@@ -170,7 +177,7 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
 }
 
 /** What the rounds on a topic since the last long pause say about each way of helping there. */
-function pastHelp(rounds: Awaited<ReturnType<typeof topicRounds>>, now: Date) {
+export function pastHelp(rounds: Awaited<ReturnType<typeof topicRounds>>, now: Date) {
   const today = todayInSA(now);
   const failed = new Set<HelpWay>();
   /** Really seen, and the child's own answers after it were mostly not right. */
@@ -309,8 +316,9 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
     }),
     olderWork(db, child, opts),
   ]);
-  // Help that went well is followed by one ordinary round, also when nothing is hard any more.
-  for (const topicId of new Set(rounds.map((r) => r.topicId))) {
+  // The planner's help that went well is followed by one ordinary round, also when nothing is hard any
+  // more. "Show me first" on a topic that was never hard brings no such offer.
+  for (const topicId of new Set(rounds.flatMap((r) => (r.offered ? [r.topicId] : [])))) {
     const past = pastHelp(
       rounds.filter((r) => r.topicId === topicId),
       now,

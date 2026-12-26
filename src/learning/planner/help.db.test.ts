@@ -19,7 +19,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { phoneNext } from "@/lib/mobile-tutor";
 import { startMemory } from "@/practice/activities";
-import { opensWithLesson } from "@/practice/lesson-first";
+import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
 import { seededRng } from "@/practice/numbers";
 import { hasPracticeQuestions, startPractice } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
@@ -269,6 +269,41 @@ describe("nothing right in division on two days (the real case)", () => {
     expect(plan(later, "home").primary?.topicId).not.toBe(division.id);
     const facts = await plannerFacts(db, f.parentId, f.child.id, at(5));
     expect(facts.difficulties).toEqual([]);
+  });
+
+  it('a round the child began with "Show me first" is help too, never right alone', async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    const at = (n: number, minutes = 0) => ({ ...drafts, now: day(n, minutes) });
+    const showMeFirst = async (n: number, right: number) =>
+      finish(f, (await startWithLesson(db, f.child, division.id, at(n)))!, right, day(n));
+    const hard = async (n: number) =>
+      (await plannerFacts(db, f.parentId, f.child.id, at(n))).difficulties;
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    // All right with the lesson first: still to be seen alone, and enough for this day.
+    await showMeFirst(3, 10);
+    expect((await home(f, day(3, 30))).activity?.topicId).not.toBe(division.id);
+    expect(await hard(4)).toMatchObject([{ topicId: division.id, persistent: true, alone: true }]);
+    // The planner's help went well too, and the child took the lesson once more: nothing is over.
+    const id = await startLessonRound(db, f.deviceId, f.child, division.id, at(4));
+    await finish(f, id!, 5, day(4));
+    await showMeFirst(5, 10);
+    expect(await hard(6)).toMatchObject([{ topicId: division.id, persistent: true, alone: true }]);
+    await round(f, division.id, 5, day(6));
+    expect(await hard(7)).toEqual([]);
+  });
+
+  it('"Show me first" that went badly: the other way comes next, also on a new topic', async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    const id = await startWithLesson(db, f.child, division.id, { ...drafts, now: day(1) });
+    await finish(f, id!, 2, day(1));
+    const facts = await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(2) });
+    expect(facts.difficulties).toMatchObject([
+      { topicId: division.id, persistent: false, failed: ["lesson"] },
+    ]);
+    expect(plan(facts, "home").forAdults).toEqual([]);
   });
 
   it("one bad round after many good ones is never persistent, whatever is stored", async () => {
