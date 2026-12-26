@@ -1040,7 +1040,7 @@
     },
     {
       "where": "\"A bigger denominator means a bigger fraction\"",
-      "ours": "`docs/research/exam-blueprints.md` names the 2012 and 2014 reports, Grades 4-6.",
+      "ours": "`docs/research/exam-blueprints.md` named the 2012 and 2014 reports, Grades 4-6 (corrected 26 December 2026).",
       "source": "The 2012 report says it for Grade 3 (page 11) and the 2013 report for Grade 4 (page 24). It was not found in the 2014 report."
     },
     {
@@ -1050,12 +1050,12 @@
     },
     {
       "where": "DBE test items",
-      "ours": "`docs/sources/past-papers.md` says Grade 6 has all four languages and Mathematics in both languages for 2021, 2023 and 2024.",
+      "ours": "`docs/sources/past-papers.md` said (corrected 26 December 2026) that Grade 6 has all four languages and Mathematics in both languages for 2021, 2023 and 2024.",
       "source": "True for 2024 only. See table 4."
     },
     {
       "where": "Wrong files",
-      "ours": "`docs/sources/past-papers.md` lists five files with the wrong content.",
+      "ours": "`docs/sources/past-papers.md` listed five files with the wrong content (the other seven were added on 26 December 2026).",
       "source": "Seven more were found: 2012 Grade 4 Afrikaans HL memo (is Grade 5's); 2013 Grade 4 Afrikaans Mathematics paper (is its memo); 2013 Grade 5 Afrikaans FAL memo (is English FAL's); 2013 Grade 5 Afrikaans HL memo (is Grade 6's); 2015 Grade 4 English Mathematics memo (is the Afrikaans one); 2015 Grade 6 Afrikaans FAL memo (is English FAL's); 2015 Grade 6 Afrikaans HL memo (is English HL's, so that English memo is held after all)."
     }
   ]
