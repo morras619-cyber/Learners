@@ -124,7 +124,7 @@ for (const name of NAMES) {
       else expect(going).toMatch(x);
     for (const x of said.never.map(mine)) expect(going).not.toContain(x);
     // Every one of them was taught in teaching sittings, so answers with help are never "none".
-    expect(going).toMatch(/Help before answering: \d+ of [1-9]\d* right/);
+    expect(going).toMatch(/With help or seen before: \d+ of [1-9]\d* right/);
 
     await page.context().clearCookies();
     await openChild(page, name);

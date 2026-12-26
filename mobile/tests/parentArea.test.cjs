@@ -566,7 +566,7 @@ test("the week's bars: alone and with help apart, in words too; an older server 
   assert.equal(few.h, 0.1);
   const said = v.storyText(story);
   assert.equal(said.length, 1 + bars.filter((b) => b.all > 0).length);
-  assert.match(said[1], /\d+ questions?, \d+ alone, \d+ with help/);
+  assert.match(said[1], /\d+ questions?, \d+ alone, \d+ with help or seen before/);
   for (const n of v.namedLines(story)) assert.doesNotMatch(`${n.heading} ${n.text}`, FORBIDDEN);
 
   const old = structuredClone(d);

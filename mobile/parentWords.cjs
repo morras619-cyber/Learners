@@ -78,10 +78,10 @@ const WORDS = [
     practisedOnly: "Only what your child has practised is shown. It is not a school mark, and not the whole year's work.",
     answers: "Answers",
     alone: "Alone",
-    helped: "Help before answering",
+    helped: "With help or seen before",
     right: (right, of) => (of === 0 ? "no answers" : `${right} of ${of} right`),
     key: { right: "right", notYet: "not right yet" },
-    answersNote: "Alone: a first try, with no help, on a question that was new. Help before answering: everything else, such as after a hint, after a lesson that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
+    answersNote: "Alone: a first try, with no help, on a question that was new. With help or seen before: everything else, such as after a hint, after a lesson that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
     improvedTitle: "Now shown alone",
     improved: (n, x, day, level) => level === "remembers_it"
         ? `${x}: ${n} still remembered it at a later check (${day}).`
@@ -417,10 +417,10 @@ const WORDS = [
     practisedOnly: "Net wat u kind geoefen het, word gewys. Dit is nie 'n skoolpunt nie, en ook nie die hele jaar se werk nie.",
     answers: "Antwoorde",
     alone: "Alleen",
-    helped: "Hulp voor die antwoord",
+    helped: "Met hulp of voorheen gesien",
     right: (right, of) => (of === 0 ? "geen antwoorde nie" : `${right} van ${of} reg`),
     key: { right: "reg", notYet: "nog nie reg nie" },
-    answersNote: "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Hulp voor die antwoord: alles anders, soos ná 'n wenk, ná 'n les daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
+    answersNote: "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp of voorheen gesien: alles anders, soos ná 'n wenk, ná 'n les daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
     improvedTitle: "Nou self gewys",
     improved: (n, x, day, level) => level === "remembers_it"
         ? `${x}: ${n} het dit met 'n latere kontrole steeds onthou (${day}).`

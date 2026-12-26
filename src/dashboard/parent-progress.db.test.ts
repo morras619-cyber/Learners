@@ -24,6 +24,7 @@ import ChildPage from "@/app/account/children/[childId]/page";
 import ProgressDetailsPage from "@/app/account/children/[childId]/progress/details/page";
 import { ProgressDetails } from "@/app/account/children/[childId]/progress/ProgressDetails";
 import { PlainAnswer } from "@/app/account/children/[childId]/progress/ProgressParts";
+import { plainAnswer } from "@/app/account/children/[childId]/progress/plain-answer";
 import { ProgressView } from "@/app/account/children/[childId]/progress/ProgressView";
 import ProgressPage from "@/app/account/children/[childId]/progress/page";
 import { WeekView } from "@/app/account/children/[childId]/week/WeekView";
@@ -31,6 +32,7 @@ import MonthPage from "@/app/account/children/[childId]/month/page";
 import LearningPage from "@/app/account/children/[childId]/learning/page";
 import WeekPage from "@/app/account/children/[childId]/week/page";
 import { englishIn, textsOf } from "@/app/account/children/[childId]/learning/bilingual-check";
+import { displayTitle } from "@/components/kids/title";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -49,7 +51,7 @@ import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { resetConfigForTests } from "@/lib/config";
 import { createEvent, mondayOf, todayInSA } from "@/lib/calendar";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
-import { parentChildProgress } from "@/lib/mobile-parent";
+import { parentChildProgress, parentHome } from "@/lib/mobile-parent";
 import { planFor } from "@/lib/study";
 import { childProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
@@ -217,7 +219,7 @@ describe("How it is going", () => {
       expect(page).toContain("If you like, ask Neo what they learnt.");
       expect(page).not.toContain("to show you an example");
       expect(page).not.toContain(nothing);
-      expect(page).toContain("Nothing shown alone yet; 1 topic needs more teaching.");
+      expect(page).toContain("Not sure of any topic alone yet; 1 topic needs more teaching.");
     } else expect(page).toContain(nothing);
   });
 
@@ -233,7 +235,7 @@ describe("How it is going", () => {
     });
     const page = await html(f.childId, f.parentId);
     expect(words(page)).toContain(`Alone: ${2 * parts} of ${5 * parts} right`);
-    expect(words(page)).toContain(`Help before answering: ${5 * parts} of ${5 * parts} right`);
+    expect(words(page)).toContain(`With help or seen before: ${5 * parts} of ${5 * parts} right`);
   });
 
   it("only work with help: we don't know yet, never 'can do alone'", async () => {
@@ -389,7 +391,7 @@ describe("How it is going", () => {
     const item = p.subjects.flatMap((x) => x.items).find((x) => tally(x.answers).helped.of > 0);
     if (item) expect(tally(item.answers)).toEqual(all);
     expect(await html(f.childId, f.parentId)).not.toContain(
-      "Help before answering:</strong> no answers",
+      "With help or seen before:</strong> no answers",
     );
     // The week: a child who only did teaching sittings did practise.
     const w = await parentWeek(db, f.parentId, f.childId, opts());
@@ -1293,7 +1295,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
     expect(tally(p.subjects[0].answers)).toEqual(counted);
     const page = words(await html(f.childId, f.parentId));
     expect(page).toContain(`Alone: ${2 * parts} of ${5 * parts} right`);
-    expect(page).toContain(`Help before answering: ${5 * parts} of ${5 * parts} right`);
+    expect(page).toContain(`With help or seen before: ${5 * parts} of ${5 * parts} right`);
   });
 
   it("only this child's own answers, never another child's or another family's", async () => {
@@ -1363,6 +1365,61 @@ describe("The bars and what went well (parent-story.ts)", () => {
       expect(two).not.toContain(`data-testid="${x}"`);
   });
 
+  it("a card names the topic that needs more teaching, once", async () => {
+    const f = await family();
+    await practise(f.childId, [4, 1], { right: 1 });
+    for (const language of ["en", "af"] as const) {
+      const p = await parentProgress(db, f.parentId, f.childId, opts(language));
+      const title = displayTitle(p.subjects[0].items[0].title);
+      const about = language === "en" ? "needs more teaching." : "dit het nog onderrig nodig: ";
+      expect(plainAnswer(p, true).main?.toLowerCase()).toContain(
+        language === "en" ? `${title.toLowerCase()} ${about}` : `${about}${title.toLowerCase()}`,
+      );
+      // Not again where the card already asks something about that topic.
+      const asking = { ...p, youCan: { kind: "asked", title: p.subjects[0].items[0].title } };
+      expect(plainAnswer(asking as typeof p, true).main?.toLowerCase()).not.toContain(
+        title.toLowerCase(),
+      );
+      // Beside topics that can be done alone it is the card's one fact line.
+      const [subject] = p.subjects;
+      const fine = { ...subject.items[0], id: "x", title: "Halves", group: "alone" };
+      const both = {
+        ...p,
+        facts: null,
+        subjects: [{ ...subject, items: [fine, ...subject.items] }],
+      };
+      const facts = plainAnswer(both as typeof p, true).facts;
+      expect(facts.map((x) => x.id)).toEqual(["needs"]);
+      expect(facts[0].text.toLowerCase()).toContain(title.toLowerCase());
+    }
+  });
+
+  it("draft content always carries the prototype notice, on every parent page and the phone", async () => {
+    const f = await family();
+    const now = new Date();
+    const { topic } = await practise(f.childId, [4, 1], { right: 1, now });
+    as(f.parentId);
+    const home = () =>
+      renderPage(
+        (
+          AccountPage({ searchParams: Promise.resolve({}) } as never) as ReactElement<{
+            children: ReactElement;
+          }>
+        ).props.children,
+      );
+    const pages = async () => [
+      await home(),
+      await html(f.childId, f.parentId),
+      await week(f.childId, f.parentId, "en"),
+    ];
+    const NOTICE = "Prototype - content not yet teacher-reviewed";
+    expect(topic.status).toBe("draft");
+    for (const page of await pages()) expect(page).toContain(NOTICE);
+    const o = { ...opts(), now };
+    expect((await parentHome(db, f.parentId, o)).showsDraft).toBe(true);
+    expect((await parentChildProgress(db, f.parentId, f.childId, o))!.showsDraft).toBe(true);
+  });
+
   it("what needs more teaching is said once on a page", async () => {
     const f = await family();
     const { topic } = await practise(f.childId, [4, 1], { right: 1 });
@@ -1388,7 +1445,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
     // Its status once; and once in each fact: what was worked on, and where it got stuck.
     const times = (s: string) => s.toLowerCase().split(title.toLowerCase()).length - 1;
     expect(
-      [/questions on [^.]*\./, /most not right at first: [^.]*\./].map((x) =>
+      [/questions on [^.]*\./, /Not right at first, so far: [^.]*\./].map((x) =>
         times(page.match(x)![0]),
       ),
     ).toEqual([1, 1]);

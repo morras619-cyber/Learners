@@ -74,7 +74,18 @@ const EN = {
     `${a.today ? "Today" : "So far"}: ${a.questions} ${a.questions === 1 ? "question" : "questions"} in ${list(a.subjects, "and")}.`,
   /** Between other children, in place of the longer sentence. */
   notKnown: (n: string) => `We don't know yet what ${n} can do alone.`,
-  /** Topics or skills practised, but none shown alone yet: the group's own word, with its count. */
+  /** One topic with its status; `more`: how many others stand there too. */
+  needs: (x: string, more: number) =>
+    more === 0
+      ? `${x} needs more teaching.`
+      : `${x} and ${more} more ${more === 1 ? "topic" : "topics"} need more teaching.`,
+  /** On a card between other children: the same as `noneAlone`, with the topic's own name. */
+  noneAloneBut: (x: string, more: number, skills: boolean): string =>
+    `Not sure of any ${skills ? "skill" : "topic"} alone yet; ${EN.needs(x, more)}`,
+  /**
+   * Practised, but no topic (or skill) is sure alone yet: the group's own word, with its count.
+   * Not "nothing shown alone": single answers alone stand on the same page.
+   */
   noneAlone: (group: "needs" | "learning", k: number, skills: boolean) => {
     const what = `${k} ${skills ? "skill" : "topic"}${k === 1 ? "" : "s"}`;
     const how =
@@ -83,7 +94,7 @@ const EN = {
           ? "needs more teaching"
           : "need more teaching"
         : "getting there";
-    return `Nothing shown alone yet; ${what} ${how}.`;
+    return `Not sure of any ${skills ? "skill" : "topic"} alone yet; ${what} ${how}.`;
   },
   /** Facts while nothing is known yet (parent-facts.ts). Each count says what it counts. */
   worked: (f: NamedFacts["worked"]) =>
@@ -98,7 +109,7 @@ const EN = {
       "and",
     )}.`,
   stuck: (xs: NamedFacts["stuck"]) =>
-    `So far, most not right at first: ${xs
+    `Not right at first, so far: ${xs
       .map(
         (x, i) =>
           `${x.title} (${x.notRight} of ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "question" : "questions"}`}${x.helped > 0 ? `; ${x.helped} then right after help` : ""})`,
@@ -203,9 +214,15 @@ const AF: CalmWords = {
   stillKnows: (day) => `onthou dit, ${day}`,
   activity: (a) =>
     `${a.today ? "Vandag" : "Tot dusver"}: ${a.questions} ${a.questions === 1 ? "vraag" : "vrae"} in ${list(a.subjects, "en")}.`,
+  needs: (x, more) =>
+    more === 0
+      ? `Dit het nog onderrig nodig: ${x}.`
+      : `Dit het nog onderrig nodig: ${x} en nog ${more} ${more === 1 ? "onderwerp" : "onderwerpe"}.`,
+  noneAloneBut: (x, more, skills) =>
+    `Nog nie seker van enige ${skills ? "vaardigheid" : "onderwerp"} alleen nie; ${AF.needs(x, more).replace(/^D/, "d")}`,
   noneAlone: (group, k, skills) => {
     const what = `${k} ${skills ? (k === 1 ? "vaardigheid" : "vaardighede") : k === 1 ? "onderwerp" : "onderwerpe"}`;
-    return `Nog niks alleen gewys nie; ${what} ${group === "needs" ? "het nog onderrig nodig" : "op pad"}.`;
+    return `Nog nie seker van enige ${skills ? "vaardigheid" : "onderwerp"} alleen nie; ${what} ${group === "needs" ? "het nog onderrig nodig" : "op pad"}.`;
   },
   notKnown: (n) => `Ons weet nog nie wat ${n} alleen kan doen nie.`,
   worked: (f) =>
@@ -220,7 +237,7 @@ const AF: CalmWords = {
       "en",
     )}.`,
   stuck: (xs) =>
-    `Tot dusver die meeste nie dadelik reg nie: ${xs
+    `Nie dadelik reg nie, tot dusver: ${xs
       .map(
         (x, i) =>
           `${x.title} (${x.notRight} van ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "vraag" : "vrae"}`}${x.helped > 0 ? `; ${x.helped} daarna reg ná hulp` : ""})`,

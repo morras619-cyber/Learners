@@ -9,6 +9,8 @@ import { calmWords, shortDate } from "./calm-words";
 import { overviewWords } from "./overview-words";
 import { progressWords } from "./progress-words";
 
+const capital = (x: string) => `${x.charAt(0).toUpperCase()}${x.slice(1)}`;
+
 /** `short`: on a card between other children, one sentence and one fact. */
 export function plainAnswer(p: ParentProgress, short = false) {
   const c = calmWords(p.language);
@@ -19,6 +21,13 @@ export function plainAnswer(p: ParentProgress, short = false) {
   // None shown alone, and not all of it unknown: what needs more teaching, else what is under way.
   const most = items.some((x) => x.group === "needs") ? "needs" : "learning";
   const stands = items.filter((x) => x.group === most);
+  // A card names the topic that needs more teaching, unless it already asks something about one.
+  const asked = [p.youCan, ...p.alsoAsked].flatMap((y) =>
+    y.kind === "asked" || y.kind === "try_together" ? [y.title] : [],
+  );
+  const needs = items.filter((x) => x.group === "needs");
+  const named = short && !needs.some((x) => asked.includes(x.title)) ? needs[0] : undefined;
+  const name = named && capital(displayTitle(named.title));
   const main =
     items.length === 0
       ? p.subjects.length + p.tests.length > 0 || p.activity
@@ -30,11 +39,17 @@ export function plainAnswer(p: ParentProgress, short = false) {
           ? `${w.group.unknown}. ${overviewWords(p.language).few}`
           : alone > 0
             ? c.alone(p.child.nickname, alone)
-            : c.noneAlone(
-                most,
-                stands.length,
-                stands.every((x) => x.steps),
-              );
+            : name
+              ? c.noneAloneBut(
+                  name,
+                  needs.length - 1,
+                  stands.every((x) => x.steps),
+                )
+              : c.noneAlone(
+                  most,
+                  stands.length,
+                  stands.every((x) => x.steps),
+                );
   // What was done is a true fact on the first day too, when nothing can be said yet; and today's
   // work is told of every child, also one whose topics already stand somewhere.
   const done = early ? p.checkups[0] : undefined;
@@ -66,7 +81,11 @@ export function plainAnswer(p: ParentProgress, short = false) {
       : f.right.length > 0
         ? [{ id: "right", text: c.rightFirst(say(f.right.slice(0, 1))) }]
         : all.slice(0, 1);
-  const facts = short ? one : all;
+  const facts = !short
+    ? all
+    : name && alone > 0
+      ? [{ id: "needs", text: c.needs(name, needs.length - 1) }]
+      : one;
   const told = f?.worked.topics.some((t) => t.checkup && t.topicId === done?.topicId);
   const checkup =
     done && !told

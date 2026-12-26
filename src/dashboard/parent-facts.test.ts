@@ -63,13 +63,13 @@ describe("facts for a parent while nothing is shown alone yet", () => {
       [
         "en",
         "Today: 20 questions on Time, 16 on Mass (check-up) and 1 more topic.",
-        "So far, most not right at first: Time (18 of 20 questions; 7 then right after help), Mass (1 of 16).",
+        "Not right at first, so far: Time (18 of 20 questions; 7 then right after help), Mass (1 of 16).",
         "Lessons opened so far: Time (2 times), Mass (once).",
       ],
       [
         "af",
         "Vandag: 20 vrae oor Time, 16 oor Mass (toets-jouself) en nog 1 onderwerp.",
-        "Tot dusver die meeste nie dadelik reg nie: Time (18 van 20 vrae; 7 daarna reg ná hulp), Mass (1 van 16).",
+        "Nie dadelik reg nie, tot dusver: Time (18 van 20 vrae; 7 daarna reg ná hulp), Mass (1 van 16).",
         "Lesse tot dusver oopgemaak: Time (2 keer), Mass (1 keer).",
       ],
     ] as const) {
@@ -101,12 +101,12 @@ describe("facts for a parent while nothing is shown alone yet", () => {
       expect([c.noneAlone("needs", 1, false), c.noneAlone("learning", 2, true)]).toEqual(
         language === "en"
           ? [
-              "Nothing shown alone yet; 1 topic needs more teaching.",
-              "Nothing shown alone yet; 2 skills getting there.",
+              "Not sure of any topic alone yet; 1 topic needs more teaching.",
+              "Not sure of any skill alone yet; 2 skills getting there.",
             ]
           : [
-              "Nog niks alleen gewys nie; 1 onderwerp het nog onderrig nodig.",
-              "Nog niks alleen gewys nie; 2 vaardighede op pad.",
+              "Nog nie seker van enige onderwerp alleen nie; 1 onderwerp het nog onderrig nodig.",
+              "Nog nie seker van enige vaardigheid alleen nie; 2 vaardighede op pad.",
             ],
       );
       expect(said.join(" ")).not.toMatch(FORBIDDEN);

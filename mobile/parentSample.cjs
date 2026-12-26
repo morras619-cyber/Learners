@@ -257,7 +257,7 @@ function sampleParent() {
     });
     const sum2 = all(rows(from, to));
     if (sum2.alone + sum2.helped === 0) return null;
-    const [alone, helped] = [w(["alone", "alleen"]), w(["with help", "met hulp"])];
+    const [alone, helped] = [w(["alone", "alleen"]), w(["with help or seen before", "met hulp of voorheen gesien"])];
     const named = [
       {
         id: "well",
