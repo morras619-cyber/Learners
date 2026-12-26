@@ -29,7 +29,7 @@ const read = (f: string) => readFileSync(f, "utf8");
  * The last finished full run on GitHub, typed from its page: "Required full CI", success. Change it
  * only when a newer full run has finished with success. PR #72 merged exactly these files.
  */
-export const GREEN = { commit: "600cc64", run: "51843196592", date: "25 December 2026" };
+export const GREEN = { commit: "5cfff0f", run: "51872061183", date: "26 December 2026" };
 /** The newest commit of the integration branch, typed: the merge of PR #74. */
 export const INTEGRATION = "a89da9c";
 
@@ -367,7 +367,7 @@ ${table(
 
 ## 2. The evidence for each row: commit, date, settings and limits
 
-**The last finished full run:** GitHub's "Required full CI" on commit \`${GREEN.commit}\`, run ${GREEN.run}, ${GREEN.date}: success. This is one figure for the whole suite, typed from that run. PR #72 merged exactly the same files. No newer full run on \`le-complete\` is claimed here.
+**The last finished full run:** GitHub's "Required full CI" on commit \`${GREEN.commit}\`, run ${GREEN.run}, ${GREEN.date}: success. This is one figure for the whole suite, typed from that run. It ran on pull request #77, before its merge. No newer full run is claimed here.
 
 - **Content in that run:** the files of the same commit, content version \`b8f5eab8\` (\`deploy/database-approval.json\`). Some content files changed after it.
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.

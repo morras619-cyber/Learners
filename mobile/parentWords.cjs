@@ -316,7 +316,7 @@ const WORDS = [
         means: {
           ready:
             ": practised in at least two sessions and going well, or most marks right on this topic in the dress rehearsal.",
-          nearly: ": practised in at least two sessions and still building up.",
+          nearly: ": practised in at least two sessions and still building up, or done alone in check-ups with more practice to come.",
           needs_work: ": mistakes over at least two sessions, so the plan gives it more time.",
           too_early: ": only one session so far. We never judge a topic from one session.",
         },
@@ -660,7 +660,7 @@ const WORDS = [
         means: {
           ready:
             ": in ten minste twee sessies geoefen en dit gaan goed, of die meeste punte vir hierdie onderwerp reg in die kleedrepetisie.",
-          nearly: ": in ten minste twee sessies geoefen en bou nog op.",
+          nearly: ": in ten minste twee sessies geoefen en bou nog op, of alleen reg in toetsies, met nog oefening wat kom.",
           needs_work: ": foute oor ten minste twee sessies, so die plan gee dit meer tyd.",
           too_early:
             ": net een sessie tot dusver. Ons oordeel nooit 'n onderwerp op een sessie nie.",

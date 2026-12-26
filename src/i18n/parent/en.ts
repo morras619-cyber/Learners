@@ -297,7 +297,8 @@ export const parentEn = {
     means: {
       ready:
         ": practised in at least two sessions and going well, or most marks right on this topic in the dress rehearsal.",
-      nearly: ": practised in at least two sessions and still building up.",
+      nearly:
+        ": practised in at least two sessions and still building up, or done alone in check-ups with more practice to come.",
       needs_work: ": mistakes over at least two sessions, so the plan gives it more time.",
       too_early: ": only one session so far. We never judge a topic from one session.",
     },

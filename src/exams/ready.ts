@@ -145,9 +145,14 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
  * topic whose every skill the child can do alone may be "Ready". It never makes a topic "Ready"
  * that the other evidence does not. A topic it rests is never "Ready" either.
  */
-function withBrain(r: Readiness, x: Pick<PlanTopic, "brain" | "evidence" | "held">): Readiness {
+export function withBrain(
+  r: Readiness,
+  x: Pick<PlanTopic, "brain" | "evidence" | "held">,
+): Readiness {
   if (x.brain && x.evidence === "difficult") return "needs_work";
-  if (x.brain && r === "not_started") return x.evidence === "strong" ? "nearly" : "too_early";
+  // One ordinary practice adds nothing the Brain did not know: it never lowers "Nearly there".
+  if (x.brain && (r === "not_started" || r === "too_early"))
+    return x.evidence === "strong" ? "nearly" : "too_early";
   return r === "ready" && (x.held || (x.brain && x.evidence !== "strong")) ? "nearly" : r;
 }
 
