@@ -16,8 +16,6 @@ const wordsFor = (lang: Lang) => (lang === "af" ? AF : EN);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export type PathOptions = {
-  /** What is broken in the example: never the thing the child's question is about. */
-  broken: "switch" | "wire";
   /** Without the circuit whose two wires come from one end of the cell. */
   noSameEnd?: true;
 };
@@ -29,12 +27,10 @@ export function pathLesson(lang: Lang, o: PathOptions): SubjectLesson {
     kind: "circuit",
     cell: "good",
     device: "bulb",
-    ...(o.broken === "switch" && { switch: "closed" as const }),
+    switch: "closed",
   };
-  const first: CircuitScene =
-    o.broken === "switch" ? { ...good, switch: "open" } : { ...good, broken: "left" };
-  const other: CircuitScene =
-    o.broken === "switch" ? { ...good, broken: "right" } : { ...good, broken: "device" };
+  const first: CircuitScene = { ...good, switch: "open" };
+  const other: CircuitScene = { ...good, broken: "right" };
   /** The parts of a circuit to tap, with what to look at when the path does not stop there. */
   const parts = (c: CircuitScene): Spot[] =>
     (["left", "device", "right", "cell"] as const).map((id) => {
@@ -95,10 +91,10 @@ export function pathLesson(lang: Lang, o: PathOptions): SubjectLesson {
         after: good,
       },
       {
-        ask: o.broken === "switch" ? t.secondSwitch : t.secondWire,
+        ask: t.secondSwitch,
         scene: other,
-        do: { kind: "spots", spots: parts(other), right: other.broken! },
-        say: o.broken === "switch" ? t.foundWire : t.foundHolder,
+        do: { kind: "spots", spots: parts(other), right: "right" },
+        say: t.foundWire,
         after: { ...other, point: true },
       },
       {
