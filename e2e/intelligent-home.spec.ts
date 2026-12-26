@@ -242,6 +242,11 @@ test.describe("switch on", () => {
     }
     await expect(done).toBeVisible();
     await expect(page.getByTestId("went-well").filter({ visible: true })).toBeVisible();
+    // The answers wait behind one tap, so the end of a test stays one calm screen.
+    const folded = page.getByTestId("answers-folded").filter({ visible: true });
+    await expect(folded.getByRole("listitem").first()).toBeHidden();
+    await folded.getByText("Look at my answers").click();
+    await expect(folded.getByRole("listitem").first()).toBeVisible();
     const next = page.getByTestId("next-step").filter({ visible: true });
     await expect(next.getByRole("heading", { name: "What next?" })).toBeVisible();
     await expect(next.locator('a[href^="/kids/topics/"]')).toHaveCount(1);

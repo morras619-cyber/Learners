@@ -85,6 +85,38 @@ function Finish({
   );
 }
 
+/** One small mark per question, then every answer behind one tap (walk 3: 605 words at once). */
+function FoldedReview({ r, m, open }: { r: Result; m: Messages; open: string }) {
+  return (
+    <details className="w-full text-left" data-testid="answers-folded">
+      <summary className={`${sk.other} w-full cursor-pointer list-none flex-col`}>
+        <span>{open}</span>
+        <span className="flex flex-wrap justify-center gap-1.5 py-1" aria-hidden>
+          {r.answers.map((a) => {
+            const waiting = a.markedBy === "waiting";
+            const look = waiting
+              ? "border-amber-500 text-amber-800"
+              : a.correct
+                ? "border-green-600 bg-green-600 text-white"
+                : "border-brand-coral text-[#8a2f22]";
+            return (
+              <span
+                key={a.index}
+                className={`flex h-6 w-6 items-center justify-center rounded-full border-2 text-sm font-extrabold ${look}`}
+              >
+                {waiting ? "?" : a.correct ? <Check className="h-4 w-4" /> : a.index + 1}
+              </span>
+            );
+          })}
+        </span>
+      </summary>
+      <div className="mt-4">
+        <Review r={r} m={m} />
+      </div>
+    </details>
+  );
+}
+
 function Review({ r, m }: { r: Result; m: Messages }) {
   return (
     <section className="flex w-full flex-col gap-3 text-left" aria-labelledby="your-answers">
@@ -396,7 +428,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           </div>
         )}
       </Finish>
-      <Review r={r} m={m} />
+      {!sketch && <Review r={r} m={m} />}
       {nextOn && (
         <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">
           {w.notYet(childTopicName(learner)(titles.get(nextOn) ?? ""))}
@@ -422,6 +454,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           </p>
         </section>
       )}
+      {sketch && <FoldedReview r={r} m={m} open={w.seeAnswers} />}
       {/* Another practice exam goes to its calm start page first: how long, how many marks. */}
       {r.exam && centre && (
         <Link href={`/kids/exams/${r.subjectCode}/${r.exam.term}`} className={sk.other}>

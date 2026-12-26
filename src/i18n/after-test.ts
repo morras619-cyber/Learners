@@ -16,6 +16,8 @@ const en = {
       : `You had seen ${n} of these questions before.`,
   notAsked: "This test had no questions on:",
   useBook: "Look at it in your school book.",
+  /** The answers stay closed until the child opens them: the end of a test is one calm screen. */
+  seeAnswers: "Look at my answers",
 };
 export type AfterTestMessages = typeof en;
 const af: AfterTestMessages = {
@@ -30,6 +32,7 @@ const af: AfterTestMessages = {
       : `Jy het ${n} van hierdie vrae al voorheen gesien.`,
   notAsked: "Hierdie toets het geen vrae gehad nie oor:",
   useBook: "Kyk daarna in jou skoolboek.",
+  seeAnswers: "Kyk na my antwoorde",
 };
 export const afterTestMessagesFor = (language: string): AfterTestMessages =>
   language.startsWith("af") ? af : en;
