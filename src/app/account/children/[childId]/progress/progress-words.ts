@@ -44,11 +44,11 @@ const EN = {
 
   answers: "Answers",
   alone: "Alone",
-  helped: "With help",
+  helped: "With help or seen before",
   right: (right: number, of: number) => (of === 0 ? "no answers" : `${right} of ${of} right`),
   key: { right: "right", notYet: "not right yet" },
   answersNote:
-    "Alone: a first try, with no help, on a question that was new. With help: everything else, such as after a hint, after a lesson that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
+    "Alone: a first try, with no help, on a question that was new. With help or seen before: everything else, such as after a hint, after a lesson that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
 
   improvedTitle: "Now shown alone",
   improved: (n: string, x: string, day: string, level: Level) =>
@@ -117,8 +117,8 @@ const EN = {
     check: (n: string, count: number) =>
       `${s(count, "written answer", "written answers")} from ${n} can only be checked by you.`,
     checkLink: "Check the answers",
-    together: (n: string, x: string) =>
-      `If you like, ask ${n} to show you one example of this and talk about it: ${x}. A few minutes is enough.`,
+    together: (n: string, x: string, needs = false) =>
+      `If you like, ask ${n} to show you one example of this and talk about it: ${x}${needs ? " (still needs more teaching)" : ""}. A few minutes is enough.`,
     chat: (n: string) => `If you like, ask ${n} to tell you about something new they learnt.`,
     nothing: "You do not need to do anything now.",
   },
@@ -172,11 +172,11 @@ const AF: ProgressWords = {
 
   answers: "Antwoorde",
   alone: "Alleen",
-  helped: "Met hulp",
+  helped: "Met hulp of voorheen gesien",
   right: (right, of) => (of === 0 ? "geen antwoorde nie" : `${right} van ${of} reg`),
   key: { right: "reg", notYet: "nog nie reg nie" },
   answersNote:
-    "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp: alles anders, soos ná 'n wenk, ná 'n les daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
+    "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp of voorheen gesien: alles anders, soos ná 'n wenk, ná 'n les daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
 
   improvedTitle: "Nou self gewys",
   improved: (n, x, day, level) =>
@@ -244,8 +244,8 @@ const AF: ProgressWords = {
     check: (n, count) =>
       `Net u kan ${s(count, "geskrewe antwoord", "geskrewe antwoorde")} van ${n} nagaan.`,
     checkLink: "Gaan die antwoorde na",
-    together: (n, x) =>
-      `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}. 'n Paar minute is genoeg.`,
+    together: (n, x, needs = false) =>
+      `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}${needs ? " (het nog onderrig nodig)" : ""}. 'n Paar minute is genoeg.`,
     chat: (n) => `As u wil, vra ${n} om u te vertel van iets nuuts wat hulle geleer het.`,
     nothing: "U hoef nou niks te doen nie.",
   },
@@ -297,7 +297,7 @@ export function youText(you: YouCan, n: string, w: ProgressWords) {
     case "check_answers":
       return w.you.check(n, you.count);
     case "try_together":
-      return w.you.together(n, you.title);
+      return w.you.together(n, you.title, you.needs);
     case "chat":
       return w.you.chat(n);
     case "nothing":
