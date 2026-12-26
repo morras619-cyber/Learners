@@ -96,7 +96,8 @@ export const waysAf: WaysMessages = {
     "ratio-rate": "Meer penne kos meer. Is dit so by jou?",
     "ratio-parts": "Toets: tel almal se deel bymekaar. Kry jy al die geld?",
     mode: "Toets: tel hoe dikwels elke getal voorkom. Kom joune die meeste voor?",
-    median: "Toets: sit hulle in volgorde. Is daar net soveel getalle voor joune as ná joune?",
+    median:
+      "Toets: sit hulle in volgorde. Trek een aan elke kant dood, oor en oor. Is joune die een wat oorbly?",
     mean: "Toets: vermenigvuldig joune met die aantal getalle. Kry jy hulle totaal?",
     range: "Toets: tel dit by die kleinste getal. Kry jy die grootste?",
     lcm: "Toets: deel joune deur albei getalle. Bly niks oor nie?",

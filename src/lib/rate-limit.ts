@@ -2,7 +2,8 @@
  * A simple fixed-window rate limit, stored in the same `rate_limits` table the login library
  * uses. Our keys start with "app:" so they never clash with the library's own.
  *
- * Keys contain only IDs (a family device or a parent), never names or IP addresses.
+ * Keys contain only IDs (a family device or a parent) or a keyed one-way code of an email address
+ * (sign-in-limit.ts), never names or IP addresses.
  */
 import type { Db } from "@/db/client";
 
@@ -21,6 +22,11 @@ export const LIMITS = {
   linkCodeTries: { max: 120, windowSeconds: 10 * 60 },
   /** Tries of a signed-in parent's own password, to delete the account or change its log-in. */
   passwordChecksPerParent: { max: 5, windowSeconds: 15 * 60 },
+  /**
+   * Wrong passwords for one email address, from everywhere together (#129, FD-0096). A browser that
+   * has logged in to that account before has its own count, so a stranger cannot shut a parent out.
+   */
+  signInPerAccount: { max: 10, windowSeconds: 15 * 60 },
   /** Password-reset emails per parent account, whoever asks (so nobody can flood an inbox). */
   passwordResetPerParent: { max: 3, windowSeconds: 60 * 60 },
 } satisfies Record<string, Limit>;
@@ -57,6 +63,10 @@ export function refundRateLimit(db: Db, key: string, limit: Limit, now: Date) {
     UPDATE "app"."rate_limits" SET "count" = GREATEST("count" - 1, 0)
     WHERE "key" = ${`app:${key}`} AND "lastRequest" <= ${nowMs} AND "lastRequest" > ${windowStart}`;
 }
+
+/** Starts one count again, after the parent has proved in another way who they are. */
+export const clearRateLimit = (db: Db, key: string) =>
+  db.rateLimit.deleteMany({ where: { key: `app:${key}` } });
 
 /**
  * Counters older than this are deleted. The login library's counters contain IP addresses,
