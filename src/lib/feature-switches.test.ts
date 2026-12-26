@@ -11,3 +11,13 @@ it("the switch register names every true/false setting that turns a feature on o
   const missing = switches.filter((s) => s !== "SMTP_SECURE" && !register.includes(`\`${s}\``));
   expect(missing).toEqual([]);
 });
+
+// EXPO_PUBLIC_ switches belong to the phone app's own build, not to config.ts.
+it("every website switch in the register's tables exists in config.ts", () => {
+  const config = readFileSync("src/lib/config.ts", "utf8");
+  const register = readFileSync("docs/release/feature-switches.md", "utf8");
+  const named = [...register.matchAll(/^\| `([A-Z0-9_]+)`/gm)].map((m) => m[1]!);
+  expect(named).toContain("INTELLIGENT_HOME");
+  const website = named.filter((s) => !s.startsWith("EXPO_PUBLIC_"));
+  expect(website.filter((s) => !new RegExp(`\\b${s}\\b`).test(config))).toEqual([]);
+});

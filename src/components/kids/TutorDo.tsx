@@ -222,6 +222,8 @@ export function TutorDo(props: Props) {
     }
   }
 
+  // One size for the words of the whole lesson, both ways: they do not jump from step to step.
+  const longest = Math.max(...[...props.steps, ...(another ?? [])].map((x) => x.say.length));
   const picture = empty ? "" : describePic(pic, language, onesHeading !== undefined);
   const keys = act?.kind === "pick" && !act.spots ? act : null;
   return (
@@ -235,7 +237,7 @@ export function TutorDo(props: Props) {
     >
       <div
         ref={card}
-        className={`flex min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
       >
         <div className="bg-brand-teal flex items-start gap-2 px-4 py-2 text-white">
           <h2 id="tutor-title" className="min-w-0 flex-1 text-left">
@@ -263,7 +265,7 @@ export function TutorDo(props: Props) {
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2.5 px-3 pt-2 pb-3">
+        <div className="flex flex-1 flex-col gap-2.5 bg-inherit px-3 pt-2">
           <div className="flex items-center gap-3">
             <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
               {part}
@@ -297,7 +299,7 @@ export function TutorDo(props: Props) {
                 className={`relative text-left font-bold text-[#1b2540] ${
                   older
                     ? "border-brand-teal border-l-4 bg-white px-3 py-2 text-xl"
-                    : `tutor-pop rounded-[22px] bg-white p-3 ${say.length > (mine ? 60 : 75) ? "text-lg" : young ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
+                    : `tutor-pop rounded-[22px] bg-white p-3 ${Math.max(longest, say.length) > 72 ? "text-lg" : young && longest <= 60 ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
                         wrong ? "ring-[#ffc83d]" : "ring-black/5"
                       }`
                 }`}
@@ -315,7 +317,7 @@ export function TutorDo(props: Props) {
           <div
             key={`${second}-${i}`}
             data-testid="tutor-scene"
-            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 ${
+            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 [@media(max-height:600px)]:min-h-32 ${
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
@@ -368,7 +370,8 @@ export function TutorDo(props: Props) {
             </button>
           )}
 
-          <div className="flex gap-3">
+          {/* Always in sight: a long step scrolls behind the buttons. */}
+          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-3">
             {last && !doing ? (
               <>
                 <button

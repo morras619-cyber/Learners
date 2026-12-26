@@ -2,6 +2,11 @@
 
 Status (13 December 2026): **the routes in "Implemented routes" below exist on the `integration` branch (commit 42045e4) and are the authoritative contract.** The handler files are the final word: where this document and a handler disagree, the handler is right and this document is corrected. Everything under "Proposed" is not built.
 
+> **Not on this branch (`preview-now`, 26 December 2026):** practice exams (`GET exams/{code}/{term}`,
+> `POST exams` with `examTerm`, the `exams` list) and every `/parent/` route. They belong to the larger
+> version that waits for card #80. A left-out `hintShown` counts here as **no hint**, as on the live version:
+> the app must always send it (it does).
+
 ## Implemented routes: the real contract
 
 Source files:
@@ -105,7 +110,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
   - `build_word`: the keys of the tapped tiles (`tap.options`), in order, separated by commas;
   - `spell`: the word typed on the letter keyboard (`wordLanguage` says which letters).
     An answer the code cannot read (unfinished, unknown key) gets 422 `cannot_mark` and is not counted.
-- `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). **Left out counts as `true`**: send `false` only when the phone knows the hint was not opened (it noted that when the question opened; a round is new only when its start answered `resumed: false`). `timeTakenMs` is stored for the parent's minutes.
+- `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). **Left out counts as `true`** (in the larger version; here as `false`): send `false` only when the phone knows the hint was not opened (it noted that when the question opened; a round is new only when its start answered `resumed: false`). `timeTakenMs` is stored for the parent's minutes.
 
 **Answer result** (`POST answer`): `{version, replayed, correct, correctAnswer, workedStep, tutor, finished, levelUp, xp?, help}`.
 

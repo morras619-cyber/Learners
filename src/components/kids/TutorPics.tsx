@@ -782,6 +782,8 @@ function Chart({
   const byDigit =
     spots && spots.labels.length === pic.numbers.length && pic.highlight !== undefined;
   const text = places > 5 ? "text-3xl" : "text-4xl";
+  // Four numbers or more: a little lower (still a 48px target), so the last step fits a phone.
+  const height = pic.numbers.length > 3 ? "h-12" : "h-14";
   return (
     <div className="flex w-full justify-center gap-1">
       {times(places, (c) => {
@@ -792,7 +794,7 @@ function Chart({
           return (
             <span
               key={r}
-              className={`flex h-14 items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
+              className={`flex ${height} items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
             >
               {byDigit && lit && spots ? (
                 <Spot spots={spots} i={r}>

@@ -72,6 +72,30 @@ function* lessons(kind: string, lang: "en" | "af", times: number) {
 const both = (x: HowTo) => [x.steps, x.another];
 const said = (steps: Step[]) => steps.map((s) => plain(s.say)).join("\n");
 
+describe("small sums always find an example", () => {
+  it("every sum up to 20, both ways, that a Grade 1 or 2 child can get", () => {
+    const none: string[] = [];
+    for (const grade of [1, 2])
+      for (let x = 1; x <= 20; x++)
+        for (let y = 1; y <= 20; y++)
+          for (const add of [true, false]) {
+            const answer = add ? x + y : x - y;
+            if (answer < 1 || answer > 20 || x + y < 4) continue;
+            const row = { grade, templateKey: "add-subtract-within", params: { max: 20 } };
+            const own = {
+              type: "multiple_choice",
+              prompt: `${x} ${add ? "+" : "−"} ${y} = □`,
+              choices: [],
+              answer: String(answer),
+              facts: { kind: "none" },
+            };
+            if (!lessonFor(own as unknown as GeneratedQuestion, row, "en", x * 100 + y))
+              none.push(`Grade ${grade}: ${own.prompt}`);
+          }
+    expect(none).toEqual([]);
+  });
+});
+
 describe("the words", () => {
   it("English and Afrikaans have the same shape, with nothing empty", () => {
     const shape = (x: unknown): unknown =>
