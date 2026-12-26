@@ -499,6 +499,8 @@ export async function mobileExample(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
+  // The draft lessons (src/practice/how-to) point at pictures and have a second way. The phone app
+  // shows only words, so it keeps the steps from before until it can draw them (audit, PH-11).
   const example = await tutorExample(getDb(), auth.session.learner.id, sessionId);
   if (!example) return mobileJson({ error: "not_available" }, 404);
   return mobileJson({ version: VERSION, ...example });

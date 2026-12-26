@@ -1,0 +1,82 @@
+/** Small helpers for the second set of draft lessons (compare, missing number, clocks, ...). */
+import { howTo2For } from "@/i18n/how-to-2";
+import type { HowTo2Messages } from "@/i18n/how-to-2-en";
+import { countUpJumps, placeParts, type Scene, type Tone } from "../tutor";
+import { f, jumps, none, numbersIn, say, type Setting } from "./kit";
+
+export const words2 = (s: Setting): HowTo2Messages => howTo2For(s.m);
+
+/** Jumps on a number line where the child knows the end: every number is printed. */
+export const openJumps = (stops: number[], shown = stops.length - 1): Scene => ({
+  ...(jumps(stops, shown) as Extract<Scene, { kind: "jumps" }>),
+  hideLast: false,
+});
+/** A piece of the number line with marks on it. */
+export const ruler = (
+  from: number,
+  to: number,
+  marks: { at: number; label?: string; tone: Tone }[],
+): Scene => ({
+  kind: "ruler",
+  from,
+  to,
+  marks: marks.map((x) => ({ ...x, label: x.label ?? f(x.at) })),
+});
+export const bar = (total: number, part: number): Scene => ({
+  kind: "visual",
+  visual: { kind: "barModel", part, total },
+});
+/** Blocks for a small whole: `known` coloured, then `rest` in another colour. */
+export const blocks = (d: number, a = 0, b = 0): Scene => ({ kind: "bar", d, a, b });
+export const chart = (numbers: number[], highlight?: number): Scene => ({
+  kind: "chart",
+  numbers,
+  highlight,
+});
+export const bundles = (n: number): Scene => ({
+  kind: "visual",
+  visual: {
+    kind: "bundles",
+    ...(n >= 100 ? { hundreds: Math.floor(n / 100) } : {}),
+    tens: Math.floor((n % 100) / 10),
+    ones: n % 10,
+  },
+});
+export const plus = (nums: number[]) => nums.map(f).join(" + ");
+export const partsOf = (n: number) => placeParts(n).map((p) => p.value);
+/** How far each jump goes. */
+export const gaps = (stops: number[]) => stops.slice(1).map((s, i) => Math.abs(s - stops[i]));
+/**
+ * The last step: back to the child's own question. Words only: with a picture as well, the buttons
+ * below "Show me another way" fall off a small phone (390 x 664).
+ */
+export const yours = (text: string) => say(text, none);
+/** Up to three jumps to `to`: through the round numbers in between. */
+export const upStops = (from: number, to: number) => countUpJumps(from, to);
+/** At most three jumps: only the roundest numbers in between stay. */
+export function fewStops(from: number, to: number): number[] {
+  const stops = countUpJumps(from, to);
+  const zeros = (n: number) =>
+    String(n).length - String(Number([...String(n)].reverse().join(""))).length;
+  while (stops.length > 4) {
+    const between = stops.slice(1, -1).map(zeros);
+    stops.splice(1 + between.indexOf(Math.min(...between)), 1);
+  }
+  return stops;
+}
+/** The whole numbers after the question line of the child's own question. */
+export const ownNumbers = (s: Setting) => numbersIn(s.own.prompt);
+/** The ones, tens and hundreds of a number up to 999. */
+export const digitsOf = (n: number) => ({
+  h: Math.floor(n / 100),
+  t: Math.floor((n % 100) / 10),
+  o: n % 10,
+});
+/** Does adding the ones (or taking them away) go past a ten? */
+export const passesTen = (a: number, b: number) => (a % 10) + (b % 10) > 9;
+/** Stops for a + b: to the next ten first when the ones pass it, else in the parts of b. */
+export function forward(a: number, b: number): number[] {
+  if (b <= 9 && passesTen(a, b)) return countUpJumps(a, a + b);
+  let at = a;
+  return [a, ...partsOf(b).map((p) => (at += p))];
+}

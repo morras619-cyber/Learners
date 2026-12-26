@@ -161,7 +161,34 @@ body {
   stroke-dasharray: 1;
   animation: tutor-draw 0.7s ease-in-out both;
 }
+/* Where a child can tap inside a lesson picture: a slow, soft ring. */
+@keyframes act-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 184, 77, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 184, 77, 0);
+  }
+}
+.act-hint {
+  animation: act-pulse 1.8s ease-in-out infinite;
+}
+/* The hand that points: at once for the youngest, later for older children, who may look first. */
+@keyframes act-wait {
+  from {
+    opacity: 0;
+  }
+}
+[data-band="middle"] .act-hand {
+  animation: act-wait 0.4s 2s both;
+}
+[data-band="older"] .act-hand {
+  animation: act-wait 0.4s 5s both;
+}
 @media (prefers-reduced-motion: reduce) {
+  [data-band] .act-hand,
+  .act-hint,
   .tutor-pop,
   .tutor-draw {
     animation: none;

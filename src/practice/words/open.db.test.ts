@@ -1,0 +1,154 @@
+/**
+ * The draft word lessons behind "Show me how" on hand-written questions, against the test
+ * database: only this child's own round, help is recorded as help, never in a round without hints,
+ * and nothing at all with drafts off.
+ */
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import type { Prisma } from "@/generated/prisma/client";
+import type { MarkKey, TapView } from "@/questions/formats";
+import { seededRng } from "../numbers";
+import { startPractice, submitAnswer, submitHelp } from "../session";
+import { openWordLesson, wordLessonOffered } from "./open";
+
+const db = testDb();
+type Item = { tap?: TapView; mark?: MarkKey };
+type Plan = {
+  items: Item[];
+  exampleBefore?: number[];
+  noHints?: boolean;
+  pending?: { index: number; step: string; exampleShown?: boolean; twin?: Item };
+};
+const on = { drafts: true, rng: seededRng(5) };
+const planOf = async (id: string) =>
+  (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as unknown as Plan;
+const store = (id: string, plan: Plan) =>
+  db.practiceSession.update({
+    where: { id },
+    data: { plan: plan as unknown as Prisma.InputJsonValue },
+  });
+const makeChild = (gradeNumber: number, nickname = "Lindi") =>
+  db.learnerProfile.create({ data: { nickname, gradeNumber, avatarKey: "lion", pinHash: "x" } });
+
+/** A round whose first question is a hand-written "choose one" with a lesson. */
+async function wordRound(subject = "ENGHL", grade = 2, language = "en") {
+  const child = await makeChild(grade);
+  const topics = await db.topic.findMany({
+    where: {
+      subject: { code: subject },
+      grade: { number: grade },
+      objectives: { some: { questions: { some: { source: "authored" } } } },
+    },
+    select: { id: true },
+  });
+  for (let seed = 1; seed < 60; seed++) {
+    const id = await startPractice(
+      db,
+      { id: child.id, gradeNumber: grade, language },
+      topics[seed % topics.length].id,
+      { allowDraftContent: true, rng: seededRng(seed) },
+    );
+    if (!id) continue;
+    const first = (await planOf(id)).items[0].tap;
+    if (first?.format === "choose_one" && (await wordLessonOffered(db, child.id, id, on)))
+      return { child, id };
+    await db.practiceSession.delete({ where: { id } });
+  }
+  throw new Error("No round starts with a question that has a lesson");
+}
+/** The answer the plan has for its first question, right or wrong. */
+async function answerFor(id: string, correct: boolean) {
+  const { tap, mark } = (await planOf(id)).items[0];
+  const right = String(mark!.answer);
+  return correct ? right : tap!.options.find((o) => o.key !== right)!.key;
+}
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 240_000);
+afterAll(() => db.$disconnect());
+
+describe("openWordLesson", () => {
+  it("offering stores nothing; opening before the answer makes the answer supported", async () => {
+    const { child, id } = await wordRound();
+    expect((await planOf(id)).exampleBefore).toBeUndefined();
+    expect(await openWordLesson(db, child.id, id, on)).toMatchObject({ language: "en" });
+    await openWordLesson(db, child.id, id, on); // twice is still one record
+    expect((await planOf(id)).exampleBefore).toEqual([0]);
+    const r = await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: await answerFor(id, true),
+    });
+    expect(r).toMatchObject({ ok: true });
+    const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+    expect(a).toMatchObject({ exampleShown: true, isCorrect: true });
+    const m = await db.mastery.findFirstOrThrow({
+      where: { learnerProfileId: child.id, objectiveId: a.objectiveId },
+    });
+    expect(m).toMatchObject({ attemptsCount: 0, correctCount: 0 });
+  });
+
+  it("without it the same answer is the child's own", async () => {
+    const { child, id } = await wordRound();
+    await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: await answerFor(id, true),
+    });
+    const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+    expect(a).toMatchObject({ exampleShown: false, isCorrect: true });
+  });
+
+  it("after a mistake it is recorded with the help step, and the next question stays clean", async () => {
+    const { child, id } = await wordRound();
+    const first = await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: await answerFor(id, false),
+    });
+    if (!first.ok || first.help?.step !== "again") throw new Error("no second try");
+    expect(await openWordLesson(db, child.id, id, on)).not.toBeNull();
+    const plan = await planOf(id);
+    expect(plan.pending).toMatchObject({ step: "again", exampleShown: true });
+    expect(plan.exampleBefore).toBeUndefined();
+    const again = await submitHelp(db, child.id, {
+      sessionId: id,
+      index: 0,
+      step: "again",
+      answer: await answerFor(id, true),
+    });
+    expect(again).toMatchObject({ ok: true });
+    const tries = await db.attempt.findMany({ where: { practiceSessionId: id } });
+    expect(tries.filter((t) => t.isCorrect && !t.exampleShown && !t.hintShown)).toEqual([]);
+  });
+
+  it("another child gets nothing, and nothing is stored", async () => {
+    const { id } = await wordRound();
+    const other = await makeChild(2, "Sam");
+    const before = await planOf(id);
+    expect(await wordLessonOffered(db, other.id, id, on)).toBe(false);
+    expect(await openWordLesson(db, other.id, id, on)).toBeNull();
+    expect(await openWordLesson(db, other.id, "not-an-id", on)).toBeNull();
+    expect(await planOf(id)).toEqual(before);
+  });
+
+  it("never in a round without hints, and never with drafts off", async () => {
+    const { child, id } = await wordRound();
+    const before = await planOf(id);
+    expect(await wordLessonOffered(db, child.id, id, { drafts: false })).toBe(false);
+    expect(await openWordLesson(db, child.id, id, { drafts: false })).toBeNull();
+    expect(await planOf(id)).toEqual(before);
+    await store(id, { ...before, noHints: true });
+    expect(await wordLessonOffered(db, child.id, id, on)).toBe(false);
+    expect(await openWordLesson(db, child.id, id, on)).toBeNull();
+    expect((await planOf(id)).exampleBefore).toBeUndefined();
+  });
+
+  it("an Afrikaans language subject is taught in Afrikaans, whatever the child's app is in", async () => {
+    const { child, id } = await wordRound("AFRFAL", 2, "en");
+    expect(await openWordLesson(db, child.id, id, on)).toMatchObject({ language: "af" });
+  });
+});
