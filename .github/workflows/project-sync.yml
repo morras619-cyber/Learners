@@ -42,7 +42,8 @@ jobs:
     # runs; each reads the issue's current labels, so only the newest one needs to finish.
     concurrency:
       group: project-sync-${{ github.event.issue.number || inputs.issue || 'all' }}
-      cancel-in-progress: true
+      # A check only (dry run) waits its turn; it never cancels a sync that is still writing.
+      cancel-in-progress: ${{ !inputs.dry_run }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: project-sync

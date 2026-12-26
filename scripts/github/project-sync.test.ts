@@ -1,6 +1,13 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { compareBoard, desiredFields, needsSync, normalise, planUpdates } from "./project-sync.mjs";
+import {
+  compareBoard,
+  desiredFields,
+  needsSync,
+  normalise,
+  planUpdates,
+  QUERIES,
+} from "./project-sync.mjs";
 
 const opts = (...names: string[]) => names.map((name, i) => ({ id: `o${i}-${name}`, name }));
 const FIELDS = [
@@ -144,42 +151,60 @@ describe("project sync: labels decide the board fields", () => {
 
 describe("reading the board back", () => {
   const labels = ["status: Founder Approval", "owner: Founder", "priority: P1 — Critical"];
-  const card = { Status: "Founder Approval", Owner: "Founder", Priority: "P1 - Critical" };
+  const shown = { Status: "Founder Approval", Owner: "Founder", Priority: "P1 - Critical" };
+  const board = (...cards: [number, Record<string, string | null>, boolean?][]) =>
+    new Map(cards.map(([n, s, archived = false]) => [n, { archived, shown: s }]));
+  const issue = (number: number, names = labels, open = true) => ({ number, open, labels: names });
 
   it("finds nothing when the cards show what the labels say, and lists what waits", () => {
-    const r = compareBoard([{ number: 7, labels }], new Map([[7, card]]));
+    const r = compareBoard([issue(7)], board([7, shown]));
     expect(r).toEqual({ differences: [], waiting: [7] });
   });
 
   it("reports a missing card, a wrong value and a value that should be empty", () => {
-    const board = new Map<number, Record<string, string | null>>([
-      [7, { ...card, Owner: "Claude", Workstream: "Educational Intelligence" }],
-    ]);
-    const r = compareBoard(
-      [
-        { number: 7, labels },
-        { number: 8, labels },
-        { number: 9, labels: ["bug"] },
-      ],
-      board,
-    );
+    const wrong = { ...shown, Owner: "Claude", Workstream: "Educational Intelligence" };
+    const r = compareBoard([issue(7), issue(8), issue(9, ["bug"])], board([7, wrong]));
     expect(r.differences).toEqual([
       '#7: Owner shows "Claude", label says "Founder"',
       '#7: Workstream shows "Educational Intelligence", label says ""',
       "#8: not on the board",
     ]);
-    expect(r.waiting).toEqual([7]);
   });
 
   it("counts as waiting only what the board shows, not what a label says", () => {
-    const r = compareBoard([{ number: 7, labels }], new Map([[7, { ...card, Status: "Ready" }]]));
+    const r = compareBoard([issue(7)], board([7, { ...shown, Status: "Ready" }]));
     expect(r.waiting).toEqual([]);
     expect(r.differences).toHaveLength(1);
   });
 
-  it("never asks for the title or text of a card, because these logs are public", () => {
-    const src = readFileSync("scripts/github/project-sync.mjs", "utf8");
-    expect(src).not.toMatch(/\b(title|body|bodyText|DraftIssue)\b(?=\s*[}\n(])/);
+  it("checks closed issues too, but they never wait for the founder", () => {
+    const closed = issue(
+      7,
+      ["status: Integrated", "owner: Founder", "priority: P1 — Critical"],
+      false,
+    );
+    const r = compareBoard([closed], board([7, shown]));
+    expect(r.waiting).toEqual([]);
+    expect(r.differences).toEqual(['#7: Status shows "Founder Approval", label says "Integrated"']);
+  });
+
+  it("reports a card that kept its Status after the label was removed", () => {
+    const r = compareBoard([issue(7, labels.slice(1))], board([7, shown]));
+    expect(r.differences).toEqual([
+      '#7: Status shows "Founder Approval", but there is no single status label',
+    ]);
+  });
+
+  it("accepts an archived card for a closed issue only", () => {
+    const cards = board([7, shown, true], [8, shown, true]);
+    const r = compareBoard([issue(7, labels, false), issue(8)], cards);
+    expect(r.differences).toEqual(["#8: its card is archived; restore it by hand"]);
+    expect(r.waiting).toEqual([]);
+  });
+
+  it("never asks for the name or text of a card, because these logs are public", () => {
+    for (const [name, query] of Object.entries(QUERIES))
+      expect(query, name).not.toMatch(/title|body|text|draft|pullrequest|login/i);
   });
 });
 
@@ -214,6 +239,7 @@ describe("project sync workflow: least privilege and no untrusted triggers", () 
   it("a run with nothing to do cannot cancel a sync that is still busy", () => {
     expect(yml).not.toMatch(/^concurrency:/m);
     expect(yml.indexOf("concurrency:")).toBeGreaterThan(yml.indexOf("    if: >-"));
+    expect(yml).toContain("cancel-in-progress: ${{ !inputs.dry_run }}");
   });
 
   it("pins every action to a full commit", () => {
