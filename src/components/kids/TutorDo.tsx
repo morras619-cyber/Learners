@@ -11,91 +11,73 @@
  * Grades 1 to 3: bigger things, fewer words, one question. Grade 7: no character, a thing is done
  * once and not piece by piece, and the hand that points waits.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { toLanguage } from "@/i18n/languages";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { messagesFor } from "@/i18n";
-import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
+import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
-import { formatNumber as f } from "@/practice/numbers";
 import { placeShortOf } from "@/practice/place-names";
-import { actsFor, blocksOf, type Act, type HandsOn, type Pic } from "@/practice/how-to/act";
-import type { Step } from "@/practice/tutor";
+import { actsFor, pictureOf, type DoStep, type HandsOn, type Pic } from "@/practice/how-to/act";
+import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
-import { describeScene } from "./scene-words";
+import { askWords, describePic, replyWords } from "./lesson-words";
 import type { TutorBuddy } from "./Tutor";
+import { FitPicture } from "./FitPicture";
 import { AnswerKeys, Picture } from "./TutorPics";
+import { OwnPicture } from "./OwnPicture";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
+
+/** A small phone (375 × 553): everything a little closer together, still 48 px to tap. */
+const SHORT_BUTTON = "[@media(max-height:600px)]:min-h-12! [@media(max-height:600px)]:text-xl!";
 
 /** The rest of a long count goes by itself, slowly enough to follow. */
 const NEXT_FRAME_MS = 420;
 
-export function describePic(pic: Pic, language: string, sayOnes: boolean): string {
-  const p = doItMessagesFor(language).picture;
-  const inBlocks = (b: { hundreds: number; tens: number; ones: number }) =>
-    p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
-  switch (pic.kind) {
-    case "sharing":
-      return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
-    case "grouping": {
-      const done = Math.min(pic.total, pic.made * pic.size);
-      const loose = pic.total - done;
-      const groups = describeScene({ kind: "groups", total: done, size: pic.size }, language);
-      return [pic.made > 0 ? groups : "", loose > 0 ? p.dots(f(loose)) : ""].join(" ").trim();
-    }
-    case "blocks":
-      return `${pic.text}. ${inBlocks(pic.blocks)}`;
-    case "areaGap":
-      return "";
-    default: {
-      const blocks = blocksOf(pic);
-      const words = describeScene(pic, language, sayOnes).replace(
-        /□/g,
-        howToMessagesFor(language).picture.gap,
-      );
-      return blocks ? `${words}. ${inBlocks(blocks)}` : words;
-    }
-  }
-}
-
-/** What the child is asked to do, in one short line. */
-export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessages): string {
-  if (act.kind === "tap") return words.tap[act.ask](act.n ?? "");
-  const q = act.question;
-  switch (act.ask) {
-    case "box":
-      return q
-        ? q.includes("□")
-          ? `${q.replace(/ /g, "\u00a0")} ${words.pick.box}`
-          : q
-        : words.pick.box;
-    case "near":
-      return words.pick.near(q ?? "");
-    case "digit":
-      return `${q} ${words.tapIt}`;
-    case "find":
-      return q ? `${q} ${words.tapIt}` : words.pick.find;
-    default:
-      return words.pick[act.ask];
-  }
-}
+/** Short answers to choose from, that the question itself does not name. */
+const needed = (own: string, choices: string[] = []) =>
+  choices.length > 1 &&
+  choices.length <= 4 &&
+  choices.every((c) => c.length <= 9) &&
+  !/\d|□/.test(own);
 
 type Props = {
   heading: string;
   prompt: string;
-  steps: Step[];
-  another?: Step[];
+  steps: DoStep[];
+  /** The second way; empty where there is none. */
+  another?: DoStep[];
   onesHeading?: string;
   buddy: TutorBuddy;
   language: string;
   handsOn: HandsOn;
   /** The child's question on the screen behind, shown again at "Now you". */
   own?: string;
+  /** The picture of that question (a clock, a graph, a table): shown again too. */
+  ownVisual?: VisualData | null;
+  /** The answers the child can choose from: some questions make no sense without them. */
+  ownChoices?: string[];
+  /** Not beside a question: there is no "Now you" at the end (LookTogether.tsx). */
+  example?: boolean;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
 
 export function TutorDo(props: Props) {
-  const { heading, prompt, another, onesHeading, buddy, language, handsOn, own, onClose } = props;
+  const {
+    heading,
+    prompt,
+    another,
+    onesHeading,
+    buddy,
+    language,
+    handsOn,
+    own,
+    ownVisual,
+    ownChoices,
+    onClose,
+  } = props;
   const m = messagesFor(language);
   const ui = m.tutorUi;
   const howTo = howToMessagesFor(language);
@@ -106,7 +88,7 @@ export function TutorDo(props: Props) {
 
   const [second, setSecond] = useState(false);
   const steps = second && another ? another : props.steps;
-  const yours = another !== undefined;
+  const yours = another !== undefined && !props.example;
   const acts = useMemo(
     // The second way works out the same example: its answers are known, so it only acts out.
     () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
@@ -122,15 +104,15 @@ export function TutorDo(props: Props) {
   const last = i === steps.length - 1;
   const act = acts[i];
   const todo = act && act.kind !== "look" && !done.includes(i) ? act : null;
-  const mine =
-    yours &&
-    (last ||
-      (step.scene.kind === "lines" &&
-        step.scene.lines.length === 1 &&
-        step.scene.lines[0][0]?.text === own));
-  const empty = step.scene.kind === "lines" && step.scene.lines.length === 0;
+  const isOwn =
+    step.scene.kind === "lines" &&
+    step.scene.lines.length === 1 &&
+    step.scene.lines[0][0]?.text === own;
+  const mine = yours && (last || isOwn);
+  const shown = pictureOf(step);
+  const empty = shown.kind === "lines" && shown.lines.length === 0;
   const final: Pic = !act
-    ? step.scene
+    ? shown
     : act.kind === "look"
       ? act.pic
       : act.kind === "tap"
@@ -138,10 +120,12 @@ export function TutorDo(props: Props) {
         : act.after;
   const pic = !todo ? final : todo.kind === "tap" ? todo.frames[frame] : todo.pic;
   const wrong = todo?.kind === "pick" ? todo.options[tried[tried.length - 1]] : undefined;
+  // One size for the words of the whole lesson, both ways: they do not jump from step to step.
+  const longest = Math.max(...[...props.steps, ...(another ?? [])].map((s) => s.say.length));
   const say = !todo
     ? step.say
-    : wrong?.why
-      ? words.why[wrong.why](wrong.n ?? "", wrong.m ?? "")
+    : wrong
+      ? (replyWords(wrong, words) ?? askWords(todo, words))
       : askWords(todo, words);
   const headings = [...placeShortOf(m)];
   if (onesHeading) headings[0] = onesHeading;
@@ -222,8 +206,6 @@ export function TutorDo(props: Props) {
     }
   }
 
-  // One size for the words of the whole lesson, both ways: they do not jump from step to step.
-  const longest = Math.max(...[...props.steps, ...(another ?? [])].map((x) => x.say.length));
   const picture = empty ? "" : describePic(pic, language, onesHeading !== undefined);
   const keys = act?.kind === "pick" && !act.spots ? act : null;
   return (
@@ -239,7 +221,7 @@ export function TutorDo(props: Props) {
         ref={card}
         className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
       >
-        <div className="bg-brand-teal flex items-start gap-2 px-4 py-2 text-white">
+        <div className="bg-brand-teal flex items-start gap-2 px-4 py-2 text-white [@media(max-height:600px)]:py-1">
           <h2 id="tutor-title" className="min-w-0 flex-1 text-left">
             <span className="block text-base font-bold text-white/85">
               <span className="sr-only">{ui.title} </span>
@@ -248,7 +230,9 @@ export function TutorDo(props: Props) {
             </span>
             <span
               className={`block leading-snug font-extrabold whitespace-pre-line ${
-                prompt.length > 60 ? "text-lg" : "text-2xl"
+                prompt.length > 60
+                  ? "text-lg [@media(max-height:600px)]:text-base"
+                  : "text-2xl [@media(max-height:600px)]:text-lg"
               }`}
             >
               {/* The board shows the question itself at "Now you". */}
@@ -265,7 +249,7 @@ export function TutorDo(props: Props) {
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2.5 bg-inherit px-3 pt-2">
+        <div className="flex flex-1 flex-col gap-2.5 bg-inherit px-3 pt-2 [@media(max-height:600px)]:gap-1.5 [@media(max-height:600px)]:pt-1">
           <div className="flex items-center gap-3">
             <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
               {part}
@@ -283,13 +267,13 @@ export function TutorDo(props: Props) {
             </p>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 [@media(max-height:600px)]:[&_p]:py-1.5!">
             {/* One character: the lion shows, and at "Now you" the child's own animal takes over. */}
             {!older &&
               (mine && buddy.avatarKey !== "lion" ? (
                 <Buddy {...buddy} mood="happy" size="sm" />
               ) : (
-                <Mascot className="h-14 w-14 shrink-0" />
+                <Mascot className="h-14 w-14 shrink-0 [@media(max-height:600px)]:h-12 [@media(max-height:600px)]:w-12" />
               ))}
             <div aria-live="polite" aria-atomic className="min-w-0 flex-1">
               <p
@@ -299,7 +283,7 @@ export function TutorDo(props: Props) {
                 className={`relative text-left font-bold text-[#1b2540] ${
                   older
                     ? "border-brand-teal border-l-4 bg-white px-3 py-2 text-xl"
-                    : `tutor-pop rounded-[22px] bg-white p-3 ${Math.max(longest, say.length) > 72 ? "text-lg" : young && longest <= 60 ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
+                    : `tutor-pop rounded-[22px] bg-white p-3 ${Math.max(longest, say.length) > 72 ? "text-lg" : young && longest <= 60 ? "text-2xl [@media(max-height:600px)]:text-xl" : "text-xl [@media(max-height:600px)]:text-lg"} leading-snug ring-1 ${SOFT_SHADOW} ${
                         wrong ? "ring-[#ffc83d]" : "ring-black/5"
                       }`
                 }`}
@@ -317,41 +301,74 @@ export function TutorDo(props: Props) {
           <div
             key={`${second}-${i}`}
             data-testid="tutor-scene"
-            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 [@media(max-height:600px)]:min-h-32 ${
+            style={{ "--room": keys ? "27dvh" : "34dvh" } as CSSProperties}
+            className={`relative min-h-28 w-full flex-1 bg-white ring-1 ring-black/5 ${
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
-            {empty ? (
-              mine && own ? (
-                <p
-                  className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-2xl" : "text-4xl"}`}
+            <FitPicture>
+              {mine && own && ownVisual && (empty || isOwn) ? (
+                <div
+                  data-testid="own-question"
+                  className="flex w-full flex-col gap-1.5 self-stretch"
                 >
-                  <FractionText text={own} />
-                </p>
+                  <p
+                    className={`text-center leading-tight font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-base" : own.length < 30 ? "text-2xl" : "text-lg"}`}
+                  >
+                    <FractionText text={own} />
+                  </p>
+                  <OwnPicture visual={ownVisual} language={language} />
+                </div>
+              ) : empty ? (
+                mine && own ? (
+                  <div className="flex flex-col items-center gap-4 px-3 text-center font-extrabold text-[#1b2540]">
+                    <p
+                      className={`whitespace-pre-line ${own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
+                    >
+                      <FractionText text={own} />
+                    </p>
+                    {/* "Which fraction is bigger?" says nothing without the fractions. */}
+                    {needed(own, ownChoices) && (
+                      <p
+                        data-testid="own-choices"
+                        className="flex flex-wrap justify-center gap-x-10 gap-y-2 text-3xl"
+                      >
+                        {ownChoices?.map((c) => (
+                          <span key={c}>
+                            <FractionText text={c} />
+                          </span>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <p
+                    aria-hidden
+                    className="px-3 text-center text-3xl font-extrabold text-[#1b2540]"
+                  >
+                    <FractionText text={prompt} />
+                  </p>
+                )
               ) : (
-                <p aria-hidden className="px-3 text-center text-3xl font-extrabold text-[#1b2540]">
-                  <FractionText text={prompt} />
-                </p>
-              )
-            ) : (
-              <Picture
-                pic={pic}
-                last={final}
-                headings={headings}
-                language={language}
-                big={young}
-                hit={
-                  todo?.kind === "tap" && !running
-                    ? { ask: todo.ask, label: askWords(todo, words), onTap: tap }
-                    : undefined
-                }
-                spots={
-                  todo?.kind === "pick" && todo.spots
-                    ? { labels: todo.options.map((o) => o.text), tried, onPick: choose }
-                    : undefined
-                }
-              />
-            )}
+                <Picture
+                  pic={pic}
+                  last={final}
+                  headings={headings}
+                  language={language}
+                  big={young}
+                  hit={
+                    todo?.kind === "tap" && !running
+                      ? { ask: todo.ask, label: askWords(todo, words), onTap: tap }
+                      : undefined
+                  }
+                  spots={
+                    todo?.kind === "pick" && todo.spots
+                      ? { labels: todo.options.map((o) => o.text), tried, onPick: choose }
+                      : undefined
+                  }
+                />
+              )}
+            </FitPicture>
           </div>
 
           {keys && (
@@ -364,20 +381,24 @@ export function TutorDo(props: Props) {
             />
           )}
 
-          {last && another && !doing && (
-            <button type="button" onClick={() => restart(!second)} className={BTN_QUIET}>
+          {last && another && another.length > 0 && !doing && (
+            <button
+              type="button"
+              onClick={() => restart(!second)}
+              className={`${BTN_QUIET} ${SHORT_BUTTON}`}
+            >
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
           )}
 
           {/* Always in sight: a long step scrolls behind the buttons. */}
-          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-3">
+          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-3 [@media(max-height:600px)]:pb-2">
             {last && !doing ? (
               <>
                 <button
                   type="button"
                   onClick={() => restart(second)}
-                  className={`${BTN_QUIET} flex-1`}
+                  className={`${BTN_QUIET} ${SHORT_BUTTON} flex-1`}
                 >
                   {ui.again}
                 </button>
@@ -385,7 +406,7 @@ export function TutorDo(props: Props) {
                   ref={nextRef}
                   type="button"
                   onClick={() => onClose(mine ? step.say : undefined)}
-                  className={`${BTN_DONE} flex-1 px-2! whitespace-nowrap`}
+                  className={`${BTN_DONE} ${SHORT_BUTTON} flex-1 px-2! whitespace-nowrap`}
                 >
                   {ui.done}
                 </button>
@@ -397,7 +418,7 @@ export function TutorDo(props: Props) {
                     type="button"
                     onClick={() => go(i - 1)}
                     aria-label={ui.back}
-                    className={`${BTN_QUIET} w-16! shrink-0 px-0!`}
+                    className={`${BTN_QUIET} ${SHORT_BUTTON} w-16! shrink-0 px-0!`}
                   >
                     <ArrowLeft className="h-7 w-7" />
                   </button>
@@ -408,7 +429,7 @@ export function TutorDo(props: Props) {
                     onClick={showMe}
                     disabled={running}
                     data-testid="act-show-me"
-                    className={BTN_QUIET}
+                    className={`${BTN_QUIET} ${SHORT_BUTTON}`}
                   >
                     {words.showMe}
                   </button>
@@ -417,7 +438,7 @@ export function TutorDo(props: Props) {
                     ref={nextRef}
                     type="button"
                     onClick={() => go(i + 1)}
-                    className={`${BTN_PRIMARY} whitespace-nowrap`}
+                    className={`${BTN_PRIMARY} ${SHORT_BUTTON} whitespace-nowrap`}
                   >
                     {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
                   </button>
@@ -426,6 +447,8 @@ export function TutorDo(props: Props) {
             )}
           </div>
         </div>
+        {/* This window covers the page's own notice. */}
+        <PrototypeBanner language={toLanguage(language)} compact />
       </div>
     </div>
   );

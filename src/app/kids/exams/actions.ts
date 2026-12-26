@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { startAnother, startChosen } from "@/exams/centre";
+import { startExam } from "@/exams/practice-exam";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 
@@ -34,6 +35,16 @@ export async function startChosenTestAction(subjectCode: string, form: FormData)
     opts,
   );
   redirect(r.ok ? `/kids/test/${r.testId}` : `${page}?note=other`);
+}
+
+/** Open the practice exam the child chose on its start page. The server works everything out again. */
+export async function startExamAction(subjectCode: string, term: number) {
+  const { learner } = await requireChild();
+  const opts = options();
+  const code = Code.safeParse(subjectCode);
+  if (!code.success || !Number.isInteger(term)) notFound();
+  const testId = await startExam(getDb(), learner, code.data, term, opts);
+  redirect(testId ? `/kids/test/${testId}` : `/kids/exams/${code.data}/${term}`);
 }
 
 /** Try another test on the same topics as one of the child's own Exam Centre tests. */

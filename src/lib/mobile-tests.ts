@@ -17,7 +17,7 @@ import { getDb } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { topicsAfterTest } from "@/exams/after-test";
 import { repeatedInTests } from "@/exams/own-work";
@@ -32,6 +32,7 @@ import {
 } from "@/exams/practice-test";
 import { messagesFor } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { addDays, childCalendar, todayInSA } from "@/lib/calendar";
 import { shownXp } from "@/lib/calm-rewards";
@@ -217,7 +218,13 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
         visualText: view.current.visual ? describeVisual(view.current.visual, m) : null,
       }
     : null;
-  return mobileJson({ version: VERSION, ...view, current });
+  // LE4.02: only a practice exam has this: its name, and the part this question stands in.
+  const exam = view.exam && {
+    title: practiceExamMessagesFor(auth.session.learner.language).name(view.exam.term),
+    section: view.exam.section,
+    marks: view.exam.marks,
+  };
+  return mobileJson({ version: VERSION, ...view, ...(exam && { exam }), current });
 }
 
 /**
@@ -274,6 +281,12 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...(after && { after }),
+    ...(r.exam && {
+      exam: {
+        term: r.exam.term,
+        title: practiceExamMessagesFor(auth.session.learner.language).name(r.exam.term),
+      },
+    }),
     id: r.id,
     subjectCode: r.subjectCode,
     title: r.title,
@@ -326,7 +339,8 @@ async function afterTest(
     topicTitles(db, r.topicIds, learnerOptions(learner, allowDraftContent)),
     repeatedInTests(db, learner.id, [r.id]).then((x) => x.get(r.id)!.size),
   ]);
-  const names = (ids: string[]) => ids.flatMap((id) => displayTitle(titles.get(id) ?? "") || []);
+  const names = (ids: string[]) =>
+    ids.flatMap((id) => childTopicName(learner)(titles.get(id) ?? "") || []);
   const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
   const notAsked = names(r.missingTopicIds);
   // Marks still waiting for a grown-up are said apart, never counted as wrong.
@@ -351,7 +365,7 @@ async function afterTest(
       ...(met > 0 ? [w.metBefore(met)] : []),
       ...(notAsked.length > 0 ? [`${w.notAsked} ${notAsked.join("; ")}. ${w.useBook}`] : []),
     ],
-    notYet: nextOn ? w.notYet(displayTitle(titles.get(nextOn) ?? "")) : null,
+    notYet: nextOn ? w.notYet(childTopicName(learner)(titles.get(nextOn) ?? "")) : null,
     next: next && { ...next, title: examCentreMessagesFor(learner.language).next },
   };
 }

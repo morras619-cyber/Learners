@@ -36,9 +36,13 @@ test("a child opens the hint, then a lesson with something to try, and goes back
   await expect(page).toHaveURL(/\/kids\/home/);
 
   const round = (activity: string) => {
-    const out = execFileSync("npx", ["tsx", "e2e/seed-question-rounds.ts", id, activity, "match"], {
-      encoding: "utf8",
-    });
+    const out = execFileSync(
+      "npx",
+      ["tsx", "e2e/seed-question-rounds.ts", id, activity, "choose_all"],
+      {
+        encoding: "utf8",
+      },
+    );
     return (JSON.parse(out.trim().split("\n").pop()!) as Round[])[0].sessionId;
   };
 
@@ -51,19 +55,36 @@ test("a child opens the hint, then a lesson with something to try, and goes back
   const says = lesson.getByTestId("tutor-says");
   await expect(says).toBeVisible();
 
-  // Go to the first thing to try, then tap with the keyboard: Wraggies answers with a reason.
+  // "Use your clue": the hint beside the child's own answers, one weighed by keyboard. Wraggies
+  // replies, and nothing says which one is right.
   const act = lesson.getByTestId("word-act");
   while ((await act.count()) === 0) await lesson.getByRole("button", { name: "Next" }).click();
-  const before = await says.innerText();
-  await act.getByRole("button").first().focus();
+  await expect(lesson.getByTestId("clue")).toBeVisible();
+  const item = lesson.getByTestId("judge-item");
+  const first = await item.innerText();
+  await act.getByRole("button", { name: "Not sure" }).focus();
   await page.keyboard.press("Enter");
-  await expect(says).not.toHaveText(before);
-  await expect(act.getByRole("button").first()).toHaveAttribute("aria-pressed", "true");
+  await expect(item).not.toHaveText(first); // the next answer, whatever the child decided
+  await expect(act.getByRole("button", { name: "Not sure" })).toBeFocused();
   expect(await lesson.evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(0);
 
   await page.keyboard.press("Escape");
   await expect(lesson).toHaveCount(0);
   await expect(page.getByTestId("prompt").filter({ visible: true })).toBeVisible();
+
+  // After a first mistake the box offers the lesson. Once the lesson was seen the box is gone (its
+  // work is done), the clue stays with the question, and the way back to the lesson stays too.
+  await page.getByTestId("choices").getByRole("button").first().click();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  const again = page.getByTestId("help-again");
+  await expect(again).toBeVisible();
+  await lessonButton.first().click();
+  await expect(says).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(lesson).toHaveCount(0);
+  await expect(again).toHaveCount(0);
+  await expect(page.getByTestId("first-move")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show me how" })).toHaveCount(1);
 
   await page.goto(`/kids/practice/${round("memory")}`);
   await expect(page.getByTestId("prompt").filter({ visible: true })).toBeVisible();

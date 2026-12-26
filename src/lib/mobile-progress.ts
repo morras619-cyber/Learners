@@ -4,13 +4,14 @@
  * can do alone, is still learning, and what we do not know yet. No score, no reason, no number.
  * Only with the intelligent homepage switch, and only the signed-in child's own work.
  */
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { getDb } from "@/db/client";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { childProgress } from "@/practice/child-progress";
 import { restingInProgress } from "@/practice/progress-rests";
+import { whatIDid } from "@/practice/what-i-did";
 
 export async function mobileProgress(request: Request) {
   const auth = await mobileLearner(request);
@@ -24,6 +25,8 @@ export async function mobileProgress(request: Request) {
   const resting = await restingInProgress(db, learner, subjects, { allowDraftContent });
   return mobileJson({
     version: 1,
+    // What the child did lately (facts about trying); an older app does not show it.
+    did: await whatIDid(db, learner, childTopicName(learner)),
     none: subjects.length === 0 ? w.none : null,
     subjects: subjects.map((s) => ({
       code: s.code,
@@ -31,7 +34,7 @@ export async function mobileProgress(request: Request) {
       items: s.items.map((x) => ({
         id: x.id,
         topicId: x.topicId,
-        title: displayTitle(x.title),
+        title: childTopicName(learner)(x.title),
         state: x.state,
         says: w[x.state],
         // Said in place of the "Practise" button, as on the website; only while the topic rests.

@@ -1,5 +1,5 @@
 {
-  "asOf": "684cff2",
+  "asOf": "e8130bd",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -33,19 +33,19 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "2d910a7",
+      "commit": "bc629e8",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
     "e2e/full-journey.spec.ts": {
-      "commit": "793e879",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "5baa0fc",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "2d910a7",
+      "commit": "dc84f8c",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -63,10 +63,10 @@
       "integration": "changed"
     },
     "e2e/pizza-shop.spec.ts": {
-      "commit": "1e5e352",
-      "date": "2026-12-22",
-      "green": "same",
-      "integration": "same"
+      "commit": "5baa0fc",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "e2e/privacy.spec.ts": {
       "commit": "c7ac78c",
@@ -207,21 +207,21 @@
       "integration": "changed"
     },
     "src/app/account/parent-language.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "45669cd",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/app/kids/calendar/calendar-study.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
-      "green": "changed",
+      "commit": "f3e2599",
+      "date": "2026-12-25",
+      "green": "same",
       "integration": "changed"
     },
     "src/app/kids/home/grade-groups.db.test.ts": {
-      "commit": "c468f35",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "87d7b95",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "new"
     },
     "src/app/kids/home/open-invitation.db.test.ts": {
@@ -237,7 +237,7 @@
       "integration": "same"
     },
     "src/app/kids/world/pizza/after-game.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "f432493",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -285,16 +285,28 @@
       "integration": "same"
     },
     "src/exams/centre.db.test.ts": {
-      "commit": "18fa18b",
+      "commit": "8ca76bf",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
+    },
+    "src/exams/exam-paper.test.ts": {
+      "commit": "daaded0",
       "date": "2026-12-25",
       "green": "same",
-      "integration": "changed"
+      "integration": "new"
     },
     "src/exams/own-work.db.test.ts": {
       "commit": "295dc85",
       "date": "2026-12-25",
       "green": "same",
       "integration": "same"
+    },
+    "src/exams/practice-exam.db.test.ts": {
+      "commit": "8ca76bf",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
     },
     "src/exams/practice-test.db.test.ts": {
       "commit": "1ad323b",
@@ -321,10 +333,10 @@
       "integration": "same"
     },
     "src/games/pizza/check-rests.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
-      "green": "changed",
-      "integration": "same"
+      "commit": "0d3c9f1",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
     },
     "src/games/pizza/decor.test.ts": {
       "commit": "dc83368",
@@ -357,15 +369,15 @@
       "integration": "changed"
     },
     "src/homework/homework.db.test.ts": {
-      "commit": "bee3bec",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "c15d661",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/homework/homework.test.ts": {
-      "commit": "bee3bec",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "14e916a",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/homework/kinds.test.ts": {
@@ -585,10 +597,10 @@
       "integration": "same"
     },
     "src/learning/planner/b51-holds.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
-      "green": "changed",
-      "integration": "same"
+      "commit": "daaded0",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
     },
     "src/learning/planner/home.db.test.ts": {
       "commit": "61d1214",
@@ -602,11 +614,17 @@
       "green": "same",
       "integration": "changed"
     },
-    "src/learning/planner/plan.test.ts": {
-      "commit": "d2bd2e4",
+    "src/learning/planner/next-topic.db.test.ts": {
+      "commit": "1f910cb",
       "date": "2026-12-26",
-      "green": "same",
-      "integration": "same"
+      "green": "new",
+      "integration": "new"
+    },
+    "src/learning/planner/plan.test.ts": {
+      "commit": "1f910cb",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/planner/planner.db.test.ts": {
       "commit": "a6169b7",
@@ -651,7 +669,7 @@
       "integration": "same"
     },
     "src/lib/calm-rewards.db.test.ts": {
-      "commit": "d20087d",
+      "commit": "2f6c4e1",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "new"
@@ -675,15 +693,15 @@
       "integration": "same"
     },
     "src/lib/config.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
-      "green": "changed",
-      "integration": "same"
+      "commit": "fcf8952",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
     },
     "src/lib/day-kind.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
-      "green": "changed",
+      "commit": "f3e2599",
+      "date": "2026-12-25",
+      "green": "same",
       "integration": "changed"
     },
     "src/lib/grade-year.db.test.ts": {
@@ -699,9 +717,9 @@
       "integration": "same"
     },
     "src/lib/mobile-calendar.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
-      "green": "changed",
+      "commit": "abc7816",
+      "date": "2026-12-25",
+      "green": "same",
       "integration": "changed"
     },
     "src/lib/mobile-challenges.db.test.ts": {
@@ -716,8 +734,26 @@
       "green": "same",
       "integration": "same"
     },
+    "src/lib/mobile-family-journey.db.test.ts": {
+      "commit": "f3dea5a",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
+    "src/lib/mobile-family-languages.db.test.ts": {
+      "commit": "f3dea5a",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "bae75ad",
+      "date": "2026-12-26",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/lib/mobile-family-young.db.test.ts": {
+      "commit": "f3dea5a",
       "date": "2026-12-26",
       "green": "new",
       "integration": "new"
@@ -728,16 +764,22 @@
       "green": "same",
       "integration": "same"
     },
+    "src/lib/mobile-parent.db.test.ts": {
+      "commit": "5d07ed2",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "new"
+    },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "3a14332",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-same-as-web.db.test.ts": {
-      "commit": "53125d6",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "c7c0f96",
+      "date": "2026-12-26",
+      "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-welcome.db.test.ts": {
@@ -783,16 +825,16 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "d2bd2e4",
+      "commit": "d870f38",
       "date": "2026-12-26",
-      "green": "changed",
-      "integration": "same"
+      "green": "same",
+      "integration": "changed"
     },
     "src/practice/session-end.db.test.ts": {
-      "commit": "d2bd2e4",
-      "date": "2026-12-26",
-      "green": "changed",
-      "integration": "same"
+      "commit": "f82a5c5",
+      "date": "2026-12-25",
+      "green": "same",
+      "integration": "changed"
     },
     "src/questions/ls-holds.db.test.ts": {
       "commit": "988ff51",

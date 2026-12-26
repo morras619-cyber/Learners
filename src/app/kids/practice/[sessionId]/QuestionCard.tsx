@@ -8,7 +8,7 @@ import { ChoiceText } from "@/components/kids/ChoiceText";
 import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
 import { Buddy, StarBurst, type BuddyMood } from "@/components/kids/Buddy";
 import { ExplainFirst } from "@/components/kids/ExplainFirst";
-import { intoView, startHere, useNewQuestion } from "@/components/kids/into-view";
+import { intoView, useNewQuestion, withQuestion } from "@/components/kids/into-view";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
@@ -16,6 +16,7 @@ import { WordTutor } from "@/components/kids/WordTutor";
 import { workedSteps } from "@/components/kids/worked-steps";
 import { messagesFor } from "@/i18n";
 import { questionCalmFor } from "@/i18n/question-calm";
+import { firstMove as firstMoveIn } from "@/practice/first-move";
 import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/session";
 import type { HandsOn } from "@/practice/how-to/act";
 import type { Step } from "@/practice/tutor";
@@ -36,6 +37,7 @@ import {
   StatusRow,
 } from "@/components/kids/ui";
 import { Backspace, BulbIcon, Check } from "@/components/kids/icons";
+import { dropHintNote, hintOnOpening, keepHintNote, tabStore } from "@/components/kids/hint-note";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { useFirstOfVisit } from "@/components/sketch/Visit";
 
@@ -60,6 +62,10 @@ type Props = {
   grade: number;
   /** Stage 49a: help still open on this question (after a reload). */
   help?: HelpView | null;
+  /** The server made this round a moment ago (its first question was never seen before). */
+  justStarted?: boolean;
+  /** Help is open after a first mistake: how to start, from the draft lesson. */
+  firstMove?: string | null;
   /** A draft strategy lesson fits the question on screen (src/practice/words). */
   wordLesson?: boolean;
 };
@@ -100,10 +106,16 @@ export function NumberPad({
   onKey: (key: string) => void;
   deleteLabel: string;
 }) {
-  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "delete", "0"];
   const look = useQuestionLook();
+  // Calm: four in a row, as in a check-up, so that Check stays on a small screen.
+  const keys = look
+    ? ["1", "2", "3", "delete", "4", "5", "6", "0", "7", "8", "9"]
+    : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "delete", "0"];
   return (
-    <div className="grid w-full grid-cols-3 gap-2" data-testid="number-pad">
+    <div
+      className={`grid w-full gap-2 ${look ? "grid-cols-4" : "grid-cols-3"}`}
+      data-testid="number-pad"
+    >
       {keys.map((k) => (
         <button
           key={k}
@@ -153,7 +165,7 @@ function Passage({
 }
 
 export function QuestionCard(props: Props) {
-  const { sessionId, index, total, buddy, startWithTutor } = props;
+  const { sessionId, index, total, buddy, startWithTutor, justStarted = false } = props;
   const m = messagesFor(props.language);
   const t = m.kids;
   const look = useQuestionLook();
@@ -189,18 +201,41 @@ export function QuestionCard(props: Props) {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   // How to start, from the lesson the child has just worked through ("Start with the ones.").
   const [firstMove, setFirstMove] = useState<string | null>(null);
+  // The lesson was closed, with or without such a line: "Not quite" does not come back.
+  const [lessonSeen, setLessonSeen] = useState(false);
   const firstMoveRef = useRef<HTMLParagraphElement>(null);
+  // The question's own note: the tips are read with it on the screen.
+  const note = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!firstMove) return;
+    if (look) return withQuestion(firstMoveRef.current, note.current);
     firstMoveRef.current?.focus({ preventScroll: true });
     firstMoveRef.current?.scrollIntoView({ block: "center" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- when the tip appears, not the look
   }, [firstMove]);
+  const helpAgain = useRef<HTMLDivElement>(null);
+  const trying = help?.step === "again";
+  useEffect(() => {
+    if (look && trying) withQuestion(helpAgain.current, note.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the help opens
+  }, [trying]);
+  // Calm: the same start, after a first mistake without opening the lesson. One tip at a time.
+  const [startTip, setStartTip] = useState(props.firstMove ?? null);
   const [hintOpen, setHintOpen] = useState(false);
   // Hand-written questions: a lesson about this kind of task. The hint stays the first, small step.
   const [hasWordLesson, setHasWordLesson] = useState(!!props.wordLesson);
   const [wordLesson, setWordLesson] = useState<WordLessonView | null>(null);
   const [hintSeen, setHintSeen] = useState(false);
-  const hintUsed = useRef(false);
+  // Unknown counts as "with a hint", until the note in this tab says what happened.
+  const hintUsed = useRef(true);
+  useEffect(() => {
+    hintUsed.current = hintOnOpening(tabStore(), sessionId, index, justStarted);
+  }, [sessionId, index, justStarted]);
+  /** This question is over: the child has not seen the next one yet. */
+  const nextIsNew = () => {
+    if (index + 1 < total) keepHintNote(tabStore(), sessionId, index + 1, false);
+    else dropHintNote(tabStore(), sessionId);
+  };
   const lessonSend = useSend();
   const loadingLesson = lessonSend.pending;
   const router = useRouter();
@@ -221,8 +256,18 @@ export function QuestionCard(props: Props) {
   function closeLesson() {
     setLesson(null);
     setWordLesson(null);
+    // After a word lesson too: its closing line is the one tip that stays. A lesson about the
+    // child's own clue leaves the clue itself: a tip may only point at what is on the screen.
+    if (look && wordLesson && !feedback && !done)
+      setFirstMove(
+        (wordLesson.own && q.tap?.hint) ||
+          firstMoveIn(wordLesson.steps[wordLesson.steps.length - 1].say),
+      );
+    if (look && answering) setLessonSeen(true);
     const from = openedFrom.current;
-    if (look) (from instanceof HTMLButtonElement ? from : start.current)?.focus();
+    // The box with the button goes away after the lesson: then the question itself gets the focus.
+    const back = from instanceof HTMLButtonElement && !helpAgain.current?.contains(from);
+    if (look) (back ? from : start.current)?.focus();
   }
 
   /** "Show me how": the tutor works through a similar example (not this question). */
@@ -282,21 +327,27 @@ export function QuestionCard(props: Props) {
             : "thinking";
 
   /** Stage 49a: show the next help step (a fresh try). */
-  function openHelp(h: HelpView, twinLesson = false) {
+  function openHelp(h: HelpView, twinLesson = false, tip: string | null = null) {
     if (h.step === "twin") setHasWordLesson(twinLesson);
     setHelp(h);
+    setStartTip(tip);
     setFirstMove(null);
+    setLessonSeen(false);
     setTyped("");
     setHintOpen(false);
     setTryKey((k) => k + 1);
     if (h.step === "twin") setQ(h.twin);
   }
 
-  function handleHelp(r: HelpResult & { twinLesson?: boolean }) {
+  function handleHelp(r: HelpResult & { twinLesson?: boolean }, resend: boolean) {
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else refresh();
+      else {
+        // Lost on the way and on record by now: the next question is still unseen in this tab.
+        if (resend) nextIsNew();
+        refresh();
+      }
       return;
     }
     if (r.outcome === "twin" && r.help) {
@@ -305,6 +356,7 @@ export function QuestionCard(props: Props) {
       return;
     }
     setHelp(null);
+    nextIsNew();
     setDone({ outcome: r.outcome, explained: r.explained, finished: r.finished });
     if (r.outcome === "got_it" || r.outcome === "twin_right") playRight();
     else if (r.outcome !== "shown") playTryAgain();
@@ -317,7 +369,7 @@ export function QuestionCard(props: Props) {
     const resend = lost;
     sending(async () => {
       if (help) {
-        handleHelp(await helpAction({ sessionId, index, step: help.step, answer }));
+        handleHelp(await helpAction({ sessionId, index, step: help.step, answer, resend }), resend);
         return;
       }
       const r = await answerAction({
@@ -332,8 +384,9 @@ export function QuestionCard(props: Props) {
       if (r.ok && r.help) {
         // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
         playTryAgain();
-        openHelp(r.help, r.twinLesson);
+        openHelp(r.help, r.twinLesson, r.firstMove);
       } else if (r.ok) {
+        nextIsNew();
         setFeedback(r);
         if (r.levelUp) playLevelUp();
         else if (r.correct) playRight();
@@ -343,7 +396,10 @@ export function QuestionCard(props: Props) {
         if (!look && !r.correct && r.tutor) window.setTimeout(() => showOwn(r), 1200);
       } else if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
-      else refresh(); // already answered (e.g. another tap) - show the current question
+      else {
+        if (resend) nextIsNew();
+        refresh();
+      } // already answered (e.g. another tap) - show the current question
     });
   }
 
@@ -351,8 +407,12 @@ export function QuestionCard(props: Props) {
   function giveUp() {
     if (pending || !help) return;
     lessonSend.clear();
+    const resend = lost;
     sending(async () => {
-      handleHelp(await helpAction({ sessionId, index, step: help.step, gaveUp: true }));
+      handleHelp(
+        await helpAction({ sessionId, index, step: help.step, gaveUp: true, resend }),
+        resend,
+      );
     });
   }
 
@@ -394,16 +454,26 @@ export function QuestionCard(props: Props) {
       </button>
     );
 
+  // Calm, back from the lesson: one tip (if the lesson has one), the question and its answers.
+  // "Show me how" waits below.
+  const taught = !!look && (!!firstMove || lessonSeen);
+  const showsExample = help?.step === "again" && help.canShowExample;
+  /** "Almost!" is not true of a wrong guess between two answers. */
+  const twoWays = q.tap ? q.tap.options.length <= 2 : choices?.length === 2;
+  const kindWords = look && twoWays ? [t.encourage[0], ...t.encourage.slice(2)] : t.encourage;
+  const encourage = kindWords[index % kindWords.length];
+
   /** The one optional help before answering: a hint, or "Show me how". */
   const optionalHelp = (
     <>
-      {answering && q.tap && !props.noHints && help?.step !== "again" && (
+      {answering && q.tap && !props.noHints && help?.step !== "again" && !taught && (
         <div className="flex w-full flex-col items-center gap-2">
           <button
             type="button"
             aria-expanded={hintOpen}
             onClick={() => {
               hintUsed.current = true;
+              keepHintNote(tabStore(), sessionId, index, true);
               setHintOpen((o) => !o);
               setHintSeen(true);
             }}
@@ -419,31 +489,38 @@ export function QuestionCard(props: Props) {
               ref={look ? intoView : undefined}
               className="w-full scroll-my-4 rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
             >
-              <p data-testid="hint">{q.tap.hint}</p>
+              {/* "Use your clue" has the hint in it: never the same words twice on one screen. */}
+              {!wordLesson?.own && <p data-testid="hint">{q.tap.hint}</p>}
               {wordLessonButton}
             </div>
           )}
         </div>
       )}
 
-      {answering && !q.tap && !props.noHints && !help && (
-        <button
-          type="button"
-          onClick={showExample}
-          disabled={loadingLesson}
-          className={
-            look?.help ??
-            "flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
-          }
-        >
-          <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
-        </button>
-      )}
+      {answering &&
+        (q.tap ? taught && hasWordLesson : !help || (taught && showsExample)) &&
+        !props.noHints && (
+          <button
+            type="button"
+            onClick={q.tap ? showWordLesson : showExample}
+            disabled={loadingLesson}
+            className={
+              look?.help ??
+              "flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
+            }
+          >
+            <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
+          </button>
+        )}
     </>
   );
 
   return (
-    <div className="flex w-full flex-col items-center gap-3" data-format={q.tap?.format}>
+    <div
+      className="flex w-full flex-col items-center gap-3"
+      data-question-card
+      data-format={q.tap?.format}
+    >
       {/* Calm: the page says "Question 2 of 5" at the top, and nothing else counts. */}
       {!look && (
         <StatusRow
@@ -510,7 +587,7 @@ export function QuestionCard(props: Props) {
 
       {look ? (
         // Calm Sketchbook: the question on a plain paper note, across the whole width.
-        <div className={look.question}>
+        <div ref={note} className={`${look.question} scroll-mt-4`}>
           <p
             id={`${ids}q`}
             ref={q.tap?.passage && !sameStory ? undefined : start}
@@ -587,18 +664,33 @@ export function QuestionCard(props: Props) {
       )}
 
       {/* Stage 49a: not quite. A hint (or "Show me how"), then the same question again. */}
-      {help?.step === "again" && answering && (
+      {help?.step === "again" && answering && !taught && (
         <div
           role="status"
           data-testid="help-again"
-          ref={look ? startHere : undefined}
+          ref={helpAgain}
           tabIndex={-1}
-          className="w-full scroll-mt-32 rounded-[22px] bg-[#fff8e1] p-4 text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d]"
+          className={`w-full rounded-[22px] bg-[#fff8e1] text-center text-xl font-semibold text-[#5c4300] ring-2 ring-[#ffc83d] ${look ? "scroll-my-4 px-3 py-2" : "p-4"}`}
         >
-          <p className="text-2xl font-extrabold">{h.notQuite}</p>
-          {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
+          {look && startTip ? (
+            // One line for what happened, one for how to start.
+            <p>
+              <span className="text-2xl font-extrabold">{calm.notQuite}</span>{" "}
+              {help.given && h.youSaid(help.given)}
+            </p>
+          ) : (
+            <>
+              <p className="text-2xl font-extrabold">{h.notQuite}</p>
+              {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
+            </>
+          )}
+          {look && startTip && (
+            <p data-testid="start-tip" className="flex items-center justify-center gap-2">
+              <BulbIcon className="h-7 w-7 shrink-0" /> <span>{startTip}</span>
+            </p>
+          )}
           {/* The hint they have just read is not said again when there is a real lesson. */}
-          {help.hint && !(hasWordLesson && hintSeen) && (
+          {help.hint && !(hasWordLesson && hintSeen) && !wordLesson?.own && (
             <p data-testid="hint" className="mt-2 flex items-center justify-center gap-2">
               <BulbIcon className="h-8 w-8 shrink-0" /> {help.hint}
             </p>
@@ -831,8 +923,8 @@ export function QuestionCard(props: Props) {
                 {feedback.correct
                   ? t.praise[index % t.praise.length]
                   : type === "tap"
-                    ? t.encourage[index % t.encourage.length]
-                    : `${t.encourage[index % t.encourage.length]} ${t.theAnswerIs(feedback.correctAnswer)}`}
+                    ? encourage
+                    : `${encourage} ${t.theAnswerIs(feedback.correctAnswer)}`}
               </span>
             </p>
             {/* Tap answers can be whole sentences: on their own line, not inside "The answer is". */}
@@ -883,11 +975,13 @@ export function QuestionCard(props: Props) {
           {...lesson}
           handsOn={lesson.handsOn}
           own={prompt}
+          ownVisual={visual}
+          ownChoices={choices}
           buddy={buddy}
           language={props.language}
           onClose={(last) => {
             closeLesson();
-            if (last) setFirstMove(last);
+            if (last) setFirstMove(look ? firstMoveIn(last) : last);
           }}
         />
       )}

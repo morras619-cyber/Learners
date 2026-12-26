@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { SubjectIcon } from "@/components/kids/icons";
-import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import { getDb } from "@/db/client";
 import { canChooseTest, examCentre } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
+import { childPageWordsFor } from "@/i18n/child-pages";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { formatDay } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
@@ -31,17 +32,16 @@ async function Centre() {
   const lang = toLanguage(learner.language);
   const data = await examCentre(getDb(), learner, { allowDraftContent });
   const nameOf = (code: string | null) => data.subjects.find((s) => s.code === code)?.name;
-  /** A recorded test's own name, or the subject. */
-  const titleOf = (t: { title: string | null; subjectCode: string }) =>
-    t.title ?? nameOf(t.subjectCode) ?? m.test.title;
+  /** A recorded test's own name, a practice exam's name, or the subject. */
+  const titleOf = (t: { title: string | null; subjectCode: string; examTerm: number | null }) =>
+    t.examTerm !== null
+      ? `${nameOf(t.subjectCode) ?? ""} · ${practiceExamMessagesFor(learner.language).name(t.examTerm)}`
+      : (t.title ?? nameOf(t.subjectCode) ?? m.test.title);
   return (
-    <SketchPage grades={gradeGroup(learner.gradeNumber)}>
+    <SketchPage grades={gradeGroup(learner.gradeNumber)} draft={lang}>
       <div lang={htmlLang(learner.language)} className="contents">
         {/* The school-test patterns are drafts, so the centre always says it is a prototype. */}
-        <PrototypeBanner language={lang} />
-        <div className={sk.top}>
-          <SketchBack href="/kids/home" label={m.kids.back} />
-        </div>
+        <SketchTop href="/kids/home" label={m.kids.back} draft={lang} />
         <h1 className={sk.title}>{e.title}</h1>
 
         {data.carryOn.length > 0 && (
@@ -89,31 +89,39 @@ async function Centre() {
           </section>
         )}
 
-        <section aria-labelledby="choose">
-          <h2 id="choose" className={sk.heading}>
-            <mark>{e.choose}</mark>
-          </h2>
-          <ul className={sk.grid}>
-            {data.subjects.map((s, i) => (
-              <li key={s.code}>
-                {/* Grades 1 to 3: practising the topics is how they get ready. */}
-                <StickyNote
-                  index={i}
-                  href={
-                    canChooseTest(learner)
-                      ? `/kids/exams/${s.code}`
-                      : `/kids/subjects/${s.code}?from=exams`
-                  }
-                >
-                  <span className={sk.noteIcon} aria-hidden="true">
-                    <SubjectIcon code={s.code} className="h-full w-full" />
-                  </span>
-                  <strong>{s.name}</strong>
-                </StickyNote>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {canChooseTest(learner) ? (
+          <section aria-labelledby="choose">
+            <h2 id="choose" className={sk.heading}>
+              <mark>{e.choose}</mark>
+            </h2>
+            <ul className={sk.grid}>
+              {data.subjects.map((s, i) => (
+                <li key={s.code}>
+                  <StickyNote index={i} href={`/kids/exams/${s.code}`}>
+                    <span className={sk.noteIcon} aria-hidden="true">
+                      <SubjectIcon code={s.code} className="h-full w-full" />
+                    </span>
+                    <strong>{s.name}</strong>
+                  </StickyNote>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : (
+          // Grades 1 to 3 cannot make their own test: only what a grown-up recorded is here, else
+          // one sentence and the way to Learn. The subjects are never repeated (they do nothing
+          // new here).
+          data.coming.length + data.carryOn.length === 0 && (
+            <section className={sk.taped} data-testid="no-test">
+              <p className={sk.tapedLine}>{childPageWordsFor(learner.language).noTest}</p>
+              <p className={sk.choices}>
+                <Link href="/kids/home#subjects" className={sk.go}>
+                  {e.toSubject}
+                </Link>
+              </p>
+            </section>
+          )
+        )}
 
         {data.done.length > 0 && (
           <section aria-labelledby="done" className="flex flex-col gap-3">

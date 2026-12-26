@@ -139,6 +139,8 @@ type Plan = {
   topicIds?: string[];
   /** Draft content was allowed when the round started (twin questions follow the same rule). */
   allowDraft?: boolean;
+  /** The round came from the Pizza Shop (LE7.09): "Practise again" keeps to today's holds. */
+  fromGame?: true;
   /** Stage 49a: help after a wrong first answer that is still open (server only). */
   pending?: PendingHelp;
   /**
@@ -160,7 +162,14 @@ function served(item: PlanItem): Variant {
   return item as Variant;
 }
 
-type Learner = { id: string; gradeNumber: number; language?: string };
+type Learner = {
+  id: string;
+  gradeNumber: number;
+  language?: string;
+  /** Which languages and Grade 7 art subjects the child takes. Not given: no subject left out. */
+  homeLanguage?: string;
+  artForms?: readonly string[];
+};
 
 /** A copy, so that changes to the plan never change the stored version read with it. */
 const readPlan = (json: Prisma.JsonValue) => structuredClone(json) as unknown as Plan;
@@ -197,7 +206,13 @@ export function practiceQuestionWhere(learner: Learner, topicIds: string[], allo
       status: { in: statuses },
       topic: {
         id: { in: topicIds },
-        ...topicFilter({ gradeNumber: learner.gradeNumber, allowDraftContent: allowDraft }),
+        // As on the lists and topic pages: no topic of a subject this child does not take.
+        ...topicFilter({
+          gradeNumber: learner.gradeNumber,
+          allowDraftContent: allowDraft,
+          homeLanguage: learner.homeLanguage ? toLanguage(learner.homeLanguage) : undefined,
+          artForms: learner.artForms,
+        }),
       },
     },
   } satisfies Prisma.QuestionWhereInput;
@@ -227,10 +242,25 @@ export async function hasPracticeQuestions(
   learner: Learner,
   topicId: string,
   allowDraft: boolean,
+  /** Objectives not to ask today, as in startPractice. */
+  held?: ReadonlySet<string>,
 ) {
   if (!z.uuid().safeParse(topicId).success) return false;
   const found = await db.question.findFirst({
-    where: practiceQuestionWhere(learner, [topicId], allowDraft),
+    where: {
+      AND: [
+        practiceQuestionWhere(learner, [topicId], allowDraft),
+        ...(held?.size
+          ? [
+              {
+                objectiveId: { notIn: [...held] },
+                // Puzzles are never part of an ordinary round (isPuzzle).
+                NOT: { templateKey: { startsWith: "puzzle." } },
+              },
+            ]
+          : []),
+      ],
+    },
     select: { id: true },
   });
   return found !== null;
@@ -263,13 +293,21 @@ export async function startPractice(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: { allowDraftContent: boolean; rng?: Rng; now?: Date; size?: RoundSize },
+  opts: {
+    allowDraftContent: boolean;
+    rng?: Rng;
+    now?: Date;
+    size?: RoundSize;
+    fromGame?: boolean;
+    /** Objectives not to ask today (planner/held-objectives.ts); none left: no round. */
+    heldObjectives?: ReadonlySet<string>;
+  },
 ) {
   if (!z.uuid().safeParse(topicId).success) return null;
   const size = opts.size === SHORT_SESSION_LENGTH ? SHORT_SESSION_LENGTH : SESSION_LENGTH;
   // Puzzles are their own activity (Stage 34): never part of an ordinary round.
   const questions = (await practiceQuestions(db, learner, topicId, opts.allowDraftContent)).filter(
-    (q) => !isPuzzle(q),
+    (q) => !isPuzzle(q) && !opts.heldObjectives?.has(q.objectiveId),
   );
   return createSession(db, learner, topicId, questions, { ...opts, size, activity: "round" });
 }
@@ -300,6 +338,7 @@ export async function createSession(
     noHints?: boolean;
     fixedLevel?: Level;
     allowDraftContent?: boolean;
+    fromGame?: boolean;
   },
 ) {
   const rng = opts.rng ?? Math.random;
@@ -368,6 +407,7 @@ export async function createSession(
     ...(opts.fixedLevel && { fixedLevel: opts.fixedLevel }),
     topicIds: [...new Set(questions.map((q) => q.objective.topicId))],
     allowDraft: !!opts.allowDraftContent,
+    ...(opts.fromGame && { fromGame: true as const }),
   };
   const session = await db.practiceSession.create({
     data: {
@@ -410,7 +450,9 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
   const q = fromStored(key, "", content);
   const block = q[language];
   const passage = (content as StoredContent).passageText?.[language];
-  const t = messagesFor(language).kids;
+  // A language subject is in its own language, "True" and "False" too, whatever the app's language.
+  const wordLanguage = (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en");
+  const t = messagesFor(wordLanguage).kids;
   const entries = (r: Record<string, string> | undefined) =>
     Object.entries(r ?? {}).map(([k, text]) => ({ key: k, text }));
   // Grades 1-3: a picture on an option (the checks keep these words on the picture list).
@@ -433,7 +475,6 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
   }
   if (q.format === "build_word" && spelt()) options = [...options].reverse();
   const picture = q.picture && isPictureWord(q.picture) ? q.picture : null;
-  const wordLanguage = (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en");
   return {
     type: "tap",
     prompt: block.prompt,
@@ -457,7 +498,7 @@ export function tapVariant(key: string, content: unknown, language: Language, rn
         },
       }),
       ...(q.showWords === false && { showWords: false }),
-      language: (content as StoredContent).ownLanguage ?? (language === "af" ? "af" : "en"),
+      language: wordLanguage,
     },
     mark: markKey(q),
   };
@@ -634,6 +675,8 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     activity: s.activity,
     /** Memory and mastery challenges: no Hint and no "Show me how" before answering. */
     noHints: !!plan.noHints,
+    /** Started from the Pizza Shop: its check, or practice after a hard game. */
+    fromGame: s.activity === "game_check" || !!plan.fromGame,
     /** The challenge's pass mark (mastery challenge): at most one wrong. */
     passMark: s.activity === "mastery" ? Math.max(1, plan.items.length - MASTERY_MAX_WRONG) : null,
     showsDraft: plan.showsDraft,
@@ -706,6 +749,85 @@ export async function answeredResult(
     };
   }
   return { ...base, ...explained(item, plan.language), help: null };
+}
+
+/** Is this the answer a twin already has on record? (The twin itself is stored without its key.) */
+function sameTwinAnswer(shown: StoredTwin, sent: string, given: string) {
+  if (shown.choices) return shown.choices[Number(sent)] === given;
+  if (!shown.format) return String(parseWholeNumber(sent)) === given;
+  // Ticks and pairs are stored sorted; a word in small letters.
+  const parts = (x: string) => x.trim().toLowerCase().split(",").sort().join(",");
+  return shown.format === "choose_all" || shown.format === "match"
+    ? parts(sent) === parts(given)
+    : sent.trim().toLowerCase() === given.toLowerCase();
+}
+type StoredTwin = {
+  choices?: string[] | null;
+  format?: string;
+  correctAnswer: string;
+  workedStep: string;
+};
+
+/**
+ * The same for a try after help, or "Show me the answer": what was recorded for that step, when
+ * its reply never reached the child. Records and marks nothing. Only while it is the child's
+ * last answered question, and never for a different answer than the recorded one. A twin has its
+ * answer and worked step again, but not the tutor's steps: those are not stored.
+ */
+export async function helpedResult(
+  db: Db,
+  learnerId: string,
+  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+): Promise<HelpResult> {
+  const s = await ownSession(db, learnerId, input.sessionId);
+  if (!s) return { ok: false, reason: "not_found" };
+  const plan = readPlan(s.plan);
+  const slot = plan.items[input.index];
+  if (!slot || input.index !== s._count.attempts - 1)
+    return { ok: false, reason: "already_answered" };
+  const tries = await db.helpTry.findMany({
+    where: { attempt: { practiceSessionId: s.id, questionIndex: input.index } },
+  });
+  const t = tries.find((x) => x.step === input.step);
+  if (!t || (input.step === "again" && tries.length > 1))
+    return { ok: false, reason: "already_answered" };
+  const item = served(slot);
+  const twin = t.step === "twin" ? (t.shown as StoredTwin) : null;
+  if (!t.gaveUp && !input.gaveUp) {
+    const sent = input.answer ?? "";
+    const marked = twin ? null : markVariant(item, sent);
+    const same = twin
+      ? sameTwinAnswer(twin, sent, t.answerGiven)
+      : marked?.ok && marked.answerGiven === t.answerGiven;
+    if (!same) return { ok: false, reason: "already_answered" };
+  }
+  const open = plan.pending?.index === input.index;
+  return {
+    ok: true,
+    outcome: t.gaveUp
+      ? "shown"
+      : twin
+        ? t.isCorrect
+          ? "twin_right"
+          : "twin_wrong"
+        : t.isCorrect
+          ? "got_it"
+          : open
+            ? "twin"
+            : "explained",
+    explained: twin
+      ? {
+          correctAnswer:
+            twin.choices || twin.format
+              ? twin.correctAnswer
+              : formatNumber(Number(twin.correctAnswer)),
+          workedStep: twin.workedStep,
+          tutor: null,
+        }
+      : explained(item, plan.language),
+    help: open ? helpView(plan, slot, null) : null,
+    finished: !open && input.index === plan.items.length - 1,
+  };
 }
 
 /** Mark an answer to a question (the same rules for practice and practice tests). */

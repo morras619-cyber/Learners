@@ -1,13 +1,43 @@
 /** Does an example show the child's own answer? Then other numbers must be picked. */
-import type { Scene, Step } from "../tutor";
 import type { Visual } from "../visuals";
+import { pictureOf, type DoStep, type Pic } from "./act";
+import { printedOn } from "./draw";
 import { numbersIn, type HowTo, type Own } from "./kit";
 
 const plain = (t: string) => t.replace(/\u00a0/g, " ");
 
 /** Every number and text a picture prints. */
-export function printedIn(scene: Scene): string[] {
+export function printedIn(scene: Pic): string[] {
   switch (scene.kind) {
+    case "drawn":
+      return printedOn(scene);
+    case "clock":
+      return scene.rim.map((x) => String(x.n));
+    case "parts":
+      return [scene.total, scene.part, ...(scene.open ? [] : [scene.total - scene.part])].map(
+        String,
+      );
+    case "joined":
+      return scene.parts.map((x) => x.label);
+    case "plates": {
+      const { said = 0, size, total } = scene;
+      return [...Array.from({ length: said }, (_, i) => String((i + 1) * size)), total ?? ""];
+    }
+    case "dots": {
+      const { mark, rows } = scene;
+      if (mark?.on === "row") return [mark.text];
+      const by = (mark?.on === "rows" && mark.by) || 0;
+      return by ? Array.from({ length: rows }, (_, i) => String((i + 1) * by)) : [];
+    }
+    case "graph":
+    case "picto":
+      return graphText(scene.graph);
+    case "graphPiece": {
+      // Lines are counted 1, 2, 3; in the numbers of the graph the bar is read out.
+      const { worth, from, to, graph } = scene;
+      const read = worth ? Array.from({ length: to - from }, (_, i) => (from + i + 1) * worth) : [];
+      return [...graphText(graph), ...read.map(String)];
+    }
     case "lines":
       return scene.lines.map((l) => l.map((t) => t.text).join(" | "));
     case "jumps":
@@ -57,14 +87,18 @@ export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "anot
     return at >= 0;
   };
   // 1/2 + 4/8 = 1: "1 whole" and the 1 on a number line are not that answer given away.
-  if (whole !== null && /\d\/\d/.test(own.prompt)) return plain(x.answer) === answer;
+  const sum = /\d\/\d+ [+−×]|[+−×] \d+\/\d/.test(plain(own.prompt));
+  // 1/2 = □/4: counting rows says 1, 2, 3 as well.
+  const count = /\d\/\d+ = □/.test(plain(own.prompt)) && Number(whole) <= 3;
+  if (whole !== null && ((whole < 10 && sum) || count)) return plain(x.answer) === answer;
   if (isIt(x.prompt) || isIt(x.answer)) return true;
-  const inSteps = (steps: Step[]) =>
+  const inSteps = (steps: DoStep[]) =>
     steps.some((s) => {
       if (s.scene.kind === "lines" && printedIn(s.scene).some((t) => t === own.prompt))
         return false;
       if (s === steps[steps.length - 1]) return false;
-      return printedIn(s.scene).some(isIt) || ((whole === null || whole >= 10) && isIt(s.say));
+      if (s.choose?.options.some((o) => isIt(o.text))) return true;
+      return printedIn(pictureOf(s)).some(isIt) || ((whole === null || whole >= 10) && isIt(s.say));
     });
   return inSteps(x.steps) || inSteps(x.another);
 }

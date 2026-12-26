@@ -11,15 +11,34 @@
  *
  * CAPS pages in the lesson files are pages of the PDF file (the printed number is 4 or 5 lower).
  */
-import type { Step } from "../tutor";
+import { withSums } from "./under";
+import type { DoStep } from "./act";
 import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToReadClock, howToTimePassed } from "./clock";
 import { howToCompare } from "./compare";
+import { howToDecimalCompare } from "./decimal-order";
+import { howToDecimals } from "./decimals";
 import { howToExpand } from "./expand";
+import {
+  howToCompareFractions,
+  howToEquivalent,
+  howToFractionOf,
+  howToMultiplyFractions,
+} from "./fraction-work";
 import { howToFractions } from "./fractions";
 import { howToBarGraph, howToDoubleBarGraph, howToPictograph } from "./graphs";
+import { howToCount, howToPosition, howToShapePattern } from "./counting";
+import { howToCirclePart, howToCountSides, howToSymmetry } from "./flat-shapes";
+import { howToNameFraction, howToShareEqually } from "./parts-of-a-whole";
+import { howToNameSolid, howToSolidParts } from "./solids";
 import type { HowTo, Setting } from "./kit";
+import { howToHundredths } from "./hundredths";
+import { howToMoves } from "./moves";
+import { howToPowers } from "./powers";
+import { howToPrimeFactors } from "./prime-tree";
+import { howToIntegers } from "./integers";
+import { howToAreaCount, howToAreaFormula, howToPerimeter } from "./measure-shapes";
 import { howToMeasure } from "./measure";
 import { howToTimeInterval } from "./minutes";
 import { howToPercent } from "./percent";
@@ -30,6 +49,8 @@ import { howToNeighbours } from "./neighbours";
 import { howToOrder } from "./order";
 import { howToChain, howToPattern, howToTable } from "./patterns";
 import { howToStory } from "./story";
+import { howToTimes } from "./times";
+import { asHard, LESSONS } from "../why/like";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -53,6 +74,32 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "read-pictograph": howToPictograph,
   "percent-of": howToPercent,
   "time-interval": howToTimeInterval,
+  // The third set: counting, shapes and parts of a whole.
+  "count-objects": howToCount,
+  position: howToPosition,
+  "shape-pattern": howToShapePattern,
+  "count-sides": howToCountSides,
+  symmetry: howToSymmetry,
+  "name-solid": howToNameSolid,
+  "solid-properties": howToSolidParts,
+  "name-fraction": howToNameFraction,
+  "share-equally": howToShareEqually,
+  "circle-part": howToCirclePart,
+  "decimal-calc": howToDecimals,
+  "fraction-of": howToFractionOf,
+  "equivalent-fraction": howToEquivalent,
+  "compare-fractions": howToCompareFractions,
+  "multiply-fractions": howToMultiplyFractions,
+  perimeter: howToPerimeter,
+  "area-count": howToAreaCount,
+  "area-formula": howToAreaFormula,
+  integers: howToIntegers,
+  "decimal-compare": howToDecimalCompare,
+  "fraction-decimal-percent": howToHundredths,
+  "squares-cubes": howToPowers,
+  "prime-factors": howToPrimeFactors,
+  transformation: howToMoves,
+  "times-table": howToTimes,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
@@ -62,8 +109,21 @@ export const HOW_TO_KINDS = Object.keys(DRAFTS);
  */
 export const SAYS_BOTH_WAYS = ["compare-symbol"];
 
-const calm = (steps: Step[]): Step[] =>
+const calm = (steps: DoStep[]): DoStep[] =>
   steps.map((s, i) => ({ ...s, mood: i === steps.length - 1 ? "happy" : "thinking" }));
+
+/** A wrong choice in the example is never the child's own answer; two choices always stay. */
+const withoutOwn = (x: HowTo | null, own: string): HowTo | null => {
+  const clean = (steps: DoStep[]) =>
+    steps.map((step) => {
+      const c = step.choose;
+      const same = c?.options.findIndex((o) => o.tip && o.text === own) ?? -1;
+      if (!c || same < 0 || c.spots || c.options.length < 3) return step;
+      const options = c.options.filter((_, i) => i !== same);
+      return { ...step, choose: { ...c, options, right: c.right - (same < c.right ? 1 : 0) } };
+    });
+  return x && { ...x, steps: clean(x.steps), another: clean(x.another) };
+};
 
 /** The draft lesson for this kind of question, or null: then the template's own lesson is used. */
 export function howToLesson(templateKey: string, s: Setting): HowTo | null {
@@ -71,10 +131,14 @@ export function howToLesson(templateKey: string, s: Setting): HowTo | null {
   if (!make) return null;
   const open = SAYS_BOTH_WAYS.includes(templateKey);
   // Never the child's own question, or their answer anywhere in the example: try other numbers.
-  for (let i = 0; i < 40; i++) {
-    const x = make(s);
+  // A carry, an exchange or a remainder stays in (why/like.ts), wherever such numbers can be found.
+  // Tiny numbers often give nothing: only the kinds with that rule look for long.
+  const hard = LESSONS.has(templateKey) ? 160 : 0;
+  for (let i = 0; i < hard + 40; i++) {
+    const x = withoutOwn(make(s), s.own.answer);
+    if (x && i < hard && !asHard(templateKey, s.own, x)) continue;
     if (x && x.prompt !== s.own.prompt && (open || !showsAnswer(x, s.own)))
-      return { ...x, steps: calm(x.steps), another: calm(x.another) };
+      return { ...x, steps: calm(withSums(x.steps)), another: calm(withSums(x.another)) };
   }
   return null;
 }

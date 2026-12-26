@@ -9,7 +9,13 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
-import { doubleText, freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  doubleText,
+  freshVisitor,
+  signUpConfirmedParent,
+  topicInItsTerm,
+  uniqueEmail,
+} from "./helpers";
 import type { Round } from "./seed-question-rounds";
 import type { Stored } from "./stored-answers";
 
@@ -165,7 +171,7 @@ for (const [grade, afrikaans] of [
 async function expectOneProgress(page: Page, text: RegExp) {
   await expect(seen(page, "progress")).toHaveText(text);
   await expect(
-    page.getByText(/^(Question|Vraag) \d+ (of|van) \d+$/).filter({ visible: true }),
+    page.getByText(/^(Question|Vraag) \d+( (of|van) \d+)?$/).filter({ visible: true }),
   ).toHaveCount(1);
   await expect(page.getByRole("progressbar").filter({ visible: true })).toHaveCount(0);
   const main = page.getByRole("main").filter({ visible: true });
@@ -228,11 +234,7 @@ test("other challenges, a puzzle, a practice test and a check-up: one progress s
   }
 
   await page.goto("/kids/subjects/MATH");
-  await page
-    .locator('a[href^="/kids/topics/"]')
-    .filter({ hasText: /common fractions/i, visible: true })
-    .first()
-    .click();
+  await (await topicInItsTerm(page, /common fractions/i)).click();
   await page
     .getByRole("button", { name: /check-up/i })
     .filter({ visible: true })
@@ -240,7 +242,8 @@ test("other challenges, a puzzle, a practice test and a check-up: one progress s
     .click();
   await expect(page).toHaveURL(/\/kids\/checkup\//);
   await expect(seen(page, "step-kind")).toHaveCount(1);
-  await expectOneProgress(page, /^Question 1 of \d+$/);
+  // How long a check-up is follows from the answers: a total would move (H2).
+  await expectOneProgress(page, /^Question 1$/);
 
   await page.goto("/kids/exams/MATH");
   await page.getByRole("checkbox").first().check();
@@ -277,12 +280,19 @@ test("a second mistake: first only how it works, then the new question alone", a
   const alone = async () => {
     await expect(explained).toBeInViewport({ ratio: 1 });
     await expect(explained.locator(":focus")).toHaveCount(1);
-    await expect(button(page, "Try a new one")).toBeInViewport({ ratio: 1 });
-    await expect(button(page, /^(Next|Hint|Show me the answer)/)).toHaveCount(0);
     await expect(answers).toHaveCount(0);
-    // "From smallest to biggest: 1, 2, 3" only says the answer again: it is there once.
+    await expect(button(page, /^(Hint|Show me the answer)/)).toHaveCount(0);
+    // One step at a time says why. The answer itself is there once, not again as a step.
     await expect(seen(page, "right-answer")).toHaveCount(1);
-    await expect(seen(page, "explained-step")).toHaveCount(0);
+    const answer = (await seen(page, "right-answer").innerText()).split(":").at(-1)!.trim();
+    for (let i = 0; i < 4 && (await button(page, "Next step").count()); i++) {
+      await expect(button(page, "Try a new one")).toHaveCount(0);
+      await expect(button(page, "Next step")).toBeInViewport({ ratio: 1 });
+      await button(page, "Next step").click();
+    }
+    await expect(button(page, "Try a new one")).toBeInViewport({ ratio: 1 });
+    for (const step of await seen(page, "explained-step").allInnerTexts())
+      expect(step).not.toMatch(new RegExp(`^[^.:]*: ${answer}\\.?$`));
   };
   await alone();
   // The drawn steps are one tap away; closed, the child is back at the same button.
@@ -440,4 +450,193 @@ test("Grades 1 to 3 get bigger places to tap", async ({ page }) => {
   const main = page.getByRole("main").filter({ visible: true });
   await expect(main.locator("xpath=..")).toHaveAttribute("data-grades", "young");
   await expect(main.getByRole("button", { name: /^(Hint|Show me how)$/ })).toHaveCount(1);
+});
+
+const small = { width: 390, height: 664 };
+/** The question, everything to answer it with (Check too) and what else is named, on one screen. */
+async function expectTogether(page: Page, what: string, ...ids: string[]) {
+  const prompt = seen(page, "prompt");
+  const answers = seen(page, "choices").or(seen(page, "number-pad")).getByRole("button");
+  const check = button(page, /^(Check answer|Kontroleer my antwoord)$/);
+  const parts = [prompt, ...ids.map((id) => seen(page, id)), ...(await answers.all())];
+  if (await seen(page, "number-pad").isVisible()) parts.push(check);
+  for (const part of parts) await expect(part, what).toBeInViewport({ ratio: 1 });
+}
+
+/** Through the whole lesson, whatever it asks; its buttons are on the screen at every step. */
+async function throughLesson(page: Page, what: string) {
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  for (let i = 0; i < 40 && (await dialog.isVisible()); i++) {
+    const on = dialog.getByRole("button", { name: /^(Next|Volgende|I'm ready!|Ek is reg!)/ });
+    const show = dialog.getByTestId("act-show-me");
+    const button = (await show.isVisible()) ? show : on;
+    await expect(button, `${what}, step ${i + 1}`).toBeInViewport({ ratio: 0.99 });
+    await button.click();
+    await page.waitForTimeout(150);
+    if (button === show) await expect(on).toBeVisible();
+  }
+  await expect(dialog).toHaveCount(0);
+}
+
+for (const [grade, afrikaans, kinds] of [
+  [2, false, ["add-subtract-within", "missing-number"]],
+  [5, true, ["add-subtract-within", "add-subtract-fractions"]],
+  [7, false, ["percent-of", "add-subtract-fractions"]],
+] as const)
+  test(`Grade ${grade}${afrikaans ? " Afrikaans" : ""}: question, mistake, lesson and back, each on one screen`, async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    const id = await childOf(page, grade, afrikaans);
+    await page.setViewportSize(small);
+    for (const round of rounds(id, "round", ...kinds)) {
+      await openRound(page, round);
+      await expectTogether(page, `${round.kind}: question`);
+      const { wrong } = stored(round).next!;
+      if (await seen(page, "number-pad").isVisible()) {
+        for (const d of wrong)
+          await seen(page, "number-pad").getByRole("button", { name: d, exact: true }).click();
+        await page.keyboard.press("Enter");
+      } else await seen(page, "choices").getByRole("button").nth(Number(wrong)).click();
+
+      // The first move of the lesson, never the answer.
+      await expect(seen(page, "start-tip")).toHaveText(/\S/);
+      await expectTogether(page, `${round.kind}: after a mistake`, "help-again");
+      const how = button(page, /^(Show me how|Wys my hoe)$/);
+      await expect(how).toHaveCount(1);
+      await how.click();
+      await throughLesson(page, round.kind);
+
+      // One tip, the question and the answers; the lesson again is one quiet button below them.
+      await expect(seen(page, "first-move")).toBeFocused();
+      await expect(seen(page, "help-again")).toHaveCount(0);
+      await expect(how).toHaveCount(1);
+      await expectTogether(page, `${round.kind}: back from the lesson`, "first-move");
+      const last = seen(page, "choices").or(seen(page, "number-pad")).getByRole("button").last();
+      expect((await how.boundingBox())!.y).toBeGreaterThan((await last.boundingBox())!.y);
+      // The lesson and the tip are help: only the first answer counts as the child's own.
+      expect(stored(round).attempts).toMatchObject([{ index: 0, right: false, tries: 0 }]);
+    }
+  });
+
+test("a typed answer: Check is on the screen with a question of two lines or more", async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  const id = await childOf(page, 5, true);
+  let typed = 0;
+  let together = 0;
+  for (const round of rounds(id, "round", "typed")) {
+    await page.setViewportSize(small);
+    await openRound(page, round);
+    if (!(await seen(page, "number-pad").isVisible())) continue;
+    typed++;
+    // Up to four lines and no picture: all together. The longest puzzles and graphs may scroll.
+    const lines = await seen(page, "prompt").evaluate(
+      (p) => p.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight),
+    );
+    if (lines < 4.5) {
+      together++;
+      await expectTogether(page, `${round.kind}: typed`);
+    }
+    // On the smallest phone Check may need a short scroll, and then nothing covers it.
+    await page.setViewportSize({ width: 375, height: 553 });
+    await page.keyboard.type("7");
+    const check = button(page, "Kontroleer my antwoord");
+    await check.scrollIntoViewIfNeeded();
+    await expect(check).toBeInViewport({ ratio: 1 });
+    await check.click({ trial: true });
+  }
+  expect(typed).toBeGreaterThan(1);
+  expect(together).toBeGreaterThan(0);
+});
+
+test("Grade 2 pictures to choose from stand two in a row", async ({ page }) => {
+  test.setTimeout(150_000);
+  const id = await childOf(page, 2);
+  await page.setViewportSize(small);
+  let pictures = 0;
+  for (const round of rounds(id, "round", "pictures")) {
+    await openRound(page, round);
+    const cards = seen(page, "choices").getByRole("button");
+    pictures++;
+    const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
+    expect(a.y, round.kind).toBe(b.y);
+    expect(a.width, round.kind).toBeGreaterThan(150);
+  }
+  expect(pictures).toBeGreaterThan(0);
+});
+
+test("a lesson on a small phone: its buttons stay, and nothing shows behind it", async ({
+  page,
+}) => {
+  test.setTimeout(200_000);
+  const id = await childOf(page, 7);
+  await page.setViewportSize({ width: 375, height: 553 });
+  const maths = ["add-subtract-fractions", "percent-of"];
+  const all = rounds(id, "round", ...maths, "choose_one", "best_explanation");
+  let lessons = 0;
+  for (const round of all) {
+    await openRound(page, round);
+    if (!maths.includes(round.kind)) await button(page, "Hint").click();
+    const how = button(page, "Show me how");
+    if (!(await how.count())) continue; // no lesson for this kind of task
+    lessons++;
+    await how.click();
+    const card = page.getByRole("dialog").locator("> div");
+    await expect(card).toBeVisible();
+    const box = (await card.boundingBox())!;
+    expect(box.x, round.kind).toBeLessThanOrEqual(0);
+    expect(box.width, round.kind).toBeGreaterThanOrEqual(375);
+    expect(box.height, round.kind).toBeGreaterThanOrEqual(553);
+    await throughLesson(page, round.kind);
+    await expect(seen(page, "first-move"), round.kind).toBeInViewport({ ratio: 1 });
+  }
+  expect(lessons).toBeGreaterThan(1);
+});
+
+test("Grade 2: a new topic starts with the question unless there is a real lesson; its name is a child's; the end asks one thing", async ({
+  page,
+}) => {
+  test.setTimeout(240_000);
+  const id = await childOf(page, 2);
+  await page.setViewportSize(small);
+  process.env.FIRST_TIME = "1";
+  const [old, taught] = rounds(id, "round", "repeated-addition", "add-subtract-within");
+  delete process.env.FIRST_TIME;
+  // Only the old steps ("Count in 2s. So the answer is 8."): they wait for a tap.
+  await openRound(page, old);
+  await page.waitForTimeout(2_000);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(button(page, "Show me how")).toBeVisible();
+  // A drafted lesson opens by itself, and leaves one tip behind.
+  await page.goto(`/kids/practice/${taught.sessionId}`);
+  await throughLesson(page, taught.kind);
+  await expect(seen(page, "first-move")).toBeFocused();
+  await expectTogether(page, "after the opening lesson", "first-move");
+
+  for (let i = 0; i < 5; i++) {
+    const { right } = stored(taught).next!;
+    if (await seen(page, "number-pad").isVisible()) {
+      await page.keyboard.type(right);
+      await page.keyboard.press("Enter");
+    } else await seen(page, "choices").getByRole("button").nth(Number(right)).click();
+    await button(page, /^(Next|See my results)$/).click();
+    if (i < 4) await expect(seen(page, "progress")).toHaveText(`Question ${i + 2} of 5`);
+  }
+  await expect(seen(page, "good-stop")).toBeVisible();
+  await expect(seen(page, "worked-on")).not.toHaveText(/context|reliably|integrat/i);
+  const main = page.getByRole("main").filter({ visible: true });
+  const ways = main
+    .getByRole("link")
+    .or(main.getByRole("button", { name: /^(Practise again)$/ }))
+    .filter({ visible: true });
+  // The cross at the top, "Stop for now", and at most one thing more.
+  expect(await ways.count()).toBeLessThanOrEqual(3);
+  await expect(button(page, "Practise again").or(seen(page, "next-step"))).toHaveCount(1);
+
+  await page.goto("/kids/subjects/MATH");
+  await expect(main.getByText("Sums", { exact: true }).first()).toBeAttached();
+  await expect(main.getByText(/context-free|reliably/i)).toHaveCount(0);
 });

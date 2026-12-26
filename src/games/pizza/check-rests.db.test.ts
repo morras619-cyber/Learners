@@ -129,4 +129,68 @@ describe("the Pizza Shop's check follows the Brain's rests (question 390)", () =
     expect(await check(f.learner, second)).toEqual({ kind: "none" });
     expect((await call(f.learner, { op: "check", gameId: second })).status).toBe(409);
   }, 600_000);
+
+  it("a check begun before the rest waits too, and is back when nothing holds it", async () => {
+    const { learner } = await makeFamily(db, "pizza-begun@example.test");
+    const { topicId } = await skillRow(db, SKILL);
+    const gameId = await played(learner, topicId);
+    const { sessionId } = (await call(learner, { op: "check", gameId })).body;
+    expect(await check(learner, gameId)).toEqual({ kind: "started", sessionId });
+
+    await referredJourney(db, learner.id, NOW);
+    expect(await check(learner, gameId)).toEqual({ kind: "none" });
+    expect((await call(learner, { op: "check", gameId })).status).toBe(409);
+    // Nothing was deleted, and without the rest (switch off) the same check carries on.
+    expect(await db.practiceSession.count({ where: { id: sessionId } })).toBe(1);
+    setSwitches("false");
+    expect(await check(learner, gameId)).toEqual({ kind: "started", sessionId });
+    expect((await call(learner, { op: "check", gameId })).body.sessionId).toBe(sessionId);
+  }, 600_000);
+
+  it("a begun check waits only while a question still to come is on the held skill", async () => {
+    const f = await makeFamily(db, "pizza-half@example.test");
+    const { id: skillId, topicId } = await skillRow(db, SKILL);
+    const gameId = await played(f.learner, topicId);
+    const { sessionId } = (await call(f.learner, { op: "check", gameId })).body;
+    const start = new Date(NOW.getTime() - DAY);
+    await checkupAnswers(db, f.childId, SKILL, start, { answers: 6, right: 0, days: 3, code: MIX });
+    await checkupAnswers(db, f.childId, "FR5-EQUIV", start, { answers: 5, right: 5, days: 3 });
+    const s = await startSkillSitting(db, f.learner, skillId, NOW);
+    if (!s.ok) throw new Error("no sitting");
+    expect((await stopJourneySitting(db, f.childId, s.sessionId, NOW)).ok).toBe(true);
+    const [held] = await heldObjectives(db, f.learner, [topicId], NOW);
+    const free = await db.objective.findFirstOrThrow({ where: { topicId, id: { not: held } } });
+
+    // The same check, with its questions' skills set by hand: held first, then only free ones.
+    const row = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
+    const plan = row.plan as { items: { questionId: string }[] };
+    const asks = (first: string, rest: string) =>
+      db.practiceSession.update({
+        where: { id: sessionId },
+        data: {
+          plan: {
+            ...plan,
+            items: plan.items.map((x, i) => ({ ...x, objectiveId: i === 0 ? first : rest })),
+          } as never,
+        },
+      });
+    await asks(free.id, free.id);
+    expect(await check(f.learner, gameId)).toEqual({ kind: "started", sessionId });
+    await asks(held, free.id);
+    expect(await check(f.learner, gameId)).toEqual({ kind: "none" });
+    // The held question is behind the child: what is left may be finished.
+    await db.attempt.create({
+      data: {
+        practiceSessionId: sessionId!,
+        learnerProfileId: f.childId,
+        objectiveId: held,
+        questionId: plan.items[0].questionId,
+        questionIndex: 0,
+        shown: {},
+        answerGiven: "x",
+        isCorrect: false,
+      },
+    });
+    expect(await check(f.learner, gameId)).toEqual({ kind: "started", sessionId });
+  }, 600_000);
 });

@@ -11,13 +11,18 @@ import { biggest, f, jumps, line, lines, numbersIn, say, search, tok, upTo } fro
 import type { HowTo, Setting } from "./kit";
 import {
   bar,
+  bothKnown,
+  drawn,
   fewStops,
   forward,
   gaps,
   openJumps,
+  openParts,
   partsOf,
   passesTen,
   plus,
+  point,
+  takeInParts,
   words2,
   yours,
 } from "./kit-2";
@@ -116,20 +121,33 @@ function join(s: Setting, own: Story): HowTo | null {
       answer: f(t),
       steps: [
         say(w.twoParts(q(r), q(p)), two),
-        say(w.join[kind], two),
+        drawn(say(w.join[kind], two), {
+          kind: "joined",
+          parts: [r, p].map((n) => ({ n, label: q(n) })),
+        }),
         ...byPlace,
-        say(w.sameUnit(unit, q(t)), bar(t, r)),
+        bothKnown(say(w.sameUnit(unit, q(t)), bar(t, r))),
         yours(w.yoursJoin),
       ],
       another: [
-        say(more === r ? w.scale[kind](q(r)) : w.bigger(q(more)), jumps(stops, 0)),
-        say(one ? w.moveOnes(q(less)) : w.moveOn(q(less), plus(gaps(stops))), jumps(stops, 0)),
+        point(say(more === r ? w.scale[kind](q(r)) : w.bigger(q(more)), jumps(stops, 0)), {
+          on: "start",
+        }),
+        point(
+          say(
+            one
+              ? w.moveOnes(q(less))
+              : w.moveOn(q(less), stops.length > 2 ? plus(gaps(stops)) : undefined),
+            jumps(stops, 0),
+          ),
+          { on: "far", text: `+${f(less)}` },
+        ),
         ...(one
           ? [say(box.jumps(less, stops.slice(1).map(f).join(", ")), jumps(stops))]
           : stops
               .slice(1)
               .map((x, i) => say(box.jump(f(x - stops[i]), f(x)), jumps(stops, i + 1)))),
-        say(w.landed(q(t)), jumps(stops)),
+        point(say(w.landed(q(t)), jumps(stops)), { on: "land" }),
         yours(w.yoursScale),
       ],
     };
@@ -139,31 +157,22 @@ function join(s: Setting, own: Story): HowTo | null {
   const one = r <= 6 && !passesTen(p, r);
   const up = one ? upTo(p, t) : fewStops(p, t);
   const back = `${f(r)} + ${f(p)} = ${f(t)}`;
-  let at = t;
-  // To the ten first when the ones run out: 72 − 25 is 72 − 20, − 2, − 3.
-  const cuts = partsOf(p).flatMap((v) =>
-    v < 10 && t % 10 < v && t % 10 > 0 ? [t % 10, v - (t % 10)] : [v],
-  );
-  const down = cuts.map((v) => {
-    const text = `${f(at)} − ${f(v)} = ${f(at - v)}`;
-    at -= v;
-    return text;
-  });
+  const down = takeInParts(t, p);
   const byBar = [
-    say(w.whole(q(t), q(p)), bar(t, p)),
-    say(w.leftOver, bar(t, p)),
+    openParts(w.whole(q(t), q(p)), t, p, "part"),
+    openParts(w.leftOver, t, p, "rest"),
     say(down.length > 1 ? w.takeParts(down.join(", ")) : w.takeIt(down[0]), sums(...down)),
-    say(w.checkBack(q(r), back), bar(t, p)),
+    bothKnown(say(w.checkBack(q(r), back), bar(t, p))),
     yours(w.yoursJoin),
   ];
   const few = p <= 6 && t % 10 >= p;
   const downTo = upTo(t, r);
   const byScale = few
     ? [
-        say(w.scale[kind](q(t)), jumps(downTo, 0)),
-        say(w.moveBack(q(p)), jumps(downTo, 0)),
+        point(say(w.scale[kind](q(t)), jumps(downTo, 0)), { on: "start" }),
+        point(say(w.moveBack(q(p)), jumps(downTo, 0)), { on: "far", text: `−${f(p)}` }),
         say(box.jumps(p, downTo.slice(1).map(f).join(", ")), jumps(downTo)),
-        say(w.checkBack(q(r), back), jumps(downTo)),
+        point(say(w.checkBack(q(r), back), jumps(downTo)), { on: "land" }),
         yours(w.yoursScale),
       ]
     : [
@@ -172,10 +181,13 @@ function join(s: Setting, own: Story): HowTo | null {
           ? [say(box.jumps(r, up.slice(1).map(f).join(", ")), openJumps(up))]
           : up.slice(1).map((x, i) => say(box.jump(f(x - up[i]), f(x)), openJumps(up, i + 1)))),
         ...(one || up.length < 3
-          ? [say(w.checkBack(q(r), back), openJumps(up))]
+          ? [point(say(w.checkBack(q(r), back), openJumps(up)), { on: "span", text: f(r) })]
           : [
-              say(w.jumpsMake(`${plus(gaps(up))} = ${f(r)}`, q(r)), openJumps(up)),
-              say(w.putBack(back), openJumps(up)),
+              point(say(w.jumpsMake(`${plus(gaps(up))} = ${f(r)}`, q(r)), openJumps(up)), {
+                on: "span",
+                text: f(r),
+              }),
+              bothKnown(say(w.putBack(back), bar(t, p))),
             ]),
         yours(w.yoursScale),
       ];
@@ -222,7 +234,7 @@ function equal(s: Setting, own: Story): HowTo | null {
     const row = [
       say(w.each(f(k), q(e)), jumps([0, ...run], 0)),
       say(w.row(run.map(f).join(", ")), jumps([0, ...run])),
-      say(w.timesSo(whole, q(n)), jumps([0, ...run])),
+      point(say(w.timesSo(whole, q(n)), jumps([0, ...run])), { on: "count" }),
       yours(w.yoursEach),
     ];
     if (!big) {
@@ -235,15 +247,21 @@ function equal(s: Setting, own: Story): HowTo | null {
         steps: row,
         another: [
           say(w.eachRow(f(k), f(e)), dots),
-          say(
-            w.splitRows(
-              f(k1),
-              f(k - k1),
-              `${f(k1)} × ${f(e)} = ${f(parts[0])}, ${f(k - k1)} × ${f(e)} = ${f(parts[1])}`,
+          point(
+            say(
+              w.splitRows(
+                f(k1),
+                f(k - k1),
+                `${f(k1)} × ${f(e)} = ${f(parts[0])}, ${f(k - k1)} × ${f(e)} = ${f(parts[1])}`,
+              ),
+              dots,
             ),
-            dots,
+            { on: "split", n: k1 },
           ),
-          say(w.addUp(`${plus(parts)} = ${f(n)}`, q(n)), dots),
+          point(say(w.addUp(`${plus(parts)} = ${f(n)}`, q(n)), dots), {
+            on: "all",
+            text: `${plus(parts)} = ${f(n)}`,
+          }),
           yours(w.yoursSplit),
         ],
       };
@@ -254,13 +272,19 @@ function equal(s: Setting, own: Story): HowTo | null {
       prompt,
       answer: f(n),
       steps: [
-        say(w.each(f(k), q(e)), area(0)),
+        say(w.each(f(k), q(e)), { kind: "area", rowParts: [k], colParts: [e], filled: 0 }),
         say(w.breakUp(f(e), plus(colParts)), area(0)),
         say(
           w.timesPart(colParts.map((v) => `${f(k)} × ${f(v)} = ${f(k * v)}`).join(", ")),
           area(colParts.length),
         ),
-        say(w.addUp(`${plus(colParts.map((v) => k * v))} = ${f(n)}`, q(n)), area(colParts.length)),
+        point(
+          say(
+            w.addUp(`${plus(colParts.map((v) => k * v))} = ${f(n)}`, q(n)),
+            area(colParts.length),
+          ),
+          { on: "all", text: `${plus(colParts.map((v) => k * v))} = ${f(n)}` },
+        ),
         yours(w.yoursBreak),
       ],
       another: row,
@@ -271,7 +295,11 @@ function equal(s: Setting, own: Story): HowTo | null {
     kind: "visual",
     visual: { kind: "fractionStrips", strips: [{ n: 0, d, label: q(label) }] },
   });
-  const check = (scene: Scene) => say(w.checkTimes(whole), scene);
+  const check = (scene: Scene) =>
+    point(say(w.checkTimes(whole), scene), {
+      on: scene.kind === "jumps" ? "span" : "all",
+      text: whole,
+    });
   if (!big) {
     const count = upTo(1, e).map((i) => i * k);
     const dots: Scene = { kind: "dots", rows: k, cols: e };
@@ -280,15 +308,15 @@ function equal(s: Setting, own: Story): HowTo | null {
       answer: f(e),
       steps: [
         say(w.equalParts(q(n), f(k)), strip(k, n)),
-        say(w.oneEach(f(k), unit), strip(k, n)),
+        point(say(w.oneEach(f(k), unit), strip(k, n)), { on: "each", text: "1" }),
         say(w.countTo(f(k), f(n), count.map(f).join(", ")), openJumps([0, ...count])),
-        say(w.turns(f(e), q(e)), openJumps([0, ...count])),
+        point(say(w.turns(f(e), q(e)), openJumps([0, ...count])), { on: "count" }),
         check(openJumps([0, ...count])),
         yours(w.yoursEqual),
       ],
       another: [
         say(w.dotRows(f(n), f(k)), dots),
-        say(w.dotsEach(f(e), q(e)), dots),
+        point(say(w.dotsEach(f(e), q(e)), dots), { on: "row", text: f(e) }),
         check(dots),
         yours(w.yoursRows),
       ],
@@ -318,7 +346,10 @@ function equal(s: Setting, own: Story): HowTo | null {
       say(w.equalParts(q(n), f(k)), strip(k, n)),
       say(w.tenEach(f(k * 10), f(k * r)), area(1)),
       say(w.moreEach(f(r), `${f(k)} × ${f(r)} = ${f(k * r)}`), area(2)),
-      say(w.eachGets(`10 + ${f(r)} = ${f(e)}`, q(e)), area(2)),
+      point(say(w.eachGets(`10 + ${f(r)} = ${f(e)}`, q(e)), area(2)), {
+        on: "heads",
+        text: f(e),
+      }),
       check(area(2)),
       yours(w.yoursEqual),
     ],

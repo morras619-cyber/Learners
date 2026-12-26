@@ -7,16 +7,24 @@ import { Buddy } from "@/components/kids/Buddy";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { dxView } from "@/diagnosis/checkup";
-import { stepEnd } from "@/diagnosis/step-end";
+import { afterEnd, stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
+import { kindEndMessagesFor } from "@/i18n/kind-end";
+import { sessionEndMessagesFor } from "@/i18n/session-end";
+import { questionCalmFor } from "@/i18n/question-calm";
+import { lookedTogether, togetherTopic } from "@/practice/look-together";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
+import { startJourneyAction } from "../../journey/actions";
+import { practiseAfterCheckupAction, startStepAction } from "../actions";
 import { DxCard } from "./DxCard";
-import { ActivityHeader, BTN_PRIMARY, FinishCard } from "@/components/kids/ui";
+import { LookTogether } from "./LookTogether";
+import { ActivityHeader, BTN_PRIMARY, BTN_QUIET, FinishCard } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
+import { childTopicName } from "@/lib/topic-name";
 import { totalXp } from "@/practice/session";
 import { NeverGaveUpSticker } from "@/components/kids/NeverGaveUpSticker";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -57,9 +65,78 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
 
   // The end: calm and the same for every child after a check-up; kind words after a step. The
   // child never sees a score or a label.
-  const end = view.current
-    ? null
-    : await stepEnd(getDb(), learner, view, { allowDraftContent: getConfig().allowDraftContent });
+  const { allowDraftContent } = getConfig();
+  const after = view.current ? null : await afterEnd(getDb(), learner, view, { allowDraftContent });
+  const end = after && (await stepEnd(getDb(), learner, view, { allowDraftContent }, after));
+  const w = kindEndMessagesFor(learner.language);
+  const together =
+    view.kind === "checkup" &&
+    (after?.kind === "topic" || after?.kind === "practise") &&
+    (await togetherTopic(getDb(), learner, view.sessionId, { drafts: allowDraftContent })) !==
+      null &&
+    !(await lookedTogether(getDb(), learner.id, view.topic.id));
+  /** What to do now: only what is really there (walk review, H1). */
+  const goOn = (look: { main: string; quiet: string }) =>
+    after?.kind === "start" ? (
+      <form
+        action={
+          after.now.kind === "journey"
+            ? startJourneyAction.bind(null, view.topic.id, after.now.skillId)
+            : startStepAction.bind(null, view.topic.id, after.now.skillId, after.now.step)
+        }
+      >
+        <button type="submit" className={look.main}>
+          {w.nextStep}
+        </button>
+      </form>
+    ) : after?.kind === "list" ? (
+      <Link href={topicHref} className={look.main}>
+        {dx.nextSteps}
+      </Link>
+    ) : (
+      afterCheckup(look)
+    );
+  /**
+   * No step yet: first the lesson to look at together, if there is one and it was not opened; after
+   * it (or without it) practice in the same topic, where "Show me how" teaches. Never a dead end.
+   */
+  const afterCheckup = (look: { main: string; quiet: string }) => {
+    const name = childTopicName(learner)(topic?.title ?? view.topic.title);
+    const practise = after?.kind === "practise" && (
+      <form action={practiseAfterCheckupAction.bind(null, view.sessionId)}>
+        <button type="submit" className={look.main} data-testid="practise-after">
+          {w.practise(name)}
+        </button>
+      </form>
+    );
+    // Nothing to practise today: the topic's own page is the way on.
+    const on = practise || (
+      <Link href={topicHref} className={look.main}>
+        {w.backTo(name)}
+      </Link>
+    );
+    return (
+      <>
+        {together ? (
+          <LookTogether
+            sessionId={view.sessionId}
+            language={learner.language}
+            buddy={buddy}
+            className={look.main}
+          >
+            {on}
+          </LookTogether>
+        ) : (
+          on
+        )}
+        <Link href="/kids/home" className={look.quiet}>
+          {sessionEndMessagesFor(learner.language).stop}
+        </Link>
+      </>
+    );
+  };
+  // How long a check-up is follows from the answers, so no total is shown (H2).
+  const total = view.kind === "checkup" ? null : view.total;
 
   // Stage 49b: the "Never gave up" sticker this session earned, if any (THIS child's only).
   const sticker = view.current
@@ -78,7 +155,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
       sessionId={view.sessionId}
       kind={view.kind}
       index={view.index}
-      total={view.total}
+      total={total}
       question={view.current}
       language={learner.language}
       grade={learner.gradeNumber}
@@ -122,7 +199,13 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
               closeLabel={m.kids.close}
               subjectName={topic?.subject.name}
               subjectCode={view.topic.subject.code}
-              progress={view.current ? m.kids.questionOf(view.index + 1, view.total) : undefined}
+              progress={
+                view.current
+                  ? total === null
+                    ? questionCalmFor(learner.language).question(view.index + 1)
+                    : m.kids.questionOf(view.index + 1, total)
+                  : undefined
+              }
             >
               {view.current && tag}
             </SketchActivityTop>
@@ -143,9 +226,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
                   buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
                 >
                   {stickerNote}
-                  <Link href={topicHref} className={sk.go}>
-                    {dx.nextSteps}
-                  </Link>
+                  {goOn({ main: sk.go, quiet: sk.other })}
                 </SketchFinish>
               )}
             </div>
@@ -180,9 +261,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
             buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
           >
             {stickerNote}
-            <Link href={topicHref} className={BTN_PRIMARY}>
-              {dx.nextSteps}
-            </Link>
+            {goOn({ main: BTN_PRIMARY, quiet: BTN_QUIET })}
           </FinishCard>
         )}
       </div>

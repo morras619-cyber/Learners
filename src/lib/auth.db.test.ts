@@ -348,6 +348,54 @@ describe("deleting the whole account", () => {
     expect(JSON.stringify(logs)).not.toMatch(/leaving@example\.com|Lindi/);
   });
 
+  // Security review, 26 December 2026: the page calls the library directly, and the library's own
+  // limit counts web requests only, so the password could be guessed without end.
+  it("after 5 tries the right password is refused too, on the page and by web request", async () => {
+    const { a, b, own } = await withChildren();
+    const byPage = (password: string, cookie = a.cookie) =>
+      auth.api.deleteUser({ body: { password }, headers: new Headers({ cookie, origin: APP }) });
+    for (let i = 0; i < 5; i++)
+      await expect(byPage("wrong-password-123")).rejects.toMatchObject({ statusCode: 400 });
+    await expect(byPage(PASSWORD)).rejects.toMatchObject({ statusCode: 429 });
+    const web = await request("/delete-user", { body: { password: PASSWORD }, cookie: a.cookie });
+    expect(web.status).toBe(429);
+    expect(await db.user.count({ where: { id: a.user.id } })).toBe(1);
+    expect(await db.learnerProfile.count({ where: { id: own.id } })).toBe(1);
+    const failed = await db.auditLog.findMany({
+      where: { action: "account.delete_failed", actorUserId: a.user.id },
+      orderBy: { createdAt: "asc" },
+    });
+    expect(failed.map((x) => (x.metadata as { reason: string }).reason)).toEqual([
+      ...Array(5).fill("INVALID_PASSWORD"),
+      ...Array(2).fill("TOO_MANY_TRIES"),
+    ]);
+    // Another parent is not held up; and 15 minutes later this parent may try again.
+    await byPage(PASSWORD, b.cookie);
+    expect(await db.user.count({ where: { id: b.user.id } })).toBe(0);
+    await db.rateLimit.update({
+      where: { key: `app:delete:${a.user.id}` },
+      data: { lastRequest: BigInt(Date.now() - 16 * 60_000) },
+    });
+    await byPage(PASSWORD);
+    expect(await db.user.count({ where: { id: a.user.id } })).toBe(0);
+  });
+
+  it("the other places that ask for the password again share a limit of 5 per parent", async () => {
+    const { a } = await withChildren();
+    const said = [];
+    for (let i = 0; i < 6; i++) {
+      clientIp = `203.0.114.${i}`; // another address each time does not help
+      const body =
+        i % 2
+          ? { password: "wrong-password-123" }
+          : { currentPassword: "wrong-password-123", newPassword: "another-long-password" };
+      const path = i % 2 ? "/two-factor/enable" : "/change-password";
+      said.push((await request(path, { body, cookie: a.cookie })).status);
+    }
+    expect(said).toEqual([400, 400, 400, 400, 400, 429]);
+    expect(await db.auditLog.count({ where: { action: "auth.password_check_failed" } })).toBe(6);
+  });
+
   it("another parent's session cannot delete this account", async () => {
     const { a, b } = await withChildren();
     // b's own password, with b's session: only ever deletes b

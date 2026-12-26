@@ -97,7 +97,10 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   await expect(page).toHaveURL(/\/kids\/practice\//);
   const sessionUrl = page.url();
   await expect(
-    page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+    page
+      .getByText("Prototype - content not yet teacher-reviewed")
+      .filter({ visible: true })
+      .first(),
   ).toBeVisible();
 
   // First time on this topic: the teacher opens with a worked example, step by step.
@@ -323,7 +326,10 @@ test("Grade 1 and Grade 7 children can practise maths (Stage 23)", async ({ page
     await page.getByRole("button", { name: "Start practice" }).click();
     await expect(page).toHaveURL(/\/kids\/practice\//);
     await expect(
-      page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+      page
+        .getByText("Prototype - content not yet teacher-reviewed")
+        .filter({ visible: true })
+        .first(),
     ).toBeVisible();
     const tutor = page.getByRole("dialog", { name: "Let's learn!" });
     await expect(tutor).toBeVisible();

@@ -3,7 +3,8 @@
  * everything it opens) runs here with nothing made up between it and the server. Every request the
  * app sends goes to the real route (src/app/api/mobile/v1), every reply goes through the app's own
  * reply checks, and four made-up children live their weeks by tapping the buttons they see.
- * mobile/tests/childScreens.test.cjs holds the screens with made-up replies. This one holds
+ * The other three family files (mobile-family-journey, -young and -languages) hold what the server
+ * says; mobile/tests/childScreens.test.cjs holds the screens with made-up replies. This one holds
  * what a child READS when the two are put together.
  *
  *   Mieke, Grade 2, in Afrikaans: right only with help. A grown-up is asked, and the skill rests.
@@ -38,12 +39,15 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { displayTitle } from "@/components/kids/title";
+import { topicNameFor } from "@/i18n/young-topics";
+import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { createEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { createLinkCode } from "@/lib/phone-link";
+import { childTopicName } from "@/lib/topic-name";
 import { seededRng } from "@/practice/numbers";
 import { scriptedAnswer, scriptedHelpAnswer } from "@/practice/session";
 
@@ -187,7 +191,7 @@ const Palesa = kid({
   knows: () => false,
 });
 const Naledi = kid({
-  ...{ name: "Naledi", grade: 7, lang: 0, pin: "7531", skill: "OPS7-ORDER" },
+  ...{ name: "Naledi", grade: 7, lang: 0, pin: "7531", skill: "FUN7-RULE" },
   knows: (m) => m.read.size > 0,
 });
 const Johan = kid({
@@ -277,13 +281,16 @@ const planOf = async (id: string) =>
 const skills = new Map<string, { code: string; childName: string; childNameAf: string }>();
 const skillName = (k: Kid, id: string) => skills.get(id)![k.lang ? "childNameAf" : "childName"];
 
+/** Grades 1 to 3 read friendly names (src/i18n/young-topics.ts). */
+const named = (k: Kid) => childTopicName({ gradeNumber: k.grade, language: k.lang ? "af" : "en" });
+
 /** A topic's name for this child: the official one in Afrikaans where there is one. */
 async function topicName(k: Kid, id: string) {
   const t = await db.topic.findUniqueOrThrow({
     where: { id },
     include: { names: { where: { language: "af" } } },
   });
-  return displayTitle((k.lang && t.names[0]?.title) || t.title);
+  return named(k)((k.lang && t.names[0]?.title) || t.title);
 }
 
 /** A wrong answer that names no mix-up (a plain gap); null where every wrong option names one. */
@@ -343,9 +350,15 @@ async function sitting(k: Kid) {
     // Which skill this is about is always on a teaching screen, by its own name.
     if (!checkup) expect(app.text()).toContain(skillName(k, v.skillId));
     if (v.completed) {
-      if (checkup && !v.end) {
+      if (checkup && v.practise !== undefined) {
         // A check-up never says how it went: thanked, whatever the answers were.
-        expect(app.text()).toContain(say(k, "Thank you for trying!", "Dankie dat jy probeer het!"));
+        expect(app.text()).toContain(
+          say(
+            k,
+            "Thank you! Your answers help me teach you.",
+            "Dankie! Jou antwoorde help my om jou te leer.",
+          ),
+        );
         expect(app.text()).not.toMatch(PRAISE);
       } else if (tries.length > 0 && !tries.includes(true)) {
         // Nothing right alone, extra practice and "ask a grown-up" too: tried, not "Great work!".
@@ -357,7 +370,9 @@ async function sitting(k: Kid) {
           ...{ day: today, said: app.text(), lesson },
           allRight: mine.length > 0 && mine.every((a) => a.right && !a.helped),
         });
-      return tap(checkup ? say(k, "Finish", "Klaar") : go);
+      // In the welcome the way on is the welcome's own; elsewhere the child may stop or practise.
+      const stop = say(k, "Stop for now", "Stop vir eers");
+      return tap(checkup ? (canTap(stop) ? stop : say(k, "Finish", "Klaar")) : go);
     }
     if (v.lessonExplanation) {
       lesson = true;
@@ -512,11 +527,12 @@ async function doesWhatIsOffered(k: Kid) {
     expect(app.text()).toContain(board.line);
     if (kind === "none") break;
     expect(app.text()).toContain(await topicName(k, topicId));
-    await tap(n === 0 ? button()! : board.action);
+    await tap(n === 0 || !canTap(board.action) ? button()! : board.action);
     if (kind === "topic") await round(k);
     else if (["checkup", "journey", "practice"].includes(kind)) await sitting(k);
     else throw new Error(`the home offered something this family does not know: ${kind}`);
-    if (canTap(say(k, "Sign out", "Meld af"))) break;
+    // "Stop for now" after a check-up goes home: these children take the home's next one there.
+    if (canTap(say(k, "Sign out", "Meld af")) && kind !== "checkup") break;
   }
   reads(k);
   const home = say(k, "Back home", "Terug huis toe");
@@ -583,6 +599,9 @@ beforeAll(async () => {
   for (const { id, ...x } of await db.diagnosticSkill.findMany()) skills.set(id, x);
   const nameless = await db.topic.findMany({ where: { names: { none: { language: "af" } } } });
   untranslated.push(...new Set(nameless.map((t) => displayTitle(t.title))));
+  // The friendly names of an English subject stay English ("Sounds and letters").
+  const youngAf = topicNameFor({ gradeNumber: 2, language: "af" });
+  untranslated.push(...new Set(nameless.map((t) => youngAf(t.title))));
   const every = await db.topic.findMany({ include: { names: true } });
   const called = every.flatMap((t) => [t.title, ...t.names.map((n) => n.title)]).map(displayTitle);
   for (const x of skills.values()) called.push(x.childName, x.childNameAf);
@@ -590,9 +609,9 @@ beforeAll(async () => {
   percentNames.push(...new Set(called.filter((x) => PERCENT.test(x))));
   untranslated.sort((a, b) => b.length - a.length);
   const switches = {
-    // Off by default, and refused in production.
+    // As in mobile-family-journey.db.test.ts: off by default, and refused in production.
     ...{ RETEACH_V44: "true", TEACHING_ENGINE: "true", INTELLIGENT_HOME: "true" },
-    ALLOW_DRAFT_CONTENT: "true",
+    ...{ MOBILE_PARENT_AREA: "true", ALLOW_DRAFT_CONTENT: "true" },
     ...{ TEACHING_V45: "false", B51_SLICE1: "false", B51_TRANSFER: "false" },
   };
   for (const [name, on] of Object.entries(switches)) vi.stubEnv(name, on);
@@ -694,7 +713,7 @@ async function opensEnglish(k: Kid) {
   });
   await tap(`Kwartaal ${lesson.term.number}`);
   reads(k, { inEnglish: true });
-  await tap(displayTitle(lesson.title));
+  await tap(named(k)(lesson.title));
   reads(k, { inEnglish: true, work: lesson.objectives });
   await tap("Begin oefening");
   reads(k, { inEnglish: true });
@@ -723,6 +742,11 @@ function onlyTried(k: Kid) {
     expect(e.said).toContain(TUTOR[k.lang].goodTry);
   }
 }
+/** What My Progress says beside the child's own hard skill. */
+const besideSkill = (k: Kid, day: number) => {
+  const lines = k.pages[`progress${day}`].text.split("\n").filter(Boolean);
+  return lines[lines.indexOf(skillName(k, k.skillId)) + 1];
+};
 it("the first day: nothing is said about anyone, and the sign-in screen keeps its order", () => {
   for (const k of KIDS) {
     const { text, buttons } = k.pages.progress1;
@@ -750,6 +774,8 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
     expect(right.length).toBeGreaterThan(0);
     expect(right.every((a) => a.helped)).toBe(true);
     expect(alone(Mieke)).toEqual([]);
+    for (const day of [restLooked.get(Mieke)!, 12, LAST_DAY])
+      expect(besideSkill(Mieke, day)).toBe("✎ Ek leer dit nog");
     onlyTried(Mieke);
   });
 
@@ -774,9 +800,16 @@ function restsOnTheScreens(k: Kid) {
   expect(k.taught.filter((t) => resting(t.day))).toEqual([]);
   // After the rest it is taught again.
   expect(k.taught.some((t) => t.day >= asked + 14)).toBe(true);
-  // My Progress has no button to practise it.
+  // My Progress says that it rests, in place of the button to practise it.
+  const lines = k.pages[`progress${restLooked.get(k)!}`].text.split("\n").filter(Boolean);
+  const { resting: line } = childProgressMessagesFor(k.lang ? "af" : "en");
+  expect(lines[lines.indexOf(skillName(k, k.skillId)) + 2]).toBe(line);
   const practise = `${PLAN[k.lang].exams.practise}: ${skillName(k, k.skillId)}`;
   expect(k.pages[`progress${restLooked.get(k)!}`].buttons).not.toContain(practise);
+  // At the end: the button is back, unless a grown-up was asked again and it rests once more.
+  const again = askedOn(k).some((d) => d < LAST_DAY && LAST_DAY < d + 14);
+  expect(k.pages[`progress${LAST_DAY}`].text.includes(line)).toBe(again);
+  expect(k.pages[`progress${LAST_DAY}`].buttons.includes(practise)).toBe(!again);
   // Her test at school is on both pages, without a practice test on the resting work.
   const day = restLooked.get(k)!;
   expect(resting(day)).toBe(true);
@@ -809,6 +842,8 @@ describe("Palesa, Grade 6: does not get there on the app's teaching", () => {
     expect(Palesa.answered.some((a) => a.right)).toBe(false);
     expect(alone(Palesa)).toEqual([]);
     onlyTried(Palesa);
+    expect(besideSkill(Palesa, 12)).toBe("✎ I'm still learning this");
+    expect(besideSkill(Palesa, LAST_DAY)).toBe("✎ I'm still learning this");
     expect(Palesa.pages[`progress${LAST_DAY}`].text).toContain("★ I can do this on my own");
   });
 });
@@ -829,5 +864,10 @@ describe("Naledi, Grade 7: understands after the first explanation", () => {
     const [first, week, last] = said.map((e) => e.day);
     expect(week - first).toBeGreaterThanOrEqual(7);
     expect(last - week).toBeGreaterThanOrEqual(14);
+  });
+
+  it("My Progress says 'still learning' until then", () => {
+    expect(besideSkill(Naledi, 12)).toBe("✎ I'm still learning this");
+    expect(besideSkill(Naledi, LAST_DAY)).toBe("★ I can do this on my own");
   });
 });

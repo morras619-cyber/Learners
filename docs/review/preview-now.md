@@ -1,5 +1,7 @@
 # The branch `preview-now`: what you can see, and what waits
 
+> **History.** This was the first calm version on the preview (pull request #126, 26 December 2026). Pull request #77 brings back everything listed under "Left out for now"; this page stays as the record.
+
 Made on 26 December 2026, so that the calmer screens can be seen on the permanent preview now. The preview's database holds one approved version of the questions and rules (it starts with `b8f5eab8`). This branch uses exactly that version and changes nothing in the database. Everything new is a draft: checked by software and AI only, not yet by a teacher or a child.
 
 ## In

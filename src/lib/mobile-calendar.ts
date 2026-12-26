@@ -12,8 +12,10 @@
 import { z } from "zod";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { canChooseTest, examCentre, examTopics, startAnother, startChosen } from "@/exams/centre";
+import { examStart, startExam } from "@/exams/practice-exam";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import {
   addDays,
   childCalendar,
@@ -109,7 +111,7 @@ export async function mobileCalendar(request: Request) {
         .map((d) => ({
           subjectName: d.test.subject.name,
           kind: d.kind,
-          topics: d.topics.map((t) => displayTitle(t.title)),
+          topics: d.topics.map((t) => childTopicName(learner)(t.title)),
         })),
     })),
     study: s && {
@@ -126,7 +128,7 @@ export async function mobileCalendar(request: Request) {
       bookOnly: s.bookOnly,
       topics: (s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics).map((t) => ({
         id: t.id,
-        title: displayTitle(t.title),
+        title: childTopicName(learner)(t.title),
         practise: t.practise,
       })),
       canPractise: mine.canTest,
@@ -175,6 +177,10 @@ export async function mobileExams(request: Request) {
   const data = await examCentre(getDb(), learner, opts);
   const subjectName = (code: string | null) =>
     data.subjects.find((s) => s.code === code)?.name ?? null;
+  const x = practiceExamMessagesFor(learner.language);
+  /** A practice exam (LE4.02) has no recorded test's title: it goes by its own name. */
+  const titleOf = (t: { title: string | null; examTerm: number | null }) =>
+    t.examTerm !== null ? x.name(t.examTerm) : t.title;
   return mobileJson({
     version: VERSION,
     today: data.today,
@@ -188,7 +194,8 @@ export async function mobileExams(request: Request) {
     })),
     carryOn: data.carryOn.map((t) => ({
       testId: t.id,
-      title: t.title,
+      title: titleOf(t),
+      examTerm: t.examTerm,
       subjectName: subjectName(t.subjectCode),
       answered: t.answered,
       total: t.total,
@@ -196,7 +203,8 @@ export async function mobileExams(request: Request) {
     subjects: data.subjects.map((s) => ({ code: s.code, name: s.name })),
     done: data.done.map((t) => ({
       testId: t.id,
-      title: t.title,
+      title: titleOf(t),
+      examTerm: t.examTerm,
       subjectName: subjectName(t.subjectCode),
       day: t.day,
     })),
@@ -219,17 +227,78 @@ export async function mobileExamSubject(request: Request, ctx: SubjectCtx) {
   const data = await examTopics(db, learner, (await ctx.params).code, opts);
   if (!data) return mobileJson({ error: "not_found" }, 404);
   const inClass = (await classTopicIds(db, learner.id)).get(data.subject.code);
+  const x = practiceExamMessagesFor(learner.language);
   return mobileJson({
     version: VERSION,
     subject: { code: data.subject.code, name: data.subject.name },
+    // LE4.02: the whole practice exams of this subject ([] where there are none).
+    exams: (data.terms.length > 0 ? data.exams : []).map((e) => ({
+      term: e.term,
+      title: x.name(e.term),
+      line: x.covers(e.covers),
+    })),
     terms: data.terms.map((t) => ({
       number: t.number,
       topics: t.topics.map((x) => ({
         id: x.id,
-        title: displayTitle(x.title),
+        title: childTopicName(learner)(x.title),
         inClass: x.id === inClass,
       })),
     })),
+    showsDraft: true,
+  });
+}
+
+type ExamCtx = { params: Promise<{ code: string; term: string }> };
+
+/**
+ * GET exams/{code}/{term}: the calm start page of one practice exam (LE4.02), in the website's own
+ * words: how long, how many marks, what is in it. Looking stores nothing.
+ */
+export async function mobileExamStart(request: Request, ctx: ExamCtx) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const opts = open();
+  if (!opts) return notAvailable();
+  const learner = auth.session.learner;
+  const { code, term } = await ctx.params;
+  if (!/^[1-4]$/.test(term)) return mobileJson({ error: "not_found" }, 404);
+  const exam = await examStart(getDb(), learner, code, Number(term), opts);
+  if (!exam) return notAvailable();
+  const x = practiceExamMessagesFor(learner.language);
+  const { paper, carryOn } = exam;
+  return mobileJson({
+    version: VERSION,
+    subjectCode: code,
+    term: exam.term,
+    title: x.name(exam.term),
+    covers: x.covers(exam.covers),
+    carryOn: carryOn && { ...carryOn, line: x.carryOn(carryOn.answered, carryOn.total) },
+    paper: paper && {
+      questions: paper.questions,
+      marks: paper.marks,
+      minutes: paper.minutes,
+      sections: paper.sections,
+      lines: [
+        ...(paper.notEveryTopic ? [x.notEveryTopic] : []),
+        ...(paper.metBefore > 0 ? [x.metBefore(paper.metBefore)] : []),
+        ...(paper.missingSections.length > 0
+          ? [`${x.missing} ${paper.missingSections.join("; ")}.`]
+          : []),
+        ...(paper.missingTopics.length > 0
+          ? [`${x.missingTopics} ${paper.missingTopics.map(childTopicName(learner)).join("; ")}.`]
+          : []),
+        ...(paper.otherTermSections.length > 0
+          ? [`${x.otherTerms} ${paper.otherTermSections.join("; ")}.`]
+          : []),
+        ...(paper.leftOut ? [x.leftOut] : []),
+        ...(paper.onPaper.length > 0 ? [`${x.onPaper} ${paper.onPaper.join("; ")}.`] : []),
+        ...(paper.schoolMarks > paper.marks ? [x.shorter(paper.schoolMarks)] : []),
+        x.notTheRealOne,
+      ],
+      // How it works: a short list of its own, as on the website.
+      tips: [x.takeYourTime, x.saved, x.noHints],
+    },
     showsDraft: true,
   });
 }
@@ -240,10 +309,16 @@ const Start = z.union([
     .object({ subjectCode: z.string().min(1).max(20), topicIds: z.array(z.uuid()).min(1).max(40) })
     .strict(),
   z.object({ againTestId: z.uuid() }).strict(),
+  z
+    .object({
+      subjectCode: z.string().min(1).max(20),
+      examTerm: z.number().int().min(1).max(4),
+    })
+    .strict(),
 ]);
 
 /**
- * POST exams {subjectCode, topicIds} or {againTestId}: a practice test on the child's own choice,
+ * POST exams {subjectCode, topicIds}, {subjectCode, examTerm} (a practice exam) or {againTestId}: a practice test on the child's own choice,
  * or another one like their own earlier test. 404 `not_available` when it cannot be asked now;
  * the phone is given no reason.
  */
@@ -255,6 +330,11 @@ export async function mobileStartChosenTest(request: Request) {
   const learner = auth.session.learner;
   const input = Start.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
+  if ("examTerm" in input.data) {
+    const { subjectCode, examTerm } = input.data;
+    const testId = await startExam(getDb(), learner, subjectCode, examTerm, opts);
+    return testId ? mobileJson({ version: VERSION, testId }, 201) : notAvailable();
+  }
   const r =
     "againTestId" in input.data
       ? await startAnother(getDb(), learner, input.data.againTestId, opts)

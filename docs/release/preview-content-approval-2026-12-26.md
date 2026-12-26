@@ -1,16 +1,27 @@
 # Preview database: approval request for the second combined version
 
-**Status: NOT approved.** The founder's approval of 25 December covered only version `b8f5eab8…`. This is
-a new version and needs its own yes. Nothing merges before that.
+**Status: approved by the founder on 26 December 2026** (development chat, about 15:20 UTC; card #80,
+FD-0095), for version `2d31c570…` and made-up test families only. The conditions, in the founder's words:
+
+- "Reconcile PR #77 with the latest integration branch, preserving all teaching and usability improvements
+  from PR #126."
+- "Ensure all required checks and the exact-candidate database preflight pass."
+- "Preserve existing accounts, learners, answers, marks and progress."
+- "Record the recovery checkpoint and rollback procedure."
+- "If the content fingerprint or approved database changes differ, request fresh approval."
+
+"No production release, additional expenditure or unvalidated Educational Brain activation is authorised."
+The evidence for each condition is recorded on pull request #77. The rest of this page is the request as it
+was approved; only code has changed since, not the version number or the 107 rows.
 
 ## What is being asked
 
-|              |                                                                                  |
-| ------------ | -------------------------------------------------------------------------------- |
-| Approved now | `b8f5eab8bd3a4794984a9e3e0a48597f6a20565a4a6b1b40b65d33596fb69e7b`               |
-| Proposed     | `2d31c570d30494d23886d0589d42d179390d5ae561dae2161eaf9f8913e18f4a`               |
-| Code         | from commit `c44008368e88b8005f5ef82219e76ca56ac478c9` on `le-complete`          |
-| Database     | the preview database only (made-up families). Production stays "approve nothing" |
+|             |                                                                                  |
+| ----------- | -------------------------------------------------------------------------------- |
+| Live before | `b8f5eab8bd3a4794984a9e3e0a48597f6a20565a4a6b1b40b65d33596fb69e7b`               |
+| Proposed    | `2d31c570d30494d23886d0589d42d179390d5ae561dae2161eaf9f8913e18f4a`               |
+| Code        | from commit `c44008368e88b8005f5ef82219e76ca56ac478c9` on `le-complete`          |
+| Database    | the preview database only (made-up families). Production stays "approve nothing" |
 
 ## What is different from last time
 
@@ -52,13 +63,13 @@ label (question 444). Nothing breaks.
 
 ## Evidence
 
-| Check                                                                                               | Result                                                                                                       |
-| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Read-only check against the hosted preview database                                                 | Runs on this exact version through #78; its result is posted on pull request #77 before the founder is asked |
-| Local rehearsal, four times, last on this exact version: today's version first, then this one on it | 39 migrations, none waiting. 59 tables compared: 107 rows added, 0 existing rows changed or removed          |
-| A made-up child's open teaching journey in the rehearsal                                            | Still open and unchanged                                                                                     |
-| Second run of the same version                                                                      | Recognised as unchanged, import skipped                                                                      |
-| Independent review of the whole version                                                             | Accepted with follow-ups; the follow-ups were corrected and reviewed again: accepted                         |
+| Check                                                                                               | Result                                                                                                                          |
+| --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Read-only check against the hosted preview database                                                 | Passed on this exact version (run 51899984116, 26 December, 05:00 UTC): no conflicts, 0 new or changed questions, 39 migrations |
+| Local rehearsal, four times, last on this exact version: today's version first, then this one on it | 39 migrations, none waiting. 59 tables compared: 107 rows added, 0 existing rows changed or removed                             |
+| A made-up child's open teaching journey in the rehearsal                                            | Still open and unchanged                                                                                                        |
+| Second run of the same version                                                                      | Recognised as unchanged, import skipped                                                                                         |
+| Independent review of the whole version                                                             | Accepted with follow-ups; the follow-ups were corrected and reviewed again: accepted                                            |
 
 ## Answers, marks, progress and accounts
 

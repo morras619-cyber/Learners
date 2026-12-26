@@ -7,6 +7,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { displayTitle } from "@/components/kids/title";
+import { inThePlan } from "@/i18n/topic-names-for-parents";
 import {
   GROUPS,
   tally,
@@ -119,12 +120,28 @@ export function PlainAnswer({
       {(early || alone > 0) && (
         <p className="text-lg font-semibold">
           {items.length === 0
-            ? p.subjects.length + p.tests.length > 0
+            ? p.subjects.length + p.tests.length > 0 || p.activity
               ? w.noItems
               : w.nothingYet(p.child.nickname)
             : early
               ? `${w.group.unknown}. ${overviewWords(p.language).few}`
               : c.alone(p.child.nickname, alone)}
+        </p>
+      )}
+      {/* What was done is a true fact on the first day too, when nothing can be said yet; and
+          today's work is told of every child, also one whose topics already stand somewhere. */}
+      {(early || p.activity?.today) && p.activity && (
+        <p className="text-base" data-testid="activity">
+          {c.activity(p.activity)}
+        </p>
+      )}
+      {early && p.checkups[0] && (
+        <p className="text-base" data-testid="checkup-done">
+          {c.checkUpOn(
+            displayTitle(p.checkups[0].title),
+            shortDate(p.checkups[0].last, p.language),
+            p.checkups[0].questions,
+          )}
         </p>
       )}
       {!early && oneLine && counts.length > (alone > 0 ? 1 : 0) && (
@@ -262,6 +279,20 @@ export function BarKey({ language }: { language: ParentLanguage }) {
   );
 }
 
+/** The name in the school plan, small, under a friendlier one; nothing where they are the same. */
+export const InThePlan = ({
+  official,
+  language,
+}: {
+  official: string | null | undefined;
+  language: ParentLanguage;
+}) =>
+  official ? (
+    <span className="block text-sm text-zinc-700" data-testid="official-name">
+      {inThePlan(language, official)}
+    </span>
+  ) : null;
+
 /** One topic or skill: its name, and more when the parent opens it. */
 export function Item({
   x,
@@ -280,6 +311,7 @@ export function Item({
           <Sign group={x.group} />
           <span>
             {displayTitle(x.title)}
+            <InThePlan official={x.official} language={language} />
             {/* Seen once above each group (ProgressDetails); a screen reader hears it here too. */}
             <span className="sr-only">: {w.group[x.group]}</span>
           </span>
@@ -389,6 +421,7 @@ export function WhatNext({
         {shortNext(next, p.child.nickname, calmWords(p.language), (d) => shortDay(d, p.language)) ??
           nextText(next, p.child.nickname, w, (d) => shortDay(d, p.language))}
       </p>
+      <WhyFirst p={p} />
       {withYou && (
         <div data-testid="msg-you" className="mt-2 border-t border-zinc-200 pt-2">
           <H className="text-base font-bold">{w.youTitle}</H>
@@ -413,10 +446,26 @@ export function NextLine({ p }: { p: ParentProgress }) {
   const next = "title" in p.next ? { ...p.next, title: displayTitle(p.next.title) } : p.next;
   const day = (d: string) => shortDay(d, p.language);
   return (
-    <p data-testid="msg-next" className="text-base">
-      <strong>{c.next}</strong>{" "}
-      {shortNext(next, p.child.nickname, c, day) ??
-        nextText(next, p.child.nickname, progressWords(p.language), day)}
+    <div data-testid="msg-next" className="text-base">
+      <p>
+        <strong>{c.next}</strong>{" "}
+        {shortNext(next, p.child.nickname, c, day) ??
+          nextText(next, p.child.nickname, progressWords(p.language), day)}
+      </p>
+      <WhyFirst p={p} />
+    </div>
+  );
+}
+
+/** Another skill needs more teaching, yet this comes next: one line says why (M5). */
+function WhyFirst({ p }: { p: ParentProgress }) {
+  if (p.next.kind !== "offer" || !p.next.before) return null;
+  const c = calmWords(p.language);
+  const { title, chosenBy } = p.next.before;
+  const x = displayTitle(title);
+  return (
+    <p className="text-sm text-zinc-700" data-testid="why-first">
+      {chosenBy && c.whyFirst[chosenBy]} {c.alsoNeeds(x.charAt(0).toUpperCase() + x.slice(1))}
     </p>
   );
 }

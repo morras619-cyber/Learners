@@ -412,13 +412,14 @@ function Topic({ x, nickname }) {
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={`${x.title}. ${p.group[x.group]}`}
+        accessibilityLabel={[x.title, x.official, p.group[x.group]].filter(Boolean).join(". ")}
         onPress={() => setOpen(!open)}
         style={[row, { minHeight: 52 }]}
       >
         <Sign group={x.group} />
         <View style={{ flex: 1, minWidth: 0 }}>
           <T>{x.title}</T>
+          {!!x.official && <T kind="small">{x.official}</T>}
           <T kind="small">{p.group[x.group]}</T>
         </View>
         <T style={s.arrow}>{open ? "▴" : "▾"}</T>
@@ -468,9 +469,10 @@ export function Details({ d }) {
       <Teaching
         lessons={d.lessons}
         journeys={d.journeys}
-        none={filtered ? w.filter.taughtNone : p.taughtNone}
+        none={d.helpLessons ? d.helpLessons : filtered ? w.filter.taughtNone : p.taughtNone}
         nickname={n}
       />
+      {!!d.helpLessons && d.lessons.length + d.journeys.length > 0 && <T>{d.helpLessons}</T>}
       {d.moreJourneys && <T kind="small">{w.filter.taughtElsewhere}</T>}
       {d.journeys.length > 0 && (
         <Go label={w.own.help} onPress={() => open("lessons", { childId: d.child.id })} />
@@ -507,7 +509,11 @@ export function Period({ d }) {
           </Columns>
           {d.topics.length > 0 && (
             <Card title={p.week.did}>
-              <Bullets items={d.topics.map((t) => `${t.subject}: ${t.title}`)} />
+              <Bullets
+                items={d.topics.map(
+                  (t) => `${t.subject}: ${t.title}${t.official ? `\n${t.official}` : ""}`,
+                )}
+              />
               <T kind="small">{p.week.context(d.sessions, d.minutes)}</T>
             </Card>
           )}
@@ -521,9 +527,10 @@ export function Period({ d }) {
           <Teaching
             lessons={d.lessons}
             journeys={d.journeys}
-            none={d.taught > 0 ? null : words.taughtNone}
+            none={d.helpLessons || (d.taught > 0 ? null : words.taughtNone)}
             nickname={n}
           />
+          {!!d.helpLessons && d.lessons.length + d.journeys.length > 0 && <T>{d.helpLessons}</T>}
           {d.taught > d.lessons.length && (
             <T kind="small">
               {w.period.taught(d.taught)}

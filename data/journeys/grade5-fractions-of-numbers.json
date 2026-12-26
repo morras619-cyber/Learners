@@ -1,0 +1,632 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade5-fractions-of-numbers",
+    "label": "Grade 5 fractions of whole numbers, skill gaps only (DRAFT, for teacher review)",
+    "grades": [5],
+    "poolVersion": "j5b-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G5-T2-03",
+  "source": {
+    "document": "2026 Annual Teaching Plans: English Mathematics: Grade 5",
+    "year": "2026 ATP",
+    "file": "docs/sources/2026_ATP_Mathematics_Grade_5.pdf",
+    "labelNote": "The 2026 ATP itself (DBE Circular S19 of 2025, p.2); the curriculum version label is '2026 ATP'."
+  },
+  "note": "DRAFT, for founder and teacher review (batch 3, data-driven journey, 25 December 2026). One skill gap from Grade 5 Term 2 'COMMON FRACTIONS' (2026 ATP Grade 5, Term 2, p.3: 'Fractions of whole numbers which result in whole numbers'), with Grade 4 Term 2 division by a 1-digit number (2026 ATP Grade 4, p.3) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A shares a set into equal rows and takes rows; lesson B builds the fraction part by part along a line. After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Every answer the child types is a whole number. The typed questions never ask for only one part (1/4 of 20), so a child who only divides by the denominator is not counted as able. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "skills": [
+    {
+      "code": "FRA5-OFNUM",
+      "kind": "target",
+      "gradeLabel": "Grade 5",
+      "name": "Fractions of whole numbers",
+      "description": "Finds a fraction of a whole number when the answer is a whole number (3/4 of 20 = 15) by finding one equal part and then taking as many parts as the numerator says, and solves stories that ask for a fraction of an amount.",
+      "childName": "Fractions of numbers",
+      "childNameAf": "Breuke van getalle",
+      "objectiveCodes": ["G5-T2-03-05", "G5-T2-03-07"],
+      "earlier": ["DIV5-SHARE"],
+      "learnAfter": [],
+      "workOnNext": "Fractions of a number: the denominator says how many equal parts, the numerator says how many of them to take. 3/4 of 20: one quarter is 20 ÷ 4 = 5, so three quarters is 15.",
+      "tryTogether": "Put 12 bottle tops in 3 equal rows. One row is 1/3 of 12. How many is 2/3 of 12? Try 1/4 and 3/4 of the same 12.",
+      "source": {
+        "page": 3,
+        "quote": "Fractions of whole numbers which result in whole numbers"
+      },
+      "range": {
+        "max": 120,
+        "basis": "2026 ATP Grade 5 Term 2 p.3: 'Fractions of whole numbers which result in whole numbers'; denominators 3 to 10 (within 'to at least twelfths', p.3); numbers to 120 (the question-template file's own setting)."
+      },
+      "transfer": [
+        {
+          "form": "j-g5f-share",
+          "note": "Sharing a few whole things among more people, so each share is itself a fraction (3 pizzas among 4 friends): the ATP's 'equivalence of division and fractions' (p.3), which the journey's teaching and checks never use."
+        }
+      ]
+    },
+    {
+      "code": "DIV5-SHARE",
+      "kind": "earlier",
+      "gradeLabel": "Grade 4 (division, Term 2)",
+      "name": "Dividing to find one equal part",
+      "description": "Divides a 2-digit number by a 1-digit number with nothing left over (48 ÷ 3 = 16), which gives the size of one equal part.",
+      "childName": "Divide into equal parts",
+      "childNameAf": "Deel in gelyke dele",
+      "objectiveCodes": ["G4-T2-02-01", "G4-T1-05-04", "G4-T2-02-04", "G4-T1-05-05"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Dividing into equal parts: 48 ÷ 3. Share the 4 tens first (1 each, 1 ten left), open that ten, then share 18 ones (6 each): 16 each. Or think 10 × 3 = 30 and 6 × 3 = 18, so 16 threes make 48.",
+      "tryTogether": "Share 48 dry beans into 3 equal heaps. First guess how many in one heap, then check by counting one heap and multiplying by 3.",
+      "source": {
+        "page": 3,
+        "quote": "Division of at least a two-digit number by a one-digit number",
+        "document": "2026 Annual Teaching Plans: English Mathematics: Grade 4"
+      },
+      "range": {
+        "max": 100,
+        "basis": "2026 ATP Grade 4 Term 2 p.3: 'Division of at least a two-digit number by a one-digit number'; multiples to at least 100 (Grade 4 p.2)."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g5f-of",
+      "skill": "FRA5-OFNUM",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-05",
+      "template": "fraction-of",
+      "params": {
+        "denominators": [3, 4, 5, 6, 8],
+        "max": 120
+      },
+      "hint": {
+        "en": "Find one part first: divide by the denominator. How many parts do you need?",
+        "af": "Kry eers een deel: deel deur die noemer. Hoeveel dele het jy nodig?"
+      },
+      "only": "non-unit"
+    },
+    {
+      "id": "j-g5f-words",
+      "skill": "FRA5-OFNUM",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-05",
+      "template": "fraction-of",
+      "params": {
+        "denominators": [3, 4, 5, 6, 8],
+        "max": 120,
+        "words": true
+      },
+      "hint": {
+        "en": "How many equal parts does the fraction name? How many do you take?",
+        "af": "Hoeveel gelyke dele noem die breuk? Hoeveel neem jy?"
+      },
+      "only": "non-unit"
+    },
+    {
+      "id": "j-g5f-story",
+      "skill": "FRA5-OFNUM",
+      "category": "application",
+      "objectiveCode": "G5-T2-03-07",
+      "template": "fraction-of",
+      "params": {
+        "denominators": [3, 4, 5, 6, 8],
+        "max": 100
+      },
+      "hint": {
+        "en": "One equal part first. Then take as many parts as the fraction says.",
+        "af": "Eers een gelyke deel. Neem dan soveel dele as wat die breuk sê."
+      },
+      "only": "non-unit",
+      "story": [
+        {
+          "en": "There are {n} apples in a box. {f} of them are red. How many apples are red?",
+          "af": "Daar is {n} appels in 'n boks. {f} van hulle is rooi. Hoeveel appels is rooi?"
+        },
+        {
+          "en": "A class picks {n} oranges. The children eat {f} of them. How many oranges do they eat?",
+          "af": "'n Klas pluk {n} lemoene. Die kinders eet {f} daarvan. Hoeveel lemoene eet hulle?"
+        }
+      ]
+    },
+    {
+      "id": "j-g5f-check",
+      "skill": "FRA5-OFNUM",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-05",
+      "use": "recheck",
+      "template": "fraction-of",
+      "params": {
+        "denominators": [5, 7, 9, 10],
+        "max": 120
+      },
+      "hint": {
+        "en": "What is one part worth? Then take as many as the numerator says.",
+        "af": "Hoeveel is een deel werd? Neem dan soveel as wat die teller sê."
+      },
+      "only": "non-unit"
+    },
+    {
+      "id": "j-g5f-story-money",
+      "skill": "FRA5-OFNUM",
+      "category": "application",
+      "objectiveCode": "G5-T2-03-07",
+      "use": "recheck",
+      "template": "fraction-of",
+      "params": {
+        "denominators": [3, 4, 5, 6, 8, 10],
+        "max": 100
+      },
+      "hint": {
+        "en": "What is one equal part of the money? How many parts do you need?",
+        "af": "Hoeveel is een gelyke deel van die geld? Hoeveel dele het jy nodig?"
+      },
+      "only": "non-unit",
+      "story": [
+        {
+          "en": "You have R{n}. You save {f} of it. How many rand do you save?",
+          "af": "Jy het R{n}. Jy spaar {f} daarvan. Hoeveel rand spaar jy?"
+        },
+        {
+          "en": "Lerato has R{n}. She spends {f} of it. How many rand does she spend?",
+          "af": "Lerato het R{n}. Sy gee {f} daarvan uit. Hoeveel rand gee sy uit?"
+        }
+      ]
+    },
+    {
+      "id": "j-g5f-share",
+      "skill": "FRA5-OFNUM",
+      "category": "application",
+      "objectiveCode": "G5-T2-03-07",
+      "use": "recheck",
+      "template": "share-equally",
+      "params": {
+        "maxPeople": 10,
+        "maxThings": 9,
+        "properOnly": true
+      },
+      "hint": {
+        "en": "Cut each whole thing into one part for every friend.",
+        "af": "Sny elke hele ding in een deel vir elke maat."
+      }
+    },
+    {
+      "id": "j-g5f-div",
+      "skill": "DIV5-SHARE",
+      "category": "procedural",
+      "objectiveCode": "G4-T2-02-01",
+      "template": "divide",
+      "params": {
+        "dividend": {
+          "min": 10,
+          "max": 99
+        },
+        "divisor": {
+          "min": 2,
+          "max": 9
+        }
+      },
+      "hint": {
+        "en": "Break the first number into parts that are easy to divide.",
+        "af": "Breek die eerste getal op in dele wat maklik is om te deel."
+      }
+    },
+    {
+      "id": "j-g5f-facts",
+      "skill": "DIV5-SHARE",
+      "category": "conceptual",
+      "objectiveCode": "G4-T1-05-04",
+      "use": "recheck",
+      "template": "times-table",
+      "params": {
+        "tables": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "upTo": 10,
+        "divide": true
+      },
+      "hint": {
+        "en": "Use a multiplication fact with the same numbers.",
+        "af": "Gebruik 'n vermenigvuldigingsfeit met dieselfde getalle."
+      },
+      "only": "two-or-more-groups"
+    },
+    {
+      "id": "j-g5f-multiples",
+      "skill": "DIV5-SHARE",
+      "category": "conceptual",
+      "objectiveCode": "G4-T1-05-05",
+      "use": "recheck",
+      "template": "multiple-of",
+      "params": {
+        "divisor": {
+          "min": 2,
+          "max": 9
+        },
+        "max": 100
+      },
+      "hint": {
+        "en": "Which number can be divided with nothing left over?",
+        "af": "Watter getal kan gedeel word sonder dat iets oorbly?"
+      }
+    },
+    {
+      "id": "j-g5f-share-story",
+      "skill": "DIV5-SHARE",
+      "category": "application",
+      "objectiveCode": "G4-T2-02-04",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["÷"],
+        "max": 99,
+        "groupMax": 99,
+        "divisors": [2, 3, 4, 5, 6, 7, 8, 9],
+        "factorMax": 20
+      },
+      "hint": {
+        "en": "Everyone gets the same number: divide.",
+        "af": "Almal kry ewe veel: deel."
+      },
+      "only": "two-digit-dividend"
+    }
+  ],
+  "lessonExamples": [
+    "12 ÷ 3",
+    "2 × 4",
+    "30 ÷ 5",
+    "3 × 6",
+    "20 ÷ 4",
+    "20 − 5",
+    "27 ÷ 3",
+    "27 − 9",
+    "18 ÷ 3",
+    "48 ÷ 3",
+    "10 × 7",
+    "84 − 70",
+    "2 × 7",
+    "10 + 2",
+    "84 ÷ 7"
+  ],
+  "lessonFacts": [
+    "3 × 4 = 12",
+    "2 × 4 = 8",
+    "30 ÷ 5 = 6",
+    "3 × 6 = 18",
+    "20 ÷ 4 = 5",
+    "5 + 5 = 10",
+    "10 + 5 = 15",
+    "15 + 5 = 20",
+    "1 × 5 = 5",
+    "2 × 5 = 10",
+    "3 × 5 = 15",
+    "27 ÷ 3 = 9",
+    "9 + 9 = 18",
+    "18 + 9 = 27",
+    "1 × 9 = 9",
+    "2 × 9 = 18",
+    "40 + 8 = 48",
+    "10 + 8 = 18",
+    "48 ÷ 3 = 16",
+    "10 + 6 = 16",
+    "10 × 7 = 70",
+    "84 − 70 = 14",
+    "2 × 7 = 14",
+    "10 + 2 = 12",
+    "84 ÷ 7 = 12"
+  ],
+  "lessons": [
+    {
+      "skill": "FRA5-OFNUM",
+      "explanation": 1,
+      "representation": "rows of dots, one row for each equal part",
+      "strategy": "share the whole number into as many equal rows as the denominator says, then take the rows the numerator asks for",
+      "screens": [
+        {
+          "en": "A fraction can be a part of a number. Let us find 2/3 of 12.",
+          "af": "'n Breuk kan 'n deel van 'n getal wees. Kom ons kry 2/3 van 12.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 4
+          }
+        },
+        {
+          "en": "The denominator is 3, so we make 3 equal parts. Share 12 dots into 3 rows.",
+          "af": "Die noemer is 3, dus maak ons 3 gelyke dele. Verdeel 12 kolle in 3 rye.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 4
+          }
+        },
+        {
+          "en": "Each row is one third of 12: 12 ÷ 3 = 4 in a row.",
+          "af": "Elke ry is een derde van 12: 12 ÷ 3 = 4 in 'n ry.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 4
+          }
+        },
+        {
+          "en": "The numerator is 2, so we take two of the rows. 2 × 4 = 8 altogether.",
+          "af": "Die teller is 2, dus neem ons twee van die rye. 2 × 4 = 8 altesaam.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 4
+          }
+        },
+        {
+          "en": "So 2/3 of 12 is 8. That is less than 12, because we did not take every row.",
+          "af": "Dus is 2/3 van 12 gelyk aan 8. Dit is minder as 12, want ons het nie elke ry geneem nie.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 4
+          }
+        },
+        {
+          "en": "Now 3/5 of 30. Make 5 equal rows: 30 ÷ 5 = 6 in each row.",
+          "af": "Nou 3/5 van 30. Maak 5 gelyke rye: 30 ÷ 5 = 6 in elke ry.",
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 6
+          }
+        },
+        {
+          "en": "Take three of the rows: 3 × 6 = 18. So 3/5 of 30 is 18.",
+          "af": "Neem drie van die rye: 3 × 6 = 18. Dus is 3/5 van 30 gelyk aan 18.",
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 6
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FRA5-OFNUM",
+      "explanation": 2,
+      "representation": "a number line cut into equal jumps",
+      "strategy": "build the fraction one part at a time along the line, then check with the part that is left out",
+      "screens": [
+        {
+          "en": "Another way: think of the number as a length. Let us find 3/4 of 20.",
+          "af": "Nog 'n manier: dink aan die getal as 'n lengte. Kom ons kry 3/4 van 20.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, null, null, null, 20],
+            "step": 5,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Quarters means 4 equal jumps from 0 to 20. One jump is 20 ÷ 4 = 5 long.",
+          "af": "Kwarte beteken 4 gelyke spronge, van 0 tot by 20. Een sprong is 20 ÷ 4 = 5 lank.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10, 15, 20],
+            "step": 5,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Build up: 1/4 is 5, 2/4 is 10, 3/4 is 15. Stop after 3 jumps.",
+          "af": "Bou op: 1/4 is 5, 2/4 is 10, 3/4 is 15. Stop na 3 spronge.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10, 15],
+            "step": 5,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Check with the part left out. 1/4 is missing, and 20 − 5 = 15. So 3/4 of 20 is 15.",
+          "af": "Kontroleer met die deel wat ons uitlaat. 1/4 kort, en 20 − 5 = 15. Dus is 3/4 van 20 gelyk aan 15.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [15, 20],
+            "step": 5,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now 2/3 of 27. Thirds means 3 equal jumps. One jump is 27 ÷ 3 = 9 long.",
+          "af": "Nou 2/3 van 27. Derdes beteken 3 gelyke spronge. Elke sprong is 27 ÷ 3 = 9 lank.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 9, 18, 27],
+            "step": 9,
+            "forwards": true
+          }
+        },
+        {
+          "en": "1/3 is 9 and 2/3 is 18. Stop after 2 jumps.",
+          "af": "1/3 is 9 en 2/3 is 18. Stop na 2 spronge.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 9, 18],
+            "step": 9,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Check: 1/3 is left out, and 27 − 9 = 18. So 2/3 of 27 is 18.",
+          "af": "Kontroleer: 1/3 is uitgelaat, en 27 − 9 = 18. Dus is 2/3 van 27 gelyk aan 18.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [18, 27],
+            "step": 9,
+            "forwards": true
+          }
+        }
+      ]
+    },
+    {
+      "skill": "DIV5-SHARE",
+      "explanation": 1,
+      "representation": "bundles of ten sticks and loose sticks",
+      "strategy": "share the tens first, open a ten that is left over, then share the ones",
+      "screens": [
+        {
+          "en": "48 ÷ 3 means: share 48 into 3 equal parts. How big is one part?",
+          "af": "48 ÷ 3 beteken: verdeel 48 in 3 gelyke dele. Hoe groot is een deel?",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 8
+          }
+        },
+        {
+          "en": "Share the tens first. Each part gets one ten, and 1 ten is left.",
+          "af": "Deel eers die tiene uit. Elke deel kry een tien, en 1 tien bly oor.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 8
+          }
+        },
+        {
+          "en": "Open that bundle. A ten is ten ones, so there are now 18 ones.",
+          "af": "Maak daardie bondel oop. 'n Tien is tien ene, dus is daar nou 18 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 18
+          }
+        },
+        {
+          "en": "Share the 18 ones: 18 ÷ 3 = 6. Each part gets six more.",
+          "af": "Deel die 18 ene uit: 18 ÷ 3 = 6. Elke deel kry nog ses.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 18
+          }
+        },
+        {
+          "en": "One part has 1 ten and 6 ones. So 48 ÷ 3 = 16.",
+          "af": "Een deel het 1 tien en 6 ene. Dus 48 ÷ 3 = 16.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 6
+          }
+        }
+      ]
+    },
+    {
+      "skill": "DIV5-SHARE",
+      "explanation": 2,
+      "representation": "a table of multiplication facts",
+      "strategy": "turn the question around: build up to the number with multiplication facts, then count the groups",
+      "screens": [
+        {
+          "en": "Another way: 84 ÷ 7 asks how many 7s make 84.",
+          "af": "Nog 'n manier: 84 ÷ 7 vra hoeveel 7's maak 84."
+        },
+        {
+          "en": "Start with ten groups: 10 × 7 = 70.",
+          "af": "Begin met tien groepe: 10 × 7 = 70.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["10 × 7", "70"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["10 × 7", "70"]]
+          }
+        },
+        {
+          "en": "Still needed: 84 − 70 = 14.",
+          "af": "Kort nog: 84 − 70 = 14.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["84", "84"],
+              ["−", "−"],
+              ["70", "70"],
+              ["=", "="],
+              ["", "14"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["84", "84"],
+              ["−", "−"],
+              ["70", "70"],
+              ["=", "="],
+              ["", "14"]
+            ]
+          }
+        },
+        {
+          "en": "Two more sevens make 14: 2 × 7 = 14.",
+          "af": "Nog twee sewes maak 14: 2 × 7 = 14.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["2 × 7", "14"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["2 × 7", "14"]]
+          }
+        },
+        {
+          "en": "Add the groups: 10 + 2 = 12. So 84 ÷ 7 = 12.",
+          "af": "Tel die groepe bymekaar: 10 + 2 = 12. Dus 84 ÷ 7 = 12.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["10", "10"],
+              ["+", "+"],
+              ["2", "2"],
+              ["=", "="],
+              ["", "12"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["10", "10"],
+              ["+", "+"],
+              ["2", "2"],
+              ["=", "="],
+              ["", "12"]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A shares a set into rows and takes rows; lesson B builds the parts along a line and checks with the part left out. Both begin by dividing by the denominator. Different enough for 'another way'?",
+    "The four stories (red apples, oranges eaten, money saved, money spent) are new words written for this journey around the app's fraction question; code still computes the answer. Are they clear and natural in both languages?",
+    "Every typed question needs more than one part (3/4, never 1/4), because a child who only divides by the denominator gets 1/4 right by luck of the question. The lessons do show 1/4 and 1/3. Should easy one-part questions come first as practice that does not count?",
+    "The transfer question (3 pizzas among 4 friends) is a tap question with 2 to 4 choices and answers such as 2/4 are not simplified. Fair as a transfer check?",
+    "The questions with fractions in words (three quarters of 20) count as a second form. Different enough from 3/4 of 20?",
+    "Denominators are 3 to 10 (halves would only ever ask for one part); elevenths and twelfths are left out because most of their answers in this range are very small and easy to guess. Should twelfths come back with bigger numbers?",
+    "The lesson does not show a fraction of a number that is not a whole number (1/4 of 10): the page says 'which result in whole numbers'. Right to say nothing about it?",
+    "The earlier skill is Grade 4 division (the same teaching as the Grade 4 division journey, with other numbers). Would a child stuck here rather need the meaning of a fraction (naming equal parts) first? The app has no typed question for that yet.",
+    "First-language reviewer to confirm all Afrikaans (KABV: 'teller', 'noemer', 'derdes', 'kwarte'; 'deel' is used for both divide and part)."
+  ]
+}

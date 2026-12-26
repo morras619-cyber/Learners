@@ -8,7 +8,7 @@ import { pick, randomInt, shuffle } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import { biggest, cap, f, lines, placeNames, say, search, sticks, tok, track, upTo } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { chart, ownNumbers, ruler, words2, yours } from "./kit-2";
+import { chart, drawn, fresh, ownNumbers, point, ruler, words2, yours } from "./kit-2";
 
 const digits = (n: number) => String(n).length;
 /** How many digits from the left are the same. */
@@ -45,7 +45,8 @@ function pickPair(s: Setting, own: number[]): { lo: number; hi: number } | null 
           high <= 20 && i === 0 ? 1 : randomInt(rng, 1, 9),
         );
         const d = randomInt(rng, 1, 5);
-        const e = randomInt(rng, d + 3, 9);
+        // Up to 400 (or 40) the first digits cannot lie three apart: 185 and 312.
+        const e = randomInt(rng, at === 0 && max < 6 * from ? d + 1 : d + 3, 9);
         const rest = long - at - 1;
         const build = (x: number, a: number, b: number) =>
           Number(
@@ -101,19 +102,22 @@ export function howToCompare(s: Setting): HowTo | null {
     yours(c.yoursCount),
   ];
   if (big <= 10) {
-    const rows: Scene = {
-      kind: "visual",
-      visual: {
-        kind: "pictograph",
-        per: 1,
-        thing: pick(s.rng, ["apple", "star", "ball", "flower"] as const),
-        rows: both.map((n) => ({ label: f(n), count: n })),
-      },
+    const graph = {
+      kind: "pictograph" as const,
+      per: 1,
+      thing: pick(s.rng, ["apple", "star", "ball", "flower"] as const),
+      rows: both.map((n) => ({ label: f(n), count: n })),
     };
+    const rows: Scene = { kind: "visual", visual: graph };
+    const picto = { kind: "picto" as const, graph };
     return out(
       [
-        say(c.match(f(a), f(b)), rows),
-        say(c.left(f(hi), f(hi - lo)), rows),
+        drawn(say(c.match(f(a), f(b)), rows), picto),
+        drawn(say(c.left(f(hi), f(hi - lo)), rows), {
+          ...picto,
+          lit: [both.indexOf(hi)],
+          from: lo,
+        }),
         end,
         yours(c.yoursMatch),
       ],
@@ -126,7 +130,7 @@ export function howToCompare(s: Setting): HowTo | null {
   const parts = (n: number) => s.h.near.tensOnes(Math.floor(n / 10), n % 10);
   const tens = (n: number) => Math.floor(n / 10);
   const withSticks = [
-    ...both.map((n) => say(make(f(n), parts(n)), sticks(n))),
+    ...both.map((n) => fresh(say(make(f(n), parts(n)), sticks(n)))),
     ...(tens(lo) === 0
       ? [say(c.noTens(f(lo), f(hi)), chart(both, 1))]
       : tens(lo) === tens(hi)
@@ -149,7 +153,15 @@ export function howToCompare(s: Setting): HowTo | null {
   const span = 10 ** (top - at + (digits(lo) === digits(hi) ? 1 : 0));
   const from = digits(lo) === digits(hi) ? Math.floor(lo / span) * span : 0;
   const to = digits(lo) === digits(hi) ? from + span : (Math.floor(hi / span) + 1) * span;
-  const ends = [from, to].map((x) => ({ at: x, tone: "muted" as const }));
+  const ends = [
+    ...[from, to].map((x) => ({ at: x, tone: "muted" as const })),
+    // Ten equal pieces, so that a number has a reason for its place.
+    ...upTo(1, 9).map((k) => ({
+      at: from + (k * (to - from)) / 10,
+      label: "",
+      tone: "muted" as const,
+    })),
+  ];
   const onLine = [
     say(c.line(f(from), f(to)), ruler(from, to, ends)),
     say(
@@ -170,12 +182,12 @@ export function howToCompare(s: Setting): HowTo | null {
           say(c.extraPlace(f(hi), f(lo), names[top]), chart(both, top)),
         ]
       : [
-          say(c.sameDigits(top + 1), chart(both, top)),
+          point(say(c.sameDigits(top + 1), chart(both)), { on: "left" }),
           ...Array.from({ length: at }, (_, i) =>
             say(c.tie(cap(names[top - i]), digit(lo, i)), chart(both, top - i)),
           ),
           say(c.decide(cap(names[place]), digit(a, at), digit(b, at), f(hi)), chart(both, place)),
-          ...(place > 0 ? [say(c.stop, chart(both, place))] : []),
+          ...(place > 0 ? [point(say(c.stop, chart(both, place)), { on: "later" })] : []),
         ];
   return out([...byPlace, end, yours(c.yoursDigits)], onLine);
 }

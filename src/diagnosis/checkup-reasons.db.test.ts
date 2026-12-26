@@ -12,6 +12,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { seededRng } from "@/practice/numbers";
 import {
+  answeredDx,
   recordCheckupReason,
   scriptedDxAnswer,
   startCheckup,
@@ -217,6 +218,31 @@ describe("when a check-up asks why", () => {
         DRAFTS,
       );
       expect(r.ok && r.reasonAsk).toBeFalsy();
+    }
+  });
+});
+
+describe("a check-up reply that was lost on the way (LE9.26)", () => {
+  it("asks why again, until the child has chosen", async () => {
+    const { child } = await family();
+    const at = new Date(T0);
+    const c = await checkupWithFlagged(child.id, at);
+    const i = c.idx[0];
+    for (let k = 0; ; k++) {
+      const answer = await scriptedDxAnswer(db, c.sessionId, k, "right");
+      const input = { sessionId: c.sessionId, index: k, answer };
+      const first = await submitDx(db, child.id, input, { ...DRAFTS, now: at, offerReason: true });
+      if (!first.ok) throw new Error(first.reason);
+      if (k < i) continue;
+      expect(first.reasonAsk).toBeTruthy();
+      expect(await answeredDx(db, child.id, input, DRAFTS)).toMatchObject({
+        reasonAsk: first.reasonAsk,
+        feedback: null,
+      });
+      const code = first.reasonAsk!.choices[0].code;
+      await recordCheckupReason(db, child.id, { sessionId: c.sessionId, index: k, code });
+      expect(await answeredDx(db, child.id, input, DRAFTS)).toMatchObject({ reasonAsk: null });
+      break;
     }
   });
 });

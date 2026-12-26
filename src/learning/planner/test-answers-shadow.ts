@@ -14,7 +14,7 @@ import type { Db } from "@/db/client";
 import { repeatedInTests } from "@/exams/own-work";
 import { todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
-import { brainStudyNeed } from "@/practice/child-progress";
+import { brainStudyNeed } from "@/practice/brain-states";
 
 export type TestBesideBrain = {
   topicId: string;

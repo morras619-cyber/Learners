@@ -2,8 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useTransition } from "react";
-import { startPracticeAction } from "@/app/kids/practice/actions";
-import { pizzaAction } from "./actions";
+import { pizzaAction, practiseAfterGameAction } from "./actions";
 
 const OPS = new Set(["start", "view", "answer", "help", "served", "check", "skin"]);
 const KEYS = new Set(["op", "gameId", "slot", "choiceId", "value", "skin"]);
@@ -49,7 +48,7 @@ export function PizzaFrame({
           router.push(`/kids/practice/${m.sessionId}`);
         if (m.kind === "practice" && typeof m.topicId === "string" && UUID.test(m.topicId)) {
           const topic = m.topicId;
-          startTransition(() => startPracticeAction(topic));
+          startTransition(() => practiseAfterGameAction(topic));
         }
         return;
       }
@@ -68,13 +67,16 @@ export function PizzaFrame({
       win.postMessage(JSON.stringify({ type: "pizza-reply", id: m.id, ...reply }), "*");
     }
     window.addEventListener("message", onMessage);
+    // The game opens only once this page listens. Written into the page by the server, it could ask
+    // for its first order too early on a slow phone: nobody answered, and the shop stayed empty.
+    const el = frame.current;
+    if (el && el.srcdoc !== html) el.srcdoc = html;
     return () => window.removeEventListener("message", onMessage);
-  }, [router, topicId]);
+  }, [router, topicId, html]);
   return (
     <iframe
       ref={frame}
       title={title}
-      srcDoc={html}
       sandbox="allow-scripts"
       referrerPolicy="no-referrer"
       className="h-[calc(100dvh-9rem)] min-h-[560px] w-full rounded-2xl border-0 bg-[#FFF7E6]"

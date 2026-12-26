@@ -212,6 +212,8 @@ export async function missionFacts(
   // Practised topics: their state and when they were last practised.
   const rows = await db.mastery.findMany({
     where: { learnerProfileId: learner.id, level: { not: "not_started" } },
+    // A fixed order: without it, two equally due topics could change places from one day to the next.
+    orderBy: { objectiveId: "asc" },
     select: {
       level: true,
       needsPractice: true,
@@ -706,6 +708,13 @@ export async function startStep(
   );
   if (carryOn) return { ok: true, to: "session", sessionId: carryOn.id };
   const size = (step.size ?? RULES.roundSize) as RoundSize;
+  // Today's mission was made for the subjects the child took this morning. If a parent has changed
+  // the languages or art subjects since, a step already promised still opens; tomorrow's is new.
+  const asThisMorning = {
+    id: learner.id,
+    gradeNumber: learner.gradeNumber,
+    language: learner.language,
+  };
   // Stage 34: Remember on a topic last practised a week or more ago is a memory challenge.
   const memory =
     step.kind === "remember" && (await dueForMemory(db, learner.id, step.topic.id, now))
@@ -718,7 +727,7 @@ export async function startStep(
       : null;
   const sessionId =
     memory ??
-    (await startPractice(db, learner, step.topic.id, {
+    (await startPractice(db, asThisMorning, step.topic.id, {
       allowDraftContent: opts.allowDraftContent,
       rng: opts.rng,
       now,

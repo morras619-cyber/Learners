@@ -25,9 +25,12 @@ export const howToEn = {
   /** Put numbers in order: count digits, then compare from the left. */
   order: {
     count: "Count the digits in each number. More digits means a bigger number.",
-    shorter: (n: S, place: S) => `${n} has no ${place}. The other two do. So ${n} is the smallest.`,
-    left: (digits: number) =>
-      `The other two both have ${digits} digits. Start at the left. That digit is worth the most.`,
+    /** The first step: count, and the shortest one is found. */
+    shorter: (n: S, place: S) =>
+      `Count the digits. ${n} has no ${place}. The other two do. So ${n} is the smallest.`,
+    /** Start at the left, and there they are the same. */
+    left: (place: S, d: S) =>
+      `Now the other two. The digit on the left is worth the most. ${place}: ${d} and ${d}. The same.`,
     tie: (place: S, d: S) => `${place}: ${d} and ${d}. The same. Go one place to the right.`,
     ask: (place: S, x: S, y: S, smaller: boolean) =>
       `${place}: ${x} and ${y}. Which digit is ${smaller ? "smaller" : "bigger"}?`,
@@ -60,7 +63,7 @@ export const howToEn = {
       `${a} has ${x} ${x === 1 ? "digit" : "digits"} and ${b} has ${y}. So ${a} is ${up ? "smaller" : "bigger"}.`,
     pairPlace: (place: S, x: S, y: S, a: S, first: boolean, up: boolean) =>
       `${first ? "Same number of digits. Start at the left." : "Start at the left. Go on until the digits are different."} ${place}: ${x} and ${y}. So ${a} is ${up ? "smaller" : "bigger"}.`,
-    yoursSay: "Now you try. Count, and listen for your numbers.",
+    yoursSay: "Now you try. Count up to your numbers. The one you say last is the biggest.",
     bars: "Make a bar for each number. A bigger number has a longer bar.",
     shortest: (n: S) => `The bar for ${n} is the shortest. So ${n} is the smallest.`,
     longest: (n: S) => `The bar for ${n} is the longest. So ${n} is the biggest.`,
@@ -82,7 +85,7 @@ export const howToEn = {
     after: "Just after means the next number you say.",
     runAfter: (run: S, n: S) => `Start a little before ${n}. Count: ${run}.`,
     isAfter: (n: S, a: S) => `What do you say next? ${a}. So ${a} is just after ${n}.`,
-    yoursAfter: "Now you try. Start a little before your number. What do you say next?",
+    yoursAfter: "Now you try. Count up to your number. What do you say right after it?",
     before: "Just before means one number back.",
     runBefore: (run: S, n: S) => `Count up to ${n} and stop: ${run}.`,
     isBefore: (n: S, a: S) => `What did you say right before ${n}? ${a}.`,
@@ -168,11 +171,10 @@ export const howToEn = {
       `Make ${n} with sticks: ${count(t, "ten", "tens")} and ${count(o, "one", "ones")}.`,
     notEnough: (need: S, have: S) =>
       `We must take away ${need} ${need === "1" ? "one" : "ones"}. There ${have === "0" ? "are none" : have === "1" ? "is only 1" : `are only ${have}`}.`,
-    open: "Open one ten. It gives 10 ones.",
     opened: (t: number, o: number, n: S) =>
-      `Now there ${t === 1 ? "is" : "are"} ${count(t, "ten", "tens")} and ${o} ones. It is still ${n}.`,
+      `Open one ten. It gives 10 ones. Now there ${t === 1 ? "is" : "are"} ${count(t, "ten", "tens")} and ${o} ones. It is still ${n}.`,
     enoughOnes: (s: S) => `Start with the ones. There are enough: ${s}.`,
-    noTens: "There are no tens to open. So open one hundred. It gives 10 tens.",
+    noTens: "No tens to open. So open one hundred. It gives 10 tens.",
     openHundred: (need: S, have: S, now: S) =>
       `We must take away ${need}. There is only ${have}. Open one hundred. Now the tens make ${now}.`,
     yoursEnough: "Now you try. Start with the ones. Then the tens. Then the parts together.",
@@ -186,6 +188,9 @@ export const howToEn = {
     yoursOpen: "Now you try. Start with the ones. Not enough? Open one ten.",
     apart: (x: S, y: S, hundreds: boolean) =>
       `Break up ${x} and ${y}. Write ${hundreds ? "hundreds, " : ""}tens and ones apart.`,
+    /** Not enough ones, and a ten to open, in one step. */
+    fewOpen: (need: S, have: S, newTens: S, newOnes: S) =>
+      `We need ${need} ${need === "1" ? "one" : "ones"}. There ${have === "0" ? "are none" : have === "1" ? "is only 1" : `are only ${have}`}. Take 10 from the tens: ${newTens} left. Now there are ${newOnes} ones.`,
     openLine: (newTens: S, newOnes: S) =>
       `Take 10 from the tens. That leaves ${newTens}. Give the 10 to the ones. Now there are ${newOnes} ones.`,
     hundreds: (s: S) => `Last, the hundreds: ${s}.`,
@@ -201,8 +206,8 @@ export const howToEn = {
   /** The column method, Grades 5 and 6: every column is one part of the number. */
   columns: {
     one: ["unit", "ten", "hundred", "thousand", "ten thousand"],
-    split: (x: S, y: S) => `Break up ${x} and ${y}. Every digit is one part of the number.`,
-    write: "Write the parts in columns: units under units, tens under tens. Start with the units.",
+    splitWrite: (x: S, y: S) =>
+      `Break up ${x} and ${y}. Write the parts in columns: units under units. Start with the units.`,
     /** "Tens: 3 + 8 + 1 = 12." */
     place: (place: S, sum: S) => `${place}: ${sum}.`,
     so: (s: S) => `So ${s}.`,
@@ -211,6 +216,9 @@ export const howToEn = {
       `10 ${places} make 1 ${next}. Write ${digit} here and 1 above the ${nexts}.`,
     open: (place: S, need: S, have: S, next: S, places: S, now: S) =>
       `${place}: ${have} is less than ${need}. Open 1 ${next}. It gives 10 ${places}. Now there are ${now}.`,
+    /** Another one to open: short, because the child has just seen why. */
+    openMore: (place: S, need: S, have: S, next: S, now: S, none: S | null) =>
+      `${place}: ${have} is less than ${need}. ${none ? `No ${none}, so open 1 ${next}` : `Open 1 ${next} too`}. Now ${now}.`,
     openZero: (place: S, need: S, have: S, zeros: S, far: S, next: S, places: S, now: S) =>
       `${place}: ${have} is less than ${need}. There are no ${zeros}. Open 1 ${far}: 10 ${zeros}. Open 1 ${next}: 10 ${places}. Now there are ${now}.`,
     yours: "Now you try. Write your numbers in columns. Start with the units. Then go left.",
@@ -234,9 +242,8 @@ export const howToEn = {
     yoursWhole: "Yours has whole numbers too. Do the pieces first. Then do the wholes.",
     different: (x: S, y: S, add: boolean) =>
       `${x} and ${y} are different sizes. We cannot ${add ? "add" : "subtract"} yet.`,
-    cut: (piece: S, k: S, names: S) =>
-      `Cut each ${piece} into ${k} equal pieces. Now the pieces are ${names}.`,
-    sameAmount: (x: S, y: S) => `So ${x} is the same amount as ${y}. It is only cut smaller.`,
+    cut: (piece: S, k: S, names: S) => `Cut each ${piece} into ${k} equal pieces: ${names}.`,
+    sameAmount: (x: S, y: S) => `So ${x} is the same amount as ${y}, only cut smaller.`,
     addPieces: (x: S, y: S, t: S) => `Now the sizes match. ${x} and ${y} make ${t}.`,
     takePieces: (x: S, y: S, t: S) => `Now the sizes match. ${x} take away ${y} leaves ${t}.`,
     yoursCut: "Now you try. Are the pieces the same size? If not, cut until they match.",
@@ -312,7 +319,8 @@ export const howToEn = {
     subKnow: (whole: S, part: S) => `We know two things: ${whole} at the start, and ${part} gone.`,
     subPicture: (whole: S, part: S) =>
       `The long bar is all ${whole}. The blue part is the ${part} gone.`,
-    subWhy: (s: S) => `The ? is what is left. Take the blue part away from the whole: ${s}.`,
+    subWhy: (s: S) =>
+      `The other part is what is left. Take the blue part away from the whole: ${s}.`,
     subCheck: (s: S) => `Check: put it back. ${s}. That fits the story.`,
     addKnow: (a: S, b: S) => `We know two parts: ${a} at the start, and ${b} more.`,
     addPicture: (a: S, b: S) =>
@@ -331,12 +339,24 @@ export const howToEn = {
     shareAgain: (r: S, n: S) => `Go round again until all ${n} are gone. That is ${r} rounds.`,
     shareWhy: (r: S, who: Who) =>
       `Each round gives each ${who.one} 1. So ${r} rounds means ${r} each.`,
+    // Something is left over.
+    shareUntil: (r: S, left: S, one: boolean) =>
+      `Go round again: ${r} rounds. Now ${left} ${one ? "is" : "are"} left. That is too few for one more round.`,
+    shareLeft: (dealt: S, r: S, left: S, who: Who, one: boolean) =>
+      `We gave out ${dealt}. So each ${who.one} gets ${r}. The ${left} left over ${one ? "stays" : "stay"} in the box.`,
+    shareNear: (k: S, n: S) =>
+      `One round is a jump of ${k}. How many jumps before you go past ${n}?`,
+    shareStop: (at: S, n: S, left: S, one: boolean) =>
+      `You are at ${at}. One more jump goes past ${n}. So ${left} ${one ? "is" : "are"} left over.`,
     shareCheck: (s: S) => `Check: give them all back. ${s}.`,
-    yoursShare: "Now your story. How many does one round use? How many rounds can you make?",
-    yoursLeft: "Not enough for one more round? Stop. Those are left over.",
+    yoursShare: "Now your story. Give everyone 1. That is one round. How many rounds can you make?",
+    yoursLeft:
+      "Now your story. Give everyone 1. That is one round. How many rounds? Too few for one more? Stop: those are left over.",
     upFrom: (part: S, whole: S) => `Start at the ${part} that is gone. How far is it to ${whole}?`,
     onFrom: (a: S, b: S) => `Start at ${a}. We must go ${b} further.`,
     jumpTo: (k: S, to: S) => `Jump ${k}. You land on ${to}.`,
+    /** The same jump again and again, after the first one. */
+    jumpOn: (k: S, stops: S) => `Jump ${k} again each time: ${stops}.`,
     jumpsMake: (s: S) => `Put the jumps together: ${s}.`,
     /** Adding past a ten: 9 + 6 goes to 10 first. */
     otherJump: (all: S, first: S, rest: S, to: S) =>
@@ -354,7 +374,8 @@ export const howToEn = {
     landed: (n: S) => `You landed on ${n}. That is the whole.`,
     yoursTen: "Now your story. Draw a line. Jump to the next ten first.",
     yoursFar: "Now your story. Draw a line. Where do you start? How far must you go?",
-    yoursPast: "Will the next jump go past your number? Stop. What is left is left over.",
+    yoursPast:
+      "Now your story. How big is one jump? Will the next jump go past your number? Stop: the rest is left over.",
     groupJumps: (b: S, a: S) => `Each group is one jump of ${b}. Make ${a} jumps.`,
     shareJumps: (k: S, n: S) => `One round is a jump of ${k}. Jump until you reach ${n}.`,
     countJumps: (r: S, who: Who) => `Count the jumps: ${r}. So each ${who.one} gets ${r}.`,

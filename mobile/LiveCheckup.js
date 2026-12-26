@@ -5,16 +5,29 @@ import { Ionicons } from "@expo/vector-icons";
 import PracticeVisual from "./PracticeVisual";
 import Mascot from "./Mascot";
 import { mascotExpression } from "./mascotAssets";
-const { diagnosticAnswer, checkupView, reasonAskOf, REASON_WORDS } = require("./liveCheckup.cjs");
+const {
+  diagnosticAnswer,
+  checkupView,
+  checkupEnd,
+  reasonAskOf,
+  REASON_WORDS,
+  shortReason,
+} = require("./liveCheckup.cjs");
 
-export function Action({ label, onPress, disabled, selected, primary }) {
+export function Action({ label, onPress, disabled, selected, primary, half }) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: !!disabled, selected: !!selected }}
       disabled={disabled}
       onPress={onPress}
-      style={[s.button, primary && s.primary, selected && s.selected, disabled && s.disabled]}
+      style={[
+        s.button,
+        half && s.half,
+        primary && s.primary,
+        selected && s.selected,
+        disabled && s.disabled,
+      ]}
     >
       <Text style={[s.label, primary && s.white]}>{label}</Text>
     </Pressable>
@@ -107,6 +120,8 @@ export default function LiveCheckup({
   lang,
   buddy,
   onClose,
+  onPractise,
+  onStop = onClose,
   onExpired,
 }) {
   const t = (en, af) => (lang ? af : en);
@@ -117,6 +132,8 @@ export default function LiveCheckup({
   // Decision 271: the reason question after a check-up answer, and whether one was chosen.
   const [ask, setAsk] = useState(null);
   const [thanked, setThanked] = useState(false);
+  // Practice that may not start any more (a rest began since the screen was drawn).
+  const [gone, setGone] = useState(false);
   const lock = useRef(false);
   const alive = useRef(false);
   const expired = useEffectEvent(() => onExpired());
@@ -188,6 +205,33 @@ export default function LiveCheckup({
       }
     }
   };
+  const end = checkupEnd(view, lang);
+  const practise = onPractise && !gone ? end.practise : null;
+  // Practice in the same topic, where "Show me how" teaches. The server asks today's rests again.
+  const begin = async () => {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    try {
+      const r = await api.startPractice(token, topicId, sessionId);
+      if (r?.version !== 1 || typeof r.sessionId !== "string") throw Error("invalid_response");
+      if (alive.current)
+        onPractise({
+          sessionId: r.sessionId,
+          fresh: r.resumed === false,
+          subjectCode: practise.subjectCode,
+        });
+    } catch (e) {
+      if (alive.current) {
+        if (e.message === "unauthorized") onExpired();
+        else if (e.message === "not_available") setGone(true);
+        else setError(e.message);
+      }
+    } finally {
+      lock.current = false;
+      if (alive.current) setBusy(false);
+    }
+  };
   return (
     <View style={s.root}>
       <View style={s.top}>
@@ -229,29 +273,36 @@ export default function LiveCheckup({
       ) : ask ? (
         <View style={s.card} accessibilityLiveRegion="polite">
           <Text style={s.heading}>{why.title}</Text>
-          <Text style={s.body}>{why.intro}</Text>
-          {ask.choices.map((c) => (
-            <Action
-              key={c.code}
-              label={c.label}
-              disabled={busy}
-              onPress={() => chooseReason(c.code)}
-            />
-          ))}
-          <Action label={why.skip} disabled={busy} onPress={() => chooseReason(null)} />
+          <View style={s.pairs}>
+            {ask.choices.map((c) => (
+              <Action
+                key={c.code}
+                half
+                label={shortReason(c, lang)}
+                disabled={busy}
+                onPress={() => chooseReason(c.code)}
+              />
+            ))}
+            <Action half label={why.skip} disabled={busy} onPress={() => chooseReason(null)} />
+          </View>
         </View>
       ) : view.completed ? (
         <View style={s.card}>
           {/* The same for every child: a check-up never says how it went. */}
           <Mascot source={mascotExpression(buddy, "neutral")} style={s.mascot} />
-          <Text style={s.heading}>{t("Thank you for trying!", "Dankie dat jy probeer het!")}</Text>
-          <Text style={s.body}>
-            {t(
-              "Check-up finished. Come back to see your next steps.",
-              "Klaar! Kom terug om jou volgende stappe te sien.",
-            )}
-          </Text>
-          <Action primary label={t("Finish", "Klaar")} onPress={onClose} disabled={busy} />
+          <Text style={s.heading}>{end.title}</Text>
+          {end.lines.map((line) => (
+            <Text key={line} style={s.body}>
+              {line}
+            </Text>
+          ))}
+          {practise && <Action primary label={practise.label} onPress={begin} disabled={busy} />}
+          <Action
+            primary={!practise}
+            label={practise ? end.stop : t("Finish", "Klaar")}
+            onPress={practise ? onStop : onClose}
+            disabled={busy}
+          />
         </View>
       ) : (
         <>
@@ -276,6 +327,8 @@ export const s = StyleSheet.create({
   top: { flexDirection: "row", alignItems: "center", gap: 16 },
   close: { minWidth: 48, minHeight: 48, justifyContent: "center", alignItems: "center" },
   stack: { gap: 14 },
+  pairs: { flexDirection: "row", flexWrap: "wrap", gap: 10, justifyContent: "space-between" },
+  half: { width: "48%" },
   card: { backgroundColor: "white", padding: 20, borderRadius: 22, gap: 16 },
   heading: {
     fontFamily: "NunitoSans_800ExtraBold",

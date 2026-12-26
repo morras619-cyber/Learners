@@ -31,24 +31,24 @@ export const invitationsEn: InvitationLibrary = {
       ],
       middle: [
         {
-          hook: "I kept our place. Shall we see what comes next?",
-          purpose: (t) => `Carry on where you stopped: ${t}.`,
+          hook: "I kept our place.",
+          purpose: (t) => `Carry on with ${t}.`,
           action: "Carry on",
         },
         {
           hook: "Your work is just as you left it.",
-          purpose: (t) => `Go on with ${t} from where you stopped.`,
+          purpose: (t) => `Go on with ${t}.`,
           action: "Carry on",
         },
       ],
       senior: [
         {
-          hook: "Your work on this is saved. Would you like to go on?",
-          purpose: (t) => `Continue with ${t} from where you stopped.`,
+          hook: "Your work is saved. Would you like to go on?",
+          purpose: (t) => `Continue with ${t}.`,
           action: "Continue",
         },
         {
-          hook: "You have already made a start. Where does it lead?",
+          hook: "You have already made a start.",
           purpose: (t) => `Continue your work on ${t}.`,
           action: "Continue",
         },
@@ -70,24 +70,24 @@ export const invitationsEn: InvitationLibrary = {
       middle: [
         {
           hook: "I'm curious how you think about this.",
-          purpose: (t) => `A few questions about ${t}, so I know what we can do next.`,
+          purpose: (t) => `A few questions about ${t}.`,
           action: "Let's find out",
         },
         {
-          hook: "What do you already know? Let's find out together.",
-          purpose: (t) => `A few questions about ${t}. Just show me what you think.`,
+          hook: "What do you already know?",
+          purpose: (t) => `Some questions about ${t}.`,
           action: "Start",
         },
       ],
       senior: [
         {
-          hook: "I'd like to see how you think about this.",
-          purpose: (t) => `A few questions about ${t}, to decide what comes next.`,
+          hook: "I'd like to see how you think.",
+          purpose: (t) => `A few questions about ${t}.`,
           action: "Start",
         },
         {
-          hook: "What do you already know about this? Let's take a look.",
-          purpose: (t) => `A few questions about ${t}, in your own way.`,
+          hook: "What do you already know about this?",
+          purpose: (t) => `Some questions about ${t}.`,
           action: "Start",
         },
       ],
@@ -108,24 +108,24 @@ export const invitationsEn: InvitationLibrary = {
       middle: [
         {
           hook: "Have you ever wondered why this works?",
-          purpose: (t) => `We go through ${t} step by step.`,
+          purpose: (t) => `Learn about ${t}.`,
           action: "Show me",
         },
         {
-          hook: "Let's see how this works, one step at a time.",
+          hook: "Let's see how this works.",
           purpose: (t) => `Learn about ${t} with me.`,
           action: "Let's learn",
         },
       ],
       senior: [
         {
-          hook: "When you know why a method works, it becomes your own.",
-          purpose: (t) => `Learn about ${t}, one step at a time.`,
+          hook: "Know why it works, and it becomes your own.",
+          purpose: (t) => `Learn about ${t}.`,
           action: "Start learning",
         },
         {
-          hook: "Let's take this apart and see how it works.",
-          purpose: (t) => `Work through ${t} with explanations.`,
+          hook: "Let's take this apart.",
+          purpose: (t) => `Work through ${t}.`,
           action: "Start learning",
         },
       ],
@@ -145,8 +145,8 @@ export const invitationsEn: InvitationLibrary = {
       ],
       middle: [
         {
-          hook: "This time you lead and I watch quietly.",
-          purpose: (t) => `A few questions to try on your own: ${t}.`,
+          hook: "This time you lead.",
+          purpose: (t) => `Try ${t} on your own.`,
           action: "I'll try",
         },
         {
@@ -162,7 +162,7 @@ export const invitationsEn: InvitationLibrary = {
           action: "I'll try it",
         },
         {
-          hook: "Take your time and try it your own way.",
+          hook: "Try it your own way.",
           purpose: (t) => `Work on ${t} on your own.`,
           action: "I'll try it",
         },
@@ -183,25 +183,25 @@ export const invitationsEn: InvitationLibrary = {
       ],
       middle: [
         {
-          hook: "We did this a while ago. What do you still remember?",
+          hook: "What do you still remember?",
           purpose: (t) => `A few questions about ${t}.`,
           action: "Let's see",
         },
         {
-          hook: "Some things stay in your head. Is this one of them?",
-          purpose: (t) => `See what you still remember about ${t}.`,
+          hook: "Did this stay in your head?",
+          purpose: (t) => `Think back to ${t}.`,
           action: "Let's see",
         },
       ],
       senior: [
         {
-          hook: "It has been a while. What do you still remember?",
+          hook: "What do you still remember?",
           purpose: (t) => `A few questions about ${t}.`,
           action: "Let's see",
         },
         {
-          hook: "What comes to mind when you think back to this?",
-          purpose: (t) => `See what you still remember about ${t}.`,
+          hook: "What comes to mind when you think back?",
+          purpose: (t) => `Think back to ${t}.`,
           action: "Let's see",
         },
       ],
@@ -221,7 +221,7 @@ export const invitationsEn: InvitationLibrary = {
       ],
       middle: [
         {
-          hook: "This one looks different. What would you do with it?",
+          hook: "This one looks different.",
           purpose: (_, s) => `Questions that may look different, in ${s}.`,
           action: "I'll try",
         },
@@ -233,7 +233,7 @@ export const invitationsEn: InvitationLibrary = {
       ],
       senior: [
         {
-          hook: "These questions may look different at first. Where would you begin?",
+          hook: "Where would you begin with this?",
           purpose: (_, s) => `Questions in ${s} to think through yourself.`,
           action: "I'll try it",
         },
@@ -260,23 +260,23 @@ export const invitationsEn: InvitationLibrary = {
       middle: [
         {
           hook: "Shall we practise a little together?",
-          purpose: (t) => `Practise ${t} with a few questions.`,
+          purpose: (t) => `Practise ${t}.`,
           action: "Practise",
         },
         {
-          hook: "Trying is how we find out. Want to try a few?",
+          hook: "Want to try a few?",
           purpose: (t) => `A round of practice on ${t}.`,
           action: "Practise",
         },
       ],
       senior: [
         {
-          hook: "Want to work on this at your own pace?",
-          purpose: (t) => `Work through some questions on ${t}.`,
+          hook: "Want to work at your own pace?",
+          purpose: (t) => `Some questions on ${t}.`,
           action: "Practise",
         },
         {
-          hook: "Here you can try out your own way of doing it.",
+          hook: "Try out your own way of doing it.",
           purpose: (t) => `A round of practice on ${t}.`,
           action: "Practise",
         },
@@ -299,25 +299,25 @@ export const invitationsEn: InvitationLibrary = {
       ],
       middle: [
         {
-          hook: "There's a test on your calendar. Shall we get ready together?",
-          purpose: (t, s) => `For your ${s} test: practise ${t}.`,
+          hook: "There's a test on your calendar.",
+          purpose: (t, s) => `For your ${s} test: ${t}.`,
           action: "Let's practise",
         },
         {
-          hook: "One topic at a time is a good way to get ready.",
-          purpose: (t, s) => `One topic for your ${s} test: ${t}.`,
+          hook: "Let's get ready, one topic at a time.",
+          purpose: (t, s) => `For your ${s} test: practise ${t}.`,
           action: "Let's practise",
         },
       ],
       senior: [
         {
-          hook: "You have a test on your calendar. Where would you like to start?",
-          purpose: (t, s) => `Prepare for your ${s} test: ${t}.`,
+          hook: "There is a test on your calendar.",
+          purpose: (t, s) => `Prepare for ${s}: ${t}.`,
           action: "Prepare",
         },
         {
-          hook: "One topic at a time is a good way to prepare.",
-          purpose: (t, s) => `For your ${s} test, work on ${t}.`,
+          hook: "Prepare one topic at a time.",
+          purpose: (t, s) => `For your ${s} test: ${t}.`,
           action: "Prepare",
         },
       ],
@@ -337,20 +337,20 @@ export const invitationsEn: InvitationLibrary = {
       ],
       middle: [
         {
-          hook: "I wonder what you will notice first in here.",
+          hook: "What will you notice first?",
           purpose: (t) => `Have a look at ${t}.`,
           action: "Let's look",
         },
         {
           hook: "Do you feel like finding something out?",
-          purpose: (t) => `Explore ${t} and see what you think.`,
+          purpose: (t) => `Explore ${t}.`,
           action: "Let's explore",
         },
       ],
       senior: [
         {
-          hook: "Are you curious what this topic is about?",
-          purpose: (t) => `Have a look at ${t}. No preparation needed.`,
+          hook: "Are you curious what this is about?",
+          purpose: (t) => `Have a look at ${t}.`,
           action: "Take a look",
         },
         {

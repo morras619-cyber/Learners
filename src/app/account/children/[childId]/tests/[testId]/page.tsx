@@ -7,8 +7,10 @@ import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
 import type { Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
+import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { formatDay, formatTime } from "@/dashboard/format";
 import { practiceTestReport } from "@/exams/practice-test";
+import { draftThinkingMix } from "@/exams/thinking-mix";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
@@ -137,7 +139,15 @@ async function Report({
     throw e;
   });
   if (!r) notFound();
-  const { child, test } = r;
+  const { child, test, exam } = r;
+  const x = practiceExamMessagesFor(language);
+  const { intelligentHome, allowDraftContent } = getConfig();
+  const paperMarks = r.asked.reduce((s, a) => s + a.marks, 0);
+  // LE4.07: draft thinking levels, only for a practice exam and only where drafts may be shown.
+  const thinking =
+    exam && intelligentHome && allowDraftContent
+      ? await draftThinkingMix(getDb(), r.blueprintId, r.asked)
+      : null;
   const name = child.nickname;
   const waiting = r.answers.filter((a) => a.markedBy === "waiting");
   return (
@@ -147,8 +157,8 @@ async function Report({
       {notice === "bad" && <Alert kind="error">{t.bad}</Alert>}
       <section className="flex flex-col gap-1" aria-labelledby="mark">
         <h2 id="mark" className="text-xl font-bold">
-          {test.eventTitle ?? test.subjectName} · {formatDay(test.startedAt, new Date(), language)}{" "}
-          {formatTime(test.startedAt)}
+          {exam ? x.name(exam.term) : (test.eventTitle ?? test.subjectName)} ·{" "}
+          {formatDay(test.startedAt, new Date(), language)} {formatTime(test.startedAt)}
         </h2>
         <p className="text-base">
           {test.subjectName}
@@ -180,6 +190,76 @@ async function Report({
           </p>
         )}
       </section>
+
+      {exam && (
+        <section
+          className="flex flex-col gap-2 text-base"
+          aria-labelledby="this-exam"
+          data-testid="exam-report"
+        >
+          <h2 id="this-exam" className="text-xl font-bold">
+            {x.parent.about}
+          </h2>
+          <p>
+            {x.covers(exam.covers)}.{" "}
+            {exam.notAsked.length + r.missingTopics.length > 0 && x.notEveryTopic}{" "}
+            {exam.schoolMarks > paperMarks && x.parent.shorter(paperMarks, exam.schoolMarks)}
+          </p>
+          <p>
+            {x.parent.notTheSchools} {x.parent.notCompared}
+          </p>
+          {exam.notAsked.length > 0 && (
+            <div data-testid="not-asked">
+              <p>{x.parent.notAsked}</p>
+              <ul className="list-disc pl-5">
+                {exam.notAsked.map((title) => (
+                  <li key={title}>{title}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {exam.leftOut && <p>{x.parent.leftOut}</p>}
+          {exam.otherTermSections.length > 0 && (
+            <p>
+              {x.parent.otherTerms} {exam.otherTermSections.join("; ")}.
+            </p>
+          )}
+          {exam.missingSections.length > 0 && (
+            <p>
+              {x.parent.missing} {exam.missingSections.join("; ")}.
+            </p>
+          )}
+          {exam.sections.length > 1 && (
+            <>
+              <h3 className="font-bold">{x.parent.sections}</h3>
+              <ul className="list-disc pl-5">
+                {exam.sections.map((s) => (
+                  <li key={s.title}>
+                    {s.title} {x.parent.ofSchool(s.schoolMarks)}:{" "}
+                    <strong>{marks(s.marksAwarded, s.marksChecked)}</strong>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {thinking && (
+            <div data-testid="thinking-mix" className="flex flex-col gap-1">
+              <h3 className="font-bold">{x.parent.thinking}</h3>
+              <ul className="list-disc pl-5">
+                {thinking.levels.map((l) => (
+                  <li key={l.label.en}>
+                    {l.label[language]}: {x.parent.wanted(l.marks, thinking.total, l.wantedMarks)}
+                  </li>
+                ))}
+                {thinking.notPlaced > 0 && (
+                  <li>{x.parent.notPlaced(thinking.notPlaced, thinking.total)}</li>
+                )}
+              </ul>
+              <p className="text-sm text-zinc-700">{x.parent.thinkingNote}</p>
+            </div>
+          )}
+        </section>
+      )}
 
       <section className="flex flex-col gap-2" aria-labelledby="per-topic">
         <h2 id="per-topic" className="text-xl font-bold">
@@ -250,7 +330,7 @@ async function Report({
           </h2>
           {r.onPaper.length > 0 && (
             <>
-              <p className="text-base">{t.onPaper}</p>
+              <p className="text-base">{r.exam ? x.parent.onPaper : t.onPaper}</p>
               <ul className="list-disc pl-5 text-base">
                 {r.onPaper.map((x) => (
                   <li key={x}>{x}</li>
@@ -260,7 +340,7 @@ async function Report({
           )}
           {r.missingTopics.length > 0 && (
             <>
-              <p className="text-base">{t.noQuestions}</p>
+              <p className="text-base">{exam ? x.parent.missingTopics : t.noQuestions}</p>
               <ul className="list-disc pl-5 text-base">
                 {r.missingTopics.map((x) => (
                   <li key={x}>{x}</li>

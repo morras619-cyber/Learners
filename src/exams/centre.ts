@@ -9,8 +9,7 @@
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
 import { heldObjectives } from "@/learning/planner/held-objectives";
-import { heldTopics, testPracticeHeld } from "@/learning/planner/test-holds";
-import { tutorStepInTopic } from "@/learning/tutor";
+import { testPracticeHeld } from "@/learning/planner/test-holds";
 import { TOPIC_KINDS, childCalendar, addDays, todayInSA } from "@/lib/calendar";
 import { topicsWithPracticeQuestions } from "@/practice/session";
 import { WRITTEN_MIN_GRADE } from "@/questions/written";
@@ -21,21 +20,18 @@ import {
   startPracticeTest,
   testScope,
 } from "./practice-test";
+import { examBlueprint, examChoices, startExam } from "./practice-exam";
+import { restingTopics } from "./resting";
 
 type Learner = Parameters<typeof startPracticeTest>[1];
 type Opts = { allowDraftContent: boolean; now?: Date };
 
-/** How far ahead recorded tests are listed (as far as the child's calendar shows). */
+/** How far ahead recorded tests are listed: four weeks (the child's calendar shows eight). */
 export const COMING_DAYS = 28;
 
 /** Younger children practise the topics: a test they start themselves begins in Grade 4. */
 export const canChooseTest = (learner: { gradeNumber: number }) =>
   learner.gradeNumber >= WRITTEN_MIN_GRADE;
-
-const held = (db: Db, learner: Learner, topicIds: string[], opts: Opts) =>
-  heldTopics(topicIds, (topicId, pausedOut) =>
-    tutorStepInTopic(db, learner, topicId, { ...opts, pausedOut }),
-  );
 
 /** The front page: recorded tests, tests to carry on with, every subject, finished tests. */
 export async function examCentre(db: Db, learner: Learner, opts: Opts) {
@@ -46,7 +42,7 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     subjectsForGrade(db, learnerOptions(learner, opts.allowDraftContent)),
   ]);
   const recorded = calendar.filter((e) => TOPIC_KINDS.includes(e.kind) && !e.done);
-  const resting = await held(
+  const resting = await restingTopics(
     db,
     learner,
     [
@@ -78,6 +74,9 @@ export async function examCentre(db: Db, learner: Learner, opts: Opts) {
     coming,
     carryOn: mine.carryOn.filter(
       (t) =>
+        // A practice exam of the child's grade now, not of last year's.
+        (t.examTerm === null ||
+          t.blueprintId === examBlueprint(t.subjectCode, learner.gradeNumber, t.examTerm)?.id) &&
         !t.topicIds.some((id) => resting.has(id)) &&
         !t.leftObjectiveIds.some((id) => waiting.has(id)),
     ),
@@ -103,10 +102,12 @@ export async function examTopics(db: Db, learner: Learner, subjectCode: string, 
     opts.allowDraftContent,
     await heldObjectives(db, learner, ids, opts.now),
   );
-  const resting = await held(db, learner, [...askable], opts);
+  const resting = await restingTopics(db, learner, [...askable], opts);
   return {
     subject: data.subject,
     showsDraft: data.showsDraft,
+    /** LE4.02: the practice exams of this subject (none unless drafts may be shown). */
+    exams: examChoices(learner, data.subject.code, opts),
     terms: data.terms
       .map((t) => ({
         ...t,
@@ -131,7 +132,7 @@ export async function startChosen(
   return testId ? { ok: true, testId } : { ok: false, reason: "nothing" };
 }
 
-/** Another test on the same topics as one of the child's own Exam Centre tests. */
+/** Another test on the same topics (or another practice exam of the same kind) as the child's own. */
 export async function startAnother(
   db: Db,
   learner: Learner,
@@ -140,5 +141,12 @@ export async function startAnother(
 ): Promise<(StartResult & { subjectCode: string }) | null> {
   const scope = await testScope(db, learner.id, testId);
   if (!scope) return null;
+  if (scope.examTerm !== null) {
+    const id = await startExam(db, learner, scope.subjectCode, scope.examTerm, opts);
+    const { subjectCode } = scope;
+    return id
+      ? { ok: true, testId: id, subjectCode }
+      : { ok: false, reason: "nothing", subjectCode };
+  }
   return { ...(await startChosen(db, learner, scope, opts)), subjectCode: scope.subjectCode };
 }

@@ -8,7 +8,7 @@ Made by `scripts/review/le5-review-times.ts` from the app's own code; do not edi
 
 - **Used now** says if children meet the number with the normal settings.
 - **Approved by** gives the decision number (FD) if there is one, or the plan the founder approved. "No recorded approval" means that no record was found that names this number. It does not mean that the number is wrong.
-- There are 91 lines. 40 of them have no recorded approval.
+- There are 93 lines. 42 of them have no recorded approval.
 - No teacher has approved any of these numbers yet.
 
 ## 1. Memory checks: does the child still know it later?
@@ -118,10 +118,12 @@ Made by `scripts/review/le5-review-times.ts` from the app's own code; do not edi
 | The full practice test is planned at least this long before the school test, when it can be. | **2 days** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `REHEARSAL_DAYS_BEFORE` | `src/lib/study-plan.ts` |
 | The short "Where are we?" check is only offered when the test was added at least this long before. | **5 days** | Yes | No recorded approval | `CHECK_MIN_NOTICE_DAYS` | `src/exams/practice-test.ts` |
 | It is offered until this long before the test. | **3 days** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `CHECK_OFFER_UNTIL_DAYS` | `src/exams/practice-test.ts` |
-| How long that check is, Grades 1-3 / 4-7. | **6 / 10 questions** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `CHECK_LENGTH` | `src/exams/practice-test.ts` |
-| The most in one practice test. | **20 questions** | Yes | No recorded approval found; the code calls it approved; question 410 asks if a practice exam may be longer | `TEST_LENGTH` | `src/exams/practice-test.ts` |
-| The most answers in one test that wait for a parent to mark. | **8 answers** | Yes | No recorded approval found; the code calls it approved | `MAX_PARENT_CHECKS` | `src/exams/practice-test.ts` |
+| How long that check is, Grades 1-3 / 4-7. | **6 / 10 questions** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `CHECK_LENGTH` | `src/exams/limits.ts` |
+| The most in one practice test or practice exam. | **20 questions** | Yes | No recorded approval found; the code calls it approved; question 410 asks if a practice exam may be longer | `TEST_LENGTH` | `src/exams/limits.ts` |
+| The most answers in one test that wait for a parent to mark. | **8 answers** | Yes | No recorded approval found; the code calls it approved | `MAX_PARENT_CHECKS` | `src/exams/limits.ts` |
+| A practice exam the child began can be carried on this long. | **14 days** | Only with `INTELLIGENT_HOME` | No recorded approval | `CARRY_ON_MS` | `src/exams/practice-exam.ts` |
 | An unfinished practice test is offered to carry on this long. Written again, without a name of its own. | **14 days** | Yes | No recorded approval | `twoWeeksAgo` | `src/exams/practice-test.ts` |
+| An opened practice exam with no answer yet opens again, not a new one. | **24 hours** | Only with `INTELLIGENT_HOME` | No recorded approval | `REUSE_MS` | `src/exams/practice-exam.ts` |
 | When the parent's card calls a topic "Ready", and how much practice is needed before it says anything. | **70%, 2 sessions** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `RULES.readyTestShare, minSessions` | `src/exams/readiness.ts` |
 | The parent's home page shows a card for tests this near. | **14 days** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `CARD_DAYS` | `src/exams/ready.ts` |
 | The Exam Centre lists tests this far ahead. | **28 days** | Only with `INTELLIGENT_HOME` | No recorded approval | `COMING_DAYS` | `src/exams/centre.ts` |
@@ -172,16 +174,18 @@ Findings only. Nothing was changed.
 
 **Different times to carry on**
 
-6. An unfinished practice round on the phone can be carried on for 7 days, a practice test for 14 days.
+6. An unfinished practice round on the phone can be carried on for 7 days, a practice test or exam for 14 days.
 
 **The same number written twice (they agree today, but one could change alone)**
 
 7. The re-check has 5 questions: `RETEST_LENGTH` and `RULES.recheck.questions`.
 8. 8 weeks ahead: `WEEKS_AHEAD` and `TESTS_AHEAD_DAYS` (56 days).
+9. 14 days to carry on a test: `CARRY_ON_MS` in `src/exams/practice-exam.ts` and a bare number in `src/exams/practice-test.ts`.
+10. The most questions (20), and answers for a parent to mark (8), in a test: `src/exams/limits.ts` and `src/exams/exam-format.draft.json`.
 
 **One old number that can confuse**
 
-9. The rules for guided lessons hold two values for the second memory check: 14 days (old, simulation only) and 21 days (used).
+11. The rules for guided lessons hold two values for the second memory check: 14 days (old, simulation only) and 21 days (used).
 
 **Already shared, so no problem:** the 14-day rest is one number that lessons, practice and practice tests all read.
 

@@ -226,13 +226,26 @@ describe("extra practice on the phone, before and after a stop", () => {
     expect(await test()).toMatchObject({ testId: t1.testId, resumed: true });
     expect(await memory()).toMatchObject({ sessionId: m1.sessionId, resumed: true });
     expect(await openTest()).toBe(t1.testId);
-    expect(await openIds()).toContain(m1.sessionId);
+    // The Pizza Shop's check waits in the same way as on the website.
+    const row = await db.practiceSession.findUniqueOrThrow({ where: { id: m1.sessionId } });
+    const shop = await db.practiceSession.create({
+      data: {
+        learnerProfileId: k.childId,
+        topicId: row.topicId,
+        kind: "practice",
+        activity: "game_check",
+        plan: row.plan as object,
+      },
+    });
+    expect(await openIds()).toEqual(expect.arrayContaining([m1.sessionId, shop.id]));
 
     const stopped = await journeyStop(post(k.token, {}), {
       params: Promise.resolve({ sessionId: k.sessionId }),
     });
     expect(stopped.status).toBe(200);
     expect(await openTest()).toBeNull();
+    expect(await openIds()).not.toContain(shop.id);
+    await db.practiceSession.delete({ where: { id: shop.id } });
     // Also when the parent has since put another topic on the calendar entry: the unfinished test
     // still asks what it was built from.
     const other = await db.topic.findFirstOrThrow({

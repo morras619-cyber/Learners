@@ -180,6 +180,8 @@ export default function LiveTutor({
         buddy={buddy}
         onExpired={onExpired}
         onClose={finished}
+        onStop={onClose}
+        onPractise={(round) => setOpen({ kind: "round", ...round })}
       />
     );
   if (open?.kind === "round")

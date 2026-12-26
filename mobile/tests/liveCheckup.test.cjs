@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { diagnosticAnswer, checkupView } = require("../liveCheckup.cjs");
+const { diagnosticAnswer, checkupView, checkupEnd } = require("../liveCheckup.cjs");
 test("diagnostic choices use server keys, never option positions", () => {
   const q = { type: "multiple_choice", choices: [{ key: "yes", label: "Yes" }] };
   assert.deepEqual(diagnosticAnswer(q, "yes"), { answer: "yes" });
@@ -36,4 +36,20 @@ test("check-up view accepts server follow-ups and rejects foreign or teaching se
     checkupView({ ...data, completed: true, index: 14, current: null }, "s", "t").completed,
     true,
   );
+});
+test("the end of a check-up uses the server's words and leads on to practice only when offered", () => {
+  const view = {
+    end: { title: "Check-up finished!", lines: ["Thank you! Your answers help me teach you."] },
+    practise: { label: "Now practise: Fractions", subjectCode: "MATH" },
+  };
+  assert.deepEqual(checkupEnd(view, 0), { ...view.end, practise: view.practise, stop: "Stop for now" });
+  assert.equal(checkupEnd({ ...view, practise: undefined }, 0).practise, null);
+  assert.equal(checkupEnd({ practise: { label: "" } }, 1).practise, null);
+  // An older server: no words about how it went, and no promise.
+  assert.deepEqual(checkupEnd({}, 1), {
+    title: "Klaar!",
+    lines: [],
+    practise: null,
+    stop: "Stop vir eers",
+  });
 });

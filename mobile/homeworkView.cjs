@@ -68,6 +68,14 @@ const markView = (d) =>
     d,
   );
 
+/** The button back to what is still open (null: only the kind words). Older servers send none. */
+const OPEN_KINDS = ["checkup", "step", "journey", "practice", "test"];
+const openDoor = (d) => {
+  const o = refused(d) ? d.open : null;
+  if (!o || !OPEN_KINDS.includes(o.kind) || !text(o.id) || !text(o.label)) return null;
+  return o.kind === "test" || text(o.topicId) ? o : null;
+};
+
 /** A sign tapped into the sum where the child is typing. */
 function insertSign(value, at, sign, max) {
   const { start = value.length, end = start } = at || {};
@@ -95,6 +103,7 @@ module.exports = {
   readView,
   exampleView,
   markView,
+  openDoor,
   insertSign,
   BOXES,
   answerText,

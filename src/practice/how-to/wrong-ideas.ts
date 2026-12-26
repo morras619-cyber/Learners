@@ -26,10 +26,11 @@ export type Why =
   | "later" // these differ too, but a bigger place already decides
   | "countUp" // the other digit
   | "half" // the other end of the line
-  | "notNext"; // another number in the row
+  | "notNext" // another number in the row
+  | "otherBar"; // another bar in the graph
 
-/** `n` and `m`: numbers the reply needs. */
-export type Option = { text: string; why?: Why; n?: string; m?: string };
+/** `n` and `m`: numbers the reply needs. `tip`: a whole sentence of the lesson itself, in the child's language. */
+export type Option = { text: string; why?: Why; n?: string; m?: string; tip?: string };
 
 type Op = "+" | "−" | "×" | "÷";
 const NUM = "R?(?:\\d{1,3}(?:[ \\u00a0]\\d{3})+|\\d+)";

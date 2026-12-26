@@ -11,7 +11,7 @@ import { getDb } from "@/db/client";
 import { parentWords } from "@/i18n/parent";
 import { addDays, familyCalendar, formatDay } from "@/lib/calendar";
 import { EventLine } from "./EventLine";
-import { activeSchoolPeriod } from "@/lib/school-period";
+import { activeSchoolPeriod } from "@/lib/day-kind";
 import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 

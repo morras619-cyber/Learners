@@ -2,7 +2,17 @@
  * Check-ups, the evidence rules and the parent report, against the test database with the
  * real curriculum and the Grade 6 fractions check-up content.
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 import { DIAGNOSTIC_FILES, seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -744,6 +754,10 @@ describe("evidence and the parent report", () => {
   });
 
   it("follows the steps: lesson, hints, on my own, then a retest the next day, and shows the change", async () => {
+    // A fixed row of "random" questions. By chance a child can get a question she has already seen,
+    // which rightly counts for less and leaves her below "strong"; that is not this test's subject.
+    const chance = vi.spyOn(Math, "random").mockImplementation(seededRng(11));
+    onTestFinished(() => chance.mockRestore());
     const child = await makeChild();
     const wrongOnEquiv = (it: Item): How =>
       it.skillCode === "FR6-EQUIV" || it.skillCode === "FR5-EQUIV" ? "wrong" : "right";

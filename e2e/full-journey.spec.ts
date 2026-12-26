@@ -12,7 +12,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, logIn, seesStudyPlan, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 const URL_ = process.env.FULL_JOURNEY_URL;
 const SHOTS = process.env.FULL_JOURNEY_SHOTS;
@@ -32,7 +32,9 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
 }
 const words = async (page: Page) => {
-  await expect(page.getByText(/^(Loading|Laai tans)/).filter({ visible: true })).toHaveCount(0);
+  await expect(
+    page.getByText(/^(Loading|Laai tans|\.\.\.$)/).filter({ visible: true }),
+  ).toHaveCount(0);
   return (await page.locator("main").filter({ visible: true }).first().innerText()).replace(
     /\s+/g,
     " ",
@@ -132,10 +134,19 @@ for (const name of NAMES) {
     // A skill resting after a request is not offered again, on the home or as "I can do this".
     const progress = await page.goto("/kids/progress").then(() => words(page));
     await shot(page, `${name}-child-progress`);
-    const sum = progress.split("Adding and taking away fractions")[1] ?? "";
-    if (name === "Zinzi") expect(sum.trim()).toMatch(/^★ I can do this on my own/);
-    if (["Bongi", "Marike", "Hanna"].includes(name))
-      expect(sum.trim()).toMatch(/^✎ I'm still learning this/);
+    // The state is the heading above the topics it is true for: the last one before this topic.
+    const [above, found] = progress.split("Adding and taking away fractions");
+    const state = above
+      .match(/★ I can do this on my own|✎ I'm still learning this|\? We don't know yet/g)
+      ?.at(-1);
+    if (name === "Zinzi") {
+      expect(found).toBeDefined();
+      expect(state).toBe("★ I can do this on my own");
+    }
+    if (["Bongi", "Marike", "Hanna"].includes(name)) {
+      expect(found).toBeDefined();
+      expect(state).toBe("✎ I'm still learning this");
+    }
     expect(progress).not.toMatch(/\d+ ?%|\d+ of \d+/);
   });
 }
@@ -185,8 +196,7 @@ test("one connected day: Bongi's teaching, calendar, plan and Exam Centre", asyn
   // My Calendar: the test the parent recorded, and one study plan that prepares for it.
   await page.goto("/kids/calendar");
   await expect(page.getByText("Fractions test").filter({ visible: true }).first()).toBeVisible();
-  const study = page.getByTestId("calendar-study").filter({ visible: true });
-  await expect(study.getByText("The plan changes by itself.")).toBeVisible();
+  await seesStudyPlan(page);
   await shot(page, "day-4-my-calendar");
 
   // Exam Centre: a practice test on his own topics, calm, no hints, no result until the end.
@@ -216,7 +226,9 @@ test("Hanna's topic rests after the request: the Exam Centre does not test it", 
   await page.goto("/kids/exams/MATH");
   await expect(page.getByRole("checkbox").first()).toBeVisible();
   // Asked for a grown-up less than 14 days ago, so fractions rest; everything else is open.
-  await expect(page.getByRole("checkbox", { name: /Decimal fractions/ })).toBeVisible();
-  await expect(page.getByRole("checkbox", { name: /Common fractions/ })).toHaveCount(0);
+  // One term is open at a time, so closed terms count too.
+  const topic = (name: RegExp) => page.getByRole("checkbox", { name, includeHidden: true });
+  expect(await topic(/Decimal fractions/).count()).toBeGreaterThan(0);
+  await expect(topic(/Common fractions/)).toHaveCount(0);
   await shot(page, "hold-exam-centre");
 });

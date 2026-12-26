@@ -7,6 +7,7 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import {
   answeredResult,
+  helpedResult,
   startPractice,
   submitAnswer,
   submitHelp,
@@ -14,7 +15,8 @@ import {
   type Explained,
   type HelpResult,
 } from "@/practice/session";
-import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
+import { withFairTwins } from "@/practice/fair-twin";
+import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startPuzzles, startQuick } from "@/practice/activities";
@@ -93,15 +95,22 @@ async function ownSteps(learnerId: string, at: At, r: AnswerResult | HelpResult)
   return { ...(await teach(r)), help };
 }
 
-/** After a mistake a new question may come: is there a word lesson for it? (Draft lessons only.) */
-type WithLesson<T> = T & { twinLesson?: boolean };
+/**
+ * After a first mistake: how to start (from the draft lesson for this question). After a second one
+ * a new question comes: is there a word lesson for it? (Draft lessons only.)
+ */
+type WithLesson<T> = T & { twinLesson?: boolean; firstMove?: string | null };
 async function withLesson<T extends AnswerResult | HelpResult>(
   learnerId: string,
   at: At,
   r: T,
 ): Promise<WithLesson<T>> {
-  if (!r.ok || r.help?.step !== "twin") return r;
-  const drafts = getConfig().allowDraftContent;
+  if (!r.ok || !r.help) return r;
+  const { allowDraftContent: drafts, intelligentHome } = getConfig();
+  if (r.help.step === "again")
+    return intelligentHome
+      ? { ...r, firstMove: await firstMoveFor(getDb(), learnerId, at.sessionId, { drafts }) }
+      : r;
   return {
     ...r,
     twinLesson: await wordLessonOffered(getDb(), learnerId, at.sessionId, { drafts }),
@@ -115,7 +124,11 @@ export async function answerAction(
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitAnswer checks the session belongs to THIS child.
-  const r = await submitAnswer(getDb(), learner.id, parsed.data);
+  const r = await submitAnswer(
+    await withFairTwins(getDb(), learner.id, parsed.data),
+    learner.id,
+    parsed.data,
+  );
   const { sessionId, index, answer, resend } = parsed.data;
   // Refused: it is on record already, or the round ended with it.
   if (resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
@@ -149,6 +162,7 @@ const HelpInput = z.object({
   step: z.enum(["again", "twin"]),
   answer: z.string().max(50).optional(),
   gaveUp: z.boolean().optional(),
+  resend: z.boolean().optional(),
 });
 
 /** Stage 49a: a try after help, or "Show me the answer". */
@@ -159,6 +173,12 @@ export async function helpAction(
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitHelp checks the session belongs to THIS child and that this help step is open.
-  const r = await submitHelp(getDb(), learner.id, parsed.data);
+  const r = await submitHelp(
+    await withFairTwins(getDb(), learner.id, parsed.data),
+    learner.id,
+    parsed.data,
+  );
+  if (parsed.data.resend && !r.ok && r.reason === "already_answered")
+    return ownSteps(learner.id, parsed.data, await helpedResult(getDb(), learner.id, parsed.data));
   return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));
 }

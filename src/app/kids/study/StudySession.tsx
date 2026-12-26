@@ -7,7 +7,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BookIcon, Check, Chevron, SubjectIcon } from "@/components/kids/icons";
-import { displayTitle } from "@/components/kids/title";
 import {
   BTN_CHECK,
   BTN_PRIMARY,
@@ -35,25 +34,27 @@ function TopicCard({
   bookLabel,
   sketch = false,
   index = 0,
+  name,
 }: {
   topic: PlanTopic;
   subjectCode: string;
   bookLabel: string;
   sketch?: boolean;
   index?: number;
+  name: (title: string) => string;
 }) {
   if (sketch) {
     // A topic to practise is a pinned sticky note; school-book revision is a plain card.
     return topic.practise ? (
       <StickyNote index={index} href={`/kids/topics/${topic.id}`}>
-        <strong>{displayTitle(topic.title)}</strong>
+        <strong>{name(topic.title)}</strong>
       </StickyNote>
     ) : (
       <div className={`${sk.card} flex items-center gap-3 text-left`}>
         <BookIcon className="h-8 w-8 shrink-0" />
         <span>
           <span className="block text-sm font-bold opacity-70">{bookLabel}</span>
-          <strong>{displayTitle(topic.title)}</strong>
+          <strong>{name(topic.title)}</strong>
         </span>
       </div>
     );
@@ -66,7 +67,7 @@ function TopicCard({
         </IconTile>
         <span className="flex-1">
           <span className="block text-base font-semibold text-zinc-500">{bookLabel}</span>
-          {displayTitle(topic.title)}
+          {name(topic.title)}
         </span>
       </div>
     );
@@ -76,7 +77,7 @@ function TopicCard({
       <IconTile>
         <SubjectIcon code={subjectCode} className="h-9 w-9" />
       </IconTile>
-      <span className="flex-1">{displayTitle(topic.title)}</span>
+      <span className="flex-1">{name(topic.title)}</span>
       <Chevron className="h-6 w-6 text-zinc-400" />
     </Link>
   );
@@ -96,11 +97,14 @@ export function StudySession({
   offers: { canTest, check },
   m,
   sketch,
+  name,
 }: {
   data: Today;
   offers: TestOffer;
   m: Messages;
   sketch: boolean;
+  /** A topic's name as this child reads it. */
+  name: (title: string) => string;
 }) {
   const t = m.study;
   const primary = sketch ? sk.go : BTN_PRIMARY;
@@ -109,7 +113,14 @@ export function StudySession({
       <ul className={`${sk.grid} ${sk.short} w-full`}>
         {list.map((x, i) => (
           <li key={x.id}>
-            <TopicCard topic={x} subjectCode={code} bookLabel={t.book} sketch index={i} />
+            <TopicCard
+              topic={x}
+              subjectCode={code}
+              bookLabel={t.book}
+              sketch
+              index={i}
+              name={name}
+            />
           </li>
         ))}
       </ul>
@@ -117,7 +128,7 @@ export function StudySession({
       <ul className="flex w-full flex-col gap-3">
         {list.map((x) => (
           <li key={x.id}>
-            <TopicCard topic={x} subjectCode={code} bookLabel={t.book} />
+            <TopicCard topic={x} subjectCode={code} bookLabel={t.book} name={name} />
           </li>
         ))}
       </ul>

@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from "react-native";
 const { looseGroups, barWidth, pictureFits } = require("./lessonPictures.cjs");
 
 const colours = ["#105B56", "#FFB84D", "#8B80E8", "#E98270"];
-const things = {
+export const things = {
   apple: "🍎",
   star: "⭐",
   fish: "🐟",

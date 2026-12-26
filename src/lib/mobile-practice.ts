@@ -20,6 +20,12 @@ import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import {
+  phoneLesson,
+  phoneWordLesson,
+  type PhoneLesson,
+  type PhoneWordLesson,
+} from "@/lib/mobile-lesson";
+import {
   answeredResult,
   boardHelp,
   practiceView,
@@ -29,8 +35,12 @@ import {
   tutorExample,
   SHORT_SESSION_LENGTH,
   SESSION_LENGTH,
+  type Explained,
   type HelpView,
 } from "@/practice/session";
+import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
+import type { Step } from "@/practice/tutor";
+import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import {
   quickSubjects,
   startMastery,
@@ -41,11 +51,13 @@ import {
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
+import { withFairTwins } from "@/practice/fair-twin";
+import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { messagesFor } from "@/i18n";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
@@ -73,6 +85,8 @@ const TopicStart = z
   .object({
     topicId: z.uuid(),
     size: z.union([z.literal(SESSION_LENGTH), z.literal(SHORT_SESSION_LENGTH)]).optional(),
+    /** The child's own finished check-up this follows: then today's rests and holds are kept. */
+    after: z.uuid().optional(),
   })
   .strict();
 const SubjectStart = z.object({ subjectCode: z.string().min(1).max(16) }).strict();
@@ -84,8 +98,11 @@ const Answer = z
     // A number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word (as the website).
     answer: z.string().max(50),
     timeTakenMs: z.number().min(0).max(86_400_000).optional(),
-    /** The child opened the question's hint before answering (makes the answer supported). */
-    hintShown: z.boolean().optional(),
+    /**
+     * The child opened the question's hint before answering (makes the answer supported). Not told means
+     * we do not know, so it counts as supported: never more independent than the evidence.
+     */
+    hintShown: z.boolean().default(true),
   })
   .strict();
 
@@ -196,9 +213,15 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, size } = input.data;
+      const { topicId, size, after } = input.data;
       match = { topicId, size };
-      begin = () => startPractice(db, learner, topicId, { ...opts, size });
+      if (after) {
+        rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
+        begin = async () => {
+          const r = await practiseAfterCheckup(db, learner, after, opts);
+          return r?.topicId === topicId ? r.sessionId : null;
+        };
+      } else begin = () => startPractice(db, learner, topicId, { ...opts, size });
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
       if (!input.success) return invalid();
@@ -238,7 +261,7 @@ async function inChildWords<T extends { id: string; title: string }>(
 ): Promise<T> {
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const titles = await topicTitles(db, [topic.id], opts);
-  return { ...topic, title: displayTitle(titles.get(topic.id) ?? topic.title) };
+  return { ...topic, title: childTopicName(learner)(titles.get(topic.id) ?? topic.title) };
 }
 
 /** How far back unfinished rounds are offered to carry on with. */
@@ -279,7 +302,7 @@ export async function mobileOpenPractice(request: Request) {
   for (const r of rows) {
     // A challenge that would still ask what the Brain rests or holds waits (question 373); the
     // child's own practice rounds always carry on.
-    if (intelligentHome && ["quick", "memory", "mastery"].includes(r.activity)) {
+    if (intelligentHome && ["quick", "memory", "mastery", "game_check"].includes(r.activity)) {
       const on = { subjectCode: r.topic.subject.code };
       const rests = await challengeRests(db, learner, on, { allowDraftContent });
       if (asksRested(r, r._count.attempts, rests)) continue;
@@ -355,10 +378,45 @@ function withVisualText<T extends { visual: Visual | null } | null>(q: T, langua
   return { ...q, visualText: describeVisual(q.visual, messagesFor(language)) };
 }
 
-/** The open help step, with the twin question's picture in words too. */
-function withTwinText(help: HelpView | null, language: unknown): HelpView | null {
+const drafts = () => ({ drafts: getConfig().allowDraftContent });
+type WithLesson = Explained & { lesson?: PhoneLesson };
+
+/**
+ * A question that is finished, with its own steps as a lesson to play (as the website's "Show me
+ * the steps"). `tutor` stays as it was, for an app that does not know lessons. While the answer is
+ * still a secret there are no steps, and so no lesson.
+ */
+async function withOwnLesson<T extends Explained>(
+  learner: MobileLearner,
+  at: { sessionId: string; index: number },
+  shown: T,
+): Promise<T & WithLesson> {
+  const own = await ownQuestionSteps(getDb(), learner.id, at, shown, drafts());
+  if (!own.tutor || !own.handsOn) return shown;
+  const { tutor: steps, onesHeading, handsOn } = own;
+  const lesson = phoneLesson({ prompt: null, steps, onesHeading, handsOn }, learner.language);
+  return { ...shown, lesson };
+}
+
+/** The open help step: the twin's picture in words, and the first question's steps as a lesson. */
+async function openHelpStep(
+  learner: MobileLearner,
+  at: { sessionId: string; index: number },
+  help: HelpView | null,
+) {
   if (help?.step !== "twin") return help;
-  return { ...help, twin: withVisualText(help.twin, language) };
+  return {
+    ...help,
+    first: await withOwnLesson(learner, at, help.first),
+    twin: withVisualText(help.twin, learner.language),
+  };
+}
+
+/** Is there a word lesson for the hand-written question now on the screen? (Draft lessons.) */
+async function wordLessonNow(learnerId: string, sessionId: string) {
+  return (await wordLessonOffered(getDb(), learnerId, sessionId, drafts()))
+    ? { wordLesson: true }
+    : {};
 }
 
 /** GET practice/{sessionId}: the current question (never its answer), progress and help. */
@@ -369,15 +427,19 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const view = await practiceView(getDb(), auth.session.learner.id, sessionId);
   if (!view) return notFound();
-  const language = auth.session.learner.language;
+  const { learner } = auth.session;
+  const { language } = learner;
   const end = view.completed && !view.help ? await roundEnd(auth.session, view) : null;
   return mobileJson({
     version: VERSION,
     ...view,
+    // The phone has only the old steps (see mobileExample): calm, they wait for a tap there too.
+    startWithTutor: view.startWithTutor && !getConfig().intelligentHome,
     topic: await inChildWords(getDb(), auth.session.learner, view.topic),
     xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
-    help: withTwinText(view.help, language),
+    help: await openHelpStep(learner, { sessionId, index: view.index }, view.help),
+    ...(view.current && (await wordLessonNow(learner.id, sessionId))),
     ...(end && { end }),
   });
 }
@@ -406,16 +468,19 @@ async function roundEnd(
   const next = await phoneSubjectStep(db, session, view.topic.subject.code, {
     topicIds: worked.map((t) => t.id),
   });
+  const short = underHalf(view.correctCount, view.total);
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
-      underHalf(view.correctCount, view.total)
+      short
         ? journeyMessagesFor(learner.language).answered(view.total)
         : m.kids.youGot(view.correctCount, view.total),
       ...(worked.length > 0
-        ? [`${w.workedOn} ${worked.map((t) => displayTitle(t.title)).join("; ")}`]
+        ? [`${w.workedOn} ${worked.map((t) => childTopicName(learner)(t.title)).join("; ")}`]
         : []),
-      ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+      ...(view.rightWithHelp > 0
+        ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
+        : []),
     ],
     goodStop: w.goodStop,
     stop: w.stop,
@@ -439,15 +504,24 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
   const now = await practiceView(db, learnerId, sessionId);
   if (!now) return notFound();
   if (now.help && input.data.index !== now.index) return refused("help_open");
-  const result = await submitAnswer(db, learnerId, { sessionId, ...input.data });
-  if (result.ok) {
-    return mobileJson({
+  const at = { sessionId, index: input.data.index };
+  const reply = async (
+    replayed: boolean,
+    r: Extract<Awaited<ReturnType<typeof submitAnswer>>, { ok: true }>,
+  ) =>
+    mobileJson({
       version: VERSION,
-      replayed: false,
-      ...withoutOk(result),
-      help: withTwinText(result.help, learner.language),
+      replayed,
+      ...withoutOk(await withOwnLesson(learner, at, r)),
+      help: await openHelpStep(learner, at, r.help),
+      ...(r.help && (await wordLessonNow(learnerId, sessionId))),
     });
-  }
+  const result = await submitAnswer(
+    await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
+    learnerId,
+    { sessionId, ...input.data },
+  );
+  if (result.ok) return reply(false, result);
   if (result.reason === "already_answered" || result.reason === "not_found") {
     // The same answer sent again (the first reply was lost), or the round already finished:
     // give back what was recorded. Nothing is recorded again.
@@ -458,14 +532,7 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
       input.data.index,
       input.data.answer,
     );
-    if (again.ok) {
-      return mobileJson({
-        version: VERSION,
-        replayed: true,
-        ...withoutOk(again),
-        help: withTwinText(again.help, learner.language),
-      });
-    }
+    if (again.ok) return reply(true, again);
   }
   return refused(result.reason);
 }
@@ -478,29 +545,67 @@ export async function mobileHelp(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const result = await submitHelp(getDb(), auth.session.learner.id, { sessionId, ...input.data });
+  const { learner } = auth.session;
+  const result = await submitHelp(
+    await withFairTwins(getDb(), learner.id, { sessionId, index: input.data.index }),
+    learner.id,
+    { sessionId, ...input.data },
+  );
   if (!result.ok) return refused(result.reason);
+  const at = { sessionId, index: input.data.index };
   return mobileJson({
     version: VERSION,
     ...withoutOk(result),
-    help: withTwinText(result.help, auth.session.learner.language),
+    explained: await withOwnLesson(learner, at, result.explained),
+    help: await openHelpStep(learner, at, result.help),
+    ...(result.help && (await wordLessonNow(learner.id, sessionId))),
   });
 }
 
 /**
  * POST practice/{sessionId}/example: "Show me how", a worked example like the current question
  * (never the question itself). Seen before the first answer, that answer counts as supported.
+ *
+ * `prompt` and `steps` are the steps in words, as before. Where draft lessons may be shown, the
+ * website's hands-on lesson comes with them in `lesson` (pictures, things to do, a second way), or
+ * for a hand-written question its lesson in `wordLesson`. The functions called here check that the
+ * round is this child's and record the help before anything is sent.
  */
 export async function mobileExample(request: Request, ctx: Ctx) {
   const auth = await mobileLearner(request);
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
-  // The draft lessons (src/practice/how-to) point at pictures and have a second way. The phone app
-  // shows only words, so it keeps the steps from before until it can draw them (audit, PH-11).
-  const example = await tutorExample(getDb(), auth.session.learner.id, sessionId);
-  if (!example) return mobileJson({ error: "not_available" }, 404);
-  return mobileJson({ version: VERSION, ...example });
+  const db = getDb();
+  const { learner } = auth.session;
+  const old = await tutorExample(db, learner.id, sessionId);
+  // The website's lesson. It may be there when `old` is not: then the help was written down, and
+  // no example of the template was safe.
+  const shown = drafts().drafts ? await showMeHow(db, learner.id, sessionId, drafts()) : null;
+  const words = (steps: Step[]) =>
+    steps.map(({ say }) => ({ say, scene: { kind: "lines" as const, lines: [] } }));
+  // An older app reads `prompt` and `steps`. For a kind without a drafted lesson the old ones can
+  // hold the child's own answer, so it gets the checked example too.
+  const example =
+    shown && !shown.another?.length
+      ? { prompt: shown.prompt, steps: shown.steps }
+      : (old ?? (shown && { prompt: shown.prompt, steps: words(shown.steps) }));
+  if (example) {
+    const lesson: PhoneLesson | null =
+      shown && shown.handsOn
+        ? phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language)
+        : null;
+    return mobileJson({ version: VERSION, ...example, ...(lesson && { lesson }) });
+  }
+  const found = await openWordLesson(db, learner.id, sessionId, drafts());
+  if (!found) return mobileJson({ error: "not_available" }, 404);
+  const wordLesson: PhoneWordLesson = phoneWordLesson(found, learner);
+  return mobileJson({
+    version: VERSION,
+    prompt: found.prompt,
+    steps: found.steps.map(({ say }) => ({ say })),
+    wordLesson,
+  });
 }
 
 /**
