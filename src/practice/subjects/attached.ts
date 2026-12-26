@@ -216,7 +216,6 @@ export const ATTACHED: Record<string, Attached> = {
   "TECH-G7-T1-02-01-Q5": { kind: "lever", read: { en: "895a5cd9", af: "a5965465" } },
   "TECH-G7-T1-02-01-Q6": { kind: "lever", read: { en: "d583533e", af: "4fec8420" } },
   "TECH-G7-T3-04-01-Q3": { kind: "lever", read: { en: "b5c58c39", af: "d6f6b895" } },
-  "TECH-G7-T3-07-01-Q5": { kind: "lever", read: { en: "d02c5149", af: "b4a0b063" } },
   // Technology: what is in the middle of a tool.
   "TECH-G7-T1-02-01-Q7": {
     kind: "leverClass",
@@ -252,11 +251,6 @@ export const ATTACHED: Record<string, Attached> = {
     kind: "leverClass",
     own: "broom",
     read: { en: "b202203e", af: "c6d43231" },
-  },
-  "TECH-G7-T3-07-01-Q2": {
-    kind: "leverClass",
-    own: "broom",
-    read: { en: "143229e3", af: "88101742" },
   },
 
   // Life and living: who eats whom, and where the energy goes.
