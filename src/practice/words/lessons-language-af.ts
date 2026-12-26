@@ -312,7 +312,7 @@ const wordMeaning: WordLesson[] = [
       tryOut(
         "Probeer elkeen in die gaping. Pas dit by die leidraad?",
         [
-          card("styf vasgehou", true, "Niemand kon dit wegtrek nie. Dit pas."),
+          card("styf vasgehou", true, "Dit bly in haar hande. Dit pas."),
           card("oopgemaak", false, "Die sin klink reg, maar 'n oop sak is nie veilig nie."),
           card("verloor", false, "Dan was dit nie meer in haar hande nie."),
         ],
@@ -380,7 +380,7 @@ const wordMeaning: WordLesson[] = [
         "Probeer elkeen in die gaping. Pas dit by die leidraad?",
         [
           card("moeilik", true, "Honger skool toe loop is moeilik. Dit pas by albei."),
-          card("met baie gewig", false, "'n Swaar sak kan jy weeg. Jare kan jy nie weeg nie."),
+          card("nie lig nie", false, "'n Swaar sak kan jy weeg. Jare kan jy nie weeg nie."),
           card("lekker", false, "Die sin klink reg, maar honger wees is nie lekker nie."),
         ],
         "Dit was ___.",
@@ -893,7 +893,7 @@ const sinsdele = (gesegde: boolean): WordLesson => ({
       card("my tannie", false, "Sy verkoop. Sy word nie verkoop nie!"),
     ]),
     gesegde
-      ? tryOut("Die gesegde is al die werkwoorde saam. Wat is dit in 'Sy het vetkoek verkoop'?", [
+      ? keep("Sy het vetkoek verkoop.", "Die gesegde is al die werkwoorde saam. Wat is dit hier?", [
           card(
             "het verkoop",
             true,
@@ -902,8 +902,9 @@ const sinsdele = (gesegde: boolean): WordLesson => ({
           card("verkoop", false, "Dit is net die helfte. Soek ook die hulpwerkwoord."),
           card("vetkoek verkoop", false, "'Vetkoek' is wat verkoop word. Dit is die voorwerp."),
         ])
-      : tryOut(
-          "Die onderwerp staan nie altyd eerste nie. 'Vanoggend verkoop my tannie vetkoek.' Wie verkoop?",
+      : keep(
+          "Vanoggend [verkoop] my tannie vetkoek.",
+          "Die onderwerp staan nie altyd eerste nie. Wie verkoop hier?",
           [
             card(
               "my tannie",
@@ -924,8 +925,9 @@ const sinsdele = (gesegde: boolean): WordLesson => ({
   ],
   another: gesegde
     ? [
-        tryOut(
-          "'n Ander manier: skuif die sin na gister. 'Gister het my tannie vetkoek verkoop.' Wat het verander?",
+        keep(
+          "Gister het my tannie vetkoek verkoop.",
+          "'n Ander manier: skuif die sin na gister. Wat het verander?",
           [
             card(
               "die werkwoord",
@@ -1535,7 +1537,7 @@ const factOpinion: WordLesson = {
         "Dit sê wat iemand graag wil hê. Jy kan dit nie nagaan nie. Mening.",
       ),
     ]),
-    tryOut("'Dit is die mooiste brug.' Watter woord wys dat iemand oordeel?", [
+    keep("Dit is die mooiste brug.", "Watter woord wys dat iemand oordeel?", [
       card(
         "mooiste",
         true,
@@ -1663,7 +1665,7 @@ const quotes: WordLesson = {
   ],
   another: [
     tell("'n Ander manier: lees dit met 'n maat. Een is die spreker, een is die verteller."),
-    tryOut("'Maak gou, roep Sipho, die taxi is hier.' Wat lees die verteller?", [
+    keep("Maak gou, roep Sipho, die taxi is hier.", "Watter woorde lees die verteller?", [
       card(
         "roep Sipho",
         true,
@@ -1700,7 +1702,7 @@ const negative: WordLesson[] = [
           "Die eerste nie kom te vroeg. 'Eet' moet eerste staan.",
         ),
       ]),
-      tryOut("En met 'het'? 'Lwazi het vis geëet.' Watter een is reg?", [
+      keep("Lwazi het vis geëet.", "En met 'het'? Watter een is reg?", [
         card(
           "Lwazi het nie vis geëet nie.",
           true,

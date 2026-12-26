@@ -962,7 +962,7 @@ const whoDoes: WordLesson = {
       ),
       card("My aunt", false, "She is the one who sells. She does not get sold!"),
     ]),
-    tryOut("The subject is not always first. 'At six my aunt sells vetkoek.' Who sells?", [
+    keep("At six my aunt [sells] vetkoek.", "The subject is not always first. Who sells here?", [
       card("my aunt", true, "She still does it. She is the subject."),
       card("at six", false, "That tells when. Six o'clock sells nothing."),
       card("vetkoek", false, "That is what she sells: the object."),
@@ -1316,12 +1316,12 @@ const compare: WordLesson = {
   ],
 };
 const jobs = [
-  "a reason → because",
-  "a result → so",
-  "a surprise or a difference → but",
-  "a choice → or",
-  "a time → when, until",
-  "a purpose → so that",
+  "reason → because",
+  "result → so",
+  "surprise, difference → but",
+  "choice → or",
+  "time → when, until",
+  "purpose → so that",
 ];
 const joining: WordLesson = {
   kind: "joining",
@@ -1499,7 +1499,7 @@ const factOpinion: WordLesson = {
         "'Should' tells what somebody wants. You cannot check it. Opinion.",
       ),
     ]),
-    tryOut("'It is the prettiest bridge.' Which word shows that somebody is judging?", [
+    keep("It is the prettiest bridge.", "Which word shows that somebody is judging?", [
       card(
         "prettiest",
         true,
@@ -1624,9 +1624,11 @@ const selfWord = (e: {
       `${e.who} cut ___ with the knife.`,
     ),
     tell(
-      "The same person twice? Then use the word with -self or -selves.",
-      "he → himself,  she → herself,  it → itself",
-      "I → myself,  we → ourselves,  they → themselves",
+      "The same person twice? Then use the word that ends in 'self' or 'selves'.",
+      "he → him[self]",
+      "she → her[self]",
+      "we → our[selves]",
+      "they → them[selves]",
     ),
     tell("Now you. Who does it, and who does it happen to? Is that the same person or animal?"),
   ],
@@ -1732,12 +1734,8 @@ const quotes: WordLesson = {
   ],
   another: [
     tell("Another way: act it with a friend. One is the speaker, one is the storyteller."),
-    tryOut("'Hurry up, called Sipho, the taxi is here.' What does the storyteller read?", [
-      card(
-        "called Sipho",
-        true,
-        "Those words tell who speaks. So the marks close before them and open again after them.",
-      ),
+    keep("Hurry up, called Sipho, the taxi is here.", "Which words does the storyteller read?", [
+      card("called Sipho", true, "It tells who speaks. So it stays outside the marks."),
       card("Hurry up", false, "Sipho shouts that. It belongs to the speaker."),
       card("the taxi is here", false, "Sipho says that too. It belongs to the speaker."),
     ]),
@@ -1756,11 +1754,11 @@ const negative: WordLesson = {
   steps: [
     tell(
       "'Not' needs a helper in front of it. Which helper hides in the verb?",
-      "Lwazi [eats] = Lwazi [does eat]",
-      "They [eat] = They [do eat]",
-      "Lwazi [ate] = Lwazi [did eat]",
+      "he [eats] = he [does eat]",
+      "they [eat] = they [do eat]",
+      "he [ate] = he [did eat]",
     ),
-    keep("Lwazi eats fish.", "Take the helper out and put 'not' after it. Which one is right?", [
+    keep("Lwazi eats fish.", "Take it out and add 'not'. Which one is right?", [
       card(
         "Lwazi does not eat fish.",
         true,
@@ -1771,16 +1769,8 @@ const negative: WordLesson = {
         false,
         "The s is there twice: in 'does' and in 'eats'. Once is enough.",
       ),
-      card(
-        "Lwazi not eats fish.",
-        false,
-        "'Not' stands alone here. It needs the helper 'does' in front.",
-      ),
-      card(
-        "Lwazi don't eat fish.",
-        false,
-        "'Don't' is 'do not'. With he, she or one name we use 'does'.",
-      ),
+      card("Lwazi not eats fish.", false, "'Not' needs its helper 'does' in front."),
+      card("Lwazi don't eat fish.", false, "With he, she or one name we use 'does'."),
     ]),
     tryOut("Check it with a question. What is the short answer to 'Does he eat fish?'", [
       card("No, he does not.", true, "The helper of the question comes back in the answer."),
