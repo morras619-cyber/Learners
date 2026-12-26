@@ -257,7 +257,9 @@ describe("circuits", () => {
         );
         expect(right.length, s.ask).toBe(1);
         for (const o of s.do.options)
-          expect(o.reply).toMatch(/^(You guessed .*(it|Look): |Jy het .*geraai(\. Kyk)?: )/);
+          expect(o.reply).toMatch(
+            /^(You guessed .*(it|Look): |Jy het (reg geraai|geraai .*\. Kyk): )/,
+          );
         // Shown without a guess: nobody is told what they guessed.
         expect(s.say).toMatch(/^(Look|Kyk): /);
       }
