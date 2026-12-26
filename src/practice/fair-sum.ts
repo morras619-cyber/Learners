@@ -10,7 +10,8 @@
  * there is none, there is no second question and the first one is explained instead.
  *
  * session.ts takes two questions with the same words and no picture for the same one, whatever
- * their choices ("Which is bigger?"). Those kinds never had a second question, and have none now.
+ * their choices ("Which number is bigger?"). For those kinds it finds none, and fair-twin.ts puts
+ * the second question in the round itself (`afterwards`).
  */
 import "@/practice/fair-draw";
 import type { Messages } from "@/i18n/en";
@@ -40,9 +41,11 @@ export function isFairSecond(
   known: ReadonlySet<string>,
   m: Messages,
 ): boolean {
+  const key2 = questionKey(second);
   return (
-    isFairTwin(own, second, 1) &&
-    !known.has(questionKey(second)) &&
+    second.answer !== own.answer &&
+    key2 !== questionKey(own) &&
+    !known.has(key2) &&
     kindOf(key, second, m) === kindOf(key, own, m)
   );
 }
@@ -57,14 +60,14 @@ export function replay(tape: Tape): Rng {
 /**
  * The random numbers of a fair second question, or null when there is none. `afterBoard`: for the
  * check after the Smart Teaching Board, which is made at all three levels at once and must also be
- * a problem of the same board family.
+ * a problem of the same board family. `afterwards`: not for session.ts to find.
  */
 export function fairTape(
   k: Kind,
   own: Variant,
   known: ReadonlySet<string>,
   m: Messages,
-  opts: { afterBoard?: boolean; rng?: Rng } = {},
+  opts: { afterBoard?: boolean; afterwards?: boolean; rng?: Rng } = {},
 ): Tape | null {
   const rng = opts.rng ?? Math.random;
   let second: Tape | null = null;
@@ -78,6 +81,7 @@ export function fairTape(
     const v = opts.afterBoard ? LEVELS.map(make)[k.level - 1] : make(k.level);
     if (opts.afterBoard && v.board?.family !== own.board?.family) continue;
     if (!isFairSecond(k.key, own, v, known, m)) continue;
+    if (!opts.afterwards && !isFairTwin(own, v, 1)) continue;
     // A kind that needs no random numbers has one question only.
     if (tape.length === 0) return null;
     // Best: an answer that the first question did not offer.

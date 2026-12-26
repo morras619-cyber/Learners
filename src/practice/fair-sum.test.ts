@@ -29,6 +29,7 @@ describe("the second question after help", () => {
     let seed = 0;
     let all = 0;
     let given = 0;
+    let put = 0;
     let before = 0;
     const never = new Map<string, boolean>();
     for (const language of ["en", "af"] as const)
@@ -42,7 +43,16 @@ describe("the second question after help", () => {
           const old = inSession(k, own, seededRng(seed + 5_000_000), m);
           if (old && isFairSecond(k.key, own, old, known, m)) before++;
           const tape = fairTape(k, own, known, m, { rng: seededRng(seed + 7_000_000) });
-          never.set(k.key, (never.get(k.key) ?? true) && !tape);
+          // Where session.ts finds none, fair-twin.ts may still put one in the round.
+          const after = tape
+            ? null
+            : fairTape(k, own, known, m, { afterwards: true, rng: seededRng(seed) });
+          never.set(k.key, (never.get(k.key) ?? true) && !tape && !after);
+          if (after) {
+            put++;
+            const v = templateVariant(k.key, k.params as never, level, replay(after), m);
+            expect(isFairSecond(k.key, own, v, known, m), `${k.key}: ${own.prompt}`).toBe(true);
+          }
           if (!tape) continue;
           given++;
           const v = inSession(k, own, replay(tape), m);
@@ -54,11 +64,10 @@ describe("the second question after help", () => {
     expect(given / all).toBeGreaterThan(0.9);
     // Control: left to chance, many were another kind of sum.
     expect(before / all).toBeLessThan(0.7);
-    // Without one: only where the words are always the same and just the choices differ.
-    expect([...never].filter(([, none]) => none).map(([key]) => key)).toEqual(
-      expect.arrayContaining(["compare-fractions", "compare-measures", "order-numbers"]),
-    );
-    expect([...never].filter(([, none]) => none).length).toBeLessThan(6);
+    // "Which number is bigger?": the same words with other choices are another question.
+    expect((given + put) / all).toBeGreaterThan(0.96);
+    expect([...never].filter(([, none]) => none)).toEqual([]);
+    if (process.env.SHARES) process.stderr.write(JSON.stringify({ all, before, given, put }));
   }, 300_000);
 
   it("the pairs of the walk are not fair; the same kind of sum is", () => {

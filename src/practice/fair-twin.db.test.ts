@@ -5,7 +5,7 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
-import { fairTwins } from "./fair-twin";
+import { answerFairly, fairTwins, helpFairly } from "./fair-twin";
 import { messagesFor } from "@/i18n";
 import { isFairSecond } from "./fair-sum";
 import { mendRound } from "./mend-round";
@@ -13,6 +13,7 @@ import { questionKey } from "./no-repeats";
 import { seededRng } from "./numbers";
 import { sameIdea } from "./same-idea";
 import {
+  practiceView,
   scriptedAnswer,
   scriptedHelpAnswer,
   startPractice,
@@ -172,6 +173,57 @@ it("a sum is followed by the same kind of sum, and no question comes twice in a 
   expect(asked).toBeGreaterThan(100);
   expect(twins).toBeGreaterThan(50);
 }, 300_000);
+
+it("two choices, the wrong one tapped: a new one in the same words, never only the answer", async () => {
+  const kid = await db.learnerProfile.create({
+    data: { nickname: "Zola", gradeNumber: 6, avatarKey: "lion", pinHash: "x" },
+  });
+  const other = await db.learnerProfile.create({
+    data: { nickname: "Pieter", gradeNumber: 6, avatarKey: "lion", pinHash: "x" },
+  });
+  const t = await db.topic.findFirstOrThrow({
+    where: {
+      grade: { number: 6 },
+      objectives: { some: { questions: { some: { templateKey: "decimal-compare" } } } },
+    },
+    select: { id: true },
+  });
+  const id = (await startPractice(db, kid, t.id, { allowDraftContent: true, rng: seededRng(2) }))!;
+  // Every question of this round is that kind, so the last one is too.
+  const row = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+  type S = { templateKey?: string; variants: Variant[] };
+  const plan = row.plan as unknown as { items: S[] };
+  const one = plan.items.find((x) => x.templateKey === "decimal-compare")!;
+  await db.practiceSession.update({
+    where: { id },
+    data: { plan: { ...(row.plan as object), items: [one, one] } as never },
+  });
+  await mendRound(db, kid.id, id);
+  for (const index of [0, 1]) {
+    const shown = (await practiceView(db, kid.id, id))!.current!;
+    expect(shown.choices).toHaveLength(2);
+    const input = { sessionId: id, index, answer: await scriptedAnswer(db, id, index, false) };
+    expect(await answerFairly(db, other.id, input)).toEqual({ ok: false, reason: "not_found" });
+    const r = await answerFairly(db, kid.id, input);
+    if (!r.ok || r.help?.step !== "twin") throw new Error("no second question");
+    expect(r).toMatchObject({ correct: false, correctAnswer: "", tutor: null });
+    expect(r.help.twin.prompt).toBe(shown.prompt);
+    expect([...r.help.twin.choices!].sort()).not.toEqual([...shown.choices!].sort());
+    // The page opened again shows the same open step.
+    expect((await practiceView(db, kid.id, id))!.help).toEqual(r.help);
+    const h = (await scriptedHelpAnswer(db, id, true))!;
+    expect(await helpFairly(db, other.id, { sessionId: id, ...h })).toMatchObject({ ok: false });
+    const done = await helpFairly(db, kid.id, { sessionId: id, ...h });
+    expect(done).toMatchObject({ ok: true, outcome: "twin_right", finished: index === 1 });
+  }
+  // On record as before: wrong at first, right only after help.
+  expect(await db.attempt.count({ where: { learnerProfileId: kid.id, isCorrect: true } })).toBe(0);
+  const tries = await db.helpTry.findMany({ where: { learnerProfileId: kid.id } });
+  expect(tries.map((x) => [x.step, x.isCorrect])).toEqual([
+    ["twin", true],
+    ["twin", true],
+  ]);
+}, 60_000);
 
 it("another child's round changes nothing and stays closed", async () => {
   const make = () =>

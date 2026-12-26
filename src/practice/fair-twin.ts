@@ -13,13 +13,24 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import { toLanguage } from "@/i18n/languages";
 import { fairTape, replay, type Tape } from "./fair-sum";
+import { helpAllowed } from "./help";
 import { TOP_LEVEL, type Level } from "./levels";
 import { allKeys, questionKey, servedKey } from "./no-repeats";
 import type { Rng } from "./numbers";
-import type { Variant } from "./session";
+import {
+  answeredResult,
+  helpedResult,
+  submitAnswer,
+  submitHelp,
+  templateVariant,
+  type AnswerResult,
+  type HelpResult,
+  type Variant,
+} from "./session";
 import { sameIdea } from "./same-idea";
 
 type Slot = {
@@ -30,15 +41,53 @@ type Slot = {
   variants?: Variant[];
   freshCheck?: boolean;
 } & Partial<Variant>;
-type Plan = { items?: Slot[]; language?: string; board?: Record<string, number> };
+type Plan = {
+  items?: Slot[];
+  language?: string;
+  board?: Record<string, number>;
+  noHints?: boolean;
+  pending?: unknown;
+};
 
-/** Give both to submitAnswer or submitHelp: the questions it may pick from, and the numbers. */
-export type Fair = { db: Db; rng: Rng };
+/** Both go to submitAnswer or submitHelp: the questions it may pick from, and the numbers. */
+type Fair = { db: Db; rng: Rng };
+type At = { sessionId: string; index: number };
+type Opts = { now?: Date; rng?: Rng };
+
+/** submitAnswer, with a fair second question where one is given after a wrong answer. */
+export async function answerFairly(
+  db: Db,
+  learnerId: string,
+  input: Parameters<typeof submitAnswer>[2],
+  opts: Opts = {},
+): Promise<AnswerResult> {
+  const fair = await fairTwins(db, learnerId, input, opts.rng);
+  const r = await submitAnswer(fair.db, learnerId, input, opts.now, fair.rng);
+  if (!r.ok || r.correct || r.help || !(await putSecond(db, learnerId, input, opts.rng))) return r;
+  // The answer stays a secret again until the second question is done.
+  const again = await answeredResult(db, learnerId, input.sessionId, input.index, input.answer);
+  return again.ok ? { ...again, levelUp: r.levelUp, xp: r.xp } : r;
+}
+
+/** submitHelp, in the same way. */
+export async function helpFairly(
+  db: Db,
+  learnerId: string,
+  input: Parameters<typeof submitHelp>[2],
+  opts: Opts = {},
+): Promise<HelpResult> {
+  const fair = await fairTwins(db, learnerId, input, opts.rng);
+  const r = await submitHelp(fair.db, learnerId, input, opts.now, fair.rng);
+  if (!r.ok || r.outcome !== "explained") return r;
+  if (!(await putSecond(db, learnerId, input, opts.rng))) return r;
+  const again = await helpedResult(db, learnerId, input);
+  return again.ok ? again : r;
+}
 
 export async function fairTwins(
   db: Db,
   learnerId: string,
-  at: { sessionId: string; index: number },
+  at: At,
   rng: Rng = Math.random,
 ): Promise<Fair> {
   const plain = { db, rng };
@@ -83,23 +132,12 @@ export async function fairTwins(
   return { db: narrowed, rng };
 }
 
-/** The round asks for the settings of a sum only to make new numbers for it. */
-async function fairSums(
-  db: Db,
-  learnerId: string,
-  sessionId: string,
-  plan: Plan,
-  index: number,
-  rng: Rng,
-): Promise<Fair> {
+/** The question at `index`, and what the child has read or may still read in this round. */
+async function roundAt(db: Db, learnerId: string, sessionId: string, plan: Plan, index: number) {
   const items = plan.items ?? [];
   const slot = items[index];
   const level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
   const own = (slot.variants?.[level - 1] ?? slot) as Variant;
-  const m = messagesFor(toLanguage(plan.language));
-  // After help on the Smart Teaching Board a check comes next: the same rule holds for it.
-  const afterBoard =
-    (plan.board?.[String(index)] ?? 0) > 0 && !slot.freshCheck && !items[index + 1]?.freshCheck;
   const given = await db.helpTry.findMany({
     where: { learnerProfileId: learnerId, step: "twin", attempt: { practiceSessionId: sessionId } },
     select: { shown: true },
@@ -109,6 +147,76 @@ async function fairSums(
     ...given.map((g) => questionKey((g.shown ?? {}) as Partial<Variant>)),
   ];
   const later = items.slice(index + 1).flatMap(allKeys);
+  return { slot, own, level, m: messagesFor(toLanguage(plan.language)), asked, later };
+}
+
+/**
+ * "Which number is bigger?" 2 or 6, then 9 or 7: another question in the same words, which
+ * session.ts does not see as another one. It has just explained the first; if there is a fair
+ * second one, it is put in the child's own round as session.ts itself does, and explained later.
+ * True when there is one. Marking, evidence and the later steps stay in session.ts.
+ */
+async function putSecond(db: Db, learnerId: string, at: At, rng: Rng = Math.random) {
+  if (!z.uuid().safeParse(at.sessionId).success) return false;
+  const s = await db.practiceSession.findFirst({
+    where: { id: at.sessionId, learnerProfileId: learnerId, kind: "practice" },
+    select: { plan: true, _count: { select: { attempts: true } } },
+  });
+  const plan = s?.plan as Plan | undefined;
+  if (!s || !plan || plan.pending || !helpAllowed(plan)) return false;
+  if (s._count.attempts !== at.index + 1 || !plan.items?.[at.index]?.templateKey) return false;
+  const { slot, own, level, m, asked, later } = await roundAt(
+    db,
+    learnerId,
+    at.sessionId,
+    plan,
+    at.index,
+  );
+  const q = await db.question.findUnique({
+    where: { id: slot.questionId },
+    select: { templateKey: true, params: true },
+  });
+  if (!q?.templateKey) return false;
+  const kind = { key: q.templateKey, params: q.params, level };
+  const look = (known: string[]) =>
+    fairTape(kind, own, new Set(known), m, { afterwards: true, rng });
+  const tape = look([...asked, ...later]) ?? look(asked);
+  if (!tape) return false;
+  const second = templateVariant(kind.key, kind.params as never, level, replay(tape), m);
+  const twin = { questionId: slot.questionId, templateKey: kind.key, ...second };
+  const pending = { index: at.index, step: "twin", ruledOut: [], twin };
+  const r = await db.practiceSession.updateMany({
+    // Only if nothing else changed the round in the meantime (as in session.ts).
+    where: {
+      id: at.sessionId,
+      learnerProfileId: learnerId,
+      plan: { equals: s.plan as Prisma.InputJsonValue },
+    },
+    data: { plan: JSON.parse(JSON.stringify({ ...plan, pending })) as Prisma.InputJsonValue },
+  });
+  return r.count === 1;
+}
+
+/** The round asks for the settings of a sum only to make new numbers for it. */
+async function fairSums(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  plan: Plan,
+  index: number,
+  rng: Rng,
+): Promise<Fair> {
+  const { slot, own, level, m, asked, later } = await roundAt(
+    db,
+    learnerId,
+    sessionId,
+    plan,
+    index,
+  );
+  const next = plan.items?.[index + 1];
+  // After help on the Smart Teaching Board a check comes next: the same rule holds for it.
+  const afterBoard =
+    (plan.board?.[String(index)] ?? 0) > 0 && !slot.freshCheck && !next?.freshCheck;
 
   let now = rng;
   const fair = db.$extends({
