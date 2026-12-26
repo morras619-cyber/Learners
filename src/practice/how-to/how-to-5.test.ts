@@ -98,6 +98,7 @@ describe("area by counting squares", () => {
       );
       expect(both(lesson).reduce((n, way) => n + trueSums(way), 0)).toBeGreaterThanOrEqual(4);
     }
+    expect(whole).toBeGreaterThan(20);
   });
 });
 
