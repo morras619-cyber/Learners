@@ -5,11 +5,11 @@
  * marked. "Show me" does a step for the child, and after a second wrong tap the lesson explains it.
  */
 import React, { useEffect, useMemo, useReducer, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, Pressable, StyleSheet, View } from "react-native";
+import { AccessibilityInfo, Animated, Pressable, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useLearningMotion } from "./LearningMotion";
 import LessonFrame, { LessonButton, Say, Steps } from "./sceneParts/LessonFrame";
-import Picture, { spotsInPicture } from "./sceneParts/Picture";
+import Picture, { saysItself, spotsInPicture } from "./sceneParts/Picture";
 import { INK, LAVENDER, Words } from "./sceneParts/kit";
 const { START, after, playable, screen } = require("./sceneParts/lessonState.cjs");
 
@@ -18,11 +18,22 @@ const NEXT_FRAME_MS = 420;
 /** The hand that points: at once for the youngest; older children may look first. */
 const HAND_WAIT = { young: 0, middle: 2000, older: 5000 };
 
+/** How much the phone's own text size may make the answers bigger. */
+const KEY_GROW = 1.3;
+/**
+ * How big the answers may be so that none of them breaks in two: they share `room` in one row, with
+ * 10 between them; a key has 8 on each side, and a bold letter or digit is about 0.6 wide.
+ */
+export function keySize(texts, room, grow = 1) {
+  const key = Math.max(60, (room - 10 * (texts.length - 1)) / texts.length);
+  const longest = Math.max(1, ...texts.map((x) => x.length));
+  return Math.max(12, Math.min(27, Math.floor((key - 16) / (longest * 0.6 * grow))));
+}
+
 /** An answer to choose, big, under the picture. */
-function AnswerKeys({ act, tried, over, onPick }) {
-  // Long numbers beside each other are smaller, so none of them breaks in two.
-  const longest = Math.max(...act.options.map((o) => o.text.length));
-  const size = Math.min(27, Math.floor((290 / act.options.length - 26) / (longest * 0.56)));
+function AnswerKeys({ act, tried, over, onPick, room }) {
+  const { fontScale } = useWindowDimensions();
+  const size = keySize(act.options.map((o) => o.text), room, Math.min(fontScale, KEY_GROW));
   return (
     <View style={s.keys}>
       {act.options.map((o, i) => {
@@ -38,8 +49,13 @@ function AnswerKeys({ act, tried, over, onPick }) {
             onPress={() => onPick(i)}
             style={({ pressed }) => [s.key, right && s.right, gone && { opacity: 0.35 }, pressed && { opacity: 0.7 }]}
           >
-            {right && <Ionicons name="checkmark" size={24} color="#15803d" />}
-            <Words text={o.text} size={Math.max(16, size)} align="center" scale={1.3} />
+            <Words text={o.text} size={size} align="center" scale={KEY_GROW} />
+            {/* On the corner, so it never takes room from the number. */}
+            {right && (
+              <View pointerEvents="none" style={s.tick}>
+                <Ionicons allowFontScaling={false} name="checkmark-circle" size={22} color="#15803d" />
+              </View>
+            )}
           </Pressable>
         );
       })}
@@ -106,6 +122,8 @@ export default function HandsOnLesson({ lesson: sent, own, buddy, lang, onClose 
       prompt={mine ? "" : (lesson.prompt ?? own)}
       close={w.close}
       turn={turn}
+      place={`${way}-${i}-${!!todo}`}
+      lang={lang}
       onClose={() => onClose()}
       footer={
         <>
@@ -148,7 +166,7 @@ export default function HandsOnLesson({ lesson: sent, own, buddy, lang, onClose 
             />
           </View>
           <Animated.View key={`${way}-${i}`} style={[s.scene, band === "older" && { borderRadius: 12 }, { opacity: fade }]}>
-            {!!show?.words && show.picture.kind !== "visual" && (
+            {!!show?.words && !saysItself(show) && (
               <View accessible accessibilityRole="image" accessibilityLabel={show.words} pointerEvents="none" style={StyleSheet.absoluteFill} />
             )}
             {show ? (
@@ -171,7 +189,7 @@ export default function HandsOnLesson({ lesson: sent, own, buddy, lang, onClose 
             )}
           </Animated.View>
           {buttons && (
-            <AnswerKeys act={buttons} tried={state.tried} over={!todo} onPick={(k) => send({ type: "choose", k })} />
+            <AnswerKeys room={room.width} act={buttons} tried={state.tried} over={!todo} onPick={(k) => send({ type: "choose", k })} />
           )}
         </>
       )}
@@ -190,5 +208,6 @@ const s = StyleSheet.create({
     flex: 1, minWidth: 60, minHeight: 60, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6,
     paddingHorizontal: 6, borderRadius: 18, borderWidth: 2, borderColor: LAVENDER, backgroundColor: "white",
   },
+  tick: { position: "absolute", top: -9, right: -5, borderRadius: 11, backgroundColor: "white" },
   right: { borderColor: "#22c55e", backgroundColor: "#f0fdf4" },
 });

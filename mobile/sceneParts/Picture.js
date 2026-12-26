@@ -65,6 +65,11 @@ function hasPlace(show, last, ask) {
 export const spotsInPicture = (show) =>
   !!show && known(show) && ["ruler", "lines", "chart"].includes(show.picture.kind);
 
+/** PracticeVisual says its own words to a child who listens; every other picture needs them said. */
+export const saysItself = (show) =>
+  !!show && known(show) && show.picture.kind === "visual" &&
+  !sticks(show.picture.visual) && show.picture.visual.kind !== "fractionStrips";
+
 function Drawing({ show, last, hit, spots, headings, big, room, high, lang }) {
   const pic = show.picture;
   const size = { room, high };
@@ -127,7 +132,12 @@ class Safe extends React.Component {
 export default function Picture(props) {
   const { show, last, hit } = props;
   const inside = hit && tapInPicture(show, last, hit.ask);
-  const words = <InWords show={show} />;
+  const words = saysItself(show) ? (
+    // It broke, so it said nothing.
+    <View accessible accessibilityLabel={show.words}>
+      <InWords show={show} />
+    </View>
+  ) : <InWords show={show} />;
   return (
     <View style={{ alignItems: "center", gap: 16, maxWidth: "100%" }}>
       {known(show) ? (

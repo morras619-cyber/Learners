@@ -2,7 +2,7 @@
  * The full screen round a lesson: what it is about at the top, the way on at the bottom, and the
  * step in between. The way on never leaves the screen; with very big text only the middle scrolls.
  */
-import React, { useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Modal, Pressable, ScrollView, StatusBar, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -15,14 +15,26 @@ import { INK, Moving, TEAL, Words } from "./kit";
 /** Big words on buttons and in the header grow with the phone's text size, but never push the lesson away. */
 const GROW = 1.5;
 
+/** The words at the top grow up to this, so the picture and the answers stay near. */
+const GROW_SAY = 1.6;
+/**
+ * A quick second tap must not land on the button that has just come in the same place ("Next",
+ * then "Show me" or "I'm ready!"). So for a moment after a change the buttons do nothing.
+ */
+const REST_MS = 350;
+const Changed = createContext(null);
+
 export function LessonButton({ label, icon, onPress, main = false, disabled = false, narrow = false }) {
+  const changed = useContext(Changed);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ disabled }}
       disabled={disabled}
-      onPress={onPress}
+      onPress={() => {
+        if (performance.now() - (changed?.current ?? -REST_MS) >= REST_MS) onPress();
+      }}
       style={({ pressed }) => [
         s.button, main ? s.main : s.quiet, narrow ? s.narrow : s.wide, disabled && { opacity: 0.45 }, pressed && { opacity: 0.75 },
       ]}
@@ -81,13 +93,13 @@ export function Say({ text, band, lookAgain = false, turn, buddy, portrait = tru
         accessibilityLiveRegion="polite"
         style={[older ? s.plainSay : s.bubble, lookAgain && (older ? { borderLeftColor: "#ffc83d" } : s.lookAgain)]}
       >
-        <Words text={text} size={size} family="NunitoSans_700Bold" />
+        <Words text={text} size={size} family="NunitoSans_700Bold" scale={GROW_SAY} />
       </View>
     </View>
   );
 }
 
-export default function LessonFrame({ band, heading, prompt, close, onClose, turn, language, footer, children }) {
+export default function LessonFrame({ band, heading, prompt, close, onClose, turn, place, lang, language, footer, children }) {
   const { width, height } = useWindowDimensions();
   const moving = useLearningMotion();
   const [seen, setSeen] = useState(0);
@@ -98,6 +110,15 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
   useEffect(() => {
     middle.current?.scrollTo?.({ y: 0, animated: false });
   }, [turn]);
+  // `place`: which buttons are there now. `changed`: since when.
+  const changed = useRef(null);
+  useLayoutEffect(() => {
+    changed.current = performance.now();
+  }, [place]);
+  // Is there more under the edge? Then an arrow says so (very big text on a small phone).
+  const [full, setFull] = useState(0);
+  const [down, setDown] = useState(0);
+  const more = seen > 0 && full - seen - down > 24;
   // A long story in the header stays readable, and still leaves room for the picture.
   const size = !prompt ? 22 : prompt.length > 110 ? 16 : prompt.length > 60 ? 18 : 22;
   return (
@@ -125,11 +146,35 @@ export default function LessonFrame({ band, heading, prompt, close, onClose, tur
                 style={{ flex: 1, width: column }}
                 contentContainerStyle={s.middle}
                 onLayout={(e) => setSeen(e.nativeEvent.layout.height)}
+                onContentSizeChange={(_, h) => setFull(h)}
+                onScroll={(e) => setDown(e.nativeEvent.contentOffset.y)}
+                scrollEventThrottle={64}
                 bounces={false}
               >
                 {children({ width: column - 24, height: seen || height - 170 })}
               </ScrollView>
-              <View style={[s.footer, { width: column }]}>{footer}</View>
+              {more && (
+                // A screen reader goes there by itself, so it does not hear this button.
+                <View style={s.moreRow} pointerEvents="box-none">
+                  <Pressable
+                    accessible={false}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants"
+                    onPress={() => middle.current?.scrollTo?.({ y: down + seen * 0.7, animated: moving })}
+                    style={s.more}
+                  >
+                    <Ionicons allowFontScaling={false} name="chevron-down" size={28} color="white" />
+                  </Pressable>
+                </View>
+              )}
+              <View style={[s.footer, { width: column }]}>
+                <Changed.Provider value={changed}>{footer}</Changed.Provider>
+                <Text maxFontSizeMultiplier={GROW} style={s.notice}>
+                  {lang
+                    ? "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"
+                    : "Prototype - content not yet teacher-reviewed"}
+                </Text>
+              </View>
             </SafeAreaView>
           </View>
         </Moving.Provider>
@@ -149,7 +194,15 @@ const s = StyleSheet.create({
   },
   paper: { flex: 1, alignItems: "center", backgroundColor: "#fff7e6" },
   middle: { flexGrow: 1, gap: 10, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 6 },
-  footer: { gap: 10, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 10 },
+  footer: { gap: 10, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 6 },
+  notice: {
+    marginTop: -5, fontFamily: "NunitoSans_400Regular", fontSize: 11, lineHeight: 14, color: "#52605e", textAlign: "center",
+  },
+  moreRow: { height: 0, width: "100%", alignItems: "center", justifyContent: "flex-end", zIndex: 5 },
+  more: {
+    position: "absolute", bottom: 4, right: 6, width: 48, height: 48, borderRadius: 24, alignItems: "center",
+    justifyContent: "center", backgroundColor: TEAL, borderWidth: 2, borderColor: "white",
+  },
   button: {
     minHeight: 56, borderRadius: 20, flexDirection: "row", alignItems: "center",
     justifyContent: "center", gap: 8, paddingHorizontal: 10, paddingVertical: 6,

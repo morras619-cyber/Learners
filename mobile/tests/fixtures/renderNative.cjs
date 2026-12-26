@@ -33,6 +33,8 @@ class Value {
 }
 const window = { width: 390, height: 844, fontScale: 1 };
 const backButton = new Set();
+/** What a test can set on the phone, and what the phone said aloud. */
+const phone = { reduceMotion: true, said: [] };
 /** The phone's safe storage. */
 /** What the phone's secure storage holds. */
 const stored = new Map();
@@ -62,12 +64,12 @@ const native = {
     sequence: () => still,
   },
   Easing: new Proxy({}, { get: () => () => 0 }),
-  // No movement in a test, as for a child whose phone asks for less movement.
+  // No movement in a test, as for a child whose phone asks for less movement (unless a test sets it).
   AccessibilityInfo: {
-    isReduceMotionEnabled: async () => true,
+    isReduceMotionEnabled: async () => phone.reduceMotion,
     isScreenReaderEnabled: async () => false,
     addEventListener: () => ({ remove() {} }),
-    announceForAccessibility() {},
+    announceForAccessibility: (words) => void phone.said.push(words),
   },
   AppState: { currentState: "active", addEventListener: () => ({ remove() {} }) },
   Keyboard: { dismiss() {}, addListener: () => ({ remove() {} }) },
@@ -260,7 +262,13 @@ async function render(element, { caught } = {}) {
       button.props.onPress();
       await settle();
     },
+    /** Android's back button: a window over the screen gets it first, as on a phone. */
     async androidBack() {
+      const over = all().findLast((n) => n.type === "Modal" && n.props.visible !== false);
+      if (over) {
+        over.props.onRequestClose();
+        return settle();
+      }
       [...backButton].at(-1)();
       await settle();
     },
@@ -270,4 +278,4 @@ async function render(element, { caught } = {}) {
     },
   };
 }
-module.exports = { React, loadScreen, render, stored, window, flatten: native.StyleSheet.flatten };
+module.exports = { React, loadScreen, render, stored, phone, window, flatten: native.StyleSheet.flatten };

@@ -3,35 +3,40 @@
 // checked with pictures, not here.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { React, loadScreen, render, stored } = require("./fixtures/renderNative.cjs");
+const { React, flatten, loadScreen, phone, render: renderNow, stored, window } = require("./fixtures/renderNative.cjs");
 const { bigEnough } = require("./fixtures/bigEnough.cjs");
-const { SCENE_KINDS, VISUAL_KINDS, playable } = require("../sceneParts/lessonState.cjs");
-const { default: HandsOnLesson } = loadScreen("HandsOnLesson.js");
+const lessonWords = require("./fixtures/lessonWords.json");
+const { SCENE_KINDS, VISUAL_KINDS, playable, playableWords } = require("../sceneParts/lessonState.cjs");
+const { default: HandsOnLesson, keySize } = loadScreen("HandsOnLesson.js");
 const { default: WordLesson } = loadScreen("WordLesson.js");
 const { default: LivePractice } = loadScreen("LivePractice.js");
-const { tapInPicture, spotsInPicture } = loadScreen("sceneParts/Picture.js");
+const { saysItself, tapInPicture, spotsInPicture } = loadScreen("sceneParts/Picture.js");
 const { nativeKinds } = loadScreen("PracticeVisual.js");
 const { buddies } = loadScreen("mascotAssets.js");
 
-const WORDS = {
-  en: {
-    title: "Show me how", example: "An example", yourQuestion: "Your question", next: "Next", back: "Back",
-    again: "Again", done: "I'm ready", close: "Close", anotherWay: "Show me another way",
-    firstWay: "Show me the first way", you: "Now you", showMe: "Show me", choose: "Choose the answer.",
-    open: "Show me the steps",
-  },
-  af: {
-    title: "Wys my hoe", example: "’n Voorbeeld", yourQuestion: "Jou vraag", next: "Volgende", back: "Terug",
-    again: "Weer", done: "Ek is reg", close: "Maak toe", anotherWay: "Wys my ’n ander manier",
-    firstWay: "Wys my die eerste manier", you: "Nou jy", showMe: "Wys my", choose: "Kies die antwoord.",
-    open: "Wys my die stappe",
-  },
+// What the server really sends (src/lib/mobile-lesson.test.ts checks this file).
+const { en: EN, af: AF } = lessonWords;
+/** A moment passes before a tap, as with a child; `quick` is a second tap straight after. */
+const clock = performance.now.bind(performance);
+let later = 0;
+performance.now = () => clock() + later;
+const render = async (...args) => {
+  const app = await renderNow(...args);
+  return {
+    ...app,
+    quick: app.tap,
+    tap: (name) => {
+      later += 400;
+      return app.tap(name);
+    },
+  };
 };
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const pic = (picture, more) => ({ picture, words: `words of ${picture.kind}`, ...more });
-const step = (show, more) => ({ say: "Look.", count: "1 / 2", part: "I show you", show, ...more });
+const step = (show, more) => ({ say: "Look.", count: "Step 1 of 2", part: EN.watch, show, ...more });
 const lessonOf = (steps, more) => ({
-  band: "young", heading: "An example", prompt: "6 − 1 = □", yours: "Now you",
-  headings: ["Ones", "Tens", "Hundreds"], ways: [steps], words: WORDS.en, ...more,
+  band: "young", heading: EN.example, prompt: "6 − 1 = □", yours: true,
+  headings: EN.headings, ways: [steps], words: EN.words, ...more,
 });
 const token = (text, tone) => ({ text, tone });
 const PICTURES = {
@@ -50,6 +55,13 @@ const PICTURES = {
   anim: { kind: "anim", anim: { kind: "equivalent", n: 1, d: 2, k: 3, missing: "top", phase: 2 } },
   visual: { kind: "visual", visual: { kind: "bundles", tens: 2, ones: 3 } },
 };
+/** Pictures of kind "visual" that say nothing themselves. */
+const SILENT = {
+  sticks: PICTURES.visual,
+  strips: { kind: "visual", visual: { kind: "fractionStrips", strips: [{ n: 1, d: 2, label: "1/2" }, { n: 2, d: 4, label: "2/4" }] } },
+  tomorrow: { kind: "visual", visual: { kind: "hologram" } },
+};
+const labelled = (app, words) => app.all().filter((n) => n.props?.accessibilityLabel === words).length;
 const show = (lesson, more, options) =>
   render(
     React.createElement(HandsOnLesson, { lesson, own: "9 − 2 = □", buddy: buddies.fox, lang: 0, onClose() {}, ...more }),
@@ -65,11 +77,145 @@ test("every kind of picture is drawn, not told, and has its words for a child wh
   for (const [kind, picture] of Object.entries(PICTURES)) {
     const app = await show(lessonOf([step(pic(picture)), step(null)]));
     assert.ok(!app.text().includes(`words of ${kind}`), `${kind} is not drawn`);
-    if (kind !== "visual")
-      assert.ok(app.all().some((n) => n.props?.accessibilityLabel === `words of ${kind}`), kind);
+    assert.equal(labelled(app, `words of ${kind}`), 1, kind);
     await app.layout(375, 667);
     bigEnough(app);
     await app.close();
+  }
+});
+
+test("a child who listens hears each picture once, also sticks, strips and one this app does not know", async () => {
+  const clockFace = { kind: "visual", visual: { kind: "clock", hour: 3, minute: 0 } };
+  for (const [name, picture] of Object.entries({ ...SILENT, clockFace })) {
+    assert.equal(saysItself(pic(picture)), name === "clockFace", name);
+    const app = await show(lessonOf([step(pic(picture)), step(null)]));
+    assert.equal(labelled(app, "words of visual"), 1, name);
+    assert.equal(app.text().includes("words of visual"), name === "tomorrow", name);
+    await app.close();
+  }
+});
+
+test("the notice that a teacher has not checked it yet stands on every step", async () => {
+  const lesson = lessonOf([step(pic(PICTURES.dots)), step(null)]);
+  for (const [lang, notice] of [[0, "Prototype - content not yet teacher-reviewed"], [1, "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"]]) {
+    const maths = await show(lesson, { lang });
+    assert.ok(maths.text().includes(notice));
+    await maths.tap("Next");
+    assert.ok(maths.text().includes(notice));
+    await maths.close();
+    const words = await render(React.createElement(WordLesson, { lesson: wordLesson, lang, buddy: buddies.fox, onClose() {} }));
+    assert.ok(words.text().includes(notice));
+    await words.close();
+  }
+});
+
+test("a double tap never presses the button that has just come in its place", async () => {
+  const act = { kind: "tap", ask: "jump", say: "Tap to jump.", frames: [pic({ ...PICTURES.jumps, shown: 0 })], taps: 1 };
+  let ended = 0;
+  const maths = await show(lessonOf([step(null), step(pic(PICTURES.jumps), { act }), step(null, { say: "Start at 9." })]), { onClose: () => ended++ });
+  await maths.tap("Next");
+  await maths.quick("Show me"); // the second tap of a double tap
+  assert.ok(maths.buttons().some((b) => maths.nameOf(b) === "Tap to jump."), "the jump is still the child's");
+  await maths.tap("Show me");
+  await maths.quick("Next");
+  assert.ok(!maths.text().includes("Start at 9."));
+  await maths.tap("Next");
+  await maths.quick("I'm ready");
+  assert.equal(ended, 0);
+  await maths.tap("I'm ready");
+  assert.equal(ended, 1);
+  await maths.close();
+
+  const words = await render(React.createElement(WordLesson, { lesson: wordLesson, buddy: buddies.fox, onClose: () => ended++ }));
+  await words.tap("Next");
+  await words.quick("I'm ready");
+  assert.equal(ended, 1);
+  await words.tap("I'm ready");
+  assert.equal(ended, 2);
+  await words.close();
+});
+
+test("long numbers to choose from fit their buttons on the smallest phones, tick and all", async () => {
+  for (const column of [320, 375, 390])
+    for (const texts of [["3 105", "3 095", "3 195"], ["12 000", "1 200", "120"], ["7", "8"]]) {
+      const size = keySize(texts, column - 24);
+      const key = (column - 24 - 10 * (texts.length - 1)) / texts.length;
+      const longest = Math.max(...texts.map((x) => x.length));
+      assert.ok(longest * 0.6 * size <= key - 16, `${texts} at ${column}`);
+      assert.ok(size >= 18, `${texts} at ${column}: ${size}`);
+    }
+  const act = {
+    kind: "pick", ask: "answer", say: "Which?", before: null, right: 0, spots: false, goOn: false,
+    options: [{ text: "3 105" }, { text: "3 095", reply: "Count the tens again." }, { text: "3 195", reply: "Look at the hundreds." }],
+  };
+  const app = await show(lessonOf([step(null, { act }), step(null)]));
+  await app.layout(320, 568);
+  await app.tap("3 105");
+  const tick = app.all().find((n) => n.type === "Icon" && n.props.name === "checkmark-circle");
+  assert.ok(tick);
+  const box = app.all().find((n) => n.children?.includes(tick));
+  assert.equal(flatten(box.props.style).position, "absolute"); // takes no room from the number
+  await app.close();
+});
+
+test("very big text: the lion's words stop growing, and an arrow says that there is more", async () => {
+  window.fontScale = 2;
+  try {
+    const app = await show(lessonOf([step(pic(PICTURES.dots), { say: "Look at the rows." }), step(null)]));
+    const said = app.all().find((n) => n.type === "Text" && n.children.some((c) => c.text === "Look at the rows."));
+    assert.equal(said.props.maxFontSizeMultiplier, 1.6);
+    const arrow = () => app.all().some((n) => n.type === "Icon" && n.props.name === "chevron-down");
+    const middle = app.all().find((n) => n.type === "ScrollView" && n.props.onContentSizeChange);
+    await app.layout(375, 400);
+    middle.props.onContentSizeChange(375, 380);
+    await app.settle();
+    assert.equal(arrow(), false);
+    middle.props.onContentSizeChange(375, 700);
+    await app.settle();
+    assert.equal(arrow(), true);
+    middle.props.onScroll({ nativeEvent: { contentOffset: { y: 300 } } });
+    await app.settle();
+    assert.equal(arrow(), false);
+    await app.close();
+  } finally {
+    window.fontScale = 1;
+  }
+});
+
+test("with movement on, the rest runs by itself; closing it halfway stops the clock", async (t) => {
+  const jump = (shown) => pic({ ...PICTURES.jumps, shown }, { words: `${shown} jumps` });
+  const act = { kind: "tap", ask: "jump", say: "Tap to jump.", frames: [jump(0), jump(1)], taps: 1 };
+  const lesson = lessonOf([step(jump(2), { act }), step(null)]);
+  phone.reduceMotion = false;
+  try {
+    const app = await show(lesson);
+    phone.said.length = 0;
+    await app.tap("Tap to jump.");
+    assert.deepEqual(phone.said, ["1 jumps"]); // not all at once
+    assert.ok(app.buttons().find((b) => app.nameOf(b) === "Show me").props.disabled);
+    await wait(500);
+    await app.settle();
+    assert.deepEqual(phone.said, ["1 jumps", "2 jumps"]);
+    await app.tap("Next");
+    assert.ok(app.text().includes("9 − 2"));
+    await app.close();
+
+    const left = await show(lesson);
+    const started = t.mock.method(global, "setTimeout");
+    const stopped = t.mock.method(global, "clearTimeout");
+    phone.said.length = 0;
+    await left.tap("Tap to jump.");
+    const [clockOfRun] = started.mock.calls.filter((c) => c.arguments[1] === 420).map((c) => c.result);
+    const stops = () => stopped.mock.calls.some((c) => c.arguments[0] === clockOfRun);
+    assert.ok(clockOfRun);
+    assert.equal(stops(), false);
+    await left.close();
+    assert.equal(stops(), true);
+    await wait(500);
+    await left.settle();
+    assert.deepEqual(phone.said, ["1 jumps"]);
+  } finally {
+    phone.reduceMotion = true;
   }
 });
 
@@ -132,12 +278,12 @@ test("'Show me' does the step; another way; leaving early gives no first move", 
   let ended = null;
   const lesson = lessonOf([step(null, { act, say: "It is 7." })], {
     ways: [[step(null, { act, say: "It is 7." })], [step(pic(PICTURES.dots), { say: "In rows." })]],
-    words: WORDS.af, band: "older",
+    words: AF.words, band: "older",
   });
   const app = await show(lesson, { lang: 1, onClose: (first) => (ended = [first]) });
   await app.tap("Wys my");
   assert.ok(app.text().includes("It is 7."));
-  await app.tap("Wys my ’n ander manier");
+  await app.tap("Wys my 'n ander manier");
   assert.ok(app.text().includes("In rows."));
   await app.tap("Maak toe");
   assert.deepEqual(ended, [undefined]);
@@ -158,11 +304,11 @@ test("a tap has its place in the picture; one that has none becomes a button", (
 });
 
 const wordLesson = {
-  band: "young", language: "en", prompt: "Which ones are cold?", words: WORDS.en,
+  band: "young", language: "en", prompt: "Which ones are cold?", words: EN.wordLesson,
   ways: [[
-    { say: "Try a word.", count: "1 / 2", act: { kind: "try", frame: "The ___ is cold.", cards: [
-      { text: "fire", emoji: "🔥", fits: false, reply: "Fire is hot." }, { text: "ice", emoji: "🧊", fits: true, reply: "Yes, ice is cold." }] } },
-    { say: "Ask: is it cold?", count: "2 / 2", show: ["[ice] is cold"] },
+    { say: "Try a word.", count: "Step 1 of 2", act: { kind: "try", frame: "The ___ is cold.", cards: [
+      { text: "fire", emoji: "🔥", place: null, fits: false, reply: "Fire is hot." }, { text: "ice", emoji: "🧊", place: null, fits: true, reply: "Yes, ice is cold." }] } },
+    { say: "Ask: is it cold?", count: "Step 2 of 2", show: ["[ice] is cold"] },
   ]],
 };
 test("a word lesson: a word goes into the sentence, the lion says why, and the way on is never locked", async () => {
@@ -178,6 +324,49 @@ test("a word lesson: a word goes into the sentence, the lion says why, and the w
   await app.tap("I'm ready");
   assert.deepEqual(ended, ["Ask: is it cold?"]);
   await app.close();
+});
+
+test("a word lesson: cards go in their right order, a card of a later turn waits, and one that does not belong says why", async () => {
+  const card = (text, place, reply) => ({ text, fits: place !== null, reply, place });
+  const lesson = {
+    ...wordLesson,
+    ways: [[
+      { say: "Put them in order.", count: "Step 1 of 2", act: { kind: "order", cards: [
+        card("the dog", 1, "Then who ran."), card("Look,", 0, "This starts it."), card("purple", null, "Nothing here is purple."), card("ran.", 2, "The full stop ends it."),
+      ] } },
+      { say: "Read it again.", count: "Step 2 of 2" },
+    ]],
+  };
+  const app = await render(React.createElement(WordLesson, { lesson, buddy: buddies.fox, onClose() {} }));
+  const cards = () => app.buttons().map(app.nameOf).filter((n) => ["the dog", "Look,", "purple", "ran."].some((t) => n.includes(t)));
+  await app.tap("the dog"); // not its turn yet: it stays, nothing is "wrong"
+  assert.equal(cards().length, 4);
+  assert.doesNotMatch(app.text(), /wrong|score/i);
+  await app.tap("purple");
+  assert.ok(app.text().includes("Nothing here is purple."));
+  for (const [text, reply, left] of [["Look,", "This starts it.", 3], ["the dog", "Then who ran.", 2], ["ran.", "The full stop ends it.", 1]]) {
+    await app.tap(text);
+    assert.ok(app.text().includes(reply), text);
+    assert.equal(cards().length, left, text);
+  }
+  bigEnough(app);
+  await app.tap("Next");
+  assert.ok(app.text().includes("Read it again."));
+  await app.close();
+});
+
+test("a lesson with a broken part is not played, so the child gets the words", () => {
+  const good = lessonOf([step(pic(PICTURES.lines)), step(null)]);
+  assert.ok(playable(good));
+  for (const lines of [undefined, null, "x", [null], [[null]], [[{ text: 3 }]]]) {
+    assert.equal(playable(lessonOf([step(pic({ kind: "lines", lines }))])), null);
+    const act = { kind: "tap", ask: "answer", say: "Tap.", frames: [pic({ kind: "lines", lines })], taps: 1 };
+    assert.equal(playable(lessonOf([step(null, { act })])), null);
+  }
+  const words = (part) => ({ ...wordLesson, ways: [[{ say: "Read.", count: "Step 1 of 1", ...part }]] });
+  assert.ok(playableWords(words({ show: ["[ice]"], emoji: "🧊" })));
+  for (const part of [{ show: "ice" }, { show: [null] }, { show: {} }, { show: null }, { act: null }, { act: { kind: "sing", cards: [] } }])
+    assert.equal(playableWords(words(part)), null, JSON.stringify(part));
 });
 
 const view = (current, more) => ({
@@ -209,6 +398,21 @@ test("in a real round: the lesson opens over the question, and its first move st
   await app.tap("I'm ready");
   assert.ok(!app.all().some((n) => n.type === "Modal"));
   assert.ok(app.text().includes("Start at 9."));
+  await app.close();
+});
+
+test("Android's back button closes the lesson, not the round, and gives no first move", async () => {
+  const lesson = lessonOf([step(pic(PICTURES.jumps)), step(null, { say: "Start at 9." })]);
+  const app = await open({
+    practice: async () => view(number),
+    examplePractice: async () => ({ version: 1, prompt: "6 − 1 = □", steps: [{ say: "Old words." }], lesson }),
+  });
+  await app.tap("Show me how");
+  await app.tap("Next");
+  await app.androidBack();
+  assert.ok(!app.all().some((n) => n.type === "Modal"));
+  assert.ok(app.text().includes("9 − 2 = □"));
+  assert.ok(!app.text().includes("Start at 9."));
   await app.close();
 });
 
@@ -259,7 +463,7 @@ test("steps without one picture are written out, as before", async () => {
 });
 
 test("after a wrong answer: the answer, and the steps of the child's own question on asking", async () => {
-  const lesson = lessonOf([step(pic(PICTURES.jumps), { say: "Jump back 2." })], { prompt: null, heading: "Your question" });
+  const lesson = lessonOf([step(pic(PICTURES.jumps), { say: "Jump back 2." })], { prompt: null, heading: EN.own });
   const app = await open({
     practice: async () => view(number),
     answerPractice: async () => ({

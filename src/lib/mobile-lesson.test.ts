@@ -145,6 +145,26 @@ describe("phoneLesson", () => {
   });
 });
 
+/** The app's own tests play lessons with these words, so they must be the real ones. */
+it("the words in the app's tests are the ones sent", () => {
+  const file = "mobile/tests/fixtures/lessonWords.json";
+  const kept = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
+  const steps: Step[] = [{ say: "x", scene: { kind: "lines", lines: [] } }];
+  for (const lang of ["en", "af"]) {
+    const of = (prompt: string | null) =>
+      phoneLesson({ prompt, steps, handsOn: { grade: 4, ask: false } }, lang);
+    const lesson = { language: "en" as const, prompt: "x", steps: [] };
+    expect(kept[lang]).toEqual({
+      example: of("x").heading,
+      own: of(null).heading,
+      headings: of("x").headings,
+      watch: of("x").ways[0][0].part,
+      words: of("x").words,
+      wordLesson: phoneWordLesson(lesson, { language: lang, gradeNumber: 4 }).words,
+    });
+  }
+});
+
 describe("phoneWordLesson", () => {
   it("keeps the lesson in the language of the question and the buttons in the child's", () => {
     const step = { say: "Listen.", act: { kind: "try" as const, cards: [] } };

@@ -133,6 +133,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 - `act.kind: "tap"`: `{ask, say, frames, taps}`: tap in the picture; each tap goes one frame on, after `taps` taps the rest goes by itself, and the last picture is `show`. `act.kind: "pick"`: `{ask, say, before, options: [{text, reply?}], right, spots, goOn}`: choose an answer; `reply` is the kind sentence for that wrong choice.
 - The server works out every number, picture, option and sentence. The phone only draws and steps on (`mobile/sceneParts/lessonState.cjs`).
 - **Nothing the child does in a lesson is sent, stored or marked.** `right` is about the example, never about a question that is still open. Asking for `POST example` counts as help, exactly as before.
+- The lesson fills the screen, so it carries the line "content not yet teacher-reviewed" itself, on every step. Its buttons at the bottom do nothing for 350 ms after they change, so a double tap cannot skip a step.
 - **Unknown things never stop a lesson.** A picture kind the phone does not know, or one it cannot draw, is shown as its `words`, and its tap becomes a button. A `lesson` without the parts above is ignored and the `steps` are shown.
 - Size: at most about 1,8 KB compressed for `POST example` (535 real replies, Grades 1, 2, 3, 5, 6 and 7, both languages).
 

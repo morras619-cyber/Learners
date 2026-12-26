@@ -313,6 +313,7 @@ describe("phone practice: the website's engine, no answers before answering", ()
       mark?: { answer: unknown };
     }[];
     exampleBefore?: number[];
+    pending?: { index: number; step: string; exampleShown?: boolean };
   };
 
   it("'Show me how' brings the website's hands-on lesson, beside the words an older app shows", async () => {
@@ -426,6 +427,65 @@ describe("phone practice: the website's engine, no answers before answering", ()
       expect(res.help.twin).not.toHaveProperty("lesson");
     }
   });
+
+  /** A Grade 2 English round, with hints, whose first question has a word lesson. */
+  async function wordRound(token: string) {
+    const topics = await db.topic.findMany({
+      where: { subject: { code: "ENGHL" }, grade: { number: 2 } },
+      select: { id: true },
+    });
+    for (let i = 0; i < 80; i++) {
+      const res = await startRoute(post(token, { topicId: topics[i % topics.length].id }));
+      if (res.status !== 201) continue;
+      const { sessionId: id } = await res.json();
+      const v = await view(token, id);
+      if (v.wordLesson && !v.noHints) return id as string;
+      await db.practiceSession.delete({ where: { id } });
+    }
+    throw new Error("No round starts with a word lesson");
+  }
+  const planOf = async (id: string) =>
+    (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as unknown as StoredPlan;
+
+  it("a lesson opened during the second try is recorded, and that try is not the child's own", async () => {
+    const maths = await phoneChild(4);
+    const words = await phoneChild(2);
+    for (const [token, id] of [
+      [maths.token, await start(maths.token, multiplicationId)],
+      [words.token, await wordRound(words.token)],
+    ]) {
+      const wrong = await scriptedAnswer(db, id, 0, false);
+      await answer(token, id, { index: 0, answer: wrong, hintShown: false });
+      expect((await planOf(id)).pending).toMatchObject({ index: 0, step: "again" });
+      expect((await planOf(id)).pending?.exampleShown).toBeUndefined();
+      const opened = await exampleRoute(post(token, {}), params(id));
+      expect(opened.status).toBe(200);
+      const body = await opened.json();
+      expect(body.lesson ?? body.wordLesson).toBeTruthy();
+      expect((await planOf(id)).pending).toMatchObject({ step: "again", exampleShown: true });
+      const help = (await scriptedHelpAnswer(db, id, true))!;
+      expect((await helpRoute(post(token, help), params(id))).status).toBe(200);
+      const tries = await db.attempt.findMany({ where: { practiceSessionId: id } });
+      expect(tries).toHaveLength(1);
+      // The first answer stands as it was: wrong, and before any help.
+      expect(tries[0]).toMatchObject({ isCorrect: false, exampleShown: false });
+      const [after] = await db.helpTry.findMany({ where: { attemptId: tries[0].id } });
+      expect(after).toMatchObject({ step: "again", help: "example", isCorrect: true });
+    }
+  }, 120_000);
+
+  it("another family's child gets no word lesson, and records nothing in this child's round", async () => {
+    const { token } = await phoneChild(2);
+    const theirs = await phoneChild(2);
+    const id = await wordRound(token);
+    const before = await planOf(id);
+    expect((await viewRoute(get(theirs.token), params(id))).status).toBe(404);
+    const refused = await exampleRoute(post(theirs.token, {}), params(id));
+    expect(refused.status).toBe(404);
+    expect(keys(await refused.json()).has("wordLesson")).toBe(false);
+    expect((await exampleRoute(post(null, {}), params(id))).status).toBe(401);
+    expect(await planOf(id)).toEqual(before);
+  }, 120_000);
 
   it("hand-written questions: a word lesson that is help, never the child's own answer", async () => {
     const { token } = await phoneChild(2);

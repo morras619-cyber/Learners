@@ -42,7 +42,7 @@ function Card({ card, onPress, look, size, left = false, style }) {
 }
 
 /** The one small thing to do in a step. */
-function Act({ act, state, tap, narrow }) {
+function Act({ act, state, tap, narrow, small }) {
   const { cards } = act;
   const look = (k) =>
     !state.tapped.includes(k) ? "" : cards[k].fits ? "fits" : k === state.now ? "" : "aside";
@@ -81,7 +81,7 @@ function Act({ act, state, tap, narrow }) {
     );
   const [before, rest] = act.frame?.split("___") ?? [];
   const longest = Math.max(...cards.map((c) => c.text.length));
-  const across = longest > 14 || narrow ? 1 : cards.length === 3 && longest <= 6 ? 3 : 2;
+  const across = longest > 14 || narrow ? 1 : cards.length === 3 && longest <= (small ? 5 : 6) ? 3 : 2;
   return (
     <View style={{ gap: 8 }}>
       {!!act.frame && (
@@ -106,8 +106,8 @@ function Act({ act, state, tap, narrow }) {
   );
 }
 
-export default function WordLesson({ lesson: sent, buddy, onClose }) {
-  const { fontScale } = useWindowDimensions();
+export default function WordLesson({ lesson: sent, buddy, lang = 0, onClose }) {
+  const { fontScale, width } = useWindowDimensions();
   const lesson = useMemo(() => playableWords(sent), [sent]);
   const [state, send] = useReducer((old, event) => afterWords(lesson, old, event), WORDS_START);
   if (!lesson) return null;
@@ -131,6 +131,8 @@ export default function WordLesson({ lesson: sent, buddy, onClose }) {
       prompt={lesson.prompt}
       close={w.close}
       turn={turn}
+      place={`${way}-${i}`}
+      lang={lang}
       onClose={() => onClose()}
       language={speak}
       footer={
@@ -173,7 +175,7 @@ export default function WordLesson({ lesson: sent, buddy, onClose }) {
           )}
           {step.act ? (
             <View style={s.work}>
-              <Act key={`${way}-${i}`} act={step.act} state={state} narrow={fontScale > 1.5} tap={(k) => send({ type: "card", k })} />
+              <Act key={`${way}-${i}`} act={step.act} state={state} narrow={fontScale > 1.5} small={width < 360} tap={(k) => send({ type: "card", k })} />
             </View>
           ) : (
             alone && (

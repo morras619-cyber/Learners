@@ -848,7 +848,7 @@ export default function LivePractice({
         <HandsOnLesson lesson={lesson.hands} own={lesson.own || question?.prompt} buddy={buddy} lang={lang}
           onClose={closeLesson} />
       )}
-      {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} onClose={closeLesson} />}
+      {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} lang={lang} onClose={closeLesson} />}
     </View>
   );
 }

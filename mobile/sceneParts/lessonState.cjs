@@ -26,14 +26,20 @@ const TAP_ASKS = [
 
 const text = (x) => typeof x === "string";
 const list = (x) => Array.isArray(x) && x.length > 0;
-const picture = (x) => x === null || (!!x && text(x.words) && text(x.picture?.kind));
+const optional = (x, good) => x === undefined || good(x);
+/** `lines` is looked into here (`screen`), so it must be rows of words. The rest only gets drawn. */
+const rows = (x) =>
+  Array.isArray(x) && x.every((row) => Array.isArray(row) && row.every((t) => text(t?.text)));
+const picture = (x) =>
+  x === null ||
+  (!!x && text(x.words) && text(x.picture?.kind) && (x.picture.kind !== "lines" || rows(x.picture.lines)));
 function goodAct(a) {
   if (a === undefined) return true;
   if (!a || !text(a.say)) return false;
   if (a.kind === "tap") return list(a.frames) && a.frames.every(picture) && a.taps >= 1;
   return (
     a.kind === "pick" && picture(a.before) && list(a.options) &&
-    a.options.every((o) => text(o?.text)) && !!a.options[a.right]
+    a.options.every((o) => text(o?.text) && optional(o.reply, text)) && !!a.options[a.right]
   );
 }
 const goodStep = (s) =>
@@ -41,7 +47,7 @@ const goodStep = (s) =>
 /** The lesson, when this app can play it; else null (then the steps in words are shown, as before). */
 function playable(x) {
   const good =
-    !!x && !!x.words && list(x.headings) && list(x.ways) &&
+    !!x && !!x.words && list(x.headings) && (x.prompt === null || text(x.prompt)) && list(x.ways) &&
     x.ways.every((way) => list(way) && way.every(goodStep));
   return good ? x : null;
 }
@@ -133,8 +139,11 @@ function playableWords(x) {
         way.every(
           (s) =>
             text(s?.say) && text(s.count) &&
-            (!s.act ||
-              (["try", "text", "order"].includes(s.act.kind) &&
+            optional(s.show, (show) => Array.isArray(show) && show.every(text)) &&
+            optional(s.emoji, text) &&
+            (s.act === undefined ||
+              (["try", "text", "order"].includes(s.act?.kind) &&
+                optional(s.act.frame, text) &&
                 list(s.act.cards) &&
                 s.act.cards.every(goodCard))),
         ),
