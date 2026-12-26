@@ -431,6 +431,11 @@
       box-shadow 160ms ease;
   }
 
+  /* A closed term's notes wait: they are pinned on when the child opens it. */
+  :global(details:not([open])) .note {
+    animation: none;
+  }
+
   .grid > li:nth-child(1) .note {
     animation-delay: 120ms;
   }

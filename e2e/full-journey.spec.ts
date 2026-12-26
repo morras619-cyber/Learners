@@ -32,7 +32,9 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
 }
 const words = async (page: Page) => {
-  await expect(page.getByText(/^(Loading|Laai tans)/).filter({ visible: true })).toHaveCount(0);
+  await expect(
+    page.getByText(/^(Loading|Laai tans|\.\.\.$)/).filter({ visible: true }),
+  ).toHaveCount(0);
   return (await page.locator("main").filter({ visible: true }).first().innerText()).replace(
     /\s+/g,
     " ",
@@ -194,8 +196,10 @@ test("one connected day: Bongi's teaching, calendar, plan and Exam Centre", asyn
   // My Calendar: the test the parent recorded, and one study plan that prepares for it.
   await page.goto("/kids/calendar");
   await expect(page.getByText("Fractions test").filter({ visible: true }).first()).toBeVisible();
-  const study = page.getByTestId("calendar-study").filter({ visible: true });
-  await expect(study.getByText("The plan changes by itself.")).toBeVisible();
+  // The study section on a day with a session, otherwise the suggested days in the week.
+  await expect(page.getByText("The plan changes by itself.").filter({ visible: true })).toHaveCount(
+    1,
+  );
   await shot(page, "day-4-my-calendar");
 
   // Exam Centre: a practice test on his own topics, calm, no hints, no result until the end.
