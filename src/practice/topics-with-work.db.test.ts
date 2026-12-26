@@ -151,6 +151,8 @@ describe.each([
       const html = await subjectPage(s.code);
       const linked = new Set(links(html));
       expect([...linked].sort(), s.code).toEqual([...work].sort());
+      // With nothing at all to open, the page says so about the subject itself.
+      expect(html.includes(w.noneInSubject), s.code).toBe(work.size === 0);
       const [, rest] = html.split('data-testid="class-only"');
       expect(rest !== undefined, s.code).toBe(work.size < s.topics.length);
       if (rest) {

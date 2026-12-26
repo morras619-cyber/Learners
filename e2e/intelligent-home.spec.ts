@@ -355,10 +355,12 @@ test.describe("switch on", () => {
     await page.getByRole("link", { name: "WHOLE NUMBERS: MULTIPLICATION" }).first().click();
     await page.getByRole("button", { name: "Start practice" }).click();
     await expect(page).toHaveURL(/\/kids\/practice\//);
-    // The first question on a new topic opens with a worked example.
+    // A new topic opens with a lesson only when there is a real one for its first question, which
+    // is picked at random here (question-calm.spec.ts checks both cases with fixed questions).
     const tutor = page.getByRole("dialog", { name: "Let's learn!" });
-    await expect(tutor).toBeVisible();
-    await tutor.getByRole("button", { name: "Close" }).click();
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(1_000);
+    if (await tutor.isVisible()) await tutor.getByRole("button", { name: "Close" }).click();
     await expect(tutor).toBeHidden();
 
     const prompt = page.getByTestId("prompt").filter({ visible: true });
@@ -399,7 +401,7 @@ test.describe("switch on", () => {
 
     // Play the round to its end: the score on a taped note, then what to do next.
     await page.setViewportSize({ width: 390, height: 844 });
-    const another = page.getByRole("link", { name: "Choose another topic" });
+    const another = page.getByRole("link", { name: "Stop for now" });
     for (let step = 0; step < 80 && !(await another.isVisible()); step++) {
       const next = page.getByRole("button", { name: /^(Next|See my results)/ }).filter({
         visible: true,
@@ -447,14 +449,16 @@ test.describe("switch on", () => {
     );
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(wide, "finish 390px").toBeLessThanOrEqual(390);
+    // One main action and at most one other; the cross at the top still leads to the topic.
+    const other = page
+      .getByTestId("next-step")
+      .getByRole("link")
+      .or(page.getByRole("button", { name: "Practise again" }))
+      .or(page.getByRole("link", { name: "Choose another topic" }))
+      .filter({ visible: true });
+    await expect(other).toHaveCount(1);
     // Ink buttons stay button-sized, never stretched into tall blocks.
-    for (const b of [
-      another,
-      page
-        .getByRole("button", { name: "Practise again" })
-        .or(page.getByRole("link", { name: "Practise again" }))
-        .filter({ visible: true }),
-    ]) {
+    for (const b of [another, other]) {
       const h = (await b.boundingBox())!.height;
       expect(h).toBeGreaterThanOrEqual(48);
       expect(h).toBeLessThan(100);
@@ -569,6 +573,29 @@ test.describe("switch on", () => {
         expect(wide, `check-up ${width}px`).toBeLessThanOrEqual(width);
         await expectNoClues(page);
       }
+
+      // The end promises nothing that is not there, and offers one thing to do (H1).
+      const together = page.getByTestId("look-together").filter({ visible: true });
+      const notSure = page
+        .getByRole("button", { name: af ? /nog nie seker/i : "I'm not sure yet" })
+        .filter({ visible: true });
+      for (let i = 0; i < 40; i++) {
+        await expect(notSure.or(together).first()).toBeVisible();
+        if (await together.isVisible()) break;
+        await notSure.click();
+        await page
+          .getByRole("button", { name: af ? /^(Volgende|Klaar)$/ : /^(Next|Finish)$/ })
+          .click();
+      }
+      await expect(page.getByText(/My next step|My volgende stap/)).toHaveCount(0);
+      await together.click();
+      // Over the whole screen: the tilted paper card behind it must not hold it (seen in a picture).
+      const lesson = page.getByRole("dialog");
+      await expect(lesson).toBeVisible();
+      expect(await lesson.boundingBox()).toMatchObject({ x: 0, y: 0, width: 320, height: 700 });
+      await expect(
+        lesson.getByRole("button", { name: af ? /^Volgende/ : /^Next/ }),
+      ).toBeInViewport();
     });
 
   test("a class topic becomes the one invitation, opens the activity itself, and has an equal alternative", async ({

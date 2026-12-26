@@ -54,7 +54,7 @@ import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
 import type { ActivityKind, Prisma } from "@/generated/prisma/client";
 import { describe as describeVisual } from "@/components/kids/Visual";
-import { displayTitle } from "@/components/kids/title";
+import { childTopicName } from "./topic-name";
 import { messagesFor } from "@/i18n";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
@@ -250,7 +250,7 @@ async function inChildWords<T extends { id: string; title: string }>(
 ): Promise<T> {
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const titles = await topicTitles(db, [topic.id], opts);
-  return { ...topic, title: displayTitle(titles.get(topic.id) ?? topic.title) };
+  return { ...topic, title: childTopicName(learner)(titles.get(topic.id) ?? topic.title) };
 }
 
 /** How far back unfinished rounds are offered to carry on with. */
@@ -422,6 +422,8 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...view,
+    // The phone has only the old steps (see mobileExample): calm, they wait for a tap there too.
+    startWithTutor: view.startWithTutor && !getConfig().intelligentHome,
     topic: await inChildWords(getDb(), auth.session.learner, view.topic),
     xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
@@ -455,16 +457,19 @@ async function roundEnd(
   const next = await phoneSubjectStep(db, session, view.topic.subject.code, {
     topicIds: worked.map((t) => t.id),
   });
+  const short = underHalf(view.correctCount, view.total);
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
-      underHalf(view.correctCount, view.total)
+      short
         ? journeyMessagesFor(learner.language).answered(view.total)
         : m.kids.youGot(view.correctCount, view.total),
       ...(worked.length > 0
-        ? [`${w.workedOn} ${worked.map((t) => displayTitle(t.title)).join("; ")}`]
+        ? [`${w.workedOn} ${worked.map((t) => childTopicName(learner)(t.title)).join("; ")}`]
         : []),
-      ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
+      ...(view.rightWithHelp > 0
+        ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
+        : []),
     ],
     goodStop: w.goodStop,
     stop: w.stop,

@@ -11,12 +11,16 @@ export type Limit = { max: number; windowSeconds: number };
 export const LIMITS = {
   /** PIN tries on one family device, across all its children. */
   pinPerDevice: { max: 20, windowSeconds: 15 * 60 },
+  /** Correct log-ins on one family device: far more than a family needs, but not without end. */
+  childLoginPerDevice: { max: 120, windowSeconds: 15 * 60 },
   /** Data downloads per parent. */
   exportPerParent: { max: 10, windowSeconds: 60 * 60 },
   /** Phone-link codes a parent can make (Stage 41). */
   linkCodesPerParent: { max: 10, windowSeconds: 60 * 60 },
   /** Tries to use a phone-link code, for everyone together (no IP addresses stored). */
   linkCodeTries: { max: 120, windowSeconds: 10 * 60 },
+  /** Tries of a signed-in parent's own password, to delete the account or change its log-in. */
+  passwordChecksPerParent: { max: 5, windowSeconds: 15 * 60 },
   /** Password-reset emails per parent account, whoever asks (so nobody can flood an inbox). */
   passwordResetPerParent: { max: 3, windowSeconds: 60 * 60 },
 } satisfies Record<string, Limit>;

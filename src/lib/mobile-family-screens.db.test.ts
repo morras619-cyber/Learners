@@ -39,6 +39,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { displayTitle } from "@/components/kids/title";
+import { topicNameFor } from "@/i18n/young-topics";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { createEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
@@ -46,6 +47,7 @@ import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import { createLinkCode } from "@/lib/phone-link";
+import { childTopicName } from "@/lib/topic-name";
 import { seededRng } from "@/practice/numbers";
 import { scriptedAnswer, scriptedHelpAnswer } from "@/practice/session";
 
@@ -279,13 +281,16 @@ const planOf = async (id: string) =>
 const skills = new Map<string, { code: string; childName: string; childNameAf: string }>();
 const skillName = (k: Kid, id: string) => skills.get(id)![k.lang ? "childNameAf" : "childName"];
 
+/** Grades 1 to 3 read friendly names (src/i18n/young-topics.ts). */
+const named = (k: Kid) => childTopicName({ gradeNumber: k.grade, language: k.lang ? "af" : "en" });
+
 /** A topic's name for this child: the official one in Afrikaans where there is one. */
 async function topicName(k: Kid, id: string) {
   const t = await db.topic.findUniqueOrThrow({
     where: { id },
     include: { names: { where: { language: "af" } } },
   });
-  return displayTitle((k.lang && t.names[0]?.title) || t.title);
+  return named(k)((k.lang && t.names[0]?.title) || t.title);
 }
 
 /** A wrong answer that names no mix-up (a plain gap); null where every wrong option names one. */
@@ -585,6 +590,9 @@ beforeAll(async () => {
   for (const { id, ...x } of await db.diagnosticSkill.findMany()) skills.set(id, x);
   const nameless = await db.topic.findMany({ where: { names: { none: { language: "af" } } } });
   untranslated.push(...new Set(nameless.map((t) => displayTitle(t.title))));
+  // The friendly names of an English subject stay English ("Sounds and letters").
+  const youngAf = topicNameFor({ gradeNumber: 2, language: "af" });
+  untranslated.push(...new Set(nameless.map((t) => youngAf(t.title))));
   const every = await db.topic.findMany({ include: { names: true } });
   const called = every.flatMap((t) => [t.title, ...t.names.map((n) => n.title)]).map(displayTitle);
   for (const x of skills.values()) called.push(x.childName, x.childNameAf);
@@ -696,7 +704,7 @@ async function opensEnglish(k: Kid) {
   });
   await tap(`Kwartaal ${lesson.term.number}`);
   reads(k, { inEnglish: true });
-  await tap(displayTitle(lesson.title));
+  await tap(named(k)(lesson.title));
   reads(k, { inEnglish: true, work: lesson.objectives });
   await tap("Begin oefening");
   reads(k, { inEnglish: true });

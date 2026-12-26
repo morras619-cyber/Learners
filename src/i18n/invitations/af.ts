@@ -188,7 +188,7 @@ export const invitationsAf: InvitationLibrary = {
           action: "Kom ons kyk",
         },
         {
-          hook: "Het dit jou bygebly?",
+          hook: "Onthou jy dit nog?",
           purpose: (t) => `Dink terug aan ${t}.`,
           action: "Kom ons kyk",
         },

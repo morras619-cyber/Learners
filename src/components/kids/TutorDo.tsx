@@ -45,6 +45,8 @@ type Props = {
   own?: string;
   /** The picture of that question (a clock, a graph, a table): shown again too. */
   ownVisual?: VisualData | null;
+  /** Not beside a question: there is no "Now you" at the end (LookTogether.tsx). */
+  example?: boolean;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
@@ -72,7 +74,7 @@ export function TutorDo(props: Props) {
 
   const [second, setSecond] = useState(false);
   const steps = second && another ? another : props.steps;
-  const yours = another !== undefined;
+  const yours = another !== undefined && !props.example;
   const acts = useMemo(
     // The second way works out the same example: its answers are known, so it only acts out.
     () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
@@ -202,7 +204,7 @@ export function TutorDo(props: Props) {
     >
       <div
         ref={card}
-        className={`flex min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
       >
         <div className="bg-brand-teal flex items-start gap-2 px-4 py-2 text-white">
           <h2 id="tutor-title" className="min-w-0 flex-1 text-left">
@@ -230,7 +232,7 @@ export function TutorDo(props: Props) {
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2.5 px-3 pt-2 pb-3">
+        <div className="flex flex-1 flex-col gap-2.5 bg-inherit px-3 pt-2">
           <div className="flex items-center gap-3">
             <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
               {part}
@@ -282,7 +284,7 @@ export function TutorDo(props: Props) {
           <div
             key={`${second}-${i}`}
             data-testid="tutor-scene"
-            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 ${
+            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 [@media(max-height:600px)]:min-h-32 ${
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
@@ -344,7 +346,8 @@ export function TutorDo(props: Props) {
             </button>
           )}
 
-          <div className="flex gap-3">
+          {/* Always in sight: a long step scrolls behind the buttons. */}
+          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-3">
             {last && !doing ? (
               <>
                 <button

@@ -78,7 +78,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   // Never told right or wrong in a check-up.
   await expect(visible(page, "Thanks! On to the next one.")).toBeVisible();
   await expect(page.locator('[data-result="right"], [data-result="wrong"]')).toHaveCount(0);
-  await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+  await page.getByRole("button", { name: /^(Next|Finish)$/ }).click();
 
   // The rest: "I'm not sure yet" is always allowed.
   const finished = visible(page, "Check-up finished.");
@@ -88,13 +88,26 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
     if (await finished.isVisible()) break;
     await notSure.click();
     await expect(visible(page, "That's OK. Saying 'not sure' helps us help you.")).toBeVisible();
-    await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
+    await page.getByRole("button", { name: /^(Next|Finish)$/ }).click();
   }
   await expect(finished).toBeVisible();
   await expect(visible(page, /^\+\d+ XP$/)).toBeVisible();
 
+  // One day is too little to choose a step, so none is promised: one lesson to do together instead.
+  await expect(visible(page, "We will look a little more another day.")).toBeVisible();
+  await expect(page.getByText(/My next step|Your grown-up can see/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Let's look at one together" }).click();
+  const lesson = page.getByRole("dialog");
+  await expect(lesson).toBeVisible();
+  // Over the whole screen, never held inside the tilted card behind it.
+  const box = (await lesson.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(page.viewportSize()!.height);
+  await expect(lesson.getByRole("button", { name: /^Next/ })).toBeInViewport();
+  await page.keyboard.press("Escape");
+  await expect(lesson).toHaveCount(0);
+
   // One check-up a day.
-  await page.getByRole("link", { name: "My next steps" }).click();
+  await page.getByRole("link", { name: /^Back to common fractions$/i }).click();
   await expect(visible(page, /Check-up done for today/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Start the check-up" })).toHaveCount(0);
 

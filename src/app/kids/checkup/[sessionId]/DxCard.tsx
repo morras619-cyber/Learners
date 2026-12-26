@@ -8,6 +8,8 @@ import { intoView, startHere, useNewQuestion } from "@/components/kids/into-view
 import { playRight, playTryAgain } from "@/components/kids/sounds";
 import { workedSteps } from "@/components/kids/worked-steps";
 import { messagesFor } from "@/i18n";
+import { kindEndMessagesFor } from "@/i18n/kind-end";
+import { questionCalmFor } from "@/i18n/question-calm";
 import { reasonMessagesFor } from "@/i18n/reason";
 import type { ReasonCode } from "@/learning/fractions-ideas";
 import type {
@@ -44,7 +46,7 @@ type Props = {
   /** "journey": a teaching sitting (I3), whose length the engine decides as it goes. */
   kind: DxKind | "journey";
   index: number;
-  /** Null when the number of questions is not known in advance (a teaching sitting). */
+  /** Null when the number of questions is not known in advance (a teaching sitting, a check-up). */
   total: number | null;
   question: DxScreenQuestion;
   language: string;
@@ -170,6 +172,7 @@ export function DxCard({
 }: Props) {
   const m = messagesFor(language);
   const why = reasonMessagesFor(language);
+  const w = kindEndMessagesFor(language);
   const t = m.kids;
   const dx = m.dx.ui;
   const router = useRouter();
@@ -337,6 +340,11 @@ export function DxCard({
       {look ? null : total === null ? (
         <div className="flex w-full items-center justify-between gap-2">
           <Chip className="text-brand-teal bg-[#dcefe9]">{t.grade(grade)}</Chip>
+          {kind === "checkup" && (
+            <p className="text-lg font-bold text-zinc-600">
+              {questionCalmFor(language).question(index + 1)}
+            </p>
+          )}
           {xp !== null && <XpBadge xp={xp} label={`${xp} XP`} />}
         </div>
       ) : (
@@ -670,7 +678,7 @@ export function DxCard({
               className={`rounded-[24px] bg-white p-4 text-2xl font-bold ring-1 ring-black/5 ${SOFT_SHADOW}`}
               data-result="saved"
             >
-              {done.notSure ? dx.savedNotSure : dx.saved}
+              {done.notSure ? dx.savedNotSure : done.finished ? w.lastSaved : dx.saved}
             </p>
           )}
           {done.reasonAsk && !reasonGiven ? (
@@ -718,7 +726,8 @@ export function DxCard({
                 onClick={refresh}
                 className={look?.next ?? BTN_PRIMARY}
               >
-                {done.finished ? t.seeResults : t.next}
+                {/* No results follow a check-up, so none are promised. */}
+                {done.finished ? (kind === "checkup" ? w.finish : t.seeResults) : t.next}
               </button>
             </>
           )}

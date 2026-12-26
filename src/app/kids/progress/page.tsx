@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SubjectIcon } from "@/components/kids/icons";
 import { distinctTitles } from "@/components/kids/title";
+import { childTopicName } from "@/lib/topic-name";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
@@ -28,6 +29,7 @@ const STATES: ProgressState[] = ["alone", "learning", "unknown"];
 /** My Progress (LE7): only with the intelligent homepage switch. No scores, ever. */
 async function Progress() {
   const { learner } = await requireChild();
+  const topicName = childTopicName(learner);
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) notFound();
   const p = childProgressMessagesFor(learner.language);
@@ -67,7 +69,7 @@ async function Progress() {
             s.items.filter((x) => x.state === state).map((x) => ({ ...x, subject: s })),
           );
           if (items.length === 0) return null;
-          const names = distinctTitles(items);
+          const names = distinctTitles(items, topicName);
           // A resting topic says so in place of an invitation; why is never said.
           const rests = (x: { topicId: string }) =>
             resting.has(x.topicId) && <small data-testid="resting">{p.resting}</small>;

@@ -10,6 +10,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
+vi.mock("server-only", () => ({}));
 // The next-engine test view (never in the real app) reads the app's settings: not needed here.
 vi.mock("./EngineTestView", () => ({ EngineTestView: () => null }));
 // The switch that keeps the choice (INTELLIGENT_HOME) needs a request; it has its own test in

@@ -241,9 +241,13 @@ async function startTest(page: Page) {
   await expect(page).toHaveURL(/\/kids\/test\//);
 }
 
-/** Close the example that opens with the first question on a new topic. */
+/** The example of the first question on a new topic: a real lesson opens by itself, the old steps
+    wait for "Show me how". Seen, and closed again. */
 async function closeExample(page: Page) {
   const example = page.getByRole("dialog", { name: "Let's learn!" });
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(1_000);
+  if (!(await example.isVisible())) await button(page, "Show me how").click();
   await expect(example).toBeVisible();
   await example.getByRole("button", { name: "Close" }).click();
   await expect(example).toBeHidden();
