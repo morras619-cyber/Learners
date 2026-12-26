@@ -23,6 +23,7 @@ import type {
   DxScreenQuestion,
 } from "@/diagnosis/checkup";
 import { dxAnswerAction, dxHelpAction, dxReasonAction } from "../actions";
+import { padRoom } from "../pad-room";
 import { Visual } from "@/components/kids/Visual";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
 import { ModeTag } from "@/components/sketch/Teaching";
@@ -306,7 +307,7 @@ export function DxCard({
     setMessage(null);
     setValues((v) => {
       const cur = v[field];
-      const next = key === "delete" ? cur.slice(0, -1) : cur.length < 4 ? cur + key : cur;
+      const next = key === "delete" ? cur.slice(0, -1) : cur.length < padRoom(question.type) ? cur + key : cur;
       return { ...v, [field]: next };
     });
   }
