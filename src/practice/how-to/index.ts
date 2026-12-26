@@ -66,6 +66,7 @@ import { howToTime24 } from "./time-24";
 import { howToUnits } from "./units";
 import { howToOperations } from "./operations";
 import { howToAngle } from "./angles";
+import { howToLines } from "./lines";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -138,6 +139,8 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "number-properties": howToLaws,
   "add-zero": howToAddZero,
   "convert-decimal-units": howToUnitComma,
+  // The ninth set: what Grade 7 had no lesson for yet, the biggest kinds first.
+  "name-lines": howToLines,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
@@ -145,7 +148,7 @@ export const HOW_TO_KINDS = Object.keys(DRAFTS);
  * The answer is one of three signs or words that every child sees. These lessons always say it both
  * ways ("7 is more than 4. 4 is less than 7."), so the example does not point at the child's answer.
  */
-export const SAYS_BOTH_WAYS = ["compare-symbol", "odd-even", "angle-type"];
+export const SAYS_BOTH_WAYS = ["compare-symbol", "odd-even", "angle-type", "name-lines"];
 
 const calm = (steps: DoStep[]): DoStep[] =>
   steps.map((s, i) => ({ ...s, mood: i === steps.length - 1 ? "happy" : "thinking" }));
