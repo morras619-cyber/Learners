@@ -162,7 +162,15 @@ async function examCentre(lang, more = {}, gradeNumber = 6) {
   const app = await render(
     h(
       LiveConnection,
-      { value: { api, token: "child", buddy, onExpired } },
+      {
+        value: {
+          api,
+          token: "child",
+          profile: { nickname: "Neo", gradeNumber, language: lang ? "af" : "en" },
+          buddy,
+          onExpired,
+        },
+      },
       h(LiveLearner, {
         api,
         token: "child",
@@ -580,6 +588,38 @@ for (const lang of [0, 1]) {
     const before = calls.filter((c) => c[0] === "next").length;
     await app.tap(w.exams.toSubject);
     assert.ok(calls.filter((c) => c[0] === "next").length > before, "the tutor is asked");
+    await app.close();
+  });
+
+  test(`with nothing to offer next, it opens the subjects, never the same card again (${code})`, async () => {
+    const { app, calls, names } = await examCentre(
+      lang,
+      {
+        ...coming({ check: null, toLearn: true }),
+        // The server's own reply with the daily mission off.
+        next: async () => ({
+          version: 1,
+          next: { kind: "none" },
+          board: { title: "T", line: "L", action: "Choose" },
+          skillName: null,
+          showsDraft: false,
+        }),
+        subjects: async () => ({
+          version: 1,
+          subjects: [{ code: "MATH", name: SAID[lang].subject }],
+          showsDraft: true,
+        }),
+      },
+      2,
+    );
+    await app.tap(w.exams.toSubject);
+    await app.tap("Choose");
+    assert.ok(calls.some((c) => c[0] === "subjects"), "the subjects are asked for");
+    await app.layout(); // the grid of subjects needs a width
+    assert.ok(!names().includes(w.exams.toSubject), names().join(" | "));
+    assert.ok(names().some((n) => n?.includes(SAID[lang].subject)), names().join(" | "));
+    await app.tap(SAID[lang].back);
+    assert.ok(names().includes(w.exams.toSubject));
     await app.close();
   });
 

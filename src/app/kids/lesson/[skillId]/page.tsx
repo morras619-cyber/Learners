@@ -7,6 +7,7 @@ import { requireChild } from "@/lib/child-session";
 import { buddyOf } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { lessonFor } from "@/diagnosis/checkup";
+import { onlyRepeats } from "@/diagnosis/held-steps";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
 import { LessonSteps } from "./LessonSteps";
@@ -61,6 +62,9 @@ async function Lesson({
     way,
   );
   if (!lesson) notFound();
+  // #114: "another way" is held back, so its address leads to the topic, where practice waits.
+  if (!sitting && (await onlyRepeats(getLearnerDb(), skillId, asked, lesson)))
+    redirect(`/kids/topics/${lesson.topicId}`);
   if (!sitting && !(await lessonAllowed(getLearnerDb(), learner.id, skillId, lesson.explanation)))
     // #114: "another way" is held back and the first one did not help: back to the topic, where
     // practice waits. Any other lesson that is not for this child stays not found.

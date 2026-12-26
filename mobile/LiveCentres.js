@@ -6,6 +6,7 @@ import LiveSession from "./LiveSession";
 import LiveTest from "./LiveTest";
 import LiveTutor from "./LiveTutor";
 import LiveHomework from "./LiveHomework";
+import LiveLearningCentre from "./LiveLearningCentre";
 const { WORDS } = require("./planWords.cjs");
 const {
   calendarView,
@@ -485,7 +486,7 @@ function ExamSubject({ data, chosen, setChosen, w, busy, act, refused }) {
  * own card; with nothing inside, that card says "Not connected yet." (the feature is switched off).
  */
 export default function LiveCentre({ page, connection, lang, intro }) {
-  const { api, token, buddy, onExpired } = connection;
+  const { api, token, profile, buddy, onExpired } = connection;
   const t = (en, af) => (lang ? af : en);
   const w = WORDS[lang ? 1 : 0];
   const [data, setData] = useState(null);
@@ -692,8 +693,23 @@ export default function LiveCentre({ page, connection, lang, intro }) {
         buddy={buddy}
         step={open.step}
         onClose={close}
+        // Nothing to open now (no daily mission, for one): the child chooses a subject.
+        onOpenPractice={() => setOpen({ subjects: true })}
         onExpired={onExpired}
       />
+    );
+  if (open?.subjects)
+    return (
+      <View style={s.stack}>
+        <Action label={t("Back", "Terug")} onPress={close} />
+        <LiveLearningCentre
+          api={api}
+          token={token}
+          profile={profile}
+          buddy={buddy}
+          onExpired={onExpired}
+        />
+      </View>
     );
   if (open?.sessionId)
     return (

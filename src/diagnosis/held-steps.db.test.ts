@@ -46,6 +46,7 @@ import {
   GET as stepsRoute,
   POST as startRoute,
 } from "@/app/api/mobile/v1/topics/[topicId]/steps/route";
+import { GET as lessonRoute } from "@/app/api/mobile/v1/lessons/[skillId]/route";
 import { renderWholePage } from "@/app/kids/__fixtures__/render-page";
 import { startStepAction } from "@/app/kids/checkup/actions";
 import LessonPage from "@/app/kids/lesson/[skillId]/page";
@@ -57,7 +58,8 @@ import { heldLessonMessagesFor } from "@/i18n/held-lesson";
 import { makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { phoneOf, stopSwitches } from "@/learning/planner/__fixtures__/stopped";
 import { tutorStepInTopic } from "@/learning/tutor";
-import { resetConfigForTests } from "@/lib/config";
+import { lessonWay } from "@/learning/engine/b51/guard";
+import { getConfig, resetConfigForTests } from "@/lib/config";
 import { openTutorStep, startOpenStep } from "./held-steps";
 import { day, loopKit, type KitItem } from "./loop-test-kit";
 import { stepEnd } from "./step-end";
@@ -189,6 +191,41 @@ describe("a held 'Learn it another way' (#114)", () => {
     if (step.kind === "step" && step.explanation === 2)
       expect(await openTutorStep(db, c.learner, step, today)).toMatchObject({ kind: "topic" });
     expect(await start("retest", 6)).toMatchObject({ ok: true, kind: "session" });
+  });
+
+  // The real guard, with its switch on: it lets lesson 1 through, because no journey says it failed.
+  it("the held way's own address never shows the first lesson again, web or phone", async () => {
+    const lessonPage = (c: Child, way: string) =>
+      went(
+        renderWholePage(
+          LessonPage({
+            params: Promise.resolve({ skillId: c.skillId }),
+            searchParams: Promise.resolve({ way }),
+          } as never),
+        ),
+      );
+    const onPhone = async (c: Child, way: string) => {
+      const r = await lessonRoute(c.phone(`lessons/${c.skillId}?way=${way}`), {
+        params: Promise.resolve({ skillId: c.skillId }),
+      });
+      return { status: r.status, body: await r.json() };
+    };
+    const opened = (c: Child) =>
+      db.practiceSession.count({ where: { learnerProfileId: c.childId, kind: "lesson" } });
+
+    const c = await notYet("FR6-EQUIV", "way@example.test");
+    expect(getConfig().b51Slice1).toBe(true);
+    expect(await lessonWay(db, c.childId, c.skillId, 2)).toBe(2);
+    expect(await lessonPage(c, "2")).toBe(`to:/kids/topics/${c.topicId}`);
+    const before = await opened(c);
+    expect(await onPhone(c, "2")).toEqual({ status: 404, body: { error: "not_available" } });
+    expect(await opened(c)).toBe(before); // refused before anything is written down
+    // Controls: the first lesson itself, and a skill whose second one is not held.
+    expect(await lessonPage(c, "1")).toBe("nowhere");
+    expect(await onPhone(c, "1")).toMatchObject({ status: 200, body: { explanation: 1 } });
+    const other = await notYet("FR6-ADDSUB", "way2@example.test");
+    expect(await lessonPage(other, "2")).toBe("nowhere");
+    expect(await onPhone(other, "2")).toMatchObject({ status: 200, body: { explanation: 2 } });
   });
 
   it("the lesson's own address leads back to the topic when the first way failed, never 'not found'", async () => {

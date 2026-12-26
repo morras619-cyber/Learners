@@ -52,6 +52,7 @@ export function EventCard({
   canTest = false,
   check = null,
   toLearn,
+  toCalendar,
   sketch = false,
 }: {
   event: Occurrence;
@@ -65,6 +66,8 @@ export function EventCard({
   check?: { continueId: string | null } | null;
   /** Grades 1 to 3 with no check to offer now (#105): the words of the way to Learn instead. */
   toLearn?: string;
+  /** On the home page: the words of the way to My Calendar, where a test's buttons are (#105). */
+  toCalendar?: string;
   /** The Sketchbook look (intelligent homepage switch): looks only, the same actions. */
   sketch?: boolean;
 }) {
@@ -132,6 +135,11 @@ export function EventCard({
       {toLearn && (
         <Link href="/kids/home#subjects" className={sketch ? `${sk.go} w-full` : BTN_QUIET}>
           <BookIcon className="h-6 w-6" /> {toLearn}
+        </Link>
+      )}
+      {toCalendar && (event.kind === "test" || event.kind === "exam") && (
+        <Link href="/kids/calendar" className={BTN_QUIET}>
+          <ClipboardIcon className="h-6 w-6" /> {toCalendar}
         </Link>
       )}
       {/* One thing to do at a time in the Sketchbook look: the quick check, then the practice
