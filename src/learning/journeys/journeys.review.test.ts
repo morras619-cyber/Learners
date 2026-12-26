@@ -144,9 +144,8 @@ describe("batch 2 (22 December 2026): review lessons applied up front", () => {
       "grade5-fractions-of-numbers",
       "grade7-input-output-rules",
       "grade1-add-subtract-to-15",
-      "grade2-multiply-2-4-5",
+      "grade2-multiply-4-and-5",
       "grade4-multiply-2-by-2-digit",
-      "grade6-number-sentences",
     ]) {
       const j = journeyByKey(key);
       const target = j.file.skills.find((s) => s.kind === "target")!.code;
@@ -349,9 +348,8 @@ describe("batch 4 (26 December 2026): review lessons applied up front", () => {
   it("every number stays inside the skill's own range", () => {
     for (const key of [
       "grade1-add-subtract-to-15",
-      "grade2-multiply-2-4-5",
+      "grade2-multiply-4-and-5",
       "grade4-multiply-2-by-2-digit",
-      "grade6-number-sentences",
     ]) {
       const { file } = journeyByKey(key);
       for (const f of file.forms) {
@@ -363,13 +361,22 @@ describe("batch 4 (26 December 2026): review lessons applied up front", () => {
       }
     }
   });
-  it("Grade 2 asks the tables of 2, 4 and 5 only, and never '1 groups of'", () => {
-    for (const id of ["j-g2m-times", "j-g2m-times45", "j-g2m-story", "j-g2m-story-money"])
+  it("Grade 2 asks mostly × 4 in two kinds and × 5 in the other two, never '1 groups of'", () => {
+    for (const [id, table, other] of [
+      ["j-g2m-times4", 4, 5],
+      ["j-g2m-story-money", 4, 2],
+      ["j-g2m-times5", 5, 4],
+      ["j-g2m-story", 5, 2],
+    ] as const) {
+      let main = 0;
       each(id, (q) => {
-        const [, a, b] = /(\d+) × (\d+)/.exec(`${q.prompt} ${q.workedStep}`) ?? [];
-        if (a) expect([2, 4, 5], q.prompt).toContain(Number(b));
+        const b = Number(/× (\d+) = /.exec(`${q.prompt} ${q.workedStep}`)![1]);
+        expect([table, other], q.prompt).toContain(b);
+        if (b === table) main++;
       });
-    for (const id of ["j-g2m-times", "j-g2m-times45", "j-g4m-facts"])
+      expect(main / 1200, id).toBeGreaterThan(0.7);
+    }
+    for (const id of ["j-g2m-times4", "j-g2m-times5", "j-g4m-facts"])
       each(id, (q) => expect(q.workedStep).not.toMatch(/\b1 (groups|groepe)\b/));
   });
   it("Grade 4: only tens × tens and ones × ones is never counted as able", () => {
@@ -383,26 +390,92 @@ describe("batch 4 (26 December 2026): review lessons applied up front", () => {
     for (const k of ["independent-confirmed", "explanation-worked", "remembered"])
       expect(kinds).not.toContain(k);
   }, 120_000);
-  it("Grade 6: doing the sign in the sentence is never counted as able", () => {
-    const doesTheSign = (q: ReturnType<typeof ask>) => {
-      const m = /(\d+|□) ([+×]) (\d+|□) = (\d+)/.exec(joined(q.prompt));
-      if (!m) return q.answer; // right in stories and everywhere else
-      const known = Number(m[1] === "□" ? m[3] : m[1]);
-      return String(m[2] === "+" ? known + Number(m[4]) : known * Number(m[4]));
-    };
-    const kinds = decisions("grade6-number-sentences", "SEN6-SOLVE", doesTheSign);
-    for (const k of ["independent-confirmed", "explanation-worked", "remembered"])
-      expect(kinds).not.toContain(k);
-  }, 120_000);
-  it("Grade 6: the target asks + and × sentences only, where undoing is always right", () => {
-    for (const id of ["j-g6s-times", "j-g6s-plus", "j-g6s-check"])
-      each(id, (q) => {
-        const m = /(\d+|□) ([+×]) (\d+|□) = (\d+)$/.exec(joined(q.prompt))!;
-        const known = Number(m[1] === "□" ? m[3] : m[1]);
-        const undone = m[2] === "+" ? Number(m[4]) - known : Number(m[4]) / known;
-        expect(undone, q.prompt).toBe(Number(q.answer));
+  const boxOf = (q: ReturnType<typeof ask>) => {
+    const m = /(\d+|□) \+ (\d+|□) = (\d+)$/.exec(joined(q.prompt));
+    return m && m[0].includes("□") && Number(m[1] === "□" ? m[2] : m[1]) + Number(m[3]);
+  };
+  /** The numbers and sign of a plain sum or, for a story, of its worked step. */
+  const sumOf = (q: ReturnType<typeof ask>) => {
+    if (q.prompt.includes("□") && !/ = □$/.test(q.prompt)) return null;
+    const m = /(\d+) ([+−×]) (\d+) = /.exec(joined(`${q.prompt} ${q.workedStep}`));
+    return m && { a: Number(m[1]), op: m[2], b: Number(m[3]), story: !q.prompt.includes("□") };
+  };
+  // One wrong habit, right everywhere else (review of batch 4): it must never look like one slip.
+  it.each<[string, string, string, (q: ReturnType<typeof ask>) => string]>([
+    [
+      "Grade 1: adds the two numbers in a box sum (□ + 3 = 8 -> 11)",
+      "grade1-add-subtract-to-15",
+      "ADD1-TO15",
+      (q) => String(boxOf(q) || q.answer),
+    ],
+    [
+      "Grade 1: adds in every story (has 7, gives 2 away -> 9)",
+      "grade1-add-subtract-to-15",
+      "ADD1-TO15",
+      (q) => {
+        const s = sumOf(q);
+        return s?.story ? String(s.a + s.b) : q.answer;
+      },
+    ],
+    [
+      "Grade 2: reads × as + in plain sums (7 × 5 -> 12)",
+      "grade2-multiply-4-and-5",
+      "MUL2-BY4AND5",
+      (q) => {
+        const s = sumOf(q);
+        return s?.op === "×" && !s.story ? String(s.a + s.b) : q.answer;
+      },
+    ],
+  ])(
+    "never counted as able. %s",
+    (_, key, skill, answer) => {
+      let wrong = 0;
+      const kinds = decisions(key, skill, (q) => {
+        const a = answer(q);
+        if (a !== q.answer) wrong++;
+        return a;
       });
-  });
+      expect(wrong).toBeGreaterThan(100); // the made-up child really has the habit
+      for (const k of ["independent-confirmed", "remembered"]) expect(kinds).not.toContain(k);
+    },
+    240_000,
+  );
+  it.each([4, 5])(
+    "Grade 2: one group short in × %s only is rarely counted as able (honest limit, in teacherReview)",
+    (n) => {
+      // 400 journeys on 26 December 2026: 8 for × 4, 2 for × 5 (301 for × 4 before the review).
+      let able = 0;
+      for (let seed = 1; seed <= 100; seed++) {
+        const { trace } = runJourney(
+          journeyByKey("grade2-multiply-4-and-5").pack,
+          "MUL2-BY4AND5",
+          ((c: { question: ReturnType<typeof ask> }) => {
+            const s = sumOf(c.question);
+            return s?.op === "×" && s.b === n ? String((s.a - 1) * n) : c.question.answer;
+          }) as never,
+          seed,
+          seed % 2 ? "af" : "en",
+          true,
+        );
+        if (trace.decisions.some((d) => d.kind === "independent-confirmed")) able++;
+      }
+      expect(able).toBeLessThanOrEqual(4);
+    },
+    240_000,
+  );
+  it("a child who answers right is counted as able in every journey (Grades 1, 2 and 4)", () => {
+    for (const [key, skill] of [
+      ["grade1-add-subtract-to-15", "ADD1-TO15"],
+      ["grade2-multiply-4-and-5", "MUL2-BY4AND5"],
+      ["grade4-multiply-2-by-2-digit", "MUL4-2BY2"],
+    ])
+      for (let seed = 1; seed <= 100; seed++) {
+        const j = journeyByKey(key).pack;
+        const right = (c: { question: ReturnType<typeof ask> }) => c.question.answer;
+        const { trace } = runJourney(j, skill, right as never, seed, seed % 2 ? "af" : "en", true);
+        expect(trace.decisions.map((d) => d.kind)).toContain("independent-confirmed");
+      }
+  }, 120_000);
 });
 
 describe("batch 2 review B1: no broken words in any journey question", () => {

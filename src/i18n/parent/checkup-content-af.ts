@@ -249,9 +249,9 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
     tryTogether:
       "Steek 7 vingers op. Hoeveel meer maak 10? Wys dan 9 botteldoppies en steek 6 onder 'n koppie weg. Hoeveel kan u kind sien?",
   },
-  "MUL2-TABLES": {
+  "MUL2-BY4AND5": {
     workOnNext:
-      "Vermenigvuldiging met 2, 5 en 4: 3 × 5 beteken 3 groepe van 5. Tel in vywe: 5, 10, 15. 'n Feit wat u kind ken, help met die volgende een: 5 × 4 is 20, dus is 6 × 4 nog een 4 meer.",
+      "Vermenigvuldiging met 4 en 5: 3 × 5 beteken 3 groepe van 5. Tel in vywe: 5, 10, 15. 'n Feit wat u kind ken, help met die volgende een: 5 × 4 is 20, dus is 6 × 4 nog een 4 meer.",
     tryTogether:
       "Kyk na die pote van stoele: 1 stoel het 4. Hoeveel pote het 5 stoele? Bring dan nog een stoel. U kind sê die nuwe antwoord sonder om alles weer te tel.",
   },
@@ -272,18 +272,6 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
       "Vermenigvuldiging van 'n 2-syfergetal met 'n 1-syfergetal: 37 × 6 is 30 × 6 = 180 en 7 × 6 = 42. Saam is dit 222.",
     tryTogether:
       "Neem drie keer 14 vuurhoutjies of strooitjies. Maak bondels van tien. Hoeveel tiene, en hoeveel ene? Sê die antwoord op 14 × 3.",
-  },
-  "SEN6-SOLVE": {
-    workOnNext:
-      "Getallesinne met 'n getal wat kort: vir 350 + □ = 600 is die totaal 600 en een deel 350, dus is □ gelyk aan 600 − 350 = 250. Sit altyd die antwoord in die blokkie en kontroleer.",
-    tryTogether:
-      "Speel 'wat is my getal?': 12 maal my getal is 96. U kind raai, kontroleer, en maak die raaiskoot beter. Ruil dan om, en probeer een met plus.",
-  },
-  "SEN5-UNDO": {
-    workOnNext:
-      "Bewerkings wat mekaar ongedaan maak: 5 × 7 = 35, dus 35 ÷ 7 = 5. En 35 + 8 = 43, dus 43 − 8 = 35.",
-    tryTogether:
-      "Pak 35 bone in 5 gelyke rye. Sê elke ×- en ÷-feit wat julle kan sien. Bedek een ry met u hand: watter getal kort?",
   },
 };
 
