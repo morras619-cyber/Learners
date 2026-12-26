@@ -1,0 +1,585 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade2-multiply-4-and-5",
+    "label": "Grade 2 multiplying by 4 and 5, skill gaps only (DRAFT, for teacher review)",
+    "grades": [2],
+    "poolVersion": "j2b-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G2-T3-08",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 2",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_2.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
+  },
+  "note": "DRAFT, for founder and teacher review (batch 4, data-driven journey, 26 December 2026). One skill gap from Grade 2 Term 3 'Calculations (context-free)' (2023/24 ATP Grade 2, Term 3, p.8: 'Multiply 1 to 10 by 4 and 5 (×, □, =)'), with Term 2 repeated addition (p.5: 'Add the same number repeatedly to 30') as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A sees equal rows and counts in groups; lesson B starts from a fact the child knows and adds or takes away one group. Four question kinds, two mostly × 4 and two mostly × 5 (a table repeated in a list is asked more often), so that every check meets both tables: made-up children who add instead of multiply were never counted as able; those wrong only in × 4 or only in × 5 still were, but rarely (8 and 2 of 400 journeys; teacher question below). × 2 comes earlier in the term; it is only in a few stories and is not claimed. The app's box questions with × also use other tables, so they are left out. There is no ÷ sign and no sharing question. Every number a child sees is 50 or less (30 or less for the earlier skill). No transfer kind: the app has no new use of these two tables for Grade 2 yet. After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "skills": [
+    {
+      "code": "MUL2-BY4AND5",
+      "kind": "target",
+      "gradeLabel": "Grade 2",
+      "name": "Multiplying by 4 and 5",
+      "description": "Multiplies 1 to 10 by 4 and 5 (6 × 4 = 24), knows that 6 × 4 means 6 groups of 4, and solves short stories about equal groups.",
+      "childName": "Times 4 and 5",
+      "childNameAf": "Maal 4 en 5",
+      "objectiveCodes": ["G2-T3-08-11", "G2-T3-07-01"],
+      "earlier": ["REP2-ADD"],
+      "learnAfter": [],
+      "workOnNext": "Multiplying by 4 and 5: 3 × 5 means 3 groups of 5. Count in fives: 5, 10, 15. A fact your child knows helps with the next one: 5 × 4 is 20, so 6 × 4 is one more 4.",
+      "tryTogether": "Look at the legs of chairs: 1 chair has 4. How many legs do 5 chairs have? Then bring one more chair. Your child says the new answer without counting everything again.",
+      "source": {
+        "page": 8,
+        "quote": "Multiply 1 to 10 by 4 and 5 (×, □, =)"
+      },
+      "range": {
+        "max": 50,
+        "basis": "2023/24 ATP Grade 2 Term 3 p.8: 'Multiply 1 to 10 by 4 and 5 (×, □, =)': the biggest product is 10 × 5 = 50."
+      },
+      "transfer": []
+    },
+    {
+      "code": "REP2-ADD",
+      "kind": "earlier",
+      "gradeLabel": "Grade 2 (repeated addition, Term 2)",
+      "name": "Adding the same number again and again",
+      "description": "Adds the same number repeatedly to 30 (4 + 4 + 4 = 12), counts on in groups, and solves short stories about equal groups.",
+      "childName": "Add the same number",
+      "childNameAf": "Tel dieselfde getal op",
+      "objectiveCodes": ["G2-T2-08-03", "G2-T2-01-02", "G2-T2-07-01"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Adding the same number: 4 + 4 + 4. Add one group at a time and remember the total: 4, 8, 12.",
+      "tryTogether": "Put 4 beans in a cup. Say 4. Add another 4: say 8. Add another 4: say 12. Then try it with 3 beans each time.",
+      "source": {
+        "page": 5,
+        "quote": "Add the same number repeatedly to 30"
+      },
+      "range": {
+        "max": 30,
+        "basis": "2023/24 ATP Grade 2 Term 2 p.5: 'Add the same number repeatedly to 30'."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g2m-times4",
+      "skill": "MUL2-BY4AND5",
+      "category": "procedural",
+      "objectiveCode": "G2-T3-08-11",
+      "template": "times-table",
+      "params": {
+        "tables": [4, 4, 4, 4, 4, 5],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "How many groups? How many in each?",
+        "af": "Hoeveel groepe? Hoeveel in elkeen?"
+      },
+      "only": "two-or-more-groups"
+    },
+    {
+      "id": "j-g2m-story",
+      "skill": "MUL2-BY4AND5",
+      "category": "application",
+      "objectiveCode": "G2-T3-07-01",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 50,
+        "groupMax": 50,
+        "tables": [5, 5, 5, 5, 5, 2],
+        "factorMax": 10
+      },
+      "hint": {
+        "en": "How many bags? How many in each?",
+        "af": "Hoeveel sakkies? Hoeveel in elkeen?"
+      },
+      "beyondLink": "Stories about 2 to 10 bags of 5 (a few of 2): the biggest total is 10 × 5 = 50, inside 'Multiply 1 to 10 by 4 and 5' (p.8) and 'Solve problems in context to 75'; the question-template file's sample for this objective stops at 40 for groups."
+    },
+    {
+      "id": "j-g2m-times5",
+      "skill": "MUL2-BY4AND5",
+      "category": "procedural",
+      "objectiveCode": "G2-T3-08-11",
+      "template": "times-table",
+      "params": {
+        "tables": [5, 5, 5, 5, 5, 4],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "Start from a fact you know.",
+        "af": "Begin by 'n feit wat jy ken."
+      },
+      "only": "two-or-more-groups"
+    },
+    {
+      "id": "j-g2m-story-money",
+      "skill": "MUL2-BY4AND5",
+      "category": "application",
+      "objectiveCode": "G2-T3-07-01",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 50,
+        "groupMax": 40,
+        "tables": [4, 4, 4, 4, 4, 2],
+        "factorMax": 10,
+        "money": true
+      },
+      "hint": {
+        "en": "How many things? How much is each?",
+        "af": "Hoeveel dinge? Hoeveel kos elkeen?"
+      }
+    },
+    {
+      "id": "j-g2m-repeat30",
+      "skill": "REP2-ADD",
+      "category": "conceptual",
+      "objectiveCode": "G2-T2-08-03",
+      "template": "repeated-addition",
+      "params": {
+        "sizes": [2, 3, 4, 5, 10],
+        "maxTotal": 30,
+        "maxGroups": 5
+      },
+      "hint": {
+        "en": "Add one group at a time.",
+        "af": "Tel een groep op 'n slag by."
+      }
+    },
+    {
+      "id": "j-g2m-count30",
+      "skill": "REP2-ADD",
+      "category": "procedural",
+      "objectiveCode": "G2-T2-01-02",
+      "use": "recheck",
+      "template": "count-on",
+      "params": {
+        "steps": [2, 3, 4, 5, 10],
+        "max": 30
+      },
+      "hint": {
+        "en": "How big is each jump?",
+        "af": "Hoe groot is elke sprong?"
+      }
+    },
+    {
+      "id": "j-g2m-bags",
+      "skill": "REP2-ADD",
+      "category": "application",
+      "objectiveCode": "G2-T2-07-01",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 30,
+        "groupMax": 30,
+        "tables": [2, 3, 5],
+        "factorMax": 10,
+        "noSigns": "times-divide"
+      },
+      "hint": {
+        "en": "Add the same number for each bag.",
+        "af": "Tel dieselfde getal vir elke sakkie by."
+      }
+    }
+  ],
+  "lessonExamples": [
+    "3 × 5",
+    "4 × 4",
+    "20 + 4",
+    "6 × 4",
+    "50 − 5",
+    "9 × 5",
+    "4 + 4",
+    "8 + 4",
+    "4 + 4 + 4",
+    "5 + 5",
+    "10 + 5",
+    "5 + 5 + 5",
+    "3 + 3 + 3 + 3",
+    "10 + 10 + 10"
+  ],
+  "lessonQuestions": [["4 groups of 4"], ["4 groepe van 4"], ["3 groups of 5"], ["3 groepe van 5"]],
+  "lessonFacts": [
+    "3 × 5 = 15",
+    "5 + 5 = 10",
+    "10 + 5 = 15",
+    "4 × 4 = 16",
+    "4 + 4 = 8",
+    "8 + 4 = 12",
+    "12 + 4 = 16",
+    "20 + 4 = 24",
+    "6 × 4 = 24",
+    "50 − 5 = 45",
+    "9 × 5 = 45",
+    "3 + 3 = 6",
+    "6 + 3 = 9",
+    "9 + 3 = 12",
+    "1 × 3 = 3",
+    "2 × 3 = 6",
+    "3 × 3 = 9",
+    "4 × 3 = 12",
+    "10 + 10 = 20",
+    "20 + 10 = 30",
+    "1 × 10 = 10",
+    "2 × 10 = 20",
+    "3 × 10 = 30"
+  ],
+  "lessons": [
+    {
+      "skill": "MUL2-BY4AND5",
+      "explanation": 1,
+      "representation": "rows of dots, one row a group",
+      "strategy": "see how many equal groups there are and count in the size of the group",
+      "screens": [
+        {
+          "en": "Times means equal groups.",
+          "af": "Maal beteken gelyke groepe.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "3 × 5 means 3 groups of 5.",
+          "af": "3 × 5 beteken 3 groepe van 5.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "Count in fives: 5, 10, 15.",
+          "af": "Tel in vywe: 5, 10, 15.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "So 3 × 5 = 15.",
+          "af": "Dus 3 × 5 = 15.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "Now 4 × 4: 4 groups of 4.",
+          "af": "Nou 4 × 4: 4 groepe van 4.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 4
+          }
+        },
+        {
+          "en": "Count in fours: 4, 8, 12, 16.",
+          "af": "Tel in viere: 4, 8, 12, 16.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 4
+          }
+        },
+        {
+          "en": "So 4 × 4 = 16.",
+          "af": "Dus 4 × 4 = 16.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 4
+          }
+        }
+      ]
+    },
+    {
+      "skill": "MUL2-BY4AND5",
+      "explanation": 2,
+      "representation": "one jump on a number line from a fact you know",
+      "strategy": "start from a known fact, then add one group or take one group away",
+      "screens": [
+        {
+          "en": "Another way: use a fact you know.",
+          "af": "Nog 'n manier: gebruik 'n feit wat jy ken.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 24],
+            "step": 4,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Work out 6 × 4. First think of 5 × 4.",
+          "af": "Werk 6 × 4 uit. Dink eers aan 5 × 4.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, null],
+            "step": 4,
+            "forwards": true
+          }
+        },
+        {
+          "en": "5 fours make 20.",
+          "af": "5 viere maak 20.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, null],
+            "step": 4,
+            "forwards": true
+          }
+        },
+        {
+          "en": "6 fours is one more 4.",
+          "af": "6 viere is nog een 4.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, null],
+            "step": 4,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Start on 20. Jump 4 more: 20 + 4 = 24.",
+          "af": "Begin by 20. Spring nog 4: 20 + 4 = 24.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 24],
+            "step": 4,
+            "forwards": true
+          }
+        },
+        {
+          "en": "So 6 × 4 = 24.",
+          "af": "Dus 6 × 4 = 24.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [20, 24],
+            "step": 4,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now 9 × 5. First think of 10 × 5.",
+          "af": "Nou 9 × 5. Dink eers aan 10 × 5.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [50, null],
+            "step": 5,
+            "forwards": false
+          }
+        },
+        {
+          "en": "10 fives make 50. 9 fives is one five less.",
+          "af": "10 vywe maak 50. 9 vywe is een vyf minder.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [50, null],
+            "step": 5,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Start on 50. Jump back 5: 50 − 5 = 45.",
+          "af": "Begin by 50. Spring 5 terug: 50 − 5 = 45.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [50, 45],
+            "step": 5,
+            "forwards": false
+          }
+        },
+        {
+          "en": "So 9 × 5 = 45.",
+          "af": "Dus 9 × 5 = 45.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [50, 45],
+            "step": 5,
+            "forwards": false
+          }
+        }
+      ]
+    },
+    {
+      "skill": "REP2-ADD",
+      "explanation": 1,
+      "representation": "a picture that grows by one group each time",
+      "strategy": "add one group at a time and keep the total so far",
+      "screens": [
+        {
+          "en": "Each bag has 4 apples. Here is one bag.",
+          "af": "Elke sakkie het 4 appels. Hier is een sakkie.",
+          "picture": {
+            "kind": "objects",
+            "count": 4,
+            "thing": "apple"
+          }
+        },
+        {
+          "en": "Two bags: 4 + 4 = 8.",
+          "af": "Twee sakkies: 4 + 4 = 8.",
+          "picture": {
+            "kind": "objects",
+            "count": 8,
+            "thing": "apple"
+          }
+        },
+        {
+          "en": "Three bags: 8 + 4 = 12.",
+          "af": "Drie sakkies: 8 + 4 = 12.",
+          "picture": {
+            "kind": "objects",
+            "count": 12,
+            "thing": "apple"
+          }
+        },
+        {
+          "en": "So 4 + 4 + 4 = 12.",
+          "af": "Dus 4 + 4 + 4 = 12.",
+          "picture": {
+            "kind": "objects",
+            "count": 12,
+            "thing": "apple"
+          }
+        },
+        {
+          "en": "Now fives. Here are 5 stars.",
+          "af": "Nou vywe. Hier is 5 sterre.",
+          "picture": {
+            "kind": "objects",
+            "count": 5,
+            "thing": "star"
+          }
+        },
+        {
+          "en": "Five more: 5 + 5 = 10.",
+          "af": "Nog vyf: 5 + 5 = 10.",
+          "picture": {
+            "kind": "objects",
+            "count": 10,
+            "thing": "star"
+          }
+        },
+        {
+          "en": "Five more: 10 + 5 = 15.",
+          "af": "Nog vyf: 10 + 5 = 15.",
+          "picture": {
+            "kind": "objects",
+            "count": 15,
+            "thing": "star"
+          }
+        },
+        {
+          "en": "So 5 + 5 + 5 = 15.",
+          "af": "Dus 5 + 5 + 5 = 15.",
+          "picture": {
+            "kind": "objects",
+            "count": 15,
+            "thing": "star"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "REP2-ADD",
+      "explanation": 2,
+      "representation": "equal jumps on a number line from 0",
+      "strategy": "make one jump of the same size for each number and read where you land",
+      "screens": [
+        {
+          "en": "Another way: make equal jumps.",
+          "af": "Nog 'n manier: maak gelyke spronge.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 3, 6, 9, 12],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Work out 3 + 3 + 3 + 3.",
+          "af": "Werk 3 + 3 + 3 + 3 uit.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, null, null, null, null],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Start on 0. Make 4 jumps of 3.",
+          "af": "Begin by 0. Maak 4 spronge van 3.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, null, null, null, null],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "3, 6, 9, 12. We are on 12.",
+          "af": "3, 6, 9, 12. Ons is by 12.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 3, 6, 9, 12],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "So 3 + 3 + 3 + 3 = 12.",
+          "af": "Dus 3 + 3 + 3 + 3 = 12.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 3, 6, 9, 12],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Tens work too: 10, 20, 30.",
+          "af": "Dit werk met tiene ook: 10, 20, 30.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20, 30],
+            "step": 10,
+            "forwards": true
+          }
+        },
+        {
+          "en": "So 10 + 10 + 10 = 30.",
+          "af": "Dus 10 + 10 + 10 = 30.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 10, 20, 30],
+            "step": 10,
+            "forwards": true
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A counts in groups from rows of dots; lesson B starts from a fact the child knows (5 fours, 10 fives) and jumps one group. Is a Grade 2 child in Term 3 likely to know those two facts, or should B double instead (× 4 is × 2, doubled)?",
+    "6 × 4 is read as '6 groups of 4', as the app's worked steps say. Does your school read it the same way?",
+    "The page prints '□' with ×. The app's box questions (3 × □ = 12) also use tables of 3, 6 and more, so they are left out. Should box questions for 4 and 5 only be made?",
+    "× 2 is taught first in the term and is not claimed here (it is in a few stories): with three equal tables, a child who was wrong only in × 4 could still be counted as able. In this mix that still happened in 8 of 400 made-up journeys (and in 2 of 400 for × 5 only). Acceptable, and is a skill for × 4 and × 5 only the right size?",
+    "The ATP names × 4 and × 5 together only at the end of Term 3 (p.8), after × 2 and × 5, then × 2 and × 4. Should the journey be offered only from then?",
+    "Made-up children who failed every question of one kind and got all the others right were still counted as able in 100 of 100 journeys for three of the four kinds: plain sums mostly × 4, bag stories (mostly × 5), and plain sums mostly × 5. For the rand stories (mostly × 4) it was 0. Each table and each skill (sums, stories) is met in two kinds, so this needs a child who fails, for example, bag stories but not rand stories. Is that a real risk?",
+    "Plain sums and stories only: × 5 stories are mostly about bags, × 4 stories mostly about rand. Is that varied enough?",
+    "There is no transfer question: the app's length stories use other tables too. What would be a fair new use for Grade 2?",
+    "No 2011 KABV for Grades 1-3 is in docs/sources, so first-language and KABV wording ('maal', 'viere', 'vywe', 'tel op') still has to be confirmed."
+  ]
+}

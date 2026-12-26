@@ -1,0 +1,595 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade1-add-subtract-to-15",
+    "label": "Grade 1 adding and taking away to 15, skill gaps only (DRAFT, for teacher review)",
+    "grades": [1],
+    "poolVersion": "j1b-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G1-T3-09",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 1",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_1.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
+  },
+  "note": "DRAFT, for founder and teacher review (batch 4, data-driven journey, 26 December 2026). One skill gap from Grade 1 Term 3 'Context-free calculations to 15' (2023/24 ATP Grade 1, Term 3, p.8: 'Addition and subtraction up to 15 (+, -, =, □)'), with adding and taking away up to 10 (same page, p.8) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A bundles ten loose sticks; lesson B counts on from the bigger number, or back, on a number line. The page names 'use concrete counters', 'building up and breaking down' and 'number lines' as techniques. The plain sums make 10, start at 10 or cross 10; the take-away stories use every size to 15. Two of the four target kinds are plain adding, so that a child who cannot do it (9 + 4) is not counted as able. Box sums (8 + □ = 13) and adding stories are left out of the target on purpose, though the ATP line prints □: with them in the mix, made-up children with one wrong habit could still be counted as able. The earlier skill asks box sums to 10. The order of the question kinds in this file matters for these results. Every number a child sees is 15 or less (10 or less for the earlier skill). After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "skills": [
+    {
+      "code": "ADD1-TO15",
+      "kind": "target",
+      "gradeLabel": "Grade 1",
+      "name": "Adding and taking away to 15",
+      "description": "Adds and takes away with numbers to 15, also past 10 (9 + 4, 12 − 5), and solves short take-away stories with these numbers. Box sums (8 + □ = 13) and adding stories are not checked here.",
+      "childName": "Add and take away to 15",
+      "childNameAf": "Tel op en trek af tot 15",
+      "objectiveCodes": ["G1-T3-09-05", "G1-T3-08-01"],
+      "earlier": ["ADD1-TO10"],
+      "learnAfter": [],
+      "workOnNext": "Adding and taking away to 15: use the ten. For 9 + 4, one of the 4 goes to the 9 to make 10. 3 more make 13.",
+      "tryTogether": "Put out 9 spoons. Add 4 more. Push ten of them into one group. Say: ten and three is thirteen. Then take 4 away again.",
+      "source": {
+        "page": 8,
+        "quote": "Addition and subtraction up to 15 (+, -, =, □)"
+      },
+      "range": {
+        "max": 15,
+        "basis": "2023/24 ATP Grade 1 Term 3 p.8: 'Addition and subtraction up to 15 (+, -, =, □)' under 'Context-free calculations to 15'."
+      },
+      "transfer": []
+    },
+    {
+      "code": "ADD1-TO10",
+      "kind": "earlier",
+      "gradeLabel": "Grade 1 (adding and taking away to 10)",
+      "name": "Adding and taking away to 10",
+      "description": "Adds and takes away with numbers to 10 (5 + 4, 8 − 2) and finds the missing number in a number sentence to 10.",
+      "childName": "Add and take away to 10",
+      "childNameAf": "Tel op en trek af tot 10",
+      "objectiveCodes": ["G1-T3-09-01", "G1-T3-02-02", "G1-T3-08-01"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Adding and taking away to 10: 7 and 3 make 10. So 10 take away 3 is 7. One fact helps with the other.",
+      "tryTogether": "Hold up 7 fingers. How many more make 10? Then show 9 bottle tops, hide 6 under a cup. How many can you see?",
+      "source": {
+        "page": 8,
+        "quote": "Addition and subtraction up to 10 (+, -, =, □)"
+      },
+      "range": {
+        "max": 10,
+        "basis": "2023/24 ATP Grade 1 Term 3 p.8: 'Addition and subtraction up to 10 (+, -, =, □)'."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g1b-add15",
+      "skill": "ADD1-TO15",
+      "category": "procedural",
+      "objectiveCode": "G1-T3-09-05",
+      "template": "add-subtract-within",
+      "params": {
+        "max": 15,
+        "ops": ["+"]
+      },
+      "hint": {
+        "en": "Start with the bigger number. Count on.",
+        "af": "Begin by die groter getal. Tel aan."
+      },
+      "only": "crosses-ten"
+    },
+    {
+      "id": "j-g1b-story15",
+      "skill": "ADD1-TO15",
+      "category": "application",
+      "objectiveCode": "G1-T3-08-01",
+      "template": "word-problem",
+      "params": {
+        "ops": ["−"],
+        "max": 15
+      },
+      "hint": {
+        "en": "How many are there first? How many go away?",
+        "af": "Hoeveel is daar eers? Hoeveel gaan weg?"
+      }
+    },
+    {
+      "id": "j-g1b-add14",
+      "skill": "ADD1-TO15",
+      "category": "procedural",
+      "objectiveCode": "G1-T3-09-05",
+      "template": "add-subtract-within",
+      "params": {
+        "max": 14,
+        "ops": ["+"]
+      },
+      "hint": {
+        "en": "Can you make ten first?",
+        "af": "Kan jy eers tien maak?"
+      },
+      "only": "crosses-ten"
+    },
+    {
+      "id": "j-g1b-sub15",
+      "skill": "ADD1-TO15",
+      "category": "procedural",
+      "objectiveCode": "G1-T3-09-05",
+      "template": "add-subtract-within",
+      "params": {
+        "max": 15,
+        "ops": ["−"]
+      },
+      "hint": {
+        "en": "Start with the first number. Count back.",
+        "af": "Begin by die eerste getal. Tel terug."
+      },
+      "only": "crosses-ten"
+    },
+    {
+      "id": "j-g1b-facts10",
+      "skill": "ADD1-TO10",
+      "category": "procedural",
+      "objectiveCode": "G1-T3-09-01",
+      "template": "add-subtract-within",
+      "params": {
+        "max": 10,
+        "ops": ["+", "−"]
+      },
+      "hint": {
+        "en": "Look at the sign. More or less?",
+        "af": "Kyk na die teken. Meer of minder?"
+      }
+    },
+    {
+      "id": "j-g1b-box10",
+      "skill": "ADD1-TO10",
+      "category": "conceptual",
+      "objectiveCode": "G1-T3-09-01",
+      "use": "recheck",
+      "template": "missing-number",
+      "params": {
+        "ops": ["+"],
+        "max": 10
+      },
+      "hint": {
+        "en": "How many more make the total?",
+        "af": "Hoeveel meer maak die totaal?"
+      }
+    },
+    {
+      "id": "j-g1b-more-less",
+      "skill": "ADD1-TO10",
+      "category": "conceptual",
+      "objectiveCode": "G1-T3-02-02",
+      "use": "recheck",
+      "template": "number-neighbours",
+      "params": {
+        "min": 0,
+        "max": 10,
+        "asks": ["more", "less"],
+        "by": [1, 2]
+      },
+      "hint": {
+        "en": "More: count on. Less: count back.",
+        "af": "Meer: tel aan. Minder: tel terug."
+      }
+    },
+    {
+      "id": "j-g1b-story10",
+      "skill": "ADD1-TO10",
+      "category": "application",
+      "objectiveCode": "G1-T3-08-01",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["+", "−"],
+        "max": 10
+      },
+      "hint": {
+        "en": "Do you put together or take away?",
+        "af": "Sit jy bymekaar of neem jy weg?"
+      }
+    }
+  ],
+  "lessonExamples": ["9 + 4", "12 − 5", "3 + 9", "11 − 4", "5 + 4", "8 − 2", "7 + 3", "9 − 6"],
+  "lessonFacts": [
+    "10 + 3 = 13",
+    "9 + 4 = 13",
+    "10 + 2 = 12",
+    "2 + 3 = 5",
+    "12 − 5 = 7",
+    "9 + 1 = 10",
+    "10 + 1 = 11",
+    "11 + 1 = 12",
+    "3 + 9 = 12",
+    "8 + 1 = 9",
+    "7 + 1 = 8",
+    "11 − 4 = 7",
+    "5 + 4 = 9",
+    "8 − 2 = 6",
+    "7 + 3 = 10",
+    "6 + 1 = 7",
+    "9 − 6 = 3"
+  ],
+  "lessons": [
+    {
+      "skill": "ADD1-TO15",
+      "explanation": 1,
+      "representation": "loose sticks bundled into a ten",
+      "strategy": "make one ten from the loose sticks; to take away, use the loose sticks first, then open the ten",
+      "screens": [
+        {
+          "en": "Work out 9 + 4. Here are 9 sticks.",
+          "af": "Werk 9 + 4 uit. Hier is 9 stokkies.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 9
+          }
+        },
+        {
+          "en": "Add 4 more loose sticks.",
+          "af": "Sit nog 4 los stokkies by.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 13
+          }
+        },
+        {
+          "en": "Bundle ten of them: 1 ten.",
+          "af": "Bind tien saam: 1 tien.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 3
+          }
+        },
+        {
+          "en": "1 ten and 3 ones make 13.",
+          "af": "1 tien en 3 ene maak 13.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 3
+          }
+        },
+        {
+          "en": "So 9 + 4 = 13.",
+          "af": "Dus 9 + 4 = 13.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 3
+          }
+        },
+        {
+          "en": "Now 12 − 5. Here are 12 sticks.",
+          "af": "Nou 12 − 5. Hier is 12 stokkies.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 2
+          }
+        },
+        {
+          "en": "Take away the 2 loose sticks first.",
+          "af": "Neem eers die 2 los stokkies weg.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 0
+          }
+        },
+        {
+          "en": "5 is 2 and 3. So 3 must still go.",
+          "af": "5 is 2 en 3. Dus moet nog 3 weg.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 0
+          }
+        },
+        {
+          "en": "Open the ten: 10 loose sticks.",
+          "af": "Maak die tien oop: 10 los stokkies.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 10
+          }
+        },
+        {
+          "en": "Take away 3 more. 7 are left.",
+          "af": "Neem nog 3 weg. 7 bly oor.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 7
+          }
+        },
+        {
+          "en": "So 12 − 5 = 7.",
+          "af": "Dus 12 − 5 = 7.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 7
+          }
+        }
+      ]
+    },
+    {
+      "skill": "ADD1-TO15",
+      "explanation": 2,
+      "representation": "a number line with jumps of one",
+      "strategy": "start on the bigger number and count on in ones; to take away, count back in ones",
+      "screens": [
+        {
+          "en": "Another way: jump on a number line.",
+          "af": "Nog 'n manier: spring op 'n getallelyn.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [9, 10, 11, 12],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Work out 3 + 9. Start on 9.",
+          "af": "Werk 3 + 9 uit. Begin by 9.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [9, null, null, null],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "9 is the bigger number. So fewer jumps.",
+          "af": "9 is die groter getal. Dus minder spronge.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [9, null, null, null],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Jump on 3 times: 10, 11, 12.",
+          "af": "Spring 3 keer aan: 10, 11, 12.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [9, 10, 11, 12],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "We are on 12. So 3 + 9 = 12.",
+          "af": "Ons is by 12. Dus 3 + 9 = 12.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [9, 10, 11, 12],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now 11 − 4. Start on 11.",
+          "af": "Nou 11 − 4. Begin by 11.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [11, null, null, null, null],
+            "step": 1,
+            "forwards": false
+          }
+        },
+        {
+          "en": "Jump back 4 times: 10, 9, 8, 7.",
+          "af": "Spring 4 keer terug: 10, 9, 8, 7.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [11, 10, 9, 8, 7],
+            "step": 1,
+            "forwards": false
+          }
+        },
+        {
+          "en": "We are on 7. So 11 − 4 = 7.",
+          "af": "Ons is by 7. Dus 11 − 4 = 7.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [11, 10, 9, 8, 7],
+            "step": 1,
+            "forwards": false
+          }
+        }
+      ]
+    },
+    {
+      "skill": "ADD1-TO10",
+      "explanation": 1,
+      "representation": "pictures of objects put together or taken away",
+      "strategy": "put the groups together and count them all, or take some away and count what is left",
+      "screens": [
+        {
+          "en": "Here are 5 balls.",
+          "af": "Hier is 5 balle.",
+          "picture": {
+            "kind": "objects",
+            "count": 5,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "Now 4 more come.",
+          "af": "Nou kom nog 4 by.",
+          "picture": {
+            "kind": "objects",
+            "count": 4,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "Put them together. Count them all.",
+          "af": "Sit hulle saam. Tel hulle almal.",
+          "picture": {
+            "kind": "objects",
+            "count": 9,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "There are 9 balls. So 5 + 4 = 9.",
+          "af": "Daar is 9 balle. Dus 5 + 4 = 9.",
+          "picture": {
+            "kind": "objects",
+            "count": 9,
+            "thing": "ball"
+          }
+        },
+        {
+          "en": "Now take away. Here are 8 stars.",
+          "af": "Nou neem ons weg. Hier is 8 sterre.",
+          "picture": {
+            "kind": "objects",
+            "count": 8,
+            "thing": "star"
+          }
+        },
+        {
+          "en": "Take 2 away.",
+          "af": "Neem 2 weg.",
+          "picture": {
+            "kind": "objects",
+            "count": 8,
+            "thing": "star"
+          }
+        },
+        {
+          "en": "Count what is left. 6 are left.",
+          "af": "Tel wat oorbly. 6 bly oor.",
+          "picture": {
+            "kind": "objects",
+            "count": 6,
+            "thing": "star"
+          }
+        },
+        {
+          "en": "So 8 − 2 = 6.",
+          "af": "Dus 8 − 2 = 6.",
+          "picture": {
+            "kind": "objects",
+            "count": 6,
+            "thing": "star"
+          }
+        }
+      ]
+    },
+    {
+      "skill": "ADD1-TO10",
+      "explanation": 2,
+      "representation": "a number line between two numbers",
+      "strategy": "use one fact both ways: to take away, ask how many jumps go from the small number up to the big number",
+      "screens": [
+        {
+          "en": "Another way: look at the jumps.",
+          "af": "Nog 'n manier: kyk na die spronge.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [7, 8, 9, 10],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Work out 7 + 3. Start on 7.",
+          "af": "Werk 7 + 3 uit. Begin by 7.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [7, null, null, null],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Jump on 3 times: 8, 9, 10.",
+          "af": "Spring 3 keer aan: 8, 9, 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [7, 8, 9, 10],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "We are on 10. So 7 + 3 = 10.",
+          "af": "Ons is by 10. Dus 7 + 3 = 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [7, 8, 9, 10],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now 9 − 6. Think: 6 and how many make 9?",
+          "af": "Nou 9 − 6. Dink: 6 en hoeveel maak 9?",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, null, null, 9],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Start on 6. Jump to 9: 7, 8, 9.",
+          "af": "Begin by 6. Spring tot by 9: 7, 8, 9.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, 7, 8, 9],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "That is 3 jumps. 6 and 3 make 9.",
+          "af": "Dit is 3 spronge. 6 en 3 maak 9.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, 7, 8, 9],
+            "step": 1,
+            "forwards": true
+          }
+        },
+        {
+          "en": "So 9 − 6 = 3.",
+          "af": "Dus 9 − 6 = 3.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [6, null, null, 9],
+            "step": 1,
+            "forwards": true
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A bundles ten sticks; lesson B counts on from the bigger number in ones. Different enough for 'another way', and which would you teach first in Term 3?",
+    "Lesson B counts back in ones, which is slow for 13 − 9. The earlier skill's lesson B counts up instead (6 to 9). Should counting up be taught for numbers to 15 too?",
+    "Lesson A is close to the Grade 2 lesson for adding to 20, with other numbers. Is the bundled ten right for Grade 1 Term 3, where 'Place Value to 15' is on the same page?",
+    "The ATP reaches 15 only from weeks 5 and 6 of Term 3 (p.8). Should this journey be offered only from then?",
+    "Lesson A has 11 short screens (one sum to add, one to take away). Better as two lessons?",
+    "Story questions are full sentences: a Grade 1 child will usually need them read aloud. Acceptable, or should they wait for audio?",
+    "The target checks plain sums (+ and −) and take-away stories only. Box sums to 15 (8 + □ = 13), which the ATP line includes, and adding stories were taken out, because with them in, a child with one wrong habit could pass. So a child who takes away in every story, or who cannot do box sums to 15, is not caught. Is this narrower claim useful?",
+    "Made-up children who failed all plain + sums, all plain − sums or all stories were never counted as able (0 of 400 each). One who failed only one of the two plain + kinds and got the other right still was (100 of 100), but the two ask nearly the same sums. One who always failed the plain − sums, or always failed the stories, still reached the earlier step \"the explanation worked\" (100 of 100), though never \"can do it alone\". Is that a real risk?",
+    "About a quarter of the plain sums and half of the stories stay within 10: the app has no setting that keeps stories past 10. Acceptable?",
+    "There is no transfer question: two shop prices to R14 is the same adding in rand, and mostly within 10. What would be a fair new use for Grade 1?",
+    "No 2011 KABV for Grades 1-3 is in docs/sources, so first-language and KABV wording ('tel op en trek af', 'neem weg', 'bind saam') still has to be confirmed."
+  ]
+}

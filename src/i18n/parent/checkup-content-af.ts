@@ -237,6 +237,42 @@ export const SKILL_HELP_AF: Readonly<Record<string, SkillHelp>> = {
     tryTogether:
       "Bou 'n patroon met bone: 4, 8, 12, 16. Vra: wat verander elke keer? Hoeveel bone sal in die volgende een wees, en in die tiende een?",
   },
+  "ADD1-TO15": {
+    workOnNext:
+      "Optelling en aftrekking tot 15: gebruik die tien. Vir 9 + 4 gaan een van die 4 na die 9 toe om 10 te maak. 3 meer maak 13.",
+    tryTogether:
+      "Pak 9 lepels uit. Sit nog 4 by. Skuif tien daarvan in een groep. Sê: tien en drie is dertien. Neem dan weer 4 weg.",
+  },
+  "ADD1-TO10": {
+    workOnNext:
+      "Optelling en aftrekking tot 10: 7 en 3 maak 10. Dus is 10 minus 3 gelyk aan 7. Die een feit help met die ander.",
+    tryTogether:
+      "Steek 7 vingers op. Hoeveel meer maak 10? Wys dan 9 botteldoppies en steek 6 onder 'n koppie weg. Hoeveel kan u kind sien?",
+  },
+  "MUL2-BY4AND5": {
+    workOnNext:
+      "Vermenigvuldiging met 4 en 5: 3 × 5 beteken 3 groepe van 5. Tel in vywe: 5, 10, 15. 'n Feit wat u kind ken, help met die volgende een: 5 × 4 is 20, dus is 6 × 4 nog een 4 meer.",
+    tryTogether:
+      "Kyk na die pote van stoele: 1 stoel het 4. Hoeveel pote het 5 stoele? Bring dan nog een stoel. U kind sê die nuwe antwoord sonder om alles weer te tel.",
+  },
+  "REP2-ADD": {
+    workOnNext:
+      "Tel dieselfde getal oor en oor op: 4 + 4 + 4. Tel een groep op 'n slag by en onthou die totaal: 4, 8, 12.",
+    tryTogether:
+      "Sit 4 bone in 'n koppie. Sê 4. Sit nog 4 by: sê 8. Sit nog 4 by: sê 12. Probeer dit dan met 3 bone elke keer.",
+  },
+  "MUL4-2BY2": {
+    workOnNext:
+      "Vermenigvuldiging van twee 2-syfergetalle: vir 14 × 12, doen 10 groepe van 12 (120) en 4 groepe van 12 (48). Saam is dit 168. Elke groep moet een keer getel word.",
+    tryTogether:
+      "Kyk na 'n kasregisterstrokie of 'n pak by die huis: 14 pakkies van 12. Werk eers 10 pakkies uit, dan die ander 4, en tel op. Probeer dan 19 pakkies as 20 pakkies minus een.",
+  },
+  "MUL4-BY1DIGIT": {
+    workOnNext:
+      "Vermenigvuldiging van 'n 2-syfergetal met 'n 1-syfergetal: 37 × 6 is 30 × 6 = 180 en 7 × 6 = 42. Saam is dit 222.",
+    tryTogether:
+      "Neem drie keer 14 vuurhoutjies of strooitjies. Maak bondels van tien. Hoeveel tiene, en hoeveel ene? Sê die antwoord op 14 × 3.",
+  },
 };
 
 /** Named as a thing, not "Tel ... bymekaar": that would read as an instruction to do it wrong. */
