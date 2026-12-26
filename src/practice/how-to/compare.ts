@@ -4,11 +4,28 @@
  * a number line. CAPS Foundation Phase p. 105 (matching; "explaining the value of the digits").
  * The example always shows both directions (more AND less), so it never picks the child's answer.
  */
+import { placeWords } from "@/i18n/how-to";
 import { pick, randomInt, shuffle } from "../numbers";
 import type { Scene, Step } from "../tutor";
-import { biggest, cap, f, lines, placeNames, say, search, sticks, tok, track, upTo } from "./kit";
+import {
+  biggest,
+  cap,
+  f,
+  lines,
+  numbersIn,
+  placeNames,
+  say,
+  search,
+  sticks,
+  tok,
+  track,
+  upTo,
+} from "./kit";
+import type { DoStep } from "./act";
 import type { HowTo, Setting } from "./kit";
 import { chart, drawn, fresh, ownNumbers, point, ruler, words2, yours } from "./kit-2";
+import { ask } from "./kit-3";
+import { words7 } from "./kit-7";
 
 const digits = (n: number) => String(n).length;
 /** How many digits from the left are the same. */
@@ -62,10 +79,26 @@ function pickPair(s: Setting, own: number[]): { lo: number; hi: number } | null 
   });
 }
 
+/** "Which number is bigger?" with two numbers in a picture: the same lesson, both ways again. */
+export function howToCompareNumbers(s: Setting): HowTo | null {
+  const v = s.own.visual;
+  if (v?.kind !== "placeValue" || v.numbers.length !== 2) return null;
+  const [a, b] = v.numbers;
+  const x = howToCompare({ ...s, own: { ...s.own, prompt: `${f(a)} ____ ${f(b)}` } });
+  if (!x) return null;
+  const nums = numbersIn(x.prompt);
+  const bigger = s.own.prompt === s.m.q.compare(true);
+  return {
+    ...x,
+    prompt: `${s.m.q.compare(bigger)}\n${nums.map(f).join(` ${words7(s).compare.or} `)}`,
+    answer: f(bigger ? Math.max(...nums) : Math.min(...nums)),
+  };
+}
+
 export function howToCompare(s: Setting): HowTo | null {
   const own = ownNumbers(s);
   if (own.length !== 2) return null;
-  const c = words2(s).compare;
+  const c = placeWords(words2(s).compare, s.grade);
   const big = Math.max(...own);
   const picked = pickPair(s, own);
   if (!picked) return null;
@@ -86,17 +119,29 @@ export function howToCompare(s: Setting): HowTo | null {
           [tok(`${f(lo)} is ${less} ${f(hi)}`)],
         ),
       );
-  const out = (steps: Step[], another: Step[]): HowTo => ({
+  const out = (steps: DoStep[], another: DoStep[]): HowTo => ({
     prompt: c.prompt(f(a), f(b)),
     answer: `${f(hi)} > ${f(lo)}`,
     steps,
     another,
   });
 
+  const d = words7(s).compare;
+  /** The child says which one is bigger before the lesson says why. */
+  const decide = (step: Step, before: Scene, question: string, tip: string): DoStep => ({
+    ...step,
+    before,
+    ...ask(s.rng, question, f(hi), [[f(lo), tip]]),
+  });
   const all = upTo(0, hi);
-  const count = [
+  const count: DoStep[] = [
     say(c.countUp(f(a), f(b)), track(all, [])),
-    say(c.later(f(lo), f(hi)), track(all, [lo, hi])),
+    decide(
+      say(c.later(f(lo), f(hi)), track(all, [lo, hi])),
+      track(all, []),
+      d.askLater,
+      d.lookLater,
+    ),
     say(c.why(f(hi)), track(all, [hi])),
     end,
     yours(c.yoursCount),
@@ -113,11 +158,15 @@ export function howToCompare(s: Setting): HowTo | null {
     return out(
       [
         drawn(say(c.match(f(a), f(b)), rows), picto),
-        drawn(say(c.left(f(hi), f(hi - lo)), rows), {
-          ...picto,
-          lit: [both.indexOf(hi)],
-          from: lo,
-        }),
+        {
+          ...drawn(say(c.left(f(hi), f(hi - lo)), rows), {
+            ...picto,
+            lit: [both.indexOf(hi)],
+            from: lo,
+          }),
+          before: picto,
+          ...ask(s.rng, d.askLeft, f(hi), [[f(lo), d.lookLeft]]),
+        },
         end,
         yours(c.yoursMatch),
       ],
@@ -127,7 +176,8 @@ export function howToCompare(s: Setting): HowTo | null {
 
   const names = placeNames(s);
   const make = words2(s).apart.make;
-  const parts = (n: number) => s.h.near.tensOnes(Math.floor(n / 10), n % 10);
+  const near = placeWords(s.h.near, s.grade);
+  const parts = (n: number) => near.tensOnes(Math.floor(n / 10), n % 10);
   const tens = (n: number) => Math.floor(n / 10);
   const withSticks = [
     ...both.map((n) => fresh(say(make(f(n), parts(n)), sticks(n)))),
@@ -136,10 +186,20 @@ export function howToCompare(s: Setting): HowTo | null {
       : tens(lo) === tens(hi)
         ? [
             say(c.sameTens(tens(lo)), chart(both, 1)),
-            say(c.onesDecide(hi % 10, lo % 10, f(hi)), chart(both, 0)),
+            decide(
+              say(c.onesDecide(hi % 10, lo % 10, f(hi)), chart(both, 0)),
+              chart(both),
+              d.askPlace(names[0]),
+              d.lookPlace,
+            ),
           ]
         : [
-            say(c.tensDecide(tens(hi), tens(lo), f(hi)), chart(both, 1)),
+            decide(
+              say(c.tensDecide(tens(hi), tens(lo), f(hi)), chart(both, 1)),
+              chart(both),
+              d.askPlace(names[1]),
+              d.lookPlace,
+            ),
             ...(lo % 10 > hi % 10 ? [say(c.moreOnes(f(lo), lo % 10), chart(both, 0))] : []),
           ]),
     end,
@@ -164,9 +224,14 @@ export function howToCompare(s: Setting): HowTo | null {
   ];
   const onLine = [
     say(c.line(f(from), f(to)), ruler(from, to, ends)),
-    say(
-      c.place(f(lo), f(hi)),
-      ruler(from, to, [...ends, { at: lo, tone: "units" }, { at: hi, tone: "answer" }]),
+    decide(
+      say(
+        c.place(f(lo), f(hi)),
+        ruler(from, to, [...ends, { at: lo, tone: "units" }, { at: hi, tone: "answer" }]),
+      ),
+      ruler(from, to, [...ends, { at: lo, tone: "units" }, { at: hi, tone: "units" }]),
+      d.askLine,
+      d.lookLine,
     ),
     end,
     yours(c.yoursLine),
@@ -178,7 +243,12 @@ export function howToCompare(s: Setting): HowTo | null {
   const byPlace =
     digits(lo) < digits(hi)
       ? [
-          say(c.digits(f(a), digits(a), f(b), digits(b)), chart(both)),
+          decide(
+            say(c.digits(f(a), digits(a), f(b), digits(b)), chart(both)),
+            lines([tok(a)], [tok(b)]),
+            d.askLong,
+            d.lookLong,
+          ),
           say(c.extraPlace(f(hi), f(lo), names[top]), chart(both, top)),
         ]
       : [
@@ -186,7 +256,12 @@ export function howToCompare(s: Setting): HowTo | null {
           ...Array.from({ length: at }, (_, i) =>
             say(c.tie(cap(names[top - i]), digit(lo, i)), chart(both, top - i)),
           ),
-          say(c.decide(cap(names[place]), digit(a, at), digit(b, at), f(hi)), chart(both, place)),
+          decide(
+            say(c.decide(cap(names[place]), digit(a, at), digit(b, at), f(hi)), chart(both, place)),
+            chart(both),
+            d.askPlace(names[place]),
+            d.lookPlace,
+          ),
           ...(place > 0 ? [point(say(c.stop, chart(both, place)), { on: "later" })] : []),
         ];
   return out([...byPlace, end, yours(c.yoursDigits)], onLine);

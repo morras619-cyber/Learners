@@ -94,7 +94,9 @@ describe("an example for the child's own question", () => {
       if (lines.length) bad.push(`half a line ${x.at}: ${lines.join(" | ")}`);
     }
     expect(bad).toEqual([]);
-    expect(seen).toBeGreaterThan(1500);
+    // More and more kinds have a drafted lesson: together they are still everything.
+    expect(seen).toBeGreaterThan(1200);
+    expect(seen + taught).toBeGreaterThan(4500);
     expect(easier.length / seen, easier.join("\n")).toBeLessThan(0.02);
     expect(easierLessons.length / taught, easierLessons.join("\n")).toBeLessThan(0.03);
   }, 240_000);
@@ -127,6 +129,8 @@ describe("an example for the child's own question", () => {
   it("of two names both are shown; the letter of a bar is the own answer about as often as not", () => {
     const two = new Set(["odd-even", "prime-composite"]);
     for (const x of helped(10, (r) => two.has(r.templateKey))) {
+      // Odd or even has a lesson by now; how-to-7.test.ts checks that it shows both.
+      if (x.lesson) continue;
       expect(twoNames(x.q), x.at).not.toBeNull();
       expect(new Set(x.example!.asked.map((a) => a.answer)), x.at).toEqual(new Set(x.q.choices));
     }
@@ -155,7 +159,8 @@ describe("an example for the child's own question", () => {
         expect(/HCF|GGF/.test(say(x)), x.at).toBe(/HCF|GGF/.test(own));
       } else if (x.key === "place-value") {
         digits++;
-        expect(x.example!.asked[0].answer!.length, x.at).toBe(x.q.answer.length);
+        const size = (t: string) => plain(t).replace(/ /g, "").length;
+        expect(size(x.lesson?.answer ?? x.example!.asked[0].answer!), x.at).toBe(size(x.q.answer));
       } else if (/[×÷] 10{0,2} = |[×÷] 1 000 = /.test(own)) {
         powers++;
         expect(say(x), x.at).toMatch(/[×÷] (10{0,2}|1 000) = /);
@@ -213,10 +218,12 @@ describe("the way to look and the last check (round 4)", () => {
     const seen: Record<string, number> = {};
     const kinds = ["ordinal", "factor-of", "divide-remainder", "angle-type", "compare-measures"];
     for (const x of helped(12, (r) => kinds.includes(r.templateKey))) {
-      if (!x.example) continue;
+      // The same holds for a drafted lesson of one of these kinds.
+      const made = x.lesson ?? x.example;
+      if (!made) continue;
       seen[x.key] = (seen[x.key] ?? 0) + 1;
-      const all = texts(x.example.steps).join(" ");
-      const [{ answer = "", prompt = "" }] = x.example.asked;
+      const all = texts(made.steps).join(" ");
+      const { answer = "", prompt = "" } = x.lesson ?? x.example!.asked[0];
       // Something is counted.
       if (x.key === "ordinal") expect(answer, x.at).not.toMatch(/^1\D/);
       if (x.key === "factor-of") {
