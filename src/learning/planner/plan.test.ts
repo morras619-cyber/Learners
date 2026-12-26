@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TutorStep } from "../tutor";
-import { filterCandidates, plan } from "./plan";
+import { filterCandidates, plan, type SequenceFacts } from "./plan";
 import { adviceFromTutor } from "./brain-v43";
 import type { BrainAdvice, Candidate, PlannerFacts, Surface } from "./types";
 
@@ -468,5 +468,150 @@ describe("FD-0064 behaviours", () => {
       brain: [topic(MATH_DEC, "MATH", { kind: "none" })],
     });
     expect(plan(f, "home")).toEqual(plan(structuredClone(f), "home"));
+  });
+});
+
+describe("FD-0064 behaviour 4: after a finished topic, the next one in the sequence", () => {
+  const [A, B, C, D] = ["m-a", "m-b", "m-c", "m-d"];
+  const done = (id: string) =>
+    topic(id, "MATH", { kind: "rest", topicId: id, on: null, why: "well_done" });
+  const today = (id: string) =>
+    topic(id, "MATH", { kind: "rest", topicId: id, on: null, why: "today" });
+  const resting = (id: string) =>
+    topic(id, "MATH", { kind: "rest", topicId: id, on: null, why: "grown_up" });
+  const checkup = (id: string, why: "discover" | "more_evidence" | "memory_check") =>
+    topic(id, "MATH", { kind: "checkup", topicId: id, resume: false, why });
+  const journey = (id: string, why: "teach" | "memory_check" | "carry_on") =>
+    topic(id, "MATH", { kind: "journey", topicId: id, skillId: "s", why });
+  const seq = (terms: number[] = [1, 1, 1, 1], without: string[] = []) =>
+    [A, B, C, D].map((topicId, i) => ({
+      topicId,
+      approved: true,
+      hasPractice: !without.includes(topicId),
+      term: terms[i],
+    }));
+  const after = (brain: BrainAdvice[], over: Partial<PlannerFacts & SequenceFacts> = {}) => ({
+    ...facts({ brain }),
+    sequences: { MATH: seq() },
+    termNow: 1,
+    ...over,
+  });
+
+  it("is the same optional practice on every surface, and no parent setting changes", () => {
+    const f = after([done(A)], { classTopics: { MATH: A } });
+    for (const s of [...ALL, "subject"] as Surface[]) {
+      const p = plan(f, s, "MATH");
+      expect(p.primary, s).toEqual({
+        kind: "practice",
+        purpose: "practice",
+        subjectCode: "MATH",
+        topicId: B,
+        classTopic: false,
+        source: "next_topic",
+        approved: true,
+      });
+      expect(p.alternatives).toEqual([]);
+      // Answered now, so no longer recorded as undecided.
+      expect(p.pending).toEqual([]);
+    }
+    expect(f.classTopics).toEqual({ MATH: A });
+  });
+
+  it("only the Brain's own 'done' moves on: never 'nothing due today', a rest or no advice", () => {
+    for (const brain of [[today(A)], [resting(A)], [topic(A, "MATH", { kind: "none" })], []])
+      expect(plan(after(brain), "home").primary).toBeNull();
+  });
+
+  it("the class topic leads while it is not done, and sets where the child goes on from", () => {
+    const busy = [done(A), topic(C, "MATH", { kind: "none" })];
+    const p = plan(after(busy, { classTopics: { MATH: C } }), "home");
+    expect(p.primary).toMatchObject({ topicId: C, source: "class_topic" });
+    expect(p.alternatives).toEqual([]);
+    // Nothing due in the class topic today: still not done, so nothing further on.
+    expect(
+      plan(after([done(A), today(C)], { classTopics: { MATH: C } }), "home").primary,
+    ).toBeNull();
+    // Both done: on from the class topic, though the Brain names the other one first.
+    expect(
+      plan(after([done(A), done(C)], { classTopics: { MATH: C } }), "home").primary,
+    ).toMatchObject({ topicId: D });
+  });
+
+  it("passes over a topic that is done, held or has no practice", () => {
+    expect(plan(after([done(A), done(B)]), "home").primary).toMatchObject({ topicId: C });
+    const held = plan(after([done(A), resting(B)]), "home");
+    expect(held.primary).toMatchObject({ topicId: C });
+    expect(held.excluded).toContainEqual(expect.objectContaining({ why: "resting" }));
+    const none = after([done(A)], { sequences: { MATH: seq(undefined, [B]) } });
+    expect(plan(none, "home").primary).toMatchObject({ topicId: C });
+  });
+
+  it("stays quiet where the next topic only has nothing due today, and at the end", () => {
+    expect(plan(after([done(A), today(B)]), "home").primary).toBeNull();
+    const end = plan(after([done(D)]), "home");
+    expect(end.primary).toBeNull();
+    expect(end.situation).toBe("completed");
+  });
+
+  it("teaching, memory checks, open work, another check-up and a recorded test all stay first", () => {
+    for (const first of [
+      journey(D, "teach"),
+      journey(D, "memory_check"),
+      journey(D, "carry_on"),
+      checkup(D, "more_evidence"),
+      checkup(D, "memory_check"),
+    ]) {
+      const p = plan(after([done(A), first]), "home");
+      expect(p.primary).toMatchObject({ topicId: D });
+      expect(p.alternatives).toEqual([expect.objectContaining({ topicId: B })]);
+    }
+    const test = { topicId: D, subjectCode: "MATH", day: "2027-03-12", approved: true };
+    expect(plan(after([done(A)], { assessments: [test] }), "home").primary).toMatchObject({
+      purpose: "test_preparation",
+    });
+  });
+
+  it("comes before a first look at a topic further on, which stays a choice", () => {
+    const p = plan(after([done(A), checkup(D, "discover")], { firstLooks: [D] }), "home");
+    expect(p.primary).toMatchObject({ topicId: B });
+    expect(p.alternatives).toEqual([expect.objectContaining({ topicId: D, kind: "checkup" })]);
+    // Where the Brain leads the next topic too, its own first check-up there is the step.
+    const led = plan(
+      after([done(A), checkup(D, "discover"), checkup(B, "discover")], { firstLooks: [D, B] }),
+      "home",
+    );
+    expect(led.primary).toMatchObject({ topicId: B, kind: "checkup" });
+    // With nothing done, the Brain's order stands.
+    expect(
+      plan(after([checkup(D, "discover"), checkup(B, "discover")], { firstLooks: [D, B] }), "home")
+        .primary,
+    ).toMatchObject({ topicId: D });
+  });
+
+  it("a later term: only in the subject the child chose, and recorded for the home", () => {
+    const f = after([done(A)], { sequences: { MATH: seq([1, 2, 2, 3]) } });
+    const home = plan(f, "home");
+    expect(home.primary).toBeNull();
+    expect(home.situation).toBe("completed");
+    expect(home.pending).toContain("next_topic_after_completion");
+    expect(plan(f, "subject", "MATH").primary).toMatchObject({ topicId: B });
+    // The calendar's term has come, or the class was already in that term: the home invites.
+    expect(plan({ ...f, termNow: 2 }, "home").primary).toMatchObject({ topicId: B });
+    const ahead = after([done(B)], {
+      classTopics: { MATH: B },
+      sequences: { MATH: seq([1, 2, 2, 3]) },
+    });
+    expect(plan(ahead, "home").primary).toMatchObject({ topicId: C });
+  });
+
+  it("a school holiday has no invitation; drafts and subjects not taken are never offered", () => {
+    expect(plan(after([done(A)], { dayKind: "school_holiday" }), "home").primary).toBeNull();
+    const draft = seq().map((t) => (t.topicId === B ? { ...t, approved: false } : t));
+    const p = plan(after([done(A)], { sequences: { MATH: draft } }), "home");
+    expect(p.primary).toBeNull();
+    expect(p.excluded).toContainEqual(expect.objectContaining({ why: "not_approved" }));
+    expect(plan(after([done(A)], { subjects: ["NS"] }), "home").primary).toBeNull();
+    // Another subject's page never shows it.
+    expect(plan(after([done(A)]), "subject", "NS").primary).toBeNull();
   });
 });
