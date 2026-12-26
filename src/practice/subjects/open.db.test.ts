@@ -109,6 +109,8 @@ it("after a wrong answer the drawn lesson starts with its second way, not when o
       answer: await scriptedAnswer(db, id, 0, false),
     });
     const after = (await open())?.subject;
+    // Every question here starts its own day: what failed is carried over to later rounds.
+    await db.practiceSession.delete({ where: { id } });
     // A new question after the help has its own example: compared only while it is the same one.
     if (!first.another || after?.question !== first.question) continue;
     expect(after.steps).toEqual(first.another);

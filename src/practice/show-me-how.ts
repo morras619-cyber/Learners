@@ -20,7 +20,7 @@ import type { Rng } from "./numbers";
 import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
-import { firstWayFailed, secondWayFirst } from "./way-that-failed";
+import { secondWayFirst, startsWithSecondWay } from "./way-that-failed";
 import { whyFor } from "./why";
 import { firstMoves, freshExample, stepsOf, type Shown } from "./why/example";
 
@@ -112,7 +112,7 @@ async function draftFor(db: Db, learnerId: string, sessionId: string, rng: Rng) 
   return { lesson, fresh, helped, grade, answer, prompt: own.prompt, h, pending };
 }
 
-/** Did the first way not help this child with this kind of question, earlier in this round? */
+/** Did the first way not help this child with this kind of question today? */
 async function failedForThisKind(db: Db, learnerId: string, sessionId: string): Promise<boolean> {
   const s = await db.practiceSession.findFirst({
     where: { id: sessionId, learnerProfileId: learnerId, kind: "practice" },
@@ -122,8 +122,8 @@ async function failedForThisKind(db: Db, learnerId: string, sessionId: string): 
   const plan = s.plan as unknown as Plan;
   const kind = plan.items[plan.pending?.index ?? s._count.attempts]?.templateKey;
   if (!kind) return false;
-  const sameKind = (i: number) => plan.items[i]?.templateKey === kind;
-  return firstWayFailed(db, learnerId, sessionId, plan, sameKind);
+  const same = (item: Plan["items"][number]) => item.templateKey === kind;
+  return startsWithSecondWay(db, learnerId, { sessionId, same });
 }
 
 export async function showMeHow(

@@ -17,14 +17,22 @@ import type { Prisma } from "@/generated/prisma/client";
 import type { MarkKey, TapView } from "@/questions/formats";
 import { pick, shuffle, type Rng } from "../numbers";
 import { MAPS, subjectLessons } from "../subjects";
+import { ATTACHED } from "../subjects/attached";
 import type { SubjectLesson } from "../subjects/types";
 import { asWordSteps } from "../subjects/in-words";
-import { firstWayFailed, secondWayFirst } from "../way-that-failed";
+import { secondWayFirst, startsWithSecondWay } from "../way-that-failed";
 import { lessonsFor, wordLesson } from "./choose";
 import { wordKind, type Ask } from "./kinds";
 import type { Card, Judge, WordStep } from "./lesson";
 
-type Item = { questionId: string; tap?: TapView; mark?: MarkKey; prompt?: string; answer?: string };
+type Item = {
+  questionId: string;
+  authoredKey?: string;
+  tap?: TapView;
+  mark?: MarkKey;
+  prompt?: string;
+  answer?: string;
+};
 type Plan = {
   items: Item[];
   noHints?: boolean;
@@ -124,8 +132,13 @@ export function hasWordLesson(
   subject: string,
   grade: number,
 ): boolean {
+  return wordLessonsFor(item, subject, grade).length > 0;
+}
+
+/** Every lesson for a question that is not in a round yet. */
+export function wordLessonsFor(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
   const ask = askOf({ questionId: "", ...item }, subject, grade);
-  return !!ask && lessonsFor(ask).length > 0;
+  return ask ? lessonsFor(ask) : [];
 }
 
 /** The kind of a hand-written question (kinds.ts); null when no rule is sure. */
@@ -187,19 +200,25 @@ function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
   });
 }
 
-/** Did the first way not help this child with this kind of question, earlier in this round? */
+/** Did the first way not help this child with this kind of question today? */
 async function failedForThisKind(
   db: Db,
   learnerId: string,
-  { s, plan, index, ask, topic }: NonNullable<Awaited<ReturnType<typeof current>>>,
+  { s, index, ask }: NonNullable<Awaited<ReturnType<typeof current>>>,
 ): Promise<boolean> {
   const kind = wordKind(ask);
-  return firstWayFailed(db, learnerId, s.id, plan, (i) => {
-    const q = plan.items[i] && askOf(plan.items[i], topic.subject.code, topic.grade.number);
-    // No rule for its kind (kinds.ts): then only the question itself counts.
-    return kind ? !!q && wordKind(q) === kind : i === index;
+  const drawn = drawnKind(ask.id);
+  return startsWithSecondWay<Item>(db, learnerId, {
+    sessionId: s.id,
+    same: (item, place, at) => {
+      if (drawn) return drawnKind(item.authoredKey) === drawn;
+      // No rule for its kind (kinds.ts): then only the question itself counts.
+      if (!kind) return at.sessionId === s.id && at.index === index;
+      return wordKindOf(item, place.subject, place.grade) === kind;
+    },
   });
 }
+const drawnKind = (key: string | undefined) => (key ? ATTACHED[key]?.kind : undefined);
 
 /** A drawn subject lesson, with the same lesson in words beside it. */
 function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng): WordLessonView {
