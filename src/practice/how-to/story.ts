@@ -72,7 +72,7 @@ export function howToStory(s: Setting): HowTo | null {
     const top = Math.min(18, max);
     const got = search(() => {
       const whole = randomInt(rng, Math.max(3, Math.min(11, top - 4)), top);
-      const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - 1));
+      const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - (op === "+" ? 2 : 1)));
       const other = whole - part;
       if ((other < 2 || other === part) && max > 5) return null; // 12 − 6 = 6: which 6 is it?
       // Adding on is easiest from the bigger part.
@@ -95,7 +95,9 @@ export function howToStory(s: Setting): HowTo | null {
     );
     const [ownFirst, ownSecond] = numbersIn(s.own.prompt);
     const ownStops = add ? viaTen(ownFirst, ownFirst + ownSecond) : viaTen(ownSecond, ownFirst);
-    const yoursLine = say(ownStops.length > 2 ? h.yoursTen : h.yoursFar);
+    // R203 + R6 885 is the same story as R8 + R6, but nobody jumps that far on a line.
+    const big = Math.max(ownFirst, ownSecond) > 20 && h.yoursBig(op === "+");
+    const yoursLine = say(big || (ownStops.length > 2 ? h.yoursTen : h.yoursFar));
     if (add) {
       const sum = `${f(part)} + ${f(other)} = ${f(whole)}`;
       const picture: Scene = { kind: "bar", d: whole, a: part, b: other };
@@ -109,7 +111,7 @@ export function howToStory(s: Setting): HowTo | null {
           say(h.addPicture(f(part), f(other)), picture),
           say(h.addWhy(sum), picture),
           say(h.addCheck(f(whole), f(part)), line(sum)),
-          say(h.yoursBar),
+          say(big || h.yoursBar),
         ],
         another: [
           say(h.onFrom(f(part), f(other)), jumps(stops, 0)),
@@ -131,7 +133,7 @@ export function howToStory(s: Setting): HowTo | null {
         say(h.subPicture(f(whole), f(part)), picture),
         bothKnown(say(h.subWhy(sum), picture)),
         say(h.subCheck(`${f(other)} + ${f(part)} = ${f(whole)}`), line(sum)),
-        say(h.yoursBar),
+        say(big || h.yoursBar),
       ],
       another: [
         // The child knows where it ends; the jump is what we look for. So no "?" at the end.
@@ -227,7 +229,7 @@ export function howToStory(s: Setting): HowTo | null {
         n,
       ),
       ...(signs && !left ? [say(h.timesSign(sign), line(sign))] : []),
-      say(h.shareCheck(back), line(back)),
+      say(h.shareCheck(back, left > 0), line(back)),
       say(left ? h.yoursLeft : h.yoursShare),
     ],
     another: [

@@ -337,7 +337,7 @@ const position: Kind = ({ mq, w, prompt, answer }) => {
 };
 const ordinal: Kind = ({ mq, w, answer }) => {
   const n = upTo(30).find((i) => mq.ordinal(i) === answer);
-  return n ? [w.countTo(upTo(n).map(mq.ordinal).join(", "))] : null;
+  return n ? [w.countTo(upTo(n).map(mq.ordinal).join(", ")), w.stopAt(answer)] : null;
 };
 const missing: Kind = (q) => {
   const { w } = q;
@@ -495,7 +495,8 @@ const growing: Kind = (q) => {
   const per = visual.pattern === "squares" ? 3 : 2;
   if (1 + n * per !== ans) return null;
   const text = `1 + ${f(n)} × ${per} = 1 + ${f(n * per)} = ${f(ans)}`;
-  return [per === 3 ? w.growSquares(f(n), text) : w.growTriangles(f(n), text)];
+  const say = per === 3 ? w.growSquares(f(n), text) : w.growTriangles(f(n), text);
+  return say.split(/(?<=\.) (?=With |Met )/);
 };
 
 // ---------- Time ----------
@@ -576,7 +577,7 @@ const clock24: Kind = ({ prompt, answer, w }) => {
   if (h < 12) return [w.dayParts, w.morning(shown.replace(/\.$/, ""))];
   if (h === 12) return [w.dayParts, w.noon(shown.replace(/\.$/, ""))];
   const text = to24 ? `12 + ${h - 12} = ${h}` : `${h} − 12 = ${h - 12}`;
-  return [w.dayParts, w.afterNoon(f(h - 12), `${text}.`), w.soTime(shown.replace(/\.$/, ""))];
+  return [w.dayParts, w.afterNoon(f(h - 12), text), w.soTime(shown.replace(/\.$/, ""))];
 };
 
 // ---------- Fractions ----------
@@ -1518,8 +1519,17 @@ const moreMeasure: Kind = (q) => {
   if (says.length < 2 || !turned || !other) return null;
   const [x, y] = [whole(turned[1]), whole(other[1])];
   if (x === y) return null;
+  const [, n, big, rest, small] =
+    new RegExp(`^(${NUM}) (\\p{L}+) (${NUM}) (\\p{L}+) = `, "u").exec(says[0]) ?? [];
+  const per = small && (x - whole(rest)) / whole(n);
   return [
-    ...says.slice(0, -1),
+    // "3 ℓ 71 mℓ = 3 071 mℓ" is where 371 is written: first the big unit, then the rest.
+    ...(per && says.length === 2
+      ? [
+          q.w.bigInSmall(big, f(per), small, n, f(x - whole(rest))),
+          q.w.addSmall(`${f(x - whole(rest))} + ${rest} = ${f(x)} ${small}`),
+        ]
+      : says.slice(0, -1)),
     q.w.moreOf(f(Math.max(x, y)), f(Math.min(x, y))),
     q.w.wins(q.answer, q.prompt),
   ];

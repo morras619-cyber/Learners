@@ -44,7 +44,7 @@ describe("firstMove", () => {
 });
 
 /** Lines that were false or empty for some children (independent review, December 2026). */
-const zeros = /\b0\b/;
+const zeros = /\b0\b|worth|werd/;
 const digitsFirst = /more digits|meer syfers/;
 const isEmpty =
   /^(Draw it|Draw a bar|Read the key|Look at the number after ÷|Teken dit|Tel|Count)\.$/;

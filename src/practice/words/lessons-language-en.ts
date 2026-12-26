@@ -340,7 +340,7 @@ const wordMeaning: WordLesson[] = [
       ]),
       tell("Your own words are already the meaning.", "my hands [held on] → clutched"),
       tell(
-        "Now you. Read the sentences around your word. Picture yourself there. What do you do? Which answer comes nearest?",
+        "Now you. Read around your word. Picture it. Say it in your own words. Which answer comes nearest?",
       ),
     ],
   },
@@ -396,12 +396,12 @@ const wordMeaning: WordLesson[] = [
         ],
       ),
       tell(
-        "One word can do different work. See what stands with it.",
+        "One word can mean different things. See what stands with it.",
         "a sound [plan], a sound [bridge] → safe to trust",
         "a loud [sound] → you hear it",
       ),
       tell(
-        "Now you. Say another sentence with your word. Does it mean the same there? Then test each answer in both.",
+        "Now you. Say another sentence with your word. Same meaning there? If not, trust the text, not your sentence.",
       ),
     ],
   },
@@ -1689,7 +1689,9 @@ const capitals: WordLesson = {
         "There are many. But the name of one gets capitals, every word of it: Table Mountain.",
       ),
     ]),
-    tell("Now you. Is it the first word? Is it the special name of a person, place, day or month?"),
+    tell(
+      "Now you. First word? Or the special name of a person, animal, place, language, day or month?",
+    ),
   ],
 };
 const quotes: WordLesson = {

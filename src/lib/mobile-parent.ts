@@ -39,11 +39,12 @@ import { parentMonth, parentWeek, type ParentWeek } from "@/dashboard/parent-wee
 import { countedIn, filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
 import type { Db } from "@/db/client";
 import { saDay } from "@/diagnosis/evidence";
-import { practiceTestReport, practiceTestsForParent } from "@/exams/practice-test";
+import { checkedTestReport, checkedTestsForParent } from "@/exams/checked-answers";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
 import { helpLessons } from "@/i18n/help-lessons";
 import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
+import { waitingWords } from "@/i18n/waiting-answers";
 import { inThePlan } from "@/i18n/topic-names-for-parents";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
@@ -482,7 +483,7 @@ export const parentLessons = (db: Db, parentId: string, childId: string, o: Mobi
 /** The practice tests of one child, newest first. */
 export const parentTests = (db: Db, parentId: string, childId: string, o: MobileParentOpts) =>
   ownOrNull(async () => {
-    const { child, tests } = await practiceTestsForParent(db, parentId, childId, o.language);
+    const { child, tests } = await checkedTestsForParent(db, parentId, childId, o.language);
     return {
       version: VERSION,
       today: todayInSA(o.now),
@@ -501,7 +502,8 @@ export const parentTests = (db: Db, parentId: string, childId: string, o: Mobile
         answered: t.questionCount,
         total: t.total,
         marks: t.marksAwarded,
-        of: t.marksTotal,
+        /** Checked answers only: what waits is told apart (`waiting`). */
+        of: t.marksChecked,
         waiting: t.waitingCount,
       })),
     };
@@ -517,13 +519,14 @@ export const parentTestReport = (
 ) =>
   ownOrNull(async () => {
     const { language, allowDraftContent } = o;
-    const r = await practiceTestReport(db, parentId, childId, testId, {
+    const r = await checkedTestReport(db, parentId, childId, testId, {
       language,
       allowDraftContent,
     });
     if (!r) return null;
     const { test } = r;
     const x = practiceExamMessagesFor(language);
+    const ww = waitingWords(language);
     const paperMarks = r.asked.reduce((sum, a) => sum + a.marks, 0);
     return {
       version: VERSION,
@@ -541,7 +544,7 @@ export const parentTestReport = (
       completed: test.completed,
       total: test.total,
       marks: test.marksAwarded,
-      of: test.marksTotal,
+      of: test.marksChecked,
       minutes: test.minutes,
       minutesTaken: test.minutesTaken,
       metBefore: r.metBefore,
@@ -551,8 +554,16 @@ export const parentTestReport = (
         marks: t.marksAwarded,
         of: t.marksChecked,
         notAnswered: t.questions - t.answered,
+        waiting: t.waiting,
+        waitingText: test.completed && t.waiting > 0 ? ww.waiting(t.waiting) : null,
       })),
-      workOnNext: r.workOnNext.map((t) => t.title),
+      workOnNext: test.completed ? r.workOnNext.map((t) => t.title) : [],
+      /** What that advice rests on, and the topics nothing can be said about yet. */
+      restsOn: ww.restsOn,
+      notKnownYet:
+        test.completed && r.notKnownYet.length > 0
+          ? ww.notKnown(r.notKnownYet.map((t) => t.title).join("; "))
+          : null,
       mixUps: r.mixUps,
       onPaper: r.onPaper,
       missingTopics: r.missingTopics,

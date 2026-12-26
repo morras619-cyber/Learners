@@ -99,7 +99,7 @@ export const beginAf: BeginMessages = {
   ],
   tallyMore: "Doen dit vir albei. Kyk dan hoeveel meer die groter een het.",
   week: [
-    "Sê die dae in volgorde. Begin by Maandag en steek 'n vinger op vir elke dag.",
+    "Sê die dae in volgorde. Begin by Maandag. Steek 'n vinger op vir elke dag.",
     "Stop net voordat jy weer Maandag sê. Tel jou vingers.",
   ],
   year: [

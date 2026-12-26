@@ -20,16 +20,10 @@ import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/brow
 import { childTopicName } from "./topic-name";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { topicsAfterTest } from "@/exams/after-test";
+import { checkedTestResult } from "@/exams/checked-answers";
 import { repeatedInTests } from "@/exams/own-work";
-import {
-  checkOffer,
-  sameStoredTestAnswer,
-  startPracticeTest,
-  submitTestAnswer,
-  testResult,
-  testView,
-  topicsOfPlan,
-} from "@/exams/practice-test";
+import { checkOffer, startPracticeTest, testView, topicsOfPlan } from "@/exams/practice-test";
+import { sameTypedAnswer, submitTypedAnswer } from "@/exams/typed-answer";
 import { messagesFor } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
@@ -241,14 +235,18 @@ export async function mobileTestAnswer(request: Request, ctx: Ctx) {
   if (!input.success) return invalid();
   const db = getDb();
   const learnerId = auth.session.learner.id;
-  const result = await submitTestAnswer(db, learnerId, { testId, ...input.data });
+  const result = await submitTypedAnswer(db, learnerId, { testId, ...input.data });
   if (result.ok)
     return mobileJson({ version: VERSION, finished: result.finished, replayed: false });
   if (result.reason === "already_answered" || result.reason === "not_found") {
-    const same = await sameStoredTestAnswer(db, learnerId, { testId, ...input.data });
+    const same = await sameTypedAnswer(db, learnerId, { testId, ...input.data });
     if (same) return mobileJson({ version: VERSION, finished: same.finished, replayed: true });
   }
-  return mobileJson({ error: result.reason }, STATUS[result.reason] ?? 400);
+  // `line`: what this answer needs, in the child's language (typed answers only).
+  return mobileJson(
+    { error: result.reason, ...(result.line && { line: result.line }) },
+    STATUS[result.reason] ?? 400,
+  );
 }
 
 /**
@@ -261,7 +259,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const testId = await testIdOf(ctx);
   if (!testId) return notFound();
-  const r = await testResult(getDb(), auth.session.learner.id, testId);
+  const r = await checkedTestResult(getDb(), auth.session.learner.id, testId);
   if (!r) return mobileJson({ error: "not_finished" }, 404);
   // Stage 47: the "Where are we?" check shows no score and no answers (it only shapes the study
   // plan), exactly as the website's result page.
@@ -325,7 +323,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
  */
 async function afterTest(
   session: { deviceId: string; learner: MobileLearner },
-  r: NonNullable<Awaited<ReturnType<typeof testResult>>>,
+  r: NonNullable<Awaited<ReturnType<typeof checkedTestResult>>>,
 ) {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) return null;

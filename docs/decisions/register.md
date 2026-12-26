@@ -1334,6 +1334,9 @@ they are next relied on.
 - In the same message: "I also personally confirm the other 28 decisions communicated by ChatGPT,
   including their modifications and conditions." This covers FD-0095 and FD-0096. "No production release,
   additional expenditure or unvalidated Educational Brain activation is authorised."
+- **#80 carried out, 26 December 2026:** #77 merged as `3ce75c0` (recovery time 17:29:44 UTC). After the
+  build a read-only check showed content version `2d31c570…`, 39 migrations and 23,423 questions. The
+  founder's own sign-in on this version is still to come.
 
 ### FD-0096 · Twenty dashboard decisions of 26 December, second group
 
