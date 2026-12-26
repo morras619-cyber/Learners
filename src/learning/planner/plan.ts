@@ -68,9 +68,13 @@ export type Difficulty = {
    * topic's next round simply starts with the lesson.
    */
   persistent: boolean;
-  /** What can be offered in this topic now, and which of it did not help yet. */
+  /** What can be offered in this topic now, and which did not lead to right answers alone yet. */
   ways: readonly HelpWay[];
   failed: readonly HelpWay[];
+  /** Of those, the ones the child really saw and whose own answers after it went wrong. */
+  shown?: readonly HelpWay[];
+  /** The last help went well: now an ordinary round, without the lesson first, to see it alone. */
+  alone?: boolean;
   /** A help round begun today and not finished. */
   open?: boolean;
 };
@@ -95,7 +99,10 @@ type Facts = PlannerFacts & SequenceFacts & HelpFacts;
 export type Reason = ChosenBy | "test_very_soon" | "difficulty" | "hard_round" | "look_back";
 export type PlanResult = Omit<Plan, "chosenBy"> & { chosenBy: Reason | null };
 
-/** Why adults are told: more than one way of helping was tried here and did not help yet. */
+/**
+ * Why adults are told: the topic was really shown in both ways, and did not go well alone yet. (The
+ * smaller step repeats the first lesson with easier numbers, so it is not counted as another way.)
+ */
 export const WAYS_TRIED = "help_ways_tried";
 /** Or: the app has no (other) way of helping here. Then it never claims to have tried several. */
 export const NO_WAY_LEFT = "help_no_way_left";
@@ -358,7 +365,8 @@ export function nextTopic(
 }
 
 /** The next way to help here: never one that did not help yet. Null: a grown-up can help now. */
-export function nextHelp(d: Difficulty, hasCheckup: boolean): HelpWay | "checkup" | null {
+export function nextHelp(d: Difficulty, hasCheckup: boolean): HelpWay | "alone" | "checkup" | null {
+  if (d.alone) return "alone";
   const left = (w: HelpWay) => d.ways.includes(w) && !d.failed.includes(w);
   if (left("lesson")) return "lesson";
   if (left("second_way")) return "second_way";
@@ -399,22 +407,33 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
     const mine = eligible.filter((c) => c.topicId === d.topicId && c.source.startsWith("brain:"));
     const step = mine.find((c) => c.purpose !== "diagnose");
     const checkup = mine.find((c) => c.purpose === "diagnose");
+    const way = step ? null : nextHelp(d, !!checkup);
+    // Said also on the day of the last way itself, so the end of that round can say it.
+    if (sure && !step && !way && !d.open)
+      forAdults.push({
+        kind: "qualified_support",
+        who: "parent_or_teacher",
+        reason:
+          d.shown?.includes("lesson") && d.shown.includes("second_way") ? WAYS_TRIED : NO_WAY_LEFT,
+        topicId: d.topicId,
+        subjectCode: d.subjectCode,
+        brain: "practice",
+      });
     if (helped.has(d.topicId) && !d.open) {
       drop(d.topicId, "unavailable");
       continue;
     }
-    const way = step ? null : nextHelp(d, !!checkup);
     let offer = step ?? (way === "checkup" ? checkup : undefined);
     if (!offer && way) {
       offer = {
         kind: "practice",
-        purpose: d.open ? "resume" : "teach",
+        purpose: d.open ? "resume" : way === "alone" ? "practice" : "teach",
         subjectCode: d.subjectCode,
         topicId: d.topicId,
         classTopic: facts.classTopics[d.subjectCode] === d.topicId,
         source: "difficulty",
         approved: d.approved,
-        detail: { way },
+        detail: way === "alone" ? { alone: true } : { way },
         ...(d.open ? { inProgress: true } : {}),
       };
       eligible = [...eligible, offer];
@@ -422,17 +441,7 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
     if (offer) {
       drop(d.topicId, "duplicate");
       (sure ? persistent : gentle).push(offer);
-    } else if (sure) {
-      drop(d.topicId, "unavailable");
-      forAdults.push({
-        kind: "qualified_support",
-        who: "parent_or_teacher",
-        reason: d.failed.length > 1 ? WAYS_TRIED : NO_WAY_LEFT,
-        topicId: d.topicId,
-        subjectCode: d.subjectCode,
-        brain: "practice",
-      });
-    }
+    } else if (sure) drop(d.topicId, "unavailable");
   }
   return { eligible, persistent, gentle, excluded, forAdults };
 }
@@ -446,8 +455,10 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
  *  4. the class topic, even from another term (FD-0064: several memory checks never block it);
  *  5. a memory check the Brain says is due, then a topic whose last round was hard;
  *  6. the Brain's own order for the rest, first check-ups included;
- *  7. the next topic after a finished one, and looking back at older work. Looking back goes
- *     before a second round on the class topic or a second check-up on one day.
+ *  7. the next topic after a finished one, and looking back at older work.
+ * After a round on a class topic today: the class topic of another subject, then step 5, then
+ * looking back, and only then a second round on it. Looking back also goes before a second
+ * check-up on one day.
  * What the child was helped with today comes after all of this. Comparable priorities of a later
  * Brain are never reordered. Undecided orders are recorded, not invented.
  */
@@ -510,8 +521,22 @@ function choose(
   const again = (c: Candidate) =>
     (c.classTopic && ordinaryRound(c) && !!facts.workedToday?.includes(c.topicId)) ||
     (c.purpose === "diagnose" && !c.inProgress && !!facts.checkedToday);
-  const first = open ?? soon[0] ?? lead[0] ?? classOnes[0] ?? usable[0];
-  const instead = first && first !== soon[0] && first !== lead[0] && (again(first) || tired(first));
+  const worked = (c: Candidate) => !!facts.workedToday?.includes(c.topicId);
+  const classNow =
+    classOnes.find((c) => !again(c) && !worked(c)) ?? classOnes.find((c) => !again(c));
+  const step5 = usable.find((c) => !tired(c) && (dueFirst(c) || isGentle(c)));
+  const first =
+    open ??
+    soon[0] ??
+    lead[0] ??
+    classNow ??
+    (classOnes.length > 0 ? (step5 ?? lookBack[0] ?? classOnes[0]) : usable[0]);
+  const instead =
+    first &&
+    !isLookBack(first) &&
+    first !== soon[0] &&
+    first !== lead[0] &&
+    (again(first) || tired(first));
   const primary = (instead ? lookBack[0] : undefined) ?? first ?? lookBack[0] ?? null;
 
   const chosenBy: Reason | null = !primary
@@ -524,7 +549,7 @@ function choose(
           ? "test_very_soon"
           : primary === lead[0]
             ? "difficulty"
-            : primary === classOnes[0]
+            : classOnes.includes(primary)
               ? "class_topic"
               : isGentle(primary)
                 ? "hard_round"

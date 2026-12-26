@@ -12,6 +12,7 @@
 import type { Prisma } from "@/generated/prisma/client";
 import type { Db } from "@/db/client";
 import { toLanguage } from "@/i18n/languages";
+import { isUnaided } from "@/learning/planner/own-work";
 import type { HelpWay } from "@/learning/planner/plan";
 import type { Learner } from "@/diagnosis/checkup";
 import { HOW_TO_KINDS } from "./how-to";
@@ -165,35 +166,60 @@ export async function startHelpRound(
   return id;
 }
 
-/** This child's help rounds, oldest first, with how many first answers were right. */
+/** This child's help rounds, oldest first (topicRounds below). */
 export async function helpRounds(
   db: Db,
   learnerId: string,
   on: { topicId?: string; since?: Date } = {},
 ) {
-  const rows = await db.$queryRaw<
-    {
-      id: string;
-      topicId: string;
-      way: HelpWay;
-      startedAt: Date;
-      finished: boolean;
-      answered: number;
-      right: number;
-    }[]
-  >`
-    SELECT s.id, s."topicId", s.plan->>'helpWay' AS way, s."startedAt",
-           s."completedAt" IS NOT NULL AS finished,
-           count(a.id)::int AS answered,
-           (count(a.id) FILTER (WHERE a."isCorrect"))::int AS right
-    FROM app.practice_sessions s
-    LEFT JOIN app.attempts a ON a."practiceSessionId" = s.id
-    WHERE s."learnerProfileId" = ${learnerId}::uuid
-      AND s.kind = 'practice'
-      AND s.plan ? 'helpWay'
-    GROUP BY s.id
-    ORDER BY s."startedAt" ASC`;
-  return rows.filter(
-    (r) => (!on.topicId || r.topicId === on.topicId) && (!on.since || r.startedAt >= on.since),
+  return (await topicRounds(db, learnerId)).flatMap((r) =>
+    r.way && (!on.topicId || r.topicId === on.topicId) && (!on.since || r.startedAt >= on.since)
+      ? [{ ...r, way: r.way }]
+      : [],
   );
+}
+
+/**
+ * The rounds on every topic that had a help round, oldest first: the help rounds (`way`) and the
+ * ordinary ones (`way` null). `unaided` counts the answers without a hint or example in the question
+ * itself (planner/own-work.ts); in a help round that only says whether the way helped, it is never
+ * the child's own work. `opened`: the lesson of the first question was really opened.
+ */
+export async function topicRounds(db: Db, learnerId: string) {
+  const helped = await db.$queryRaw<{ topicId: string }[]>`
+    SELECT DISTINCT "topicId" FROM app.practice_sessions
+    WHERE "learnerProfileId" = ${learnerId}::uuid AND kind = 'practice' AND plan ? 'helpWay'`;
+  if (helped.length === 0) return [];
+  const rows = await db.practiceSession.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      kind: "practice",
+      activity: "round",
+      topicId: { in: helped.map((h) => h.topicId) },
+    },
+    orderBy: { startedAt: "asc" },
+    select: {
+      id: true,
+      topicId: true,
+      startedAt: true,
+      completedAt: true,
+      plan: true,
+      attempts: { select: { isCorrect: true, hintShown: true, exampleShown: true } },
+    },
+  });
+  return rows.map(({ id, topicId, startedAt, completedAt, plan, attempts }) => {
+    const p = plan as { helpWay?: HelpWay; exampleBefore?: number[] };
+    const unaided = attempts.filter(isUnaided);
+    return {
+      id,
+      topicId,
+      startedAt,
+      way: p.helpWay ?? null,
+      finished: completedAt !== null,
+      opened: !!p.exampleBefore?.includes(0),
+      answered: attempts.length,
+      unaided: unaided.length,
+      unaidedRight: unaided.filter((a) => a.isCorrect).length,
+    };
+  });
 }

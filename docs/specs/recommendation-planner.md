@@ -100,20 +100,30 @@ the Brain's switches changed.
 |            | Grade 6 fractions: the Brain's own flag instead                                                                                                                              | `needsTeaching` (`practice/brain-states.ts`)              |
 | Once hard  | the topic's last round in the past 7 days had fewer than half right, or one mix-up came back twice in two sessions. It says nothing about the child and tells adults nothing | `underHalf`, `RULES.memory.daysAgo`, `MIX_UP_MIN`, `WEAK` |
 
+A persistent difficulty also needs two sessions that really went badly: the wrong answers come from
+two sessions, or each of the last two sessions was under half right. One bad round after many good
+ones is never persistent, whatever is stored. Only the child's own work counts here (one place:
+`src/learning/planner/own-work.ts`): no hint, no example, and no answer from a help round.
+
 **What is offered in the topic**
 
 1. The Brain's own step there, if it has one that is not a first look (teaching, hints, a memory check).
-2. Else a short "Show me first" round (5 questions, on the parts that were hard) that opens the lesson.
+2. Else, on another day after help that went well, an ordinary round without the lesson first. Only
+   that round decides whether the difficulty is over; if it goes badly, another way comes next
+   (draft, a teacher still reviews this: question 533). Otherwise a short "Show me first" round (5 questions, on the parts that were hard) that opens the lesson.
    A kind of sum with no written lesson yet opens with an example and its steps instead.
 3. The next time the same, but beginning with the lesson's second way.
 4. The topic's own check-up where it has one, which leads to the guided teaching; else a smaller step
    (the easiest level), for a child who works above it.
-5. Nothing left: adults are told on the parent's page, and the child reads, on the topic's page and at
-   the end of that round, "Let's do this one with a grown-up next." After 14 days without help
+5. Nothing left: the child reads, on the topic's page and at
+   the end of that round, "Let's do this one with a grown-up next." The parent's page says that Wraggies has shown it in more than one
+   way only when both ways of the lesson were really opened and the child's own answers after them went
+   wrong; the smaller step repeats the first lesson, so it does not count as another way. After 14 days without help
    (`RULES.rounds.pauseDays`) the ways begin again.
 
-A way is passed over once it did not help: a sitting with at least 2 answers and under half right
-(`EARLY_HELP`). While a topic is hard, an ordinary round on it is never the invitation, also when it is
+A way is passed over once it did not help: in that round, under half of at least 2 answers without a
+hint or example right (`EARLY_HELP`). With fewer such answers it is "not shown alone yet": another way
+comes next and nobody is told that it failed. While a topic is hard, an ordinary round on it is never the invitation, also when it is
 the class topic or a test topic. "Start practice" on the topic's own page stays as it was.
 
 **The order**
@@ -123,7 +133,9 @@ the class topic or a test topic. "Start practice" on the topic's own page stays 
 2. A recorded test today or tomorrow (`REHEARSAL_DAYS_BEFORE`, the study plan's own last days).
 3. A persistent difficulty, unless there was a help or teaching sitting today.
 4. The class topic.
-5. A memory check the Brain says is due, then a topic that was hard once.
+5. A memory check the Brain says is due, then a topic that was hard once. After a round on a class topic
+   today: the class topic of another subject first, then this step, then looking back, and only then a
+   second round on a class topic.
 6. The Brain's own order, first check-ups included.
 7. The next topic after a finished one, and looking back at older work.
 
@@ -136,7 +148,8 @@ topic or a second check-up on one day. It is ordinary practice: its purpose is "
 "retention_check", and it says nothing about remembering. A subject with a teaching journey still open
 is left out, because practice in between would spoil that journey's own memory checks (#106).
 
-`src/learning/planner/week.db.test.ts` plays ten days with and without all this.
+`src/learning/planner/week.db.test.ts` plays ten days with and without all this, and
+`fortnight.db.test.ts` keeps a table of fourteen days for eleven made-up children.
 
 ## Review fixes (24 December 2026)
 

@@ -11,6 +11,7 @@
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
+import { getConfig } from "@/lib/config";
 import { childTopicName } from "@/lib/topic-name";
 import { helpOfferFor } from "@/i18n/help-offer";
 import type { HomeMessages } from "@/i18n/home-en";
@@ -253,7 +254,7 @@ const LEADS: Reason[] = ["open_work", "test_very_soon", "difficulty", "look_back
 /**
  * What the topic's own page says when the planner has help for it (FD-0098): the words and the way
  * of the lesson-first round, or that a grown-up can help now, once every way was tried. Null: the
- * page is as always. Starting an ordinary round there stays exactly as easy.
+ * page is as always, and so it is everywhere without the intelligent homepage switch. Starting an ordinary round there stays exactly as easy.
  */
 export async function topicHelp(
   db: Db,
@@ -262,6 +263,7 @@ export async function topicHelp(
   topicId: string,
   opts: FactsOpts,
 ): Promise<{ way: HelpWay; words: { title: string; action: string } } | { way: null } | null> {
+  if (!getConfig().intelligentHome) return null;
   try {
     const [parentId, allowed] = await Promise.all([
       parentOf(db, deviceId),

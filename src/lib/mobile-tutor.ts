@@ -125,8 +125,13 @@ function launchOf(a: Candidate | null): Launch {
   if (!a) return { kind: "none" };
   // Where the Brain leads, the launch detail is the tutor's own step (brain-v43.ts).
   if (a.source.startsWith("brain:") && a.detail) return a.detail as TutorStep;
+  const alone = !!(a.detail as { alone?: true } | undefined)?.alone;
   const begin =
-    a.source === "difficulty" ? "lesson" : a.source === "look_back" ? "memory" : undefined;
+    a.source === "difficulty" && !alone
+      ? "lesson"
+      : a.source === "look_back"
+        ? "memory"
+        : undefined;
   return {
     kind: "topic",
     topicId: a.topicId,

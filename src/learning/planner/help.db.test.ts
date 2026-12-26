@@ -82,7 +82,13 @@ async function finish(f: Family, sessionId: string, right: number, at: Date) {
   const plan = s.plan as {
     items: { objectiveId: string; questionId: string }[];
     exampleBefore?: number[];
+    lessonFirst?: boolean;
   };
+  // The lesson opened by itself, as the page does (its opening is recorded in the plan).
+  if (plan.lessonFirst && !plan.exampleBefore) {
+    plan.exampleBefore = [0];
+    await db.practiceSession.update({ where: { id: sessionId }, data: { plan: plan as never } });
+  }
   for (const [i, item] of plan.items.entries())
     await db.attempt.create({
       data: {
@@ -239,24 +245,61 @@ describe("nothing right in division on two days (the real case)", () => {
     });
   });
 
-  it("a help round that went well keeps its way, and independent success ends the help", async () => {
+  it("after help that went well: an ordinary round, and right alone there ends the help", async () => {
     const f = await family();
     const division = await topicBy("G4-T2-02");
     await round(f, division.id, 0, day(1));
     await round(f, division.id, 0, day(2));
-    for (const [n, right] of [
-      [3, 4],
-      [4, 5],
-    ]) {
-      const id = await startLessonRound(db, f.deviceId, f.child, division.id, {
-        ...drafts,
-        now: day(n),
-      });
-      expect(await planOf(id!)).toMatchObject({ helpWay: "lesson" });
-      await finish(f, id!, right, day(n));
-    }
-    const facts = await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(5) });
+    const at = (n: number, minutes = 0) => ({ ...drafts, now: day(n, minutes) });
+    const id = await startLessonRound(db, f.deviceId, f.child, division.id, at(3));
+    await finish(f, id!, 4, day(3));
+    // Not the lesson again: the child shows it alone, in the ordinary words of a round.
+    const next = await home(f, day(4));
+    expect(next.activity).toMatchObject({
+      topicId: division.id,
+      source: "difficulty",
+      purpose: "practice",
+      detail: { alone: true },
+    });
+    expect(next.board.title).not.toBe("Let me show you");
+    expect(await topicHelp(db, f.deviceId, f.child, division.id, at(4))).toBeNull();
+    await round(f, division.id, 5, day(4));
+    // Enough of this topic for one day.
+    const later = await plannerFacts(db, f.parentId, f.child.id, at(4, 30));
+    expect(plan(later, "home").primary?.topicId).not.toBe(division.id);
+    const facts = await plannerFacts(db, f.parentId, f.child.id, at(5));
     expect(facts.difficulties).toEqual([]);
+  });
+
+  it("one bad round after many good ones is never persistent, whatever is stored", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 10, day(1), 10);
+    await round(f, division.id, 10, day(2), 10);
+    await round(f, division.id, 2, day(3), 10);
+    await db.mastery.updateMany({
+      where: { learnerProfileId: f.child.id },
+      data: { needsPractice: true },
+    });
+    const of = async (n: number) =>
+      (await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(n) })).difficulties;
+    expect(await of(4)).toMatchObject([{ topicId: division.id, persistent: false }]);
+    // A second bad session, also when one round fills the whole window: now it is.
+    await round(f, division.id, 2, day(4), 10);
+    expect(await of(5)).toMatchObject([{ topicId: division.id, persistent: true }]);
+  });
+
+  it("without the intelligent homepage switch no page says a word of it", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    vi.stubEnv("INTELLIGENT_HOME", "false");
+    resetConfigForTests();
+    const at = { ...drafts, now: day(3) };
+    expect(await topicHelp(db, f.deviceId, f.child, division.id, at)).toBeNull();
+    const id = await startLessonRound(db, f.deviceId, f.child, division.id, at);
+    expect(await planOf(id!)).not.toHaveProperty("helpWay");
   });
 });
 
@@ -295,6 +338,10 @@ describe("when the ways run out", () => {
       await finish(f, id!, 0, day(n));
     }
     expect(ways).toEqual(["lesson", "second_way"]);
+    // Known at the end of the last of these rounds itself, so its page can say it.
+    expect(
+      await topicHelp(db, f.deviceId, f.child, topic.id, { ...drafts, now: day(n - 1, 30) }),
+    ).toEqual({ way: null });
     const at = { ...drafts, now: day(n) };
     expect(await topicHelp(db, f.deviceId, f.child, topic.id, at)).toEqual({ way: null });
     const p = plan(await plannerFacts(db, f.parentId, f.child.id, at), "home");
@@ -306,6 +353,12 @@ describe("when the ways run out", () => {
     expect(youCan).toMatchObject({ kind: "try_together", tried: true });
     // Not told a second time as "not planned yet".
     expect(next).not.toHaveProperty("before");
+    // Never opened, so never "shown"; and nothing is offered there, so it is not "there to choose".
+    await db.$executeRaw`UPDATE app.practice_sessions SET plan = plan - 'exampleBefore'
+      WHERE "learnerProfileId" = ${f.child.id}::uuid`;
+    const unseen = await parentProgress(db, f.parentId, f.child.id, page);
+    expect(unseen.youCan).not.toHaveProperty("tried");
+    expect(unseen.next).not.toMatchObject({ before: { where: "choice" } });
     const other = await family();
     await expect(parentProgress(db, other.parentId, f.child.id, page)).rejects.toThrow();
     // The free choice stays: an ordinary round on the topic starts as always.

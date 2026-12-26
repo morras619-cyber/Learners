@@ -6,11 +6,15 @@
  *    (practice/mastery.ts: WEAK, RECENT_WINDOW) on the topic's own answers together, because eight
  *    wrong answers spread over two objectives are still eight wrong answers. Never one session.
  *    Where the Brain follows the skills itself (Grade 6 fractions), its own flag decides, as on
- *    the parent's page.
+ *    the parent's page. It must also really be WEAK.minSessions sessions that went badly
+ *    (`moreThanOneBadSession`): ten answers can be one bad round after many good ones.
  *  - Only the last round was hard (went.ts, underHalf), or the same mix-up came back (MIX_UP_MIN in
  *    at least WEAK.minSessions sessions): not persistent, so nothing is said about the child.
- *  - A way of helping did not help when the sitting was "unsuccessful" (EARLY_HELP). After every way
- *    was tried the topic waits RULES.rounds.pauseDays, the pause that already follows asking a
+ *  - A way of helping is judged on the child's OWN answers in that round (EARLY_HELP, the two lines
+ *    of a sitting). Under half right: it did not help. Too few own answers: not shown alone yet, so
+ *    another way comes next, but nobody is told that it failed. Went well: on ANOTHER day comes an
+ *    ordinary round without the lesson first, and only that decides whether it is over (DRAFT, a
+ *    teacher still reviews this: open question 533); if it goes badly, another way comes next. After every way was used the topic waits RULES.rounds.pauseDays, the pause that already follows asking a
  *    grown-up, and then the ways begin again.
  *  - Older work: the memory challenge's own rule (activities.ts, RULES.memory).
  */
@@ -22,14 +26,14 @@ import { todayInSA, daysBetween } from "@/lib/calendar";
 import type { getChild } from "@/lib/learners";
 import { RULES as ACTIVITY, subjectOffers } from "@/practice/activities";
 import { brainsOf, needsTeaching, skillState } from "@/practice/brain-states";
-import { helpRounds, helpWaysHere } from "@/practice/help-round";
+import { helpWaysHere, topicRounds } from "@/practice/help-round";
 import { computeMastery, RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import { startOfSaDay } from "@/practice/xp";
 import { EARLY_HELP } from "../early-help";
-import { independentAnswer } from "../independent-answer";
 import { underHalf } from "../went";
 import { heldObjectives } from "./held-objectives";
 import type { Difficulty, HelpFacts, HelpWay } from "./plan";
+import { ownAnswers } from "./own-work";
 import { challengeRests } from "./practice-rests";
 
 type Child = Awaited<ReturnType<typeof getChild>>;
@@ -38,6 +42,27 @@ type HardTopic = { persistent: boolean; objectives: Set<string>; last: number };
 
 /** How far back answers are read, newest first: far more than any rule here looks at. */
 const READ = 400;
+
+type Answered = { practiceSessionId: string; isCorrect: boolean };
+const sessionsOf = (xs: Answered[]) => new Set(xs.map((a) => a.practiceSessionId)).size;
+
+/**
+ * Did more than one session go badly? The wrong answers of the window come from WEAK.minSessions
+ * sessions; or, because one round can fill the whole window, each of the last WEAK.minSessions
+ * sessions was under half right. `all`: newest first, only what mastery counts.
+ */
+export function moreThanOneBadSession(all: Answered[]) {
+  if (sessionsOf(all.slice(0, RECENT_WINDOW).filter((a) => !a.isCorrect)) >= WEAK.minSessions)
+    return true;
+  const last = [...new Set(all.map((a) => a.practiceSessionId))].slice(0, WEAK.minSessions);
+  return (
+    last.length >= WEAK.minSessions &&
+    last.every((id) => {
+      const own = all.filter((a) => a.practiceSessionId === id);
+      return underHalf(own.filter((a) => a.isCorrect).length, own.length);
+    })
+  );
+}
 
 /** The topics this child finds hard, each with the objectives it is about. */
 async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts) {
@@ -52,20 +77,8 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
         objective: { select: { topicId: true } },
       },
     }),
-    // The answers mastery itself counts: everyday practice, no hint and no example.
-    db.attempt.findMany({
-      where: { ...mine, practiceSession: { kind: "practice" }, ...independentAnswer },
-      orderBy: [{ answeredAt: "desc" }, { questionIndex: "desc" }],
-      take: READ,
-      select: {
-        objectiveId: true,
-        practiceSessionId: true,
-        isCorrect: true,
-        misconceptionCode: true,
-        answeredAt: true,
-        objective: { select: { topicId: true } },
-      },
-    }),
+    // The child's own work only (own-work.ts): a help round never ends or makes a difficulty.
+    ownAnswers(db, child.id, READ),
     db.practiceSession.findMany({
       where: {
         ...mine,
@@ -78,6 +91,7 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
       select: {
         topicId: true,
         startedAt: true,
+        plan: true,
         attempts: { select: { isCorrect: true, objectiveId: true } },
       },
     }),
@@ -91,7 +105,12 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
     t.last = Math.max(t.last, at?.getTime() ?? 0);
     out.set(topicId, t);
   };
-  for (const f of flagged) add(f.objective.topicId, true, [f.objectiveId], f.lastPractisedAt);
+  for (const f of flagged) {
+    const own = answers.filter((a) => a.objectiveId === f.objectiveId);
+    // The stored flag counts sessions over all answers (open question 549): one bad round is not it.
+    const oneBadRound = own.length > 0 && !moreThanOneBadSession(own);
+    add(f.objective.topicId, !oneBadRound, [f.objectiveId], f.lastPractisedAt);
+  }
 
   for (const topicId of new Set(answers.map((a) => a.objective.topicId))) {
     const all = answers.filter((a) => a.objective.topicId === topicId);
@@ -102,7 +121,7 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
       sessions: new Set(all.map((a) => a.practiceSessionId)).size,
       recent: latest.map((a) => a.isCorrect).reverse(),
     });
-    if (needsPractice)
+    if (needsPractice && moreThanOneBadSession(all))
       add(
         topicId,
         true,
@@ -111,10 +130,7 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
       );
     for (const code of new Set(wrong.map((a) => a.misconceptionCode))) {
       const same = wrong.filter((a) => code && a.misconceptionCode === code);
-      if (
-        same.length >= MIX_UP_MIN &&
-        new Set(same.map((a) => a.practiceSessionId)).size >= WEAK.minSessions
-      )
+      if (same.length >= MIX_UP_MIN && sessionsOf(same) >= WEAK.minSessions)
         add(
           topicId,
           false,
@@ -124,10 +140,10 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
     }
   }
 
-  // Newest first, so the first round met on a topic is its last one.
+  // Newest first, so the first round met on a topic is its last one of the child's own.
   const seen = new Set<string>();
   for (const r of rounds) {
-    if (seen.has(r.topicId)) continue;
+    if (seen.has(r.topicId) || (r.plan as { helpWay?: string } | null)?.helpWay) continue;
     seen.add(r.topicId);
     const right = r.attempts.filter((a) => a.isCorrect).length;
     if (r.attempts.length >= EARLY_HELP.meaningfulAnswers && underHalf(right, r.attempts.length))
@@ -152,25 +168,63 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
   return out;
 }
 
-/** Which ways did not help since the last long pause, and whether the topic was helped today. */
-function pastHelp(rounds: Awaited<ReturnType<typeof helpRounds>>, now: Date) {
+/** What the rounds on a topic since the last long pause say about each way of helping there. */
+function pastHelp(rounds: Awaited<ReturnType<typeof topicRounds>>, now: Date) {
   const today = todayInSA(now);
   const failed = new Set<HelpWay>();
+  /** Really seen, and the child's own answers after it were mostly not right. */
+  const shown = new Set<HelpWay>();
+  /** The way of the last help round, if that went well alone and nothing since says otherwise. */
+  let well: HelpWay | null = null;
+  let wellOpened = false;
+  let aloneToday = false;
+  /** That way went well and no ordinary round has followed yet. */
+  let unseen = false;
   let before: string | null = null;
+  const forget = () => {
+    failed.clear();
+    shown.clear();
+    well = null;
+  };
   for (const r of rounds) {
     const day = todayInSA(r.startedAt);
-    if (before && daysBetween(before, day) >= EVIDENCE.rounds.pauseDays) failed.clear();
-    before = day;
+    if (r.way) {
+      if (before && daysBetween(before, day) >= EVIDENCE.rounds.pauseDays) forget();
+      before = day;
+    }
     const open = !r.finished && day === today;
     if (open || r.answered < EARLY_HELP.meaningfulAnswers) continue;
-    if (r.right / r.answered < EARLY_HELP.rightShareBelow) failed.add(r.way);
+    const enough = r.unaided >= EARLY_HELP.meaningfulAnswers;
+    const good = enough && r.unaidedRight / r.unaided >= EARLY_HELP.rightShareBelow;
+    if (r.way) {
+      well = good ? r.way : null;
+      unseen = good;
+      wellOpened = good && r.opened;
+      if (good) continue;
+      failed.add(r.way);
+      if (enough && r.opened) shown.add(r.way);
+    } else if (well) {
+      if (day === today) aloneToday = true;
+      // Right again on the day of the help itself says nothing yet about another day.
+      if (day === before && good) continue;
+      unseen = false;
+      if (good) continue;
+      // It did not last: the next round teaches again, in another way.
+      failed.add(well);
+      if (enough && wellOpened) shown.add(well);
+      well = null;
+    }
   }
-  if (before && daysBetween(before, today) >= EVIDENCE.rounds.pauseDays) failed.clear();
-  const now_ = rounds.filter((r) => todayInSA(r.startedAt) === today);
+  if (before && daysBetween(before, today) >= EVIDENCE.rounds.pauseDays) forget();
+  const helps = rounds.filter((r) => r.way);
   return {
     failed: [...failed],
-    open: now_.some((r) => !r.finished),
-    last: rounds.at(-1)?.startedAt.getTime() ?? 0,
+    shown: [...shown],
+    alone: well !== null,
+    aloneToday,
+    unseen: well !== null && unseen,
+    open: helps.some((r) => !r.finished && todayInSA(r.startedAt) === today),
+    last: helps.at(-1)?.startedAt.getTime() ?? 0,
   };
 }
 
@@ -241,7 +295,7 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
   const { now, allowDraftContent } = opts;
   const [hard, rounds, today, lookBack] = await Promise.all([
     hardTopics(db, child, opts),
-    helpRounds(db, child.id),
+    topicRounds(db, child.id),
     db.practiceSession.findMany({
       where: { learnerProfileId: child.id, startedAt: { gte: startOfSaDay(now) } },
       select: {
@@ -254,6 +308,15 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
     }),
     olderWork(db, child, opts),
   ]);
+  // Help that went well is followed by one ordinary round, also when nothing is hard any more.
+  for (const topicId of new Set(rounds.map((r) => r.topicId))) {
+    const past = pastHelp(
+      rounds.filter((r) => r.topicId === topicId),
+      now,
+    );
+    if (past.unseen && !hard.has(topicId))
+      hard.set(topicId, { persistent: false, objectives: new Set(), last: past.last });
+  }
   const topics = await db.topic.findMany({
     where: {
       AND: [
@@ -272,7 +335,7 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       )
     : new Set<string>();
 
-  const found: (Difficulty & { helpedLast: number; last: number })[] = [];
+  const found: (Difficulty & { helpedLast: number; last: number; aloneToday: boolean })[] = [];
   for (const t of topics) {
     const h = hard.get(t.id)!;
     const ways = await helpWaysHere(db, child, t.id, h.objectives, {
@@ -291,6 +354,9 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       persistent: h.persistent,
       ways,
       failed: past.failed,
+      shown: past.shown,
+      ...(past.alone && { alone: true }),
+      aloneToday: past.aloneToday,
       ...(past.open && { open: true }),
       helpedLast: past.last,
       last: h.last,
@@ -302,10 +368,12 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
     (a, b) => a.helpedLast - b.helpedLast || b.last - a.last || a.topicId.localeCompare(b.topicId),
   );
 
-  const helping = new Set(rounds.map((r) => r.id));
+  const helping = new Set(rounds.filter((r) => r.way).map((r) => r.id));
   const done = today.filter((s) => s.completedAt);
   // A check-up in a topic that stays hard is that day's step there: its teaching comes another day.
   const stuck = new Set(found.filter((d) => d.persistent).map((d) => d.topicId));
+  // So is the round without its lesson that follows help that went well.
+  const alone = found.filter((d) => d.aloneToday).map((d) => d.topicId);
   const teaching = today.filter(
     (s) =>
       (helping.has(s.id) ||
@@ -315,17 +383,19 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
   );
   return {
     difficulties: found.map(
-      ({ topicId, subjectCode, approved, persistent, ways, failed, open }) => ({
+      ({ topicId, subjectCode, approved, persistent, ways, failed, shown, alone, open }) => ({
         topicId,
         subjectCode,
         approved,
         persistent,
         ways,
         failed,
+        shown,
+        ...(alone && { alone }),
         ...(open && { open }),
       }),
     ),
-    helpedToday: [...new Set(teaching.map((s) => s.topicId))],
+    helpedToday: [...new Set([...teaching.map((s) => s.topicId), ...alone])],
     workedToday: [...new Set(done.map((s) => s.topicId))],
     checkedToday: done.some((s) => s.kind === "checkup"),
     lookBack,

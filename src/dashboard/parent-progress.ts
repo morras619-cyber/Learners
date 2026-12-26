@@ -896,7 +896,11 @@ async function whatNext(
     // The parent's own switch: the home then offers no topic (planner/home.ts).
     if (!(await missionsOn(db, childId))) return { planned: { kind: "off" }, tried };
     // A hard topic that had its help today waits for tomorrow: "not planned yet" would be untrue.
-    const waiting = (facts.difficulties ?? []).filter((d) => !tried.has(d.topicId));
+    // Not where nothing is left to offer: that is told to the adults instead.
+    const told = new Set(p.forAdults.map((a) => a.topicId));
+    const waiting = (facts.difficulties ?? []).filter(
+      (d) => !!facts.helpedToday?.includes(d.topicId) && !told.has(d.topicId),
+    );
     const others: About[] = [
       ...p.alternatives.map(({ topicId, skillId }) => ({ topicId, skillId })),
       ...waiting.map(({ topicId }) => ({ topicId })),
@@ -951,7 +955,10 @@ export function youCan(
   const [first] = requests(boxes, toCheck);
   if (first) return first;
   const needs = subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
-  const stuck = needs.find((x) => tried.has(x.id));
+  // The planner judges the whole topic, so it can be tried before one objective is flagged.
+  const stuck = subjects
+    .flatMap((s) => s.items)
+    .find((x) => x.group !== "alone" && tried.has(x.id));
   if (stuck) return { kind: "try_together", title: stuck.title, tried: true };
   // Never "ask your child to show you" what was mostly not right: then only a chat.
   const together = needs.find((x) => {

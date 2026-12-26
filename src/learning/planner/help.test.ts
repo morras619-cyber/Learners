@@ -101,6 +101,16 @@ describe("the teaching changes, and never the same round again", () => {
     expect(nextHelp(hard(DIV, { ways: [] }), false)).toBeNull();
   });
 
+  it("after help that went well: an ordinary round to see it alone, not the lesson again", () => {
+    const p = home({
+      brain: [firstLook(ADD)],
+      difficulties: [hard(DIV, { failed: ["lesson"], alone: true })],
+    });
+    expect(p.primary).toMatchObject({ topicId: DIV, source: "difficulty", purpose: "practice" });
+    expect(p.primary?.detail).toEqual({ alone: true });
+    expect(p.forAdults).toEqual([]);
+  });
+
   it("the check-up of the topic itself leads when both ways of the lesson did not help", () => {
     const difficulties = [hard(DIV, { failed: ["lesson", "second_way"] })];
     expect(brief({ brain: [firstLook(ADD), firstLook(DIV)], difficulties })).toBe(
@@ -129,7 +139,8 @@ describe("the teaching changes, and never the same round again", () => {
   });
 
   it("every way tried: adults are told, the child gets something else and no such round", () => {
-    const tried = hard(DIV, { failed: ["lesson", "second_way", "smaller"] });
+    const failed = ["lesson", "second_way", "smaller"] as const;
+    const tried = hard(DIV, { failed, shown: ["lesson", "second_way"] });
     const p = home({
       classTopics: { MATH: DIV },
       brain: [inClass(DIV), firstLook(ADD)],
@@ -139,6 +150,15 @@ describe("the teaching changes, and never the same round again", () => {
     expect(p.forAdults).toMatchObject([{ kind: "qualified_support", topicId: DIV }]);
     expect(JSON.stringify(childView(p))).not.toMatch(/support|help_ways|tried/);
     expect(p.forAdults[0].reason).toBe(WAYS_TRIED);
+    // Only what was really shown in both ways: the smaller step is the first lesson again.
+    for (const shown of [[], ["lesson"], ["lesson", "smaller"]] as const)
+      expect(home({ difficulties: [hard(DIV, { failed, shown })] }).forAdults[0].reason).toBe(
+        NO_WAY_LEFT,
+      );
+    // The same is known at the end of the last round itself, on the day of that help.
+    expect(home({ difficulties: [tried], helpedToday: [DIV] }).forAdults).toMatchObject([
+      { topicId: DIV, reason: WAYS_TRIED },
+    ]);
     // With no lesson for the topic, the parent is never told that several ways were tried.
     const none = home({ difficulties: [hard(DIV, { ways: [] })] });
     expect(none.forAdults[0].reason).toBe(NO_WAY_LEFT);
@@ -298,6 +318,23 @@ describe("looking back at older work", () => {
     expect(brief({ ...checks, brain: [memoryCheck("mem"), firstLook(ADD)] })).toBe(
       "mem retention_check brain_order",
     );
+  });
+});
+
+describe("after a round on a class topic today", () => {
+  const two: Partial<All> = {
+    classTopics: { MATH: ADD, ENG_HL: ENG },
+    brain: [inClass(ADD), inClass(ENG, "ENG_HL"), memoryCheck("mem")],
+    lookBack: [look],
+  };
+  it("the other class topic, then the due check, then looking back, then the class topic", () => {
+    expect(brief(two)).toBe("addition practice class_topic");
+    expect(brief({ ...two, workedToday: [ADD] })).toBe("english-reading practice class_topic");
+    const both = { ...two, workedToday: [ADD, ENG] };
+    expect(brief(both)).toBe("mem retention_check brain_order");
+    const noCheck = { ...both, brain: two.brain!.slice(0, 2) };
+    expect(brief(noCheck)).toBe("old explore look_back");
+    expect(brief({ ...noCheck, lookBack: [] })).toBe("addition practice class_topic");
   });
 });
 
