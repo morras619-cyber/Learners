@@ -578,9 +578,10 @@ describe("PIN tries per device", () => {
         await childLogin(db, token, kids[1].id, "1001", t0);
       }
       expect(said).toEqual(["wrong_pin", "wrong_pin", "wrong_pin", "wrong_pin", "locked"]);
-      // Even the right PIN is refused while locked, and that try counts too.
+      // Even the right PIN is refused while locked. No PIN is looked at, so that try does not count
+      // for the device (security review of #127, 26 December 2026).
       expect(reason(await childLogin(db, token, kids[0].id, "1000", t0))).toBe("locked");
-      expect(await count()).toBe(6);
+      expect(await count()).toBe(5);
     });
 
     it("tries at the same moment are each counted once", async () => {
