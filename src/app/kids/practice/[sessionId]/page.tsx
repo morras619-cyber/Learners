@@ -29,8 +29,10 @@ import { getConfig } from "@/lib/config";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor, type Messages } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
+import { journeyMessagesFor } from "@/i18n/journey";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
+import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { displayTitle } from "@/components/kids/title";
@@ -73,6 +75,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const subjectHref = `/kids/subjects/${view.topic.subject.code}`;
   const passed =
     activity === "mastery" && view.passMark !== null && view.correctCount >= view.passMark;
+  // Fewer than half right: "Good try!", how many were answered, and no celebration.
+  const short = underHalf(view.correctCount, view.total);
+  const j = journeyMessagesFor(learner.language);
   const finishTitle =
     activity === "mastery"
       ? passed
@@ -82,7 +87,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         ? a.memoryDone(view.correctCount)
         : activity === "puzzle"
           ? a.puzzlesDone
-          : t.greatWork;
+          : short
+            ? j.goodTry
+            : t.greatWork;
+  const score = short ? j.answered(view.total) : t.youGot(view.correctCount, view.total);
+  const celebrate = !short && (activity !== "mastery" || passed);
   const again =
     activity === "quick"
       ? { action: startQuickAction.bind(null, view.topic.subject.code), label: a.anotherQuick }
@@ -243,11 +252,9 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                 <section
                   className={`${sk.taped} flex w-full flex-col items-center gap-3 text-center`}
                 >
-                  <Buddy {...buddy} mood="happy" size="md" />
+                  <Buddy {...buddy} mood={celebrate ? "happy" : "idle"} size="md" />
                   <p className="text-3xl font-black">{finishTitle}</p>
-                  <h1 className="text-2xl font-extrabold text-[#1b2540]">
-                    {t.youGot(view.correctCount, view.total)}
-                  </h1>
+                  <h1 className="text-2xl font-extrabold text-[#1b2540]">{score}</h1>
                   {worked.length > 0 && (
                     <p data-testid="worked-on" className="text-xl font-semibold text-zinc-700">
                       {end.workedOn} {worked.map((t) => displayTitle(t.title)).join("; ")}
@@ -283,11 +290,12 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         {question ?? (
           <FinishCard
             title={finishTitle}
-            heading={t.youGot(view.correctCount, view.total)}
+            heading={score}
+            confetti={celebrate}
             lines={finishLines}
             earnedLabel={t.youEarned}
             xpEarned={view.xpEarned}
-            buddy={<Buddy {...buddy} mood="happy" size="md" />}
+            buddy={<Buddy {...buddy} mood={celebrate ? "happy" : "idle"} size="md" />}
           >
             {finishActions}
           </FinishCard>

@@ -2,7 +2,7 @@
  * LE9.19, the phone's SCREENS on the real server: the phone app itself (mobile/MobileAccess.js and
  * everything it opens) runs here with nothing made up between it and the server. Every request the
  * app sends goes to the real route (src/app/api/mobile/v1), every reply goes through the app's own
- * reply checks, and three made-up children live their weeks by tapping the buttons they see.
+ * reply checks, and four made-up children live their weeks by tapping the buttons they see.
  * The other three family files (mobile-family-journey, -young and -languages) hold what the server
  * says; mobile/tests/childScreens.test.cjs holds the screens with made-up replies. This one holds
  * what a child READS when the two are put together.
@@ -10,6 +10,7 @@
  *   Mieke, Grade 2, in Afrikaans: right only with help. A grown-up is asked, and the skill rests.
  *   Palesa, Grade 6: does not get there on the app's teaching; her topic page rests it too.
  *   Naledi, Grade 7: understands after the first explanation, and still knows it weeks later.
+ *   Johan, Grade 5, in Afrikaans: only his first day, with the welcome (Grade 4 and up).
  *
  * What a screen must say is taken from the database (the skill's own name, the stored question, the
  * lesson's own steps) and from the test's own list of what the child did, never from the reply.
@@ -38,6 +39,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { displayTitle } from "@/components/kids/title";
+import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { createEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -71,6 +73,7 @@ const { React, loadScreen, render } = phoneFile("tests/fixtures/renderNative.cjs
 const { WORDS: TUTOR } = phoneFile("tutorFlow.cjs");
 const { REASON_WORDS } = phoneFile("liveCheckup.cjs");
 const { WORDS: PLAN } = phoneFile("planWords.cjs");
+const { WORDS: WELCOME } = phoneFile("welcomeFlow.cjs");
 
 const BASE = "https://phone.example.test";
 const ROOT = "/api/mobile/v1/";
@@ -189,7 +192,11 @@ const Naledi = kid({
   ...{ name: "Naledi", grade: 7, lang: 0, pin: "7531", skill: "FUN7-RULE" },
   knows: (m) => m.read.size > 0,
 });
-const KIDS = [Mieke, Palesa, Naledi];
+const Johan = kid({
+  ...{ name: "Johan", grade: 5, lang: 1, pin: "1357", skill: "MUL5-3BY2" },
+  knows: () => false,
+});
+const KIDS = [Mieke, Palesa, Naledi, Johan];
 
 const FIRST_DAY = Date.parse("2027-04-12T13:00:00Z"); // a Monday, 15:00 in South Africa
 const DAY = 86_400_000;
@@ -209,6 +216,8 @@ const PERCENT = /\d ?%|per ?cent|persent/i;
 /** Claims and labels no child may read, and computer words. */
 const NEVER =
   /master|bemeester|proven|diagnos|struggl|sukkel|lazy|\blui\b|behind|\bagter\b|fail|undefined|\bnull\b|\bNaN\b|\[object/i;
+/** Praise that no last screen gives after a day with nothing right, nor after a check-up. */
+const PRAISE = /Great work|Well done|Puik werk|Mooi so|Mooi werk/;
 /** Common English words that an Afrikaans screen never has, the app's own buttons among them. */
 const ENGLISH =
   /\b(the|and|you|your|which|what|how|many|with|from|each|next|back|question|answer|today|home|practi[sc]e|learn|try|again|done|finish|to|for|this|that|show|more|less|has|have|here)\b/i;
@@ -318,6 +327,8 @@ async function sitting(k: Kid) {
   const w = TUTOR[k.lang];
   const [go, next] = [say(k, "Continue", "Gaan voort"), say(k, "Next", "Volgende")];
   const mine: Kid["answered"] = [];
+  /** Every first try in this sitting, on any skill: was it right? */
+  const tries: boolean[] = [];
   let lesson = false;
   for (let guard = 0; guard < 200; guard++) {
     later(20);
@@ -334,6 +345,15 @@ async function sitting(k: Kid) {
     // Which skill this is about is always on a teaching screen, by its own name.
     if (!checkup) expect(app.text()).toContain(skillName(k, v.skillId));
     if (v.completed) {
+      if (checkup && !v.end) {
+        // A check-up never says how it went: thanked, whatever the answers were.
+        expect(app.text()).toContain(say(k, "Thank you for trying!", "Dankie dat jy probeer het!"));
+        expect(app.text()).not.toMatch(PRAISE);
+      } else if (tries.length > 0 && !tries.includes(true)) {
+        // Nothing right alone, extra practice and "ask a grown-up" too: tried, not "Great work!".
+        expect(app.text()).toContain(w.goodTry);
+        expect(app.text()).not.toMatch(PRAISE);
+      }
       if (!checkup && !v.extra && v.skillId === k.skillId)
         k.ends.push({
           ...{ day: today, said: app.text(), lesson },
@@ -366,6 +386,7 @@ async function sitting(k: Kid) {
       await tap(next);
       continue;
     }
+    if (!help) tries.push(right);
     if (hard) mine.push(done);
     if (hard) k.answered.push(done);
     const answer = right ? asked.answer : wrongTo(asked);
@@ -399,6 +420,7 @@ async function sitting(k: Kid) {
 
 /** An everyday round on a topic, tapped through to its last screen. */
 async function round(k: Kid) {
+  const w = TUTOR[k.lang];
   for (let guard = 0; guard < 120; guard++) {
     later(20);
     const last = replyOf(/^practice\/[0-9a-f-]{36}(\/(answer|help))?$/)!;
@@ -414,8 +436,18 @@ async function round(k: Kid) {
       await tap(on);
       continue;
     }
-    if (v.completed)
+    if (v.completed) {
+      const { correctCount, total } = v;
+      expect(app.text().includes(w.goodTry)).toBe(correctCount * 2 < total);
+      if (correctCount * 2 < total) {
+        expect(app.text()).not.toMatch(PRAISE);
+        expect(app.text()).not.toMatch(/You got \d|Jy het \d+ uit/);
+        if (v.end) expect(app.text()).toContain(w.answered(total));
+      }
       return tap([v.end?.stop, say(k, "Finish", "Voltooi")].find((x) => x && canTap(x))!);
+    }
+    // The round says what it is about in the child's own language, not in official capitals.
+    expect(onScreen()).toContain(await topicName(k, v.topic.id));
     const { help } = last.body;
     const right = v.topic.id !== k.topicId || k.knows({ read: k.read, helped: !!help });
     if (help && !right) {
@@ -436,30 +468,36 @@ async function round(k: Kid) {
   throw new Error("the round did not end");
 }
 
+/** Who had the welcome. */
+const welcomed: string[] = [];
 /** A new child's welcome (Grade 4 and up), tapped through to the home. */
 async function welcome(k: Kid) {
-  await tap("Choose Lion");
-  for (const pick of [null, null, null, null, "Mathematics"]) {
+  const w = WELCOME[k.lang];
+  welcomed.push(k.name);
+  await tap(say(k, "Choose Lion", "Kies Leeu"));
+  for (const pick of [null, null, null, null, say(k, "Mathematics", "Wiskunde")]) {
     reads(k);
     if (pick) await tap(pick);
-    await tap("Next");
+    await tap(w.next);
   }
   reads(k);
-  await tap("Let's go");
+  await tap(w.go);
   if (replyOf(/^welcome\/first$/)!.body.first.kind === "checkup") await sitting(k);
   else await round(k);
   reads(k);
-  await tap("Skip");
+  // Whatever the first answers were: thanked, not praised.
+  expect(app.text()).not.toMatch(PRAISE);
+  await tap(w.skip);
   // The look around: what it points at is on the child's own home, under that name.
   const stops: string[] = [];
-  while (!canTap("Look around")) {
+  while (!canTap(w.lookAround)) {
     reads(k);
     const heading = app.all().find((n) => n.props?.accessibilityRole === "header")!;
     stops.push(nameOf(heading));
-    await tap("Next");
+    await tap(w.next);
   }
   reads(k);
-  await tap("Look around");
+  await tap(w.lookAround);
   expect(stops.length).toBeGreaterThan(2);
   const tiles = names().map((n) => n.toLowerCase());
   for (const stop of stops) expect(tiles).toContain(stop.toLowerCase());
@@ -601,6 +639,7 @@ beforeAll(async () => {
     if (day % 7 === 6 || day % 7 === 0) continue; // weekends off
     today = day;
     for (const [i, k] of KIDS.entries()) {
+      if (k === Johan && day > 1) continue;
       vi.setSystemTime(FIRST_DAY + (day - 1) * DAY + i * 45 * 60_000);
       vi.spyOn(Math, "random").mockImplementation(seededRng(1000 * (i + 1) + day));
       sent = [];
@@ -608,7 +647,7 @@ beforeAll(async () => {
       await tap(k.name);
       await app.type("PIN", k.pin);
       await tap(names().find((n) => /^(Sign in|Meld aan)$/.test(n))!);
-      if (canTap("Choose Lion")) await welcome(k);
+      if (canTap(say(k, "Choose Lion", "Kies Leeu"))) await welcome(k);
       if (day === 1) {
         await readsProgress(k);
         await everyButtonOfTheHome(k);
@@ -677,6 +716,15 @@ const alone = (k: Kid) => {
     (e) => e.said.includes(w.finishedAlone) || e.said.includes(w.improvedAlone("").slice(0, 28)),
   );
 };
+/** Nothing right alone on any day: no last screen says "Great work!", the grown-up days included. */
+function onlyTried(k: Kid) {
+  expect(k.ends.length).toBeGreaterThan(3);
+  expect(askedOn(k).length).toBeGreaterThan(0);
+  for (const e of k.ends) {
+    expect(e.said).not.toContain(TUTOR[k.lang].greatWork);
+    expect(e.said).toContain(TUTOR[k.lang].goodTry);
+  }
+}
 /** What My Progress says beside the child's own hard skill. */
 const besideSkill = (k: Kid, day: number) => {
   const lines = k.pages[`progress${day}`].text.split("\n").filter(Boolean);
@@ -694,7 +742,11 @@ it("the first day: nothing is said about anyone, and the sign-in screen keeps it
     );
     expect(buttons.some((b) => b.startsWith(PLAN[k.lang].exams.practise))).toBe(false);
   }
-  expect(new Set(listed)).toEqual(new Set(["Mieke,Palesa,Naledi"]));
+  expect(new Set(listed)).toEqual(new Set(["Mieke,Palesa,Naledi,Johan"]));
+});
+
+it("the welcome is for Grade 4 and up, once, in the child's own language", () => {
+  expect(welcomed).toEqual(["Palesa", "Naledi", "Johan"]);
 });
 
 describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
@@ -707,10 +759,7 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
     expect(alone(Mieke)).toEqual([]);
     for (const day of [restLooked.get(Mieke)!, 12, LAST_DAY])
       expect(besideSkill(Mieke, day)).toBe("✎ Ek leer dit nog");
-    // After a day that did not go well there is no "Great work!".
-    const notYet = Mieke.ends.filter((e) => !askedOn(Mieke).includes(e.day));
-    expect(notYet.length).toBeGreaterThan(2);
-    for (const e of notYet) expect(e.said).toContain(TUTOR[1].goodTry);
+    onlyTried(Mieke);
   });
 
   it("her English lesson is in English, with her own language around it", () => {
@@ -734,6 +783,16 @@ function restsOnTheScreens(k: Kid) {
   expect(k.taught.filter((t) => resting(t.day))).toEqual([]);
   // After the rest it is taught again.
   expect(k.taught.some((t) => t.day >= asked + 14)).toBe(true);
+  // My Progress says that it rests, in place of the button to practise it.
+  const lines = k.pages[`progress${restLooked.get(k)!}`].text.split("\n").filter(Boolean);
+  const { resting: line } = childProgressMessagesFor(k.lang ? "af" : "en");
+  expect(lines[lines.indexOf(skillName(k, k.skillId)) + 2]).toBe(line);
+  const practise = `${PLAN[k.lang].exams.practise}: ${skillName(k, k.skillId)}`;
+  expect(k.pages[`progress${restLooked.get(k)!}`].buttons).not.toContain(practise);
+  // At the end: the button is back, unless a grown-up was asked again and it rests once more.
+  const again = askedOn(k).some((d) => d < LAST_DAY && LAST_DAY < d + 14);
+  expect(k.pages[`progress${LAST_DAY}`].text.includes(line)).toBe(again);
+  expect(k.pages[`progress${LAST_DAY}`].buttons.includes(practise)).toBe(!again);
   // Her test at school is on both pages, without a practice test on the resting work.
   const day = restLooked.get(k)!;
   expect(resting(day)).toBe(true);
@@ -749,7 +808,8 @@ it("Mieke's screens let the skill rest after a grown-up is asked", () => restsOn
 describe("Palesa, Grade 6: does not get there on the app's teaching", () => {
   it("her screens let the skill rest after a grown-up is asked", () => restsOnTheScreens(Palesa));
 
-  it("the resting topic is not on the list for a test, and its own page only says who can help", () => {
+  // Its page still has "Start practice" on the whole topic: open questions 378 and 446.
+  it("the resting topic is not on the list for a test, and its own page offers no lesson or teaching practice on the resting skill", () => {
     const day = restLooked.get(Palesa)!;
     const choose = Palesa.pages[`choose${day}`].buttons;
     expect(choose).toContain("Common fractions");
@@ -764,6 +824,7 @@ describe("Palesa, Grade 6: does not get there on the app's teaching", () => {
   it("is never told she can do it on her own, beside work where that is true", () => {
     expect(Palesa.answered.some((a) => a.right)).toBe(false);
     expect(alone(Palesa)).toEqual([]);
+    onlyTried(Palesa);
     expect(besideSkill(Palesa, 12)).toBe("✎ I'm still learning this");
     expect(besideSkill(Palesa, LAST_DAY)).toBe("✎ I'm still learning this");
     expect(Palesa.pages[`progress${LAST_DAY}`].text).toContain("★ I can do this on my own");

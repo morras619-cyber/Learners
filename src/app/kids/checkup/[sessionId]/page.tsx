@@ -7,7 +7,7 @@ import { Buddy } from "@/components/kids/Buddy";
 import { getDb } from "@/db/client";
 import { requireChild } from "@/lib/child-session";
 import { dxView } from "@/diagnosis/checkup";
-import { topicDiagnosis } from "@/diagnosis/report";
+import { stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
@@ -54,29 +54,11 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   const xp = rewardsHidden() ? null : await totalXp(getDb(), learner.id);
   const topicHref = `/kids/topics/${view.topic.id}`;
 
-  // After "show what you learnt": what happens next for this skill (Stage 24d). Kind words
-  // only; the child never sees a score or a label.
-  let retestLine: string | null = null;
-  let notYet = false;
-  if (!view.current && view.kind === "retest" && view.skillId) {
-    const d = await topicDiagnosis(getDb(), learner, view.topic.id, {
-      allowDraftContent: getConfig().allowDraftContent,
-    });
-    const skill = d?.skills.find((s) => s.id === view.skillId);
-    const loop = skill?.loop;
-    notYet = !!loop && loop.phase !== "learnt";
-    retestLine = !loop
-      ? null
-      : loop.phase === "learnt"
-        ? dx.retestLearnt
-        : loop.phase === "paused"
-          ? dx.retestBreak
-          : loop.phase === "go_back"
-            ? dx.retestGoBack
-            : loop.why === "once_more"
-              ? dx.retestNearly
-              : dx.retestAnotherWay;
-  }
+  // The end: calm and the same for every child after a check-up; kind words after a step. The
+  // child never sees a score or a label.
+  const end = view.current
+    ? null
+    : await stepEnd(getDb(), learner, view, { allowDraftContent: getConfig().allowDraftContent });
 
   // Stage 49b: the "Never gave up" sticker this session earned, if any (THIS child's only).
   const sticker = view.current
@@ -103,11 +85,6 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
       help={view.help}
     />
   ) : null;
-  const finishLines = [
-    retestLine ?? dx.checkupFinished,
-    ...(view.rightWithHelp > 0 ? [m.help.rightWithHelp(view.rightWithHelp)] : []),
-    ...(view.kind === "checkup" ? [dx.checkupThanks] : []),
-  ];
   const stickerNote = sticker && (
     <NeverGaveUpSticker
       name={m.sticker.name}
@@ -138,11 +115,12 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
                 {heading}
                 {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
               </ModeTag>
-              {card ?? (
+              {card}
+              {end && (
                 <SketchFinish
-                  title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
-                  lines={finishLines}
-                  buddy={<Buddy {...buddy} mood="happy" size="md" />}
+                  title={end.title}
+                  lines={end.lines}
+                  buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
                 >
                   {stickerNote}
                   <Link href={topicHref} className={sk.go}>
@@ -171,13 +149,15 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
           {heading}
           {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
         </h1>
-        {card ?? (
+        {card}
+        {end && (
           <FinishCard
-            title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}
-            lines={finishLines}
+            title={end.title}
+            lines={end.lines}
+            confetti={end.celebrate}
             earnedLabel={m.kids.youEarned}
             xpEarned={view.xpEarned}
-            buddy={<Buddy {...buddy} mood="happy" size="md" />}
+            buddy={<Buddy {...buddy} mood={end.celebrate ? "happy" : "idle"} size="md" />}
           >
             {stickerNote}
             <Link href={topicHref} className={BTN_PRIMARY}>

@@ -440,10 +440,16 @@ is what to open (`checkup`, `journey`, `step`, `practice` or `topic`, as in `nex
 - `GET tests/{testId}/result` adds `after: {score, lines[], notYet, next}`: the marks, what went
   well, questions met before, topics not asked, and one step or null.
 - `GET practice/{sessionId}` adds, once the round is over, `end: {lines[], goodStop, stop, next}`.
+  Fewer than half right: the first line is "You answered 10 questions today." in place of the
+  score, and the phone's heading is "Good try!" with nothing celebrating. `topic.title`, here and
+  in `practice/open`, is the topic's name in the child's language and in sentence case.
+- `GET checkups/{sessionId}` adds, once a planned step (not a check-up) is over, `end: {title,
+lines[], celebrate}`. A check-up has no `end`: its last screen is the same for every child.
 - `GET subjects/{code}` adds `invitation` (a step) when the planner has one in this subject.
 - `POST welcome/done`: `tomorrow` asks what `GET next` asks (the planner; the tutor when off).
 - `GET progress`: `{none, subjects: [{code, name, items: [{id, topicId, title, state, says}],
-note}], showsDraft}`; `state` is `alone`, `learning` or `unknown`. Never a score.
+note}], showsDraft}`; `state` is `alone`, `learning` or `unknown`. Never a score. An item whose
+  topic rests also has `resting`, a line to show in place of its "Practise" button.
 - `GET homework`: `{words, signs, maxLength, showsDraft}`. Also needs draft content allowed.
 - `POST homework`: `{do: "read", sum}`, `{do: "example", sum}` or `{do: "answer", sum, answer,
 tries}`. `{ok: false, say}` when it cannot help now. The right answer is never sent, and nothing is
@@ -621,7 +627,7 @@ Tests: `src/lib/mobile-skill-gap.db.test.ts` (through the real route files, made
 - **Check-up reason question (decision 271)**, as the website: `POST checkups/{sessionId}/answer` now also returns `reasonAsk`: `null`, or `{choices: [{code, label}]}` in the child's language. It never says right or wrong and is asked only after the answer is stored. The phone shows "How did you choose your answer?" with the choices and **Skip**, then sends `POST checkups/{sessionId}/reason` (table above). Saved or not, the check-up carries on. Observation only: the answer, its mark and the evidence never change.
 - **Lessons carry `explore`** (`GET lessons/{skillId}` and a sitting's `lesson`): `true` only for the Grade 6 fractions lessons, where the phone adds its hands-on fraction explorer. The skill-gap lessons (D1 sticks, D2 decimals, D3 rows of dots) send `false`: a dots picture there is a multiplication array, not a fraction.
 - **Skill-gap journeys** (D1 Grade 2 tens and ones `PV2-TENS`, D2 Grade 6 decimals `DEC6-COMPARE`, D3 Grade 7 order of operations `OPS7-ORDER`; engine v4.4, `TEACHING_ENGINE` + draft content + `RETEACH_V44`, all refused in production) use the journey routes below unchanged. Their lesson pictures arrive as `bundles` (sticks; the phone draws loose sticks in groups of five), `numberLine`, `placeValue`, `bars` (D2's decimal bars: one whole is 10 units, drawn on the website's fixed scale), `grid` (hundred grids), `dots` (up to 10 x 12) and `table` (D3 Terms/Number). There is no teaching scene for them (`scene: null`): lesson A, then lesson B "another way" when the engine asks.
-- **The end of a sitting**: the phone words `end` exactly as the website's journey page: `howItWent: "alone"` with `nextOn` gives "You did these on your own. We'll check again on {day} to see if it stays."; `"another-way"` or `"not-yet"` gives the heading "Good try!" (no celebration) and "Next time ({day}): another way." or "Next time: {day}". `nextOn` is a stored South African day (midnight UTC); the phone shows that same day.
+- **The end of a sitting**: the phone words `end` exactly as the website's journey page: `howItWent: "alone"` with `nextOn` gives "You did these on your own. We'll check again on {day} to see if it stays."; `"another-way"` or `"not-yet"` (also sent for extra practice, `extra: true`, with fewer than half right), and any `finished` other than `"alone"`, gives the heading "Good try!" (no celebration) and "Next time ({day}): another way." or "Next time: {day}". `nextOn` is a stored South African day (midnight UTC); the phone shows that same day.
 
 ### Teaching journeys (built 13 December 2026, Priority 2; only where `TEACHING_ENGINE` is on, never in production)
 

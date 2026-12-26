@@ -13,7 +13,7 @@ import { formatStoredDay } from "@/lib/calendar";
 import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { journeyMessagesFor } from "@/i18n/journey";
-import { sittingView } from "@/learning/engine/sitting";
+import { sittingNotYet, sittingWithEnd } from "@/learning/went";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { totalXp } from "@/practice/session";
 import { KidsPage } from "../../KidsPage";
@@ -63,7 +63,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   if (!getConfig().teachingEngine) notFound();
   const { sessionId } = await params;
   // Only this child's own sittings; anything else is "not found".
-  const view = await sittingView(getDb(), learner.id, sessionId);
+  const view = await sittingWithEnd(getDb(), learner.id, sessionId);
   if (!view) notFound();
   // The lesson's own skill: the journey's, or the earlier skill of a v4.4 step back.
   if (view.lesson && view.lessonSkillId)
@@ -90,8 +90,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   const day = (d: Date) => formatStoredDay(d, language);
   const end = view.end;
   // A day that did not go well yet: "Good try!", no confetti (review B6).
-  const notYet =
-    !!end && !end.finished && (end.howItWent === "another-way" || end.howItWent === "not-yet");
+  const notYet = sittingNotYet(end);
 
   const finishLines = [
     end?.finished === "alone"
@@ -101,7 +100,9 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
         : end?.finished === "not-yet"
           ? j.finishedNotYet
           : view.extra
-            ? j.extraDone
+            ? notYet
+              ? j.notYetDone
+              : j.extraDone
             : end?.again
               ? // v4.5: more can happen today, after a break; never "done for today".
                 end.howItWent === "another-way"
@@ -204,7 +205,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
                   <SketchFinish
                     title={notYet ? j.goodTry : m.kids.greatWork}
                     lines={finishLines}
-                    buddy={<Buddy {...buddy} mood="happy" size="md" />}
+                    buddy={<Buddy {...buddy} mood={notYet ? "idle" : "happy"} size="md" />}
                   >
                     <Link href={topicHref} className={sk.go}>
                       {j.backToTopic}
@@ -281,7 +282,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
               lines={finishLines}
               earnedLabel={m.kids.youEarned}
               xpEarned={view.xpEarned}
-              buddy={<Buddy {...buddy} mood="happy" size="md" />}
+              buddy={<Buddy {...buddy} mood={notYet ? "idle" : "happy"} size="md" />}
             >
               <Link href={topicHref} className={BTN_PRIMARY}>
                 {j.backToTopic}

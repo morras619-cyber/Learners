@@ -30,6 +30,7 @@ import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
+import { underHalf } from "@/learning/went";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
@@ -327,6 +328,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     : centre && !r.exam && r.topicIds.length > 0
       ? anotherChosenTestAction.bind(null, r.id)
       : null;
+  // Fewer than half of the marks: the same honest result, with no celebration around it.
+  const short = underHalf(r.marksAwarded, r.marksTotal - waitingMarks(r));
   return frame(
     <div lang={htmlLang(learner.language)} className="contents">
       {header}
@@ -339,9 +342,10 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             : m.test.done
         }
         lines={ResultLines({ r, m })}
+        confetti={!short}
         earnedLabel={m.kids.youEarned}
         xpEarned={r.xpEarned}
-        buddy={<Buddy {...buddy} mood="happy" size="md" />}
+        buddy={<Buddy {...buddy} mood={short ? "idle" : "happy"} size="md" />}
       >
         {sketch && (
           <div className="w-full text-left text-lg text-zinc-700" data-testid="went-well">

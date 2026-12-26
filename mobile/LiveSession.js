@@ -260,13 +260,11 @@ export default function LiveSession({
         {banner}
         <View style={s.card}>
           <Mascot
-            source={mascotExpression(buddy, journey && notYetToday(view) ? "neutral" : "excited")}
+            source={mascotExpression(buddy, notYetToday(view) ? "neutral" : "excited")}
             style={s.mascot}
           />
-          <Text style={s.heading}>
-            {journey ? endTitle(view, lang) : t("Great work!", "Puik werk!")}
-          </Text>
-          {(journey ? endLines(view, lang) : [w.sittingDone]).map((line) => (
+          <Text style={s.heading}>{endTitle(view, lang)}</Text>
+          {endLines(view, lang).map((line) => (
             <Text key={line} style={s.body}>
               {line}
             </Text>

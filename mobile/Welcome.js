@@ -257,7 +257,7 @@ export default function Welcome({
   } else if (step === "game") {
     body = (
       <>
-        {say(w.gameAsk, "excited")}
+        {say(w.gameAsk)}
         <Action primary label={w.play} disabled={busy} onPress={startGame} />
         <Action label={w.skip} disabled={busy} onPress={() => setStep("tour")} />
       </>
