@@ -62,7 +62,11 @@ async function Lesson({
   );
   if (!lesson) notFound();
   if (!sitting && !(await lessonAllowed(getLearnerDb(), learner.id, skillId, lesson.explanation)))
-    notFound();
+    // #114: "another way" is held back and the first one did not help: back to the topic, where
+    // practice waits. Any other lesson that is not for this child stays not found.
+    return way === 2 && lesson.explanation === 1
+      ? redirect(`/kids/topics/${lesson.topicId}`)
+      : notFound();
   // Never the quiet fallback to the first explanation in a sitting ("B helped" needs B). #114: a
   // sitting begun before its lesson was held waits, so the child goes back to the topic.
   if (sitting && lesson.explanation !== way) redirect(`/kids/topics/${sitting.topicId}?resting=1`);

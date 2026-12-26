@@ -32,10 +32,13 @@ vi.mock("next/navigation", async (importOriginal) => ({
 }));
 
 import { GET as calendarRoute } from "@/app/api/mobile/v1/calendar/route";
+import { GET as examsRoute } from "@/app/api/mobile/v1/exams/route";
 import { GET as resultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
 import { POST as startRoute } from "@/app/api/mobile/v1/tests/route";
 import ParentTestsPage from "@/app/account/children/[childId]/tests/page";
 import { renderWholePage } from "@/app/kids/__fixtures__/render-page";
+import KidsCalendarPage from "@/app/kids/calendar/page";
+import ExamCentrePage from "@/app/kids/exams/page";
 import { anotherChosenTestAction, startChosenTestAction } from "@/app/kids/exams/actions";
 import { startCheckAction, startTestAction } from "@/app/kids/test/actions";
 import { seedCurriculum } from "@/db/seed";
@@ -125,6 +128,15 @@ const onPhone = async (c: Child) => {
     .find((e: { id: string }) => e.id === c.eventId);
 };
 
+const onExamsPhone = async (c: Child) =>
+  (await (await examsRoute(c.phone("exams"))).json()).coming.find(
+    (t: { eventId: string }) => t.eventId === c.eventId,
+  );
+const CHECK = "Quick check: where are we?";
+const examsPage = () => renderWholePage(ExamCentrePage());
+const calendarPage = () =>
+  renderWholePage(KidsCalendarPage({ searchParams: Promise.resolve({}) } as never));
+
 describe.each([1, 2, 3])("Grade %i (#105)", (grade) => {
   it("is offered only the short check, everywhere the calendar speaks", async () => {
     const c = await childWithTest(grade, "young@example.test");
@@ -134,7 +146,28 @@ describe.each([1, 2, 3])("Grade %i (#105)", (grade) => {
     });
     expect(await onPhone(c)).toMatchObject({ canPractise: false, check: { continueTestId: null } });
     const centre = await examCentre(db, c.learner, opts);
-    expect(centre.coming.map((t) => t.canTest)).toEqual([false]);
+    expect(centre.coming).toMatchObject([
+      { canTest: false, check: { continueId: null }, toLearn: false },
+    ]);
+    expect(await examsPage()).toContain(CHECK);
+    expect(await onExamsPhone(c)).toMatchObject({ canPractise: false, check: { offered: true } });
+  });
+
+  it("with no check to offer now, every card still leads on to learning", async () => {
+    const c = await childWithTest(grade, "after@example.test");
+    // The check is done, and a check is offered once.
+    await startPracticeTest(db, c.learner, c.eventId, { ...opts, kind: "check" });
+    await db.practiceTest.updateMany({
+      where: { learnerProfileId: c.childId },
+      data: { completedAt: new Date() },
+    });
+    const none = { canPractise: false, check: null, toLearn: true };
+    expect(await onPhone(c)).toMatchObject(none);
+    expect(await onExamsPhone(c)).toMatchObject(none);
+    for (const html of [await examsPage(), await calendarPage()]) {
+      expect(html).not.toContain(CHECK);
+      expect(html).toMatch(/href="\/kids\/home#subjects"[^>]*>Learn and practise</);
+    }
   });
 
   it("cannot start a marked test by its address either; the check has no marks", async () => {
@@ -188,7 +221,10 @@ describe("work from before, parents, and older children (#105)", () => {
   it("control: Grade 4 keeps the practice test, beside the check", async () => {
     const c = await childWithTest(4, "older@example.test");
     expect(await testOffer(db, c.learner, c.eventId, opts)).toMatchObject({ canTest: true });
-    expect(await onPhone(c)).toMatchObject({ canPractise: true });
+    expect(await onPhone(c)).toMatchObject({ canPractise: true, toLearn: false });
+    expect(await onExamsPhone(c)).toMatchObject({ canPractise: true, check: null, toLearn: false });
+    expect(await examsPage()).toContain("Try a practice test");
+    expect(await examsPage()).not.toContain("Learn and practise");
     expect(await went(startTestAction(c.eventId))).toMatch(/^to:\/kids\/test\//);
     expect((await tests(c)).map((t) => t.kind)).toEqual(["full"]);
   });

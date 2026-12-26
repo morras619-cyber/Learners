@@ -20,6 +20,7 @@ import { describeScene } from "./scene-words";
 import { Visual } from "./Visual";
 import { EquivalentAnim } from "./anim/EquivalentAnim";
 import { ArrowRight, BulbIcon, Close } from "./icons";
+import { ReadToMe } from "./ReadToMe";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
 /** Colours for the place value parts, the same on every picture. */
@@ -464,6 +465,7 @@ export function Tutor({
               )}
             </div>
           </div>
+          <ReadToMe text={step.say} language={language} part="lesson" />
 
           {/* The picture for this step (none when a step is only words) */}
           {!(step.scene.kind === "lines" && step.scene.lines.length === 0) && (

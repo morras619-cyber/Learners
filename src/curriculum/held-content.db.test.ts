@@ -40,6 +40,9 @@ import { lessonFor } from "@/diagnosis/checkup";
 import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { journeyStartCheck } from "@/learning/engine/store";
 import { phoneOf, stopSwitches } from "@/learning/planner/__fixtures__/stopped";
+import { helpTonight } from "@/exams/help-tonight";
+import { readyForTest } from "@/exams/ready";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { hasPracticeQuestions, startPractice } from "@/practice/session";
@@ -199,6 +202,36 @@ describe("held questions (#114)", () => {
     const kept = await db.attempt.findMany({ where: { practiceSessionId: r.id } });
     expect(kept.map((a) => a.questionId)).toEqual([c.questionId]);
   });
+
+  it.each(["en", "af"] as const)(
+    "a parent is never given one to ask at supper (%s); other questions still come",
+    async (language) => {
+      const c = await childFor("AFRHL-G4-T1-04-03-Q3", "supper@example.test");
+      const [eventId] = await createEvent(
+        db,
+        c.parentId,
+        c.childId,
+        {
+          kind: "test",
+          title: "Taaltoets",
+          date: addDays(todayInSA(), 7),
+          subjectCode: "AFRHL",
+          topicIds: [c.topicId],
+        },
+        opts,
+      );
+      const help = async () =>
+        (await readyForTest(db, c.parentId, eventId, { ...opts, language })).help;
+      await onlyHeldLeft(c, async () => {
+        const topic = await db.topic.findUniqueOrThrow({ where: { id: c.topicId } });
+        // Control: the full database would give it.
+        const full = await helpTonight(db, c.learner, topic, "AFRHL", opts);
+        expect(JSON.stringify(full.questions)).toMatch(/maandag/);
+        expect((await help())?.questions).toEqual([]);
+      });
+      expect((await help())?.questions.length).toBeGreaterThan(0);
+    },
+  );
 
   it("another family's round is never touched", async () => {
     const c = await childFor(KEY, "mine@example.test");

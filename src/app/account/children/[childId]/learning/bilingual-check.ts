@@ -41,12 +41,14 @@ export const numbersOf = (texts: string[]) =>
 export function englishIn(afHtml: string, enHtml: string, names: string[]): string[] {
   const own = new Set(names);
   const english = textsOf(enHtml).filter(
-    // Not a leak: a name, or a piece with no words (a number, a date like "4 Jun:").
-    (x) => !own.has(x) && x.length > 4 && !/^\d+ \w{3}:?$/.test(x),
+    // Not a leak: a name, or a piece with no words (a number, a date like "4 Jun:", the
+    // days of a week in a month like "15–21").
+    (x) => !own.has(x) && x.length > 4 && !/^\d+ \w{3}:?$/.test(x) && !/^\d+–\d+$/.test(x),
   );
   const af = textsOf(afHtml);
   return [
-    ...af.filter((x) => ENGLISH.test(x)),
+    // "Do" alone is Donderdag, under its bar.
+    ...af.filter((x) => x !== "Do" && ENGLISH.test(x)),
     ...english.filter((x) => af.some((y) => y.includes(x))),
   ];
 }

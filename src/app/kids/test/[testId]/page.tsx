@@ -26,7 +26,7 @@ import { topicsAfterTest } from "@/exams/after-test";
 import { repeatedInTests } from "@/exams/own-work";
 import { checkedTestResult } from "@/exams/checked-answers";
 import { testView } from "@/exams/practice-test";
-import { checkSkips, openTestToday } from "@/exams/where-are-we";
+import { checkSkips, openTestToday, testScreen } from "@/exams/where-are-we";
 import { restingMessagesFor } from "@/i18n/resting";
 import { messagesFor, type Messages } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
@@ -266,6 +266,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   );
 
   if (!view.completed && view.current) {
+    const screen = await testScreen(db, learner.id, testId);
     const intro =
       view.kind === "check" ? m.test.checkIntro : view.exam ? x.noHints : m.test.noHints;
     // Stage 47: the "Where are we?" check has no clock.
@@ -297,9 +298,10 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         )}
         {!sketch && clock}
         <TestQuestion
-          key={view.index}
+          key={`${view.index}-${screen}`}
           testId={view.id}
           index={view.index}
+          screen={screen}
           total={view.total}
           type={view.current.type}
           prompt={view.current.prompt}

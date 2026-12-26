@@ -9,6 +9,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { oneOrMore } from "@/i18n/one-or-more";
 import { ArrowLeft, Close, Lock, Logo, StarIcon, SubjectIcon } from "./icons";
+import { ReadToMe } from "./ReadToMe";
 
 // ---- Buttons and cards (class names, so links, buttons and forms share them) --------------
 
@@ -390,9 +391,12 @@ export function HelperBubble({
   testId,
   big = false,
   character,
+  readIn,
 }: {
   children: ReactNode;
   testId?: string;
+  /** An instruction in plain words: read aloud in this language, once a recording exists (#109). */
+  readIn?: string;
   /** The question itself: larger, bolder text. */
   big?: boolean;
   /** Who is speaking, if not the helper (e.g. the child's animal). */
@@ -423,6 +427,9 @@ export function HelperBubble({
         >
           {children}
         </p>
+        {readIn && typeof children === "string" && (
+          <ReadToMe text={children} language={readIn} part="mascot" />
+        )}
       </div>
     </div>
   );

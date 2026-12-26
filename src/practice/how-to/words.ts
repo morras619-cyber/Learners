@@ -6,6 +6,9 @@ const N = "[R□?\\d](?:[\\d□?/]|,\\d)*(?: \\d{3})*(?: (?:mm|cm|m|km|g|kg|ml|l
 const SUM = new RegExp(`${N}(?: [+−×÷=<>] ${N})+`, "g");
 const ROW = new RegExp(`${N}(?:, ${N})+`, "g");
 
+/** The most a Grade 1 to 3 child is asked to read at once in a lesson (words.test.ts keeps it). */
+export const YOUNG_BUBBLE_WORDS = 10;
+
 export const countWords = (text: string) =>
   text
     .replace(/\u00a0/g, " ")

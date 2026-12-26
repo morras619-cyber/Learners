@@ -14,6 +14,7 @@ import {
   topicForLearner,
   topicsForSubject,
 } from "@/curriculum/browse";
+import { withoutHeldLesson } from "@/diagnosis/held-steps";
 import { topicDiagnosis } from "@/diagnosis/report";
 import { messagesFor } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
@@ -373,7 +374,12 @@ export async function lessonFor(
       continue;
     const d = await topicDiagnosis(db, child, skill.topicId, opts);
     const plans = d?.plans.filter((p) => p.skillId === skill.id) ?? [];
-    const [plan] = await guardPlans(db, child.id, plans);
+    const [plan] = await withoutHeldLesson(
+      db,
+      child.id,
+      await guardPlans(db, child.id, plans),
+      opts.now,
+    );
     if (!plan?.steps.some((s) => s.kind === "lesson" && s.status === "next")) continue;
     return {
       topicId: skill.topicId,

@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import sk from "@/components/sketch/sketch.module.css";
 import { messagesFor } from "@/i18n";
 import type { LessonScreen } from "@/diagnosis/import";
+import { ReadToMe } from "@/components/kids/ReadToMe";
 import { Visual } from "@/components/kids/Visual";
 import {
   BTN_DONE,
@@ -77,6 +78,7 @@ export function LessonSteps({
               <FractionText text={step.text} />
             </p>
           </div>
+          <ReadToMe text={step.text} language={language} part="lesson" />
           {step.visual && (
             <div className={sk.board} data-testid="lesson-board">
               <Visual visual={step.visual} language={language} />
@@ -120,6 +122,7 @@ export function LessonSteps({
       <HelperBubble testId="lesson-step">
         <FractionText text={step.text} />
       </HelperBubble>
+      <ReadToMe text={step.text} language={language} part="lesson" />
       {step.visual && (
         <div className={`w-full rounded-[28px] bg-white p-4 ring-1 ring-black/5 ${SOFT_SHADOW}`}>
           <Visual visual={step.visual} language={language} />

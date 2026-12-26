@@ -13,7 +13,14 @@ import { z } from "zod";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { getLearnerDb } from "@/db/learner-db";
 import { childTopicName } from "./topic-name";
-import { canChooseTest, examCentre, examTopics, startAnother, startChosen } from "@/exams/centre";
+import {
+  canChooseTest,
+  examCentre,
+  examTopics,
+  startAnother,
+  startChosen,
+  wayToLearn,
+} from "@/exams/centre";
 import { examStart, startExam } from "@/exams/practice-exam";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import {
@@ -46,7 +53,7 @@ function open() {
   return intelligentHome ? { allowDraftContent } : null;
 }
 
-const checkOf = (o: TestOffer) =>
+const checkOf = (o: Pick<TestOffer, "check">) =>
   o.check ? { offered: true, continueTestId: o.check.continueId } : null;
 
 /** GET calendar?week=YYYY-MM-DD: one week of the child's own calendar and today's study. */
@@ -103,6 +110,8 @@ export async function mobileCalendar(request: Request) {
             done: e.done,
             canPractise: offer?.canTest ?? false,
             check: offer ? checkOf(offer) : null,
+            // #105, Grades 1 to 3: no check to offer now, so the way to learning stands there.
+            toLearn: !!offer && wayToLearn(learner, offer),
           };
         }),
       // Suggested study, kept apart from the recorded dates (LE5 section 2). Coming days only:
@@ -192,6 +201,8 @@ export async function mobileExams(request: Request) {
       day: t.day,
       subjectName: subjectName(t.subjectCode),
       canPractise: t.canTest,
+      check: checkOf(t),
+      toLearn: t.toLearn,
     })),
     carryOn: data.carryOn.map((t) => ({
       testId: t.id,

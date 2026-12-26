@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { SubjectIcon } from "@/components/kids/icons";
+import { BookIcon, SubjectIcon } from "@/components/kids/icons";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
@@ -17,7 +17,7 @@ import { formatDay } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
 import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
-import { whenWords } from "../calendar/EventCard";
+import { CheckButton, whenWords } from "../calendar/EventCard";
 import { startTestAction } from "../test/actions";
 
 export const metadata: Metadata = { title: "Exam Centre - Wraggies" };
@@ -83,6 +83,12 @@ async function Centre() {
                       {m.test.start}
                     </button>
                   </form>
+                )}
+                {t.check && <CheckButton eventId={t.id} check={t.check} m={m} sketch />}
+                {t.toLearn && (
+                  <Link href="/kids/home#subjects" className={`${sk.go} w-full`}>
+                    <BookIcon className="h-6 w-6" /> {e.toSubject}
+                  </Link>
                 )}
               </div>
             ))}
