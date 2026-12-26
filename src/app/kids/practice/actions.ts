@@ -16,7 +16,7 @@ import {
   type Explained,
   type HelpResult,
 } from "@/practice/session";
-import { withFairTwins } from "@/practice/fair-twin";
+import { fairTwins } from "@/practice/fair-twin";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { restedOpts } from "./rested-opts";
@@ -125,11 +125,8 @@ export async function answerAction(
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitAnswer checks the session belongs to THIS child.
-  const r = await submitAnswer(
-    await withFairTwins(getDb(), learner.id, parsed.data),
-    learner.id,
-    parsed.data,
-  );
+  const fair = await fairTwins(getDb(), learner.id, parsed.data);
+  const r = await submitAnswer(fair.db, learner.id, parsed.data, undefined, fair.rng);
   const { sessionId, index, answer, resend } = parsed.data;
   // Refused: it is on record already, or the round ended with it.
   if (resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
@@ -174,11 +171,8 @@ export async function helpAction(
   const parsed = HelpInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   // submitHelp checks the session belongs to THIS child and that this help step is open.
-  const r = await submitHelp(
-    await withFairTwins(getDb(), learner.id, parsed.data),
-    learner.id,
-    parsed.data,
-  );
+  const fair = await fairTwins(getDb(), learner.id, parsed.data);
+  const r = await submitHelp(fair.db, learner.id, parsed.data, undefined, fair.rng);
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")
     return ownSteps(learner.id, parsed.data, await helpedResult(getDb(), learner.id, parsed.data));
   return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));

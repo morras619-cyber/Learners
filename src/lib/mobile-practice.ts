@@ -53,7 +53,7 @@ import {
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
-import { withFairTwins } from "@/practice/fair-twin";
+import { fairTwins } from "@/practice/fair-twin";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
 import { underHalf } from "@/learning/went";
 import type { Db } from "@/db/client";
@@ -519,10 +519,13 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
       help: await openHelpStep(learner, at, r.help),
       ...(r.help && (await wordLessonNow(learnerId, sessionId))),
     });
+  const fair = await fairTwins(db, learnerId, { sessionId, index: input.data.index });
   const result = await submitAnswer(
-    await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
+    fair.db,
     learnerId,
     { sessionId, ...input.data },
+    undefined,
+    fair.rng,
   );
   if (result.ok) return reply(false, result);
   if (result.reason === "already_answered" || result.reason === "not_found") {
@@ -549,10 +552,13 @@ export async function mobileHelp(request: Request, ctx: Ctx) {
   const input = Help.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const { learner } = auth.session;
+  const fair = await fairTwins(getDb(), learner.id, { sessionId, index: input.data.index });
   const result = await submitHelp(
-    await withFairTwins(getDb(), learner.id, { sessionId, index: input.data.index }),
+    fair.db,
     learner.id,
     { sessionId, ...input.data },
+    undefined,
+    fair.rng,
   );
   if (!result.ok) return refused(result.reason);
   const at = { sessionId, index: input.data.index };
