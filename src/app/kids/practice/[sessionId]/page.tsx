@@ -11,6 +11,7 @@ import { newlyUnlocked, nextUnlock } from "@/lib/outfits";
 import { hasPracticeQuestions, practiceView, totalXp } from "@/practice/session";
 import { roundInMission } from "@/missions/mission";
 import { ownQuestionSteps } from "@/practice/show-me-how";
+import { wordLessonOffered } from "@/practice/words/open";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
 import { startPracticeAction, startPuzzlesAction, startQuickAction } from "../actions";
@@ -69,6 +70,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           ),
         }
       : view.help;
+  const wordLesson =
+    !!view.current &&
+    (await wordLessonOffered(getDb(), learner.id, sessionId, {
+      drafts: getConfig().allowDraftContent,
+    }));
   const m = messagesFor(learner.language);
   const t = m.kids;
   const buddy = buddyOf(learner);
@@ -221,6 +227,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       grade={learner.gradeNumber}
       help={help}
       justStarted={fresh}
+      wordLesson={wordLesson}
     />
   );
   const activityName =

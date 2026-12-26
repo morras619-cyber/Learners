@@ -1,0 +1,78 @@
+/**
+ * The lesson for one question, or null. A lesson is given only when its kind, grade band, language
+ * and own condition fit, and when nothing in it gives the child's question away.
+ */
+import { pick, type Rng } from "../numbers";
+import { wordKind, type Ask, type WordKind } from "./kinds";
+import type { Card, WordLesson } from "./lesson";
+import { LESSONS_AF } from "./lessons-af";
+import { LESSONS_EN } from "./lessons-en";
+
+const flat = (s: string) =>
+  s
+    .toLocaleLowerCase("en")
+    .replace(/[^\p{L}\p{N}' ]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Every card a child can tap in the lesson. */
+export const cardsOf = (l: WordLesson): Card[] =>
+  [...l.steps, ...(l.another ?? [])].flatMap((s) => s.act?.cards ?? []);
+/** Every word a child can read in it. */
+export const textOf = (l: WordLesson): string =>
+  [
+    l.prompt,
+    ...[...l.steps, ...(l.another ?? [])].flatMap((s) => [s.say, ...(s.show ?? [])]),
+    ...cardsOf(l).flatMap((c) => [c.text, c.reply, c.early ?? ""]),
+  ].join(" ");
+
+/** The word a question is about: "rhymes with cat?", "Find this word: am". */
+const lastWord = (prompt: string) => flat(prompt).split(" ").pop() ?? "";
+/** Kinds that name the word or sound they are about at the end of the question. */
+const ABOUT_LAST: WordKind[] = ["same-letters", "sound-in", "rhyme", "syllables", "opposite"];
+
+/**
+ * Does the lesson show the child's answer, or work with the child's own word? The answer to
+ * "is or are", "true or false" and "how many claps" is one of very few words, so there only the
+ * lesson's own right answer must differ (for true or false nothing can: the statement is another).
+ */
+export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
+  // "Put the words in order" is the task, not the question: there the cards decide.
+  if (kind !== "sentence-order" && flat(q.prompt) === flat(l.prompt)) return true;
+  if (kind === "true-false" || kind === "read-true") return false;
+  const right = q.right.map(flat).filter(Boolean);
+  const theirs = [
+    ...right,
+    ...(ABOUT_LAST.includes(kind) ? [lastWord(q.prompt)] : []),
+    ...(kind === "sound-first" || kind === "sound-last" ? [lastWord(q.prompt)] : []),
+  ];
+  if (l.about && theirs.includes(flat(l.about))) return true;
+  const cards = cardsOf(l);
+  if (kind === "syllables") return cards.some((c) => c.fits && right.includes(flat(c.text)));
+  if (kind === "gap-who" || kind === "gap-when")
+    return l.steps.some((s) => s.act?.cards.some((c) => c.fits && right.includes(flat(c.text))));
+  // Letters to build with are the same few letters in every word: only the word itself counts.
+  if (kind !== "make-word" && cards.some((c) => right.includes(flat(c.text)))) return true;
+  // Order and match have no single right option: the lesson must not be about the same cards.
+  if (right.length === 0) {
+    const own = q.options.map(flat);
+    return cards.filter((c) => own.includes(flat(c.text))).length >= 2;
+  }
+  const text = ` ${flat(textOf(l))} `;
+  return right.some((r) => r.length >= 4 && text.includes(` ${r} `));
+}
+
+/** Every lesson that may be shown with this question. */
+export function lessonsFor(q: Ask): WordLesson[] {
+  const kind = wordKind(q);
+  if (!kind) return [];
+  const band = q.grade <= 3 ? "1-3" : "4-7";
+  return (q.language === "af" ? LESSONS_AF : LESSONS_EN).filter(
+    (l) => l.kind === kind && l.band === band && (l.when?.(q) ?? true) && !givesAway(l, q, kind),
+  );
+}
+
+export function wordLesson(q: Ask, rng: Rng): WordLesson | null {
+  const found = lessonsFor(q);
+  return found.length > 0 ? pick(rng, found) : null;
+}
