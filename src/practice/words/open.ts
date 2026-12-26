@@ -18,7 +18,7 @@ import type { MarkKey, TapView } from "@/questions/formats";
 import { shuffle, type Rng } from "../numbers";
 import { lessonsFor, wordLesson } from "./choose";
 import type { Ask } from "./kinds";
-import type { Card, WordStep } from "./lesson";
+import type { Card, Judge, WordStep } from "./lesson";
 
 type Item = { questionId: string; tap?: TapView; mark?: MarkKey; prompt?: string; answer?: string };
 type Plan = {
@@ -31,11 +31,14 @@ type Plan = {
 /** A card as the screen gets it. `place`: its turn in an "order" step, null when it is not used. */
 export type CardView = Card & { place: number | null };
 export type StepView = Omit<WordStep, "act"> & {
-  act?: { kind: "try" | "text" | "order"; frame?: string; cards: CardView[] };
+  act?: CardAct | Judge;
 };
+export type CardAct = { kind: "try" | "text" | "order"; frame?: string; cards: CardView[] };
 export type WordLessonView = {
   language: "en" | "af";
   prompt: string;
+  /** Made from the child's own question and hint, not an example. */
+  own?: true;
   steps: StepView[];
   another?: StepView[];
 };
@@ -60,6 +63,10 @@ function askOf(item: Item, subject: string, grade: number): Ask | null {
     options: tap.format === "true_false" ? [] : tap.options.map((o) => o.text),
     right,
     ...(tap.passage && { passage: tap.passage.text }),
+    ...(tap.targets && { targets: tap.targets.map((t) => t.text) }),
+    pictures: tap.options.map((o) => o.emoji),
+    hideWords: tap.showWords === false,
+    ...(tap.picture && { picture: tap.picture.emoji }),
     hint: tap.hint,
   };
 }
@@ -110,6 +117,7 @@ export async function wordLessonOffered(
 function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
   return steps.map(({ act, ...step }) => {
     if (!act) return step;
+    if (act.kind === "judge") return { ...step, act };
     let turn = 0;
     const cards = act.cards.map((c) => ({
       ...c,
@@ -140,6 +148,7 @@ export async function openWordLesson(
     return {
       language: now.ask.language,
       prompt: lesson.prompt,
+      ...(lesson.kind === "clue" && { own: true as const }),
       steps: screenSteps(lesson.steps, rng),
       ...(lesson.another && { another: screenSteps(lesson.another, rng) }),
     };

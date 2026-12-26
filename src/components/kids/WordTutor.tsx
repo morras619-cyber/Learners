@@ -12,7 +12,7 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import type { StepView, WordLessonView } from "@/practice/words/open";
 import { ArrowRight, BulbIcon, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
-import { WordAct } from "./WordAct";
+import { Clue, Gap, JudgeAct, WordAct } from "./WordAct";
 
 /** One line on the board; [square brackets] light up a part. */
 function BoardLine({ text, longest }: { text: string; longest: number }) {
@@ -32,7 +32,7 @@ function BoardLine({ text, longest }: { text: string; longest: number }) {
             {part.slice(1, -1)}
           </mark>
         ) : (
-          <span key={i}>{part}</span>
+          <Gap key={i} text={part} />
         ),
       )}
     </p>
@@ -58,10 +58,26 @@ export function WordTutor({
   /** What Wraggies says about the last tap, and whether the child has found one that fits. */
   const [reply, setReply] = useState<string | null>(null);
   const [found, setFound] = useState(false);
+  /** Counts the taps, so the same reply is said again when the same card is tapped again. */
+  const [taps, setTaps] = useState(0);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const tapped = (said: string, done: boolean) => {
+    setReply(said);
+    setTaps((n) => n + 1);
+    if (!done) return;
+    setFound(true);
+    // Where the last thing to tap has gone, the way on gets the focus.
+    if (step.act?.kind === "order" || (step.act?.kind === "judge" && step.act.buttons.length > 0))
+      nextRef.current?.focus();
+  };
   const step = steps[i];
   // The small text stays in sight while the child weighs the answers against it.
-  const read = step.act?.kind === "try" && steps.slice(0, i).find((s) => s.act?.kind === "text");
+  const read =
+    step.act?.kind === "try" &&
+    steps
+      .slice(0, i)
+      .flatMap((s) => (s.act?.kind === "text" ? [s.act.cards] : []))
+      .at(0);
   const last = i === steps.length - 1;
   const ready = !step.act || found;
 
@@ -97,9 +113,9 @@ export function WordTutor({
               <BulbIcon className="h-7 w-7" /> {ui.title}
             </h2>
             <p className="text-lg leading-snug text-white/85">
-              {ui.example}:{" "}
+              {!lesson.own && `${ui.example}: `}
               <span lang={lesson.language} className="font-extrabold text-white">
-                {lesson.prompt}
+                <Gap text={lesson.prompt} />
               </span>
             </p>
           </div>
@@ -119,7 +135,7 @@ export function WordTutor({
             {/* The live region stays; only its words change, so each reply is read out. */}
             <div aria-live="polite" aria-atomic lang={lesson.language} className="min-w-0 flex-1">
               <p
-                key={`${round}-${reply}`}
+                key={`${round}-${taps}`}
                 data-testid="tutor-says"
                 className={`tutor-pop rounded-[24px] bg-white p-3 text-left text-xl leading-snug font-semibold text-[#1b2540] ring-1 ring-black/5 ${SOFT_SHADOW}`}
               >
@@ -148,24 +164,26 @@ export function WordTutor({
               ))}
             </div>
           )}
+          {step.clue && (
+            <div lang={lesson.language}>
+              <Clue text={step.clue} />
+            </div>
+          )}
           {read && (
             <p
               lang={lesson.language}
               className="rounded-[20px] bg-white/70 px-3 py-2 text-lg leading-snug font-semibold text-[#1b2540] ring-1 ring-black/5"
             >
-              {read.act!.cards.map((c) => c.text).join(" ")}
+              {read.map((c) => c.text).join(" ")}
             </p>
           )}
           {step.act && (
             <div lang={lesson.language}>
-              <WordAct
-                key={round}
-                act={step.act}
-                onTap={(said, done) => {
-                  setReply(said);
-                  if (done) setFound(true);
-                }}
-              />
+              {step.act.kind === "judge" ? (
+                <JudgeAct key={round} act={step.act} onTap={tapped} />
+              ) : (
+                <WordAct key={round} act={step.act} onTap={tapped} />
+              )}
             </div>
           )}
 

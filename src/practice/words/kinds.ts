@@ -27,10 +27,18 @@ export const WORD_KINDS = [
   "read-find",
   "read-why",
   "read-true",
-  "choose-all",
-  "true-false",
+  "true-parts",
+  "true-all",
   "order-events",
-  "match",
+  "order-story",
+  "order-dates",
+  "clue",
+  "word-class",
+  "tense",
+  "speech-indirect",
+  "speech-direct",
+  "plural-y",
+  "plural-af",
   "why",
 ] as const;
 export type WordKind = (typeof WORD_KINDS)[number];
@@ -48,6 +56,13 @@ export type Ask = {
   /** The right options in words, or the word to make. */
   right: string[];
   passage?: string;
+  /** Match only: the partners. */
+  targets?: string[];
+  /** Grades 1-3: a picture for each option (same order), and whether its name stays hidden. */
+  pictures?: (string | undefined)[];
+  hideWords?: boolean;
+  /** The big picture above the question. */
+  picture?: string;
   hint: string;
 };
 
@@ -99,6 +114,11 @@ function gap(q: Ask): WordKind | null {
       q.language === "af"
         ? ["het", "sal", "is", "was", "gaan"]
         : ["will", "is", "are", "was", "were"];
+    // "Gister het Pa die koerant ___": the helper word is there, the verb needs ge-. "Is" or "are",
+    // "was" or "were": also one or many. Neither is what the lesson about "when" explains.
+    if (q.language === "af" && /\b(het|sal|gaan)\b/i.test(q.prompt)) return null;
+    if (["is are", "was were", "am is"].some((p) => p.split(" ").every((w) => has(words, w))))
+      return null;
     if (family || words.filter((w) => has(times, w)).length >= 2) return "gap-when";
     if (words.some((w) => SMALL_WORDS.has(w))) return null;
   }
@@ -170,11 +190,14 @@ function inText(answer: string, passage: string): boolean {
   return words.length > 0 && words.every((w) => text.has(w));
 }
 
+/** A table to compare, or the whole text: there is no one sentence to find. */
+const WHOLE_TEXT =
+  /\b(hottest|coldest|warmest|wettest|driest|warmste|koudste|natste|droogste|koelste|coolest|moral|sedeles|main character|hoofkarakter|same (number|amount)|dieselfde (getal|aantal)|ewe veel|gaan (die|hierdie) (storie|verhaal|teks) oor|(story|text) (is )?about|most|least|meeste|minste|highest|lowest|hoogste|laagste|fewer|total|altogether|altesaam)\b|^waaroor\b/i;
 const TOUCH =
   /^(hot|cold|wet|dry|soft|hard|rough|smooth|warm|cool|sticky|koud|nat|droog|sag|glad|grof|koel|taai)$/i;
 
 function reading(q: Ask & { passage: string }): WordKind | null {
-  if (ABOUT_THE_TEXT.test(q.prompt)) return null;
+  if (ABOUT_THE_TEXT.test(q.prompt) || WHOLE_TEXT.test(q.prompt)) return null;
   if (q.format === "true_false")
     return /\b(times|half|keer|helfte|fact|feit|opinion|mening)\b/i.test(q.prompt)
       ? null
@@ -198,6 +221,84 @@ const NOT_IN_TIME =
 const A_STORY =
   /\b(steps?|story|recipe|card|day|stappe|storie|resep|dag|gebeure|events|kaartjie|instructions|aanwysings)\b/i;
 
+/** Exactly these four, by themselves: a proper noun, a finite verb or a noun phrase is another task. */
+const CLASS =
+  /\b(?:which (?:word|words|one)|what word|choose all the|watter (?:woord|woorde)|kies al die)\b[^?.]*?\b(noun|verb|adjective|adverb|selfstandige naamwoord|werkwoord|byvoeglike naamwoord|bywoord)(?:s|e)?\b/i;
+const NARROWER =
+  /\b(abstract|proper|common|collective|countable|uncountable|compound|finite|infinitive|helping|auxiliary|linking|modal|irregular|regular|comparative|superlative|phrase|clause|abstrakte|eie|soort|versamel\w*|telbare|samegestelde|hulp\w*|koppel\w*|deeltjie\w*|infinitief|hoof\w*|trap\w*|attributiewe|predikatiewe|main|samestelling|quantity|number|hoeveel\w*|attributive|predicative|kind of|type of|describe[sd]?|beskryf|not|nie|same|opposite)\b/i;
+/** The class a question asks for, or null. */
+export function askedClass(prompt: string): "noun" | "verb" | "adjective" | "adverb" | null {
+  if (NARROWER.test(prompt.replace(/['"‘“][^'"’”]*[.!?]['"’”]/g, ""))) return null;
+  const found = CLASS.exec(prompt)?.[1].toLowerCase();
+  if (!found) return null;
+  if (/^(adverb|bywoord)$/.test(found)) return "adverb";
+  if (/^(adjective|byvoeglike)/.test(found)) return "adjective";
+  return /^(verb|werkwoord)$/.test(found) ? "verb" : "noun";
+}
+/** The tense a question asks for: only the plain past and future have one clear rule. */
+export function askedTense(prompt: string): "past" | "future" | null {
+  if (
+    /\b(continuous|perfect|spell?|irregular|verb form|present|teenwoordige|duur\w*|voltooide)\b/i.test(
+      prompt,
+    )
+  )
+    return null;
+  const past = /\b(past tense|verlede tyd)\b/i.test(prompt);
+  const future = /\b(future tense|toekomende tyd)\b/i.test(prompt);
+  return past === future ? null : past ? "past" : "future";
+}
+
+/** Grammar, Grades 4 to 7, only where the task is plain in the question itself. */
+function grammar(q: Ask): WordKind | null {
+  const p = q.prompt;
+  const words = q.options.every((o) => /^[\p{L}'-]+$/u.test(o.trim()));
+  if (askedClass(p) && (q.format === "choose_one" || q.format === "choose_all")) {
+    // "Die Johannesburg"? The lesson's test does not work for a name.
+    const name = askedClass(p) === "noun" && q.right.some((o) => /^\p{Lu}/u.test(o));
+    return words && !name ? "word-class" : null;
+  }
+  if (q.format !== "choose_one") return null;
+  const sentences = q.options.every((o) => o.trim().split(/\s+/).length >= 3);
+  // "Vertrek", "besoek": no ge-, which is not what the lesson explains.
+  const noGe = q.options.some((o) => /\bge(ver|be|ge|her|ont|er)\p{L}{2,}/iu.test(o));
+  const right = q.right.join(" ");
+  if (askedTense(p)) {
+    // The lesson shows het + ge-, sal, and will: only for answers built that way ("het gaan swem" is not).
+    const built =
+      askedTense(p) === "future"
+        ? /\b(will|sal)\b/i.test(right)
+        : q.language === "en" || /\bhet\b.*(^|\s)ge\p{L}+/iu.test(right);
+    return sentences && !noGe && built ? "tense" : null;
+  }
+  if (!sentences) return null;
+  // A question or an order changes in its own way: "asked if", "told him to".
+  const told = [p, ...q.right].join(" ");
+  if (/[?!]["”]|\b(told|asked?|asks|vra|beveel|command|order)\b/i.test(told)) return null;
+  if (/\b(change|which sentence is|watter sin is|verander|skryf|write)\b/i.test(p)) {
+    if (/\b((indirect|reported) speech|indirekte rede)\b/i.test(p)) {
+      const plain = /\b(said|dat)\b/i.test(right) && !/\bstel voor\b/i.test(right);
+      // The speaker talks about himself, and in Afrikaans the verb really is last.
+      const own = /\b(I|we|my|our|ek|ons)\b/i.test(p.replace(/^[^:'"“‘]*:/, ""));
+      return plain && own && !/\bis\s+\p{L}/iu.test(right) ? "speech-indirect" : null;
+    }
+    if (/\b(direct speech|direkte rede)\b/i.test(p)) return "speech-direct";
+  }
+  return null;
+}
+
+/** "What is the plural of baby?": the word, or null. */
+const PLURAL_OF = /^(?:which|what) is the plural of ['"‘“]?(\p{L}+)['"’”]?\?$/iu;
+const PLURAL_AF = /^(watter meervoude is reg gespel\?|die meervoud van \p{L}+ is \p{L}+\.)$/iu;
+
+const RHYME_ALL = /^(which words rhyme with \S+\?|watter woorde rym met \S+\?)$/i;
+const OLD_NEW = /\b(oldest|newest|earliest|oudste|nuutste|vroegste)\b/i;
+const YEAR = /\b1\d{3}\b|\b20\d{2}\b/;
+/** "All birds can fly": one example that does not fit is enough. */
+const ALL_NEVER = /^(all|every|only|alle|elke|slegs|net)\b|\b(never|always|nooit|altyd)\b/i;
+/** Two facts in one sentence. */
+const TWO_PARTS =
+  /,? (and|but) (it|they|he|she|we|you|is|are|can|has|have)\b|,? (en|maar) (dit|hulle|hy|sy|ons|jy|is|kan|het)\b/i;
+
 /** The kind of task, or null when no rule is sure. */
 export function wordKind(q: Ask): WordKind | null {
   const own = Object.hasOwn(LANGUAGE_SUBJECTS, q.subject);
@@ -206,19 +307,38 @@ export function wordKind(q: Ask): WordKind | null {
     return q.grade <= 3 && (q.format === "choose_one" || q.format === "choose_all")
       ? "same-letters"
       : null;
+  if (
+    q.format === "order" &&
+    (OLD_NEW.test(p) || q.options.filter((o) => YEAR.test(o)).length >= 2)
+  )
+    return q.grade > 3 ? "order-dates" : null;
+  if (own && !q.passage) {
+    const one = PLURAL_OF.exec(p)?.[1].toLowerCase();
+    if (one && q.language === "en" && q.format === "choose_one") {
+      if (/[^aeiou]y$/.test(one) && q.right[0]?.toLowerCase() === `${one.slice(0, -1)}ies`)
+        return "plural-y";
+      return q.grade <= 3 && [`${one}s`, `${one}es`].includes(q.right[0]?.toLowerCase())
+        ? "gap-many"
+        : null;
+    }
+    if (q.grade <= 3 && q.language === "af" && PLURAL_AF.test(p)) return "plural-af";
+    const known = q.grade > 3 ? grammar(q) : null;
+    if (known) return known;
+  }
   switch (q.format) {
     case "choose_all":
-      return ABOUT_THE_TEXT.test(p) && q.passage && q.grade > 3 ? null : "choose-all";
+      if (!own) return "clue";
+      return q.grade <= 3 && RHYME_ALL.test(p) ? "rhyme" : null;
     case "match":
-      return q.options.length >= 3 ? "match" : null;
+      return own ? null : "clue";
     case "order":
-      if (own && !q.passage) {
+      if (NOT_IN_TIME.test(p)) return null;
+      if (own && WORD_ORDER.test(p) && !q.passage)
         // The lesson looks for a capital letter and a full stop.
-        if (WORD_ORDER.test(p))
-          return q.options.some((o) => /\.$/.test(o)) ? "sentence-order" : null;
-        return A_STORY.test(p) && !NOT_IN_TIME.test(p) ? "order-events" : null;
-      }
-      return NOT_IN_TIME.test(p) ? null : "order-events";
+        return q.options.some((o) => /\.$/.test(o)) ? "sentence-order" : null;
+      if (q.passage) return "order-story";
+      // A story without its text can only be put in order by what must come first.
+      return !own || A_STORY.test(p) ? "order-events" : null;
     case "build_word":
       return /^(make the word|maak die woord)\.$/i.test(p) ? "make-word" : null;
   }
@@ -234,11 +354,15 @@ export function wordKind(q: Ask): WordKind | null {
     if (q.language === "af" && IN_AF.test(p)) return "sound-in";
     return CLAPS.test(p) && q.options.every((o) => /^\d$/.test(o)) ? "syllables" : null;
   }
-  if (q.format === "true_false") return "true-false";
-  if (q.format === "best_explanation" || q.format === "choose_one")
-    return /^(why|hoekom|waarom)\b/i.test(p) ||
-      (q.format === "best_explanation" && /\b(why|hoekom|waarom)\b[^?]*\?/i.test(p))
-      ? "why"
-      : null;
-  return null;
+  if (q.format === "true_false") {
+    if (ALL_NEVER.test(p)) return "true-all";
+    return TWO_PARTS.test(p) ? "true-parts" : "clue";
+  }
+  if (q.format === "best_explanation" || q.format === "choose_one") {
+    const why =
+      /^(why|hoekom|waarom)\b/i.test(p) ||
+      (q.format === "best_explanation" && /\b(why|hoekom|waarom)\b[^?]*\?/i.test(p));
+    return why ? "why" : "clue";
+  }
+  return q.format === "word_bank" ? "clue" : null;
 }
