@@ -345,7 +345,7 @@ const wordMeaning: WordLesson[] = [
       ]),
       tell("Jou eie woorde is al klaar die betekenis.", "my hande [hou vas] → vasgeklem"),
       tell(
-        "Nou jy. Lees rondom jou woord. Dink jy is daar: wat sien jy? Watter antwoord kom die naaste?",
+        "Nou jy. Lees rondom jou woord. Maak of jy daar is. Sê dit self. Watter antwoord kom naaste?",
       ),
     ],
   },
@@ -393,7 +393,7 @@ const wordMeaning: WordLesson[] = [
     ],
     another: [
       tryOut(
-        "'n Ander manier: soek dieselfde 'swaar' in 'n ander sin. Waar beteken dit dieselfde?",
+        "'n Ander manier: soek nog 'n sin met 'swaar'. Waar beteken dit dieselfde as by Ouma?",
         [
           card(
             "Dit was 'n swaar jaar vir die span.",
@@ -409,12 +409,12 @@ const wordMeaning: WordLesson[] = [
         ],
       ),
       tell(
-        "Een woord kan ander werk doen. Kyk wat daarby staan.",
+        "Een woord kan verskillende dinge beteken. Kyk wat daarby staan.",
         "'n swaar [jaar] → moeilik",
         "'n swaar [sak] → weeg baie",
       ),
       tell(
-        "Nou jy. Sê nog 'n sin met jou woord. Beteken dit daar dieselfde? Toets dan elke antwoord in albei.",
+        "Nou jy. Sê nog 'n sin met jou woord. Dieselfde betekenis? Indien nie, volg die teks, nie jou sin nie.",
       ),
     ],
   },
@@ -1355,7 +1355,7 @@ const joining: WordLesson[] = [
         "Ons haal water by die rivier.",
       ),
       tryOut("Wat gee die tweede deel vir jou?", [
-        card("wat toe gebeur", true, "Eers breek die kraan. Daarna moet hulle rivier toe loop."),
+        card("wat toe gebeur", true, "Eers breek die kraan. Daarna moet ons rivier toe loop."),
         card(
           "hoekom die kraan breek",
           false,
@@ -1374,7 +1374,7 @@ const joining: WordLesson[] = [
           card(
             "want",
             false,
-            "Nou is die rivier die rede dat die kraan breek! En ná 'want' sê ons 'ons haal', nie 'haal ons' nie.",
+            "'Want' bring 'n rede. Water haal breek nie 'n kraan nie. Dit sou wees: want ons haal.",
           ),
           card("of", false, "'Of' gee 'n keuse. Hier gebeur albei dinge."),
         ],
@@ -1623,7 +1623,7 @@ const capitals: WordLesson = {
         "Nou het die sin geen hoofletter nie. Gee dit aan die woord ná 'n.",
       ),
     ]),
-    tell("Nou jy. Is dit die eerste woord? Is dit die naam van 'n mens, plek, taal, dag of maand?"),
+    tell("Nou jy. Eerste woord? Of die eie naam van 'n mens, dier, plek, taal, dag of maand?"),
   ],
 };
 const quotes: WordLesson = {
