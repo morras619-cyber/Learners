@@ -182,7 +182,7 @@ export const howTo8Af: HowTo8Messages = {
     addsOnly: (a) => `Dit tel ${a} by. Die reël is × ${a}.`,
     askRule: "Watter reël pas by 1 en ook by 2?",
     onlyFirst: (sum, out) => `Dit pas by 1. Maar ${sum}, en die tabel sê ${out}.`,
-    askFar: (k) => `Daar gaan ${k} meer in. Hoeveel meer kom uit?`,
+    askFar: (k) => `Daar gaan ${k} meer in as by 4. Hoeveel meer kom uit as by 4?`,
     addNotTimes: (a) => `Elke 1 meer gee ${a} meer. Vermenigvuldig dus, moenie optel nie.`,
     fromStart: (x, k) => `${x} kolomme is te veel. Ons staan al by 4, dus nog ${k}.`,
     askOut: (x) => `Wat kom uit vir ${x}?`,

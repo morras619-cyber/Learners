@@ -45,7 +45,7 @@ export const howTo9Af: HowTo9Messages = {
     // "4 cm 2 mm is langer", on its own.
     wins: (k, x) => wins(k, x).replace(/^is (.+) (\p{L}+)$/u, "$1 is $2"),
     yoursLine: (big, small) =>
-      `Nou jy. Hoeveel volle ${big} is in die maat met net ${small}? Vergelyk dit eerste.`,
+      `Nou jy. Hoeveel volle ${big} is daar in die maat met net ${small}? Vergelyk dit eerste.`,
   },
 
   flow: {
@@ -86,7 +86,7 @@ export const howTo9Af: HowTo9Messages = {
     lay: (op, k, total) => `${op} pak dieselfde tellers ${k} keer uit. Nou is daar ${total}.`,
     add: (op, k, total) => `${op} sit nog ${k} by. Nou is daar ${total}.`,
     take: (op, k, total) => `${op} neem ${k} weg. Nou is daar ${total}.`,
-    askExtra: "As 1 teller meer ingaan, hoeveel meer kom uit?",
+    askExtra: "Nou gaan 1 teller meer in. Hoeveel meer kom uit as tevore?",
     timesToo: (op, k) => `Die blokkie ${op} pak die ekstra teller ook ${k} keer uit.`,
     addAnyway: (k) =>
       `Die blokkie sit in elk geval ${k} by, hoeveel ook al ingaan. Dit verander nie.`,

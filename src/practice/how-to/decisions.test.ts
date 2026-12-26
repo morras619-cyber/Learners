@@ -143,7 +143,7 @@ const JUDGES: Judge[] = [
     },
   ],
   [
-    /^If 1 more counter goes in|^As 1 teller meer ingaan/,
+    /^Now 1 more counter goes in|^Nou gaan 1 teller meer in/,
     (_, a) => {
       const x = flowOf(a.prompt);
       return n(a.o) === x.end(x.start + 1) - x.end(x.start);
@@ -346,6 +346,10 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
     for (const { lesson } of lessons(kind, 25))
       for (const way of both(lesson))
         way.forEach((step, i) => {
+          // "How many more come out?" may also mean: more than go in. So the question says than what.
+          const asked = plain(step.choose?.question ?? "");
+          if (/how (?:many|much) more|hoeveel meer/i.test(asked))
+            expect(asked).toMatch(/\bthan\b|(?<=hoeveel meer.*) as /i);
           const c = step.choose;
           if (!c) return;
           const q = plain(c.question);

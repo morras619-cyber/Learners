@@ -100,7 +100,7 @@ export const howTo9En = {
       `${op} lays the same counters down ${k} times. Now there are ${total}.`,
     add: (op: S, k: S, total: S) => `${op} puts ${k} more with them. Now there are ${total}.`,
     take: (op: S, k: S, total: S) => `${op} takes ${k} away. Now there are ${total}.`,
-    askExtra: "If 1 more counter goes in, how many more come out?",
+    askExtra: "Now 1 more counter goes in. How many more come out than before?",
     timesToo: (op: S, k: S) => `The box ${op} also lays the extra counter down ${k} times.`,
     addAnyway: (k: S) => `The box puts in ${k} anyway, however many go in. That does not change.`,
     takeAnyway: (k: S) =>

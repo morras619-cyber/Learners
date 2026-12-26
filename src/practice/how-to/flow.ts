@@ -279,10 +279,10 @@ function withCounters(s: Setting, w: Words, n: number, ops: Op[]): DoStep[] {
     ...(scale > 1 ? [["1", w.timesToo(label(times[0]), f(times[0].k))] as [string, string]] : []),
     ...(plain
       ? [
-          [
-            f(scale > 1 ? scale + plain.k : plain.k),
-            (plain.sign === "+" ? w.addAnyway : w.takeAnyway)(f(plain.k)),
-          ] as [string, string],
+          [f(plain.k), (plain.sign === "+" ? w.addAnyway : w.takeAnyway)(f(plain.k))] as [
+            string,
+            string,
+          ],
         ]
       : [["0", w.comesToo] as [string, string]]),
   ];
