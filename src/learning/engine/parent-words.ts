@@ -12,7 +12,7 @@
  */
 import type { LearningDecisionKind } from "@/generated/prisma/client";
 import { addDays, dateToDay, daysBetween, formatStoredDay, todayInSA } from "@/lib/calendar";
-import { b51NotYetWords, whyUnknownWords } from "./b51/parent-update-words";
+import { b51NotYetWords, oneKindWords, whyUnknownWords } from "./b51/parent-update-words";
 import { B51_NOT_YET_NOTES, B51_WHY_UNKNOWN } from "./b51/review";
 import type { EngineRequest } from "./types";
 import { PARENT_WORDS_AF } from "./parent-words-af";
@@ -470,9 +470,10 @@ export function decisionWords(
     case "copying_noticed":
       return say.copying(name);
     case "parent_suggested":
-      return w.referral[referralKey(d.note)](name);
+      return oneKindWords(d.note, name, language) ?? w.referral[referralKey(d.note)](name);
     // v4.4 (founder decisions 268-270).
     case "switched_method":
+      if (oneKindWords(d.note, name, language)) return oneKindWords(d.note, name, language)!;
       if (d.note.startsWith("child unsure")) return say.switchedUnsure(name);
       if (d.note.startsWith("the mix-up showed again")) return say.switchedMixUpBack();
       return d.note.startsWith("clearly confused") ? say.switchedConfused(name) : say.switched();

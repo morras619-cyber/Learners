@@ -18,7 +18,10 @@ import { generateAny } from "@/diagnosis/registry";
 import { messagesFor } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
 import { journey, newTrace } from "@/learning/engine/policy";
-import type { EngineAnswer, Purpose } from "@/learning/engine/types";
+import type { JourneyOptions, Trace } from "@/learning/engine/policy";
+import type { SubjectPack } from "@/learning/engine/pack";
+import type { EngineRules } from "@/learning/engine/rules";
+import type { EngineAnswer, EngineRequest, Purpose, VisitFacts } from "@/learning/engine/types";
 import type { ChosenQuestion } from "@/learning/packs/grade6-fractions-questions";
 import type { SkillGapPack } from "@/learning/packs/skill-gap-pack";
 
@@ -33,7 +36,23 @@ function mulberry(a: number) {
   };
 }
 
-type Learner = (c: ChosenQuestion, rng: () => number) => string | null;
+type Ask = Extract<EngineRequest, { type: "ask" }>;
+export type Learner = (
+  c: ChosenQuestion,
+  rng: () => number,
+  /** What the made-up child has met so far (simulations only; the three below ignore it). */
+  now: { req: Ask; day: number; trace: Trace; taught: readonly string[]; lessons: number },
+) => string | null;
+/** Simulations of another rules version, a mix-up journey or other visit days. */
+export type RunOptions = {
+  rules?: EngineRules;
+  code?: string | null;
+  opts?: JourneyOptions;
+  /** The child's next day after `day` (default: the next day). */
+  nextDay?: (day: number, rng: () => number) => number;
+  /** What the server writes with a visit (types.ts). */
+  visit?: (req: Extract<EngineRequest, { type: "visit" }>, trace: Trace) => VisitFacts;
+};
 export const LEARNERS: Record<string, Learner> = {
   right: (c) => c.question.answer,
   tapper: (c, rng) =>
@@ -49,29 +68,42 @@ export const LEARNERS: Record<string, Learner> = {
   },
 };
 
-/** One whole engine journey (v4.4 rules), as the D1-D3 reviews simulated it. */
+/** One whole engine journey (v4.4 rules unless `run` says otherwise), as the D1-D3 reviews simulated it. */
 export function runJourney(
-  pack: SkillGapPack,
+  pack: SubjectPack,
   skill: string,
   learner: Learner,
   seed: number,
   language: "en" | "af" = "en",
   stepBack = false,
+  run: RunOptions = {},
 ) {
+  const code = run.code ?? null;
   const t = newTrace();
-  const g = journey(null, pack.draftRules!, t, { stepBack, transferForms: [] });
+  const g = journey(
+    code,
+    run.rules ?? pack.draftRules!,
+    t,
+    run.opts ?? { stepBack, transferForms: [] },
+  );
   const asked: { form: string; key: string; purpose: Purpose; day: number }[] = [];
   const rng = mulberry(seed);
   let day = -1;
+  const days: number[] = [];
+  /** The kinds taught with a worked example of their own ("v4.3-b51-kind"). */
+  const taught: string[] = [];
+  let lessons = 0;
+  let ranOut = false;
   let n = 0;
   /** The worked example for a "same as the example" question: a fresh practice question of the
    * skill, shown first (as sitting.ts does for the "example" help step). */
-  const example = (purpose: Purpose) => {
+  const example = (purpose: Purpose, form?: string) => {
     const ex = pack.choose({
-      code: null,
+      code,
       skill,
       stepBackSkill: stepBack ? pack.earlierSkill(skill) : null,
-      request: { kind: "new", purpose: "practice" },
+      request: { kind: form ? "same-as-example" : "new", purpose: "practice" },
+      exampleForm: form,
       asked,
       seed: seed * 7919 + n++,
       language,
@@ -83,27 +115,47 @@ export function runJourney(
   while (!r.done && day < 200) {
     const q = r.value;
     if (q.type === "visit") {
-      day = Math.max(day + 1, q.notBefore ?? 0);
-      r = g.next({ type: "visit", day });
-    } else if (q.type === "session") r = g.next({ type: "session" });
-    else if (q.type === "help-again") r = g.next({ type: "help-again", correct: true });
+      day = Math.max(run.nextDay && day >= 0 ? run.nextDay(day, rng) : day + 1, q.notBefore ?? 0);
+      days.push(day);
+      r = g.next({ type: "visit", day, ...run.visit?.(q, t) });
+    } else if (q.type === "session") {
+      if (q.kind === "lesson") lessons++;
+      if (q.kind === "guided" && q.form) {
+        example("practice", q.form);
+        taught.push(q.form);
+      }
+      r = g.next({ type: "session" });
+    } else if (q.type === "help-again") r = g.next({ type: "help-again", correct: true });
     else {
-      const c = pack.choose({
-        code: null,
-        skill,
-        stepBackSkill: stepBack ? pack.earlierSkill(skill) : null,
-        request: q,
-        exampleForm: q.kind === "same-as-example" ? example(q.purpose) : undefined,
-        asked: asked.map((a) => (a.day === day ? a : { form: a.form, key: a.key })),
-        seed: seed * 7919 + n++,
-        language,
-      }) as ChosenQuestion;
+      const pick = () =>
+        pack.choose({
+          code,
+          skill,
+          stepBackSkill: stepBack ? pack.earlierSkill(skill) : null,
+          request: q.form ? { kind: "same-as-example", purpose: q.purpose } : q,
+          exampleForm: q.form ?? (q.kind === "same-as-example" ? example(q.purpose) : undefined),
+          asked: asked.map((a) => (a.day === day ? a : { form: a.form, key: a.key })),
+          seed: seed * 7919 + n++,
+          language,
+        }) as ChosenQuestion;
+      let c: ChosenQuestion;
+      try {
+        c = pick();
+      } catch (e) {
+        // Other rules versions can ask more: a simulation counts it instead of stopping.
+        if (!run.rules) throw e;
+        ranOut = true;
+        break;
+      }
       asked.push({ form: c.form, key: c.key, purpose: q.purpose, day });
-      const a = pack.answer(c, learner(c, rng)) as EngineAnswer;
+      const a = pack.answer(
+        c,
+        learner(c, rng, { req: q, day, trace: t, taught, lessons }),
+      ) as EngineAnswer;
       r = g.next({ type: "ask", answer: a });
     }
   }
-  return { trace: t, asked, outcome: r.done ? r.value : null };
+  return { trace: t, asked, outcome: r.done ? r.value : null, days, taught, ranOut };
 }
 
 export type PackFileLike = {

@@ -37,7 +37,11 @@ import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.js
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
 import { ENGINE_RULES, ENGINE_RULES_V44 } from "@/learning/engine/rules";
 import { ENGINE_RULES_V45 } from "@/learning/engine/same-day-rules";
-import { ENGINE_RULES_V43_B51, ENGINE_RULES_V43_B51_TRANSFER } from "@/learning/engine/b51/rules";
+import {
+  ENGINE_RULES_V43_B51,
+  ENGINE_RULES_V43_B51_KIND,
+  ENGINE_RULES_V43_B51_TRANSFER,
+} from "@/learning/engine/b51/rules";
 import type { Purpose } from "@/learning/engine/types";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { messagesFor } from "@/i18n";
@@ -272,6 +276,8 @@ const RULES_V45 = { ...ENGINE_RULES_V45, entryQuestions: 0 };
 const RULES_V43_B51 = { ...ENGINE_RULES_V43_B51, entryQuestions: 0 };
 // The same with the transfer check (question 357; off by default; config's b51Transfer).
 const RULES_V43_B51_TRANSFER = { ...ENGINE_RULES_V43_B51_TRANSFER, entryQuestions: 0 };
+// The slice with the repeated-kind rule (question 452, proposed; off; config's b51RepeatedKind).
+const RULES_V43_B51_KIND = { ...ENGINE_RULES_V43_B51_KIND, entryQuestions: 0 };
 
 export const grade6Fractions: SubjectPack = {
   key: "grade6-fractions",
@@ -283,7 +289,15 @@ export const grade6Fractions: SubjectPack = {
   sameDayRules: RULES_V45,
   b51Rules: RULES_V43_B51,
   b51TransferRules: RULES_V43_B51_TRANSFER,
-  ruleVersions: [RULES_V43, RULES_V44, RULES_V45, RULES_V43_B51, RULES_V43_B51_TRANSFER],
+  b51KindRules: RULES_V43_B51_KIND,
+  ruleVersions: [
+    RULES_V43,
+    RULES_V44,
+    RULES_V45,
+    RULES_V43_B51,
+    RULES_V43_B51_TRANSFER,
+    RULES_V43_B51_KIND,
+  ],
   earlierSkill: earlierSkillOf,
   covers: (skillKey) => G6_SKILLS.has(skillKey),
   checkKinds: (skillKey, code) => (code ? mixUpKinds(code) : gapKinds(skillKey)),

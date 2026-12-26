@@ -228,7 +228,11 @@ export function newJourneyRules(pack: SubjectPack): EngineRules {
   // A-B51-3: the first slice of issue #51 ("v4.3-b51"), only where the switch is on and the pack
   // has it. Config refuses B51_SLICE1 together with RETEACH_V44. Off: exactly as before.
   if (c.b51Slice1 && pack.b51Rules)
-    return (c.b51Transfer && pack.b51TransferRules) || pack.b51Rules;
+    return (
+      (c.b51RepeatedKind && pack.b51KindRules) ||
+      (c.b51Transfer && pack.b51TransferRules) ||
+      pack.b51Rules
+    );
   // v4.5 builds on v4.4: RETEACH_V44=false switches both off (FD-0067 correction c).
   if (c.reteachV44 && c.teachingV45 && pack.sameDayRules) return pack.sameDayRules;
   return c.reteachV44 && pack.draftRules ? pack.draftRules : pack.rules;

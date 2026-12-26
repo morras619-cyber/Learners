@@ -889,8 +889,9 @@ async function advance(
         const ex = choose(
           ctx,
           plan,
-          { kind: "new", purpose: "practice" },
+          { kind: req.form ? "same-as-example" : "new", purpose: "practice" },
           `example:${pos.eventCount}`,
+          req.form,
         );
         recordFor(ctx, ex); // a form the app can show
         plan.example = { form: ex.form, key: ex.key, q: dxOf(ex) };
@@ -913,9 +914,10 @@ async function advance(
       const chosen = choose(
         ctx,
         plan,
-        { kind: req.kind, purpose: req.purpose },
+        // "v4.3-b51-kind" (question 452): the engine may name the kind of question.
+        { kind: req.form ? "same-as-example" : req.kind, purpose: req.purpose },
         `ask:${pos.trace.answers.length}`,
-        req.kind === "same-as-example" ? plan.example?.form : undefined,
+        req.form ?? (req.kind === "same-as-example" ? plan.example?.form : undefined),
       );
       plan.items.push({
         ...recordFor(ctx, chosen),

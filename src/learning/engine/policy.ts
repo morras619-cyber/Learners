@@ -50,12 +50,15 @@
  */
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
-import { b51Of, transferOf } from "./b51/rules";
+import { b51Of, repeatedKindOf, transferOf } from "./b51/rules";
+import { missesOf, repeatedKinds } from "./b51/repeated-kind";
 import { sufficient as enoughEvidence } from "./b51/choose";
 import {
   B51_NOT_YET_NOTES,
   B51_WHY_UNKNOWN,
   improvingOf,
+  ONE_KIND_REQUEST,
+  ONE_KIND_SWITCH,
   reconsidered,
   requestNoteOf,
   reviewCheckpoint,
@@ -105,7 +108,7 @@ export type Trace = {
 
 /** A-B51-3: one checkpoint review the engine recorded (spec 0.9.2; FD-0076 D2). */
 export type B51Review = {
-  point: "day-12" | "window-end" | "q107" | "after-reteach";
+  point: "day-12" | "window-end" | "q107" | "after-reteach" | "repeated-kind";
   day: number;
   /** (a) continue, (b) gather evidence ("we don't know yet"), (c) a qualified-support request.
    * (d) is never returned (R2 inactive). */
@@ -186,6 +189,10 @@ export function* journey(
   const B = b51Of(R);
   /** The transfer check (v4.4, v4.5 and "v4.3-b51-transfer"); null: this version has none. */
   const TR = transferOf(R);
+  /** Question 452 (PROPOSED; "v4.3-b51-kind" only): the repeated-kind rule; null: none. */
+  const K = repeatedKindOf(R);
+  /** K: the kinds already taught once with a worked example of that kind (never a loop). */
+  const kindsTaught = new Set<string>();
   const band: Band = opts.band ?? "intermediate";
   /** v4.5: days with a lesson. Checks alone never fall on them (same day = "after teaching"). */
   const lessonDays = new Set<number>();
@@ -247,7 +254,7 @@ export function* journey(
   const session = function* (
     req:
       | { kind: "lesson"; method: Method }
-      | { kind: "guided"; support: Support }
+      | { kind: "guided"; support: Support; form?: string }
       | { kind: "extra" }
       | { kind: "step-back"; n: number },
   ): Gen<void> {
@@ -271,6 +278,8 @@ export function* journey(
       exampleBefore?: boolean;
       exampleHidden?: boolean;
       helpAfterWrong?: boolean;
+      /** K only: a new question of exactly this kind. */
+      form?: string;
     } = {},
   ): Gen<{ a: EngineAnswer; i: number }> {
     const ev = yield {
@@ -283,6 +292,7 @@ export function* journey(
       exampleBefore: !!o.exampleBefore,
       exampleHidden: !!o.exampleHidden,
       helpAfterWrong: !!o.helpAfterWrong,
+      ...(o.form && { form: o.form }),
     };
     if (ev.type !== "ask") throw new Error(`expected an answer, got ${ev.type}`);
     const helped = !!(o.hintBefore || o.exampleBefore);
@@ -973,6 +983,71 @@ export function* journey(
       best = -1;
       reviewMark = checks.length;
     };
+
+    // ─── Question 452 (K only; PROPOSED): one kind of question wrong again and again ───
+    /** A passed check block that waits until every repeated kind was right once more, alone. */
+    let held: typeof checks | null = null;
+    /** The kind to teach at the next practice (a worked example of it). */
+    let teachKind: string | null = null;
+    /** The kind just taught: the first question of the next checks alone. */
+    let watchKind: string | null = null;
+    /** Asks the repeated kinds alone, at most `checks.perDay` a day; stops at the first miss. */
+    const askKinds = function* (): Gen<"clear" | "more" | "none-left" | { wrong: string }> {
+      for (let i = 0; i < R.checks.perDay; i++) {
+        const form = repeatedKinds(t.answers, K!)[0];
+        if (!form) return "clear";
+        const g = yield* ask("check", "independent", { form });
+        checks.push({ ...g, day });
+        log(
+          `a kind missed on different days, asked once more alone: ${g.a.correct ? "right" : "wrong"}`,
+        );
+        // No new question of that kind is left: we don't know, so nothing is confirmed.
+        if (g.a.form !== form) return "none-left";
+        if (!g.a.correct) return { wrong: form };
+      }
+      return repeatedKinds(t.answers, K!).length ? "more" : "clear";
+    };
+    /** The block did not count: a new one starts, exactly as after any block not passed. */
+    const newBlock = () => {
+      held = null;
+      blockStart = checks.length;
+      need += R.verify.growBy;
+      extending = 0;
+    };
+    /**
+     * The kind was wrong again. Each way of teaching once, then a grown-up: a worked example of
+     * that kind; then the explanation not given yet; then a request, by the same review and the
+     * same steps before it as every other request (the earlier idea first).
+     */
+    const kindStillWrong = function* (form: string): Gen<"go on" | "capped" | "referred"> {
+      if (!kindsTaught.has(form)) {
+        kindsTaught.add(form);
+        teachKind = form;
+        decide("not-yet-confirmed", missesOf(t.answers, form), B51_NOT_YET_NOTES.oneKind);
+        return "go on";
+      }
+      const r = review("repeated-kind", false, remainingLessons(), [
+        ...earlierLimit(),
+        "judged on one kind of question only; the other kinds may be going well",
+      ]);
+      if (r.chosen) {
+        if (!(yield* giveChosen(r.chosen))) return "capped";
+        teachKind = form;
+        decide(
+          "switched-method",
+          missesOf(t.answers, form),
+          `${ONE_KIND_SWITCH}: explanation ${r.chosen}, a different way`,
+        );
+        return "go on";
+      }
+      watchKind = form;
+      if (r.outcome !== "c") return "go on";
+      const go = yield* beforeRequest();
+      if (go === "capped") return "capped";
+      if (go === null) return "go on";
+      refer(ONE_KIND_REQUEST, missesOf(t.answers, form));
+      return "referred";
+    };
     for (;;) {
       if (learn >= until) {
         if (!B) break;
@@ -1027,6 +1102,21 @@ export function* journey(
       // Another session on the same day still teaches, but it is not another practice day.
       if (d > day) learn++;
       day = d;
+      if (teachKind) {
+        // K: the kind that was wrong again is taught (the existing worked-example practice, all of
+        // that kind). Teaching, never evidence; checks alone wait for another day.
+        const form: string = teachKind;
+        teachKind = null;
+        watchKind = form;
+        t.rung = "example";
+        t.phase = "practising";
+        yield* session({ kind: "guided", support: "example", form });
+        for (const exampleHidden of [false, false, true])
+          yield* ask("practice", "guided", { exampleBefore: true, exampleHidden, form });
+        log("the kind that was wrong again: taught with a worked example of it");
+        checkedOn = day;
+        continue;
+      }
       const support = SUPPORTS[rung];
       if (lowestRung === null || SUPPORTS.indexOf(lowestRung) < rung) lowestRung = support;
       t.rung = support;
@@ -1084,14 +1174,23 @@ export function* journey(
         checkedOn = day;
         checkDays++;
         const story = checkDays % 2 === 0;
-        for (let i = 0; i < R.checks.perDay; i++) {
+        /** K: a repeated kind that was wrong once more today. */
+        let wrongKind: string | null = null;
+        // K: while a passed block waits, today's checks are the repeated kinds (below).
+        for (let i = 0; !held && i < R.checks.perDay; i++) {
+          const form: string | null = i === 0 ? watchKind : null;
           const g = yield* ask("check", "independent", {
             kind: story && i === R.checks.perDay - 1 ? "application" : "new",
+            ...(form && { form }),
           });
           checks.push({ ...g, day });
+          if (form) {
+            watchKind = null;
+            if (g.a.form === form && !g.a.correct) wrongKind = form;
+          }
         }
         const size = need + extending;
-        if (checks.length - blockStart >= size) {
+        if (!held && !wrongKind && checks.length - blockStart >= size) {
           const block = checks.slice(blockStart, blockStart + size);
           const wrong = block.filter((c) => !c.a.correct);
           const mixUp = block.some((c) => code !== null && c.a.misconception === code);
@@ -1107,15 +1206,15 @@ export function* journey(
           log(
             `check block of ${size} answers alone: ${size - wrong.length} right: ${ok ? "verified" : "not yet"}`,
           );
-          if (ok) {
+          if (ok && K && repeatedKinds(t.answers, K).length) held = block;
+          else if (ok) {
             decide(
               "independent-confirmed",
               block.map((c) => c.i),
               `${size - wrong.length} of ${size} new questions right alone, on ${new Set(block.map((c) => c.day)).size} days, with a story question`,
             );
             return "verified";
-          }
-          if (extending === 0 && wrong.length === 1 && !mixUp && !wrong[0].a.notSure) {
+          } else if (extending === 0 && wrong.length === 1 && !mixUp && !wrong[0].a.notSure) {
             extending = R.verify.extendBy;
             log(`one careless slip: ${extending} more fresh answers, all must be right`);
           } else {
@@ -1123,6 +1222,32 @@ export function* journey(
             need += R.verify.growBy;
             extending = 0;
           }
+        }
+        if (held) {
+          const from = checks.length;
+          const kinds = yield* askKinds();
+          held = [...held, ...checks.slice(from)];
+          if (kinds === "clear") {
+            const right = held.filter((c) => c.a.correct).length;
+            decide(
+              "independent-confirmed",
+              held.map((c) => c.i),
+              `${right} of ${held.length} new questions right alone, on ${new Set(held.map((c) => c.day)).size} days, with a story question; the kinds missed before were asked again`,
+            );
+            return "verified";
+          }
+          if (kinds === "none-left") newBlock();
+          else if (kinds !== "more") wrongKind = kinds.wrong;
+        }
+        if (wrongKind) {
+          newBlock();
+          const went = yield* kindStillWrong(wrongKind);
+          if (went === "referred") return "referred";
+          if (went === "capped") {
+            capped = true;
+            break;
+          }
+          continue;
         }
       }
 
@@ -1234,11 +1359,13 @@ export function* journey(
           recent.map((c) => c.i),
           !r || r.outcome === "b"
             ? B51_NOT_YET_NOTES.thin
-            : r.improving
-              ? "still improving; not yet confirmed"
-              : r.remaining.length
-                ? B51_NOT_YET_NOTES.lessonLeft
-                : B51_NOT_YET_NOTES.steady,
+            : K && repeatedKinds(t.answers, K).length && r.improving
+              ? B51_NOT_YET_NOTES.oneKind
+              : r.improving
+                ? "still improving; not yet confirmed"
+                : r.remaining.length
+                  ? B51_NOT_YET_NOTES.lessonLeft
+                  : B51_NOT_YET_NOTES.steady,
         );
         return "not yet";
       }
@@ -1267,9 +1394,11 @@ export function* journey(
           recent.map((c) => c.i),
           windowReview!.outcome === "b"
             ? B51_NOT_YET_NOTES.thin
-            : windowReview!.improving
-              ? "still improving; not yet confirmed"
-              : B51_NOT_YET_NOTES.steady,
+            : K && repeatedKinds(t.answers, K).length && windowReview!.improving
+              ? B51_NOT_YET_NOTES.oneKind
+              : windowReview!.improving
+                ? "still improving; not yet confirmed"
+                : B51_NOT_YET_NOTES.steady,
         );
         return "not yet";
       }

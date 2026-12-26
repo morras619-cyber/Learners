@@ -70,6 +70,9 @@ export interface SubjectPack {
   /** "v4.3-b51-transfer": the same with the transfer check, when config's `b51Transfer` is on too
    * (off by default everywhere, refused in production). */
   b51TransferRules?: EngineRules;
+  /** "v4.3-b51-kind" (question 452, proposed): the slice with the repeated-kind rule, when config's
+   * `b51RepeatedKind` is on too (off by default everywhere, refused in production). */
+  b51KindRules?: EngineRules;
   /** Every rules version a stored journey of this pack may have (includes `rules`). */
   ruleVersions: readonly EngineRules[];
   /** v4.4: the questions TAGGED for the transfer check (decision 270) that this journey's own

@@ -118,7 +118,11 @@ export async function approveTopicOf(db: Db, skillCode: string) {
   return topicId;
 }
 
-type PlanItem = { itemId: string; q: { answer: string; wrong: Record<string, unknown> } };
+type PlanItem = {
+  itemId: string;
+  generatorKey: string;
+  q: { answer: string; wrong: Record<string, unknown> };
+};
 export async function planItems(db: Db, sessionId: string) {
   const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
   return (s.plan as unknown as { items: PlanItem[] }).items;
@@ -134,7 +138,7 @@ export async function driveSitting(
   learner: Learner,
   sessionId: string,
   now: Date,
-  o: { answer: (q: PlanItem["q"]) => string; shown?: string[]; stopAtHelp?: boolean },
+  o: { answer: (q: PlanItem["q"], kind: string) => string; shown?: string[]; stopAtHelp?: boolean },
 ): Promise<string | null | "help"> {
   const { scene } = syntheticChildren(db, now, { allowDraftContent: false });
   const child: Child = {
@@ -175,7 +179,7 @@ export async function driveSitting(
     const r = await submitJourneyAnswer(
       db,
       learner,
-      { sessionId, index: v.index, answer: o.answer(item.q) },
+      { sessionId, index: v.index, answer: o.answer(item.q, item.generatorKey) },
       now,
     );
     if (!r.ok) return `the answer was refused (${r.reason})`;
