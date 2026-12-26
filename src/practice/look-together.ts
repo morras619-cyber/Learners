@@ -79,19 +79,9 @@ export function exampleOnly(steps: Step[], own: string): Step[] {
   return steps.slice(0, back > 0 ? back : -1);
 }
 
-/** Every answer right, without help: there is nothing to look at together (third walk). */
-async function allRight(db: Db, learnerId: string, sessionId: string) {
-  const answers = await db.attempt.findMany({
-    where: { practiceSessionId: sessionId, learnerProfileId: learnerId },
-    select: { isCorrect: true, hintShown: true, exampleShown: true },
-  });
-  return answers.length > 0 && answers.every((a) => a.isCorrect && !a.hintShown && !a.exampleShown);
-}
-
 /**
  * The topic to look at together after THIS child's own check-up, or null: only on the day the
- * check-up was finished, never when every answer in it was right (that child goes straight on to
- * practice), and never beside a teaching journey, which teaches those skills itself.
+ * check-up was finished, and never beside a teaching journey, which teaches those skills itself.
  */
 export async function togetherTopic(db: Db, learner: Learner, sessionId: string, o: Opts) {
   if (!o.drafts) return null;
@@ -101,7 +91,6 @@ export async function togetherTopic(db: Db, learner: Learner, sessionId: string,
   });
   if (!done?.topicId || !done.completedAt) return null;
   if (saDay(done.completedAt) !== saDay(o.now ?? new Date())) return null;
-  if (await allRight(db, learner.id, sessionId)) return null;
   const skills = await skillsOf(db, done.topicId);
   if (skills.length < SKILLS.length) return null;
   if ((await questionsOf(db, learner, done.topicId)).length === 0) return null;

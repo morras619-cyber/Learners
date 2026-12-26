@@ -99,18 +99,21 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   /**
    * No step yet: first the lesson to look at together, if there is one and it was not opened; after
    * it (or without it) practice in the same topic, where "Show me how" teaches. Never a dead end.
+   * Practice stands beside the lesson for every child, so a child who needs no lesson can go on; the
+   * screen stays the same for all, because it never says how the check-up went (third walk).
    */
   const afterCheckup = (look: { main: string; quiet: string }) => {
     const name = childTopicName(learner)(topic?.title ?? view.topic.title);
-    const practise = after?.kind === "practise" && (
-      <form action={practiseAfterCheckupAction.bind(null, view.sessionId)}>
-        <button type="submit" className={look.main} data-testid="practise-after">
-          {w.practise(name)}
-        </button>
-      </form>
-    );
+    const practise = (className: string) =>
+      after?.kind === "practise" && (
+        <form action={practiseAfterCheckupAction.bind(null, view.sessionId)}>
+          <button type="submit" className={className} data-testid="practise-after">
+            {w.practise(name)}
+          </button>
+        </form>
+      );
     // Nothing to practise today: the topic's own page is the way on.
-    const on = practise || (
+    const on = practise(look.main) || (
       <Link href={topicHref} className={look.main}>
         {w.backTo(name)}
       </Link>
@@ -123,6 +126,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
             language={learner.language}
             buddy={buddy}
             className={look.main}
+            beside={practise(look.quiet)}
           >
             {on}
           </LookTogether>

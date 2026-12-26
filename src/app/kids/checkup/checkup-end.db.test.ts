@@ -155,23 +155,7 @@ describe.each(["en", "af"])("the end of a check-up (%s)", (language) => {
   const dx = messagesFor(language).dx.ui;
   const w = kindEndMessagesFor(language);
 
-  it("every answer right: straight on to practice, with no lesson on adding fractions first", async () => {
-    const kid = await child(language);
-    const sessionId = await checkup(kid, "right");
-    expect((await childSteps(db, kid, topicId, opts))!.now).toBeNull();
-    for (const look of [true, false]) {
-      settings({ look });
-      const html = await page(sessionId);
-      expect(html).toContain(w.checkupThanks);
-      expect(html).not.toContain(w.together);
-      expect(html).toContain('data-testid="practise-after"');
-      expect(html).toContain(sessionEndMessagesFor(language).stop);
-    }
-    expect(await lookTogetherAction(sessionId)).toBeNull();
-    expect(await lessonRows(kid)).toEqual([]);
-  }, 240_000);
-
-  it.each(["wrong"] as const)(
+  it.each(["right", "wrong"] as const)(
     "no step yet (all %s): 'my next steps' is never said, and one lesson is offered",
     async (how) => {
       const kid = await child(language);
@@ -185,6 +169,10 @@ describe.each(["en", "af"])("the end of a check-up (%s)", (language) => {
         // One calm sentence for every child, one lesson, and always a place to stop.
         expect(html).toContain(w.checkupThanks);
         expect(html).toContain(w.together);
+        // Whoever needs no lesson can go straight on to practice (third walk).
+        expect(html.indexOf('data-testid="practise-after"')).toBeGreaterThan(
+          html.indexOf(w.together),
+        );
         expect(html).toContain(sessionEndMessagesFor(language).stop);
       }
       const before = await answersAndRewards();
