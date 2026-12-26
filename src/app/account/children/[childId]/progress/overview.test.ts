@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import type { ParentProgress } from "@/dashboard/parent-progress";
 import { filterProgress } from "@/dashboard/progress-filter";
-import { SeenChart, StatusNow, TestResults } from "./ProgressOverview";
+import { AboutNumbers, SeenChart, StatusNow, TestResults } from "./ProgressOverview";
+import { requestsFirst } from "./ProgressParts";
 
 vi.mock("server-only", () => ({}));
 
@@ -39,9 +40,17 @@ const page = (over: object, language: "en" | "af" = "en") => {
     renderToStaticMarkup(createElement(TestResults, { p })) +
     renderToStaticMarkup(
       createElement(StatusNow, { p, nothing: "Nothing yet.", soFar: true, all: "/all" }),
-    )
+    ) +
+    renderToStaticMarkup(createElement(AboutNumbers, { p }))
   );
 };
+
+describe("the family page", () => {
+  it("a child who needs the parent comes first; the others keep their order", () => {
+    expect(requestsFirst(["a", "b", "c", "d"], (x) => x === "c")).toEqual(["c", "a", "b", "d"]);
+    expect(requestsFirst(["a", "b"], () => false)).toEqual(["a", "b"]);
+  });
+});
 
 describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () => {
   it("a bar for each subject, and every topic counted once in words", () => {
@@ -58,13 +67,43 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     const needs = ["One", "Two", "Three", "Four", "Five"].map((x) => item(x, "needs"));
     const html = page({ subjects: [{ code: "MATH", name: "Maths", items: needs, answers: [] }] });
     expect(html).toMatch(
-      /One · Two · Three <a aria-label="2 more: Needs more teaching"[^>]*href="\/all"[^>]*>\+2 more/,
+      // The whole row is the link: easy to tap (LE8 touch targets).
+      /data-group="needs"><a [^>]*href="\/all"(?:(?!<\/a>).)*One · Two \+3 more/,
     );
     const can = [{ code: "M", name: "M", items: [item("Length", "alone")], answers: [] }];
     expect(page({ subjects: can })).toContain(">Length<");
     expect(
       page({ subjects: [{ code: "M", name: "M", items: [item("Zed", "unknown")], answers: [] }] }),
-    ).not.toContain("Zed");
+    ).not.toContain(">Zed<");
+  });
+
+  it("draws one equal square for each topic or skill, so no group looks bigger than it is", () => {
+    const items = [
+      ...Array.from({ length: 8 }, (_, i) => item(`a${i}`, "alone")),
+      item("n", "needs"),
+    ];
+    const html = page({ subjects: [{ code: "M", name: "M", items, answers: [] }] });
+    expect(html.match(/data-square="alone"/g)).toHaveLength(8);
+    expect(html.match(/data-square="needs"/g)).toHaveLength(1);
+    expect(html).not.toMatch(/flex-grow/);
+  });
+
+  it("'we don't know yet' says why in sight, not only behind a fold", () => {
+    const seen = page({}).split("<details")[0];
+    expect(seen).toContain("We need more answers alone, on more than one day.");
+  });
+
+  it("the footnote on fractions stands under the subject it is about only", () => {
+    const items = [{ ...item("Halves", "alone"), steps: true }];
+    const html = page({
+      subjects: [
+        { code: "MATH", name: "Maths", items, answers: [] },
+        { code: "NST", name: "Science", items: [item("Food", "alone")], answers: [] },
+      ],
+    });
+    const [, maths, nst] = html.split("data-bar=");
+    expect(maths).toContain("Fractions are counted skill by skill.");
+    expect(nst).not.toContain("Fractions are counted skill by skill.");
   });
 
   it("with too little evidence: says so, and never draws or claims a change", () => {
@@ -84,7 +123,8 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     };
     const alone = page({ improved: [{ ...gain, level: "can_do_alone" }] });
     expect(alone).toContain('data-level="now"');
-    const filled = (html: string) => html.split("sr-only")[0].match(/✓/g)?.length;
+    const filled = (html: string) =>
+      html.split('data-testid="gain"')[1].split("sr-only")[0].match(/✓/g)?.length;
     expect(filled(alone)).toBe(1);
     expect(alone).toContain("Adding fractions: Thabo has now shown this alone");
     const later = page({
@@ -127,6 +167,12 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
     expect(taught).toContain('data-testid="answer-bars"');
     expect(html).toContain('data-testid="answer-bars"');
     expect(html).toContain("1 of 1 right");
+    // Answers and a status stand near each other: never cause and effect, never a school mark.
+    expect(html).toContain("All answers so far");
+    expect(html).toContain("Not a school mark.");
+    expect(html).toContain("0 of 1 right");
+    const alone = page({ subjects: [{ ...maths, answers: answers.slice(0, 1) }] });
+    expect(alone).not.toContain("no answers");
     expect(html).not.toContain("Too early to say.");
     // A child who is followed: the steps, or that no skill is shown alone yet.
     const followed = page({
@@ -202,7 +248,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
       level: "can_do_alone",
     });
     expect(page({ improved: [1, 2, 3, 4, 5].map(g) })).toMatch(
-      /href="\/all#msg-improved"[^>]*>2 more skills shown alone/,
+      /href="\/all#msg-improved"[^>]*>3 more skills shown alone/,
     );
   });
 
@@ -219,13 +265,15 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
       ...over,
     });
 
-    it("shows every result with its own day and marks, a lower one too, and no trend", () => {
+    it("shows only the latest result, a lower one too: nothing to compare it with, no trend", () => {
       const html = page({ tests: [test("a", 15, "2026-12-01"), test("b", 9, "2026-12-08")] });
-      expect(html.indexOf(">15/20<")).toBeLessThan(html.indexOf(">9/20<"));
-      expect(html).toContain("height:75%");
-      expect(html).toContain("height:45%");
-      expect(html).toContain("The tests differ, so these marks cannot be compared.");
+      expect(html.match(/data-testid="test-result"/g)).toHaveLength(1);
+      expect(html).toContain("9/20");
+      expect(html).not.toContain("15/20");
+      expect(html).toContain("width:45%");
+      expect(html).toContain("Latest practice test");
       expect(html).toContain("Maths, practice test on");
+      expect(html).toContain("See all practice tests");
       // Not inside the card about what the child can now do.
       expect(html.indexOf("tests-chart")).toBeGreaterThan(html.indexOf("</section>"));
       expect(html).toContain("/account/children/c/tests/b");
@@ -239,7 +287,7 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
       const html = page({
         tests: [test("a", 15, "2026-12-01"), test("b", 9, "2026-12-08", { metBefore: 2 })],
       });
-      expect(html).toContain("2 questions in these tests were not new to your child.");
+      expect(html).toContain("2 questions in the latest test were not new to your child.");
       expect(html).not.toMatch(/different questions|done alone/i);
     });
 
@@ -253,12 +301,10 @@ describe("the pictures of the parent's dashboard (LE8.03, LE8.11, LE8.35)", () =
       const nst = { subject: "NST", subjectName: "Science" };
       const many = [1, 2, 3, 4, 5, 6].map((n) => test(`m${n}`, n, `2026-12-0${n}`));
       const html = page({ tests: [...many, test("n", 12, "2026-12-09", nst)] });
-      expect(html).toContain('data-tests="NST"');
-      expect(html).not.toContain('data-tests="MATH"');
+      expect(html).toContain("/tests/n");
+      expect(html).toContain("Science");
+      expect(html).not.toContain("/tests/m6");
       expect(html).toContain("Also tested: Maths.");
-      const maths = page({ tests: many });
-      expect(maths.match(/data-testid="test-result"/g)).toHaveLength(5);
-      expect(maths).not.toContain("/tests/m1");
       expect(html).toContain("See all practice tests");
     });
 

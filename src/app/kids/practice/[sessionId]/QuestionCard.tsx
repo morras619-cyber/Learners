@@ -11,13 +11,17 @@ import { ExplainFirst } from "@/components/kids/ExplainFirst";
 import { intoView, startHere, useNewQuestion } from "@/components/kids/into-view";
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
+import { TutorDo } from "@/components/kids/TutorDo";
+import { WordTutor } from "@/components/kids/WordTutor";
 import { workedSteps } from "@/components/kids/worked-steps";
 import { messagesFor } from "@/i18n";
 import { questionCalmFor } from "@/i18n/question-calm";
 import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/session";
+import type { HandsOn } from "@/practice/how-to/act";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
-import { answerAction, helpAction, tutorExampleAction } from "../actions";
+import type { WordLessonView } from "@/practice/words/open";
+import { answerAction, helpAction, tutorExampleAction, wordLessonAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
 import type { TapView } from "@/questions/formats";
 import { TapAnswer } from "./TapAnswer";
@@ -59,6 +63,8 @@ type Props = {
   help?: HelpView | null;
   /** The server made this round a moment ago (its first question was never seen before). */
   justStarted?: boolean;
+  /** A draft strategy lesson fits the question on screen (src/practice/words). */
+  wordLesson?: boolean;
 };
 
 /** The question on screen: the round's own, or a twin during help. */
@@ -78,7 +84,14 @@ type Done = {
   finished: boolean;
 };
 
-type Lesson = { heading: string; prompt: string; steps: Step[] };
+type Lesson = {
+  heading: string;
+  prompt: string;
+  steps: Step[];
+  another?: Step[];
+  onesHeading?: string;
+  handsOn?: HandsOn;
+};
 
 type Feedback = Extract<AnswerResult, { ok: true }>;
 
@@ -177,7 +190,19 @@ export function QuestionCard(props: Props) {
   const calm = questionCalmFor(props.language);
   const notes = look && calmChoices(choices);
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  // How to start, from the lesson the child has just worked through ("Start with the ones.").
+  const [firstMove, setFirstMove] = useState<string | null>(null);
+  const firstMoveRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (!firstMove) return;
+    firstMoveRef.current?.focus({ preventScroll: true });
+    firstMoveRef.current?.scrollIntoView({ block: "center" });
+  }, [firstMove]);
   const [hintOpen, setHintOpen] = useState(false);
+  // Hand-written questions: a lesson about this kind of task. The hint stays the first, small step.
+  const [hasWordLesson, setHasWordLesson] = useState(!!props.wordLesson);
+  const [wordLesson, setWordLesson] = useState<WordLessonView | null>(null);
+  const [hintSeen, setHintSeen] = useState(false);
   // Unknown counts as "with a hint", until the note in this tab says what happened.
   const hintUsed = useRef(true);
   useEffect(() => {
@@ -207,6 +232,7 @@ export function QuestionCard(props: Props) {
   const openedFrom = useRef<Element | null>(null);
   function closeLesson() {
     setLesson(null);
+    setWordLesson(null);
     const from = openedFrom.current;
     if (look) (from instanceof HTMLButtonElement ? from : start.current)?.focus();
   }
@@ -216,7 +242,15 @@ export function QuestionCard(props: Props) {
     openedFrom.current = document.activeElement;
     lessonSend.send(async () => {
       const ex = await tutorExampleAction(sessionId);
-      if (ex) setLesson({ heading: m.tutorUi.example, prompt: ex.prompt, steps: ex.steps });
+      if (ex) setLesson({ heading: m.tutorUi.example, ...ex });
+    });
+  }
+  function showWordLesson() {
+    openedFrom.current = document.activeElement;
+    lessonSend.send(async () => {
+      const found = await wordLessonAction(sessionId);
+      if (found) setWordLesson(found);
+      else setHasWordLesson(false);
     });
   }
   const opened = useRef(false);
@@ -229,9 +263,19 @@ export function QuestionCard(props: Props) {
   }, [startWithTutor]);
 
   /** After answering: the tutor works through THIS question (or the first one, before a twin). */
-  function showOwn(f: { tutor: Step[] | null }, forPrompt = prompt) {
+  function showOwn(
+    f: { tutor: Step[] | null; onesHeading?: string; handsOn?: HandsOn },
+    forPrompt = prompt,
+  ) {
     openedFrom.current = document.activeElement;
-    if (f.tutor) setLesson({ heading: m.tutorUi.yourQuestion, prompt: forPrompt, steps: f.tutor });
+    if (f.tutor)
+      setLesson({
+        heading: m.tutorUi.yourQuestion,
+        prompt: forPrompt,
+        steps: f.tutor,
+        onesHeading: f.onesHeading,
+        handsOn: f.handsOn,
+      });
   }
 
   const doneRight = done?.outcome === "got_it" || done?.outcome === "twin_right";
@@ -250,15 +294,17 @@ export function QuestionCard(props: Props) {
             : "thinking";
 
   /** Stage 49a: show the next help step (a fresh try). */
-  function openHelp(h: HelpView) {
+  function openHelp(h: HelpView, twinLesson = false) {
+    if (h.step === "twin") setHasWordLesson(twinLesson);
     setHelp(h);
+    setFirstMove(null);
     setTyped("");
     setHintOpen(false);
     setTryKey((k) => k + 1);
     if (h.step === "twin") setQ(h.twin);
   }
 
-  function handleHelp(r: HelpResult, resend: boolean) {
+  function handleHelp(r: HelpResult & { twinLesson?: boolean }, resend: boolean) {
     if (!r.ok) {
       if (r.reason === "not_a_number") setMessage(t.typeANumber);
       else if (r.reason === "cannot_mark") setMessage(t.finishFirst);
@@ -271,7 +317,7 @@ export function QuestionCard(props: Props) {
     }
     if (r.outcome === "twin" && r.help) {
       playTryAgain();
-      openHelp(r.help);
+      openHelp(r.help, r.twinLesson);
       return;
     }
     setHelp(null);
@@ -303,7 +349,7 @@ export function QuestionCard(props: Props) {
       if (r.ok && r.help) {
         // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
         playTryAgain();
-        openHelp(r.help);
+        openHelp(r.help, r.twinLesson);
       } else if (r.ok) {
         nextIsNew();
         setFeedback(r);
@@ -344,6 +390,18 @@ export function QuestionCard(props: Props) {
     setTyped((t) => (key === "delete" ? t.slice(0, -1) : t.length < 7 ? t + key : t));
   }
 
+  const wordLessonButton = hasWordLesson && !props.noHints && (
+    <button
+      type="button"
+      onClick={showWordLesson}
+      disabled={loadingLesson}
+      data-testid="word-lesson"
+      className="mx-auto mt-3 flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95 disabled:opacity-60"
+    >
+      <BulbIcon className="h-8 w-8" /> {m.tutorUi.showMeHow}
+    </button>
+  );
+
   /** Why, after the answer. Calm: never the answer twice, and Grades 1-3 only read their praise. */
   const how = (e: { correctAnswer: string; workedStep: string }, right: boolean) =>
     !look
@@ -373,6 +431,7 @@ export function QuestionCard(props: Props) {
               hintUsed.current = true;
               keepHintNote(tabStore(), sessionId, index, true);
               setHintOpen((o) => !o);
+              setHintSeen(true);
             }}
             className={
               look?.help ??
@@ -382,13 +441,14 @@ export function QuestionCard(props: Props) {
             <BulbIcon className="h-8 w-8" /> {t.hint}
           </button>
           {hintOpen && (
-            <p
-              data-testid="hint"
+            <div
               ref={look ? intoView : undefined}
               className="w-full scroll-my-4 rounded-[20px] bg-[#fff8e1] p-3 text-center text-xl font-semibold text-[#5c4300] ring-1 ring-[#ffc83d]"
             >
-              {q.tap.hint}
-            </p>
+              {/* "Use your clue" has the hint in it: never the same words twice on one screen. */}
+              {!wordLesson?.own && <p data-testid="hint">{q.tap.hint}</p>}
+              {wordLessonButton}
+            </div>
           )}
         </div>
       )}
@@ -564,11 +624,13 @@ export function QuestionCard(props: Props) {
         >
           <p className="text-2xl font-extrabold">{h.notQuite}</p>
           {help.given && <p className="mt-1">{h.youSaid(help.given)}</p>}
-          {help.hint && (
+          {/* The hint they have just read is not said again when there is a real lesson. */}
+          {help.hint && !(hasWordLesson && hintSeen) && !wordLesson?.own && (
             <p data-testid="hint" className="mt-2 flex items-center justify-center gap-2">
               <BulbIcon className="h-8 w-8 shrink-0" /> {help.hint}
             </p>
           )}
+          {wordLessonButton}
           {help.canShowExample && !props.noHints && (
             <button
               type="button"
@@ -580,6 +642,17 @@ export function QuestionCard(props: Props) {
             </button>
           )}
         </div>
+      )}
+
+      {answering && firstMove && (
+        <p
+          ref={firstMoveRef}
+          tabIndex={-1}
+          data-testid="first-move"
+          className="flex w-full items-center gap-2 rounded-[20px] bg-[#fff8e1] px-4 py-2 text-left text-lg font-bold text-[#5c4300] outline-none"
+        >
+          <BulbIcon className="h-7 w-7 shrink-0" /> <span>{firstMove}</span>
+        </p>
       )}
 
       {/* Calm: said once, on the first question after opening or carrying on. */}
@@ -832,11 +905,29 @@ export function QuestionCard(props: Props) {
       {/* Calm: only said when an answer could not be sent (AnswerWait). */}
       {!look && <SavedNote text={t.progressSaved} />}
 
-      {lesson && (
+      {lesson?.handsOn && (
+        <TutorDo
+          {...lesson}
+          handsOn={lesson.handsOn}
+          own={prompt}
+          buddy={buddy}
+          language={props.language}
+          onClose={(last) => {
+            closeLesson();
+            if (last) setFirstMove(last);
+          }}
+        />
+      )}
+      {wordLesson && (
+        <WordTutor lesson={wordLesson} language={props.language} onClose={closeLesson} />
+      )}
+      {lesson && !lesson.handsOn && (
         <Tutor
           heading={lesson.heading}
           prompt={lesson.prompt}
           steps={lesson.steps}
+          another={lesson.another}
+          onesHeading={lesson.onesHeading}
           buddy={buddy}
           language={props.language}
           onClose={closeLesson}

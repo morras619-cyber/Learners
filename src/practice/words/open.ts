@@ -1,0 +1,201 @@
+/**
+ * "Show me how" for hand-written questions (DRAFT): which lesson, for whom, and what is recorded.
+ *
+ * The same rules as the maths example in ../session.ts (tutorExample), on the same plan fields:
+ * - only this child's own practice round, and never a round without hints (memory and mastery);
+ * - before the first answer the question is recorded in `exampleBefore`, so that answer is
+ *   supported, not independent (src/learning/independence.ts). It is recorded BEFORE the lesson
+ *   leaves the server;
+ * - during help after a mistake it is recorded with the open help step. A try after help never
+ *   counts as the child's own, whatever is recorded;
+ * - on the new question after help (the twin) the try is already recorded as "after an explanation".
+ * With drafts off there are no lessons at all, and nothing here is stored about what a child taps.
+ */
+import { z } from "zod";
+import type { Db } from "@/db/client";
+import type { Prisma } from "@/generated/prisma/client";
+import type { MarkKey, TapView } from "@/questions/formats";
+import { shuffle, type Rng } from "../numbers";
+import { lessonsFor, wordLesson } from "./choose";
+import type { Ask } from "./kinds";
+import type { Card, Judge, WordStep } from "./lesson";
+
+type Item = { questionId: string; tap?: TapView; mark?: MarkKey; prompt?: string; answer?: string };
+type Plan = {
+  items: Item[];
+  noHints?: boolean;
+  exampleBefore?: number[];
+  pending?: { index: number; step: "again" | "twin"; exampleShown?: boolean; twin?: Item };
+};
+
+/** A card as the screen gets it. `place`: its turn in an "order" step, null when it is not used. */
+export type CardView = Card & { place: number | null };
+export type StepView = Omit<WordStep, "act"> & {
+  act?: CardAct | Judge;
+};
+export type CardAct = { kind: "try" | "text" | "order"; frame?: string; cards: CardView[] };
+export type WordLessonView = {
+  language: "en" | "af";
+  prompt: string;
+  /** Made from the child's own question and hint, not an example. */
+  own?: true;
+  steps: StepView[];
+  another?: StepView[];
+};
+
+/** What the rules of kinds.ts need, from the question as this child has it. */
+function askOf(item: Item, subject: string, grade: number): Ask | null {
+  const { tap, mark } = item;
+  if (!tap || !mark) return null;
+  const text = new Map(tap.options.map((o) => [o.key, o.text]));
+  const right =
+    tap.format === "order" || tap.format === "match"
+      ? []
+      : (Array.isArray(mark.answer) ? mark.answer : [String(mark.answer)]).map((k) =>
+          tap.format === "true_false" ? k : (text.get(k) ?? k),
+        );
+  return {
+    subject,
+    grade,
+    language: tap.language ?? "en",
+    format: tap.format,
+    prompt: tap.prompt,
+    options: tap.format === "true_false" ? [] : tap.options.map((o) => o.text),
+    right,
+    ...(tap.passage && { passage: tap.passage.text }),
+    ...(tap.targets && { targets: tap.targets.map((t) => t.text) }),
+    pictures: tap.options.map((o) => o.emoji),
+    hideWords: tap.showWords === false,
+    ...(tap.picture && { picture: tap.picture.emoji }),
+    hint: tap.hint,
+  };
+}
+
+/** The question this child has in front of them, where a lesson may help. */
+async function current(db: Db, learnerId: string, sessionId: string) {
+  if (!z.uuid().safeParse(sessionId).success) return null;
+  const s = await db.practiceSession.findFirst({
+    where: { id: sessionId, learnerProfileId: learnerId, kind: "practice" },
+    select: { id: true, plan: true, completedAt: true, _count: { select: { attempts: true } } },
+  });
+  if (!s) return null;
+  // A copy, so that a change to the plan never changes the stored version read with it.
+  const plan = structuredClone(s.plan) as unknown as Plan;
+  if (plan.noHints || (s.completedAt && !plan.pending)) return null;
+  const index = plan.pending?.index ?? s._count.attempts;
+  const item = plan.pending?.step === "twin" ? plan.pending.twin : plan.items[index];
+  if (!item?.tap) return null;
+  const question = await db.question.findUnique({
+    where: { id: item.questionId },
+    select: {
+      objective: {
+        select: {
+          topic: {
+            select: { grade: { select: { number: true } }, subject: { select: { code: true } } },
+          },
+        },
+      },
+    },
+  });
+  const topic = question?.objective.topic;
+  const ask = topic && askOf(item, topic.subject.code, topic.grade.number);
+  return ask ? { s, plan, index, ask } : null;
+}
+
+/** Is there a lesson for the question on the screen? Records nothing. */
+export async function wordLessonOffered(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  opts: { drafts: boolean },
+): Promise<boolean> {
+  if (!opts.drafts) return false;
+  const now = await current(db, learnerId, sessionId);
+  return !!now && lessonsFor(now.ask).length > 0;
+}
+
+/**
+ * No screen holds only a sentence. "Now you" stands beside the child's own question; a step in
+ * between keeps what the child has just found; a first step shows the example's question.
+ */
+export function withBoard(steps: WordStep[], example: string, q: Ask): WordStep[] {
+  let seen = [example];
+  return steps.map((step, i) => {
+    if (step.act?.kind === "judge" || step.emoji) return step;
+    if (step.act) seen = step.act.cards.filter((c) => c.fits).map((c) => c.text);
+    else if (step.show) seen = step.show;
+    else if (i === steps.length - 1 && i > 0 && q.prompt.length <= 160)
+      return { ...step, show: [q.prompt], ...(q.picture && { emoji: q.picture }) };
+    else return { ...step, show: seen };
+    return step;
+  });
+}
+
+function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
+  return steps.map(({ act, ...step }) => {
+    if (!act) return step;
+    if (act.kind === "judge") return { ...step, act };
+    let turn = 0;
+    const cards = act.cards.map((c) => ({
+      ...c,
+      place: act.kind === "order" && c.fits ? turn++ : null,
+    }));
+    if (act.kind !== "order") return { ...step, act: { ...act, cards } };
+    // "Put in order" never starts in the right order.
+    let shown = shuffle(rng, cards);
+    for (let i = 0; i < 20 && shown[0].place === 0; i++) shown = shuffle(rng, cards);
+    return { ...step, act: { ...act, cards: shown } };
+  });
+}
+
+/** Opens the lesson: records that the child had help, then gives it. Null: nothing to show. */
+export async function openWordLesson(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+  opts: { drafts: boolean; rng?: Rng },
+): Promise<WordLessonView | null> {
+  if (!opts.drafts) return null;
+  const rng = opts.rng ?? Math.random;
+  for (let tries = 0; tries < 5; tries++) {
+    const now = await current(db, learnerId, sessionId);
+    const lesson = now && wordLesson(now.ask, rng);
+    if (!now || !lesson) return null;
+    if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again
+    return {
+      language: now.ask.language,
+      prompt: lesson.prompt,
+      ...(lesson.kind === "clue" && { own: true as const }),
+      steps: screenSteps(withBoard(lesson.steps, lesson.prompt, now.ask), rng),
+      ...(lesson.another && {
+        another: screenSteps(withBoard(lesson.another, lesson.prompt, now.ask), rng),
+      }),
+    };
+  }
+  return null;
+}
+
+/** False when the round changed since it was read (then nothing is written). */
+async function recordHelp(
+  db: Db,
+  { s, plan, index }: NonNullable<Awaited<ReturnType<typeof current>>>,
+): Promise<boolean> {
+  if (plan.pending?.step === "twin") return true;
+  if (plan.pending) {
+    if (plan.pending.exampleShown) return true;
+    plan.pending.exampleShown = true;
+  } else {
+    if (plan.exampleBefore?.includes(index)) return true;
+    plan.exampleBefore = [...(plan.exampleBefore ?? []), index];
+  }
+  // Written only if neither the plan nor the number of answers changed in between: an answer that
+  // arrives at the same moment never leaves the next question without its record.
+  const changed = await db.$executeRaw`
+    UPDATE app.practice_sessions
+    SET plan = ${JSON.stringify(plan)}::jsonb
+    WHERE id = ${s.id}::uuid
+      AND plan = ${JSON.stringify(s.plan satisfies Prisma.JsonValue)}::jsonb
+      AND (SELECT count(*) FROM app.attempts a WHERE a."practiceSessionId" = ${s.id}::uuid)
+          = ${s._count.attempts}`;
+  return changed === 1;
+}

@@ -16,7 +16,7 @@ export function MissionsSwitch({
   childId: string;
   nickname: string;
   on: boolean;
-  from: "missions" | "plan" | "progress";
+  from: "missions" | "plan" | "progress" | "settings";
   language?: Language;
 }) {
   const own = getConfig().intelligentHome ? parentWords(language).suggestions : null;

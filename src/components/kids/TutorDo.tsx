@@ -1,0 +1,429 @@
+"use client";
+
+/**
+ * "Show me how", where the child does the steps: I show you, we do it together, you try. The same
+ * steps and pictures as Tutor.tsx; src/practice/how-to/act.ts works out what can be done at each
+ * step. Shown only where draft lessons may be shown; else Tutor.tsx stays as it was.
+ *
+ * Nothing a child does here is sent, stored or marked. There is always a way on: "Show me" does the
+ * step for the child, and after a second wrong tap the lesson shows and explains it.
+ *
+ * Grades 1 to 3: bigger things, fewer words, one question. Grade 7: no character, a thing is done
+ * once and not piece by piece, and the hand that points waits.
+ */
+import { useEffect, useMemo, useRef, useState } from "react";
+import { messagesFor } from "@/i18n";
+import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
+import { howToMessagesFor } from "@/i18n/how-to";
+import { formatNumber as f } from "@/practice/numbers";
+import { placeShortOf } from "@/practice/place-names";
+import { actsFor, blocksOf, type Act, type HandsOn, type Pic } from "@/practice/how-to/act";
+import type { Step } from "@/practice/tutor";
+import { Buddy } from "./Buddy";
+import { describeScene } from "./scene-words";
+import type { TutorBuddy } from "./Tutor";
+import { AnswerKeys, Picture } from "./TutorPics";
+import { ArrowLeft, ArrowRight, Close } from "./icons";
+import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
+
+/** The rest of a long count goes by itself, slowly enough to follow. */
+const NEXT_FRAME_MS = 420;
+
+export function describePic(pic: Pic, language: string, sayOnes: boolean): string {
+  const p = doItMessagesFor(language).picture;
+  const inBlocks = (b: { hundreds: number; tens: number; ones: number }) =>
+    p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
+  switch (pic.kind) {
+    case "sharing":
+      return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
+    case "grouping": {
+      const done = Math.min(pic.total, pic.made * pic.size);
+      const loose = pic.total - done;
+      const groups = describeScene({ kind: "groups", total: done, size: pic.size }, language);
+      return [pic.made > 0 ? groups : "", loose > 0 ? p.dots(f(loose)) : ""].join(" ").trim();
+    }
+    case "blocks":
+      return `${pic.text}. ${inBlocks(pic.blocks)}`;
+    case "areaGap":
+      return "";
+    default: {
+      const blocks = blocksOf(pic);
+      const words = describeScene(pic, language, sayOnes).replace(
+        /□/g,
+        howToMessagesFor(language).picture.gap,
+      );
+      return blocks ? `${words}. ${inBlocks(blocks)}` : words;
+    }
+  }
+}
+
+/** What the child is asked to do, in one short line. */
+export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessages): string {
+  if (act.kind === "tap") return words.tap[act.ask](act.n ?? "");
+  const q = act.question;
+  switch (act.ask) {
+    case "box":
+      return q
+        ? q.includes("□")
+          ? `${q.replace(/ /g, "\u00a0")} ${words.pick.box}`
+          : q
+        : words.pick.box;
+    case "near":
+      return words.pick.near(q ?? "");
+    case "digit":
+      return `${q} ${words.tapIt}`;
+    case "find":
+      return q ? `${q} ${words.tapIt}` : words.pick.find;
+    default:
+      return words.pick[act.ask];
+  }
+}
+
+type Props = {
+  heading: string;
+  prompt: string;
+  steps: Step[];
+  another?: Step[];
+  onesHeading?: string;
+  buddy: TutorBuddy;
+  language: string;
+  handsOn: HandsOn;
+  /** The child's question on the screen behind, shown again at "Now you". */
+  own?: string;
+  /** `last`: the closing line, when the child went through the whole lesson. */
+  onClose: (last?: string) => void;
+};
+
+export function TutorDo(props: Props) {
+  const { heading, prompt, another, onesHeading, buddy, language, handsOn, own, onClose } = props;
+  const m = messagesFor(language);
+  const ui = m.tutorUi;
+  const howTo = howToMessagesFor(language);
+  const words = doItMessagesFor(language);
+  const { grade } = handsOn;
+  const young = grade <= 3;
+  const older = grade >= 7;
+
+  const [second, setSecond] = useState(false);
+  const steps = second && another ? another : props.steps;
+  const yours = another !== undefined;
+  const acts = useMemo(
+    // The second way works out the same example: its answers are known, so it only acts out.
+    () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
+    [steps, grade, handsOn.ask, second, yours],
+  );
+  const [i, setI] = useState(0);
+  const [done, setDone] = useState<number[]>([]);
+  const [frame, setFrame] = useState(0);
+  const [running, setRunning] = useState(false);
+  const [tried, setTried] = useState<number[]>([]);
+
+  const step = steps[i];
+  const last = i === steps.length - 1;
+  const act = acts[i];
+  const todo = act && act.kind !== "look" && !done.includes(i) ? act : null;
+  const mine =
+    yours &&
+    (last ||
+      (step.scene.kind === "lines" &&
+        step.scene.lines.length === 1 &&
+        step.scene.lines[0][0]?.text === own));
+  const empty = step.scene.kind === "lines" && step.scene.lines.length === 0;
+  const final: Pic = !act
+    ? step.scene
+    : act.kind === "look"
+      ? act.pic
+      : act.kind === "tap"
+        ? act.frames[act.frames.length - 1]
+        : act.after;
+  const pic = !todo ? final : todo.kind === "tap" ? todo.frames[frame] : todo.pic;
+  const wrong = todo?.kind === "pick" ? todo.options[tried[tried.length - 1]] : undefined;
+  const say = !todo
+    ? step.say
+    : wrong?.why
+      ? words.why[wrong.why](wrong.n ?? "", wrong.m ?? "")
+      : askWords(todo, words);
+  const headings = [...placeShortOf(m)];
+  if (onesHeading) headings[0] = onesHeading;
+  const first = acts.findIndex((a) => a && a.kind !== "look");
+  const part = mine ? words.you : first >= 0 && i >= first ? words.together : words.watch;
+
+  const card = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const doing = todo !== null;
+  // The keyboard goes where the work is: the place to tap, then "Next".
+  useEffect(() => {
+    if (!doing) nextRef.current?.focus({ preventScroll: true });
+    else
+      card.current
+        ?.querySelector<HTMLButtonElement>("[data-act]:not(:disabled)")
+        ?.focus({ preventScroll: true });
+  }, [i, doing, second, tried.length, frame]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const finish = () => {
+    setRunning(false);
+    setDone((d) => [...d, i]);
+  };
+  const frames = todo?.kind === "tap" ? todo.frames.length - 1 : 0;
+  useEffect(() => {
+    if (!running) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t = window.setTimeout(
+      () => {
+        if (still || frame + 1 >= frames) finish();
+        else setFrame(frame + 1);
+      },
+      still ? 0 : NEXT_FRAME_MS,
+    );
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one timer per frame
+  }, [running, frame, frames]);
+
+  function go(to: number, way = second) {
+    setSecond(way);
+    setI(to);
+    setFrame(0);
+    setTried([]);
+    setRunning(false);
+  }
+  function restart(way: boolean) {
+    setDone([]);
+    go(0, way);
+  }
+  function tap() {
+    if (todo?.kind !== "tap" || running) return;
+    if (frame + 1 >= frames) finish();
+    else {
+      setFrame(frame + 1);
+      if (frame + 1 >= todo.taps) setRunning(true);
+    }
+  }
+  function choose(k: number) {
+    if (todo?.kind !== "pick") return;
+    if (k === todo.right) {
+      finish();
+      // The next step says why: go straight to it.
+      if (todo.ask === "digit") go(i + 1);
+    } else if (tried.length >= 1) {
+      finish(); // a second wrong tap: show it, and the step explains
+      if (todo.ask === "digit") go(i + 1);
+    } else setTried([...tried, k]);
+  }
+  function showMe() {
+    if (todo?.kind === "tap") setRunning(true);
+    else if (todo) {
+      finish();
+      if (todo.ask === "digit") go(i + 1);
+    }
+  }
+
+  const picture = empty ? "" : describePic(pic, language, onesHeading !== undefined);
+  const keys = act?.kind === "pick" && !act.spots ? act : null;
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tutor-title"
+      data-testid="tutor-do"
+      data-band={young ? "young" : older ? "older" : "middle"}
+      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-[#0b3f3b]/60"
+    >
+      <div
+        ref={card}
+        className={`flex min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+      >
+        <div className="bg-brand-teal flex items-start gap-2 px-4 py-2 text-white">
+          <h2 id="tutor-title" className="min-w-0 flex-1 text-left">
+            <span className="block text-base font-bold text-white/85">
+              <span className="sr-only">{ui.title} </span>
+              {mine ? ui.yourQuestion : heading}
+              <span className="sr-only">: </span>
+            </span>
+            <span
+              className={`block leading-snug font-extrabold whitespace-pre-line ${
+                prompt.length > 60 ? "text-lg" : "text-2xl"
+              }`}
+            >
+              {/* The board shows the question itself at "Now you". */}
+              <FractionText text={mine ? "" : prompt} />
+            </span>
+          </h2>
+          <button
+            type="button"
+            onClick={() => onClose()}
+            aria-label={ui.close}
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 active:bg-white/20"
+          >
+            <Close className="h-6 w-6" />
+          </button>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-2.5 px-3 pt-2 pb-3">
+          <div className="flex items-center gap-3">
+            <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
+              {part}
+            </p>
+            <div className="flex h-2 flex-1 gap-1" aria-hidden>
+              {steps.map((_, k) => (
+                <span
+                  key={k}
+                  className={`flex-1 rounded-full ${k <= i ? "bg-brand-teal" : "bg-[#e0dacb]"}`}
+                />
+              ))}
+            </div>
+            <p className="sr-only" data-testid="tutor-step">
+              {ui.stepOf(i + 1, steps.length)}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1">
+            {/* One character: the lion shows, and at "Now you" the child's own animal takes over. */}
+            {!older &&
+              (mine && buddy.avatarKey !== "lion" ? (
+                <Buddy {...buddy} mood="happy" size="sm" />
+              ) : (
+                <Mascot className="h-14 w-14 shrink-0" />
+              ))}
+            <div aria-live="polite" aria-atomic className="min-w-0 flex-1">
+              <p
+                key={`${second}-${i}-${doing}-${tried.length}`}
+                data-testid="tutor-says"
+                data-state={wrong ? "look-again" : doing ? "ask" : "say"}
+                className={`relative text-left font-bold text-[#1b2540] ${
+                  older
+                    ? "border-brand-teal border-l-4 bg-white px-3 py-2 text-xl"
+                    : `tutor-pop rounded-[22px] bg-white p-3 ${say.length > (mine ? 60 : 75) ? "text-lg" : young ? "text-2xl" : "text-xl"} leading-snug ring-1 ${SOFT_SHADOW} ${
+                        wrong ? "ring-[#ffc83d]" : "ring-black/5"
+                      }`
+                }`}
+              >
+                <FractionText text={say} />
+              </p>
+              {picture && (
+                <p className="sr-only" data-testid="tutor-picture-words">
+                  {picture}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <div
+            key={`${second}-${i}`}
+            data-testid="tutor-scene"
+            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 ${
+              older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
+            }`}
+          >
+            {empty ? (
+              mine && own ? (
+                <p
+                  className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-2xl" : "text-4xl"}`}
+                >
+                  <FractionText text={own} />
+                </p>
+              ) : (
+                <p aria-hidden className="px-3 text-center text-3xl font-extrabold text-[#1b2540]">
+                  <FractionText text={prompt} />
+                </p>
+              )
+            ) : (
+              <Picture
+                pic={pic}
+                last={final}
+                headings={headings}
+                language={language}
+                big={young}
+                hit={
+                  todo?.kind === "tap" && !running
+                    ? { ask: todo.ask, label: askWords(todo, words), onTap: tap }
+                    : undefined
+                }
+                spots={
+                  todo?.kind === "pick" && todo.spots
+                    ? { labels: todo.options.map((o) => o.text), tried, onPick: choose }
+                    : undefined
+                }
+              />
+            )}
+          </div>
+
+          {keys && (
+            <AnswerKeys
+              options={keys.options.map((o) => o.text)}
+              tried={tried}
+              right={todo ? null : keys.right}
+              onPick={choose}
+              label={words.choose}
+            />
+          )}
+
+          {last && another && !doing && (
+            <button type="button" onClick={() => restart(!second)} className={BTN_QUIET}>
+              {second ? howTo.firstWay : howTo.anotherWay}
+            </button>
+          )}
+
+          <div className="flex gap-3">
+            {last && !doing ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => restart(second)}
+                  className={`${BTN_QUIET} flex-1`}
+                >
+                  {ui.again}
+                </button>
+                <button
+                  ref={nextRef}
+                  type="button"
+                  onClick={() => onClose(mine ? step.say : undefined)}
+                  className={`${BTN_DONE} flex-1 px-2! whitespace-nowrap`}
+                >
+                  {ui.done}
+                </button>
+              </>
+            ) : (
+              <>
+                {i > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => go(i - 1)}
+                    aria-label={ui.back}
+                    className={`${BTN_QUIET} w-16! shrink-0 px-0!`}
+                  >
+                    <ArrowLeft className="h-7 w-7" />
+                  </button>
+                )}
+                {doing ? (
+                  <button
+                    type="button"
+                    onClick={showMe}
+                    disabled={running}
+                    data-testid="act-show-me"
+                    className={BTN_QUIET}
+                  >
+                    {words.showMe}
+                  </button>
+                ) : (
+                  <button
+                    ref={nextRef}
+                    type="button"
+                    onClick={() => go(i + 1)}
+                    className={`${BTN_PRIMARY} whitespace-nowrap`}
+                  >
+                    {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

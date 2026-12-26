@@ -124,7 +124,7 @@ const NEXT = [
 ];
 const YOU_CAN = ["count kind", "kind title", "kind"];
 /** On the child's own page a request also says how the teaching stands. */
-const ASKED = [...YOU_CAN, "kind status title"];
+const ASKED = [...YOU_CAN, "kind status title", "kind status teacher title", "kind teacher title"];
 const EVENT = "child day done endTime id kind startTime subjectName title topics weekly";
 const COMING = "childId day eventId kind ready subjectName title topics";
 const TOPIC = "id practise readiness title";

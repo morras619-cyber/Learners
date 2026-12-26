@@ -102,6 +102,7 @@ describe.each([
       );
     for (const you of [
       { kind: "asked", title: "Division" },
+      { kind: "asked", title: "Division", teacher: true },
       { kind: "check_answers", count: 1 },
       { kind: "check_answers", count: 3 },
       { kind: "try_together", title: "Division" },

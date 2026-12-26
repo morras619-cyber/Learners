@@ -36,6 +36,7 @@ import { getChild } from "@/lib/learners";
 import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
+import { tellApart } from "./tell-apart";
 
 /** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
 export const GROUPS = ["alone", "learning", "needs", "unknown"] as const;
@@ -135,7 +136,8 @@ export type Next =
 /** What the parent can do: a real request first, then an optional idea, else nothing. */
 export type YouCan =
   /** `status`: where the teaching stands, in the journey's own words. */
-  | { kind: "asked"; title: string; status?: string }
+  /** `teacher`: we ask for a chat with the teacher, not for help at home (box.update.request). */
+  | { kind: "asked"; title: string; status?: string; teacher?: true }
   | { kind: "check_answers"; count: number }
   | { kind: "try_together"; title: string }
   | { kind: "chat" }
@@ -414,6 +416,11 @@ export async function parentProgress(
         id: true,
         title: true,
         status: true,
+        weeks: true,
+        term: { select: { number: true } },
+        subject: {
+          select: { name: true, names: { where: { language: "af" }, select: { name: true } } },
+        },
         names: {
           where: { language: "af", status: { in: visibleStatuses(o.allowDraftContent) } },
           select: { title: true, status: true },
@@ -431,10 +438,18 @@ export async function parentProgress(
         })
       : null,
   ]);
-  const topicName = (id: string) => {
-    const t = topics.find((x) => x.id === id);
-    return (af ? t?.names[0]?.title : null) ?? t?.title ?? "";
-  };
+  // A name that stands in more than one term says which one it is.
+  const topicNames = tellApart(
+    topics.map((t) => ({
+      id: t.id,
+      title: (af ? t.names[0]?.title : null) ?? t.title,
+      subject: (af ? t.subject.names[0]?.name : null) ?? t.subject.name,
+      term: t.term.number,
+      weeks: t.weeks,
+    })),
+    o.language,
+  );
+  const topicName = (id: string) => topicNames.get(id) ?? "";
   const skillName = (s: { code: string; name: string; childNameAf: string }) =>
     af ? skillNameAf(s.code, s.childNameAf) : s.name;
 
@@ -680,8 +695,18 @@ export function requests(boxes: Boxes, toCheck: number): YouCan[] {
   const asked = boxes.filter(({ box }) => (box.update ? box.update.request : box.view.parentAsked));
   return [
     ...asked
-      .filter((b, i) => asked.findIndex((x) => x.title === b.title) === i)
-      .map(({ title, box }) => ({ kind: "asked" as const, title, status: box.view.status })),
+      .filter(
+        (b, i) =>
+          asked.findIndex(
+            (x) => x.title === b.title && !!x.box.update?.request === !!b.box.update?.request,
+          ) === i,
+      )
+      .map(({ title, box }) => ({
+        kind: "asked" as const,
+        title,
+        status: box.view.status,
+        ...(box.update?.request && { teacher: true as const }),
+      })),
     ...(toCheck > 0 ? [{ kind: "check_answers" as const, count: toCheck }] : []),
   ];
 }
