@@ -68,6 +68,7 @@ import { howToOperations } from "./operations";
 import { howToAngle } from "./angles";
 import { howToLines } from "./lines";
 import { howToSummary } from "./summary";
+import { howToSurface, howToVolume } from "./boxes";
 
 const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "order-numbers": howToOrder,
@@ -143,6 +144,8 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   // The tenth set: what Grade 7 had no lesson for yet, the biggest kinds first.
   "name-lines": howToLines,
   "data-summary": howToSummary,
+  volume: howToVolume,
+  "surface-area": howToSurface,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

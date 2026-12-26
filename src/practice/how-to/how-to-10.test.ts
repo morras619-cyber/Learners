@@ -256,3 +256,169 @@ describe("data-summary", () => {
     expect(met.order).toBeGreaterThan(0);
   });
 });
+
+// ---------- Boxes ----------
+
+/** The numbers of a prompt or a sum, in order. */
+const numbersOf = (t: string) =>
+  [...plain(t).matchAll(/\d+(?: \d{3})*/g)].map((x) => Number(x[0].replace(/ /g, "")));
+/** The points of a face as it is drawn, and how many lines run between its cubes each way. */
+const faceOf = (p: Part) => {
+  if (p.is !== "path") throw new Error("no face");
+  const [outline, ...lines] = p.d.split(/ (?=M)/);
+  const points = (d: string): P[] =>
+    [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  const [a, b, , d] = points(outline);
+  const u: P = [b[0] - a[0], b[1] - a[1]];
+  const v: P = [d[0] - a[0], d[1] - a[1]];
+  const alongU = lines.filter((x) => {
+    const [m, n] = points(x);
+    return Math.abs(n[0] - m[0] - u[0]) < 0.4 && Math.abs(n[1] - m[1] - u[1]) < 0.4;
+  }).length;
+  return { a, u, v, across: lines.length - alongU + 1, up: alongU + 1 };
+};
+const faces = (parts: Part[], ink: string) => parts.filter((p) => p.is === "path" && p.ink === ink);
+const sumsHold = (t: string) => {
+  for (const [, left, right] of plain(t).matchAll(/((?:\d[\d ]*[+×] )+\d[\d ]*) = (\d[\d ]*)/g)) {
+    const ns = numbersOf(left);
+    const is = left.includes("×") ? ns.reduce((a, b) => a * b, 1) : ns.reduce((a, b) => a + b, 0);
+    expect(is, t).toBe(numbersOf(right)[0]);
+  }
+};
+
+describe("volume", () => {
+  const TIMES = 20;
+
+  it("counted from the picture: the layers, the slices and the answer", () => {
+    let made = 0;
+    for (const { own, lesson, lang } of lessons("volume", TIMES)) {
+      made++;
+      const cubes = own.prompt === messagesFor(lang).mq.volumeCubes;
+      // The full box: the top layer lies on it, and there are as many layers as fronts.
+      const full = drawings(lesson.steps).at(-1)!;
+      const parts = faces(seen(full), "c");
+      const layers = parts.length / 3;
+      const top = faceOf(parts.at(-1)!);
+      const [l, w] = [top.across, top.up];
+      expect(l * w * layers).toBe(value(lesson.answer));
+      expect(faceOf(parts[0])).toMatchObject({ across: l, up: 1 });
+      if (!cubes) {
+        const [a, b, c] = numbersOf(lesson.prompt);
+        expect([l, w, layers]).toEqual([a, b, c]);
+        expect(lesson.prompt).not.toBe(own.prompt);
+      }
+      // The slices on the table: all of them, and no cube twice or left out.
+      const flat = faces(seen(drawings(lesson.another).at(-1)!), "c").map(faceOf);
+      expect(flat).toHaveLength(w);
+      for (const x of flat) expect([x.across, x.up]).toEqual([l, layers]);
+      for (const [i, x] of flat.entries()) {
+        expect(x.a[0]).toBeGreaterThanOrEqual(0);
+        expect(x.a[0] + x.u[0]).toBeLessThanOrEqual(340);
+        expect(x.a[1] + x.v[1]).toBeLessThanOrEqual(188);
+        for (const y of flat.slice(0, i))
+          expect(
+            y.a[0] + y.u[0] <= x.a[0] || x.a[0] + x.u[0] <= y.a[0] || y.a[1] + y.v[1] <= x.a[1],
+          ).toBe(true);
+      }
+      // Two decisions in both ways; every wrong choice is wrong, and the replies are so.
+      const [layer, all] = choices(lesson.steps);
+      expect(value(good(layer))).toBe(l * w);
+      expect(value(good(all))).toBe(l * w * layers);
+      for (const o of [...layer.options, ...all.options].filter((x) => x.tip)) {
+        const tip = plain(o.tip!);
+        if (/adds two|twee sye/.test(tip)) {
+          expect(numbersOf(tip)).toEqual([l, w, w, l]);
+          expect(value(o.text)).toBe(l + w);
+        } else if (/front row|voorste ry/.test(tip)) expect(value(o.text)).toBe(l);
+        else if (/adds the layers|tel die lae/.test(tip)) {
+          expect(value(o.text)).toBe(l * w + layers);
+          expect(numbersOf(tip)).toEqual([l * w]);
+        } else {
+          expect(tip).toMatch(/only|net/);
+          expect(value(o.text)).toBe(numbersOf(tip)[0] * l * w);
+          expect(numbersOf(tip)[0]).toBeLessThan(layers);
+        }
+      }
+      const [see, sum] = choices(lesson.another);
+      // Cubes are hidden as soon as the box is two long, two wide and two high.
+      expect(Math.min(l, w, layers)).toBeGreaterThan(1);
+      expect(good(see)).toMatch(/^(No|Nee)$/);
+      expect(plain(good(sum))).toBe(`${w} × ${l * layers}`);
+      for (const o of sum.options.filter((x) => x.tip)) {
+        const [a, b] = numbersOf(o.text);
+        expect((o.text.includes("+") ? a + b : a * b) === l * w * layers).toBe(false);
+        if (/slices to cubes|snye by/.test(o.tip!)) expect(o.text).toContain("+");
+        else expect(a).toBe(w - 1);
+      }
+      const text = both(lesson).map(said).join("\n");
+      sumsHold(text);
+      if (cubes) expect(text).not.toContain("cm");
+      else expect(JSON.stringify(lesson)).toMatch(/"text":"\d+ × \d+ = \d+ cm³"/);
+    }
+    expect(made).toBeGreaterThan(asked("volume", TIMES) * 0.98);
+  });
+});
+
+describe("surface-area", () => {
+  const TIMES = 40;
+
+  it("worked out again from the three measurements, in both ways", () => {
+    let [made, cubed] = [0, 0];
+    for (const { own, lesson } of lessons("surface-area", TIMES)) {
+      made++;
+      const [l, w, h] = numbersOf(lesson.prompt.replace(/cm²/g, ""));
+      const cube = l === w && w === h;
+      cubed += cube ? 1 : 0;
+      const [a, b, c] = numbersOf(own.prompt.replace(/cm²/g, ""));
+      expect(cube, own.prompt).toBe(a === b && b === c);
+      const all = [l * w, l * h, w * h].reduce((x, y) => x + 2 * y, 0);
+      expect(value(lesson.answer)).toBe(all);
+
+      const [three, six] = choices(lesson.steps);
+      expect(good(three)).toMatch(/^(No|Nee)$/);
+      expect(value(good(six))).toBe(all);
+      for (const o of six.options.filter((x) => x.tip)) {
+        expect(value(o.text)).not.toBe(all);
+        if (/only 3|net 3/.test(o.tip!)) expect(value(o.text)).toBe(all / 2);
+        else expect(value(o.text)).toBe(numbersOf(o.tip!).reduce((x, y) => x * y, 1));
+      }
+      // Two faces of each colour, drawn to one scale.
+      const pairs = seen(drawings(lesson.steps).at(-1)!).filter((p) => p.is === "poly");
+      expect(pairs).toHaveLength(6);
+      const size = (p: Part) => {
+        const [x, y] = [0, 1].map((k) => (p.is === "poly" ? p.pts.map((q) => q[k]) : []));
+        return [Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)];
+      };
+      const one = size(pairs[0])[0] / l;
+      [
+        [l, h],
+        [w, h],
+        [l, w],
+      ].forEach((side, i) => {
+        for (const p of [pairs[2 * i], pairs[2 * i + 1]])
+          size(p).forEach((x, k) => expect(x / one).toBeCloseTo(side[k], 3));
+      });
+
+      const [strip, bare] = choices(lesson.another);
+      expect(plain(good(strip))).toBe(`${2 * (l + w)} × ${h}`);
+      for (const o of strip.options.filter((x) => x.tip)) {
+        const [x, y] = numbersOf(o.text);
+        expect(o.text.includes("+") ? x + y : x * y).not.toBe(2 * (l + w) * h);
+      }
+      expect(good(bare)).toMatch(/Top and bottom|Bo en onder/);
+      expect(bare.options).toHaveLength(3);
+      // The strip and the two lids are the whole picture at the end, and stay inside it.
+      const end = seen(drawings(lesson.another).at(-1)!).filter((p) => p.is === "poly");
+      expect(end).toHaveLength(6);
+      for (const p of end)
+        for (const [x, y] of p.is === "poly" ? p.pts : []) {
+          expect(x).toBeGreaterThanOrEqual(0);
+          expect(x).toBeLessThanOrEqual(340);
+          expect(y).toBeLessThanOrEqual(190);
+        }
+      sumsHold(both(lesson).map(said).join("\n"));
+    }
+    expect(cubed).toBeGreaterThan(20);
+    expect(made).toBeGreaterThan(asked("surface-area", TIMES) * 0.98);
+  });
+});
