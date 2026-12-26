@@ -20,6 +20,7 @@ import type { Rng } from "./numbers";
 import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
+import { firstWayFailed, secondWayFirst } from "./way-that-failed";
 import { whyFor } from "./why";
 import { firstMoves, freshExample, stepsOf, type Shown } from "./why/example";
 
@@ -36,7 +37,12 @@ export type Example = {
 };
 
 type Plan = {
-  items: (Shown & { questionId: string; variants?: Shown[]; level?: number })[];
+  items: (Shown & {
+    questionId: string;
+    templateKey?: string | null;
+    variants?: Shown[];
+    level?: number;
+  })[];
   language?: string;
   pending?: { index: number; step: string; exampleShown?: boolean };
   exampleBefore?: number[];
@@ -106,6 +112,20 @@ async function draftFor(db: Db, learnerId: string, sessionId: string, rng: Rng) 
   return { lesson, fresh, helped, grade, answer, prompt: own.prompt, h, pending };
 }
 
+/** Did the first way not help this child with this kind of question, earlier in this round? */
+async function failedForThisKind(db: Db, learnerId: string, sessionId: string): Promise<boolean> {
+  const s = await db.practiceSession.findFirst({
+    where: { id: sessionId, learnerProfileId: learnerId, kind: "practice" },
+    select: { plan: true, _count: { select: { attempts: true } } },
+  });
+  if (!s) return false;
+  const plan = s.plan as unknown as Plan;
+  const kind = plan.items[plan.pending?.index ?? s._count.attempts]?.templateKey;
+  if (!kind) return false;
+  const sameKind = (i: number) => plan.items[i]?.templateKey === kind;
+  return firstWayFailed(db, learnerId, sessionId, plan, sameKind);
+}
+
 export async function showMeHow(
   db: Db,
   learnerId: string,
@@ -121,7 +141,9 @@ export async function showMeHow(
   // Null can mean "no example of this kind differs from the answer", after the help was written
   // down. Then the child gets the lesson all the same; every other null stays null.
   if (!example && !draft.helped) return null;
-  const { lesson, grade, answer, h } = draft;
+  const { grade, answer, h } = draft;
+  const other = !!draft.lesson && (await failedForThisKind(db, learnerId, sessionId));
+  const lesson = draft.lesson && other ? secondWayFirst(draft.lesson) : draft.lesson;
   if (!lesson) {
     const same = draft.fresh();
     return { ...same, handsOn: handsOn(same.steps, grade, !!same.another, answer) };

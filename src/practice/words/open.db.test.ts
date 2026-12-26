@@ -91,6 +91,23 @@ describe("openWordLesson", () => {
     expect(m).toMatchObject({ attemptsCount: 0, correctCount: 0 });
   });
 
+  it("the second way comes first only after a wrong answer of that kind", async () => {
+    for (const right of [true, false]) {
+      const { child, id } = await wordRound();
+      const plan = await planOf(id);
+      await store(id, { ...plan, items: [plan.items[0], plan.items[0]] });
+      const says = async () => {
+        const l = await openWordLesson(db, child.id, id, { drafts: true, rng: seededRng(5) });
+        return [l!.steps, l!.another!].map((way) => way.map((x) => x.say));
+      };
+      const [way1, way2] = await says();
+      expect(await says()).toEqual([way1, way2]);
+      const answer = await answerFor(id, right);
+      await submitAnswer(db, child.id, { sessionId: id, index: 0, answer });
+      expect(await says()).toEqual(right ? [way1, way2] : [way2, way1]);
+    }
+  });
+
   it("without it the same answer is the child's own", async () => {
     const { child, id } = await wordRound();
     await submitAnswer(db, child.id, {

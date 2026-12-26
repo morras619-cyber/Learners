@@ -16,8 +16,9 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import type { MarkKey, TapView } from "@/questions/formats";
 import { shuffle, type Rng } from "../numbers";
+import { firstWayFailed, secondWayFirst } from "../way-that-failed";
 import { lessonsFor, wordLesson } from "./choose";
-import type { Ask } from "./kinds";
+import { wordKind, type Ask } from "./kinds";
 import type { Card, Judge, WordStep } from "./lesson";
 
 type Item = { questionId: string; tap?: TapView; mark?: MarkKey; prompt?: string; answer?: string };
@@ -99,7 +100,7 @@ async function current(db: Db, learnerId: string, sessionId: string) {
   });
   const topic = question?.objective.topic;
   const ask = topic && askOf(item, topic.subject.code, topic.grade.number);
-  return ask ? { s, plan, index, ask } : null;
+  return ask ? { s, plan, index, ask, topic } : null;
 }
 
 /** Is there a lesson for this question, before it is in a round? */
@@ -158,6 +159,19 @@ function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
   });
 }
 
+/** Did the first way not help this child with this kind of question, earlier in this round? */
+async function failedForThisKind(
+  db: Db,
+  learnerId: string,
+  { s, plan, ask, topic }: NonNullable<Awaited<ReturnType<typeof current>>>,
+): Promise<boolean> {
+  const kind = wordKind(ask);
+  return firstWayFailed(db, learnerId, s.id, plan, (i) => {
+    const q = plan.items[i] && askOf(plan.items[i], topic.subject.code, topic.grade.number);
+    return !!q && wordKind(q) === kind;
+  });
+}
+
 /** Opens the lesson: records that the child had help, then gives it. Null: nothing to show. */
 export async function openWordLesson(
   db: Db,
@@ -169,8 +183,9 @@ export async function openWordLesson(
   const rng = opts.rng ?? Math.random;
   for (let tries = 0; tries < 5; tries++) {
     const now = await current(db, learnerId, sessionId);
-    const lesson = now && wordLesson(now.ask, rng);
-    if (!now || !lesson) return null;
+    const found = now && wordLesson(now.ask, rng);
+    if (!now || !found) return null;
+    const lesson = (await failedForThisKind(db, learnerId, now)) ? secondWayFirst(found) : found;
     if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again
     return {
       language: now.ask.language,

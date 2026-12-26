@@ -85,6 +85,75 @@ describe("showMeHow", () => {
     },
   );
 
+  /** A round of only this kind, and its two buttons. */
+  async function sameKindRound(kind: string, grade: number) {
+    const r = await roundWith(kind, grade);
+    const plan = await planOf(r.id);
+    plan.items = Array.from({ length: 4 }, () => plan.items[0]);
+    await db.practiceSession.update({
+      where: { id: r.id },
+      data: { plan: plan as unknown as Prisma.InputJsonValue },
+    });
+    const at = (index: number) => ({ sessionId: r.id, index });
+    return {
+      ...r,
+      says: async () => {
+        const x = await showMeHow(db, r.child.id, r.id, { drafts: true, rng: seededRng(3) });
+        return [x!.steps, x!.another!].map((way) => way.map((step) => step.say));
+      },
+      answer: async (index: number, right: boolean) =>
+        submitAnswer(db, r.child.id, {
+          ...at(index),
+          answer: await scriptedAnswer(db, r.id, index, right),
+        }),
+      help: async (index: number, answer?: string) =>
+        submitHelp(db, r.child.id, { ...at(index), step: "again", answer, gaveUp: !answer }),
+    };
+  }
+
+  it("opened again without a wrong answer after it: the same first way", async () => {
+    const r = await sameKindRound("order-numbers", 6);
+    const first = await r.says();
+    expect(await r.says()).toEqual(first); // twice on one question
+    await r.answer(0, true);
+    expect(await r.says()).toEqual(first); // the next one of this kind
+    // Wrong BEFORE any lesson says nothing about the lesson either.
+    const late = await sameKindRound("order-numbers", 6);
+    await late.answer(0, false);
+    expect(await late.says()).toEqual(first);
+    // "Show me the answer" is not a wrong answer.
+    await late.help(0);
+    expect(await late.says()).toEqual(first);
+  });
+
+  it("a wrong answer of that kind after the first way: the second way comes first", async () => {
+    const r = await sameKindRound("order-numbers", 6);
+    const [way1, way2] = await r.says();
+    expect(way1).not.toEqual(way2);
+    await r.answer(0, false);
+    expect(await r.says()).toEqual([way2, way1]);
+    // Recorded as before, and only for this child.
+    const plan = await planOf(r.id);
+    expect(plan.exampleBefore).toEqual([0]);
+    expect(await showMeHow(db, (await makeChild(6)).id, r.id, { drafts: true })).toBeNull();
+    // Seen during the second try, which went wrong: also at the next question.
+    const again = await sameKindRound("order-numbers", 6);
+    await again.answer(0, false);
+    expect(await again.says()).toEqual([way1, way2]);
+    const { choices, answer } = again.own;
+    const tried = (await db.attempt.findFirstOrThrow({ where: { practiceSessionId: again.id } }))
+      .answerGiven;
+    const other = choices!.findIndex((c) => c !== answer && c !== tried);
+    expect(await again.help(0, String(other))).toMatchObject({ ok: true });
+    await db.practiceSession.update({
+      where: { id: again.id },
+      data: { plan: { ...(await planOf(again.id)), pending: undefined } as never },
+    });
+    expect(await again.says()).toEqual([way2, way1]);
+    // A new round starts afresh.
+    expect(await (await sameKindRound("order-numbers", 6)).says()).toEqual([way1, way2]);
+  });
+
   it("counts as help: the first answer is then supported, not independent", async () => {
     const { child, id } = await orderRound(6);
     await showMeHow(db, child.id, id, { drafts: true, rng: seededRng(3) });
