@@ -11,6 +11,7 @@
  */
 import type { CircuitScene, ChainScene, PairScene, ResultsScene, TrioScene } from "./circuit";
 import type { HistoryScene } from "./history";
+import type { MoneyScene } from "./money";
 import type { RoseScene, TownScene } from "./town";
 import type { ScaleScene } from "./scale";
 
@@ -25,7 +26,8 @@ export type Scene =
   | TownScene
   | RoseScene
   | ScaleScene
-  | HistoryScene;
+  | HistoryScene
+  | MoneyScene;
 
 /** `reply`: for a wrong choice, what to look at; for a guess, what is said after it was tried. */
 export type Option = { text: string; reply: string };
@@ -67,7 +69,16 @@ export type SubjectStep = {
 };
 
 export type SubjectKind =
-  "path" | "gap" | "energy" | "grid" | "compass" | "scale" | "timeline" | "source" | "compare";
+  | "path"
+  | "gap"
+  | "energy"
+  | "grid"
+  | "compass"
+  | "scale"
+  | "timeline"
+  | "source"
+  | "compare"
+  | "budget";
 
 export type SubjectLesson = {
   kind: SubjectKind;

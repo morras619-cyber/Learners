@@ -15,6 +15,7 @@ export type Attached = { read: { en: string; af: string } } & (
   | { kind: "timeline"; undated?: true }
   | { kind: "source"; object?: true }
   | { kind: "compare" }
+  | { kind: "budget"; stall?: true }
 );
 
 export const ATTACHED: Record<string, Attached> = {
@@ -190,4 +191,19 @@ export const ATTACHED: Record<string, Attached> = {
   // History: who wrote it, and whose side is missing.
   "SSH-G4-T1-01-03-Q8": { kind: "compare", read: { en: "09c00f97", af: "e48bb6b6" } },
   "SSH-G6-T2-01-08-Q5": { kind: "compare", read: { en: "ba6288da", af: "6b850b35" } },
+
+  // EMS: a plan that must balance, for a learner's month or for a stall.
+  "EMS-G7-T2-04-01-Q2": { kind: "budget", read: { en: "5cd01143", af: "d35225ad" } },
+  "EMS-G7-T2-04-01-Q3": { kind: "budget", read: { en: "4be19b04", af: "1ab2ac63" } },
+  "EMS-G7-T2-04-01-Q6": { kind: "budget", read: { en: "f88b5261", af: "285675fc" } },
+  "EMS-G7-T2-04-01-Q7": { kind: "budget", read: { en: "ec43600d", af: "e4008150" } },
+  "EMS-G7-T2-04-02-Q7": { kind: "budget", read: { en: "8c0ad30c", af: "c52f9867" } },
+  "EMS-G7-T2-02-02-Q6": { kind: "budget", stall: true, read: { en: "a2ee654f", af: "74b40936" } },
+  "EMS-G7-T2-03-02-Q2": { kind: "budget", stall: true, read: { en: "6d181c6d", af: "fb293d73" } },
+  "EMS-G7-T2-03-02-Q4": { kind: "budget", stall: true, read: { en: "3b63d4ad", af: "d520e16d" } },
+  "EMS-G7-T2-03-02-Q5": { kind: "budget", stall: true, read: { en: "8c37965f", af: "fc009aeb" } },
+  "EMS-G7-T2-03-02-Q7": { kind: "budget", stall: true, read: { en: "7b38684f", af: "16d84800" } },
+  "EMS-G7-T2-04-02-Q2": { kind: "budget", stall: true, read: { en: "f95ad853", af: "79b4bbd7" } },
+  "EMS-G7-T2-04-02-Q4": { kind: "budget", stall: true, read: { en: "7f11a8fd", af: "f4ed2368" } },
+  "EMS-G7-T3-02-06-Q8": { kind: "budget", stall: true, read: { en: "61bb5867", af: "7a6b89b4" } },
 };

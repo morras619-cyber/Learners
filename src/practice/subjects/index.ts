@@ -14,6 +14,7 @@ import { energyLesson, gapLesson, pathLesson, type GapThings } from "./circuit-l
 import { ITEMS, type ItemKey } from "./circuit";
 import { compareLesson, sourceLesson, timelineLesson, type TimeOptions } from "./history-lessons";
 import { compassLesson, gridLesson, scaleLesson, type ScaleOptions } from "./map-lessons";
+import { budgetLesson, type BudgetOptions } from "./money-lessons";
 import { TOWNS } from "./town";
 import type { Lang, SubjectKind, SubjectLesson } from "./types";
 
@@ -183,6 +184,136 @@ const TIMES: TimeOptions[] = [
   },
 ];
 
+/** Made-up plans: two of a learner's month, two of a stall. */
+const PLANS: BudgetOptions[] = [
+  {
+    income: ["carWash", 240],
+    out: [
+      ["taxi", 120],
+      ["soap", 35],
+      ["airtime", 55],
+      ["movie", 80],
+    ],
+    less: [2, 20],
+    table: [2, 1, 0, 4, 3],
+    own: {
+      income: [
+        ["garden", 180],
+        ["gift", 100],
+      ],
+      out: [
+        ["taxi", 130],
+        ["airtime", 45],
+        ["book", 70],
+      ],
+    },
+    bar: {
+      income: 300,
+      blocks: [
+        ["taxi", 120],
+        ["airtime", 80],
+        ["shoes", 140],
+      ],
+      instead: ["socks", 60],
+    },
+  },
+  {
+    income: ["dogs", 320],
+    out: [
+      ["taxi", 140],
+      ["treats", 40],
+      ["data", 75],
+      ["game", 125],
+    ],
+    less: [2, 25],
+    table: [3, 2, 4, 0, 1],
+    own: {
+      income: [
+        ["helping", 150],
+        ["gift", 90],
+      ],
+      out: [
+        ["taxi", 140],
+        ["airtime", 60],
+        ["shirt", 75],
+      ],
+    },
+    bar: {
+      income: 400,
+      blocks: [
+        ["taxi", 150],
+        ["data", 110],
+        ["shoes", 180],
+      ],
+      instead: ["shirt", 80],
+    },
+  },
+  {
+    stall: true,
+    income: ["sales", 480],
+    out: [
+      ["oranges", 260],
+      ["cups", 90],
+      ["ice", 80],
+      ["music", 120],
+    ],
+    less: [1, 20],
+    table: [1, 4, 2, 0, 3],
+    own: {
+      income: [
+        ["friday", 210],
+        ["saturday", 240],
+      ],
+      out: [
+        ["fruit", 230],
+        ["bowls", 95],
+        ["spoons", 40],
+      ],
+    },
+    bar: {
+      income: 500,
+      blocks: [
+        ["fruit", 200],
+        ["cups", 120],
+        ["tent", 220],
+      ],
+      instead: ["flags", 90],
+    },
+  },
+  {
+    stall: true,
+    income: ["sales", 320],
+    out: [
+      ["maize", 150],
+      ["oil", 60],
+      ["boxes", 70],
+      ["balloons", 90],
+    ],
+    less: [2, 30],
+    table: [4, 3, 1, 2, 0],
+    own: {
+      income: [
+        ["friday", 160],
+        ["saturday", 190],
+      ],
+      out: [
+        ["rolls", 120],
+        ["sausages", 190],
+        ["sauce", 75],
+      ],
+    },
+    bar: {
+      income: 360,
+      blocks: [
+        ["maize", 150],
+        ["oil", 90],
+        ["tent", 160],
+      ],
+      instead: ["flags", 70],
+    },
+  },
+];
+
 const words = (s: string) => s.toLocaleLowerCase("en").match(/[\p{L}\p{N}'-]+/gu) ?? [];
 /** Is this answer, as whole words, the child's own answer? */
 const tells = (answer: string, right: string[]) => {
@@ -228,6 +359,8 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
         return [sourceLesson(lang, use.object)];
       case "compare":
         return [compareLesson(lang)];
+      case "budget":
+        return PLANS.filter((p) => !!p.stall === !!use.stall).map((p) => budgetLesson(lang, p));
     }
   })();
   // A block named in the question at all ("the school is in C2") is not used as an example either.

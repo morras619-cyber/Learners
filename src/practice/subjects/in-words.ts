@@ -7,6 +7,7 @@ import type { Card, WordStep } from "../words/lesson";
 import { formatNumber } from "../numbers";
 import { breakAt, conducts, works, type CircuitScene } from "./circuit";
 import { endOf, marksOf } from "./history";
+import { outOf, rand, sum, type Entry } from "./money";
 import { cmOf } from "./scale";
 import { at, next } from "./town";
 import type { Lang, Scene, SubjectStep } from "./types";
@@ -32,6 +33,7 @@ export function sceneLines(scene: Scene, lang: Lang): string[] {
       works(c) ? t.on[c.device] : t.off[c.device],
     ].filter(Boolean);
   };
+  const list = (all: Entry[]) => all.map((e) => t.entry(e.name, rand(e.amount))).join(", ");
   switch (scene.kind) {
     case "circuit":
       return circuit(scene);
@@ -100,6 +102,23 @@ export function sceneLines(scene: Scene, lang: Lang): string[] {
       return scene.pages.map((p) => `${p.title}: "${p.text}"`);
     case "sign":
       return [t.sign(...scene.names)];
+    case "cards":
+      return [list(scene.cards)];
+    case "sheet": {
+      const { heads, totals, cut } = scene;
+      const crossed = scene.out.find((e) => e.id === cut);
+      const comes = totals === "none" ? "" : t.total(rand(sum(scene.income)));
+      const goes = totals === "both" ? t.total(rand(outOf(scene))) : "";
+      return [
+        `${heads[0]}: ${list(scene.income)}${comes}`,
+        `${heads[1]}: ${list(scene.out)}${goes}`,
+        crossed ? t.crossed(crossed.name) : "",
+      ].filter(Boolean);
+    }
+    case "bar":
+      return [t.bar(rand(scene.income), list(scene.blocks)), scene.free ? t.free : ""].filter(
+        Boolean,
+      );
   }
 }
 

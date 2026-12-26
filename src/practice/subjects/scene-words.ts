@@ -57,6 +57,12 @@ export const SAY_EN = {
   pot: "A clay pot with a handle. The bottom is black. A piece is broken off the rim.",
   sign: (a: S, b: S) =>
     `A sign with two sides. ${a} stands on the side with a sun, ${b} on the side with a moon.`,
+  entry: (it: S, n: S) => `${it} ${n}`,
+  total: (n: S) => `, total ${n}`,
+  crossed: (it: S) => `Crossed out: ${it}.`,
+  bar: (n: S, list: S) =>
+    `A bar as long as the income, ${n}. Under it, from left to right: ${list}.`,
+  free: "Then comes an empty piece, up to the end of the income.",
 };
 export const SAY_AF: typeof SAY_EN = {
   item: AF.item,
@@ -106,4 +112,10 @@ export const SAY_AF: typeof SAY_EN = {
   pot: "'n Kleipot met 'n oor. Die boom is swart. 'n Stukkie van die rand is afgebreek.",
   sign: (a: S, b: S) =>
     `'n Bord met twee kante. ${a} staan aan die kant met 'n son, ${b} aan die kant met 'n maan.`,
+  entry: (it: S, n: S) => `${it} ${n}`,
+  total: (n: S) => `, totaal ${n}`,
+  crossed: (it: S) => `Doodgetrek: ${it}.`,
+  bar: (n: S, list: S) =>
+    `'n Balk so lank soos die inkomste, ${n}. Daaronder, van links na regs: ${list}.`,
+  free: "Dan kom 'n leë stuk, tot waar die inkomste eindig.",
 };
