@@ -17,8 +17,7 @@ export const howTo8Af: HowTo8Messages = {
       `By ${next} is hulle weer gelyk, en so gaan dit aan. ${n} is die eerste, dus die kleinste: KGV = ${n}.`,
     lowestSelf: (b, a, n) =>
       `${b} is self 'n veelvoud van ${a}. Die KGV is dus die groter getal: KGV = ${n}.`,
-    yoursLcm:
-      "Nou joune. Tel in jou groter getal. Waar pas die kleiner een die eerste keer presies?",
+    yoursLcm: "Nou jy. Tel in jou groter getal. Waar pas die kleiner een die eerste keer presies?",
 
     altRibbons: (a, b) => `Twee linte: een is ${a} lank, die ander is ${b} lank.`,
     ribbons: (a, b) =>
@@ -34,7 +33,7 @@ export const howTo8Af: HowTo8Messages = {
     highestSelf: (a, b, h) =>
       `${a} pas in homself en in ${b}. Die GGD is dus die kleiner getal: GGD = ${h}.`,
     yoursHcf:
-      "Nou joune. Probeer faktore van die kleiner getal, grootste eerste. Watter pas in albei?",
+      "Nou jy. Probeer faktore van die kleiner getal, grootste eerste. Watter pas in albei?",
 
     altPrimes: (a, b) => `Die priemfaktore van ${a} en van ${b}, op kaartjies.`,
     apart: (x, y) => `Breek albei getalle op in priemgetalle. ${x}. ${y}.`,
@@ -47,7 +46,7 @@ export const howTo8Af: HowTo8Messages = {
       "Wat albei het, is net een keer nodig. Twee keer gee nie die kleinste veelvoud nie.",
     onlyShared: "Dit is net wat albei het. Die groter getal pas nie daarin nie.",
     yoursLong:
-      "Nou joune. Om in blokke te tel, vat lank met jou getalle. Watter priemgetalle het albei?",
+      "Nou jy. Om in blokke te tel, vat lank met jou getalle. Watter priemgetalle het albei?",
     askHcf: "Watter kaartjies vermenigvuldig ons vir die GGD?",
     tooMany: "'n Faktor van albei mag net die kaartjies gebruik wat albei getalle het.",
     shareMore: "Dit is 'n gemene deler, maar albei het nog meer dieselfde kaartjies.",
@@ -56,9 +55,9 @@ export const howTo8Af: HowTo8Messages = {
     hcfIs: (all) =>
       `Net die kolomme wat albei het: ${all}. Dit is in albei getalle, en niks meer nie.`,
     yoursPrimesLcm:
-      "Nou joune. Breek albei op in priemgetalle. Dieselfde onder mekaar. Elke kolom een keer.",
+      "Nou jy. Breek albei op in priemgetalle. Dieselfde onder mekaar. Elke kolom een keer.",
     yoursPrimesHcf:
-      "Nou joune. Breek albei op in priemgetalle. Dieselfde onder mekaar. Net dié wat albei het.",
+      "Nou jy. Breek albei op in priemgetalle. Dieselfde onder mekaar. Net dié wat albei het.",
   },
 
   laws: {
@@ -71,8 +70,8 @@ export const howTo8Af: HowTo8Messages = {
       "0 sou beteken al die tellers is weg. Ons het niks bygetel nie. Ons het ook niks weggevat nie.",
     notTen: "'n 0 agter die getal maak dit tien keer so groot. Hier tel ons net niks by nie.",
     zeroIs: (sum) => `${sum}. Dit werk vir elke getal: daar kom niks by nie.`,
-    yoursZero: "Nou joune. Wat gebeur met jou getal as daar niks bykom nie? Soek daardie keuse.",
-    yoursZeroBox: "Nou joune. Wat gebeur met jou getal as daar niks bykom nie?",
+    yoursZero: "Nou jy. Wat gebeur met jou getal as daar niks bykom nie? Soek daardie keuse.",
+    yoursZeroBox: "Nou jy. Wat gebeur met jou getal as daar niks bykom nie?",
     altLine: (n) => `'n Getallelyn rondom ${n}.`,
     lineStart: (n) => `'n Ander manier: 'n getallelyn. Staan op ${n}.`,
     tapJump: "Tik om 0 plekke te spring.",
@@ -97,7 +96,7 @@ export const howTo8Af: HowTo8Messages = {
     addedOne: "Dit is + 1: een teller meer. Hier vermenigvuldig ons.",
     justOne: "Tel al die tellers, nie net een nie.",
     oneIs: (sum) => `${sum}. As jy 'n getal een keer neem, kry jy daardie getal.`,
-    yoursOne: "Nou joune. Jou getal, een keer geneem: hoeveel is dit?",
+    yoursOne: "Nou jy. Jou getal, een keer geneem: hoeveel is dit?",
 
     altRow: (x) => `Tellers in twee kleure: ${x}.`,
     altDots: (x) => `Kolle in rye: ${x}.`,
@@ -109,7 +108,7 @@ export const howTo8Af: HowTo8Messages = {
     askSame: (x) => `Watter een het dieselfde antwoord as ${x}?`,
     otherSign: (x, n) => `Dit het 'n ander teken: ${x} = ${n}.`,
     turnIs: (x, y, n) => `${x} = ${n} en ${y} = ${n}. Die volgorde mag verander.`,
-    yoursTurn: "Nou joune. Soek dieselfde twee getalle met dieselfde teken, net omgedraai.",
+    yoursTurn: "Nou jy. Soek dieselfde twee getalle met dieselfde teken, net omgedraai.",
     altWalks: (x, y) => `Twee stappies op 'n getallelyn: ${x} en ${y}.`,
     walkStart: (a, b, n) => `'n Ander manier: stap. Eers ${a} treë, dan ${b}. Jy stop by ${n}.`,
     askEnd: "Sal jy by dieselfde getal stop as jy hulle andersom stap?",
@@ -140,8 +139,7 @@ export const howTo8Af: HowTo8Messages = {
     signChanged: "Een van die tekens het verander. Net die hakies mag skuif.",
     oneGone: (n) => `Waar is die ${n}? Al drie getalle moet bly.`,
     ringIs: (x, y) => `${x} en ${y} het dieselfde antwoord. Kies die makliker een.`,
-    yoursRing:
-      "Nou joune. Soek dieselfde drie getalle en dieselfde tekens. Net die hakies mag skuif.",
+    yoursRing: "Nou jy. Soek dieselfde drie getalle en dieselfde tekens. Net die hakies mag skuif.",
     altWork: "Twee somme, stap vir stap uitgewerk.",
     workStart: (x) => `'n Ander manier: werk dit uit. ${x}.`,
     askWhyTotal: "Hoekom bly die totaal dieselfde?",
@@ -161,7 +159,7 @@ export const howTo8Af: HowTo8Messages = {
     allTimes: "Die twee dele lê langs mekaar: tel hulle bymekaar, moenie hulle vermenigvuldig nie.",
     splitIs: (x, y, sum) => `${x} en ${y}. Saam ${sum}.`,
     yoursSplit:
-      "Nou joune. Breek jou groot getal op. Elke deel moet vermenigvuldig word, nie net die eerste nie.",
+      "Nou jy. Breek jou groot getal op. Elke deel moet vermenigvuldig word, nie net die eerste nie.",
     altBags: (a) => `${a} sakkies, elkeen met blou en geel albasters.`,
     bags: (a, t, u) =>
       `'n Ander manier: ${a} sakkies. In elke sakkie is ${t} blou albasters en ${u} geles.`,
@@ -212,7 +210,7 @@ export const howTo8Af: HowTo8Messages = {
     fullParts: (n, amount) => `Dit is ${n} vol dele: ${amount}.`,
     together: (sum, big) => `${sum}. Die getal is kleiner, want 1 ${big} is 'n groot eenheid.`,
     yours:
-      "Nou joune. Hoeveel heles? Hoeveel tiendes? En honderdstes? Is daar geen nie, is dié plek 0.",
+      "Nou jy. Hoeveel heles? Hoeveel tiendes? En honderdstes? Is daar geen nie, is dié plek 0.",
     altTable: (n) => `'n Plekwaardetabel met ${n}.`,
     table: (per, big, K) =>
       `'n Ander manier: ${per} maak 1 ${big}. Ons deel dus deur ${K}. Skryf die getal in die tabel.`,
@@ -228,6 +226,6 @@ export const howTo8Af: HowTo8Messages = {
     places: (n) => (n === 1 ? "1 plek" : `${n} plekke`),
     reads: (ans, a, b) => `${ans}. Dit lê tussen ${a} en ${b}: dit pas.`,
     yoursTable:
-      "Nou joune. Hoeveel maak een groot eenheid? Deel daardeur: vir elke nul een plek na regs.",
+      "Nou jy. Hoeveel maak een groot eenheid? Deel daardeur: vir elke nul een plek na regs.",
   },
 };
