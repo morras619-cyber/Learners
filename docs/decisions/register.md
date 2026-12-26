@@ -1375,3 +1375,18 @@ they are next relied on.
 - Decision: Wraggies should mark written answers itself wherever that is shown to be reliable, with as
   little work for parents as possible, inside the existing marking and evidence system. First step:
   the read-only audit (#133). It does not replace or delay the current teaching work.
+
+### FD-0098 · Educational excellence: the research must show in the app
+
+- Date: 26 December 2026 · Category: education, product · Status: Recorded; in force for development.
+- Source: the founder in the development chat, 26 December 2026, about 18:42 UTC, word for word in
+  `docs/founder/directives/2026-12-26-educational-excellence.md`, after reading the two private
+  reports of #125 (ten gaps; 69 research requirements).
+- Decision: address all ten gaps and implement every applicable research requirement to the highest
+  fitting standard, not the smallest change. Nine separate steps are recorded for each requirement,
+  from "specification completed" to "effectiveness validated"; one never stands for another.
+- It answers #146: when a difficulty persists, fitting teaching or a targeted check in that topic comes
+  before an unrelated topic, balanced with class work, tests, remembering, wellbeing and free choice.
+  A child is never sent back into the same unsuccessful practice without a change in the teaching.
+- Unchanged: Brain activation (#51), teacher and first-language reviews, legal and privacy steps, exact
+  content-version approvals, old marks and evidence, spending, real children, production.
