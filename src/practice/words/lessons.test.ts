@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest";
 import { askedQuestions } from "./bank";
 import { cardsOf, lessonsFor, textOf, wordLesson } from "./choose";
 import type { WordKind } from "./kinds";
+import { LANGUAGE_KINDS } from "./kinds-language";
 import type { WordLesson, WordStep } from "./lesson";
 import { withBoard } from "./open";
 import { LESSONS_AF } from "./lessons-af";
@@ -90,12 +91,18 @@ describe("each lesson", () => {
     const [en, af] = [has(LESSONS_EN), has(LESSONS_AF)];
     // English verbs and plurals change with who and how many; Afrikaans verbs do not.
     expect([...en].filter((k) => !af.has(k)).sort()).toEqual([
+      "agree 4-7",
       "gap-many 1-3",
       "gap-who 1-3",
       "plural-y 1-3",
       "plural-y 4-7",
+      "time-verb 4-7",
     ]);
-    expect([...af].filter((k) => !en.has(k))).toEqual(["sound-in 1-3", "plural-af 1-3"]);
+    expect([...af].filter((k) => !en.has(k))).toEqual([
+      "sound-in 1-3",
+      "plural-af 1-3",
+      "adj-form 4-7",
+    ]);
   });
 });
 
@@ -132,7 +139,9 @@ describe("next to every question in the question files", () => {
           expect(fits.filter((f) => own.includes(f)).length, where).toBeLessThan(2);
         }
         const same = q.options.filter((o) => cardsOf(l).some((c) => plain(c.text) === plain(o)));
-        if (!["gap-who", "gap-when", "syllables"].includes(l.kind))
+        // One of a few small words or names: there the answer itself was checked above.
+        const few = ["gap-who", "gap-when", "syllables", "joining", "figure"];
+        if (!few.includes(l.kind))
           expect(same.length, `${where}: the same choices`).toBeLessThan(
             Math.max(2, q.options.length),
           );
@@ -164,12 +173,14 @@ describe("next to every question in the question files", () => {
         for (const l of found) expect(l.about, where).not.toBe(own.toLowerCase());
       // Rhymes, plurals and spelling are not "which ones can fly?" or "where does it live?".
       if (/^(ENG|AFR)/.test(q.subject) && (q.format === "match" || q.format === "choose_all"))
-        expect(["", "rhyme", "same-letters", "word-class", "plural-af"], where).toContain(
-          kinds[0] ?? "",
-        );
+        expect(
+          ["", "rhyme", "same-letters", "word-class", "plural-af", ...LANGUAGE_KINDS],
+          where,
+        ).toContain(kinds[0] ?? "");
       if (/oldest|oudste/i.test(q.prompt) && q.format === "order")
         expect(["", "order-dates"], where).toContain(kinds[0] ?? "");
-      if (q.format === "order" && q.passage) expect(["", "order-story"]).toContain(kinds[0] ?? "");
+      if (q.format === "order" && q.passage)
+        expect(["", "order-story", "abc"]).toContain(kinds[0] ?? "");
     }
   });
 

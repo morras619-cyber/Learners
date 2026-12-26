@@ -22,6 +22,7 @@ import {
   type WordStep,
 } from "./lesson";
 import type { PictureWord } from "@/questions/pictures";
+import { LANGUAGE_LESSONS_AF } from "./lessons-language-af";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "af", fits, reply);
 const letters = soundOf;
@@ -1814,4 +1815,5 @@ export const LESSONS_AF: WordLesson[] = [
   ...pluralAf,
   ...stories,
   ...why,
+  ...LANGUAGE_LESSONS_AF,
 ];
