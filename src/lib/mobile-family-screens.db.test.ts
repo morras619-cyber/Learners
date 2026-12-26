@@ -841,7 +841,7 @@ it("Mieke's screens let the skill rest after a grown-up is asked", () => restsOn
 describe("Palesa, Grade 6: does not get there on the app's teaching", () => {
   it("her screens let the skill rest after a grown-up is asked", () => restsOnTheScreens(Palesa));
 
-  // Its page still has "Start practice" on the whole topic: open question 378.
+  // What its own page offers then was decided on 26 December 2026 (#95, #98; FD-0099).
   it("the resting topic is not on the list for a test, and its own page offers no lesson or teaching practice on the resting skill", () => {
     const day = restLooked.get(Palesa)!;
     const choose = Palesa.pages[`choose${day}`].buttons;

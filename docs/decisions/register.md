@@ -1403,7 +1403,9 @@ they are next relied on.
 - #95 (questions 378 and 446): a topic check-up and the "Where are we?" check leave out a skill the
   child stopped today, one whose practice the Brain stopped, and one that rests after a grown-up was
   asked (the Brain's own 14 days, which a teacher still confirms). Everything else is still asked,
-  and answers already given stay. A skill that only waits for an earlier idea is still asked.
+  and answers already given stay. A skill that only waits for an earlier idea is still asked. A check
+  is offered once per test, so a question that may not be asked now is taken out and the check carries
+  on; an answer already sent for that question is refused, never marked against the next one.
   Consequence for a teacher to judge: with no answers collected during the rest, the app teaches the
   skill again later than before (a made-up Grade 2 child: 31 days after asking, not 22).
 - #104 (question 442): a parent must choose the child's Home Language when adding a child. Nothing is
@@ -1414,10 +1416,16 @@ they are next relied on.
   chosen rounds and tests, direct addresses, rounds and tests already open, homework, memory games
   and teaching. The list is data/approval/hold-list.json plus the ids, each with a reason and a
   source, in `src/curriculum/held-content.ts`. Answers already given stay; no content or database row
-  was changed. A teacher re-checks before anything comes back.
+  was changed. A teacher re-checks before anything comes back. A parent is not given a held question
+  to ask at supper either.
+  Consequence: "Learn it another way" is held for FR6-EQUIV and FR6-MIXED, so a child whose first
+  round failed has no second lesson there. The first one is not repeated: the round starts with
+  practice with hints, and a grown-up may help (`src/diagnosis/held-steps.ts`). The lesson page leads
+  back to the topic. This is less teaching than was planned until a teacher releases those lessons.
 - #105 (question 451): Grades 1 to 3 are never asked for the marked practice test: not on the
   calendar, not under Tests and exams, not by a direct address. The short check that exists (six
-  questions, no mark shown) stays, and so do the calendar, the topics and the parent's dates. A
+  questions, no mark shown) stays, and so do the calendar, the topics and the parent's dates. When no
+  check can be offered now, the test's card leads on to learning, never to nothing. A
   teacher must still confirm the six questions.
 - #86 (question 376): after a round that went well, "Carry on" and "Stop for now" are equally easy.
   After a round where fewer than half were right, or where a skill of the topic rests or was stopped,

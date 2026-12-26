@@ -4,8 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { getLearnerDb } from "@/db/learner-db";
 import { startPracticeTest } from "@/exams/practice-test";
-import { submitTypedAnswer, type TypedAnswerResult } from "@/exams/typed-answer";
-import { openTestToday, startCheckToday } from "@/exams/where-are-we";
+import type { TypedAnswerResult } from "@/exams/typed-answer";
+import { answerTestToday, startCheckToday } from "@/exams/where-are-we";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { practiceWithheld } from "@/lib/test-offers";
@@ -52,6 +52,8 @@ const AnswerInput = z.object({
   // A number, a choice, tapped keys, or (Stage 46) a typed answer: the server checks its length
   // (at most 300 characters after tidying) and characters before anything is stored.
   answer: z.string().max(600),
+  /** Which screen of the test it was given on (exams/where-are-we.ts). */
+  screen: z.number().int().min(0).max(99).optional(),
   timeTakenMs: z.number().min(0).max(86_400_000).optional(),
 });
 
@@ -62,11 +64,6 @@ export async function testAnswerAction(
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
   const { allowDraftContent } = getConfig();
-  if (
-    (await openTestToday(getLearnerDb(), learner, parsed.data.testId, { allowDraftContent })) ===
-    "ended"
-  )
-    return { ok: false, reason: "not_found" };
-  // submitTypedAnswer checks the test belongs to THIS child.
-  return submitTypedAnswer(getLearnerDb(), learner.id, parsed.data);
+  // Checks that the test belongs to THIS child, and that this question is still the one asked.
+  return answerTestToday(getLearnerDb(), learner, parsed.data, { allowDraftContent });
 }

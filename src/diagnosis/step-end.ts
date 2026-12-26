@@ -6,11 +6,13 @@
 import type { Db } from "@/db/client";
 import { messagesFor } from "@/i18n";
 import { journeyMessagesFor } from "@/i18n/journey";
+import { heldLessonMessagesFor } from "@/i18n/held-lesson";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
 import { sessionUnderHalf } from "@/learning/went";
 import { canPractiseNow } from "@/practice/after-checkup";
 import type { dxView } from "./checkup";
 import { childSteps, type StepNow } from "./child-steps";
+import { otherWayHeld } from "./held-steps";
 import { topicDiagnosis } from "./report";
 
 type View = NonNullable<Awaited<ReturnType<typeof dxView>>>;
@@ -53,7 +55,8 @@ export async function stepEnd(
   // After "show what you learnt": what happens next for this skill (Stage 24d). Kind words only.
   if (view.kind === "retest" && view.skillId) {
     const d = await topicDiagnosis(db, learner, view.topic.id, opts);
-    const loop = d?.skills.find((s) => s.id === view.skillId)?.loop;
+    const skill = d?.skills.find((s) => s.id === view.skillId);
+    const loop = skill?.loop;
     if (loop) {
       const learnt = loop.phase === "learnt";
       const line = learnt
@@ -64,7 +67,9 @@ export async function stepEnd(
             ? dx.retestGoBack
             : loop.why === "once_more"
               ? dx.retestNearly
-              : dx.retestAnotherWay;
+              : otherWayHeld(skill.code)
+                ? heldLessonMessagesFor(learner.language).end
+                : dx.retestAnotherWay;
       return {
         title: learnt ? m.kids.greatWork : dx.retestTitleNotYet,
         lines: [line, ...helped],

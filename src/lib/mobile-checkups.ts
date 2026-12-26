@@ -36,7 +36,9 @@ import {
   type DxScreenQuestion,
 } from "@/diagnosis/checkup";
 import { markDx, type DxQuestion } from "@/diagnosis/generators";
-import { startPlannedStep, topicDiagnosis, type SkillPlan } from "@/diagnosis/report";
+import { startOpenStep, withoutHeldLesson, type OpenPlan } from "@/diagnosis/held-steps";
+import { topicDiagnosis } from "@/diagnosis/report";
+import { heldLessonMessagesFor } from "@/i18n/held-lesson";
 import { learnerOptions, topicTitles } from "@/curriculum/browse";
 import { afterEnd, stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
@@ -162,16 +164,18 @@ export async function childTopicSteps(
   // #95: the check-up skips what rests or was stopped today; nothing else left: it rests too.
   const rests = await checkupRests(db, learner, topicId, { allowDraftContent, now });
   const inJourney = new Set(cards.map((c) => c.skillId));
-  const why = (p: SkillPlan) =>
-    p.why === "once_more"
-      ? t.whyOnceMore
-      : p.why === "another_way"
-        ? t.whyAnotherWay
-        : p.why === "fell_back"
-          ? t.whyFellBack
-          : p.why === "go_back" && p.stepBackFor
-            ? t.whyGoBack(language === "af" ? p.stepBackFor.childNameAf : p.stepBackFor.childName)
-            : null;
+  const why = (p: OpenPlan) =>
+    p.lessonHeld
+      ? heldLessonMessagesFor(language).why
+      : p.why === "once_more"
+        ? t.whyOnceMore
+        : p.why === "another_way"
+          ? t.whyAnotherWay
+          : p.why === "fell_back"
+            ? t.whyFellBack
+            : p.why === "go_back" && p.stepBackFor
+              ? t.whyGoBack(language === "af" ? p.stepBackFor.childNameAf : p.stepBackFor.childName)
+              : null;
   // Today's check-up is done: no button until tomorrow.
   // v4.5: at the daily question limit there is no check-up today either.
   const done = (d.checkups.doneToday || d.checkups.dailyLimit) && !d.checkups.unfinished;
@@ -191,11 +195,17 @@ export async function childTopicSteps(
     },
     journeys: cards.map((c) => cardForPhone(c, language)),
     // A-B51-3 (review B2; off unless B51_SLICE1): the same guarded plans as the web panel.
+    // #114: a held "another way" gives way to practice, also as on the website.
     steps: (
-      await guardPlans(
+      await withoutHeldLesson(
         db,
         learner.id,
-        d.plans.filter((p) => !inJourney.has(p.skillId)),
+        await guardPlans(
+          db,
+          learner.id,
+          d.plans.filter((p) => !inJourney.has(p.skillId)),
+        ),
+        now,
       )
     ).map((p) => ({
       skillId: p.skillId,
@@ -263,7 +273,7 @@ export async function mobileStartStep(request: Request, ctx: Params<"topicId">) 
   const { skillId, kind } = input.data;
   // A skill the teaching engine teaches has no separate steps (its journey card instead).
   if ((await journeySkillIds(db, learner, topicId)).has(skillId)) return refused("in_journey");
-  const r = await startPlannedStep(db, learner, topicId, skillId, kind, {
+  const r = await startOpenStep(db, learner, topicId, skillId, kind, {
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!r.ok) return refused(r.reason);
