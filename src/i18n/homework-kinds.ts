@@ -215,7 +215,7 @@ const af: HomeworkKindWords = {
     perimeter: "Omtrek",
     area: "Oppervlakte",
     volume: "Volume van ’n boks",
-    hcf: "Grootste gemene faktor (GGF)",
+    hcf: "Grootste gemene deler (GGD)",
     lcm: "Kleinste gemene veelvoud (KGV)",
   },
   field: {
@@ -360,7 +360,7 @@ const af: HomeworkKindWords = {
     area: "Oppervlakte van vierkante en reghoeke",
     "area-triangle": "Oppervlakte van driehoeke",
     volume: "Volume van ’n boks",
-    "hcf-lcm": "Grootste gemene faktor en kleinste gemene veelvoud",
+    "hcf-lcm": "Grootste gemene deler en kleinste gemene veelvoud",
     "story-join": "Eenvoudige woordsomme met één stap",
     "story-take": "Eenvoudige woordsomme met één stap",
     "story-more": "Eenvoudige woordsomme met één stap",

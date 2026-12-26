@@ -3,6 +3,7 @@
  * today (learning/planner/resting-skills.ts), on the website and the phone. When it is offered and
  * how it is built stay as approved (practice-test.ts, Stage 47). Children's own events only.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
