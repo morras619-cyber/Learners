@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { SubjectIcon } from "@/components/kids/icons";
-import { displayTitle } from "@/components/kids/title";
-import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { distinctTitles } from "@/components/kids/title";
+import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { getDb } from "@/db/client";
 import { canChooseTest, examTopics } from "@/exams/centre";
@@ -13,10 +12,12 @@ import { messagesFor } from "@/i18n";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { htmlLang, toLanguage } from "@/i18n/languages";
+import { todayInSA } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
 import { classTopicIds } from "@/lib/class-topics";
 import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
+import { termOf } from "@/missions/mission";
 import { startChosenTestAction } from "../actions";
 
 export const metadata: Metadata = { title: "Exam Centre - Wraggies" };
@@ -38,14 +39,17 @@ async function Subject({ params, searchParams }: Props) {
   const e = examCentreMessagesFor(learner.language);
   const x = practiceExamMessagesFor(learner.language);
   const inClass = (await classTopicIds(db, learner.id)).get(data.subject.code);
+  const language = toLanguage(learner.language);
+  // The class topic's term, else the calendar's term, else the first with something to test.
+  const openTerm =
+    data.terms.find((term) => term.topics.some((t) => t.id === inClass)) ??
+    data.terms.find((term) => term.number === termOf(todayInSA())) ??
+    data.terms[0];
   const words = note === "pick" ? e.pickOne : note === "other" ? e.notNow : null;
   return (
-    <SketchPage grades={gradeGroup(learner.gradeNumber)}>
+    <SketchPage grades={gradeGroup(learner.gradeNumber)} draft={language}>
       <div lang={htmlLang(learner.language)} className="contents">
-        <PrototypeBanner language={toLanguage(learner.language)} />
-        <div className={sk.top}>
-          <SketchBack href="/kids/exams" label={m.kids.back} />
-        </div>
+        <SketchTop href="/kids/exams" label={m.kids.back} draft={language} />
         <h1 className={sk.title}>
           <span className={sk.titleIcon} aria-hidden="true">
             <SubjectIcon code={data.subject.code} className="h-full w-full" />
@@ -56,24 +60,6 @@ async function Subject({ params, searchParams }: Props) {
           <p role="status" className={`${sk.card} text-lg font-bold`}>
             {words}
           </p>
-        )}
-        {/* LE4.02: a whole practice exam, only if the child wants one. Its page says how long. */}
-        {data.exams.length > 0 && data.terms.length > 0 && (
-          <section aria-labelledby="practice-exam" className="flex w-full flex-col gap-3 text-left">
-            <h2 id="practice-exam" className={sk.heading}>
-              <mark>{x.heading}</mark>
-            </h2>
-            <p className="text-lg font-bold">{x.onlyIfYouWant}</p>
-            {data.exams.map((exam) => (
-              <Link
-                key={exam.term}
-                href={`/kids/exams/${data.subject.code}/${exam.term}`}
-                className={`${sk.other} w-full`}
-              >
-                {x.name(exam.term)} · {x.covers(exam.covers)}
-              </Link>
-            ))}
-          </section>
         )}
         {data.terms.length === 0 ? (
           <>
@@ -87,37 +73,59 @@ async function Subject({ params, searchParams }: Props) {
             action={startChosenTestAction.bind(null, data.subject.code)}
             className="flex w-full flex-col gap-5 text-left"
           >
-            <p className="text-lg font-bold">{e.yourChoice}</p>
-            {data.terms.map((term) => (
-              <fieldset key={term.number} className="flex flex-col gap-2">
-                <legend className={sk.heading}>
-                  <mark>
-                    {e.pickTopics} · {m.kids.term(term.number)}
-                  </mark>
-                </legend>
-                {term.topics.map((t) => (
-                  <div key={t.id} className={sk.pick}>
-                    <label>
-                      <input type="checkbox" name="topic" value={t.id} />
-                      <span>
-                        {displayTitle(t.title)}
-                        {t.id === inClass && <small>{m.kids.inClassNow}</small>}
-                      </span>
-                    </label>
-                    <Link
-                      href={`/kids/topics/${t.id}`}
-                      aria-label={`${e.practise}: ${displayTitle(t.title)}`}
-                    >
-                      {e.practise}
-                    </Link>
-                  </div>
-                ))}
-              </fieldset>
-            ))}
-            <button type="submit" className={`${sk.go} w-full`}>
-              {e.startTest}
-            </button>
+            <h2 className={sk.heading}>
+              <mark>{e.pickTopics}</mark>
+            </h2>
+            {/* One term open; ticks in a closed term still count. */}
+            {data.terms.map((term) => {
+              const names = distinctTitles(term.topics);
+              return (
+                <details key={term.number} open={term === openTerm} className={sk.term}>
+                  <summary>
+                    <h3>{m.kids.term(term.number)}</h3>
+                  </summary>
+                  <fieldset className="flex flex-col gap-2 pb-4">
+                    <legend className="sr-only">
+                      {e.pickTopics} · {m.kids.term(term.number)}
+                    </legend>
+                    {term.topics.map((t) => (
+                      <label key={t.id} className={sk.pick}>
+                        <input type="checkbox" name="topic" value={t.id} />
+                        <span>
+                          {names.get(t.id)}
+                          {t.id === inClass && <small>{m.kids.inClassNow}</small>}
+                        </span>
+                      </label>
+                    ))}
+                  </fieldset>
+                </details>
+              );
+            })}
+            <p className={sk.free}>{e.yourChoice}</p>
+            <div className={sk.stay}>
+              <button type="submit" className={`${sk.go} w-full`}>
+                {e.startTest}
+              </button>
+            </div>
           </form>
+        )}
+        {/* LE4.02: a whole practice exam, only if the child wants one. Its own page says how long
+            it is and what it covers, and has "Not now". */}
+        {data.exams.length > 0 && data.terms.length > 0 && (
+          <section aria-labelledby="practice-exam" className="flex w-full flex-col gap-3 text-left">
+            <h2 id="practice-exam" className={sk.heading}>
+              <mark>{x.heading}</mark>
+            </h2>
+            {data.exams.map((exam) => (
+              <Link
+                key={exam.term}
+                href={`/kids/exams/${data.subject.code}/${exam.term}`}
+                className={`${sk.other} w-full`}
+              >
+                {x.name(exam.term)}
+              </Link>
+            ))}
+          </section>
         )}
       </div>
     </SketchPage>

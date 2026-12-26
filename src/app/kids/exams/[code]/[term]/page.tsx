@@ -2,20 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { SubjectIcon } from "@/components/kids/icons";
 import { displayTitle } from "@/components/kids/title";
-import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
 import { canChooseTest } from "@/exams/centre";
 import { examStart } from "@/exams/practice-exam";
 import { messagesFor } from "@/i18n";
+import { childPageWordsFor } from "@/i18n/child-pages";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
+import { gradeGroup } from "@/lib/grade-group";
 import { startExamAction } from "../../actions";
 
 export const metadata: Metadata = { title: "Practice exam - Wraggies" };
@@ -40,15 +41,13 @@ async function Start({ params }: Props) {
   const m = messagesFor(learner.language);
   const x = practiceExamMessagesFor(learner.language);
   const paper = exam?.paper;
+  const language = toLanguage(learner.language);
   const topics = `/kids/exams/${subject.code}`;
   return (
-    <SketchPage calm>
+    <SketchPage calm grades={gradeGroup(learner.gradeNumber)} draft={language}>
       <div lang={htmlLang(learner.language)} className="contents">
         {/* The pattern, the length and the questions are drafts. */}
-        <PrototypeBanner language={toLanguage(learner.language)} />
-        <div className={sk.top}>
-          <SketchBack href={topics} label={m.kids.back} />
-        </div>
+        <SketchTop href={topics} label={m.kids.back} draft={language} />
         <p className={sk.eyebrow}>{subject.name}</p>
         <h1 className={sk.title}>
           <span className={sk.titleIcon} aria-hidden="true">
@@ -72,17 +71,31 @@ async function Start({ params }: Props) {
         {exam && paper && (
           <>
             {exam.carryOn && <p className="text-lg font-bold">{x.startNew}</p>}
-            <section
-              className={`${sk.card} flex w-full flex-col gap-2 text-left text-lg`}
-              data-testid="exam-facts"
+            {/* What a child needs to decide; the rest is one tap away, with nothing left out. */}
+            <p className="text-left text-xl font-extrabold" data-testid="exam-short">
+              {x.questions(paper.questions)} · {x.minutes(paper.minutes)}
+            </p>
+            <p className="text-left text-lg font-bold">{x.saved}</p>
+            <form
+              action={startExamAction.bind(null, subject.code, Number(term))}
+              className="w-full"
             >
-              <p className="text-xl font-extrabold">
-                {[
-                  x.questions(paper.questions),
-                  x.marks(paper.marks),
-                  x.minutes(paper.minutes),
-                ].join(" · ")}
-              </p>
+              <button type="submit" className={`${exam.carryOn ? sk.other : sk.go} w-full`}>
+                {x.open}
+              </button>
+            </form>
+          </>
+        )}
+        {exam && (
+          <Link href={topics} className={`${sk.other} w-full`}>
+            {x.notNow}
+          </Link>
+        )}
+        {exam && paper && (
+          <details className={`${sk.more} w-full text-left`} data-testid="exam-facts">
+            <summary>{childPageWordsFor(learner.language).inThisPaper}</summary>
+            <div className="flex flex-col gap-2 pb-2 text-lg">
+              <p className="font-extrabold">{x.marks(paper.marks)}</p>
               <p>
                 {x.covers(exam.covers)}. {paper.notEveryTopic && x.notEveryTopic}
               </p>
@@ -124,26 +137,10 @@ async function Start({ params }: Props) {
               )}
               {paper.schoolMarks > paper.marks && <p>{x.shorter(paper.schoolMarks)}</p>}
               <p>{x.notTheRealOne}</p>
-            </section>
-            <ul className="flex w-full list-disc flex-col gap-1 pl-6 text-left text-lg font-bold">
-              <li>{x.takeYourTime}</li>
-              <li>{x.saved}</li>
-              <li>{x.noHints}</li>
-            </ul>
-            <form
-              action={startExamAction.bind(null, subject.code, Number(term))}
-              className="w-full"
-            >
-              <button type="submit" className={`${exam.carryOn ? sk.other : sk.go} w-full`}>
-                {x.open}
-              </button>
-            </form>
-          </>
-        )}
-        {exam && (
-          <Link href={topics} className={`${sk.other} w-full`}>
-            {x.notNow}
-          </Link>
+              <p>{x.takeYourTime}</p>
+              <p>{x.noHints}</p>
+            </div>
+          </details>
         )}
       </div>
     </SketchPage>
