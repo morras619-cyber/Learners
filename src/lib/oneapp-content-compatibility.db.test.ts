@@ -910,7 +910,9 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
         expect(pool.map((q) => q.authoredKey)).not.toContain(row.authoredKey);
       }
       for (const row of rows.values()) {
-        const kid = await phoneChild(row.objective.topic.grade.number, "af");
+        // A child who takes the subject: Afrikaans First Additional goes with English at home.
+        const home = row.authoredKey!.startsWith("AFRFAL-") ? "en" : "af";
+        const kid = await phoneChild(row.objective.topic.grade.number, home);
         for (let round = 0; round < 3; round++) {
           const start = await phoneStart(post(kid.token, { topicId: row.objective.topicId }));
           expect([200, 201]).toContain(start.status);
