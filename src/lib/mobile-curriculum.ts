@@ -13,6 +13,7 @@
  * active curriculum version, approval status and the child's language are decided once, on the
  * server, by the same code for both apps. Nothing here adds or removes a curriculum rule.
  */
+import { distinctTitles } from "@/components/kids/title";
 import { childTopicName } from "./topic-name";
 import type { Db } from "@/db/client";
 import {
@@ -121,16 +122,20 @@ export async function mobileSubject(
     offers: { quick: offers.quick, memory: offers.memory },
     ...(rests && { challenges: { quick: challenges.quick, memory: challenges.memory } }),
     ...(invitation && { invitation }),
-    terms: terms.map((term) => ({
-      number: term.number,
-      topics: term.topics.map((t) => ({
-        id: t.id,
-        title: childTopicName(learner)(t.title),
-        weeks: t.weeks,
-        inClass: t.id === marked,
-        star: stars.has(t.id),
-      })),
-    })),
+    terms: terms.map((term) => {
+      // As on the website: two topics of one term never stand there under one name.
+      const names = distinctTitles(term.topics, childTopicName(learner));
+      return {
+        number: term.number,
+        topics: term.topics.map((t) => ({
+          id: t.id,
+          title: names.get(t.id)!,
+          weeks: t.weeks,
+          inClass: t.id === marked,
+          star: stars.has(t.id),
+        })),
+      };
+    }),
     showsDraft: data.showsDraft,
   };
 }

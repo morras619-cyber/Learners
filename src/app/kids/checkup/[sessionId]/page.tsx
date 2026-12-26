@@ -12,7 +12,7 @@ import { displayTitle } from "@/components/kids/title";
 import { messagesFor } from "@/i18n";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
 import { questionCalmFor } from "@/i18n/question-calm";
-import { canLookTogether } from "@/practice/look-together";
+import { togetherTopic } from "@/practice/look-together";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { KidsPage } from "../../KidsPage";
 import { startJourneyAction } from "../../journey/actions";
@@ -71,7 +71,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   const together =
     view.kind === "checkup" &&
     after?.kind === "topic" &&
-    (await canLookTogether(getDb(), learner, view.topic.id, { drafts: allowDraftContent }));
+    (await togetherTopic(getDb(), learner, view.sessionId, { drafts: allowDraftContent })) !== null;
   /** What to do now: only what is really there (walk review, H1). */
   const goOn = (look: { main: string; quiet: string }) =>
     after?.kind === "start" ? (

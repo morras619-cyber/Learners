@@ -49,7 +49,8 @@ export const howToAf: HowToMessages = {
       `${a} het ${x} ${x === 1 ? "syfer" : "syfers"} en ${b} het ${y}. Dus is ${a} ${up ? "kleiner" : "groter"}.`,
     pairPlace: (place, x, y, a, first, up) =>
       `${first ? "Ewe veel syfers. Begin links." : "Begin links. Gaan aan totdat die syfers verskil."} ${place}: ${x} en ${y}. Dus is ${a} ${up ? "kleiner" : "groter"}.`,
-    yoursSay: "Probeer nou self. Tel. Watter een van jou getalle sê jy eerste?",
+    yoursSay:
+      "Probeer nou self. Tel tot by jou getalle. Die een wat jy laaste sê, is die grootste.",
     bars: "Maak 'n staaf vir elke getal. 'n Groter getal het 'n langer staaf.",
     shortest: (n) => `Die staaf vir ${n} is die kortste. Dus is ${n} die kleinste.`,
     longest: (n) => `Die staaf vir ${n} is die langste. Dus is ${n} die grootste.`,
@@ -70,7 +71,7 @@ export const howToAf: HowToMessages = {
     after: "Net ná beteken die volgende getal wat jy sê.",
     runAfter: (run, n) => `Begin 'n bietjie voor ${n}. Tel: ${run}.`,
     isAfter: (n, a) => `Wat sê jy volgende? ${a}. Dus kom ${a} net ná ${n}.`,
-    yoursAfter: "Probeer nou self. Begin 'n bietjie voor jou getal. Wat sê jy volgende?",
+    yoursAfter: "Probeer nou self. Tel tot by jou getal. Wat sê jy net daarna?",
     before: "Net voor beteken een getal terug.",
     runBefore: (run, n) => `Tel tot by ${n} en stop: ${run}.`,
     isBefore: (n, a) => `Wat het jy net voor ${n} gesê? ${a}.`,
@@ -306,7 +307,7 @@ export const howToAf: HowToMessages = {
     shareWhy: (r, who) =>
       `Elke rondte gee vir elke ${who.one} 1. ${r} rondtes beteken dus ${r} vir elke ${who.one}.`,
     shareCheck: (s) => `Kontroleer: gee alles terug. ${s}.`,
-    yoursShare: "Nou jou storie. Hoeveel gebruik een rondte? Hoeveel rondtes kan jy maak?",
+    yoursShare: "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes kan jy maak?",
     yoursLeft: "Nie genoeg vir nog 'n rondte nie? Stop. Dit is wat oorbly.",
     upFrom: (part, whole) => `Begin by die ${part} wat weg is. Hoe ver is dit tot by ${whole}?`,
     onFrom: (a, b) => `Begin by ${a}. Ons moet ${b} verder gaan.`,

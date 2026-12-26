@@ -89,7 +89,7 @@ const EN = {
   tryAtHome: "Something to try together, if you like",
   numbers: "What the check-up answers showed",
   sameWords:
-    'The word for each skill is the same as on "How it is going". It looks at all the work, so it can be more careful than these check-up answers.',
+    'Where "How it is going" has a word for a skill, it is the same word here. That page looks at all the work, so its word can be more careful than these check-up answers.',
   unknownMeans: `"We don't know yet" means we have not seen enough answers, on enough different days, to say anything fair. It is not a bad result.`,
   beforeAfter: (k: number) =>
     `"Before" and "after" numbers only appear once there are at least ${k} answers on each side.`,
@@ -167,7 +167,7 @@ const AF: CalmWords = {
   tryAtHome: "Iets om saam te probeer, as u wil",
   numbers: "Wat die antwoorde gewys het",
   sameWords:
-    'Die woord by elke vaardigheid is dieselfde as op "Hoe dit gaan". Dit kyk na al die werk, daarom kan dit versigtiger wees as hierdie antwoorde.',
+    "Waar \"Hoe dit gaan\" 'n woord vir 'n vaardigheid het, is dit hier dieselfde woord. Daardie bladsy kyk na al die werk, daarom kan sy woord versigtiger wees as hierdie antwoorde.",
   unknownMeans:
     '"Ons weet nog nie" beteken ons het nog nie genoeg antwoorde, op genoeg verskillende dae, gesien om iets billiks te sê nie. Dit is nie \'n slegte uitslag nie.',
   beforeAfter: (k) =>

@@ -309,13 +309,15 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     exportedAt: now.toISOString(),
     profile,
     consents,
-    // A lesson's plan only says which explanation was read; other plans repeat the questions,
+    // A lesson's plan only says which explanation was read, or that it was the example to look at
+    // together after a check-up; other plans repeat the questions,
     // which are already in "attempts", so they are left out.
     practiceSessions: sessions.map(({ plan, ...x }) => ({
       ...x,
-      ...(x.kind === "lesson" && {
-        explanation: (plan as { explanation?: number } | null)?.explanation ?? 1,
-      }),
+      ...(x.kind === "lesson" &&
+        ((plan as { together?: boolean } | null)?.together
+          ? { lookedAtTogether: true }
+          : { explanation: (plan as { explanation?: number } | null)?.explanation ?? 1 })),
       // Decision 271: the reasons the child chose in a check-up ("How did you choose your
       // answer?"), by question number. Codes from a fixed list; never free text.
       ...(x.kind === "checkup" && { reasonsChosen: planReasons(plan).reasons }),

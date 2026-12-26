@@ -9,7 +9,10 @@ import { kindEndMessagesFor } from "@/i18n/kind-end";
 import type { Together } from "@/practice/look-together";
 import { lookTogetherAction } from "../actions";
 
-/** After a check-up with no next step yet: one lesson to do together. Nothing in it is stored. */
+/**
+ * After a check-up with no next step yet: one lesson to do together. That it was opened is recorded
+ * (the action does it first); nothing the child does in it is stored.
+ */
 export function LookTogether({
   sessionId,
   language,

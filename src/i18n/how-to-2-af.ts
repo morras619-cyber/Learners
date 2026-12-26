@@ -44,8 +44,7 @@ export const howTo2Af: HowTo2Messages = {
     tie: (place, d) => `${place}: ${d} en ${d}. Dieselfde. Skuif een plek na regs.`,
     decide: (place, x, y, hi) => `${place}: ${x} en ${y}. Nou verskil hulle. Dus is ${hi} groter.`,
     stop: "Jy kan hier stop. Die plekke ná hierdie een is te min werd om dit te verander.",
-    yoursDigits:
-      "Nou jou getalle. Begin links. Waar verskil hulle? Nêrens nie? Dan is hulle gelyk.",
+    yoursDigits: "Nou jou getalle. Watter getal het meer syfers? Ewe veel? Begin dan links.",
     signs: (hi, lo) =>
       `Die oop kant van die teken wys na die groter getal: ${hi}\u00a0>\u00a0${lo} en ${lo}\u00a0<\u00a0${hi}.`,
     words: (hi, more, lo, less) => `${hi} is ${more} ${lo}. ${lo} is ${less} ${hi}.`,
@@ -163,11 +162,12 @@ export const howTo2Af: HowTo2Messages = {
     stands: (d, n, v) => `Die ${d} in ${n} is dus ${v} werd, nie ${d} nie.`,
     standsOnes: (d, place) =>
       `Die ${d} is op die plek van die ${place}. Daar is dit net ${d} werd.`,
-    yoursSticks: "Nou jou getal. Hoeveel tiene? Hoeveel ene? Watter deel ontbreek?",
+    yoursSticks:
+      "Nou jou getal. Hoeveel tiene? Hoeveel ene? Watter deel ontbreek? Tiene eindig op 0.",
     madeOf: (n) => `Waaruit bestaan ${n}?`,
     teen: (o) => `1 tien en ${count(o, "een", "ene")}`,
     teenSo: (n, parts) => `Sit hulle weer bymekaar. ${n} is ${parts}.`,
-    yoursTeen: "Nou jou getal. Watter deel ontbreek: die tien of die ene?",
+    yoursTeen: "Nou jou getal. Watter deel ontbreek: die tien of die ene? 'n Tien eindig op 0.",
     stars: (n) => `Teken ${n} sterre. Sit 5 in elke ry.`,
     fullRows: (o) => `Die eerste twee rye is 1 tien. Tel die sterre daarna: ${o}.`,
     yoursStars: "Teken nou jou getal in rye van 5. Waar eindig die tien?",
@@ -510,7 +510,7 @@ export const howTo2Af: HowTo2Messages = {
     key: (per) => `Die sleutel sê: een prentjie is ${per} kinders, nie 1 nie.`,
     row: (x, k) => `Soek die ry van ${x}. Tel die prentjies: ${k}.`,
     countIn: (per, run) => `Moet dus nie in ene tel nie. Tel in ${inThe(per)}: ${run}.`,
-    yoursRow: "Nou jou grafiek. Lees die sleutel. Soek die ry. Tel dan die prentjies.",
+    yoursRow: "Nou jou grafiek. Soek die ry. Tel die prentjies. Wat is een prentjie werd?",
     dots: (x) => `Teken 'n ster vir elke prentjie in die ry van ${x}. Sit 5 in 'n ry.`,
     five: (left, n) => `'n Vol ry is 5. Dan nog ${left}. Dit is ${n}.`,
     fewFive: (n) => `Die ry is nie vol nie. Tel die sterre: ${n}.`,
