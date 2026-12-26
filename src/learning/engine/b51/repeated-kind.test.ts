@@ -5,20 +5,14 @@
  * children learn. The wider comparison: docs/review/repeated-kind-correction.md.
  */
 import { describe, expect, it } from "vitest";
-import {
-  CHILDREN,
-  DRAFT,
-  FRACTIONS,
-  ON,
-  kindsOf,
-  one,
-} from "../../../../scripts/review/repeated-kind";
+import { CHILDREN, DRAFT, GAPS, ON, kindsOf, one } from "../../../../scripts/review/repeated-kind";
 import { decisionWords, type ParentDecision } from "../parent-words";
 import { drive, replay } from "../replay";
 import type { EngineEvent, EngineRequest } from "../types";
-import { b51NotYetWords, oneKindWords } from "./parent-update-words";
+import { intendedOf, type ParentUpdateFacts } from "./parent-update";
+import { b51NotYetWords, oneKindWords, parentUpdateWords } from "./parent-update-words";
 import { repeatedKinds } from "./repeated-kind";
-import { B51_NOT_YET_NOTES, ONE_KIND_REQUEST, ONE_KIND_SWITCH } from "./review";
+import { B51_NOT_YET_NOTES, kindsInRequest, ONE_KIND_REQUEST, ONE_KIND_SWITCH } from "./review";
 import {
   ENGINE_RULES_V43_B51,
   ENGINE_RULES_V43_B51_KIND,
@@ -80,10 +74,13 @@ const FORMS = ["f0", "f1", "f2", "f3", "f4"];
 function run(
   right: (form: string, req: Extract<EngineRequest, { type: "ask" }>, taught: number) => boolean,
   rules: typeof ENGINE_RULES_V43_B51 = ON,
+  /** How many questions of a kind exist (then, as in the packs, another kind is asked). */
+  pool: Record<string, number> = {},
 ) {
   let day = -1;
   let n = 0;
   let taught = 0;
+  const used = new Map<string, number>();
   const asks: Extract<EngineRequest, { type: "ask" }>[] = [];
   const r = drive(
     null,
@@ -99,7 +96,10 @@ function run(
       }
       if (req.type === "help-again") return { type: "help-again", correct: true };
       asks.push(req);
-      const form = req.form ?? (req.kind === "application" ? "f4" : FORMS[n++ % 5]);
+      const left = (f: string) => (pool[f] ?? Infinity) > (used.get(f) ?? 0);
+      let form = req.form ?? (req.kind === "application" ? "f4" : FORMS[n++ % 5]);
+      while (!left(form)) form = FORMS[n++ % 5];
+      used.set(form, (used.get(form) ?? 0) + 1);
       return {
         type: "ask",
         answer: {
@@ -136,7 +136,7 @@ describe("a journey with the rule", () => {
     const on = run(wrongKind);
     const kinds = on.trace.decisions.map((d) => d.kind);
     expect(kinds).not.toContain("independent-confirmed");
-    expect(on.notes.filter((x) => x.includes(B51_NOT_YET_NOTES.oneKind))).toHaveLength(1);
+    expect(on.notes.filter((x) => x.includes(B51_NOT_YET_NOTES.kindFirst))).toHaveLength(1);
     expect(on.notes.filter((x) => x.includes(ONE_KIND_SWITCH))).toHaveLength(1);
     expect(on.notes.at(-1)).toBe(`parent-suggested: ${ONE_KIND_REQUEST}`);
     expect(on.taught).toBe(2); // with the worked example, and again with the other explanation
@@ -150,7 +150,7 @@ describe("a journey with the rule", () => {
     expect(reviews.at(-1)!.setAside).toBeUndefined();
   });
 
-  it("asked again and right: able on the same day, one question more, and the note says so", () => {
+  it("asked again and right: able on that day, one question more, and the note says so", () => {
     let asked = 0;
     // Missed on two days, before the checks (every pair of days is tried); right in every check.
     const pairs = [1, 2, 3, 4].flatMap((d1) => [2, 3, 4, 5].map((d2) => [d1, d2]));
@@ -182,13 +182,13 @@ describe("a journey with the rule", () => {
   });
 
   it("asks nothing more on the day a kind is wrong again, and at most two such questions a day", () => {
-    for (const p of [...DRAFT.slice(0, 4), FRACTIONS[0]])
+    for (const p of [...DRAFT.slice(0, 4), GAPS[0]])
       for (const kind of kindsOf(p)) {
         const r = one(p, CHILDREN["3 always wrong on one kind"], kind, 1, true);
         const alone = r.trace.answers.filter((x) => x.purpose === "check");
         for (const d of new Set(alone.map((x) => x.day)))
-          expect(alone.filter((x) => x.day === d).length).toBeLessThanOrEqual(4);
-        for (const d of r.decisions.filter((x) => x.note === B51_NOT_YET_NOTES.oneKind)) {
+          expect(alone.filter((x) => x.day === d).length).toBeLessThanOrEqual(2);
+        for (const d of r.decisions.filter((x) => x.note === B51_NOT_YET_NOTES.kindFirst)) {
           const last = r.trace.answers.findLast((x) => x.day === d.day)!;
           if (d.evidence.length && last.form === kind) expect(last.correct).toBe(false);
         }
@@ -206,7 +206,7 @@ describe("a journey with the rule", () => {
 });
 
 describe("the words for the parent (draft)", () => {
-  it("exist in English and Afrikaans, name one kind only, and never a label for the child", () => {
+  it("exist in English and Afrikaans, and never a label for the child", () => {
     for (const lang of ["en", "af"] as const) {
       const say = (kind: string, note: string) =>
         decisionWords({ kind, note, evidence: [] } as unknown as ParentDecision, "Lee", [], lang);
@@ -217,11 +217,154 @@ describe("the words for the parent (draft)", () => {
         b51NotYetWords(B51_NOT_YET_NOTES.oneKind, lang)!.status("Lee"),
       ];
       for (const x of all) {
-        expect(x).toMatch(lang === "en" ? /kind of question/ : /soort vraag/);
+        expect(x).toMatch(lang === "en" ? /kind of question/ : /soort vraag/i);
         expect(x).not.toMatch(/master|struggl|%/i);
       }
-      expect(new Set(all).size).toBe(4);
-      expect(oneKindWords("no progress", "Lee", lang)).toBeNull();
+      expect(new Set(all.slice(0, 3)).size).toBe(3);
+      expect(oneKindWords("no progress", lang)).toBeNull();
     }
+  });
+});
+
+/** Everything a parent reads about the decisions of a journey, in both languages. */
+const READ = ["en", "af"] as const;
+const visitsOf = (r: ReturnType<typeof run>) => r.events.filter((e) => e.type === "visit").length;
+/** The kinds still open after the answers up to a day, counted here on their own. */
+const openOn = (r: ReturnType<typeof run>, day: number) =>
+  FORMS.filter((f) => {
+    const alone = r.trace.answers.filter((x) => x.form === f && !x.helped && x.day <= day);
+    const last = alone.findLastIndex((x) => !x.correct);
+    return (
+      new Set(alone.filter((x) => !x.correct).map((x) => x.day)).size >= 2 &&
+      !alone.slice(last + 1).some((x) => x.correct && x.purpose === "check")
+    );
+  });
+/** A child who is right this often (repeatable). */
+const often = (share: number, seed: number) => {
+  let x = seed * 7919 + 1;
+  return () => {
+    x = (Math.imul(x, 48271) >>> 0) % 2147483647;
+    return x / 2147483647 < share;
+  };
+};
+
+describe("the independent test's findings", () => {
+  it("H1: no new question of the kind left: ends promptly, not able, no request, we don't know", () => {
+    let ended = 0;
+    for (const kind of FORMS)
+      for (const limit of [2, 3, 4]) {
+        let misses = 0;
+        const child = (f: string) => !(f === kind && misses < limit && ++misses);
+        const on = run(child, ON, { [kind]: limit });
+        misses = 0;
+        const off = run(child, { ...ENGINE_RULES_V43_B51, entryQuestions: 0 }, { [kind]: limit });
+        const last = on.trace.decisions.at(-1)!;
+        if (!on.notes.some((x) => x.includes(B51_NOT_YET_NOTES.noneLeft))) continue;
+        ended++;
+        expect(on.trace.decisions.map((d) => d.kind)).not.toContain("independent-confirmed");
+        expect(on.trace.decisions.map((d) => d.kind)).not.toContain("parent-suggested");
+        expect(last.note).toBe(B51_NOT_YET_NOTES.noneLeft);
+        expect(on.outcome.notYetConfirmed).toBe(true);
+        // A few days more than without the rule (the last look), never weeks.
+        const alone = off.trace.decisions.find((d) => d.kind === "independent-confirmed")!;
+        expect(last.day - alone.day).toBeLessThanOrEqual(6);
+        expect(visitsOf(on)).toBeLessThanOrEqual(visitsOf(off) + 6);
+      }
+    expect(ended).toBeGreaterThan(0);
+    // Never promises more questions of that kind.
+    for (const lang of READ) {
+      const w = b51NotYetWords(B51_NOT_YET_NOTES.noneLeft, lang)!;
+      expect(w.status("Lee")).toMatch(lang === "en" ? /don't know yet/ : /weet nog nie/);
+      expect(w.next).not.toMatch(/question|vra/i);
+    }
+  });
+
+  it("M3: never more than the existing two questions alone on one day", () => {
+    let again = 0;
+    for (const share of [0.7, 0.8, 0.87, 0.95])
+      for (let seed = 1; seed <= 60; seed++) {
+        const r = run(often(share, seed));
+        again += Number(r.asks.some((x) => x.form && x.purpose === "check"));
+        const perDay = new Map<number, number>();
+        for (const x of r.trace.answers)
+          if (x.purpose === "check") perDay.set(x.day, (perDay.get(x.day) ?? 0) + 1);
+        expect(Math.max(...perDay.values())).toBeLessThanOrEqual(ON.checks.perDay);
+      }
+    expect(again).toBeGreaterThan(10);
+  });
+
+  it("H2 and M4: the last words are true: how many kinds, no 'most', nothing about 'not yet seen'", () => {
+    const seen = { one: 0, more: 0 };
+    const kids: Parameters<typeof run>[0][] = [
+      ...Array.from({ length: 150 }, (_, i) => often(0.8, i + 1)),
+      ...FORMS.flatMap((x) =>
+        FORMS.filter((y) => y !== x).map(
+          (y) => (f: string, req: Parameters<typeof aloneTry>[0]) =>
+            (f !== x && f !== y) || !aloneTry(req),
+        ),
+      ),
+    ];
+    for (const kid of kids) {
+      const r = run(kid);
+      const d = r.trace.decisions.at(-1)!;
+      const request = d.kind === "parent-suggested";
+      const count = kindsInRequest(d.note);
+      const said = request
+        ? count
+        : d.note === B51_NOT_YET_NOTES.oneKind
+          ? "one"
+          : d.note === B51_NOT_YET_NOTES.moreKinds
+            ? "more"
+            : null;
+      if (!said) continue;
+      const open = openOn(r, d.day);
+      expect(said).toBe(open.length === 1 ? "one" : "more");
+      expect(open.length).toBeGreaterThan(0);
+      seen[said]++;
+      for (const lang of READ) {
+        const text = request
+          ? [
+              oneKindWords(d.note, lang)!,
+              parentUpdateWords(lang).requestTried("Lee", [], false, said),
+            ]
+          : [
+              b51NotYetWords(d.note, lang)!.status("Lee"),
+              b51NotYetWords(d.note, lang)!.decision("Lee"),
+            ];
+        for (const x of text) {
+          expect(x).not.toMatch(/\bmost\b|die meeste|haven't yet seen|nie gesien/);
+          expect(x).toMatch(lang === "en" ? /not steady yet/ : /nog nie vas nie/);
+          expect(/more than one|meer as een/i.test(x)).toBe(said === "more");
+          // The journey has ended: no practice is promised.
+          expect(x).not.toMatch(/practise|oefen/);
+        }
+      }
+    }
+    expect(Math.min(seen.one, seen.more)).toBeGreaterThan(0);
+  });
+
+  it("L7: while the kind is to be taught next, the plan the parent reads is practice with help", () => {
+    const r = run((f, req) => f !== "f2" || !aloneTry(req));
+    let looked = 0;
+    for (let k = 1; k <= r.events.length; k++) {
+      const at = replay(null, ON, r.events.slice(0, k));
+      const last = at.trace.decisions.at(-1);
+      if (last?.note !== B51_NOT_YET_NOTES.kindFirst || at.next?.type !== "visit") continue;
+      // Until the kind is taught (a later review may plan another explanation).
+      if (at.trace.answers.some((x) => x.helped && x.form === "f2" && x.day > last.day)) break;
+      looked++;
+      expect(
+        intendedOf({
+          closedAtRequest: false,
+          requested: false,
+          finished: false,
+          next: at.next,
+          reviews: at.trace.reviews ?? [],
+          deliveries: [],
+          phase: at.trace.phase,
+        } as unknown as ParentUpdateFacts),
+      ).toBe("practice-with-help");
+    }
+    expect(looked).toBeGreaterThan(0);
   });
 });

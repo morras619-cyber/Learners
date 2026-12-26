@@ -470,10 +470,10 @@ export function decisionWords(
     case "copying_noticed":
       return say.copying(name);
     case "parent_suggested":
-      return oneKindWords(d.note, name, language) ?? w.referral[referralKey(d.note)](name);
+      return oneKindWords(d.note, language) ?? w.referral[referralKey(d.note)](name);
     // v4.4 (founder decisions 268-270).
     case "switched_method":
-      if (oneKindWords(d.note, name, language)) return oneKindWords(d.note, name, language)!;
+      if (oneKindWords(d.note, language)) return oneKindWords(d.note, language)!;
       if (d.note.startsWith("child unsure")) return say.switchedUnsure(name);
       if (d.note.startsWith("the mix-up showed again")) return say.switchedMixUpBack();
       return d.note.startsWith("clearly confused") ? say.switchedConfused(name) : say.switched();

@@ -57,6 +57,7 @@ import {
   B51_NOT_YET_NOTES,
   B51_WHY_UNKNOWN,
   improvingOf,
+  MORE_KINDS_REQUEST,
   ONE_KIND_REQUEST,
   ONE_KIND_SWITCH,
   reconsidered,
@@ -991,8 +992,26 @@ export function* journey(
     let teachKind: string | null = null;
     /** The kind just taught: the first question of the next checks alone. */
     let watchKind: string | null = null;
+    /** The words for a journey that ends while kinds are still open; null: none is. */
+    const kindsNote = () => {
+      const open = K ? repeatedKinds(t.answers, K).length : 0;
+      return open === 0
+        ? null
+        : open === 1
+          ? B51_NOT_YET_NOTES.oneKind
+          : B51_NOT_YET_NOTES.moreKinds;
+    };
+    /**
+     * No new question of an open kind is left, so it can never be shown right alone. The journey
+     * ends here with "we don't know yet": not able, no request, and no more visits for nothing.
+     */
+    const noneLeft = (form: string): "not yet" => {
+      log("no new question of the kind missed before is left: we don't know yet, so it ends here");
+      decide("not-yet-confirmed", missesOf(t.answers, form), B51_NOT_YET_NOTES.noneLeft);
+      return "not yet";
+    };
     /** Asks the repeated kinds alone, at most `checks.perDay` a day; stops at the first miss. */
-    const askKinds = function* (): Gen<"clear" | "more" | "none-left" | { wrong: string }> {
+    const askKinds = function* (): Gen<"clear" | "more" | { wrong: string } | { gone: string }> {
       for (let i = 0; i < R.checks.perDay; i++) {
         const form = repeatedKinds(t.answers, K!)[0];
         if (!form) return "clear";
@@ -1001,8 +1020,7 @@ export function* journey(
         log(
           `a kind missed on different days, asked once more alone: ${g.a.correct ? "right" : "wrong"}`,
         );
-        // No new question of that kind is left: we don't know, so nothing is confirmed.
-        if (g.a.form !== form) return "none-left";
+        if (g.a.form !== form) return { gone: form };
         if (!g.a.correct) return { wrong: form };
       }
       return repeatedKinds(t.answers, K!).length ? "more" : "clear";
@@ -1015,15 +1033,19 @@ export function* journey(
       extending = 0;
     };
     /**
-     * The kind was wrong again. Each way of teaching once, then a grown-up: a worked example of
-     * that kind; then the explanation not given yet; then a request, by the same review and the
-     * same steps before it as every other request (the earlier idea first).
+     * The kind was wrong again. First a worked example of that kind. Wrong again: the explanation
+     * not given yet, if there is one, with a second worked example of the kind (new numbers, the
+     * same type). Then a request, by the same review and the same steps before it as every other
+     * request (the earlier idea first). So when both explanations were already given, the child
+     * gets one worked example before the request (for a teacher to judge: question 452).
      */
     const kindStillWrong = function* (form: string): Gen<"go on" | "capped" | "referred"> {
       if (!kindsTaught.has(form)) {
         kindsTaught.add(form);
         teachKind = form;
-        decide("not-yet-confirmed", missesOf(t.answers, form), B51_NOT_YET_NOTES.oneKind);
+        // The parent's "what comes next" follows the phase: practice with help, not questions alone.
+        t.phase = "practising";
+        decide("not-yet-confirmed", missesOf(t.answers, form), B51_NOT_YET_NOTES.kindFirst);
         return "go on";
       }
       const r = review("repeated-kind", false, remainingLessons(), [
@@ -1033,6 +1055,7 @@ export function* journey(
       if (r.chosen) {
         if (!(yield* giveChosen(r.chosen))) return "capped";
         teachKind = form;
+        t.phase = "practising";
         decide(
           "switched-method",
           missesOf(t.answers, form),
@@ -1045,11 +1068,21 @@ export function* journey(
       const go = yield* beforeRequest();
       if (go === "capped") return "capped";
       if (go === null) return "go on";
-      refer(ONE_KIND_REQUEST, missesOf(t.answers, form));
+      // The checks before a request may have changed which kinds are open: say what is true now.
+      const open = repeatedKinds(t.answers, K!);
+      refer(
+        open.length === 0
+          ? "no progress in the checks alone after many sessions"
+          : open.length === 1
+            ? ONE_KIND_REQUEST
+            : MORE_KINDS_REQUEST,
+        open.length ? open.flatMap((k) => missesOf(t.answers, k)) : latest().map((c) => c.i),
+      );
       return "referred";
     };
     for (;;) {
-      if (learn >= until) {
+      // K: a passed block that waits is answered first (each day of it closes a kind or ends it).
+      if (learn >= until && !held) {
         if (!B) break;
         if (
           triedSinceLesson() &&
@@ -1176,8 +1209,10 @@ export function* journey(
         const story = checkDays % 2 === 0;
         /** K: a repeated kind that was wrong once more today. */
         let wrongKind: string | null = null;
-        // K: while a passed block waits, today's checks are the repeated kinds (below).
-        for (let i = 0; !held && i < R.checks.perDay; i++) {
+        // K: a block that passed on an earlier day waits: today's checks are the repeated kinds
+        // (below), so there are never more than `checks.perDay` questions alone on one day.
+        const waiting = held !== null;
+        for (let i = 0; !waiting && i < R.checks.perDay; i++) {
           const form: string | null = i === 0 ? watchKind : null;
           const g = yield* ask("check", "independent", {
             kind: story && i === R.checks.perDay - 1 ? "application" : "new",
@@ -1186,6 +1221,9 @@ export function* journey(
           checks.push({ ...g, day });
           if (form) {
             watchKind = null;
+            // Only while it is still open: checks before a request may have closed it.
+            if (g.a.form !== form && repeatedKinds(t.answers, K!).includes(form))
+              return noneLeft(form);
             if (g.a.form === form && !g.a.correct) wrongKind = form;
           }
         }
@@ -1223,7 +1261,7 @@ export function* journey(
             extending = 0;
           }
         }
-        if (held) {
+        if (held && waiting) {
           const from = checks.length;
           const kinds = yield* askKinds();
           held = [...held, ...checks.slice(from)];
@@ -1236,8 +1274,10 @@ export function* journey(
             );
             return "verified";
           }
-          if (kinds === "none-left") newBlock();
-          else if (kinds !== "more") wrongKind = kinds.wrong;
+          if (kinds !== "more") {
+            if ("gone" in kinds) return noneLeft(kinds.gone);
+            wrongKind = kinds.wrong;
+          }
         }
         if (wrongKind) {
           newBlock();
@@ -1359,8 +1399,8 @@ export function* journey(
           recent.map((c) => c.i),
           !r || r.outcome === "b"
             ? B51_NOT_YET_NOTES.thin
-            : K && repeatedKinds(t.answers, K).length && r.improving
-              ? B51_NOT_YET_NOTES.oneKind
+            : kindsNote() && r.improving
+              ? kindsNote()!
               : r.improving
                 ? "still improving; not yet confirmed"
                 : r.remaining.length
@@ -1394,8 +1434,8 @@ export function* journey(
           recent.map((c) => c.i),
           windowReview!.outcome === "b"
             ? B51_NOT_YET_NOTES.thin
-            : K && repeatedKinds(t.answers, K).length && windowReview!.improving
-              ? B51_NOT_YET_NOTES.oneKind
+            : kindsNote() && windowReview!.improving
+              ? kindsNote()!
               : windowReview!.improving
                 ? "still improving; not yet confirmed"
                 : B51_NOT_YET_NOTES.steady,

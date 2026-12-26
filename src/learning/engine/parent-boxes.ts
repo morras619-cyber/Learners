@@ -16,7 +16,7 @@ import { loginableChild } from "@/lib/family-device";
 import { familyTargetHistory } from "./b51/history";
 import { parentUpdateOf, type ParentUpdate, type ParentUpdateFacts } from "./b51/parent-update";
 import { reconsideredWords } from "./b51/parent-update-words";
-import { ONE_KIND_REQUEST, mixUpAtRequest } from "./b51/review";
+import { kindsInRequest, mixUpAtRequest } from "./b51/review";
 import {
   headsUpWords,
   MIX_UP_UNKNOWN,
@@ -160,9 +160,7 @@ export async function parentJourneyBoxes(
           x.episode <= r.episode &&
           x.decisions.some((d) => d.kind === "independent_confirmed"),
       ),
-      oneKind: r.decisions.some(
-        (d) => d.kind === "parent_suggested" && d.note.startsWith(ONE_KIND_REQUEST),
-      ),
+      kinds: kindsInRequest(r.decisions.findLast((d) => d.kind === "parent_suggested")?.note ?? ""),
       closedAtRequest: r.closedReason === "closed_at_request",
       before: r.observed ? { answers: r.observed.answers, right: r.observed.right } : null,
       answers: r.answers,
