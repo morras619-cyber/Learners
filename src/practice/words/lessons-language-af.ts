@@ -5,7 +5,17 @@
  */
 import type { Ask } from "./kinds";
 import { asks } from "./kinds-language";
-import { card, inOrder, inTheText, tell, tryOut, type WordLesson, type WordStep } from "./lesson";
+import {
+  card,
+  inOrder,
+  inTheText,
+  keep,
+  mixed,
+  tell,
+  tryOut,
+  type WordLesson,
+  type WordStep,
+} from "./lesson";
 
 const young = (q: Ask) => q.grade <= 5;
 const older = (q: Ask) => q.grade >= 6;
@@ -215,7 +225,7 @@ const wordMeaning: WordLesson[] = [
   {
     kind: "word-meaning",
     band: "4-7",
-    prompt: "'Ouma het haar sak vasgeklem.' Wat beteken 'vasgeklem'?",
+    prompt: "Wat beteken 'vasgeklem'?",
     when: young,
     steps: [
       tell(
@@ -234,31 +244,19 @@ const wordMeaning: WordLesson[] = [
           "Hier is die woord self. Soek hulp in die ander sinne.",
         ),
         card(
-          "Niemand kon dit uit haar hande trek nie.",
+          "Niemand kon dit wegtrek nie.",
           true,
           "Die sak was dus in haar hande, en dit het daar gebly. Dit is jou leidraad.",
         ),
       ]),
       tryOut(
-        "Sit elke betekenis in die gaping. Pas dit by die leidraad ook?",
+        "Probeer elkeen in die gaping. Pas dit by die leidraad?",
         [
-          card(
-            "styf vasgehou",
-            true,
-            "Sy het dit styf vasgehou, en niemand kon dit wegtrek nie. Dit pas.",
-          ),
-          card(
-            "oopgemaak",
-            false,
-            "Die sin is reg, maar in 'n oop sak kan iemand se hand maklik ingaan.",
-          ),
-          card(
-            "verloor",
-            false,
-            "Dan was dit nie meer in haar hande nie. Die leidraad sê dit was.",
-          ),
+          card("styf gehou", true, "Niemand kon dit wegtrek nie. Dit pas."),
+          card("oopgemaak", false, "Die sin klink reg, maar 'n oop sak is nie veilig nie."),
+          card("verloor", false, "Dan was dit nie meer in haar hande nie."),
         ],
-        "Ouma het haar sak ___.",
+        "Sy het dit ___.",
       ),
       tell(
         "Toets 'n betekenis twee keer.",
@@ -271,7 +269,7 @@ const wordMeaning: WordLesson[] = [
   {
     kind: "word-meaning",
     band: "4-7",
-    prompt: "'Ouma se skooljare was swaar.' Wat beteken 'swaar' hier?",
+    prompt: "Wat beteken 'swaar' hier?",
     when: older,
     steps: [
       tell(
@@ -280,7 +278,7 @@ const wordMeaning: WordLesson[] = [
       ),
       inTheText("Watter sin wys hoe haar skooljare was?", [
         card(
-          "Ouma vertel graag van haar skooljare.",
+          "Ouma vertel van haar skooljare.",
           false,
           "Dit sê waaroor sy praat, nie hoe dit was nie.",
         ),
@@ -290,27 +288,19 @@ const wordMeaning: WordLesson[] = [
           "Hier is die woord self. Soek hulp in die ander sinne.",
         ),
         card(
-          "Sy moes elke dag honger skool toe loop.",
+          "Sy moes honger skool toe loop.",
           true,
           "Honger wees en ver loop is nie maklik nie. Dit is jou leidraad.",
         ),
       ]),
       tryOut(
-        "Sit elke betekenis in die gaping. Watter een pas by die leidraad?",
+        "Probeer elkeen in die gaping. Pas dit by die leidraad?",
         [
-          card(
-            "moeilik",
-            true,
-            "Honger skool toe loop is moeilik. Dit pas in die sin en by die leidraad.",
-          ),
-          card(
-            "vol gewig",
-            false,
-            "So ken jy die woord van 'n swaar sak. Maar jare kan jy nie weeg nie.",
-          ),
-          card("lekker", false, "Dit pas in die sin, maar honger wees is nie lekker nie."),
+          card("moeilik", true, "Honger skool toe loop is moeilik. Dit pas by albei."),
+          card("vol gewig", false, "'n Swaar sak kan jy weeg. Jare kan jy nie weeg nie."),
+          card("lekker", false, "Die sin klink reg, maar honger wees is nie lekker nie."),
         ],
-        "Ouma se skooljare was ___.",
+        "Dit was ___.",
       ),
       tell(
         "Die betekenis wat jy die beste ken, kan jou vang. Laat die teks besluit.",
@@ -564,15 +554,19 @@ const image: WordLesson[] = [
         "Twee dinge word bymekaar gesit. Soek hulle eers.",
         "[Oupa se stem]  en  ['n donderslag]",
       ),
-      tryOut("Wat deel hulle? Vat iets wat van albei waar is.", [
-        card("Dit is baie hard.", true, "'n Donderslag laat jou skrik, en Oupa se stem ook."),
-        card(
-          "Dit kom saam met weerlig.",
-          false,
-          "Waar van 'n donderslag. Maar Oupa maak nie weerlig nie.",
-        ),
-        card("Dit vertel stories.", false, "Waar van Oupa. 'n Donderslag vertel niks nie."),
-      ]),
+      keep(
+        "[Oupa se stem]  en  ['n donderslag]",
+        "Wat deel hulle? Vat iets wat van albei waar is.",
+        [
+          card("Dit is baie hard.", true, "'n Donderslag laat jou skrik, en Oupa se stem ook."),
+          card(
+            "Dit kom saam met weerlig.",
+            false,
+            "Waar van 'n donderslag. Maar Oupa maak nie weerlig nie.",
+          ),
+          card("Dit vertel stories.", false, "Waar van Oupa. 'n Donderslag vertel niks nie."),
+        ],
+      ),
       tryOut("Vat dit terug na die sin toe. Wat sê die sin dan?", [
         card("Oupa praat baie hard.", true, "Dit is wat die twee deel. Dit is die betekenis."),
         card("Daar kom 'n storm.", false, "Dit is te letterlik. Die weer is net die prentjie."),
@@ -717,20 +711,28 @@ const whoDoes: WordLesson = {
   prompt: "'My tannie verkoop warm vetkoek by die stasie.' Soek die sinsdele.",
   steps: [
     tell("Begin by die werkwoord. Wat gebeur?", "My tannie [verkoop] warm vetkoek by die stasie."),
-    tryOut("Vra voor die werkwoord: wie of wat verkoop?", [
-      card("my tannie", true, "Sy doen dit. Sy is die onderwerp."),
-      card("warm vetkoek", false, "Verkoop die vetkoek iets? Nee, iemand verkoop dit."),
-      card("die stasie", false, "Dit is net die plek. Die stasie doen niks nie."),
-    ]),
-    tryOut("Vra ná die werkwoord: sy verkoop wat?", [
-      card("warm vetkoek", true, "Dit word verkoop. Dit is die voorwerp."),
-      card(
-        "by die stasie",
-        false,
-        "Dit antwoord 'waar?'. Vir die voorwerp vra jy 'wat?' of 'wie?'.",
-      ),
-      card("my tannie", false, "Sy verkoop. Sy word nie verkoop nie!"),
-    ]),
+    keep(
+      "My tannie [verkoop] warm vetkoek by die stasie.",
+      "Vra voor die werkwoord: wie of wat verkoop?",
+      [
+        card("my tannie", true, "Sy doen dit. Sy is die onderwerp."),
+        card("warm vetkoek", false, "Verkoop die vetkoek iets? Nee, iemand verkoop dit."),
+        card("die stasie", false, "Dit is net die plek. Die stasie doen niks nie."),
+      ],
+    ),
+    keep(
+      "My tannie [verkoop] warm vetkoek by die stasie.",
+      "Vra ná die werkwoord: sy verkoop wat?",
+      [
+        card("warm vetkoek", true, "Dit word verkoop. Dit is die voorwerp."),
+        card(
+          "by die stasie",
+          false,
+          "Dit antwoord 'waar?'. Vir die voorwerp vra jy 'wat?' of 'wie?'.",
+        ),
+        card("my tannie", false, "Sy verkoop. Sy word nie verkoop nie!"),
+      ],
+    ),
     tryOut("Die gesegde is al die werkwoorde saam. Wat is dit in 'Sy het vetkoek verkoop'?", [
       card(
         "het verkoop",
@@ -760,29 +762,33 @@ const passive: WordLesson[] = [
         "Kyk eers wat gebeur. Iemand doen iets, en iets kry dit.",
         "Die bok [vreet] die mielies.",
       ),
-      tryOut("Wat word gevreet?", [
-        card("die mielies", true, "Hulle kry dit. In die lydende vorm begin jy met hulle."),
+      keep("Die bok [vreet] die mielies.", "Wat word gevreet?", [
+        card("die mielies", true, "Hulle word gevreet. In die lydende vorm begin jy met hulle."),
         card("die bok", false, "Die bok doen dit. In die bedrywende vorm staan hy eerste."),
       ]),
-      tryOut("Begin met die mielies. Watter sin vertel dieselfde storie?", [
-        card(
-          "Die mielies word deur die bok gevreet.",
-          true,
-          "Die bok vreet nog steeds. 'Deur' wys wie dit doen, en dit gebeur nou.",
-        ),
-        card(
-          "Die mielies vreet die bok.",
-          false,
-          "Die woorde het plek geruil. Nou vreet die mielies!",
-        ),
-        card(
-          "Die mielies is deur die bok gevreet.",
-          false,
-          "Amper. Maar 'is gevreet' is verby, en 'vreet' is nou. Die tyd moet bly.",
-        ),
-      ]),
+      keep(
+        "Die bok [vreet] die mielies.",
+        "Begin met die mielies. Watter sin vertel dieselfde storie?",
+        [
+          card(
+            "Die mielies word deur die bok gevreet.",
+            true,
+            "Die bok vreet nog steeds. 'Deur' wys wie dit doen, en dit gebeur nou.",
+          ),
+          card(
+            "Die mielies vreet die bok.",
+            false,
+            "Die woorde het plek geruil. Nou vreet die mielies!",
+          ),
+          card(
+            "Die mielies is deur die bok gevreet.",
+            false,
+            "Amper. Maar 'is gevreet' is verby, en 'vreet' is nou. Die tyd moet bly.",
+          ),
+        ],
+      ),
       tell(
-        "Drie dinge moet reg wees.",
+        "So lyk die lydende vorm. Kyk na die tyd.",
         "Wat dit kry, staan [eerste]",
         "nou: [word] deur ... ge-",
         "verby: [is] deur ... ge-",
@@ -797,7 +803,7 @@ const passive: WordLesson[] = [
     when: asks("active"),
     steps: [
       tell("Soek 'deur'. Daarna staan wie dit doen.", "Die mielies word [deur die bok] gevreet."),
-      tryOut("Wie vreet hier?", [
+      keep("Die mielies word [deur die bok] gevreet.", "Wie vreet hier?", [
         card(
           "die bok",
           true,
@@ -805,19 +811,23 @@ const passive: WordLesson[] = [
         ),
         card("die mielies", false, "Hulle staan eerste, maar hulle word gevreet."),
       ]),
-      tryOut("Begin met die bok. Watter sin vertel dieselfde storie?", [
-        card(
-          "Die bok vreet die mielies.",
-          true,
-          "Die bok vreet, en dit gebeur nou. 'Word' en 'deur' is weg.",
-        ),
-        card("Die bok word gevreet.", false, "Nou vreet iemand die bok! Kyk weer wie dit doen."),
-        card(
-          "Die bok het die mielies gevreet.",
-          false,
-          "Dit is verby. 'Word gevreet' gebeur nou. Die tyd moet bly.",
-        ),
-      ]),
+      keep(
+        "Die mielies word [deur die bok] gevreet.",
+        "Begin met die bok. Watter sin vertel dieselfde storie?",
+        [
+          card(
+            "Die bok vreet die mielies.",
+            true,
+            "Die bok vreet, en dit gebeur nou. 'Word' en 'deur' is weg.",
+          ),
+          card("Die bok word gevreet.", false, "Nou vreet iemand die bok! Kyk weer wie dit doen."),
+          card(
+            "Die bok het die mielies gevreet.",
+            false,
+            "Dit is verby. 'Word gevreet' gebeur nou. Die tyd moet bly.",
+          ),
+        ],
+      ),
       tell(
         "Kyk na die hulpwoord. Dit wys die tyd.",
         "[word] ge- → nou: vreet",
@@ -838,7 +848,9 @@ const abc: WordLesson[] = [
     steps: [
       tell(
         "Al drie begin met g, dus help die g nie. Kyk na die volgende letter.",
-        "g[r]as   g[e]ld   g[l]as",
+        "g[r]as",
+        "g[e]ld",
+        "g[l]as",
       ),
       inOrder("Watter een kom eerste? Tik hulle in die regte volgorde.", [
         card("geld", true, "Die e kom voor l en r. Hierdie een is dus eerste."),
@@ -865,7 +877,8 @@ const abc: WordLesson[] = [
       ]),
       tell(
         "Lank of kort maak nie saak nie. Net die eerste letter wat verskil, tel.",
-        "bra[a]i   bra[n]d",
+        "bra[a]i",
+        "bra[n]d",
       ),
       tell("Nou jy. Sit jou vinger op die eerste letter wat nie dieselfde is nie."),
     ],
@@ -1149,35 +1162,19 @@ const joining: WordLesson[] = [
     steps: [
       tell(
         "'Want' en 'omdat' gee albei 'n rede. Kyk waar die werkwoord dan staan.",
-        "want die pad [is] nat",
-        "omdat die pad nat [is]",
+        "want sy [is] moeg",
+        "omdat sy moeg [is]",
       ),
-      tryOut(
-        "Watter stukke is reg gebou? Daar is twee.",
-        [
-          card(
-            "want die pad is nat",
-            true,
-            "Ná 'want' bly die sin net soos hy was: die pad is nat.",
-          ),
-          card(
-            "omdat die pad is nat",
-            false,
-            "'Omdat' stuur die werkwoord na die einde. Hier staan 'is' nog voor.",
-          ),
-          card(
-            "omdat die pad nat is",
-            true,
-            "'Omdat' stuur die werkwoord na die einde. Daar staan dit.",
-          ),
-          card(
-            "want die pad nat is",
-            false,
-            "'Want' skuif niks nie. Die werkwoord moes op sy plek bly.",
-          ),
-        ],
-        "Die bus ry stadig, ___.",
-      ),
+      tryOut("Watter stukke is reg gebou? Daar is twee.", [
+        card("want die pad is nat", true, "Ná 'want' bly die sin soos hy was: die pad is nat."),
+        card(
+          "omdat die pad is nat",
+          false,
+          "Ná 'omdat' staan 'is' agter. Hier staan dit nog voor.",
+        ),
+        card("omdat die pad nat is", true, "Ná 'omdat' staan die werkwoord agter. Daar is dit."),
+        card("want die pad nat is", false, "'Want' skuif niks nie. 'Is' moes op sy plek bly."),
+      ]),
       tryOut("Wys my die plek. Waar kom 'waai' in 'omdat die wind so hard ...'?", [
         card("heel aan die einde", true, "Omdat die wind so hard waai. So klink dit reg."),
         card("ná 'die wind'", false, "Dan kry jy: omdat die wind waai so hard. Dit pas by 'want'."),
@@ -1219,8 +1216,8 @@ const adjForm: WordLesson[] = [
       ]),
       tell(
         "Baie woorde verander voor die ding. Leer hulle in pare.",
-        "Die pad is droog.  Die [droë] pad.",
-        "Die brood is vars.  Die [vars] brood.",
+        "is droog → die [droë] pad",
+        "is vars → die [vars] brood",
       ),
       tell("Nou jy. Staan jou woord voor die ding? Sê dit hardop met elke vorm."),
     ],
@@ -1358,7 +1355,7 @@ const mainIdea: WordLesson = {
   ],
 };
 
-export const LANGUAGE_LESSONS_AF: WordLesson[] = [
+export const LANGUAGE_LESSONS_AF: WordLesson[] = mixed([
   ...figure,
   ...wordMeaning,
   sentenceJob,
@@ -1378,4 +1375,4 @@ export const LANGUAGE_LESSONS_AF: WordLesson[] = [
   ...adjForm,
   factOpinion,
   mainIdea,
-];
+]);

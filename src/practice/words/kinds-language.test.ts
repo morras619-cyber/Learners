@@ -8,6 +8,8 @@ import { askedQuestions } from "./bank";
 import { cardsOf, lessonsFor, textOf } from "./choose";
 import { wordKind, type Ask } from "./kinds";
 import { LANGUAGE_KINDS, languageAsk } from "./kinds-language";
+import { LANGUAGE_LESSONS_AF } from "./lessons-language-af";
+import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
 
 const isLanguage = (k: string | null) => (LANGUAGE_KINDS as readonly string[]).includes(k ?? "");
 const ask = (q: Partial<Ask>): Ask => ({
@@ -159,5 +161,12 @@ describe("next to every question", () => {
         if (/metaphor/.test(side)) expect(first, q.prompt).not.toMatch(names.metaphor);
       }
     }
+  });
+
+  it("the word that fits is not always the first card", () => {
+    const places = [...LANGUAGE_LESSONS_EN, ...LANGUAGE_LESSONS_AF]
+      .flatMap((l) => l.steps)
+      .flatMap((s) => (s.act?.kind === "try" ? [s.act.cards.findIndex((c) => c.fits)] : []));
+    expect(places.filter((p) => p === 0).length / places.length).toBeLessThan(0.5);
   });
 });

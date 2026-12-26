@@ -9,6 +9,8 @@ import {
   card,
   inOrder,
   inTheText,
+  keep,
+  mixed,
   tell,
   tryOut,
   type Card,
@@ -235,7 +237,7 @@ const wordMeaning: WordLesson[] = [
   {
     kind: "word-meaning",
     band: "4-7",
-    prompt: "'Gogo clutched her bag.' What does 'clutched' mean?",
+    prompt: "What does 'clutched' mean?",
     when: young,
     steps: [
       tell("Cover the word you do not know. Read what is around it.", "Gogo [ ... ] her bag."),
@@ -251,11 +253,7 @@ const wordMeaning: WordLesson[] = [
       tryOut(
         "Put each meaning in the gap. Does it fit the clue too?",
         [
-          card(
-            "held tightly",
-            true,
-            "She held it tightly, so nobody could pull it away. It fits the clue.",
-          ),
+          card("held tightly", true, "Nobody could pull it away. It fits the clue."),
           card(
             "opened",
             false,
@@ -276,7 +274,7 @@ const wordMeaning: WordLesson[] = [
   {
     kind: "word-meaning",
     band: "4-7",
-    prompt: "'Amahle's plan was sound.' What does 'sound' mean here?",
+    prompt: "What does 'sound' mean here?",
     when: older,
     steps: [
       tell(
@@ -299,23 +297,11 @@ const wordMeaning: WordLesson[] = [
       tryOut(
         "Put each meaning in the gap. Which one fits the clue?",
         [
-          card(
-            "good and safe",
-            true,
-            "A good and safe plan is one that a builder can trust. It fits.",
-          ),
-          card(
-            "a noise",
-            false,
-            "That is the meaning you know best. But a plan on paper makes no noise.",
-          ),
-          card(
-            "too difficult",
-            false,
-            "It fits in the sentence, but he would not start to build then.",
-          ),
+          card("safe to use", true, "A builder can trust a plan like that. It fits."),
+          card("a noise", false, "You know that meaning. But a plan makes no noise."),
+          card("too hard", false, "Then he would not start to build."),
         ],
-        "Amahle's plan was ___.",
+        "It was ___.",
       ),
       tell(
         "So the meaning you know best can be a trap. Let the text decide.",
@@ -675,7 +661,7 @@ const image: WordLesson = {
   when: asks("meaning"),
   steps: [
     tell("Two things are put side by side. Find them first.", "[the hall]  and  [a beehive]"),
-    tryOut("What do they share? Take what is true of both.", [
+    keep("[the hall]  and  [a beehive]", "What do they share? Take what is true of both.", [
       card("busy and humming", true, "Bees buzz and move all the time. A full hall does that too."),
       card("full of honey", false, "True of a beehive. But there is no honey in the hall."),
       card("has a stage", false, "True of a hall. A beehive has no stage."),
@@ -767,12 +753,16 @@ const whoDoes: WordLesson = {
   prompt: "In 'My aunt sells hot vetkoek at the station', find the subject and the object.",
   steps: [
     tell("Start with the verb. What happens?", "My aunt [sells] hot vetkoek at the station."),
-    tryOut("Ask in front of the verb: who or what sells?", [
-      card("My aunt", true, "My aunt sells. She does it, so she is the subject."),
-      card("hot vetkoek", false, "The vetkoek sells? No. Somebody sells it."),
-      card("the station", false, "The station sells nothing. It is the place."),
-    ]),
-    tryOut("Now ask after the verb: she sells what?", [
+    keep(
+      "My aunt [sells] hot vetkoek at the station.",
+      "Ask in front of the verb: who or what sells?",
+      [
+        card("My aunt", true, "My aunt sells. She does it, so she is the subject."),
+        card("hot vetkoek", false, "The vetkoek sells? No. Somebody sells it."),
+        card("the station", false, "The station sells nothing. It is the place."),
+      ],
+    ),
+    keep("My aunt [sells] hot vetkoek at the station.", "Now ask after the verb: she sells what?", [
       card("hot vetkoek", true, "She sells hot vetkoek. That gets sold, so it is the object."),
       card(
         "at the station",
@@ -852,13 +842,9 @@ const agree: WordLesson[] = [
         "The word next to the gap can trick you. Look further back.",
         "The dogs behind the gate ... all night.",
       ),
-      tryOut("Who makes the noise?", [
+      keep("The dogs behind the gate ... all night.", "Who makes the noise?", [
         card("the dogs", true, "Yes, the dogs. The verb must go with them."),
-        card(
-          "the gate",
-          false,
-          "It stands next to the gap, but it only tells where the dogs were.",
-        ),
+        card("the gate", false, "It stands next to the gap, but it only tells where the dogs are."),
       ]),
       tryOut(
         "Cross out 'behind the gate'. Which verb fits now?",
@@ -891,7 +877,9 @@ const abc: WordLesson[] = [
     steps: [
       tell(
         "All three start with c, so c does not help. Look at the next letter.",
-        "c[u]p   c[a]mel   c[l]ay",
+        "c[u]p",
+        "c[a]mel",
+        "c[l]ay",
       ),
       inOrder("Which one comes first? Tap them in order.", [
         card("camel", true, "A comes before l and u. So this one is first."),
@@ -918,7 +906,8 @@ const abc: WordLesson[] = [
       ]),
       tell(
         "Long or short does not count. Only the first letter that differs counts.",
-        "tra[p]   tra[y]",
+        "tra[p]",
+        "tra[y]",
       ),
       tell("Now you. Put your finger on the first letter that is not the same."),
     ],
@@ -1184,27 +1173,31 @@ const passive: WordLesson[] = [
         "First see what happens. Somebody does it, and something gets it.",
         "The goat [ate] the mealies.",
       ),
-      tryOut("What gets eaten?", [
+      keep("The goat [ate] the mealies.", "What gets eaten?", [
         card("the mealies", true, "They get eaten. In the passive voice you start with them."),
         card("the goat", false, "The goat does the eating. In the active voice it comes first."),
       ]),
-      tryOut("Start with the mealies. Which one tells the same story?", [
-        card(
-          "The mealies were eaten by the goat.",
-          true,
-          "The goat still eats, and it is still over. 'By' shows who did it.",
-        ),
-        card(
-          "The mealies ate the goat.",
-          false,
-          "The words changed places. Now the mealies do the eating!",
-        ),
-        card(
-          "The mealies are eaten by the goat.",
-          false,
-          "Nearly. But 'ate' is over, and 'are eaten' is now. The time must stay.",
-        ),
-      ]),
+      keep(
+        "The goat [ate] the mealies.",
+        "Start with the mealies. Which one tells the same story?",
+        [
+          card(
+            "The mealies were eaten by the goat.",
+            true,
+            "The goat still eats, and it is still over. 'By' shows who did it.",
+          ),
+          card(
+            "The mealies ate the goat.",
+            false,
+            "The words changed places. Now the mealies do the eating!",
+          ),
+          card(
+            "The mealies are eaten by the goat.",
+            false,
+            "Nearly. But 'ate' is over, and 'are eaten' is now. The time must stay.",
+          ),
+        ],
+      ),
       tell(
         "So three things must be right.",
         "What gets it [comes first]",
@@ -1221,7 +1214,7 @@ const passive: WordLesson[] = [
     when: asks("active"),
     steps: [
       tell("Find 'by'. After it you see who does it.", "The mealies were eaten [by the goat]."),
-      tryOut("Who does the eating?", [
+      keep("The mealies were eaten [by the goat].", "Who does the eating?", [
         card(
           "the goat",
           true,
@@ -1229,19 +1222,23 @@ const passive: WordLesson[] = [
         ),
         card("the mealies", false, "They stand first here, but they only get eaten."),
       ]),
-      tryOut("Start with the goat. Which one tells the same story?", [
-        card(
-          "The goat ate the mealies.",
-          true,
-          "The goat still eats, and it is still over. No 'by' any more.",
-        ),
-        card("The goat was eaten.", false, "Now somebody eats the goat! Check who does it."),
-        card(
-          "The goat eats the mealies.",
-          false,
-          "Nearly. But 'were eaten' is over, and 'eats' is now.",
-        ),
-      ]),
+      keep(
+        "The mealies were eaten [by the goat].",
+        "Start with the goat. Which one tells the same story?",
+        [
+          card(
+            "The goat ate the mealies.",
+            true,
+            "The goat still eats, and it is still over. No 'by' any more.",
+          ),
+          card("The goat was eaten.", false, "Now somebody eats the goat! Check who does it."),
+          card(
+            "The goat eats the mealies.",
+            false,
+            "Nearly. But 'were eaten' is over, and 'eats' is now.",
+          ),
+        ],
+      ),
       tell("Now you. Look after 'by'. Put that first, and keep the time the same."),
     ],
   },
@@ -1324,7 +1321,7 @@ const mainIdea: WordLesson = {
   ],
 };
 
-export const LANGUAGE_LESSONS_EN: WordLesson[] = [
+export const LANGUAGE_LESSONS_EN: WordLesson[] = mixed([
   ...figure,
   ...wordMeaning,
   ...sentenceJob,
@@ -1346,4 +1343,4 @@ export const LANGUAGE_LESSONS_EN: WordLesson[] = [
   ...passive,
   factOpinion,
   mainIdea,
-];
+]);
