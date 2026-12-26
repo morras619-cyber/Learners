@@ -1,0 +1,85 @@
+/** DRAFT: the pictures of the subject lessons in words, for a child who listens to the page. */
+import type { Device, ItemKey } from "./circuit";
+import { AF } from "./words-af";
+import { EN } from "./words-en";
+
+type S = string;
+
+export const SAY_EN = {
+  item: EN.item as Record<ItemKey, S>,
+  device: {
+    bulb: "a bulb",
+    motor: "a motor with a fan",
+    buzzer: "a buzzer",
+  } satisfies Record<Device, S>,
+  parts: (d: S, flat: boolean) => `A ${flat ? "flat " : ""}cell and ${d}, joined by wires.`,
+  open: "The switch is open.",
+  closed: "The switch is closed.",
+  empty: "There is an empty gap in the wire on the right.",
+  holds: (it: S) => `In the gap: ${it}.`,
+  ready: (it: S) => `Ready to test: ${it}.`,
+  sameEnd: "Both wires come from the same end of the cell.",
+  gapRight: "There is a gap in the wire on the right.",
+  gapLeft: "There is a gap in the wire on the left.",
+  loose: "The bulb is loose in its holder.",
+  whole: "The wires go from one end of the cell, through the bulb, to the other end.",
+  on: {
+    bulb: "The bulb is on.",
+    motor: "The fan turns.",
+    buzzer: "The buzzer buzzes.",
+  } satisfies Record<Device, S>,
+  off: {
+    bulb: "The bulb is off.",
+    motor: "The fan stands still.",
+    buzzer: "The buzzer is quiet.",
+  } satisfies Record<Device, S>,
+  lit: "the bulb is on",
+  unlit: "the bulb is off",
+  town: (list: S) => `A map with 5 columns and 4 rows. ${list}.`,
+  place: (name: S, c: S, r: S) => `${name} ${c} across, ${r} down`,
+  walker: (c: S, r: S) => `You are ${c} across, ${r} down.`,
+  north: "North is at the top.",
+  rose: (list: S) => `A compass with these letters: ${list}. North is at the top.`,
+  scale: (one: S) => `1 cm on the map stands for ${one} km.`,
+  real: (km: S) => `The two towns are really ${km} km apart.`,
+  line: (cm: S, n: S) => `The line between the towns is ${cm} cm long. Counted: ${n}.`,
+  strip: (n: S) => `Marks made: ${n}.`,
+  mark: (cm: S) => `The second mark is at ${cm} cm on the line scale.`,
+};
+export const SAY_AF: typeof SAY_EN = {
+  item: AF.item,
+  device: { bulb: "'n gloeilamp", motor: "'n motortjie met 'n waaier", buzzer: "'n gonser" },
+  parts: (d: S, flat: boolean) => `'n ${flat ? "Pap sel" : "Sel"} en ${d}, met drade verbind.`,
+  open: "Die skakelaar is oop.",
+  closed: "Die skakelaar is toe.",
+  empty: "Daar is 'n leë gaping in die draad regs.",
+  holds: (it: S) => `In die gaping: ${it}.`,
+  ready: (it: S) => `Gereed om te toets: ${it}.`,
+  sameEnd: "Albei drade kom van dieselfde kant van die sel.",
+  gapRight: "Daar is 'n gaping in die draad regs.",
+  gapLeft: "Daar is 'n gaping in die draad links.",
+  loose: "Die gloeilamp is los in sy houer.",
+  whole: "Die drade loop van een kant van die sel, deur die gloeilamp, na die ander kant.",
+  on: {
+    bulb: "Die gloeilamp brand.",
+    motor: "Die waaier draai.",
+    buzzer: "Die gonser gons.",
+  },
+  off: {
+    bulb: "Die gloeilamp is af.",
+    motor: "Die waaier staan stil.",
+    buzzer: "Die gonser is stil.",
+  },
+  lit: "die gloeilamp brand",
+  unlit: "die gloeilamp is af",
+  town: (list: S) => `'n Kaart met 5 kolomme en 4 rye. ${list}.`,
+  place: (name: S, c: S, r: S) => `${name} ${c} dwars, ${r} af`,
+  walker: (c: S, r: S) => `Jy is ${c} dwars, ${r} af.`,
+  north: "Noord is bo.",
+  rose: (list: S) => `'n Kompas met hierdie letters: ${list}. Noord is bo.`,
+  scale: (one: S) => `1 cm op die kaart staan vir ${one} km.`,
+  real: (km: S) => `Die twee dorpe is regtig ${km} km uitmekaar.`,
+  line: (cm: S, n: S) => `Die lyn tussen die dorpe is ${cm} cm lank. Getel: ${n}.`,
+  strip: (n: S) => `Merkies gemaak: ${n}.`,
+  mark: (cm: S) => `Die tweede merkie is by ${cm} cm op die lynskaal.`,
+};

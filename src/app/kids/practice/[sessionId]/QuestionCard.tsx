@@ -13,6 +13,7 @@ import { intoView, useNewQuestion, withQuestion } from "@/components/kids/into-v
 import { playLevelUp, playRight, playTryAgain } from "@/components/kids/sounds";
 import { Tutor } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
+import { SubjectTutor } from "@/components/kids/SubjectTutor";
 import { WordTutor } from "@/components/kids/WordTutor";
 import { workedSteps } from "@/components/kids/worked-steps";
 import { messagesFor } from "@/i18n";
@@ -1000,7 +1001,14 @@ export function QuestionCard(props: Props) {
           }}
         />
       )}
-      {wordLesson && (
+      {wordLesson?.subject && (
+        <SubjectTutor
+          lesson={{ ...wordLesson, subject: wordLesson.subject }}
+          language={props.language}
+          onClose={closeLesson}
+        />
+      )}
+      {wordLesson && !wordLesson.subject && (
         <WordTutor lesson={wordLesson} language={props.language} onClose={closeLesson} />
       )}
       {lesson && !lesson.handsOn && (
