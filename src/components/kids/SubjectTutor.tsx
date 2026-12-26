@@ -141,6 +141,8 @@ export function SubjectTutor({
           ? { ...(step.scene as TownScene), walker: walked.at, trail: walked.trail }
           : step.scene;
   const spots = doing && (act.kind === "spots" || act.kind === "trace") ? act.spots : [];
+  /** A card that already lies on the line of time cannot be tapped again. */
+  const gone = act?.kind === "trace" && scene?.kind === "time" ? act.frames.slice(0, frame) : [];
   const part = !act ? words.you : step.alone ? own.alone : words.together;
   const note = (done ? step.note?.after : undefined) ?? step.note?.always;
   const options = act?.kind === "pick" || act?.kind === "guess" ? act.options : null;
@@ -184,7 +186,7 @@ export function SubjectTutor({
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5">
+        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1.5">
           <div className="flex items-center gap-3">
             <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
               {part}
@@ -211,7 +213,7 @@ export function SubjectTutor({
                 key={`${second}-${i}-${said}-${done}`}
                 data-testid="tutor-says"
                 data-state={done ? "say" : tried.length > 0 ? "look-again" : "ask"}
-                className={`text-left text-lg leading-snug font-bold text-[#1b2540] ${
+                className={`text-left text-lg leading-snug font-bold text-[#1b2540] [@media(max-height:600px)]:text-base ${
                   older
                     ? "border-brand-teal border-l-4 bg-white px-3 py-2"
                     : `tutor-pop rounded-[20px] bg-white px-3 py-2 ring-1 ${SOFT_SHADOW} ${
@@ -232,6 +234,7 @@ export function SubjectTutor({
           {scene ? (
             <Board scene={scene} lang={lang} older={older}>
               {spots.map((s) => {
+                if (gone.some((f) => f.tap === s.id)) return null;
                 const box = spotOf(scene, s.id);
                 const { w, h } = sizeOf(scene);
                 const off = tried.includes(s.id);
@@ -300,7 +303,7 @@ export function SubjectTutor({
               lang={lang}
               role="group"
               aria-label={words.choose}
-              className={`grid gap-2 ${short ? "grid-cols-2" : "grid-cols-1"}`}
+              className={`grid gap-2 [@media(max-height:600px)]:gap-1.5 ${short ? "grid-cols-2" : "grid-cols-1"}`}
             >
               {options.map((o, k) => {
                 const right = done && act?.kind === "pick" && k === act.right;
@@ -322,11 +325,11 @@ export function SubjectTutor({
                       short && options.length === 3 && k === 2 ? "col-span-2" : ""
                     } ${
                       right
-                        ? "ring-brand-teal! bg-yellow-100!"
+                        ? `ring-brand-teal! bg-yellow-100! ${short ? "[@media(max-height:600px)]:col-span-2" : ""}`
                         : mine
                           ? "bg-yellow-100! ring-[#5b4fcf]!"
                           : off || done
-                            ? "opacity-55"
+                            ? `opacity-55 ${done ? "[@media(max-height:600px)]:hidden" : ""}`
                             : ""
                     }`}
                   >
@@ -373,71 +376,73 @@ export function SubjectTutor({
           )}
 
           {/* Always in sight: a long step scrolls behind the buttons. */}
-          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-2.5 max-[350px]:-mx-1.5">
-            {last ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => go(0)}
-                  className={`${BTN_QUIET} ${SHORT} flex-1`}
-                >
-                  {ui.again}
-                </button>
-                <button
-                  ref={nextRef}
-                  type="button"
-                  onClick={onClose}
-                  className={`${BTN_DONE} ${SHORT} flex-1 px-2! whitespace-nowrap`}
-                >
-                  {ui.done}
-                </button>
-              </>
-            ) : (
-              <>
-                {i > 0 && (
+          <div className="sticky bottom-0 z-10 -mx-3 mt-auto bg-inherit max-[350px]:-mx-1.5">
+            <div className="flex gap-3 px-3 pt-1 pb-2.5">
+              {last ? (
+                <>
                   <button
                     type="button"
-                    onClick={() => go(i - 1)}
-                    aria-label={ui.back}
-                    className={`${BTN_QUIET} ${SHORT} w-16! shrink-0 px-0!`}
+                    onClick={() => go(0)}
+                    className={`${BTN_QUIET} ${SHORT} flex-1`}
                   >
-                    <ArrowLeft className="h-7 w-7" />
+                    {ui.again}
                   </button>
-                )}
-                {!doing ? (
                   <button
                     ref={nextRef}
                     type="button"
-                    onClick={() => go(i + 1)}
-                    className={`${BTN_PRIMARY} ${SHORT} whitespace-nowrap`}
+                    onClick={onClose}
+                    className={`${BTN_DONE} ${SHORT} flex-1 px-2! whitespace-nowrap`}
                   >
-                    {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
+                    {ui.done}
                   </button>
-                ) : act.kind === "guess" && guess !== null ? (
-                  <button
-                    type="button"
-                    data-testid="run"
-                    onClick={() => finish(act.options[guess].reply)}
-                    className={`${BTN_PRIMARY} ${SHORT}`}
-                  >
-                    <span lang={lang}>{act.run}</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => finish()}
-                    data-testid="act-show-me"
-                    className={`${BTN_QUIET} ${SHORT}`}
-                  >
-                    {words.showMe}
-                  </button>
-                )}
-              </>
-            )}
+                </>
+              ) : (
+                <>
+                  {i > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => go(i - 1)}
+                      aria-label={ui.back}
+                      className={`${BTN_QUIET} ${SHORT} w-16! shrink-0 px-0!`}
+                    >
+                      <ArrowLeft className="h-7 w-7" />
+                    </button>
+                  )}
+                  {!doing ? (
+                    <button
+                      ref={nextRef}
+                      type="button"
+                      onClick={() => go(i + 1)}
+                      className={`${BTN_PRIMARY} ${SHORT} whitespace-nowrap`}
+                    >
+                      {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
+                    </button>
+                  ) : act.kind === "guess" && guess !== null ? (
+                    <button
+                      type="button"
+                      data-testid="run"
+                      onClick={() => finish(act.options[guess].reply)}
+                      className={`${BTN_PRIMARY} ${SHORT}`}
+                    >
+                      <span lang={lang}>{act.run}</span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => finish()}
+                      data-testid="act-show-me"
+                      className={`${BTN_QUIET} ${SHORT}`}
+                    >
+                      {words.showMe}
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+            {/* This window covers the page's own notice. */}
+            <PrototypeBanner language={toLanguage(language)} compact />
           </div>
         </div>
-        {/* This window covers the page's own notice. */}
-        <PrototypeBanner language={toLanguage(language)} compact />
       </div>
     </div>
   );
@@ -455,11 +460,34 @@ function Board({
   older: boolean;
   children: React.ReactNode;
 }) {
+  // Words to read stay as large as the other words; a long letter scrolls.
+  if (scene.kind === "pages")
+    return (
+      <div
+        data-testid="tutor-scene"
+        lang={lang}
+        className="flex flex-1 flex-col justify-center gap-2"
+      >
+        {scene.pages.map((p) => (
+          <div
+            key={p.title}
+            className="rounded-md border-l-4 border-[#c08a3e] bg-[#fffaf0] px-3 py-1.5 text-left text-[#1b2540] shadow-sm ring-1 ring-black/10 [@media(max-height:600px)]:py-1"
+          >
+            <p className="text-base font-extrabold text-[#7a4a2b]">{p.title}</p>
+            <p
+              className={`text-lg leading-snug font-semibold max-[350px]:text-base max-[350px]:leading-tight ${scene.known ? "[@media(max-height:600px)]:hidden" : ""}`}
+            >
+              {p.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    );
   const { w, h } = sizeOf(scene);
   return (
     <div
       data-testid="tutor-scene"
-      className={`flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media(max-height:600px)]:min-h-36 [@media(max-height:700px)]:min-h-32 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
+      className={`flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
     >
       <div
         className="flex min-h-0 flex-1 items-center justify-center"
