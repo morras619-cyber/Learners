@@ -47,7 +47,10 @@ async function answerOne(page: Page) {
 }
 
 async function answerAll(page: Page) {
-  const finished = page.getByRole("heading", { name: /^You got \d+ out of \d+!$/ });
+  // Fewer than half right: how many were answered, in place of the score.
+  const finished = page.getByRole("heading", {
+    name: /^You (got \d+ out of \d+!|answered \d+ questions? today\.)$/,
+  });
   const status = visible(page, /^Question \d+ of \d+$/);
   await expect(status.or(finished).first()).toBeVisible();
   for (let i = 0; i < 12 && !(await finished.isVisible()); i++) {

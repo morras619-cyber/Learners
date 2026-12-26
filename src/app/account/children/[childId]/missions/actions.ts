@@ -10,7 +10,7 @@ import { setMissionsOn } from "@/missions/mission";
 export async function setMissionsOnAction(
   childId: string,
   on: boolean,
-  from: "missions" | "plan" | "progress",
+  from: "missions" | "plan" | "progress" | "settings",
 ) {
   const parent = await requireParent();
   await setMissionsOn(getDb(), parent.userId, childId, on === true).catch((e) => {
@@ -22,6 +22,9 @@ export async function setMissionsOnAction(
       ? `/account/calendar/plan/${childId}`
       : from === "progress"
         ? `/account/children/${childId}`
-        : `/account/children/${childId}/missions?notice=${on === true ? "on" : "off"}`,
+        : from === "settings"
+          ? // Back to the open section, so the parent sees that it was saved.
+            `/account/children/${childId}?settings=open#settings`
+          : `/account/children/${childId}/missions?notice=${on === true ? "on" : "off"}`,
   );
 }

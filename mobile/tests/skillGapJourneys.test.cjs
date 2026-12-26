@@ -6,7 +6,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { pictureFits, looseGroups, barWidth, JOURNEY_KINDS } = require("../lessonPictures.cjs");
-const { endLines, endTitle, sessionView, dayText } = require("../tutorFlow.cjs");
+const { endLines, endTitle, notYetToday, sessionView, dayText } = require("../tutorFlow.cjs");
 const { reasonAskOf, REASON_WORDS } = require("../liveCheckup.cjs");
 
 const root = path.join(__dirname, "..", "..");
@@ -164,6 +164,39 @@ test("finish words match the website: on your own, good try, another way", () =>
   assert.equal(endTitle(done, 0), "Great work!");
   assert.equal(endLines(done, 0)[0], "You can do this on your own. Well done!");
   assert.equal(endLines(done, 0).length, 2);
+});
+
+test("a journey that ends with a grown-up or 'not yet', and extra practice that went badly: good try", () => {
+  const ended = (how) => finished({ finished: how, nextOn: null, memoryCheck: false, howItWent: null });
+  const lines = [
+    ["grown-up", "Let's do this one with a grown-up next.", "Kom ons doen hierdie een saam met 'n grootmens."],
+    ["not-yet", "We'll come back to this one another time.", "Ons kom later weer na hierdie een terug."],
+  ];
+  for (const [how, ...line] of lines)
+    for (const lang of [0, 1]) {
+      assert.equal(endTitle(ended(how), lang), ["Good try!", "Mooi probeer!"][lang]);
+      assert.equal(endLines(ended(how), lang)[0], line[lang]);
+      assert.equal(notYetToday(ended(how)), true);
+    }
+  assert.equal(notYetToday(ended("alone")), false);
+  const extra = (howItWent) =>
+    finished({ finished: null, nextOn: null, memoryCheck: false, howItWent }, { extra: true });
+  assert.equal(endTitle(extra("not-yet"), 0), "Good try!");
+  assert.equal(endLines(extra("not-yet"), 0)[0], "Done for today. Thank you for trying!");
+  assert.equal(endTitle(extra(null), 0), "Great work!");
+  assert.equal(endLines(extra(null), 0)[0], "You practised well. Well done!");
+});
+
+test("a planned step ends in the server's words; without them (an older server) as before", () => {
+  const step = (end) =>
+    sessionView({ version: 1, sessionId: id, kind: "retest", index: 3, completed: true, end }, id, "step");
+  const said = step({ title: "Good effort!", lines: ["Not yet, and that's OK."], celebrate: false });
+  assert.equal(endTitle(said, 0), "Good effort!");
+  assert.deepEqual(endLines(said, 0), ["Not yet, and that's OK."]);
+  assert.equal(notYetToday(said), true);
+  assert.equal(endTitle(step(undefined), 1), "Puik werk!");
+  assert.deepEqual(endLines(step(undefined), 1), ["Klaar vir vandag. Mooi so!"]);
+  assert.equal(notYetToday(step(undefined)), false);
 });
 
 test("a stored day from the server is that same South African day", () => {

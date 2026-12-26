@@ -10,10 +10,10 @@ import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
 const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
-const { CHALLENGES, finishTitle, isChallenge } = require("./challengeWords.cjs");
+const { CHALLENGES, finishTitle, roundNotYet, celebrates, isChallenge } = require("./challengeWords.cjs");
 const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
-const { offeredStep } = require("./tutorFlow.cjs");
+const { offeredStep, WORDS: TUTOR } = require("./tutorFlow.cjs");
 const { createHintStorage } = require("./hintStorage.cjs");
 const hints = createHintStorage(SecureStore);
 /** Best effort: a hint that could not be removed never holds the child up. */
@@ -378,9 +378,11 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
   const next = end && offeredStep(end.next);
   return (
     <View style={s.card}>
-      <BuddyPortrait buddy={buddy} excited style={s.mascot} />
+      <BuddyPortrait buddy={buddy} excited={celebrates(view)} style={s.mascot} />
       <Text style={s.heading}>
-        {finishTitle(view, lang) || t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
+        {finishTitle(view, lang) ||
+          (roundNotYet(view) && TUTOR[lang ? 1 : 0].goodTry) ||
+          t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
       </Text>
       {(end?.lines || []).map((line) => (
         <Text key={line} style={s.body}>

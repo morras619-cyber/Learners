@@ -242,14 +242,13 @@ export default function LiveCheckup({
         </View>
       ) : view.completed ? (
         <View style={s.card}>
-          <Mascot source={mascotExpression(buddy, "excited")} style={s.mascot} />
-          <Text style={s.heading}>
-            {t("Well done! Check-up complete.", "Mooi so! Kontrole voltooi.")}
-          </Text>
+          {/* The same for every child: a check-up never says how it went. */}
+          <Mascot source={mascotExpression(buddy, "neutral")} style={s.mascot} />
+          <Text style={s.heading}>{t("Thank you for trying!", "Dankie dat jy probeer het!")}</Text>
           <Text style={s.body}>
             {t(
-              "Thank you for trying your best. Come back to see your next steps.",
-              "Dankie dat jy jou bes probeer het. Kom terug om jou volgende stappe te sien.",
+              "Check-up finished. Come back to see your next steps.",
+              "Klaar! Kom terug om jou volgende stappe te sien.",
             )}
           </Text>
           <Action primary label={t("Finish", "Klaar")} onPress={onClose} disabled={busy} />

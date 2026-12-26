@@ -192,7 +192,7 @@ function nextText(n, nickname, w, lang) {
 }
 function youText(y, nickname, w) {
   const p = w.progress.you;
-  if (y.kind === "asked") return p.asked(nickname, y.title);
+  if (y.kind === "asked") return (y.teacher ? p.askedTeacher : p.asked)(nickname, y.title);
   if (y.kind === "check_answers") return p.check(nickname, y.count);
   if (y.kind === "try_together") return p.together(nickname, y.title);
   return y.kind === "chat" ? p.chat(nickname) : p.nothing;

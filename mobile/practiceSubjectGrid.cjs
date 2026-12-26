@@ -9,7 +9,7 @@ const labels = {
 const localized = {
   MATH: ["Mathematics", "Wiskunde"], math: ["Mathematics", "Wiskunde"],
   NST: ["Natural Sciences\n& Technology", "Natuurwetenskappe\n& Tegnologie"], science: ["Natural Sciences\n& Technology", "Natuurwetenskappe\n& Tegnologie"],
-  NS: ["Natural Sciences", "Natuurwetenskappe"], LS: ["Life Skills", "Lewensvaardighede"], life: ["Life Skills", "Lewensvaardighede"],
+  NS: ["Natural Sciences", "Natuurwetenskappe"], LS: ["Life Skills", "Lewensvaardigheid"], life: ["Life Skills", "Lewensvaardigheid"],
   LO: ["Life Orientation", "Lewensoriëntering"], SSG: ["Geography", "Geografie"], geography: ["Geography", "Geografie"],
   SSH: ["History", "Geskiedenis"], history: ["History", "Geskiedenis"], TECH: ["Technology", "Tegnologie"],
   EMS: ["EMS", "EBW"], CADANCE: ["Dance", "Dans"], CADRAMA: ["Drama", "Drama"], CAMUSIC: ["Music", "Musiek"], CAVISUAL: ["Visual Arts", "Visuele Kunste"],

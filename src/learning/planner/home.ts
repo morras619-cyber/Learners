@@ -149,7 +149,10 @@ export async function subjectStep(
     if (isHoliday(facts.dayKind)) return null;
     const p = plan(facts, "subject", subjectCode);
     const steps = p.primary ? [p.primary, ...p.alternatives] : [];
-    const on = (ids?: readonly string[]) => steps.find((s) => ids?.includes(s.topicId));
+    // A next topic after a finished one is reached only through its own (last) place: a round on it
+    // never puts it before a memory check or teaching that is due (FD-0064, behaviour 4).
+    const on = (ids?: readonly string[]) =>
+      steps.find((s) => s.source !== "next_topic" && ids?.includes(s.topicId));
     const step = on(opts.notYetIds) ?? on(opts.topicIds) ?? steps[0];
     if (!step) return null;
     const topic = await topicForLearner(

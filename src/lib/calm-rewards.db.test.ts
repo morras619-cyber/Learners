@@ -180,7 +180,7 @@ describe("no reward economy in the new experience", () => {
       await submitDx(db, f.childId, { sessionId: s.sessionId, index: i, answer }, opts);
     }
     const end = await page();
-    expect(end).toContain("Great work!");
+    expect(end).toContain("Thank you for trying!");
     calm(end);
     const phone = await (await checkupRoute(get(f.token), at({ sessionId: s.sessionId }))).json();
     expect(phone).toMatchObject({ completed: true, xpEarned: 0 });

@@ -11,6 +11,8 @@ const en = {
   unknownWhy: "New questions will help us see.",
   none: "Nothing to show yet. Choose something to try.",
   choose: "Choose a subject",
+  /** In place of an invitation while the Brain rests the topic. Never why. */
+  resting: "This one is resting. You can choose something else.",
   /** Under the My Progress note on the home page. */
   note: "What I can do",
 };
@@ -23,6 +25,7 @@ const af: ChildProgressMessages = {
   unknownWhy: "Nuwe vrae sal ons help om te sien.",
   none: "Nog niks om te wys nie. Kies iets om te probeer.",
   choose: "Kies ’n vak",
+  resting: "Hierdie een rus nou. Jy kan iets anders kies.",
   note: "Wat ek kan doen",
 };
 export const childProgressMessagesFor = (language: unknown): ChildProgressMessages =>

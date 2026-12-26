@@ -165,11 +165,23 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
           // One short line for each child: how the teaching stands is told on the child's page.
           youCan:
             p.youCan.kind === "asked"
-              ? named({ kind: p.youCan.kind, title: p.youCan.title })
+              ? named({
+                  kind: p.youCan.kind,
+                  title: p.youCan.title,
+                  ...(p.youCan.teacher && { teacher: true as const }),
+                })
               : named(p.youCan),
           /** Every other request, the same short way. */
           alsoAsked: p.alsoAsked.map((y) =>
-            named(y.kind === "asked" ? { kind: y.kind, title: y.title } : y),
+            named(
+              y.kind === "asked"
+                ? {
+                    kind: y.kind,
+                    title: y.title,
+                    ...(y.teacher && { teacher: true as const }),
+                  }
+                : y,
+            ),
           ),
         },
       };
