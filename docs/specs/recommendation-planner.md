@@ -55,7 +55,7 @@ stopped, unavailable), that the topic is done, or that it does not lead the topi
 | `assessment_vs_other_order`     | No approved order between a recorded test and any other learning. A class topic or open work still leads (FD-0064). Otherwise the Brain's order stands, and the test stays a direct choice.                                                                                                  |
 | `between_class_topics_order`    | No approved order between class topics of different subjects. The Brain's existing order is kept.                                                                                                                                                                                            |
 | `b51_policy`                    | What happens while and after the Brain rests a skill is #51 revision 6.3, not yet approved. Meanwhile the approved rest holds (a skill rests 14 days, whatever the journey type), and calendar practice for a test is withheld on any held topic or skill.                                   |
-| `next_topic_after_completion`   | Only when the next topic in the sequence is in a term after both the calendar's and the finished topic's: then the home does not lead there by itself (the subject the child chose does). Everything else about the next topic is built, see below.                                          |
+| `next_topic_after_completion`   | Only when the next topic in the sequence is in a term after both the calendar's and the finished topic's: it is then not added on the home, only inside the subject the child chose (question 462).                                                                                          |
 | `test_topic_not_led`            | A recorded test on a topic the Brain offers no activity for in the planner (v4.3 does not lead it). The adapter asks the Brain about every test topic and keeps only its holds there, so a hold is always honoured. Test practice is then offered as today, and this is recorded for review. |
 | `brain_priority_not_comparable` | A later Brain gave ranks that do not compare (only some ranked, different scopes, or not a finite number). Its own list order is kept.                                                                                                                                                       |
 
@@ -67,16 +67,20 @@ No new threshold, time window or educational rule was added. The test-soon windo
 Built behind `INTELLIGENT_HOME`, for the home, the subject page, the end of a session and the phone.
 
 - Only the Brain's own "done" moves on. "Nothing due today", a rest, or a finished lesson do not.
+- The order of the Brain's own steps never changes. Teaching, memory checks, open work, a recorded
+  test and the Brain's first check-up in another topic all come before the next topic. It leads only
+  when nothing else can; otherwise it is one more choice, so it can never keep a check-up waiting.
 - It is the next topic of the same subject and grade in the teaching plan's order that the child may
-  see and practise. A topic that is done, or held, is passed over. A topic where the Brain only has
-  nothing due today is not done, so nothing further on is offered yet.
-- The parent's class topic leads while it is not done, and is never changed by the app. Once it is
-  done, the child goes on from there. With no class topic, from the finished topic the Brain names
-  first.
-- Teaching, memory checks, open work and a recorded test come first. The next topic comes before
-  the Brain's first look at another topic of that subject, so the sequence is not jumped over.
-- It is an ordinary practice invitation in the existing words. At the end of the year's sequence the
-  board is quiet, as before.
+  see and practise. A topic that is done, or held, is passed over. Past a topic that has a step of
+  its own, or where the Brain only has nothing due today, no next topic is added.
+- The parent's class topic leads while it has something to offer, and is never changed by the app.
+  Once it is done, the child goes on from there. With no class topic, the next topic is the first
+  gap after the first finished topic in the plan, so it does not move with the latest check-up.
+- A next topic in a later term than both the calendar's and the finished topic's is added only
+  inside the subject the child chose, not on the home. The Brain's own steps are not limited by term.
+- It is an ordinary practice invitation in the existing words. At the end of the year's sequence no
+  next topic is added.
+- What FD-0064 leaves open is question 462.
 
 ## Review fixes (24 December 2026)
 

@@ -1,7 +1,9 @@
 /**
  * FD-0064 behaviour 4 (#38), with a real database: when the Brain itself calls the class topic
  * done (real check-up answers over several days), the child gets the next topic of the teaching
- * plan on the home, the subject page and the phone alike. Made-up children only.
+ * plan on the home, the subject page and the phone alike, when the Brain itself has no step to
+ * offer (Grade 4: both Maths topics it leads are done, with one between them that it does not lead).
+ * Made-up children only.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -50,15 +52,24 @@ const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
 /** Grade 6 Maths in the plan's order. The Brain leads the first and the last two of these. */
 let topics: { id: string; title: string; diagnosticSkills: { id: string }[] }[];
 let addSub: string, multiply: string, fractions: string, decimals: string;
+/** Grade 4 Maths: a topic the Brain leads, the next in the plan (not led), and the other led one. */
+let four: string, fourNext: string, fourLater: string;
 
 beforeAll(async () => {
   await resetDb(db);
   await seedCurriculum(db);
-  topics = await db.topic.findMany({
-    where: { subject: { code: "MATH" }, grade: { number: 6 }, kind: "topic" },
-    orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
-    select: { id: true, title: true, diagnosticSkills: { select: { id: true } } },
-  });
+  const maths = (gradeNumber: number) =>
+    db.topic.findMany({
+      where: { subject: { code: "MATH" }, grade: { number: gradeNumber }, kind: "topic" },
+      orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+      select: { id: true, title: true, diagnosticSkills: { select: { id: true } } },
+    });
+  const grade4 = await maths(4);
+  const at = grade4.findIndex((t) => t.diagnosticSkills.length > 0);
+  [four, fourNext, fourLater] = grade4.slice(at, at + 3).map((t) => t.id);
+  const isLed = grade4.map((t) => t.diagnosticSkills.length > 0);
+  expect([isLed[at + 1], isLed[at + 2], isLed.filter(Boolean).length]).toEqual([false, true, 2]);
+  topics = await maths(6);
   const led = topics.filter((t) => t.diagnosticSkills.length > 0).map((t) => t.id);
   [addSub, fractions, decimals] = led;
   multiply = topics[topics.findIndex((t) => t.id === addSub) + 1].id;
@@ -79,14 +90,14 @@ afterEach(() => {
 afterAll(() => db.$disconnect());
 
 let made = 0;
-async function child() {
+async function child(gradeNumber = 6) {
   const parent = await db.user.create({
     data: { email: `next-${++made}@example.test`, emailVerified: true },
   });
   await giveAccountConsent(db, parent.id);
   const c = await createChild(db, parent.id, {
     nickname: "Lindi",
-    gradeNumber: 6,
+    gradeNumber,
     avatarKey: "lion",
     homeLanguage: "en",
     pin: "1234",
@@ -108,12 +119,12 @@ const TWELVE_DAYS = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
 async function allRight(kid: Kid, topicId: string, days = TWELVE_DAYS) {
   for (const n of days) await kit.checkup(kid.learner, topicId, daysAgo(n), () => "right");
 }
-/** A child whose class topic, adding and subtracting, the Brain calls done. */
-async function finished() {
-  const kid = await child();
-  await inClass(kid, addSub);
-  await allRight(kid, addSub);
-  expect(await tutor.tutorStepInTopic(db, kid.learner, addSub, opts)).toMatchObject({
+/** A child whose class topic the Brain calls done. */
+async function finished(gradeNumber = 6, topicId = addSub) {
+  const kid = await child(gradeNumber);
+  await inClass(kid, topicId);
+  await allRight(kid, topicId);
+  expect(await tutor.tutorStepInTopic(db, kid.learner, topicId, opts)).toMatchObject({
     kind: "rest",
     why: "well_done",
   });
@@ -150,19 +161,22 @@ const everywhere = (id: string) => ({ home: id, subject: id, phone: id, phoneSub
 
 describe("the next topic after one the Brain calls done", () => {
   it("is offered on the home, the subject page and the phone alike; nothing else changes", async () => {
-    const other = await child();
-    await inClass(other, addSub);
+    const other = await child(4);
+    await inClass(other, four);
     const before = await surfaces(other);
-    expect(before.ids).toEqual(everywhere(addSub));
+    expect(before.ids).toEqual(everywhere(four));
 
-    const kid = await finished();
+    const kid = await finished(4, four);
+    // While the other topic the Brain leads was never looked at, its first check-up comes first.
+    expect((await surfaces(kid)).ids).toEqual(everywhere(fourLater));
+    await allRight(kid, fourLater);
     const now = await surfaces(kid);
-    expect(now.ids).toEqual(everywhere(multiply));
+    expect(now.ids).toEqual(everywhere(fourNext));
     expect(now.home.board.title).toBe(homeEn.invitation.practice.title);
-    expect(now.phone.next).toEqual({ kind: "topic", topicId: multiply, subjectCode: "MATH" });
+    expect(now.phone.next).toEqual({ kind: "topic", topicId: fourNext, subjectCode: "MATH" });
     expect(now.said).not.toMatch(/\b(ahead|behind|finished|mastered|next_topic|well_done)\b/i);
     // The parent's own choice stays as it was.
-    expect((await classTopicIds(db, kid.id)).get("MATH")).toBe(addSub);
+    expect((await classTopicIds(db, kid.id)).get("MATH")).toBe(four);
 
     // Another family's child is untouched, and their phone can never read this one.
     expect((await surfaces(other)).ids).toEqual(before.ids);
@@ -171,10 +185,19 @@ describe("the next topic after one the Brain calls done", () => {
   }, 240_000);
 
   it("a finished topic keeps its later check: a week on, that leads again", async () => {
-    const kid = await finished();
+    const kid = await finished(4, four);
     const later = { ...opts, now: new Date(Date.now() + 8 * 86_400_000) };
     const p = plan(await plannerFacts(db, kid.parentId, kid.id, later), "home");
-    expect(p.primary).toMatchObject({ topicId: addSub, kind: "checkup" });
+    expect(p.primary).toMatchObject({ topicId: four, kind: "checkup" });
+  }, 240_000);
+
+  it("the Brain's first check-up in another topic still leads; the next topic is a choice", async () => {
+    const kid = await finished();
+    const now = await surfaces(kid);
+    expect(now.ids).toEqual(everywhere(fractions));
+    expect(now.home.activity).toMatchObject({ kind: "checkup" });
+    const p = plan(await plannerFacts(db, kid.parentId, kid.id, opts), "home");
+    expect(p.alternatives.at(-1)).toMatchObject({ topicId: multiply, source: "next_topic" });
   }, 240_000);
 
   it("teaching or open work in another topic still leads", async () => {
@@ -194,10 +217,9 @@ describe("the next topic after one the Brain calls done", () => {
   }, 240_000);
 
   it("a class topic that is not done always leads", async () => {
-    const kid = await finished();
-    const mass = topics.find((t) => t.title === "MASS")!.id;
-    await inClass(kid, mass);
-    expect((await surfaces(kid)).ids).toEqual(everywhere(mass));
+    const kid = await finished(4, four);
+    await inClass(kid, fourLater);
+    expect((await surfaces(kid)).ids).toEqual(everywhere(fourLater));
   }, 240_000);
 
   it("a next topic the Brain rests is passed over", async () => {
@@ -209,7 +231,6 @@ describe("the next topic after one the Brain calls done", () => {
     await db.topic.updateMany({ where: { id: { in: between } }, data: { status: "retired" } });
     try {
       const facts = async () => plannerFacts(db, kid.parentId, kid.id, opts);
-      expect(plan(await facts(), "subject", "MATH").primary).toMatchObject({ topicId: fractions });
       // Its skill rests after a grown-up was asked to help, and today's check-up is done.
       await referredJourney(db, kid.id, new Date());
       await allRight(kid, fractions, [6, 5, 4, 3, 2, 0]);
@@ -217,7 +238,12 @@ describe("the next topic after one the Brain calls done", () => {
         kind: "rest",
         why: "grown_up",
       });
-      expect(plan(await facts(), "subject", "MATH").primary).toMatchObject({ topicId: decimals });
+      await allRight(kid, decimals);
+      const after = topics[at(decimals) + 1].id;
+      expect(plan(await facts(), "subject", "MATH").primary).toMatchObject({
+        topicId: after,
+        source: "next_topic",
+      });
     } finally {
       await db.topic.updateMany({ where: { id: { in: between } }, data: { status } });
     }

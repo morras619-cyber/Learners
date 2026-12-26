@@ -47,8 +47,6 @@ export type SequenceFacts = {
   sequences?: Record<string, SequenceTopic[]>;
   /** The calendar's term now: a default recommendation, never a restriction (FD-0064). */
   termNow?: number;
-  /** Topics where the Brain's step is its first short check-up: the child has not started them. */
-  firstLooks?: readonly string[];
 };
 type Facts = PlannerFacts & SequenceFacts;
 
@@ -273,32 +271,33 @@ export function filterCandidates(
  * subject in the recommended sequence, or null. Only the Brain's "done" counts, never a finished
  * lesson or a score.
  *  - The parent's class topic decides the pace: nothing comes next while it is not done.
- *  - A topic that is done, held, or without practice is passed over. One where the Brain only has
- *    nothing due today is not done, so nothing further on is offered yet.
- * `eligible` is what passed the safety filter: a topic with a step there already has its activity.
+ *  - With no class topic, it starts from the first done topic in the sequence, never from the one
+ *    checked last, so a later check-up does not move the child about.
+ *  - A topic that is done, held, or without practice is passed over.
+ *  - It adds nothing past a topic that has its own step (which is offered already), or where the
+ *    Brain only has nothing due today: that topic is not done yet.
+ * `eligible` is what passed the safety filter.
  */
 export function nextTopic(
   facts: Facts,
   subjectCode: string,
   eligible: readonly Candidate[],
-): { topic: SequenceTopic; from: SequenceTopic; ready: boolean } | null {
+): { topic: SequenceTopic; from: SequenceTopic } | null {
   const said = (id: string) => facts.brain.filter((a) => a.topicId === id);
-  const done = (id: string) => said(id).some((a) => a.advice === "done");
-  const inClass = facts.classTopics[subjectCode];
+  const done = (t: SequenceTopic) => said(t.topicId).some((a) => a.advice === "done");
+  const held = (t: SequenceTopic) => said(t.topicId).some((a) => a.advice === "hold");
+  const underWay = (t: SequenceTopic) =>
+    !done(t) &&
+    (eligible.some((c) => c.topicId === t.topicId) ||
+      (!held(t) && said(t.topicId).some((a) => a.advice !== "not_led")));
   const sequence = facts.sequences?.[subjectCode] ?? [];
-  // With no class topic: the finished topic the Brain names first (the one last started).
-  const last =
-    inClass ?? facts.brain.find((a) => a.subjectCode === subjectCode && done(a.topicId))?.topicId;
-  const at = sequence.findIndex((t) => t.topicId === last);
-  if (at < 0 || !done(sequence[at].topicId)) return null;
+  const inClass = facts.classTopics[subjectCode];
+  const at = sequence.findIndex((t) => (inClass ? t.topicId === inClass : done(t) || underWay(t)));
+  const from = sequence[at];
+  if (!from || !done(from)) return null;
   for (const topic of sequence.slice(at + 1)) {
-    if (done(topic.topicId)) continue;
-    if (eligible.some((c) => c.topicId === topic.topicId))
-      return { topic, from: sequence[at], ready: true };
-    const advice = said(topic.topicId);
-    if (advice.some((a) => a.advice === "hold")) continue;
-    if (advice.some((a) => a.advice !== "not_led")) return null;
-    if (topic.hasPractice) return { topic, from: sequence[at], ready: false };
+    if (underWay(topic)) return null;
+    if (!done(topic) && !held(topic) && topic.hasPractice) return { topic, from };
   }
   return null;
 }
@@ -311,30 +310,13 @@ export function nextTopic(
  *  - retention checks and difficulties are kept as choices, and never block classroom learning;
  *  - with no class topic, the Brain's own order stands, retention checks included (no new
  *    universal order is frozen);
- *  - after a finished topic (`next`), the next one in the sequence comes after everything the
- *    Brain or a recorded test asks for, and before a first look at any other topic of that
- *    subject, so the child does not jump over the sequence.
+ *  - the next topic after a finished one comes last: it leads only when nothing else can, and
+ *    never changes the order of the Brain's own steps.
  * Two undecided orders are recorded, not invented.
  */
-function choose(
-  input: Candidate[],
-  next: ReadonlyMap<string, string>,
-  firstLooks: readonly string[],
-) {
+function choose(input: Candidate[]) {
   const pending: Pending[] = [];
-  const { ordered, byPriority, notComparable } = brainOrder(input);
-  const isNext = (c: Candidate) => next.get(c.subjectCode) === c.topicId;
-  // A later Brain that ranks everything itself keeps its own order.
-  const waits = (c: Candidate) =>
-    c.kind === "checkup" &&
-    firstLooks.includes(c.topicId) &&
-    next.has(c.subjectCode) &&
-    !byPriority;
-  const eligible = [
-    ...ordered.filter((c) => c.source !== "next_topic" && !waits(c)),
-    ...ordered.filter((c) => isNext(c) && (c.source === "next_topic" || waits(c))),
-    ...ordered.filter((c) => !isNext(c) && waits(c)),
-  ];
+  const { ordered: eligible, byPriority, notComparable } = brainOrder(input);
   if (notComparable) pending.push("brain_priority_not_comparable");
   const open = eligible.find((c) => c.inProgress);
   const classOnes = eligible.filter((c) => c.classTopic);
@@ -453,19 +435,17 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
 
   // FD-0064 behaviour 4: one next topic for each subject with a finished topic.
   const eligible = [...filtered.eligible];
-  const next = new Map<string, string>();
   for (const code of Object.keys(facts.sequences ?? {}).filter(inScope)) {
     const found = nextTopic(facts, code, filtered.eligible);
     if (!found) continue;
     // The calendar's term is the default recommendation; learning ahead is the child's own choice
-    // (here: having chosen the subject), so the home does not lead there by itself.
+    // (here: having chosen the subject), so this step is not added on the home. The Brain's own
+    // steps are not touched by it.
     if (found.topic.term > Math.max(facts.termNow ?? 0, found.from.term) && surface !== "subject") {
       // The one part still undecided: whether the home itself may lead into a later term.
       pending.push("next_topic_after_completion");
       continue;
     }
-    next.set(code, found.topic.topicId);
-    if (found.ready) continue;
     const { topicId, approved } = found.topic;
     const safe = filterCandidates(
       [
@@ -486,7 +466,7 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
     excluded.push(...safe.excluded);
   }
 
-  const chosen = choose(eligible, next, facts.firstLooks ?? []);
+  const chosen = choose(eligible);
   pending.push(...chosen.pending);
   const primary = holiday ? null : chosen.primary;
   return {

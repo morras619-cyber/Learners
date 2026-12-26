@@ -59,13 +59,11 @@ export async function plannerFacts(
   // The Brain's own order: the tutor's topics (started topic first, then class topics, then what
   // the child says feels hard), then marked class topics the Brain does not lead yet.
   const brain: BrainAdvice[] = [];
-  const firstLooks: string[] = [];
   for (const id of ids) {
     const t = byId.get(id);
     if (!t) continue;
     const paused: string[] = [];
     const step = await tutorStepInTopic(db, child, id, { ...opts, now, pausedOut: paused });
-    if (step.kind === "checkup" && step.why === "discover") firstLooks.push(id);
     const hasPractice =
       step.kind === "none"
         ? await hasPracticeQuestions(db, child, id, opts.allowDraftContent)
@@ -158,7 +156,6 @@ export async function plannerFacts(
     assessments,
     sequences,
     termNow: termOf(today),
-    firstLooks,
     noEvidenceYet: answered === 0,
   };
 }

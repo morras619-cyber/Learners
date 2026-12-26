@@ -571,21 +571,53 @@ describe("FD-0064 behaviour 4: after a finished topic, the next one in the seque
     });
   });
 
-  it("comes before a first look at a topic further on, which stays a choice", () => {
-    const p = plan(after([done(A), checkup(D, "discover")], { firstLooks: [D] }), "home");
-    expect(p.primary).toMatchObject({ topicId: B });
-    expect(p.alternatives).toEqual([expect.objectContaining({ topicId: D, kind: "checkup" })]);
-    // Where the Brain leads the next topic too, its own first check-up there is the step.
-    const led = plan(
-      after([done(A), checkup(D, "discover"), checkup(B, "discover")], { firstLooks: [D, B] }),
-      "home",
-    );
-    expect(led.primary).toMatchObject({ topicId: B, kind: "checkup" });
-    // With nothing done, the Brain's order stands.
-    expect(
-      plan(after([checkup(D, "discover"), checkup(B, "discover")], { firstLooks: [D, B] }), "home")
-        .primary,
-    ).toMatchObject({ topicId: D });
+  it("never changes the Brain's own order: a first check-up further on leads as before", () => {
+    const p = plan(after([done(A), checkup(D, "discover")]), "home");
+    expect(p.primary).toMatchObject({ topicId: D, kind: "checkup" });
+    expect(p.alternatives).toEqual([expect.objectContaining({ topicId: B, source: "next_topic" })]);
+    // The same steps in the same order with and without a sequence, however they are listed.
+    for (const brain of [
+      [done(A), checkup(D, "discover"), checkup(B, "discover")],
+      [done(A), checkup(B, "discover"), journey(D, "teach")],
+      [done(A), today(B), checkup(D, "discover")],
+    ]) {
+      const f = after(brain);
+      const before = plan({ ...f, sequences: undefined }, "home");
+      expect(plan(f, "home")).toEqual(before);
+      expect(before.primary).not.toBeNull();
+    }
+  });
+
+  it("the Brain's own first check-up in a later term is the Brain's step, not a next topic", () => {
+    const f = after([done(A), checkup(B, "discover")], {
+      sequences: { MATH: seq([1, 2, 2, 3]) },
+    });
+    const p = plan(f, "home");
+    expect(p.primary).toMatchObject({ topicId: B, source: "brain:v4.3" });
+    expect(p.alternatives).toEqual([]);
+    expect(p.pending).not.toContain("next_topic_after_completion");
+    // A first check-up further on does not bring a later-term next topic onto the home either.
+    const further = after([done(A), checkup(D, "discover")], { sequences: f.sequences });
+    expect(plan(further, "home").primary).toMatchObject({ topicId: D });
+    expect(plan(further, "home").alternatives).toEqual([]);
+    expect(plan(further, "subject", "MATH").alternatives).toEqual([
+      expect.objectContaining({ topicId: B }),
+    ]);
+  });
+
+  it("does not move with the latest check: the earliest gap after the first done topic", () => {
+    for (const brain of [
+      [done(A), done(C)],
+      [done(C), done(A)],
+    ])
+      expect(plan(after(brain), "home").primary).toMatchObject({ topicId: B });
+    // While the weekly check on the first one is due, that leads and nothing further is added.
+    const due = plan(after([checkup(A, "memory_check"), done(C)]), "home");
+    expect(due.primary).toMatchObject({ topicId: A, kind: "checkup" });
+    expect(due.alternatives).toEqual([]);
+    // Only a later one is done: on from there, never back to one nobody looked at.
+    expect(plan(after([done(C)]), "home").primary).toMatchObject({ topicId: D });
+    expect(plan(after([done(D)]), "home").primary).toBeNull();
   });
 
   it("a later term: only in the subject the child chose, and recorded for the home", () => {
