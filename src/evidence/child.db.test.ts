@@ -1,0 +1,315 @@
+/**
+ * Gap 7 (FD-0098) with the real database and made-up children: a right answer straight after a
+ * lesson is never told as "alone", to the child, the parent or on the test card, on any device;
+ * and what old records cannot tell is never told as "alone" either. No stored row changes.
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
+import type { Prisma } from "@/generated/prisma/client";
+import { childProgress as familyPage } from "@/dashboard/dashboard";
+import { parentProgress } from "@/dashboard/parent-progress";
+import { countedOf } from "@/dashboard/day-work";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { readyForTest } from "@/exams/ready";
+import { evidenceLines } from "@/i18n/parent/evidence";
+import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
+import { resetConfigForTests } from "@/lib/config";
+import { ChildNotFoundError, getChild } from "@/lib/learners";
+import { parentChildProgress } from "@/lib/mobile-parent";
+import { learningProgress } from "@/practice/child-progress";
+import { scriptedAnswer, startPractice, submitAnswer, tutorExample } from "@/practice/session";
+import { evidenceOf, progressFromOwnWork } from "./child";
+
+const db = testDb();
+const NOW = new Date("2027-03-17T10:00:00Z");
+/** Days before NOW, then minutes after that. */
+const ago = (days: number, minutes = 0) =>
+  new Date(NOW.getTime() - days * 86_400_000 + minutes * 60_000);
+const o = (language: "en" | "af" = "en") => ({
+  language,
+  allowDraftContent: true,
+  teachingEngine: true,
+  now: NOW,
+});
+
+type Topic = Awaited<ReturnType<typeof findTopic>>;
+const findTopic = () =>
+  db.topic.findFirstOrThrow({
+    where: {
+      subject: { code: "MATH" },
+      grade: { number: 6 },
+      code: { not: "G6-T2-05" },
+      kind: "topic",
+      AND: [
+        { objectives: { some: { questions: { some: { source: "template" } } } } },
+        { objectives: { some: { questions: { none: {} } } } },
+      ],
+    },
+    include: { objectives: { include: { questions: { take: 1 } } } },
+    orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+  });
+let topic: Topic;
+let practisable: Topic["objectives"];
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+  topic = await findTopic();
+  practisable = topic.objectives.filter((x) => x.questions.length > 0);
+}, 600_000);
+beforeEach(async () => {
+  await db.learnerProfile.deleteMany();
+  await db.user.deleteMany();
+  vi.stubEnv("INTELLIGENT_HOME", "true");
+  vi.stubEnv("TEACHING_ENGINE", "true");
+  vi.stubEnv("ALLOW_DRAFT_CONTENT", "true");
+  resetConfigForTests();
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+let made = 0;
+const family = () => makeFamily(db, `evidence-${++made}@example.test`, "Neo");
+
+type Q = { right?: boolean; hint?: boolean; example?: boolean; objective?: number };
+let prompt = 0;
+/** One round of everyday practice, a question a minute, each one new. */
+async function round(childId: string, at: Date, qs: Q[], plan: object = { allowDraft: true }) {
+  const s = await db.practiceSession.create({
+    data: {
+      learnerProfileId: childId,
+      topicId: topic.id,
+      startedAt: at,
+      completedAt: at,
+      plan: plan as Prisma.InputJsonValue,
+    },
+  });
+  await db.attempt.createMany({
+    data: qs.map((q, i) => ({
+      practiceSessionId: s.id,
+      learnerProfileId: childId,
+      objectiveId: practisable[q.objective ?? 0].id,
+      questionId: practisable[q.objective ?? 0].questions[0].id,
+      questionIndex: i,
+      shown: { prompt: `Question ${++prompt}` },
+      answerGiven: "1",
+      isCorrect: q.right ?? true,
+      hintShown: q.hint ?? false,
+      exampleShown: q.example ?? false,
+      answeredAt: new Date(at.getTime() + (i + 1) * 60_000),
+    })),
+  });
+  return s.id;
+}
+/** The level everyday practice stored, whatever the answers were. */
+const strong = (childId: string) =>
+  db.mastery.createMany({
+    data: practisable.map((x) => ({
+      learnerProfileId: childId,
+      objectiveId: x.id,
+      level: "strong" as const,
+      attemptsCount: 20,
+      correctCount: 20,
+      sessionsCount: 4,
+    })),
+  });
+const classes = async (childId: string) =>
+  (await evidenceOf(db, childId)).sort((a, b) => +a.at - +b.at).map((a) => a.how);
+
+describe("the class of each answer", () => {
+  it("“Show me how”, then right in the same round: not alone; another kind of question: alone", async () => {
+    expect(practisable.length).toBeGreaterThan(1);
+    const f = await family();
+    await round(f.childId, ago(3), [{ example: true }, {}, { objective: 1 }]);
+    expect(await classes(f.childId)).toEqual(["supported", "after_teaching", "own"]);
+  });
+
+  it("on a second phone the same day: still straight after; the next day: alone", async () => {
+    const f = await family();
+    await round(f.childId, ago(3), [{ example: true }]);
+    await round(f.childId, ago(3, 180), [{}]);
+    await round(f.childId, ago(2), [{}]);
+    expect(await classes(f.childId)).toEqual(["supported", "after_teaching", "own"]);
+  });
+
+  it("a wrong answer is explained: the rest of that round on it is not alone, another round is", async () => {
+    const f = await family();
+    await round(f.childId, ago(3), [{}, { right: false }, {}]);
+    await round(f.childId, ago(3, 60), [{}]);
+    expect(await classes(f.childId)).toEqual(["own", "own", "after_teaching", "own"]);
+  });
+
+  it("after a break: only without practice of it in between", async () => {
+    const [a, b] = [await family(), await family()];
+    for (const f of [a, b]) await round(f.childId, ago(12), [{}]);
+    await round(b.childId, ago(4), [{}]);
+    for (const f of [a, b]) await round(f.childId, ago(1), [{}]);
+    expect(await classes(a.childId)).toEqual(["own", "after_break"]);
+    expect((await classes(b.childId)).at(-1)).toBe("own");
+  });
+
+  it("an old round that kept no help, or a question that is gone: not known", async () => {
+    const f = await family();
+    await round(f.childId, ago(20), [{}, { hint: true }], {});
+    const id = await round(f.childId, ago(10), [{}]);
+    await db.attempt.updateMany({ where: { practiceSessionId: id }, data: { shown: {} } });
+    expect(await classes(f.childId)).toEqual(["not_known", "supported", "not_known"]);
+  });
+
+  it("“Show me how” opened on one phone and never answered: not known elsewhere that day", async () => {
+    const f = await family();
+    await round(f.childId, ago(3), [{ objective: 1 }], {
+      allowDraft: true,
+      exampleBefore: [1],
+      items: [{}, { objectiveId: practisable[0].id }],
+    });
+    await round(f.childId, ago(3, 30), [{}]);
+    await round(f.childId, ago(1), [{}]);
+    expect(await classes(f.childId)).toEqual(["own", "not_known", "own"]);
+  });
+
+  it("the same, played through the real practice screens", async () => {
+    const f = await family();
+    const child = await getChild(db, f.parentId, f.childId);
+    const id = await startPractice(db, child, topic.id, { allowDraftContent: true, now: ago(1) });
+    if (typeof id !== "string") throw new Error("no round");
+    expect(await tutorExample(db, f.childId, id)).not.toBeNull();
+    for (const index of [0, 1, 2, 3]) {
+      const answer = await scriptedAnswer(db, id, index, true);
+      const r = await submitAnswer(db, f.childId, { sessionId: id, index, answer }, ago(1, index));
+      expect(r.ok).toBe(true);
+    }
+    const all = (await evidenceOf(db, f.childId)).sort((a, b) => a.index - b.index);
+    expect(all[0].how).toBe("supported");
+    for (const a of all.slice(1))
+      expect(a.how).toBe(a.objectiveId === all[0].objectiveId ? "after_teaching" : "own");
+    expect(all.some((a) => a.how === "after_teaching")).toBe(true);
+  });
+});
+
+describe("what is said", () => {
+  /** Two rounds, each with a lesson first, and everything after it right. */
+  async function taughtOnly() {
+    const f = await family();
+    for (const day of [5, 2])
+      for (const objective of practisable.keys())
+        await round(f.childId, ago(day, objective * 20), [
+          { objective, example: true },
+          ...Array.from({ length: 6 }, () => ({ objective })),
+        ]);
+    await strong(f.childId);
+    return f;
+  }
+  /** The same work with the lessons on another day than the answers. */
+  async function alone() {
+    const f = await family();
+    for (const day of [5, 2])
+      for (const objective of practisable.keys())
+        await round(
+          f.childId,
+          ago(day, objective * 20),
+          Array.from({ length: 6 }, () => ({ objective })),
+        );
+    await strong(f.childId);
+    return f;
+  }
+  const stateFor = async (f: { parentId: string; childId: string }) => {
+    const child = await getChild(db, f.parentId, f.childId);
+    const { subjects } = await learningProgress(db, child, { allowDraftContent: true });
+    return subjects.flatMap((s) => s.items).find((x) => x.topicId === topic.id)?.state;
+  };
+
+  it("to the child: not “on my own” after lessons only; it is, when done without them", async () => {
+    expect(await stateFor(await taughtOnly())).not.toBe("alone");
+    expect(await stateFor(await alone())).toBe("alone");
+  });
+
+  it("to the parent, on the website and the phone alike: with help, and why", async () => {
+    const f = await taughtOnly();
+    const n = 2 * practisable.length;
+    for (const language of ["en", "af"] as const) {
+      const p = await parentProgress(db, f.parentId, f.childId, o(language));
+      const counted = countedOf(p.work);
+      expect(counted.own.of).toBe(0);
+      expect(counted.helped).toEqual({ right: 7 * n, of: 7 * n });
+      expect(counted.kinds.taught).toEqual({ right: 6 * n, of: 6 * n });
+      const lines = evidenceLines(counted, language);
+      expect(lines.join(" ")).toContain(language === "af" ? "Net ná 'n les" : "Straight after");
+      expect(lines.join(" ")).not.toMatch(
+        /%|master|proven|diagnos|struggl|sukkel|because of|danksy/i,
+      );
+      const phone = await parentChildProgress(db, f.parentId, f.childId, o(language));
+      expect(phone!.answers).toMatchObject({ own: counted.own, helped: counted.helped });
+      expect(phone!.answers.kinds).toEqual(lines);
+    }
+  });
+
+  it("on the family page: never “Strong” from lessons only; stored marks and levels stay", async () => {
+    const f = await taughtOnly();
+    const stored = () =>
+      Promise.all([
+        db.mastery.findMany({
+          where: { learnerProfileId: f.childId },
+          orderBy: { objectiveId: "asc" },
+        }),
+        db.attempt.findMany({ where: { learnerProfileId: f.childId }, orderBy: { id: "asc" } }),
+      ]);
+    const before = await stored();
+    const page = JSON.stringify(await familyPage(db, f.parentId, f.childId));
+    expect(page).not.toContain('"strong"');
+    expect(JSON.stringify(await familyPage(db, ...(await alone().then(ids))))).toContain(
+      '"strong"',
+    );
+    expect(await stored()).toEqual(before);
+  });
+  const ids = (f: { parentId: string; childId: string }) => [f.parentId, f.childId] as const;
+
+  it("on the test card: lessons only never make a topic Ready", async () => {
+    const card = async (f: { parentId: string; childId: string }) => {
+      const [eventId] = await createEvent(
+        db,
+        f.parentId,
+        f.childId,
+        {
+          kind: "test",
+          title: "Maths test",
+          date: addDays(todayInSA(NOW), 10),
+          subjectCode: "MATH",
+          topicIds: [topic.id],
+        },
+        { allowDraftContent: true, now: NOW },
+      );
+      const r = await readyForTest(db, f.parentId, eventId, { allowDraftContent: true, now: NOW });
+      return r.card!.topics[0].readiness;
+    };
+    expect(await card(await alone())).toBe("ready");
+    expect(await card(await taughtOnly())).not.toBe("ready");
+  });
+
+  it("a difficulty is never hidden: the cautious flag and the date stay as stored", async () => {
+    const f = await taughtOnly();
+    await db.mastery.updateMany({
+      where: { learnerProfileId: f.childId },
+      data: { needsPractice: true },
+    });
+    for (const r of await progressFromOwnWork(db, f.childId, [topic.id]))
+      expect([r.needsPractice, r.level]).toEqual([true, "getting_started"]);
+  });
+});
+
+it("only this child's own rows; another family's parent reads nothing", async () => {
+  const [a, b] = [await family(), await family()];
+  await round(b.childId, ago(2), [{ example: true }, {}]);
+  expect(await evidenceOf(db, a.childId)).toEqual([]);
+  await round(a.childId, ago(2, 5), [{}]);
+  // The other child's lesson of five minutes before is not this child's.
+  expect(await classes(a.childId)).toEqual(["own"]);
+  await expect(parentProgress(db, a.parentId, b.childId, o())).rejects.toThrow(ChildNotFoundError);
+});

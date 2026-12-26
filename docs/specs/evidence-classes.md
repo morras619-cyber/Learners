@@ -1,0 +1,55 @@
+# What one answer can show (FD-0098, gap 7)
+
+One classification for every claim made from a child's answers: `src/evidence/classes.ts` (the rules) and
+`src/evidence/child.ts` (reads one child's stored facts). It is worked out each time it is read. Nothing is
+stored, no mark, answer or stored level changes. It uses no time-per-answer and adds no number of its own.
+**Draft: not reviewed by a teacher or an assessment specialist.**
+
+| Class                      | When                                                                                                                     | Counts as "alone" |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------- |
+| Supported                  | A hint, an example, a try after help, practice with hints, or a question met before                                      | no                |
+| Right after teaching       | No help on this question, but teaching of the same objective or skill shortly before                                     | no                |
+| On its own                 | None of the above, and the records can tell                                                                              | yes               |
+| After a break              | As "on its own", shown alone before, and then no work on it for the Brain's 6 days. Right: "remembered"                  | yes               |
+| Used in a new kind of task | Never given. Only an engine that is not switched on asks such questions. The parent reads "Wraggies cannot see this yet" | -                 |
+| School result              | Never given. There is no place to enter one. The parent reads "Wraggies has none"                                        | -                 |
+| Not known                  | An old round that kept no record of help, a question no longer stored, or a lesson opened at a moment nobody stored      | no                |
+
+**How long is "right after"?** The Brain's existing window (`BRAIN_RULES.afterTeaching`): the rest of that South
+African day, or 6 hours. A lesson, "Show me how", the steps on the board, practice with hints and a teaching
+sitting cover it on every device. Help with one question (after a wrong answer, which is always explained)
+covers the rest of its own round only. A plain hint counts for its own question only, as in the Brain.
+
+**Same work** means the same check-up skill where both answers have one, else the same objective.
+
+## Every place that says or uses it
+
+"Frozen" is code inside the content version. It cannot change until the next approved one.
+
+| Place                                                                          | Before                                                                  | Now                                                                                            |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Child: My Progress, website and phone (`child-progress.ts`)                    | Stored level, held to answers without hint, example or repeat           | Held to own answers only                                                                       |
+| Child: skill by skill for Grade 6 fractions                                    | The Brain                                                               | Unchanged (the Brain)                                                                          |
+| Child: Homework Helper, a second sum done after the explanation                | "by yourself"                                                           | "with no example this time". It keeps no record, so nothing else reads it (question 487)       |
+| Child: words after the second question in a round (`en.ts`, `af.ts`)           | "You did that one on your own"                                          | Frozen: unchanged                                                                              |
+| Parent: answers alone and with help, bars, week, month, each topic, highlights | Practice without hint or example; tests on new questions                | Own answers only, with lines for "straight after", "after a break", "not known", "cannot see"  |
+| Parent: "still remembered"                                                     | The Brain's or the teaching sitting's later check                       | Also no practice of the skill in the days before that check; else "shown alone"                |
+| Parent: "What Wraggies knows"                                                  | The Brain's level and counts                                            | Same counts; the word "remembers" is held back as above                                        |
+| Parent: child page labels, "Strong" (`dashboard.ts`)                           | Stored level                                                            | Held to own answers only                                                                       |
+| Parent: "Ready for the test?", website and phone (`ready.ts`)                  | Repeats left out (with `INTELLIGENT_HOME`)                              | Own answers only, with the marks left out named. Without the switch as Stage 47 (question 489) |
+| Parent: test results                                                           | Marks as given                                                          | Marks as given; "met before" as it was                                                         |
+| Phone API (`mobile-parent.ts`)                                                 | The website's numbers                                                   | The same, plus the lines as text (`kinds`). Older apps leave them out                          |
+| Daily mission, "keep it strong" (`mission.ts`)                                 | Stored level                                                            | Held to own answers only                                                                       |
+| Level and difficulty within practice, "improved" points (`session.ts`)         | A right answer straight after a lesson counts                           | Frozen: unchanged                                                                              |
+| Study plan (`study.ts`)                                                        | `own-work.ts`                                                           | Frozen: unchanged                                                                              |
+| Other points, stickers, shop games, topic star                                 | For taking part or passing a challenge, not for "alone"                 | Unchanged                                                                                      |
+| The Brain and the planner                                                      | Their own rule, which already knows "after teaching" of check-up skills | Unchanged; they do not see lessons in everyday practice                                        |
+| Data download (`child-data.ts`)                                                | The stored facts                                                        | Unchanged: facts only. A class is worked out, not stored                                       |
+
+## Known limits
+
+- A lesson opened and never answered has no time. Answers elsewhere are "not known" for one window after the
+  last moment we do know; a page left open longer than that is not seen.
+- One objective can hold more than one kind of question. All of them then count as "taught", the careful side.
+- The Brain may say "can do alone" where the bars show fewer answers alone, because the bars also see lessons
+  in everyday practice.
