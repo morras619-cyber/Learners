@@ -156,7 +156,7 @@ describe("an example for the child's own question", () => {
       const own = plain(x.q.prompt);
       if (x.key === "lcm-hcf") {
         factors++;
-        expect(/HCF|GGF/.test(say(x)), x.at).toBe(/HCF|GGF/.test(own));
+        expect(/HCF|GG[FD]/.test(say(x)), x.at).toBe(/HCF|GG[FD]/.test(own));
       } else if (x.key === "place-value") {
         digits++;
         const size = (t: string) => plain(t).replace(/ /g, "").length;

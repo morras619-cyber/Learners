@@ -143,10 +143,11 @@ export const howTo8Af: HowTo8Messages = {
     altWork: "Twee somme, stap vir stap uitgewerk.",
     workStart: (x) => `'n Ander manier: werk dit uit. ${x}.`,
     askWhyTotal: "Hoekom bly die totaal dieselfde?",
-    allThere: "Dieselfde drie getalle",
+    onlySign: (plus) => (plus ? "Net plustekens" : "Net maaltekens"),
     bracketsNothing: "Nou geen hakies nie",
     bracketsTip: "Hulle is nog daar, om 'n ander deel. Hulle sê net wat eerste kom.",
-    workWhy: "Net die volgorde van werk het verander. Die drie getalle het nie.",
+    workWhy: (sum, plus) =>
+      `${sum}. Met net ${plus ? "plustekens" : "maaltekens"} mag enige paar eerste kom.`,
     tapWork: "Tik om die ander een uit te werk.",
     workSame: (y) => `${y}. Dieselfde, en dié een was makliker.`,
 
@@ -203,9 +204,9 @@ export const howTo8Af: HowTo8Messages = {
     tooLittle: (tenth) => `Dit is minder as een deel, en een deel is ${tenth}.`,
     tenths: (tenth, t, dec) => `Een deel is ${tenth}. ${t} van die 10 dele is vol: ${dec}.`,
     tenthsMore: (t, dec, more, hundredths, big, all) =>
-      `${t} dele is vol: ${dec}. En ${more} is ${hundredths} honderdstes van 1 ${big}. Dus ${all}.`,
+      `${t} dele is vol: ${dec}. En ${more} is ${hundredths} ${hundredths === "1" ? "honderdste" : "honderdstes"} van 1 ${big}. Dus ${all}.`,
     noTenth: (rest, hundredths, big, dec) =>
-      `${rest} vul nie een hele deel nie: 0 tiendes. Dit is ${hundredths} honderdstes van 1 ${big}. Dus ${dec}.`,
+      `${rest} vul nie een hele deel nie: 0 tiendes. Dit is ${hundredths} ${hundredths === "1" ? "honderdste" : "honderdstes"} van 1 ${big}. Dus ${dec}.`,
     fullParts: (n, amount) => `Dit is ${n} vol dele: ${amount}.`,
     together: (sum, big) => `${sum}. Die getal is kleiner, want 1 ${big} is 'n groot eenheid.`,
     yours:

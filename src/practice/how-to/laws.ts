@@ -502,8 +502,8 @@ function moveBrackets(s: Setting, op: "+" | "×"): Made {
       at(w.workStart(`${f(one)} ${op} ${C} = ${total}`), 0),
       at(w.workSame(`${A} ${op} ${f(two)} = ${total}`), 1, { tap: w.tapWork }),
       under(
-        at(w.workWhy, 1, {
-          ...askEither(w.askWhyTotal, [w.allThere, w.bracketsNothing], 0, w.bracketsTip),
+        at(w.workWhy(`${given} = ${right}`, plus), 1, {
+          ...askEither(w.askWhyTotal, [w.onlySign(plus), w.bracketsNothing], 0, w.bracketsTip),
         }),
         `${given} = ${right}`,
       ),

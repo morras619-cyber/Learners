@@ -155,10 +155,11 @@ export const howTo8En = {
     altWork: "Two sums, worked out line by line.",
     workStart: (x: S) => `Another way: work it out. ${x}.`,
     askWhyTotal: "Why does the total stay the same?",
-    allThere: "Same three numbers",
+    onlySign: (plus: boolean): S => (plus ? "Only plus signs" : "Only times signs"),
     bracketsNothing: "No brackets now",
     bracketsTip: "They are still there, round another part. They only say what goes first.",
-    workWhy: "Only the order of working changed. The three numbers did not.",
+    workWhy: (sum: S, plus: boolean) =>
+      `${sum}. With only ${plus ? "plus" : "times"} signs, either pair may go first.`,
     tapWork: "Tap to work out the other one.",
     workSame: (y: S) => `${y}. The same, and that one was easier.`,
 
@@ -219,9 +220,9 @@ export const howTo8En = {
     tenths: (tenth: S, t: S, dec: S) =>
       `One part is ${tenth}. ${t} of the 10 parts are full: ${dec}.`,
     tenthsMore: (t: S, dec: S, more: S, hundredths: S, big: S, all: S) =>
-      `${t} parts are full: ${dec}. And ${more} is ${hundredths} hundredths of 1 ${big}. So ${all}.`,
+      `${t} parts are full: ${dec}. And ${more} is ${hundredths} ${hundredths === "1" ? "hundredth" : "hundredths"} of 1 ${big}. So ${all}.`,
     noTenth: (rest: S, hundredths: S, big: S, dec: S) =>
-      `${rest} fills no whole part: 0 tenths. It is ${hundredths} hundredths of 1 ${big}. So ${dec}.`,
+      `${rest} fills no whole part: 0 tenths. It is ${hundredths} ${hundredths === "1" ? "hundredth" : "hundredths"} of 1 ${big}. So ${dec}.`,
     fullParts: (n: S, amount: S) => `That is ${n} full parts: ${amount}.`,
     together: (sum: S, big: S) => `${sum}. The number is smaller, because 1 ${big} is a big unit.`,
     yours:
