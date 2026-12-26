@@ -14,6 +14,7 @@ import { energyLesson, gapLesson, pathLesson, type GapThings } from "./circuit-l
 import { ITEMS, type ItemKey } from "./circuit";
 import { compareLesson, sourceLesson, timelineLesson, type TimeOptions } from "./history-lessons";
 import { compassLesson, gridLesson, scaleLesson, type ScaleOptions } from "./map-lessons";
+import { foodLesson, type FoodOptions } from "./food-lessons";
 import { leverClassLesson, leverLesson, type LeverOptions } from "./lever-lessons";
 import { budgetLesson, type BudgetOptions } from "./money-lessons";
 import { TOWNS } from "./town";
@@ -336,6 +337,25 @@ const LEVERS: LeverOptions[] = [
   },
 ];
 
+const FOODS: FoodOptions[] = [
+  {
+    last: "spider",
+    own: "caracal",
+    other: "python",
+    table: [1, 2, 0],
+    ownTable: [2, 0, 3, 1],
+    turns: [1, 2, 1, 0, 2],
+  },
+  {
+    last: "python",
+    own: "caracal",
+    other: "spider",
+    table: [2, 0, 1],
+    ownTable: [3, 1, 0, 2],
+    turns: [2, 0, 2, 1, 1],
+  },
+];
+
 const words = (s: string) => s.toLocaleLowerCase("en").match(/[\p{L}\p{N}'-]+/gu) ?? [];
 /** Is this answer, as whole words, the child's own answer? */
 const tells = (answer: string, right: string[]) => {
@@ -385,6 +405,8 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
         return PLANS.filter((p) => !!p.stall === !!use.stall).map((p) => budgetLesson(lang, p));
       case "lever":
         return LEVERS.map((x) => leverLesson(lang, x));
+      case "food":
+        return FOODS.map((x) => foodLesson(lang, x));
       case "leverClass":
         return [leverClassLesson(lang, use.own)];
     }

@@ -17,6 +17,7 @@ export type Attached = { read: { en: string; af: string } } & (
   | { kind: "compare" }
   | { kind: "budget"; stall?: true }
   | { kind: "lever" }
+  | { kind: "food" }
   | { kind: "leverClass"; own: "broom" | "suitcase" }
 );
 
@@ -257,4 +258,32 @@ export const ATTACHED: Record<string, Attached> = {
     own: "broom",
     read: { en: "143229e3", af: "88101742" },
   },
+
+  // Life and living: who eats whom, and where the energy goes.
+  "NST-G5-T1-04-03-Q2": { kind: "food", read: { en: "4358f44f", af: "615f4548" } },
+  "NST-G5-T1-04-03-Q3": { kind: "food", read: { en: "8d56ce8a", af: "faf0a4c3" } },
+  "NST-G5-T1-04-03-Q8": { kind: "food", read: { en: "279d7b39", af: "2399a46b" } },
+  "NST-G5-T1-04-04-Q4": { kind: "food", read: { en: "5169f0e7", af: "b9533763" } },
+  "NST-G5-T1-04-04-Q5": { kind: "food", read: { en: "54304788", af: "06665626" } },
+  "NST-G5-T1-04-04-Q6": { kind: "food", read: { en: "ec6827f2", af: "76667043" } },
+  "NST-G5-T1-04-04-Q7": { kind: "food", read: { en: "98b3e949", af: "e2df70f1" } },
+  "NST-G5-T1-04-05-Q1": { kind: "food", read: { en: "d58ed7a4", af: "ee9dbfc3" } },
+  "NST-G5-T1-04-05-Q2": { kind: "food", read: { en: "f0179a2f", af: "a2473dfe" } },
+  "NST-G5-T1-04-05-Q3": { kind: "food", read: { en: "0b81292c", af: "22757066" } },
+  "NST-G5-T1-04-05-Q4": { kind: "food", read: { en: "5f3870c9", af: "9de297fe" } },
+  "NST-G5-T1-04-05-Q5": { kind: "food", read: { en: "0c1aa455", af: "1fd78ef5" } },
+  "NST-G5-T1-04-05-Q6": { kind: "food", read: { en: "bb37fd30", af: "26b2bf1a" } },
+  "NST-G5-T1-04-05-Q7": { kind: "food", read: { en: "39afec9d", af: "10fa923d" } },
+  "NST-G5-T1-04-06-Q1": { kind: "food", read: { en: "26583374", af: "1f280bfe" } },
+  "NST-G5-T1-04-06-Q2": { kind: "food", read: { en: "e73053ba", af: "569aa5df" } },
+  "NST-G5-T1-04-06-Q3": { kind: "food", read: { en: "6f1aa391", af: "bcf23917" } },
+  "NST-G5-T1-04-06-Q5": { kind: "food", read: { en: "6ae564f5", af: "3dac8e7f" } },
+  "NST-G5-T1-04-06-Q6": { kind: "food", read: { en: "f77cec9a", af: "438d1d73" } },
+  "NST-G5-T1-04-06-Q7": { kind: "food", read: { en: "d70f4ec0", af: "c99f5b03" } },
+  "NST-G5-T1-04-06-Q8": { kind: "food", read: { en: "a25059f6", af: "2ca16c05" } },
+  "NST-G6-T1-04-04-Q4": { kind: "food", read: { en: "096c7d63", af: "01dbc3ab" } },
+  "NST-G6-T1-04-04-Q5": { kind: "food", read: { en: "16f8adcf", af: "5eb873e4" } },
+  "NST-G6-T1-04-04-Q6": { kind: "food", read: { en: "c0bb7696", af: "17937416" } },
+  "NST-G6-T1-04-04-Q8": { kind: "food", read: { en: "17c80300", af: "6701525f" } },
+  "NST-G6-T1-04-05-Q1": { kind: "food", read: { en: "f548fe8d", af: "c1bfe727" } },
 };

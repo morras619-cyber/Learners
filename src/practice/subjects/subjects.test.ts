@@ -14,6 +14,7 @@ import { askedQuestions } from "../words/bank";
 import { ATTACHED } from "./attached";
 import { ITEMS, works, type CircuitScene } from "./circuit";
 import { asWordSteps, sceneLines } from "./in-words";
+import type { Living } from "./food";
 import { PARTS, POT } from "./history";
 import { compassLesson } from "./map-lessons";
 import { MAPS, printOf, subjectLessons } from "./index";
@@ -81,7 +82,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(104);
+    expect(seen.length).toBe(130);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -1001,6 +1002,117 @@ describe("levers", () => {
           / (crowbar|garlic|tongs|broom|suitcase|koevoet|knoffel\S*|braaitang|besem|tas) /,
         );
       }
+  });
+});
+
+describe("food chains", () => {
+  /** Read by hand: who eats whom in the example, eater first. */
+  const TRUE = [
+    "aphid eats rose",
+    "spider eats aphid",
+    "caneRat eats reed",
+    "python eats caneRat",
+    "snail eats lettuce",
+    "duck eats snail",
+    "caracal eats duck",
+  ];
+  const chains = () => of("food");
+  const food = (x?: Scene) => {
+    if (x?.kind !== "food") throw new Error("food");
+    return x;
+  };
+  const isChain = (xs: string[]) =>
+    xs.length > 1 && xs.slice(1).every((x, i) => TRUE.includes(`${x} eats ${xs[i]}`));
+
+  it("every arrow in every picture goes from the food to the one that eats it", () => {
+    let seen = 0;
+    for (const { l } of chains())
+      for (const x of stepsOf(l).flatMap(scenes)) {
+        if (x.kind !== "food" || x.chain.length < 2) continue;
+        expect(isChain(x.chain), x.chain.join()).toBe(true);
+        // It starts with one that eats nothing.
+        expect(TRUE.some((t) => t.startsWith(`${x.chain[0]} eats`))).toBe(false);
+        if (x.gone) expect(x.chain).toContain(x.gone);
+        seen++;
+      }
+    expect(seen).toBeGreaterThan(20);
+  });
+  it("is built in the only right order, from loose cards that are not in that order", () => {
+    for (const { l } of chains())
+      for (const s of [l.steps[0], l.steps[4]]) {
+        if (s.do?.kind !== "trace") throw new Error("trace");
+        const taps = s.do.frames.map((f) => f.tap);
+        expect(isChain(taps)).toBe(true);
+        const loose = food(s.scene).loose;
+        expect([...loose].sort()).toEqual([...taps].sort());
+        expect(loose).not.toEqual(taps);
+        expect(loose[0]).not.toBe(taps[0]);
+        s.do.frames.forEach((f, i) => expect(food(f.scene).chain).toEqual(taps.slice(0, i + 1)));
+        // Up to four in a chain, as the plan for Grade 5 says.
+        expect(taps.length).toBeLessThanOrEqual(4);
+      }
+  });
+  it("the eater gets the energy, and an arrow is read as eating", () => {
+    for (const { l } of chains()) {
+      const [, gets, read, source] = l.steps;
+      const names = food(gets.scene).names;
+      const chain = food(gets.scene).chain.map((x) => names[x]);
+      expect(food(gets.scene).arrows).toBeUndefined();
+      if (gets.do?.kind !== "pick" || read.do?.kind !== "pick") throw new Error("pick");
+      const [g, r] = [gets.do, read.do];
+      g.options.forEach((o, i) =>
+        expect(plain(o.text).endsWith(plain(chain[2]))).toBe(i === g.right),
+      );
+      expect(read.ask).toContain(`${chain[0]} → ${chain[1]}`);
+      r.options.forEach((o, i) => {
+        const says = plain(o.text);
+        const order = says.indexOf(plain(chain[1])) < says.lastIndexOf(plain(chain[0]));
+        expect(/ (eats|eet) /.test(says) && order, o.text).toBe(i === r.right);
+      });
+      if (source.do?.kind !== "spots") throw new Error("spots");
+      expect(source.do.right).toBe(food(source.scene).chain[0]);
+    }
+  });
+  it("one written chain fits the two sentences, and only what loses its food goes hungry", () => {
+    for (const { l } of chains()) {
+      const [tell, lose, start] = l.another!;
+      if (tell.do?.kind !== "pick" || lose.do?.kind !== "pick" || start.do?.kind !== "pick")
+        throw new Error("pick");
+      const [t, a, b] = [tell.do, lose.do, start.do];
+      const { names, chain } = food(tell.after);
+      const id = (name: string) => Object.keys(names).find((k) => names[k as Living] === name)!;
+      t.options.forEach((o, i) =>
+        expect(isChain(o.text.split(" → ").map(id)), o.text).toBe(i === t.right),
+      );
+      // Who has no food left when one is gone, step by step.
+      const hungry = (gone: string) => {
+        const out = [gone];
+        for (const x of chain)
+          if (TRUE.some((s) => out.some((g) => s === `${x} eats ${g}`))) out.push(x);
+        return out.slice(1).map((x) => names[x as Living]);
+      };
+      expect(hungry(food(lose.scene).gone!)).toEqual([names[chain[2]]]);
+      a.options.forEach((o, i) =>
+        expect(plain(o.text).endsWith(plain(names[chain[2]]))).toBe(i === a.right),
+      );
+      expect(hungry(food(start.scene).gone!)).toEqual([names[chain[1]], names[chain[2]]]);
+      b.options.forEach((o, i) => expect(/^(Both|Altwee)/.test(o.text)).toBe(i === b.right));
+    }
+  });
+  it("uses no living thing that the child's own question names", () => {
+    for (const { q, name, lessons } of made)
+      for (const l of lessons)
+        if (l.kind === "food")
+          for (const s of stepsOf(l).flatMap(scenes))
+            for (const x of [...food(s).chain, ...food(s).loose])
+              if (x)
+                expect(plain([q.prompt, ...q.options].join(" ")), name).not.toContain(
+                  plain(food(s).names[x]),
+                );
+  });
+  it("does not say 'a plant' as the start: some questions ask exactly that", () => {
+    for (const { l } of chains())
+      for (const t of stepsOf(l).flatMap(said)) expect(t).not.toMatch(/\bplant(s|e)?\b/i);
   });
 });
 

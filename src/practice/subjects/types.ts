@@ -10,6 +10,7 @@
  * a helped one, exactly as for the other lessons (src/practice/words/open.ts).
  */
 import type { CircuitScene, ChainScene, PairScene, ResultsScene, TrioScene } from "./circuit";
+import type { FoodScene } from "./food";
 import type { HistoryScene } from "./history";
 import type { LeverScenes } from "./lever";
 import type { MoneyScene } from "./money";
@@ -29,7 +30,8 @@ export type Scene =
   | ScaleScene
   | HistoryScene
   | MoneyScene
-  | LeverScenes;
+  | LeverScenes
+  | FoodScene;
 
 /** `reply`: for a wrong choice, what to look at; for a guess, what is said after it was tried. */
 export type Option = { text: string; reply: string };
@@ -82,7 +84,8 @@ export type SubjectKind =
   | "compare"
   | "budget"
   | "lever"
-  | "leverClass";
+  | "leverClass"
+  | "food";
 
 export type SubjectLesson = {
   kind: SubjectKind;

@@ -6,6 +6,7 @@
 import type { Card, WordStep } from "../words/lesson";
 import { formatNumber } from "../numbers";
 import { breakAt, conducts, works, type CircuitScene } from "./circuit";
+import type { Living } from "./food";
 import { endOf, marksOf } from "./history";
 import { lifts, PLANK } from "./lever";
 import { outOf, rand, sum, type Entry } from "./money";
@@ -138,6 +139,21 @@ export function sceneLines(scene: Scene, lang: Lang): string[] {
             ]
           : [lifts(scene) && scene.tried ? t.up : t.down]),
       ];
+    }
+    case "food": {
+      const names = (xs: Living[]) => xs.map((x) => scene.names[x]);
+      const { chain, arrows, gone, sun } = scene;
+      const loose = scene.loose.filter((x) => x !== null);
+      return [
+        chain.length === 0
+          ? ""
+          : arrows
+            ? t.chain(names(chain).join(" → "))
+            : t.row(names(chain).join(", ")),
+        loose.length ? t.table(names(loose).join(", ")) : "",
+        gone ? t.gone(scene.names[gone]) : "",
+        sun ? t.sun : "",
+      ].filter(Boolean);
     }
     case "levers":
       return scene.items.map((x, i) => t.oneOf(i + 1, x.pivot, PLANK - x.pivot));

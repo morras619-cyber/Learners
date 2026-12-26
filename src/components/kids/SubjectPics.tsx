@@ -32,6 +32,7 @@ import type { Lang, Scene } from "@/practice/subjects/types";
 import { AF } from "@/practice/subjects/words-af";
 import { EN } from "@/practice/subjects/words-en";
 import { HistoryPic, historySize, historySpot } from "./HistoryPics";
+import { FoodPic, foodSize, foodSpot } from "./FoodPics";
 import { LeverPic, leverSize, leverSpot } from "./LeverPics";
 import { MoneyPic, moneySize, moneySpot } from "./MoneyPics";
 import { INK, LOOK, PlacePic, SUN, TEAL, TEXT, WIRE, type Box } from "./PlacePic";
@@ -992,6 +993,8 @@ export function sizeOf(scene: Scene): { w: number; h: number } {
     case "tool":
     case "build":
       return leverSize(scene);
+    case "food":
+      return foodSize(scene);
     default:
       return historySize(scene);
   }
@@ -1057,6 +1060,8 @@ export function spotOf(scene: Scene, id: string): Box & { quiet?: true } {
     case "tool":
     case "build":
       return leverSpot(scene, id);
+    case "food":
+      return foodSpot(scene, id);
     default:
       return { x: 0, y: 0, w: 0, h: 0 };
   }
@@ -1157,6 +1162,8 @@ export function ScenePic({ scene, lang }: { scene: Scene; lang: Lang }): ReactNo
     case "tool":
     case "build":
       return <LeverPic scene={scene} />;
+    case "food":
+      return <FoodPic scene={scene} />;
     default:
       return <HistoryPic scene={scene} />;
   }

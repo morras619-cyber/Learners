@@ -87,6 +87,11 @@ export const SAY_EN = {
   stick: (list: S) => `A stick with three places. ${list}.`,
   spot: (n: number, it: S) => `Place ${n}: ${it}`,
   bare: "empty",
+  table: (list: S) => `Cards on the table: ${list}.`,
+  chain: (list: S) => `The chain: ${list}.`,
+  row: (list: S) => `In a row: ${list}.`,
+  gone: (x: S) => `Gone: ${x}.`,
+  sun: "The sun shines on the first one.",
 };
 export const SAY_AF: typeof SAY_EN = {
   item: AF.item,
@@ -167,4 +172,9 @@ export const SAY_AF: typeof SAY_EN = {
   stick: (list: S) => `'n Stok met drie plekke. ${list}.`,
   spot: (n: number, it: S) => `Plek ${n}: ${it}`,
   bare: "leeg",
+  table: (list: S) => `Kaartjies op die tafel: ${list}.`,
+  chain: (list: S) => `Die ketting: ${list}.`,
+  row: (list: S) => `In 'n ry: ${list}.`,
+  gone: (x: S) => `Weg: ${x}.`,
+  sun: "Die son skyn op die eerste een.",
 };
