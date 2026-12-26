@@ -30,6 +30,27 @@ Rules:
   repository is public). Business details are private draft items on the board, under #37 in name
   only.
 
+## Founder decisions (founder, 26 December 2026, permanent)
+
+These rules hold for Claude, ChatGPT and Astra.
+
+- **One decision, one issue, one card.** The issue is made the moment the decision is found, with
+  the labels `status: Founder Approval` and `owner: Founder`. A decision is never left only in a
+  comment, a pull request, a document, the open questions or a chat. Look for an existing issue
+  first.
+- **Each issue says, in plain words:** the type of approval; the decision; the recommendation and
+  why; the other choices and what they mean; what it unlocks; whether the founder can try it, with
+  the preview link and steps; who else must check; the evidence; how to answer.
+- **Types are kept apart:** technical integration, product direction, actual product experience,
+  financial, release. Nobody asks the founder to accept an experience that is not on the preview.
+- **Teacher, lawyer and first-language checks** are not founder decisions. They stay on #26, #34
+  and #29.
+- **After an answer:** record it in the decision register, change the issue's status and owner,
+  update the open question, and start or change the work. Never ask the same thing twice.
+- **#70 is only the index.** It holds no decision itself.
+- **Check it:** the sync run must be green. Its log names the issues that the real board shows
+  under Founder Approval.
+
 ## Workstream parents
 
 | Workstream                                                   | Parent |
@@ -67,6 +88,10 @@ in `scripts/github/project-sync.test.ts`.
 - **What it changes:** only the four board fields of that issue. It adds the issue to the board if
   it is missing. A removed Owner, Workstream or Priority label clears that field; Status keeps its
   value. Two labels of one kind are reported, never guessed.
+- **What it proves:** after writing, it reads the cards back. If a card differs from the labels, the
+  run fails and names the issue and field. It also lists the issue numbers that the board shows
+  under Founder Approval. Started by hand with "Change nothing", it only does this check. Private
+  draft cards are never mentioned, because the logs are public.
 - **Protection:**
   - The built-in workflow token has no permissions.
   - The project token is an environment secret, usable only by runs from `integration`.
