@@ -21,6 +21,8 @@ const EN = {
     openLink: "Open it now, or set a new PIN",
     open: "Open it now (same PIN)",
     opened: (n: string) => `Open again. ${n} can log in with the same PIN.`,
+    /** "Open it now" has been used too often in one day; the form for a new PIN is right below. */
+    tooOften: "You opened it a few times today already. Set a new PIN below, or wait.",
     /** Closed more than once in seven days. */
     often: (n: string, times: number) =>
       `${n}'s profile closed ${times} times in the last 7 days after wrong PINs. If nobody at home did this, set a new PIN and remove phones you do not know.`,
@@ -40,6 +42,7 @@ const AF: PinWords = {
     openLink: "Maak dit nou oop, of stel 'n nuwe PIN",
     open: "Maak dit nou oop (selfde PIN)",
     opened: (n) => `Weer oop. ${n} kan met dieselfde PIN aanmeld.`,
+    tooOften: "U het dit vandag al 'n paar keer oopgemaak. Stel hieronder 'n nuwe PIN, of wag.",
     often: (n, times) =>
       `${n} se profiel het die laaste 7 dae ${times} keer gesluit ná verkeerde PIN's. As niemand by die huis dit gedoen het nie, stel 'n nuwe PIN en verwyder fone wat u nie ken nie.`,
   },

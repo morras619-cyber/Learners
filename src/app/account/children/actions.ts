@@ -36,6 +36,8 @@ export type FormState =
   | {
       errors?: Record<string, string>;
       done?: boolean;
+      /** The parent opened this profile too often today (openProfileAction). */
+      tooOften?: boolean;
       /** What was typed (never the PIN), so a mistake does not wipe the form. */
       values?: {
         nickname: string;
@@ -151,10 +153,10 @@ export async function resetPinAction(
   return { done: true };
 }
 
-/** "Open it now" after wrong PINs: the child's PIN stays the same. */
+/** "Open it now" after wrong PINs: the child's PIN stays the same. At most a few times a day. */
 export async function openProfileAction(childId: string): Promise<FormState> {
   const parent = await requireParent();
-  await openProfile(getDb(), parent.userId, childId);
+  if (!(await openProfile(getDb(), parent.userId, childId))) return { tooOften: true };
   revalidatePath(`/account/children/${childId}/edit`);
   return { done: true };
 }

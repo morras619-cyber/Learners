@@ -307,6 +307,50 @@ describe("a brother or sister who shuts a child out", () => {
     expect(await f.wrong(18)).toEqual(FIVE(15));
   });
 
+  it("guess five and open again: only three times a day, and a new PIN always works", async () => {
+    const f = await family();
+    let minute = 0;
+    for (let i = 0; i < 3; i++) {
+      expect(await f.wrong(minute)).toEqual(FIVE(15));
+      expect(await openProfile(db, f.parent.id, f.lindi.id, at(minute++))).toBe(true);
+    }
+    expect(await f.wrong(minute)).toEqual(FIVE(15));
+    expect(await openProfile(db, f.parent.id, f.lindi.id, at(minute))).toBe(false);
+    // Nothing changed: still closed, and no "opened" in the security record.
+    expect(await f.right(minute + 1)).toBe("closed 14");
+    expect(await db.auditLog.count({ where: { action: "learner.updated" } })).toBe(3);
+    // Another child of the family is not touched by it.
+    expect(await openProfile(db, f.parent.id, f.neo.id, at(minute))).toBe(true);
+    // A new PIN works at once, also a second time.
+    for (const pin of ["2468", "8642"]) {
+      await resetChildPin(db, f.parent.id, f.lindi.id, pin);
+      expect(said(await childLogin(db, f.phone.token, f.lindi.id, pin, at(minute + 1)))).toBe("ok");
+    }
+    // The next day it can be opened again.
+    expect(await openProfile(db, f.parent.id, f.lindi.id, at(24 * 60))).toBe(true);
+  });
+
+  it("20 taps on 'Open it now' at the same moment open it three times at most", async () => {
+    const f = await family();
+    await f.wrong(0);
+    const all = await Promise.all(
+      Array.from({ length: 20 }, () => openProfile(db, f.parent.id, f.lindi.id, at(1))),
+    );
+    expect(all.filter(Boolean)).toHaveLength(3);
+  });
+
+  it("the page's own button says so, and another family's taps are not counted here", async () => {
+    const f = await family();
+    const other = await family("other@example.com");
+    for (let i = 0; i < 5; i++)
+      await expect(openProfile(db, other.parent.id, f.lindi.id)).rejects.toThrow(
+        ChildNotFoundError,
+      );
+    state.parentId = f.parent.id;
+    for (let i = 0; i < 3; i++) expect(await openProfileAction(f.lindi.id)).toEqual({ done: true });
+    expect(await openProfileAction(f.lindi.id)).toEqual({ tooOften: true });
+  });
+
   it("opening it, or a new PIN, also ends the phone's own 'lots of tries'", async () => {
     for (const how of ["open", "new PIN"]) {
       await resetDb(db);

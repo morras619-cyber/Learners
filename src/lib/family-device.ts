@@ -150,10 +150,13 @@ export async function clearDeviceTries(db: Db, parentId: string) {
 
 /**
  * "Open it now": the signed-in parent ends the wait after wrong PINs and keeps the PIN (for a
- * brother or sister who was playing). Setting a new PIN does the same (resetChildPin).
+ * brother or sister who was playing). Setting a new PIN does the same (resetChildPin). False when
+ * the parent opened it too often today: nothing changes then, and a new PIN still works.
  */
-export async function openProfile(db: Db, parentId: string, childId: string) {
+export async function openProfile(db: Db, parentId: string, childId: string, now = new Date()) {
   const child = await getChild(db, parentId, childId); // only their own child
+  if (!(await hitRateLimit(db, `pin-open:${child.id}`, LIMITS.openProfilePerChild, now)))
+    return false;
   await db.learnerProfile.update({
     where: { id: child.id },
     data: { pinFailedAttempts: 0, pinLockedUntil: null },
@@ -167,6 +170,7 @@ export async function openProfile(db: Db, parentId: string, childId: string) {
     targetId: child.id,
     metadata: { fields: ["pinLock"] },
   });
+  return true;
 }
 
 /** How often wrong PINs closed this child's profile in the last 7 days, for their own parent. */

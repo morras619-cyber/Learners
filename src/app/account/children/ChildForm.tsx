@@ -285,9 +285,13 @@ export function OpenProfileForm({
   return (
     <form action={formAction} className="flex flex-col gap-3">
       <Alert kind="error">{w.parent.closed(nickname, w.time(minutes))}</Alert>
-      <Button type="submit" disabled={pending}>
-        {w.parent.open}
-      </Button>
+      {state?.tooOften ? (
+        <Alert kind="info">{w.parent.tooOften}</Alert>
+      ) : (
+        <Button type="submit" disabled={pending}>
+          {w.parent.open}
+        </Button>
+      )}
     </form>
   );
 }
