@@ -81,4 +81,5 @@ With all four new switches off, these still change:
 - **A new build of the phone app:** the topic page opens journeys and next steps, its buttons are
   larger, hint notes stay on the phone until sign-out, and a preview build has a made-up
   parent area to look at.
+- **The Pizza Shop on the preview website** opens: the preview build now prepares the game.
 - **New databases only:** the Grade 7 Maths project is an assessment, not a topic (question 444).
