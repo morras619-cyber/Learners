@@ -9,7 +9,7 @@
  *      sad?"), or the same telling word in both ("habitat").
  * In a language subject one mix-up covers several tasks (homophones and words with two meanings share
  * one), so there the task must be the same too (third walk): a shared mix-up in the same kind of
- * question, asked in the same words; or two gaps to fill with exactly the same mix-ups.
+ * question, asked in the same words; or two gaps to fill with the same mix-ups.
  * In doubt it is not the same idea: then no second question is given.
  */
 
@@ -31,6 +31,19 @@ const READING = new Set([
   "MISREAD_DETAIL",
   "LITERAL_READING",
   "CONTEXT_CLUES_MISSED",
+]);
+
+/**
+ * Mix-ups about one rule, so they name the task by themselves: two gaps that share one practise the
+ * same rule, also when one of them can show another mix-up as well. The other codes do not ("the
+ * word does not fit", tenses, homophones): read pair by pair, 26 December 2026.
+ */
+const ONE_RULE = new Set([
+  "SUBJECT_VERB_AGREEMENT",
+  "PLURAL_FORM_MIXED",
+  "PLURAL_DIMINUTIVE_MIXED",
+  "LIDWOORD",
+  "SE_SY",
 ]);
 
 /** Words of the asking itself: they say nothing about what a question is about. */
@@ -84,8 +97,13 @@ function sameTask(
   if (x.size > 0 && y.size > 0) {
     const both = shared(x, y);
     if (both === 0) return false;
-    // A gap to fill does not say in words what is practised: then every mix-up must be the same.
-    return gap > 0 ? gap === 2 && both === x.size && both === y.size : word || asked;
+    if (gap === 0) return word || asked;
+    // A gap to fill does not say in words what is practised: then every mix-up must be the same, or
+    // all of one's mix-ups are among the other's and they share one rule.
+    const all = both === x.size && both === y.size;
+    const within =
+      both === Math.min(x.size, y.size) && [...x].some((c) => y.has(c) && ONE_RULE.has(c));
+    return gap === 2 && (all || within);
   }
   // "Who is happy?" and "Who is sad?": more than half of every word is the same.
   const [v, w] = [p, q].map((t) => new Set(wordsOf(t)));

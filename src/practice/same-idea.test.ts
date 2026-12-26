@@ -61,6 +61,10 @@ describe("the second question after help is about the same idea (same-idea.ts)",
     expect(sameIdea(gap(["TENSE"]), gap(["TENSE"]))).toBe(true);
     expect(sameIdea(gap(["TENSE"]), gap(["TENSE", "SPELLING"]))).toBe(false);
     expect(sameIdea(gap([]), gap([]))).toBe(false);
+    // A mix-up about one rule names the task: one list may then hold the other.
+    expect(sameIdea(gap(["LIDWOORD"]), gap(["LIDWOORD", "SPELLING"]))).toBe(true);
+    expect(sameIdea(gap(["LIDWOORD", "TENSE"]), gap(["LIDWOORD", "SPELLING"]))).toBe(false);
+    expect(sameIdea(gap(["SIN_PAS_NIE"]), gap(["SIN_PAS_NIE", "SPELLING"]))).toBe(false);
   });
   it("'not in the text' is one idea only about the same text", () => {
     const a = q("Why did Sipho lie?", "choose_one", ["NOT_IN_TEXT"], "bus");
