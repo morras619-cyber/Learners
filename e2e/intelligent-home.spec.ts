@@ -533,6 +533,29 @@ test.describe("switch on", () => {
         expect(wide, `check-up ${width}px`).toBeLessThanOrEqual(width);
         await expectNoClues(page);
       }
+
+      // The end promises nothing that is not there, and offers one thing to do (H1).
+      const together = page.getByTestId("look-together").filter({ visible: true });
+      const notSure = page
+        .getByRole("button", { name: af ? /nog nie seker/i : "I'm not sure yet" })
+        .filter({ visible: true });
+      for (let i = 0; i < 40; i++) {
+        await expect(notSure.or(together).first()).toBeVisible();
+        if (await together.isVisible()) break;
+        await notSure.click();
+        await page
+          .getByRole("button", { name: af ? /^(Volgende|Klaar)$/ : /^(Next|Finish)$/ })
+          .click();
+      }
+      await expect(page.getByText(/My next step|My volgende stap/)).toHaveCount(0);
+      await together.click();
+      // Over the whole screen: the tilted paper card behind it must not hold it (seen in a picture).
+      const lesson = page.getByRole("dialog");
+      await expect(lesson).toBeVisible();
+      expect(await lesson.boundingBox()).toMatchObject({ x: 0, y: 0, width: 320, height: 700 });
+      await expect(
+        lesson.getByRole("button", { name: af ? /^Volgende/ : /^Next/ }),
+      ).toBeInViewport();
     });
 
   test("a class topic becomes the one invitation, opens the activity itself, and has an equal alternative", async ({

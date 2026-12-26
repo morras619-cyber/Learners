@@ -165,7 +165,7 @@ for (const [grade, afrikaans] of [
 async function expectOneProgress(page: Page, text: RegExp) {
   await expect(seen(page, "progress")).toHaveText(text);
   await expect(
-    page.getByText(/^(Question|Vraag) \d+ (of|van) \d+$/).filter({ visible: true }),
+    page.getByText(/^(Question|Vraag) \d+( (of|van) \d+)?$/).filter({ visible: true }),
   ).toHaveCount(1);
   await expect(page.getByRole("progressbar").filter({ visible: true })).toHaveCount(0);
   const main = page.getByRole("main").filter({ visible: true });
@@ -240,7 +240,8 @@ test("other challenges, a puzzle, a practice test and a check-up: one progress s
     .click();
   await expect(page).toHaveURL(/\/kids\/checkup\//);
   await expect(seen(page, "step-kind")).toHaveCount(1);
-  await expectOneProgress(page, /^Question 1 of \d+$/);
+  // How long a check-up is follows from the answers: a total would move (H2).
+  await expectOneProgress(page, /^Question 1$/);
 
   await page.goto("/kids/exams/MATH");
   await page.getByRole("checkbox").first().check();

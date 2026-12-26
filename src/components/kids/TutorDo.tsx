@@ -90,6 +90,8 @@ type Props = {
   handsOn: HandsOn;
   /** The child's question on the screen behind, shown again at "Now you". */
   own?: string;
+  /** Not beside a question: there is no "Now you" at the end (LookTogether.tsx). */
+  example?: boolean;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
@@ -106,7 +108,7 @@ export function TutorDo(props: Props) {
 
   const [second, setSecond] = useState(false);
   const steps = second && another ? another : props.steps;
-  const yours = another !== undefined;
+  const yours = another !== undefined && !props.example;
   const acts = useMemo(
     // The second way works out the same example: its answers are known, so it only acts out.
     () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
