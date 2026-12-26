@@ -31,7 +31,7 @@ covers the rest of its own round only. A plain hint counts for its own question 
 | Child: My Progress, website and phone (`child-progress.ts`)                    | Stored level, held to answers without hint, example or repeat           | Held to own answers only                                                                       |
 | Child: skill by skill for Grade 6 fractions                                    | The Brain                                                               | Unchanged (the Brain)                                                                          |
 | Child: Homework Helper, a second sum done after the explanation                | "by yourself"                                                           | "with no example this time". It keeps no record, so nothing else reads it (question 487)       |
-| Child: words after the second question in a round (`en.ts`, `af.ts`)           | "You did that one on your own"                                          | Frozen: unchanged                                                                              |
+| Child: words after the second question in a round                              | "You did that one on your own"                                          | Phone: "You got the second one right". Website (`en.ts`, `af.ts`): frozen, unchanged           |
 | Parent: answers alone and with help, bars, week, month, each topic, highlights | Practice without hint or example; tests on new questions                | Own answers only, with lines for "straight after", "after a break", "not known", "cannot see"  |
 | Parent: "still remembered"                                                     | The Brain's or the teaching sitting's later check                       | Also no practice of the skill in the days before that check; else "shown alone"                |
 | Parent: "What Wraggies knows"                                                  | The Brain's level and counts                                            | Same counts; the word "remembers" is held back as above                                        |
@@ -53,3 +53,5 @@ covers the rest of its own round only. A plain hint counts for its own question 
 - One objective can hold more than one kind of question. All of them then count as "taught", the careful side.
 - The Brain may say "can do alone" where the bars show fewer answers alone, because the bars also see lessons
   in everyday practice.
+- After one explained mistake, more answers in the same round are "with help". In the demo family 101 answers alone
+  became 82, and 2 of 19 levels read one step lower.
