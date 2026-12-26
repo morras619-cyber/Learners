@@ -1,10 +1,15 @@
 import { getDb } from "@/db/client";
+import { oneOrMore } from "@/i18n/one-or-more";
 import { findLearnerSession } from "@/lib/family-device";
 
 export function mobileJson(body: unknown, status = 200) {
-  return Response.json(body, {
+  return new Response(oneOrMore(JSON.stringify(body)), {
     status,
-    headers: { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+    },
   });
 }
 
