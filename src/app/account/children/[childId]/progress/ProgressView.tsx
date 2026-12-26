@@ -14,6 +14,7 @@ import { periodWords } from "../week/period-words";
 import { shortDate } from "./calm-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
+import type { ReportTerm } from "@/lib/school-calendar";
 import { DraftNote, EVERYTHING, type FamilyChild, hrefOf, ProgressTop } from "./ProgressFrame";
 import { AboutNumbers, SeenChart, StatusNow, TestResults } from "./ProgressOverview";
 import {
@@ -83,6 +84,7 @@ export function ProgressView({
   p: all,
   filter = EVERYTHING,
   today = "",
+  term = null,
   family,
   tests = [],
 }: {
@@ -90,10 +92,11 @@ export function ProgressView({
   filter?: ProgressFilter;
   /** "YYYY-MM-DD" in South Africa: needed only for a period. */
   today?: string;
+  term?: ReportTerm | null;
   family?: FamilyChild[];
   tests?: Test[];
 }) {
-  const p = filterProgress(all, filter, today);
+  const p = filterProgress(all, filter, today, term);
   const fw = filterWords(p.language);
   const w = progressWords(p.language);
   const o = overviewWords(p.language);
@@ -127,7 +130,7 @@ export function ProgressView({
         {urgent ? <WhatYouCanDo p={p} level={2} /> : <YouLine p={p} idea />}
         <NextLine p={p} />
       </section>
-      <ProgressTop p={all} filter={filter} family={family} page="progress" />
+      <ProgressTop p={all} filter={filter} term={term} family={family} page="progress" />
       <div className="grid gap-3 md:grid-cols-2">
         <StatusNow
           p={p}

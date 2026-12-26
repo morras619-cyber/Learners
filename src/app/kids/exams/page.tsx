@@ -6,7 +6,7 @@ import { SubjectIcon } from "@/components/kids/icons";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { canChooseTest, examCentre } from "@/exams/centre";
 import { messagesFor } from "@/i18n";
 import { childPageWordsFor } from "@/i18n/child-pages";
@@ -30,7 +30,7 @@ async function Centre() {
   const m = messagesFor(learner.language);
   const e = examCentreMessagesFor(learner.language);
   const lang = toLanguage(learner.language);
-  const data = await examCentre(getDb(), learner, { allowDraftContent });
+  const data = await examCentre(getLearnerDb(), learner, { allowDraftContent });
   const nameOf = (code: string | null) => data.subjects.find((s) => s.code === code)?.name;
   /** A recorded test's own name, a practice exam's name, or the subject. */
   const titleOf = (t: { title: string | null; subjectCode: string; examTerm: number | null }) =>

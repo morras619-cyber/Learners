@@ -128,7 +128,8 @@ describe("the end of a round", () => {
     await setClassTopic(db, f.childId, a.id, learnerOptions(f.learner, true));
     const html = await page(await round(f.learner, a.id));
     expect(part(html, "worked-on")).toBe(`You worked on: ${displayTitle(a.title)}`);
-    expect(part(html, "good-stop")).toBe("This is a good place to stop.");
+    // #86: it went well, so carrying on and stopping are equally easy: the same kind of button.
+    expect(part(html, "good-stop")).toBe("Carry on or stop? You choose.");
     expect(html).toMatch(/href="\/kids\/home"[^>]*>Stop for now</);
     expect(html.match(/data-testid="next-step"/g)).toHaveLength(1);
     expect(html.split('data-testid="next-step"')[1]).toMatch(/href="\/kids\/topics\/[0-9a-f-]+"/);
@@ -172,7 +173,7 @@ describe("the end of a round", () => {
     const id = await round(f.learner, a.id);
     await db.learnerProfile.update({ where: { id: f.childId }, data: { missionsOn: false } });
     let html = await page(id);
-    expect(part(html, "good-stop")).toBe("This is a good place to stop.");
+    expect(part(html, "good-stop")).toBe("Carry on or stop? You choose.");
     expect(part(html, "next-step")).toBeUndefined();
     await db.learnerProfile.update({ where: { id: f.childId }, data: { missionsOn: true } });
     const { topicId } = await referredJourney(db, f.childId, new Date());
@@ -188,7 +189,7 @@ describe("the end of a round", () => {
     const [a] = await topics();
     const html = await page(await round(f.learner, a.id));
     expect(part(html, "worked-on")).toMatch(/^Jy het gewerk aan: /);
-    expect(part(html, "good-stop")).toBe("Dit is ’n goeie plek om te stop.");
+    expect(part(html, "good-stop")).toBe("Gaan aan of stop? Jy kies.");
     expect(html).toContain("Stop vir eers");
   });
 

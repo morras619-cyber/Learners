@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { BackButton, TopBar } from "@/components/kids/ui";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { messagesFor } from "@/i18n";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { requireChild } from "@/lib/child-session";
@@ -24,8 +24,8 @@ async function Study() {
   if (intelligentHome) redirect("/kids/calendar#study");
   const m = messagesFor(learner.language);
   // Only the child's own calendar and progress.
-  const data = await todaysSession(getDb(), learner, { allowDraftContent });
-  const offers = await studyOffers(getDb(), learner, data.session, { allowDraftContent });
+  const data = await todaysSession(getLearnerDb(), learner, { allowDraftContent });
+  const offers = await studyOffers(getLearnerDb(), learner, data.session, { allowDraftContent });
   return (
     <KidsPage>
       <div lang={htmlLang(learner.language)} className="contents">

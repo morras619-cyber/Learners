@@ -25,6 +25,7 @@ async function familyWith(page: Page, tag: string, grade = 6, afrikaans = false)
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(String(grade));
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
   // Grade 7 does two of the four art forms, and the parent must say which.
   if (grade === 7)
     for (const art of ["Drama", "Music"])

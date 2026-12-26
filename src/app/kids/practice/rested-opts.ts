@@ -1,4 +1,4 @@
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
 
@@ -18,7 +18,8 @@ export async function restedOpts(
       ? [{ topicId: on }]
       : on.subjects.map((subjectCode) => ({ subjectCode }));
   const all = [];
-  for (const w of where) all.push(await challengeRests(getDb(), learner, w, { allowDraftContent }));
+  for (const w of where)
+    all.push(await challengeRests(getLearnerDb(), learner, w, { allowDraftContent }));
   return {
     allowDraftContent,
     resting: new Set(all.flatMap((r) => [...r.resting])),

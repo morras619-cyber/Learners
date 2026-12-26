@@ -2,7 +2,7 @@
 
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import {
   doExampleFor,
   freshFor,
@@ -42,7 +42,9 @@ export async function readSumAction(input: string): Promise<ReadResult> {
   const { learner } = await requireChild();
   const opts = open();
   const sum = SumText.safeParse(input);
-  return sum.success ? readSum(getDb(), learner, sum.data, opts) : { ok: false, why: "not_maths" };
+  return sum.success
+    ? readSum(getLearnerDb(), learner, sum.data, opts)
+    : { ok: false, why: "not_maths" };
 }
 
 export async function exampleAction(input: string): Promise<DoExampleResult> {
@@ -50,7 +52,7 @@ export async function exampleAction(input: string): Promise<DoExampleResult> {
   const opts = open();
   const sum = SumText.safeParse(input);
   return sum.success
-    ? doExampleFor(getDb(), learner, sum.data, { ...opts, rng: Math.random })
+    ? doExampleFor(getLearnerDb(), learner, sum.data, { ...opts, rng: Math.random })
     : { ok: false, why: "not_maths" };
 }
 
@@ -59,7 +61,7 @@ export async function answerAction(input: z.infer<typeof Answer>): Promise<MarkR
   const opts = open();
   const parsed = Answer.safeParse(input);
   return parsed.success
-    ? markFor(getDb(), learner, parsed.data, opts)
+    ? markFor(getLearnerDb(), learner, parsed.data, opts)
     : { ok: false, why: "not_maths" };
 }
 
@@ -70,7 +72,7 @@ export async function freshAction(input: z.infer<typeof Fresh>): Promise<FreshRe
   const opts = open();
   const parsed = Fresh.safeParse(input);
   return parsed.success
-    ? freshFor(getDb(), learner, parsed.data, { ...opts, rng: Math.random })
+    ? freshFor(getLearnerDb(), learner, parsed.data, { ...opts, rng: Math.random })
     : null;
 }
 
@@ -78,7 +80,9 @@ export async function practiceTopicAction(input: string) {
   const { learner, deviceId } = await requireChild();
   const opts = open();
   const sum = SumText.safeParse(input);
-  return sum.success ? practiceTopic(getDb(), learner, sum.data, { ...opts, deviceId }) : null;
+  return sum.success
+    ? practiceTopic(getLearnerDb(), learner, sum.data, { ...opts, deviceId })
+    : null;
 }
 
 /** The app's own lesson for this kind of sum, if the child's plan has it next (LE6.12). */
@@ -86,12 +90,12 @@ export async function lessonAction(input: string) {
   const { learner } = await requireChild();
   const opts = open();
   const sum = SumText.safeParse(input);
-  return sum.success ? lessonFor(getDb(), learner, sum.data, opts) : null;
+  return sum.success ? lessonFor(getLearnerDb(), learner, sum.data, opts) : null;
 }
 
 /** What the child still has open to do alone, and the button back to it (null: it cannot open now). */
 export async function openDoorAction() {
   const { learner } = await requireChild();
-  const door = await openDoor(getDb(), learner, open());
+  const door = await openDoor(getLearnerDb(), learner, open());
   return door && { say: door.say, label: door.label, href: door.href };
 }

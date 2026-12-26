@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions, topicsForSubject } from "@/curriculum/browse";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
@@ -53,22 +53,22 @@ async function Topics({ params, searchParams }: Props) {
   const m = messagesFor(learner.language);
   const t = m.kids;
   const data = await topicsForSubject(
-    getDb(),
+    getLearnerDb(),
     code,
     learnerOptions(learner, getConfig().allowDraftContent),
   );
   if (!data) notFound();
-  const marked = (await classTopicIds(getDb(), learner.id)).get(data.subject.code);
+  const marked = (await classTopicIds(getLearnerDb(), learner.id)).get(data.subject.code);
   const allTopics = data.terms.flatMap((term) => term.topics);
   const inClass = allTopics.find((x) => x.id === marked);
   const offers = await subjectOffers(
-    getDb(),
+    getLearnerDb(),
     learner,
     data.subject.code,
     await restedOpts(learner, { subjects: [data.subject.code] }),
   );
   const stars = await masteryStars(
-    getDb(),
+    getLearnerDb(),
     learner.id,
     allTopics.map((x) => x.id),
   );
@@ -78,7 +78,7 @@ async function Topics({ params, searchParams }: Props) {
     // LE1, LE3: the shared planner's one invitation inside the subject the child chose, with the
     // same Brain, rests and rules as the board at home. Null: the page simply leaves it out.
     const invitation = await subjectInvitation(
-      getDb(),
+      getLearnerDb(),
       deviceId,
       learner,
       data.subject.code,
@@ -94,7 +94,7 @@ async function Topics({ params, searchParams }: Props) {
     // Only topics with something to do are choices. The rest of the class plan is named in one
     // closed list at the end, without links, so nothing is hidden and nothing leads nowhere.
     const work = await topicsWithWork(
-      getDb(),
+      getLearnerDb(),
       learner,
       allTopics.map((x) => x.id),
       getConfig().allowDraftContent,

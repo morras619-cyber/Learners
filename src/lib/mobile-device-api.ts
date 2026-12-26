@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { childrenForDevice, childLogin, endLearnerSession } from "@/lib/family-device";
 import { redeemLinkCode } from "@/lib/phone-link";
 import { mobileBearer, mobileJson } from "@/lib/mobile-api";
@@ -41,7 +41,7 @@ const invalid = () => mobileJson({ error: "invalid_request" }, 400);
 export async function linkMobileDevice(request: Request) {
   const input = Link.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const result = await redeemLinkCode(getDb(), input.data.code);
+  const result = await redeemLinkCode(getLearnerDb(), input.data.code);
   if (!result.ok) return mobileJson({ error: result.reason }, result.reason === "busy" ? 429 : 400);
   return mobileJson({ deviceToken: result.token });
 }
@@ -49,7 +49,7 @@ export async function linkMobileDevice(request: Request) {
 export async function mobileDeviceChildren(request: Request) {
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return unauthorized();
-  const children = await childrenForDevice(getDb(), token);
+  const children = await childrenForDevice(getLearnerDb(), token);
   return children ? mobileJson({ children }) : unauthorized();
 }
 
@@ -58,7 +58,7 @@ export async function mobileChildLogin(request: Request) {
   if (!token) return unauthorized();
   const input = Login.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
-  const result = await childLogin(getDb(), token, input.data.childId, input.data.pin);
+  const result = await childLogin(getLearnerDb(), token, input.data.childId, input.data.pin);
   if (result.ok)
     return mobileJson({
       sessionToken: result.sessionToken,
@@ -74,6 +74,6 @@ export async function mobileChildLogin(request: Request) {
 export async function mobileChildLogout(request: Request) {
   const token = mobileBearer(request.headers.get("authorization"));
   if (!token) return unauthorized();
-  await endLearnerSession(getDb(), token);
+  await endLearnerSession(getLearnerDb(), token);
   return mobileJson({ ok: true });
 }
