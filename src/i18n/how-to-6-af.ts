@@ -81,7 +81,7 @@ export const howTo6Af: HowTo6Messages = {
       "Hoeveel tiene is in jou getal? Gebruik die maaltafel daarmee. Sê dit dan weer as tiene.",
 
     altDouble: (a) => `'n Lys maalsomme met ${a}, elkeen uit 'n makliker een gemaak.`,
-    double: (a) => `Nog 'n manier: maak 'n lys vir ${a}. Verdubbel is maklik.`,
+    double: (a) => `'n Ander manier: maak 'n lys vir ${a}. Verdubbel is maklik.`,
     tapDouble: "Tik vir die volgende reël.",
     lines: (half, tens) =>
       `Twee keer soveel is dubbel.${tens ? " 10 keer is ook maklik." : ""}${half ? " 5 keer is die helfte daarvan." : ""}`,
@@ -92,7 +92,7 @@ export const howTo6Af: HowTo6Messages = {
       "Maak 'n lys vir jou eerste getal: 1 ×, 2 ×, 4 ×, 10 ×. Watter reëls maak jou tweede getal?",
 
     altColumns: (a, b) => `${a} × ${b}, in kolomme geskryf.`,
-    under: (b) => `Nog 'n manier: in kolomme. Maal met een syfer van ${b} op 'n slag.`,
+    under: (b) => `'n Ander manier: in kolomme. Maal met een syfer van ${b} op 'n slag.`,
     tapDigits: "Tik om syfer vir syfer te maal.",
     firstRow: (d, sum) =>
       `Eers met die ${d} eenhede: ${sum}. Tien of meer? Hou die tiene bo die volgende syfer.`,
@@ -106,13 +106,13 @@ export const howTo6Af: HowTo6Messages = {
     yoursColumnsOne:
       "Skryf jou getalle in kolomme. Maal syfer vir syfer, van regs na links. Hou die tiene bo.",
     yoursColumns:
-      "Maal eers met jou eenhede. Wat is die volgende syfer werd? Hoeveel nulle skryf jy dan eerste?",
+      "Maal eers met jou eenhede. Wat is die volgende syfer werd? Hoeveel nulle skryf jy dan eers?",
   },
 
   divide: {
-    altBar: (n, d) => `'n Balk van ${n}. Ons haal groepe van ${d} daaruit.`,
+    altBar: (n, d) => `'n Staaf van ${n}. Ons haal groepe van ${d} daaruit.`,
     asks: (n, d) => `${n} ÷ ${d} vra: hoeveel groepe van ${d} pas in ${n}?`,
-    askFirst: (n) => `Watter een is die meeste groepe wat nog in ${n} pas?`,
+    askFirst: (n) => `Wat is die meeste groepe wat in ${n} pas?`,
     tooMany: (sum, n) => `${sum}. Dit is meer as ${n}.`,
     tooFew: (sum) => `${sum}. Dit pas, maar meer groepe pas in een slag.`,
     first: (sum, left) => `${sum} pas. Haal dit af: ${left} oor.`,
@@ -132,7 +132,7 @@ export const howTo6Af: HowTo6Messages = {
 
     altShare: (n, d) => `Tellers vir ${n}, in ${d} gelyke dele verdeel.`,
     share: (n, d) =>
-      `Nog 'n manier: verdeel ${n} in ${d} gelyke dele. Begin by die grootste tellers.`,
+      `'n Ander manier: verdeel ${n} in ${d} gelyke dele. Begin by die grootste tellers.`,
     each: "elk",
     tapShare: (places) => `Tik om die ${places} te verdeel.`,
     shared: (all, places, each) => `${all} ${places}: elke deel kry ${each}.`,
@@ -146,9 +146,9 @@ export const howTo6Af: HowTo6Messages = {
       "Verdeel eers jou grootste plek. Bly iets oor? Maak dit los in die volgende plek. Gaan dan aan.",
 
     altTry: (d, n) => `'n Getallelyn met ${n} daarop, en getalle maal ${d}.`,
-    turn: (d, n) => `Nog 'n manier: × maak ÷ ongedaan. Vra dus: hoeveel keer ${d} maak ${n}?`,
+    turn: (d, n) => `'n Ander manier: × maak ÷ ongedaan. Vra dus: hoeveel keer ${d} maak ${n}?`,
     turnRest: (d, n) =>
-      `Nog 'n manier: × maak ÷ ongedaan. Hoeveel keer ${d} kom die naaste aan ${n}, maar nie verby nie?`,
+      `'n Ander manier: × maak ÷ ongedaan. Hoeveel keer ${d} kom die naaste aan ${n}, maar nie verby nie?`,
     tapTry: (k) => `Tik om ${k} keer te probeer.`,
     little: (sum) => `${sum}. Dit is te min.`,
     much: (sum) => `${sum}. Dit is te veel.`,
@@ -158,7 +158,7 @@ export const howTo6Af: HowTo6Messages = {
       "Draai jou som om in 'n maalsom. Probeer 'n maklike getal. Te min of te veel? Probeer weer.",
 
     altLong: (n, d) => `Langdeling van ${n} deur ${d}.`,
-    long: (d) => `Nog 'n manier: langdeling. Ons deel een plek op 'n slag deur ${d}.`,
+    long: (d) => `'n Ander manier: langdeling. Ons deel een plek op 'n slag deur ${d}.`,
     askFits: (d, all) => `Hoeveel keer pas ${d} in ${all}?`,
     tapDigit: "Tik vir die volgende syfer van die antwoord.",
     longFirst: (all, places, d, k, left) =>
@@ -177,7 +177,7 @@ export const howTo6Af: HowTo6Messages = {
       5: ["vyfde", "vyfdes"],
       6: ["sesde", "sesdes"],
       7: ["sewende", "sewendes"],
-      8: ["agste", "agstes"],
+      8: ["agtste", "agtstes"],
       9: ["negende", "negendes"],
       10: ["tiende", "tiendes"],
       12: ["twaalfde", "twaalfdes"],
@@ -187,13 +187,13 @@ export const howTo6Af: HowTo6Messages = {
     start: (x, y) => `${x} en ${y} is nie ewe groot nie. Jy kan net stukke tel wat ewe groot is.`,
     askCut: (x, y) => `In watter stukke kan ons ${x} en ${y} albei sny?`,
     noCut: (x, no) =>
-      `Jy kan nie ${x} in gelyke ${no} sny nie. Watter getal is in albei maaltafels?`,
+      `${x[0].toUpperCase()}${x.slice(1)} kan nie in gelyke ${no} gesny word nie. Watter getal is in albei maaltafels?`,
     noGlue: (no) => `Nie alles hier pas in ${no} nie. Sny in kleiner stukke.`,
     cut: (changes) => `Nou is al die stukke ewe groot: ${changes}.`,
     askEnough: (need, have) => `Neem ${need} weg. Ons het ${have}. Is dit genoeg?`,
     yes: "Ja",
     no: "Nee",
-    lookEnough: (have, need) => `Kyk na die tellers: ${have} is minder as ${need}.`,
+    lookEnough: (have, need) => `Kyk na die boonste getalle: ${have} is minder as ${need}.`,
     short: (have, need) => `${have} is minder as ${need}. Dus sny ons 1 hele op.`,
     tapOpen: (many) => `Tik om 1 hele in ${many} te sny.`,
     opened: (sum, many) => `1 hele het ook stukke geword. Nou is daar meer: ${sum} ${many}.`,
@@ -211,7 +211,7 @@ export const howTo6Af: HowTo6Messages = {
     yoursAdd: "Sny jou stukke ewe groot. Tel dan op. Is daar genoeg vir nog 1 hele?",
 
     altLine: (x, y) => `'n Getallelyn met spronge van ${x} tot by ${y}.`,
-    up: (x, y) => `Nog 'n manier: tel aan. Hoe ver is dit van ${x} tot by ${y}?`,
+    up: (x, y) => `'n Ander manier: tel aan. Hoe ver is dit van ${x} tot by ${y}?`,
     tapJump: "Tik om te spring: eers tot by die volgende heelgetal.",
     jumped: (jumps) =>
       `Die spronge is ${jumps.slice(0, -1).join(", ")} en ${jumps.at(-1)}. Ons hoef geen hele op te sny nie.`,
@@ -221,10 +221,11 @@ export const howTo6Af: HowTo6Messages = {
       "Begin by jou kleiner getal. Hoe ver tot by die volgende heelgetal? Hoe ver van daar af?",
 
     altCount: (many) => `Die som, stap vir stap, met alles in ${many}.`,
-    count: (many, d) => `Nog 'n manier: verander alles in ${many}. 1 hele is ${d} ${many}.`,
+    count: (many, d) => `'n Ander manier: verander alles in ${many}. 1 hele is ${d} ${many}.`,
     tapChange: "Tik om 'n getal te verander.",
     changed: (x, y, many) => `Die heles is nou bygetel: ${x} en ${y} ${many}.`,
-    tops: (sum, many) => `Die stukke is ewe groot, so werk met die tellers: ${sum} ${many}.`,
+    tops: (sum, many) =>
+      `Die stukke is ewe groot. Werk dus net met die boonste getalle: ${sum} ${many}.`,
     back: (d, wholes, left) => `Maak weer heles van ${d}: ${wholes}, en ${left} bly oor.`,
     less: (x) => `Dit is minder as 1 hele. Dit bly dus ${x}.`,
     wholesOf: (n) => (n === "1" ? "1 hele" : `${n} heles`),

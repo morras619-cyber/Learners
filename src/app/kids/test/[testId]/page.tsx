@@ -23,7 +23,8 @@ import { learnerOptions, topicTitles } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
 import { topicsAfterTest } from "@/exams/after-test";
 import { repeatedInTests } from "@/exams/own-work";
-import { testResult, testView } from "@/exams/practice-test";
+import { checkedTestResult } from "@/exams/checked-answers";
+import { testView } from "@/exams/practice-test";
 import { messagesFor, type Messages } from "@/i18n";
 import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
@@ -45,7 +46,7 @@ import { TestQuestion } from "./TestQuestion";
 
 export const metadata: Metadata = { title: "Practice test - Wraggies" };
 
-type Result = NonNullable<Awaited<ReturnType<typeof testResult>>>;
+type Result = NonNullable<Awaited<ReturnType<typeof checkedTestResult>>>;
 
 /** Marks still waiting for a grown-up to check (Stage 46). */
 const waitingMarks = (r: Result) =>
@@ -81,6 +82,38 @@ function Finish({
     <SketchFinish {...card} />
   ) : (
     <FinishCard {...card} earnedLabel={earnedLabel} xpEarned={xpEarned} />
+  );
+}
+
+/** One small mark per question, then every answer behind one tap (walk 3: 605 words at once). */
+function FoldedReview({ r, m, open }: { r: Result; m: Messages; open: string }) {
+  return (
+    <details className="w-full text-left" data-testid="answers-folded">
+      <summary className={`${sk.other} w-full cursor-pointer list-none flex-col`}>
+        <span>{open}</span>
+        <span className="flex flex-wrap justify-center gap-1.5 py-1" aria-hidden>
+          {r.answers.map((a) => {
+            const waiting = a.markedBy === "waiting";
+            const look = waiting
+              ? "border-amber-500 text-amber-800"
+              : a.correct
+                ? "border-green-600 bg-green-600 text-white"
+                : "border-brand-coral text-[#8a2f22]";
+            return (
+              <span
+                key={a.index}
+                className={`flex h-6 w-6 items-center justify-center rounded-full border-2 text-sm font-extrabold ${look}`}
+              >
+                {waiting ? "?" : a.correct ? <Check className="h-4 w-4" /> : a.index + 1}
+              </span>
+            );
+          })}
+        </span>
+      </summary>
+      <div className="mt-4">
+        <Review r={r} m={m} />
+      </div>
+    </details>
   );
 }
 
@@ -275,7 +308,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
     );
   }
 
-  const r = await testResult(db, learner.id, testId);
+  const r = await checkedTestResult(db, learner.id, testId);
   if (!r) notFound();
   if (r.kind === "check") {
     // Stage 47: no score for the "Where are we?" check; it only shapes the study plan.
@@ -395,7 +428,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           </div>
         )}
       </Finish>
-      <Review r={r} m={m} />
+      {!sketch && <Review r={r} m={m} />}
       {nextOn && (
         <p className="w-full text-left text-xl text-zinc-700" data-testid="not-yet">
           {w.notYet(childTopicName(learner)(titles.get(nextOn) ?? ""))}
@@ -421,6 +454,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           </p>
         </section>
       )}
+      {sketch && <FoldedReview r={r} m={m} open={w.seeAnswers} />}
       {/* Another practice exam goes to its calm start page first: how long, how many marks. */}
       {r.exam && centre && (
         <Link href={`/kids/exams/${r.subjectCode}/${r.exam.term}`} className={sk.other}>

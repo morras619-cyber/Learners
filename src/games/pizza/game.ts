@@ -16,6 +16,7 @@
  * - With the intelligent homepage switch the check follows the Brain's rests, like the challenges
  *   (FD-0088; the game itself is question 390). Playing always stays open.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";

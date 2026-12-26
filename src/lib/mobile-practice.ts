@@ -13,6 +13,7 @@
  * the result already recorded (`replayed: true`), so a phone that lost the first reply can carry
  * on. Contracts: docs/mobile/integration/02-mobile-api-contracts.md.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import { getDb } from "@/db/client";
 import { shownXp } from "@/lib/calm-rewards";
@@ -25,6 +26,7 @@ import {
   type PhoneLesson,
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
+import { mendRound } from "@/practice/mend-round";
 import {
   answeredResult,
   boardHelp,
@@ -425,6 +427,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const sessionId = await sessionIdOf(ctx);
   if (!sessionId) return notFound();
+  await mendRound(getDb(), auth.session.learner.id, sessionId);
   const view = await practiceView(getDb(), auth.session.learner.id, sessionId);
   if (!view) return notFound();
   const { learner } = auth.session;

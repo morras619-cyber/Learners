@@ -10,6 +10,7 @@
  * answer, never "a lesson read", and nothing is said about how the check-up went. Which kind of
  * question it shows does not depend on the child's answers.
  */
+import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
 import { learnerOptions } from "@/curriculum/browse";
 import { saDay } from "@/diagnosis/evidence";

@@ -133,7 +133,7 @@ function apart(s: Setting, { a, b, d, x, y, crosses, out }: Sum, add: boolean): 
   const question = ask(s.rng, w.askCut(many(a.d), many(b.d)), many(d), [
     ...(tooMany && tooMany !== d
       ? [
-          [many(tooMany), w.noCut(cap(many(tooMany % small ? small : large)), many(tooMany))] as [
+          [many(tooMany), w.noCut(many(tooMany % small ? small : large), many(tooMany))] as [
             string,
             string,
           ],

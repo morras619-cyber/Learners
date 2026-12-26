@@ -32,6 +32,7 @@ type PlanData = Awaited<ReturnType<typeof planFor>>;
 type Marks = {
   got: number;
   of: number;
+  /** Answers (not marks) that still wait for the parent. */
   waiting: number;
   /** Marks on questions the child had met before: in the score, never towards "Ready". */
   metBefore: number;
@@ -131,7 +132,7 @@ async function testsFor(db: Db, learnerId: string, eventIds: string[]) {
     const metBefore = new Set<string>();
     for (const a of t.answers) {
       if (a.markedBy === "waiting") {
-        marks.waiting += a.marks;
+        marks.waiting++;
         continue;
       }
       marks.got += a.marksAwarded ?? 0;

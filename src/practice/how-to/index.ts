@@ -125,6 +125,12 @@ const withoutOwn = (x: HowTo | null, own: string): HowTo | null => {
   return x && { ...x, steps: clean(x.steps), another: clean(x.another) };
 };
 
+/** "vieruur", "agtuur": the hyphen of the stored questions stays only after an e ("twee-uur"). */
+const spelled = (x: HowTo): HowTo =>
+  JSON.parse(
+    JSON.stringify(x).replace(/(een|vier|vyf|ses|agt|tien|elf|twaalf)-uur/gi, "$1uur"),
+  ) as HowTo;
+
 /** The draft lesson for this kind of question, or null: then the template's own lesson is used. */
 export function howToLesson(templateKey: string, s: Setting): HowTo | null {
   const make = Object.hasOwn(DRAFTS, templateKey) ? DRAFTS[templateKey] : null;
@@ -138,7 +144,11 @@ export function howToLesson(templateKey: string, s: Setting): HowTo | null {
     const x = withoutOwn(make(s), s.own.answer);
     if (x && i < hard && !asHard(templateKey, s.own, x)) continue;
     if (x && x.prompt !== s.own.prompt && (open || !showsAnswer(x, s.own)))
-      return { ...x, steps: calm(withSums(x.steps)), another: calm(withSums(x.another)) };
+      return spelled({
+        ...x,
+        steps: calm(withSums(x.steps)),
+        another: calm(withSums(x.another)),
+      });
   }
   return null;
 }

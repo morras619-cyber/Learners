@@ -63,11 +63,11 @@ export const howTo4En = {
     moveLeft: (places: S, k: S) =>
       places === "1"
         ? `Times ${k}: every digit is now worth 10 times as much. So it moves 1 place left.`
-        : `Times ${k} is times 10, done ${places} times. So every digit moves ${places} places left.`,
+        : `To multiply by ${k}, multiply by 10 ${places === "2" ? "twice" : "three times"}. So every digit moves ${places} places left.`,
     moveRight: (places: S, k: S) =>
       places === "1"
-        ? `Divided by ${k}: every digit is now worth 10 times less. So it moves 1 place right.`
-        : `Dividing by ${k} is dividing by 10, done ${places} times. So the digits move ${places} places right.`,
+        ? `Divided by ${k}: every digit is now worth a tenth of what it was. So it moves 1 place right.`
+        : `To divide by ${k}, divide by 10 ${places === "2" ? "twice" : "three times"}. So the digits move ${places} places right.`,
     whichNow: "The comma stood still. Which number is it now?",
     readNow: (answer: S) => `The comma stood still and the digits moved. Now it says ${answer}.`,
     filled: (answer: S) => `A 0 fills each empty place next to the comma. Now it says ${answer}.`,
@@ -168,29 +168,28 @@ export const howTo4En = {
     altBar: (whole: S, d: S) => `A bar worth ${whole}, for ${d} equal parts. Steps done: {n}.`,
     altDeal: (whole: S, d: S) => `${whole} counters dealt into ${d} groups. Rounds done: {n}.`,
     altEasy: (whole: S, d: S) => `${whole} shared into ${d} parts, an easy amount first.`,
-    whole: (name: S, whole: S) => `We want ${name} of ${whole}. The whole bar is ${whole}.`,
+    whole: (name: S, whole: S) => `We want ${name} of ${whole}. The bar is ${whole}.`,
     tapCut: (d: S) => `Tap to cut it into ${d} equal parts.`,
-    cut: (d: S, unit: S) => `${d} equal parts make the whole. So each part is ${unit}.`,
-    askEach: (whole: S, d: S) => `Share ${whole} into ${d} equal parts. How much is in each part?`,
-    takenAway: (d: S) => `That is ${d} taken away. We share into ${d} equal parts.`,
+    cut: (d: S, unit: S) => `${d} equal parts. So each part is ${unit}.`,
+    askEach: (whole: S, d: S) => `Share ${whole} into ${d} equal parts. How much each?`,
+    takenAway: (d: S) => `That takes ${d} away. We share into ${d} parts.`,
     sharedByTop: (n: S, d: S) =>
-      `That is shared into ${n}. How many parts does the bar have? ${d}.`,
+      `That is ${n} ${n === "1" ? "part" : "parts"}. The bar has ${d} parts.`,
     tooMuch: (d: S, each: S, whole: S) => `Too much: ${d} parts of ${each} are more than ${whole}.`,
     each: (sum: S, one: S) => `${sum}. Every part is worth ${one}.`,
     tapTake: (n: S) => (n === "1" ? "Tap to colour 1 part." : `Tap to colour ${n} parts.`),
     take: (n: S, sum: S) => `We want ${n} of those parts: ${sum}.`,
-    takeOne: (one: S) => `We want only 1 of those parts. So that is ${one}.`,
+    takeOne: (one: S) => `We want only 1 part. That is ${one}.`,
     yours:
       "The bottom number tells how many equal parts. Share first. Then take as many as the top number.",
-    yoursWords: "How many equal parts make your whole? Share first. Then take the parts you need.",
-    deal: (whole: S, d: S) =>
-      `Another way: deal out ${whole} counters to ${d} groups, one each time.`,
+    yoursWords: "How many equal parts are there? Share first.",
+    deal: (whole: S, d: S) => `Another way: deal ${whole} counters to ${d} groups.`,
     tapDeal: "Tap to deal one to every group.",
-    dealt: (one: S, unit: S) => `Nothing is left. Every group has ${one}. One group is ${unit}.`,
+    dealt: (one: S, unit: S) => `Every group has ${one}. One group is ${unit}.`,
     tapRing: (n: S) => (n === "1" ? "Tap to take 1 group." : `Tap to take ${n} groups together.`),
     groups: (n: S, sum: S) => `${n} groups together: ${sum}.`,
     oneGroup: (one: S) => `We need only 1 group. So that is ${one}.`,
-    yoursDeal: "Draw a group for each part. Deal until nothing is left. Then count your groups.",
+    yoursDeal: "Draw a group for each part. Deal everything out.",
     tapEasyTake: (n: S) => (n === "1" ? "Tap to take 1 part." : `Tap to take ${n} parts.`),
     left: (n: S) => `left: ${n}`,
     easyFirst: (d: S) => `Another way: give each of the ${d} parts an easy amount first.`,
@@ -205,18 +204,17 @@ export const howTo4En = {
   // ---------- The same fraction in smaller parts ----------
   equivalent: {
     altStrips: (a: S, k: S) =>
-      `Two strips that are equally long. ${a} is coloured, then cut in ${k}.`,
+      `Two strips that are the same length. ${a} is coloured, then cut in ${k}.`,
     altCover: (a: S) => `A round shape with ${a} coloured. Pieces laid on it: {n}.`,
     altBeads: (n: S, d: S) => `Rows of ${d} beads. In every row ${n} are coloured.`,
     sameLong: (a: S, dk: S) =>
-      `The strips are equally long. We want as much as ${a}, but in ${dk} small parts.`,
-    sameLongWords: (a: S, kind: S) =>
-      `The strips are equally long. We want as much as ${a}, but in ${kind}.`,
+      `The strips are the same length. We want as much as ${a}, but in ${dk} small parts.`,
+    sameLongWords: (a: S, kind: S) => `We want as much as ${a}, but in ${kind}.`,
     tapCutWords: "Tap to cut every part in two.",
     cutWords: (dk: S, kind: S) => `Now there are ${dk} small parts. Those are ${kind}.`,
     askWords: (a: S, kind: S) => `How many ${kind} are as long as ${a}?`,
-    smallNow: "Those are the big parts. Every big part is two small ones now.",
-    onlyColoured: "That is the whole strip. Stop where the colour stops above.",
+    smallNow: "Those are big parts. Each is two small ones.",
+    onlyColoured: "Too far. Stop where the colour stops above.",
     askCut: (d: S, dk: S) =>
       `The ${d} parts must become ${dk} small ones. Into how many do we cut each part?`,
     howManyMore: (d: S) =>
@@ -228,12 +226,12 @@ export const howTo4En = {
       n === "1" ? `1 big part is coloured: ${sum}.` : `${n} big parts are coloured: ${sum}.`,
     same: (equal: S, k: S) =>
       `${equal}. There are ${k} times as many parts, but the coloured length stays the same.`,
-    sameWords: (equal: S) => `${equal}. The parts are smaller, so we need more of them.`,
+    sameWords: (equal: S) => `${equal}. The parts are just smaller.`,
     yoursTop:
       "How many times did your bottom number grow? The top number must grow just as many times.",
     yoursBottom:
       "How many times did your top number grow? The bottom number must grow just as many times.",
-    yoursWords: "Cut your parts smaller until they fit the name. Then count the coloured ones.",
+    yoursWords: "Cut your parts smaller. Then count the coloured ones.",
     sameColour: (a: S, nk: S) =>
       `Both strips show ${a}. Below, the coloured piece has ${nk} small parts.`,
     askUnder: (n: S, nk: S) =>
@@ -244,10 +242,10 @@ export const howTo4En = {
     under: (sum: S, k: S) => `${sum}. So every big part has ${k} small ones.`,
     tapAll: "Tap every big part, the white ones too. Count the small ones.",
     countAll: (d: S, sum: S) => `All ${d} big parts together: ${sum} small ones.`,
-    cover: (a: S, kind: S) => `Another way: cover ${a} of a round shape with ${kind}.`,
+    cover: (a: S, kind: S) => `Another way: cover ${a} with ${kind}.`,
     tapCover: (kind: S) => `Tap to lay down ${kind}, one by one.`,
     covered: (nk: S, a: S) => `${nk} of them cover ${a}. Nothing sticks out.`,
-    yoursCover: "Think of a round shape. How many of the small pieces cover your part?",
+    yoursCover: "How many small pieces cover your part?",
     coloured: "coloured",
     all: "all",
     beads: (n: S, d: S) =>
@@ -266,24 +264,25 @@ export const howTo4En = {
   // ---------- Which fraction is bigger? ----------
   compare: {
     prompt: (a: S, b: S) => `Which is bigger: ${a} or ${b}?`,
-    altStrips: (a: S, b: S) => `Two strips that are equally long, one for ${a} and one for ${b}.`,
+    altStrips: (a: S, b: S) =>
+      `Two strips that are the same length, one for ${a} and one for ${b}.`,
     altLine: (a: S, b: S) => `A number line from 0 to 1, with places for ${a} and ${b}.`,
     altPizzas: (a: S, b: S) =>
       `Two pizzas of the same size, for ${a} friends and for ${b} friends.`,
     half: "halfway",
     longer: "Which coloured piece is longer?",
     lookEnd: "Look where the colour stops on each strip.",
-    equalParts: (d: S) => `Both strips have ${d} parts. So all the parts are equally big.`,
+    equalParts: (d: S) => `Both strips have ${d} parts. So all the parts are the same size.`,
     tapColour: "Tap each strip to colour the parts.",
     colour: (a: S, b: S) => `${a} coloured in this one, and ${b} in the other one.`,
-    moreParts: (big: S) => `The parts are equally big, so more parts is more: ${big}.`,
-    yoursSame: "Are your parts equally big? Look at the bottom numbers. Then count the parts.",
+    moreParts: (big: S) => `The parts are the same size, so more parts means more: ${big}.`,
+    yoursSame: "Are your parts the same size? Look at the bottom numbers. Then count the parts.",
     lineSame: (d: S) => `Another way: a number line. From 0 to 1 there are ${d} equal steps.`,
     tapLine: "Tap to put both on the line.",
     walked: (a: S, b: S) => `Count the steps from 0: ${a} for the one, and ${b} for the other.`,
     further: (big: S) => `Further from 0 is more. So ${big} is bigger.`,
     yoursLine: "Put both of yours on one line from 0 to 1. Which one is further from 0?",
-    sameStrips: "Two strips, equally long. We need 1 part of each. How big is that part?",
+    sameStrips: "Two strips, the same length. We need 1 part of each. How big is that part?",
     tapCut: "Tap each strip to cut it and colour 1 part.",
     cutBoth: (a: S, b: S) => `One is cut into ${a} parts and the other into ${b}.`,
     moreMeansSmaller: (d: S) =>
@@ -296,17 +295,17 @@ export const howTo4En = {
     pieces: "The blue piece is yours. The pizzas are the same size.",
     fewerFriends: (big: S) => `Fewer friends, so a bigger piece each: ${big} is bigger.`,
     yoursPizza: "Your bottom numbers are the friends. With how many friends do you get more?",
-    notEqual: "The parts are not equally big. So we cannot just count them yet.",
+    notEqual: "The parts are not the same size. So we cannot just count them yet.",
     tapCutTop: "Tap to cut the big parts smaller.",
     cutSmall: (k: S) =>
       `Every big part is now ${k} small ones. The coloured length stays the same.`,
     askSmall: (a: S, d: S) => `How much is ${a} now, in parts of 1/${d}?`,
     smallerParts: "The parts got smaller. So there are more of them. Count the coloured ones.",
     countColoured: "Count the coloured small parts of the top strip once more.",
-    nowCount: (a: S, as: S) => `${a} is the same as ${as}. Now all the parts are equally big.`,
+    nowCount: (a: S, as: S) => `${a} is the same as ${as}. Now all the parts are the same size.`,
     sameNow: (more: S, big: S) => `Now we can count: ${more} has more parts. So ${big} is bigger.`,
     yoursRelated:
-      "Make the parts equally big first: cut the big ones smaller. Then count the parts.",
+      "Make the parts the same size first: cut the big ones smaller. Then count the parts.",
     halfFirst: "Another way: first ask whether each one is more or less than a half.",
     isHalf: (a: S) => `${a} is just a half.`,
     overHalf: (a: S) => `${a} is more than a half.`,
@@ -329,7 +328,8 @@ export const howTo4En = {
     pieces: (sum: S, piece: S) => `Count the pieces: ${sum}. Each piece is ${piece}.`,
     askPieces: (t: S, piece: S) => `${t} pieces of ${piece}. How much is that?`,
     stillThatSize: (piece: S) => `The pieces did not get smaller. Each one is still ${piece}.`,
-    notPlus: (sum: S, k: S, n: S) => `That is ${sum}. We have ${n} pieces, ${k} times.`,
+    notPlus: (sum: S, k: S, n: S) =>
+      `That is ${sum}. We have ${n} ${n === "1" ? "piece" : "pieces"}, ${k} times.`,
     found: (t: S, piece: S, all: S) => `${t} pieces of ${piece} are ${all}. We push them together.`,
     wholes: (d: S, all: S, mixed: S) => `${d} pieces fill a whole bar. So ${all} is ${mixed}.`,
     simpler: (from: S, to: S, answer: S) =>
@@ -354,7 +354,7 @@ export const howTo4En = {
     divideBoth: (done: S, g: S, answer: S) =>
       `Take ${g} small parts together each time. Then ${done} is the same as ${answer}.`,
     yoursPart:
-      "Multiply the bottoms: all the small parts. Multiply the tops: the parts you take. Simpler?",
+      "Multiply the bottom numbers: all the small parts. Multiply the top numbers: your parts. Simpler?",
     onePiece: (second: S, unit: S, b: S) =>
       `Another way: ${second} is coloured. Cut every ${unit} into ${b} small pieces.`,
     tapCut: "Tap to cut all the parts smaller.",

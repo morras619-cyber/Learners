@@ -37,6 +37,7 @@ import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
+import { mendRound } from "@/practice/mend-round";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { childTopicName } from "@/lib/topic-name";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -59,6 +60,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const topicName = childTopicName(learner);
   const { sessionId } = await params;
   // Only this child's own sessions; anything else is "not found".
+  await mendRound(getDb(), learner.id, sessionId);
   const view = await practiceView(getDb(), learner.id, sessionId);
   if (!view) notFound();
   // Opened again on the second question: the first one's steps teach how, as they did before.

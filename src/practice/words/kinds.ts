@@ -9,6 +9,7 @@
  * `scripts/review/word-lesson-coverage.ts` counts the kinds and draws samples to read by hand.
  */
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
+import { LANGUAGE_KINDS, languageKind } from "./kinds-language";
 
 export const WORD_KINDS = [
   "gap-word",
@@ -40,6 +41,7 @@ export const WORD_KINDS = [
   "plural-y",
   "plural-af",
   "why",
+  ...LANGUAGE_KINDS,
 ] as const;
 export type WordKind = (typeof WORD_KINDS)[number];
 
@@ -315,6 +317,12 @@ const TWO_PARTS =
 
 /** The kind of task, or null when no rule is sure. */
 export function wordKind(q: Ask): WordKind | null {
+  const known = taskKind(q);
+  if (known || q.grade < 4 || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
+  return languageKind(q);
+}
+
+function taskKind(q: Ask): WordKind | null {
   const own = Object.hasOwn(LANGUAGE_SUBJECTS, q.subject);
   const p = q.prompt.trim();
   if (own && SAME.test(p))

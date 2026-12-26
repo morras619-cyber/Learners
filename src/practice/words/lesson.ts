@@ -103,6 +103,27 @@ export const inOrder = (say: string, cards: Card[], frame?: string): WordStep =>
   say,
   act: { kind: "order", cards, ...(frame && { frame }) },
 });
+/** Something to try, with the sentence it is about still in sight. */
+export const keep = (line: string, say: string, cards: Card[]): WordStep => ({
+  ...tryOut(say, cards),
+  show: [line],
+});
+/** Written with the one that fits first, shown in another place each time: never "always the top one". */
+export const mixed = (lessons: WordLesson[]): WordLesson[] => {
+  let turn = 0;
+  const mix = (steps: WordStep[]) =>
+    steps.map((step) => {
+      if (step.act?.kind !== "try") return step;
+      const { cards } = step.act;
+      const by = ++turn % cards.length;
+      return { ...step, act: { ...step.act, cards: [...cards.slice(by), ...cards.slice(0, by)] } };
+    });
+  return lessons.map((l) => ({
+    ...l,
+    steps: mix(l.steps),
+    ...(l.another && { another: mix(l.another) }),
+  }));
+};
 /** The same, with the small text still on the board. */
 export const atText = (text: string, say: string, cards: Card[]): WordStep => ({
   ...inOrder(say, cards),

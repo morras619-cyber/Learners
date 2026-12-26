@@ -5,7 +5,7 @@
     "production": null
   },
   "verified": {
-    "preview": "b8f5eab8 imported on integration 2ba73a2 (25 December 2026, 21:10 UTC): read-only preflight run 51848518132, after the build, shows the imported content version, 39 migrations and 23,423 questions. The founder confirmed parent sign-in in the development chat on 25 December 2026 (evening), and that the test child's earlier work is still there. The phone connection on this version is not yet confirmed.",
+    "preview": "2d31c570 imported on integration 3ce75c0 (26 December 2026, 17:32 UTC): read-only preflight run 51982791780, second run at 17:35 UTC after the build, shows the imported content version, 39 migrations and 23,423 questions. Founder sign-in on this version is not yet confirmed; nor is the phone connection.",
     "production": null
   }
 }
