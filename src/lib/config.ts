@@ -133,6 +133,13 @@ export type AppConfig = {
    */
   b51Transfer: boolean;
   /**
+   * Question 452 (PROPOSED, not approved): with `b51Slice1`, new journeys ask a kind of question
+   * missed on two different days once more before "can do it alone" ("v4.3-b51-kind"). OFF by
+   * default in every environment, refused in production, without B51_SLICE1, and together with
+   * B51_TRANSFER (not tested together). Controlled synthetic testing only.
+   */
+  b51RepeatedKind: boolean;
+  /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
    * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
@@ -186,6 +193,7 @@ const envSchema = z.object({
   MOBILE_PARENT_AREA: booleanString.optional(),
   B51_SLICE1: booleanString.optional(),
   B51_TRANSFER: booleanString.optional(),
+  B51_REPEATED_KIND: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -318,6 +326,18 @@ export function parseConfig(env: Env): AppConfig {
       "B51_TRANSFER is true without B51_SLICE1, which it builds on. Set both or neither.",
     );
   }
+  if (isProduction && e.B51_REPEATED_KIND) {
+    problems.push(
+      "B51_REPEATED_KIND is true in production. The repeated-kind rule (question 452) is a " +
+        "proposal for controlled synthetic testing only until the founder approves it.",
+    );
+  }
+  if (e.B51_REPEATED_KIND && (!e.B51_SLICE1 || e.B51_TRANSFER)) {
+    problems.push(
+      "B51_REPEATED_KIND needs B51_SLICE1, which it builds on, and B51_TRANSFER off: the two " +
+        "were not tested together.",
+    );
+  }
   if (e.B51_SLICE1 && e.RETEACH_V44) {
     problems.push(
       "B51_SLICE1 and RETEACH_V44 are both true. The first slice of issue #51 builds on engine " +
@@ -376,6 +396,7 @@ export function parseConfig(env: Env): AppConfig {
     // A-B51-3: off by default everywhere until A-B51-5.
     b51Slice1: e.B51_SLICE1 ?? false,
     b51Transfer: e.B51_TRANSFER ?? false,
+    b51RepeatedKind: e.B51_REPEATED_KIND ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

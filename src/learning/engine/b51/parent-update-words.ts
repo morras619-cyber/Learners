@@ -14,7 +14,7 @@
  *     nag or a condition for the child's other learning.
  */
 import type { Language } from "@/i18n/languages";
-import { B51_NOT_YET_NOTES } from "./review";
+import { B51_NOT_YET_NOTES, ONE_KIND_REQUEST, ONE_KIND_SWITCH } from "./review";
 
 export type UpdateLanguage = Extract<Language, "en" | "af">;
 
@@ -49,7 +49,7 @@ type Words = {
   change: Record<ChangeWord, (name: string) => string>;
   requestTitle: string;
   /** `before`: the child did it alone earlier, so "not yet shown" would be untrue. */
-  requestTried: (name: string, tried: string[], before: boolean) => string;
+  requestTried: (name: string, tried: string[], before: boolean, oneKind?: boolean) => string;
   requestAsk: (name: string, skill: string) => string;
   requestNoRush: (name: string) => string;
 };
@@ -90,10 +90,12 @@ const EN: Words = {
     "too-early-to-tell": () => "Too early to tell: not enough answers without help yet.",
   },
   requestTitle: "A request for help",
-  requestTried: (n, tried, before) => {
-    const now = before
-      ? `${n} has done this without help before, but it has not lasted yet.`
-      : `${n} has not yet shown it without help.`;
+  requestTried: (n, tried, before, oneKind) => {
+    const now = oneKind
+      ? `${n} gets most of this right without help, but one kind of question still goes wrong.`
+      : before
+        ? `${n} has done this without help before, but it has not lasted yet.`
+        : `${n} has not yet shown it without help.`;
     return tried.length ? `Wraggies tried: ${tried.join(" ")} ${now}` : now;
   },
   requestAsk: (n, skill) => `Could you have a short chat with ${n}'s teacher about ${skill}?`,
@@ -138,10 +140,12 @@ const AF: Words = {
     "too-early-to-tell": () => "Te vroeg om te sê: nog nie genoeg antwoorde sonder hulp nie.",
   },
   requestTitle: "'n Versoek om hulp",
-  requestTried: (n, tried, before) => {
-    const now = before
-      ? `${n} het dit al voorheen sonder hulp gedoen, maar dit het nog nie gehou nie.`
-      : `${n} het dit nog nie sonder hulp gewys nie.`;
+  requestTried: (n, tried, before, oneKind) => {
+    const now = oneKind
+      ? `${n} kry die meeste hiervan sonder hulp reg, maar een soort vraag gaan nog verkeerd.`
+      : before
+        ? `${n} het dit al voorheen sonder hulp gedoen, maar dit het nog nie gehou nie.`
+        : `${n} het dit nog nie sonder hulp gewys nie.`;
     return tried.length ? `Wraggies het probeer: ${tried.join(" ")} ${now}` : now;
   },
   requestAsk: (n, skill) => `Kan u asseblief kortliks met ${n} se onderwyser oor ${skill} gesels?`,
@@ -195,6 +199,13 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} did not yet show this without help at the later check. We don't know yet why.`,
       next: "More questions on this later, to find out.",
     },
+    oneKind: {
+      decision: (n) =>
+        `${n} gets most of this right without help, but the same kind of question went wrong on different days. So we don't say yet that ${n} can do this alone. We practise that kind first, then ask it again.`,
+      status: (n) =>
+        `${n} gets most of this right without help. One kind of question went wrong on different days, and we haven't yet seen it go right alone.`,
+      next: "More questions of that kind later, to see how it goes.",
+    },
   },
   af: {
     thin: {
@@ -232,6 +243,13 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} het dit nog nie by die latere toets sonder hulp gewys nie. Ons weet nog nie hoekom nie.`,
       next: "Later meer vrae hieroor, om uit te vind.",
     },
+    oneKind: {
+      decision: (n) =>
+        `${n} kry die meeste hiervan sonder hulp reg, maar dieselfde soort vraag was op verskillende dae verkeerd. Daarom sê ons nog nie dat ${n} dit alleen kan doen nie. Ons oefen eers daardie soort en vra dit dan weer.`,
+      status: (n) =>
+        `${n} kry die meeste hiervan sonder hulp reg. Een soort vraag was op verskillende dae verkeerd, en ons het nog nie gesien dat dit alleen reg gaan nie.`,
+      next: "Later meer vrae van daardie soort, om te sien hoe dit gaan.",
+    },
   },
 };
 
@@ -265,3 +283,24 @@ export const reconsideredWords = (
     : now
       ? `At first it was this: ${first} The newer answers show something else: ${now}`
       : `At first it was this: ${first} The newer answers don't show that any more, but it is still hard. We don't know yet why.`;
+
+/**
+ * "v4.3-b51-kind" (question 452): the words for a request, or a change of teaching, about ONE kind
+ * of question. Null for every other note. DRAFT, for the same reviews as above.
+ */
+export function oneKindWords(
+  note: string,
+  n: string,
+  language: UpdateLanguage = "en",
+): string | null {
+  const af = language === "af";
+  if (note.startsWith(ONE_KIND_REQUEST))
+    return af
+      ? `${n} kry die meeste hiervan sonder hulp reg, maar een soort vraag gaan nog verkeerd, ook nadat ons dit geleer het. 'n Gesprek met die onderwyser kan help.`
+      : `${n} gets most of this right without help, but one kind of question still goes wrong, also after we taught it. A chat with the teacher could help.`;
+  if (note.startsWith(ONE_KIND_SWITCH))
+    return af
+      ? `Een soort vraag was weer verkeerd nadat ons dit geleer het, so ons verduidelik dit nou op 'n ander manier.`
+      : `One kind of question went wrong again after we taught it, so we're now explaining it a different way.`;
+  return null;
+}

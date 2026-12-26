@@ -27,7 +27,14 @@ import { changeAfterPractice, type Change, type Count } from "@/diagnosis/progre
 import type { EngineRules } from "../rules";
 import type { Strategy } from "./strategies";
 
-export type ReviewPoint = "start" | "day-12" | "window-end" | "q107" | "after-reteach";
+export type ReviewPoint =
+  | "start"
+  | "day-12"
+  | "window-end"
+  | "q107"
+  | "after-reteach"
+  /** "v4.3-b51-kind" only: one kind of question still wrong after it was taught. */
+  | "repeated-kind";
 export type ReviewOutcome = "a" | "b" | "c" | "d";
 
 export type ReviewInput = {
@@ -145,7 +152,13 @@ export const B51_NOT_YET_NOTES = {
   earlierFirst: "an earlier idea is taught and checked first; not yet confirmed",
   steady: "about half right alone, not yet steady; not yet confirmed",
   afterRevision: "not remembered after revision; not enough evidence to decide yet",
+  /** "v4.3-b51-kind" only (question 452). */
+  oneKind: "one kind of question wrong on different days; not yet confirmed",
 } as const;
+
+/** "v4.3-b51-kind" only: how the notes of its request and of its change of teaching start. */
+export const ONE_KIND_REQUEST = "one kind of question is still wrong alone after teaching it";
+export const ONE_KIND_SWITCH = "one kind of question was wrong again after teaching it";
 
 /**
  * The note of a memory check that was not passed with some sign of a mix-up, but not a clear one

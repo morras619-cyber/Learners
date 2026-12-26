@@ -40,6 +40,16 @@ export type EngineRulesB51 = EngineRules & {
   b51: B51Rules;
   /** "v4.3-b51-transfer" only (question 357): the check with unfamiliar questions. */
   transfer?: ReteachRules["transfer"];
+  /** "v4.3-b51-kind" only (question 452; PROPOSED): one kind of question wrong again and again. */
+  repeatedKind?: RepeatedKindRules;
+};
+
+/** The numbers of the repeated-kind rule (b51/repeated-kind.ts). */
+export type RepeatedKindRules = {
+  /** A kind missed on this many different days is asked again before "can do it alone". */
+  missedDays: number;
+  /** How many new questions of that kind, alone, must be right since it was last missed. */
+  askAgain: number;
 };
 
 export const B51_SLICE1_RULES: B51Rules = {
@@ -72,10 +82,29 @@ export const ENGINE_RULES_V43_B51_TRANSFER: EngineRulesB51 = {
   transfer: ENGINE_RULES_V44.reteach!.transfer,
 };
 
+/**
+ * PROPOSED NUMBERS, NOT APPROVED (question 452): for the founder and a teacher to judge. They are
+ * used only by "v4.3-b51-kind", which nothing uses unless B51_REPEATED_KIND is switched on.
+ */
+export const PROPOSED_REPEATED_KIND: RepeatedKindRules = { missedDays: 2, askAgain: 1 };
+
+/**
+ * Question 452 (prepared and tested switched off; founder, 26 December 2026): the slice's rules
+ * plus the repeated-kind rule, and nothing else. Its own label, so every other journey replays
+ * exactly as before. New journeys use it only with B51_SLICE1 and B51_REPEATED_KIND on (both off by
+ * default, both refused in production). Without the transfer check: the two were not tested together.
+ */
+export const ENGINE_RULES_V43_B51_KIND: EngineRulesB51 = {
+  ...ENGINE_RULES_V43_B51,
+  version: "v4.3-b51-kind",
+  repeatedKind: PROPOSED_REPEATED_KIND,
+};
+
 /** Every rules version built on the slice (a stored journey keeps the one it started with). */
 export const B51_VERSIONS: readonly string[] = [
   ENGINE_RULES_V43_B51.version,
   ENGINE_RULES_V43_B51_TRANSFER.version,
+  ENGINE_RULES_V43_B51_KIND.version,
 ];
 
 /** The transfer check of a rules version (v4.4 and later, or the slice's next step), or null. */
@@ -85,3 +114,7 @@ export const transferOf = (R: EngineRules): ReteachRules["transfer"] | null =>
 /** The slice's flags of a rules version ("v4.3-b51"), or null for every other version. */
 export const b51Of = (R: EngineRules): B51Rules | null =>
   (R as Partial<EngineRulesB51>).b51 ?? null;
+
+/** The repeated-kind rule of a rules version ("v4.3-b51-kind"), or null for every other version. */
+export const repeatedKindOf = (R: EngineRules): RepeatedKindRules | null =>
+  (R as Partial<EngineRulesB51>).repeatedKind ?? null;

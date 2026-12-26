@@ -40,9 +40,10 @@ export type EngineRequest =
   /** "v4.3-b51" only (FD-0067 3a): this skill waits until an earlier idea is taught and checked.
    * Not a sitting to offer while that is open (sitting-rules.ts). */
   | { type: "visit"; notBefore: null; reason: "earlier-first" }
-  /** Start a lesson (explanation A or B) or a guided-practice session at a help level. */
+  /** Start a lesson (explanation A or B) or a guided-practice session at a help level.
+   * `form`, "v4.3-b51-kind" only: the worked example is of this kind of question. */
   | { type: "session"; kind: "lesson"; day: number; method: Method }
-  | { type: "session"; kind: "guided"; day: number; support: Support }
+  | { type: "session"; kind: "guided"; day: number; support: Support; form?: string }
   /** Extra practice in a sitting the engine cannot use for its next step (the same day again,
    * or before a later check is due). Teaching only: its answers are never evidence. */
   | { type: "session"; kind: "extra"; day: number }
@@ -61,6 +62,8 @@ export type EngineRequest =
       exampleHidden: boolean;
       /** If the first try is wrong, the app gives help and another try ("help-again"). */
       helpAfterWrong: boolean;
+      /** "v4.3-b51-kind" only: a new question of exactly this kind (b51/repeated-kind.ts). */
+      form?: string;
     }
   /** Help after a wrong first try, then another try. Never counts as independent evidence. */
   | { type: "help-again"; day: number };

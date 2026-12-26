@@ -151,7 +151,7 @@ describe("the rules version", () => {
     const { version: old, ...slice } = ENGINE_RULES_V43_B51;
     expect(rest).toEqual(slice);
     expect(transfer).toEqual(ENGINE_RULES_V44.reteach!.transfer);
-    expect(B51_VERSIONS).toEqual([old, version]);
+    expect(B51_VERSIONS).toEqual([old, version, "v4.3-b51-kind"]);
     expect(transferOf(SLICE)).toBeNull();
   });
 });

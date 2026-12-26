@@ -47,6 +47,8 @@ export type ParentUpdateFacts = {
   requested: boolean;
   /** The child was shown to do it alone earlier in this journey (independent_confirmed). */
   confirmedBefore: boolean;
+  /** "v4.3-b51-kind" only: the request is about one kind of question (question 452). */
+  oneKind?: boolean;
   /** D3: closed because another journey on the skill asked for help. */
   closedAtRequest: boolean;
   /** The check-up answers that started the journey (before teaching). */
@@ -154,7 +156,7 @@ export function parentUpdateOf(
       f.requested && !f.closedAtRequest
         ? {
             title: w.requestTitle,
-            tried: w.requestTried(f.name, did, f.confirmedBefore),
+            tried: w.requestTried(f.name, did, f.confirmedBefore, f.oneKind),
             ask: w.requestAsk(f.name, f.skillName.toLowerCase()),
             noRush: w.requestNoRush(f.name),
           }
