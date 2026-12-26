@@ -1,27 +1,35 @@
 /** Bars and strips cut into equal parts, and the moving picture of equivalent fractions. */
 import React from "react";
 import { View } from "react-native";
-import { INK, Pop, range, T, Tap, Words } from "./kit";
+import { INK, POINT, Pop, range, T, Tap, Words } from "./kit";
+import { Under } from "./Pointing";
 const { num } = require("./lessonState.cjs");
 
 const EDGE = "#3f3f46";
-function Parts({ n, colorOf, height, line = 2, radius = 14 }) {
+/** `inside`: words in part `i`. */
+function Parts({ n, colorOf, height, line = 2, radius = 14, inside }) {
   return (
     <View style={{ flexDirection: "row", height, borderRadius: radius, borderWidth: 3, borderColor: EDGE, overflow: "hidden" }}>
       {range(n).map((i) => (
         <View
           key={i}
           style={{
-            flex: 1, backgroundColor: colorOf(i),
+            flex: 1, backgroundColor: colorOf(i), alignItems: "center", justifyContent: "center",
             borderRightWidth: i === n - 1 ? 0 : line, borderRightColor: EDGE,
           }}
-        />
+        >
+          {inside?.(i)}
+        </View>
       ))}
     </View>
   );
 }
 
 export function Bar({ pic, hit, room }) {
+  const { mark } = pic;
+  const ringed = mark?.on === "part" ? mark.n : mark?.on === "one" ? 1 : 0;
+  const text = mark?.text && (mark.on === "one" ? `1 → ${mark.text}` : mark.text);
+  const wide = (room - 16) / pic.d;
   const rest = pic.d - pic.a - pic.b;
   const under = (n, words) =>
     n > 0 && (
@@ -36,7 +44,18 @@ export function Bar({ pic, hit, room }) {
           n={pic.d}
           height={104}
           colorOf={(i) => (i < pic.a ? "#3b82f6" : i < pic.a + pic.b ? "#fb923c" : "white")}
+          inside={
+            mark?.on === "rest"
+              ? (i) => i >= pic.a + pic.b && <T size={Math.min(24, wide * 0.7)}>{i - pic.a - pic.b + 1}</T>
+              : undefined
+          }
         />
+        {ringed > 0 && (
+          <View
+            pointerEvents="none"
+            style={{ position: "absolute", top: -8, bottom: -8, left: -7, width: ringed * wide + 14, borderRadius: 16, borderWidth: 4, borderColor: POINT }}
+          />
+        )}
         {hit && <Tap hit={hit} round={20} style={{ top: -8, bottom: -8, left: -8, right: -8 }} />}
       </View>
       {/* How many in each part, so the colour is never the only clue. */}
@@ -45,12 +64,14 @@ export function Bar({ pic, hit, room }) {
         {under(pic.b, num(pic.b))}
         {under(rest, "")}
       </View>
+      <Under text={text} />
     </View>
   );
 }
 
 const STRIP = ["#2ec4b6", "#8b80e8", "#f59e2b", "#105b56"];
-export function Strips({ strips, last, hit, room, high }) {
+/** `each`: a number in every piece. */
+export function Strips({ strips, last, hit, each, room, high }) {
   const after = last?.kind === "visual" && last.visual.kind === "fractionStrips" ? last.visual.strips : strips;
   const target = after.findIndex((x, i) => strips[i]?.d !== x.d);
   const more = hit?.ask === "together";
@@ -60,7 +81,8 @@ export function Strips({ strips, last, hit, room, high }) {
       {strips.map((x, k) => (
         <View key={k} style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
           <Pop key={x.d} style={{ flex: 1 }}>
-            <Parts n={x.d} height={tall} colorOf={(i) => (i < x.n ? STRIP[k % STRIP.length] : "white")} />
+            <Parts n={x.d} height={tall} colorOf={(i) => (i < x.n ? STRIP[k % STRIP.length] : "white")}
+              inside={each ? () => <T size={Math.min(28, (room / x.d) * 0.6)} color={POINT}>{each}</T> : undefined} />
             {hit?.ask === "cut" && k === target && (
               <Tap hit={hit} style={{ top: -6, bottom: -6, left: -6, right: -6 }} />
             )}

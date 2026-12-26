@@ -847,7 +847,8 @@ export default function LivePractice({
         </>
       )}
       {lesson?.hands && (
-        <HandsOnLesson lesson={lesson.hands} own={lesson.own || question?.prompt} buddy={buddy} lang={lang}
+        <HandsOnLesson lesson={lesson.hands} own={lesson.own || question?.prompt}
+          ownPicture={lesson.own ? undefined : question} buddy={buddy} lang={lang}
           onClose={closeLesson} />
       )}
       {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} lang={lang} onClose={closeLesson} />}

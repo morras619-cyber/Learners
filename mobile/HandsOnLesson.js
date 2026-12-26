@@ -9,6 +9,7 @@ import { AccessibilityInfo, Animated, Pressable, StyleSheet, View, useWindowDime
 import { Ionicons } from "@expo/vector-icons";
 import { useLearningMotion } from "./LearningMotion";
 import LessonFrame, { LessonButton, Say, Steps } from "./sceneParts/LessonFrame";
+import OwnQuestion from "./sceneParts/OwnPicture";
 import Picture, { saysItself, spotsInPicture } from "./sceneParts/Picture";
 import { INK, LAVENDER, Words } from "./sceneParts/kit";
 const { START, after, playable, screen } = require("./sceneParts/lessonState.cjs");
@@ -26,8 +27,11 @@ const KEY_GROW = 1.3;
  */
 export function keySize(texts, room, grow = 1) {
   const key = Math.max(60, (room - 10 * (texts.length - 1)) / texts.length);
-  const longest = Math.max(1, ...texts.map((x) => x.length));
-  return Math.max(12, Math.min(27, Math.floor((key - 16) / (longest * 0.6 * grow))));
+  // A few words ("the round edge") stand on two lines, so they need not be tiny.
+  const two = texts.some((x) => x.length > 9 && x.includes(" "));
+  const line = (x) => (two ? Math.max(...x.split(" ").map((word) => word.length), Math.ceil(x.length / 2) + 2) : x.length);
+  const longest = Math.max(1, ...texts.map(line));
+  return Math.max(12, Math.min(two ? 19 : 27, Math.floor((key - 16) / (longest * 0.6 * grow))));
 }
 
 /** An answer to choose, big, under the picture. */
@@ -64,10 +68,11 @@ function AnswerKeys({ act, tried, over, onPick, room }) {
 }
 
 /**
- * `lesson`: as the server sent it; `own`: the question the child is busy with. `onClose` gets the
+ * `lesson`: as the server sent it; `own`: the question the child is busy with, and `ownPicture` its
+ * `visual`, `visualText` and `choices`, shown again at "Now you". `onClose` gets the
  * last line ("Start with the ones.") when the child went through the whole lesson, else nothing.
  */
-export default function HandsOnLesson({ lesson: sent, own, buddy, lang, onClose }) {
+export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, lang, onClose }) {
   const lesson = useMemo(() => playable(sent), [sent]);
   const [state, send] = useReducer((old, event) => after(lesson, old, event), START);
   const [top, setTop] = useState(110);
@@ -101,9 +106,13 @@ export default function HandsOnLesson({ lesson: sent, own, buddy, lang, onClose 
   }, [frame, words]);
 
   if (!now) return null;
-  const { step, todo, last, mine, show, keys } = now;
+  const { step, todo, last, mine, itself, show, keys } = now;
   const w = lesson.words;
   const { band } = lesson;
+  // One size for the words of the whole lesson, both ways: they do not jump from step to step.
+  const longest = Math.max(...lesson.ways.flat().map((s) => s.say.length));
+  // The child's own question stands on the board itself, with its picture or its answers.
+  const withOwn = itself && !!own && (!!ownPicture?.visual || !show);
   const spots = todo?.kind === "pick" && todo.spots && spotsInPicture(show)
     ? { labels: todo.options.map((o) => o.text), tried: state.tried, onPick: (k) => send({ type: "choose", k }) }
     : undefined;
@@ -158,6 +167,7 @@ export default function HandsOnLesson({ lesson: sent, own, buddy, lang, onClose 
             <Steps i={i} n={lesson.ways[way].length} part={now.part} count={step.count} />
             <Say
               text={now.say}
+              longest={longest}
               band={band}
               lookAgain={now.wrong}
               turn={turn}
@@ -166,10 +176,12 @@ export default function HandsOnLesson({ lesson: sent, own, buddy, lang, onClose 
             />
           </View>
           <Animated.View key={`${way}-${i}`} style={[s.scene, band === "older" && { borderRadius: 12 }, { opacity: fade }]}>
-            {!!show?.words && !saysItself(show) && (
+            {!withOwn && !!show?.words && !saysItself(show) && (
               <View accessible accessibilityRole="image" accessibilityLabel={show.words} pointerEvents="none" style={StyleSheet.absoluteFill} />
             )}
-            {show ? (
+            {withOwn ? (
+              <OwnQuestion text={own} own={ownPicture} lang={lang} room={room.width - 20} high={Math.max(150, room.height - top - 46)} />
+            ) : show ? (
               <Picture
                 show={show}
                 last={step.show?.picture}
