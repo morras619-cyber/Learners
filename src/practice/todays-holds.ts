@@ -7,6 +7,7 @@
  * No new rule: what is held is what challenges and practice tests already leave out
  * (planner/held-objectives.ts), and nothing is held with the switches off.
  */
+import "./fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { takeOutHeld } from "@/curriculum/held-content";
