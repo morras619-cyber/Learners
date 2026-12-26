@@ -20,7 +20,7 @@ const fixtures = [
   },
   {
     code: "life",
-    names: ["Life Skills", "Lewensvaardighede"],
+    names: ["Life Skills", "Lewensvaardigheid"],
     icon: "leaf-outline",
     color: "#E1EFD5",
   },

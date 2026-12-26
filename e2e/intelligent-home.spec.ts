@@ -392,7 +392,9 @@ test.describe("switch on", () => {
       await page.waitForTimeout(250);
     }
     await expect(another).toBeVisible();
-    await expect(page.getByRole("heading", { name: /^You got \d+ out of 10/ })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /^You (got \d+ out of 10|answered 10 questions today)/ }),
+    ).toBeVisible();
     // LE1.06: what was worked on, a good place to stop, and at most one step from the planner.
     await expect(page.getByTestId("worked-on").filter({ visible: true })).toContainText(
       /multiplication/i,

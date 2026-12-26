@@ -6,7 +6,8 @@ import BuddyPicker from "./BuddyPicker";
 import { buddies, mascotExpression } from "./mascotAssets";
 import LiveCheckup, { Action, s } from "./LiveCheckup";
 import LivePractice from "./LivePractice";
-const { words, togglePick, firstActivity, gameTopic, MAX_PICKS } = require("./welcomeFlow.cjs");
+const { centres } = require("./model.cjs");
+const { words, tourStops, togglePick, firstActivity, gameTopic, MAX_PICKS } = require("./welcomeFlow.cjs");
 
 const TOUR_ART = {
   practice: require("./assets/adventure/academy.webp"),
@@ -256,13 +257,14 @@ export default function Welcome({
   } else if (step === "game") {
     body = (
       <>
-        {say(w.gameAsk, "excited")}
+        {say(w.gameAsk)}
         <Action primary label={w.play} disabled={busy} onPress={startGame} />
         <Action label={w.skip} disabled={busy} onPress={() => setStep("tour")} />
       </>
     );
   } else if (step === "tour") {
-    const [key, title, text] = w.tour[tour];
+    const stops = tourStops(lang, centres);
+    const [key, title, text] = stops[tour];
     body = (
       <>
         <Text style={s.notice}>{w.tourTitle}</Text>
@@ -280,7 +282,7 @@ export default function Welcome({
           primary
           label={w.next}
           disabled={busy}
-          onPress={() => (tour + 1 < w.tour.length ? setTour(tour + 1) : finish())}
+          onPress={() => (tour + 1 < stops.length ? setTour(tour + 1) : finish())}
         />
       </>
     );

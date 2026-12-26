@@ -81,7 +81,7 @@ test("a Grade 6 child does a fractions check-up without marks", async ({ page })
   await page.getByRole("button", { name: /^(Next|See my results)$/ }).click();
 
   // The rest: "I'm not sure yet" is always allowed.
-  const finished = visible(page, "Check-up finished. Well done!");
+  const finished = visible(page, "Check-up finished.");
   for (let i = 0; i < 30; i++) {
     const notSure = page.getByRole("button", { name: "I'm not sure yet" });
     await expect(notSure.or(finished)).toBeVisible();

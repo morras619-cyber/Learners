@@ -38,6 +38,7 @@ import {
 } from "@/diagnosis/checkup";
 import { markDx, type DxQuestion } from "@/diagnosis/generators";
 import { startPlannedStep, topicDiagnosis, type SkillPlan } from "@/diagnosis/report";
+import { stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engine/sitting";
@@ -269,9 +270,16 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
   if (!auth.ok) return auth.response;
   const sessionId = await uuidParam(ctx, "sessionId");
   if (!sessionId) return notFound();
-  const view = await dxView(getDb(), auth.session.learner.id, sessionId);
+  const { learner } = auth.session;
+  const view = await dxView(getDb(), learner.id, sessionId);
   if (!view) return notFound();
-  const language = auth.session.learner.language;
+  const { language } = learner;
+  // A finished step's last screen in the website's own words. A check-up never says how it went, so
+  // there the phone has one screen for every child and is sent nothing.
+  const end =
+    view.current || view.kind === "checkup"
+      ? null
+      : await stepEnd(getDb(), learner, view, { allowDraftContent: getConfig().allowDraftContent });
   return mobileJson({
     version: VERSION,
     sessionId: view.sessionId,
@@ -287,6 +295,7 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
     current: withVisualText(view.current, language),
     help: helpForPhone(view.help, language),
     rightWithHelp: view.rightWithHelp,
+    ...(end && { end }),
   });
 }
 
