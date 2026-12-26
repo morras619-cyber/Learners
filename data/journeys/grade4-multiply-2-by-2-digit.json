@@ -1,0 +1,702 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade4-multiply-2-by-2-digit",
+    "label": "Grade 4 multiplying two 2-digit numbers, skill gaps only (DRAFT, for teacher review)",
+    "grades": [4],
+    "poolVersion": "j4c-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G4-T1-05",
+  "source": {
+    "document": "2026 Annual Teaching Plans: English Mathematics: Grade 4",
+    "year": "2026 ATP",
+    "file": "docs/sources/2026_ATP_Mathematics_Grade_4.pdf",
+    "labelNote": "The 2026 ATP itself (DBE Circular S19 of 2025, p.2); the curriculum version label is '2026 ATP'."
+  },
+  "note": "DRAFT, for founder and teacher review (batch 4, data-driven journey, 26 December 2026). One skill gap from Grade 4 Term 1 'WHOLE NUMBERS: MULTIPLICATION' (2026 ATP Grade 4, Term 1, p.1: 'Multiplication of at least a whole two-digit number by two-digit numbers'), with 2-digit by 1-digit multiplication (same page, p.1) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A breaks one number into tens and ones and multiplies each part by the whole other number; lesson B goes to the nearest ten and takes away, or adds, the groups that differ. The page asks for 'any two techniques', among them 'Building up and breaking down numbers', 'Doubling and halving' and 'Estimation'. A child who multiplies only tens by tens and ones by ones is not counted as able (tested with made-up children). Two other choices were left out: the app's hours-and-minutes questions say 'in 1 hours', and in length conversions a child who always multiplies would be right half of the time. No transfer kind: the app's measurement stories multiply by a 1-digit number or 10 only. After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "skills": [
+    {
+      "code": "MUL4-2BY2",
+      "kind": "target",
+      "gradeLabel": "Grade 4",
+      "name": "Multiplying two 2-digit numbers",
+      "description": "Multiplies a 2-digit number by a 2-digit number (34 × 26 = 884) by breaking one number into tens and ones, or by going to the nearest ten and correcting, and solves stories about equal groups.",
+      "childName": "Multiply 2-digit numbers",
+      "childNameAf": "Vermenigvuldig 2-syfergetalle",
+      "objectiveCodes": ["G4-T1-05-03", "G4-T1-05-04", "G4-T1-05-08"],
+      "earlier": ["MUL4-BY1DIGIT"],
+      "learnAfter": [],
+      "workOnNext": "Multiplying two 2-digit numbers: for 14 × 12, do 10 groups of 12 (120) and 4 groups of 12 (48). Together that is 168. Every group must be counted once.",
+      "tryTogether": "Look at a till slip or a pack at home: 14 packets of 12. Work out 10 packets first, then the other 4, and add. Then try 19 packets as 20 packets less one.",
+      "source": {
+        "page": 1,
+        "quote": "Multiplication of at least a whole two-digit number by two-digit numbers"
+      },
+      "range": {
+        "max": 9801,
+        "basis": "2026 ATP Grade 4 Term 1 p.1: 'Multiplication of at least a whole two-digit number by two-digit numbers': the biggest product is 99 × 99 = 9 801."
+      },
+      "transfer": []
+    },
+    {
+      "code": "MUL4-BY1DIGIT",
+      "kind": "earlier",
+      "gradeLabel": "Grade 4 (2-digit by 1-digit, Term 1)",
+      "name": "Multiplying a 2-digit by a 1-digit number",
+      "description": "Knows the multiplication facts to 10 × 10 and multiplies a 2-digit number by a 1-digit number (37 × 6 = 222).",
+      "childName": "Multiply by a 1-digit number",
+      "childNameAf": "Vermenigvuldig met 'n 1-syfergetal",
+      "objectiveCodes": ["G4-T1-05-02", "G4-T1-05-01", "G4-T1-05-05", "G4-T1-05-08"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Multiplying a 2-digit number by a 1-digit number: 37 × 6 is 30 × 6 = 180 and 7 × 6 = 42. Together that is 222.",
+      "tryTogether": "Take 14 matches or straws, three times. Make bundles of ten. How many tens, and how many ones? Say the answer to 14 × 3.",
+      "source": {
+        "page": 1,
+        "quote": "Multiplication of at least a two-digit number by a one-digit number"
+      },
+      "range": {
+        "max": 891,
+        "basis": "2026 ATP Grade 4 Term 1 p.1: 'Multiplication of at least a two-digit number by a one-digit number': the biggest product is 99 × 9 = 891."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g4m-mult",
+      "skill": "MUL4-2BY2",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-03",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 11,
+          "max": 99
+        },
+        "b": {
+          "min": 11,
+          "max": 99
+        }
+      },
+      "hint": {
+        "en": "Break the first number into tens and ones. Multiply each part by the whole second number.",
+        "af": "Breek die eerste getal op in tiene en ene. Vermenigvuldig elke deel met die hele tweede getal."
+      }
+    },
+    {
+      "id": "j-g4m-story",
+      "skill": "MUL4-2BY2",
+      "category": "application",
+      "objectiveCode": "G4-T1-05-08",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 2500,
+        "factorMax": 50
+      },
+      "hint": {
+        "en": "How many groups, and how many in each?",
+        "af": "Hoeveel groepe, en hoeveel in elkeen?"
+      },
+      "only": "two-digit-factors",
+      "beyondLink": "Grade 4 problems with two numbers of 10 to 50 (products to 2 500), inside 'Multiplication of at least a whole two-digit number by two-digit numbers' (p.1); the question-template file's sample for this objective stops at 100."
+    },
+    {
+      "id": "j-g4m-mult-check",
+      "skill": "MUL4-2BY2",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-04",
+      "use": "recheck",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 17,
+          "max": 59
+        },
+        "b": {
+          "min": 12,
+          "max": 25
+        }
+      },
+      "hint": {
+        "en": "Which ten is near the first number? Start with that many groups.",
+        "af": "Watter tien is naby die eerste getal? Begin met soveel groepe."
+      }
+    },
+    {
+      "id": "j-g4m-story-money",
+      "skill": "MUL4-2BY2",
+      "category": "application",
+      "objectiveCode": "G4-T1-05-08",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 2500,
+        "factorMax": 50,
+        "money": true
+      },
+      "hint": {
+        "en": "How many things, and how many rand for each?",
+        "af": "Hoeveel dinge, en hoeveel rand vir elkeen?"
+      },
+      "only": "two-digit-factors",
+      "beyondLink": "Grade 4 money problems with two numbers of 10 to 50 (products to R2 500), inside 'Multiplication of at least a whole two-digit number by two-digit numbers' (p.1); the question-template file's sample for this objective stops at 100."
+    },
+    {
+      "id": "j-g4m-by1",
+      "skill": "MUL4-BY1DIGIT",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-02",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 11,
+          "max": 99
+        },
+        "b": {
+          "min": 2,
+          "max": 9
+        }
+      },
+      "hint": {
+        "en": "Multiply the tens, multiply the ones, then add.",
+        "af": "Vermenigvuldig die tiene, vermenigvuldig die ene, en tel dan op."
+      }
+    },
+    {
+      "id": "j-g4m-facts",
+      "skill": "MUL4-BY1DIGIT",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-01",
+      "use": "recheck",
+      "template": "times-table",
+      "params": {
+        "tables": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "Use a fact you know, then add or take away one group.",
+        "af": "Gebruik 'n feit wat jy ken, en tel dan een groep by of trek een af."
+      },
+      "only": "two-or-more-groups"
+    },
+    {
+      "id": "j-g4m-multiples",
+      "skill": "MUL4-BY1DIGIT",
+      "category": "conceptual",
+      "objectiveCode": "G4-T1-05-05",
+      "use": "recheck",
+      "template": "multiple-of",
+      "params": {
+        "divisor": {
+          "min": 2,
+          "max": 9
+        },
+        "max": 100
+      },
+      "hint": {
+        "en": "Count in the number asked. Which one do you land on?",
+        "af": "Tel in spronge van die getal. Op watter een kom jy uit?"
+      }
+    },
+    {
+      "id": "j-g4m-groups",
+      "skill": "MUL4-BY1DIGIT",
+      "category": "application",
+      "objectiveCode": "G4-T1-05-08",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 100,
+        "factorMax": 10
+      },
+      "hint": {
+        "en": "How many groups, and how many in each?",
+        "af": "Hoeveel groepe, en hoeveel in elkeen?"
+      }
+    }
+  ],
+  "lessonExamples": [
+    "10 × 12",
+    "4 × 12",
+    "120 + 48",
+    "14 × 12",
+    "3 × 26",
+    "30 × 26",
+    "4 × 26",
+    "780 + 104",
+    "34 × 26",
+    "20 × 23",
+    "460 − 23",
+    "19 × 23",
+    "40 × 15",
+    "600 − 30",
+    "38 × 15",
+    "40 × 16",
+    "2 × 16",
+    "640 + 32",
+    "42 × 16",
+    "14 × 3",
+    "7 × 6",
+    "180 + 42",
+    "37 × 6",
+    "18 + 18",
+    "36 + 36",
+    "18 × 4",
+    "72 + 72",
+    "18 × 8",
+    "25 + 25",
+    "50 + 50",
+    "100 + 50 + 25",
+    "25 × 7"
+  ],
+  "lessonFacts": [
+    "10 × 12 = 120",
+    "4 × 12 = 48",
+    "120 + 48 = 168",
+    "14 × 12 = 168",
+    "3 × 26 = 78",
+    "30 × 26 = 780",
+    "4 × 26 = 104",
+    "780 + 104 = 884",
+    "34 × 26 = 884",
+    "2 × 23 = 46",
+    "20 × 23 = 460",
+    "460 − 23 = 437",
+    "19 × 23 = 437",
+    "4 × 15 = 60",
+    "40 × 15 = 600",
+    "2 × 15 = 30",
+    "600 − 30 = 570",
+    "38 × 15 = 570",
+    "40 × 16 = 640",
+    "2 × 16 = 32",
+    "640 + 32 = 672",
+    "42 × 16 = 672",
+    "10 + 4 = 14",
+    "30 + 12 = 42",
+    "40 + 2 = 42",
+    "14 × 3 = 42",
+    "30 × 6 = 180",
+    "7 × 6 = 42",
+    "180 + 42 = 222",
+    "37 × 6 = 222",
+    "18 + 18 = 36",
+    "36 + 36 = 72",
+    "18 × 4 = 72",
+    "72 + 72 = 144",
+    "18 × 8 = 144",
+    "25 + 25 = 50",
+    "50 + 50 = 100",
+    "25 × 7 = 175"
+  ],
+  "lessons": [
+    {
+      "skill": "MUL4-2BY2",
+      "explanation": 1,
+      "representation": "rows of dots for each part, then the parts in a place-value chart",
+      "strategy": "break one number into tens and ones, multiply each part by the whole other number, then add",
+      "screens": [
+        {
+          "en": "14 × 12 means 14 groups of 12. That is a lot at once, so break 14 into 10 and 4.",
+          "af": "14 × 12 beteken 14 groepe van 12. Dit is baie op een slag, dus breek 14 op in 10 en 4."
+        },
+        {
+          "en": "First 10 groups of 12: 10 × 12 = 120.",
+          "af": "Eers 10 groepe van 12: 10 × 12 = 120.",
+          "picture": {
+            "kind": "dots",
+            "rows": 10,
+            "cols": 12
+          }
+        },
+        {
+          "en": "Then the other 4 groups of 12: 4 × 12 = 48.",
+          "af": "Dan die ander 4 groepe van 12: 4 × 12 = 48.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 12
+          }
+        },
+        {
+          "en": "Put all the groups together: 120 + 48 = 168. So 14 × 12 = 168.",
+          "af": "Sit al die groepe bymekaar: 120 + 48 = 168. Dus 14 × 12 = 168.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [120, 48]
+          }
+        },
+        {
+          "en": "Now 34 × 26. Break 34 into 30 and 4. Each part must be multiplied by the whole 26.",
+          "af": "Nou 34 × 26. Breek 34 op in 30 en 4. Elke deel moet met die hele 26 vermenigvuldig word.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [34, 26]
+          }
+        },
+        {
+          "en": "3 × 26 = 78. 30 groups is ten times as many as 3 groups, so 30 × 26 = 780.",
+          "af": "3 × 26 = 78. 30 groepe is tien keer soveel as 3 groepe, dus 30 × 26 = 780.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [78, 780]
+          }
+        },
+        {
+          "en": "The other 4 groups: 4 × 26 = 104.",
+          "af": "Die ander 4 groepe: 4 × 26 = 104.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [104]
+          }
+        },
+        {
+          "en": "780 + 104 = 884. So 34 × 26 = 884.",
+          "af": "780 + 104 = 884. Dus 34 × 26 = 884.",
+          "picture": {
+            "kind": "placeValue",
+            "numbers": [780, 104]
+          }
+        },
+        {
+          "en": "Why the whole 26? If you do only 30 × 20 and 4 × 6, some of the groups are not counted.",
+          "af": "Hoekom die hele 26? As jy net 30 × 20 en 4 × 6 doen, word party van die groepe nie getel nie."
+        }
+      ]
+    },
+    {
+      "skill": "MUL4-2BY2",
+      "explanation": 2,
+      "representation": "a table of friendly multiplications",
+      "strategy": "go to the nearest ten, then take away or add the groups that are too many or too few",
+      "screens": [
+        {
+          "en": "Another way: go to a ten that is near. For 19 × 23, think of 20 groups of 23.",
+          "af": "Nog 'n manier: gaan na 'n tien wat naby is. Vir 19 × 23, dink aan 20 groepe van 23."
+        },
+        {
+          "en": "2 × 23 = 46, so 20 × 23 = 460.",
+          "af": "2 × 23 = 46, dus 20 × 23 = 460.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["2 × 23", "46"],
+              ["20 × 23", "460"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["2 × 23", "46"],
+              ["20 × 23", "460"]
+            ]
+          }
+        },
+        {
+          "en": "We need 19 groups, not 20. That is one 23 too many, so take it away: 460 − 23 = 437.",
+          "af": "Ons het 19 groepe nodig, nie 20 nie. Dit is een 23 te veel, dus trek dit af: 460 − 23 = 437.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["460 − 23", "437"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["460 − 23", "437"]]
+          }
+        },
+        {
+          "en": "So 19 × 23 = 437.",
+          "af": "Dus 19 × 23 = 437.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["19 × 23", "437"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["19 × 23", "437"]]
+          }
+        },
+        {
+          "en": "Now 38 × 15. Think of 40 groups: 4 × 15 = 60, so 40 × 15 = 600.",
+          "af": "Nou 38 × 15. Dink aan 40 groepe: 4 × 15 = 60, dus 40 × 15 = 600.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["4 × 15", "60"],
+              ["40 × 15", "600"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["4 × 15", "60"],
+              ["40 × 15", "600"]
+            ]
+          }
+        },
+        {
+          "en": "40 groups is 2 groups too many. 2 × 15 = 30, and 600 − 30 = 570. So 38 × 15 = 570.",
+          "af": "40 groepe is 2 groepe te veel. 2 × 15 = 30, en 600 − 30 = 570. Dus 38 × 15 = 570.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["2 × 15", "30"],
+              ["600 − 30", "570"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["2 × 15", "30"],
+              ["600 − 30", "570"]
+            ]
+          }
+        },
+        {
+          "en": "Just past a ten? Then add. For 42 × 16, start with 40 groups: 40 × 16 = 640.",
+          "af": "Net verby 'n tien? Tel dan by. Vir 42 × 16, begin met 40 groepe: 40 × 16 = 640.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["40 × 16", "640"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["40 × 16", "640"]]
+          }
+        },
+        {
+          "en": "2 groups are still missing: 2 × 16 = 32. Then 640 + 32 = 672. So 42 × 16 = 672.",
+          "af": "2 groepe kort nog: 2 × 16 = 32. Dan 640 + 32 = 672. Dus 42 × 16 = 672.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["2 × 16", "32"],
+              ["640 + 32", "672"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["2 × 16", "32"],
+              ["640 + 32", "672"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "MUL4-BY1DIGIT",
+      "explanation": 1,
+      "representation": "bundles of ten sticks and loose sticks",
+      "strategy": "multiply the tens and the ones, and make new tens from the loose ones",
+      "screens": [
+        {
+          "en": "14 × 3 and 3 × 14 have the same answer. So think of 3 groups of 14.",
+          "af": "14 × 3 en 3 × 14 het dieselfde antwoord. Dink dus aan 3 groepe van 14."
+        },
+        {
+          "en": "One group is 14 sticks: 1 ten and 4 ones.",
+          "af": "Een groep is 14 stokkies: 1 tien en 4 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 4
+          }
+        },
+        {
+          "en": "Three groups together are 3 tens and 12 ones.",
+          "af": "Drie groepe saam is 3 tiene en 12 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 3,
+            "ones": 12
+          }
+        },
+        {
+          "en": "Bundle ten of the loose sticks. Now there are 4 tens and 2 ones.",
+          "af": "Bind tien van die los stokkies saam. Nou is daar 4 tiene en 2 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 2
+          }
+        },
+        {
+          "en": "So 14 × 3 = 42.",
+          "af": "Dus 14 × 3 = 42.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 4,
+            "ones": 2
+          }
+        },
+        {
+          "en": "Do the same with bigger numbers. 37 × 6: the tens give 30 × 6 = 180, the ones give 7 × 6 = 42.",
+          "af": "Doen dieselfde met groter getalle. 37 × 6: die tiene gee 30 × 6 = 180, die ene gee 7 × 6 = 42."
+        },
+        {
+          "en": "Add the parts: 180 + 42 = 222. So 37 × 6 = 222.",
+          "af": "Tel die dele op: 180 + 42 = 222. Dus 37 × 6 = 222."
+        }
+      ]
+    },
+    {
+      "skill": "MUL4-BY1DIGIT",
+      "explanation": 2,
+      "representation": "a table of doubles",
+      "strategy": "double to get 2, 4 and 8 groups, then put together the groups you need",
+      "screens": [
+        {
+          "en": "Another way: double. For 18 × 4, first find 2 groups of 18: 18 + 18 = 36.",
+          "af": "Nog 'n manier: verdubbel. Vir 18 × 4, kry eers 2 groepe van 18: 18 + 18 = 36.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["18 + 18", "36"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["18 + 18", "36"]]
+          }
+        },
+        {
+          "en": "4 groups is 2 groups, doubled: 36 + 36 = 72. So 18 × 4 = 72.",
+          "af": "4 groepe is 2 groepe, verdubbel: 36 + 36 = 72. Dus 18 × 4 = 72.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["36 + 36", "72"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["36 + 36", "72"]]
+          }
+        },
+        {
+          "en": "Double once more for 8 groups: 72 + 72 = 144. So 18 × 8 = 144.",
+          "af": "Verdubbel nog een keer vir 8 groepe: 72 + 72 = 144. Dus 18 × 8 = 144.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["72 + 72", "144"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["72 + 72", "144"]]
+          }
+        },
+        {
+          "en": "For 25 × 7, build 7 groups from doubles: 4 groups, 2 groups and 1 group.",
+          "af": "Vir 25 × 7, bou 7 groepe uit verdubbelings: 4 groepe, 2 groepe en 1 groep."
+        },
+        {
+          "en": "1 group is 25. Double: 25 + 25 = 50. Double again: 50 + 50 = 100.",
+          "af": "1 groep is 25. Verdubbel: 25 + 25 = 50. Verdubbel weer: 50 + 50 = 100.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["25 + 25", "50"],
+              ["50 + 50", "100"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["25 + 25", "50"],
+              ["50 + 50", "100"]
+            ]
+          }
+        },
+        {
+          "en": "4 groups, 2 groups and 1 group: 100 + 50 + 25 = 175. So 25 × 7 = 175.",
+          "af": "4 groepe, 2 groepe en 1 groep: 100 + 50 + 25 = 175. Dus 25 × 7 = 175.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["100", "100"],
+              ["+", "+"],
+              ["50", "50"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "175"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["100", "100"],
+              ["+", "+"],
+              ["50", "50"],
+              ["+", "+"],
+              ["25", "25"],
+              ["=", "="],
+              ["", "175"]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A breaks a number into tens and ones; lesson B goes to the nearest ten and corrects. Are these the two techniques a Grade 4 teacher would choose, and which first?",
+    "Lesson B suits numbers near a ten (19, 38, 42) better than 35 × 24. The questions use every size, so some are slower with B. Acceptable?",
+    "14 × 12 is read as '14 groups of 12', as the app's worked steps say. In the earlier skill's lesson A the numbers are swapped (14 × 3 as 3 groups of 14). Clear, or confusing?",
+    "Lesson A ends by saying why 30 × 20 and 4 × 6 is not enough. Is it wise to show a wrong way at all?",
+    "The Grade 5 multiplication journey steps back to a Grade 4 skill about nearly the same work (its own lessons, other methods). Should the two become one skill later?",
+    "The app has no typed Grade 4 question that uses 2-digit by 2-digit multiplication in a new setting, so there is no transfer check. Which would be fair (rows of seats, tiles)?",
+    "First-language reviewer to confirm all Afrikaans ('vermenigvuldig', 'verdubbel', 'breek op', 'verdubbelings', 'groepe van')."
+  ]
+}

@@ -49,6 +49,14 @@ export const SKILL_NAMES_AF: Readonly<Record<string, string>> = {
   "DIV5-SHARE": "Deling om een gelyke deel te kry",
   "FUN7-RULE": "Reëls vir inset- en uitsetwaardes",
   "PAT7-STEP": "Getalpatrone met 'n konstante verskil en eenstapreëls",
+  "ADD1-TO15": "Optelling en aftrekking tot 15",
+  "ADD1-TO10": "Optelling en aftrekking tot 10",
+  "MUL2-TABLES": "Vermenigvuldiging met 2, 5 en 4",
+  "REP2-ADD": "Herhaalde optelling tot 30",
+  "MUL4-2BY2": "Vermenigvuldiging van twee 2-syfergetalle",
+  "MUL4-BY1DIGIT": "Vermenigvuldiging met 'n 1-syfergetal",
+  "SEN6-SOLVE": "Getallesinne met + en ×",
+  "SEN5-UNDO": "Omgekeerde bewerkings tot 100",
 };
 
 /** A parent's Afrikaans name for a skill; else the child's Afrikaans name from the database. */

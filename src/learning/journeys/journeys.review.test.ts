@@ -143,6 +143,10 @@ describe("batch 2 (22 December 2026): review lessons applied up front", () => {
       "grade4-divide-2-by-1-digit",
       "grade5-fractions-of-numbers",
       "grade7-input-output-rules",
+      "grade1-add-subtract-to-15",
+      "grade2-multiply-2-4-5",
+      "grade4-multiply-2-by-2-digit",
+      "grade6-number-sentences",
     ]) {
       const j = journeyByKey(key);
       const target = j.file.skills.find((s) => s.kind === "target")!.code;
@@ -316,6 +320,88 @@ describe("batch 3 audit (25 December 2026)", () => {
   });
   it("7. Grade 3: change questions never pay with R500", () => {
     each("j-g3b-change", (q) => expect(Math.max(...nums(q.prompt))).toBeLessThanOrEqual(200));
+  });
+});
+
+describe("batch 4 (26 December 2026): review lessons applied up front", () => {
+  const nums = (t: string) => (joined(t).match(/\d+/g) ?? []).map(Number);
+  const each = (id: string, check: (q: ReturnType<typeof ask>) => void) => {
+    for (let seed = 1; seed <= 600; seed++)
+      for (const lang of ["en", "af"] as const) check(ask(id, seed, lang));
+  };
+  /** Every decision of 200 whole journeys for a made-up child who answers with one habit. */
+  const decisions = (key: string, skill: string, answer: (q: ReturnType<typeof ask>) => string) => {
+    const kinds = new Set<string>();
+    for (let seed = 1; seed <= 200; seed++) {
+      const { trace } = runJourney(
+        journeyByKey(key).pack,
+        skill,
+        ((c: { question: ReturnType<typeof ask> }) => answer(c.question)) as never,
+        seed,
+        seed % 2 ? "af" : "en",
+        true,
+      );
+      for (const d of trace.decisions) kinds.add(d.kind);
+    }
+    return [...kinds];
+  };
+
+  it("every number stays inside the skill's own range", () => {
+    for (const key of [
+      "grade1-add-subtract-to-15",
+      "grade2-multiply-2-4-5",
+      "grade4-multiply-2-by-2-digit",
+      "grade6-number-sentences",
+    ]) {
+      const { file } = journeyByKey(key);
+      for (const f of file.forms) {
+        const max = file.skills.find((s) => s.code === f.skill)!.range!.max;
+        each(f.id, (q) => {
+          for (const n of [...nums(q.prompt), Number(q.answer)])
+            if (!Number.isNaN(n)) expect(n, `${f.id}: ${q.prompt}`).toBeLessThanOrEqual(max);
+        });
+      }
+    }
+  });
+  it("Grade 2 asks the tables of 2, 4 and 5 only, and never '1 groups of'", () => {
+    for (const id of ["j-g2m-times", "j-g2m-times45", "j-g2m-story", "j-g2m-story-money"])
+      each(id, (q) => {
+        const [, a, b] = /(\d+) × (\d+)/.exec(`${q.prompt} ${q.workedStep}`) ?? [];
+        if (a) expect([2, 4, 5], q.prompt).toContain(Number(b));
+      });
+    for (const id of ["j-g2m-times", "j-g2m-times45", "j-g4m-facts"])
+      each(id, (q) => expect(q.workedStep).not.toMatch(/\b1 (groups|groepe)\b/));
+  });
+  it("Grade 4: only tens × tens and ones × ones is never counted as able", () => {
+    const partsOnly = (q: ReturnType<typeof ask>) => {
+      const [a, b] = nums(q.prompt);
+      if (!(a >= 10 && b >= 10 && a * b === Number(q.answer))) return q.answer;
+      return String((a - (a % 10)) * (b - (b % 10)) + (a % 10) * (b % 10));
+    };
+    const kinds = decisions("grade4-multiply-2-by-2-digit", "MUL4-2BY2", partsOnly);
+    expect(kinds).toContain("switched-method");
+    for (const k of ["independent-confirmed", "explanation-worked", "remembered"])
+      expect(kinds).not.toContain(k);
+  }, 120_000);
+  it("Grade 6: doing the sign in the sentence is never counted as able", () => {
+    const doesTheSign = (q: ReturnType<typeof ask>) => {
+      const m = /(\d+|□) ([+×]) (\d+|□) = (\d+)/.exec(joined(q.prompt));
+      if (!m) return q.answer; // right in stories and everywhere else
+      const known = Number(m[1] === "□" ? m[3] : m[1]);
+      return String(m[2] === "+" ? known + Number(m[4]) : known * Number(m[4]));
+    };
+    const kinds = decisions("grade6-number-sentences", "SEN6-SOLVE", doesTheSign);
+    for (const k of ["independent-confirmed", "explanation-worked", "remembered"])
+      expect(kinds).not.toContain(k);
+  }, 120_000);
+  it("Grade 6: the target asks + and × sentences only, where undoing is always right", () => {
+    for (const id of ["j-g6s-times", "j-g6s-plus", "j-g6s-check"])
+      each(id, (q) => {
+        const m = /(\d+|□) ([+×]) (\d+|□) = (\d+)$/.exec(joined(q.prompt))!;
+        const known = Number(m[1] === "□" ? m[3] : m[1]);
+        const undone = m[2] === "+" ? Number(m[4]) - known : Number(m[4]) / known;
+        expect(undone, q.prompt).toBe(Number(q.answer));
+      });
   });
 });
 
