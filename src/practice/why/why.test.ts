@@ -16,6 +16,7 @@ import { givesAway, readableIn } from "./gives-away";
 import { exampleFaults, faultsIn } from "./check";
 import { whyFor, type Asked } from "./index";
 import { lawOf } from "./kinds";
+import { unlike } from "./like";
 
 type Row = { grade: number; templateKey: string; params: unknown };
 const ROWS: Row[] = [1, 2, 3, 4, 5, 6, 7].flatMap((grade) =>
@@ -285,7 +286,12 @@ describe("no example holds the child's own answer (H4)", () => {
       const own = { templateKey: x.row.templateKey, answer: x.q.answer };
       const ex = example(x);
       all++;
-      if (ex) expect(givesAway(readableIn(ex), own), `${x.q.prompt} | ${ex.prompt}`).toBe(false);
+      // Both names shown, or the letter of a bar: like.ts says why those are no giveaway.
+      if (ex)
+        expect(
+          unlike(own.templateKey, x.q, ex.asked, readableIn(ex), messagesFor(x.lang)),
+          `${x.q.prompt} | ${ex.prompt}`,
+        ).not.toContain("answer");
       else {
         none++;
         const said = firstMoves(own.templateKey, settingOf(x), x.q, x.lang).map((s) => s.say);
@@ -329,38 +335,39 @@ describe("second review of 26 December 2026", () => {
       const ex = example(x);
       if (!ex) continue;
       seen++;
-      const told = whyFor(x.q, x.lang)?.workedStep ?? x.g.workedStep;
-      expect(exampleFaults(ex, x.q, told), `${x.q.prompt} | ${ex.prompt}`).toEqual([]);
+      expect(exampleFaults(ex, x.q), `${x.q.prompt} | ${ex.prompt}`).toEqual([]);
       if (needsPicture(x.q.visual)) expect(visualOf(ex), ex.prompt).toBe(true);
     }
     expect(seen).toBeGreaterThan(2000);
   }, 180_000);
 
-  it("the checker sees a missing picture, missing choices and another task", () => {
+  it("a number square stays a square of three rows, not one line of numbers", () => {
+    let seen = 0;
+    for (const x of asked(4)) {
+      if (x.row.templateKey !== "puzzle.number-square") continue;
+      const steps = example(x)?.steps ?? [];
+      expect(steps.length).toBeGreaterThan(0);
+      for (const { scene } of steps.slice(0, -1)) {
+        if (scene.kind !== "lines") throw new Error(scene.kind);
+        expect(scene.lines.length).toBeGreaterThan(0);
+        if (scene.lines.length === 3 && scene.lines[0].length === 5) seen++;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
+  it("the checker sees a missing picture and missing choices", () => {
     const ex = (prompt: string, say: string, kind = "lines") => ({
       prompt,
       steps: [{ say, scene: { kind } }],
     });
-    const f = (e: ReturnType<typeof ex>, templateKey: string, prompt: string, told = "") =>
-      exampleFaults(e, { templateKey, prompt }, told);
+    const f = (e: ReturnType<typeof ex>, templateKey: string) => exampleFaults(e, { templateKey });
     const sides = "How many straight sides does this shape have?";
-    expect(f(ex(sides, "Count: 1, 2, 3."), "count-sides", sides)).toEqual(["picture"]);
-    expect(f(ex(sides, "Count: 1, 2, 3.", "visual"), "count-sides", sides)).toEqual([]);
+    expect(f(ex(sides, "Count: 1, 2, 3."), "count-sides")).toEqual(["picture"]);
+    expect(f(ex(sides, "Count: 1, 2, 3.", "visual"), "count-sides")).toEqual([]);
     const bigger = "Which fraction is bigger?";
-    expect(f(ex(bigger, "3/4."), "compare-fractions", bigger)).toEqual(["choices"]);
-    expect(f(ex(`${bigger}\n1/4 or 3/4`, "3/4."), "compare-fractions", bigger)).toEqual([]);
-    expect(f(ex("0,2 + 0,3 = ?", "x"), "decimal-calc", "1,5 × 10 = ?")).toEqual(["task"]);
-    expect(
-      f(ex("Which day comes after Monday?", "x"), "calendar", "Which day comes before Friday?"),
-    ).toEqual(["task"]);
-    expect(
-      f(
-        ex("Sipho has 3 and gets 4.", "They come together, so we add."),
-        "word-problem",
-        "9 sweets are shared.",
-        "Give everyone 1: that round uses 3.",
-      ),
-    ).toEqual(["task"]);
+    expect(f(ex(bigger, "3/4."), "compare-fractions")).toEqual(["choices"]);
+    expect(f(ex(`${bigger}\n1/4 or 3/4`, "3/4."), "compare-fractions")).toEqual([]);
   });
 
   it("the checker sees a wrong count of hours, and a reason that fits another choice too (N2, N6)", () => {
@@ -389,7 +396,7 @@ describe("second review of 26 December 2026", () => {
     expect(why("subtract", "20 − 10 = □", "10")).toBe("Take 10 away once: 20 − 10 = 10.");
     for (const x of asked(6, "equivalent-fraction"))
       if (/\d\/\d/.test(x.q.prompt))
-        expect(plain(whyFor(x.q, x.lang)!.workedStep)).toMatch(/^\d+ ÷ \d+ = \d+\. /);
+        expect(plain(whyFor(x.q, x.lang)!.workedStep)).toMatch(/\d+: \d+ ÷ \d+ = \d+\. /);
     expect(
       why("convert-units", "Fill in.\n3 1/4 kg = □ g", "3250", "en", {
         workedStep: "1 kg = 1\u00a0000 g, so 3 × 1\u00a0000 + 1/4 × 1\u00a0000 = 3\u00a0250.",

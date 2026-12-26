@@ -36,14 +36,14 @@ export const beginEn = {
   ],
   goRoundSides: "Put your finger on one side. Go round the shape and count each side once.",
   goRoundCorners: "Put your finger on one corner. Go round the shape and count each corner once.",
-  groupsAgain: "Count on for every group or row, until none is left.",
+  groupsAgain: "Add one group or row at a time. Stop when none is left.",
   nextStage: "Do that until you have the stage the question asks for. Then count them all.",
   mode: "Look at every number. Which one do you see more often than the others?",
   median: "Put them in order first. Then cross out one at each end, until the middle is left.",
   mean: "Then share the total equally between all the numbers.",
   rightAngle: "A right angle is the corner of a page. How many degrees is that?",
   share: [
-    "Give every child one. Then give every child one more, and go on.",
+    "Give every child 1. Then give every child 1 more. Keep going.",
     "Is there not enough for another round? Stop. Count what one child has.",
   ],
   fractionOf: (n: S) => [
@@ -59,12 +59,14 @@ export const beginEn = {
     `Share ${n} into equal parts. The name of the fraction tells how many parts.`,
     "Count what is in one part.",
   ],
-  smallerParts: [
-    "Draw a whole. Cut it into equal parts and colour the fraction you know.",
+  smallerParts: (cut: S) => [
+    cut,
     "Cut every part into the smaller parts. Count how many small parts are coloured.",
   ],
-  allSmallParts: [
-    "Draw a whole. Cut it into equal parts and colour the fraction you know.",
+  drawFraction: (n: S, d: S) => `Draw a whole. Cut it into ${d} equal parts. Colour ${n} of them.`,
+  drawAny: "Draw a whole. Cut it into equal parts and colour the fraction you know.",
+  allSmallParts: (cut: S) => [
+    cut,
     "Cut every part into equal smaller parts, until as many are coloured as the top number says.",
     "Count all the small parts in the whole.",
   ],
@@ -88,9 +90,13 @@ export const beginEn = {
     "Find the two round numbers your number lies between.",
     "Find the number halfway between them. Before halfway: go down. Halfway or past it: go up.",
   ],
+  roundDone: [
+    "A rounded number ends in zeros: as many as the number you round to.",
+    "Look at the end of your number. Is there still something to change?",
+  ],
   tally: [
-    "Every bundle has four strokes and one across it. Count the strokes in the bundles.",
-    "Then count the loose strokes on.",
+    "Every bundle has four marks and one across it. Count the marks in the bundles.",
+    "Then count on for the loose marks.",
   ],
   tallyMore: "Do that for both. Then see how many more the bigger one has.",
   week: [
@@ -109,14 +115,14 @@ export const beginEn = {
     "Look at the small marks round a clock. The hand goes past every mark in one round.",
     "Count them in fives, from one big number to the next, all the way round.",
   ],
-  everyOne: (big: S) => `Is it more than one of the ${big}? Do the same for every one, and add.`,
+  everyOne: "Is there more than one? Do the same for each one. Then add.",
   kilo: (small: S, big: S) => [
     "Kilo- means the same number in kilometre, kilogram and kilolitre. Which one do you know?",
     `Say how many ${small} go into one ${big}.`,
   ],
   milli: (small: S, big: S) => [
     `A small medicine spoon holds 5 ${small}. A big carton of milk holds one ${big}.`,
-    `Milli- means the same in millilitre and millimetre. How many millimetres are in a metre? Just as many ${small} are in one ${big}.`,
+    `Think of a metre. How many millimetres are in it? One ${big} has just as many ${small}.`,
   ],
   ruler: (small: S, big: S) => [
     `Look at one ${big} on a ruler or a tape measure.`,
@@ -171,7 +177,7 @@ export const beginEn = {
   /** For a kind nobody expected here. */
   anyKind: [
     "Say in your own words what the question asks. What do you already know?",
-    "Draw it, or do the first small part. Then look at what is still open.",
+    "Draw it, or do the first small part. Then look at what is still missing.",
   ],
 };
 export type BeginMessages = typeof beginEn;

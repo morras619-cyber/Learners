@@ -14,6 +14,8 @@ type Q = {
   visual?: Visual;
   m: ReturnType<typeof messagesFor>;
   b: BeginMessages;
+  /** Does it stay clear of the child's own answer? */
+  safe: (say: string) => boolean;
 };
 export const beginFor = (m: Q["m"]): BeginMessages =>
   m.places[0] === "eenhede" ? beginAf : beginEn;
@@ -59,8 +61,20 @@ const BEGIN: Record<string, (q: Q) => string[] | null> = {
     const unit = /\b(one|een) \p{L}+ (of|van) |\b1\/\d+ /u.test(prompt);
     return (unit ? b.unitFraction : /\d\/\d/.test(prompt) ? b.fractionOf : b.wordFraction)(f(n));
   },
-  "equivalent-fraction": ({ prompt, b }) =>
-    /\d+\/□/.test(prompt) ? b.allSmallParts : b.smallerParts,
+  "equivalent-fraction": ({ prompt, b, m: { mq }, safe }) => {
+    const line = prompt.split("\n").at(-1)!;
+    // "3/4 = □/8", or in words: "One half = □ quarters".
+    const [, n, d] = /^(\d+)\/(\d+) = /.exec(line) ?? [];
+    const words = Array.from({ length: 12 }, (_, i) => i + 1).flatMap((x) =>
+      Array.from({ length: x }, (_, i) => [i + 1, x + 1]),
+    );
+    const known = n
+      ? [Number(n), Number(d)]
+      : words.find(([x, y]) => line.toLowerCase().startsWith(`${mq.fractionName(x, y)} = `));
+    const cut = known && b.drawFraction(f(known[0]), f(known[1]));
+    const first = cut && safe(cut) ? cut : b.drawAny;
+    return (/\d+\/□/.test(prompt) ? b.allSmallParts : b.smallerParts)(first);
+  },
   "percent-of": ({ prompt, b }) => {
     const p = /\d+%/.exec(prompt)?.[0];
     if (!p || !/%[^.]*\?$/.test(prompt)) return null;
@@ -72,7 +86,10 @@ const BEGIN: Record<string, (q: Q) => string[] | null> = {
     return name ? b.pie(name) : null;
   },
   "puzzle.code-breaker": ({ b }) => b.codeBreaker,
-  "round-off": ({ b }) => b.round,
+  "round-off": ({ prompt, b }) => {
+    const nums = numbersIn(prompt);
+    return nums[0] % nums.at(-1)! === 0 ? b.roundDone : b.round;
+  },
   tally: ({ prompt, m: { mq }, b }) => {
     const [one, two] = mq.graphDifference("§", "§").split("§");
     const more = prompt.includes(one) && prompt.includes(two);
@@ -82,7 +99,7 @@ const BEGIN: Record<string, (q: Q) => string[] | null> = {
     const n = numbersIn(prompt)[0];
     for (const [big, small, way] of Object.values(TIMES))
       if (prompt === mq.howManyIn(mq.timeUnit(small), f(n), mq.timeUnit(big)))
-        return [...b[way], ...(n > 1 ? [b.everyOne(mq.timeUnit(big))] : [])];
+        return [...b[way], ...(n > 1 ? [b.everyOne] : [])];
     return null;
   },
   "convert-units": ({ prompt, b }) => {
@@ -115,7 +132,10 @@ const BEGIN: Record<string, (q: Q) => string[] | null> = {
 };
 
 /** The second half, where the explanation of the question stops at its answer after one step. */
-export function goOn(key: string, { prompt, visual, m }: Omit<Q, "b">): string | undefined {
+export function goOn(
+  key: string,
+  { prompt, visual, m }: Pick<Q, "prompt" | "visual" | "m">,
+): string | undefined {
   const b = beginFor(m);
   if (key === "repeated-addition") return b.groupsAgain;
   if (key === "geometric-pattern")

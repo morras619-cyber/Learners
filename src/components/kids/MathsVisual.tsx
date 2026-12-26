@@ -143,8 +143,9 @@ function ShapePicture({ shape, labels }: { shape: ShapeName; labels?: string[] }
     byLabel.forEach((labelIndex, rank) => (sides[labelIndex] = bySide[rank]));
   }
   return (
-    <SVG w={240} h={190} className="max-w-sm">
-      <g transform="translate(20 15)">
+    // "21 cm" beside a side needs room of its own.
+    <SVG w={labels ? 280 : 240} h={190} className="max-w-sm">
+      <g transform={`translate(${labels ? 40 : 20} 15)`}>
         <polygon
           points={pts.map((p) => p.join(",")).join(" ")}
           className={shapeFill}
