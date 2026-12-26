@@ -2,23 +2,34 @@
  * Counts explanations that explain nothing, for every kind of maths question in the seed files, in
  * both languages: the stored line, and what the "why" layer (src/practice/why) shows instead.
  *
- *   npx tsx --tsconfig tsconfig.json scripts/review/why-survey.ts [questions per setting] [--list]
+ *   npx tsx --tsconfig tsconfig.json scripts/review/why-survey.ts [questions per setting] [--list] [--seed=N]
+ *
+ * It also makes the example behind "Show me how" and counts how often that example holds the child's
+ * own answer (kinds with a drafted lesson have their own test, src/practice/how-to).
  */
 import { readFileSync } from "node:fs";
 import { messagesFor } from "@/i18n";
 import { questionAtLevel } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
 import type { GeneratedQuestion } from "@/practice/template-kit";
+import { howToMessagesFor } from "@/i18n/how-to";
+import { howToLesson } from "@/practice/how-to";
 import { whyFor } from "@/practice/why";
+import { freshExample } from "@/practice/why/example";
+import { givesAway, readableIn } from "@/practice/why/gives-away";
 import { faultsIn, type Fault } from "@/practice/why/check";
 
 const PER = Number(process.argv[2]) || 20;
+const SEED = Number(process.argv.find((a) => a.startsWith("--seed="))?.slice(7)) || 0;
 const LIST = process.argv.includes("--list");
 type Count = {
   n: number;
   replaced: number;
   before: Partial<Record<Fault | "any", number>>;
   after: Partial<Record<Fault | "any", number>>;
+  shown: number;
+  none: number;
+  leaks: number;
   examples: string[];
 };
 const kinds: Record<string, Count> = {};
@@ -36,11 +47,14 @@ for (let grade = 1; grade <= 7; grade++) {
       replaced: 0,
       before: {},
       after: {},
+      shown: 0,
+      none: 0,
+      leaks: 0,
       examples: [],
     });
     for (const lang of ["en", "af"])
       for (let i = 0; i < PER; i++) {
-        const rng = seededRng(grade * 100_000 + at * 1_000 + i);
+        const rng = seededRng(SEED + grade * 100_000 + at * 1_000 + i);
         const g: GeneratedQuestion = questionAtLevel(
           q.templateKey,
           q.params,
@@ -62,6 +76,36 @@ for (let grade = 1; grade <= 7; grade++) {
         add(count.before, faultsIn(g.workedStep, { ...asked, minute, af: lang === "af" }));
         const left = faultsIn(text, { ...asked, minute, af: lang === "af" });
         add(count.after, left);
+        const level = ((i % 3) + 1) as 1 | 2 | 3;
+        const own = {
+          prompt: g.prompt,
+          answer: asked.answer,
+          choices: asked.choices,
+          says: g.facts.kind === "steps" ? g.facts.steps.map((x) => x.say) : [],
+          visual: g.visual,
+        };
+        const setting = {
+          own,
+          params: q.params,
+          grade,
+          rng: seededRng(SEED + 7 + i),
+          m: messagesFor(lang),
+          h: howToMessagesFor(lang),
+        };
+        if (!howToLesson(q.templateKey, setting)) {
+          const example = freshExample(q.templateKey, setting, level, asked, lang);
+          if (!example) count.none++;
+          else {
+            count.shown++;
+            if (givesAway(readableIn(example), asked)) {
+              count.leaks++;
+              if (count.examples.length < 3)
+                count.examples.push(
+                  `answer in example: ${g.prompt.replace(/\n/g, " / ")} => ${g.answer} || ${readableIn(example).join(" ").replace(/\n/g, " / ")}`,
+                );
+            }
+          }
+        }
         if (left.length && count.examples.length < 3)
           count.examples.push(
             `${left.join("+")}: ${g.prompt.replace(/\n/g, " / ")} => ${g.answer} || ${text}`,
@@ -77,7 +121,7 @@ const show = (c: Count["before"]) =>
 const all = Object.entries(kinds).sort((a, b) => (b[1].before.any ?? 0) - (a[1].before.any ?? 0));
 for (const [key, c] of all) {
   console.log(
-    `${key} | ${c.n} | new ${c.replaced} | before: ${show(c.before)} | after: ${show(c.after)}`,
+    `${key} | ${c.n} | new ${c.replaced} | before: ${show(c.before)} | after: ${show(c.after)} | examples ${c.shown}, with the answer ${c.leaks}, none ${c.none}`,
   );
   if (LIST) for (const e of c.examples) console.log(`    ${e}`);
 }
@@ -85,5 +129,8 @@ const total = (pick: (c: Count) => number) => all.reduce((s, [, c]) => s + pick(
 console.log(
   `\n${all.length} kinds, ${total((c) => c.n)} questions. With a fault: ${total((c) => c.before.any ?? 0)} before, ${total((c) => c.after.any ?? 0)} after. Kinds with a fault: ${all.filter(([, c]) => c.before.any).length} before, ${all.filter(([, c]) => c.after.any).length} after.`,
 );
-for (const f of ["circular", "hidden", "unfinished", "false", "plural"] as const)
+for (const f of ["circular", "hidden", "unfinished", "false", "empty", "plural"] as const)
   console.log(`${f}: ${total((c) => c.before[f] ?? 0)} -> ${total((c) => c.after[f] ?? 0)}`);
+console.log(
+  `Examples: ${total((c) => c.shown)}. With the child's own answer in it: ${total((c) => c.leaks)}. No safe example: ${total((c) => c.none)}.`,
+);

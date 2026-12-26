@@ -20,7 +20,8 @@ export const howTo2En = {
     countUp: (a: S, b: S) => `Count from 0. Which number do you say last: ${a} or ${b}?`,
     later: (lo: S, hi: S) => `You say ${lo} first. Then you must go on to get to ${hi}.`,
     why: (hi: S) => `Every number is one more than the number before it. So ${hi} is more.`,
-    yoursCount: "Now your numbers. Count up. Which one do you say last?",
+    yoursCount:
+      "Now your numbers. Count up. Which one do you say last? The same number? Then they are equal.",
     sameTens: (t: number) => `Both have ${count(t, "ten", "tens")}. So look at the ones.`,
     onesDecide: (a: number, b: number, hi: S) =>
       `${count(a, "one", "ones")} is more than ${count(b, "one", "ones")}. So ${hi} is more.`,
@@ -30,12 +31,14 @@ export const howTo2En = {
       `Look at the tens first. ${a} tens is more than ${count(b, "ten", "tens")}. So ${hi} is more.`,
     moreOnes: (lo: S, o: number) =>
       `${lo} has more ones. But ${count(o, "one", "ones")} is less than one ten.`,
-    yoursTens: "Now your numbers. Compare the tens first. The same? Then compare the ones.",
+    yoursTens:
+      "Now your numbers. Compare the tens, then the ones. All the same? Then they are equal.",
     line: (from: S, to: S) =>
       `Both numbers are between ${from} and ${to}. Draw that piece of the number line.`,
     place: (lo: S, hi: S) =>
       `Numbers get bigger to the right. ${hi} is to the right of ${lo}. So ${hi} is bigger.`,
-    yoursLine: "Now your numbers. Which one is further to the right on a number line?",
+    yoursLine:
+      "Now your numbers. Which one is further to the right? The same place? Then they are equal.",
     digits: (a: S, x: number, b: S, y: number) =>
       `Count the digits. ${a} has ${x} and ${b} has ${y}.`,
     extraPlace: (hi: S, lo: S, place: S) =>

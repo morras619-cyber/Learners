@@ -10,20 +10,20 @@
 import type { Db } from "@/db/client";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
-import type { Facts, GeneratedQuestion } from "./template-kit";
 import { howToLesson } from "./how-to";
 import { handsOn, type HandsOn } from "./how-to/act";
 import { numbersIn, type Setting } from "./how-to/kit";
 import { orderOwn } from "./how-to/order";
-import { questionAtLevel, type Level } from "./levels";
+import type { Level } from "./levels";
 import type { Rng } from "./numbers";
 import { tutorExample } from "./session";
-import { explain, type Step } from "./tutor";
-import type { Visual } from "./visuals";
-import { whyFor, type Why } from "./why";
-import { lawOf } from "./why/kinds";
+import type { Step } from "./tutor";
+import { whyFor } from "./why";
+import { firstMoves, freshExample, stepsOf, type Shown } from "./why/example";
 
 export type Example = {
+  /** Only when these are first steps for the child's own question, not another example. */
+  heading?: string;
   prompt: string;
   steps: Step[];
   another?: Step[];
@@ -33,15 +33,6 @@ export type Example = {
   handsOn?: HandsOn;
 };
 
-type Shown = {
-  prompt?: string;
-  choices?: string[];
-  answer?: string;
-  type?: string;
-  workedStep?: string;
-  facts?: Facts;
-  visual?: Visual;
-};
 type Plan = {
   items: (Shown & { questionId: string; variants?: Shown[]; level?: number })[];
   language?: string;
@@ -94,10 +85,14 @@ export async function showMeHow(
   };
   const lesson = howToLesson(question.templateKey, setting);
   if (!lesson) {
-    const same =
-      freshExample(question.templateKey, setting, (slot.level ?? 1) as Level, own, plan.language) ??
-      example;
-    return { ...same, handsOn: handsOn(same.steps, grade, false, own.answer) };
+    const { language } = plan;
+    const level = (slot.level ?? 1) as Level;
+    const same = freshExample(question.templateKey, setting, level, own, language);
+    if (same) return { ...same, handsOn: handsOn(same.steps, grade, false, own.answer) };
+    // Never the usual example instead: it was not checked for the child's own answer.
+    const steps = firstMoves(question.templateKey, setting, own, language);
+    if (!steps.length) return null;
+    return { heading: setting.m.tutorUi.yourQuestion, prompt: own.prompt, steps };
   }
   return {
     prompt: lesson.prompt,
@@ -106,49 +101,6 @@ export async function showMeHow(
     handsOn: handsOn(lesson.steps, grade, true, own.answer),
     ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}),
   };
-}
-
-type Lines = NonNullable<Why["steps"]>;
-/** Why-steps as pictures: words, with their sums next to them. */
-const stepsOf = (steps: Lines, setting: Pick<Setting, "m">): Step[] =>
-  explain({ kind: "steps", steps }, setting.m).steps;
-
-/** 11 ÷ 11 teaches nothing about dividing ("That's 1 jumps"). */
-const oneGroup = (key: string, answer: string) =>
-  ["divide", "times-table"].includes(key) && answer === "1";
-
-/**
- * The example for a kind without a draft lesson: made as before (another question of the same kind,
- * never the child's own or its answer), but it says why, a "same answer" example is about the same
- * law as the child's question, and dividing does not end in 1. Null: the usual example stays.
- */
-export function freshExample(
-  key: string,
-  s: Setting,
-  level: Level,
-  own: Shown,
-  language: string | undefined,
-): { prompt: string; steps: Step[] } | null {
-  const law = lawOf({ templateKey: key, prompt: s.own.prompt, answer: s.own.answer }, s.m.mq);
-  const like = (q: GeneratedQuestion, answer: string, strict: boolean) => {
-    if (answer === s.own.answer || q.prompt === s.own.prompt || oneGroup(key, answer)) return false;
-    if (strict && s.own.choices?.includes(answer)) return false;
-    if (!law) return true;
-    const its = lawOf({ templateKey: key, prompt: q.prompt, answer }, s.m.mq);
-    return its?.law === law.law && its.op === law.op;
-  };
-  const tries = law ? 400 : 60;
-  for (let i = 0; i < tries; i++) {
-    const q = questionAtLevel(key, s.params, level, s.rng, s.m);
-    const answer = String(q.answer);
-    if (!like(q, answer, i < tries / 2)) continue;
-    // Several questions of one kind can ask for different things: the same picture kind at least.
-    if (i < tries / 2 && q.visual?.kind !== own.visual?.kind) continue;
-    const why = whyFor({ ...q, templateKey: key, answer }, language);
-    const { steps } = explain(q.facts, s.m);
-    return { prompt: q.prompt, steps: why?.steps ? stepsOf(why.steps, s) : steps };
-  }
-  return null;
 }
 
 type HasTutor = { correctAnswer: string; workedStep: string; tutor: Step[] | null };

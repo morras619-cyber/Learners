@@ -10,7 +10,8 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import { questionAtLevel, type Level } from "../levels";
 import { valueOf } from "../maths/kit";
 import { seededRng } from "../numbers";
-import { freshExample } from "../show-me-how";
+import { firstMoves, freshExample } from "./example";
+import { givesAway, readableIn } from "./gives-away";
 import { faultsIn } from "./check";
 import { whyFor, type Asked } from "./index";
 import { lawOf } from "./kinds";
@@ -118,25 +119,19 @@ describe("why explanations", () => {
   });
 });
 
-describe("the example for a kind without a lesson of its own", () => {
-  const example = (x: ReturnType<typeof asked> extends Generator<infer T> ? T : never) => {
-    const m = messagesFor(x.lang);
-    return freshExample(
-      x.row.templateKey,
-      {
-        own: { prompt: x.q.prompt, answer: x.q.answer, choices: x.q.choices, says: [] },
-        params: x.row.params,
-        grade: x.row.grade,
-        rng: seededRng(x.seed + 9),
-        m,
-        h: howToMessagesFor(x.lang),
-      },
-      x.level,
-      x.q,
-      x.lang,
-    );
-  };
+type AskedRow = ReturnType<typeof asked> extends Generator<infer T> ? T : never;
+const settingOf = (x: AskedRow) => ({
+  own: { prompt: x.q.prompt, answer: x.q.answer, choices: x.q.choices, says: [] },
+  params: x.row.params,
+  grade: x.row.grade,
+  rng: seededRng(x.seed + 9),
+  m: messagesFor(x.lang),
+  h: howToMessagesFor(x.lang),
+});
+const example = (x: AskedRow) =>
+  freshExample(x.row.templateKey, settingOf(x), x.level, x.q, x.lang);
 
+describe("the example for a kind without a lesson of its own", () => {
   it("number laws: always the law of the child's own question (H4)", () => {
     const laws = new Set<string>();
     for (const x of asked(60, "number-properties")) {
@@ -186,4 +181,139 @@ it("the checker sees the faults it is meant to see", () => {
   expect(f("Take 2 + 3 = 6. So 6.", "2 + 4", "6")).toContain("false");
   expect(f("1 year(s) is 12 months.", "x", "12")).toContain("plural");
   expect(f("Work without the comma: 36 ÷ 3 = 12.", "36 ÷ 3 = □", "12")).toContain("false");
+});
+
+describe("explanations the independent review of 26 December 2026 found untrue or empty", () => {
+  it.each([
+    ["00:20", "12:20 a.m.", "00 hours is the start of the day. We say 12 a.m.: 12:20 a.m."],
+    ["12:40", "12:40 p.m.", "12 p.m. is noon"],
+    ["22:05", "10:05 p.m.", "after noon"],
+    ["23:30", "11:30 p.m.", "after noon"],
+    ["09:25", "9:25 a.m.", "before noon"],
+  ])("%s: the words fit the hour", (from, to, says) => {
+    const prompt = `Write ${from} as a.m. or p.m. time.`;
+    const text = why("time-24h", prompt, to);
+    expect(text).toContain(says);
+    expect(faultsIn(text, { templateKey: "time-24h", prompt, answer: to })).toEqual([]);
+  });
+
+  it("zero, the shapes with four sides, and an octagon", () => {
+    expect(why("number-names", "How do we write 0 in words?", "zero")).toBe(
+      "0 means nothing at all. We say zero.",
+    );
+    const shape = (key: string, answer: string) =>
+      why("name-shape", "What is the name of this shape?", answer, "en", {
+        visual: { kind: "shape", shape: key },
+      });
+    expect(shape("parallelogram", "parallelogram")).toContain("Both pairs of opposite sides");
+    expect(shape("rhombus", "rhombus")).toContain("All 4 sides are equal");
+    // CAPS Mathematics Grades 7-9 (2011), PDF page 50: "only one pair of opposite sides parallel".
+    expect(shape("trapezium", "trapezium")).toContain(
+      "Only one pair of opposite sides is parallel",
+    );
+    expect(shape("kite", "kite")).toContain("next to each other");
+    expect(shape("octagon", "octagon")).toContain("8 straight sides is an octagon");
+  });
+
+  it("powers: written so many times, never multiplied so many times", () => {
+    expect(why("exponents", "2⁴ = ?", "16")).toBe(
+      "The small 4 says: write 2 four times and multiply. 2 × 2 × 2 × 2 = 16.",
+    );
+    expect(why("squares-cubes", "4³ = □", "64")).toContain("4 is written three times");
+    expect(why("squares-cubes", "∛125 = □", "5")).toContain("5 × 5 × 5 = 125");
+    expect(why("powers-mixed", "√36 + 2 = □", "8")).toContain("√36 = 6, because 6 × 6 = 36");
+  });
+
+  it("says how: rounding, patterns, shapes that stand for numbers, dividing in parts", () => {
+    expect(why("round-off", "Round 909 069 off to the nearest 100.", "909100")).toContain(
+      "Halfway is 909 050. 909 069 is past halfway, so it is closer to 909 100.",
+    );
+    expect(why("round-off", "Round 35 off to the nearest 10.", "40")).toContain("exactly halfway");
+    const next = "What number comes next?\n";
+    expect(why("number-pattern", `${next}95, 85, 75, 65, □`, "55")).toContain("65 − 10 = 55");
+    expect(why("number-pattern", `${next}21, 42, 84, □`, "168")).toContain("84 × 2 = 168");
+    expect(why("number-pattern", `${next}9, 11, 14, 18, □`, "23")).toContain("18 + 5 = 23");
+    expect(why("puzzle.code-breaker", "x\n★ + ★ = 34\n★ + ▲ = 43\nWhat number is ▲?", "26")).toBe(
+      "2 ★ make 34, so one ★ is 34 ÷ 2 = 17. That leaves this for ▲: 43 − 17 = 26.",
+    );
+    expect(why("divide", "146 ÷ 2 = □", "73")).not.toContain("left. That is");
+  });
+
+  it("the checker sees them too", () => {
+    const at = (text: string, templateKey: string, prompt: string, answer: string) =>
+      faultsIn(text, { templateKey, prompt, answer });
+    const write = "Write 22:05 as a.m. or p.m. time.";
+    expect(at("It is before noon: 10:05 p.m.", "time-24h", write, "10:05 p.m.")).toContain("false");
+    const zero = "How do we write 0 in words?";
+    expect(at("Count to 0 aloud: . We say zero.", "number-names", zero, "zero")).toContain("empty");
+    expect(at("One part is 1 learners: 1.", "pie-chart", "How many?", "1")).toContain("plural");
+    expect(at("So it is a octagon.", "name-shape", "Name?", "octagon")).toContain("plural");
+    expect(at("Count: 1, 2, 3, 4. A kite.", "name-shape", "Name?", "kite")).toContain("unfinished");
+    expect(at("2 is multiplied 3 times. 2 × 2 × 2 = 8.", "exponents", "2³", "8")).toContain(
+      "false",
+    );
+  });
+
+  it("Afrikaans: never English 'so' for 'dus'", () => {
+    const file = readFileSync("src/i18n/why-af.ts", "utf8");
+    expect(file).not.toMatch(/\bSo (is|dit|hulle|gaan|die|\$)|, so /);
+  });
+});
+
+describe("no example holds the child's own answer (H4)", () => {
+  it.each([
+    ["Faces 6, edges 12.", "12", "solid-properties"],
+    ["Write 0,5 as a fraction.", "0,5", "fraction-decimal-percent"],
+    ["50% is 50 out of 100.", "1/2", "fraction-decimal-percent"],
+    ["4 × 4 × 4 = 64.", "64", "squares-cubes"],
+    ["What is 3²?", "3²", "exponents"],
+    ["There are 1\u00a0200.", "1200", "add"],
+    ["Say them in order: Thursday, Friday.", "Friday", "calendar"],
+  ])("sees it in: %s", (text, answer, templateKey) => {
+    expect(givesAway([text], { templateKey, answer })).toBe(true);
+  });
+  it("but 12 is not in 112, 3/12 or 12,5, and 3² is not in 3²⁴", () => {
+    expect(givesAway(["112, 3/12, 12,5, 1 200"], { templateKey: "add", answer: "12" })).toBe(false);
+    expect(givesAway(["3²⁴"], { templateKey: "exponents", answer: "3²" })).toBe(false);
+  });
+
+  it("in any kind, in both languages; and what is left without one never says it either", () => {
+    let none = 0;
+    let all = 0;
+    for (const x of asked(4)) {
+      const own = { templateKey: x.row.templateKey, answer: x.q.answer };
+      const ex = example(x);
+      all++;
+      if (ex) expect(givesAway(readableIn(ex), own), `${x.q.prompt} | ${ex.prompt}`).toBe(false);
+      else {
+        none++;
+        const said = firstMoves(own.templateKey, settingOf(x), x.q, x.lang).map((s) => s.say);
+        expect(givesAway(said, own), said.join(" ")).toBe(false);
+      }
+    }
+    expect(none / all).toBeLessThan(0.05);
+  }, 120_000);
+
+  it("asks for the same: the same rounding unit, the same way round with exponents, another solid", () => {
+    const unit = (t: string) => plain(t).split(" the nearest ")[1] ?? plain(t).split("naaste ")[1];
+    for (const x of asked(20, "round-off")) {
+      const ex = example(x);
+      if (ex) expect(unit(ex.prompt)).toBe(unit(x.q.prompt));
+    }
+    for (const x of asked(20, "exponents")) {
+      const ex = example(x);
+      if (ex) expect(ex.prompt.includes("×")).toBe(x.q.prompt.includes("×"));
+    }
+    for (const x of asked(20, "solid-properties")) {
+      const ex = example(x);
+      const solids = messagesFor(x.lang).mq.solidName;
+      if (ex && x.q.prompt.includes(solids.cube))
+        expect(ex.prompt).not.toContain(solids.rectangularPrism);
+    }
+  });
+
+  it("the same sentence with another picture or other choices may be an example (M14)", () => {
+    for (const key of ["name-shape", "compare-fractions", "perimeter"])
+      expect([...asked(6, key)].filter((x) => example(x)).length, key).toBeGreaterThan(6);
+  });
 });

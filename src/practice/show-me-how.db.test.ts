@@ -238,4 +238,26 @@ describe("why the answer is right (src/practice/why)", () => {
     expect(law(ex.prompt, shown)).toBe(own);
     expect((await planOf(h.id)).exampleBefore).toEqual([0]);
   });
+
+  it("no safe example: the first steps of the child's own question, never its answer, and still help", async () => {
+    const h = await roundWith("count-sides", 2);
+    // Every example would count "1, 2, 3": so a triangle gets no example.
+    const plan = await planOf(h.id);
+    const item = plan.items[0];
+    const own = item.variants![(item.level ?? 1) - 1];
+    Object.assign(own, {
+      prompt: messagesFor("en").mq.howManySides,
+      answer: "3",
+      visual: { kind: "shape", shape: "triangle" },
+    });
+    await db.practiceSession.update({
+      where: { id: h.id },
+      data: { plan: plan as unknown as Prisma.InputJsonValue },
+    });
+    const ex = (await showMeHow(db, h.child.id, h.id, { drafts: true, rng: seededRng(5) }))!;
+    expect(ex.heading).toBe(messagesFor("en").tutorUi.yourQuestion);
+    expect(ex.steps.length).toBeGreaterThan(0);
+    expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b3\b/);
+    expect((await planOf(h.id)).exampleBefore).toEqual([0]);
+  });
 });

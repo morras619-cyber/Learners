@@ -6,6 +6,7 @@
  */
 import type { TapAsk } from "@/practice/how-to/act";
 import type { Why } from "@/practice/how-to/wrong-ideas";
+import { inThe } from "./how-to-2-af";
 import { toLanguage } from "./languages";
 
 type S = string;
@@ -119,7 +120,7 @@ const af: DoItMessages = {
     group: (n) => `Tik om 'n groep van ${n} te maak.`,
     row: (n) => `Tik om 'n ry van ${n} neer te sit.`,
     plate: (n) => `Tik op die leë boks. Sit ${n} in.`,
-    sayPlate: (n) => `Tik op die volgende boks. Tel in ${n}'s.`,
+    sayPlate: (n) => `Tik op die volgende boks. Tel in ${inThe(n)}.`,
     turn: () => "Tik op die kolletjies om hulle te draai.",
     split: () => "Tik op die kolletjies om hulle te verdeel.",
     colour: (n) =>

@@ -19,9 +19,11 @@ const size = (n: number) => 10 ** (String(n).length - 1);
 export function addWhy(w: W, a: number, b: number): string[] {
   const [big, small] = a >= b ? [a, b] : [b, a];
   if (small === 0) return [w.addNothing(f(big))];
-  const turned = a < b ? [w.biggerFirst(f(big), f(small))] : [];
-  if (small <= 5)
-    return [...turned, w.countOn(f(big), f(small), list(upTo(small).map((i) => big + i)))];
+  const turned = a < b ? [w.biggerFirst(f(big))] : [];
+  if (small <= 5) {
+    const run = list(upTo(small).map((i) => big + i));
+    return a < b ? [...turned, w.countMore(f(small), run)] : [w.countOn(f(big), f(small), run)];
+  }
   const to = (10 - (big % 10)) % 10;
   if (small <= 9 && to > 0 && to <= small) {
     const ten = big + to;
@@ -133,7 +135,7 @@ export function divWhy(w: W, n: number, d: number): string[] {
     const text = `${f(p)} × ${f(d)} = ${f(p * d)}`;
     left -= p * d;
     const more = i < pieces.length - 1 ? [w.stillLeft(f(left))] : [];
-    return [i ? w.leftFit(text) : w.groupsMake(f(p), text), ...more];
+    return [i ? w.moreFit(f(p), text) : w.groupsMake(f(p), text), ...more];
   });
   return [
     head,
@@ -183,7 +185,14 @@ export function orderWhy(w: W, expression: string): { steps: string[]; answer: n
       } else if (r) {
         const n = value(r[2]);
         const root = Math.round(r[1] === "√" ? Math.sqrt(n) : Math.cbrt(n));
-        sums.push(`${r[0]} = ${f(root)}`);
+        sums.push(
+          w.because(
+            `${r[0]} = ${f(root)}`,
+            `${Array(r[1] === "√" ? 2 : 3)
+              .fill(f(root))
+              .join(" × ")} = ${f(n)}`,
+          ),
+        );
         swap(r[0], root);
       } else return sums;
     }
@@ -209,7 +218,7 @@ export function orderWhy(w: W, expression: string): { steps: string[]; answer: n
     }
     const sums = powers();
     if (sums.length) {
-      tell("powersFirst", sums.join(", "));
+      tell("powersFirst", sums.join(". "));
       continue;
     }
     const s = next(at);

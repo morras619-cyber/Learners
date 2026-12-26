@@ -13,7 +13,9 @@ export type Fault =
   | "unfinished"
   /** A sum that is not true, or words that are wrong for these numbers. */
   | "false"
-  /** "1 weeks", "2 place(s)". */
+  /** "Count to 0 aloud: ." */
+  | "empty"
+  /** "1 weeks", "2 place(s)", "a octagon". */
   | "plural";
 
 /** Words that carry no reason, in both languages. */
@@ -37,10 +39,10 @@ const tokens = (text: string) =>
 const oneOf = (many: string) =>
   new RegExp(`(^|[^\\d,/ \u00a0])[ \u00a0]?1 (${many})(?![\\p{L}])`, "iu");
 const EN_ONE = oneOf(
-  "seconds|minutes|hours|days|weeks|months|years|places|lines|groups|jumps|steps|pens|parts|pieces|pictures|layers|rows|digits",
+  "seconds|minutes|hours|days|weeks|months|years|places|lines|groups|jumps|steps|pens|parts|pieces|pictures|layers|rows|digits|learners|cubes|squares|children|sides|wholes|rounds|ones|tens|hundredths|numbers|pairs|people|friends",
 );
 const AF_ONE = oneOf(
-  "sekondes|minute|ure|dae|weke|maande|plekke|groepe|spronge|treë|penne|dele|stukke|prentjies|simmetrielyne|lae|rye|syfers",
+  "sekondes|minute|ure|dae|weke|maande|plekke|groepe|spronge|treë|penne|dele|stukke|prentjies|simmetrielyne|lae|rye|syfers|leerders|kubusse|vierkante|kinders|sye|heles|rondtes|ene|tiene|honderdstes|getalle|pare|mense|maats",
 );
 
 const sums = (text: string) =>
@@ -60,6 +62,27 @@ const worth = (text: string, first: boolean) => {
   const t = first ? sumOnly(text.trim()) : text.trim();
   return fraction(t) ?? valueOf(t);
 };
+
+/** The hour on a 24-hour clock, from "22:05" or "10:05 p.m.". */
+function hourIn(text: string): number | null {
+  const half = /(?<!\d)(\d{1,2}):\d\d (a\.m|p\.m|vm|nm)/.exec(text);
+  if (half) return (Number(half[1]) % 12) + (/^[pn]/.test(half[2]) ? 12 : 0);
+  const day = /(?<!\d)(\d\d):\d\d/.exec(text);
+  return day ? Number(day[1]) : null;
+}
+/** "before noon" for 22:05, "12 p.m. is noon itself" for 00:20. */
+function wrongPartOfDay(text: string, hour: number): boolean {
+  const says = (re: RegExp) => re.test(text);
+  return (
+    (says(/before noon|voor die middag/i) && hour >= 12) ||
+    (says(/after noon|n\u00e1 die middag/i) && hour < 13) ||
+    (says(/noon itself|middag self/i) && hour !== 12) ||
+    (says(/start of the day|begin van die dag/i) && hour !== 0)
+  );
+}
+/** Four sides are not a reason: a kite has four sides too. */
+const FOUR_SIDED =
+  /^(parallelogram|rhombus|trapezium|kite|square|rectangle|rombus|trapesium|vlie\u00ebr|vierkant|reghoek)$/;
 
 export function faultsIn(
   text: string,
@@ -86,10 +109,32 @@ export function faultsIn(
       faults.add("false");
   }
   if (text.includes("undefined")) faults.add("false");
-  if (/comma|komma/i.test(text) && !/\d,\d/.test(q.prompt)) faults.add("false");
+  if (/:\s*([.,;]|$)|,\s*[,.]|\(\s*\)/.test(text.replace(/\.\.\./g, "…"))) faults.add("empty");
+  if (q.templateKey === "time-24h") {
+    const hour = hourIn(q.prompt);
+    if (hour !== null && wrongPartOfDay(text, hour)) faults.add("false");
+  }
+  // 2⁴ is four 2s: multiplied three times, not four.
+  if (
+    /multiplied \d+ times|times itself (three|\d+)|\d+ keer (met homself|vermenigvuldig)/i.test(
+      text,
+    )
+  )
+    faults.add("false");
+  if (/homself (drie|\d+) keer/i.test(text)) faults.add("false");
+  if (/still left\. That is|nog oor\. Dit is/i.test(text)) faults.add("false");
+  if (
+    q.templateKey === "name-shape" &&
+    FOUR_SIDED.test(q.answer) &&
+    !/parallel|ewewydig|equal|ewe lank|gelyke|corners|hoeke/i.test(text)
+  )
+    faults.add("unfinished");
+  if (/comma|komma/i.test(text) && !/\d,\d/.test(`${q.prompt} ${q.answer}`)) faults.add("false");
   if (/hour hand is at|uurwyser is by/i.test(text) && (q.minute ?? 0) > 0) faults.add("false");
   if (q.templateKey === "time-24h" && /\b12:\d\d\b|\b00:\d\d\b/.test(`${q.prompt} ${q.answer}`))
     if (/^(Add 12|Morning|Tel 12|Oggend)/.test(text)) faults.add("false");
   if (/\((s|e|ke|n)\)/.test(text) || (q.af ? AF_ONE : EN_ONE).test(text)) faults.add("plural");
+  if (!q.af && /(?<!\p{L})a [aeio]\p{L}/u.test(text) && !/(?<!\p{L})a one-/u.test(text))
+    faults.add("plural");
   return [...faults];
 }
