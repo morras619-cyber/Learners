@@ -389,6 +389,28 @@ describe("a reply that was lost on the way (LE9.26)", () => {
     );
   });
 
+  it("knows a typed twin answer again when it had zeros in front", async () => {
+    for (const skill of Object.keys(skillIds).filter((c) => c.startsWith("FR6-"))) {
+      const { child, sessionId } = await practice("guided", skill);
+      await wrongFirst(child.id, sessionId, 0);
+      const again = (await scriptedDxHelp(db, sessionId, false))!;
+      if (again.step === "again") await submitDxHelp(db, child.id, { sessionId, ...again }, at(3));
+      const twin = await scriptedDxHelp(db, sessionId, true);
+      const kind = (await plan(sessionId)).pending?.twin?.q.type;
+      if (twin?.step !== "twin" || kind === "multiple_choice") continue;
+      const input = { sessionId, ...twin, answer: twin.answer.replace(/\d+/g, "0$&") };
+      const first = await submitDxHelp(db, child.id, input, at(4));
+      if (!first.ok) throw new Error(first.reason);
+      expect(first.outcome).toBe("twin_right");
+      expect(await helpedDx(db, child.id, input)).toEqual(first);
+      // Another number is still another answer.
+      const other = { ...input, answer: input.answer.replace(/\d+/, "$&0") };
+      expect(await helpedDx(db, child.id, other)).toEqual(none);
+      return;
+    }
+    throw new Error("no typed twin found");
+  });
+
   it("a check-up still says nothing about right or wrong", async () => {
     const child = await makeChild();
     const r = await startCheckup(db, learnerOf(child), fractionsId, at(0));

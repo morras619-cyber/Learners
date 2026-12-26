@@ -15,7 +15,7 @@ import { answerWaitFor } from "@/i18n/answer-wait";
 
 /** How the browsers (and React, for a reply cut off halfway) say that the network failed. */
 const NETWORK =
-  /^(failed to fetch|load failed|network ?error|connection closed|the (network|internet) connection|the request timed out)/i;
+  /^(failed to fetch|load failed|network ?error|connection closed|the (network|internet) connection|the request timed out|error in input stream|could not connect to the server|a server with the specified hostname)/i;
 
 /**
  * Only a failed connection. Everything else goes on to the error page as before: errors from the

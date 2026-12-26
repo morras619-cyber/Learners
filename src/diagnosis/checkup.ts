@@ -1305,9 +1305,11 @@ export async function recordedDxTry(
   if (!t.gaveUp && !input.gaveUp) {
     const sent = (input.answer ?? "").trim();
     const marked = twin ? null : markDx(at.q, sent);
-    // A twin is kept without its kind of answer: spaces aside, it must read the same.
+    // A twin is kept without its kind of answer: it must read the same, apart from spaces and
+    // zeros in front ("07" was stored as "7").
+    const tidy = (x: string) => x.replace(/\s+/g, " ").replace(/\b0+(?=\d)/g, "");
     const same = twin
-      ? sent.replace(/\s+/g, " ") === t.answerGiven
+      ? tidy(sent) === tidy(t.answerGiven)
       : marked?.ok && marked.answerGiven === t.answerGiven;
     if (!same) return null;
   }

@@ -689,6 +689,50 @@ test("practice on a dropped connection: the child still sees how it went, and it
   await page.context().close();
 });
 
+test("practise with hints on a dropped connection: the explanation still comes (LE9.26)", async ({
+  browser,
+}) => {
+  const out = execFileSync("npx", ["tsx", "e2e/start-skill-practice.ts", childId], {
+    encoding: "utf8",
+  });
+  const round = JSON.parse(out.trim().split("\n").pop()!) as {
+    sessionId: string;
+    wrong: number;
+    right: number;
+  };
+  const page = await openAs(browser, child);
+  await page.goto(`/kids/checkup/${round.sessionId}`);
+  const choices = visible(page.getByTestId("choices")).getByRole("button");
+  await expect(choices.first()).toBeVisible();
+  const prompt = (await visible(page.getByTestId("prompt")).textContent())!;
+
+  // Wrong, and the reply is lost: sent again, the help comes for the same question.
+  await twice(page, () => choices.nth(round.wrong).click());
+  await expect(visible(page.getByTestId("help-again"))).toBeVisible();
+  expect(await visible(page.getByTestId("prompt")).textContent()).toBe(prompt);
+  await showAnswerTwice(page);
+  expect(stored(page)).toMatchObject({
+    answered: 1,
+    correct: 0,
+    attempts: [{ index: 0, right: false, tries: 1 }],
+  });
+
+  // Right, and the reply is lost: the child still hears it was right, and it counts once.
+  await button(page, /^Next/).click();
+  await expect(visible(page.getByTestId("prompt"))).not.toHaveText(prompt);
+  await twice(page, () => choices.nth(round.right).click());
+  await expect(visible(page.locator("[data-result=right]"))).toBeVisible();
+  expect(stored(page)).toMatchObject({ answered: 2, correct: 1 });
+  await page.context().close();
+});
+
+/** "Show me the answer", its reply lost once: the child still gets the answer and why. */
+async function showAnswerTwice(page: Page) {
+  await twice(page, () => button(page, "Show me the answer").click());
+  await expect(visible(page.locator("[data-result]"))).toHaveAttribute("data-outcome", "shown");
+  await expect(visible(page.getByTestId("right-answer"))).toBeVisible();
+}
+
 test("a teaching sitting on a dropped connection carries on (LE9.26)", async ({ browser }) => {
   const page = await openAs(browser, child);
   await page.goto(topicPath);
@@ -716,6 +760,19 @@ test("a teaching sitting on a dropped connection carries on (LE9.26)", async ({ 
   await expect(page).toHaveURL(/\/kids\/journey\//);
   await expect(finished.or(question).first()).toBeVisible();
   await calm(page);
+
+  // To the end of today's sitting, then extra practice, where help follows a wrong try.
+  for (let i = 0; i < 8; i++) {
+    await expect(notSure.or(finished).first()).toBeVisible();
+    if (await finished.isVisible()) break;
+    await notSure.click();
+    await button(page, /^(Next|See my results)$/).click();
+  }
+  await finished.click();
+  await button(page, "Practise more").click();
+  await twice(page, () => notSure.click());
+  await showAnswerTwice(page);
+  expect(stored(page)).toMatchObject({ answered: 1, attempts: [{ index: 0, tries: 1 }] });
   await page.context().close();
 });
 
