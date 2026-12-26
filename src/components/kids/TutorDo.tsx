@@ -11,25 +11,17 @@
  * Grades 1 to 3: bigger things, fewer words, one question. Grade 7: no character, a thing is done
  * once and not piece by piece, and the hand that points waits.
  */
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { toLanguage } from "@/i18n/languages";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { messagesFor } from "@/i18n";
-import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
+import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
-import { howTo2For } from "@/i18n/how-to-2";
-import { formatNumber as f } from "@/practice/numbers";
 import { placeShortOf } from "@/practice/place-names";
-import {
-  actsFor,
-  blocksOf,
-  pictureOf,
-  type Act,
-  type DoStep,
-  type HandsOn,
-  type Pic,
-} from "@/practice/how-to/act";
+import { actsFor, pictureOf, type DoStep, type HandsOn, type Pic } from "@/practice/how-to/act";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
-import { describeScene } from "./scene-words";
+import { askWords, describePic, replyWords } from "./lesson-words";
 import type { TutorBuddy } from "./Tutor";
 import { AnswerKeys, Picture } from "./TutorPics";
 import { OwnPicture } from "./OwnPicture";
@@ -38,116 +30,6 @@ import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } f
 
 /** The rest of a long count goes by itself, slowly enough to follow. */
 const NEXT_FRAME_MS = 420;
-
-/** The picture in words, and what the step points at in it. */
-export function describePic(pic: Pic, language: string, sayOnes: boolean): string {
-  const words = picWords(pic, language, sayOnes);
-  const { mark } = pic;
-  const texts = !mark
-    ? []
-    : mark.on === "spans"
-      ? mark.spans.map((x) => x.text)
-      : mark.on === "called"
-        ? mark.names
-        : mark.on === "cols"
-          ? [...(mark.jumps ?? []).map((x) => x.text), ...(mark.text ? [mark.text] : [])]
-          : "text" in mark && mark.text
-            ? [mark.text]
-            : [];
-  const { shown } = howTo2For(messagesFor(language)).picture;
-  return texts.length ? `${words} ${shown(texts.join(", "))}` : words;
-}
-function picWords(pic: Pic, language: string, sayOnes: boolean): string {
-  const p = doItMessagesFor(language).picture;
-  const inBlocks = (b: { hundreds: number; tens: number; ones: number }) =>
-    p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
-  const more = howTo2For(messagesFor(language)).picture;
-  switch (pic.kind) {
-    case "drawn":
-      return pic.alt.replaceAll("{n}", f(pic.lit));
-    case "clock": {
-      const { hour, minute, rim } = pic;
-      const clock = { kind: "clock" as const, hour, minute };
-      const words = describeScene({ kind: "visual", visual: clock }, language);
-      return rim.length ? `${words} ${more.rim(rim.map((x) => f(x.n)).join(", "))}` : words;
-    }
-    case "parts":
-      return more.parts(f(pic.total), f(pic.part), pic.open ? "?" : f(pic.total - pic.part));
-    case "joined":
-      return more.joined(pic.parts.map((x) => x.label).join(", "));
-    case "stars":
-      return describeScene(
-        { kind: "visual", visual: { kind: "objects", count: pic.n, thing: "star" } },
-        language,
-      );
-    case "graph":
-    case "picto":
-      return describeScene({ kind: "visual", visual: pic.graph }, language);
-    case "graphPiece": {
-      const { graph, bar, counted, from, worth } = pic;
-      const words = describeScene({ kind: "visual", visual: graph }, language);
-      const run = Array.from({ length: counted }, (_, i) =>
-        f(worth ? (from + i + 1) * worth : i + 1),
-      );
-      return run.length ? `${words} ${more.piece(graph.bars[bar].label, run.join(", "))}` : words;
-    }
-    case "jumps": {
-      const words = describeScene(pic, language);
-      const seen = pic.notes?.slice(0, pic.shown + 1);
-      return seen ? `${words} ${more.times(seen.join(", "))}` : words;
-    }
-    case "sharing":
-      return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
-    case "grouping": {
-      const done = Math.min(pic.total, pic.made * pic.size);
-      const loose = pic.total - done;
-      const groups = describeScene({ kind: "groups", total: done, size: pic.size }, language);
-      return [pic.made > 0 ? groups : "", loose > 0 ? p.dots(f(loose)) : ""].join(" ").trim();
-    }
-    case "plates": {
-      const { count, filled, size, said = 0, total } = pic;
-      const run = Array.from({ length: said }, (_, i) => f((i + 1) * size)).join(", ");
-      const words = p.plates(f(count), f(filled), f(size));
-      return run || total ? `${words} ${p.said(run || total!)}` : words;
-    }
-    case "blocks":
-      return `${pic.text}. ${inBlocks(pic.blocks)}`;
-    case "areaGap":
-      return "";
-    default: {
-      const blocks = blocksOf(pic);
-      const words = describeScene(pic, language, sayOnes).replace(
-        /□/g,
-        howToMessagesFor(language).picture.gap,
-      );
-      return blocks ? `${words}. ${inBlocks(blocks)}` : words;
-    }
-  }
-}
-
-/** What the child is asked to do, in one short line. */
-export function askWords(act: Exclude<Act, { kind: "look" }>, words: DoItMessages): string {
-  if (act.kind === "tap") return words.tap[act.ask](act.n ?? "");
-  const q = act.question;
-  switch (act.ask) {
-    case "box":
-      return q
-        ? q.includes("□")
-          ? `${q.replace(/ /g, "\u00a0")} ${words.pick.box}`
-          : q
-        : words.pick.box;
-    case "near":
-      return words.pick.near(q ?? "");
-    case "digit":
-      return `${q} ${words.tapIt}`;
-    case "find":
-      return q ? `${q} ${words.tapIt}` : words.pick.find;
-    case "bar":
-      return `${q} ${words.pick.bar}`;
-    default:
-      return words.pick[act.ask];
-  }
-}
 
 /** Short answers to choose from, that the question itself does not name. */
 const needed = (own: string, choices: string[] = []) =>
@@ -172,6 +54,8 @@ type Props = {
   ownVisual?: VisualData | null;
   /** The answers the child can choose from: some questions make no sense without them. */
   ownChoices?: string[];
+  /** Not beside a question: there is no "Now you" at the end (LookTogether.tsx). */
+  example?: boolean;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
@@ -200,7 +84,7 @@ export function TutorDo(props: Props) {
 
   const [second, setSecond] = useState(false);
   const steps = second && another ? another : props.steps;
-  const yours = another !== undefined;
+  const yours = another !== undefined && !props.example;
   const acts = useMemo(
     // The second way works out the same example: its answers are known, so it only acts out.
     () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
@@ -236,8 +120,9 @@ export function TutorDo(props: Props) {
   const longest = Math.max(...[...props.steps, ...(another ?? [])].map((s) => s.say.length));
   const say = !todo
     ? step.say
-    : (wrong?.tip ??
-      (wrong?.why ? words.why[wrong.why](wrong.n ?? "", wrong.m ?? "") : askWords(todo, words)));
+    : wrong
+      ? (replyWords(wrong, words) ?? askWords(todo, words))
+      : askWords(todo, words);
   const headings = [...placeShortOf(m)];
   if (onesHeading) headings[0] = onesHeading;
   const first = acts.findIndex((a) => a && a.kind !== "look");
@@ -358,7 +243,7 @@ export function TutorDo(props: Props) {
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2.5 px-3 pt-2 pb-3">
+        <div className="flex flex-1 flex-col gap-2.5 bg-inherit px-3 pt-2">
           <div className="flex items-center gap-3">
             <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
               {part}
@@ -411,7 +296,7 @@ export function TutorDo(props: Props) {
             key={`${second}-${i}`}
             data-testid="tutor-scene"
             style={{ "--room": keys ? "27dvh" : "34dvh" } as CSSProperties}
-            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 ${
+            className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 [@media(max-height:600px)]:min-h-32 ${
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
@@ -488,10 +373,8 @@ export function TutorDo(props: Props) {
             </button>
           )}
 
-          {/* On a very small phone the picture scrolls under the buttons; they always stay. */}
-          <div
-            className={`sticky bottom-0 z-10 -mx-3 -mb-3 flex gap-3 px-3 pt-1 pb-3 ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
-          >
+          {/* Always in sight: a long step scrolls behind the buttons. */}
+          <div className="sticky bottom-0 z-10 -mx-3 mt-auto flex gap-3 bg-inherit px-3 pt-1 pb-3">
             {last && !doing ? (
               <>
                 <button
@@ -546,6 +429,8 @@ export function TutorDo(props: Props) {
             )}
           </div>
         </div>
+        {/* This window covers the page's own notice. */}
+        <PrototypeBanner language={toLanguage(language)} compact />
       </div>
     </div>
   );

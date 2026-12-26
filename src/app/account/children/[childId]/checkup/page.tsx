@@ -6,6 +6,7 @@ import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage
 import { Page } from "@/components/ui";
 import { namesForParent } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
+import { parentProgress } from "@/dashboard/parent-progress";
 import { parentDiagnosis, type TopicDiagnosis } from "@/diagnosis/report";
 import { RULES } from "@/diagnosis/evidence";
 import type { SkillWord } from "@/diagnosis/progression";
@@ -16,6 +17,10 @@ import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
+
+import { Rows, RowLink } from "../progress/ProgressParts";
+import { progressWords } from "../progress/progress-words";
+import { CalmCheckup } from "./CalmCheckup";
 
 export const generateMetadata = () => parentTitle((w) => w.titles.checkup);
 
@@ -290,6 +295,29 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
         ).map((r) => r.skillId)
       : [],
   );
+  if (getConfig().intelligentHome) {
+    const p = await parentProgress(getDb(), parent.userId, childId, {
+      language,
+      allowDraftContent,
+      teachingEngine: getConfig().teachingEngine,
+    });
+    const base = `/account/children/${child.id}`;
+    return (
+      <InLanguage language={language}>
+        {(p.showsDraft || topics.some((d) => d.showsDraft)) && (
+          <PrototypeBanner language={language} />
+        )}
+        <CalmCheckup topics={topics} p={p} t={t} inJourney={inJourney}>
+          <Rows>
+            <RowLink href={`${base}/progress`}>{progressWords(language).title}</RowLink>
+            {(child.gradeNumber === 6 || inJourney.size > 0) && (
+              <RowLink href={`${base}/learning`}>{t.knows}</RowLink>
+            )}
+          </Rows>
+        </CalmCheckup>
+      </InLanguage>
+    );
+  }
   return (
     <InLanguage language={language}>
       {topics.some((d) => d.showsDraft) && <PrototypeBanner language={language} />}

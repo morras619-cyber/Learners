@@ -109,7 +109,7 @@ export const howTo4En = {
     muchLess: (b: S) => `That is too little. ${b} is more than a half.`,
     goodSize: (answer: S, a: S) => `${answer} is less than ${a}, but more than half of it.`,
     yoursLessDecimal:
-      "Multiply without the commas first. One number is less than 1, so the answer is less than the other one.",
+      "Multiply without the commas first. One number is less than 1, so the answer is less than the other.",
     makeWhole:
       "Another way: make both numbers whole first. Remember how many times bigger they got.",
     tapLines: "Tap to do it line by line.",

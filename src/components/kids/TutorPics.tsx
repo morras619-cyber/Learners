@@ -1050,11 +1050,11 @@ function Chart({
   const byDigit =
     spots && spots.labels.length === pic.numbers.length && pic.highlight !== undefined;
   const text = places > 5 ? "text-3xl" : "text-4xl";
-  // Four or five numbers: lower rows (nothing is tapped inside them).
-  const row = pic.numbers.length > 3 ? "h-11" : "h-14";
   const { mark } = pic;
   const later = (p: number) =>
     mark?.on === "later" && pic.highlight !== undefined && p < pic.highlight;
+  // Four numbers or more: a little lower (still a 48px target), so the last step fits a phone.
+  const height = pic.numbers.length > 3 ? "h-12" : "h-14";
   return (
     <div className="w-full">
       <div className="relative flex w-full justify-center gap-1">
@@ -1066,7 +1066,7 @@ function Chart({
             return (
               <span
                 key={r}
-                className={`flex ${row} items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
+                className={`flex ${height} items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
               >
                 {byDigit && lit && spots ? (
                   <Spot spots={spots} i={r}>
@@ -1196,10 +1196,10 @@ export function Picture(props: Props) {
   switch (pic.kind) {
     case "drawn":
       return (
-        <>
+        <div className="flex w-full flex-col items-center">
           <DrawnPicture pic={pic} hit={hit} spots={spots} />
           <Under text={pic.mark?.on === "sum" ? pic.mark.text : undefined} />
-        </>
+        </div>
       );
     case "clock":
       return (

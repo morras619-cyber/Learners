@@ -9,7 +9,14 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import type { Stored } from "./stored-answers";
-import { doubleText, freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import {
+  doubleText,
+  freshVisitor,
+  logIn,
+  signUpConfirmedParent,
+  topicInItsTerm,
+  uniqueEmail,
+} from "./helpers";
 
 // One worker, in order: one family for the whole file.
 test.describe.configure({ mode: "default" });
@@ -221,7 +228,7 @@ async function fitsEverySize(page: Page, name: string, main: Locator, forChild: 
 
 async function startPractice(page: Page) {
   await page.goto("/kids/subjects/MATH");
-  await link(page, /multiplication/i).click();
+  await (await topicInItsTerm(page, /multiplication/i)).click();
   await expect(page).toHaveURL(/\/kids\/topics\//);
   await button(page, "Start practice").click();
   await expect(page).toHaveURL(/\/kids\/practice\//, { timeout: 60_000 });
@@ -234,9 +241,13 @@ async function startTest(page: Page) {
   await expect(page).toHaveURL(/\/kids\/test\//);
 }
 
-/** Close the example that opens with the first question on a new topic. */
+/** The example of the first question on a new topic: a real lesson opens by itself, the old steps
+    wait for "Show me how". Seen, and closed again. */
 async function closeExample(page: Page) {
   const example = page.getByRole("dialog", { name: "Let's learn!" });
+  await page.waitForLoadState("networkidle");
+  await page.waitForTimeout(1_000);
+  if (!(await example.isVisible())) await button(page, "Show me how").click();
   await expect(example).toBeVisible();
   await example.getByRole("button", { name: "Close" }).click();
   await expect(example).toBeHidden();
@@ -296,7 +307,7 @@ test("the child's main screens fit every size (LE9.26)", async ({ browser }) => 
   await go("/kids/progress");
   await look("my progress", visible(page.getByRole("main").getByRole("link")));
   await go("/kids/calendar");
-  await look("calendar", button(page, "Try a practice test"));
+  await look("calendar", button(page, /^(Quick check|Try a practice test)/));
   await go("/kids/exams");
   await look("exam centre", link(page, /Mathematics/));
   await go("/kids/exams/MATH");

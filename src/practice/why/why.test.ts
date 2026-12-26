@@ -7,12 +7,13 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
+import { howToLesson } from "../how-to";
 import { questionAtLevel, type Level } from "../levels";
 import { valueOf } from "../maths/kit";
 import { seededRng } from "../numbers";
-import { firstMoves, freshExample } from "./example";
+import { firstMoves, freshExample, needsPicture } from "./example";
 import { givesAway, readableIn } from "./gives-away";
-import { faultsIn } from "./check";
+import { exampleFaults, faultsIn } from "./check";
 import { whyFor, type Asked } from "./index";
 import { lawOf } from "./kinds";
 
@@ -316,4 +317,116 @@ describe("no example holds the child's own answer (H4)", () => {
     for (const key of ["name-shape", "compare-fractions", "perimeter"])
       expect([...asked(6, key)].filter((x) => example(x)).length, key).toBeGreaterThan(6);
   });
+});
+
+describe("second review of 26 December 2026", () => {
+  const visualOf = (ex: { steps: { scene: { kind: string } }[] }) =>
+    ex.steps.some((s) => s.scene.kind !== "lines");
+  it("an example shows the picture or the choices its words are about, and asks for the same (N1, N3)", () => {
+    let seen = 0;
+    for (const x of asked(4)) {
+      if (howToLesson(x.row.templateKey, settingOf(x))) continue;
+      const ex = example(x);
+      if (!ex) continue;
+      seen++;
+      const told = whyFor(x.q, x.lang)?.workedStep ?? x.g.workedStep;
+      expect(exampleFaults(ex, x.q, told), `${x.q.prompt} | ${ex.prompt}`).toEqual([]);
+      if (needsPicture(x.q.visual)) expect(visualOf(ex), ex.prompt).toBe(true);
+    }
+    expect(seen).toBeGreaterThan(2000);
+  }, 180_000);
+
+  it("the checker sees a missing picture, missing choices and another task", () => {
+    const ex = (prompt: string, say: string, kind = "lines") => ({
+      prompt,
+      steps: [{ say, scene: { kind } }],
+    });
+    const f = (e: ReturnType<typeof ex>, templateKey: string, prompt: string, told = "") =>
+      exampleFaults(e, { templateKey, prompt }, told);
+    const sides = "How many straight sides does this shape have?";
+    expect(f(ex(sides, "Count: 1, 2, 3."), "count-sides", sides)).toEqual(["picture"]);
+    expect(f(ex(sides, "Count: 1, 2, 3.", "visual"), "count-sides", sides)).toEqual([]);
+    const bigger = "Which fraction is bigger?";
+    expect(f(ex(bigger, "3/4."), "compare-fractions", bigger)).toEqual(["choices"]);
+    expect(f(ex(`${bigger}\n1/4 or 3/4`, "3/4."), "compare-fractions", bigger)).toEqual([]);
+    expect(f(ex("0,2 + 0,3 = ?", "x"), "decimal-calc", "1,5 × 10 = ?")).toEqual(["task"]);
+    expect(
+      f(ex("Which day comes after Monday?", "x"), "calendar", "Which day comes before Friday?"),
+    ).toEqual(["task"]);
+    expect(
+      f(
+        ex("Sipho has 3 and gets 4.", "They come together, so we add."),
+        "word-problem",
+        "9 sweets are shared.",
+        "Give everyone 1: that round uses 3.",
+      ),
+    ).toEqual(["task"]);
+  });
+
+  it("the checker sees a wrong count of hours, and a reason that fits another choice too (N2, N6)", () => {
+    const party = {
+      templateKey: "time-passed",
+      prompt: "A party starts at eight o'clock and ends at eleven o'clock.",
+      answer: "3 hours",
+    };
+    const names = "Count each hour that goes by: eight o'clock, nine o'clock. That makes 3 hours.";
+    expect(faultsIn(names, party)).toContain("false");
+    const list = "nine o'clock 1, ten o'clock 2, eleven o'clock 3";
+    expect(faultsIn(`Count each hour that goes by: ${list}. That makes 3 hours.`, party)).toEqual(
+      [],
+    );
+    const shape = { templateKey: "name-shape", prompt: "What is this?", answer: "rectangle" };
+    expect(faultsIn("It has 4 sides and 4 square corners: a rectangle.", shape)).toContain("both");
+  });
+
+  it("hours, sharing, breaking up and units say how (N2, N5, N7, N8)", () => {
+    const says = (lang: string) =>
+      [...asked(12, "word-problem")]
+        .filter((x) => x.lang === lang && x.row.grade >= 3 && /shared|gelykop/.test(x.q.prompt))
+        .map((x) => plain(whyFor(x.q, lang)!.workedStep));
+    for (const t of says("en")) expect(t).toMatch(/Give each child 1.*each child gets \d+\.$/);
+    for (const t of says("af")) expect(t).toMatch(/Gee elke kind 1.*kry elke kind \d+\.$/);
+    expect(why("subtract", "20 − 10 = □", "10")).toBe("Take 10 away once: 20 − 10 = 10.");
+    for (const x of asked(6, "equivalent-fraction"))
+      if (/\d\/\d/.test(x.q.prompt))
+        expect(plain(whyFor(x.q, x.lang)!.workedStep)).toMatch(/^\d+ ÷ \d+ = \d+\. /);
+    expect(
+      why("convert-units", "Fill in.\n3 1/4 kg = □ g", "3250", "en", {
+        workedStep: "1 kg = 1\u00a0000 g, so 3 × 1\u00a0000 + 1/4 × 1\u00a0000 = 3\u00a0250.",
+      }),
+    ).toMatch(/3 000 g.*1 000 ÷ 4 = 250.*3 000 \+ 250 = 3 250\.$/);
+    expect(why("add", "50 + 589 = □", "639")).toContain("Nothing is added to 500 and 9");
+  });
+
+  it("'Show me how' is never empty: without an example, the first steps of the question itself", () => {
+    const quick: Record<string, RegExp> = {
+      "number-neighbours": /Start at 0 and count one on/,
+      "count-sides": /Go round the shape/,
+      "count-objects": /Touch each picture once/,
+    };
+    let steps = 0;
+    for (const x of asked(6)) {
+      const first = firstMoves(x.row.templateKey, settingOf(x), x.q, x.lang);
+      expect(first.length, x.q.prompt).toBeGreaterThan(0);
+      const own = { templateKey: x.row.templateKey, answer: x.q.answer };
+      const said = first.map((s) => s.say);
+      expect(givesAway(said, own), `${x.q.prompt} | ${said.join(" ")}`).toBe(false);
+      if (needsPicture(x.q.visual)) expect(visualOf({ steps: first })).toBe(true);
+      steps++;
+      const says = quick[x.row.templateKey];
+      const zero =
+        x.q.prompt === "What is 1 more than 0?" || x.row.templateKey !== "number-neighbours";
+      if (says && x.lang === "en" && zero && x.q.visual?.kind !== "bundles")
+        expect(said.join(" ")).toMatch(says);
+    }
+    expect(steps).toBeGreaterThan(5000);
+  }, 180_000);
+
+  it("no English in the Afrikaans first steps", () => {
+    for (const x of asked(6)) {
+      if (x.lang !== "af") continue;
+      const said = firstMoves(x.row.templateKey, settingOf(x), x.q, "af").map((s) => s.say);
+      expect(said.join(" ")).not.toMatch(/\b(the|count|then|how many|of the)\b/i);
+    }
+  }, 120_000);
 });

@@ -240,15 +240,15 @@ describe("why the answer is right (src/practice/why)", () => {
   });
 
   it("no safe example: the first steps of the child's own question, never its answer, and still help", async () => {
-    const h = await roundWith("repeated-addition", 2);
-    // Every example of adding equal groups would say 4 somewhere.
+    const h = await roundWith("ordinal", 1);
+    // Every example would count from the 1st: so the first in the row gets no example.
     const plan = await planOf(h.id);
     const item = plan.items[0];
     const own = item.variants![(item.level ?? 1) - 1];
     Object.assign(own, {
-      prompt: "2 + 2 = □",
-      answer: "4",
-      visual: undefined,
+      prompt: "Which place is the circled one in the row?",
+      answer: "1st",
+      visual: { kind: "row", things: Array(7).fill("flower"), marked: 1 },
     });
     await db.practiceSession.update({
       where: { id: h.id },
@@ -257,7 +257,7 @@ describe("why the answer is right (src/practice/why)", () => {
     const ex = (await showMeHow(db, h.child.id, h.id, { drafts: true, rng: seededRng(5) }))!;
     expect(ex.heading).toBe(messagesFor("en").tutorUi.yourQuestion);
     expect(ex.steps.length).toBeGreaterThan(0);
-    expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b4\b/);
+    expect(ex.steps.map((s) => s.say).join(" ")).not.toMatch(/\b1(st)?\b/);
     expect((await planOf(h.id)).exampleBefore).toEqual([0]);
   });
 });

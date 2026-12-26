@@ -20,6 +20,7 @@ import {
   type ReasonResult,
 } from "@/diagnosis/checkup";
 import { REASON_IDEAS, type ReasonCode } from "@/learning/fractions-ideas";
+import { openTogether } from "@/practice/look-together";
 import { startPlannedStep, type StepKind } from "@/diagnosis/report";
 import { journeySkillIds } from "@/learning/engine/sitting";
 import { checkupFocus } from "@/learning/tutor";
@@ -159,4 +160,15 @@ export async function dxReasonAction(input: z.infer<typeof ReasonInput>): Promis
   if (!parsed.success) return { ok: false, reason: "bad_choice" };
   // recordCheckupReason checks the check-up belongs to THIS child and asked this question.
   return recordCheckupReason(getDb(), learner.id, parsed.data);
+}
+
+/**
+ * On the day this child finished their own check-up: one lesson on its topic to do together, only
+ * where draft lessons may be shown. It is recorded as an opened lesson before it is returned, so
+ * the Brain knows of the teaching.
+ */
+export async function lookTogetherAction(sessionId: string) {
+  const { learner } = await requireChild();
+  if (!z.uuid().safeParse(sessionId).success) return null;
+  return openTogether(getDb(), learner, sessionId, { drafts: getConfig().allowDraftContent });
 }

@@ -7,7 +7,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
-const state = vi.hoisted(() => ({ db: undefined as unknown, production: false }));
+const state = vi.hoisted(() => ({ db: undefined as unknown, production: false, drafts: true }));
 vi.mock("@/db/client", async (importOriginal) => {
   const real = await importOriginal<typeof import("@/db/client")>();
   return { ...real, getDb: () => state.db };
@@ -19,7 +19,7 @@ vi.mock("@/lib/config", async (importOriginal) => {
     getConfig: () => ({
       ...real.getConfig(),
       isProduction: state.production,
-      allowDraftContent: true,
+      allowDraftContent: state.drafts,
     }),
   };
 });
@@ -37,6 +37,7 @@ import { childProgress, familyOverview } from "@/dashboard/dashboard";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild } from "@/lib/learners";
+import { numbersIn } from "@/practice/how-to/kit";
 import { leakOf } from "@/practice/picture-leaks";
 import { scriptedAnswer, scriptedHelpAnswer, SESSION_LENGTH } from "@/practice/session";
 
@@ -124,6 +125,21 @@ function keys(v: unknown, out = new Set<string>()): Set<string> {
       keys(x, out);
     }
   return out;
+}
+/**
+ * In a lesson `mark` is also what a step points at in its picture ({on: "start"}) or a tick or a
+ * cross on a card of the example. Nothing else may go by that name: never a question's marking.
+ */
+function onlyLessonMarks(v: unknown, where: string) {
+  if (Array.isArray(v)) return v.forEach((x) => onlyLessonMarks(x, where));
+  if (!v || typeof v !== "object") return;
+  for (const [k, x] of Object.entries(v)) {
+    if (k === "mark" && x !== "yes" && x !== "no") {
+      expect(typeof (x as { on?: unknown }).on, where).toBe("string");
+      expect("kind" in v, where).toBe(true); // it stands in a picture
+    }
+    onlyLessonMarks(x, where);
+  }
 }
 const SECRET_KEYS = ["answer", "mark", "facts", "correctAnswer", "workedStep", "tutor", "plan"];
 
@@ -287,32 +303,291 @@ describe("phone practice: the website's engine, no answers before answering", ()
     expect(a).toMatchObject({ exampleShown: true, isCorrect: true });
   });
 
-  it("the phone gets the steps from before, not the draft lessons that point at pictures", async () => {
-    const { token } = await phoneChild(6);
-    const { topicId } = (
-      await db.question.findFirstOrThrow({
-        where: { templateKey: "order-numbers", objective: { topic: { grade: { number: 6 } } } },
-        select: { objective: { select: { topicId: true } } },
-      })
-    ).objective;
-    let checked = 0;
-    for (let i = 0; i < 60 && checked < 3; i++) {
-      const id = await start(token, topicId);
+  /** A round whose first question is of this kind. */
+  async function roundOf(token: string, grade: number, templateKey: string) {
+    const links = await db.question.findMany({
+      where: { templateKey, objective: { topic: { grade: { number: grade } } } },
+      select: { objective: { select: { topicId: true } } },
+    });
+    for (let i = 0; i < 200; i++) {
+      const id = await start(token, links[i % links.length].objective.topicId);
       const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
-      const first = (plan as { items: { templateKey?: string }[] }).items[0];
-      if (first.templateKey === "order-numbers") {
-        checked++;
+      const first = (plan as unknown as StoredPlan).items[0];
+      if (first.templateKey === templateKey && first.variants)
+        return { id, own: first.variants[(first.level ?? 1) - 1] };
+      await db.practiceSession.delete({ where: { id } });
+    }
+    throw new Error(`No round starts with ${templateKey}`);
+  }
+  type StoredPlan = {
+    items: {
+      templateKey?: string;
+      level?: number;
+      variants?: { prompt: string; answer: string }[];
+      tap?: { prompt: string; options: { key: string; text: string }[] };
+      mark?: { answer: unknown };
+    }[];
+    exampleBefore?: number[];
+    pending?: { index: number; step: string; exampleShown?: boolean };
+  };
+
+  it("'Show me how' brings the website's hands-on lesson, beside the words an older app shows", async () => {
+    const { token } = await phoneChild(6);
+    const { id } = await roundOf(token, 6, "order-numbers");
+    const example = await (await exampleRoute(post(token, {}), params(id))).json();
+    // As before, for an app that only shows words: no words that point at a picture.
+    expect(example.steps.length).toBeGreaterThan(0);
+    const said = example.steps.map((s: { say: string }) => s.say).join(" ");
+    expect(said).not.toContain(howToEn.order.shorter("|", "|").split("|")[0]);
+    expect(said).not.toContain("Now you try");
+    // The lesson: pictures, something to do, a second way, back to the child's own question.
+    const { lesson } = example;
+    expect(lesson).toMatchObject({ band: "middle", yours: true, heading: "An example" });
+    expect(lesson.ways).toHaveLength(2);
+    expect(lesson.ways[0][0].say).toContain(howToEn.order.shorter("|", "|").split("|")[0]);
+    for (const way of lesson.ways) {
+      expect(way.some((s: { show: unknown }) => s.show)).toBe(true);
+    }
+    expect(lesson.ways.flat().some((s: { act?: unknown }) => s.act)).toBe(true);
+    // Recorded as help, once; nothing the child taps in it is known to the server.
+    const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+    expect((plan as unknown as StoredPlan).exampleBefore).toEqual([0]);
+  });
+
+  it("sends pictures with the example, and never an empty lesson or the child's own answer", async () => {
+    // The first in a row: every example would count from the 1st. A shape to name: the words need its picture.
+    const pic = (shape: string) => ({ kind: "shape", shape });
+    const row = { kind: "row", things: Array(7).fill("flower"), marked: 1 };
+    const cases = [
+      { grade: 1, key: "ordinal", answer: "1st", visual: row, own: true },
+      { grade: 4, key: "name-shape", answer: "square", visual: pic("square"), own: false },
+    ];
+    for (const { grade, key, answer: right, visual, own: isOwn } of cases) {
+      const { token } = await phoneChild(grade);
+      const { id } = await roundOf(token, grade, key);
+      const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+      const stored = plan as unknown as { items: { variants?: object[]; level?: number }[] };
+      const item = stored.items[0];
+      const slot = item.variants ? item.variants[(item.level ?? 1) - 1] : item;
+      const prompt = key === "ordinal" ? "Which place is the circled one in the row?" : null;
+      Object.assign(slot, { answer: right, visual, ...(prompt && { prompt }) });
+      await db.practiceSession.update({ where: { id }, data: { plan: stored as object } });
+      const res = await exampleRoute(post(token, {}), params(id));
+      expect(res.status, key).toBe(200);
+      const example = await res.json();
+      const first = example.lesson.ways[0][0];
+      expect(first.show.picture, key).toMatchObject({
+        kind: "visual",
+        visual: { kind: visual.kind },
+      });
+      expect(example.lesson.heading).toBe(isOwn ? "Your question" : "An example");
+      expect(example.steps.length).toBe(example.lesson.ways[0].length);
+      const said = JSON.stringify([example.prompt, example.steps, example.lesson.ways]);
+      // The words of the child's own picture ("the 1st one is circled") come from the question itself.
+      const ownPicture = isOwn ? first.show.words : "-";
+      expect(said.replaceAll(ownPicture, ""), key).not.toMatch(
+        isOwn ? /\b1st\b/ : /"[^"]*\bsquare\b[^"]*"(?!:)/,
+      );
+    }
+  });
+
+  it("no lesson gives the child's own answer away, in any grade", async () => {
+    const plain = (t: string) => t.replace(/[ \u00a0]/g, "");
+    const kinds: [number, string][] = [
+      [1, "number-neighbours"],
+      [2, "add-subtract-within"],
+      [3, "missing-number"],
+      [4, "add-subtract-within"],
+      [5, "word-problem"],
+      [6, "add-subtract-fractions"],
+      [7, "add-subtract-fractions"],
+    ];
+    for (const [grade, key] of kinds) {
+      const { token } = await phoneChild(grade);
+      for (let k = 0; k < 4; k++) {
+        const { id, own } = await roundOf(token, grade, key);
         const example = await (await exampleRoute(post(token, {}), params(id))).json();
-        expect(example.steps.length).toBeGreaterThan(0);
-        expect(example).not.toHaveProperty("another");
-        const said = example.steps.map((s: { say: string }) => s.say).join(" ");
-        expect(said).not.toContain(howToEn.order.count);
-        expect(said).not.toContain("Now you try");
+        const where = `${key} grade ${grade}: ${own.prompt}`;
+        expect(example.lesson, where).toBeTruthy();
+        for (const secret of SECRET_KEYS.filter((k) => k !== "mark"))
+          expect(keys(example).has(secret), secret).toBe(false);
+        onlyLessonMarks(example, where);
+        expect(example.prompt, where).not.toBe(own.prompt);
+        expect(example.lesson.prompt, where).not.toBe(own.prompt);
+        const answer = plain(String(own.answer));
+        type Step = { say: string; act?: { say: string; options?: { text: string }[] } };
+        for (const way of example.lesson.ways as Step[][]) {
+          // The last step is the child's own question again: how to start, not the answer.
+          const last = plain(way.at(-1)!.say).replace(plain(own.prompt), "");
+          if (answer.length > 1) expect(last, where).not.toContain(answer);
+          // From 10 up the answer is not said in any step before it (small numbers count jumps).
+          const own10 = /^\d+$/.test(answer) && Number(answer) >= 10 && example.lesson.yours;
+          const said = way.slice(0, -1).flatMap((s) => numbersIn(s.say));
+          if (own10) expect(said, where).not.toContain(Number(answer));
+          for (const s of way)
+            for (const o of s.act?.options ?? []) expect(plain(o.text), where).not.toBe(answer);
+        }
+        await db.practiceSession.delete({ where: { id } });
+      }
+    }
+  }, 120_000);
+
+  it("where draft content is off: the steps in words as before, and no lesson of any kind", async () => {
+    const { token } = await phoneChild(6);
+    const { id } = await roundOf(token, 6, "order-numbers");
+    const tapRound = await start(token, nstTopicId);
+    state.drafts = false;
+    try {
+      const example = await (await exampleRoute(post(token, {}), params(id))).json();
+      expect(Object.keys(example).sort()).toEqual(["prompt", "steps", "version"]);
+      expect((await exampleRoute(post(token, {}), params(tapRound))).status).toBe(404);
+      expect(await view(token, tapRound)).not.toHaveProperty("wordLesson");
+      const wrong = await answer(token, id, {
+        index: 0,
+        answer: await scriptedAnswer(db, id, 0, false),
+      });
+      const res = await helpRoute(
+        post(token, { index: 0, step: "again", gaveUp: true }),
+        params(id),
+      );
+      expect(keys([wrong.body, await res.json()]).has("lesson")).toBe(false);
+    } finally {
+      state.drafts = true;
+    }
+  });
+
+  it("the child's own question becomes a lesson only once its answer is no secret any more", async () => {
+    const { token } = await phoneChild(4);
+    const id = await start(token, multiplicationId);
+    const wrong = await answer(token, id, {
+      index: 0,
+      answer: await scriptedAnswer(db, id, 0, false),
+    });
+    expect(wrong.body.help.step).toBe("again");
+    expect(keys(wrong.body).has("lesson")).toBe(false);
+    expect(keys(await view(token, id)).has("lesson")).toBe(false);
+    const step = (await scriptedHelpAnswer(db, id, false))!;
+    const res = await (await helpRoute(post(token, step), params(id))).json();
+    expect(res.explained.lesson).toMatchObject({ prompt: null, yours: false });
+    // Nothing is asked: the answer is on the screen already. There is something to do.
+    const acts = res.explained.lesson.ways[0].flatMap(
+      (s: { act?: { kind: string } }) => s.act ?? [],
+    );
+    expect(acts.every((a: { kind: string }) => a.kind === "tap")).toBe(true);
+    // After a reload the first question is explained the same way beside the new one.
+    if (res.help) {
+      expect(res.help.first.lesson).toEqual(res.explained.lesson);
+      expect((await view(token, id)).help.first.lesson).toEqual(res.explained.lesson);
+      expect(res.help.twin).not.toHaveProperty("lesson");
+    }
+  });
+
+  /** A Grade 2 English round, with hints, whose first question has a word lesson. */
+  async function wordRound(token: string) {
+    const topics = await db.topic.findMany({
+      where: { subject: { code: "ENGHL" }, grade: { number: 2 } },
+      select: { id: true },
+    });
+    for (let i = 0; i < 80; i++) {
+      const res = await startRoute(post(token, { topicId: topics[i % topics.length].id }));
+      if (res.status !== 201) continue;
+      const { sessionId: id } = await res.json();
+      const v = await view(token, id);
+      if (v.wordLesson && !v.noHints) return id as string;
+      await db.practiceSession.delete({ where: { id } });
+    }
+    throw new Error("No round starts with a word lesson");
+  }
+  const planOf = async (id: string) =>
+    (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as unknown as StoredPlan;
+
+  it("a lesson opened during the second try is recorded, and that try is not the child's own", async () => {
+    const maths = await phoneChild(4);
+    const words = await phoneChild(2);
+    for (const [token, id] of [
+      [maths.token, await start(maths.token, multiplicationId)],
+      [words.token, await wordRound(words.token)],
+    ]) {
+      const wrong = await scriptedAnswer(db, id, 0, false);
+      await answer(token, id, { index: 0, answer: wrong, hintShown: false });
+      expect((await planOf(id)).pending).toMatchObject({ index: 0, step: "again" });
+      expect((await planOf(id)).pending?.exampleShown).toBeUndefined();
+      const opened = await exampleRoute(post(token, {}), params(id));
+      expect(opened.status).toBe(200);
+      const body = await opened.json();
+      expect(body.lesson ?? body.wordLesson).toBeTruthy();
+      expect((await planOf(id)).pending).toMatchObject({ step: "again", exampleShown: true });
+      const help = (await scriptedHelpAnswer(db, id, true))!;
+      expect((await helpRoute(post(token, help), params(id))).status).toBe(200);
+      const tries = await db.attempt.findMany({ where: { practiceSessionId: id } });
+      expect(tries).toHaveLength(1);
+      // The first answer stands as it was: wrong, and before any help.
+      expect(tries[0]).toMatchObject({ isCorrect: false, exampleShown: false });
+      const [after] = await db.helpTry.findMany({ where: { attemptId: tries[0].id } });
+      expect(after).toMatchObject({ step: "again", help: "example", isCorrect: true });
+    }
+  }, 120_000);
+
+  it("another family's child gets no word lesson, and records nothing in this child's round", async () => {
+    const { token } = await phoneChild(2);
+    const theirs = await phoneChild(2);
+    const id = await wordRound(token);
+    const before = await planOf(id);
+    expect((await viewRoute(get(theirs.token), params(id))).status).toBe(404);
+    const refused = await exampleRoute(post(theirs.token, {}), params(id));
+    expect(refused.status).toBe(404);
+    expect(keys(await refused.json()).has("wordLesson")).toBe(false);
+    expect((await exampleRoute(post(null, {}), params(id))).status).toBe(401);
+    expect(await planOf(id)).toEqual(before);
+  }, 120_000);
+
+  it("hand-written questions: a word lesson that is help, never the child's own answer", async () => {
+    const { token } = await phoneChild(2);
+    const topics = await db.topic.findMany({
+      where: { subject: { code: "ENGHL" }, grade: { number: 2 } },
+      select: { id: true },
+    });
+    let checked = 0;
+    for (let i = 0; i < 80 && checked < 5; i++) {
+      const res = await startRoute(post(token, { topicId: topics[i % topics.length].id }));
+      if (res.status !== 201) continue;
+      const { sessionId: id } = await res.json();
+      const v = await view(token, id);
+      if (v.wordLesson && !v.noHints) {
+        checked++;
+        const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+        const before = plan as unknown as StoredPlan;
+        expect(before.exampleBefore).toBeUndefined(); // looking whether there is one is no help
+        const opened = await (await exampleRoute(post(token, {}), params(id))).json();
+        const { wordLesson } = opened;
+        expect(wordLesson).toMatchObject({ band: "young", language: "en" });
+        // "Put the words in order." is the task, not the question: there the cards count (below).
+        const order = v.current.tap.format === "order";
+        if (!order) expect(wordLesson.prompt).not.toBe(v.current.tap.prompt);
+        expect(opened.steps[0]).toEqual({ say: wordLesson.ways[0][0].say });
+        for (const secret of SECRET_KEYS.filter((k) => k !== "mark"))
+          expect(keys(opened).has(secret), secret).toBe(false);
+        onlyLessonMarks(opened, wordLesson.prompt);
+        const { tap, mark } = before.items[0];
+        const right = tap!.options.find((o) => o.key === mark!.answer)?.text;
+        const tapped = (wordLesson.ways as { act?: { cards: { text: string }[] } }[][])
+          .flat()
+          .flatMap((s) => s.act?.cards.map((c) => c.text) ?? []);
+        if (right && v.current.tap.format === "choose_one") expect(tapped).not.toContain(right);
+        const mine = tap!.options.map((o) => o.text);
+        if (order) expect(mine.every((x) => tapped.includes(x))).toBe(false);
+        await answer(token, id, {
+          index: 0,
+          answer: await scriptedAnswer(db, id, 0, true),
+          hintShown: false,
+        });
+        const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+        expect(a.exampleShown).toBe(true);
       }
       await db.practiceSession.delete({ where: { id } });
     }
-    expect(checked).toBe(3);
-  });
+    expect(checked).toBe(5);
+  }, 120_000);
 
   it("tap questions (hand-written, Natural Sciences): no answer key sent, marked on the server", async () => {
     const { token } = await phoneChild(6);

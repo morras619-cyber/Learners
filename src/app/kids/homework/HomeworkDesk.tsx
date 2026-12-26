@@ -11,14 +11,16 @@ import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import type { HandsOnExample } from "@/homework/lesson";
 import type { TutorBuddy } from "@/components/kids/Tutor";
 import { TutorDo } from "@/components/kids/TutorDo";
-import { displayTitle } from "@/components/kids/title";
+import { topicNameFor } from "@/i18n/young-topics";
 import { FractionText } from "@/components/kids/ui";
 import sk from "@/components/sketch/sketch.module.css";
 import type { LessonOffer, MarkResult, Refusal } from "@/homework/child";
 import { formsFor } from "@/homework/forms";
 import type { AnswerKind } from "@/homework/help";
 import { MAX_INPUT } from "@/homework/read";
-import { signsFor } from "@/homework/signs";
+import { signGroups, signsFor } from "@/homework/signs";
+import { childPageWordsFor } from "@/i18n/child-pages";
+import { gradeGroup } from "@/lib/grade-group";
 import { isRepeat, wrongTry, type Visit } from "@/homework/visit";
 import { homeworkMessagesFor, type HomeworkMessages } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
@@ -62,6 +64,7 @@ export function HomeworkDesk({
   const h = homeworkMessagesFor(language);
   const n = homeworkNextFor(language);
   const k = homeworkKindsFor(language);
+  const w = childPageWordsFor(language);
   /** What is in the typing box, and the parts the child picked instead of typing. */
   const [text, setText] = useState("");
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -123,6 +126,12 @@ export function HomeworkDesk({
       el?.setSelectionRange(from + s.length, from + s.length);
     });
   };
+  const signs = signGroups(grade, h.of);
+  const signKey = (s: string) => (
+    <button key={s} type="button" className={sk.key} onClick={() => sign(s)}>
+      {s.trim()}
+    </button>
+  );
   const look = (question: string) =>
     start(async () => {
       setSorry(null);
@@ -248,6 +257,7 @@ export function HomeworkDesk({
         <PickQuestion
           form={form}
           picked={picked}
+          pictures={gradeGroup(grade) === "young"}
           k={k}
           busy={busy}
           sorry={sorry}
@@ -298,12 +308,16 @@ export function HomeworkDesk({
             />
           </label>
           <div role="group" aria-label={h.extraKeys} className="grid grid-cols-4 gap-2">
-            {signsFor(grade, h.of).map((s) => (
-              <button key={s} type="button" className={sk.key} onClick={() => sign(s)}>
-                {s.trim()}
-              </button>
-            ))}
+            {signs.first.map(signKey)}
           </div>
+          {signs.more.length > 0 && (
+            <details className={sk.more}>
+              <summary>{w.moreSigns}</summary>
+              <div role="group" aria-label={w.moreSigns} className="grid grid-cols-4 gap-2 pb-2">
+                {signs.more.map(signKey)}
+              </div>
+            </details>
+          )}
           <p
             id="homework-sorry"
             role="status"
@@ -321,6 +335,7 @@ export function HomeworkDesk({
         <FormButtons
           forms={forms}
           k={k}
+          moreKinds={w.moreKinds}
           onPick={(p) => {
             setPicked(p);
             setSorry(null);
@@ -459,7 +474,7 @@ export function HomeworkDesk({
           <p>{k.repeat}</p>
           {topic && !finished && (
             <Link className={sk.other} href={`/kids/topics/${topic.id}`}>
-              {h.practise}: {displayTitle(topic.title)}
+              {h.practise}: {topicNameFor({ gradeNumber: grade, language })(topic.title)}
             </Link>
           )}
         </div>
@@ -495,7 +510,7 @@ export function HomeworkDesk({
           </button>
           {topic ? (
             <Link className={sk.other} href={`/kids/topics/${topic.id}`}>
-              {h.practise}: {displayTitle(topic.title)}
+              {h.practise}: {topicNameFor({ gradeNumber: grade, language })(topic.title)}
             </Link>
           ) : (
             <Link className={sk.other} href="/kids/subjects/MATH">

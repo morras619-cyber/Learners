@@ -11,6 +11,15 @@ import { BarGraphSvg, PictoSvg, TableSvg, type Size } from "./LessonGraphs";
 import { LessonClock } from "./LessonPics";
 import { describe, Visual } from "./Visual";
 
+/** Bars and lines as wide as their box: without a width they would shrink to a thin stripe. */
+const STRETCHED = new Set([
+  "fractionStrips",
+  "fractionBars",
+  "barModel",
+  "roundLine",
+  "numberLine",
+]);
+
 export function OwnPicture({ visual, language }: { visual: VisualData; language: string }) {
   const box = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
@@ -59,7 +68,11 @@ export function OwnPicture({ visual, language }: { visual: VisualData; language:
         {...(own ? { role: "img", "aria-label": describe(visual, m) } : {})}
       >
         {own ?? (
-          <div ref={inner} className="max-w-full" style={{ transform: `scale(${scale})` }}>
+          <div
+            ref={inner}
+            className={STRETCHED.has(visual.kind) ? "w-full" : "max-w-full"}
+            style={{ transform: `scale(${scale})` }}
+          >
             <Visual visual={visual} language={language} />
           </div>
         )}

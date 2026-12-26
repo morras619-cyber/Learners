@@ -16,6 +16,8 @@ import { EngineTestView } from "./EngineTestView";
 import { needsTeaching, skillState } from "@/practice/brain-states";
 import { calmWords, shortDate } from "../progress/calm-words";
 import { Fold } from "../progress/Fold";
+import { overviewWords } from "../progress/overview-words";
+import { Sign } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
 import { LanguageLinks } from "./LanguageLinks";
 import { asksGrownUp, JourneyBox, type JourneyBoxProps, RequestFirst } from "./JourneyBox";
@@ -29,10 +31,24 @@ const LEVEL_STYLE: Record<Level, string> = {
   remembers_it: "bg-green-200 text-green-950",
 };
 
+/**
+ * With the switch on, a skill has the same word here as on "How it is going" (walk review, M4):
+ * that page's own words for the Brain's levels.
+ */
+const levels = (language: ParentLanguage): Record<Level, string> => {
+  const { group } = progressWords(language);
+  return {
+    not_enough_evidence: group.unknown,
+    getting_it: group.learning,
+    can_do_alone: group.alone,
+    remembers_it: overviewWords(language).steps.later,
+  };
+};
+
 /** With the switch on a day is written the same way as on the parent's other pages ("4 Dec"). */
 const wordsFor = (language: ParentLanguage, short: boolean): PageWords =>
   short
-    ? { ...pageWords(language), date: (d: Date) => shortDate(d, language) }
+    ? { ...pageWords(language), date: (d: Date) => shortDate(d, language), level: levels(language) }
     : pageWords(language);
 const skillName = (s: FractionsSkillBrain, language: ParentLanguage) =>
   language === "af" ? skillNameAf(s.code, s.childNameAf) : s.name;
@@ -102,6 +118,9 @@ function Skill({
   const u = s.understanding;
   const pattern = w.pattern[u.pattern];
   const name = skillName(s, language);
+  const state = skillState(s);
+  const group = needsTeaching(s, state) ? "needs" : (state ?? "unknown");
+  const groupWord = progressWords(language).group[group];
   const story = (
     <>
       {journeys.map((j, i) => (
@@ -143,9 +162,14 @@ function Skill({
       <div className="rounded-lg bg-zinc-50 p-3" data-testid="understanding">
         <h4 className="font-bold">{w.skill.say}</h4>
         <p className="flex flex-wrap items-center gap-2">
-          <span className={`rounded-full px-3 py-1 font-semibold ${LEVEL_STYLE[u.level]}`}>
-            {w.level[u.level]}
+          <span
+            className={`rounded-full px-3 py-1 font-semibold ${group === "needs" && oneNextStep ? "bg-amber-100 text-amber-950" : LEVEL_STYLE[u.level]}`}
+          >
+            {oneNextStep ? groupWord : w.level[u.level]}
           </span>
+          {oneNextStep && u.level === "remembers_it" && group === "alone" && (
+            <span className="text-sm">{w.level[u.level]}</span>
+          )}
           <span className="text-sm text-zinc-700">{w.skill.howSure(w.sure[u.sure])}</span>
         </p>
         {pattern && <p className="mt-1">{pattern}</p>}
@@ -192,15 +216,10 @@ function Skill({
           <summary className="flex min-h-14 cursor-pointer items-center gap-3 py-2">
             <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
               <h3 className="text-lg font-bold">{name}</h3>
-              <span
-                className={`rounded-full px-3 py-0.5 text-sm font-semibold ${LEVEL_STYLE[u.level]}`}
-              >
-                {w.level[u.level]}
+              <span className="flex items-center gap-2 text-sm font-semibold">
+                <Sign group={group} />
+                {groupWord}
               </span>
-              {/* The same words as on "How it is going" for the same skill. */}
-              {needsTeaching(s, skillState(s)) && (
-                <span className="text-sm font-semibold">{progressWords(language).group.needs}</span>
-              )}
             </span>
             <span aria-hidden="true">▾</span>
           </summary>
@@ -258,7 +277,7 @@ export function LearningView({
   );
   const howItems = (
     <ul className="flex list-disc flex-col gap-1 pl-6">
-      {w.how.items(child.nickname).map((item, i) => (
+      {w.how.items(child.nickname, w.level).map((item, i) => (
         <li key={i}>{item}</li>
       ))}
     </ul>

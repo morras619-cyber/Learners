@@ -63,7 +63,7 @@ export const howToEn = {
       `${a} has ${x} ${x === 1 ? "digit" : "digits"} and ${b} has ${y}. So ${a} is ${up ? "smaller" : "bigger"}.`,
     pairPlace: (place: S, x: S, y: S, a: S, first: boolean, up: boolean) =>
       `${first ? "Same number of digits. Start at the left." : "Start at the left. Go on until the digits are different."} ${place}: ${x} and ${y}. So ${a} is ${up ? "smaller" : "bigger"}.`,
-    yoursSay: "Now you try. Count, and listen for your numbers.",
+    yoursSay: "Now you try. Count up to your numbers. The one you say last is the biggest.",
     bars: "Make a bar for each number. A bigger number has a longer bar.",
     shortest: (n: S) => `The bar for ${n} is the shortest. So ${n} is the smallest.`,
     longest: (n: S) => `The bar for ${n} is the longest. So ${n} is the biggest.`,
@@ -85,7 +85,7 @@ export const howToEn = {
     after: "Just after means the next number you say.",
     runAfter: (run: S, n: S) => `Start a little before ${n}. Count: ${run}.`,
     isAfter: (n: S, a: S) => `What do you say next? ${a}. So ${a} is just after ${n}.`,
-    yoursAfter: "Now you try. Start a little before your number. What do you say next?",
+    yoursAfter: "Now you try. Count up to your number. What do you say right after it?",
     before: "Just before means one number back.",
     runBefore: (run: S, n: S) => `Count up to ${n} and stop: ${run}.`,
     isBefore: (n: S, a: S) => `What did you say right before ${n}? ${a}.`,
@@ -340,9 +340,9 @@ export const howToEn = {
     shareWhy: (r: S, who: Who) =>
       `Each round gives each ${who.one} 1. So ${r} rounds means ${r} each.`,
     shareCheck: (s: S) => `Check: give them all back. ${s}.`,
-    yoursShare: "Now your story. How many does one round use? How many rounds can you make?",
+    yoursShare: "Now your story. Give everyone 1. That is one round. How many rounds can you make?",
     yoursLeft:
-      "Now your story. How many does one round use? How many rounds? Not enough for one more? Stop: that is left over.",
+      "Now your story. Give everyone 1. That is one round. How many rounds? Too few for one more? Stop: those are left over.",
     upFrom: (part: S, whole: S) => `Start at the ${part} that is gone. How far is it to ${whole}?`,
     onFrom: (a: S, b: S) => `Start at ${a}. We must go ${b} further.`,
     jumpTo: (k: S, to: S) => `Jump ${k}. You land on ${to}.`,

@@ -50,7 +50,7 @@ export const howTo2En = {
       `${place}: ${x} and ${y}. Now they are different. So ${hi} is bigger.`,
     stop: "You can stop here. The places after this one are worth too little to change it.",
     yoursDigits:
-      "Now your numbers. Start at the left. Where do they differ? Nowhere? Then they are equal.",
+      "Now your numbers. Which number has more digits? The same? Then start at the left.",
     signs: (hi: S, lo: S) =>
       `The open side of the sign faces the bigger number: ${hi}\u00a0>\u00a0${lo} and ${lo}\u00a0<\u00a0${hi}.`,
     words: (hi: S, more: S, lo: S, less: S) => `${hi} is ${more} ${lo}. ${lo} is ${less} ${hi}.`,
@@ -146,6 +146,8 @@ export const howTo2En = {
     inOneRow: (k: S, u: S, c: S) => `There are ${k} in every row: ${u} × ${k} = ${c}.`,
     undo: (k: S, u: S, c: S) =>
       `× and ÷ undo each other. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
+    inverse: (k: S, u: S, c: S) =>
+      `× and ÷ are inverse operations. ${u} × ${k} = ${c}, so ${c} ÷ ${u} = ${k}.`,
     yoursUndo:
       "Now you try. Think of ×. How many groups of the second number make the first number?",
   },
@@ -170,11 +172,12 @@ export const howTo2En = {
     stands: (d: S, n: S, v: S) => `So the ${d} in ${n} is worth ${v}, not ${d}.`,
     standsOnes: (d: S, place: S) =>
       `The ${d} is in the place of the ${place}. There it is worth just ${d}.`,
-    yoursSticks: "Now your number. How many tens? How many ones? Which part is missing?",
+    yoursSticks:
+      "Now your number. How many tens? How many ones? Which part is missing? Tens end in 0.",
     madeOf: (n: S) => `What is ${n} made of?`,
     teen: (o: number) => `1 ten and ${count(o, "one", "ones")}`,
     teenSo: (n: S, parts: S) => `Put them together again. ${n} is ${parts}.`,
-    yoursTeen: "Now your number. Which part is missing: the ten or the ones?",
+    yoursTeen: "Now your number. Which part is missing: the ten or the ones? A ten ends in 0.",
     stars: (n: S) => `Draw ${n} stars. Put 5 in every row.`,
     fullRows: (o: S) => `The first two rows are 1 ten. Count the stars after them: ${o}.`,
     yoursStars: "Now draw your number in rows of 5. Where does the ten end?",
@@ -528,7 +531,7 @@ export const howTo2En = {
     key: (per: S) => `The key says: one picture is ${per} children, not 1.`,
     row: (x: S, k: S) => `Find the row of ${x}. Count the pictures: ${k}.`,
     countIn: (per: S, run: S) => `So do not count in ones. Count in ${per}s: ${run}.`,
-    yoursRow: "Now your graph. Read the key. Find the row. Then count the pictures.",
+    yoursRow: "Now your graph. Find the row. Count the pictures. What is one picture worth?",
     dots: (x: S) => `Draw a star for every picture in the row of ${x}. Put 5 in a row.`,
     five: (left: S, n: S) => `A full row is 5. Then ${left} more. That is ${n}.`,
     fewFive: (n: S) => `The row is not full. Count the stars: ${n}.`,

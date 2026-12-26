@@ -40,6 +40,7 @@ import { gradeGroup } from "@/lib/grade-group";
 import { createChild, getChild } from "@/lib/learners";
 import { phoneNext, phoneSubjectStep } from "@/lib/mobile-tutor";
 import { mobileSubject } from "@/lib/mobile-curriculum";
+import { topicsWithWork } from "@/practice/topics-with-work";
 import HomePage from "./page";
 
 const db = testDb();
@@ -161,11 +162,9 @@ describe.each([
     expect(html.match(/ data-board=/g)).toHaveLength(1);
     const words = board(html);
     expect(shown(words, hooks(grade, language))).toHaveLength(1);
-    // Grades 1 to 3: "Hi Lindi!" is already above, and the whole note is at most 12 words.
-    if (group === "young") {
-      expect(words).not.toContain("Lindi");
-      expect(noteWords(words)).toBeLessThanOrEqual(12);
-    } else expect(words).toContain("Lindi, ");
+    // "Hi Lindi!" is already above. Grades 1 to 3: the whole note is at most 12 words.
+    expect(words).not.toContain("Lindi");
+    if (group === "young") expect(noteWords(words)).toBeLessThanOrEqual(12);
     expect(words).toContain(`>${invitationLibrary(language).other[group].short}<`);
     // Within a day the page says the same thing every time it opens.
     expect(board(await home())).toBe(words);
@@ -177,10 +176,15 @@ describe.each([
     // The phone invites with the same words.
     const session = { deviceId: state.deviceId, learner: f.learner };
     const phone = (await phoneNext(db, session)).board!;
-    for (const x of [phone.title, phone.mission, phone.action]) expect(words).toContain(x);
+    for (const x of [phone.title, phone.action]) expect(words).toContain(x);
+    // The youngest see the subject's picture and name instead of the plan's own topic line.
+    if (group === "young") {
+      expect(words).toContain('data-testid="invited-subject"');
+      expect(words).not.toContain(phone.mission);
+    } else expect(words).toContain(phone.mission);
   });
 
-  it("subject and topic: the same look, every topic still a choice", async () => {
+  it("subject and topic: the same look, every topic with work still a choice", async () => {
     const f = await child(grade, language);
     const html = await subject();
     expect(html).toContain(`data-grades="${group}"`);
@@ -188,22 +192,32 @@ describe.each([
     expect(shown(note, hooks(grade, language))).toHaveLength(1);
     expect(note).toContain('href="#topics"');
     const list = html.split('id="topics"')[1];
-    const all = await db.topic.count({
+    // Every topic with something to do, once (topics-with-work.db.test.ts has the rule itself).
+    const all = await db.topic.findMany({
       where: { subject: { code: "MATH" }, grade: { number: grade }, kind: "topic" },
+      select: { id: true },
     });
-    expect(list.match(/href="\/kids\/topics\//g)!.length).toBe(all);
-    // Grades 1-3 see one term's notes at a time: the one the class is in.
-    const terms = list.split("<details").slice(1);
-    if (group === "young") {
-      const open = terms.filter((x) => /^[^>]* open=/.test(x));
-      expect(terms.length).toBeGreaterThan(1);
-      expect(open).toHaveLength(1);
-      expect(open[0]).toContain(`/kids/topics/${f.topicId}`);
-      // Each term is a heading too, as for the older children.
-      for (const x of terms) expect(x).toMatch(/<summary><h2>[^<]+<\/h2><\/summary>/);
-    } else expect(terms).toHaveLength(0);
+    const work = await topicsWithWork(
+      db,
+      f.learner,
+      all.map((t) => t.id),
+      true,
+    );
+    expect(list.match(/href="\/kids\/topics\//g)!.length).toBe(work.size);
+    // One term open: the one the class is in. In Grades 1 to 6 opening another closes it; in
+    // Grade 7 the child may open as many as they like, each a compact list.
+    const terms = list.split("<details").filter((x) => x.includes("<h2>"));
+    const open = terms.filter((x) => /^[^>]* open=/.test(x));
+    expect(terms.length).toBeGreaterThan(1);
+    expect(open).toHaveLength(1);
+    expect(open[0]).toContain(`/kids/topics/${f.topicId}`);
+    for (const x of terms) {
+      expect(x).toMatch(/<summary><h2>[^<]+<\/h2><\/summary>/);
+      expect(/^[^>]* name="term"/.test(x)).toBe(group !== "senior");
+    }
     const phone = await mobileSubject(db, f.learner, "MATH", true, state.deviceId);
-    for (const x of [phone!.invitation!.title, phone!.invitation!.line]) expect(note).toContain(x);
+    expect(note).toContain(phone!.invitation!.title);
+    expect(note.includes(phone!.invitation!.line)).toBe(group !== "young");
     expect(await topicPage(f.topicId)).toContain(`data-grades="${group}"`);
   });
 });
@@ -249,7 +263,6 @@ it.each(LED)(
     const html = await home();
     const words = board(html);
     expect(html).toContain(`data-grades="${gradeGroup(grade)}"`);
-    expect(html).toContain(homeEn.sketch.ready);
     expect(shown(words, hooks(grade, "en"))).toEqual([]);
     expect(words).not.toContain("Lindi");
     expect(

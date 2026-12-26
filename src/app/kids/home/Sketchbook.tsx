@@ -19,7 +19,7 @@
  * fewer words, Grade 7 calmer. The destinations and the invitation are the same for all.
  */
 import Image from "next/image";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { buddyArt } from "@/components/sketch/buddy-art";
 import { StickyNote } from "@/components/sketch/StickyNote";
@@ -32,14 +32,16 @@ export type SketchbookProps = {
   avatar: string;
   buddyName: string;
   greeting: string;
-  /** "Today's page is ready." and the grade, which gets the highlighter. */
-  ready: string;
+  /** The grade, with the highlighter. */
   grade: string;
   /** The planner's board: heading, line, button and where it goes. */
   title: string;
   mission: string;
-  /** The mascot's own words: `title` is then its hook, after its greeting if it has one. */
-  mascot?: { greeting?: string };
+  /** The mascot's own words: `title` is then its hook. Its greeting is not shown: the page's own
+   *  "Hi <name>!" stands right above (night review, 26 December 2026). */
+  mascot?: object;
+  /** Grades 1-3: the subject's picture and name, shown instead of the plan's topic line. */
+  subject?: { name: string; icon: ReactNode };
   action: string;
   target: string;
   /** Opens the invited activity itself (#67 gap 11). Absent: the button follows `target`. */
@@ -102,6 +104,18 @@ export function Sketchbook(p: SketchbookProps) {
   const [notice, setNotice] = useState(0);
   const [hop, setHop] = useState(0);
   const buddy = buddyArt(p.avatar);
+  // Other pages' "Learn" buttons come to /kids/home#subjects: the subject list then opens at once.
+  // The address is cleaned, so going back does not open it again.
+  useEffect(() => {
+    const open = () => {
+      if (window.location.hash !== SUBJECTS) return;
+      window.history.replaceState(window.history.state, "", window.location.pathname);
+      if (!subjects.current?.open) subjects.current?.showModal();
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
   // A same-page jump does not move keyboard focus by itself, so move it to the first note: a
   // screen reader then announces a real choice.
   const toDestinations = (href: string) =>
@@ -157,15 +171,22 @@ export function Sketchbook(p: SketchbookProps) {
           <div>
             <h1>{p.greeting}</h1>
             <p>
-              {p.ready} <mark>{p.grade}</mark>
+              <mark>{p.grade}</mark>
             </p>
           </div>
         </div>
 
         <div className={css.invite} data-board>
-          {p.mascot ? (
+          {p.subject ? (
             <>
-              {p.mascot.greeting && <p className={css.says}>{p.mascot.greeting}</p>}
+              <p className={css.line}>{p.title}</p>
+              <p className={css.subject} data-testid="invited-subject">
+                <span aria-hidden="true">{p.subject.icon}</span>
+                {p.subject.name}
+              </p>
+            </>
+          ) : p.mascot ? (
+            <>
               <p className={css.line}>{p.title}</p>
               <p className={css.about}>{p.mission}</p>
             </>

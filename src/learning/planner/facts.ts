@@ -14,6 +14,7 @@ import { getChild } from "@/lib/learners";
 import { RULES as MISSION_RULES } from "@/missions/plan";
 import { termOf } from "@/missions/mission";
 import { hasPracticeQuestions, topicsWithPracticeQuestions } from "@/practice/session";
+import { topicsWithWork } from "@/practice/topics-with-work";
 import { tutorStepInTopic, tutorTopicOrder } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import type { SequenceFacts, SequenceTopic } from "./plan";
@@ -85,12 +86,15 @@ export async function plannerFacts(
       })
     ).map((t) => [t.id, t]),
   );
+  // A test may cover work the app has no question for: that topic is never an invitation, because
+  // its button would open a page with nothing to do. Its holds are still asked for below.
+  const startable = await topicsWithWork(db, child, [...testTopics.keys()], opts.allowDraftContent);
   const assessments = tested
     .sort((a, b) => a.day.localeCompare(b.day))
     .flatMap((o) =>
       o.topics.flatMap((tp) => {
         const t = testTopics.get(tp.id);
-        return t
+        return t && startable.has(t.id)
           ? [
               {
                 topicId: t.id,

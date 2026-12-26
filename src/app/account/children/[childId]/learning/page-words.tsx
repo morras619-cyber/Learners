@@ -148,7 +148,8 @@ const pageWordsEn = {
 
   how: {
     title: "How we decide",
-    items: (n: string): ReactNode[] => [
+    /** `level`: the names of the levels as this page shows them. */
+    items: (n: string, level: Record<Level, string>): ReactNode[] => [
       <>
         <strong>On their own</strong> means a first try, with no hint, no example and no help, on a
         question {n} had not seen before, and not straight after teaching: a lesson (opened, even if
@@ -159,17 +160,17 @@ const pageWordsEn = {
         gone.
       </>,
       <>
-        <strong>Getting it:</strong> right on {BRAIN_RULES.gettingIt.differentRight} different
-        questions (with or without help) on {BRAIN_RULES.gettingIt.days} different days.
+        <strong>{level.getting_it}:</strong> right on {BRAIN_RULES.gettingIt.differentRight}{" "}
+        different questions (with or without help) on {BRAIN_RULES.gettingIt.days} different days.
       </>,
       <>
-        <strong>Can do it alone:</strong> at least {RULES.strong.answers} answers on their own, on{" "}
-        {RULES.strong.days} different days, from {RULES.strong.categories} kinds of question, with
-        at least {Math.round(RULES.strongAtLeast * 10)} in every 10 of the last {RULES.recentWindow}{" "}
-        right, and no likely mix-up left.
+        <strong>{level.can_do_alone}:</strong> at least {RULES.strong.answers} answers on their own,
+        on {RULES.strong.days} different days, from {RULES.strong.categories} kinds of question,
+        with at least {Math.round(RULES.strongAtLeast * 10)} in every 10 of the last{" "}
+        {RULES.recentWindow} right, and no likely mix-up left.
       </>,
       <>
-        <strong>Remembers it:</strong> {BRAIN_RULES.remembers.passRight} of the first{" "}
+        <strong>{level.remembers_it}:</strong> {BRAIN_RULES.remembers.passRight} of the first{" "}
         {BRAIN_RULES.remembers.questions} answers right at least {BRAIN_RULES.remembers.afterDays}{" "}
         days later, with no lesson, hints or help in between. A level can go down again if a later
         check does not go well.

@@ -9,6 +9,7 @@ import { useId } from "react";
 import sk from "@/components/sketch/sketch.module.css";
 import { formText, type Form } from "@/homework/forms";
 import type { HomeworkKindWords } from "@/i18n/homework-kinds";
+import { StoryPicture } from "./StoryPicture";
 
 /** Which form is open, which kind in it, and what is filled in. */
 export type Picked = { form: string; kind: string | null; values: string[] };
@@ -24,25 +25,37 @@ const openForm = (f: Form): Picked => ({
 export function FormButtons({
   forms,
   k,
+  moreKinds,
   onPick,
 }: {
   forms: Form[];
   k: HomeworkKindWords;
+  moreKinds: string;
   onPick: (p: Picked) => void;
 }) {
   const id = useId();
+  // A long list waits behind one button; the word sum, which is first, is always in view.
+  const long = forms.length > 4;
+  const [shown, rest] = long ? [forms.slice(0, 1), forms.slice(1)] : [forms, []];
+  const button = (f: Form) => (
+    <button key={f.id} type="button" className={sk.other} onClick={() => onPick(openForm(f))}>
+      {f.name}
+    </button>
+  );
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
       <h2 id={id} className="text-xl font-bold">
         {k.pickTitle}
       </h2>
-      <div className="grid grid-cols-2 gap-3">
-        {forms.map((f) => (
-          <button key={f.id} type="button" className={sk.other} onClick={() => onPick(openForm(f))}>
-            {f.name}
-          </button>
-        ))}
+      <div className={`grid gap-3 ${shown.length > 1 ? "grid-cols-2" : ""}`}>
+        {shown.map(button)}
       </div>
+      {rest.length > 0 && (
+        <details className={sk.more}>
+          <summary>{moreKinds}</summary>
+          <div className="grid grid-cols-2 gap-3 pb-2">{rest.map(button)}</div>
+        </details>
+      )}
     </section>
   );
 }
@@ -50,6 +63,7 @@ export function FormButtons({
 export function PickQuestion({
   form,
   picked,
+  pictures,
   k,
   busy,
   sorry,
@@ -59,6 +73,8 @@ export function PickQuestion({
 }: {
   form: Form;
   picked: Picked;
+  /** Grades 1 to 3: a small picture beside each kind of word sum. */
+  pictures: boolean;
   k: HomeworkKindWords;
   busy: boolean;
   sorry: string | null;
@@ -89,6 +105,7 @@ export function PickQuestion({
               onChange({ ...picked, kind: o.value, values: fields.map(() => "") });
             }}
           />
+          {i < 0 && pictures && <StoryPicture kind={o.value} />}
           {o.label}
         </label>
       ))}

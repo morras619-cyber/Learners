@@ -15,6 +15,8 @@ export type Fault =
   | "false"
   /** "Count to 0 aloud: ." */
   | "empty"
+  /** True for another thing on offer too: "4 square corners" is a square as well. */
+  | "both"
   /** "1 weeks", "2 place(s)", "a octagon". */
   | "plural";
 
@@ -82,7 +84,7 @@ function wrongPartOfDay(text: string, hour: number): boolean {
 }
 /** Four sides are not a reason: a kite has four sides too. */
 const FOUR_SIDED =
-  /^(parallelogram|rhombus|trapezium|kite|square|rectangle|rombus|trapesium|vlie\u00ebr|vierkant|reghoek)$/;
+  /^(parallelogram|rhombus|trapezium|kite|square|rectangle|ruit|trapesium|vlie\u00ebr|vierkant|reghoek)$/;
 
 export function faultsIn(
   text: string,
@@ -126,9 +128,23 @@ export function faultsIn(
   if (
     q.templateKey === "name-shape" &&
     FOUR_SIDED.test(q.answer) &&
-    !/parallel|ewewydig|equal|ewe lank|gelyke|corners|hoeke/i.test(text)
+    !/parallel|ewewydig|equal|ewe lan[kg]|gelyke|corners|hoeke/i.test(text)
   )
     faults.add("unfinished");
+  // "Square" stands next to "rectangle", and "cube" next to "prism": the reason must rule it out.
+  if (
+    /^(rectangle|reghoek|parallelogram|rectangular prism|reghoekige prisma)$/.test(q.answer) &&
+    /^name-/.test(q.templateKey) &&
+    !/\bnot\b|\bnie\b/.test(text)
+  )
+    faults.add("both");
+  // "How many hours": as many are counted as there are, and the hour of starting is none of them.
+  if (q.templateKey === "time-passed") {
+    const hours = /^\d+/.exec(q.answer)?.[0] ?? "0";
+    const counted = [...text.matchAll(/ (\d+)(?=[,.])/g)].map((x) => x[1]);
+    if (counted.length !== Number(hours) || (counted.length && counted.at(-1) !== hours))
+      faults.add("false");
+  }
   if (/comma|komma/i.test(text) && !/\d,\d/.test(`${q.prompt} ${q.answer}`)) faults.add("false");
   if (/hour hand is at|uurwyser is by/i.test(text) && (q.minute ?? 0) > 0) faults.add("false");
   if (q.templateKey === "time-24h" && /\b12:\d\d\b|\b00:\d\d\b/.test(`${q.prompt} ${q.answer}`))
@@ -137,4 +153,54 @@ export function faultsIn(
   if (!q.af && /(?<!\p{L})a [aeio]\p{L}/u.test(text) && !/(?<!\p{L})a one-/u.test(text))
     faults.add("plural");
   return [...faults];
+}
+
+/** Words that turn a question around, in both languages. */
+const TURNS =
+  /(?<!\p{L})(?:before|after|voor|ná|left(?= of)|right of|links|regs|sides?|corners?|sye|hoeke|angles?|longest|shortest|langste|kortste|bigger|smaller|groter|kleiner|days?|months?|dag|maand|mode|modus|median|mediaan|mean|gemiddelde|range|omvang|faces|edges|vertices|vlakke|rande|hoekpunte|square|triangle|rectangle|vierkant|driehoek|reghoek)(?!\p{L})/giu;
+/** Questions that talk about something the child must see. */
+const LOOKS =
+  /this (shape|angle|object|3-D|box)|the shape|circled|are there\?|coloured in|shaded|are these|marked part|just to the|flow diagram|the longest|the shortest|least to most|hierdie (vorm|hoek|voorwerp|3D|boks)|die vorm|omkring|is daar\?|ingekleur|gemerkte|net (links|regs)|vloeidiagram|die langste|die kortste|minste na meeste/i;
+const CHOOSE = /^(which|watter) [^\d"]*\?$/i;
+
+type Seen = { prompt: string; steps: { say: string; scene: { kind: string } }[] };
+/**
+ * Is an example about the same thing, and can the child see what it talks about? It looks only at
+ * what is on the screen, on purpose not at the rules example.ts picks its examples with.
+ */
+export function exampleFaults(
+  ex: Seen,
+  own: { templateKey: string; prompt: string; workedStep?: string },
+  why: string,
+): ("picture" | "choices" | "task")[] {
+  const faults: ("picture" | "choices" | "task")[] = [];
+  const [first, ...under] = ex.prompt.split("\n");
+  const drawn = ex.steps.some((s) => s.scene.kind !== "lines");
+  if (LOOKS.test(first) && !drawn) faults.push("picture");
+  if (
+    own.templateKey !== "calendar" &&
+    CHOOSE.test(first) &&
+    !LOOKS.test(first) &&
+    !drawn &&
+    !under.length
+  )
+    faults.push("choices");
+  const laws = own.templateKey === "number-properties" || own.templateKey === "expand-number";
+  const turns = (t: string) => [
+    ...new Set((t.split("\n")[0].match(TURNS) ?? []).map((x) => x.toLowerCase())),
+  ];
+  const signs = (t: string) =>
+    [...new Set(t.replace(/(^|[ (\n])−(?=\d)/g, "").match(/[+−×÷]/g) ?? [])].sort();
+  const same = (a: string[], b: string[]) => a.join() === b.join();
+  const names = own.templateKey === "solid-properties";
+  if (!names && !same(turns(ex.prompt), turns(own.prompt))) faults.push("task");
+  else if (names && turns(ex.prompt)[0] !== turns(own.prompt)[0]) faults.push("task");
+  else if (!laws && !same(signs(ex.prompt), signs(own.prompt))) faults.push("task");
+  // In a story the sign is in the reason: joining, taking away, equal groups or sharing.
+  else if (/story|word-problem|money/.test(own.templateKey)) {
+    const kind = (t: string) => t.split(/[.?:] /)[0].replace(/\d[\d \u00a0]*/g, "#");
+    const says = ex.steps.map((s) => s.say).join(" ");
+    if (kind(says).slice(0, 12) !== kind(why).slice(0, 12)) faults.push("task");
+  }
+  return faults;
 }

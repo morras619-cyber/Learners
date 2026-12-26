@@ -16,6 +16,8 @@ export type Card = {
   reply: string;
   /** In `order` only: said when the card is tapped too soon. */
   early?: string;
+  /** Shown as a tick or a cross once tapped: is this part true, does this one fit the sentence? */
+  mark?: "yes" | "no";
 };
 
 /** The one small thing to do in a step. */
@@ -27,12 +29,34 @@ export type Act = {
   cards: Card[];
 };
 
+/**
+ * "Use your clue": the child decides about each answer. Nothing here says which one is right, and
+ * no reply may depend on it.
+ */
+export type Judge = {
+  kind: "judge";
+  clue: string;
+  /** The question the answers belong to. */
+  about?: string;
+  items: { text: string; emoji?: string; hideText?: boolean }[];
+  buttons: { text: string; reply: string; keep?: boolean }[];
+  /** Said in front of the ones the child kept. */
+  kept: string;
+  /** Matching: tap one, then its partner. */
+  partners?: string[];
+  start?: string;
+  /** Said after the last answer: by how many the child kept. */
+  end?: { none?: string; one: string; many?: string };
+};
+
 export type WordStep = {
   say: string;
   /** Lines on the board; [square brackets] light up a part. */
   show?: string[];
   emoji?: string;
-  act?: Act;
+  /** The question's own hint, on the board. */
+  clue?: string;
+  act?: Act | Judge;
 };
 
 export type WordLesson = {
@@ -79,6 +103,13 @@ export const inOrder = (say: string, cards: Card[], frame?: string): WordStep =>
   say,
   act: { kind: "order", cards, ...(frame && { frame }) },
 });
+/** The same, with the small text still on the board. */
+export const atText = (text: string, say: string, cards: Card[]): WordStep => ({
+  ...inOrder(say, cards),
+  show: sentences(text),
+});
+/** One sentence on each line: a child can point at them. */
+export const sentences = (text: string) => text.split(/(?<=\.) /);
 export const tell = (say: string, ...show: string[]): WordStep => ({
   say,
   ...(show.length > 0 && { show }),
@@ -88,11 +119,11 @@ export const tell = (say: string, ...show: string[]): WordStep => ({
 export const soundOf = (q: Ask): string =>
   (
     /(?:with|met(?: die)?|jy|klank) -?(\p{L}{1,3})\?$/iu.exec(q.prompt)?.[1] ??
-    /die (\p{L}{1,3})-klank/iu.exec(q.prompt)?.[1] ??
+    /(?:die|the) (\p{L}{1,3})[- ](?:klank|sound)/iu.exec(q.prompt)?.[1] ??
     q.right[0] ??
     ""
   ).toLowerCase();
 
 /** "How does Ben feel?" and "Why does Ben run?" are both worked out from clues, but not alike. */
 export const asksFeeling = (q: Ask): boolean =>
-  /\b(feel|feels|feeling|felt|voel)\b/i.test(q.prompt);
+  /^(how|hoe)\b.*\b(feel|feels|feeling|felt|voel)\b/i.test(q.prompt);

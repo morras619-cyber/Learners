@@ -7,6 +7,8 @@
  *
  * Everything is drawn with plain HTML and SVG: no images or fonts to download.
  */
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { toLanguage } from "@/i18n/languages";
 import { placeShortOf } from "@/practice/place-names";
 import { useEffect, useRef, useState } from "react";
 import { messagesFor } from "@/i18n";
@@ -552,6 +554,8 @@ export function Tutor({
             )}
           </div>
         </div>
+        {/* This window covers the page's own notice. */}
+        <PrototypeBanner language={toLanguage(language)} compact />
       </div>
     </div>
   );

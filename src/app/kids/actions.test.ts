@@ -1,0 +1,30 @@
+/** The PIN page's own check: something that cannot be a PIN never uses up one of the child's tries. */
+import { beforeEach, expect, it, vi } from "vitest";
+
+vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
+vi.mock("@/lib/child-session", () => ({ getDeviceToken: async () => "device" }));
+vi.mock("@/lib/family-device", () => ({ childLogin: vi.fn(), endLearnerSession: vi.fn() }));
+
+import { childLogin } from "@/lib/family-device";
+import { pinLoginAction } from "./actions";
+
+const send = (pin?: string) => {
+  const form = new FormData();
+  if (pin !== undefined) form.set("pin", pin);
+  return pinLoginAction("child", undefined, form);
+};
+beforeEach(() => void vi.mocked(childLogin).mockReset());
+
+it.each([undefined, "", "12", "12345", "12a4", " 1234"])(
+  "%j does not use up a try",
+  async (pin) => {
+    expect(await send(pin)).toEqual({ message: "pinWrong" });
+    expect(childLogin).not.toHaveBeenCalled();
+  },
+);
+
+it("four numbers are checked", async () => {
+  vi.mocked(childLogin).mockResolvedValue({ ok: false, reason: "wrong_pin", triesLeft: 4 });
+  expect(await send("1234")).toEqual({ message: "pinWrong" });
+  expect(childLogin).toHaveBeenCalledWith({}, "device", "child", "1234");
+});

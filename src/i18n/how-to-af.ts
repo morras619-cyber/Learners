@@ -40,16 +40,17 @@ export const howToAf: HowToMessages = {
     farLeft: (n, from) => `${n} kom voor ${from}. Dus is ${n} die kleinste.`,
     yoursLine: (up) =>
       `Dink aan jou getalle op 'n lyn. Watter een lê die verste na ${up ? "links" : "regs"}?`,
-    say: (a, b, c) => `Tel van 0 af. Luister vir ${a}, ${b} en ${c}.`,
+    say: (a, b, c) => `Tel van 0 af. Wanneer sê jy ${a}, ${b} en ${c}?`,
     first: (n) => `Jy sê ${n} eerste. Dus is ${n} die kleinste.`,
     then: (n) => `Dan sê jy ${n}.`,
     last: (n) => `Jy sê ${n} laaste. Dus is ${n} die grootste.`,
-    sayAll: "Tel van 0 af. Luister vir jou getalle.",
+    sayAll: "Tel van 0 af. Wanneer sê jy jou getalle?",
     pairDigits: (a, x, b, y, up) =>
       `${a} het ${x} ${x === 1 ? "syfer" : "syfers"} en ${b} het ${y}. Dus is ${a} ${up ? "kleiner" : "groter"}.`,
     pairPlace: (place, x, y, a, first, up) =>
       `${first ? "Ewe veel syfers. Begin links." : "Begin links. Gaan aan totdat die syfers verskil."} ${place}: ${x} en ${y}. Dus is ${a} ${up ? "kleiner" : "groter"}.`,
-    yoursSay: "Probeer nou self. Tel, en luister vir jou getalle.",
+    yoursSay:
+      "Probeer nou self. Tel tot by jou getalle. Die een wat jy laaste sê, is die grootste.",
     bars: "Maak 'n staaf vir elke getal. 'n Groter getal het 'n langer staaf.",
     shortest: (n) => `Die staaf vir ${n} is die kortste. Dus is ${n} die kleinste.`,
     longest: (n) => `Die staaf vir ${n} is die langste. Dus is ${n} die grootste.`,
@@ -70,7 +71,7 @@ export const howToAf: HowToMessages = {
     after: "Net ná beteken die volgende getal wat jy sê.",
     runAfter: (run, n) => `Begin 'n bietjie voor ${n}. Tel: ${run}.`,
     isAfter: (n, a) => `Wat sê jy volgende? ${a}. Dus kom ${a} net ná ${n}.`,
-    yoursAfter: "Probeer nou self. Begin 'n bietjie voor jou getal. Wat sê jy volgende?",
+    yoursAfter: "Probeer nou self. Tel tot by jou getal. Wat sê jy net daarna?",
     before: "Net voor beteken een getal terug.",
     runBefore: (run, n) => `Tel tot by ${n} en stop: ${run}.`,
     isBefore: (n, a) => `Wat het jy net voor ${n} gesê? ${a}.`,
@@ -113,7 +114,7 @@ export const howToAf: HowToMessages = {
     yoursAllTens: "Probeer nou self. Tel al die tiene in jou getal. Moenie by 9 tiene stop nie.",
     lineTens: (n) => `Begin by ${n}. Elke sprong is 10.`,
     runTens: (k, t, run) =>
-      `${k} is ${count(t, "tien", "tiene")}, so maak ${count(t, "sprong", "spronge")}: ${run}.`,
+      `${k} is ${count(t, "tien", "tiene")}. Maak dus ${count(t, "sprong", "spronge")}: ${run}.`,
   },
 
   sum: {
@@ -222,7 +223,7 @@ export const howToAf: HowToMessages = {
     lists: (p, ps, q, qs, d) =>
       `Tel in ${p}'${p === "2" ? "s" : "e"}: ${ps}. Tel in ${q}'e: ${qs}. Albei kom by ${d} uit.`,
     times: (from, to, k) =>
-      `${from} × ${k} = ${to}. Elke stuk word in ${k} gesny, so daar is ${k} keer soveel. Doen ook bo × ${k}.`,
+      `${from} × ${k} = ${to}. Elke stuk word in ${k} gesny. Dus is daar ${k} keer soveel. Maal die boonste getal ook met ${k}.`,
     tops: (s, add) =>
       `Die onderste getalle is nou dieselfde. ${add ? "Tel net die boonstes bymekaar" : "Trek net die boonstes af"}: ${s}.`,
     yoursLists:
@@ -307,9 +308,9 @@ export const howToAf: HowToMessages = {
     shareWhy: (r, who) =>
       `Elke rondte gee vir elke ${who.one} 1. ${r} rondtes beteken dus ${r} vir elke ${who.one}.`,
     shareCheck: (s) => `Kontroleer: gee alles terug. ${s}.`,
-    yoursShare: "Nou jou storie. Hoeveel gebruik een rondte? Hoeveel rondtes kan jy maak?",
+    yoursShare: "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes kan jy maak?",
     yoursLeft:
-      "Nou jou storie. Hoeveel gebruik een rondte? Hoeveel rondtes? Nie genoeg vir nog een nie? Stop: dit is wat oorbly.",
+      "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes? Te min vir nog een? Stop: dit is wat oorbly.",
     upFrom: (part, whole) => `Begin by die ${part} wat weg is. Hoe ver is dit tot by ${whole}?`,
     onFrom: (a, b) => `Begin by ${a}. Ons moet ${b} verder gaan.`,
     jumpTo: (k, to) => `Spring ${k}. Jy land op ${to}.`,

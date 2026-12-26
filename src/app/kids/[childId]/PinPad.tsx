@@ -37,7 +37,7 @@ export function PinPad({
   }
 
   return (
-    <div className="flex w-full flex-col items-center gap-4">
+    <div className={`flex w-full flex-col items-center ${sketch ? "gap-2" : "gap-4"}`}>
       <div className="flex gap-3" aria-label={t.pinTyped(digits.length)} role="status">
         {[0, 1, 2, 3].map((i) => (
           <span
