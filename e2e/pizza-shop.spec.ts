@@ -4,16 +4,11 @@
  * answer, and the kitchen opens once the child has answered. The game frame cannot reach the
  * network itself; only the page around it talks to the server.
  */
-import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.use({ actionTimeout: 15_000 });
 test.beforeEach(({ page }) => freshVisitor(page));
-test.beforeAll(() => {
-  // The game is built from the audited archive, as the test environment does.
-  execFileSync("python3", ["../scripts/prepare-pizza-preview.py"], { cwd: "mobile" });
-});
 
 test("a child plays an order in the Pizza Shop with the server's question and help", async ({
   page,

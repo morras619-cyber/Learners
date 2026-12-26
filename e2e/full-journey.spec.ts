@@ -226,7 +226,9 @@ test("Hanna's topic rests after the request: the Exam Centre does not test it", 
   await page.goto("/kids/exams/MATH");
   await expect(page.getByRole("checkbox").first()).toBeVisible();
   // Asked for a grown-up less than 14 days ago, so fractions rest; everything else is open.
-  await expect(page.getByRole("checkbox", { name: /Decimal fractions/ })).toBeVisible();
-  await expect(page.getByRole("checkbox", { name: /Common fractions/ })).toHaveCount(0);
+  // One term is open at a time, so closed terms count too.
+  const topic = (name: RegExp) => page.getByRole("checkbox", { name, includeHidden: true });
+  expect(await topic(/Decimal fractions/).count()).toBeGreaterThan(0);
+  await expect(topic(/Common fractions/)).toHaveCount(0);
   await shot(page, "hold-exam-centre");
 });
