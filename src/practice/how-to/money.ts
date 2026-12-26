@@ -35,7 +35,8 @@ export function howToMoney(s: Setting): HowTo | null {
   const box = words2(s).box;
   const cost = ownA + ownB;
   // As much money as in the child's story, at most R200.
-  const paid = change ? Math.min(200, ownPaid) : null;
+  // R5 leaves no room for another story: two prices, and change. So R10.
+  const paid = change ? Math.min(200, Math.max(10, ownPaid)) : null;
   const picked = search(() => {
     const top = paid ? paid - 2 : cost <= 20 ? 18 : Math.min(99, cost + 10);
     const least = cost <= 20 ? 2 : 11;

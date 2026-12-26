@@ -128,6 +128,14 @@ export const beginEn = {
     "Look at the sides first. How many are there? Are they all equally long?",
     "Then look at the corners. Does the corner of a page fit into each one?",
   ],
+  factor: [
+    "A factor goes into the number exactly, with nothing left over.",
+    "Try each choice. Can you make equal groups of it, with nothing left over?",
+  ],
+  triangleArea: [
+    "Draw a rectangle round the triangle, with the same base and the same height.",
+    "The triangle covers half of that rectangle. Work out the rectangle first, then take half.",
+  ],
   volume: [
     "Volume tells how many small cubes fill the box. Lay the bottom layer: length × width.",
     "The height tells how many layers there are. Count the cubes in all the layers.",

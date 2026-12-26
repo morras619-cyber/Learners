@@ -101,6 +101,8 @@ const BEGIN: Record<string, (q: Q) => string[] | null> = {
   ],
   "name-shape": ({ b }) => b.square,
   volume: ({ b }) => b.volume,
+  "factor-of": ({ b }) => b.factor,
+  "area-formula": ({ prompt, b }) => (/triangle|driehoek/i.test(prompt) ? b.triangleArea : null),
   "solid-properties": ({ prompt, visual, m: { mq }, b }) => {
     if (visual?.kind !== "solid") return null;
     const name = mq.solidName[visual.solid];

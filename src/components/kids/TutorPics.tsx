@@ -1037,6 +1037,8 @@ function Chart({
   const { mark } = pic;
   const later = (p: number) =>
     mark?.on === "later" && pic.highlight !== undefined && p < pic.highlight;
+  // Four numbers or more: a little lower (still a 48px target), so the last step fits a phone.
+  const height = pic.numbers.length > 3 ? "h-12" : "h-14";
   return (
     <div className="w-full">
       <div className="relative flex w-full justify-center gap-1">
@@ -1048,7 +1050,7 @@ function Chart({
             return (
               <span
                 key={r}
-                className={`flex h-14 items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
+                className={`flex ${height} items-center justify-center font-extrabold ${text} ${lit ? "bg-yellow-200" : "bg-white"}`}
               >
                 {byDigit && lit && spots ? (
                   <Spot spots={spots} i={r}>

@@ -127,6 +127,14 @@ export const beginAf: BeginMessages = {
     "Kyk eers na die sye. Hoeveel is daar? Is hulle almal ewe lank?",
     "Kyk dan na die hoeke. Pas die hoek van 'n bladsy in elkeen?",
   ],
+  factor: [
+    "'n Faktor pas presies in die getal, met niks oor nie.",
+    "Probeer elke keuse. Kan jy gelyke groepe daarvan maak, met niks oor nie?",
+  ],
+  triangleArea: [
+    "Teken 'n reghoek om die driehoek, met dieselfde basis en dieselfde hoogte.",
+    "Die driehoek bedek die helfte van daardie reghoek. Bereken eers die reghoek en neem dan die helfte.",
+  ],
   volume: [
     "Volume sê hoeveel klein kubusse die boks vol maak. Pak die onderste laag: lengte × breedte.",
     "Die hoogte sê hoeveel lae daar is. Tel die kubusse in al die lae.",

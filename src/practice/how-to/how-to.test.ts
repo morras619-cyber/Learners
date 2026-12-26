@@ -74,6 +74,68 @@ function* lessons(kind: string, lang: "en" | "af", times: number) {
 const both = (x: HowTo) => [x.steps, x.another];
 const said = (steps: Step[]) => steps.map((s) => plain(s.say)).join("\n");
 
+describe("small sums always find an example", () => {
+  it("every sum up to 20, both ways, that a Grade 1 or 2 child can get", () => {
+    const none: string[] = [];
+    for (const grade of [1, 2])
+      for (let x = 1; x <= 20; x++)
+        for (let y = 1; y <= 20; y++)
+          for (const add of [true, false]) {
+            const answer = add ? x + y : x - y;
+            if (answer < 1 || answer > 20 || x + y < 4) continue;
+            const row = { grade, templateKey: "add-subtract-within", params: { max: 20 } };
+            const own = {
+              type: "multiple_choice",
+              prompt: `${x} ${add ? "+" : "−"} ${y} = □`,
+              choices: [],
+              answer: String(answer),
+              facts: { kind: "none" },
+            };
+            if (!lessonFor(own as unknown as GeneratedQuestion, row, "en", x * 100 + y))
+              none.push(`Grade ${grade}: ${own.prompt}`);
+          }
+    expect(none).toEqual([]);
+  });
+});
+
+describe("the search has room: found by trying every kind (26 December 2026)", () => {
+  const none = (kind: string, grade: number, max: number, asked: [string, string][]) =>
+    asked.filter(([prompt, answer], i) => {
+      const own = { type: "number", prompt, answer, facts: { kind: "none" } };
+      const row = { grade, templateKey: kind, params: { max } };
+      return !lessonFor(own as unknown as GeneratedQuestion, row, "en", i + 1);
+    });
+  it("sums that just pass a hundred", () => {
+    const asked: [string, string][] = [];
+    for (const total of [201, 203, 208, 304, 309])
+      for (let y = 11; y < total - 10; y++)
+        if (y % 10 && (total - y) % 10) asked.push([`${total - y} + ${y} = □`, String(total)]);
+    expect(asked.length).toBeGreaterThan(100);
+    expect(none("add-subtract-within", 3, 400, asked)).toEqual([]);
+  });
+  it("comparing under a low limit", () => {
+    const asked: [string, string][] = [];
+    for (let a = 101; a < 400; a += 7)
+      for (let b = 104; b < 400; b += 31)
+        if (a !== b) asked.push([messagesFor("en").mq.whichSign(f(a), f(b)), a > b ? ">" : "<"]);
+    expect(none("compare-symbol", 3, 400, asked)).toEqual([]);
+  });
+  it("change from R5", () => {
+    const asked = [
+      [1, 1, 3],
+      [1, 2, 2],
+      [2, 1, 2],
+      [2, 2, 1],
+      [1, 3, 1],
+      [3, 1, 1],
+    ].map(([a, b, left]): [string, string] => [
+      `You buy a pen for R${a} and a pie for R${b}. You pay with R5. How many rand change do you get?`,
+      String(left),
+    ]);
+    expect(none("money", 1, 20, asked)).toEqual([]);
+  });
+});
+
 describe("the words", () => {
   it("English and Afrikaans have the same shape, with nothing empty", () => {
     const shape = (x: unknown): unknown =>
