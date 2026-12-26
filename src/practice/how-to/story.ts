@@ -8,6 +8,9 @@ import type { DoStep } from "./act";
 import { biggest, f, jumps, line, lines, numbersIn, say, search, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { bothKnown } from "./kit-2";
+import { words6 } from "./kit-6";
+import { howToDivide } from "./divide";
+import { howToMultiply } from "./multiply";
 
 type Op = "+" | "−" | "×" | "÷";
 const OPS: Op[] = ["+", "−", "×", "÷"];
@@ -24,7 +27,7 @@ function readStory(s: Setting): { op: Op; signs: boolean } | null {
 /** Both parts of the child's × or ÷ are at most 10: groups can be drawn, and tables are enough. */
 function fitsTables(s: Setting, op: "×" | "÷"): boolean {
   const [a, b] = numbersIn(s.own.prompt);
-  return op === "×" ? a <= 10 && b <= 10 : b <= 10 && a / b <= 10;
+  return op === "×" ? a <= 10 && b <= 10 : b <= 10 && Math.floor(a / b) <= 10;
 }
 
 /** Two numbers of the story under each other: on one line "15 5" reads as one number. */
@@ -51,6 +54,47 @@ function jumpAll(h: Setting["h"]["story"], k: number, stops: number[], hide = fa
   ];
 }
 
+/** Beyond the times tables: which sum it is, and then the lesson for that sum. */
+function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
+  const { m, rng } = s;
+  const w = words6(s).story;
+  const [a, b] = numbersIn(s.own.prompt);
+  const own = { ...s.own, prompt: `${f(a)} ${op} ${f(b)} = □` };
+  const most = Math.max(biggest(s.params, 20), a, b, numbersIn(s.own.answer)[0]);
+  const x = search(() => {
+    const made = (op === "×" ? howToMultiply : howToDivide)({ ...s, own, params: null });
+    return made && made.steps.length < 7 && numbersIn(made.answer)[0] <= most ? made : null;
+    // Each try is a whole lesson: a few are enough, or the page would have to wait.
+  }, 6);
+  if (!x) return null;
+  const [p, q] = numbersIn(x.prompt);
+  const money = /R\d/.test(s.own.prompt);
+  const sum = `${f(p)} ${op} ${f(q)}`;
+  const thing = pick(rng, m.mq.storyThings);
+  const prompt =
+    op === "×"
+      ? money
+        ? m.mq.storyTimesMoney(pick(rng, m.mq.names), f(p), f(q))
+        : m.mq.storyTimes(f(p), f(q), thing)
+      : money
+        ? m.mq.storyShareMoney(f(p), f(q))
+        : m.mq.storyShare(f(p), thing, f(q));
+  const first =
+    op === "×"
+      ? w.times(f(p), money ? `R${f(q)}` : f(q), sum)
+      : w.share(
+          money ? `R${f(p)}` : f(p),
+          f(q),
+          (money ? s.h.story.friends : s.h.story.children).many,
+          sum,
+        );
+  return {
+    ...x,
+    prompt,
+    steps: [say(first, line(sum)), ...x.steps.slice(0, -1), say(w.yours)],
+  };
+}
+
 export function howToStory(s: Setting): HowTo | null {
   const { m, rng } = s;
   const story = readStory(s);
@@ -59,9 +103,7 @@ export function howToStory(s: Setting): HowTo | null {
   const { op, signs } = story;
   const params = s.params as Params;
   const max = biggest(s.params, 20);
-  // A small picture shows what a × or ÷ story means, not how to work out 247 ÷ 19. Beyond the
-  // times tables the template's own lesson stays (a real method is still to be written).
-  if ((op === "×" || op === "÷") && !fitsTables(s, op)) return null;
+  if ((op === "×" || op === "÷") && !fitsTables(s, op)) return bigStory(s, op);
   const money = /R\d/.test(s.own.prompt);
   const who = pick(rng, m.mq.names);
   const thing = pick(rng, m.mq.storyThings);
@@ -72,7 +114,7 @@ export function howToStory(s: Setting): HowTo | null {
     const top = Math.min(18, max);
     const got = search(() => {
       const whole = randomInt(rng, Math.max(3, Math.min(11, top - 4)), top);
-      const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - (op === "+" ? 2 : 1)));
+      const part = randomInt(rng, 2, Math.min(op === "+" ? 12 : 9, whole - 1));
       const other = whole - part;
       if ((other < 2 || other === part) && max > 5) return null; // 12 − 6 = 6: which 6 is it?
       // Adding on is easiest from the bigger part.
@@ -148,7 +190,12 @@ export function howToStory(s: Setting): HowTo | null {
     };
   }
 
-  const cap = Math.min(20, params?.groupMax ?? max, max);
+  // Up to 5, "4 shared between 2" is the only one of its kind: then 6 (7 with 1 left) is allowed.
+  const [ownN, ownK] = numbersIn(s.own.prompt);
+  const cap = Math.max(
+    op === "÷" && ownN % ownK ? 7 : 6,
+    Math.min(20, params?.groupMax ?? max, max),
+  );
   if (op === "×") {
     const sizes = (params?.tables ?? [2, 3, 4, 5]).filter((t) => t <= 5 && 2 * t <= cap);
     const make = (equal: boolean) => () => {
@@ -186,13 +233,15 @@ export function howToStory(s: Setting): HowTo | null {
     (d) => d >= 2 && d <= 5 && 2 * d <= cap,
   );
   // Things left over only if the child has them too.
-  const [ownThings, ownKids] = numbersIn(s.own.prompt);
-  const hasLeft = ownThings % ownKids > 0;
+  const hasLeft = ownN % ownK > 0;
   const make = (equal: boolean) => () => {
     const k = pick(rng, kids.length ? kids : [2]);
+    // "2 children" is not the place to read the answer 2.
+    if (k !== ownK && !notOwn(k)) return null;
     const r = randomInt(rng, 2, Math.max(2, Math.min(5, Math.floor(cap / k))));
     const left = hasLeft ? randomInt(rng, 1, k - 1) : 0;
-    if (left && !notOwn(left)) return null;
+    // Two children can only have 1 left over, whatever the answer is.
+    if (left && k > 2 && !notOwn(left)) return null;
     return k * r + left <= cap && (equal || k !== r) && notOwn(r) ? { k, r, left } : null;
   };
   const got = search(make(false)) ?? search(make(true));

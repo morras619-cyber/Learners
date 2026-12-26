@@ -7,17 +7,18 @@ import Link from "next/link";
 import { WorkCard } from "@/components/parent/ParentCharts";
 import { ParentBody } from "@/components/parent/ParentPage";
 import type { ParentProgress } from "@/dashboard/parent-progress";
-import { dashboardStory, judgedTitles, saidToNeed } from "@/dashboard/parent-story";
+import { dashboardStory, judgedTitles, saidOnDashboard } from "@/dashboard/parent-story";
 import { countedIn, filterProgress, type ProgressFilter } from "@/dashboard/progress-filter";
 import type { ReadyCard } from "@/exams/ready";
 import type { Readiness } from "@/exams/readiness";
-import { parentWords } from "@/i18n/parent";
+import { stillToDo } from "@/i18n/parent/still-to-do";
 import { storyWords } from "@/i18n/parent/story";
 import { todayInSA } from "@/lib/calendar";
 import { periodWords } from "../week/period-words";
 import { shortDate } from "./calm-words";
 import { filterWords } from "./filter-words";
 import { overviewWords } from "./overview-words";
+import type { ReportTerm } from "@/lib/school-calendar";
 import {
   DraftNote,
   EVERYTHING,
@@ -38,8 +39,8 @@ import {
 } from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
-type Test = Pick<ReadyCard, "eventId" | "title" | "kind" | "day" | "subjectName" | "ready"> & {
-  topics: readonly { readiness: Readiness }[];
+type Test = Pick<ReadyCard, "eventId" | "title" | "kind" | "day" | "subjectName"> & {
+  topics: readonly { title: string; readiness: Readiness }[];
 };
 
 /** The nearest tests of this child, each leading to its own "Ready for Friday?" page. */
@@ -54,13 +55,6 @@ function ComingUp({
 }) {
   const o = overviewWords(p.language);
   const date = (day: string) => shortDate(new Date(`${day}T12:00:00Z`), p.language);
-  // One topic says its own word: "0 of 1 topics ready" would sound worse than "Nearly there".
-  const howReady = (t: Test) =>
-    t.topics.length === 0
-      ? o.noTopics
-      : t.topics.length === 1
-        ? parentWords(p.language).ready.words[t.topics[0].readiness]
-        : o.ready(t.ready, t.topics.length);
   return (
     <section aria-labelledby="coming" data-testid="coming-up" className={card}>
       <div>
@@ -80,7 +74,8 @@ function ComingUp({
                 <strong className="text-blue-700 underline">{t.title}</strong> · {t.subjectName}
               </span>
               <span className="text-zinc-700">
-                {(t.kind === "exam" ? o.exam : o.test)(date(t.day))} · {howReady(t)}
+                {(t.kind === "exam" ? o.exam : o.test)(date(t.day))}
+                {stillToDo(t.topics, p.language) && ` · ${stillToDo(t.topics, p.language)}`}
               </span>
             </Link>
           </li>
@@ -94,6 +89,7 @@ export function ProgressView({
   p: all,
   filter = EVERYTHING,
   today = "",
+  term = null,
   family,
   tests = [],
 }: {
@@ -101,10 +97,11 @@ export function ProgressView({
   filter?: ProgressFilter;
   /** "YYYY-MM-DD" in South Africa: needed only for a period. */
   today?: string;
+  term?: ReportTerm | null;
   family?: FamilyChild[];
   tests?: Test[];
 }) {
-  const p = filterProgress(all, filter, today);
+  const p = filterProgress(all, filter, today, term);
   const fw = filterWords(p.language);
   const w = progressWords(p.language);
   const o = overviewWords(p.language);
@@ -127,9 +124,7 @@ export function ProgressView({
   const month = filter.period === "month";
   const now = today || todayInSA();
   const { work, h, last } = dashboardStory(p, now, month ? "month" : "week");
-  // Said once on the page: beside the bars, or else under "Where things stand now".
-  const needs = p.subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
-  const said = [...saidToNeed(h, all), ...needs.slice(0, 2).map((x) => x.title)];
+  const said = saidOnDashboard(p, h, all);
   // Before the first work there is no week to show.
   const started = [all.subjects, all.tests, all.work, all.improved].some((x) => x.length > 0);
   const story = storyWords(p.language);
@@ -149,10 +144,10 @@ export function ProgressView({
         <section className={card} data-testid="plain-answer">
           <PlainAnswer p={all} counts={false} />
           {allSubjects && <p className="text-sm text-zinc-700">{allSubjects}</p>}
-          {urgent ? <WhatYouCanDo p={p} level={2} /> : <YouLine p={p} idea />}
+          {urgent ? <WhatYouCanDo p={p} level={2} /> : <YouLine p={p} />}
           <NextLine p={p} said={said} />
         </section>
-        <ProgressChoice p={all} filter={filter} page="progress" />
+        <ProgressChoice p={all} filter={filter} term={term} page="progress" />
         <div className="grid items-start gap-4 md:grid-cols-2">
           {started && (
             <div className="min-w-0 md:row-span-2">
@@ -184,7 +179,7 @@ export function ProgressView({
           {started && (
             <SeenChart
               p={p}
-              counted={countedIn(p, filter.period, now)}
+              counted={countedIn(p, filter.period, now, term)}
               before={all}
               period={filter.period !== "all"}
               none={filtered ? fw.improvedNone : w.improvedNone}

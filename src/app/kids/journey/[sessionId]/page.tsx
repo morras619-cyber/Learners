@@ -5,7 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { Buddy } from "@/components/kids/Buddy";
 import { Visual } from "@/components/kids/Visual";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
@@ -68,7 +68,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   if (!getConfig().teachingEngine) notFound();
   const { sessionId } = await params;
   // Only this child's own sittings; anything else is "not found".
-  const view = await sittingWithEnd(getDb(), learner.id, sessionId);
+  const view = await sittingWithEnd(getLearnerDb(), learner.id, sessionId);
   if (!view) notFound();
   // The lesson's own skill: the journey's, or the earlier skill of a v4.4 step back.
   if (view.lesson && view.lessonSkillId)
@@ -79,12 +79,12 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
   const language = toLanguage(learner.language);
   const buddy = buddyOf(learner);
   const topic = await topicForLearner(
-    getDb(),
+    getLearnerDb(),
     view.topicId,
     learnerOptions(learner, getConfig().allowDraftContent),
   );
   // LE1.09: no XP beside the questions in the new experience.
-  const xp = rewardsHidden() ? null : await totalXp(getDb(), learner.id);
+  const xp = rewardsHidden() ? null : await totalXp(getLearnerDb(), learner.id);
   const topicHref = `/kids/topics/${view.topicId}`;
   // A-B51-3 (G7): a sitting the child stopped today: back to the topic, nothing to answer.
   if (view.stopped) redirect(topicHref);

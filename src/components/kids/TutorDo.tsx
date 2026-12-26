@@ -18,14 +18,22 @@ import { messagesFor } from "@/i18n";
 import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { placeShortOf } from "@/practice/place-names";
-import { actsFor, pictureOf, type DoStep, type HandsOn, type Pic } from "@/practice/how-to/act";
+import {
+  actsFor,
+  asksIn,
+  pictureOf,
+  type DoStep,
+  type HandsOn,
+  type Pic,
+} from "@/practice/how-to/act";
 import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
 import { askWords, describePic, replyWords } from "./lesson-words";
 import type { TutorBuddy } from "./Tutor";
 import { FitPicture } from "./FitPicture";
-import { AnswerKeys, Picture } from "./TutorPics";
+import { AnswerKeys, Hand, Picture } from "./TutorPics";
 import { OwnPicture } from "./OwnPicture";
+import { ReadToMe } from "./ReadToMe";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
@@ -90,9 +98,10 @@ export function TutorDo(props: Props) {
   const steps = second && another ? another : props.steps;
   const yours = another !== undefined && !props.example;
   const acts = useMemo(
-    // The second way works out the same example: its answers are known, so it only acts out.
-    () => actsFor(steps, grade, { ask: handsOn.ask && !second, yours }),
-    [steps, grade, handsOn.ask, second, yours],
+    // The second way works out the same example: its result is known, so only the choices on the
+    // way are asked there (asksIn).
+    () => actsFor(steps, grade, { ask: asksIn(handsOn, second), yours }),
+    [steps, grade, handsOn, second, yours],
   );
   const [i, setI] = useState(0);
   const [done, setDone] = useState<number[]>([]);
@@ -297,6 +306,7 @@ export function TutorDo(props: Props) {
               )}
             </div>
           </div>
+          <ReadToMe text={say} language={language} part="lesson" />
 
           <div
             key={`${second}-${i}`}
@@ -406,8 +416,9 @@ export function TutorDo(props: Props) {
                   ref={nextRef}
                   type="button"
                   onClick={() => onClose(mine ? step.say : undefined)}
-                  className={`${BTN_DONE} ${SHORT_BUTTON} flex-1 px-2! whitespace-nowrap`}
+                  className={`${BTN_DONE} ${SHORT_BUTTON} relative flex-1 px-2! whitespace-nowrap`}
                 >
+                  {young && <Hand />}
                   {ui.done}
                 </button>
               </>
@@ -438,8 +449,10 @@ export function TutorDo(props: Props) {
                     ref={nextRef}
                     type="button"
                     onClick={() => go(i + 1)}
-                    className={`${BTN_PRIMARY} ${SHORT_BUTTON} whitespace-nowrap`}
+                    className={`${BTN_PRIMARY} ${SHORT_BUTTON} relative whitespace-nowrap`}
                   >
+                    {/* Grades 1 to 3: the hand always shows where to tap, with nothing to read. */}
+                    {young && <Hand />}
                     {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
                   </button>
                 )}

@@ -15,6 +15,7 @@ const {
   storyText,
   asks,
   asksParent,
+  showsNext,
   nextText,
   shortDay,
   stepsOf,
@@ -396,10 +397,13 @@ export function Answer({ d }) {
           <Asks d={d} />
         </View>
       )}
-      <View style={s.under}>
-        <T kind="h3">{w.progress.nextTitle}</T>
-        <T>{nextText(d.next, d.child.nickname, w, lang)}</T>
-      </View>
+      {showsNext(d) && (
+        <View style={s.under}>
+          <T kind="h3">{w.progress.nextTitle}</T>
+          <T>{nextText(d.next, d.child.nickname, w, lang)}</T>
+          {d.next.why ? <T kind="small">{d.next.why}</T> : null}
+        </View>
+      )}
     </Card>
   );
 }
@@ -423,7 +427,7 @@ export function StatusBar({ bar, soFar }) {
   );
 }
 /** Answers alone and answers with help, one bar each on the same scale. */
-export function AnswerBars({ answers, short = false }) {
+export function AnswerBars({ answers }) {
   const { w } = useParent();
   const p = w.progress;
   return (
@@ -447,7 +451,7 @@ export function AnswerBars({ answers, short = false }) {
           )}
         </View>
       ))}
-      {answers.after && !short ? <T>{answers.after}</T> : null}
+      {answers.after ? <T>{answers.after}</T> : null}
       {answers.note ? <T kind="small">{answers.note}</T> : null}
     </View>
   );
@@ -506,6 +510,7 @@ export function WhatNext({ d, withYou = false }) {
     <Card title={w.progress.nextTitle}>
       <ForAll d={d} />
       <T>{nextText(d.next, d.child.nickname, w, lang)}</T>
+      {d.next.why ? <T kind="small">{d.next.why}</T> : null}
       {withYou && (
         <View testID="msg-you" style={s.under}>
           <T kind="h2">{w.progress.youTitle}</T>

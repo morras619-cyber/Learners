@@ -3,6 +3,7 @@ import type { ReadyCard as Card } from "@/exams/ready";
 import { dayName, type Readiness } from "@/exams/readiness";
 import type { Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
+import { stillToDo } from "@/i18n/parent/still-to-do";
 
 /** Colours a parent can read at a glance; the word is always written too (never colour only). */
 const TONE: Record<Readiness, string> = {
@@ -36,6 +37,7 @@ export function ReadyCard({
     card.day === today
       ? t.isToday(card.child.nickname, card.kind)
       : t.readyFor(card.child.nickname, dayName(card.day, today, language));
+  const left = stillToDo(card.topics, language);
   if (short)
     return (
       <Link
@@ -46,13 +48,7 @@ export function ReadyCard({
         <span className="text-base text-zinc-700">
           {card.title} · {card.subjectName}
         </span>
-        <span className="text-base text-zinc-700">
-          {card.topics.length === 0
-            ? t.noTopics
-            : card.topics.length === 1
-              ? t.words[card.topics[0].readiness]
-              : t.count(card.ready, card.topics.length)}
-        </span>
+        {left && <span className="text-base text-zinc-700">{left}</span>}
       </Link>
     );
   return (

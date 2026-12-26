@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileSubject } from "@/lib/mobile-curriculum";
@@ -13,7 +13,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/mobile/v1/su
   const code = Code.safeParse((await ctx.params).code);
   if (!code.success) return mobileJson({ error: "not_found" }, 404);
   const body = await mobileSubject(
-    getDb(),
+    getLearnerDb(),
     auth.session.learner,
     code.data,
     getConfig().allowDraftContent,

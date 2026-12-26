@@ -49,6 +49,12 @@ export const howTo6Af: HowTo6Messages = {
       "Nou jy. Skryf eenhede onder eenhede. Werk van die eenhede af na links, een plek op 'n slag.",
   },
 
+  story: {
+    times: (a, b, sum) => `${a} gelyke groepe van ${b}. Dit is ${sum}.`,
+    share: (n, k, who, sum) => `${n} gelykop tussen ${k} ${who} gedeel. Dit is ${sum}.`,
+    yours: "Jou storie: watter som is dit? Skryf dit neer. Werk dan in maklike dele.",
+  },
+
   multiply: {
     altGrid: (a, b) => `'n Blok vir ${a} × ${b}, in kleiner blokke gesny.`,
     split: (a, as, b) =>
@@ -77,6 +83,10 @@ export const howTo6Af: HowTo6Messages = {
     tooMuch: "Dan sou dit honderde wees. Ons het tiene.",
     tensAre: (n, all) => `${n} tiene is ${all}.`,
     so: (sum) => `Dus is ${sum}.`,
+    tensTens: (b, n, sum) => `${b} is ${n} × 10. Dus eers ${sum}, en dan 10 keer soveel.`,
+    tensMore: (last, whole) => `Nou 10 keer soveel: ${last}. Dus ${whole}.`,
+    tensTable: (table, sum) => `Nog 'n manier: ${table}. Dus ${sum}, en dit moet nog × 10.`,
+    yoursTensTens: "Nou jy. Gebruik eers jou tafel. Hoeveel keer moet dit daarna nog × 10?",
     yoursTens:
       "Hoeveel tiene is in jou getal? Gebruik die maaltafel daarmee. Sê dit dan weer as tiene.",
 
@@ -107,6 +117,14 @@ export const howTo6Af: HowTo6Messages = {
       "Skryf jou getalle in kolomme. Maal syfer vir syfer, van regs na links. Hou die tiene bo.",
     yoursColumns:
       "Maal eers met jou eenhede. Wat is die volgende syfer werd? Hoeveel nulle skryf jy dan eers?",
+  },
+
+  moving: {
+    which: "Watter getal is dit nou?",
+    filled: (n) => `'n 0 vul elke leë plek. Nou staan daar ${n}.`,
+    gone: (n) => `Die nulle het verby die eenhede uitgeskuif. Nou staan daar ${n}.`,
+    needZeros: "Sonder 'n 0 in elke leë plek sien niemand dat die syfers geskuif het nie.",
+    countZeros: "Kyk weer na die tabel. In watter kolom staan elke syfer?",
   },
 
   divide: {

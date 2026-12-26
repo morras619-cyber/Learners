@@ -17,8 +17,8 @@ const EN = {
   laterNone: "After a break, with no practice of it in between: nothing to see yet.",
   unsure: (n: number) =>
     n === 1
-      ? "For 1 answer we do not know if there was help, so it is under “With help”."
-      : `For ${n} answers we do not know if there was help, so they are under “With help”.`,
+      ? "For 1 answer we do not know if there was help, so it is under “With help or seen before”."
+      : `For ${n} answers we do not know if there was help, so they are under “With help or seen before”.`,
   transfer: "In a new kind of task: Wraggies cannot see this yet.",
   school: "School results: Wraggies has none.",
 };
@@ -30,8 +30,8 @@ const AF: typeof EN = {
   laterNone: "Ná 'n blaaskans, sonder om dit intussen te oefen: nog niks te sien nie.",
   unsure: (n) =>
     n === 1
-      ? "By 1 antwoord weet ons nie of daar hulp was nie, so dit is onder “Met hulp”."
-      : `By ${n} antwoorde weet ons nie of daar hulp was nie, so hulle is onder “Met hulp”.`,
+      ? "By 1 antwoord weet ons nie of daar hulp was nie, so dit is onder “Met hulp of voorheen gesien”."
+      : `By ${n} antwoorde weet ons nie of daar hulp was nie, so hulle is onder “Met hulp of voorheen gesien”.`,
   transfer: "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie.",
   school: "Skoolpunte: Wraggies het geen nie.",
 };

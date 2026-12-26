@@ -15,6 +15,7 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import { questionCalmFor } from "@/i18n/question-calm";
 import {
   actsFor,
+  asksIn,
   blocksOf,
   type Act,
   type Blocks,
@@ -172,8 +173,9 @@ export function phoneLesson(
     };
   };
   const way = (steps: DoStep[], second: boolean): PhoneStep[] => {
-    // The second way works out the same example: its answers are known, so it only acts out.
-    const acts = actsFor(steps, grade, { ask: x.handsOn.ask && !second, yours });
+    // The second way works out the same example: its result is known, so only the choices on the
+    // way are asked there (asksIn).
+    const acts = actsFor(steps, grade, { ask: asksIn(x.handsOn, second), yours });
     const first = acts.findIndex((a) => a && a.kind !== "look");
     return steps.map((step, i) => {
       const act = acts[i];

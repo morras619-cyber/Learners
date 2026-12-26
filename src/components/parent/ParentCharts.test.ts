@@ -40,8 +40,8 @@ describe("the bars", () => {
   it("every bar is said in words, and its picture is hidden from a screen reader", () => {
     const page = card(work([5, 0], [3, 2]));
     expect(page).toContain("10 questions");
-    expect(page).toContain("5 questions, 5 alone, 0 with help");
-    expect(page).toContain("5 questions, 3 alone, 2 with help");
+    expect(page).toContain("5 questions, 5 alone, 0 with help or seen before");
+    expect(page).toContain("5 questions, 3 alone, 2 with help or seen before");
     expect(page.match(/<li/g)).toHaveLength(2 + 2); // two days, two parts of the key
     expect(page.match(/aria-hidden="true" class="flex items-end"/g)).toHaveLength(1);
   });

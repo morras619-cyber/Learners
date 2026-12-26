@@ -2,7 +2,7 @@
  * The phone's Pizza Shop route (founder, 18 December 2026). A thin door: it checks the phone's
  * child session and passes the game's message to src/games/pizza/api.ts, which validates it.
  */
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { pizzaCall } from "@/games/pizza/api";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
@@ -14,7 +14,7 @@ export async function mobilePizza(request: Request) {
   if (!auth.ok) return auth.response;
   if (!getConfig().pizzaShop) return mobileJson({ error: "not_found" }, 404);
   const { status, body } = await pizzaCall(
-    getDb(),
+    getLearnerDb(),
     auth.session.learner,
     await mobileBody(request),
     {

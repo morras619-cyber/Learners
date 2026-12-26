@@ -7,7 +7,7 @@ import { pictureOf, type DoStep } from "./act";
 const NUM = "[−∛√]?\\d(?:[\\d\\u00a0 ]*\\d)?(?:[,/]\\d+)?[²³°%]?";
 const GAP = "[ \\u00a0]";
 const SUM = new RegExp(
-  `${NUM}(?:${GAP}[+−×÷]${GAP}${NUM})*${GAP}=${GAP}${NUM}(?:${GAP}(?:cm²|cm|m)(?!\\p{L}))?`,
+  `${NUM}(?:${GAP}[+−×÷]${GAP}${NUM})*${GAP}=${GAP}${NUM}(?:${GAP}(?:cm²|cm|m|(?:r|res)${GAP}\\d+)(?![\\p{L}\\d]))?`,
   "gu",
 );
 /** A line longer than this is reading, not looking. */
@@ -47,6 +47,16 @@ export const under = (step: DoStep, text: string): DoStep => ({
   ...step,
   draw: { ...pictureOf(step), mark: { on: "sum", text } },
 });
+
+/** The first sentence of a conclusion, written under the drawing: "Johan has the most". */
+export const concluded = (step: DoStep): DoStep =>
+  under(
+    step,
+    step.say
+      .split(". ")[0]
+      .replace(/\.$/, "")
+      .replace(/^(?:So|Dus) /, ""),
+  );
 
 /** The answer that the child chose, if it is the name of something: not "Yes". */
 const named = ({ choose }: DoStep): string | undefined => {

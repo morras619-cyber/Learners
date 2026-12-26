@@ -80,7 +80,7 @@ function Coming({ cards, title, children }) {
               <T kind="link">{c.title}</T> · {c.subjectName}
             </T>
             <T kind="small">
-              {when} · {v.readyLine(c, w)}
+              {[when, v.readyLine(c, w)].filter(Boolean).join(" · ")}
             </T>
           </Pressable>
         );
@@ -292,7 +292,7 @@ function Seen({ d, onAll }) {
       )}
       {x.answers && (
         <>
-          <AnswerBars answers={d.answers} short />
+          <AnswerBars answers={d.answers} />
           <BarKey />
         </>
       )}
@@ -583,7 +583,7 @@ export function Period({ d }) {
       )}
       {d.next && d.youCan && (
         <Columns>
-          <WhatNext key="next" d={d} />
+          {v.showsNext(d) && <WhatNext key="next" d={d} />}
           <WhatYouCanDo key="you" d={d} />
         </Columns>
       )}

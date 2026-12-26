@@ -74,7 +74,8 @@ export function Tap({
     </button>
   );
 }
-function Hand({ under }: { under: boolean }) {
+/** The hand that shows where to tap. It never points at an answer. */
+export function Hand({ under = false }: { under?: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -358,6 +359,19 @@ function Ruler({
   const Y = 115;
   const end = (at: number) => at === pic.from || at === pic.to;
   const named = pic.marks.filter((m) => m.label !== "");
+  /** Two numbers close together, 3 228 and 3 251: the second one stands higher, on a stem. */
+  const wide = (label: string) => label.replace(/\/.*/, "").length * 13 + 12;
+  const above = named.filter((m) => m.tone !== "muted" && !end(m.at));
+  const lifted = new Set<(typeof named)[number]>();
+  above.forEach((m, i) => {
+    const touches = above
+      .slice(0, i)
+      .some(
+        (o) => !lifted.has(o) && Math.abs(x(o.at) - x(m.at)) < (wide(o.label) + wide(m.label)) / 2,
+      );
+    if (touches) lifted.add(m);
+  });
+  const LIFT = 34;
   // The place that is still open: a gap that gets its number, or a mark that is not there yet.
   const target =
     hit && last.kind === "ruler"
@@ -392,6 +406,17 @@ function Ruler({
           pic.mark.spans.map((s) => (
             <Bracket key={s.from} from={x(s.from)} to={x(s.to)} y={Y + 64} text={s.text} />
           ))}
+        {[...lifted].map((m) => (
+          <line
+            key={`stem-${m.at}`}
+            x1={x(m.at)}
+            x2={x(m.at)}
+            y1={Y - 8}
+            y2={Y - 14 - LIFT}
+            stroke="#52525b"
+            strokeWidth={2}
+          />
+        ))}
         {/* A mark without a label is only a small line. */}
         {pic.marks
           .filter((m) => m.label === "")
@@ -428,7 +453,7 @@ function Ruler({
               left: at(x(m.at), 0).left,
               ...(below
                 ? { top: `${((Y + 8) / HIGH) * 100}%` }
-                : { bottom: `${((HIGH - Y + 8) / HIGH) * 100}%` }),
+                : { bottom: `${((HIGH - Y + 8 + (lifted.has(m) ? LIFT : 0)) / HIGH) * 100}%` }),
             }}
           >
             {below && (

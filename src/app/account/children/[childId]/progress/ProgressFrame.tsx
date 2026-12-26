@@ -13,6 +13,7 @@ import {
 } from "@/dashboard/progress-filter";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { avatarFor } from "@/lib/avatars";
+import type { ReportTerm } from "@/lib/school-calendar";
 import { ParentHead } from "@/components/parent/ParentPage";
 import { calmWords } from "./calm-words";
 import { filterWords } from "./filter-words";
@@ -153,11 +154,14 @@ export function ProgressHead({
 export function ProgressChoice({
   p,
   filter,
+  term = null,
   page,
 }: {
   /** Everything, not yet filtered. */
   p: ParentProgress;
   filter: ProgressFilter;
+  /** The school term to choose; null where the official dates are not known. */
+  term?: ReportTerm | null;
   page: string;
 }) {
   const c = calmWords(p.language);
@@ -187,9 +191,9 @@ export function ProgressChoice({
             : []),
           {
             title: fw.period,
-            options: PERIODS.map((period: Period) => ({
+            options: PERIODS.filter((x) => x !== "term" || term).map((period: Period) => ({
               key: period,
-              name: fw.periods[period],
+              name: period === "term" && !term?.now ? fw.lastTerm : fw.periods[period],
               href: to({ ...filter, period }),
               on: filter.period === period,
             })),

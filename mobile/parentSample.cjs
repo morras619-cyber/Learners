@@ -267,7 +267,7 @@ function sampleParent() {
     });
     const sum2 = all(rows(from, to));
     if (sum2.alone + sum2.helped === 0) return null;
-    const [alone, helped] = [w(["alone", "alleen"]), w(["with help", "met hulp"])];
+    const [alone, helped] = [w(["alone", "alleen"]), w(["with help or seen before", "met hulp of voorheen gesien"])];
     const named = [
       {
         id: "well",
@@ -344,8 +344,8 @@ function sampleParent() {
   };
   const nextFor = (c, w) =>
     isNeo(c)
-      ? { kind: "offer", purpose: "teach", title: w(["Decimal fractions", "Desimale breuke"]) }
-      : { kind: "none", situation: isLwazi(c) ? "nothing_due" : "first_login" };
+      ? { kind: "offer", purpose: "teach", title: w(["Decimal fractions", "Desimale breuke"]), why: null }
+      : { kind: "none", situation: isLwazi(c) ? "nothing_due" : "first_login", why: null };
   const readyCard = (w) => ({
     eventId: "ev2",
     childId: "sample-neo",

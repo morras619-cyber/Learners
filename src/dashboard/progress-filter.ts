@@ -7,10 +7,11 @@
 import { saDay } from "@/diagnosis/evidence";
 import { mondayOf } from "@/lib/calendar";
 import { countedOf } from "./day-work";
+import type { ReportTerm } from "@/lib/school-calendar";
 import type { ParentProgress } from "./parent-progress";
 
-/** Plain calendar periods. School terms wait for the approved school calendar (OQ375). */
-export const PERIODS = ["all", "month", "week"] as const;
+/** "term" is this school term, or in a holiday the last one (#82); only when its dates are known. */
+export const PERIODS = ["all", "term", "month", "week"] as const;
 export type Period = (typeof PERIODS)[number];
 export type ProgressFilter = { subject: string | null; period: Period };
 
@@ -25,30 +26,45 @@ export function subjectsWorked(p: Pick<ParentProgress, "subjects" | "tests">) {
 export function readFilter(
   q: { subject?: unknown; period?: unknown },
   p: Pick<ParentProgress, "subjects" | "tests">,
+  term: ReportTerm | null = null,
 ): ProgressFilter {
   return {
     subject: subjectsWorked(p).find((s) => s.code === q.subject)?.code ?? null,
-    period: PERIODS.find((x) => x === q.period) ?? "all",
+    period: PERIODS.find((x) => x === q.period && (x !== "term" || term)) ?? "all",
   };
 }
 
-const startOf = (period: Period, today: string) =>
-  period === "week" ? mondayOf(today) : period === "month" ? `${today.slice(0, 8)}01` : null;
+/** First and last day of a period; null: no limit on that side. */
+function spanOf(period: Period, today: string, term: ReportTerm | null) {
+  if (period === "week") return { from: mondayOf(today), to: null };
+  if (period === "month") return { from: `${today.slice(0, 8)}01`, to: null };
+  // Work done in the holiday is not work of the term before it.
+  if (period === "term") return { from: term?.start ?? null, to: term?.end ?? null };
+  return { from: null, to: null };
+}
 
 /** The questions of the chosen period, right and not: the same count as the bars. */
-export const countedIn = (p: ParentProgress, period: Period, today: string) => {
-  const from = startOf(period, today);
-  return countedOf(p.work.filter((w) => from === null || w.day >= from));
+export const countedIn = (
+  p: ParentProgress,
+  period: Period,
+  today: string,
+  term: ReportTerm | null = null,
+) => {
+  const { from, to } = spanOf(period, today, term);
+  return countedOf(
+    p.work.filter((w) => (from === null || w.day >= from) && (to === null || w.day <= to)),
+  );
 };
 
 export function filterProgress(
   p: ParentProgress,
   { subject, period }: ProgressFilter,
   today: string,
+  term: ReportTerm | null = null,
 ): ParentProgress {
-  const from = startOf(period, today);
+  const { from, to } = spanOf(period, today, term);
   const inSubject = (x: { subject: string }) => subject === null || x.subject === subject;
-  const since = (day: string) => from === null || day >= from;
+  const since = (day: string) => (from === null || day >= from) && (to === null || day <= to);
   const recent = <T extends { at: Date }>(xs: T[]) => xs.filter((x) => since(saDay(x.at)));
   const subjects = p.subjects
     .filter((s) => subject === null || s.code === subject)

@@ -329,6 +329,40 @@ another four-sided shape as its example (not in the Grade 5 set that has the squ
 comparing the sides; angles answer their own two questions. `src/practice/why/checks.test.ts` and
 `src/practice/fair-draw*.test.ts` hold a test for each. For a teacher: open questions 473, 475 and 476.
 
+**After the third walk (26 December 2026).** These kinds could only be watched; now they are draft lessons in
+which the child does something and decides something. Each has a second way with another picture or method.
+
+| Kind                                                      | First way                                                                           | Second way                                                    |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Lowest common multiple (Grade 7)                          | Two rows of blocks: where do they end together first?                               | Prime factors on cards: every column once                     |
+| Highest common factor (Grade 7)                           | Two ribbons cut into equal pieces: how long at most?                                | The same cards: only what both have                           |
+| Plus 0, times 1 (Grades 4 to 7)                           | An empty box is tipped out; one counter on every plate                              | A jump of 0 on a number line; one plate with all the counters |
+| Turn round, move brackets, break up (Grades 4 to 7)       | Counters or dots turned, ringed again, or cut in two                                | Two walks on a number line, or worked out; bags of marbles    |
+| Grams to kilograms and other units with a comma (Grade 6) | Whole boxes are filled, then tenths of the last box. 2 060 g is 2,06 kg, not 2,6 kg | Digits move in a place value table                            |
+| Function tables (Grades 4 to 7)                           | The child makes the jumps and chooses what comes out                                | The rule, or one far jump                                     |
+
+When the multiples would take more than six counts (99 and 69), the primes come first. Two limits: the second way
+only acts things out, it asks nothing, because its answer is known by then; and in the function tables the size of
+the first jump is still printed before the child has thought about it. Pages used: CAPS Intermediate Phase
+Mathematics p. 20 and 31, Senior Phase p. 17 and 43 to 46 (pages of the PDF files, looked up by the writer).
+
+**How long a lesson is.** Counted per way: each step, each tap and each question is one screen, over every kind
+with a draft lesson. A times-table example is now about as big as the child's own sum: 3 × 2 gets 2 × 5 (9 screens),
+not 4 × 10. Long runs of taps are cut short, and the rest follows by itself.
+
+| Grade | Middle, before and after | Longest before | Longest now | More than 10 before | More than 10 now |
+| ----- | ------------------------ | -------------- | ----------- | ------------------- | ---------------- |
+| 1     | 5 and 5                  | 17             | 10          | 1,1%                | 0%               |
+| 2     | 6 and 6                  | 19             | 10          | 10,3%               | 0%               |
+| 3     | 7 and 7                  | 17             | 10          | 12,7%               | 0%               |
+| 4     | 7 and 7                  | 17             | 12          | 7,8%                | 6,9%             |
+| 5     | 7 and 7                  | 17             | 12          | 7,5%                | 7,2%             |
+| 6     | 7 and 7                  | 19             | 12          | 8,0%                | 7,0%             |
+| 7     | 6 and 6                  | 11             | 11          | 0,2%                | 0,2%             |
+
+The limits, 10 screens in Grades 1 to 3 and 12 after that, are a choice, not a finding: open question 512.
+Subtracting and multiplying in columns without a draft lesson (Grades 4 to 6) still go up to 17 screens.
+
 Every draft uses a fresh, smaller example. The last step goes back to the child's own question and says
 how to start, never the answer. Code works out every number.
 

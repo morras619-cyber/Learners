@@ -71,7 +71,7 @@ export type ParentWeek = {
   taught: number;
   /** On how many practice questions "Show me how" was opened. */
   helpLessons: number;
-  /** Lessons opened that are not among `taught` (none of them had an answer). */
+  /** Lessons opened, where that is more than `taught` (which needs an answer); else 0. */
   opened: number;
   answers: Answer[];
   /** The same questions as the bars, right and not. */
@@ -187,7 +187,7 @@ async function parentPeriod(
     tests: done.tests,
     taught: done.taught,
     helpLessons,
-    opened: done.taught > 0 ? 0 : started,
+    opened: started > done.taught ? started : 0,
     topics: topics.map((t) => ({ ...t, title: apart(t.subject).get(t.id) ?? t.title })),
     answers: p.subjects.flatMap((s) => s.answers).filter((a) => within(saDay(a.at))),
     work,

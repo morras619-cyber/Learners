@@ -149,6 +149,13 @@ describe("what went well and what needed help", () => {
     expect(h.well.items).toEqual([]);
     expect(h.help.items.map((x) => x.title)).toEqual(["C", "A"]);
   });
+  it("mostly not right is never named among what went well", () => {
+    const poor = item("A", "unknown", [
+      own("2027-03-01"),
+      ...[1, 2, 3].map(() => own("2027-03-01", false)),
+    ]);
+    expect(highlights(p([poor])).well.items).toEqual([]);
+  });
   it("an earlier week tells no status of today, only what was seen then", () => {
     const h = highlights(
       p([

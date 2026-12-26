@@ -13,6 +13,7 @@ const {
   REASON_WORDS,
   shortReason,
 } = require("./liveCheckup.cjs");
+const { RESTING } = require("./restingWords.cjs");
 
 export function Action({ label, onPress, disabled, selected, primary, half }) {
   return (
@@ -254,7 +255,12 @@ export default function LiveCheckup({
           )}
         </Text>
       )}
-      {error ? (
+      {error === "not_available" ? (
+        <View style={s.card}>
+          <Text accessibilityRole="alert" style={s.body}>{RESTING[lang ? 1 : 0]}</Text>
+          <Action primary label={t("Back", "Terug")} onPress={onClose} />
+        </View>
+      ) : error ? (
         <View style={s.card}>
           <Text accessibilityRole="alert" style={s.body}>
             {t(

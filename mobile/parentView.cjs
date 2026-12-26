@@ -221,7 +221,7 @@ function youText(y, nickname, w) {
   const p = w.progress.you;
   if (y.kind === "asked") return (y.teacher ? p.askedTeacher : p.asked)(nickname, y.title);
   if (y.kind === "check_answers") return p.check(nickname, y.count);
-  if (y.kind === "try_together") return p.together(nickname, y.title);
+  if (y.kind === "try_together") return p.together(nickname, y.title, y.needs);
   return y.kind === "chat" ? p.chat(nickname) : p.nothing;
 }
 /** Only these two ask something of the parent; everything else is optional. */
@@ -259,9 +259,9 @@ function childBar(c, w) {
 
 /** The plain answer in lines; an older server sends none. */
 const answerLines = (a) => (a ? [a.main, ...(a.facts ?? []), ...a.more].filter(Boolean) : []);
-/** On a card between other children: the answer, and two facts while nothing is known yet. */
+/** On a card between other children: the answer, and one fact while little is known yet. */
 const shortAnswer = (a) =>
-  a ? [...answerLines({ ...a, facts: [], more: a.main ? [] : a.more }).slice(0, 1), ...(a.facts ?? []).slice(0, 2)] : [];
+  a ? [...answerLines({ ...a, facts: [], more: a.main ? [] : a.more }).slice(0, 1), ...(a.facts ?? []).slice(0, 1)] : [];
 /** On a child's card: one thing that went well and one that needed help. */
 const namedLines = (story) =>
   (story?.named ?? []).map((n) => ({
@@ -440,12 +440,14 @@ function answerBars(t) {
   }));
 }
 
-/** How ready, in one short piece: one topic says its own word, more topics are counted. */
+/** The first topic of a coming test that is not ready, with its own word (as still-to-do.ts). */
 function readyLine(c, w) {
-  if (c.topics.length === 0) return w.overview.noTopics;
-  if (c.topics.length === 1) return w.parent.ready.words[c.topics[0].readiness];
-  return w.overview.ready(c.ready, c.topics.length);
+  if (c.topics.length === 0) return w.parent.ready.noTopics;
+  const first = c.topics.find((t) => t.readiness !== "ready");
+  return first ? `${first.title}: ${w.parent.ready.words[first.readiness]}` : null;
 }
+/** The teacher is asked about this very skill, so nothing is announced on it. */
+const showsNext = (d) => !!d.next && !d.next.withTeacher;
 
 /** The second line of a calendar entry (as EventLine.tsx). */
 function eventLine(e, w) {
@@ -513,6 +515,7 @@ module.exports = {
   statusNow,
   answerBars,
   readyLine,
+  showsNext,
   eventLine,
   byDay,
   didSomething,

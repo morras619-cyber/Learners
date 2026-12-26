@@ -11,9 +11,16 @@
  */
 import { z } from "zod";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { childTopicName } from "./topic-name";
-import { canChooseTest, examCentre, examTopics, startAnother, startChosen } from "@/exams/centre";
+import {
+  canChooseTest,
+  examCentre,
+  examTopics,
+  startAnother,
+  startChosen,
+  wayToLearn,
+} from "@/exams/centre";
 import { examStart, startExam } from "@/exams/practice-exam";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import {
@@ -29,7 +36,8 @@ import {
 } from "@/lib/calendar";
 import { classTopicIds } from "@/lib/class-topics";
 import { getConfig } from "@/lib/config";
-import { activeDayKind, isHoliday } from "@/lib/day-kind";
+import { isHoliday } from "@/lib/day-kind";
+import { shownDayKind } from "@/lib/school-days";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import { markBookDayDone, todaysSession } from "@/lib/study";
@@ -45,7 +53,7 @@ function open() {
   return intelligentHome ? { allowDraftContent } : null;
 }
 
-const checkOf = (o: TestOffer) =>
+const checkOf = (o: Pick<TestOffer, "check">) =>
   o.check ? { offered: true, continueTestId: o.check.continueId } : null;
 
 /** GET calendar?week=YYYY-MM-DD: one week of the child's own calendar and today's study. */
@@ -55,7 +63,7 @@ export async function mobileCalendar(request: Request) {
   const opts = open();
   if (!opts) return notAvailable();
   const learner = auth.session.learner;
-  const db = getDb();
+  const db = getLearnerDb();
   const today = todayInSA();
   const thisMonday = mondayOf(today);
   const week = new URL(request.url).searchParams.get("week") ?? undefined;
@@ -84,8 +92,8 @@ export async function mobileCalendar(request: Request) {
     nextWeek: monday < addDays(thisMonday, WEEKS_AHEAD * 7) ? addDays(monday, 7) : null,
     days: Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((day) => ({
       day,
-      /** Only on a verified date; the app does not read them yet (src/lib/day-kind.ts). */
-      holiday: isHoliday(activeDayKind(day)),
+      /** Only on a verified date, and only on the preview (src/lib/school-days.ts, #82). */
+      holiday: isHoliday(shownDayKind(day)),
       events: events
         .filter((e) => e.day === day)
         .map((e) => {
@@ -102,6 +110,8 @@ export async function mobileCalendar(request: Request) {
             done: e.done,
             canPractise: offer?.canTest ?? false,
             check: offer ? checkOf(offer) : null,
+            // #105, Grades 1 to 3: no check to offer now, so the way to learning stands there.
+            toLearn: !!offer && wayToLearn(learner, offer),
           };
         }),
       // Suggested study, kept apart from the recorded dates (LE5 section 2). Coming days only:
@@ -150,7 +160,7 @@ export async function mobileCalendarDone(request: Request) {
   const input = Done.safeParse(await mobileBody(request));
   if (!input.success) return invalid();
   const { eventId, done } = input.data;
-  return (await setDoneByChild(getDb(), learner.id, eventId, done))
+  return (await setDoneByChild(getLearnerDb(), learner.id, eventId, done))
     ? mobileJson({ version: VERSION, eventId, done })
     : mobileJson({ error: "not_found" }, 404);
 }
@@ -162,7 +172,7 @@ export async function mobileStudyDone(request: Request) {
   const opts = open();
   if (!opts) return notAvailable();
   const learner = auth.session.learner;
-  return (await markBookDayDone(getDb(), learner, opts))
+  return (await markBookDayDone(getLearnerDb(), learner, opts))
     ? mobileJson({ version: VERSION, done: true })
     : notAvailable();
 }
@@ -174,7 +184,7 @@ export async function mobileExams(request: Request) {
   const opts = open();
   if (!opts) return notAvailable();
   const learner = auth.session.learner;
-  const data = await examCentre(getDb(), learner, opts);
+  const data = await examCentre(getLearnerDb(), learner, opts);
   const subjectName = (code: string | null) =>
     data.subjects.find((s) => s.code === code)?.name ?? null;
   const x = practiceExamMessagesFor(learner.language);
@@ -191,6 +201,8 @@ export async function mobileExams(request: Request) {
       day: t.day,
       subjectName: subjectName(t.subjectCode),
       canPractise: t.canTest,
+      check: checkOf(t),
+      toLearn: t.toLearn,
     })),
     carryOn: data.carryOn.map((t) => ({
       testId: t.id,
@@ -223,7 +235,7 @@ export async function mobileExamSubject(request: Request, ctx: SubjectCtx) {
   if (!opts) return notAvailable();
   const learner = auth.session.learner;
   if (!canChooseTest(learner)) return notAvailable();
-  const db = getDb();
+  const db = getLearnerDb();
   const data = await examTopics(db, learner, (await ctx.params).code, opts);
   if (!data) return mobileJson({ error: "not_found" }, 404);
   const inClass = (await classTopicIds(db, learner.id)).get(data.subject.code);
@@ -263,7 +275,7 @@ export async function mobileExamStart(request: Request, ctx: ExamCtx) {
   const learner = auth.session.learner;
   const { code, term } = await ctx.params;
   if (!/^[1-4]$/.test(term)) return mobileJson({ error: "not_found" }, 404);
-  const exam = await examStart(getDb(), learner, code, Number(term), opts);
+  const exam = await examStart(getLearnerDb(), learner, code, Number(term), opts);
   if (!exam) return notAvailable();
   const x = practiceExamMessagesFor(learner.language);
   const { paper, carryOn } = exam;
@@ -332,12 +344,12 @@ export async function mobileStartChosenTest(request: Request) {
   if (!input.success) return invalid();
   if ("examTerm" in input.data) {
     const { subjectCode, examTerm } = input.data;
-    const testId = await startExam(getDb(), learner, subjectCode, examTerm, opts);
+    const testId = await startExam(getLearnerDb(), learner, subjectCode, examTerm, opts);
     return testId ? mobileJson({ version: VERSION, testId }, 201) : notAvailable();
   }
   const r =
     "againTestId" in input.data
-      ? await startAnother(getDb(), learner, input.data.againTestId, opts)
-      : await startChosen(getDb(), learner, input.data, opts);
+      ? await startAnother(getLearnerDb(), learner, input.data.againTestId, opts)
+      : await startChosen(getLearnerDb(), learner, input.data, opts);
   return r?.ok ? mobileJson({ version: VERSION, testId: r.testId }, 201) : notAvailable();
 }

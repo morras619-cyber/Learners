@@ -15,10 +15,11 @@ const EN = {
   soFar: "So far",
   questions: (n: number) => (n === 1 ? "1 question" : `${n} questions`),
   alone: "alone",
-  helped: "with help",
+  /** The same term as the bar of all answers (progress-words.ts). */
+  helped: "with help or seen before",
   /** One bar, for a screen reader. */
   bar: (when: string, alone: number, helped: number) =>
-    `${when}: ${alone + helped === 1 ? "1 question" : `${alone + helped} questions`}, ${alone} alone, ${helped} with help`,
+    `${when}: ${alone + helped === 1 ? "1 question" : `${alone + helped} questions`}, ${alone} alone, ${helped} with help or seen before`,
   noneWeek: "No practice yet this week. A break is fine.",
   noneMonth: "No practice yet this month. A break is fine.",
   last: (day: string) => `Last practice: ${day}`,
@@ -28,7 +29,7 @@ const EN = {
   help: "Needed help",
   /** Above plain numbers, where no status says so yet. */
   wellFacts: "Done alone",
-  helpFacts: "Done with help",
+  helpFacts: "With help or seen before",
   say: {
     remembers: (day: string) => `still remembered on ${day}`,
     shown: (day: string) => `shown alone on ${day}`,
@@ -68,9 +69,9 @@ const AF: StoryWords = {
   soFar: "Tot dusver",
   questions: (n) => (n === 1 ? "1 vraag" : `${n} vrae`),
   alone: "alleen",
-  helped: "met hulp",
+  helped: "met hulp of voorheen gesien",
   bar: (when, alone, helped) =>
-    `${when}: ${alone + helped === 1 ? "1 vraag" : `${alone + helped} vrae`}, ${alone} alleen, ${helped} met hulp`,
+    `${when}: ${alone + helped === 1 ? "1 vraag" : `${alone + helped} vrae`}, ${alone} alleen, ${helped} met hulp of voorheen gesien`,
   noneWeek: "Nog geen oefening hierdie week nie. 'n Blaaskans is reg.",
   noneMonth: "Nog geen oefening hierdie maand nie. 'n Blaaskans is reg.",
   last: (day) => `Laaste oefening: ${day}`,
@@ -78,7 +79,7 @@ const AF: StoryWords = {
   well: "Dit het goed gegaan",
   help: "Hier was hulp nodig",
   wellFacts: "Alleen gedoen",
-  helpFacts: "Met hulp gedoen",
+  helpFacts: "Met hulp of voorheen gesien",
   say: {
     remembers: (day) => `op ${day} steeds onthou`,
     shown: (day) => `op ${day} alleen gewys`,

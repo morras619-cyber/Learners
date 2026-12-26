@@ -11,7 +11,7 @@ import { getDb } from "@/db/client";
 import { parentWords } from "@/i18n/parent";
 import { addDays, familyCalendar, formatDay } from "@/lib/calendar";
 import { EventLine } from "./EventLine";
-import { activeSchoolPeriod } from "@/lib/day-kind";
+import { shownSchoolPeriod } from "@/lib/school-days";
 import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 
@@ -30,7 +30,7 @@ async function Calendar({
   const showWeeks = weeks === "12" ? 12 : 4;
   // Only this parent's own children and their events.
   const cal = await familyCalendar(getDb(), parent.userId, { days: showWeeks * 7, language });
-  const period = activeSchoolPeriod(cal.today);
+  const period = shownSchoolPeriod(cal.today);
   const days = [...new Set(cal.items.map((i) => i.day))];
   return (
     <InLanguage language={language}>

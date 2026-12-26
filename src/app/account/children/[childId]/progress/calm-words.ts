@@ -4,7 +4,8 @@
  * same wording rules as there, for the founder and a first-language Afrikaans reviewer.
  */
 import type { Activity } from "@/dashboard/parent-activity";
-import type { NamedFacts, Next, YouCan } from "@/dashboard/parent-progress";
+import type { NamedFacts, Next, ParentProgress, YouCan } from "@/dashboard/parent-progress";
+import { displayTitle } from "@/components/kids/title";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
 import type { ChosenBy, Purpose } from "@/learning/planner/types";
@@ -27,7 +28,9 @@ const EN = {
     explore: (_n, x) => `Something new to explore: ${x}.`,
   } satisfies Record<Purpose, Offer> as Record<Purpose, Offer>,
   checkUp: (x: string) => `A short check-up on ${x}, to keep it fresh.`,
-  together: (n: string, x: string) => `If you like, ask ${n} to show you an example: ${x}.`,
+  /** `needs`: why this topic is named. */
+  together: (n: string, x: string, needs = false) =>
+    `If you like, ask ${n} to show you an example: ${x}${needs ? " (still needs more teaching)" : ""}.`,
   /** One line and the link; how, and that there is no rush, is on the page behind it. */
   asked: (x: string) => `Please help a little with: ${x}.`,
   /** The other kind of request: a chat with the teacher, never help with the lesson itself. */
@@ -71,6 +74,28 @@ const EN = {
     `${a.today ? "Today" : "So far"}: ${a.questions} ${a.questions === 1 ? "question" : "questions"} in ${list(a.subjects, "and")}.`,
   /** Between other children, in place of the longer sentence. */
   notKnown: (n: string) => `We don't know yet what ${n} can do alone.`,
+  /** One topic with its status; `more`: how many others stand there too. */
+  needs: (x: string, more: number) =>
+    more === 0
+      ? `${x} needs more teaching.`
+      : `${x} and ${more} more ${more === 1 ? "topic" : "topics"} need more teaching.`,
+  /** On a card between other children: the same as `noneAlone`, with the topic's own name. */
+  noneAloneBut: (x: string, more: number, skills: boolean): string =>
+    `Not sure of any ${skills ? "skill" : "topic"} alone yet; ${EN.needs(x, more)}`,
+  /**
+   * Practised, but no topic (or skill) is sure alone yet: the group's own word, with its count.
+   * Not "nothing shown alone": single answers alone stand on the same page.
+   */
+  noneAlone: (group: "needs" | "learning", k: number, skills: boolean) => {
+    const what = `${k} ${skills ? "skill" : "topic"}${k === 1 ? "" : "s"}`;
+    const how =
+      group === "needs"
+        ? k === 1
+          ? "needs more teaching"
+          : "need more teaching"
+        : "getting there";
+    return `Not sure of any ${skills ? "skill" : "topic"} alone yet; ${what} ${how}.`;
+  },
   /** Facts while nothing is known yet (parent-facts.ts). Each count says what it counts. */
   worked: (f: NamedFacts["worked"]) =>
     `${{ today: "Today", week: "This week", soFar: "So far" }[f.span]}: ${list(
@@ -84,10 +109,17 @@ const EN = {
       "and",
     )}.`,
   stuck: (xs: NamedFacts["stuck"]) =>
-    `So far, got stuck most in: ${xs
+    `Not right at first, so far: ${xs
       .map(
         (x, i) =>
-          `${x.title} (${x.notRight} of ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "question" : "questions"} not right at first`}${x.helped > 0 ? `; ${x.helped} then right with help` : ""})`,
+          `${x.title} (${x.notRight} of ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "question" : "questions"}`}${x.helped > 0 ? `; ${x.helped} then right after help` : ""})`,
+      )
+      .join(", ")}.`,
+  rightFirst: (xs: NamedFacts["right"]) =>
+    `So far, right at first: ${xs
+      .map(
+        (x, i) =>
+          `${x.title} (${x.of} of ${x.of}${i > 0 ? "" : x.of === 1 ? " question" : " questions"})`,
       )
       .join(", ")}.`,
   opened: (xs: NamedFacts["lessons"]) =>
@@ -108,6 +140,12 @@ const EN = {
     brain_order: null,
   } as Record<ChosenBy, string | null>,
   alsoNeeds: (x: string) => `${x} still needs more teaching too.`,
+  /** What was hard, when it is not what comes next. Never a promise. */
+  notNext: {
+    none: (x: string) => `Not planned yet: ${x}.`,
+    choice: (x: string) => `Also there to choose: ${x}.`,
+    plan: (x: string) => `In the study plan for the test: ${x}.`,
+  },
   /** The check-up page; its longer words are in src/i18n/parent/checkup.ts. */
   noCheckUp: (n: string) => `${n} has not finished a check-up yet.`,
   canCheck: "No check-up yet:",
@@ -138,7 +176,8 @@ const AF: CalmWords = {
     explore: (_n, x) => `Iets nuuts om te verken: ${x}.`,
   },
   checkUp: (x) => `'n Kort kontrole oor ${x}, om dit vars te hou.`,
-  together: (n, x) => `As u wil, vra ${n} om u 'n voorbeeld te wys: ${x}.`,
+  together: (n, x, needs = false) =>
+    `As u wil, vra ${n} om u 'n voorbeeld te wys: ${x}${needs ? " (het nog onderrig nodig)" : ""}.`,
   asked: (x) => `Help asseblief 'n bietjie met: ${x}.`,
   askedTeacher: (n, x) => `Gesels asseblief kortliks met ${n} se onderwyser oor: ${x}.`,
   needHelp: "Ons het u hulp nodig",
@@ -175,6 +214,16 @@ const AF: CalmWords = {
   stillKnows: (day) => `onthou dit, ${day}`,
   activity: (a) =>
     `${a.today ? "Vandag" : "Tot dusver"}: ${a.questions} ${a.questions === 1 ? "vraag" : "vrae"} in ${list(a.subjects, "en")}.`,
+  needs: (x, more) =>
+    more === 0
+      ? `Dit het nog onderrig nodig: ${x}.`
+      : `Dit het nog onderrig nodig: ${x} en nog ${more} ${more === 1 ? "onderwerp" : "onderwerpe"}.`,
+  noneAloneBut: (x, more, skills) =>
+    `Nog nie seker van enige ${skills ? "vaardigheid" : "onderwerp"} alleen nie; ${AF.needs(x, more).replace(/^D/, "d")}`,
+  noneAlone: (group, k, skills) => {
+    const what = `${k} ${skills ? (k === 1 ? "vaardigheid" : "vaardighede") : k === 1 ? "onderwerp" : "onderwerpe"}`;
+    return `Nog nie seker van enige ${skills ? "vaardigheid" : "onderwerp"} alleen nie; ${what} ${group === "needs" ? "het nog onderrig nodig" : "op pad"}.`;
+  },
   notKnown: (n) => `Ons weet nog nie wat ${n} alleen kan doen nie.`,
   worked: (f) =>
     `${{ today: "Vandag", week: "Hierdie week", soFar: "Tot dusver" }[f.span]}: ${list(
@@ -188,10 +237,16 @@ const AF: CalmWords = {
       "en",
     )}.`,
   stuck: (xs) =>
-    `Tot dusver die meeste vasgehaak by: ${xs
+    `Nie dadelik reg nie, tot dusver: ${xs
       .map(
         (x, i) =>
-          `${x.title} (${x.notRight} van ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "vraag" : "vrae"} nie dadelik reg nie`}${x.helped > 0 ? `; ${x.helped} daarna reg met hulp` : ""})`,
+          `${x.title} (${x.notRight} van ${x.of}${i > 0 ? "" : ` ${x.of === 1 ? "vraag" : "vrae"}`}${x.helped > 0 ? `; ${x.helped} daarna reg ná hulp` : ""})`,
+      )
+      .join(", ")}.`,
+  rightFirst: (xs) =>
+    `Tot dusver dadelik reg: ${xs
+      .map(
+        (x, i) => `${x.title} (${x.of} van ${x.of}${i > 0 ? "" : x.of === 1 ? " vraag" : " vrae"})`,
       )
       .join(", ")}.`,
   opened: (xs) =>
@@ -208,6 +263,11 @@ const AF: CalmWords = {
     brain_order: null,
   },
   alsoNeeds: (x) => `Dit het ook nog onderrig nodig: ${x}.`,
+  notNext: {
+    none: (x) => `Nog nie beplan nie: ${x}.`,
+    choice: (x) => `Ook daar om te kies: ${x}.`,
+    plan: (x) => `In die studieplan vir die toets: ${x}.`,
+  },
   noCheckUp: (n) => `${n} het nog nie 'n toets-jouself klaargemaak nie.`,
   canCheck: "Nog geen toets-jouself nie:",
   tryAtHome: "Iets om saam te probeer, as u wil",
@@ -234,6 +294,23 @@ export function shortNext(next: Next, n: string, w: CalmWords, date: (day: strin
     : w.offer[next.purpose](n, next.title, next.testDay ? date(next.testDay) : null);
 }
 
+/**
+ * Beside what comes next: what was hard and does not come next, with the planner's own reason where
+ * it has a plain one. `said`: what the page already names as hard. Null when there is none.
+ */
+export function whyNext(p: ParentProgress, said: readonly string[] = []): string | null {
+  const before = p.next.kind === "offer" || p.next.kind === "none" ? p.next.before : undefined;
+  if (!before) return null;
+  const w = calmWords(p.language);
+  const x = displayTitle(before.title);
+  const title = `${x.charAt(0).toUpperCase()}${x.slice(1)}`;
+  const where = w.notNext[before.where ?? "none"](title);
+  const reason = before.chosenBy && w.whyFirst[before.chosenBy];
+  if (!reason) return where;
+  if (said.some((s) => displayTitle(s) === x)) return reason;
+  return `${reason} ${before.why === "needs" ? w.alsoNeeds(title) : where}`;
+}
+
 /** What the parent can do in one line; null where progress-words.ts already says it shortly. */
 export const shortYou = (you: YouCan, n: string, w: CalmWords) =>
   you.kind === "asked"
@@ -241,7 +318,7 @@ export const shortYou = (you: YouCan, n: string, w: CalmWords) =>
       ? w.askedTeacher(n, you.title)
       : w.asked(you.title)
     : you.kind === "try_together"
-      ? w.together(n, you.title)
+      ? w.together(n, you.title, you.needs)
       : you.kind === "chat"
         ? w.chat(n)
         : null;

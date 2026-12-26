@@ -11,7 +11,7 @@ import { messagesFor } from "@/i18n";
 import { doItMessagesFor } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { howToLesson } from "@/practice/how-to";
-import { actsFor, handsOn } from "@/practice/how-to/act";
+import { actsFor, asksIn, handsOn } from "@/practice/how-to/act";
 import { questionAtLevel } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
 import { clueLesson } from "@/practice/words/clue";
@@ -85,13 +85,13 @@ describe("phoneLesson", () => {
     for (const c of lessons()) {
       const { lang, grade, steps, another } = c;
       const ones = c.onesHeading !== undefined;
-      const ho = handsOn(steps, grade, !!another, c.own);
+      const ho = handsOn(steps, grade, !!another, c.own, another);
       const lesson = phoneLesson({ ...c, handsOn: ho }, lang);
       expect(playable(lesson), `${lang} ${c.prompt}`).toBe(lesson);
       expect(lesson.ways.length).toBe(another?.length ? 2 : 1);
       if (another?.length) twoWays++;
       [steps, another ?? []].slice(0, lesson.ways.length).forEach((way, w) => {
-        const acts = actsFor(way, grade, { ask: ho.ask && w === 0, yours: !!another });
+        const acts = actsFor(way, grade, { ask: asksIn(ho, w === 1), yours: !!another });
         lesson.ways[w].forEach((s, i) => {
           const act = acts[i];
           expect(s.say).toBe(way[i].say);

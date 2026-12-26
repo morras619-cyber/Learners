@@ -6,6 +6,7 @@
  * (getChild throws ChildNotFoundError otherwise; an event of another family is "not found").
  */
 import { z } from "zod";
+import { withoutHeld } from "@/curriculum/held-content";
 import type { Db } from "@/db/client";
 import { addDays, dateToDay } from "@/lib/calendar";
 import { getChild, listChildren } from "@/lib/learners";
@@ -315,8 +316,15 @@ export async function readyForTest(
       ?.topics[0]?.id ?? null;
   const topic = card && card.day >= data.today ? helpTopic(card, nextPlanned) : null;
   const subjectCode = data.tests.find((t) => t.eventId === event.id)?.subject.code ?? "";
+  // #114: no held question, also not one for a parent to ask at supper.
   const help = topic
-    ? await helpTonight(db, child, { id: topic.id, title: topic.title }, subjectCode, opts)
+    ? await helpTonight(
+        withoutHeld(db),
+        child,
+        { id: topic.id, title: topic.title },
+        subjectCode,
+        opts,
+      )
     : null;
   return {
     help,
