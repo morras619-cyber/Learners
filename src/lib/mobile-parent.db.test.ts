@@ -210,10 +210,10 @@ const KEYS: Record<string, string | string[]> = {
   tests: "child tests today version",
   "tests.child": "id nickname",
   "tests.tests[]": "answered completed day id kind marks of subjectName time title total waiting",
-  test: "answers child completed day exam id language marks metBefore minutes minutesTaken missingTopics mixUps of onPaper perTopic shapedLike showsDraft subjectName time title today total version workOnNext",
+  test: "answers child completed day exam id language marks metBefore minutes minutesTaken missingTopics mixUps notKnownYet of onPaper perTopic restsOn shapedLike showsDraft subjectName time title today total version workOnNext",
   "test.child": "id nickname",
   "test.exam": "about lines onPaper",
-  "test.perTopic[]": "id marks notAnswered of title",
+  "test.perTopic[]": "id marks notAnswered of title waiting waitingText",
   "test.mixUps[]": "count text",
   "test.answers[]":
     "correct given index markedBy marks marksAwarded nearMiss prompt right workedStep written",

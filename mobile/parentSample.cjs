@@ -589,9 +589,16 @@ function sampleParent() {
             marks: row.marks,
             of: row.of,
             notAnswered: 0,
+            waiting: row.waiting,
+            waitingText:
+              row.waiting > 0
+                ? w([`${row.waiting} answers still to check`, `nog ${row.waiting} antwoorde om na te gaan`])
+                : null,
           },
         ],
         workOnNext: [],
+        restsOn: "",
+        notKnownYet: null,
         mixUps: [],
         onPaper: [],
         missingTopics: [],

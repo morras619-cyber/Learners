@@ -25,6 +25,7 @@ const OWN_EN = {
   helpNone: "There is no teaching in steps to show now.",
   onWebsite:
     "To check these answers, or to change a test or the study plan, open Wraggies on the website.",
+  noneChecked: "No marks yet",
   seeAnswers: "See which answers",
   addOnWebsite: "To add or change something, open the calendar on the website.",
 };
@@ -46,6 +47,7 @@ const OWN_AF = {
   helpNone: "Daar is nou geen onderrig in stappe om te wys nie.",
   onWebsite:
     "Om hierdie antwoorde na te gaan, of 'n toets of die studieplan te verander, maak Wraggies op die webwerf oop.",
+  noneChecked: "Nog geen punte nie",
   seeAnswers: "Sien watter antwoorde",
   addOnWebsite: "Om iets by te voeg of te verander, maak die kalender op die webwerf oop.",
 };

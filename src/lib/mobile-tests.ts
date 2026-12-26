@@ -20,13 +20,13 @@ import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/brow
 import { childTopicName } from "./topic-name";
 import { describe as describeVisual } from "@/components/kids/Visual";
 import { topicsAfterTest } from "@/exams/after-test";
+import { checkedTestResult } from "@/exams/checked-answers";
 import { repeatedInTests } from "@/exams/own-work";
 import {
   checkOffer,
   sameStoredTestAnswer,
   startPracticeTest,
   submitTestAnswer,
-  testResult,
   testView,
   topicsOfPlan,
 } from "@/exams/practice-test";
@@ -261,7 +261,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
   if (!auth.ok) return auth.response;
   const testId = await testIdOf(ctx);
   if (!testId) return notFound();
-  const r = await testResult(getDb(), auth.session.learner.id, testId);
+  const r = await checkedTestResult(getDb(), auth.session.learner.id, testId);
   if (!r) return mobileJson({ error: "not_finished" }, 404);
   // Stage 47: the "Where are we?" check shows no score and no answers (it only shapes the study
   // plan), exactly as the website's result page.
@@ -325,7 +325,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
  */
 async function afterTest(
   session: { deviceId: string; learner: MobileLearner },
-  r: NonNullable<Awaited<ReturnType<typeof testResult>>>,
+  r: NonNullable<Awaited<ReturnType<typeof checkedTestResult>>>,
 ) {
   const { intelligentHome, allowDraftContent } = getConfig();
   if (!intelligentHome) return null;

@@ -92,7 +92,12 @@ function Marks({ result, w }) {
     );
   return (
     <>
-      <Text style={s.label}>{w.marksGot(result.marksAwarded, result.marksTotal)}</Text>
+      {/* Marks that still wait are said apart, never counted as wrong. */}
+      {result.marksTotal > waitingMarks(result) && (
+        <Text style={s.label}>
+          {w.marksGot(result.marksAwarded, result.marksTotal - waitingMarks(result))}
+        </Text>
+      )}
       {waitingMarks(result) > 0 && (
         <Text style={s.body}>{w.waitingMarks(waitingMarks(result))}</Text>
       )}
