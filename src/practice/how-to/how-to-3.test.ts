@@ -49,6 +49,12 @@ const KINDS = [
   "perimeter",
   "area-count",
   "area-formula",
+  "integers",
+  "decimal-compare",
+  "fraction-decimal-percent",
+  "squares-cubes",
+  "prime-factors",
+  "transformation",
 ];
 
 describe("the words of the third set", () => {

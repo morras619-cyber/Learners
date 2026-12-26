@@ -16,6 +16,7 @@ import { showsAnswer } from "./own-answer";
 import { howToAddSubtract } from "./add-subtract";
 import { howToReadClock, howToTimePassed } from "./clock";
 import { howToCompare } from "./compare";
+import { howToDecimalCompare } from "./decimal-order";
 import { howToDecimals } from "./decimals";
 import { howToExpand } from "./expand";
 import {
@@ -31,6 +32,11 @@ import { howToCirclePart, howToCountSides, howToSymmetry } from "./flat-shapes";
 import { howToNameFraction, howToShareEqually } from "./parts-of-a-whole";
 import { howToNameSolid, howToSolidParts } from "./solids";
 import type { HowTo, Setting } from "./kit";
+import { howToHundredths } from "./hundredths";
+import { howToMoves } from "./moves";
+import { howToPowers } from "./powers";
+import { howToPrimeFactors } from "./prime-tree";
+import { howToIntegers } from "./integers";
 import { howToAreaCount, howToAreaFormula, howToPerimeter } from "./measure-shapes";
 import { howToMeasure } from "./measure";
 import { howToTimeInterval } from "./minutes";
@@ -84,6 +90,12 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   perimeter: howToPerimeter,
   "area-count": howToAreaCount,
   "area-formula": howToAreaFormula,
+  integers: howToIntegers,
+  "decimal-compare": howToDecimalCompare,
+  "fraction-decimal-percent": howToHundredths,
+  "squares-cubes": howToPowers,
+  "prime-factors": howToPrimeFactors,
+  transformation: howToMoves,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

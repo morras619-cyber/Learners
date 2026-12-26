@@ -345,6 +345,7 @@ describe("second round of corrections (26 December 2026)", () => {
             "add-subtract-fractions": 9,
             "multiply-fractions": 9,
             "equivalent-fraction": 3,
+            "squares-cubes": 3,
           };
           if (whole !== null && whole <= (smallest[kind as keyof typeof smallest] ?? -1)) {
             expect(plain(lesson.answer)).not.toBe(answer);

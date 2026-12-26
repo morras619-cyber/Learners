@@ -99,3 +99,182 @@ describe("area of rectangles and triangles", () => {
     expect(triangles).toBeGreaterThan(80);
   });
 });
+
+const integer = (t: string) => Number(plain(t).replace(/[() ]/g, "").replace("−", "-"));
+
+describe("integers", () => {
+  const all = [...lessons("integers", 150)];
+  const sums = all.filter((x) => x.lesson.prompt.endsWith("= ?"));
+  it("adds and takes away as the signs say, with the same signs as the child has", () => {
+    expect(sums.length).toBeGreaterThan(800);
+    const kinds = new Set<string>();
+    const read = (t: string) => {
+      const [, a, op, b] = /^(\S+) ([+−]) (\S+) = \?$/.exec(plain(t))!;
+      return { a: integer(a), op, b: integer(b), kind: `${a[0] === "−"}${op}${b[0] === "("}` };
+    };
+    for (const { lesson, own } of sums) {
+      const { a, op, b, kind } = read(lesson.prompt);
+      expect(integer(lesson.answer)).toBe(op === "+" ? a + b : a - b);
+      expect(kind).toBe(read(own.prompt).kind);
+      kinds.add(kind);
+      // What lies on the table at the end is the answer: yellow counters are +1, blue ones −1.
+      const chips = seen(drawings(lesson.another).at(-1)!).filter((p) => p.is === "circle");
+      const total = chips.reduce((sum, p) => sum + (p.ink === "b" ? 1 : -1), 0);
+      expect(total).toBe(integer(lesson.answer));
+      const [first] = drawings(lesson.another);
+      expect(seen(first).filter((p) => p.is === "circle").length).toBe(Math.abs(a));
+      // On the line every jump goes the right way.
+      const right = drawings(lesson.steps).at(-1)!;
+      for (const p of seen(right))
+        if (p.is === "arrow")
+          expect(p.pts.at(-1)![0] > p.pts[0][0]).toBe(integer(lesson.answer) > a);
+    }
+    expect(kinds.size).toBe(6);
+  });
+  it("the bigger one is further to the right and warmer", () => {
+    const pairs = all.filter((x) => !x.lesson.prompt.endsWith("= ?"));
+    expect(pairs.length).toBeGreaterThan(400);
+    for (const { lesson } of pairs) {
+      const [a, b] = plain(lesson.prompt).match(/−?\d+/g)!.map(integer);
+      expect(integer(lesson.answer)).toBe(Math.max(a, b));
+      const spots = seen(drawings(lesson.steps).at(-1)!).filter((p) => p.is === "circle");
+      const [x, y] = spots.map((p) => (p.is === "circle" ? p.at[0] : 0));
+      expect(x > y).toBe(a > b);
+    }
+  });
+});
+
+describe("which decimal is bigger", () => {
+  it("names the bigger one; often the shorter one, because longer looks bigger", () => {
+    const all = [...lessons("decimal-compare", 100)];
+    expect(all.length).toBeGreaterThan(1000);
+    let shorter = 0;
+    for (const { lesson } of all) {
+      const [a, b] = plain(lesson.prompt).match(/\d+,\d+/g)!;
+      const number = (t: string) => Number(t.replace(",", "."));
+      const big = number(a) > number(b) ? a : b;
+      expect(lesson.answer).toBe(big);
+      const small = big === a ? b : a;
+      expect(big.length).toBeLessThanOrEqual(small.length);
+      if (big.length < small.length) shorter++;
+      for (const way of both(lesson)) expect(said(way)).toContain(big);
+      const spots = seen(drawings(lesson.another).at(-1)!).flatMap((p) =>
+        p.is === "circle" ? [p.at[0]] : [],
+      );
+      expect(spots[0] > spots[1]).toBe(number(a) > number(b));
+    }
+    expect(shorter / all.length).toBeGreaterThan(0.4);
+  });
+});
+
+describe("fraction, decimal and percentage", () => {
+  /** Any of the three as a whole number of thousandths of thousandths. */
+  const amount = (t: string) => {
+    if (t.includes("/")) {
+      const [n, d] = t.split("/").map(Number);
+      return n / d;
+    }
+    return t.includes("%") ? Number(t.replace("%", "")) / 100 : Number(t.replace(",", "."));
+  };
+  it("is the same amount in the form that was asked, and so many squares are coloured", () => {
+    const all = [...lessons("fraction-decimal-percent", 40)];
+    expect(all.length).toBeGreaterThan(1200);
+    const form = (t: string) => (t.includes("/") ? "f" : t.includes("%") ? "p" : "d");
+    const forms = new Set<string>();
+    for (const { lesson, own } of all) {
+      const [given] = /\d+\/\d+|\d+%|\d+,\d+/.exec(lesson.prompt)!;
+      expect(amount(given)).toBeCloseTo(amount(lesson.answer), 9);
+      expect(form(lesson.answer)).toBe(form(String(own.answer)));
+      forms.add(form(given) + form(lesson.answer));
+      const grid = drawings(lesson.steps).at(-1)!;
+      const colour = (inks: string[]) =>
+        inks.flatMap((ink) => boxes(grid, ink)).reduce((sum, p) => sum + area(p), 0);
+      expect(colour(["a", "b"]) / colour(["pale"])).toBeCloseTo(amount(given), 6);
+      if (form(lesson.answer) === "f") {
+        const [n, d] = lesson.answer.split("/").map(Number);
+        for (let k = 2; k <= n; k++) expect(n % k || d % k).toBeTruthy();
+      }
+    }
+    expect([...forms].sort()).toEqual(["df", "dp", "fd", "fp", "pd", "pf"]);
+  });
+});
+
+describe("squares, cubes and roots", () => {
+  it("works out each of the four kinds, in the same kind as the child has", () => {
+    const all = [...lessons("squares-cubes", 60)];
+    expect(all.length).toBeGreaterThan(950);
+    const kinds = new Set<string>();
+    for (const { lesson, own } of all) {
+      const kind = (t: string) => /[²³√∛]/.exec(t)![0];
+      const [k, n, x] = [kind(lesson.prompt), numbers(lesson.prompt)[0], value(lesson.answer)];
+      expect(k).toBe(kind(own.prompt));
+      kinds.add(k);
+      if (k === "²") expect(x).toBe(n * n);
+      if (k === "³") expect(x).toBe(n * n * n);
+      if (k === "√") expect(x * x).toBe(n);
+      if (k === "∛") expect(x * x * x).toBe(n);
+      const printed = both(lesson).flatMap((way) =>
+        drawings(way).flatMap((d) => d.parts.flatMap((p) => (p.is === "text" ? [plain(p.t)] : []))),
+      );
+      const written = printed.filter((t) => t.includes("="));
+      expect(both(lesson).reduce((sum, way) => sum + trueSums(way), 0)).toBeGreaterThanOrEqual(0);
+      for (const t of written) {
+        const [left, right] = t.split(" = ");
+        const [a, ...rest] = numbers(left);
+        const got = left.includes("÷")
+          ? rest.reduce((p, q) => p / q, a)
+          : rest.reduce((p, q) => p * q, a);
+        expect(got, t).toBe(value(right));
+      }
+    }
+    expect(kinds.size).toBe(4);
+  });
+});
+
+describe("prime factors", () => {
+  it("the answer has only primes and multiplies to the number; the tree ends in the same ones", () => {
+    const all = [...lessons("prime-factors", 100)];
+    expect(all.length).toBeGreaterThan(1000);
+    const isPrime = (n: number) => {
+      for (let k = 2; k * k <= n; k++) if (n % k === 0) return false;
+      return n > 1;
+    };
+    for (const { lesson, own } of all) {
+      const [n] = numbers(lesson.prompt);
+      const primes = lesson.answer.split(" × ").map(value);
+      expect(primes.every(isPrime)).toBe(true);
+      expect(primes.reduce((a, b) => a * b, 1)).toBe(n);
+      const ends = seen(drawings(lesson.steps).at(-1)!).filter((p) => p.is === "circle");
+      expect(ends.length).toBe(primes.length);
+      expect(Math.abs(primes.length - String(own.answer).split(" × ").length)).toBeLessThan(4);
+      for (const way of both(lesson))
+        expect(plain(said(way))).toContain(`${plain(lesson.answer)} = `);
+    }
+  });
+});
+
+describe("slide, flip or turn", () => {
+  it("the shape lands exactly on the yellow one, and the answer is never the child's own", () => {
+    const all = [...lessons("transformation", 60)];
+    expect(all.length).toBeGreaterThan(900);
+    const names = new Set<string>();
+    const sorted = (pts: P[]) => pts.map((p) => p.map(Math.round).join()).sort();
+    for (const { lesson, own } of all) {
+      expect(lesson.answer).not.toBe(own.answer);
+      names.add(lesson.answer);
+      for (const way of both(lesson)) {
+        const last = drawings(way).at(-1)!;
+        const [yellow] = boxes(last, "b");
+        const [ring] = boxes(last, "ring");
+        const near = sorted(ring).every((p, i) => {
+          const [x, y] = p.split(",").map(Number);
+          const [u, v] = sorted(yellow)[i].split(",").map(Number);
+          return Math.abs(x - u) <= 1 && Math.abs(y - v) <= 1;
+        });
+        expect(near).toBe(true);
+        expect(said(way)).toContain(lesson.answer);
+      }
+    }
+    expect(names.size).toBe(6);
+  });
+});
