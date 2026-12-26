@@ -11,6 +11,7 @@
  * It only asks the existing rules; it decides nothing itself.
  */
 import type { Db } from "@/db/client";
+import { canChooseTest } from "@/exams/centre";
 import { canPracticeTest } from "@/exams/practice-test";
 import { checkOfferToday } from "@/exams/where-are-we";
 import { eventPracticeHeld } from "@/learning/planner/test-holds";
@@ -21,9 +22,14 @@ type Learner = Parameters<typeof todaysSession>[1];
 type Opts = { allowDraftContent: boolean };
 export type TestOffer = { canTest: boolean; check: { continueId: string | null } | null };
 
-/** Whether a practice test for this event is withheld for now (never with the switch off). */
+/**
+ * Whether a practice test for this event is not for this child now: never in Grades 1 to 3 (#105:
+ * the calendar offers them the short check without marks, and nothing marked), and, with the
+ * intelligent homepage switch, not while the Brain holds one of its topics.
+ */
 export const practiceWithheld = async (db: Db, learner: Learner, eventId: string, opts: Opts) =>
-  getConfig().intelligentHome && (await eventPracticeHeld(db, learner, eventId, opts));
+  !canChooseTest(learner) ||
+  (getConfig().intelligentHome && (await eventPracticeHeld(db, learner, eventId, opts)));
 
 export async function testOffer(
   db: Db,

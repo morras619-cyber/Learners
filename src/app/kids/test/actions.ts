@@ -7,15 +7,15 @@ import { startPracticeTest, submitTestAnswer, type TestAnswerResult } from "@/ex
 import { openTestToday, startCheckToday } from "@/exams/where-are-we";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
-import { eventPracticeHeld } from "@/learning/planner/test-holds";
+import { practiceWithheld } from "@/lib/test-offers";
 
-/** Planner decision 1 (FD-0077), checked again on the server: never start on a Brain hold. */
-async function refuseHeld(learner: Parameters<typeof eventPracticeHeld>[1], eventId: string) {
-  const { intelligentHome, allowDraftContent } = getConfig();
-  if (
-    intelligentHome &&
-    (await eventPracticeHeld(getDb(), learner, eventId, { allowDraftContent }))
-  )
+/**
+ * Checked again on the server: never start on a Brain hold (planner decision 1, FD-0077), and no
+ * marked test in Grades 1 to 3 (#105).
+ */
+async function refuseHeld(learner: Parameters<typeof practiceWithheld>[1], eventId: string) {
+  const { allowDraftContent } = getConfig();
+  if (await practiceWithheld(getLearnerDb(), learner, eventId, { allowDraftContent }))
     redirect("/kids/calendar");
 }
 

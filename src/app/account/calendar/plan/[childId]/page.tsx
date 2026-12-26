@@ -10,7 +10,9 @@ import {
 } from "@/components/ParentLanguage";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { canChooseTest } from "@/exams/centre";
 import { parentWords } from "@/i18n/parent";
+import { youngCheckWords } from "@/i18n/parent/young-checks";
 import { addDays, formatDay } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
@@ -46,6 +48,9 @@ async function Plan({
     throw e;
   });
   const name = p.child.nickname;
+  // #105: Grades 1 to 3 get no practice test, so the plan does not suggest one.
+  const kind = (k: keyof typeof t.kind) =>
+    k === "review" && !canChooseTest(p.child) ? youngCheckWords(language).review : t.kind[k];
   const skip = studyDayAction.bind(null, p.child.id, "skip", true);
   const unskip = studyDayAction.bind(null, p.child.id, "skip", false);
   const addExtra = studyDayAction.bind(null, p.child.id, "extra", true);
@@ -103,7 +108,7 @@ async function Plan({
                       {d.day === p.today ? `${w.today}, ` : ""}
                       {formatDay(d.day, language)}
                     </span>
-                    <span className="text-sm font-semibold text-zinc-700">{t.kind[d.kind]}</span>
+                    <span className="text-sm font-semibold text-zinc-700">{kind(d.kind)}</span>
                     {d.kind !== "test_day" && (
                       <ul className="list-disc pl-5 text-base">
                         {d.topics.map((x) => (
