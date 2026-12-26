@@ -1,5 +1,5 @@
 {
-  "asOf": "24e3e0f",
+  "asOf": "d870f38",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -783,7 +783,7 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "24e3e0f",
+      "commit": "d870f38",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"

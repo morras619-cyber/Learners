@@ -278,7 +278,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
 - **Not in that run:** phone tests (`mobile/tests`; they have their own check, whose result is not recorded here), the engine tests run by hand, and the long family journey.
 
-**Read each date with care.** It is the last commit that changed the test file, read from git at `24e3e0f` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
+**Read each date with care.** It is the last commit that changed the test file, read from git at `d870f38` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
 
 **In short:** 194 rows name a test file. Of the 137 verified rows among them, 43 have every named file in that run, unchanged. The other 94 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 58 rows, older for 115, and not there for 21.
 
@@ -301,7 +301,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE2.02 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Changed since: `intelligent-home.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
 | LE2.03 | `home.test.ts` c468f35, 2026-12-25 | Changed since: `home.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web. Phone: LE2.14 |
 | LE2.04 | `calendar-study.db.test.ts` f3e2599, 2026-12-25 | Changed since: `calendar-study.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web. Phone: the study plan is inside My Calendar too, no Study plan tile (`mobile/tests/childScreens.test.cjs`) |
-| LE2.05 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25; `mobile-same-as-web.db.test.ts` 53125d6, 2026-12-25; `child-progress.db.test.ts` 24e3e0f, 2026-12-26 | Changed since: `intelligent-home.spec.ts`, `mobile-same-as-web.db.test.ts`, `child-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. The name on the phone awaits the founder (380) |
+| LE2.05 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25; `mobile-same-as-web.db.test.ts` 53125d6, 2026-12-25; `child-progress.db.test.ts` d870f38, 2026-12-26 | Changed since: `intelligent-home.spec.ts`, `mobile-same-as-web.db.test.ts`, `child-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone server. The name on the phone awaits the founder (380) |
 | LE2.06 | `plan.test.ts` efa6a27, 2026-12-24 | Yes, all | Same | `INTELLIGENT_HOME` on | (switch) |
 | LE2.07 | `mobile-calendar.db.test.ts` abc7816, 2026-12-25; `mobile-same-as-web.db.test.ts` 53125d6, 2026-12-25 | Changed since: `mobile-calendar.db.test.ts`, `mobile-same-as-web.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web and phone |
 | LE2.08 | `intelligent-home.spec.ts` 0d3c9f1, 2026-12-25 | Changed since: `intelligent-home.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
@@ -337,7 +337,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE3.14 | Names no test file | - | - | Default | BLOCKED (teacher approval of content) |
 | LE3.15 | `young-readers.spec.ts` 997b0e0, 2026-12-08; `grade-groups.db.test.ts` c468f35, 2026-12-25 | Yes: `young-readers.spec.ts`. New since: `grade-groups.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). As LE1.08. BLOCKED (teacher, 401; audio #63) |
 | LE3.16 | `practice-stop.db.test.ts` c6d0e92, 2026-12-25 | Changed since: `practice-stop.db.test.ts` | Newer here | `B51_SLICE1`, `INTELLIGENT_HOME` on | (switch). Grade 6 fractions only |
-| LE3.17 | `child-progress.db.test.ts` 24e3e0f, 2026-12-26 | Changed since: `child-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web |
+| LE3.17 | `child-progress.db.test.ts` d870f38, 2026-12-26 | Changed since: `child-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch), web |
 | LE3.18 | `tutorFlow.test.cjs` 9d7d73d, 2026-12-25; `session-end.db.test.ts` f82a5c5, 2026-12-25 | Changed since: `session-end.db.test.ts`. Not part of it: `tutorFlow.test.cjs` | Newer here | `INTELLIGENT_HOME` on | (switch). Switch off: the end screen still shows XP and unlocks |
 | LE3.19 | Names no test file | - | - | Default | BLOCKED (#63: recordings, and people to listen and approve) |
 | LE3.20 | `check-rests.db.test.ts` 0d3c9f1, 2026-12-25; `b51-holds.db.test.ts` daaded0, 2026-12-25; `mobile-p1.db.test.ts` 7ec473d, 2026-12-25; `ls-holds.db.test.ts` 988ff51, 2026-12-22 | Yes: `mobile-p1.db.test.ts`, `ls-holds.db.test.ts`. Changed since: `check-rests.db.test.ts`, `b51-holds.db.test.ts` | Newer here | Default | Default Brain: LE1.10 |
