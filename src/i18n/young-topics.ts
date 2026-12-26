@@ -1,8 +1,9 @@
 /**
  * DRAFT, for a teacher to review: friendly topic names for children in Grades 1 to 3. The ATP names
  * topics for teachers ("Calculations (context-free)"); a seven-year-old reads "Sums". Only the
- * child's own screens show these. The stored CAPS and ATP wording never changes, parents keep
- * reading the official name, and a topic that is not in this list keeps its own name.
+ * child's own screens show these alone; parents read the official name beside them
+ * (topic-names-for-parents.ts). The stored CAPS and ATP wording never changes, and a topic that is
+ * not in this list keeps its own name.
  * The Afrikaans still needs a language reviewer.
  */
 import { displayTitle } from "@/components/kids/title";

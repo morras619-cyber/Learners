@@ -72,6 +72,20 @@ test("a child opens the hint, then a lesson with something to try, and goes back
   await expect(lesson).toHaveCount(0);
   await expect(page.getByTestId("prompt").filter({ visible: true })).toBeVisible();
 
+  // After a first mistake the box offers the lesson. Once the lesson was seen the box is gone (its
+  // work is done), the clue stays with the question, and the way back to the lesson stays too.
+  await page.getByTestId("choices").getByRole("button").first().click();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  const again = page.getByTestId("help-again");
+  await expect(again).toBeVisible();
+  await lessonButton.first().click();
+  await expect(says).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(lesson).toHaveCount(0);
+  await expect(again).toHaveCount(0);
+  await expect(page.getByTestId("first-move")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Show me how" })).toHaveCount(1);
+
   await page.goto(`/kids/practice/${round("memory")}`);
   await expect(page.getByTestId("prompt").filter({ visible: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Hint" })).toHaveCount(0);

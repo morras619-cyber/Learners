@@ -307,7 +307,8 @@ export function DxCard({
     setMessage(null);
     setValues((v) => {
       const cur = v[field];
-      const next = key === "delete" ? cur.slice(0, -1) : cur.length < padRoom(question.type) ? cur + key : cur;
+      const next =
+        key === "delete" ? cur.slice(0, -1) : cur.length < padRoom(question.type) ? cur + key : cur;
       return { ...v, [field]: next };
     });
   }
