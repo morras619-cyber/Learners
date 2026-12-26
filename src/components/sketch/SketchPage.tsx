@@ -6,6 +6,10 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { messagesFor } from "@/i18n";
+import { homeMessagesFor } from "@/i18n/home";
+import type { Language } from "@/i18n/languages";
 import type { GradeGroup } from "@/lib/grade-group";
 import sk from "./sketch.module.css";
 
@@ -13,18 +17,58 @@ export function SketchPage({
   children,
   calm,
   grades,
+  draft,
+  after,
 }: {
   children: ReactNode;
   calm?: boolean;
   /** LE1.08: the grade group's own look (Grades 1-3 bigger, Grade 7 calmer). */
   grades?: GradeGroup;
+  /**
+   * The child's language when the page shows content that is not approved: the full prototype
+   * notice at the foot, as on the home page. Give the same to SketchTop, for the short word at
+   * the top (src/app/kids/prototype-notice.db.test.ts keeps both on every such page).
+   */
+  draft?: Language | false;
+  /** For the grown-up, below everything the child needs. */
+  after?: ReactNode;
 }) {
   return (
     <div
       data-grades={grades}
       className={`${sk.paper} ${calm ? sk.calm : ""} flex w-full flex-1 flex-col`}
     >
-      <main className={sk.page}>{children}</main>
+      <main className={sk.page}>
+        {children}
+        {(draft || after) && (
+          <footer className={sk.foot}>
+            {draft && <PrototypeBanner language={draft} />}
+            {after}
+          </footer>
+        )}
+      </main>
+    </div>
+  );
+}
+
+/** The top line of a page: Back, and the short "Prototype" word when it shows draft content. */
+export function SketchTop({
+  href,
+  label,
+  draft,
+}: {
+  href: string;
+  label: string;
+  draft?: Language | false;
+}) {
+  return (
+    <div className={sk.top}>
+      <SketchBack href={href} label={label} />
+      {draft && (
+        <span className={sk.draftWord} role="note" aria-label={messagesFor(draft).prototype}>
+          {homeMessagesFor(draft).sketch.prototype}
+        </span>
+      )}
     </div>
   );
 }

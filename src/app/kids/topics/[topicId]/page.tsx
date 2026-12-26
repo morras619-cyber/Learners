@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
@@ -16,6 +17,7 @@ import { markInClassAction, unmarkInClassAction } from "../actions";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { childPageWordsFor } from "@/i18n/child-pages";
 import {
   BackButton,
   BTN_PRIMARY,
@@ -28,7 +30,7 @@ import {
 import { PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { displayTitle } from "@/components/kids/title";
 import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
-import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { topicOffers } from "@/practice/activities";
 import { restedOpts } from "../../practice/rested-opts";
@@ -50,11 +52,14 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   const hasCheckup = !!(await topicContent(getDb(), learner, topic.id, allowDraftContent));
   const inClass = (await classTopicIds(getDb(), learner.id)).get(topic.subject.code) === topic.id;
   const offers = await topicOffers(getDb(), learner, topic.id, await restedOpts(learner, topic.id));
+  const subjectPage = `/kids/subjects/${topic.subject.code}`;
+  const draft = topic.showsDraft && toLanguage(learner.language);
   const grownUps = (
     <details
+      lang={htmlLang(learner.language)}
       className={
         getConfig().intelligentHome
-          ? sk.card
+          ? sk.more
           : "w-full rounded-[24px] bg-white/70 px-4 py-1 text-left ring-1 ring-black/5"
       }
     >
@@ -82,16 +87,13 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
   // the other ways to practise as pinned sticky notes.
   if (getConfig().intelligentHome)
     return (
-      <SketchPage grades={gradeGroup(learner.gradeNumber)}>
+      <SketchPage grades={gradeGroup(learner.gradeNumber)} draft={draft} after={grownUps}>
         <div lang={htmlLang(learner.language)} className="contents">
-          {topic.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-          <div className={sk.top}>
-            <SketchBack href={`/kids/subjects/${topic.subject.code}`} label={t.back} />
-            <p className={sk.eyebrow}>
-              <SubjectIcon code={topic.subject.code} className="h-7 w-7" />
-              {topic.subject.name} · {t.term(topic.term.number)}
-            </p>
-          </div>
+          <SketchTop href={subjectPage} label={t.back} draft={draft} />
+          <p className={sk.eyebrow}>
+            <SubjectIcon code={topic.subject.code} className="h-7 w-7" />
+            {topic.subject.name} · {t.term(topic.term.number)}
+          </p>
           <h1 className={sk.title}>{displayTitle(topic.title)}</h1>
           {offers.star && (
             <p data-testid="mastery-star" className={sk.eyebrow}>
@@ -113,6 +115,11 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
             !hasCheckup && (
               <section className={sk.taped}>
                 <p className={sk.tapedLine}>{t.noQuestions}</p>
+                <p className={sk.choices}>
+                  <Link href={subjectPage} className={sk.go}>
+                    {childPageWordsFor(learner.language).otherTopic}
+                  </Link>
+                </p>
               </section>
             )
           )}
@@ -169,7 +176,6 @@ async function Topic({ params }: { params: Promise<{ topicId: string }> }) {
               </button>
             </form>
           )}
-          {grownUps}
         </div>
       </SketchPage>
     );
@@ -266,7 +272,7 @@ export default function TopicPage({ params }: PageProps<"/kids/topics/[topicId]"
   // The frame (the Sketchbook look or the old one) is chosen per request, inside the
   // streamed part, so the prebuilt page shell never depends on the switch.
   return (
-    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
       <Topic params={params} />
     </Suspense>
   );

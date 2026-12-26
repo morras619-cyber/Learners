@@ -15,22 +15,31 @@ import { KidsPage } from "../../KidsPage";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
+import { childPageWordsFor } from "@/i18n/child-pages";
 import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
 import { BackButton, cardClass, IconTile, TopBar } from "@/components/kids/ui";
 import { Chevron, PinIcon, SubjectIcon } from "@/components/kids/icons";
-import { displayTitle } from "@/components/kids/title";
+import { displayTitle, distinctTitles } from "@/components/kids/title";
 import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
-import { SketchBack, SketchPage } from "@/components/sketch/SketchPage";
+import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import { masteryStars, subjectOffers } from "@/practice/activities";
+import { topicsWithWork } from "@/practice/topics-with-work";
 import { restedOpts } from "../../practice/rested-opts";
 import { startMemoryAction, startQuickAction } from "../../practice/actions";
 
 const TERM_DOTS = ["bg-brand-mint", "bg-brand-lavender", "bg-brand-yellow", "bg-brand-coral"];
 
 export const metadata: Metadata = { title: "Topics - Wraggies" };
+
+/** Passed the mastery challenge on this topic. */
+const Star = ({ label, className = "" }: { label: string; className?: string }) => (
+  <span className={`${className} text-[#e0a100]`} role="img" aria-label={label}>
+    ★
+  </span>
+);
 
 type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ from?: string }> };
 
@@ -78,19 +87,34 @@ async function Topics({ params, searchParams }: Props) {
     const other = invitation?.mascot?.other ?? h.somethingElse;
     const buddy = buddyArt(learner.avatarKey);
     const grades = gradeGroup(learner.gradeNumber);
+    const w = childPageWordsFor(learner.language);
+    const draft = data.showsDraft && toLanguage(learner.language);
+    // Only topics with something to do are choices. The rest of the class plan is named in one
+    // closed list at the end, without links, so nothing is hidden and nothing leads nowhere.
+    const work = await topicsWithWork(
+      getDb(),
+      learner,
+      allTopics.map((x) => x.id),
+      getConfig().allowDraftContent,
+    );
+    const terms = data.terms
+      .map((term) => ({ ...term, topics: term.topics.filter((x) => work.has(x.id)) }))
+      .filter((term) => term.topics.length > 0);
+    const classOnly = allTopics.filter((x) => !work.has(x.id));
     // The term with the class topic, else the invited one, else the first.
-    const termOf = (id?: string) => data.terms.find((term) => term.topics.some((x) => x.id === id));
-    const openTerm =
-      termOf(marked) ?? termOf(invitation?.target.split("/").at(-1)) ?? data.terms[0];
+    const termOf = (id?: string) => terms.find((term) => term.topics.some((x) => x.id === id));
+    const openTerm = termOf(marked) ?? termOf(invitation?.target.split("/").at(-1)) ?? terms[0];
     // The class topic keeps its own card, unless the invitation already opens that topic.
-    const classCard = inClass && invitation?.target !== `/kids/topics/${inClass.id}`;
+    const classCard =
+      inClass && work.has(inClass.id) && invitation?.target !== `/kids/topics/${inClass.id}`;
     return (
-      <SketchPage grades={grades}>
+      <SketchPage grades={grades} draft={draft}>
         <div lang={htmlLang(learner.language)} className="contents">
-          {data.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-          <div className={sk.top}>
-            <SketchBack href={from === "exams" ? "/kids/exams" : "/kids/home"} label={t.back} />
-          </div>
+          <SketchTop
+            href={from === "exams" ? "/kids/exams" : "/kids/home"}
+            label={t.back}
+            draft={draft}
+          />
           <h1 className={sk.title}>
             <span className={sk.titleIcon} aria-hidden="true">
               <SubjectIcon code={data.subject.code} className="h-full w-full" />
@@ -112,24 +136,12 @@ async function Topics({ params, searchParams }: Props) {
                   unoptimized
                 />
                 <div>
-                  {invitation.mascot ? (
-                    <>
-                      {invitation.mascot.greeting && (
-                        <p className={sk.says}>{invitation.mascot.greeting}</p>
-                      )}
-                      <h2 id="invitation" className={sk.tapedLine}>
-                        {invitation.title}
-                      </h2>
-                      <p className={sk.about}>{invitation.mission}</p>
-                    </>
-                  ) : (
-                    <>
-                      <h2 id="invitation" className={sk.kicker}>
-                        {invitation.title}
-                      </h2>
-                      <p className={sk.tapedLine}>{invitation.mission}</p>
-                    </>
-                  )}
+                  <h2 id="invitation" className={sk.tapedLine}>
+                    {invitation.title}
+                  </h2>
+                  {/* Grades 1-3: the plan's own topic line is not for them; the page already
+                      shows the subject, and the button opens the topic. */}
+                  {grades !== "young" && <p className={sk.about}>{invitation.mission}</p>}
                 </div>
               </div>
               <p className={sk.choices}>
@@ -154,6 +166,67 @@ async function Topics({ params, searchParams }: Props) {
               </p>
             </section>
           )}
+          <div id="topics" className="flex flex-col gap-5">
+            {terms.length === 0 && (
+              <p className={`${sk.card} text-lg font-bold`}>{w.classOnlyWhy}</p>
+            )}
+            {terms.map((term) => {
+              const names = distinctTitles(term.topics);
+              // One term at a time. Grades 1-6: opening one closes the other. Grade 7 may open as
+              // many as they like, each a compact list to look over and choose from (LE1.08).
+              return (
+                <details
+                  key={term.number}
+                  open={term === openTerm}
+                  name={grades === "senior" ? undefined : "term"}
+                  className={sk.term}
+                >
+                  <summary>
+                    <h2>{t.term(term.number)}</h2>
+                  </summary>
+                  {grades === "senior" ? (
+                    <ul className={sk.rows}>
+                      {term.topics.map((topic) => (
+                        <li key={topic.id}>
+                          <Link href={`/kids/topics/${topic.id}`}>
+                            <span>{names.get(topic.id)}</span>
+                            {topic.id === marked && (
+                              <span role="img" aria-label={t.inClassNow}>
+                                <PinIcon className="h-6 w-6" />
+                              </span>
+                            )}
+                            {stars.has(topic.id) && <Star label={m.activity.starLabel} />}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <ul className={`${sk.grid} ${sk.short}`}>
+                      {term.topics.map((topic, i) => (
+                        <li key={topic.id}>
+                          <StickyNote
+                            index={term.number - 1 + i}
+                            href={`/kids/topics/${topic.id}`}
+                            className={topic.id === marked ? sk.marked : undefined}
+                          >
+                            {topic.id === marked && (
+                              <span className={sk.badge} role="img" aria-label={t.inClassNow}>
+                                <PinIcon className="h-6 w-6" />
+                              </span>
+                            )}
+                            {stars.has(topic.id) && (
+                              <Star label={m.activity.starLabel} className={sk.badge} />
+                            )}
+                            <strong>{names.get(topic.id)}</strong>
+                          </StickyNote>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </details>
+              );
+            })}
+          </div>
           {(offers.quick || offers.memory) && (
             <section>
               <h2 className={sk.heading}>
@@ -185,55 +258,17 @@ async function Topics({ params, searchParams }: Props) {
               </ul>
             </section>
           )}
-          <div id="topics" className="flex flex-col gap-5">
-            {data.terms.map((term) => {
-              const topics = (
-                <ul className={`${sk.grid} ${sk.short}`}>
-                  {term.topics.map((topic, i) => (
-                    <li key={topic.id}>
-                      <StickyNote
-                        index={term.number - 1 + i}
-                        href={`/kids/topics/${topic.id}`}
-                        className={topic.id === marked ? sk.marked : undefined}
-                      >
-                        {topic.id === marked && (
-                          <span className={sk.badge} role="img" aria-label={t.inClassNow}>
-                            <PinIcon className="h-6 w-6" />
-                          </span>
-                        )}
-                        {stars.has(topic.id) && (
-                          <span
-                            className={`${sk.badge} text-[#e0a100]`}
-                            role="img"
-                            aria-label={m.activity.starLabel}
-                          >
-                            ★
-                          </span>
-                        )}
-                        <strong>{displayTitle(topic.title)}</strong>
-                      </StickyNote>
-                    </li>
-                  ))}
-                </ul>
-              );
-              // Grades 1-3: one term's notes at a time; the others open with a tap (LE1.08).
-              return grades === "young" ? (
-                <details key={term.number} open={term === openTerm} className={sk.term}>
-                  <summary>
-                    <h2>{t.term(term.number)}</h2>
-                  </summary>
-                  {topics}
-                </details>
-              ) : (
-                <section key={term.number}>
-                  <h2 className={sk.heading}>
-                    <mark>{t.term(term.number)}</mark>
-                  </h2>
-                  {topics}
-                </section>
-              );
-            })}
-          </div>
+          {classOnly.length > 0 && (
+            <details className={sk.more} data-testid="class-only">
+              <summary>{w.classOnly}</summary>
+              <p className={sk.free}>{w.classOnlyWhy}</p>
+              <ul className={sk.names}>
+                {[...new Set(classOnly.map((x) => displayTitle(x.title)))].map((title) => (
+                  <li key={title}>{title}</li>
+                ))}
+              </ul>
+            </details>
+          )}
         </div>
       </SketchPage>
     );
@@ -336,7 +371,7 @@ export default function SubjectPage({ params, searchParams }: Props) {
   // The frame (the Sketchbook look or the old one) is chosen per request, inside the
   // streamed part, so the prebuilt page shell never depends on the switch.
   return (
-    <Suspense fallback={<p className="p-6 text-xl">Loading...</p>}>
+    <Suspense fallback={<p className="p-6 text-xl">...</p>}>
       <Topics params={params} searchParams={searchParams} />
     </Suspense>
   );

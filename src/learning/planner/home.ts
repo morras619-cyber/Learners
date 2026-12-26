@@ -29,6 +29,8 @@ export type Board = {
   /** Only with the draft mascot library (`inviter`): `title` is then its curiosity hook. Its
    *  greeting by nickname (not for Grades 1-3), and its words for the equal other choice. */
   mascot?: { greeting?: string; other: { short: string; name: string } };
+  /** The activity's subject, for Grades 1-3: they see its picture and name, not `mission`. */
+  subject?: { code: string; name: string };
 };
 
 /** Where "Choose" and "I'd like to do something else" lead: the six destinations. */
@@ -57,7 +59,7 @@ const NO_INVITATION: Record<Situation, NoInvitation> = {
  */
 export function boardFor(
   view: ChildView | null,
-  topic: { title: string; subjectName: string } | null,
+  topic: { title: string; subjectName: string; subjectCode?: string } | null,
   m: HomeMessages,
   inviter?: Inviter,
 ): Board {
@@ -65,6 +67,9 @@ export function boardFor(
   if (invitation && topic) {
     const purpose = invitation.continues ? "resume" : invitation.purpose;
     const target = `/kids/topics/${invitation.topicId}`;
+    const subject = topic.subjectCode && {
+      subject: { code: topic.subjectCode, name: topic.subjectName },
+    };
     if (inviter) {
       const w = invitationFor(inviter, purpose, displayTitle(topic.title), topic.subjectName);
       return {
@@ -73,6 +78,7 @@ export function boardFor(
         action: w.action,
         target,
         mascot: { greeting: w.greeting, other: w.other },
+        ...subject,
       };
     }
     const words = m.invitation[purpose];
@@ -81,6 +87,7 @@ export function boardFor(
       mission: words.line(displayTitle(topic.title), topic.subjectName),
       action: words.action,
       target,
+      ...subject,
     };
   }
   const words = m.noInvitation[NO_INVITATION[view?.situation ?? "unavailable"]];
@@ -215,7 +222,11 @@ export async function homeInvitation(
     return {
       board: boardFor(
         view,
-        topic && { title: topic.title, subjectName: topic.subject.name },
+        topic && {
+          title: topic.title,
+          subjectName: topic.subject.name,
+          subjectCode: topic.subject.code,
+        },
         m,
         opts.inviter,
       ),
