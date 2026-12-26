@@ -1,6 +1,7 @@
 /**
  * The Homework Helper's next steps (LE6.08, LE6.17): a fresh sum the child does alone, and a way on
- * when the app cannot help. Draft words: a teacher and a first-language Afrikaans reader should
+ * when the app cannot help. Straight after an explanation the child is told what they did, never that
+ * they can do it on their own (src/evidence/classes.ts). Draft words: a teacher and a first-language Afrikaans reader should
  * check them.
  */
 import type { Refusal } from "@/homework/child";
@@ -10,7 +11,7 @@ const en = {
   alone: "On your own",
   aloneNote: "No example first this time. Just try. We don't keep score.",
   showOne: "Show me one like it",
-  didAlone: "You worked out a new one by yourself.",
+  didAlone: "You worked out a new one, with no example this time.",
   wayOn: "You can also do this now:",
   topics: "See my Maths topics",
   open: "Go to what I have open",
@@ -22,7 +23,7 @@ const af: HomeworkNextMessages = {
   alone: "Op jou eie",
   aloneNote: "Hierdie keer eers geen voorbeeld nie. Probeer net. Ons hou nie telling nie.",
   showOne: "Wys my een soos dit",
-  didAlone: "Jy het ’n nuwe een op jou eie uitgewerk.",
+  didAlone: "Jy het ’n nuwe een uitgewerk, hierdie keer sonder ’n voorbeeld.",
   wayOn: "Jy kan ook nou dít doen:",
   topics: "Kyk na my Wiskunde-onderwerpe",
   open: "Gaan na wat ek oop het",

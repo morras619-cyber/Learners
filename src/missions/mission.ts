@@ -20,6 +20,7 @@ import "@/practice/fair-draw";
 import { WRITTEN_DB_TYPES } from "@/questions/written";
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import { progressFromOwnWork } from "@/evidence/child";
 import { Prisma } from "@/generated/prisma/client";
 import { learnerOptions, topicFilter, type Options } from "@/curriculum/browse";
 import { classTopicsForLearner, topicForLearner } from "@/curriculum/browse";
@@ -211,11 +212,12 @@ export async function missionFacts(
   }
 
   // Practised topics: their state and when they were last practised.
-  const rows = await db.mastery.findMany({
+  const stored = await db.mastery.findMany({
     where: { learnerProfileId: learner.id, level: { not: "not_started" } },
     // A fixed order: without it, two equally due topics could change places from one day to the next.
     orderBy: { objectiveId: "asc" },
     select: {
+      objectiveId: true,
       level: true,
       needsPractice: true,
       lastPractisedAt: true,
@@ -224,6 +226,16 @@ export async function missionFacts(
       },
     },
   });
+  // "Keep it strong" is only said of what the child did alone, not straight after a lesson
+  // (src/evidence): the level can only be lower than the stored one.
+  const own = new Map(
+    (
+      await progressFromOwnWork(db, learner.id, [
+        ...new Set(stored.map((r) => r.objective.topicId)),
+      ])
+    ).map((r) => [r.objectiveId, r.level]),
+  );
+  const rows = stored.map((r) => ({ ...r, level: own.get(r.objectiveId) ?? r.level }));
   const byTopic = new Map<string, typeof rows>();
   for (const r of rows)
     byTopic.set(r.objective.topicId, [...(byTopic.get(r.objective.topicId) ?? []), r]);
