@@ -54,10 +54,12 @@ export function Lines({ pic, blocks, hit, spots, big, room, high }) {
   const full = track
     ? Math.max(big ? 28 : 22, Math.min(big ? 46 : 36, (room - 16) / (chars * 0.72)))
     : Math.max(20, Math.min(big ? 48 : 42, (room - 16) / (chars * 0.6), (high - 60) / 1.6 / pic.lines.length));
-  const size = blocks ? Math.min(full, blocks.hundreds > 5 ? 26 : 30) : full;
+  // Three rows of numbers over many blocks, on a low screen: smaller, so the answers stay in sight.
+  const crowded = blocks?.hundreds > 5 && pic.lines.length > 2 && high < 340;
+  const size = blocks ? Math.min(full, crowded ? 21 : blocks.hundreds > 5 ? 26 : 30) : full;
   return (
-    <View style={{ alignItems: "center", gap: 12, maxWidth: room }}>
-      <View style={{ alignItems: "center", gap: 6 }}>
+    <View style={{ alignItems: "center", gap: crowded ? 6 : 12, maxWidth: room }}>
+      <View style={{ alignItems: "center", gap: crowded ? 2 : 6 }}>
         {pic.lines.map((line, i) => (
           <View key={i} style={[wrap, { columnGap: size * (track ? 0.5 : 0.25), rowGap: 4 }]}>
             {line.map((t, k) => (

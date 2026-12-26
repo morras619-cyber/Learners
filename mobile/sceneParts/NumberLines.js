@@ -147,6 +147,8 @@ export function Ruler({ pic, last, hit, spots, room, high }) {
   const pieces = span <= 12 && Number.isInteger(span) ? range(span + 1).map((i) => pic.from + i) : [];
   const small = pic.marks.filter((m) => m.label === "" && !pieces.includes(m.at));
   const named = pic.marks.filter((m) => m.label !== "");
+  // "563 300" at both ends must stay on the board.
+  const size = Math.max(0, ...named.map((m) => m.label.length)) > 6 ? 19 : 24;
   return (
     <View style={{ width: LINE * k, height: HIGH * k }}>
       <Svg width={LINE * k} height={HIGH * k} viewBox={`0 0 ${LINE} ${HIGH}`}>
@@ -167,7 +169,7 @@ export function Ruler({ pic, last, hit, spots, room, high }) {
             m.tone === "muted" ||
             (end(m.at) && !named.some((o) => o !== m && o.at === m.at && o.tone === "muted"));
           const label = m.label === "□" ? <Box size={24} /> : (
-            <Words text={m.label} size={24} color={toneOf(m.tone)} align="center" scale={1} />
+            <Words text={m.label} size={size} color={toneOf(m.tone)} align="center" scale={1} />
           );
           return (
             <View
@@ -181,7 +183,7 @@ export function Ruler({ pic, last, hit, spots, room, high }) {
               {below && !end(m.at) && <T size={16} color="#71717a">▲</T>}
               {below && end(m.at) && <View style={{ height: 14 }} />}
               {spots && end(m.at) ? (
-                <Spot spots={spots} i={m.at === pic.from ? 0 : 1} style={{ paddingHorizontal: 8 }}>
+                <Spot spots={spots} i={m.at === pic.from ? 0 : 1} style={{ paddingHorizontal: 6 }}>
                   {label}
                 </Spot>
               ) : (
