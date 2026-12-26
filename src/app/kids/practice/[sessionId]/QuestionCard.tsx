@@ -633,6 +633,7 @@ export function QuestionCard(props: Props) {
       {answering && (
         <AskToRead
           grade={props.grade}
+          index={index}
           prompt={prompt}
           language={props.language}
           ownLanguage={q.tap?.language}

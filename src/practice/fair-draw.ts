@@ -13,6 +13,7 @@
  * The same start of the random numbers still gives the same question every time.
  */
 import type { Messages } from "@/i18n/en";
+import "@/i18n/kabv-terms";
 import { digitStandsOnce, NAME_KINDS, oneTrueName, rightAngledToo } from "./one-true";
 import { seededRng, type Rng } from "./numbers";
 import type { GeneratedQuestion } from "./template-kit";

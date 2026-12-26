@@ -2,6 +2,7 @@
  * One small function per kind of question: it reads the question's own numbers and gives the reason
  * in two to five short sentences. A question it does not recognise gives null (the stored words stay).
  */
+import { asksHcf } from "@/i18n/kabv-terms";
 import type { Messages } from "@/i18n/en";
 import { decimal, shortDecimal, valueOf } from "../maths/kit";
 import { formatNumber as f } from "../numbers";
@@ -1348,7 +1349,7 @@ const lcmHcf: Kind = (q) => {
   const { w, mq, prompt } = q;
   const [a, b] = numbersIn(prompt);
   const ans = answerOf(q);
-  if (prompt === mq.hcfOf(f(a), f(b))) {
+  if (asksHcf(prompt)) {
     const of = (n: number) => upTo(n).filter((x) => n % x === 0);
     const both = of(a).filter((x) => b % x === 0);
     if (both.at(-1) !== ans) return null;

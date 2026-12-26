@@ -10,6 +10,7 @@
  * a helped one, exactly as for the other lessons (src/practice/words/open.ts).
  */
 import type { CircuitScene, ChainScene, PairScene, ResultsScene, TrioScene } from "./circuit";
+import type { HistoryScene } from "./history";
 import type { RoseScene, TownScene } from "./town";
 import type { ScaleScene } from "./scale";
 
@@ -23,7 +24,8 @@ export type Scene =
   | ResultsScene
   | TownScene
   | RoseScene
-  | ScaleScene;
+  | ScaleScene
+  | HistoryScene;
 
 /** `reply`: for a wrong choice, what to look at; for a guess, what is said after it was tried. */
 export type Option = { text: string; reply: string };
@@ -64,7 +66,8 @@ export type SubjectStep = {
   alone?: true;
 };
 
-export type SubjectKind = "path" | "gap" | "energy" | "grid" | "compass" | "scale";
+export type SubjectKind =
+  "path" | "gap" | "energy" | "grid" | "compass" | "scale" | "timeline" | "source" | "compare";
 
 export type SubjectLesson = {
   kind: SubjectKind;

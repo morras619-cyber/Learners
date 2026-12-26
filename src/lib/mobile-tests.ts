@@ -216,9 +216,10 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
   if (!testId) return notFound();
   const { allowDraftContent } = getConfig();
   await openTestToday(getLearnerDb(), auth.session.learner, testId, { allowDraftContent });
+  // The screen number first, as on the website: a question taken out in between is then noticed.
+  const screen = await testScreen(getLearnerDb(), auth.session.learner.id, testId);
   const view = await testView(getLearnerDb(), auth.session.learner.id, testId);
   if (!view) return notFound();
-  const screen = await testScreen(getLearnerDb(), auth.session.learner.id, testId);
   const m = messagesFor(auth.session.learner.language);
   const current = view.current
     ? {

@@ -207,6 +207,7 @@ export default function MobileAccess({
         value={{
           api,
           token: sessionToken,
+          profile,
           buddy: buddies[profile.avatarKey] || buddies.lion,
           onExpired: expire,
         }}

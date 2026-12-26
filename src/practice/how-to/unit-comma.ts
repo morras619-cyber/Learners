@@ -8,7 +8,7 @@ import { shortDecimal } from "../maths/kit";
 import { formatNumber as f, randomInt } from "../numbers";
 import { box, drawn, open, text, upToLit, type Part } from "./draw";
 import { search, upTo, type HowTo, type Setting } from "./kit";
-import { ask, show } from "./kit-3";
+import { ask, askEither, show } from "./kit-3";
 import { words4 } from "./kit-4";
 import { stepOn } from "./kit-6";
 import { words8 } from "./kit-8";
@@ -50,6 +50,7 @@ export function howToUnitComma(s: Setting): HowTo | null {
   const units = (x: number) => `${f(x)} ${small}`;
   const bigs = (x: number, p = places) => `${shortDecimal(x, p)} ${big}`;
   const answer = bigs(n);
+  const hundredths = f(more / (tenth / 10));
 
   // Boxes of 1 kg; the last one has ten equal parts.
   const count = whole + 1;
@@ -140,9 +141,9 @@ export function howToUnitComma(s: Setting): HowTo | null {
       on(w.whole(f(whole), big, units(whole * per), units(rest)), whole, { tap: w.tapFill }),
       on(
         none
-          ? w.noTenth(units(rest), dec)
+          ? w.noTenth(units(rest), hundredths, big, dec)
           : more
-            ? w.tenthsMore(units(tenth), f(full), units(more), dec)
+            ? w.tenthsMore(f(full), bigs(full * tenth), units(more), hundredths, big, dec)
             : w.tenths(units(tenth), f(full), dec),
         whole + 1,
         {
@@ -168,13 +169,14 @@ export function howToUnitComma(s: Setting): HowTo | null {
     ],
     another: [
       move(w.table(units(per), big, f(per)), 0),
+      // Why to the right: a bigger unit, so fewer of them.
+      move(w.worthLess, 0, {
+        ...askEither(w.askMore(big), [w.more, w.fewer], 1, w.fewerTip),
+      }),
       move(w.moved(f(per), w.places(places)), places, { tap: w.tapMove }),
       move(
         `${loose ? `${w.dropZero} ` : ""}${w.reads(answer, between[0], between[1])}`,
         places + 1,
-        {
-          tap: w.tapRead,
-        },
       ),
       show(w.yoursTable),
     ],

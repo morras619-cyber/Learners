@@ -10,6 +10,7 @@
  *
  * It only asks the existing rules; it decides nothing itself.
  */
+import "@/practice/fair-draw";
 import type { Db } from "@/db/client";
 import { canChooseTest } from "@/exams/centre";
 import { canPracticeTest } from "@/exams/practice-test";

@@ -26,6 +26,24 @@ export type OpenPlan = SkillPlan & { lessonHeld?: true };
 export const otherWayHeld = (code: string) =>
   HELD_LESSONS.some((l) => l.skill === code && l.explanation === 2);
 
+/**
+ * "Learn it another way" was asked for, it is held back, and the lesson that came is the first one:
+ * showing it would repeat what did not help. The website goes back to the topic, the phone refuses.
+ */
+export async function onlyRepeats(
+  db: Db,
+  skillId: string,
+  asked: number,
+  lesson: { explanation: number },
+): Promise<boolean> {
+  if (asked !== 2 || lesson.explanation !== 1) return false;
+  const skill = await db.diagnosticSkill.findUnique({
+    where: { id: skillId },
+    select: { code: true },
+  });
+  return !!skill && otherWayHeld(skill.code);
+}
+
 /** The plans as they can be opened: a held "another way" gives way to the step after it. */
 export async function withoutHeldLesson(
   db: Db,
