@@ -909,6 +909,7 @@ export function QuestionCard(props: Props) {
           {...lesson}
           handsOn={lesson.handsOn}
           own={prompt}
+          ownVisual={visual}
           buddy={buddy}
           language={props.language}
           onClose={(last) => {

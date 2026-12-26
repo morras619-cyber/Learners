@@ -4,6 +4,8 @@
  */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { pictureOf, type DoStep } from "./act";
+import { printedOn } from "./draw";
 import { messagesFor } from "@/i18n";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { howToAf } from "@/i18n/how-to-af";
@@ -116,7 +118,12 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
       else expect(numbersIn(af[i].lesson!.answer)).toEqual(numbersIn(e.lesson.answer));
       both(e.lesson).forEach((steps, way) => {
         const other = both(af[i].lesson!)[way];
-        expect(other.map((s) => s.scene.kind)).toEqual(steps.map((s) => s.scene.kind));
+        // The same pictures; a drawing has the same number of parts and is as far on.
+        const look = (s: Step) => {
+          const p = pictureOf(s);
+          return p.kind === "drawn" ? [p.kind, p.parts.length, p.lit] : [p.kind];
+        };
+        expect(other.map(look)).toEqual(steps.map(look));
         // The same numbers are said in both languages, step by step.
         steps.forEach((s, k) =>
           expect(numbersIn(plain(other[k].say)).sort(), s.say).toEqual(
@@ -152,7 +159,7 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
         }
         // A different picture or method, not the same steps in other words.
         expect(said(lesson.another)).not.toBe(said(lesson.steps));
-        const pictures = (steps: Step[]) => new Set(steps.map((s) => JSON.stringify(s.scene)));
+        const pictures = (steps: Step[]) => new Set(steps.map((s) => JSON.stringify(pictureOf(s))));
         const [a, b] = both(lesson).map(pictures);
         expect([...b].filter((x) => !a.has(x)).length).toBeGreaterThan(0);
       }
@@ -341,7 +348,11 @@ describe("second round of corrections (26 December 2026)", () => {
             steps
               .slice(0, -1)
               .filter((s) => !JSON.stringify(s.scene).includes(JSON.stringify(own.prompt)))
-              .flatMap((s) => printedIn(s.scene)),
+              .flatMap((s: DoStep) => [
+                ...printedIn(s.scene),
+                ...(s.draw?.kind === "drawn" ? printedOn(s.draw) : []),
+                ...(s.choose?.options.map((o) => o.text) ?? []),
+              ]),
           );
           for (const t of [lesson.prompt, lesson.answer, ...printed].map(plain)) {
             checked++;

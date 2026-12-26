@@ -109,10 +109,10 @@ describe("every lesson", () => {
         const texts = a.options.map((o) => plain(o.text));
         expect(a.options.length, where).toBeGreaterThanOrEqual(2);
         expect(
-          a.options.findIndex((o) => !o.why),
+          a.options.findIndex((o) => !o.why && !o.tip),
           where,
         ).toBe(a.right);
-        expect(a.options.filter((o) => !o.why).length, where).toBe(1);
+        expect(a.options.filter((o) => !o.why && !o.tip).length, where).toBe(1);
         // A digit or a number in the picture may stand there twice only as a place, not an answer.
         if (!a.spots) {
           expect(new Set(texts).size, where).toBe(texts.length);
@@ -123,8 +123,13 @@ describe("every lesson", () => {
           ).not.toContain(plain(own));
           // The answer is what the step then says or shows.
           const later = plain(steps[i].say + JSON.stringify(steps[i].scene)).replace(/\D+/g, " ");
-          expect(a.pic, where).not.toEqual(a.after);
-          if (steps[i].scene.kind === "lines" && !texts[a.right].includes("/"))
+          // A drawing may stay the same: the question is about what it shows (is a side curved?).
+          if (a.pic.kind !== "drawn") expect(a.pic, where).not.toEqual(a.after);
+          if (
+            a.pic.kind !== "drawn" &&
+            steps[i].scene.kind === "lines" &&
+            !texts[a.right].includes("/")
+          )
             expect(` ${later} `, where).toContain(` ${texts[a.right].replace(/^R/, "")} `);
         }
       });

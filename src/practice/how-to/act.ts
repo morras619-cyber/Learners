@@ -9,6 +9,7 @@
  */
 import { formatNumber as f } from "../numbers";
 import type { Scene, Step, Token } from "../tutor";
+import { drawnAct, type Choose, type Drawn } from "./draw";
 import {
   equationIn,
   equationOf,
@@ -21,6 +22,7 @@ import {
 /** Pictures only this layer draws: things that grow while the child works. */
 export type Pic =
   | Scene
+  | Drawn
   /** `total` things shared between `kids`; `rounds` have been dealt. */
   | { kind: "sharing"; total: number; kids: number; rounds: number }
   /** `total` loose things; `made` groups of `size` are made (the last may be the leftovers). */
@@ -43,6 +45,8 @@ export type TapAsk =
   | "takeColour"
   | "cut"
   | "together"
+  /** The step's own words say what to tap (draw.ts). */
+  | "drawn"
   | "openTen"
   | "openHundred"
   | "openTenBlock"
@@ -78,8 +82,18 @@ export type Act =
       after: Pic;
     };
 
-/** A step of a sharing story says how many children share, so the picture is dealing, not grouping. */
-export type DoStep = Step & { share?: number };
+export type DoStep = Step & {
+  /** A sharing story: how many children share, so the picture is dealing, not grouping. */
+  share?: number;
+  /** A better picture than `scene`, which only this layer can draw. */
+  draw?: Pic;
+  /** What to tap on this drawing, in the child's language. */
+  tap?: string;
+  /** A question the lesson asks itself, and the picture it is asked about. */
+  choose?: Choose;
+  before?: Pic;
+};
+export const pictureOf = (s: DoStep): Pic => s.draw ?? s.scene;
 
 export const MAX_TAPS = 5;
 /** After this many the child has seen how it goes; the rest fills itself in. */
@@ -484,6 +498,8 @@ function find(steps: DoStep[], pics: Pic[], i: number): Found | null {
   const was = steps[i - 1].scene;
   const pic = pics[i];
   const before = pics[i - 1];
+  const own = drawnAct(before, s, pic);
+  if (own || s.draw?.kind === "drawn") return own && { at: i, ...own };
   if (pic.kind === "sharing") {
     const from = before.kind === "sharing" ? before.rounds : 0;
     return pic.rounds > from
@@ -566,7 +582,7 @@ function find(steps: DoStep[], pics: Pic[], i: number): Found | null {
 
 /** The picture of every step. Sharing and grouping get a picture that can be acted out. */
 function picturesOf(steps: DoStep[]): Pic[] {
-  const pics: Pic[] = steps.map((s) => s.scene);
+  const pics = steps.map(pictureOf);
   for (let i = 0; i < steps.length;) {
     const s = steps[i].scene;
     if (s.kind !== "groups") {

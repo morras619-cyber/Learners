@@ -22,6 +22,7 @@ const en = {
   choose: "Choose an answer",
 
   tap: {
+    drawn: (text) => text,
     jump: () => "Tap to make the jump.",
     deal: () => "Tap the pile. Give everyone 1 more.",
     group: (n) => `Tap to make a group of ${n}.`,
@@ -102,6 +103,7 @@ const af: DoItMessages = {
   choose: "Kies 'n antwoord",
 
   tap: {
+    drawn: (text) => text,
     jump: () => "Tik om die sprong te maak.",
     deal: () => "Tik op die hopie. Gee vir elkeen nog 1.",
     group: (n) => `Tik om 'n groep van ${n} te maak.`,

@@ -11,18 +11,27 @@
  * Grades 1 to 3: bigger things, fewer words, one question. Grade 7: no character, a thing is done
  * once and not piece by piece, and the hand that points waits.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { messagesFor } from "@/i18n";
 import { doItMessagesFor, type DoItMessages } from "@/i18n/do-it";
 import { howToMessagesFor } from "@/i18n/how-to";
 import { formatNumber as f } from "@/practice/numbers";
 import { placeShortOf } from "@/practice/place-names";
-import { actsFor, blocksOf, type Act, type HandsOn, type Pic } from "@/practice/how-to/act";
+import {
+  actsFor,
+  blocksOf,
+  pictureOf,
+  type Act,
+  type HandsOn,
+  type Pic,
+} from "@/practice/how-to/act";
 import type { Step } from "@/practice/tutor";
+import type { Visual as VisualData } from "@/practice/visuals";
 import { Buddy } from "./Buddy";
 import { describeScene } from "./scene-words";
 import type { TutorBuddy } from "./Tutor";
 import { AnswerKeys, Picture } from "./TutorPics";
+import { Visual } from "./Visual";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, FractionText, Mascot, SOFT_SHADOW } from "./ui";
 
@@ -34,6 +43,8 @@ export function describePic(pic: Pic, language: string, sayOnes: boolean): strin
   const inBlocks = (b: { hundreds: number; tens: number; ones: number }) =>
     p.blocks(f(b.hundreds), f(b.tens), f(b.ones));
   switch (pic.kind) {
+    case "drawn":
+      return pic.alt.replaceAll("{n}", f(pic.lit));
     case "sharing":
       return p.sharing(f(pic.kids), f(pic.rounds), f(pic.total - pic.kids * pic.rounds));
     case "grouping": {
@@ -90,12 +101,15 @@ type Props = {
   handsOn: HandsOn;
   /** The child's question on the screen behind, shown again at "Now you". */
   own?: string;
+  /** The picture of that question, if it has one: exactly what the child sees behind. */
+  ownVisual?: VisualData | null;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
 
 export function TutorDo(props: Props) {
   const { heading, prompt, another, onesHeading, buddy, language, handsOn, own, onClose } = props;
+  const { ownVisual } = props;
   const m = messagesFor(language);
   const ui = m.tutorUi;
   const howTo = howToMessagesFor(language);
@@ -128,9 +142,10 @@ export function TutorDo(props: Props) {
       (step.scene.kind === "lines" &&
         step.scene.lines.length === 1 &&
         step.scene.lines[0][0]?.text === own));
-  const empty = step.scene.kind === "lines" && step.scene.lines.length === 0;
+  const shown = pictureOf(step);
+  const empty = shown.kind === "lines" && shown.lines.length === 0;
   const final: Pic = !act
-    ? step.scene
+    ? shown
     : act.kind === "look"
       ? act.pic
       : act.kind === "tap"
@@ -140,9 +155,8 @@ export function TutorDo(props: Props) {
   const wrong = todo?.kind === "pick" ? todo.options[tried[tried.length - 1]] : undefined;
   const say = !todo
     ? step.say
-    : wrong?.why
-      ? words.why[wrong.why](wrong.n ?? "", wrong.m ?? "")
-      : askWords(todo, words);
+    : (wrong?.tip ??
+      (wrong?.why ? words.why[wrong.why](wrong.n ?? "", wrong.m ?? "") : askWords(todo, words)));
   const headings = [...placeShortOf(m)];
   if (onesHeading) headings[0] = onesHeading;
   const first = acts.findIndex((a) => a && a.kind !== "look");
@@ -315,17 +329,25 @@ export function TutorDo(props: Props) {
           <div
             key={`${second}-${i}`}
             data-testid="tutor-scene"
+            style={{ "--room": keys ? "27dvh" : "34dvh" } as CSSProperties}
             className={`flex min-h-44 w-full flex-1 items-center justify-center bg-white px-1.5 py-2 ring-1 ring-black/5 ${
               older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`
             }`}
           >
             {empty ? (
               mine && own ? (
-                <p
-                  className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${own.length > 60 ? "text-2xl" : "text-4xl"}`}
-                >
-                  <FractionText text={own} />
-                </p>
+                <div className="flex w-full flex-col items-center gap-2">
+                  <p
+                    className={`px-3 text-center font-extrabold whitespace-pre-line text-[#1b2540] ${ownVisual ? "text-xl" : own.length > 60 || own.includes("\n") ? "text-2xl" : "text-4xl"}`}
+                  >
+                    <FractionText text={own} />
+                  </p>
+                  {ownVisual && (
+                    <div className="w-full [&_svg]:max-h-44">
+                      <Visual visual={ownVisual} language={language} />
+                    </div>
+                  )}
+                </div>
               ) : (
                 <p aria-hidden className="px-3 text-center text-3xl font-extrabold text-[#1b2540]">
                   <FractionText text={prompt} />

@@ -1,6 +1,8 @@
 /** Does an example show the child's own answer? Then other numbers must be picked. */
 import type { Scene, Step } from "../tutor";
 import type { Visual } from "../visuals";
+import type { DoStep } from "./act";
+import { printedOn } from "./draw";
 import { numbersIn, type HowTo, type Own } from "./kit";
 
 const plain = (t: string) => t.replace(/\u00a0/g, " ");
@@ -39,6 +41,12 @@ export function printedIn(scene: Scene): string[] {
 const graphText = (v: Extract<Visual, { kind: "barGraph" | "pictograph" }>): string[] =>
   v.kind === "barGraph" ? v.bars.map((b) => b.label) : v.rows.map((r) => r.label);
 
+/** What a drawing prints and what a question of the lesson offers (draw.ts). */
+const drawnOrAsked = ({ draw, choose }: DoStep): string[] => [
+  ...(draw?.kind === "drawn" ? printedOn(draw) : []),
+  ...(choose?.options.map((o) => o.text) ?? []),
+];
+
 /**
  * A whole-number answer may not be printed in the example at all, and from 10 up it may not be
  * said either (small numbers are also used to count jumps and sticks). A fraction or a list may
@@ -64,6 +72,7 @@ export function showsAnswer(x: Pick<HowTo, "prompt" | "answer" | "steps" | "anot
       if (s.scene.kind === "lines" && printedIn(s.scene).some((t) => t === own.prompt))
         return false;
       if (s === steps[steps.length - 1]) return false;
+      if (drawnOrAsked(s).some(isIt)) return true;
       return printedIn(s.scene).some(isIt) || ((whole === null || whole >= 10) && isIt(s.say));
     });
   return inSteps(x.steps) || inSteps(x.another);

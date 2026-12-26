@@ -9,6 +9,7 @@ import { formatNumber as f } from "@/practice/numbers";
 import { blocksOf, type Blocks, type Pic, type TapAsk } from "@/practice/how-to/act";
 import type { Token, Tone } from "@/practice/tutor";
 import { ScenePicture } from "./Tutor";
+import { DrawnPicture } from "./TutorDraws";
 import { Check } from "./icons";
 import { FractionText } from "./ui";
 
@@ -45,7 +46,7 @@ const times = <T,>(n: number, make: (i: number) => T) =>
   Array.from({ length: n }, (_, i) => make(i));
 
 /** A soft ring round the thing itself; never smaller than a child's finger. */
-function Tap({
+export function Tap({
   hit,
   className = "",
   style,
@@ -88,7 +89,18 @@ function Hand({ under }: { under: boolean }) {
   );
 }
 /** A place in the picture that is an answer. */
-function Spot({ spots, i, children }: { spots: Spots; i: number; children: ReactNode }) {
+export function Spot({
+  spots,
+  i,
+  children,
+  clear = false,
+}: {
+  spots: Spots;
+  i: number;
+  children: ReactNode;
+  /** The picture itself is behind the button. */
+  clear?: boolean;
+}) {
   const tried = spots.tried.includes(i);
   return (
     <button
@@ -97,9 +109,9 @@ function Spot({ spots, i, children }: { spots: Spots; i: number; children: React
       aria-label={spots.labels[i]}
       disabled={tried}
       onClick={() => spots.onPick(i)}
-      className={`min-h-12 min-w-12 rounded-2xl bg-white ring-2 ring-[#8b80e8] transition active:scale-95 ${
-        tried ? "opacity-35" : "shadow-[0_3px_0_#d9d4ec]"
-      }`}
+      className={`min-h-12 min-w-12 rounded-2xl ring-2 ring-[#8b80e8] transition active:scale-95 ${
+        clear ? (tried ? "bg-white/70" : "") : "bg-white"
+      } ${tried ? "opacity-35" : clear ? "" : "shadow-[0_3px_0_#d9d4ec]"}`}
     >
       {children}
     </button>
@@ -881,6 +893,8 @@ function Area({
 export function Picture(props: Props) {
   const { pic, last, hit, spots, headings, language, big } = props;
   switch (pic.kind) {
+    case "drawn":
+      return <DrawnPicture pic={pic} hit={hit} spots={spots} />;
     case "jumps":
       return <Jumps pic={pic} hit={hit} />;
     case "ruler":
@@ -943,6 +957,8 @@ export function AnswerKeys({
   onPick: (i: number) => void;
   label: string;
 }) {
+  // Words need more room than numbers.
+  const long = options.some((o) => o.length > 8);
   return (
     <div role="group" aria-label={label} className="flex gap-3" data-testid="act-options">
       {options.map((text, i) => {
@@ -954,7 +970,7 @@ export function AnswerKeys({
             data-act="key"
             disabled={gone || right !== null}
             onClick={() => onPick(i)}
-            className={`flex min-h-16 flex-1 items-center justify-center gap-1 rounded-[20px] bg-white px-2 text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
+            className={`flex min-h-16 flex-1 items-center justify-center gap-1 rounded-[20px] bg-white px-2 ${long ? "text-lg leading-tight" : "text-3xl"} font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-2 transition active:translate-y-0.5 ${
               right === i ? "ring-green-500" : "ring-[#8b80e8]"
             } ${gone ? "opacity-35" : ""}`}
           >
