@@ -40,7 +40,9 @@ test("a child plays an order in the Pizza Shop with the server's question and he
 
   await page.locator('a[href="/kids/world/pizza"]').first().click();
   await expect(page).toHaveURL(/\/kids\/world\/pizza$/);
-  await expect(page.getByText("Prototype - content not yet teacher-reviewed")).toBeVisible();
+  await expect(
+    page.getByText("Prototype - content not yet teacher-reviewed").filter({ visible: true }),
+  ).toHaveCount(1);
   const frame = page.frameLocator('iframe[title="Pizza Shop game"]');
   const kicker = frame.locator(".mf-kicker");
   const ticket = frame.locator("#guest .pizzaBar");

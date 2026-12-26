@@ -9,7 +9,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { check } from "./a11y";
-import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
+import { freshVisitor, logIn, signUpConfirmedParent, topicInItsTerm, uniqueEmail } from "./helpers";
 
 async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = false) {
   const email = uniqueEmail(tag);
@@ -290,7 +290,9 @@ test.describe("switch on", () => {
     await expect(page.getByText("Nothing to show yet. Choose something to try.")).toBeVisible();
     await expect(page.getByRole("main")).not.toContainText("%");
     await page.getByRole("link", { name: "Choose a subject" }).click();
-    await expect(page).toHaveURL(/\/kids\/home#destinations/);
+    await expect(page).toHaveURL(/\/kids\/home$/);
+    // The subjects open at once.
+    await expect(page.getByRole("dialog").getByRole("link", { name: /Mathematics/ })).toBeVisible();
   });
 
   test("subject and topic pages use the same sticky notes, and fit a 320px phone", async ({
@@ -543,11 +545,7 @@ test.describe("switch on", () => {
       test.setTimeout(120_000);
       await childAtHome(page, af ? "sk3dxaf" : "sk3dx", "6", af);
       await openSubject(page, af ? /Wiskunde/ : /Mathematics/);
-      await page
-        .getByRole("link", { name: af ? /BREUKE/i : "COMMON FRACTIONS" })
-        .filter({ visible: true })
-        .first()
-        .click();
+      await (await topicInItsTerm(page, af ? /BREUKE/i : "COMMON FRACTIONS")).click();
       await page
         .getByRole("button", { name: af ? "Begin die toets-jouself" : "Start the check-up" })
         .click();
@@ -621,12 +619,12 @@ test.describe("switch on", () => {
       await expect(page.locator("#topics a:visible").first()).toBeVisible();
       await fits("subject");
       const terms = page.locator("#topics details");
-      if (look === "young") {
-        expect(await terms.count()).toBeGreaterThan(1);
-        await expect(page.locator("#topics details[open]")).toHaveCount(1);
-        await terms.last().locator("summary").click();
-        await expect(terms.last().getByRole("link").first()).toBeVisible();
-      } else await expect(terms).toHaveCount(0);
+      // Every grade starts with one term open; only Grade 7 may have more open at once.
+      expect(await terms.count()).toBeGreaterThan(1);
+      await expect(page.locator("#topics details[open]")).toHaveCount(1);
+      await terms.last().locator("summary").click();
+      await expect(terms.last().getByRole("link").first()).toBeVisible();
+      await expect(page.locator("#topics details[open]")).toHaveCount(look === "senior" ? 2 : 1);
     });
 
   test("a parent who turned daily missions off gets the plain choice, which moves to the destinations (decision 5)", async ({
@@ -776,8 +774,19 @@ test.describe("switch on", () => {
     // LE5.02 (Q7-b): the study plan is inside My Calendar, apart from the recorded dates. The old
     // study address leads there, and the home has no study card.
     const study = page.getByTestId("calendar-study").filter({ visible: true });
-    await expect(study.getByRole("heading", { name: "Today's session" })).toBeVisible();
-    await expect(study.getByText("The plan changes by itself.")).toBeVisible();
+    // A day without a session has no study section: the suggested days stand in their own week
+    // (late in the week that is the next one).
+    if ((await study.count()) > 0)
+      await expect(study.getByRole("heading", { name: "Today's session" })).toBeVisible();
+    else {
+      const suggested = page.getByTestId("suggested-study").filter({ visible: true }).first();
+      if ((await suggested.count()) === 0)
+        await page.getByRole("link", { name: "Next week" }).filter({ visible: true }).click();
+      await expect(suggested).toBeVisible();
+    }
+    await expect(
+      page.getByText("The plan changes by itself.").filter({ visible: true }),
+    ).toHaveCount(1);
     await page.goto("/kids/study");
     await expect(page).toHaveURL(/\/kids\/calendar#study$/);
     await page.goto("/kids/home");

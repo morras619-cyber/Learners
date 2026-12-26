@@ -102,3 +102,18 @@ export async function expectNotFound(page: Page) {
     }),
   ).toBeVisible();
 }
+
+/**
+ * The Sketchbook subject page shows one term's topics at a time: open the term that holds this
+ * topic, as a child would, and give back its link.
+ */
+export async function topicInItsTerm(page: Page, name: string | RegExp) {
+  const term = page
+    .locator("#topics details")
+    .filter({ has: page.getByRole("link", { name, includeHidden: true }) })
+    .filter({ visible: true })
+    .first();
+  await expect(term).toBeVisible();
+  if ((await term.getAttribute("open")) === null) await term.locator("summary").click();
+  return term.getByRole("link", { name }).first();
+}
