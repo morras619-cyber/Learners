@@ -71,8 +71,10 @@ describe("an example for the child's own question", () => {
     // Tiny questions sometimes have no example that is as hard (1 + 1 + 1): a few, not a habit.
     const easier: string[] = [];
     let seen = 0;
+    let taught = 0;
     for (const x of helped(5)) {
       if (x.lesson) {
+        taught++;
         if (!asHard(x.key, x.setting.own, x.lesson)) easier.push(`${x.at} -> ${x.lesson.prompt}`);
         continue;
       }
@@ -88,7 +90,7 @@ describe("an example for the child's own question", () => {
     }
     expect(bad).toEqual([]);
     expect(seen).toBeGreaterThan(1500);
-    expect(easier.length / seen, easier.join("\n")).toBeLessThan(0.02);
+    expect(easier.length / (seen + taught), easier.join("\n")).toBeLessThan(0.015);
   }, 240_000);
 
   it("ends with the child's own question, never with the answer to the example", () => {
@@ -119,6 +121,8 @@ describe("an example for the child's own question", () => {
   it("of two names both are shown; the letter of a bar is the own answer about as often as not", () => {
     const two = new Set(["odd-even", "prime-composite"]);
     for (const x of helped(10, (r) => two.has(r.templateKey))) {
+      // Odd or even has a lesson by now; how-to-7.test.ts checks that it shows both.
+      if (x.lesson) continue;
       expect(twoNames(x.q), x.at).not.toBeNull();
       expect(new Set(x.example!.asked.map((a) => a.answer)), x.at).toEqual(new Set(x.q.choices));
     }
@@ -147,7 +151,8 @@ describe("an example for the child's own question", () => {
         expect(/HCF|GGF/.test(say(x)), x.at).toBe(/HCF|GGF/.test(own));
       } else if (x.key === "place-value") {
         digits++;
-        expect(x.example!.asked[0].answer!.length, x.at).toBe(x.q.answer.length);
+        const size = (t: string) => plain(t).replace(/ /g, "").length;
+        expect(size(x.lesson?.answer ?? x.example!.asked[0].answer!), x.at).toBe(size(x.q.answer));
       } else if (/[×÷] 10{0,2} = |[×÷] 1 000 = /.test(own)) {
         powers++;
         expect(say(x), x.at).toMatch(/[×÷] (10{0,2}|1 000) = /);

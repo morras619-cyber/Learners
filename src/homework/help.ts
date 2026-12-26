@@ -272,6 +272,7 @@ function drawExample(sum: Sum, family: Family, grade: number, rng: Rng, m: Messa
         ? 10 * randomInt(rng, 2, Math.floor(10 / table))
         : randomInt(rng, 11, Math.floor(100 / table));
   const rounds = roundWordsFor(languageOf(m));
+  const said = (say: string) => explain({ kind: "steps", steps: [{ say }] }, m).steps;
   /** A question from the app's own templates: never the child's own sum or the same answer. */
   const fromTemplate = (key: TemplateKey, params: unknown, op?: string): Example => {
     const own = ["of", "van"].map((of) => showSum(sum, of).replace(/\s/g, ""));
@@ -408,11 +409,13 @@ function drawExample(sum: Sum, family: Family, grade: number, rng: Rng, m: Messa
     }
     case "fraction-multiply": {
       const whole = sum.a.n === 0 || sum.b.n === 0;
-      return fromTemplate("multiply-fractions", {
+      const ex = fromTemplate("multiply-fractions", {
         denominators: [2, 3, 4, 5, 6, 8, 10],
         withWhole: whole,
         withFraction: !whole,
       });
+      const [, n, one] = /^(\d+) × (\d+\/\d+)/.exec(ex.prompt.replace(/\u00a0/g, " ")) ?? [];
+      return n ? { ...ex, steps: [...said(rounds.why.soMany(n, one)), ...ex.steps] } : ex;
     }
     case "fraction-of":
       return fromTemplate("fraction-of", {

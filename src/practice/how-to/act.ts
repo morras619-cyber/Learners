@@ -851,7 +851,7 @@ const isQuestion = (x: Found) => x.act.kind === "pick";
 
 export type ActOptions = {
   /** May the lesson ask something that can be answered wrong? Not when the answer is known. */
-  ask?: boolean;
+  ask?: boolean | "chosen";
   /** The last step goes back to the child's own question: nothing to act out there. */
   yours?: boolean;
 };
@@ -871,7 +871,8 @@ export function actsFor(
     .filter((x): x is Found => x !== null);
   const best = (list: Found[], count: number) =>
     [...list].sort((a, b) => b.weight - a.weight || a.at - b.at).slice(0, count);
-  const questions = ask ? best(all.filter(isQuestion), maxQuestions(grade)) : [];
+  const askable = all.filter((x) => isQuestion(x) && (ask !== "chosen" || steps[x.at].choose));
+  const questions = ask ? best(askable, maxQuestions(grade)) : [];
   const taps = all.filter((x) => !isQuestion(x));
   const kindOf = (x: Found) => (x.act.kind === "tap" ? x.act.ask : "");
   const todo = taps.filter(
@@ -896,7 +897,16 @@ export function actsFor(
 }
 
 /** What the child's screen needs to let the child take part. */
-export type HandsOn = { grade: number; ask: boolean };
+export type HandsOn = {
+  grade: number;
+  ask: boolean;
+  /** In the second way the result is known, so only the questions of the lesson itself: which way,
+   *  where, more or less. Left out: nothing is asked there. */
+  askSecond?: boolean;
+};
+/** What may be asked in this way of the lesson. */
+export const asksIn = (x: HandsOn, second: boolean): ActOptions["ask"] =>
+  second ? (x.ask && x.askSecond ? "chosen" : false) : x.ask;
 
 /**
  * On the server, where the child's own answer is known: no answer to choose in the example may be
@@ -907,20 +917,23 @@ export function handsOn(
   grade: number,
   yours: boolean,
   ownAnswer: string,
+  another: DoStep[] = [],
 ): HandsOn {
+  const bare = (t: string) =>
+    plain(t)
+      .replace(/(?<=\d) (?=\d{3})/g, "")
+      .replace(/^R/, "");
   const own = plain(ownAnswer)
     .replace(/(?<=\d) (?=\d{3})/g, "")
     .trim();
-  const clash = actsFor(steps, grade, { yours }).some(
-    (a) =>
-      a?.kind === "pick" &&
-      a.ask === "box" &&
-      a.options.some(
-        (o) =>
-          plain(o.text)
-            .replace(/(?<=\d) (?=\d{3})/g, "")
-            .replace(/^R/, "") === own,
-      ),
-  );
-  return { grade, ask: !clash };
+  const picks = (way: DoStep[], ask: ActOptions["ask"]) =>
+    actsFor(way, grade, { yours, ask }).filter((a) => a?.kind === "pick" && a.ask === "box");
+  const clash = (list: (Act | null)[]) =>
+    list.some((a) => a?.kind === "pick" && a.options.some((o) => bare(o.text) === own));
+  const second = picks(another, "chosen");
+  return {
+    grade,
+    ask: !clash(picks(steps, true)),
+    ...(second.length > 0 && !clash(second) ? { askSecond: true } : {}),
+  };
 }
