@@ -4,6 +4,7 @@
  * can do alone, is still learning, and what we do not know yet. No score, no reason, no number.
  * Only with the intelligent homepage switch, and only the signed-in child's own work.
  */
+import "@/practice/fair-draw";
 import { childTopicName } from "./topic-name";
 import { getLearnerDb } from "@/db/learner-db";
 import { childProgressMessagesFor } from "@/i18n/child-progress";

@@ -1,5 +1,6 @@
 "use server";
 
+import "@/practice/fair-draw";
 import { redirect } from "next/navigation";
 import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";

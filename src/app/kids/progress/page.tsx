@@ -1,3 +1,4 @@
+import "@/practice/fair-draw";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
