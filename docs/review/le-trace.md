@@ -278,7 +278,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
 - **Not in that run:** phone tests (`mobile/tests`; they have their own check, whose result is not recorded here), the engine tests run by hand, and the long family journey.
 
-**Read each date with care.** It is the last commit that changed the test file, read from git at `d870f38` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
+**Read each date with care.** It is the last commit that changed the test file, read from git at `7f16eec` (2026-12-26, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
 
 **In short:** 194 rows name a test file. Of the 137 verified rows among them, 43 have every named file in that run, unchanged. The other 94 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 58 rows, older for 115, and not there for 21.
 
@@ -453,7 +453,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE7.28 | Names no test file | - | - | Default | Software and invented children only |
 | LE7.29 | `guards.test.ts` f3e2599, 2026-12-25 | Changed since: `guards.test.ts` | Newer here | Default | File size and question speed are checked against proposed limits (395). A cheap phone was never measured |
 | LE7.30 | `guards.test.ts` f3e2599, 2026-12-25 | Changed since: `guards.test.ts` | Newer here | Default | A rule that is kept; it never finishes |
-| LE8.01 | `parentArea.test.cjs` 931bf30, 2026-12-25; `mobile-parent.db.test.ts` 18fa18b, 2026-12-25 | New since: `mobile-parent.db.test.ts`. Not part of it: `parentArea.test.cjs` | Not there yet | Default | Nobody can open the phone's parent area with real data: how a parent signs in there waits for the founder and a security review (430). Reading only (433). Not seen on a real phone |
+| LE8.01 | `parentArea.test.cjs` 7f16eec, 2026-12-26; `mobile-parent.db.test.ts` 18fa18b, 2026-12-25 | New since: `mobile-parent.db.test.ts`. Not part of it: `parentArea.test.cjs` | Not there yet | Default | Nobody can open the phone's parent area with real data: how a parent signs in there waits for the founder and a security review (430). Reading only (433). Not seen on a real phone |
 | LE8.02 | `children.spec.ts` b62ddee, 2026-12-03; `security.spec.ts` 0ef2596, 2026-12-03 | Yes, all | Same | Default | Software and invented children only |
 | LE8.03 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Changed since: `parent-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). VISUAL DESIGN GAP: rebuilt as a compact dashboard on branch `le8-parent-dashboard`; waits for the founder's approval of the pictures |
 | LE8.04 | `dashboard.spec.ts` c7ac78c, 2026-12-23; `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Yes: `dashboard.spec.ts`. Changed since: `parent-progress.db.test.ts` | Newer here | Default | Software and invented children only |
@@ -463,7 +463,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE8.08 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26; `parent-update.db.test.ts` 21da423, 2026-12-25 | Yes: `parent-update.db.test.ts`. Changed since: `parent-progress.db.test.ts` | Newer here | `B51_SLICE1`, `INTELLIGENT_HOME` on | (switch; its B51 part also B51_SLICE1). Grade 6 fractions only |
 | LE8.09 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26; `brain.test.ts` 2d5dd30, 2026-12-08 | Yes: `brain.test.ts`. Changed since: `parent-progress.db.test.ts` | Newer here | Default | Software and invented children only |
 | LE8.10 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Changed since: `parent-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
-| LE8.11 | `overview.test.ts` 59d82e3, 2026-12-25 | Changed since: `overview.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). A line that joins results: which may be compared waits for a teacher (370) |
+| LE8.11 | `overview.test.ts` 7f16eec, 2026-12-26 | Changed since: `overview.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). A line that joins results: which may be compared waits for a teacher (370) |
 | LE8.12 | Names no test file | - | - | Default | (founder, lawyer) |
 | LE8.13 | `guards.test.ts` f3e2599, 2026-12-25 | Changed since: `guards.test.ts` | Newer here | Default | Software and invented children only |
 | LE8.14 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Changed since: `parent-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
@@ -485,10 +485,10 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE8.30 | `authorization.db.test.ts` 6bd83b0, 2026-12-08; `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Yes: `authorization.db.test.ts`. Changed since: `parent-progress.db.test.ts` | Newer here | Default | Software and invented children only |
 | LE8.31 | `full-journey.spec.ts` 793e879, 2026-12-25; `parent-progress.test.ts` a28f7f4, 2026-12-25 | Changed since: `parent-progress.test.ts`. Not part of it: `full-journey.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch) |
 | LE8.32 | Names no test file | - | - | Default | (real users) |
-| LE8.33 | `parentArea.test.cjs` 931bf30, 2026-12-25; `phone-words.test.ts` 344ac2a, 2026-12-25 | New since: `phone-words.test.ts`. Not part of it: `parentArea.test.cjs` | Not there yet | Default | BLOCKED (founder, 430) for real use. "What Wraggies knows", marking and changing the calendar are on the website only (433) |
+| LE8.33 | `parentArea.test.cjs` 7f16eec, 2026-12-26; `phone-words.test.ts` 344ac2a, 2026-12-25 | New since: `phone-words.test.ts`. Not part of it: `parentArea.test.cjs` | Not there yet | Default | BLOCKED (founder, 430) for real use. "What Wraggies knows", marking and changing the calendar are on the website only (433) |
 | LE8.34 | `guards.test.ts` f3e2599, 2026-12-25; `config.b51.test.ts` d779273, 2026-12-25; `config.test.ts` fcf8952, 2026-12-25 | Yes: `config.b51.test.ts`. Changed since: `guards.test.ts`, `config.test.ts` | Newer here | Default | Software and invented children only |
-| LE8.35 | `overview.test.ts` 59d82e3, 2026-12-25 | Changed since: `overview.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). As LE8.03: waits for the founder's approval of the pictures |
-| LE8.36 | `overview.test.ts` 59d82e3, 2026-12-25 | Changed since: `overview.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). A line over time (370); steps for other topics need their own evidence rules (371) |
+| LE8.35 | `overview.test.ts` 7f16eec, 2026-12-26 | Changed since: `overview.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). As LE8.03: waits for the founder's approval of the pictures |
+| LE8.36 | `overview.test.ts` 7f16eec, 2026-12-26 | Changed since: `overview.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). A line over time (370); steps for other topics need their own evidence rules (371) |
 | LE8.37 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Changed since: `parent-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). "This term": founder (375) |
 | LE8.38 | `parent-progress.db.test.ts` 24e3e0f, 2026-12-26 | Changed since: `parent-progress.db.test.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). Afrikaans words: language reviewer (372) |
 | LE8.39 | `le-parent.spec.ts` 257cda1, 2026-12-25 | New since: `le-parent.spec.ts` | Not there yet | `INTELLIGENT_HOME` on | (switch) |
@@ -515,7 +515,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE9.16 | Names no test file | - | - | Default | BLOCKED (teacher approval of content) |
 | LE9.17 | Names no test file | - | - | Default | (teacher) |
 | LE9.18 | Names no test file | - | - | Default | (language reviewer) |
-| LE9.19 | `full-journey.spec.ts` 793e879, 2026-12-25; `le-parent.spec.ts` 257cda1, 2026-12-25; `mobile-family-journey.db.test.ts` 3709484, 2026-12-25 | New since: `le-parent.spec.ts`, `mobile-family-journey.db.test.ts`. Not part of it: `full-journey.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). Made-up children: no proof of learning. Website journey not in GitHub's checks. Phone app not opened |
+| LE9.19 | `full-journey.spec.ts` 793e879, 2026-12-25; `le-parent.spec.ts` 257cda1, 2026-12-25; `mobile-family-journey.db.test.ts` 3709484, 2026-12-25; `mobile-family-young.db.test.ts` 7f16eec, 2026-12-26 | New since: `le-parent.spec.ts`, `mobile-family-journey.db.test.ts`, `mobile-family-young.db.test.ts`. Not part of it: `full-journey.spec.ts` | Newer here | `INTELLIGENT_HOME` on | (switch). Made-up children: no proof of learning. Website journey not in GitHub's checks. Phone app not opened |
 | LE9.20 | Names no test file | - | - | Default | (real users) |
 | LE9.21 | Names no test file | - | - | Default | (real users) |
 | LE9.22 | Names no test file | - | - | Default | A line over time (370); first-language Afrikaans reader (372) |

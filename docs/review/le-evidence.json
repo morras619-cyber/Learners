@@ -1,5 +1,5 @@
 {
-  "asOf": "d870f38",
+  "asOf": "7f16eec",
   "asOfDate": "2026-12-26",
   "files": {
     "e2e/activities.spec.ts": {
@@ -129,8 +129,8 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "931bf30",
-      "date": "2026-12-25",
+      "commit": "7f16eec",
+      "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
@@ -183,8 +183,8 @@
       "integration": "same"
     },
     "src/app/account/children/[childId]/progress/overview.test.ts": {
-      "commit": "59d82e3",
-      "date": "2026-12-25",
+      "commit": "7f16eec",
+      "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
     },
@@ -713,6 +713,12 @@
     "src/lib/mobile-family-journey.db.test.ts": {
       "commit": "3709484",
       "date": "2026-12-25",
+      "green": "new",
+      "integration": "new"
+    },
+    "src/lib/mobile-family-young.db.test.ts": {
+      "commit": "7f16eec",
+      "date": "2026-12-26",
       "green": "new",
       "integration": "new"
     },
