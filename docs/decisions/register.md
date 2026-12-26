@@ -1317,3 +1317,6 @@ they are next relied on.
   child stopped today, one whose practice the Brain stopped, and one that rests after a grown-up was
   asked (the Brain's own 14 days, which a teacher still confirms). Everything else is still asked,
   and answers already given stay. A skill that only waits for an earlier idea is still asked.
+- #104 (question 442): a parent must choose the child's Home Language when adding a child. Nothing is
+  chosen beforehand and the learning language is never used instead. Children already added keep what
+  they have. The phone app cannot add a child, so the form on the website is the only place.

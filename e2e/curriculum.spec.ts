@@ -41,6 +41,7 @@ async function addChild(
   await page.getByLabel("PIN (4 numbers)").fill(pin);
   await page.getByLabel("Type the PIN again").fill(pin);
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.locator('input[name="homeLanguage"][value="en"]').check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page).toHaveURL(/notice=child_added/);
 }
@@ -54,6 +55,7 @@ async function addChildExpectingError(page: Page, artForms: string[]) {
   await page.getByLabel("PIN (4 numbers)").fill("9753");
   await page.getByLabel("Type the PIN again").fill("9753");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.locator('input[name="homeLanguage"][value="en"]').check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page.getByText("Please choose two art forms.")).toBeVisible();
   // What was typed stays (the grade and the art form ticked)

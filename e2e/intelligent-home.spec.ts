@@ -25,6 +25,7 @@ async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = fal
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
   // Grade 7 parents choose two Creative Arts forms; the form refuses fewer.
   if (grade === "7")
     for (const name of ["Drama", "Visual Arts"])

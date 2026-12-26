@@ -10,6 +10,9 @@ import type { Language } from "../languages";
 export const WHAT_WE_ASK =
   "We only ask for what we need: a nickname, grade, picture and PIN. No surname, photo, school or birthday.";
 
+/** #104: said by the server when a parent adds a child without choosing. */
+export const CHOOSE_HOME_LANGUAGE = "Please choose the Home Language your child takes at school.";
+
 const EN = {
   fix: "Please fix the highlighted parts below.",
   nickname: "Nickname",
@@ -113,6 +116,7 @@ const AF: ChildFormWords = {
     "Please choose a picture.": "Kies asseblief 'n prent.",
     "Please choose a language.": "Kies asseblief 'n taal.",
     "Please choose the language subjects.": "Kies asseblief die taalvakke.",
+    [CHOOSE_HOME_LANGUAGE]: "Kies asseblief die Huistaal wat u kind op skool neem.",
     "Please choose two art forms.": "Kies asseblief twee kunsvorme.",
     "PIN must be 4 digits": "Die PIN moet 4 syfers wees",
     "The two PINs are different.": "Die twee PIN's verskil.",
