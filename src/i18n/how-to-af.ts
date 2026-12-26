@@ -307,6 +307,14 @@ export const howToAf: HowToMessages = {
     shareAgain: (r, n) => `Gaan weer rond totdat al ${n} op is. Dit is ${r} rondtes.`,
     shareWhy: (r, who) =>
       `Elke rondte gee vir elke ${who.one} 1. ${r} rondtes beteken dus ${r} vir elke ${who.one}.`,
+    shareUntil: (r, left) =>
+      `Gaan weer rond: ${r} rondtes. Nou bly ${left} oor. Dit is te min vir nog 'n rondte.`,
+    shareLeft: (dealt, r, left, who) =>
+      `Ons het ${dealt} uitgedeel. Elke ${who.one} kry dus ${r}. Die ${left} wat oorbly, bly in die doos.`,
+    shareNear: (k, n) =>
+      `Een rondte is 'n sprong van ${k}. Hoeveel spronge voordat jy verby ${n} gaan?`,
+    shareStop: (at, n, left) =>
+      `Jy is by ${at}. Nog 'n sprong gaan verby ${n}. Daar bly dus ${left} oor.`,
     shareCheck: (s) => `Kontroleer: gee alles terug. ${s}.`,
     yoursShare: "Nou jou storie. Gee elkeen 1. Dit is een rondte. Hoeveel rondtes kan jy maak?",
     yoursLeft:

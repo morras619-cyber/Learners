@@ -339,6 +339,15 @@ export const howToEn = {
     shareAgain: (r: S, n: S) => `Go round again until all ${n} are gone. That is ${r} rounds.`,
     shareWhy: (r: S, who: Who) =>
       `Each round gives each ${who.one} 1. So ${r} rounds means ${r} each.`,
+    // Something is left over.
+    shareUntil: (r: S, left: S, one: boolean) =>
+      `Go round again: ${r} rounds. Now ${left} ${one ? "is" : "are"} left. That is too few for one more round.`,
+    shareLeft: (dealt: S, r: S, left: S, who: Who, one: boolean) =>
+      `We gave out ${dealt}. So each ${who.one} gets ${r}. The ${left} left over ${one ? "stays" : "stay"} in the box.`,
+    shareNear: (k: S, n: S) =>
+      `One round is a jump of ${k}. How many jumps before you go past ${n}?`,
+    shareStop: (at: S, n: S, left: S, one: boolean) =>
+      `You are at ${at}. One more jump goes past ${n}. So ${left} ${one ? "is" : "are"} left over.`,
     shareCheck: (s: S) => `Check: give them all back. ${s}.`,
     yoursShare: "Now your story. Give everyone 1. That is one round. How many rounds can you make?",
     yoursLeft:
