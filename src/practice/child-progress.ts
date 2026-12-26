@@ -16,6 +16,7 @@ import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { ownProgress, type OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
+import { onlyOneBadRound } from "@/learning/planner/bad-sessions";
 import { finishedWord } from "@/learning/engine/sitting";
 import { historyOf, QUESTIONS_CHANGED } from "@/learning/engine/store";
 import { getConfig } from "@/lib/config";
@@ -102,6 +103,10 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
     brainsOf(db, child, opts),
     taughtSkills(db, child.id, ids, opts.allowDraftContent),
   ]);
+  // "Needs more teaching" waits for a second session that went badly (open question 549).
+  const once = await onlyOneBadRound(db, child.id, [
+    ...new Set(rows.flatMap((r) => (r.needsPractice ? [r.topicId] : []))),
+  ]);
   const practisable = new Map<string, number>();
   for (const q of questions)
     practisable.set(q.objective.topicId, (practisable.get(q.objective.topicId) ?? 0) + 1);
@@ -143,7 +148,8 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
           topicId: topic.id,
           title: topic.title,
           state,
-          needsTeaching: state === "learning" && mine.some((r) => r.needsPractice),
+          needsTeaching:
+            state === "learning" && mine.some((r) => r.needsPractice) && !once.has(topic.id),
           skill: null,
           taught: null,
         });

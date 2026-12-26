@@ -1,6 +1,6 @@
 /** "Persistent" is never said after one bad session (FD-0098; CLAUDE.md: never from one session). */
 import { describe, expect, it } from "vitest";
-import { moreThanOneBadSession } from "./difficulty";
+import { moreThanOneBadSession } from "./bad-sessions";
 
 /** Sessions as they were played, oldest first: right answers out of all. Newest answer first. */
 const played = (...sessions: [right: number, of: number][]) =>

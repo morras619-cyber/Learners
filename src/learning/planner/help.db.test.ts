@@ -21,6 +21,7 @@ import { createChild, getChild } from "@/lib/learners";
 import { phoneNext } from "@/lib/mobile-tutor";
 import { startMemory } from "@/practice/activities";
 import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
+import { learningProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
 import { hasPracticeQuestions, startPractice } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
@@ -343,14 +344,25 @@ describe("nothing right in division on two days (the real case)", () => {
     await round(f, division.id, 2, day(3), 10);
     await db.mastery.updateMany({
       where: { learnerProfileId: f.child.id },
-      data: { needsPractice: true },
+      data: { needsPractice: true, sessionsCount: 3 },
     });
     const of = async (n: number) =>
       (await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(n) })).difficulties;
     expect(await of(4)).toMatchObject([{ topicId: division.id, persistent: false }]);
+    // The parent's page says no more than that either, though the stored flag is there.
+    const items = async () =>
+      (await learningProgress(db, f.child, drafts)).subjects
+        .flatMap((s) => s.items)
+        .filter((i) => i.topicId === division.id && i.needsTeaching);
+    expect(await items()).toEqual([]);
     // A second bad session, also when one round fills the whole window: now it is.
     await round(f, division.id, 2, day(4), 10);
     expect(await of(5)).toMatchObject([{ topicId: division.id, persistent: true }]);
+    await db.mastery.updateMany({
+      where: { learnerProfileId: f.child.id },
+      data: { needsPractice: true, sessionsCount: 4 },
+    });
+    expect(await items()).toHaveLength(1);
   });
 
   it("without the intelligent homepage switch no page says a word of it", async () => {

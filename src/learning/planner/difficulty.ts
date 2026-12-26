@@ -7,7 +7,7 @@
  *    wrong answers spread over two objectives are still eight wrong answers. Never one session.
  *    Where the Brain follows the skills itself (Grade 6 fractions), its own flag decides, as on
  *    the parent's page. It must also really be WEAK.minSessions sessions that went badly
- *    (`moreThanOneBadSession`): ten answers can be one bad round after many good ones.
+ *    (bad-sessions.ts): ten answers can be one bad round after many good ones.
  *  - Only the last round was hard (went.ts, underHalf), or the same mix-up came back (MIX_UP_MIN in
  *    at least WEAK.minSessions sessions): not persistent, so nothing is said about the child.
  *  - A way of helping is judged on the child's OWN answers in that round (EARLY_HELP, the two lines
@@ -33,6 +33,7 @@ import { computeMastery, RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import { startOfSaDay } from "@/practice/xp";
 import { EARLY_HELP } from "../early-help";
 import { underHalf } from "../went";
+import { flagHolds, moreThanOneBadSession, READ, sessionsOf } from "./bad-sessions";
 import { heldObjectives } from "./held-objectives";
 import type { Difficulty, HelpFacts, HelpWay } from "./plan";
 import { helpWayOf, practiceAnswers } from "./own-work";
@@ -41,31 +42,6 @@ import { challengeRests } from "./practice-rests";
 type Child = Awaited<ReturnType<typeof getChild>>;
 type Opts = { allowDraftContent: boolean; now: Date };
 type HardTopic = { persistent: boolean; objectives: Set<string>; last: number };
-
-/** How far back answers are read, newest first: far more than any rule here looks at. */
-const READ = 400;
-
-type Answered = { practiceSessionId: string; isCorrect: boolean };
-const sessionsOf = (xs: Answered[]) => new Set(xs.map((a) => a.practiceSessionId)).size;
-
-/**
- * Did more than one session go badly? Counted are the sessions of the window, and at least the last
- * WEAK.minSessions, because one round can fill the whole window. Each is judged whole, by the two
- * lines of a sitting (EARLY_HELP): a slip in a good session, or one wrong answer before stopping, is
- * not a bad session. `all`: newest first, only what mastery counts.
- */
-export function moreThanOneBadSession(all: Answered[]) {
-  const sessions = [...new Set(all.map((a) => a.practiceSessionId))];
-  const inWindow = Math.max(sessionsOf(all.slice(0, RECENT_WINDOW)), WEAK.minSessions);
-  const bad = sessions.slice(0, inWindow).filter((id) => {
-    const own = all.filter((a) => a.practiceSessionId === id);
-    return (
-      own.length >= EARLY_HELP.meaningfulAnswers &&
-      underHalf(own.filter((a) => a.isCorrect).length, own.length)
-    );
-  });
-  return bad.length >= WEAK.minSessions;
-}
 
 /** The topics this child finds hard, each with the objectives it is about. */
 async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts) {
@@ -110,12 +86,8 @@ async function hardTopics(db: Db, child: Child, { now, allowDraftContent }: Opts
     out.set(topicId, t);
   };
   for (const f of flagged) {
-    const here = practised.filter((a) => a.objectiveId === f.objectiveId);
-    const own = here.filter((a) => a.own);
-    // The stored flag counts sessions over all answers (open question 549): one bad round is not it.
-    // A child who only ever worked with help here is judged on those rounds.
-    const oneBadRound = here.length > 0 && !moreThanOneBadSession(own.length > 0 ? own : here);
-    add(f.objective.topicId, !oneBadRound, [f.objectiveId], f.lastPractisedAt);
+    const sure = flagHolds(practised, f.objectiveId, f.objective.topicId);
+    add(f.objective.topicId, sure, [f.objectiveId], f.lastPractisedAt);
   }
 
   for (const topicId of new Set(answers.map((a) => a.objective.topicId))) {
