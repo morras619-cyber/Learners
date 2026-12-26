@@ -353,8 +353,10 @@ function openQuestion(k: Kid, key: string, view: Reply) {
     : view;
   expect([...keysOf(bare)].filter((x) => SECRET.test(x))).toEqual([]);
   const sent = JSON.stringify(view);
+  // An explanation in the very words of one of the choices is on the screen as that choice.
+  const choice = (x: string) => (tap?.options ?? []).some((o: Reply) => o.text === x);
   for (const secret of [w.why, w.model, ...(w.points ?? [])])
-    if (secret && !passage?.includes(secret) && !w.prompt.includes(secret))
+    if (secret && !passage?.includes(secret) && !w.prompt.includes(secret) && !choice(secret))
       expect(sent, key).not.toContain(JSON.stringify(secret).slice(1, -1));
 
   expect(view.prompt).toBe(w.prompt);

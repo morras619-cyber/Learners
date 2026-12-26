@@ -350,9 +350,15 @@ async function sitting(k: Kid) {
     // Which skill this is about is always on a teaching screen, by its own name.
     if (!checkup) expect(app.text()).toContain(skillName(k, v.skillId));
     if (v.completed) {
-      if (checkup && !v.end) {
+      if (checkup && v.practise !== undefined) {
         // A check-up never says how it went: thanked, whatever the answers were.
-        expect(app.text()).toContain(say(k, "Thank you for trying!", "Dankie dat jy probeer het!"));
+        expect(app.text()).toContain(
+          say(
+            k,
+            "Thank you! Your answers help me teach you.",
+            "Dankie! Jou antwoorde help my om jou te leer.",
+          ),
+        );
         expect(app.text()).not.toMatch(PRAISE);
       } else if (tries.length > 0 && !tries.includes(true)) {
         // Nothing right alone, extra practice and "ask a grown-up" too: tried, not "Great work!".
@@ -364,7 +370,7 @@ async function sitting(k: Kid) {
           ...{ day: today, said: app.text(), lesson },
           allRight: mine.length > 0 && mine.every((a) => a.right && !a.helped),
         });
-      return tap(checkup ? say(k, "Finish", "Klaar") : go);
+      return tap(checkup ? say(k, "Stop for now", "Stop vir eers") : go);
     }
     if (v.lessonExplanation) {
       lesson = true;

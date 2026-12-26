@@ -106,7 +106,8 @@ function createMobileApi(base, fetcher = fetch) {
     subjects: (token) => call("/subjects", token),
     subject: (token, code) => call("/subjects/" + encodeURIComponent(code), token),
     topic: (token, id) => call("/topics/" + encodeURIComponent(id), token),
-    startPractice: (token, topicId) => call("/practice", token, { topicId }),
+    startPractice: (token, topicId, after) =>
+      call("/practice", token, { topicId, ...(after && { after }) }),
     openPractice: (token) => call("/practice/open", token),
     practice: (token, id) => call("/practice/" + encodeURIComponent(id), token),
     answerPractice: (token, id, body) =>

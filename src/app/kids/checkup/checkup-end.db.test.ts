@@ -31,7 +31,10 @@ import { checkupAnswers, makeFamily, skillRow } from "@/learning/engine/__fixtur
 import { resetConfigForTests } from "@/lib/config";
 import { lookTogether, openTogether, togetherTopic } from "@/practice/look-together";
 import { seededRng } from "@/practice/numbers";
-import { lookTogetherAction } from "./actions";
+import { referredJourney } from "@/learning/planner/__fixtures__/referred";
+import { canPractiseNow } from "@/practice/after-checkup";
+import { sessionEndMessagesFor } from "@/i18n/session-end";
+import { lookTogetherAction, practiseAfterCheckupAction } from "./actions";
 import CheckupPage from "./[sessionId]/page";
 
 const db = testDb();
@@ -161,11 +164,12 @@ describe.each(["en", "af"])("the end of a check-up (%s)", (language) => {
       for (const look of [true, false]) {
         settings({ look });
         const html = await page(sessionId);
-        for (const promise of [dx.nextSteps, w.nextStep, dx.checkupThanks])
+        for (const promise of [dx.nextSteps, w.nextStep, dx.checkupThanks, w.another])
           expect(html).not.toContain(promise);
-        expect(html).toContain(w.another);
+        // One calm sentence for every child, one lesson, and always a place to stop.
+        expect(html).toContain(w.checkupThanks);
         expect(html).toContain(w.together);
-        expect(html).toContain(w.backTo(""));
+        expect(html).toContain(sessionEndMessagesFor(language).stop);
       }
       const before = await answersAndRewards();
       const from = Date.now();
@@ -179,6 +183,11 @@ describe.each(["en", "af"])("the end of a check-up (%s)", (language) => {
         expect(r).toMatchObject({ topicId, completedAt: null, plan: { together: true } });
         expect(r.startedAt.getTime()).toBeGreaterThanOrEqual(from);
       }
+      // The lesson was opened: the same button is gone, practice in this topic is the main one.
+      const after = await page(sessionId);
+      expect(after).not.toContain(w.together);
+      expect(after).toContain('data-testid="practise-after"');
+      expect(after).toContain(w.practise(""));
       // Opened again: each skill keeps one record.
       for (let i = 0; i < 6; i++) await lookTogetherAction(sessionId);
       const again = await lessonRows(kid);
@@ -222,6 +231,51 @@ describe.each(["en", "af"])("the end of a check-up (%s)", (language) => {
       expect(text).not.toMatch(/(Question 1 of|Vraag 1 van) \d/);
     }
   });
+});
+
+describe("practice in the same topic after a check-up", () => {
+  const go = async (id: string) => {
+    try {
+      await practiseAfterCheckupAction(id);
+    } catch (e) {
+      return String((e as { digest?: string }).digest).split(";")[2];
+    }
+  };
+  it("starts an ordinary round there, for this child's own finished check-up only", async () => {
+    const kid = await child("en");
+    const running = await start(kid);
+    expect(await go(running)).toBe("/kids/home");
+    expect(await go("not-an-id")).toBe("/kids/home");
+    const other = await child("en");
+    const done = await checkup(other, "right");
+    state.learner = kid;
+    expect(await go(done)).toBe("/kids/home");
+    state.learner = other;
+    const to = (await go(done))!;
+    const round = await db.practiceSession.findUniqueOrThrow({
+      where: { id: to.replace("/kids/practice/", "") },
+    });
+    expect(round).toMatchObject({ learnerProfileId: other.id, topicId, kind: "practice" });
+    // The phone's end of the same check-up names the same practice.
+    expect(
+      await afterEnd(db, other, { kind: "checkup", topic: { id: topicId } } as never, opts),
+    ).toEqual({ kind: "practise" });
+  }, 240_000);
+
+  it("never in a topic the Brain rests: not offered, and not started by an old button", async () => {
+    vi.stubEnv("TEACHING_ENGINE", "true");
+    resetConfigForTests();
+    const kid = await child("en");
+    const done = await checkup(kid, "wrong");
+    await referredJourney(db, kid.id, new Date());
+    expect(await canPractiseNow(db, kid, topicId, opts)).toBe(false);
+    const html = await page(done);
+    expect(html).not.toContain('data-testid="practise-after"');
+    expect(await go(done)).toBe(`/kids/topics/${topicId}`);
+    expect(
+      await db.practiceSession.count({ where: { learnerProfileId: kid.id, kind: "practice" } }),
+    ).toBe(0);
+  }, 240_000);
 });
 
 describe("the lesson to look at together", () => {
@@ -335,7 +389,10 @@ describe("the lesson to look at together", () => {
     const kid = await child("en");
     const view = { kind: "checkup" as const, sessionId: kid.id, topic: { id: topicId } };
     const end = await stepEnd(db, kid, view as never, opts, { kind: "topic" });
-    expect(end.lines).toEqual(["Check-up finished.", "We will look a little more another day."]);
+    expect(end.lines).toEqual([
+      "Thank you! Your answers help me teach you.",
+      "We will look a little more another day.",
+    ]);
     expect(end.celebrate).toBe(false);
   });
 });

@@ -78,7 +78,7 @@ const SAY = {
     done: "Done for today. Thank you for trying!",
     ten: "You answered 10 questions today.",
     score: /You got \d/,
-    thanks: "Thank you for trying!",
+    thanks: "Thank you! Your answers help me teach you.",
   },
   af: {
     great: "Mooi werk!",
@@ -88,7 +88,7 @@ const SAY = {
     done: "Klaar vir vandag. Dankie dat jy probeer het!",
     ten: "Jy het vandag 10 vrae beantwoord.",
     score: /Jy het \d+ uit/,
-    thanks: "Dankie dat jy probeer het!",
+    thanks: "Dankie! Jou antwoorde help my om jou te leer.",
   },
 };
 
@@ -305,7 +305,8 @@ describe.each(LANGS)("a check-up (%s)", (language) => {
       ends.push(said);
       const reply = await (await checkupRoute(get(kid), at({ sessionId }))).json();
       expect(reply.completed).toBe(true);
-      expect(reply).not.toHaveProperty("end");
+      expect(reply.end.lines).toContain(w.thanks);
+      said.push(JSON.stringify([reply.end, reply.practise?.label]));
     }
     expect(ends[0]).toEqual(ends[1]);
   }, 120_000);

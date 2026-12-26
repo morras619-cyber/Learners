@@ -38,8 +38,10 @@ import {
 } from "@/diagnosis/checkup";
 import { markDx, type DxQuestion } from "@/diagnosis/generators";
 import { startPlannedStep, topicDiagnosis, type SkillPlan } from "@/diagnosis/report";
-import { stepEnd } from "@/diagnosis/step-end";
+import { learnerOptions, topicTitles } from "@/curriculum/browse";
+import { afterEnd, stepEnd } from "@/diagnosis/step-end";
 import { messagesFor } from "@/i18n";
+import { kindEndMessagesFor } from "@/i18n/kind-end";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { journeyCards, journeySkillIds, type JourneyCard } from "@/learning/engine/sitting";
 import { guardPlans, lessonAllowed, lessonWay } from "@/learning/engine/b51/guard";
@@ -52,6 +54,7 @@ import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import fractionsFile from "../../data/diagnostics/grade6_fractions.json";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
+import { childTopicName } from "@/lib/topic-name";
 
 const VERSION = 1;
 const invalid = () => mobileJson({ error: "invalid_request" }, 400);
@@ -264,6 +267,12 @@ export async function mobileStartStep(request: Request, ctx: Params<"topicId">) 
   return mobileJson({ version: VERSION, kind: "session", sessionId: r.sessionId }, 201);
 }
 
+/** A topic's name as this child reads it. */
+async function topicTitleFor(learner: MobileLearner, topicId: string) {
+  const opts = learnerOptions(learner, getConfig().allowDraftContent);
+  return childTopicName(learner)((await topicTitles(getDb(), [topicId], opts)).get(topicId) ?? "");
+}
+
 /** GET checkups/{sessionId}: the current question (never its answer), progress and open help. */
 export async function mobileCheckupView(request: Request, ctx: Params<"sessionId">) {
   const auth = await mobileLearner(request);
@@ -274,12 +283,12 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
   const view = await dxView(getDb(), learner.id, sessionId);
   if (!view) return notFound();
   const { language } = learner;
-  // A finished step's last screen in the website's own words. A check-up never says how it went, so
-  // there the phone has one screen for every child and is sent nothing.
-  const end =
-    view.current || view.kind === "checkup"
-      ? null
-      : await stepEnd(getDb(), learner, view, { allowDraftContent: getConfig().allowDraftContent });
+  // The last screen in the website's own words; a check-up's never says how it went.
+  const opts = { allowDraftContent: getConfig().allowDraftContent };
+  const ended = !view.current;
+  const after =
+    ended && view.kind === "checkup" ? await afterEnd(getDb(), learner, view, opts) : undefined;
+  const end = ended ? await stepEnd(getDb(), learner, view, opts, after) : null;
   return mobileJson({
     version: VERSION,
     sessionId: view.sessionId,
@@ -296,6 +305,13 @@ export async function mobileCheckupView(request: Request, ctx: Params<"sessionId
     help: helpForPhone(view.help, language),
     rightWithHelp: view.rightWithHelp,
     ...(end && { end }),
+    // After a check-up with no step yet: practise the same topic (POST practice with `after`).
+    ...(after?.kind === "practise" && {
+      practise: {
+        label: kindEndMessagesFor(language).practise(await topicTitleFor(learner, view.topic.id)),
+        subjectCode: view.topic.subject.code,
+      },
+    }),
   });
 }
 

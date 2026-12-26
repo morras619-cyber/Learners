@@ -78,7 +78,6 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { scriptedTestAnswer } from "@/exams/practice-test";
-import { homeworkMessagesFor } from "@/i18n/homework";
 import { createEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -784,9 +783,10 @@ describe("Anika, Grade 4, in Afrikaans: needs the second explanation", () => {
   });
 
   it("Homework Helper waits while the test is open, and helps again after it", () => {
-    expect(seen.homeworkDuring).toMatchObject({
-      ...{ ok: false, say: homeworkMessagesFor("af").checkOpen },
-    });
+    // It says what is open, and gives the way back to exactly that test.
+    expect(seen.homeworkDuring).toMatchObject({ ok: false, open: { kind: "test" } });
+    expect(seen.homeworkDuring.say).toMatch(/^Jy het nog ’n toets oop/);
+    expect(seen.homeworkDuring.open.label).toMatch(/^Maak dit nou klaar: nog \d+ vra/);
     expect(seen.homeworkAfter).toMatchObject({ ok: true, shown: "96 ÷ 4" });
   });
 });

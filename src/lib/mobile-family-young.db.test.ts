@@ -913,7 +913,9 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
     for (const day of PARENT_READS_ON) {
       const real = truth(Mieke, topic.animals.id, day);
       expect(real.own.right).toBe(0);
-      expect(real.helped.right).toBeGreaterThanOrEqual(10);
+      // Fewer than one for each question: a second question comes only where one of the same idea
+      // exists (src/practice/fair-twin.ts); the others end with the explanation.
+      expect(real.helped.right).toBeGreaterThanOrEqual(5);
       const item = itemOf(parentRead.Mieke[day].en, topic.animals.id);
       expect(item.answers, `day ${day}`).toEqual(real);
       expect(childItem(Mieke, day, topic.animals.id).state).not.toBe("alone");

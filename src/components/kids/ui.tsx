@@ -7,6 +7,7 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { oneOrMore } from "@/i18n/one-or-more";
 import { ArrowLeft, Close, Lock, Logo, StarIcon, SubjectIcon } from "./icons";
 
 // ---- Buttons and cards (class names, so links, buttons and forms share them) --------------
@@ -447,7 +448,8 @@ function Stacked({ top, bottom }: { top: string; bottom: string }) {
 }
 
 /** Text with every fraction and mixed number stacked; a mixed number never breaks apart. */
-export function FractionText({ text }: { text: string }) {
+export function FractionText({ text: written }: { text: string }) {
+  const text = oneOrMore(written);
   const out: ReactNode[] = [];
   let last = 0;
   for (const m of text.matchAll(FRACTION)) {
