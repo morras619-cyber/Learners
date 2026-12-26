@@ -22,7 +22,7 @@ export const howTo5En = {
     ask: "How far did we walk? Which sum fits?",
     halfway: "That is only halfway round. Two sides are still left.",
     oneLeft: "One side is still left. We walked until we were back at the start.",
-    howMany: "That adds how many sides there are. We want how far we walked.",
+    howMany: "That adds the number of sides too. We want only how far we walked.",
     onlyTimes: "We walked along the sides one after the other. So we add.",
     inside: "That counts the squares inside. We walked round the outside.",
     sum: (sum: S, total: S) => `${sum}. So it is ${total} cm all the way round.`,
@@ -45,13 +45,13 @@ export const howTo5En = {
       `A shape of squares: ${rows} rows of ${short} and one row of ${long}. Rows counted: {n}.`,
     altFull: (rows: S, long: S) => `The same shape, filled up to ${rows} rows of ${long}.`,
     rows: "Area is how many squares a shape covers. We count row by row, so we miss none.",
-    ask: "The top rows are equally long. How many squares does one of them have?",
+    ask: "The top rows are the same length. How many squares does one of them have?",
     bottom: "That is the bottom row. It is 1 longer. Look at the top row.",
     howManyRows: "That is how many rows there are. Count the squares inside one row.",
     inRow: (short: S) => `Every top row has ${short}. So we need not count each square.`,
     tapRow: "Tap each row to count it.",
     total: (top: S, sum: S) => `The top rows: ${top}. Then the bottom row: ${sum}.`,
-    yours: "Are all your rows equally long? Then multiply. If one is longer, add it on its own.",
+    yours: "Are all your rows the same length? Then multiply. If one is longer, add it on its own.",
     altPlain: (rows: S, cols: S) => `${rows} rows of ${cols} squares. Rows counted: {n}.`,
     altUp: (cols: S, rows: S) => `${cols} columns of ${rows} squares. Columns counted: {n}.`,
     askRow: "How many squares are in one row?",
@@ -65,7 +65,7 @@ export const howTo5En = {
     bothWays: (sum: S) => `They are the same squares, so the answer is the same: ${sum}.`,
     yoursColumns:
       "How many squares are in one of your columns? How many columns are there? Multiply.",
-    fill: "Another way: fill up the missing corner. Then all the rows are equally long.",
+    fill: "Another way: fill up the missing corner. Then all the rows are the same length.",
     tapFill: "Tap to fill up the corner.",
     full: (sum: S) => `Now it is a whole rectangle: ${sum}.`,
     away: (missing: S, sum: S) => `But ${missing} of those squares are not ours: ${sum}.`,
@@ -144,10 +144,10 @@ export const howTo5En = {
     gotMore: "To the left it gets less. Here it gets more.",
     gotLess: "To the right it gets more. Here it gets less.",
     addPlus: (n: S) => `We add ${n}, so it gets more. We go to the right.`,
-    addMinus: (n: S) => `Adding −${n} is like getting a debt of ${n}. It gets less: to the left.`,
+    addMinus: (n: S) => `Adding −${n} is like getting a debt of R${n}. It gets less: to the left.`,
     takePlus: (n: S) => `We take ${n} away, so it gets less. We go to the left.`,
     takeMinus: (n: S) =>
-      `Taking away −${n} is like a debt of ${n} that is gone. It gets more: to the right.`,
+      `Taking away −${n} is like a debt of R${n} that is gone. It gets more: to the right.`,
     tapJump: "Tap to jump.",
     overZero: (one: S, two: S, t: S) =>
       `First ${one} to 0. Then there are ${two} left. We land on ${t}.`,
@@ -172,7 +172,7 @@ export const howTo5En = {
     tapTake: (b: S) => `Tap to take ${b} away.`,
     took: (n: S, minus: boolean) => `Now the ${n} ${minus ? "blue" : "yellow"} ones can go.`,
     yoursTake:
-      "Are there enough of that colour to take away? If not, first add pairs of +1 and −1. What stays?",
+      "Are there enough of that colour to take away? If not, first add pairs of +1 and −1. What is left?",
   },
 
   // ---------- Which decimal is bigger? ----------
@@ -216,7 +216,7 @@ export const howTo5En = {
     percentMeans: "Per cent means: out of every 100. So we take a block of 100 squares.",
     hundredthMeans: "A block of 100 squares is the whole. So each small square is 1 hundredth.",
     askPart: (d: S) => `Share the 100 squares into ${d} equal parts. How many are in each part?`,
-    takenAway: (d: S) => `That is ${d} taken away. We share into ${d} equal parts.`,
+    takenAway: (d: S) => `That takes ${d} away. We share into ${d} equal parts.`,
     thatIsParts: "That is how many parts there are. How many squares does one part get?",
     tooMany: (d: S, n: S) => `${d} parts of ${n} are more than 100 squares.`,
     perPart: (sum: S, one: S) => `${sum}. Every part has ${one} squares.`,
@@ -238,9 +238,9 @@ export const howTo5En = {
     readPercent: (a: S, p: S) => `${a} means so many out of 100. So it is ${p}.`,
     readDecimal: (a: S, d: S) => `${a} means so many hundredths. So it is ${d}.`,
     yoursGrowPercent:
-      "Times how many is your bottom number 100? Do the same above. Then read it as %.",
+      "What must you multiply your bottom number by to get 100? Do the same above. Then read it as %.",
     yoursGrowDecimal:
-      "Times how many is your bottom number 100? Do the same above. Then read the hundredths.",
+      "What must you multiply your bottom number by to get 100? Do the same above. Then read the hundredths.",
     percentIs: (p: S, h: S) => `${p} means ${h} out of every 100. Here are 100 squares.`,
     decimalIs: (d: S, h: S) => `${d} is ${h} hundredths. Here they are: ${h} of the 100 squares.`,
     tenthsAre: (d: S, t: S, h: S) =>
@@ -274,7 +274,7 @@ export const howTo5En = {
     askDecimal: "How do we write that as a decimal?",
     overWhole: "100% is the whole block. Only a part of ours is coloured.",
     onlySquares: (t: S) => `That is just ${t} squares. We have ${t} whole columns.`,
-    countSquares: (h: S) => `Percent counts the squares out of 100. We have ${h} of them.`,
+    countSquares: (h: S) => `Per cent counts the squares out of 100. We have ${h} of them.`,
     moreThanOne: (t: S) =>
       `That is ${some(t, "whole block", "whole blocks")} and more. We do not even have 1 whole block.`,
     noTenths: (t: S) =>
@@ -304,7 +304,7 @@ export const howTo5En = {
     altWork: "The sum, one line at a time.",
     squareName: (n: S) => `The small 2 says: use ${n} twice in a times sum. It makes a square.`,
     askSmall: (n: S, small: S) => `Which sum does ${n}${small} mean?`,
-    notDouble: (n: S, sum: S) => `That is ${n} twice added: only ${sum}, just two rows.`,
+    notDouble: (n: S, sum: S) => `That is ${n} added twice: only ${sum}, just two rows.`,
     notPlus: "The small 2 is not added. It tells how many times we use the number.",
     squareMeans: (sum: S) => `${sum}: as many rows as there are squares in a row.`,
     tapRows: "Tap to add the rows.",
@@ -333,7 +333,7 @@ export const howTo5En = {
     yoursBuild:
       "Draw a square and make it bigger. How long is its side when it has enough squares?",
     cubeName: (n: S) => `The small 3 says: use ${n} three times in a times sum. It makes a cube.`,
-    notTriple: (n: S, sum: S) => `That is ${n} three times added: only ${sum}.`,
+    notTriple: (n: S, sum: S) => `That is ${n} added three times: only ${sum}.`,
     onlyLayer: "That is only one layer. A cube is also high.",
     cubeMeans: (sum: S) => `${sum}: long, wide and high.`,
     tapLayers: "Tap to add the layers.",
@@ -350,7 +350,7 @@ export const howTo5En = {
       "First multiply two of them. Then multiply that answer once more. Break it up if it is big.",
     cubeRootBack: (n: S) =>
       `The sign ∛ asks back: which number makes ${n} when you use it three times?`,
-    twoOnly: "That is a square: only long and wide. The small 3 also asks for high.",
+    twoOnly: "That is a square: only long and wide. The small 3 asks for the height too.",
     notThird: "That is a third of it. A cube is a times sum.",
     cubeRootMeans: (n: S) => `The same number, three times in a times sum, must be ${n}.`,
     triedCubes: (n: S, all: S) => `We stop at ${n}, because that makes exactly ${all}.`,
@@ -380,7 +380,7 @@ export const howTo5En = {
     isDone: (a: S, b: S) => `${a} and ${b} are both prime. Nothing can be split further.`,
     allPrime: (ps: S[]) => `The yellow ones are all prime: ${ps.join(", ")}.`,
     product: (sum: S) =>
-      `Check by multiplying: ${sum}. Every prime counts, also when it comes again.`,
+      `Check by multiplying: ${sum}. Every prime counts, even if it comes up again.`,
     yours: "Two checks: is every number in it prime? And do they multiply to your number?",
     ladder: "Another way: keep dividing by the smallest prime that fits: 2, 3, 5, 7 ...",
     tapDivide: "Tap to divide.",
@@ -388,7 +388,7 @@ export const howTo5En = {
       `We begin with ${p}. When a prime no longer fits, try the next one. Stop at 1.`,
     collected: (sum: S) => `The numbers we divided by are the prime factors: ${sum}.`,
     yoursLadder:
-      "Divide by 2 as long as it fits. Then try 3, 5, 7, 11 and so on. Is what is left prime? Then stop.",
+      "Divide by 2 while it fits. Then try 3, 5, 7, 11 … Is the last number prime? Then stop.",
   },
 
   // ---------- Slide, flip or turn ----------

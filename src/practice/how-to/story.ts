@@ -198,6 +198,7 @@ export function howToStory(s: Setting): HowTo | null {
   const { k, r, left } = got;
   const dealt = k * r;
   const n = dealt + left;
+  const sign = `${f(n)} ÷ ${f(k)} = ${f(r)}`;
   const back = `${[...Array.from({ length: k }, () => r), ...(left ? [left] : [])].map(f).join(" + ")} = ${f(n)}`;
   const sharers = money ? h.friends : h.children;
   const rounds = (total: number): Scene => ({ kind: "groups", total, size: k });
@@ -222,12 +223,10 @@ export function howToStory(s: Setting): HowTo | null {
               sharers,
               left === 1,
             )
-          : [
-              h.shareWhy(f(r), sharers),
-              ...(signs ? [h.timesSign(`${f(n)} ÷ ${f(k)} = ${f(r)}`)] : []),
-            ].join(" "),
+          : h.shareWhy(f(r), sharers),
         n,
       ),
+      ...(signs && !left ? [say(h.timesSign(sign), line(sign))] : []),
       say(h.shareCheck(back), line(back)),
       say(left ? h.yoursLeft : h.yoursShare),
     ],
