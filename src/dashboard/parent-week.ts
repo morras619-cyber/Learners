@@ -17,6 +17,7 @@ import {
   type ParentProgress,
   type ParentProgressOpts,
 } from "./parent-progress";
+import { monthBars, weekBars, type WorkBars } from "./parent-story";
 import { tellApart } from "./tell-apart";
 
 /** How many weeks back a parent can page. */
@@ -70,6 +71,8 @@ export type ParentWeek = {
   /** On how many practice questions "Show me how" was opened. */
   helpLessons: number;
   answers: Answer[];
+  /** The questions of each day (or each week of the month). */
+  work: WorkBars;
   improved: ParentProgress["improved"];
   lessons: ParentProgress["lessons"];
 };
@@ -170,6 +173,10 @@ async function parentPeriod(
     helpLessons,
     topics: topics.map((t) => ({ ...t, title: apart(t.subject).get(t.id) ?? t.title })),
     answers: p.subjects.flatMap((s) => s.answers).filter((a) => within(saDay(a.at))),
+    work:
+      period.kind === "month"
+        ? monthBars(p.work, from, to, todayInSA(o.now))
+        : weekBars(p.work, from, todayInSA(o.now)),
     improved: p.improved.filter((x) => within(x.day)),
     lessons: p.lessons.filter((x) => within(saDay(x.record.taughtAt))),
   };

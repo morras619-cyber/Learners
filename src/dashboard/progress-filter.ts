@@ -54,6 +54,8 @@ export function filterProgress(
   return {
     ...p,
     subjects,
+    // Never cut to the period: the bars themselves are about one week or month.
+    work: p.work.filter(inSubject),
     improved: p.improved.filter((x) => inSubject(x) && since(x.day)),
     lessons: p.lessons.filter((x) => inSubject(x) && since(saDay(x.record.taughtAt))),
     tests: recent(p.tests.filter(inSubject)),

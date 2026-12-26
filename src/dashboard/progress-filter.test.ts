@@ -45,6 +45,10 @@ const p = {
     { id: "new", subject: "MATH", at: at("2027-03-02") },
     { id: "s", subject: "NST", at: at("2027-03-02") },
   ],
+  work: [
+    { day: "2027-02-10", subject: "MATH", alone: 2, right: 2, unmarked: 0, helped: 0 },
+    { day: "2027-02-26", subject: "NST", alone: 1, right: 1, unmarked: 0, helped: 0 },
+  ],
   next: { kind: "off" },
   youCan: { kind: "asked", title: "x" },
 } as unknown as ParentProgress;
@@ -63,6 +67,13 @@ describe("the filter", () => {
 
   it("nothing chosen: exactly the same page", () => {
     expect(filterProgress(p, { subject: null, period: "all" }, today)).toEqual(p);
+  });
+
+  it("the bars keep every day (they show one week themselves) but only the chosen subject", () => {
+    const days = (subject: string | null) =>
+      filterProgress(p, { subject, period: "week" }, today).work.map((w) => w.day);
+    expect(days(null)).toEqual(["2027-02-10", "2027-02-26"]);
+    expect(days("NST")).toEqual(["2027-02-26"]);
   });
 
   it("this week starts on Monday: the day before is out, the day itself is in", () => {

@@ -38,15 +38,27 @@ import { logServerError } from "@/lib/server-log";
 import { missionsOn } from "@/missions/mission";
 import { learningProgress } from "@/practice/child-progress";
 import { lessonsOpened } from "@/practice/what-i-did";
-import { activityOf, checkupsDone, type Activity, type CheckupsDone } from "./parent-activity";
+import {
+  activityOf,
+  checkupsDone,
+  testAnswers,
+  triesAfterHelp,
+  tryKey,
+  type Activity,
+  type CheckupsDone,
+} from "./parent-activity";
+import { workOf, type DayWork } from "./day-work";
 import { tellApart } from "./tell-apart";
 
 /** The four groups. Never a new level: "needs" is "learning" with an existing cautious flag. */
 export const GROUPS = ["alone", "learning", "needs", "unknown"] as const;
 export type Group = (typeof GROUPS)[number];
 
-/** One answer. `own`: first try, no help, a question new to the child. */
-export type Answer = { at: Date; correct: boolean; own: boolean };
+/**
+ * One answer. `own`: first try, no help, a question new to the child. `again`: another try after
+ * help at a question already counted (so it is an answer, but not one more question).
+ */
+export type Answer = { at: Date; correct: boolean; own: boolean; again?: true };
 export type Count = { right: number; of: number };
 export type Tally = { own: Count; helped: Count };
 
@@ -223,7 +235,7 @@ const answersOf = (s: FractionsSkillBrain): Answer[] => [
   }),
   ...s.input.history.helpTries
     .filter((t) => !t.gaveUp)
-    .map((t) => ({ at: t.at, correct: t.correct, own: false })),
+    .map((t) => ({ at: t.at, correct: t.correct, own: false, again: true as const })),
 ];
 
 /**
@@ -260,6 +272,7 @@ async function sittingAnswers(db: Db, childId: string) {
         at: t.answeredAt,
         correct: t.isCorrect,
         own: false,
+        again: true as const,
       })),
     ];
   });
@@ -305,7 +318,13 @@ async function checkAnswers(db: Db, childId: string, counted: ReadonlySet<string
         correct: a.isCorrect,
         own: uses.get(a.id) === "independent",
       },
-      ...a.helpTries.map((t) => ({ ...about, at: t.answeredAt, correct: t.isCorrect, own: false })),
+      ...a.helpTries.map((t) => ({
+        ...about,
+        at: t.answeredAt,
+        correct: t.isCorrect,
+        own: false,
+        again: true as const,
+      })),
     ];
   });
 }
@@ -353,7 +372,7 @@ export function lessonsTaught(s: Pick<FractionsSkillBrain, "code" | "input">) {
 
 export type ParentProgress = {
   language: ParentLanguage;
-  child: { id: string; nickname: string; grade: number };
+  child: { id: string; nickname: string; grade: number; avatarKey: string };
   showsDraft: boolean;
   subjects: ParentSubject[];
   improved: Improved[];
@@ -365,6 +384,8 @@ export type ParentProgress = {
   youCan: YouCan;
   /** What was done, in counts; null when no question was answered yet. */
   activity: Activity | null;
+  /** The questions of each day, for the bars of a week or month (parent-story.ts). */
+  work: DayWork[];
   /** On how many practice questions "Show me how" was opened so far (never whether it helped). */
   helpLessons: number;
   /** Finished check-ups, one entry for each topic, the latest first. */
@@ -411,7 +432,7 @@ export async function parentProgress(
   const inBrain = new Set(
     progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
   );
-  const [practice, inJourneys, inChecks, repeated] = await Promise.all([
+  const [practised, inJourneys, inChecks, repeated, inTests, tries] = await Promise.all([
     practiceAnswers(db, child.id, topicIds),
     sittingAnswers(db, child.id),
     checkAnswers(db, child.id, inBrain),
@@ -420,7 +441,12 @@ export async function parentProgress(
       child.id,
       tested.tests.map((t) => t.id),
     ),
+    testAnswers(db, child.id),
+    triesAfterHelp(db, child.id, topicIds),
   ]);
+  const practice = practised.map((a) =>
+    !a.own && tries.has(tryKey(a.topicId, a.at)) ? { ...a, again: true as const } : a,
+  );
 
   const sittings = [...inJourneys, ...inChecks];
 
@@ -634,7 +660,12 @@ export async function parentProgress(
 
   return {
     language: o.language,
-    child: { id: child.id, nickname: child.nickname, grade: child.gradeNumber },
+    child: {
+      id: child.id,
+      nickname: child.nickname,
+      grade: child.gradeNumber,
+      avatarKey: child.avatarKey,
+    },
     showsDraft:
       progress.showsDraft ||
       lessons.length > 0 ||
@@ -701,6 +732,14 @@ export async function parentProgress(
           }
         : planned,
     activity,
+    work: workOf([
+      ...subjects.flatMap((x) => x.answers.map((a) => ({ ...a, subject: x.code }))),
+      // No help is given in a practice test; a question met before is not new work (own-work.ts).
+      ...inTests.map(({ testId, index, ...a }) => ({
+        ...a,
+        own: !repeated.get(testId)?.has(index),
+      })),
+    ]),
     helpLessons,
     checkups: checkups.map((c) => ({ ...c, title: topicName(c.topicId) })),
     // An old request is not repeated once the child can do that skill alone.
