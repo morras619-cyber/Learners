@@ -11,10 +11,13 @@ export function GentleClock({
   startedAt,
   minutes,
   language,
+  quiet = false,
 }: {
   startedAt: string;
   minutes: number;
   language: string;
+  /** Calm look: a small line of words under the question, not a banner above it. */
+  quiet?: boolean;
 }) {
   const { clock, takeYourTime } = messagesFor(language).test;
   const [now, setNow] = useState<number | null>(null);
@@ -30,7 +33,14 @@ export function GentleClock({
   if (now === null) return null;
   const used = Math.max(0, Math.floor((now - Date.parse(startedAt)) / 60_000));
   return (
-    <p className="w-full rounded-[18px] bg-[#f3f1fb] px-4 py-2 text-center text-lg font-bold text-[#2d2670]">
+    <p
+      data-testid="gentle-clock"
+      className={
+        quiet
+          ? "w-full text-center text-base font-semibold text-zinc-600"
+          : "w-full rounded-[18px] bg-[#f3f1fb] px-4 py-2 text-center text-lg font-bold text-[#2d2670]"
+      }
+    >
       {used >= minutes ? takeYourTime : clock(used, minutes)}
     </p>
   );
