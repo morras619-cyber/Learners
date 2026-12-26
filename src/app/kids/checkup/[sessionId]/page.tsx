@@ -122,9 +122,17 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
   // "with help" tag; the check-up, "on my own" and "show what you learnt" the "on my own" tag.
   if (getConfig().intelligentHome) {
     const tone: StepTone = view.kind === "guided" ? "help" : "alone";
+    const tag = (
+      <ModeTag tone={tone} testId="step-kind" mode={view.kind}>
+        {heading}
+        {!view.current && view.skillName && (
+          <span className="font-semibold"> · {view.skillName}</span>
+        )}
+      </ModeTag>
+    );
     return (
       <SketchPage calm>
-        <CalmSketchLook teacher={<Buddy {...buddy} size="sm" />} tone={tone}>
+        <CalmSketchLook teacher={<Buddy {...buddy} size="xs" />} tone={tone}>
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
             <SketchActivityTop
@@ -132,12 +140,19 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
               closeLabel={m.kids.close}
               subjectName={topic?.subject.name}
               subjectCode={view.topic.subject.code}
-            />
+              progress={view.current ? m.kids.questionOf(view.index + 1, view.total) : undefined}
+            >
+              {view.current && tag}
+            </SketchActivityTop>
             <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-              <ModeTag tone={tone} testId="step-kind" mode={view.kind}>
-                {heading}
-                {view.skillName && <span className="font-semibold"> · {view.skillName}</span>}
-              </ModeTag>
+              {view.current ? (
+                // The skill's name is for a grown-up or a screen reader; the question speaks.
+                <h1 className="sr-only">
+                  {[heading, topic?.subject.name, view.skillName].filter(Boolean).join(", ")}
+                </h1>
+              ) : (
+                tag
+              )}
               {card ?? (
                 <SketchFinish
                   title={notYet ? dx.retestTitleNotYet : m.kids.greatWork}

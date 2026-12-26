@@ -12,6 +12,8 @@ import type { StepTone } from "./Teaching";
 export type QuestionLook = {
   choice: string;
   check: string;
+  /** The one optional help before answering. */
+  help: string;
   /** "Next" after an answer. */
   next: string;
   key: string;
@@ -30,6 +32,7 @@ export type QuestionLook = {
 const CALM: QuestionLook = {
   choice: sk.answer,
   check: sk.check,
+  help: sk.help,
   next: sk.check,
   key: sk.key,
   keyDelete: `${sk.key} ${sk.keyDelete}`,

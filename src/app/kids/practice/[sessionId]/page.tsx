@@ -34,9 +34,9 @@ import { subjectInvitation } from "@/learning/planner/home";
 import { justStarted } from "@/practice/just-started";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { displayTitle } from "@/components/kids/title";
-import { SubjectIcon } from "@/components/kids/icons";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
-import { SketchClose, SketchPage } from "@/components/sketch/SketchPage";
+import { SketchPage } from "@/components/sketch/SketchPage";
+import { SketchActivityTop } from "@/components/sketch/Teaching";
 import sk from "@/components/sketch/sketch.module.css";
 
 export const metadata: Metadata = { title: "Practice - Wraggies" };
@@ -208,17 +208,21 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       justStarted={fresh}
     />
   );
-  const activityLabel = activity !== "round" && view.current && (
-    <p
-      data-testid="activity"
-      className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
-    >
-      {activity === "game_check"
+  const activityName =
+    activity === "round"
+      ? null
+      : activity === "game_check"
         ? // The Pizza Shop's check (founder, 18 December 2026); the word lists are frozen.
           learner.language === "af"
           ? "Pizzawinkel-toets"
           : "Pizza Shop check"
-        : a[activity]}
+        : a[activity];
+  const activityLabel = activityName && view.current && (
+    <p
+      data-testid="activity"
+      className="rounded-full bg-[#efedfd] px-4 py-1 text-lg font-extrabold text-[#2d2670] ring-1 ring-[#8b80e8]/40"
+    >
+      {activityName}
     </p>
   );
   if (sketch)
@@ -227,17 +231,20 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         <CalmSketchLook>
           <div lang={htmlLang(learner.language)} className="contents">
             {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
-            <div className={sk.top}>
-              <SketchClose href={closeHref} label={t.close} />
-              {topic && (
-                <p className={sk.eyebrow}>
-                  <SubjectIcon code={view.topic.subject.code} className="h-7 w-7" />
-                  {topic.subject.name}
-                </p>
-              )}
-            </div>
+            <SketchActivityTop
+              closeHref={closeHref}
+              closeLabel={t.close}
+              subjectName={topic?.subject.name}
+              subjectCode={view.topic.subject.code}
+              progress={view.current ? t.questionOf(view.index + 1, view.total) : undefined}
+            />
             <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4">
-              {activityLabel}
+              {/* The child chose this a tap ago: its name is the page's heading for screen readers. */}
+              {view.current && (
+                <h1 className="sr-only" data-testid="activity-heading">
+                  {[activityName, topic?.subject.name].filter(Boolean).join(", ")}
+                </h1>
+              )}
               {question ?? (
                 // The end of the round on a taped note: the score and what next.
                 <section
