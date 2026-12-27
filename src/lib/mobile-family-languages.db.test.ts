@@ -627,9 +627,7 @@ const truth = (k: Kid, topicId: string, until = today, language: "en" | "af" = "
  * with the hint has no line of its own (child-progress.db.test.ts, "only answers with a hint").
  */
 const practisedCodes = (k: Kid, until = today) =>
-  [...topics.values()].filter((t) =>
-    k.practised.some((a) => a.topicId === t.id && a.unaided && a.day <= until),
-  );
+  [...topics.values()].filter((t) => k.practised.some((a) => a.topicId === t.id && a.day <= until));
 /** What the approved rules allow to be said: see mobile-family-young.db.test.ts, `allowed`. */
 function allowed(k: Kid, t: Topic, until = today) {
   const mine = k.practised.filter((a) => a.topicId === t.id && a.unaided && a.day <= until);
@@ -1028,10 +1026,11 @@ describe("what is said of a topic", () => {
     expect(real).toMatchObject({ own: count([]), helped: { right: 30, of: 30 } });
     for (const day of READ_ON) {
       const said = childRead.Ruan[day].subjects.flatMap((x: Reply) => x.items);
-      expect(said.map((x: Reply) => x.id)).not.toContain(reading.id);
+      // Done, so it has a line; but nothing is known of what the child can do alone (#117, WP01).
+      expect(said.find((x: Reply) => x.id === reading.id).state).toBe("unknown");
       for (const language of ["en", "af"] as const) {
         const { progress } = parentRead.Ruan[day][language];
-        expect(itemOf(parentRead.Ruan[day][language], reading.id)).toBeUndefined();
+        expect(itemOf(parentRead.Ruan[day][language], reading.id).group).toBe("unknown");
         // The parent does read the answers, with help, in the totals.
         expect(progress.answers.helped.right).toBeGreaterThanOrEqual(
           truth(Ruan, reading.id, day).helped.right,

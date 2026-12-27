@@ -31,7 +31,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { readyForTest } from "@/exams/ready";
 import { readiness } from "@/exams/readiness";
-import { startChosenTest, submitTestAnswer } from "@/exams/practice-test";
+import { startChosenTest } from "@/exams/practice-test";
 import { progressForReady } from "@/exams/ready-evidence";
 import { evidenceLines } from "@/i18n/parent/evidence";
 import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";

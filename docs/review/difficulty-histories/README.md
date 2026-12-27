@@ -19,6 +19,9 @@ help and the rule does not. "False alarm" = the rule says so and the author does
   existing numbers only. Set 2 was then written, stored (`9a5b114`) and run.
 - After that run the reader of these files was corrected (not the rule, not a history): it had left
   out the rounds before interleaved ones (H06, H07, K33, K34).
+- One later correction of the rule, after set 2: two bad rounds must together hold the six answers of the
+  existing rule. A test family showed that a round with one wrong answer could count as a bad round.
+  No result in the table changed by it; neither set had such a case.
 - **Still missed, clear:** K01 (five wrong answers at the grade's own level; the existing rule asks
   for six answers) and K20 (good rounds straight after lessons hide a relapse). Both rules miss them.
 - **More arguable false alarms in set 1 (5, was 2):** H18 (wrong again on questions met before), H24

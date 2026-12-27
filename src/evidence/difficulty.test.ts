@@ -140,6 +140,21 @@ describe("difficulty in several rounds", () => {
       expect(difficultyIn([...mixed("a"), ...mixed("b")], false)).toBe("established");
       expect(difficultyIn([...mixed("a"), ...at(3, 3, "b")], true)).toBe("not_established");
     });
+    it("a round with one or two answers on this work is not a bad round (Lindiwe, 19 days)", () => {
+      const one = (session: string, ...marks: boolean[]) =>
+        marks.flatMap((correct) => at(3, 1, session, correct));
+      const seen = [
+        ...one("a", true),
+        ...one("b", true, false),
+        ...one("c", false, false),
+        ...one("d", true),
+        ...one("e", false),
+      ];
+      expect(difficultyIn(seen, true)).toBe("not_established");
+      // Two rounds that together hold the six answers of the rule are.
+      const more = [...seen, ...one("f", false, false, true, false, false)];
+      expect(difficultyIn(more, true)).toBe("established");
+    });
     it("easier success never makes a difficulty either", () => {
       expect(difficultyIn([...at(1, 10, "a"), ...at(3, 10, "b", false)], true)).toBe(
         "not_established",

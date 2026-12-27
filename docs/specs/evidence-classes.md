@@ -77,7 +77,8 @@ child's own work. Use it instead of a rule of your own:
 `difficultyIn` in `src/evidence/child.ts` answers one question: is there a difficulty now? It uses the numbers
 that were already in the code (6 answers, 2 rounds, under half of the newest 10 right). It has three answers:
 
-- **established**: enough answers in at least two rounds, and under half right in each of the newest rounds.
+- **established**: enough answers in at least two rounds, and under half right in two of the newest rounds that
+  together hold those six answers, or under half right whichever one round is left out.
   Good or easier work beside them does not hide it.
 - **not established**: the usable records do not show one, or the child has since shown enough own right work,
   **as hard as** what was difficult.

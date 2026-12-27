@@ -525,9 +525,10 @@ function newestRounds(xs: readonly DifficultyFact[]) {
 }
 /**
  * The existing WEAK numbers (src/practice/mastery.ts), and never one bad round, also after good
- * ones. Either two of the newest rounds were each under half right, or, whichever one round is left
- * out, the newest answers that remain are still under half right. The first is needed because good
- * work from before would otherwise hide two bad rounds since.
+ * ones. Either two of the newest rounds were each under half right, and those rounds alone hold the
+ * six answers of the rule (a round with one wrong answer on this work is not a bad round); or,
+ * whichever one round is left out, the newest answers that remain are still under half right. The
+ * first is needed because good work from before would otherwise hide two bad rounds since.
  */
 function weakAmong(xs: readonly DifficultyFact[]) {
   const recent = xs.slice(-RECENT_WINDOW);
@@ -536,9 +537,10 @@ function weakAmong(xs: readonly DifficultyFact[]) {
     sessions: new Set(xs.map((a) => a.session)).size,
     recent: recent.map((a) => a.correct === true),
   });
+  const bad = newestRounds(xs).filter(underHalf);
   return (
     needsPractice &&
-    (newestRounds(xs).filter(underHalf).length >= WEAK.minSessions ||
+    ((bad.length >= WEAK.minSessions && bad.flat().length >= WEAK.minAttempts) ||
       [...new Set(recent.map((a) => a.session))].every((one) =>
         underHalf(xs.filter((a) => a.session !== one)),
       ))

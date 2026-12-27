@@ -51,7 +51,7 @@ describe("difficulty: made-up histories", () => {
     });
   });
 
-  it("set 2 (unseen when the rule was last changed)", () => {
+  it("set 2 (unseen when the rule was corrected on set 1)", () => {
     expect(wrong(FILE_2, oldRule, "clear")).toEqual({
       missed: "K01 K20 K23",
       falseAlarm: "K12 K19",
