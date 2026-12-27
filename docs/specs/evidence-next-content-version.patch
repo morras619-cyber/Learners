@@ -1,8 +1,8 @@
 diff --git a/src/evidence/child.ts b/src/evidence/child.ts
-index 320f885..85b91a2 100644
+index 5cfb83e..3d842ca 100644
 --- a/src/evidence/child.ts
 +++ b/src/evidence/child.ts
-@@ -135,6 +135,25 @@ async function roundsOf(db: Db, learnerId: string) {
+@@ -116,6 +116,25 @@ async function roundsOf(db: Db, learnerId: string) {
    };
  }
  
@@ -28,7 +28,7 @@ index 320f885..85b91a2 100644
  /**
   * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
   * "seen before" and the teaching of the same work are still read whole).
-@@ -143,6 +162,7 @@ export async function evidenceOf(
+@@ -124,6 +143,7 @@ export async function evidenceOf(
    db: Db,
    learnerId: string,
    only?: readonly string[],
@@ -36,7 +36,7 @@ index 320f885..85b91a2 100644
  ): Promise<EvidenceAnswer[]> {
    const mine = { learnerProfileId: learnerId };
    const inTopics = only && { topicId: { in: [...only] } };
-@@ -371,6 +391,22 @@ export async function evidenceOf(
+@@ -351,6 +371,23 @@ export async function evidenceOf(
      }),
    ];
  
@@ -48,6 +48,7 @@ index 320f885..85b91a2 100644
 +      skillCode: null,
 +      correct: null,
 +      withdrawn: false,
++      mixUpOut: false,
 +      base: "own",
 +      unaided: true,
 +      traced: true,
@@ -59,7 +60,7 @@ index 320f885..85b91a2 100644
    const before = (session: string, index: number, startedAt: Date) =>
      attempts.findLast((a) => a.practiceSessionId === session && a.questionIndex < index)
        ?.answeredAt ?? startedAt;
-@@ -503,6 +539,23 @@ const LEVELS: OwnProgress["level"][] = [
+@@ -489,6 +526,23 @@ const LEVELS: OwnProgress["level"][] = [
    "building_confidence",
    "strong",
  ];
@@ -83,10 +84,10 @@ index 320f885..85b91a2 100644
  /** "cannot_tell": a difficulty was stored, and the records cannot confirm or refute it. */
  export type Difficulty = "established" | "not_established" | "cannot_tell";
  type DifficultyFact = Pick<
-@@ -702,12 +755,9 @@ export async function progressFromOwnWork(
-         sessions: Math.min(r.sessionsCount, 1),
-       };
-     if (own.length === done.length) return stored;
+@@ -702,12 +756,9 @@ export async function progressFromOwnWork(
+     // All of it alone: exactly what the existing rule stored. But "strong" there means the top level
+     // was reached, and an answer that kept no level cannot show that: then it is held as below.
+     if (own.length === done.length && (stored.level !== "strong" || reachedTop(own))) return stored;
 -    const alone = masteryOf(own).level;
 -    // Practised, but never yet on their own: started, and too early to tell.
 -    const atMost = alone === "not_started" ? "getting_started" : alone;
