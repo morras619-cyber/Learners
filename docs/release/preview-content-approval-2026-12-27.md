@@ -57,8 +57,9 @@ Not needed: a migration, a change in Neon or Vercel, a switch, a secret, money, 
 After both, in this order. Any failure stops it, and the website stays as it is:
 
 0. The count of section 4: done, all 0.
-1. The read-only check of the real preview database, on the exact candidate. **Not run yet for this version.** The last one
-   (run 52036513202, 27 December) had the same question files and importer: no conflicts, 0 new questions, 0 changes.
+1. The read-only check of the real preview database: **passed for this version** on `910464a` (run 52148527536, 27 December,
+   18:04 UTC): 22,347 questions checked, 0 new, 0 changes, no conflicts, 39 migrations. What came after `910464a` is the
+   approval, records, that check's own setting and one test; the version number is the same.
 2. The approval file and the register; full checks on that commit; the version number calculated once more.
 3. The recovery time (UTC) on the pull request; merge into `integration`; the existing website builds itself.
 4. The read-only check again; then the founder tries the website and the phone.
