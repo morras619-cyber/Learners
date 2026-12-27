@@ -3,19 +3,21 @@
 **Status: prepared, NOT approved, NOT merged, NOT deployed.** It waits for ChatGPT's independent check of this
 candidate and then the founder's approval of the exact content version below.
 
-|                          |                                                                                                         |
-| ------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Code                     | `e00076bc96db9b2967b99fd54e9e7230230409bf` (`evidence-classes`). Later commits here: documentation only |
-| Joins                    | `integration` at `bb4a924afe3e08527d5766bae809d98ceb1e3765`                                             |
-| Content version live now | `2d31c570d30494d23886d0589d42d179390d5ae561dae2161eaf9f8913e18f4a`                                      |
-| Content version proposed | `f3ab3abdeaf8b7be0f86068eb914b5807421a40a498db17c235af6f581354a8d` (preview)                            |
-| Where it goes            | The one existing website and its one existing database. Nothing new is made                             |
+|                          |                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| Code                     | `e00076bc96db9b2967b99fd54e9e7230230409bf` (`evidence-classes`). Later commits here: this page, and two lines of one phone test |
+| Joins                    | `integration` at `bb4a924afe3e08527d5766bae809d98ceb1e3765`                                                                     |
+| Content version live now | `2d31c570d30494d23886d0589d42d179390d5ae561dae2161eaf9f8913e18f4a`                                                              |
+| Content version proposed | `f3ab3abdeaf8b7be0f86068eb914b5807421a40a498db17c235af6f581354a8d` (preview)                                                    |
+| Where it goes            | The one existing website and its one existing database. Nothing new is made                                                     |
 
 ## 1. Does it fit the current integration branch?
 
 - 32 commits ahead and 0 behind: nothing to reconcile, no conflicts.
 - Full checks on this exact commit: run 52127614733, 13 of 13 jobs. Unit 8,969, database 2,588, browser 161 passed and
   10 skipped.
+- The pull request also runs phone checks that did not run on that commit. They found one unused name in the phone test
+  `mobile/tests/parentArea.test.cjs`. It is corrected; what the test checks is the same, and no app code changed.
 - No change in `prisma`, `data`, `package.json`, the data inventory, `src/lib/config.ts` or `.env.example`: no database
   structure, question, package, setting or switch changes. The frozen system is intact (51 files).
 - The phone: the parent answers of the server were compared before and after on the same made-up families, in English

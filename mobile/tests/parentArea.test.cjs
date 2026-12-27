@@ -715,7 +715,8 @@ test("under the bars at most two lines; the rest and the dated change stand behi
   assert.ok(home.text().includes(kinds.folded[0]));
   await home.close();
   // An older server sends neither; words of the wrong shape are refused.
-  const { kinds: _, ...older } = d.answers;
+  const older = { ...d.answers };
+  delete older.kinds;
   assert.ok(v.CHECKS.progress({ ...d, answers: older, changed: undefined }));
   for (const wrong of [
     { ...d, answers: { ...d.answers, kinds: ["a line"] } },
