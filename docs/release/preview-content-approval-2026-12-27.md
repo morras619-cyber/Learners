@@ -1,0 +1,106 @@
+# Existing preview: integration candidate WP01 (#117)
+
+**Status: prepared, NOT approved, NOT merged, NOT deployed.** It waits for ChatGPT's independent check of this
+candidate and then the founder's approval of the exact content version below.
+
+|                          |                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Code                     | `e00076bc96db9b2967b99fd54e9e7230230409bf` (`evidence-classes`). Later commits here: documentation only |
+| Joins                    | `integration` at `bb4a924afe3e08527d5766bae809d98ceb1e3765`                                             |
+| Content version live now | `2d31c570d30494d23886d0589d42d179390d5ae561dae2161eaf9f8913e18f4a`                                      |
+| Content version proposed | `f3ab3abdeaf8b7be0f86068eb914b5807421a40a498db17c235af6f581354a8d` (preview)                            |
+| Where it goes            | The one existing website and its one existing database. Nothing new is made                             |
+
+## 1. Does it fit the current integration branch?
+
+- 32 commits ahead and 0 behind: nothing to reconcile, no conflicts.
+- Full checks on this exact commit: run 52127614733, 13 of 13 jobs. Unit 8,969, database 2,588, browser 161 passed and
+  10 skipped.
+- No change in `prisma`, `data`, `package.json`, the data inventory, `src/lib/config.ts` or `.env.example`: no database
+  structure, question, package, setting or switch changes. The frozen system is intact (51 files).
+- The phone: the parent answers of the server were compared before and after on the same made-up families, in English
+  and Afrikaans. No field was removed; two were added (`kinds`, `changed`), which an older phone app leaves unused.
+
+## 2. Why the content version changes although no question does
+
+The version number also covers the program files that the import loads. 3 files are new and 3 changed; none is a question,
+a lesson or the database structure.
+
+| File                          | Lines + / − | What it does                                                                      |
+| ----------------------------- | ----------- | --------------------------------------------------------------------------------- |
+| `src/evidence/child.ts`       | new, 766    | The one reader of what a child's stored answers may show                          |
+| `src/evidence/classes.ts`     | new, 187    | Alone, with help, or straight after teaching                                      |
+| `src/evidence/corrections.ts` | new, 190    | The list of questions with a known mistake, and what their answers may still show |
+| `src/exams/practice-test.ts`  | 13 / 5      | Marks stay; nothing is concluded from a question with a known mistake             |
+| `src/exams/ready-evidence.ts` | 16 / 3      | "Ready" and the study plan use the same reader                                    |
+| `src/lib/study.ts`            | 4 / 2       | The study plan sees a difficulty where all work was done with help                |
+
+Recalculated on 27 December for both sides with the build's own function: `integration` gives `2d31c570…`, the
+candidate gives `f3ab3abd…`. The unapplied patch `docs/specs/evidence-next-content-version.patch` (`5f1c05c6…`) is **not** part of this.
+
+## 3. The least that must be approved
+
+1. ChatGPT: independent check of this candidate.
+2. Founder: content version `f3ab3abd…`, for the preview and made-up families only.
+
+Not needed: a migration, a change in Neon or Vercel, a switch, a secret, money, or anything for `main` or production.
+
+After both, in this order. Any failure stops it, and the website stays as it is:
+
+1. The read-only check of the real preview database, on the exact candidate. **Not run yet for this version.** The last one
+   (run 52036513202, 27 December) had the same question files and importer: no conflicts, 0 new questions, 0 changes.
+2. The approval file and the register; full checks on that commit; the version number calculated once more.
+3. The recovery time (UTC) on the pull request; merge into `integration`; the existing website builds itself.
+4. The read-only check again; then the founder tries the website and the phone.
+
+## 4. WP03 and WP05: what is not corrected yet, and why it does not mislead here
+
+The fractions check-up report (`src/diagnosis/report.ts`) and the Brain do not use the list of corrections yet. They would
+still count old answers to **seven check-up questions**: `FR6-EQUIV/simplify`, `FR6-MIXED/mixed-to-improper`,
+`FR6-MIXED/improper-to-mixed`, `FR6-PERCENT/percent-story`, `FR6-PERCENT/percent-missing-whole`,
+`FR6-OF/of-missing-whole` and `FR5-OF/of-missing-whole`.
+
+- **No new harm:** neither file is changed. On the same data the check-up reports before and after are identical.
+- **No such answers are expected in this database:** the seven were retired on 10 December 2026 (`8b90bdb`) and are never
+  asked since. The preview database was first set up on 12 December, 12:40 UTC (its own migration record), and the test
+  family can only have been made after that. Every current branch except `main` has the retirement. This is a conclusion from
+  dates: the read-only login may not see check-up answers, so it was not counted directly.
+- **Not solved for any other database.** Before real families or a release, the check-up report and the Brain must follow
+  the same rule, together (WP03 #38, WP05 #51). #117 stays open. "All readers corrected" must not be claimed.
+- Brain v4.3 stays the default. v4.4, v4.5 and #51 stay off. The order of the test-readiness rules is unchanged and
+  waits for the founder. "Has recovered", where an answer's level is not known, stays provisional.
+
+## 5. Accounts, answers and progress
+
+Rehearsed locally: `integration` imported first, with made-up families, 215 practice answers, 30 test answers and one open
+teaching journey; then the candidate's import on the same database.
+
+| Compared, before and after | Result                            |
+| -------------------------- | --------------------------------- |
+| 59 tables, every row       | 0 added, 0 changed, 0 removed     |
+| Migrations                 | none waiting                      |
+| Questions                  | 22,347 checked, 0 new, 0 changed  |
+| Second run                 | seen as unchanged, import skipped |
+
+Only the stored version number changes. On the real preview the build may, as always, add made-up calendar entries for the
+demonstration child. Sign-in, the phone link and its address are not touched.
+
+## 6. What will look different
+
+Marks stay the same, but **some "alone" numbers go down**: an answer soon after an explanation no longer counts as alone. In the
+rehearsal one demonstration child went from 91 to 80 "alone", and from 1 to 12 "with help or seen before". Where this
+happens the parent sees: "Why some numbers are lower now … No mark changed." The other four children had no such change.
+
+The phone's new wording needs the phone app opened again from `integration` through the existing workflow and the same
+connection. The website and an already open phone app work without it.
+
+## 7. Going back
+
+No stored data changes, so the version of today can read everything. Vercel _Instant Rollback_, then a pull request that
+undoes the merge. The approval file must then name `2d31c570…` again. Neon's existing six-hour history is the last resort.
+
+## 8. Limits
+
+- Made-up children only: this does not show that children learn more, nor that the conclusions are right for real children.
+- In the 88 made-up histories, two real difficulties were missed and unclear cases gave more false alarms than the old rule.
+- The rehearsal ran on PostgreSQL 16; the preview has PostgreSQL 18. No real phone was used.
