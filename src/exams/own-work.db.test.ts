@@ -14,6 +14,7 @@ import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { planFor } from "@/lib/study";
+import { learningProgress } from "@/practice/child-progress";
 import { ownProgress, sameQuestionKey } from "./own-work";
 import {
   scriptedTestAnswer,
@@ -182,7 +183,13 @@ describe("the Where are we? check", () => {
 });
 
 /** Two sessions of five right answers; the second on the same or on other questions. */
-async function practise(f: Family, topicId: string, repeat: boolean, hintShown = false) {
+async function practise(
+  f: Family,
+  topicId: string,
+  repeat: boolean,
+  hintShown = false,
+  isCorrect = true,
+) {
   const objective = await db.objective.findFirstOrThrow({
     where: { topicId, questions: { some: {} } },
     include: { questions: { take: 1 } },
@@ -206,7 +213,7 @@ async function practise(f: Family, topicId: string, repeat: boolean, hintShown =
         questionIndex: i,
         shown: { prompt: `Question ${repeat ? 0 : day * 10 + i}` },
         answerGiven: "1",
-        isCorrect: true,
+        isCorrect,
         hintShown,
         answeredAt: ago(day, i),
       })),
@@ -259,6 +266,28 @@ it("a topic the Brain rests is never called Ready (switch on)", async () => {
   // The same work that is "ready" above, where the topic does not rest.
   await practise(f, topicId, false);
   expect((await card(f, eventId)).topics[0]).toMatchObject({ resting: true, readiness: "nearly" });
+});
+
+it("a good practice test, then two bad rounds after it: the card and the progress page", async () => {
+  const f = await family();
+  const { eventId, topicId } = await mathsTest(f);
+  const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+  await take(f, testId, () => true);
+  await db.practiceTest.update({ where: { id: testId }, data: { completedAt: ago(9) } });
+  await db.practiceTestAnswer.updateMany({
+    where: { practiceTestId: testId },
+    data: { answeredAt: ago(9) },
+  });
+  expect((await card(f, eventId)).topics[0].readiness).toBe("ready");
+  await practise(f, topicId, false, false, false);
+  // The approved order (Stage 47): a good enough test comes first, also when it is the older of the
+  // two. Changing that is the founder's decision (#117). The progress page does say it.
+  expect((await card(f, eventId)).topics[0].readiness).toBe("ready");
+  const { subjects } = await learningProgress(db, f.child, opts);
+  expect(subjects.flatMap((x) => x.items).find((x) => x.topicId === topicId)).toMatchObject({
+    state: "learning",
+    needsTeaching: true,
+  });
 });
 
 it("switch off: everything is read as Stage 47 always did (question 361, FD-0079)", async () => {
