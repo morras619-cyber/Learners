@@ -69,6 +69,8 @@ export function topicState(
 ): ProgressState | null {
   // Difficulty seen in several rounds is known, however little was done alone (#117, WP01).
   if (rows.some((r) => r.difficulty === "established")) return "learning";
+  // A stored difficulty the records cannot settle: neither "needs help" nor "going well".
+  if (rows.some((r) => r.difficulty === "cannot_tell")) return "unknown";
   const mine = rows.filter((r) => r.level !== "not_started");
   if (mine.length === 0) return null;
   if (mine.length >= practisableObjectives && mine.every((r) => r.level === "strong"))

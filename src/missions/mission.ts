@@ -27,6 +27,7 @@ import { classTopicsForLearner, topicForLearner } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { checkupTopicIds, topicDiagnosis } from "@/diagnosis/report";
 import { addDays, dateToDay, dayToDate, daysBetween, todayInSA, weekdayOf } from "@/lib/calendar";
+import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { activeDayKind, isHoliday, type DayKindOf } from "@/lib/day-kind";
 import { planFor } from "@/lib/study";
@@ -219,6 +220,7 @@ export async function missionFacts(
     select: {
       objectiveId: true,
       level: true,
+      needsPractice: true,
       lastPractisedAt: true,
       objective: {
         select: { topicId: true, topic: { select: { subject: { select: { code: true } } } } },
@@ -227,11 +229,14 @@ export async function missionFacts(
   });
   // "Keep it strong" is only said of what the child did alone, not straight after a lesson
   // (src/evidence): the level can only be lower than the stored one.
+  // Without INTELLIGENT_HOME the mission reads what it always read: the stored level and flag.
+  const home = getConfig().intelligentHome;
   const own = new Map(
-    (
-      await progressFromOwnWork(db, learner.id, [
-        ...new Set(stored.map((r) => r.objective.topicId)),
-      ])
+    (home
+      ? await progressFromOwnWork(db, learner.id, [
+          ...new Set(stored.map((r) => r.objective.topicId)),
+        ])
+      : []
     ).map((r) => [r.objectiveId, r]),
   );
   // "Flagged" is difficulty in several rounds, from the same reader as the pages (#117, WP01).
@@ -239,7 +244,7 @@ export async function missionFacts(
     .map((r) => ({
       ...r,
       level: own.get(r.objectiveId)?.level ?? r.level,
-      needsPractice: own.get(r.objectiveId)?.difficulty === "established",
+      needsPractice: home ? own.get(r.objectiveId)?.difficulty === "established" : r.needsPractice,
     }))
     .filter((r) => r.level !== "not_started" || r.needsPractice);
   const byTopic = new Map<string, typeof rows>();

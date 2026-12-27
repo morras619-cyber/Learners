@@ -43,10 +43,16 @@ describe("readiness of a topic", () => {
     expect(readiness(ev({ sessions: 0, levels: [], test: { got: 2, of: 2 } }))).toBe("not_started");
     expect(readiness(ev({ needsPractice: true, test: { got: 1, of: 4 } }))).toBe("needs_work");
     // Difficulty in several rounds (#117, WP01), and an old flag it does not confirm.
-    expect(readiness(ev({ sessions: 1, difficulty: true }))).toBe("needs_work");
-    expect(readiness(ev({ needsPractice: true, difficulty: false }))).not.toBe("needs_work");
+    expect(readiness(ev({ sessions: 1, difficulty: "established" }))).toBe("needs_work");
+    expect(readiness(ev({ needsPractice: true, difficulty: "not_established" }))).not.toBe(
+      "needs_work",
+    );
     // The existing order stays: a good enough practice test of the child's own comes first.
-    expect(readiness(ev({ difficulty: true, test: { got: 4, of: 4 } }))).toBe("ready");
+    expect(readiness(ev({ difficulty: "established", test: { got: 4, of: 4 } }))).toBe("ready");
+    // A stored difficulty the records cannot settle: said to be too early, whatever the level.
+    expect(readiness(ev({ levels: ["strong"], sessions: 5, difficulty: "cannot_tell" }))).toBe(
+      "too_early",
+    );
   });
 });
 

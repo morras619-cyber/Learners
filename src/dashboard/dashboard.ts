@@ -11,6 +11,7 @@
 import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
 import { namesForParent } from "@/curriculum/browse";
+import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import {
   countedDifferently,
@@ -262,16 +263,20 @@ export async function childProgress(
     term.topics.push(t);
   }
 
-  // Only objectives with difficulty in several rounds (#117, WP01): never one bad round.
-  const suggestions = stored
-    .filter((m) => own.get(m.objectiveId)?.difficulty === "established")
+  // Only objectives with difficulty in several rounds (#117, WP01): never one bad round. Without
+  // INTELLIGENT_HOME the page keeps reading the stored flag and its own counts, as before.
+  const home = getConfig().intelligentHome;
+  const suggestions = (home ? stored : mastery)
+    .filter((m) => (home ? own.get(m.objectiveId)?.difficulty === "established" : m.needsPractice))
     .map((m) => ({
       objectiveId: m.objective.id,
       objectiveText: m.objective.text,
       topicId: m.objective.topic.id,
       topicTitle: m.objective.topic.title,
       subject: m.objective.topic.subject.name,
-      ...own.get(m.objectiveId)!.practised,
+      ...(home
+        ? own.get(m.objectiveId)!.practised
+        : { answers: m.attemptsCount, sessions: m.sessionsCount }),
     }));
 
   const names = await namesForParent(
@@ -415,12 +420,17 @@ export async function weeklySummary(
         const week = await activitySince(db, c.id, start, end);
         const stored = await db.mastery.findMany({
           where: { learnerProfileId: c.id },
-          select: { objective: { select: { topicId: true } } },
+          select: { needsPractice: true, objective: { select: { topicId: true } } },
         });
-        const progress = await progressFromOwnWork(db, c.id, [
-          ...new Set(stored.map((m) => m.objective.topicId)),
-        ]);
-        const difficult = progress.filter((r) => r.difficulty === "established");
+        const topicIds = (rows: typeof stored) => [
+          ...new Set(rows.map((m) => m.objective.topicId)),
+        ];
+        // As on the family page: without INTELLIGENT_HOME, the stored flag.
+        const difficult = getConfig().intelligentHome
+          ? (await progressFromOwnWork(db, c.id, topicIds(stored)))
+              .filter((r) => r.difficulty === "established")
+              .map((r) => r.topicId)
+          : topicIds(stored.filter((m) => m.needsPractice));
         const [topics, weak] = await Promise.all([
           db.topic.findMany({
             where: { id: { in: [...week.topicIds] } },
@@ -428,7 +438,7 @@ export async function weeklySummary(
             orderBy: { sortOrder: "asc" },
           }),
           db.topic.findMany({
-            where: { id: { in: difficult.map((r) => r.topicId) } },
+            where: { id: { in: difficult } },
             select: { title: true, subject: { select: { name: true } } },
             orderBy: { sortOrder: "asc" },
           }),

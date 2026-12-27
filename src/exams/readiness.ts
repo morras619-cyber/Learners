@@ -9,6 +9,8 @@
  * - The child never sees these words.
  */
 
+import type { Difficulty } from "@/evidence/child";
+
 export const RULES = {
   /** Practice sessions on a topic before it is described at all. */
   minSessions: 2,
@@ -48,7 +50,7 @@ export type TopicEvidence = {
   /** The existing cautious "weak topic" flag on any of its objectives. */
   needsPractice: boolean;
   /** Difficulty in several rounds, whoever helped (src/evidence/child.ts). Not read: undefined. */
-  difficulty?: boolean;
+  difficulty?: Difficulty;
   /** Marks on this topic in the latest finished dress rehearsal for this test: checked marks
    * (which ones count: src/exams/ready-evidence.ts). */
   test: { got: number; of: number } | null;
@@ -61,9 +63,9 @@ export function readiness(e: TopicEvidence): Readiness {
   if (e.test && e.test.of >= RULES.minTestMarks && e.test.got / e.test.of >= RULES.readyTestShare) {
     return "ready";
   }
-  if (e.difficulty) return "needs_work";
+  if (e.difficulty === "established") return "needs_work";
   if (e.sessions === 0) return e.triedOnly ? "too_early" : "not_started";
-  if (e.sessions < RULES.minSessions) return "too_early";
+  if (e.sessions < RULES.minSessions || e.difficulty === "cannot_tell") return "too_early";
   if (e.difficulty === undefined && e.needsPractice) return "needs_work";
   if (e.levels.length > 0 && e.levels.every((l) => l !== "getting_started")) return "ready";
   return "nearly";

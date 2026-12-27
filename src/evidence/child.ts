@@ -11,11 +11,13 @@
  * question of the round. The Brain itself is not changed by it.
  */
 import type { Db } from "@/db/client";
+import { HELD_QUESTIONS } from "@/curriculum/held-content";
 import { saDay } from "@/diagnosis/evidence";
 import { sameQuestionKey, type OwnProgress } from "@/exams/own-work";
 import { familiarFlags } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { answerUsesOf, journeyTaught } from "@/learning/fractions-brain";
+import { TOP_LEVEL } from "@/practice/levels";
 import { computeMastery, RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import {
   afterABreak,
@@ -33,6 +35,13 @@ export type EvidenceAnswer = AnswerFact & {
   how: EvidenceClass;
   /** No hint and no example before this first answer (a question met before may still be). */
   unaided: boolean;
+  /**
+   * May the mark be used at all? The question is still known, the round kept its help (or the help
+   * itself is on record), and the question was not taken out for a mistake (held-content.ts).
+   */
+  traced: boolean;
+  /** The difficulty level the question was asked at, where it was kept. */
+  level: number | null;
   /** Later tries at the same question, after help: answers, but not one more question. */
   tries: { at: Date; correct: boolean }[];
 };
@@ -105,6 +114,7 @@ export async function evidenceOf(
         practiceSessionId: true,
         questionIndex: true,
         questionId: true,
+        question: { select: { authoredKey: true } },
         shown: true,
         isCorrect: true,
         hintShown: true,
@@ -164,13 +174,13 @@ export async function evidenceOf(
       },
     }),
   ]);
-  const objectives = new Map(
+  const asked = new Map(
     (
       await db.question.findMany({
         where: { id: { in: [...new Set(tests.map((t) => t.questionId))] } },
-        select: { id: true, objectiveId: true },
+        select: { id: true, objectiveId: true, authoredKey: true },
       })
-    ).map((q) => [q.id, q.objectiveId]),
+    ).map((q) => [q.id, q]),
   );
   const uses = await answerUsesOf(
     db,
@@ -217,9 +227,20 @@ export async function evidenceOf(
     })),
   ]);
 
+  const levelOf = (shown: unknown) => {
+    const { level } = (shown ?? {}) as { level?: unknown };
+    return typeof level === "number" ? level : null;
+  };
+  const taken = (a: (typeof attempts)[number]) => HELD_QUESTIONS.has(a.question?.authoredKey ?? "");
+  const tracedIn = (a: (typeof attempts)[number]) =>
+    a.practiceSession.kind !== "practice" ||
+    (!taken(a) &&
+      known(a.questionId, a.shown) &&
+      (rounds.kept.has(a.practiceSessionId) || a.hintShown || a.exampleShown));
   const baseOf = (a: (typeof attempts)[number]): AnswerFact["base"] => {
     const kind = a.practiceSession.kind;
     if (kind === "practice") {
+      if (taken(a)) return "not_known";
       if (a.hintShown || a.exampleShown || familiar.has(a.id)) return "supported";
       return rounds.kept.has(a.practiceSessionId) && known(a.questionId, a.shown)
         ? "own"
@@ -246,6 +267,8 @@ export async function evidenceOf(
       correct: a.isCorrect,
       base: baseOf(a),
       unaided: !a.hintShown && !a.exampleShown,
+      traced: tracedIn(a),
+      level: levelOf(a.shown),
       topicId:
         a.practiceSession.kind === "practice"
           ? a.objective.topicId
@@ -268,16 +291,22 @@ export async function evidenceOf(
         at: t.answeredAt,
         session: t.practiceTestId,
         index: t.questionIndex,
-        objectiveId: objectives.get(t.questionId) ?? null,
+        objectiveId: asked.get(t.questionId)?.objectiveId ?? null,
         skillId: null,
         correct: t.marksAwarded === null ? null : t.isCorrect,
         // No help is given in a practice test.
         unaided: true,
-        base: familiar.has(id)
-          ? ("supported" as const)
-          : known(t.questionId, t.shown)
-            ? ("own" as const)
-            : ("not_known" as const),
+        traced:
+          known(t.questionId, t.shown) &&
+          !HELD_QUESTIONS.has(asked.get(t.questionId)?.authoredKey ?? ""),
+        level: levelOf(t.shown),
+        base: HELD_QUESTIONS.has(asked.get(t.questionId)?.authoredKey ?? "")
+          ? ("not_known" as const)
+          : familiar.has(id)
+            ? ("supported" as const)
+            : known(t.questionId, t.shown)
+              ? ("own" as const)
+              : ("not_known" as const),
         topicId: t.topicId,
         skillCode: null,
         tries: [],
@@ -416,43 +445,64 @@ const LEVELS: OwnProgress["level"][] = [
 ];
 /** "cannot_tell": a difficulty was stored, and the records cannot confirm or refute it. */
 export type Difficulty = "established" | "not_established" | "cannot_tell";
+type DifficultyFact = Pick<EvidenceAnswer, "correct" | "how" | "traced" | "unaided" | "session">;
+
+/**
+ * The existing WEAK numbers (src/practice/mastery.ts), and never one bad round, also after good
+ * ones: whichever one round is left out, the newest answers that remain are still under half right.
+ * (Counting rounds among the newest ten is not enough: a round has ten questions.)
+ */
+function weakInSeveralRounds(xs: readonly DifficultyFact[]) {
+  const recent = xs.slice(-RECENT_WINDOW);
+  const { needsPractice } = computeMastery({
+    attempts: xs.length,
+    sessions: new Set(xs.map((a) => a.session)).size,
+    recent: recent.map((a) => a.correct === true),
+  });
+  const underHalf = (ys: readonly DifficultyFact[]) => {
+    const last = ys.slice(-RECENT_WINDOW);
+    return last.filter((a) => a.correct).length < last.length * WEAK.belowAccuracy;
+  };
+  return (
+    needsPractice &&
+    [...new Set(recent.map((a) => a.session))].every((one) =>
+      underHalf(xs.filter((a) => a.session !== one)),
+    )
+  );
+}
+
+/**
+ * Seen at the end of each round, oldest first. Once difficulty is there, a right answer with help,
+ * straight after teaching, or on a question met before shows that help works, not that the need is
+ * over: it is left out, and only right answers of the child's own can end it, by the same numbers.
+ */
+function stillWeak(xs: readonly DifficultyFact[]) {
+  const lastOf = new Map(xs.map((a, i) => [a.session, i]));
+  let weak = false;
+  let counted: DifficultyFact[] = [];
+  xs.forEach((a, i) => {
+    if (!weak || !a.correct || isOwn(a.how)) counted.push(a);
+    if (lastOf.get(a.session) !== i) return;
+    const now = weakInSeveralRounds(counted);
+    if (weak && !now) counted = xs.slice(0, i + 1);
+    weak = now;
+  });
+  return weak;
+}
+
 /**
  * Is there difficulty in several rounds of everyday practice on one objective? The answers
- * themselves decide, with the existing WEAK numbers (src/practice/mastery.ts), never a stored flag:
- * - only first answers that are marked, and whose question and help the records can show; a try
- *   after help is not one more answer, and what the records cannot show proves nothing;
- * - never one bad round, also after good ones: whichever one round is left out, the newest answers
- *   that remain are still under half right. (Counting rounds among the newest ten is not enough: a
- *   round has ten questions, so the newest one can fill them all.)
+ * themselves decide, oldest first, never a stored flag:
+ * - only first answers that are marked and `traced`; a try after help is not one more answer, and
+ *   what the records cannot show proves nothing;
  * - asked twice: of the answers without a hint or example (what the stored flag counts), so that
  *   right answers with help do not hide it; and of all of them, so that a child who is still wrong
- *   WITH help is seen. Right with help is counted as right, never as wrong.
- * It says that teaching is needed. It says nothing about what the child can do alone.
+ *   WITH help is seen. Right with help is never counted as wrong.
+ * It says that teaching is needed, not why, and nothing about what the child can do alone.
  */
-export function difficultyIn(
-  answers: readonly Pick<EvidenceAnswer, "correct" | "base" | "unaided" | "session">[],
-  storedFlag: boolean,
-): Difficulty {
-  const valid = answers.filter((a) => a.correct !== null && a.base !== "not_known");
-  const seenIn = (xs: typeof valid) => {
-    const recent = xs.slice(-RECENT_WINDOW);
-    const { needsPractice } = computeMastery({
-      attempts: xs.length,
-      sessions: new Set(xs.map((a) => a.session)).size,
-      recent: recent.map((a) => a.correct === true),
-    });
-    const underHalf = (ys: typeof xs) => {
-      const last = ys.slice(-RECENT_WINDOW);
-      return last.filter((a) => a.correct).length < last.length * WEAK.belowAccuracy;
-    };
-    return (
-      needsPractice &&
-      [...new Set(recent.map((a) => a.session))].every((one) =>
-        underHalf(xs.filter((a) => a.session !== one)),
-      )
-    );
-  };
-  if (seenIn(valid.filter((a) => a.unaided)) || seenIn(valid)) return "established";
+export function difficultyIn(answers: readonly DifficultyFact[], storedFlag: boolean): Difficulty {
+  const valid = answers.filter((a) => a.correct !== null && a.traced);
+  if (stillWeak(valid.filter((a) => a.unaided)) || stillWeak(valid)) return "established";
   const incomplete = answers.length === 0 || valid.length < answers.length;
   return storedFlag && incomplete ? "cannot_tell" : "not_established";
 }
@@ -505,13 +555,22 @@ export async function progressFromOwnWork(
       sessions: r.sessionsCount,
       lastPractisedAt: r.lastPractisedAt,
     };
-    // No answers to read at all: nothing to hold the stored level against.
+    // No answers to read, or a stored difficulty they cannot settle: started, and too early to
+    // tell. Missing records never show that a child can do it, nor that a difficulty is over.
+    if (mine.length === 0 || stored.difficulty === "cannot_tell")
+      return {
+        ...stored,
+        level: r.level === "not_started" ? r.level : "getting_started",
+        sessions: Math.min(r.sessionsCount, 1),
+      };
     if (own.length === mine.length) return stored;
     const sessions = new Set(own.map((a) => a.session)).size;
     const { level } = computeMastery({
       attempts: own.length,
       sessions,
       recent: own.slice(-RECENT_WINDOW).map((a) => a.correct === true),
+      // Own work on easier questions, and the ATP's numbers only with help, is not "Strong".
+      atTopLevel: own.slice(-RECENT_WINDOW).some((a) => (a.level ?? TOP_LEVEL) === TOP_LEVEL),
     });
     // Practised, but never yet on their own: started, and too early to tell.
     const atMost = level === "not_started" ? "getting_started" : level;

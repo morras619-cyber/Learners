@@ -16,6 +16,7 @@ import type { Prisma } from "@/generated/prisma/client";
 import { childProgress as familyPage, weeklySummary } from "@/dashboard/dashboard";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { countedOf, tally } from "@/dashboard/day-work";
+import { HELD_QUESTIONS } from "@/curriculum/held-content";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { readyForTest } from "@/exams/ready";
@@ -25,9 +26,11 @@ import { evidenceLines } from "@/i18n/parent/evidence";
 import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
+import { missionFacts } from "@/missions/mission";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
 import { parentChildProgress, parentHome } from "@/lib/mobile-parent";
 import { childProgress as childOwnPage, learningProgress } from "@/practice/child-progress";
+import { TOP_LEVEL } from "@/practice/levels";
 import { computeMastery } from "@/practice/mastery";
 import {
   practiceView,
@@ -359,7 +362,6 @@ describe("what is said", () => {
       const [row] = await progressFromOwnWork(db, f.childId, [topic.id]);
       const card = readiness({
         ...row,
-        difficulty: row.difficulty === "established",
         test: null,
         levels: row.level === "not_started" ? [] : [row.level],
       });
@@ -420,7 +422,12 @@ describe("what is said", () => {
     it("played through the real screens: one bad round, two of them, and new work of their own", async () => {
       const heldObjectives = new Set(practisable.slice(1).map((x) => x.id));
       /** A whole round; after a wrong answer the child gets it right with help. */
-      async function play(f: { parentId: string; childId: string }, day: number, right: boolean) {
+      async function play(
+        f: { parentId: string; childId: string },
+        day: number,
+        right: boolean,
+        example = false,
+      ) {
         const child = await getChild(db, f.parentId, f.childId);
         const o = { allowDraftContent: true, now: ago(day), heldObjectives };
         const id = await startPractice(db, child, topic.id, o);
@@ -433,6 +440,7 @@ describe("what is said", () => {
             expect((await submitHelp(db, f.childId, { sessionId: id, ...help }, at)).ok).toBe(true);
           } else if (v.completed) return;
           else {
+            if (example) expect(await tutorExample(db, f.childId, id)).not.toBeNull();
             const answer = await scriptedAnswer(db, id, v.index, right);
             const sent = { sessionId: id, index: v.index, answer };
             const r = await submitAnswer(db, f.childId, sent, at);
@@ -451,31 +459,167 @@ describe("what is said", () => {
         const plan = (await progressForReady(db, f.childId, [topic.id])).map(
           (r) => r.needsPractice,
         );
+        const facts = await missionFacts(db, child, { allowDraftContent: true, now: NOW });
         return {
           state: item?.state,
           needs: item?.needsTeaching,
           stored,
           plan: plan.includes(true),
+          mission: facts.topics.find((t) => t.id === topic.id)?.state === "flagged",
         };
       };
       vi.stubEnv("EARLY_HELP", "true");
       resetConfigForTests();
       const [a, b] = [await family(), await family()];
       await play(a, 9, false);
-      expect(await said(a)).toMatchObject({ state: "unknown", needs: false, plan: false });
+      expect(await said(a)).toMatchObject({
+        state: "unknown",
+        needs: false,
+        plan: false,
+        mission: false,
+      });
       expect(await toParent(a)).toEqual([0, 0]);
       await play(a, 7, false);
-      expect(await said(a)).toEqual({ state: "learning", needs: true, stored: true, plan: true });
+      expect(await said(a)).toEqual({
+        state: "learning",
+        needs: true,
+        stored: true,
+        plan: true,
+        mission: true,
+      });
       expect(await toParent(a)).toEqual([1, 1]);
       await play(a, 5, true);
-      expect(await said(a)).toMatchObject({ state: "learning", needs: false, plan: false });
+      expect(await said(a)).toMatchObject({
+        state: "learning",
+        needs: false,
+        plan: false,
+        mission: false,
+      });
       expect(await toParent(a)).toEqual([0, 0]);
 
       for (const day of [9, 7]) await play(b, day, true);
       await play(b, 5, false);
       // The stored flag does go up here (and is not changed): nobody may read it as a difficulty.
-      expect(await said(b)).toMatchObject({ needs: false, stored: true, plan: false });
+      expect(await said(b)).toMatchObject({
+        needs: false,
+        stored: true,
+        plan: false,
+        mission: false,
+      });
       expect(await toParent(b)).toEqual([0, 0]);
+      // Without INTELLIGENT_HOME those pages still read the stored flag, as they always did.
+      vi.stubEnv("INTELLIGENT_HOME", "false");
+      resetConfigForTests();
+      expect(await toParent(b)).toEqual([1, 1]);
+      expect(await said(b)).toMatchObject({ plan: true, mission: true });
+      vi.stubEnv("INTELLIGENT_HOME", "true");
+      resetConfigForTests();
+
+      // Only ever tried with an example: no flag is stored, and the difficulty is still seen. Then
+      // right with an example: help works, and the need stays until the child is right alone.
+      const c = await family();
+      const seen = { state: "learning", needs: true, stored: false, plan: true, mission: true };
+      await play(c, 9, false, true);
+      expect(await said(c)).toMatchObject({ needs: false, plan: false, mission: false });
+      await play(c, 7, false, true);
+      expect(await said(c)).toEqual(seen);
+      expect(await toParent(c)).toEqual([1, 1]);
+      await play(c, 5, true, true);
+      expect(await said(c)).toEqual(seen);
+      await play(c, 3, true);
+      expect(await said(c)).toMatchObject({ needs: false, plan: false, mission: false });
+    });
+
+    it("right straight after an example is not the child's own recovery", async () => {
+      const taught: Q[] = [{ example: true }, ...right(9)];
+      expect(await rounds(wrong(5), wrong(5), taught, taught)).toMatchObject({
+        needs: true,
+        card: "needs_work",
+      });
+      const alone = await rounds(wrong(5), wrong(5), taught, right(10));
+      expect(alone.needs).toBe(false);
+    });
+
+    const stored = (childId: string, data: object = {}) =>
+      db.mastery.create({
+        data: {
+          learnerProfileId: childId,
+          objectiveId: practisable[0].id,
+          level: "strong",
+          attemptsCount: 20,
+          correctCount: 20,
+          sessionsCount: 4,
+          ...data,
+        },
+      });
+    const read = async (childId: string) => {
+      const [{ level, sessions, difficulty }] = await progressFromOwnWork(db, childId, [topic.id]);
+      return { level, sessions, difficulty };
+    };
+
+    it("a stored level without answers behind it: started, never strong, never “over”", async () => {
+      const [f, g] = [await family(), await family()];
+      await stored(f.childId);
+      expect(await read(f.childId)).toEqual({
+        level: "getting_started",
+        sessions: 1,
+        difficulty: "not_established",
+      });
+      await stored(g.childId, { needsPractice: true });
+      expect((await read(g.childId)).difficulty).toBe("cannot_tell");
+    });
+
+    it("answers that cannot be used prove nothing: no question, no record of help, or taken out", async () => {
+      const spoil = async (how: (childId: string) => Promise<unknown>) => {
+        const f = await family();
+        for (const day of [6, 4, 2]) await round(f.childId, ago(day), wrong(5));
+        await stored(f.childId, { level: "getting_started", needsPractice: true });
+        expect((await read(f.childId)).difficulty).toBe("established");
+        await how(f.childId);
+        const child = await getChild(db, f.parentId, f.childId);
+        const { subjects } = await learningProgress(db, child, { allowDraftContent: true });
+        const item = subjects.flatMap((s) => s.items).find((x) => x.topicId === topic.id);
+        expect(item).toMatchObject({ state: "unknown", needsTeaching: false });
+        expect(await toParent(f)).toEqual([0, 0]);
+        return read(f.childId);
+      };
+      const nothing = { level: "getting_started", sessions: 1, difficulty: "cannot_tell" };
+      const mine = (learnerProfileId: string) => ({ where: { learnerProfileId } });
+      expect(
+        await spoil((id) => db.attempt.updateMany({ ...mine(id), data: { questionId: null } })),
+      ).toEqual(nothing);
+      expect(
+        await spoil((id) => db.practiceSession.updateMany({ ...mine(id), data: { plan: {} } })),
+      ).toEqual(nothing);
+      const held = await db.question.findFirstOrThrow({
+        where: { authoredKey: { in: [...HELD_QUESTIONS] } },
+        select: { id: true },
+      });
+      expect(
+        await spoil((id) => db.attempt.updateMany({ ...mine(id), data: { questionId: held.id } })),
+      ).toEqual(nothing);
+    });
+
+    it("own work on easier questions, and the grade's own numbers only with help: not Strong", async () => {
+      const at = async (own: number, aided: number) => {
+        const f = await family();
+        for (const day of [6, 4, 2]) {
+          const id = await round(f.childId, ago(day), [...right(6), { hint: true }]);
+          const [own6, last] = [{ questionIndex: { lt: 6 } }, { questionIndex: 6 }];
+          for (const [where, level] of [
+            [own6, own],
+            [last, aided],
+          ] as const)
+            await db.attempt.updateMany({
+              where: { practiceSessionId: id, ...where },
+              data: { shown: { prompt: `Own ${++prompt}`, level } },
+            });
+        }
+        await stored(f.childId);
+        return (await read(f.childId)).level;
+      };
+      expect(await at(1, TOP_LEVEL)).toBe("building_confidence");
+      expect(await at(TOP_LEVEL, 1)).toBe("strong");
     });
 
     it("new right answers of the child's own: the need is over", async () => {
