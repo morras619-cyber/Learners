@@ -1,0 +1,6 @@
+const L=require('./lib.cjs'),{vis}=require('./drive.cjs');(async()=>{const [,,st,tag,w=390,h=664,lang]=process.argv;const{b,p,errs}=await L.boot(+w,+h,st+'.json');
+await p.goto(L.B+'/account');await p.waitForTimeout(1800);if(lang=='af'){await p.getByText('Afrikaans',{exact:true}).first().click();await p.waitForTimeout(1500)}
+await L.shot(p,tag+'-home',true);await p.screenshot({path:`p/${tag}-home-fold.png`});console.log((await p.locator('main').innerText()).replace(/\s+/g,' ').slice(0,1500));
+const ks=[...new Set(await p.locator('a[href*="/account/children/"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')).filter(h=>/children\/[0-9a-f-]{36}/.test(h)).map(h=>h.match(/children\/([0-9a-f-]{36})/)[1])))];console.log(ks);
+const only=process.argv[7]||'';for(const [i,k] of ks.entries()){if(only&&!only.includes(String(i)))continue;for(const [s,u] of [['child',''],['progress','/progress'],['details','/progress/details'],['checkup','/checkup'],['learning','/learning'],['week','/week']]){const r=await p.goto(L.B+'/account/children/'+k+u);await p.waitForTimeout(1500);await L.shot(p,`${tag}-${i}-${s}`,true);const t=(await p.locator('main').innerText()).replace(/\s+/g,' ');console.log(r.status(),'  TEXT',t.slice(0,s=='child'||s=='progress'?1300:700))}}
+console.log(errs);await b.close()})().catch(e=>{console.error(String(e).slice(0,400));process.exit(1)})

@@ -1,0 +1,1 @@
+const L=require('./lib.cjs');(async()=>{const{b,p}=await L.boot(390,664,'parent.json');await p.goto(L.B+'/account/calendar');await p.waitForTimeout(1200);await L.shot(p,'PA-calendar',true);console.log((await p.locator('main').innerText()).replace(/\s+/g,' ').slice(0,700));await b.close()})()

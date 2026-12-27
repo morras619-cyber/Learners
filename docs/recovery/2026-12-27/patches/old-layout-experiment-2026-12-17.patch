@@ -1,0 +1,1854 @@
+diff --git a/docs/integration/wui6r-responsive-corrections.md b/docs/integration/wui6r-responsive-corrections.md
+index 61e63ea..6d5451b 100644
+--- a/docs/integration/wui6r-responsive-corrections.md
++++ b/docs/integration/wui6r-responsive-corrections.md
+@@ -53,3 +53,112 @@ Fredoka 600/700 is now served by our own server for the whole web app (`src/app/
+ 
+ - `home-<lang>-<format>.jpg`: first screen before and after, six formats, English and Afrikaans.
+ - `home-full-<lang>-<phone-portrait|desktop>.jpg`: the whole page before and after, showing the removed duplicates.
++
++## WUI6R.2 · Responsive website page frames
++
++Before WUI6R.2 almost every website screen was one phone-width column (about 400px) in the
++middle of the screen: 28% of a desktop and 16% of an ultrawide monitor (audit F1). The fix is
++three shared frames, so every page gets a purposeful arrangement from one place instead of
++page-by-page tweaks. Phones are unchanged: one column, same order.
++
++### Question and lesson screens: `Workspace` (`src/components/kids/Workspace.tsx`)
++
++Practice, practice test, check-up, journey and lesson screens now share one frame:
++
++- **Phones in portrait, tablets in portrait, small phones held sideways:** one column, the
++  question and then the answer, exactly as before.
++- **Wide screens** (1024px and wider, or a phone held sideways that is at least 640px wide):
++  two columns. The question, reading passage, picture and explanation sit on the left; the
++  hints, keypad, answer choices and feedback sit on the right. The keypad and the check
++  button stay beside the question instead of below it.
++- The page order never changes, so screen readers and keyboard users still meet the question
++  before the answer.
++- Widths are bounded: 672px on tablets in portrait, 1152px on desktops (1280px from 1536px).
++  The finish card, helper bubble and clock have their own sensible maximum widths, so short
++  text is never stretched across a monitor.
++- The lesson screen puts its words and the Next button on the left and its picture on the
++  right; a lesson step without a picture stays one calm column.
++- **Short landscape screens** (a phone held sideways): the number keys, answer boxes, answer
++  choices and the main buttons shrink from 56–64px to the 48px child minimum, so the keypad
++  and check button need less scrolling. Nothing goes below 48.
++
++Nothing about the questions, marking, hints, help ladder or evidence changed. Only the
++arrangement on the screen changed.
++
++### Learner hubs: `KidsPage width="hub"`
++
++Subject, mission, study plan, calendar, dress-up and quick-challenge pages grow to 672px on
++tablets and 1024px on desktops, and their card lists become grids (two columns on tablets,
++three on desktops; mission steps two; dress-up items six). The topic page, child picker and
++PIN screen stay a narrow column on purpose: each is one short task.
++
++### Parent, admin and public pages: `Page width=…` (`src/components/ui.tsx`)
++
++- `form` (log in, sign up, add or edit a child, delete, link a phone, add an event, two-step
++  set-up): a narrow column, unchanged. Forms are easier to fill in narrow.
++- `reading` (privacy, terms, notifications): up to 672px, a comfortable line length.
++- `dashboard` (account, progress, what Learners knows, check-up, practice tests and results,
++  missions, in class, calendar, study plan, ready-for-the-test, admin curriculum and topic
++  review): up to 1152px on desktops, with the cards flowing into two columns that read top to
++  bottom.
++
++### Measurements (local demo server, made-up demo family)
++
++`review/responsive/workspace.cjs` and `review/responsive/pages.cjs` capture and measure these
++screens in every standard size.
++
++| Screens | Phone | Desktop 1440 | Ultrawide 2560 |
++| --- | --- | --- | --- |
++| Question and lesson screens | unchanged | 1152px, 2 columns (was 448px) | 1280px, 2 columns (was 448px) |
++| Learner hubs | unchanged | 68% of the width, card grid (was 28%) | 38% (was 16%) |
++| Parent dashboards | unchanged | 74%, 2 columns (was 28%) | bounded at 1152px |
++| Reading pages | unchanged | 41% (was 28%) | 23% (was 16%) |
++
++No screen overflows sideways in any size. No learner control on the question screens is under
++48px, and the smallest text is 14px. On question screens the first answer control is on the
++first screen everywhere except the 568 × 320 compact landscape size with a long reading
++passage, where the child scrolls to the answers. That is expected for so small a screen.
++
++**Ultrawide:** content is bounded rather than stretched. On a 2560px monitor that leaves calm
++cream space on either side, which the standard allows ("bound content widths on large
++screens"). Making everything larger on very big monitors would mean scaling the whole site,
++which is a separate design decision. It is listed below.
++
++### TeachingScene (review harness) decisions
++
++- **Decision 1, adaptive desk on tablet portrait** (`review/teaching/layout.cjs`): the full
++  illustrated desk stays when the whole lesson (desk, pictures, reasons and keypad or answers)
++  fits on one screen. Otherwise the slim desk is used, so the question and the model come
++  first. A test covers both outcomes, a taller tablet, and the unchanged phone and desktop
++  rules.
++- **Decision 2:** the divider inside the unified lesson card is now 1px, soft and muted.
++- **Decision 3, answer styling:** answers keep the cream surface, soft teal outline, caramel
++  edge, warm shadow and rounded corners. A selected answer gets a deep teal outline on every
++  edge, a soft mint fill and a white tick in a teal circle, so the choice never depends on
++  colour alone. Contrast: teal text on mint is 7.7:1; the white tick on teal is 8.9:1 (WCAG AA
++  needs 4.5:1 for text and 3:1 for graphics).
++
++### 44 versus 48: reconciled
++
++The render sweep (`review/teaching/sweep.cjs`) and the website audit
++(`review/responsive/measure.cjs`) used to accept 44px for child controls. Both now use the
++48px target from the design standard. At 48 the sweep first found 24 small targets:
++
++- **Counters**, 44 × 44 on narrow phones. Fixed: counters never go below 48.
++- **Fraction-strip parts** in FR-006, 45–46px wide and 50px tall on the 320 × 568 and
++  568 × 320 compact sizes only. These are a **documented exception**. A part's width is its
++  true share of the whole (a sixth must look like a sixth), so it cannot be widened without
++  showing the wrong fraction. The sweep reports these separately (16 frames) and still fails
++  any part under 40px wide or 48px tall, and any other control under 48.
++
++Sweep result: 420 frames × 11 sizes, 0 failures, 16 documented exceptions.
++
++### Open questions for the founder
++
++1. **Ultrawide scale.** Keep the bounded layouts (current), or scale the whole site up on very
++   large monitors?
++2. **Compact landscape (568 × 320).** Question screens stay one column at this size, so a long
++   reading passage pushes the answers below the fold. Two columns at 284px each would be too
++   cramped for children. Is scrolling acceptable here?
++3. **Fraction-strip exception** above: accept it, or prefer a different picture (for example
++   a taller strip with labels) on the smallest phones?
+diff --git a/review/responsive/measure.cjs b/review/responsive/measure.cjs
+index d3d22e1..fc68bab 100644
+--- a/review/responsive/measure.cjs
++++ b/review/responsive/measure.cjs
+@@ -66,7 +66,8 @@ function measure(child) {
+     return (hidesX && e.scrollWidth > e.clientWidth + 2) || (hidesY && e.scrollHeight > e.clientHeight + 2);
+   }).slice(0, 6).map(label);
+   // Touch targets
+-  const min = child ? 44 : 24;
++  // WUI6R.2: child controls use the 48 logical-pixel target from the design standard.
++  const min = child ? 48 : 24;
+   const targets = [...document.querySelectorAll("a[href], button, input:not([type=hidden]), select, textarea, summary, [role=button], [role=radio], [role=checkbox], [role=link], label:has(input)")].filter(vis);
+   const inline = (e) => e.tagName === "A" && getComputedStyle(e).display === "inline" && /P|LI|SPAN|SMALL/.test(e.parentElement.tagName);
+   const small = targets.filter((e) => {
+diff --git a/review/responsive/pages.cjs b/review/responsive/pages.cjs
+new file mode 100644
+index 0000000..028c206
+--- /dev/null
++++ b/review/responsive/pages.cjs
+@@ -0,0 +1,106 @@
++/* Maintainer-only (WUI6R.2): capture learner hubs, parent, admin and public pages on a
++   LOCAL demo server and measure how much of the screen the content uses and sideways
++   overflow. Made-up demo data only. Usage:
++   node pages.cjs http://localhost:3100 <discovered.json> <outDir> */
++const { chromium } = require(process.env.PW_MODULE || "playwright");
++const fs = require("fs");
++const { createHmac } = require("crypto");
++// Same made-up demo admin secret as e2e/totp.ts (local demo data only).
++function demoAdminCode() {
++  const c = Buffer.alloc(8);
++  c.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
++  const h = createHmac("sha1", Buffer.from("learnersdemoadminmadeupsecret001")).update(c).digest();
++  const o = h[h.length - 1] & 15;
++  const n = ((h[o] & 127) << 24) | (h[o + 1] << 16) | (h[o + 2] << 8) | h[o + 3];
++  return String(n % 1000000).padStart(6, "0");
++}
++// Made-up demo accounts from prisma/demo (the same ones the e2e helpers use).
++async function adult(b, email, admin) {
++  const ctx = await b.newContext({ extraHTTPHeaders: { "x-forwarded-for": admin ? "198.51.100.71" : "198.51.100.72" } });
++  const p = await ctx.newPage();
++  await p.goto(base + "/login");
++  await p.getByLabel("Email").fill(email);
++  await p.getByLabel("Password", { exact: true }).fill("demo-password-123");
++  await p.getByRole("button", { name: "Log in" }).click();
++  if (admin) {
++    await p.getByLabel("6-digit code").fill(demoAdminCode());
++    await p.getByRole("button", { name: "Continue" }).click();
++  }
++  await p.waitForURL(/\/account$/).catch(async (e) => {
++    await p.screenshot({ path: `${out}/login-failed-${admin ? "admin" : "parent"}.jpg` });
++    throw e;
++  });
++  const state = await ctx.storageState();
++  await ctx.close();
++  return state;
++}
++const [base, file, out] = process.argv.slice(2);
++if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) throw new Error("local servers only");
++const stem = file.replace(/\.json$/, "");
++const found = JSON.parse(fs.readFileSync(file, "utf8"));
++const sizes = {
++  "phone-portrait": [390, 844],
++  "phone-landscape": [844, 390],
++  "tablet-portrait": [768, 1024],
++  "tablet-landscape": [1024, 768],
++  desktop: [1440, 900],
++  ultrawide: [2560, 1080],
++};
++const hubs = ["/kids/subjects/[code]", "/kids/topics/[id]", "/kids/mission", "/kids/study", "/kids/calendar", "/kids/dress-up", "/kids/quick"];
++async function shoot(b, state, group, routes) {
++  const rows = [];
++  for (const [route, url] of routes) {
++    const slug = route.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "") || "root";
++    for (const [name, [width, height]] of Object.entries(sizes)) {
++      const ctx = await b.newContext({ storageState: state, viewport: { width, height } });
++      const page = await ctx.newPage();
++      await page.goto(base + url, { waitUntil: "networkidle" });
++      await page.waitForTimeout(300);
++      const m = await page.evaluate(() => {
++        const main = document.querySelector("main");
++        let l = Infinity, r = -Infinity;
++        for (const el of main.querySelectorAll("*")) {
++          const x = el.getBoundingClientRect();
++          if (x.width && x.height && x.width < innerWidth) { l = Math.min(l, x.left); r = Math.max(r, x.right); }
++        }
++        return {
++          width: main.dataset.width || null,
++          share: Math.round(((r - l) / innerWidth) * 100),
++          overflow: document.documentElement.scrollWidth > innerWidth + 1,
++          pageHeight: document.documentElement.scrollHeight,
++        };
++      });
++      await page.screenshot({ path: `${out}/${group}--${slug}--${name}.jpg`, type: "jpeg", quality: 65 });
++      rows.push({ group, route, name, ...m });
++      await ctx.close();
++    }
++  }
++  return rows;
++}
++(async () => {
++  fs.mkdirSync(out, { recursive: true });
++  const b = await chromium.launch({ executablePath: process.env.SWEEP_CHROME });
++  const first = (g, r) => found[g]?.[r] && [r, found[g][r][0].url];
++  const only = process.env.ONLY; // e.g. "parent,admin"
++  const want = (g) => !only || only.split(",").includes(g);
++  let kid;
++  if (want("learner")) {
++  const login = await b.newContext({ storageState: `${stem}-device.state.json` });
++  const lp = await login.newPage();
++  await lp.goto(base + "/kids", { waitUntil: "networkidle" });
++  await lp.getByRole("link", { name: /Lindi/ }).first().click();
++  for (const d of "1234") await lp.getByRole("button", { name: d, exact: true }).click();
++  await lp.waitForURL(/\/kids\/home/);
++  kid = await login.storageState();
++  await login.close();
++  }
++  let rows = !want("learner") ? [] : await shoot(b, kid, "learner", hubs.map((r) => first("Lindi", r)).filter(Boolean));
++  if (want("parent")) rows = rows.concat(await shoot(b, await adult(b, "demo.parent@example.com"), "parent", Object.keys(found.parent).map((r) => first("parent", r))));
++  const adminState = want("admin") && (await adult(b, "demo.admin@example.com", true).catch(() => console.log("admin login failed: skipped")));
++  if (adminState) rows = rows.concat(await shoot(b, adminState, "admin", Object.keys(found.admin || {}).map((r) => first("admin", r))));
++  if (want("public")) rows = rows.concat(await shoot(b, undefined, "public", Object.keys(found.public).map((r) => first("public", r))));
++  fs.writeFileSync(`${out}/measurements.json`, JSON.stringify(rows, null, 1));
++  for (const r of rows) if (r.overflow || ["desktop", "ultrawide"].includes(r.name))
++    console.log(`${r.group.padEnd(7)} ${r.route.padEnd(42)} ${r.name.padEnd(10)} ${String(r.width).padEnd(9)} share=${r.share}% over=${r.overflow}`);
++  await b.close();
++})();
+diff --git a/review/responsive/workspace.cjs b/review/responsive/workspace.cjs
+new file mode 100644
+index 0000000..98480dd
+--- /dev/null
++++ b/review/responsive/workspace.cjs
+@@ -0,0 +1,97 @@
++/* Maintainer-only (WUI6R.2): capture the question and lesson screens (practice, test,
++   check-up, lesson, journey) on a LOCAL demo server in every standard format, and measure:
++   how much of the screen the content uses, sideways overflow, child controls under 48,
++   the smallest text, and whether the first answer control is on the first screen.
++   Made-up demo children only (prisma/demo). Usage:
++   node workspace.cjs http://localhost:3100 <discovered.json> <outDir> */
++const { chromium } = require(process.env.PW_MODULE || "playwright");
++const fs = require("fs");
++const [base, file, out] = process.argv.slice(2);
++if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(base)) throw new Error("local servers only");
++const stem = file.replace(/\.json$/, "");
++const found = JSON.parse(fs.readFileSync(file, "utf8"));
++const sizes = {
++  "phone-portrait": [390, 844],
++  "phone-landscape": [844, 390],
++  "tablet-portrait": [768, 1024],
++  "tablet-landscape": [1024, 768],
++  desktop: [1440, 900],
++  ultrawide: [2560, 1080],
++  "compact-portrait": [320, 568],
++  "compact-landscape": [568, 320],
++  "android-portrait": [360, 800],
++};
++const kids = { Lindi: "1234", Anri: "1357", Thabo: "3579", Ayanda: "2580" };
++const want = ["/kids/practice/[id]", "/kids/test/[id]", "/kids/checkup/[id]", "/kids/lesson/[skillId]", "/kids/journey/[id]"];
++(async () => {
++  fs.mkdirSync(out, { recursive: true });
++  const b = await chromium.launch({ executablePath: process.env.SWEEP_CHROME });
++  const rows = [];
++  for (const [kid, pin] of Object.entries(kids)) {
++    const routes = want.filter((r) => found[kid]?.[r]).map((r) => [r, found[kid][r].at(-1).url]);
++    if (!routes.length) continue;
++    const login = await b.newContext({ storageState: `${stem}-device.state.json` });
++    const lp = await login.newPage();
++    await lp.goto(base + "/kids", { waitUntil: "networkidle" });
++    await lp.getByRole("link", { name: new RegExp(kid) }).first().click();
++    for (const d of pin) await lp.getByRole("button", { name: d, exact: true }).click();
++    await lp.waitForURL(/\/kids\/home/);
++    const state = await login.storageState();
++    await login.close();
++    for (const [route, url] of routes) {
++      const slug = route.split("/")[2];
++      for (const [name, [width, height]] of Object.entries(sizes)) {
++        const ctx = await b.newContext({ storageState: state, viewport: { width, height } });
++        const page = await ctx.newPage();
++        await page.goto(base + url, { waitUntil: "networkidle" });
++        await page.waitForTimeout(400);
++        const m = await page.evaluate(() => {
++          const main = document.querySelector("main");
++          const r = main.getBoundingClientRect();
++          const inner = [...main.children].reduce(
++            (a, el) => {
++              const x = el.getBoundingClientRect();
++              return x.width ? [Math.min(a[0], x.left), Math.max(a[1], x.right)] : a;
++            },
++            [Infinity, -Infinity],
++          );
++          let min = Infinity;
++          for (const el of main.querySelectorAll("*")) {
++            const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
++            const x = el.getBoundingClientRect();
++            if (!own || !x.width || el.closest(".sr-only,dialog")) continue;
++            min = Math.min(min, parseFloat(getComputedStyle(el).fontSize));
++          }
++          const small = [];
++          for (const el of main.querySelectorAll("a,button,input,textarea")) {
++            const x = el.getBoundingClientRect();
++            if (x.width && x.height < 48) small.push(`${(el.textContent || el.getAttribute("aria-label") || el.tagName).trim().slice(0, 18)} ${Math.round(x.width)}x${Math.round(x.height)}`);
++          }
++          const act = document.querySelector("[data-workspace-act] button, [data-workspace-act] input, [data-workspace] button");
++          const a = act?.getBoundingClientRect();
++          const submit = [...document.querySelectorAll("[data-workspace] button")].at(-1)?.getBoundingClientRect();
++          return {
++            width: document.querySelector("[data-width]")?.dataset.width,
++            columns: getComputedStyle(document.querySelector("[data-workspace] > .grid, [data-workspace].grid") || main).gridTemplateColumns.split(" ").length,
++            share: Math.round(((inner[1] - inner[0]) / innerWidth) * 100),
++            overflow: document.documentElement.scrollWidth > innerWidth + 1,
++            minFont: min,
++            small,
++            firstControlVisible: a ? a.top < innerHeight && a.bottom > 0 : null,
++            lastControlTop: submit ? Math.round(submit.bottom) : null,
++            pageHeight: document.documentElement.scrollHeight,
++          };
++        });
++        const shot = `${out}/${kid}--${slug}--${name}`;
++        await page.screenshot({ path: `${shot}.jpg`, type: "jpeg", quality: 70 });
++        await page.screenshot({ path: `${shot}--full.jpg`, type: "jpeg", quality: 60, fullPage: true });
++        rows.push({ kid, route, name, ...m });
++        await ctx.close();
++      }
++    }
++  }
++  fs.writeFileSync(`${out}/measurements.json`, JSON.stringify(rows, null, 1));
++  for (const r of rows)
++    console.log(`${r.kid.padEnd(6)} ${r.route.padEnd(22)} ${r.name.padEnd(18)} cols=${r.columns} share=${r.share}% over=${r.overflow} font=${r.minFont} first=${r.firstControlVisible} last=${r.lastControlTop}/${r.pageHeight} small=${r.small.join("; ")}`);
++  await b.close();
++})();
+diff --git a/review/teaching/Models.js b/review/teaching/Models.js
+index 15c8c21..48d12b4 100644
+--- a/review/teaching/Models.js
++++ b/review/teaching/Models.js
+@@ -262,7 +262,8 @@ export function RoundBoard({ models, roles, targets, onAct, width, height, t })
+ 
+ // Counters: shape and colour both differ, so colour is never the only cue.
+ export function Counters({ model: o, roles, targets, onAct, width, t }) {
+-  const size = Math.max(44, Math.min(64, width / Math.min(10, Math.max(4, o.items.length))));
++  // Counters are free to grow, so they always meet the 48 target (WUI6R.2).
++  const size = Math.max(48, Math.min(64, width / Math.min(10, Math.max(4, o.items.length))));
+   return (
+     <View testID={"model-" + o.id} style={s.box}>
+       <Text style={s.modelName}>{o.label}</Text>
+diff --git a/review/teaching/TeachingScene.js b/review/teaching/TeachingScene.js
+index 2c9edd4..4b5b992 100644
+--- a/review/teaching/TeachingScene.js
++++ b/review/teaching/TeachingScene.js
+@@ -144,6 +144,7 @@ export function Keypad({ input, locale, keySize, onDone, t }) {
+               onPress={() => send({ type: "choose", value: v })}
+               style={[s.yesNo, { minHeight: keySize }, state.values.choice === v && s.chosen]}
+             >
++              {state.values.choice === v && <Tick />}
+               <Text style={s.buttonText}>{words[v]}</Text>
+             </Pressable>
+           ))}
+@@ -257,10 +258,25 @@ const ICON = {
+   continue: "arrow-forward",
+ };
+ 
++// WUI6R.2 (founder decision 3): a chosen answer shows a tick as well as its deeper outline
++// and mint fill, so the choice never depends on colour alone.
++function Tick() {
++  return (
++    <View style={s.tick} testID="chosen-tick" accessible={false}>
++      <Ionicons name="checkmark" size={16} color="#FFFFFF" />
++    </View>
++  );
++}
++
+ export default function TeachingScene({ frame, buddy, onAction, size }) {
+   const window = useWindowDimensions();
+-  const box = layout(size ?? window);
+   const kind = screenFor(frame);
++  // What this frame shows decides whether the full desk still fits on a tablet in portrait.
++  const box = layout(size ?? window, {
++    models: frame?.models?.length ?? 0,
++    reasons: kind === "assisted",
++    keypad: kind === "independent",
++  });
+   const motion = useLearningMotion();
+   const scroll = useRef(null);
+   const key = frame?.frameId ?? frame?.taskId;
+@@ -305,7 +321,8 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
+           }[frame.moment];
+ 
+   // WUI6: the desk is the question. Narrow portrait screens get the slim strip, phone
+-  // landscape the chalkboard button; everything else keeps the full scene.
++  // landscape the chalkboard button; tablet portrait keeps the full scene only when the
++  // lesson still fits beside it (WUI6R.2); everything else keeps the full scene.
+   const desk = (
+     <View>
+       {compactDesk && buddy && (
+@@ -376,7 +393,12 @@ export default function TeachingScene({ frame, buddy, onAction, size }) {
+                   onPress={next}
+                   style={({ pressed }) => [s.answerCard, { minHeight: Math.max(box.touch, 64) }, pressed && s.chosen]}
+                 >
+-                  <Text style={s.buttonText}>{choice.label}</Text>
++                  {({ pressed }) => (
++                    <>
++                      {pressed && <Tick />}
++                      <Text style={s.buttonText}>{choice.label}</Text>
++                    </>
++                  )}
+                 </Pressable>
+               </View>
+             ))}
+@@ -560,7 +582,26 @@ const s = StyleSheet.create({
+     justifyContent: "center",
+     boxShadow: "0px 3px 6px rgba(124,93,52,0.14)",
+   },
+-  chosen: { backgroundColor: "#E1F4ED", borderColor: c.teal, borderWidth: 3, borderBottomWidth: 5 },
++  // Selected: deep teal outline on every edge, soft mint fill, and a tick (see Tick). Teal
++  // text on mint is 7.7:1; the white tick on teal is 8.9:1 (WCAG AA needs 4.5 and 3).
++  chosen: {
++    backgroundColor: "#E1F4ED",
++    borderColor: c.teal,
++    borderBottomColor: c.teal,
++    borderWidth: 3,
++    borderBottomWidth: 5,
++  },
++  tick: {
++    position: "absolute",
++    top: 6,
++    right: 6,
++    width: 24,
++    height: 24,
++    borderRadius: 12,
++    backgroundColor: c.teal,
++    alignItems: "center",
++    justifyContent: "center",
++  },
+   // Answer cards follow the Pizza Shop benchmark (mobile/QuestionScreen.js): cream card,
+   // soft teal outline, caramel edge and a warm shadow.
+   answerCard: {
+@@ -577,5 +618,5 @@ const s = StyleSheet.create({
+     boxShadow: "0px 3px 6px rgba(124,93,52,0.14)",
+   },
+   cardRow: { flexDirection: "row", alignItems: "stretch", gap: 12 },
+-  divider: { width: 2, borderRadius: 1, backgroundColor: "rgba(7,83,83,0.14)" },
++  divider: { width: 1, backgroundColor: "rgba(7,83,83,0.16)" },
+ });
+diff --git a/review/teaching/layout.cjs b/review/teaching/layout.cjs
+index af05c09..645e2f0 100644
+--- a/review/teaching/layout.cjs
++++ b/review/teaching/layout.cjs
+@@ -8,7 +8,8 @@
+ //           reasons and action side by side (ultrawide)
+ // The picture, the reasons ("Look", "Keep", "Clue") and the action always sit together in one
+ // lesson card, so what to look at and what to do stay connected. On narrow portrait screens
+-// the chalkboard desk is a slim strip so the maths stays near the top. Content widths are
++// the chalkboard desk is a slim strip so the maths stays near the top; on tablet portrait it is
++// full or slim depending on whether the whole lesson fits beside it (WUI6R.2). Content widths are
+ // bounded so lines stay readable, and touch targets never drop below 48.
+ 
+ const FORMATS = {
+@@ -39,7 +40,19 @@ function formatOf(width, height) {
+   return landscape ? "tablet-landscape" : "tablet-portrait";
+ }
+ 
+-function layout({ width, height }) {
++// WUI6R.2 (founder decision 1): on tablet portrait the full illustrated desk is kept when
++// the whole lesson still fits on one screen with it; otherwise the slim desk is used so the
++// question and the mathematical model come first. `shows` describes what this frame shows:
++// how many models, whether it has reasons ("Look", "Keep", "Clue") and whether it has a keypad.
++function fullDeskFits({ h, content, pad, header, modelHeight, key, touch, shows }) {
++  const desk = Math.min(content, 550) / 1.5 + 24;
++  const models = Math.min(shows.models ?? 1, 2) * (modelHeight + 16);
++  const reasons = shows.reasons ? 120 : 0;
++  const action = shows.keypad ? 4 * (key + 8) + touch + 24 : touch + 48;
++  return header + 2 * pad + desk + models + reasons + action + 48 <= h;
++}
++
++function layout({ width, height }, shows = {}) {
+   const w = Math.max(280, Math.floor(width));
+   const h = Math.max(280, Math.floor(height));
+   const format = formatOf(w, h);
+@@ -76,8 +89,19 @@ function layout({ width, height }) {
+       : Math.round(Math.min(card.visual * 0.55, (h - header - 2 * pad) * 0.55));
+   // The desk: a slim strip on narrow portrait screens, the compact bar on landscape phones,
+   // otherwise the full illustrated chalkboard scene.
+-  const desk = format === "phone-landscape" ? "compact" : arrangement === "stack" && w < 600 ? "slim" : "full";
+   const big = short >= 600;
++  const key = Math.max(MIN_TOUCH, Math.min(64, Math.floor((card.side - 3 * 8) / 4)));
++  const touch = big ? 56 : MIN_TOUCH;
++  const desk =
++    format === "phone-landscape"
++      ? "compact"
++      : arrangement !== "stack"
++        ? "full"
++        : w < 600
++          ? "slim"
++          : fullDeskFits({ h, content, pad, header, modelHeight: Math.max(96, modelHeight), key, touch, shows })
++            ? "full"
++            : "slim";
+   return {
+     format,
+     arrangement,
+@@ -90,8 +114,8 @@ function layout({ width, height }) {
+     card,
+     desk,
+     modelHeight: Math.max(96, modelHeight),
+-    key: Math.max(MIN_TOUCH, Math.min(64, Math.floor((card.side - 3 * 8) / 4))),
+-    touch: big ? 56 : MIN_TOUCH,
++    key,
++    touch,
+     type: {
+       body: big ? 20 : short < 400 ? 17 : 18,
+       title: big ? 26 : short < 400 ? 20 : 22,
+diff --git a/review/teaching/sweep.cjs b/review/teaching/sweep.cjs
+index c71ab6e..fffc3f0 100644
+--- a/review/teaching/sweep.cjs
++++ b/review/teaching/sweep.cjs
+@@ -8,7 +8,7 @@ const http = require("node:http");
+ const fs = require("node:fs");
+ const path = require("node:path");
+ const { chromium } = require("playwright");
+-const { FORMATS, EXTRA } = require("./layout.cjs");
++const { FORMATS, EXTRA, MIN_TOUCH } = require("./layout.cjs");
+ 
+ const [dir, shots] = process.argv.slice(2);
+ if (!dir || !shots) throw new Error("usage: node sweep.cjs <review-project-dir> <screenshot-dir>");
+@@ -60,7 +60,7 @@ async function main() {
+     process.env.SWEEP_CHROME ? { executablePath: process.env.SWEEP_CHROME } : {},
+   );
+   const items = plan();
+-  const report = { frames: items.length, sizes: {}, failures: [], shots: [] };
++  const report = { frames: items.length, sizes: {}, failures: [], exceptions: [], shots: [] };
+   // SWEEP_SIZES=phone-portrait,desktop limits the sizes; SWEEP_SIZES=none runs only the
+   // interaction check.
+   const only = process.env.SWEEP_SIZES?.split(",");
+@@ -82,10 +82,10 @@ async function main() {
+           !!document.querySelector('[data-testid^="scene-"], [data-testid="unavailable"]'),
+         item,
+       );
+-      const check = await page.evaluate(() => {
++      const check = await page.evaluate((MIN) => {
+         const vw = window.innerWidth;
+         const root = document.querySelector('[data-testid^="layout-"]');
+-        const out = { unavailable: !!document.querySelector('[data-testid="unavailable"]'), overflow: [], small: [] };
++        const out = { unavailable: !!document.querySelector('[data-testid="unavailable"]'), overflow: [], small: [], exceptions: [] };
+         if (!root) return out;
+         for (const el of root.querySelectorAll("*")) {
+           const r = el.getBoundingClientRect();
+@@ -93,15 +93,24 @@ async function main() {
+         }
+         for (const el of root.querySelectorAll('[role="button"], [role="radio"]')) {
+           const r = el.getBoundingClientRect();
+-          if (r.height < 44 || r.width < 24) out.small.push((el.dataset.testid || el.getAttribute("aria-label")) + `:${Math.round(r.width)}x${Math.round(r.height)}`);
++          const id = el.dataset.testid || "";
++          // Documented exception (WUI6R.2): a fraction-strip part keeps its true share of the
++          // whole, so on the narrowest screens a sixth or an eighth can be a little under 48
++          // wide. It stays at least 48 tall and 40 wide; anything smaller still fails.
++          if (/\.part\.\d+$/.test(id) && r.height >= MIN && r.width >= 40 && r.width < MIN) {
++            out.exceptions.push(id + `:${Math.round(r.width)}x${Math.round(r.height)}`);
++            continue;
++          }
++          if (r.height < MIN || r.width < MIN) out.small.push((el.dataset.testid || el.getAttribute("aria-label")) + `:${Math.round(r.width)}x${Math.round(r.height)}`);
+         }
+         out.arrangement = root.dataset.testid;
+         return out;
+-      });
++      }, MIN_TOUCH);
+       const where = `${name} ${item.lesson}/${item.id}/${item.locale}`;
+       if (check.unavailable) report.failures.push(where + " refused");
+       if (check.overflow.length) report.failures.push(where + " overflow " + check.overflow.slice(0, 3).join(" "));
+       if (check.small.length) report.failures.push(where + " small target " + check.small.slice(0, 3).join(" "));
++      if (check.exceptions.length) report.exceptions.push(where + " " + check.exceptions.join(" "));
+       if (errors.length) report.failures.push(where + " error " + errors.splice(0).join(" | ").slice(0, 300));
+       const feature = featureOf(item.frame);
+       if (principal && !kept.has(item.locale + feature)) {
+@@ -162,7 +171,7 @@ async function main() {
+   await browser.close();
+   server.close();
+   fs.writeFileSync(path.join(shots, "sweep-report.json"), JSON.stringify(report, null, 2));
+-  console.log(JSON.stringify({ frames: report.frames, failures: report.failures.length, shots: report.shots.length }));
++  console.log(JSON.stringify({ frames: report.frames, failures: report.failures.length, exceptions: report.exceptions.length, shots: report.shots.length }));
+   if (report.failures.length) {
+     console.log(report.failures.slice(0, 40).join("\n"));
+     process.exitCode = 1;
+diff --git a/review/teaching/teaching.test.cjs b/review/teaching/teaching.test.cjs
+index 5838acb..f0443be 100644
+--- a/review/teaching/teaching.test.cjs
++++ b/review/teaching/teaching.test.cjs
+@@ -226,3 +226,16 @@ test("layouts fit all six principal formats and the extra sizes", () => {
+   }
+   assert.deepEqual([...seen].sort(), ["split", "stack", "wide"]);
+ });
++
++test("tablet portrait keeps the full desk only when the lesson fits beside it", () => {
++  const tablet = FORMATS["tablet-portrait"];
++  assert.equal(layout(tablet, { models: 0 }).desk, "full");
++  assert.equal(layout(tablet, { models: 2, reasons: true }).desk, "slim");
++  assert.equal(layout(tablet, { models: 1, keypad: true }).desk, "slim");
++  // A tall tablet has room for both.
++  assert.equal(layout({ width: 820, height: 1366 }, { models: 1, keypad: true }).desk, "full");
++  // Landscape and phone rules are unchanged by the lesson.
++  assert.equal(layout(FORMATS["phone-landscape"], { models: 2 }).desk, "compact");
++  assert.equal(layout(FORMATS["phone-portrait"], {}).desk, "slim");
++  assert.equal(layout(FORMATS.desktop, { models: 2, keypad: true }).desk, "full");
++});
+diff --git a/src/app/account/calendar/event/[eventId]/ready/page.tsx b/src/app/account/calendar/event/[eventId]/ready/page.tsx
+index 1fc272c..43164c5 100644
+--- a/src/app/account/calendar/event/[eventId]/ready/page.tsx
++++ b/src/app/account/calendar/event/[eventId]/ready/page.tsx
+@@ -67,7 +67,7 @@ export default function ReadyPage({
+   params,
+ }: PageProps<"/account/calendar/event/[eventId]/ready">) {
+   return (
+-    <Page title="Ready for the test?">
++    <Page title="Ready for the test?" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Ready params={params} />
+       </Suspense>
+diff --git a/src/app/account/calendar/page.tsx b/src/app/account/calendar/page.tsx
+index 331054a..9e79787 100644
+--- a/src/app/account/calendar/page.tsx
++++ b/src/app/account/calendar/page.tsx
+@@ -111,7 +111,7 @@ async function Calendar({
+ 
+ export default function CalendarPage({ searchParams }: PageProps<"/account/calendar">) {
+   return (
+-    <Page title="Calendar">
++    <Page title="Calendar" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Calendar searchParams={searchParams as Promise<{ notice?: string; weeks?: string }>} />
+       </Suspense>
+diff --git a/src/app/account/calendar/plan/[childId]/page.tsx b/src/app/account/calendar/plan/[childId]/page.tsx
+index b9fdb6c..d869fe8 100644
+--- a/src/app/account/calendar/plan/[childId]/page.tsx
++++ b/src/app/account/calendar/plan/[childId]/page.tsx
+@@ -226,7 +226,7 @@ export default function StudyPlanPage({
+   searchParams,
+ }: PageProps<"/account/calendar/plan/[childId]">) {
+   return (
+-    <Page title="Study plan">
++    <Page title="Study plan" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Plan params={params} searchParams={searchParams as Promise<{ notice?: string }>} />
+       </Suspense>
+diff --git a/src/app/account/children/[childId]/checkup/page.tsx b/src/app/account/children/[childId]/checkup/page.tsx
+index 1612c62..4c71a8e 100644
+--- a/src/app/account/children/[childId]/checkup/page.tsx
++++ b/src/app/account/children/[childId]/checkup/page.tsx
+@@ -331,7 +331,7 @@ export default function CheckupReportPage({
+   params,
+ }: PageProps<"/account/children/[childId]/checkup">) {
+   return (
+-    <Page title="Check-up">
++    <Page title="Check-up" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Checkup params={params} />
+       </Suspense>
+diff --git a/src/app/account/children/[childId]/class/page.tsx b/src/app/account/children/[childId]/class/page.tsx
+index 98d57c2..4f174a4 100644
+--- a/src/app/account/children/[childId]/class/page.tsx
++++ b/src/app/account/children/[childId]/class/page.tsx
+@@ -52,7 +52,7 @@ async function ClassTopics({ params }: { params: Promise<{ childId: string }> })
+ 
+ export default function ClassTopicsPage({ params }: { params: Promise<{ childId: string }> }) {
+   return (
+-    <Page title="In class now">
++    <Page title="In class now" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <ClassTopics params={params} />
+       </Suspense>
+diff --git a/src/app/account/children/[childId]/learning/page.tsx b/src/app/account/children/[childId]/learning/page.tsx
+index 9c44b93..e1355d5 100644
+--- a/src/app/account/children/[childId]/learning/page.tsx
++++ b/src/app/account/children/[childId]/learning/page.tsx
+@@ -324,7 +324,7 @@ export default function LearningPage({
+   params,
+ }: PageProps<"/account/children/[childId]/learning">) {
+   return (
+-    <Page title="What Learners knows">
++    <Page title="What Learners knows" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Learning params={params} />
+       </Suspense>
+diff --git a/src/app/account/children/[childId]/missions/page.tsx b/src/app/account/children/[childId]/missions/page.tsx
+index da0d4d1..ccbaf01 100644
+--- a/src/app/account/children/[childId]/missions/page.tsx
++++ b/src/app/account/children/[childId]/missions/page.tsx
+@@ -117,7 +117,7 @@ export default function MissionsPage({
+   searchParams,
+ }: PageProps<"/account/children/[childId]/missions">) {
+   return (
+-    <Page title="Daily missions">
++    <Page title="Daily missions" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Missions params={params} searchParams={searchParams as Promise<{ notice?: string }>} />
+       </Suspense>
+diff --git a/src/app/account/children/[childId]/page.tsx b/src/app/account/children/[childId]/page.tsx
+index 743cab0..d5929ff 100644
+--- a/src/app/account/children/[childId]/page.tsx
++++ b/src/app/account/children/[childId]/page.tsx
+@@ -344,7 +344,7 @@ const ACTIVITY_NAMES = {
+ 
+ export default function ChildProgressPage({ params }: PageProps<"/account/children/[childId]">) {
+   return (
+-    <Page title="Progress">
++    <Page title="Progress" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Progress params={params} />
+       </Suspense>
+diff --git a/src/app/account/children/[childId]/tests/[testId]/page.tsx b/src/app/account/children/[childId]/tests/[testId]/page.tsx
+index 6f36619..8035d66 100644
+--- a/src/app/account/children/[childId]/tests/[testId]/page.tsx
++++ b/src/app/account/children/[childId]/tests/[testId]/page.tsx
+@@ -319,7 +319,7 @@ export default function TestReportPage({
+   searchParams,
+ }: PageProps<"/account/children/[childId]/tests/[testId]">) {
+   return (
+-    <Page title="Practice test result">
++    <Page title="Practice test result" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Report params={params} searchParams={searchParams} />
+       </Suspense>
+diff --git a/src/app/account/children/[childId]/tests/page.tsx b/src/app/account/children/[childId]/tests/page.tsx
+index a402352..f5cd290 100644
+--- a/src/app/account/children/[childId]/tests/page.tsx
++++ b/src/app/account/children/[childId]/tests/page.tsx
+@@ -84,7 +84,7 @@ export default function TestsPage({
+   searchParams,
+ }: PageProps<"/account/children/[childId]/tests">) {
+   return (
+-    <Page title="Practice tests">
++    <Page title="Practice tests" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Tests params={params} searchParams={searchParams as Promise<{ notice?: string }>} />
+       </Suspense>
+diff --git a/src/app/account/notifications/page.tsx b/src/app/account/notifications/page.tsx
+index 5ce0d29..aaa4396 100644
+--- a/src/app/account/notifications/page.tsx
++++ b/src/app/account/notifications/page.tsx
+@@ -206,7 +206,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Search> }) {
+ 
+ export default function NotificationsPage({ searchParams }: PageProps<"/account/notifications">) {
+   return (
+-    <Page title="Notifications">
++    <Page title="Notifications" width="reading">
+       <Suspense fallback={<p className="text-base">Loading...</p>}>
+         <Panel searchParams={searchParams as Promise<Search>} />
+       </Suspense>
+diff --git a/src/app/account/page.tsx b/src/app/account/page.tsx
+index f65e83b..e5ae5dc 100644
+--- a/src/app/account/page.tsx
++++ b/src/app/account/page.tsx
+@@ -248,7 +248,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
+ 
+ export default function AccountPage({ searchParams }: PageProps<"/account">) {
+   return (
+-    <Page title="Your account">
++    <Page title="Your account" width="dashboard">
+       <Suspense fallback={<p className="text-base">Loading...</p>}>
+         <AccountPanel searchParams={searchParams as Promise<Search>} />
+       </Suspense>
+diff --git a/src/app/admin/page.tsx b/src/app/admin/page.tsx
+index 85e099d..ce6083d 100644
+--- a/src/app/admin/page.tsx
++++ b/src/app/admin/page.tsx
+@@ -123,7 +123,7 @@ async function Overview() {
+ 
+ export default function AdminPage() {
+   return (
+-    <Page title="Admin: curriculum">
++    <Page title="Admin: curriculum" width="dashboard">
+       <Suspense fallback={<p>Loading...</p>}>
+         <Overview />
+       </Suspense>
+diff --git a/src/app/admin/topics/[topicId]/page.tsx b/src/app/admin/topics/[topicId]/page.tsx
+index 7936e28..84685ae 100644
+--- a/src/app/admin/topics/[topicId]/page.tsx
++++ b/src/app/admin/topics/[topicId]/page.tsx
+@@ -114,7 +114,7 @@ async function TopicReview({ params }: { params: Promise<{ topicId: string }> })
+ 
+ export default function AdminTopicPage({ params }: PageProps<"/admin/topics/[topicId]">) {
+   return (
+-    <Page title="Review topic">
++    <Page title="Review topic" width="dashboard">
+       <Link href="/admin" className="text-blue-700 underline">
+         Back to all topics
+       </Link>
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 70fd9d9..2f981f2 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -5,6 +5,22 @@
+   --foreground: #171717;
+ }
+ 
++/* WUI6R.2: "wide" = room for two columns side by side: a desktop or landscape tablet,
++   or a phone held sideways (short and at least 640px wide), where stacking would push
++   the answer controls below the fold. */
++@custom-variant wide {
++  @media (min-width: 1024px) {
++    @slot;
++  }
++  @media (min-width: 640px) and (orientation: landscape) and (max-height: 640px) {
++    @slot;
++  }
++}
++
++/* WUI6R.2: a short landscape screen (a phone held sideways). Controls shrink to the 48px
++   child minimum so the keypad and the check button need less scrolling. */
++@custom-variant short (@media (orientation: landscape) and (max-height: 640px));
++
+ @theme inline {
+   --color-background: var(--background);
+   --color-foreground: var(--foreground);
+diff --git a/src/app/kids/KidsPage.tsx b/src/app/kids/KidsPage.tsx
+index b63ee0d..9e580c3 100644
+--- a/src/app/kids/KidsPage.tsx
++++ b/src/app/kids/KidsPage.tsx
+@@ -1,12 +1,35 @@
+ import type { ReactNode } from "react";
+ import { KidsBackground } from "@/components/kids/ui";
+ 
++/**
++ * How wide a child screen may grow (WUI6R.2). Phones always get the full width.
++ * - "focus": short single tasks (log in, PIN, linking): a narrow, calm column.
++ * - "hub": lists of subjects, topics, missions: wider, so cards can sit in a grid.
++ * - "workspace": question and lesson screens: two columns on wide screens (see Workspace).
++ */
++export type KidsWidth = "focus" | "hub" | "workspace";
++
++const WIDTH: Record<KidsWidth, string> = {
++  focus: "max-w-md",
++  hub: "max-w-md md:max-w-2xl lg:max-w-5xl",
++  workspace: "max-w-md md:max-w-2xl wide:max-w-6xl 2xl:max-w-7xl",
++};
++
+ /** Child screens: big text, big buttons, little reading, on a warm cream page. */
+-export function KidsPage({ children, compact }: { children: ReactNode; compact?: boolean }) {
++export function KidsPage({
++  children,
++  compact,
++  width = "focus",
++}: {
++  children: ReactNode;
++  compact?: boolean;
++  width?: KidsWidth;
++}) {
+   return (
+     <KidsBackground>
+       <main
+-        className={`mx-auto flex w-full max-w-md flex-1 flex-col items-center text-center text-zinc-900 ${
++        data-width={width}
++        className={`mx-auto flex w-full ${WIDTH[width]} flex-1 flex-col items-center text-center text-zinc-900 ${
+           compact ? "gap-3 p-4" : "gap-6 p-6"
+         }`}
+       >
+diff --git a/src/app/kids/calendar/page.tsx b/src/app/kids/calendar/page.tsx
+index 6be11e7..232d0f8 100644
+--- a/src/app/kids/calendar/page.tsx
++++ b/src/app/kids/calendar/page.tsx
+@@ -89,7 +89,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?:
+           {soon.length === 0 ? (
+             <p className="text-xl font-semibold text-zinc-600">{c.nothing}</p>
+           ) : (
+-            <ul className="flex flex-col gap-3">
++            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+               {soon.slice(0, 6).map((e) => (
+                 <li key={`${e.id}-${e.day}`}>
+                   <EventCard
+@@ -112,7 +112,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?:
+         <h2 id="week" className="text-xl font-extrabold text-[#1b2540]">
+           {monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang))}
+         </h2>
+-        <ol className="flex flex-col gap-3">
++        <ol className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+           {Array.from({ length: 7 }, (_, i) => addDays(monday, i)).map((day) => {
+             const onDay = days.filter((e) => e.day === day);
+             return (
+@@ -163,7 +163,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?:
+ 
+ export default function KidsCalendarPage({ searchParams }: PageProps<"/kids/calendar">) {
+   return (
+-    <KidsPage>
++    <KidsPage width="hub">
+       <Suspense fallback={<p className="text-xl">...</p>}>
+         <ChildCalendar searchParams={searchParams as Promise<{ week?: string }>} />
+       </Suspense>
+diff --git a/src/app/kids/checkup/[sessionId]/DxCard.tsx b/src/app/kids/checkup/[sessionId]/DxCard.tsx
+index 397b81b..ce5c906 100644
+--- a/src/app/kids/checkup/[sessionId]/DxCard.tsx
++++ b/src/app/kids/checkup/[sessionId]/DxCard.tsx
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import { Workspace } from "@/components/kids/Workspace";
+ import { useRouter } from "next/navigation";
+ import { useState, useTransition } from "react";
+ import { playRight, playTryAgain } from "@/components/kids/sounds";
+@@ -104,7 +105,7 @@ function NumberPad({
+           type="button"
+           onClick={() => onKey(k)}
+           aria-label={k === "delete" ? deleteLabel : k}
+-          className={`flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
++          className={`short:min-h-12 flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
+             k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
+           }`}
+         >
+@@ -117,7 +118,7 @@ function NumberPad({
+           onClick={next.onPress}
+           disabled={next.disabled}
+           aria-label={next.label}
+-          className="bg-brand-teal flex min-h-14 items-center justify-center rounded-[18px] text-white shadow-[0_4px_0_#0b3f3b] transition active:translate-y-0.5 active:shadow-[0_1px_0_#0b3f3b] disabled:bg-zinc-200 disabled:text-zinc-400 disabled:shadow-none"
++          className="bg-brand-teal short:min-h-12 flex min-h-14 items-center justify-center rounded-[18px] text-white shadow-[0_4px_0_#0b3f3b] transition active:translate-y-0.5 active:shadow-[0_1px_0_#0b3f3b] disabled:bg-zinc-200 disabled:text-zinc-400 disabled:shadow-none"
+         >
+           <ArrowDown className="h-7 w-7" />
+         </button>
+@@ -264,56 +265,61 @@ export function DxCard({
+       : values.whole !== "";
+ 
+   return (
+-    <div className="flex w-full flex-col items-center gap-4">
+-      {total === null ? (
+-        <div className="flex w-full items-center justify-between gap-2">
+-          <Chip className="text-brand-teal bg-[#dcefe9]">{t.grade(grade)}</Chip>
+-          <XpBadge xp={xp} label={`${xp} XP`} />
+-        </div>
+-      ) : (
+-        <StatusRow
+-          grade={t.grade(grade)}
+-          done={index + (done || helpDone ? 1 : 0)}
+-          total={total}
+-          text={t.questionOf(index + 1, total)}
+-          label={t.progress}
+-          xp={xp}
+-        />
+-      )}
+-
+-      {/* Stage 49a: before a twin, the first question explained. */}
+-      {help?.step === "twin" && answering && (
+-        <div
+-          data-testid="help-explained"
+-          className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+-        >
+-          <p className="text-2xl font-extrabold text-[#2d2670]">{h.hereIsHow}</p>
+-          <p className="mt-2 font-bold" data-testid="right-answer">
+-            {t.rightAnswerWas} <FractionText text={help.first.correctAnswer} />
+-          </p>
+-          {help.first.mixUp && (
+-            <p className="mt-2 flex items-start gap-2 rounded-2xl bg-[#fff1d6] p-3 font-semibold">
+-              <BulbIcon className="h-7 w-7 shrink-0" />
+-              <span>
+-                {dx.mixUpTitle} <FractionText text={help.first.mixUp} />
+-              </span>
+-            </p>
++    <Workspace
++      head={
++        total === null ? (
++          <div className="flex w-full items-center justify-between gap-2">
++            <Chip className="text-brand-teal bg-[#dcefe9]">{t.grade(grade)}</Chip>
++            <XpBadge xp={xp} label={`${xp} XP`} />
++          </div>
++        ) : (
++          <StatusRow
++            grade={t.grade(grade)}
++            done={index + (done || helpDone ? 1 : 0)}
++            total={total}
++            text={t.questionOf(index + 1, total)}
++            label={t.progress}
++            xp={xp}
++          />
++        )
++      }
++      look={
++        <>
++          {/* Stage 49a: before a twin, the first question explained. */}
++          {help?.step === "twin" && answering && (
++            <div
++              data-testid="help-explained"
++              className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
++            >
++              <p className="text-2xl font-extrabold text-[#2d2670]">{h.hereIsHow}</p>
++              <p className="mt-2 font-bold" data-testid="right-answer">
++                {t.rightAnswerWas} <FractionText text={help.first.correctAnswer} />
++              </p>
++              {help.first.mixUp && (
++                <p className="mt-2 flex items-start gap-2 rounded-2xl bg-[#fff1d6] p-3 font-semibold">
++                  <BulbIcon className="h-7 w-7 shrink-0" />
++                  <span>
++                    {dx.mixUpTitle} <FractionText text={help.first.mixUp} />
++                  </span>
++                </p>
++              )}
++              <p className="mt-2">
++                <FractionText text={help.first.workedStep} />
++              </p>
++              <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
++                {h.nowYou}
++              </p>
++            </div>
+           )}
+-          <p className="mt-2">
+-            <FractionText text={help.first.workedStep} />
+-          </p>
+-          <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
+-            {h.nowYou}
+-          </p>
+-        </div>
+-      )}
+ 
+-      <HelperBubble big testId="prompt">
+-        <FractionText text={question.prompt} />
+-      </HelperBubble>
+-
+-      {question.visual && <Visual visual={question.visual} language={language} />}
++          <HelperBubble big testId="prompt">
++            <FractionText text={question.prompt} />
++          </HelperBubble>
+ 
++          {question.visual && <Visual visual={question.visual} language={language} />}
++        </>
++      }
++    >
+       {/* Stage 49a: not quite. What the mix-up was (or a hint), then the same question again. */}
+       {help?.step === "again" && answering && (
+         <div
+@@ -446,7 +452,7 @@ export function DxCard({
+             </>
+           ) : (
+             <p
+-              className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl leading-[4rem] font-extrabold ring-4"
++              className="ring-brand-teal short:min-h-12 short:text-3xl short:leading-[3rem] min-h-16 w-full rounded-[20px] bg-white text-center text-4xl leading-[4rem] font-extrabold ring-4"
+               data-testid="typed"
+               aria-live="polite"
+             >
+@@ -620,6 +626,6 @@ export function DxCard({
+         </div>
+       )}
+       <SavedNote text={t.progressSaved} />
+-    </div>
++    </Workspace>
+   );
+ }
+diff --git a/src/app/kids/checkup/[sessionId]/page.tsx b/src/app/kids/checkup/[sessionId]/page.tsx
+index c8de3e8..f41c006 100644
+--- a/src/app/kids/checkup/[sessionId]/page.tsx
++++ b/src/app/kids/checkup/[sessionId]/page.tsx
+@@ -139,7 +139,7 @@ async function Checkup({ params }: { params: Promise<{ sessionId: string }> }) {
+ 
+ export default function CheckupPage({ params }: PageProps<"/kids/checkup/[sessionId]">) {
+   return (
+-    <KidsPage compact>
++    <KidsPage compact width="workspace">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <Checkup params={params} />
+       </Suspense>
+diff --git a/src/app/kids/dress-up/page.tsx b/src/app/kids/dress-up/page.tsx
+index ad24ebd..a102130 100644
+--- a/src/app/kids/dress-up/page.tsx
++++ b/src/app/kids/dress-up/page.tsx
+@@ -62,7 +62,7 @@ async function DressUp({ searchParams }: { searchParams: Promise<{ changed?: str
+       </div>
+ 
+       <h2 className="self-start text-xl font-extrabold text-[#1b2540]">{t.hats}</h2>
+-      <ul className="grid w-full grid-cols-3 gap-3">
++      <ul className="grid w-full grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-6">
+         {[{ key: "none", emoji: "🚫", xp: 0 }, ...HATS].map((h) => {
+           const label = h.key === "none" ? t.noHat : name(h.key);
+           const locked = h.xp > xp;
+@@ -100,7 +100,7 @@ async function DressUp({ searchParams }: { searchParams: Promise<{ changed?: str
+       </ul>
+ 
+       <h2 className="self-start text-xl font-extrabold text-[#1b2540]">{t.backgrounds}</h2>
+-      <ul className="grid w-full grid-cols-3 gap-3">
++      <ul className="grid w-full grid-cols-3 gap-3 md:grid-cols-4 lg:grid-cols-6">
+         {BACKGROUNDS.map((b) => {
+           const locked = b.xp > xp;
+           const chosen = b.key === background;
+@@ -140,7 +140,7 @@ async function DressUp({ searchParams }: { searchParams: Promise<{ changed?: str
+ 
+ export default function DressUpPage({ searchParams }: PageProps<"/kids/dress-up">) {
+   return (
+-    <KidsPage>
++    <KidsPage width="hub">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <DressUp searchParams={searchParams} />
+       </Suspense>
+diff --git a/src/app/kids/journey/[sessionId]/page.tsx b/src/app/kids/journey/[sessionId]/page.tsx
+index d4b1d68..2412575 100644
+--- a/src/app/kids/journey/[sessionId]/page.tsx
++++ b/src/app/kids/journey/[sessionId]/page.tsx
+@@ -155,7 +155,7 @@ async function Sitting({ params }: { params: Promise<{ sessionId: string }> }) {
+ 
+ export default function JourneyPage({ params }: PageProps<"/kids/journey/[sessionId]">) {
+   return (
+-    <KidsPage compact>
++    <KidsPage compact width="workspace">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <Sitting params={params} />
+       </Suspense>
+diff --git a/src/app/kids/lesson/[skillId]/LessonSteps.tsx b/src/app/kids/lesson/[skillId]/LessonSteps.tsx
+index b342551..37c3b31 100644
+--- a/src/app/kids/lesson/[skillId]/LessonSteps.tsx
++++ b/src/app/kids/lesson/[skillId]/LessonSteps.tsx
+@@ -43,14 +43,23 @@ export function LessonSteps({
+   const step = steps[i];
+   const last = i === steps.length - 1;
+   return (
+-    <div className="flex w-full flex-col items-center gap-5">
+-      <ProgressBar
+-        done={i + 1}
+-        total={steps.length}
+-        text={dx.lessonOf(i + 1, steps.length)}
+-        label={m.kids.progress}
+-      />
+-      <div className="flex w-full items-center gap-3 text-left">
++    <div
++      data-workspace=""
++      className={`grid w-full grid-cols-1 items-start gap-5 ${
++        step.visual
++          ? "wide:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] wide:gap-x-8"
++          : "mx-auto max-w-2xl"
++      }`}
++    >
++      <div className="col-span-full flex w-full">
++        <ProgressBar
++          done={i + 1}
++          total={steps.length}
++          text={dx.lessonOf(i + 1, steps.length)}
++          label={m.kids.progress}
++        />
++      </div>
++      <div className="wide:col-start-1 flex w-full items-center gap-3 text-left">
+         <IconTile tone="sky">
+           <BookIcon className="h-9 w-9" />
+         </IconTile>
+@@ -61,25 +70,34 @@ export function LessonSteps({
+           )}
+         </h1>
+       </div>
+-      <HelperBubble testId="lesson-step">
+-        <FractionText text={step.text} />
+-      </HelperBubble>
++      <div className="wide:col-start-1 w-full">
++        <HelperBubble testId="lesson-step">
++          <FractionText text={step.text} />
++        </HelperBubble>
++      </div>
+       {step.visual && (
+-        <div className={`w-full rounded-[28px] bg-white p-4 ring-1 ring-black/5 ${SOFT_SHADOW}`}>
++        <div
++          className={`wide:col-start-2 wide:row-span-3 wide:row-start-2 w-full rounded-[28px] bg-white p-4 ring-1 ring-black/5 ${SOFT_SHADOW}`}
++        >
+           <Visual visual={step.visual} language={language} />
+         </div>
+       )}
+       {last ? (
+         <form
+           action={finishAction ?? finishLessonAction.bind(null, skillId, explanation)}
+-          className="w-full"
++          className="wide:col-start-1 w-full"
+         >
+           <button type="submit" className={BTN_DONE}>
+             <Check className="h-7 w-7" /> {dx.lessonDone}
+           </button>
+         </form>
+       ) : (
+-        <button type="button" autoFocus onClick={() => setI(i + 1)} className={BTN_PRIMARY}>
++        <button
++          type="button"
++          autoFocus
++          onClick={() => setI(i + 1)}
++          className={`wide:col-start-1 ${BTN_PRIMARY}`}
++        >
+           {dx.lessonNext} <ArrowRight className="h-7 w-7" />
+         </button>
+       )}
+diff --git a/src/app/kids/lesson/[skillId]/page.tsx b/src/app/kids/lesson/[skillId]/page.tsx
+index d45ba6f..2b5bddb 100644
+--- a/src/app/kids/lesson/[skillId]/page.tsx
++++ b/src/app/kids/lesson/[skillId]/page.tsx
+@@ -81,7 +81,7 @@ async function Lesson({
+ 
+ export default function LessonPage({ params, searchParams }: PageProps<"/kids/lesson/[skillId]">) {
+   return (
+-    <KidsPage compact>
++    <KidsPage compact width="workspace">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <Lesson params={params} searchParams={searchParams} />
+       </Suspense>
+diff --git a/src/app/kids/mission/page.tsx b/src/app/kids/mission/page.tsx
+index 0026012..9aada7d 100644
+--- a/src/app/kids/mission/page.tsx
++++ b/src/app/kids/mission/page.tsx
+@@ -230,7 +230,7 @@ async function Mission({ searchParams }: { searchParams: Promise<{ after?: strin
+             {t.steps(view.steps.length)} · {t.about(view.minutes)} ·{" "}
+             {t.doneOf(view.steps.filter((s) => s.done).length, view.steps.length)}
+           </p>
+-          <ul className="flex w-full flex-col gap-4">
++          <ul className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+             {view.steps.map((s) => (
+               <StepCard
+                 key={`${s.index}-${s.topic.id}`}
+@@ -253,7 +253,7 @@ async function Mission({ searchParams }: { searchParams: Promise<{ after?: strin
+ 
+ export default function MissionPage({ searchParams }: PageProps<"/kids/mission">) {
+   return (
+-    <KidsPage>
++    <KidsPage width="hub">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <Mission searchParams={searchParams as Promise<{ after?: string }>} />
+       </Suspense>
+diff --git a/src/app/kids/practice/[sessionId]/QuestionCard.tsx b/src/app/kids/practice/[sessionId]/QuestionCard.tsx
+index 177863e..d62c20e 100644
+--- a/src/app/kids/practice/[sessionId]/QuestionCard.tsx
++++ b/src/app/kids/practice/[sessionId]/QuestionCard.tsx
+@@ -14,6 +14,7 @@ import { answerAction, helpAction, tutorExampleAction } from "../actions";
+ import { Visual } from "@/components/kids/Visual";
+ import type { TapView } from "@/questions/formats";
+ import { TapAnswer } from "./TapAnswer";
++import { Workspace } from "@/components/kids/Workspace";
+ import {
+   BTN_CHECK,
+   BTN_PRIMARY,
+@@ -87,7 +88,7 @@ export function NumberPad({
+           type="button"
+           onClick={() => onKey(k)}
+           aria-label={k === "delete" ? deleteLabel : k}
+-          className={`flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
++          className={`short:min-h-12 flex min-h-14 items-center justify-center rounded-[18px] text-3xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] transition active:translate-y-0.5 active:shadow-[0_1px_0_#d9d4ec] ${
+             k === "delete" ? "bg-[#f3f1fb]" : "bg-white"
+           }`}
+         >
+@@ -246,107 +247,113 @@ export function QuestionCard(props: Props) {
+   }
+ 
+   return (
+-    <div className="flex w-full flex-col items-center gap-3" data-format={q.tap?.format}>
+-      <StatusRow
+-        grade={t.grade(props.grade)}
+-        done={index + (feedback || done ? 1 : 0)}
+-        total={total}
+-        text={t.questionOf(index + 1, total)}
+-        label={t.progress}
+-        right={
+-          level !== null && (
+-            <p
+-              role="img"
+-              aria-label={t.levelOf(level)}
+-              className="flex min-h-9 shrink-0 items-center text-2xl tracking-tight text-[#ffc83d]"
++    <Workspace
++      format={q.tap?.format}
++      head={
++        <StatusRow
++          grade={t.grade(props.grade)}
++          done={index + (feedback || done ? 1 : 0)}
++          total={total}
++          text={t.questionOf(index + 1, total)}
++          label={t.progress}
++          right={
++            level !== null && (
++              <p
++                role="img"
++                aria-label={t.levelOf(level)}
++                className="flex min-h-9 shrink-0 items-center text-2xl tracking-tight text-[#ffc83d]"
++              >
++                {"★".repeat(level)}
++                <span className="text-[#e6e0d2]">{"★".repeat(3 - level)}</span>
++              </p>
++            )
++          }
++        />
++      }
++      look={
++        <>
++          {/* Stage 49a: before a twin, the first question explained. */}
++          {help?.step === "twin" && answering && (
++            <div
++              data-testid="help-explained"
++              className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+             >
+-              {"★".repeat(level)}
+-              <span className="text-[#e6e0d2]">{"★".repeat(3 - level)}</span>
+-            </p>
+-          )
+-        }
+-      />
++              <p className="text-2xl font-extrabold text-[#2d2670]">{h.hereIsHow}</p>
++              <p className="mt-2 font-bold" data-testid="right-answer">
++                {t.rightAnswerWas} <FractionText text={help.first.correctAnswer} />
++              </p>
++              <p className="mt-2">{help.first.workedStep}</p>
++              {help.first.tutor && (
++                <button
++                  type="button"
++                  onClick={() => showOwn(help.first, props.prompt)}
++                  className="mt-3 flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
++                >
++                  <BulbIcon className="h-7 w-7" /> {m.tutorUi.showAgain}
++                </button>
++              )}
++              <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
++                {h.nowYou}
++              </p>
++            </div>
++          )}
+ 
+-      {/* Stage 49a: before a twin, the first question explained. */}
+-      {help?.step === "twin" && answering && (
+-        <div
+-          data-testid="help-explained"
+-          className={`w-full rounded-[24px] bg-white p-4 text-left text-xl text-zinc-900 ring-2 ring-[#8b80e8]/60 ${SOFT_SHADOW}`}
+-        >
+-          <p className="text-2xl font-extrabold text-[#2d2670]">{h.hereIsHow}</p>
+-          <p className="mt-2 font-bold" data-testid="right-answer">
+-            {t.rightAnswerWas} <FractionText text={help.first.correctAnswer} />
+-          </p>
+-          <p className="mt-2">{help.first.workedStep}</p>
+-          {help.first.tutor && (
+-            <button
+-              type="button"
+-              onClick={() => showOwn(help.first, props.prompt)}
+-              className="mt-3 flex min-h-12 items-center gap-2 rounded-full bg-[#e4e0fb] px-4 text-xl font-extrabold text-[#2d2670] ring-2 ring-[#8b80e8]/60 transition active:scale-95"
++          {q.tap?.passage && (
++            <article
++              data-testid="passage"
++              aria-labelledby="passage-title"
++              className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
+             >
+-              <BulbIcon className="h-7 w-7" /> {m.tutorUi.showAgain}
+-            </button>
++              <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
++                {q.tap.passage.title}
++              </h2>
++              {q.tap.passage.text.split(/\n\s*\n/).map((para, i) => (
++                <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
++                  {para}
++                </p>
++              ))}
++            </article>
+           )}
+-          <p className="mt-4 text-2xl font-extrabold text-[#16756e]" data-testid="now-you">
+-            {h.nowYou}
+-          </p>
+-        </div>
+-      )}
+-
+-      {q.tap?.passage && (
+-        <article
+-          data-testid="passage"
+-          aria-labelledby="passage-title"
+-          className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
+-        >
+-          <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
+-            {q.tap.passage.title}
+-          </h2>
+-          {q.tap.passage.text.split(/\n\s*\n/).map((para, i) => (
+-            <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
+-              {para}
+-            </p>
+-          ))}
+-        </article>
+-      )}
+-
+-      <HelperBubble
+-        big
+-        testId="prompt"
+-        character={
+-          <div className="relative">
+-            <Buddy {...buddy} mood={mood} size="sm" />
+-            {(feedback?.correct || doneRight) && <StarBurst />}
+-          </div>
+-        }
+-      >
+-        {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
+-      </HelperBubble>
+-
+-      {q.tap && (
+-        <ReadToMe
+-          text={prompt}
+-          language={q.tap.language ?? (props.language === "af" ? "af" : "en")}
+-          label={t.readToMe}
+-        />
+-      )}
+ 
+-      {q.tap?.picture && (
+-        <p
+-          data-testid="picture"
+-          className="flex flex-col items-center rounded-[24px] bg-white px-6 py-3 ring-1 ring-[#d9d4ec]"
+-        >
+-          <span aria-hidden className="text-8xl leading-none">
+-            {q.tap.picture.emoji}
+-          </span>
+-          <span className={q.tap.showWords === false ? "sr-only" : "text-2xl font-extrabold"}>
+-            {q.tap.picture.word}
+-          </span>
+-        </p>
+-      )}
++          <HelperBubble
++            big
++            testId="prompt"
++            character={
++              <div className="relative">
++                <Buddy {...buddy} mood={mood} size="sm" />
++                {(feedback?.correct || doneRight) && <StarBurst />}
++              </div>
++            }
++          >
++            {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
++          </HelperBubble>
++
++          {q.tap && (
++            <ReadToMe
++              text={prompt}
++              language={q.tap.language ?? (props.language === "af" ? "af" : "en")}
++              label={t.readToMe}
++            />
++          )}
+ 
+-      {visual && <Visual visual={visual} language={props.language} />}
++          {q.tap?.picture && (
++            <p
++              data-testid="picture"
++              className="flex flex-col items-center rounded-[24px] bg-white px-6 py-3 ring-1 ring-[#d9d4ec]"
++            >
++              <span aria-hidden className="text-8xl leading-none">
++                {q.tap.picture.emoji}
++              </span>
++              <span className={q.tap.showWords === false ? "sr-only" : "text-2xl font-extrabold"}>
++                {q.tap.picture.word}
++              </span>
++            </p>
++          )}
+ 
++          {visual && <Visual visual={visual} language={props.language} />}
++        </>
++      }
++    >
+       {/* Stage 49a: not quite. A hint (or "Show me how"), then the same question again. */}
+       {help?.step === "again" && answering && (
+         <div
+@@ -446,7 +453,7 @@ export function QuestionCard(props: Props) {
+             maxLength={12}
+             autoFocus
+             placeholder="?"
+-            className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
++            className="ring-brand-teal short:min-h-12 short:text-3xl min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
+           />
+           <NumberPad onKey={pressKey} deleteLabel={t.deleteKey} />
+           <button type="submit" disabled={pending || typed.trim() === ""} className={BTN_CHECK}>
+@@ -628,6 +635,6 @@ export function QuestionCard(props: Props) {
+           onClose={() => setLesson(null)}
+         />
+       )}
+-    </div>
++    </Workspace>
+   );
+ }
+diff --git a/src/app/kids/practice/[sessionId]/page.tsx b/src/app/kids/practice/[sessionId]/page.tsx
+index 075e4a4..795c990 100644
+--- a/src/app/kids/practice/[sessionId]/page.tsx
++++ b/src/app/kids/practice/[sessionId]/page.tsx
+@@ -188,7 +188,7 @@ async function Unlocks({
+ 
+ export default function PracticePage({ params }: PageProps<"/kids/practice/[sessionId]">) {
+   return (
+-    <KidsPage compact>
++    <KidsPage compact width="workspace">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <Practice params={params} />
+       </Suspense>
+diff --git a/src/app/kids/quick/page.tsx b/src/app/kids/quick/page.tsx
+index 980bb89..25648de 100644
+--- a/src/app/kids/quick/page.tsx
++++ b/src/app/kids/quick/page.tsx
+@@ -40,7 +40,7 @@ async function Quick() {
+           <h2 className="text-left text-xl font-extrabold text-[#1b2540]">
+             {m.activity.quickPick}
+           </h2>
+-          <ul className="flex flex-col gap-3">
++          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+             {ready.map((s) => (
+               <li key={s.code}>
+                 <form action={startQuickAction.bind(null, s.code)}>
+@@ -61,7 +61,7 @@ async function Quick() {
+ 
+ export default function QuickPage() {
+   return (
+-    <KidsPage>
++    <KidsPage width="hub">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <Quick />
+       </Suspense>
+diff --git a/src/app/kids/study/page.tsx b/src/app/kids/study/page.tsx
+index 16257a8..5208770 100644
+--- a/src/app/kids/study/page.tsx
++++ b/src/app/kids/study/page.tsx
+@@ -157,7 +157,7 @@ async function Study() {
+               </button>
+             </form>
+           )}
+-          <ul className="flex w-full flex-col gap-3">
++          <ul className="grid w-full grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+             {session.topics.map((x) => (
+               <li key={x.id}>
+                 <TopicCard topic={x} subjectCode={session.test.subject.code} bookLabel={t.book} />
+@@ -179,7 +179,7 @@ async function Study() {
+ 
+ export default function StudyPage() {
+   return (
+-    <KidsPage>
++    <KidsPage width="hub">
+       <Suspense fallback={<p className="text-xl">...</p>}>
+         <Study />
+       </Suspense>
+diff --git a/src/app/kids/subjects/[code]/page.tsx b/src/app/kids/subjects/[code]/page.tsx
+index 1f4e0ac..15f4576 100644
+--- a/src/app/kids/subjects/[code]/page.tsx
++++ b/src/app/kids/subjects/[code]/page.tsx
+@@ -101,7 +101,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
+             />
+             {t.term(term.number)}
+           </h2>
+-          <ul className="flex flex-col gap-3">
++          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+             {term.topics.map((topic) => (
+               <li key={topic.id}>
+                 <Link
+@@ -136,7 +136,7 @@ async function Topics({ params }: { params: Promise<{ code: string }> }) {
+ 
+ export default function SubjectPage({ params }: PageProps<"/kids/subjects/[code]">) {
+   return (
+-    <KidsPage>
++    <KidsPage width="hub">
+       <Suspense fallback={<p className="text-xl">Loading...</p>}>
+         <Topics params={params} />
+       </Suspense>
+diff --git a/src/app/kids/test/[testId]/GentleClock.tsx b/src/app/kids/test/[testId]/GentleClock.tsx
+index 9541084..974ff92 100644
+--- a/src/app/kids/test/[testId]/GentleClock.tsx
++++ b/src/app/kids/test/[testId]/GentleClock.tsx
+@@ -30,7 +30,7 @@ export function GentleClock({
+   if (now === null) return null;
+   const used = Math.max(0, Math.floor((now - Date.parse(startedAt)) / 60_000));
+   return (
+-    <p className="w-full rounded-[18px] bg-[#f3f1fb] px-4 py-2 text-center text-lg font-bold text-[#2d2670]">
++    <p className="mx-auto w-full max-w-3xl rounded-[18px] bg-[#f3f1fb] px-4 py-2 text-center text-lg font-bold text-[#2d2670]">
+       {used >= minutes ? takeYourTime : clock(used, minutes)}
+     </p>
+   );
+diff --git a/src/app/kids/test/[testId]/TestQuestion.tsx b/src/app/kids/test/[testId]/TestQuestion.tsx
+index 35f9e4c..8030a4e 100644
+--- a/src/app/kids/test/[testId]/TestQuestion.tsx
++++ b/src/app/kids/test/[testId]/TestQuestion.tsx
+@@ -1,5 +1,6 @@
+ "use client";
+ 
++import { Workspace } from "@/components/kids/Workspace";
+ import { useRouter } from "next/navigation";
+ import { useEffect, useRef, useState, useTransition } from "react";
+ import { Check } from "@/components/kids/icons";
+@@ -71,41 +72,46 @@ export function TestQuestion(props: Props) {
+   const last = index === total - 1;
+ 
+   return (
+-    <div
+-      className="flex w-full flex-col items-center gap-3"
+-      data-format={props.tap?.format ?? props.written?.format}
+-    >
+-      <StatusRow
+-        grade={t.grade(props.grade)}
+-        done={index}
+-        total={total}
+-        text={t.questionOf(index + 1, total)}
+-        label={t.progress}
+-      />
+-
+-      {(props.tap?.passage ?? props.written?.passage) && (
+-        <article
+-          data-testid="passage"
+-          aria-labelledby="passage-title"
+-          className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
+-        >
+-          <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
+-            {(props.tap?.passage ?? props.written?.passage)!.title}
+-          </h2>
+-          {(props.tap?.passage ?? props.written?.passage)!.text.split(/\n\s*\n/).map((para, i) => (
+-            <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
+-              {para}
+-            </p>
+-          ))}
+-        </article>
+-      )}
+-
+-      <HelperBubble big testId="prompt">
+-        {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
+-      </HelperBubble>
++    <Workspace
++      format={props.tap?.format ?? props.written?.format}
++      head={
++        <StatusRow
++          grade={t.grade(props.grade)}
++          done={index}
++          total={total}
++          text={t.questionOf(index + 1, total)}
++          label={t.progress}
++        />
++      }
++      look={
++        <>
++          {(props.tap?.passage ?? props.written?.passage) && (
++            <article
++              data-testid="passage"
++              aria-labelledby="passage-title"
++              className="w-full rounded-[20px] bg-white p-4 text-left text-xl leading-relaxed text-[#1b2540] ring-1 ring-[#d9d4ec]"
++            >
++              <h2 id="passage-title" className="mb-2 text-2xl font-extrabold">
++                {(props.tap?.passage ?? props.written?.passage)!.title}
++              </h2>
++              {(props.tap?.passage ?? props.written?.passage)!.text
++                .split(/\n\s*\n/)
++                .map((para, i) => (
++                  <p key={i} className="mb-3 whitespace-pre-line last:mb-0">
++                    {para}
++                  </p>
++                ))}
++            </article>
++          )}
+ 
+-      {visual && <Visual visual={visual} language={props.language} />}
++          <HelperBubble big testId="prompt">
++            {type === "tap" ? <span>{prompt}</span> : <FractionText text={prompt} />}
++          </HelperBubble>
+ 
++          {visual && <Visual visual={visual} language={props.language} />}
++        </>
++      }
++    >
+       {props.written && (
+         <WrittenAnswer
+           view={props.written}
+@@ -139,7 +145,7 @@ export function TestQuestion(props: Props) {
+             maxLength={12}
+             autoFocus
+             placeholder="?"
+-            className="ring-brand-teal min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
++            className="ring-brand-teal short:min-h-12 short:text-3xl min-h-16 w-full rounded-[20px] bg-white text-center text-4xl font-extrabold ring-4 outline-none placeholder:text-zinc-300"
+           />
+           <NumberPad onKey={pressKey} deleteLabel={t.deleteKey} />
+           <button type="submit" disabled={pending || typed.trim() === ""} className={BTN_CHECK}>
+@@ -175,7 +181,7 @@ export function TestQuestion(props: Props) {
+           {message}
+         </p>
+       )}
+-    </div>
++    </Workspace>
+   );
+ }
+ 
+diff --git a/src/app/kids/test/[testId]/page.tsx b/src/app/kids/test/[testId]/page.tsx
+index 9d4f5e7..7dccfb4 100644
+--- a/src/app/kids/test/[testId]/page.tsx
++++ b/src/app/kids/test/[testId]/page.tsx
+@@ -260,7 +260,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
+ 
+ export default function TestPage({ params }: PageProps<"/kids/test/[testId]">) {
+   return (
+-    <KidsPage compact>
++    <KidsPage compact width="workspace">
+       <Suspense fallback={<p className="text-xl">...</p>}>
+         <Test params={params} />
+       </Suspense>
+diff --git a/src/app/privacy/page.tsx b/src/app/privacy/page.tsx
+index 1947534..cfe1e01 100644
+--- a/src/app/privacy/page.tsx
++++ b/src/app/privacy/page.tsx
+@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy Notice (draft) - Learners" }
+ 
+ export default function PrivacyPage() {
+   return (
+-    <Page title="Privacy Notice">
++    <Page title="Privacy Notice" width="reading">
+       <DraftLegalBanner />
+       <p className="text-sm text-zinc-600">Version: {PRIVACY_NOTICE_VERSION}</p>
+       <div className="flex flex-col gap-4 text-base">
+diff --git a/src/app/terms/page.tsx b/src/app/terms/page.tsx
+index b00061d..e16369f 100644
+--- a/src/app/terms/page.tsx
++++ b/src/app/terms/page.tsx
+@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms (draft) - Learners" };
+ 
+ export default function TermsPage() {
+   return (
+-    <Page title="Terms">
++    <Page title="Terms" width="reading">
+       <DraftLegalBanner />
+       <p className="text-sm text-zinc-600">Version: {TERMS_VERSION}</p>
+       <div className="flex flex-col gap-4 text-base">
+diff --git a/src/components/kids/Workspace.tsx b/src/components/kids/Workspace.tsx
+new file mode 100644
+index 0000000..390af28
+--- /dev/null
++++ b/src/components/kids/Workspace.tsx
+@@ -0,0 +1,49 @@
++import type { ReactNode } from "react";
++
++/**
++ * WUI6R.2: the shared frame for every question and lesson screen (practice, test,
++ * check-up, lesson). Phones in portrait get one column: the question, then the answer.
++ * On wide screens (see the `wide` variant in globals.css) the question and its picture
++ * sit on the left and the answer controls on the right, so nothing is stretched and the
++ * keypad or choices stay beside the question instead of below the fold.
++ * The order in the page stays the same in every layout, so screen readers and keyboard
++ * users meet the question before the answer.
++ */
++export function Workspace({
++  head,
++  look,
++  children,
++  testId,
++  format,
++}: {
++  /** Full-width progress row above both columns. */
++  head?: ReactNode;
++  /** The question: explanation, passage, prompt, picture. */
++  look: ReactNode;
++  /** The answer: hints, keypad, choices, feedback. */
++  children: ReactNode;
++  testId?: string;
++  format?: string;
++}) {
++  return (
++    <div
++      className="flex w-full flex-col items-center gap-3"
++      data-testid={testId}
++      data-format={format}
++      data-workspace=""
++    >
++      {head}
++      <div className="wide:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] wide:items-start wide:gap-6 grid w-full grid-cols-1 gap-3">
++        <div className="flex min-w-0 flex-col items-center gap-3" data-workspace-look="">
++          {look}
++        </div>
++        <div
++          className="wide:max-w-none mx-auto flex w-full max-w-xl min-w-0 flex-col items-center gap-3"
++          data-workspace-act=""
++        >
++          {children}
++        </div>
++      </div>
++    </div>
++  );
++}
+diff --git a/src/components/kids/ui.tsx b/src/components/kids/ui.tsx
+index 463bcfb..cf63729 100644
+--- a/src/components/kids/ui.tsx
++++ b/src/components/kids/ui.tsx
+@@ -18,9 +18,9 @@ export const SOFT_SHADOW =
+   "shadow-[0_1px_2px_rgba(16,91,86,0.08),0_10px_24px_-10px_rgba(16,91,86,0.30)]";
+ 
+ /** The main action: Next, Start, Continue. Deep teal. */
+-export const BTN_PRIMARY = `flex font-display min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#16756e] to-brand-teal px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_0_#0b3f3b,0_14px_24px_-10px_rgba(11,63,59,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#0b3f3b] ${PRESS}`;
++export const BTN_PRIMARY = `flex font-display min-h-16 short:min-h-12 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#16756e] to-brand-teal px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_6px_0_#0b3f3b,0_14px_24px_-10px_rgba(11,63,59,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_2px_0_#0b3f3b] ${PRESS}`;
+ /** "Check answer": green, with a tick. */
+-export const BTN_CHECK = `flex font-display min-h-16 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_0_#16782a,0_14px_24px_-10px_rgba(22,120,42,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_0_#16782a] ${PRESS}`;
++export const BTN_CHECK = `flex font-display min-h-16 short:min-h-12 w-full items-center justify-center gap-3 rounded-[22px] bg-gradient-to-b from-[#3cc152] to-[#21a03a] px-5 text-2xl font-extrabold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_0_#16782a,0_14px_24px_-10px_rgba(22,120,42,0.6)] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_2px_0_#16782a] ${PRESS}`;
+ /** Finishing something well: "I've got it!". */
+ export const BTN_DONE = BTN_PRIMARY;
+ /** A quieter choice: log out, back to the list. */
+@@ -41,7 +41,7 @@ export function cardClass(accent: Accent = "teal") {
+ }
+ 
+ /** An answer choice: a big white key. */
+-export const CHOICE = `min-h-16 w-full rounded-[20px] bg-white p-2 text-2xl font-extrabold text-[#1b2540] ring-1 ring-[#d9d4ec] shadow-[0_4px_0_#d9d4ec,0_10px_18px_-10px_rgba(27,37,64,0.35)] active:shadow-[0_1px_0_#d9d4ec] ${PRESS}`;
++export const CHOICE = `min-h-16 short:min-h-12 w-full rounded-[20px] bg-white p-2 text-2xl font-extrabold text-[#1b2540] ring-1 ring-[#d9d4ec] shadow-[0_4px_0_#d9d4ec,0_10px_18px_-10px_rgba(27,37,64,0.35)] active:shadow-[0_1px_0_#d9d4ec] ${PRESS}`;
+ 
+ /** A coloured square behind an icon. */
+ export function IconTile({ children, tone = "mint" }: { children: ReactNode; tone?: Tone }) {
+@@ -283,7 +283,7 @@ export function FinishCard({
+ }) {
+   return (
+     <div
+-      className={`relative mt-14 flex w-full flex-col items-center gap-3 rounded-[32px] bg-white px-5 pt-16 pb-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
++      className={`relative mx-auto mt-14 flex w-full max-w-2xl flex-col items-center gap-3 rounded-[32px] bg-white px-5 pt-16 pb-5 ring-1 ring-black/5 ${SOFT_SHADOW}`}
+     >
+       <div className="absolute -top-12 rounded-full bg-white p-1.5 shadow-md">{buddy}</div>
+       <Confetti />
+@@ -381,7 +381,7 @@ export function HelperBubble({
+   character?: ReactNode;
+ }) {
+   return (
+-    <div className="flex w-full items-center gap-1">
++    <div className="mx-auto flex w-full max-w-3xl items-center gap-1">
+       <div className="relative shrink-0 self-end">
+         {character ?? (
+           <>
+diff --git a/src/components/ui.tsx b/src/components/ui.tsx
+index 2d5b233..a4374ef 100644
+--- a/src/components/ui.tsx
++++ b/src/components/ui.tsx
+@@ -1,8 +1,40 @@
+ import type { ComponentProps, ReactNode } from "react";
+ 
+-export function Page({ title, children }: { title: string; children: ReactNode }) {
++/**
++ * Parent, admin and public pages (WUI6R.2). Phones always get one column.
++ * - "form": one short task (log in, add a child, delete): a narrow, calm column.
++ * - "reading": long text (privacy, terms): a comfortable line length.
++ * - "dashboard": many separate cards (account, progress, calendar, admin): two columns
++ *   on large screens, read top to bottom in each column, so nothing is stretched.
++ */
++export type PageWidth = "form" | "reading" | "dashboard";
++
++export function Page({
++  title,
++  children,
++  width = "form",
++}: {
++  title: string;
++  children: ReactNode;
++  width?: PageWidth;
++}) {
++  if (width === "dashboard")
++    return (
++      <main
++        data-width={width}
++        className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6 md:max-w-2xl lg:max-w-6xl lg:p-10"
++      >
++        <h1 className="text-3xl font-bold">{title}</h1>
++        <div className="flex flex-col gap-6 lg:block lg:columns-2 lg:gap-10 lg:[&>*]:mb-6 lg:[&>*]:break-inside-avoid">
++          {children}
++        </div>
++      </main>
++    );
+   return (
+-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-6 p-6">
++    <main
++      data-width={width}
++      className={`mx-auto flex w-full flex-1 flex-col gap-6 p-6 ${width === "reading" ? "max-w-md md:max-w-2xl lg:p-10" : "max-w-md"}`}
++    >
+       <h1 className="text-3xl font-bold">{title}</h1>
+       {children}
+     </main>

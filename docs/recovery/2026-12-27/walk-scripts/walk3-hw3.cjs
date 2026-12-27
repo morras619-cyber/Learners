@@ -1,0 +1,8 @@
+const L=require('./lib.cjs'),{vis,lesson}=require('./drive.cjs');(async()=>{const[,,n,...rows]=process.argv;const{b,p,errs}=await L.boot(390,664,n+'.json');
+const T=async()=>(await vis(p,'main').first().innerText().catch(()=>'')).replace(/\s+/g,' ').slice(38,560);
+for(const [i,r] of rows.entries()){const [s,wrong,right]=r.split('|');await p.goto(L.B+'/kids/homework');await p.waitForTimeout(900);await p.locator('main input').first().fill(s);await vis(p,'main button').filter({hasText:/Look at my sum|Kyk na my som/}).tap();await p.waitForTimeout(2000);const N=`${n}-hx${i}`;await L.shot(p,N,true);console.log('###',s,'\n',await T());
+ const y=vis(p,'main button').filter({hasText:/Yes, help|Ja, help/}).first();if(!await y.count()){console.log('  NO HELP',await vis(p,'main button').allInnerTexts());continue}await y.tap();await p.waitForTimeout(2500);
+ if(await p.locator('[role=dialog]').isVisible().catch(()=>0)){p.__alt=0;await lesson(p,N+'-les')}else{await L.shot(p,N+'-nol',true);console.log('  no dialog',await T());}
+ await p.waitForTimeout(800);await L.shot(p,N+'-try',true);console.log('  try:',await T());
+ for(const [k,a] of [['w1',wrong],['w2',wrong+'1'],['r',right]]){const inp=vis(p,'main input').last();if(!await inp.count()){console.log('  no input',await vis(p,'main button,main a').allInnerTexts());break}await inp.fill(a);await vis(p,'main button').filter({hasText:/Check my answer|Kontroleer|Kyk na my antwoord/}).first().tap();await p.waitForTimeout(1500);await L.shot(p,N+'-'+k,true);console.log('  ',k,a,'->',await T());if(await p.locator('[role=dialog]').isVisible().catch(()=>0)){p.__alt=1;await lesson(p,N+'-'+k+'les')}}
+}console.log(errs);await b.close()})().catch(e=>{console.error(String(e).slice(0,500));process.exit(1)})

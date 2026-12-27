@@ -1,0 +1,3 @@
+const L=require('./lib.cjs');(async()=>{for(const [n,subs] of [['Thabo',['MATH','LS','ENGHL']],['Elna',['MATH','AFRHL','ENGFAL']],['Naledi',['MATH','ENGHL']],['Mia',['MATH']]]){const{b,p}=await L.boot(390,664,n+'.json');
+for(const s of subs){await p.goto(L.B+'/kids/subjects/'+s);await p.waitForTimeout(500);await p.locator('details').evaluateAll(d=>d.forEach(x=>x.open=true));console.log('##',n,s);for(const x of await p.locator('a[href*="/kids/topics/"]').evaluateAll(a=>a.map(x=>x.getAttribute('href').split('/').pop()+' '+x.innerText.replace(/\s+/g,' '))))console.log(x)}
+if(n=='Mia')await L.shot(p,'Mia-04-MATH-subject',true);await b.close()}})()

@@ -1,0 +1,9 @@
+const L=require('./lib.cjs'),{vis}=require('./drive.cjs');(async()=>{const{b,p,errs}=await L.boot(390,664,'parent.json');const T=async k=>(await p.locator('main').innerText()).replace(/\s+/g,' ').slice(0,k);
+const ks=['1e9f8860-fc71-45b7-b7a7-f50c1ec9d2cb','dbd68de9-5b72-4409-bc0e-aa59fcac55e7','fef2b80d-b9d7-40bc-a89f-ed21f2e3f467'];
+await p.goto(L.B+'/account/children/'+ks[0]+'/week');await p.waitForTimeout(900);await p.locator('details').evaluateAll(d=>d.forEach(x=>x.open=true));await L.shot(p,'PA-0-week-open',true);console.log('WEEK',await T(1800));
+await p.goto(L.B+'/account/children/'+ks[0]+'/progress/details');await p.waitForTimeout(900);await p.locator('details').evaluateAll(d=>d.forEach(x=>x.open=true));await L.shot(p,'PA-0-details-open',true);console.log('DET',await T(1800));
+await p.goto(L.B+'/account/children/'+ks[2]+'/checkup');await p.waitForTimeout(900);await p.locator('details').evaluateAll(d=>d.forEach(x=>x.open=true));await L.shot(p,'PA-3-checkup-open',true);console.log('CU',await T(2200));
+await p.goto(L.B+'/account');await p.waitForTimeout(1200);await p.getByText('Afrikaans',{exact:true}).first().click();await p.waitForTimeout(2000);await L.shot(p,'PF-home',true);console.log('AF',await T(1300));
+for(const [s,u] of [['child',''],['progress','/progress'],['details','/progress/details'],['checkup','/checkup'],['week','/week']]){await p.goto(L.B+'/account/children/'+ks[1]+u);await p.waitForTimeout(1200);if(s=='week'||s=='details')await p.locator('details').evaluateAll(d=>d.forEach(x=>x.open=true));await L.shot(p,'PF-1-'+s,true);console.log(s,await T(1300))}
+await p.goto(L.B+'/account/calendar');await p.waitForTimeout(1200);await L.shot(p,'PF-calendar',true);console.log('CAL',await T(500));
+await p.goto(L.B+'/account');await p.getByText('English',{exact:true}).first().click();await p.waitForTimeout(1500);console.log(errs);await b.close()})().catch(e=>{console.error(String(e).slice(0,400));process.exit(1)})
