@@ -19,6 +19,7 @@ import { countedOf, tally } from "@/dashboard/day-work";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { readyForTest } from "@/exams/ready";
+import { readiness } from "@/exams/readiness";
 import { evidenceLines } from "@/i18n/parent/evidence";
 import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
@@ -26,6 +27,7 @@ import { resetConfigForTests } from "@/lib/config";
 import { ChildNotFoundError, getChild } from "@/lib/learners";
 import { parentChildProgress, parentHome } from "@/lib/mobile-parent";
 import { childProgress as childOwnPage, learningProgress } from "@/practice/child-progress";
+import { computeMastery } from "@/practice/mastery";
 import { scriptedAnswer, startPractice, submitAnswer, tutorExample } from "@/practice/session";
 import {
   COUNTED_SINCE,
@@ -319,6 +321,71 @@ describe("what is said", () => {
     });
     for (const r of await progressFromOwnWork(db, f.childId, [topic.id]))
       expect([r.needsPractice, r.level]).toEqual([true, "getting_started"]);
+  });
+
+  describe("needing help is not the same as knowing too little (#117, WP01)", () => {
+    const wrong = (n: number): Q[] => Array.from({ length: n }, () => ({ right: false }));
+    const right = (n: number): Q[] => Array.from({ length: n }, () => ({}));
+    /** Rounds on one kind of question, and the progress the real rule stores for them. */
+    async function rounds(...all: Q[][]) {
+      const f = await family();
+      for (const [i, qs] of all.entries()) await round(f.childId, ago(2 * (all.length - i)), qs);
+      const counted = all.flat().filter((q) => !q.hint && !q.example);
+      const attempts = counted.length;
+      const sessions = all.filter((qs) => qs.some((q) => !q.hint && !q.example)).length;
+      const recent = counted.map((q) => q.right ?? true);
+      await db.mastery.create({
+        data: {
+          learnerProfileId: f.childId,
+          objectiveId: practisable[0].id,
+          attemptsCount: attempts,
+          correctCount: recent.filter(Boolean).length,
+          sessionsCount: sessions,
+          ...computeMastery({ attempts, sessions, recent }),
+        },
+      });
+      const child = await getChild(db, f.parentId, f.childId);
+      const { subjects } = await learningProgress(db, child, { allowDraftContent: true });
+      const item = subjects.flatMap((s) => s.items).find((x) => x.topicId === topic.id);
+      const [row] = await progressFromOwnWork(db, f.childId, [topic.id]);
+      const card = readiness({
+        ...row,
+        test: null,
+        levels: row.level === "not_started" ? [] : [row.level],
+      });
+      return { state: item?.state, needs: item?.needsTeaching, own: row.sessions, card };
+    }
+
+    it("one bad round: too early to say, on the progress page and the test card", async () => {
+      expect(await rounds(wrong(10))).toMatchObject({
+        state: "unknown",
+        needs: false,
+        card: "too_early",
+      });
+    });
+
+    it("wrong again after explanations, almost nothing alone: help is needed, and it is said", async () => {
+      // The second round begins with "Show me how", so nothing in it is the child's own work.
+      const r = await rounds(wrong(5), [{ example: true, right: false }, ...wrong(5)]);
+      expect(r).toEqual({ state: "learning", needs: true, own: 1, card: "needs_work" });
+    });
+
+    it("good rounds and then one bad one: not called a difficulty", async () => {
+      const r = await rounds(right(5), right(5), wrong(10));
+      expect(r).toMatchObject({ state: "learning", needs: false });
+      expect(r.card).not.toBe("needs_work");
+    });
+
+    it("right after help only: still not known, never a difficulty and never alone", async () => {
+      const taught: Q[] = [{ example: true }, ...right(5)];
+      expect(await rounds(taught, taught)).toMatchObject({ state: "unknown", needs: false });
+    });
+
+    it("new right answers of the child's own: the need is over", async () => {
+      const r = await rounds(wrong(5), wrong(5), right(5), right(5));
+      expect(r).toMatchObject({ state: "learning", needs: false });
+      expect(r.card).not.toBe("needs_work");
+    });
   });
 });
 

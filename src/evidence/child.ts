@@ -16,7 +16,7 @@ import { sameQuestionKey, type OwnProgress } from "@/exams/own-work";
 import { familiarFlags } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
 import { answerUsesOf, journeyTaught } from "@/learning/fractions-brain";
-import { computeMastery, RECENT_WINDOW } from "@/practice/mastery";
+import { computeMastery, RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import {
   afterABreak,
   classifyEvidence,
@@ -414,13 +414,18 @@ const LEVELS: OwnProgress["level"][] = [
  * The stored progress per objective, never higher than the child's OWN answers alone would give
  * (the same rules and numbers, src/practice/mastery.ts). It can only lower a level. The cautious
  * "needs practice" flag and the date last practised stay as stored, so no difficulty is hidden.
+ *
+ * `difficulty` is read apart from `sessions` (#117, WP01): too few answers alone to say what the
+ * child CAN do does not undo a difficulty already seen. A wrong answer straight after an
+ * explanation is not own work, and still shows that help is needed. It is the stored flag, with the
+ * wrong answers it rests on in at least WEAK.minSessions rounds: one bad round is never enough.
  */
 export async function progressFromOwnWork(
   db: Db,
   learnerId: string,
   topicIds: readonly string[],
   evidence?: readonly EvidenceAnswer[],
-): Promise<(OwnProgress & { objectiveId: string })[]> {
+): Promise<(OwnProgress & { objectiveId: string; difficulty: boolean })[]> {
   const [rows, all] = await Promise.all([
     db.mastery.findMany({
       where: { learnerProfileId: learnerId, objective: { topicId: { in: [...topicIds] } } },
@@ -438,11 +443,20 @@ export async function progressFromOwnWork(
   return rows.map((r) => {
     const mine = all.filter((a) => a.kind === "practice" && a.objectiveId === r.objectiveId);
     const own = mine.filter((a) => isOwn(a.how));
+    // The answers the stored flag looks at: no hint, no example, marked, the newest few.
+    const wrongRounds = new Set(
+      mine
+        .filter((a) => a.how !== "supported" && a.correct !== null)
+        .slice(-RECENT_WINDOW)
+        .flatMap((a) => (a.correct ? [] : [a.session])),
+    ).size;
     const stored = {
       objectiveId: r.objectiveId,
       topicId: r.objective.topicId,
       level: r.level,
       needsPractice: r.needsPractice,
+      difficulty:
+        r.needsPractice && (mine.length === 0 ? r.sessionsCount : wrongRounds) >= WEAK.minSessions,
       sessions: r.sessionsCount,
       lastPractisedAt: r.lastPractisedAt,
     };

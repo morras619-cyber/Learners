@@ -58,11 +58,13 @@ export type LearningSubject = {
 
 /** One topic, from its objectives' progress. Null: not practised yet, so nothing is said. */
 export function topicState(
-  rows: readonly OwnProgress[],
+  rows: readonly (OwnProgress & { difficulty?: boolean })[],
   practisableObjectives: number,
 ): ProgressState | null {
   const mine = rows.filter((r) => r.level !== "not_started");
   if (mine.length === 0) return null;
+  // Difficulty seen in several rounds is known, however little was done alone (#117, WP01).
+  if (mine.some((r) => r.difficulty)) return "learning";
   if (mine.length >= practisableObjectives && mine.every((r) => r.level === "strong"))
     return "alone";
   // The existing rule for saying anything at all: at least two sessions, never one sitting.
@@ -154,7 +156,7 @@ export async function learningProgress(
           topicId: topic.id,
           title: topic.title,
           state,
-          needsTeaching: state === "learning" && mine.some((r) => r.needsPractice),
+          needsTeaching: state === "learning" && mine.some((r) => r.difficulty),
           skill: null,
           taught: null,
         });
