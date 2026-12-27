@@ -462,7 +462,8 @@ describe("what is said", () => {
         const facts = await missionFacts(db, child, { allowDraftContent: true, now: NOW });
         return {
           state: item?.state,
-          needs: item?.needsTeaching,
+          // Not listed yet (only ever tried with help, once): nothing is said of it.
+          needs: item?.needsTeaching ?? false,
           stored,
           plan: plan.includes(true),
           mission: facts.topics.find((t) => t.id === topic.id)?.state === "flagged",
@@ -605,15 +606,11 @@ describe("what is said", () => {
         const f = await family();
         for (const day of [6, 4, 2]) {
           const id = await round(f.childId, ago(day), [...right(6), { hint: true }]);
-          const [own6, last] = [{ questionIndex: { lt: 6 } }, { questionIndex: 6 }];
-          for (const [where, level] of [
-            [own6, own],
-            [last, aided],
-          ] as const)
-            await db.attempt.updateMany({
-              where: { practiceSessionId: id, ...where },
-              data: { shown: { prompt: `Own ${++prompt}`, level } },
-            });
+          for (const a of await db.attempt.findMany({ where: { practiceSessionId: id } })) {
+            const level = a.questionIndex < 6 ? own : aided;
+            const shown = { prompt: `Own ${++prompt}`, level };
+            await db.attempt.update({ where: { id: a.id }, data: { shown } });
+          }
         }
         await stored(f.childId);
         return (await read(f.childId)).level;

@@ -181,50 +181,50 @@ describe("the Where are we? check", () => {
   });
 });
 
-describe("everyday practice", () => {
-  /** Two sessions of five right answers; the second on the same or on other questions. */
-  async function practise(f: Family, topicId: string, repeat: boolean, hintShown = false) {
-    const objective = await db.objective.findFirstOrThrow({
-      where: { topicId, questions: { some: {} } },
-      include: { questions: { take: 1 } },
-    });
-    for (const day of [5, 2]) {
-      const session = await db.practiceSession.create({
-        data: {
-          learnerProfileId: f.child.id,
-          topicId,
-          startedAt: ago(day),
-          completedAt: ago(day),
-          plan: { allowDraft: true },
-        },
-      });
-      await db.attempt.createMany({
-        data: [0, 1, 2, 3, 4].map((i) => ({
-          practiceSessionId: session.id,
-          learnerProfileId: f.child.id,
-          objectiveId: objective.id,
-          questionId: objective.questions[0].id,
-          questionIndex: i,
-          shown: { prompt: `Question ${repeat ? 0 : day * 10 + i}` },
-          answerGiven: "1",
-          isCorrect: true,
-          hintShown,
-          answeredAt: ago(day, i),
-        })),
-      });
-    }
-    await db.mastery.create({
+/** Two sessions of five right answers; the second on the same or on other questions. */
+async function practise(f: Family, topicId: string, repeat: boolean, hintShown = false) {
+  const objective = await db.objective.findFirstOrThrow({
+    where: { topicId, questions: { some: {} } },
+    include: { questions: { take: 1 } },
+  });
+  for (const day of [5, 2]) {
+    const session = await db.practiceSession.create({
       data: {
         learnerProfileId: f.child.id,
-        objectiveId: objective.id,
-        level: "building_confidence",
-        attemptsCount: 10,
-        correctCount: 10,
-        sessionsCount: 2,
+        topicId,
+        startedAt: ago(day),
+        completedAt: ago(day),
+        plan: { allowDraft: true },
       },
     });
+    await db.attempt.createMany({
+      data: [0, 1, 2, 3, 4].map((i) => ({
+        practiceSessionId: session.id,
+        learnerProfileId: f.child.id,
+        objectiveId: objective.id,
+        questionId: objective.questions[0].id,
+        questionIndex: i,
+        shown: { prompt: `Question ${repeat ? 0 : day * 10 + i}` },
+        answerGiven: "1",
+        isCorrect: true,
+        hintShown,
+        answeredAt: ago(day, i),
+      })),
+    });
   }
+  await db.mastery.create({
+    data: {
+      learnerProfileId: f.child.id,
+      objectiveId: objective.id,
+      level: "building_confidence",
+      attemptsCount: 10,
+      correctCount: 10,
+      sessionsCount: 2,
+    },
+  });
+}
 
+describe("everyday practice", () => {
   it("ten different questions can show it; the same question ten times cannot", async () => {
     for (const [repeat, expected] of [
       [false, "ready"],
@@ -256,17 +256,8 @@ it("a topic the Brain rests is never called Ready (switch on)", async () => {
   const f = await family(6);
   const { topicId } = await referredJourney(db, f.child.id, new Date());
   const { eventId } = await mathsTest(f, topicId);
-  for (const o of await db.objective.findMany({ where: { topicId } }))
-    await db.mastery.create({
-      data: {
-        learnerProfileId: f.child.id,
-        objectiveId: o.id,
-        level: "strong",
-        sessionsCount: 3,
-        attemptsCount: 20,
-        correctCount: 20,
-      },
-    });
+  // The same work that is "ready" above, where the topic does not rest.
+  await practise(f, topicId, false);
   expect((await card(f, eventId)).topics[0]).toMatchObject({ resting: true, readiness: "nearly" });
 });
 
