@@ -23,8 +23,10 @@ candidate and then the founder's approval of the exact content version below.
 
 ## 2. Why the content version changes although no question does
 
-The version number also covers the program files that the import loads. 3 files are new and 3 changed; none is a question,
-a lesson or the database structure.
+The version number also covers the program files that the import loads. Of the 428
+files it covers now (421 before), 3 are new, 3 changed, and 4 existing files are the same but are covered for the first time,
+because the new reader loads them: `src/curriculum/approval.ts`, `src/curriculum/held-content.ts`, `src/db/leave-out.ts` and
+`src/practice/open-work.ts`. None is a question, a lesson or the database structure.
 
 | File                          | Lines + / − | What it does                                                                      |
 | ----------------------------- | ----------- | --------------------------------------------------------------------------------- |
