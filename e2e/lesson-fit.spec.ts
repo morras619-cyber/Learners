@@ -38,6 +38,7 @@ async function child(page: Page, grade: number, afrikaans: boolean): Promise<str
   if (grade === 7)
     for (const form of ["Dance", "Music"]) await page.getByRole("checkbox", { name: form }).check();
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
   await page.locator("label", { hasText: "Elephant" }).click();
   await page.getByLabel("PIN (4 numbers)").fill("2580");
   await page.getByLabel("Type the PIN again").fill("2580");

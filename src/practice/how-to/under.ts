@@ -10,6 +10,16 @@ const SUM = new RegExp(
   `${NUM}(?:${GAP}[+−×÷]${GAP}${NUM})*${GAP}=${GAP}${NUM}(?:${GAP}(?:cm²|cm|m|(?:r|res)${GAP}\\d+)(?![\\p{L}\\d]))?`,
   "gu",
 );
+/** Without the full stop of the sentence; "11:45 a.m." keeps its own. */
+const unstopped = (t: string) => (/(?:[ap]\.m|[vn]m)\.$/.test(t) ? t : t.replace(/\.$/, ""));
+/**
+ * "So 34 × 6 = 204" without its "So". In Afrikaans the verb comes first after "Dus" ("Dus is 34 × 6
+ * = 204"): then the sum alone, or else the whole sentence.
+ */
+const conclusion = (t: string) => {
+  const rest = t.replace(/^So /, "").replace(/^Dus is (?=[^=]* = )/, "");
+  return rest[0].toUpperCase() + rest.slice(1);
+};
 /** A line longer than this is reading, not looking. */
 const SHORT = 38;
 
@@ -18,18 +28,18 @@ const SHORT = 38;
  * names a number or a picture ("√49 is 7"). Never half a sentence of talking ("Look at the ends").
  */
 export function sumSaid(say: string): string | null {
-  const parts = say.replace(/\.$/, "").split(/[.?] /);
+  const parts = unstopped(say).split(/(?<![ap]\.m|[vn]m)[.?] /);
   const sums = say.match(SUM) ?? [];
   if (sums.length === 1) return sums[0];
   const inWords = parts.find((x) => x.includes(" = ") && x.length <= SHORT);
-  if (!sums.length && inWords) return inWords;
+  if (!sums.length && inWords) return conclusion(inWords);
   const last = parts.at(-1)!;
   const after = last.split(": ").at(-1)!;
   if (after !== last) return after.length <= SHORT ? after : null;
-  const so = last.replace(/^(?:So|Dus) /, "");
-  if (so.length > SHORT || (parts.length === 1 && so === last)) return null;
+  const so = conclusion(last);
+  if (so.length > SHORT || (parts.length === 1 && !/^(?:So|Dus) /.test(last))) return null;
   if (!/[\d\u{1F300}-\u{1FFFF}⭐]/u.test(so)) return null;
-  const fact = so.replace(/^(?:Again|Weer) /, "");
+  const fact = so.replace(/^(?:Again |Weer (?=\d))/, "");
   return fact[0].toUpperCase() + fact.slice(1);
 }
 
@@ -37,7 +47,7 @@ export function sumSaid(say: string): string | null {
 function notBare(text: string | null | undefined, say: string): string | null {
   if (!text || !/^[\d\u00a0 ]+$/.test(text)) return text ?? null;
   const has = new RegExp(`(?<![\\d,/])${text}(?![\\d/])(?!,\\d)`);
-  const said = say.replace(/\.$/, "").split(/[.?:] /);
+  const said = unstopped(say).split(/[.?:] /);
   const about = said.filter((x) => has.test(x) && x.length <= SHORT && x !== text).at(-1);
   return about ? about[0].toUpperCase() + about.slice(1) : text;
 }
@@ -50,13 +60,7 @@ export const under = (step: DoStep, text: string): DoStep => ({
 
 /** The first sentence of a conclusion, written under the drawing: "Johan has the most". */
 export const concluded = (step: DoStep): DoStep =>
-  under(
-    step,
-    step.say
-      .split(". ")[0]
-      .replace(/\.$/, "")
-      .replace(/^(?:So|Dus) /, ""),
-  );
+  under(step, conclusion(unstopped(step.say.split(". ")[0])));
 
 /** The answer that the child chose, if it is the name of something: not "Yes". */
 const named = ({ choose }: DoStep): string | undefined => {

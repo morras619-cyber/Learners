@@ -70,9 +70,11 @@ export const drawn = (h: number, alt: string, parts: Part[], more: Partial<Drawn
 });
 export const upToLit = (d: Drawn, lit: number): Drawn => ({ ...d, lit });
 
-/** Two drawings that differ only in how far the child is. */
-const sameDrawing = (a: Pic, b: Drawn) =>
-  a.kind === "drawn" && JSON.stringify({ ...a, lit: 0 }) === JSON.stringify({ ...b, lit: 0 });
+/** Two drawings that differ only in how far the child is, or in the sum written under them. */
+const sameDrawing = (a: Pic, b: Drawn) => {
+  const bare = (d: Drawn) => JSON.stringify({ ...d, lit: 0, mark: undefined });
+  return a.kind === "drawn" && bare(a) === bare(b);
+};
 
 /** What the child does when the step says so itself: a question, or a tap for each new part. */
 export function drawnAct(

@@ -642,7 +642,11 @@ export async function mobileLessonDone(request: Request, ctx: Params<"skillId">)
   const lesson = await lessonFor(db, learner, skillId, allowDraftContent, input.data.explanation);
   if (!lesson) return notFound();
   // A-B51-3 (G6; off unless B51_SLICE1): a failed explanation is never recorded as read.
-  if (!(await lessonAllowed(db, learner.id, skillId, lesson.explanation)))
+  if (
+    !(await lessonAllowed(db, learner.id, skillId, lesson.explanation)) ||
+    // #114: the held "another way" was never shown, so nothing was read to the end.
+    (await onlyRepeats(db, skillId, input.data.explanation, lesson))
+  )
     return refused("not_available");
   if ((await journeySkillIds(db, learner, lesson.topicId)).has(skillId))
     return refused("in_journey");

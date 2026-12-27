@@ -150,14 +150,19 @@ export function howToPerimeter(s: Setting): HowTo | null {
     n === 4
       ? [
           [`${L} + ${B}`, w.halfway],
-          [`${L} × ${B}`, w.inside],
+          // 4 × 4 is 4 + 4 + 4 + 4, and 3 × 6 is 3 + 6 + 3 + 6: then it is no mistake.
+          ...(sides[0] * sides[1] === all ? [] : [[`${L} × ${B}`, w.inside] as [string, string]]),
         ]
       : [
           [sides.slice(0, -1).map(f).join(" + "), w.oneLeft],
-          [
-            equal ? `${f(n)} + ${L}` : `${f(sides[1])} × ${f(sides[2])}`,
-            equal ? w.howMany : w.onlyTimes,
-          ],
+          ...(!equal && sides[1] * sides[2] === all
+            ? []
+            : [
+                [
+                  equal ? `${f(n)} + ${L}` : `${f(sides[1])} × ${f(sides[2])}`,
+                  equal ? w.howMany : w.onlyTimes,
+                ] as [string, string],
+              ]),
         ];
   const easier = equal
     ? w.equal(`${f(n)} × ${L} = ${total}`)
@@ -465,8 +470,10 @@ export function howToAreaFormula(s: Setting): HowTo | null {
     show(w.times(B, L, `${L} × ${B}`), upToLit(grid, 2), {
       before: upToLit(grid, 1),
       ...ask(rng, w.ask(B, L), `${L} × ${B}`, [
-        [`${L} + ${B}`, w.halfRound],
-        [`${L} + ${B} + ${L} + ${B}`, w.round],
+        ...(l + b === l * b ? [] : [[`${L} + ${B}`, w.halfRound] as [string, string]]),
+        ...(2 * (l + b) === l * b
+          ? []
+          : [[`${L} + ${B} + ${L} + ${B}`, w.round] as [string, string]]),
       ]),
     }),
     show(

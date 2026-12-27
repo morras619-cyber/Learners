@@ -4,7 +4,7 @@
  * work, say "we don't know yet" when evidence is thin, show teaching without claiming a cause,
  * read fully in English and Afrikaans, and never show another family's child.
  */
-import { createElement, type ReactElement } from "react";
+import { createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -33,7 +33,7 @@ import LearningPage from "@/app/account/children/[childId]/learning/page";
 import WeekPage from "@/app/account/children/[childId]/week/page";
 import { englishIn, textsOf } from "@/app/account/children/[childId]/learning/bilingual-check";
 import { displayTitle } from "@/components/kids/title";
-import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import { asked, renderPage } from "@/app/kids/__fixtures__/render-page";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
@@ -1265,9 +1265,9 @@ describe("The switch", () => {
     expect(child).not.toContain("/week");
   });
 
-  const inPage = (page: { props: { children: unknown } }) => {
+  const inPage = (page: ReactNode) => {
     // <Page><Suspense>…</Suspense>(a link)</Page>: the part inside <Suspense>.
-    const c = page.props.children;
+    const c = asked(page).props.children as ReactNode;
     return renderPage((Array.isArray(c) ? c[0] : c) as never);
   };
   const renderToAccount = () => inPage(AccountPage(props("")));
@@ -1365,7 +1365,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
       searchParams: Promise.resolve({}),
     } as never;
     for (const Open of [AccountPage, ChildPage, ProgressPage, WeekPage, MonthPage, LearningPage]) {
-      const frame = Open(props) as ReactElement<{ children: ReactElement }>;
+      const frame = asked(Open(props));
       // The family page and the child's page have <ParentPage> around <Suspense>.
       const page = await renderPage(
         Open === AccountPage || Open === ChildPage ? frame.props.children : frame,
@@ -1384,13 +1384,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
     await practise(f.childId, [1], { now: new Date(), right: 3 });
     as(f.parentId);
     const home = () =>
-      renderPage(
-        (
-          AccountPage({ searchParams: Promise.resolve({}) } as never) as ReactElement<{
-            children: ReactElement;
-          }>
-        ).props.children,
-      );
+      renderPage(asked(AccountPage({ searchParams: Promise.resolve({}) } as never)).props.children);
     const one = await home();
     for (const x of ['data-testid="highlights"', 'data-testid="msg-next"'])
       expect(one).toContain(x);
@@ -1444,13 +1438,7 @@ describe("The bars and what went well (parent-story.ts)", () => {
     const { topic } = await practise(f.childId, [4, 1], { right: 1, now });
     as(f.parentId);
     const home = () =>
-      renderPage(
-        (
-          AccountPage({ searchParams: Promise.resolve({}) } as never) as ReactElement<{
-            children: ReactElement;
-          }>
-        ).props.children,
-      );
+      renderPage(asked(AccountPage({ searchParams: Promise.resolve({}) } as never)).props.children);
     const pages = async () => [
       await home(),
       await html(f.childId, f.parentId),

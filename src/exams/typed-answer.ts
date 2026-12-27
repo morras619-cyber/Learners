@@ -6,6 +6,7 @@
  * put back, so that child and parent read what was really written. If that second step ever
  * fails, the answer in words stays: nothing is lost and no mark depends on it.
  */
+import "@/practice/fair-draw";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { readTyped, type WrittenMemo, type WrittenView } from "@/questions/written";

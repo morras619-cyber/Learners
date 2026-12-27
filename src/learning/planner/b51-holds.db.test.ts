@@ -305,10 +305,14 @@ describe("a request made by the improved Brain holds the topic for tests and stu
       include: { term: true },
     });
     const paperTerm = term.number <= 2 ? 2 : 4;
-    /** What 12 papers of that day ask, each begun so that the next is a new one. */
-    const asked = async (now: Date) => {
+    /** What that day's papers ask, each begun so that the next is a new one: 12, or until enough. */
+    const asked = async (
+      now: Date,
+      papers = 12,
+      enough: (ids: Set<string>) => boolean = () => false,
+    ) => {
       const ids = new Set<string>();
-      for (let n = 0; n < 12; n++) {
+      for (let n = 0; n < papers && !enough(ids); n++) {
         const id = (await startExam(db, learner, "MATH", paperTerm, opts(now)))!;
         const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id } });
         for (const i of (plan as { items: { objectiveId: string }[] }).items)
@@ -327,9 +331,10 @@ describe("a request made by the improved Brain holds the topic for tests and stu
     expect((await examStart(db, learner, "MATH", paperTerm, opts(at(0))))!.paper!.leftOut).toBe(
       true,
     );
-    // Control: tomorrow the hold is over, and the same papers do ask it.
-    const after = await asked(at(1));
-    expect(mine.some((id) => after.has(id))).toBe(true);
+    // Control: tomorrow the hold is over, and the same papers do ask it. A paper draws its questions
+    // by chance and 12 can miss the skill (CI, 26 December), so papers are drawn until one asks it.
+    const asksIt = (ids: Set<string>) => mine.some((id) => ids.has(id));
+    expect(asksIt(await asked(at(1), 60, asksIt))).toBe(true);
   }, 600_000);
 
   it("a topic left out because it is held is never reported as having no questions (review D4)", async () => {

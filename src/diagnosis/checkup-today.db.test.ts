@@ -466,6 +466,29 @@ describe('the "Where are we?" check (#95)', () => {
     ).toMatchObject({ ok: true });
   });
 
+  it("a later question taken out while an answer is being marked: sent again, and the check can end", async () => {
+    const c = await onScreen("later@example.test");
+    await db.skillJourney.deleteMany({ where: { learnerProfileId: c.k.learner.id } });
+    const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: c.id } });
+    // Two questions are left, the first of them on the screen; the last one goes meanwhile.
+    const items = (plan as { items: { objectiveId?: string }[] }).items.slice(0, 3);
+    await db.practiceTest.update({
+      where: { id: c.id },
+      data: { plan: { ...(plan as object), screens: 0, items } as never },
+    });
+    state.afterQuestion = async () =>
+      db.practiceTest.update({
+        where: { id: c.id },
+        data: { plan: { ...(plan as object), screens: 0, items: items.slice(0, 2) } as never },
+      });
+    const one = { testId: c.id, index: 1, answer: "0", screen: 0 };
+    expect(await testAnswerAction(one)).toEqual({ ok: false, reason: "not_found" });
+    expect(await answers(c.id)).toBe(1);
+    expect(await testAnswerAction(one)).toMatchObject({ ok: true });
+    const end = await db.practiceTest.findUniqueOrThrow({ where: { id: c.id } });
+    expect(end.completedAt).not.toBeNull();
+  });
+
   it("another family cannot open it, and takes nothing out of it", async () => {
     const c = await onScreen("theirs@example.test");
     const before = await planOf(c.id);
