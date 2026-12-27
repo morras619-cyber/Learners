@@ -37,6 +37,8 @@ import {
   type BoardReveal,
   type BoardView,
 } from "./board";
+import { getConfig } from "@/lib/config";
+import { difficultiesEndedBy } from "@/evidence/child";
 import { messagesFor } from "@/i18n";
 import { boardWordsFor } from "@/i18n/board-words";
 import { toLanguage, type Language } from "@/i18n/languages";
@@ -1328,8 +1330,13 @@ async function submitAnswerOnce(
         create: { learnerProfileId: learnerId, objectiveId: slot.objectiveId, ...data },
         update: data,
       });
-      // "Improved" is an academic claim: only the child's own answer can show it.
-      if (independent && before?.needsPractice && !m.needsPractice) {
+      // "Improved" is an academic claim: only the child's own answer can show it. With
+      // INTELLIGENT_HOME the one reader of evidence says so, once the round is done: the stored
+      // flag also ends with right answers straight after teaching (#117, WP01).
+      if (getConfig().intelligentHome) {
+        if (finished)
+          plan.improvedObjectiveIds = await difficultiesEndedBy(tx as Db, learnerId, s.id);
+      } else if (independent && before?.needsPractice && !m.needsPractice) {
         plan.improvedObjectiveIds = [...new Set([...plan.improvedObjectiveIds, slot.objectiveId])];
       }
 

@@ -713,6 +713,33 @@ export async function progressFromOwnWork(
   });
 }
 
+/**
+ * Which difficulties did this round of everyday practice end? Those that the answers before it
+ * showed (difficultyIn) and that all answers together no longer show. So a difficulty never ends
+ * with right answers straight after teaching or with help, while the stored flag can (#117, WP01).
+ */
+export async function difficultiesEndedBy(
+  db: Db,
+  learnerId: string,
+  sessionId: string,
+): Promise<string[]> {
+  const session = { practiceSessionId: sessionId, learnerProfileId: learnerId };
+  const objectives = await db.objective.findMany({
+    where: { attempts: { some: session } },
+    select: { id: true, topicId: true },
+  });
+  const all = await evidenceOf(db, learnerId, [...new Set(objectives.map((o) => o.topicId))]);
+  return objectives
+    .filter(({ id }) => {
+      const mine = all.filter((a) => a.kind === "practice" && a.objectiveId === id && !a.withdrawn);
+      const before = mine.filter((a) => a.session !== sessionId);
+      return (
+        difficultyIn(before, false) === "established" && difficultyIn(mine, false) !== "established"
+      );
+    })
+    .map((o) => o.id);
+}
+
 /** Per practice test, the positions of the answers that are not the child's own new work. */
 export async function notOwnInTests(
   db: Db,
