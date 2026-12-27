@@ -642,14 +642,17 @@ function allowed(k: Kid, t: Topic, until = today) {
   const strong = (xs: Practised[]) => xs.length >= 8 && sessions(xs) >= 2 && share(xs) >= 0.8;
   const own = parts.map((xs) => xs.filter((a) => a.own));
   if (parts.every(strong) && own.every(strong)) return "alone";
-  // Difficulty is known however little was done alone (#117, WP01): the wrong answers of the last
-  // ten must lie in 2 sessions, so that one bad round is never enough.
+  // Difficulty is known however little was done alone (#117, WP01): and one bad round is never
+  // enough: without any single round, under half of the last ten that remain must still be right.
   const weak = parts.some(
     (xs) =>
       xs.length >= 6 &&
       sessions(xs) >= 2 &&
       share(xs) < 0.5 &&
-      sessions(xs.slice(-10).filter((a) => !a.right)) >= 2,
+      [...new Set(xs.map((a) => a.sessionId))].every((one) => {
+        const rest = xs.filter((a) => a.sessionId !== one);
+        return share(rest) < 0.5;
+      }),
   );
   if (weak) return "needs";
   if (!own.some((xs) => sessions(xs) >= 2)) return "unknown";

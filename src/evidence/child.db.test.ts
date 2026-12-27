@@ -397,7 +397,7 @@ describe("what is said", () => {
         { example: true, right: false },
       ];
       const r = await rounds(aided, aided);
-      expect(r).toEqual({ state: "learning", needs: true, own: 1, card: "needs_work" });
+      expect(r).toEqual({ state: "learning", needs: true, own: 0, card: "needs_work" });
       // The same number of them in one round: too early.
       expect((await rounds([...aided, ...aided])).needs ?? false).toBe(false);
       // Right with the hint is not wrong, and is not alone.

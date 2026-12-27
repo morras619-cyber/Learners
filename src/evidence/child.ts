@@ -421,8 +421,9 @@ export type Difficulty = "established" | "not_established" | "cannot_tell";
  * themselves decide, with the existing WEAK numbers (src/practice/mastery.ts), never a stored flag:
  * - only first answers that are marked, and whose question and help the records can show; a try
  *   after help is not one more answer, and what the records cannot show proves nothing;
- * - the wrong ones among the newest RECENT_WINDOW lie in WEAK.minSessions rounds: never one bad
- *   round, also after good ones;
+ * - never one bad round, also after good ones: whichever one round is left out, the newest answers
+ *   that remain are still under half right. (Counting rounds among the newest ten is not enough: a
+ *   round has ten questions, so the newest one can fill them all.)
  * - asked twice: of the answers without a hint or example (what the stored flag counts), so that
  *   right answers with help do not hide it; and of all of them, so that a child who is still wrong
  *   WITH help is seen. Right with help is counted as right, never as wrong.
@@ -440,8 +441,16 @@ export function difficultyIn(
       sessions: new Set(xs.map((a) => a.session)).size,
       recent: recent.map((a) => a.correct === true),
     });
-    const wrongIn = new Set(recent.filter((a) => !a.correct).map((a) => a.session)).size;
-    return needsPractice && wrongIn >= WEAK.minSessions;
+    const underHalf = (ys: typeof xs) => {
+      const last = ys.slice(-RECENT_WINDOW);
+      return last.filter((a) => a.correct).length < last.length * WEAK.belowAccuracy;
+    };
+    return (
+      needsPractice &&
+      [...new Set(recent.map((a) => a.session))].every((one) =>
+        underHalf(xs.filter((a) => a.session !== one)),
+      )
+    );
   };
   if (seenIn(valid.filter((a) => a.unaided)) || seenIn(valid)) return "established";
   const incomplete = answers.length === 0 || valid.length < answers.length;

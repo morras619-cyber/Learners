@@ -20,8 +20,15 @@ describe("difficulty in several rounds", () => {
     expect(difficultyIn(some(10, "a"), true)).toBe("not_established");
     const good = some(8, "a", { correct: true });
     expect(difficultyIn([...good, ...some(10, "b")], true)).toBe("not_established");
-    // One old wrong answer that has left the newest ten does not make it two rounds.
-    expect(difficultyIn([...some(1, "z"), ...some(10, "b")], true)).toBe("not_established");
+    const slip = [...some(1, "z"), ...some(9, "z", { correct: true })];
+    expect(difficultyIn([...slip, ...some(10, "b")], true)).toBe("not_established");
+    // Nor an old bad round, with only right answers since.
+    expect(difficultyIn([...some(8, "a"), ...some(2, "b", { correct: true })], true)).toBe(
+      "not_established",
+    );
+  });
+  it("two bad rounds of ten questions: established, though the newest ten are one round", () => {
+    expect(difficultyIn([...some(10, "a"), ...some(10, "b")], false)).toBe("established");
   });
   it("no records, unmarked answers or unknown help: a stored flag is neither used nor denied", () => {
     const unknown = [..."ab"].flatMap((x) => some(5, x, { base: "not_known" }));

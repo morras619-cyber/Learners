@@ -42,6 +42,11 @@ describe("readiness of a topic", () => {
     // too few marks on the topic, or too few right: the test says nothing
     expect(readiness(ev({ sessions: 0, levels: [], test: { got: 2, of: 2 } }))).toBe("not_started");
     expect(readiness(ev({ needsPractice: true, test: { got: 1, of: 4 } }))).toBe("needs_work");
+    // Difficulty in several rounds (#117, WP01), and an old flag it does not confirm.
+    expect(readiness(ev({ sessions: 1, difficulty: true }))).toBe("needs_work");
+    expect(readiness(ev({ needsPractice: true, difficulty: false }))).not.toBe("needs_work");
+    // The existing order stays: a good enough practice test of the child's own comes first.
+    expect(readiness(ev({ difficulty: true, test: { got: 4, of: 4 } }))).toBe("ready");
   });
 });
 
