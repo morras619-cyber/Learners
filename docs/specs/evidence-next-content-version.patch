@@ -1,8 +1,8 @@
 diff --git a/src/evidence/child.ts b/src/evidence/child.ts
-index 4c4d8ae..2d4df93 100644
+index 320f885..85b91a2 100644
 --- a/src/evidence/child.ts
 +++ b/src/evidence/child.ts
-@@ -83,6 +83,25 @@ async function roundsOf(db: Db, learnerId: string) {
+@@ -135,6 +135,25 @@ async function roundsOf(db: Db, learnerId: string) {
    };
  }
  
@@ -28,7 +28,7 @@ index 4c4d8ae..2d4df93 100644
  /**
   * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
   * "seen before" and the teaching of the same work are still read whole).
-@@ -91,6 +110,7 @@ export async function evidenceOf(
+@@ -143,6 +162,7 @@ export async function evidenceOf(
    db: Db,
    learnerId: string,
    only?: readonly string[],
@@ -36,7 +36,7 @@ index 4c4d8ae..2d4df93 100644
  ): Promise<EvidenceAnswer[]> {
    const mine = { learnerProfileId: learnerId };
    const inTopics = only && { topicId: { in: [...only] } };
-@@ -282,6 +302,18 @@ export async function evidenceOf(
+@@ -371,6 +391,22 @@ export async function evidenceOf(
      }),
    ];
  
@@ -47,7 +47,11 @@ index 4c4d8ae..2d4df93 100644
 +      skillId: null,
 +      skillCode: null,
 +      correct: null,
++      withdrawn: false,
 +      base: "own",
++      unaided: true,
++      traced: true,
++      level: null,
 +      tries: [],
 +      kind: "practice",
 +    });
@@ -55,48 +59,44 @@ index 4c4d8ae..2d4df93 100644
    const before = (session: string, index: number, startedAt: Date) =>
      attempts.findLast((a) => a.practiceSessionId === session && a.questionIndex < index)
        ?.answeredAt ?? startedAt;
-@@ -410,6 +442,20 @@ const LEVELS: OwnProgress["level"][] = [
+@@ -503,6 +539,23 @@ const LEVELS: OwnProgress["level"][] = [
    "building_confidence",
    "strong",
  ];
 +/** A level, never higher than these own answers alone would give. Practised but none: started. */
 +export function heldToOwn(
 +  level: OwnProgress["level"],
-+  own: readonly { session: string; correct: boolean | null }[],
++  own: readonly { session: string; correct: boolean | null; level: number | null }[],
 +): OwnProgress["level"] {
-+  const m = computeMastery({
++  const recent = own.slice(-RECENT_WINDOW);
++  const alone = computeMastery({
 +    attempts: own.length,
 +    sessions: new Set(own.map((a) => a.session)).size,
-+    recent: own.slice(-RECENT_WINDOW).map((a) => a.correct === true),
-+  });
-+  const atMost = m.level === "not_started" ? "getting_started" : m.level;
++    recent: recent.map((a) => a.correct === true),
++    // Work on easier questions, or with no level on record, is not "Strong".
++    atTopLevel: recent.some((a) => a.level === TOP_LEVEL),
++  }).level;
++  const atMost = alone === "not_started" ? "getting_started" : alone;
 +  return LEVELS.indexOf(atMost) < LEVELS.indexOf(level) ? atMost : level;
 +}
 +
- /**
-  * The stored progress per objective, never higher than the child's OWN answers alone would give
-  * (the same rules and numbers, src/practice/mastery.ts). It can only lower a level. The cautious
-@@ -448,18 +494,10 @@ export async function progressFromOwnWork(
-     };
-     // No answers to read at all: nothing to hold the stored level against.
-     if (own.length === mine.length) return stored;
--    const sessions = new Set(own.map((a) => a.session)).size;
--    const { level } = computeMastery({
--      attempts: own.length,
--      sessions,
--      recent: own.slice(-RECENT_WINDOW).map((a) => a.correct === true),
--    });
+ /** "cannot_tell": a difficulty was stored, and the records cannot confirm or refute it. */
+ export type Difficulty = "established" | "not_established" | "cannot_tell";
+ type DifficultyFact = Pick<
+@@ -702,12 +755,9 @@ export async function progressFromOwnWork(
+         sessions: Math.min(r.sessionsCount, 1),
+       };
+     if (own.length === done.length) return stored;
+-    const alone = masteryOf(own).level;
 -    // Practised, but never yet on their own: started, and too early to tell.
--    const atMost = level === "not_started" ? "getting_started" : level;
+-    const atMost = alone === "not_started" ? "getting_started" : alone;
      return {
        ...stored,
--      level: LEVELS.indexOf(atMost) < LEVELS.indexOf(r.level) ? atMost : r.level,
--      sessions: Math.min(r.sessionsCount, Math.max(1, sessions)),
-+      level: heldToOwn(r.level, own),
-+      sessions: Math.min(r.sessionsCount, Math.max(1, new Set(own.map((a) => a.session)).size)),
+-      level: LEVELS.indexOf(atMost) < LEVELS.indexOf(stored.level) ? atMost : stored.level,
++      level: heldToOwn(stored.level, own),
+       sessions: Math.min(r.sessionsCount, Math.max(1, roundsIn(own))),
      };
    });
- }
 diff --git a/src/evidence/practice-level.db.test.ts b/src/evidence/practice-level.db.test.ts
 new file mode 100644
 index 0000000..268cbce
@@ -192,43 +192,6 @@ index 0000000..268cbce
 +    ]);
 +  });
 +});
-diff --git a/src/exams/ready-evidence.ts b/src/exams/ready-evidence.ts
-index 40abe44..10b4a45 100644
---- a/src/exams/ready-evidence.ts
-+++ b/src/exams/ready-evidence.ts
-@@ -7,7 +7,8 @@
-  */
- import type { Db } from "@/db/client";
- import { getConfig } from "@/lib/config";
--import { ownProgress, repeatedInTests, type OwnProgress } from "./own-work";
-+import { notOwnInTests, progressFromOwnWork } from "@/evidence/child";
-+import type { OwnProgress } from "./own-work";
- 
- /** Progress per objective in these topics. */
- export async function progressForReady(
-@@ -15,7 +16,7 @@ export async function progressForReady(
-   learnerId: string,
-   topicIds: string[],
- ): Promise<OwnProgress[]> {
--  if (getConfig().intelligentHome) return ownProgress(db, learnerId, topicIds);
-+  if (getConfig().intelligentHome) return progressFromOwnWork(db, learnerId, topicIds);
-   const rows = await db.mastery.findMany({
-     where: { learnerProfileId: learnerId, objective: { topicId: { in: topicIds } } },
-     select: {
-@@ -37,6 +38,12 @@ export async function progressForReady(
- 
- /** Per practice test, the positions of answers that do not count towards "Ready". */
- export async function notCountedInTests(db: Db, learnerId: string, testIds: string[]) {
--  if (getConfig().intelligentHome) return repeatedInTests(db, learnerId, testIds);
-+  if (getConfig().intelligentHome)
-+    return new Map(
-+      [...(await notOwnInTests(db, learnerId, testIds))].map(([id, at]) => [
-+        id,
-+        new Set(at.keys()),
-+      ]),
-+    );
-   return new Map<string, Set<number>>(testIds.map((id) => [id, new Set()]));
- }
 diff --git a/src/i18n/af.ts b/src/i18n/af.ts
 index 43371b5..a7a8ea7 100644
 --- a/src/i18n/af.ts
@@ -256,7 +219,7 @@ index e13cb62..3c97c7f 100644
      shown: "Here's the answer. Let's keep practising it.",
      rightWithHelp: (n: number) =>
 diff --git a/src/practice/session.ts b/src/practice/session.ts
-index cd4c3ae..524788d 100644
+index cd4c3ae..5af607d 100644
 --- a/src/practice/session.ts
 +++ b/src/practice/session.ts
 @@ -27,6 +27,8 @@ import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
@@ -302,22 +265,27 @@ index cd4c3ae..524788d 100644
      plan.level = nextLevel(plan.level, correct);
      levelUp = plan.level.level > answeredAt;
      levelNow = plan.level.level;
-@@ -1309,11 +1327,17 @@ async function submitAnswerOnce(
+@@ -1309,11 +1327,22 @@ async function submitAnswerOnce(
          // "Strong" only counts at the ATP's own numbers, not on the easier levels.
          atTopLevel: answeredAt === TOP_LEVEL || levelNow === TOP_LEVEL,
        });
-+      const own = [
-+        ...earlier.filter(
-+          (a) => a.kind === "practice" && a.objectiveId === slot.objectiveId && isOwn(a.how),
-+        ),
-+        ...(independent ? [{ session: s.id, correct }] : []),
-+      ];
++      const done = earlier.filter(
++        (a) => a.kind === "practice" && a.objectiveId === slot.objectiveId,
++      );
++      const own = done.filter((a) => isOwn(a.how));
++      // All of it the child's own: the level stays exactly what the existing rule gives.
++      const allOwn = independent && own.length === done.length;
        const data = {
          attemptsCount: attempts,
          correctCount: correctTotal,
          sessionsCount: sessions.length,
 -        level: m.level,
-+        level: heldToOwn(m.level, own),
++        level: allOwn
++          ? m.level
++          : heldToOwn(m.level, [
++              ...own,
++              ...(independent ? [{ session: s.id, correct, level: answeredAt }] : []),
++            ]),
          needsPractice: m.needsPractice,
          lastPractisedAt: now,
          ...(slot.variants && { difficultyLevel: levelNow }),

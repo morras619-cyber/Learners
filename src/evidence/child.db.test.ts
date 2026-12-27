@@ -31,6 +31,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { readyForTest } from "@/exams/ready";
 import { readiness } from "@/exams/readiness";
+import { startChosenTest, submitTestAnswer } from "@/exams/practice-test";
 import { progressForReady } from "@/exams/ready-evidence";
 import { evidenceLines } from "@/i18n/parent/evidence";
 import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
@@ -884,6 +885,116 @@ describe("what is said", () => {
           { right: 15, of: 15 },
           { right: 0, of: 0 },
         ],
+      ]);
+    });
+
+    it("an answer still waiting for the parent, and an answer sent twice (E06)", async () => {
+      const f = await family();
+      const { id: objectiveId, questions } = practisable[0];
+      const at = ago(1);
+      const child = await getChild(db, f.parentId, f.childId);
+      const scope = { subjectCode: "MATH", topicIds: [topic.id] };
+      const start = { allowDraftContent: true, now: NOW };
+      const testId = (await startChosenTest(db, child, scope, start))!;
+      const data = {
+        ...{ startedAt: at, completedAt: at, questionCount: 9, correctCount: 1 },
+        ...{ marksTotal: 9, marksAwarded: 1, waitingCount: 7 },
+      };
+      await db.practiceTest.update({ where: { id: testId }, data });
+      await db.practiceTestAnswer.createMany({
+        data: Array.from({ length: 9 }, (_, i) => ({
+          practiceTestId: testId,
+          questionIndex: i,
+          topicId: topic.id,
+          questionId: questions[0].id,
+          shown: { prompt: `Question ${++prompt}` },
+          answerGiven: "words",
+          isCorrect: i === 0,
+          marks: 1,
+          marksAwarded: i === 0 ? 1 : i === 1 ? 0 : null,
+          markedBy: i < 2 ? ("app" as const) : ("waiting" as const),
+          answeredAt: at,
+        })),
+      });
+      const read = async () => {
+        const evidence = await evidenceOf(db, f.childId);
+        const p = await parentProgress(db, f.parentId, f.childId, o());
+        const { own, helped, unmarked, kinds } = countedOf(p.work);
+        return { marks: evidence.map((a) => a.correct), own, helped, unmarked, kinds };
+      };
+      const none = { right: 0, of: 0 };
+      const kinds = { taught: none, later: none, unsure: 0 };
+      // Seven wait: neither right nor wrong, and never told as wrong. The counts are exact.
+      expect(await read()).toEqual({
+        marks: [true, false, ...Array(7).fill(null)],
+        own: { right: 1, of: 2 },
+        helped: none,
+        unmarked: 7,
+        kinds,
+      });
+      // Checked by the parent: from then on they count, with no other change.
+      await db.practiceTestAnswer.updateMany({
+        where: { practiceTestId: testId, marksAwarded: null },
+        data: { isCorrect: true, marksAwarded: 1, markedBy: "parent" },
+      });
+      expect(await read()).toMatchObject({ own: { right: 8, of: 9 }, unmarked: 0, kinds });
+      expect(await db.mastery.count({ where: { objectiveId } })).toBe(0);
+
+      // The phone sends one practice answer three times, twice at the same moment: it is one answer.
+      const id = await startPractice(db, child, topic.id, start);
+      if (typeof id !== "string") throw new Error("no round");
+      const answer = await scriptedAnswer(db, id, 0, false);
+      const send = () => submitAnswer(db, f.childId, { sessionId: id, index: 0, answer }, NOW);
+      await Promise.allSettled([send(), send()]);
+      await send();
+      expect(await db.attempt.count({ where: { practiceSessionId: id } })).toBe(1);
+      expect((await evidenceOf(db, f.childId)).filter((a) => a.session === id)).toHaveLength(1);
+      const kept = await db.mastery.findMany({ where: { learnerProfileId: f.childId } });
+      expect(kept.map((m) => m.attemptsCount)).toEqual([1]);
+    });
+
+    it("strong in one subject and in need of help in another: each says its own (E07)", async () => {
+      const other = await db.topic.findFirstOrThrow({
+        where: {
+          subject: { code: { not: "MATH" } },
+          grade: { number: 6 },
+          kind: "topic",
+          objectives: { some: { questions: { some: { status: { not: "retired" } } } } },
+        },
+        include: { subject: true, objectives: { include: { questions: { take: 1 } } } },
+        orderBy: [{ subject: { code: "asc" } }, { code: "asc" }],
+      });
+      const f = await family();
+      const mine = [practisable[0], other.objectives.find((x) => x.questions.length > 0)!];
+      for (const [i, { id: objectiveId, questions }] of mine.entries()) {
+        const level = "getting_started" as const;
+        await stored(f.childId, {
+          objectiveId,
+          level,
+          needsPractice: i === 0,
+          lastPractisedAt: ago(36),
+        });
+        for (const day of [40, 38, 36]) {
+          const id = await round(f.childId, ago(day), i ? right(5) : wrong(5));
+          const topicId = i ? other.id : topic.id;
+          await db.practiceSession.update({ where: { id }, data: { topicId } });
+          const data = { objectiveId, questionId: questions[0].id };
+          await db.attempt.updateMany({ where: { practiceSessionId: id }, data });
+        }
+      }
+      const { subjects } = await parentProgress(db, f.parentId, f.childId, o());
+      const groups = subjects.flatMap((s) => s.items.map((x) => [x.id, x.group === "needs"]));
+      expect(groups).toHaveLength(2);
+      expect(new Map(groups as [string, boolean][])).toEqual(
+        new Map([
+          [topic.id, true],
+          [other.id, false],
+        ]),
+      );
+      // Work of more than a month ago: the need is about now, whatever period the page shows.
+      const rows = await progressFromOwnWork(db, f.childId, [topic.id, other.id]);
+      expect(rows.flatMap((r) => (r.difficulty === "established" ? [r.topicId] : []))).toEqual([
+        topic.id,
       ]);
     });
 

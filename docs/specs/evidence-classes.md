@@ -72,6 +72,37 @@ child's own work. Use it instead of a rule of your own:
 - Do not import it into a file of the content version: that changes the fingerprint.
 - A page that asks for more than one thing makes one `evidenceReader(db)` and passes it on, so it is read once.
 
+## "Needs help" and "too early to say" (#117, WP01)
+
+`difficultyIn` in `src/evidence/child.ts` answers one question: is there a difficulty now? It uses the numbers
+that were already in the code (6 answers, 2 rounds, under half of the newest 10 right). It has three answers:
+
+- **established**: enough answers in at least two rounds, and under half right in each of the newest rounds.
+  Good or easier work beside them does not hide it.
+- **not established**: the usable records do not show one, or the child has since shown enough own right work,
+  **as hard as** what was difficult.
+- **cannot tell**: a difficulty was stored, but no usable record supports or ends it. Never read as "over".
+
+Right answers with help, straight after teaching, on a question met before or on easier questions do not end a
+difficulty. "As hard" means the level kept with the answer. The app has no approved list of which question forms
+test the same idea (WP03, WP05), so another form of question at the same level still counts.
+
+How the rule compares with the old one, and what it still gets wrong: `docs/review/difficulty-histories/`.
+
+## When a question had a mistake
+
+`src/evidence/corrections.ts` is a list in code that is only ever added to. No stored answer, mark or total changes.
+
+| What was wrong                         | The mark | The mix-up it named |
+| -------------------------------------- | -------- | ------------------- |
+| Marking (wrong key, held, off-grade)   | not used | not used            |
+| Only the name of the mix-up            | used     | not used            |
+| Only wording, same question and answer | used     | used                |
+
+An answer whose question can no longer be named has no usable mark either. That is not the same as **unknown help**:
+there the mark stands, but it is no proof of "alone". A question that is asked again after its review counts from
+that date on; its older answers stay out.
+
 ## The change of 27 December 2026
 
 A parent whose child has older answers that stood as "alone", and do not now, gets one folded line with that date
@@ -86,3 +117,9 @@ on the family page and the progress pages (website and phone). No other parent s
 - The dated line looks at counted answers. Where only the word "remembers" was held back, it does not appear.
 - After one explained mistake, more answers in the same round are "with help". In the demo family 101 answers alone
   became 82, and 2 of 19 levels read one step lower.
+- The Brain and the planner still read the marks of a corrected question; only the words on the pages leave it out.
+  Changing that is a change of the Brain, which needs its own approval.
+- The list has the questions known to be wrong. A mistake not found yet, or an old question that was replaced
+  without a note, is not on it.
+- `src/practice/activities.ts` (which challenges open) and the "improved" points in `session.ts` still read the
+  stored flag. They are reward rules and were left alone.
