@@ -314,8 +314,14 @@ describe("a question of the test had a mistake, found later (#117, WP01, E05)", 
     // A real mix-up with words of its own, in the topic's questions.
     const q = (
       await db.question.findMany({
-        where: { source: "authored", objective: { topic: { grade: { number: 5 } } } },
+        // Of a subject this child takes, and not one the tests above put there.
+        where: {
+          source: "authored",
+          status: { not: "retired" },
+          objective: { topic: { subject: { code: "NST" }, grade: { number: 5 } } },
+        },
         include: { objective: { include: { topic: true } } },
+        orderBy: { authoredKey: "asc" },
       })
     ).find((x) => Object.keys((x.content as { mixUpText?: object }).mixUpText ?? {}).length > 0)!;
     const code = Object.keys((q.content as { mixUpText: object }).mixUpText)[0];
