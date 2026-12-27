@@ -5,6 +5,7 @@ import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
 import { Alert, Page, SecondaryButton } from "@/components/ui";
 import { getDb } from "@/db/client";
+import { correctedLater } from "@/i18n/parent/evidence";
 import type { Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
@@ -189,6 +190,11 @@ async function Report({
         {getConfig().intelligentHome && r.metBefore > 0 && (
           <p className="text-sm text-zinc-700" data-testid="met-before">
             {t.metBefore(r.metBefore, name)}
+          </p>
+        )}
+        {r.corrected.length > 0 && (
+          <p className="text-sm text-zinc-700" data-testid="corrected-later">
+            {correctedLater(r.corrected.length, language)}
           </p>
         )}
       </section>

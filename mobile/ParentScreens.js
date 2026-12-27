@@ -772,6 +772,7 @@ export function TestReport({ d }) {
         </T>
         <T kind="small">{r.guide}</T>
         {d.metBefore > 0 && <T kind="small">{r.metBefore(d.metBefore, n)}</T>}
+        {d.corrected ? <T kind="small">{d.corrected}</T> : null}
       </Card>
       {d.exam ? (
         <Card title={d.exam.about}>

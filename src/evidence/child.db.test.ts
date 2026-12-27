@@ -103,7 +103,14 @@ afterAll(() => db.$disconnect());
 let made = 0;
 const family = () => makeFamily(db, `evidence-${++made}@example.test`, "Neo");
 
-type Q = { right?: boolean; hint?: boolean; example?: boolean; objective?: number };
+type Q = {
+  right?: boolean;
+  hint?: boolean;
+  example?: boolean;
+  objective?: number;
+  /** How hard it was; not given: the records do not say. */
+  level?: number;
+};
 let prompt = 0;
 /** One round of everyday practice, a question a minute, each one new. */
 async function round(childId: string, at: Date, qs: Q[], plan: object = { allowDraft: true }) {
@@ -123,7 +130,7 @@ async function round(childId: string, at: Date, qs: Q[], plan: object = { allowD
       objectiveId: practisable[q.objective ?? 0].id,
       questionId: practisable[q.objective ?? 0].questions[0].id,
       questionIndex: i,
-      shown: { prompt: `Question ${++prompt}` },
+      shown: { prompt: `Question ${++prompt}`, ...(q.level && { level: q.level }) },
       answerGiven: "1",
       isCorrect: q.right ?? true,
       hintShown: q.hint ?? false,
@@ -599,6 +606,161 @@ describe("what is said", () => {
       expect(
         await spoil((id) => db.attempt.updateMany({ ...mine(id), data: { questionId: held.id } })),
       ).toEqual(nothing);
+    });
+
+    describe("a question had a mistake (E05, E06)", () => {
+      /** A question under an id from the list of corrections, never asked again. */
+      const questionAs = async (authoredKey: string) => {
+        const old = await db.question.findUnique({ where: { authoredKey } });
+        if (old) return old.id;
+        const like = await db.question.findFirstOrThrow({
+          where: { source: "authored" },
+          omit: { id: true, createdAt: true, updatedAt: true },
+        });
+        const made = await db.question.create({
+          data: {
+            ...(like as Prisma.QuestionUncheckedCreateInput),
+            authoredKey,
+            objectiveId: practisable[0].id,
+            status: "retired",
+          },
+        });
+        return made.id;
+      };
+      const MARKING = "NST-G5-T4-03-04-Q1";
+      const LABEL = "NST-G6-T2-03-02-Q2";
+      /** From now on this round was on that question. */
+      const wasOn = async (session: string, key: string) =>
+        db.attempt.updateMany({
+          where: { practiceSessionId: session },
+          data: { questionId: await questionAs(key), misconceptionCode: "SOME_MIX_UP" },
+        });
+      const marks = (childId: string) =>
+        db.attempt.findMany({ where: { learnerProfileId: childId }, orderBy: { id: "asc" } });
+      const parentSees = async (f: { parentId: string; childId: string }) => {
+        const p = await parentProgress(db, f.parentId, f.childId, o());
+        return { ...countedOf(p.work), facts: p.facts };
+      };
+
+      it("wrong by a wrong key: no difficulty, not counted, and every stored mark stays", async () => {
+        const on = async (key: string | null) => {
+          const f = await family();
+          for (const day of [6, 4, 2]) {
+            const id = await round(f.childId, ago(day), wrong(5));
+            if (key) await wasOn(id, key);
+          }
+          await stored(f.childId, { level: "getting_started", needsPractice: true });
+          const before = await marks(f.childId);
+          const said = {
+            ...(await read(f.childId)),
+            parent: await parentSees(f),
+            to: await toParent(f),
+          };
+          expect(await marks(f.childId)).toEqual(before);
+          expect((await db.mastery.findFirstOrThrow()).needsPractice).toBe(true);
+          await db.learnerProfile.deleteMany({ where: { id: f.childId } });
+          return said;
+        };
+        const usual = await on(null);
+        expect(usual.difficulty).toBe("established");
+        expect(usual.to).toEqual([1, 1]);
+        const gone = await on(MARKING);
+        expect(gone).toMatchObject({
+          level: "getting_started",
+          sessions: 1,
+          difficulty: "cannot_tell",
+        });
+        expect(gone.to).toEqual([0, 0]);
+        expect(gone.parent).toMatchObject({
+          own: { right: 0, of: 0 },
+          helped: { right: 0, of: 0 },
+          kinds: { unsure: 0 },
+          leftOut: 15,
+        });
+        // Still told as work that was done; never as "not right", and not as "right" either.
+        expect(gone.parent.facts).toMatchObject({ stuck: [], right: [] });
+        expect(gone.parent.facts!.worked.topics[0].questions).toBeGreaterThan(0);
+        // Only the name of the mistake was wrong: the marks count as they always did.
+        const label = await on(LABEL);
+        expect({ ...label, parent: null }).toEqual({ ...usual, parent: null });
+        expect(label.parent.own).toEqual(usual.parent.own);
+      });
+
+      it("right by a wrong key: never Strong from it", async () => {
+        const f = await family();
+        for (const day of [6, 4, 2])
+          await wasOn(await round(f.childId, ago(day), right(5)), MARKING);
+        await stored(f.childId);
+        expect(await read(f.childId)).toEqual({
+          level: "getting_started",
+          sessions: 1,
+          difficulty: "not_established",
+        });
+        expect([...(await ownAnswerIds(db, f.childId))]).toEqual([]);
+      });
+
+      it("a child who can do it is not held back by our mistake", async () => {
+        const f = await family();
+        const well = right(5).map((q) => ({ ...q, level: TOP_LEVEL }));
+        for (const day of [9, 7, 5]) await round(f.childId, ago(day), well);
+        for (const day of [3, 1]) await wasOn(await round(f.childId, ago(day), wrong(5)), MARKING);
+        await stored(f.childId, { level: "getting_started", needsPractice: true });
+        expect(await read(f.childId)).toEqual({
+          level: "strong",
+          sessions: 3,
+          difficulty: "not_established",
+        });
+        expect(await toParent(f)).toEqual([0, 0]);
+        // Where the records do not say how hard the work was, that is not made up.
+        for (const a of await db.attempt.findMany({ where: { answeredAt: { lt: ago(4) } } }))
+          await db.attempt.update({
+            where: { id: a.id },
+            data: { shown: { prompt: `Old ${++prompt}` } },
+          });
+        expect((await read(f.childId)).level).not.toBe("strong");
+      });
+
+      it("a try after help on it is not told as right, and the answer is one, not two", async () => {
+        const f = await family();
+        const id = await round(f.childId, ago(2), wrong(1));
+        const a = await db.attempt.findFirstOrThrow({ where: { practiceSessionId: id } });
+        await db.helpTry.create({
+          data: {
+            attemptId: a.id,
+            learnerProfileId: f.childId,
+            step: "again",
+            help: "hint",
+            shown: a.shown as Prisma.InputJsonValue,
+            questionId: a.questionId,
+            answerGiven: "1",
+            isCorrect: true,
+            answeredAt: new Date(+a.answeredAt + 1000),
+          },
+        });
+        const counts = async () => {
+          const { after, leftOut = 0, own, helped } = await parentSees(f);
+          return { after, leftOut, all: own.of + helped.of };
+        };
+        expect(await counts()).toEqual({ after: 1, leftOut: 0, all: 1 });
+        await wasOn(id, MARKING);
+        expect(await counts()).toEqual({ after: 0, leftOut: 1, all: 0 });
+      });
+
+      it("the question kept with the answer is not the one it points to: not known", async () => {
+        const f = await family();
+        const id = await round(f.childId, ago(2), right(1));
+        const shown = { prompt: `Tap ${++prompt}`, authoredKey: "NST-G5-T1-01-01-Q1" };
+        await db.attempt.updateMany({ where: { practiceSessionId: id }, data: { shown } });
+        expect(await classes(f.childId)).toEqual(["not_known"]);
+        // And where the kept name is a corrected one, the mark is out, whatever it points to.
+        await db.attempt.updateMany({
+          where: { practiceSessionId: id },
+          data: { shown: { ...shown, authoredKey: MARKING }, questionId: null },
+        });
+        expect((await evidenceOf(db, f.childId)).map((a) => [a.withdrawn, a.correct])).toEqual([
+          [true, null],
+        ]);
+      });
     });
 
     it("own work on easier questions, and the grade's own numbers only with help: not Strong", async () => {

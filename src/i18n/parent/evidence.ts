@@ -18,6 +18,10 @@ const EN = {
     n === 1
       ? "For 1 answer we do not know if there was help, so it is under “With help or seen before”."
       : `For ${n} answers we do not know if there was help, so they are under “With help or seen before”.`,
+  leftOut: (n: number) =>
+    n === 1
+      ? "1 answer is not counted here, because we found a mistake in the question. The mark your child saw then has not changed."
+      : `${n} answers are not counted here, because we found a mistake in the questions. The marks your child saw then have not changed.`,
   transfer: "In a new kind of task: Wraggies cannot see this yet.",
   school: "School results: Wraggies has none.",
   changed: {
@@ -33,6 +37,10 @@ const AF: typeof EN = {
     n === 1
       ? "By 1 antwoord weet ons nie of daar hulp was nie, so dit is onder “Met hulp of voorheen gesien”."
       : `By ${n} antwoorde weet ons nie of daar hulp was nie, so hulle is onder “Met hulp of voorheen gesien”.`,
+  leftOut: (n) =>
+    n === 1
+      ? "1 antwoord tel nie hier nie, want ons het 'n fout in die vraag gekry. Die punt wat jou kind toe gesien het, het nie verander nie."
+      : `${n} antwoorde tel nie hier nie, want ons het foute in die vrae gekry. Die punte wat jou kind toe gesien het, het nie verander nie.`,
   transfer: "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie.",
   school: "Skoolpunte: Wraggies het geen nie.",
   changed: {
@@ -52,11 +60,12 @@ export const taughtLine = ({ right, of }: Count, language: ParentLanguage) =>
  */
 export type EvidenceLines = { shown: string[]; folded: string[] };
 export function evidenceLines(
-  c: Pick<Tally, "own" | "helped" | "kinds"> & { unmarked?: number },
+  c: Pick<Tally, "own" | "helped" | "kinds" | "leftOut"> & { unmarked?: number },
   language: ParentLanguage,
 ): EvidenceLines {
-  if (c.own.of + c.helped.of + (c.unmarked ?? 0) === 0) return { shown: [], folded: [] };
   const w = wordsIn(language);
+  const leftOut = c.leftOut ? [w.leftOut(c.leftOut)] : [];
+  if (c.own.of + c.helped.of + (c.unmarked ?? 0) === 0) return { shown: leftOut, folded: [] };
   const { taught, later, unsure } = c.kinds;
   return {
     shown: [
@@ -66,11 +75,18 @@ export function evidenceLines(
     folded: [
       ...(later.of > 0 ? [w.laterMeans] : []),
       ...(unsure > 0 ? [w.unsure(unsure)] : []),
+      ...leftOut,
       w.transfer,
       w.school,
     ],
   };
 }
+
+/** On one test: a mistake was found in some of its questions later. The mark stays as it was. */
+export const correctedLater = (n: number, language: ParentLanguage) =>
+  language === "af"
+    ? `Ons het later 'n fout gekry in ${n === 1 ? "1 vraag" : `${n} vrae`} van hierdie toets. Die punt bly soos dit was, maar ons gebruik ${n === 1 ? "daardie vraag" : "daardie vrae"} nie om te besluit wat jou kind nou nodig het nie.`
+    : `We later found a mistake in ${n === 1 ? "1 question" : `${n} questions`} of this test. The mark stays as it was, but we do not use ${n === 1 ? "that question" : "those questions"} to decide what your child needs now.`;
 
 /** One dated line, for a child whose older answers were told as "alone" before (child.ts). */
 export const countedChange = (language: ParentLanguage) => wordsIn(language).changed;

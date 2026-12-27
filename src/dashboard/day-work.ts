@@ -13,16 +13,21 @@ export const count = (xs: readonly Answer[]): Count => ({
   of: xs.length,
 });
 /** Questions, as in the bars: another try after help is not one more question (day-work.ts). */
-export const tally = (xs: readonly Answer[]): Tally => ({
-  own: count(xs.filter((x) => x.own && !x.again)),
-  helped: count(xs.filter((x) => !x.own && !x.again)),
-  after: xs.filter((x) => x.again && x.correct).length,
-  kinds: {
-    taught: count(xs.filter((x) => !x.again && x.how === "after_teaching")),
-    later: count(xs.filter((x) => !x.again && x.own && x.how === "after_break")),
-    unsure: xs.filter((x) => !x.again && x.how === "not_known").length,
-  },
-});
+export const tally = (all: readonly Answer[]): Tally => {
+  const xs = all.filter((x) => !x.withdrawn);
+  const leftOut = all.filter((x) => x.withdrawn && !x.again).length;
+  return {
+    own: count(xs.filter((x) => x.own && !x.again)),
+    helped: count(xs.filter((x) => !x.own && !x.again)),
+    after: xs.filter((x) => x.again && x.correct).length,
+    kinds: {
+      taught: count(xs.filter((x) => !x.again && x.how === "after_teaching")),
+      later: count(xs.filter((x) => !x.again && x.own && x.how === "after_break")),
+      unsure: xs.filter((x) => !x.again && x.how === "not_known").length,
+    },
+    ...(leftOut > 0 && { leftOut }),
+  };
+};
 
 export type DayWork = {
   day: string;
@@ -46,6 +51,8 @@ export type DayWork = {
   laterRight: number;
   /** Counted "with help" because the records cannot tell. */
   unsure: number;
+  /** Answered, but in none of the numbers above: the question had a mistake. */
+  leftOut?: number;
 };
 type Answered = {
   at: Date;
@@ -54,6 +61,7 @@ type Answered = {
   correct: boolean | null;
   again?: true;
   how?: EvidenceClass;
+  withdrawn?: true;
 };
 
 export function workOf(answers: readonly Answered[]): DayWork[] {
@@ -77,6 +85,11 @@ export function workOf(answers: readonly Answered[]): DayWork[] {
       laterRight: 0,
       unsure: 0,
     };
+    if (a.withdrawn) {
+      if (!a.again) w.leftOut = (w.leftOut ?? 0) + 1;
+      by.set(key, w);
+      continue;
+    }
     if (a.again) {
       if (a.correct) w.after++;
     } else if (a.own) {
@@ -110,8 +123,11 @@ export type Counted = Tally & {
  * An answer that is not marked yet is neither, so it is counted apart and never looks wrong.
  */
 export function countedOf(work: readonly Omit<DayWork, "day" | "subject">[]): Counted {
-  const sum = (k: keyof Omit<DayWork, "day" | "subject">) => work.reduce((n, w) => n + w[k], 0);
+  const sum = (k: keyof Omit<DayWork, "day" | "subject">) =>
+    work.reduce((n, w) => n + (w[k] ?? 0), 0);
+  const leftOut = sum("leftOut");
   return {
+    ...(leftOut > 0 && { leftOut }),
     own: { right: sum("right"), of: sum("alone") - sum("unmarked") },
     helped: { right: sum("helpedRight"), of: sum("helped") - sum("helpedUnmarked") },
     after: sum("after"),

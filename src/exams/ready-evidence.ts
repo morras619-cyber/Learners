@@ -8,6 +8,7 @@
 import type { Db } from "@/db/client";
 import { getConfig } from "@/lib/config";
 import { progressFromOwnWork } from "@/evidence/child";
+import { correctedInTests } from "@/evidence/corrections";
 import { repeatedInTests, type OwnProgress } from "./own-work";
 
 /** Progress per objective in these topics. */
@@ -43,6 +44,12 @@ export async function progressForReady(
 
 /** Per practice test, the positions of answers that do not count towards "Ready". */
 export async function notCountedInTests(db: Db, learnerId: string, testIds: string[]) {
-  if (getConfig().intelligentHome) return repeatedInTests(db, learnerId, testIds);
+  if (getConfig().intelligentHome) {
+    const [met, corrected] = await Promise.all([
+      repeatedInTests(db, learnerId, testIds),
+      correctedInTests(db, learnerId, testIds),
+    ]);
+    return new Map(testIds.map((id) => [id, met.get(id)!.union(corrected.get(id)!.mark)]));
+  }
   return new Map<string, Set<number>>(testIds.map((id) => [id, new Set()]));
 }

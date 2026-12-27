@@ -12,6 +12,7 @@ const some = (n: number, session: string, o: Partial<A> = {}): A[] =>
     traced: true,
     unaided: true,
     session,
+    level: 3,
     ...o,
   }));
 
@@ -81,5 +82,57 @@ describe("difficulty in several rounds", () => {
     expect(difficultyIn([...hard, ...own, ...some(10, "g"), ...some(10, "h")], false)).toBe(
       "established",
     );
+  });
+
+  describe("right on easier questions does not end a difficulty with harder ones", () => {
+    const at = (level: number | null, n: number, session: string, correct = true) =>
+      some(n, session, { level, correct });
+    const hard = [...at(3, 5, "a", false), ...at(3, 5, "b", false)];
+    const says = (...more: A[][]) => difficultyIn([...hard, ...more.flat()], true);
+
+    it("easier alone: still there, however many; as hard alone: over", () => {
+      expect(says(at(1, 10, "c"), at(2, 10, "d"), at(2, 10, "e"))).toBe("established");
+      expect(says(at(1, 10, "c"), at(3, 5, "d"), at(3, 5, "e"))).toBe("not_established");
+    });
+    it("in order: right with help, then right on easier work, then on work as hard", () => {
+      const helped = at(3, 10, "c").map((a) => ({
+        ...a,
+        how: "supported" as const,
+        unaided: false,
+      }));
+      expect(says(helped)).toBe("established");
+      expect(says(helped, at(1, 10, "d"))).toBe("established");
+      expect(says(helped, at(1, 10, "d"), at(3, 10, "e"))).toBe("not_established");
+    });
+    it("a difficulty with easy work ends on easy work: the top level is never asked for", () => {
+      const easy = [...at(1, 5, "a", false), ...at(1, 5, "b", false)];
+      expect(difficultyIn([...easy, ...at(1, 5, "c"), ...at(1, 5, "d")], true)).toBe(
+        "not_established",
+      );
+      // One slip on a harder question does not raise what must be shown.
+      const slip = [...at(3, 1, "a", false), ...easy];
+      expect(difficultyIn([...slip, ...at(1, 5, "c"), ...at(1, 5, "d")], true)).toBe(
+        "not_established",
+      );
+    });
+    it("the app gives easier questions after a mistake: going wrong there too does not lower it", () => {
+      const down = [...at(3, 2, "a", false), ...at(2, 2, "a", false), ...at(1, 6, "a", false)];
+      const again = down.map((a) => ({ ...a, session: "b" }));
+      const xs = [...down, ...again, ...at(1, 10, "c", false)];
+      expect(difficultyIn([...xs, ...at(1, 10, "d"), ...at(1, 10, "e")], true)).toBe("established");
+      expect(difficultyIn([...xs, ...at(3, 10, "d")], true)).toBe("not_established");
+    });
+    it("records that do not say how hard it was: no proof for known hard work", () => {
+      expect(says(at(null, 10, "c"), at(null, 10, "d"))).toBe("established");
+      const old = [...at(null, 5, "a", false), ...at(null, 5, "b", false)];
+      expect(difficultyIn([...old, ...at(2, 10, "c")], true)).toBe("established");
+      for (const level of [3, null])
+        expect(difficultyIn([...old, ...at(level, 10, "c")], true)).toBe("not_established");
+    });
+    it("easier success never makes a difficulty either", () => {
+      expect(difficultyIn([...at(1, 10, "a"), ...at(3, 10, "b", false)], true)).toBe(
+        "not_established",
+      );
+    });
   });
 });

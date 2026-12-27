@@ -46,7 +46,7 @@ import { saDay } from "@/diagnosis/evidence";
 import { checkedTestReport, checkedTestsForParent } from "@/exams/checked-answers";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
 import { helpLessons, lessonLines } from "@/i18n/help-lessons";
-import { countedChange, evidenceLines } from "@/i18n/parent/evidence";
+import { correctedLater, countedChange, evidenceLines } from "@/i18n/parent/evidence";
 import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { waitingWords } from "@/i18n/waiting-answers";
@@ -196,7 +196,7 @@ function storyOf(
 }
 /** The questions of the bars, right and not; `after` and `note` are lines of words (story.ts). */
 const countedFor = (
-  { own, helped, after, unmarked = 0, kinds }: Tally & Partial<Counted>,
+  { own, helped, after, unmarked = 0, kinds, leftOut }: Tally & Partial<Counted>,
   language: ParentLanguage,
 ) => ({
   own,
@@ -204,7 +204,7 @@ const countedFor = (
   after: after > 0 ? storyWords(language).rightAfter(after) : null,
   note: unmarked > 0 ? storyWords(language).unmarked(unmarked) : null,
   /** What the answers can and cannot show, in words (older apps leave it out). */
-  kinds: evidenceLines({ own, helped, unmarked, kinds }, language),
+  kinds: evidenceLines({ own, helped, unmarked, kinds, leftOut }, language),
 });
 /** This week, for one child of the family; null before the first work. */
 const weekStory = (p: ParentProgress, today: string) => {
@@ -585,6 +585,8 @@ export const parentTestReport = (
       minutes: test.minutes,
       minutesTaken: test.minutesTaken,
       metBefore: r.metBefore,
+      /** A mistake was found in some of its questions later (older apps leave it out). */
+      corrected: r.corrected.length > 0 ? correctedLater(r.corrected.length, language) : null,
       perTopic: r.perTopic.map((t) => ({
         id: t.id,
         title: t.title,

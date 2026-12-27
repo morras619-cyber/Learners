@@ -200,7 +200,13 @@ export async function childProgress(
     tally(
       evidence
         .filter((a) => a.kind === "practice" && a.topicId === topicId)
-        .map((a) => ({ at: a.at, correct: a.correct === true, own: isOwn(a.how), how: a.how })),
+        .map((a) => ({
+          at: a.at,
+          correct: a.correct === true,
+          own: isOwn(a.how),
+          how: a.how,
+          ...(a.withdrawn && { withdrawn: true as const }),
+        })),
     );
 
   // Group objectives into topics, topics into subject + term.

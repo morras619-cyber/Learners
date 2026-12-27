@@ -15,6 +15,7 @@ import "@/practice/fair-draw";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import { markCounts, mixUpCounts } from "@/evidence/corrections";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { addDays, todayInSA } from "@/lib/calendar";
@@ -124,12 +125,22 @@ export async function helpTonight(
       objective: { topicId: topic.id },
       answeredAt: { gte: since },
     },
-    select: { questionId: true, isCorrect: true, misconceptionCode: true },
+    select: {
+      questionId: true,
+      isCorrect: true,
+      misconceptionCode: true,
+      answeredAt: true,
+      question: { select: { authoredKey: true } },
+    },
     orderBy: { answeredAt: "desc" },
   });
 
   // Ask at supper: wrong recently, then not seen, then the rest (templates any time).
-  const wrong = new Set(attempts.filter((a) => !a.isCorrect).map((a) => a.questionId));
+  const wrong = new Set(
+    attempts
+      .filter((a) => !a.isCorrect && markCounts(a.question?.authoredKey, a.answeredAt))
+      .map((a) => a.questionId),
+  );
   const seen = new Set(attempts.map((a) => a.questionId));
   const rank = (q: Question) => (wrong.has(q.id) ? 0 : !seen.has(q.id) ? 1 : 2);
   const ordered = [...pool]
@@ -146,7 +157,8 @@ export async function helpTonight(
   // Watch out for: the child's own mix-up (at least MIX_UP_MIN times), else a national pattern.
   const counts = new Map<string, number>();
   for (const a of attempts) {
-    if (a.misconceptionCode)
+    // Not where the question, or only the mix-up it named, was wrong (src/evidence/corrections.ts).
+    if (a.misconceptionCode && mixUpCounts(a.question?.authoredKey, a.answeredAt))
       counts.set(a.misconceptionCode, (counts.get(a.misconceptionCode) ?? 0) + 1);
   }
   const mixUpText = (code: string) => {

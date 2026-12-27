@@ -25,6 +25,7 @@ import {
   countedDifferently,
   evidenceOf,
   howsOf,
+  withdrawnIn,
   testAnswerId,
   workedBeforeCheck,
   type EvidenceAnswer,
@@ -78,10 +79,19 @@ export type Answer = {
   again?: true;
   /** What it can show (src/evidence/classes.ts); `own` is worked out from it. */
   how?: EvidenceClass;
+  /** The question had a mistake (src/evidence/corrections.ts): answered, but right or not is unknown. */
+  withdrawn?: true;
 };
 export type Count = { right: number; of: number };
 /** `after`: right on another try after help, at a question already counted in `own` or `helped`. */
-export type Tally = { own: Count; helped: Count; after: number; kinds: Kinds };
+export type Tally = {
+  own: Count;
+  helped: Count;
+  after: number;
+  kinds: Kinds;
+  /** Answered, but counted nowhere above: the question had a mistake. Absent: none. */
+  leftOut?: number;
+};
 /** What some of the same questions can show (src/evidence/classes.ts); never more questions. */
 export type Kinds = {
   /** Straight after teaching: counted in `helped`. */
@@ -283,11 +293,21 @@ const answersOf = (s: FractionsSkillBrain, hows: ReadonlyMap<string, EvidenceCla
     .map((t) => ({ at: t.at, correct: t.correct, own: false, again: true as const })),
 ];
 
+const leftOut = (a: Pick<EvidenceAnswer, "withdrawn">) =>
+  a.withdrawn ? { withdrawn: true as const } : {};
+
 /** One stored answer as the page counts it, then any other tries at it after help. */
 const asAnswers = (a: EvidenceAnswer) => {
   const about = { skill: a.skillCode, topicId: a.topicId };
   return [
-    { ...about, at: a.at, correct: a.correct === true, own: isOwn(a.how), how: a.how },
+    {
+      ...about,
+      at: a.at,
+      correct: a.correct === true,
+      own: isOwn(a.how),
+      how: a.how,
+      ...leftOut(a),
+    },
     ...a.tries.map((t) => ({ ...about, ...t, own: false, again: true as const })),
   ];
 };
@@ -391,6 +411,7 @@ export async function parentProgress(
   const drafts = { allowDraftContent: o.allowDraftContent };
   const evidence = await (o.evidence?.(child.id) ?? evidenceOf(db, child.id));
   const hows = howsOf(evidence);
+  const withdrawn = withdrawnIn(evidence);
   const [progress, learning, toCheck, planned, tested, activity, checkups, helpLessons] =
     await Promise.all([
       learningProgress(db, child, { ...drafts, evidence }),
@@ -420,7 +441,12 @@ export async function parentProgress(
   // answers outside its skills to nobody: without them "with help: no answers yet" was said of a
   // child taught for weeks, and "84 of 84 right alone" of one whose check-up went wrong.
   const sittings = evidence
-    .filter((a) => a.kind === "journey" || (a.kind === "skill" && !inBrain.has(a.skillId ?? "")))
+    .filter(
+      (a) =>
+        a.kind === "journey" ||
+        // Left out of the skill's own account (as-worded.ts), so told here that they were answered.
+        (a.kind === "skill" && (a.withdrawn || !inBrain.has(a.skillId ?? ""))),
+    )
     .flatMap(asAnswers);
   const inTests = await testAnswers(db, child.id);
 
@@ -434,6 +460,7 @@ export async function parentProgress(
         ...drafts,
         now,
         hows,
+        withdrawn,
         tests: tested.tests.flatMap((t) =>
           t.completedAt ? [{ id: t.id, at: t.completedAt }] : [],
         ),
@@ -785,8 +812,9 @@ export async function parentProgress(
     work: workOf([
       ...subjects.flatMap((x) => x.answers.map((a) => ({ ...a, subject: x.code }))),
       ...inTests.map(({ testId, index, ...a }) => {
-        const how = hows.get(testAnswerId(testId, index)) ?? "not_known";
-        return { ...a, own: isOwn(how), how };
+        const id = testAnswerId(testId, index);
+        const how = hows.get(id) ?? "not_known";
+        return { ...a, own: isOwn(how), how, ...leftOut({ withdrawn: withdrawn.has(id) }) };
       }),
     ]),
     helpLessons,

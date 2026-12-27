@@ -46,7 +46,7 @@ export const mostlyNotRight = (right: number, of: number) => of - right > right;
 type Row = {
   topicId: string;
   at: Date;
-  /** Null: a written answer nobody has marked yet. */
+  /** Null: a written answer nobody has marked yet, or a question that had a mistake. */
   right: boolean | null;
   helped: boolean;
   /** The child's own new work: no hint or example before it, not straight after teaching. */
@@ -119,9 +119,12 @@ export async function factsFor(
     tests: { id: string; at: Date }[];
     /** The class of each answer (howsOf, src/evidence/child.ts). */
     hows: ReadonlyMap<string, EvidenceClass>;
+    /** Answers to a question that had a mistake (withdrawnIn): done, but neither right nor not. */
+    withdrawn?: ReadonlySet<string>;
   },
 ): Promise<Facts | null> {
   const own = (id: string) => isOwn(o.hows.get(id) ?? "not_known");
+  const gone = (id: string) => o.withdrawn?.has(id) ?? false;
   const [attempts, sessions, tests] = await Promise.all([
     db.attempt.findMany({
       where: { learnerProfileId: childId },
@@ -147,7 +150,10 @@ export async function factsFor(
           ? r.answers.map((a) => ({
               topicId: a.topicId,
               at,
-              right: a.marksAwarded === null ? null : a.correct === true,
+              right:
+                a.marksAwarded === null || gone(testAnswerId(id, a.index))
+                  ? null
+                  : a.correct === true,
               helped: false,
               own: own(testAnswerId(id, a.index)),
               checkup: false,
@@ -162,7 +168,7 @@ export async function factsFor(
       topicId:
         a.practiceSession.kind === "checkup" ? a.practiceSession.topicId : a.objective.topicId,
       at: a.answeredAt,
-      right: a.isCorrect,
+      right: gone(a.id) ? null : a.isCorrect,
       helped: a.helpTries.some((t) => t.isCorrect && !t.gaveUp),
       own: own(a.id),
       checkup: a.practiceSession.kind === "checkup",

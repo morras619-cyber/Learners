@@ -24,7 +24,8 @@ export type WorkBars = { kind: "week" | "month"; bars: WorkBar[] };
 
 const barOf = (work: readonly DayWork[], from: string, to: string, today: string): WorkBar => {
   const mine = work.filter((w) => w.day >= from && w.day <= to);
-  const sum = (k: keyof Omit<DayWork, "day" | "subject">) => mine.reduce((n, w) => n + w[k], 0);
+  const sum = (k: keyof Omit<DayWork, "day" | "subject">) =>
+    mine.reduce((n, w) => n + (w[k] ?? 0), 0);
   return {
     from,
     to,
@@ -38,6 +39,7 @@ const barOf = (work: readonly DayWork[], from: string, to: string, today: string
     taught: sum("taught"),
     taughtRight: sum("taughtRight"),
     later: sum("later"),
+    leftOut: sum("leftOut"),
     laterRight: sum("laterRight"),
     unsure: sum("unsure"),
     ahead: from > today,

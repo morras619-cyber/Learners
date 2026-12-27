@@ -8,7 +8,13 @@ import "server-only";
 import type { Db } from "@/db/client";
 import { visibleStatuses } from "@/curriculum/status";
 import { asWorded } from "@/evidence/as-worded";
-import { evidenceOf, howsOf, workedBeforeCheck, type EvidenceAnswer } from "@/evidence/child";
+import {
+  evidenceOf,
+  howsOf,
+  withdrawnIn,
+  workedBeforeCheck,
+  type EvidenceAnswer,
+} from "@/evidence/child";
 import { boxInAfrikaans, type BoxSkill } from "@/learning/engine/parent-box-af";
 import { parentJourneyBoxes } from "@/learning/engine/parent-boxes";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
@@ -53,7 +59,10 @@ export async function learningPageData(
   });
   const evidence = o.evidence ?? (await evidenceOf(db, child.id));
   const hows = howsOf(evidence);
-  const topics = brain.map((t) => ({ ...t, skills: t.skills.map((s) => asWorded(s, hows)) }));
+  const topics = brain.map((t) => ({
+    ...t,
+    skills: t.skills.map((s) => asWorded(s, hows, withdrawnIn(evidence))),
+  }));
   const all = topics.flatMap((t) => t.skills);
   const workedBefore = await workedBeforeCheck(
     db,

@@ -9,7 +9,12 @@ import type { EvidenceClass } from "./classes";
 const NOW = new Date("2027-03-17T10:00:00Z");
 const CATEGORIES = ["conceptual", "procedural", "application"] as const;
 /** Four answers a day on three days: right or not, and what each can show. */
-function skill(right: (i: number) => boolean, how: (i: number) => EvidenceClass) {
+function skill(
+  right: (i: number) => boolean,
+  how: (i: number) => EvidenceClass,
+  /** Answers to a question that had a mistake. */
+  withdrawn: (i: number) => boolean = () => false,
+) {
   const answers = Array.from({ length: 12 }, (_, i) => ({
     attemptId: `a${i}`,
     at: new Date(NOW.getTime() - (3 - Math.floor(i / 4)) * 86_400_000 + i * 60_000),
@@ -36,7 +41,9 @@ function skill(right: (i: number) => boolean, how: (i: number) => EvidenceClass)
     childNameAf: "S",
     input: { history, familiar, now: NOW },
   } satisfies FractionsSkillBrain;
-  return { brain, said: asWorded(brain, new Map(answers.map((a, i) => [a.attemptId, how(i)]))) };
+  const hows = new Map(answers.map((a, i) => [a.attemptId, how(i)]));
+  const gone = new Set(answers.flatMap((a, i) => (withdrawn(i) ? [a.attemptId] : [])));
+  return { brain, said: asWorded(brain, hows, gone) };
 }
 
 describe("what is said of a skill the Brain follows", () => {
@@ -74,6 +81,32 @@ describe("what is said of a skill the Brain follows", () => {
     );
     expect(brain.understanding.level).toBe("getting_it");
     expect(said.understanding.level).toBe("getting_it");
+  });
+});
+
+describe("answers to a question that had a mistake (#117, WP01, E05)", () => {
+  it("wrong by a wrong key: no pattern of mistakes is said of the child", () => {
+    const wrong = (i: number) => i % 4 === 0;
+    const { brain, said } = skill(
+      wrong,
+      () => "own",
+      (i) => !wrong(i),
+    );
+    expect(brain.understanding.pattern).toBe("pattern");
+    expect(said.understanding.pattern).not.toBe("pattern");
+    expect(said.input.history.answers).toHaveLength(3);
+    expect(said.input.familiar).toHaveLength(3);
+    // The Brain itself, and what it read, are untouched.
+    expect(brain.input.history.answers).toHaveLength(12);
+  });
+  it("right by a wrong key: “alone” is not said from them", () => {
+    const { brain, said } = skill(
+      () => true,
+      () => "own",
+      (i) => i > 0,
+    );
+    expect(brain.understanding.level).toBe("can_do_alone");
+    expect(said.understanding.level).toBe("not_enough_evidence");
   });
 });
 
