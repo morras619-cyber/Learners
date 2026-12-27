@@ -10,6 +10,7 @@ const row = (topicId: string, day: string, right: boolean | null, o: object = {}
   at: new Date(`${day}T08:00:00Z`),
   right,
   helped: false,
+  own: true,
   checkup: false,
   ...o,
 });
@@ -39,6 +40,8 @@ describe("facts for a parent while nothing is shown alone yet", () => {
         row("b", "2027-03-04", false),
         row("c", "2027-03-04", null),
         row("d", "2027-03-04", true, { helped: false }),
+        // Right after a hint: not "right at first", and never "not right" (REV1-F).
+        row("e", "2027-03-04", true, { own: false }),
       ],
       ["b", "b", "a"],
       NOW,
@@ -50,7 +53,7 @@ describe("facts for a parent while nothing is shown alone yet", () => {
     // All right at first is told too; never a topic whose only answer nobody marked yet.
     expect(f.right).toEqual([{ topicId: "d", of: 1 }]);
     // The unmarked answer was done, but it is neither right nor "not right".
-    expect(f.worked.more).toBe(2);
+    expect(f.worked.more).toBe(3);
     expect(f.lessons).toEqual([
       { topicId: "b", times: 2 },
       { topicId: "a", times: 1 },

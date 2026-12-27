@@ -163,6 +163,11 @@ function sampleParent() {
     if (!c) throw Error("not_found");
     return c;
   };
+  /** The website's own lines (src/i18n/parent/evidence.ts; phone-words.test.ts keeps them equal). */
+  const kindsOf = (w) => [
+    w(["In a new kind of task: Wraggies cannot see this yet.", "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie."]),
+    w(["School results: Wraggies has none.", "Skoolpunte: Wraggies het geen nie."]),
+  ];
   const sum = (rows) =>
     rows.reduce(
       (t, [, r, n, hr, hn]) => ({
@@ -172,6 +177,7 @@ function sampleParent() {
       }),
       { own: { right: 0, of: 0 }, helped: { right: 0, of: 0 }, after: null, note: null },
     );
+  const withKinds = (t, w) => ({ ...t, kinds: { shown: [], folded: t.own.of + t.helped.of > 0 ? kindsOf(w) : [] } });
   const isNeo = (c) => c.id === "sample-neo";
   const isLwazi = (c) => c.id === "sample-lwazi";
   /** Neo's topics between two days (everything when no first day is given). */
@@ -410,7 +416,7 @@ function sampleParent() {
       taught: mine.length,
       helpLessons: null,
       topics: items.map((x) => ({ id: x.id, title: x.title, official: null, subject: w(SUBJECTS[x.code]) })),
-      answers: sum(items.flatMap((x) => x.rows)),
+      answers: withKinds(sum(items.flatMap((x) => x.rows)), w),
       story: story(c, w, month ? weeksOf(from, to) : weekOf(from, w), "", now),
       improved: improved(c, w, from, to),
       lessons: mine,
@@ -461,6 +467,7 @@ function sampleParent() {
           alsoAsked: alsoAsked(c, w).map(({ kind, title }) => ({ kind, title })),
         },
       })),
+      changed: null,
       coming: [readyCard(w)],
       reminders: events(w, 8).slice(0, 1),
     }),
@@ -518,15 +525,16 @@ function sampleParent() {
                 steps: !!x.steps,
                 slippedSince: x.steps?.slippedSince ?? null,
                 notYetLater: x.steps?.notYetLater ?? null,
-                answers: sum(x.rows),
+                answers: withKinds(sum(x.rows), w),
               })),
           })),
-        answers: sum(items.flatMap((x) => x.rows)),
+        answers: withKinds(sum(items.flatMap((x) => x.rows)), w),
         answer: answer(c, w),
         story: story(c, w, weekOf("2027-03-01", w), w(THIS_WEEK), true),
         next: nextFor(c, w),
         youCan: youCan(c, w),
         alsoAsked: alsoAsked(c, w),
+        changed: null,
         coming: isNeo(c) ? [readyCard(w)] : [],
         helpLessons: null,
         lessons: lessons(c, w, from, null, subject),
@@ -698,6 +706,7 @@ function sampleParent() {
         mixUps: [],
         onPaper: [],
         missingTopics: [],
+        corrected: null,
         exam: null,
         answers,
       };
@@ -721,6 +730,7 @@ function sampleParent() {
           check: { got: 6, of: 10, waiting: 0 },
           rehearsal: null,
           metBefore: 0,
+          notAlone: 0,
         },
         help: {
           topic: w(["Decimal fractions", "Desimale breuke"]),

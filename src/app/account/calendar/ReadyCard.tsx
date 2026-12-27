@@ -103,6 +103,9 @@ export function ReadyCard({
           {t.metBefore(card.dressRehearsal.metBefore, card.child.nickname)}
         </p>
       )}
+      {full && !!card.dressRehearsal?.notAlone && (
+        <p className="text-base text-zinc-700">{t.notAlone(card.dressRehearsal.notAlone)}</p>
+      )}
       {full && card.shortOfDays && (
         <p className="text-base">
           {t.short}{" "}

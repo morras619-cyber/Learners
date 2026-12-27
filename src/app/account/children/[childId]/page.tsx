@@ -21,6 +21,8 @@ import { homeworkParentFor } from "@/i18n/homework-parent";
 import { parentWords } from "@/i18n/parent";
 import { childProgress } from "@/dashboard/dashboard";
 import { parentProgress } from "@/dashboard/parent-progress";
+import { evidenceReader } from "@/evidence/child";
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { officialName, parentTopicName } from "@/i18n/topic-names-for-parents";
 import { classTopicsForLearner, learnerOptions } from "@/curriculum/browse";
 import { todayInSA } from "@/lib/calendar";
@@ -38,6 +40,7 @@ import { calmWords } from "./progress/calm-words";
 import { Fold } from "./progress/Fold";
 import {
   asksParent,
+  CountedChange,
   card,
   InThePlan,
   NextLine,
@@ -71,9 +74,11 @@ async function Progress({ params, searchParams }: Props) {
   const w = parentWords(language);
   const t = w.child;
   // Only this parent's own children; anything else is "not found".
+  const evidence = evidenceReader(db);
   const p = await childProgress(getDb(), parent.userId, childId, {
     language,
     allowDraftContent,
+    evidence,
   }).catch((e) => {
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
@@ -192,6 +197,7 @@ async function Progress({ params, searchParams }: Props) {
       language,
       allowDraftContent,
       teachingEngine,
+      evidence,
     }).catch((error) => {
       logServerError(error, { event: "child_page_learning" });
       return null;
@@ -397,6 +403,11 @@ async function Progress({ params, searchParams }: Props) {
                             ★ Mastery challenge done
                           </span>
                         )}
+                        {evidenceLines(topic.answers, "en").shown.map((x) => (
+                          <span key={x} className="block text-sm text-zinc-700">
+                            {x}
+                          </span>
+                        ))}
                       </span>
                       <span
                         className={`shrink-0 rounded-full px-3 py-1 text-sm font-semibold ${LEVEL_STYLES[topic.level] ?? ""}`}
@@ -410,6 +421,7 @@ async function Progress({ params, searchParams }: Props) {
             ))}
           </div>
         ))}
+        <CountedChange on={p.recounted} language="en" />
         <details className="text-sm text-zinc-700">
           <summary className="min-h-12 cursor-pointer py-3 font-semibold">
             What do these labels mean?

@@ -11,6 +11,7 @@
  * mixes topics and has a clock. So a difference is a reason to look, never a cause.
  */
 import type { Db } from "@/db/client";
+import { correctedInTests } from "@/evidence/corrections";
 import { repeatedInTests } from "@/exams/own-work";
 import { todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
@@ -60,14 +61,16 @@ export async function testAnswersBesideBrain(
       },
     },
   });
-  const met = await repeatedInTests(
-    db,
-    child.id,
-    tests.map((t) => t.id),
-  );
+  const ids = tests.map((t) => t.id);
+  const [met, corrected] = await Promise.all([
+    repeatedInTests(db, child.id, ids),
+    correctedInTests(db, child.id, ids),
+  ]);
   const byTopic = new Map<string, TestBesideBrain & { on: Set<string> }>();
   for (const t of tests)
     for (const a of t.answers) {
+      // The question had a mistake: its mark says nothing about the child (#117, WP01).
+      if (corrected.get(t.id)?.mark.has(a.questionIndex)) continue;
       const row = byTopic.get(a.topicId) ?? {
         topicId: a.topicId,
         right: 0,

@@ -691,3 +691,36 @@ test("the two languages have the same words, part by part", () => {
   assert.deepEqual(keys(WORDS[0]).sort(), keys(WORDS[1]).sort());
   assert.ok(lwazi && zanele);
 });
+
+test("under the bars at most two lines; the rest and the dated change stand behind a fold", async () => {
+  const source = sampleParent();
+  const kinds = { shown: ["Straight after a lesson: 14 of 16 right."], folded: ["School results: none."] };
+  const changed = { title: "Why some numbers are lower now", text: "Since 27 December 2026." };
+  const load = async (name, p) => {
+    const d = await source.load(name, p);
+    if (name === "progress") d.answers = { ...d.answers, own: { right: 0, of: 4 }, kinds };
+    return { ...d, changed };
+  };
+  const args = { childId: neo.id ?? neo, language: "en" };
+  const d = v.CHECKS.progress(await load("progress", args));
+  const home = await open({ source: { load } });
+  assert.ok(home.text().includes(changed.title));
+  assert.ok(!home.text().includes(changed.text), "folded");
+  const w = WORDS[0];
+  await home.tap(w.progress.open("Neo"));
+  await home.tap(w.overview.detail);
+  assert.ok(home.text().includes(kinds.shown[0]), home.text());
+  assert.ok(!home.text().includes(kinds.folded[0]), "folded");
+  await home.tap(w.progress.how);
+  assert.ok(home.text().includes(kinds.folded[0]));
+  await home.close();
+  // An older server sends neither; words of the wrong shape are refused.
+  const older = { ...d.answers };
+  delete older.kinds;
+  assert.ok(v.CHECKS.progress({ ...d, answers: older, changed: undefined }));
+  for (const wrong of [
+    { ...d, answers: { ...d.answers, kinds: ["a line"] } },
+    { ...d, changed: { title: "Why" } },
+  ])
+    assert.throws(() => v.CHECKS.progress(wrong), /invalid_response/);
+});

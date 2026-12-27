@@ -109,7 +109,14 @@ async function practise(
     for (const d of days) {
       const at = new Date(Date.now() - d * day + n * 3_600_000);
       const s = await db.practiceSession.create({
-        data: { learnerProfileId: learnerId, topicId, startedAt: at, completedAt: at },
+        // A round of today keeps `allowDraft` in its plan; without it help was not recorded yet.
+        data: {
+          learnerProfileId: learnerId,
+          topicId,
+          startedAt: at,
+          completedAt: at,
+          plan: { allowDraft: true },
+        },
       });
       await db.attempt.createMany({
         data: [0, 1, 2, 3, 4].map((i) => ({
@@ -118,7 +125,8 @@ async function practise(
           objectiveId: o.id,
           questionId: o.questions[0].id,
           questionIndex: i,
-          shown: { prompt: repeat ? "The same one" : `Question ${d}-${i}` },
+          // The top level, as a round keeps it with each answer.
+          shown: { prompt: repeat ? "The same one" : `Question ${d}-${i}`, level: 3 },
           answerGiven: "1",
           isCorrect: i < right,
           hintShown: hint,
@@ -163,7 +171,7 @@ describe("My Progress", () => {
     ["one good sitting is not enough", [1], {}, ["unknown"]],
     ["two sessions, mostly wrong", [4, 1], { right: 1 }, ["learning"]],
     ["the same question over and over", [4, 1], { repeat: true }, ["unknown"]],
-    ["only answers with a hint", [4, 1], { hint: true }, []],
+    ["only answers with a hint: done, and not known yet", [4, 1], { hint: true }, ["unknown"]],
   ])("%s", async (_, days, opts, expected) => {
     const f = await child(5);
     const topic = await aTopic();

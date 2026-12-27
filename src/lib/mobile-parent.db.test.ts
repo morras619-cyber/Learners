@@ -62,6 +62,7 @@ import * as weekRoute from "@/app/api/mobile/v1/parent/children/[childId]/week/r
 import * as readyRoute from "@/app/api/mobile/v1/parent/events/[eventId]/ready/route";
 import * as homeRoute from "@/app/api/mobile/v1/parent/home/route";
 import { countedOf, type Counted } from "@/dashboard/day-work";
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { parentWeek } from "@/dashboard/parent-week";
 import { seedCurriculum } from "@/db/seed";
@@ -139,7 +140,12 @@ const tallyAt = (at: string) => ({
   [`${at}.helped`]: "of right",
 });
 /** The same with one line about written answers that are not marked yet. */
-const countedAt = (at: string) => ({ ...tallyAt(at), [at]: "after helped note own" });
+const countedAt = (at: string) => ({
+  ...tallyAt(at),
+  [at]: "after helped kinds note own",
+  // What the answers can and cannot show, in words.
+  [`${at}.kinds`]: "folded shown",
+});
 /** The bars and what went well or needed help: counts, and the website's own words. */
 const storyAt = (at: string) => ({
   [`${at}.story`]: "bars key named none questions soFar title",
@@ -164,7 +170,9 @@ const learntAt = (at: string) => ({
 const PERIOD =
   "after alsoAsked answers before child from games helpLessons improved journeys kind language lessons minutes next sessions showsDraft story taught tests to toldElsewhere topics version youCan";
 const KEYS: Record<string, string | string[]> = {
-  home: "children coming reminders showsDraft today version",
+  home: "changed children coming reminders showsDraft today version",
+  "home.changed": "text title",
+  "progress.changed": "text title",
   "home.children[]": "avatarKey grade id lastActive learning locked nickname",
   "home.children[].lastActive": "day time",
   "home.children[].learning": "activity alsoAsked answer groups story youCan",
@@ -187,7 +195,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.child": "id nickname",
   "ready.event": "day id title",
   "ready.card":
-    "check childId day eventId kind metBefore ready rehearsal sentence shortOfDays subjectName title topics",
+    "check childId day eventId kind metBefore notAlone ready rehearsal sentence shortOfDays subjectName title topics",
   "ready.card.topics[]": TOPIC,
   "ready.card.check": "got of waiting",
   "ready.card.rehearsal": "got of waiting",
@@ -195,7 +203,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.help.questions[]": "answer choices question",
   "ready.help.watchOut": "kind text",
   progress:
-    "aloneBefore alsoAsked answer answers child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft story subjects tests today version youCan",
+    "aloneBefore alsoAsked answer answers changed child choices coming family filter helpLessons improved journeys language lessons moreJourneys next practised showsDraft story subjects tests today version youCan",
   "progress.answer": "facts main more",
   ...learntAt("progress"),
   "progress.family[]": KID,
@@ -227,7 +235,7 @@ const KEYS: Record<string, string | string[]> = {
   tests: "child tests today version",
   "tests.child": "id nickname",
   "tests.tests[]": "answered completed day id kind marks of subjectName time title total waiting",
-  test: "answers child completed day exam id language marks metBefore minutes minutesTaken missingTopics mixUps notKnownYet of onPaper perTopic restsOn shapedLike showsDraft subjectName time title today total version workOnNext",
+  test: "answers child completed corrected day exam id language marks metBefore minutes minutesTaken missingTopics mixUps notKnownYet of onPaper perTopic restsOn shapedLike showsDraft subjectName time title today total version workOnNext",
   "test.child": "id nickname",
   "test.exam": "about lines onPaper",
   "test.perTopic[]": "id marks notAnswered of title waiting waitingText",
@@ -558,8 +566,9 @@ describe("what the parent reads", () => {
     const now = new Date();
     const web = await parentProgress(db, f.parentId, f.childId, { ...opts(), now });
     const phone = await parentChildProgress(db, f.parentId, f.childId, { ...opts(), now });
-    const asSent = ({ unmarked, after, ...x }: Counted) => ({
+    const asSent = ({ unmarked, after, kinds, ...x }: Counted) => ({
       ...x,
+      kinds: evidenceLines({ unmarked, kinds, ...x }, "en"),
       after: after ? expect.any(String) : null,
       note: unmarked ? expect.any(String) : null,
     });

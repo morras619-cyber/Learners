@@ -451,6 +451,9 @@ export function AnswerBars({ answers }) {
           )}
         </View>
       ))}
+      {(answers.kinds?.shown ?? []).map((x) => (
+        <T key={x}>{x}</T>
+      ))}
       {answers.after ? <T>{answers.after}</T> : null}
       {answers.note ? <T kind="small">{answers.note}</T> : null}
     </View>
@@ -478,9 +481,22 @@ export function Answers({ answers }) {
       <BarKey />
       <Fold label={p.how}>
         <T kind="small">{p.answersNote}</T>
+        {(answers.kinds?.folded ?? []).map((x) => (
+          <T key={x} kind="small">
+            {`\u2022 ${x}`}
+          </T>
+        ))}
       </Fold>
     </Card>
   );
+}
+/** Why some numbers are lower than before: only where one is (an older server sends nothing). */
+export function CountedChange({ of }) {
+  return of ? (
+    <Fold label={of.title}>
+      <T kind="small">{of.text}</T>
+    </Fold>
+  ) : null;
 }
 
 // ─── The messages ───

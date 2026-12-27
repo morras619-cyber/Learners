@@ -23,6 +23,7 @@ import {
   Answers,
   Bar,
   card,
+  CountedChange,
   GroupPicture,
   Item,
   linkButton,
@@ -131,6 +132,7 @@ export function ProgressDetails({
             language={p.language}
           />
         )}
+        <CountedChange on={all.recounted} language={p.language} />
         {p.improved.length > 0 && <WhatImproved improved={p.improved} none="" p={p} />}
         <Teaching
           lessons={p.lessons.slice(0, 5)}

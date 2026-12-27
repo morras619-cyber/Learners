@@ -22,6 +22,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, namesForParent, topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
+import { correctedInTests } from "@/evidence/corrections";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
@@ -1102,6 +1103,8 @@ export async function practiceTestReport(
   if (!t) return null;
   const plan = readPlan(t.plan);
   const answers = await answersOf(db, t.id);
+  // Questions with a mistake found later: every mark and total stays, nothing is concluded from them.
+  const corrected = (await correctedInTests(db, child.id, [t.id])).get(t.id)!;
   const topicIds = [
     ...new Set([
       ...plan.items.map((i) => i.topicId),
@@ -1134,7 +1137,7 @@ export async function practiceTestReport(
   // Mix-ups: the explanation written with the question (in the parent's language).
   const mixUps = new Map<string, number>();
   for (const a of answers) {
-    if (!a.misconceptionCode) continue;
+    if (!a.misconceptionCode || corrected.mixUp.has(a.index)) continue;
     const text =
       plan.items[a.index].mixUps?.[a.misconceptionCode]?.[language] ?? OTHER_MISTAKE[language];
     mixUps.set(text, (mixUps.get(text) ?? 0) + 1);
@@ -1192,10 +1195,15 @@ export async function practiceTestReport(
     blueprintId: plan.blueprint?.id ?? null,
     perTopic,
     // A practice exam concludes nothing: its marks stand, with no "work on next" from them.
-    workOnNext: (plan.paper ? [] : perTopic).filter(
-      (p) =>
-        p.answered >= 2 && p.marksChecked > 0 && p.marksAwarded / p.marksChecked < WORK_ON_BELOW,
-    ),
+    workOnNext: (plan.paper ? [] : perTopic).filter((p) => {
+      const mine = answers.filter((a) => a.topicId === p.id && !corrected.mark.has(a.index));
+      const checked = mine.filter((a) => a.marksAwarded !== null);
+      const of = checked.reduce((s, a) => s + a.marks, 0);
+      const got = checked.reduce((s, a) => s + a.marksAwarded!, 0);
+      return mine.length >= 2 && of > 0 && got / of < WORK_ON_BELOW;
+    }),
+    /** Positions of answers to a question with a mistake: shown and totalled, never concluded from. */
+    corrected: [...corrected.mark],
     // Nor "kinds of mistakes": one wrong tap in a practice exam says nothing about the child.
     mixUps: plan.paper ? [] : [...mixUps.entries()].map(([text, count]) => ({ text, count })),
     onPaper: plan.onPaper.map((x) => x[language]),

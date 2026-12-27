@@ -3,9 +3,10 @@
  * are still learning, and what we do not know yet. Never a score, a percentage or a weakness.
  *
  * It concludes nothing new. It reads two existing, cautious sources and says it in child words:
- * - Grade 6 fractions, skill by skill: the Learning Brain's own level (src/learning/brain.ts);
+ * - Grade 6 fractions, skill by skill: the Learning Brain's own level (src/learning/brain.ts), held
+ *   back where its answers came straight after teaching it cannot see (src/evidence/as-worded.ts);
  * - every other topic: the approved progress rules (mastery), from the child's own answers to
- *   questions new to them (src/exams/own-work.ts);
+ *   questions new to them, not straight after teaching (src/evidence/child.ts);
  * - a skill outside those fractions that Wraggies teaches step by step: the teaching journey's own
  *   outcome (sitting.ts finishedWord), so weeks of lessons never read "nothing to show yet".
  * "On my own" is said only when EVERY part of the topic that can be practised is there.
@@ -14,7 +15,16 @@
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
-import { ownProgress, type OwnProgress } from "@/exams/own-work";
+import { asWorded } from "@/evidence/as-worded";
+import {
+  evidenceOf,
+  howsOf,
+  unusableIn,
+  progressFromOwnWork,
+  type Difficulty,
+  type EvidenceAnswer,
+} from "@/evidence/child";
+import type { OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { finishedWord } from "@/learning/engine/sitting";
 import { historyOf, QUESTIONS_CHANGED } from "@/learning/engine/store";
@@ -55,11 +65,19 @@ export type LearningSubject = {
 
 /** One topic, from its objectives' progress. Null: not practised yet, so nothing is said. */
 export function topicState(
-  rows: readonly OwnProgress[],
+  rows: readonly (OwnProgress & {
+    difficulty?: Difficulty;
+    practised?: { answers: number };
+  })[],
   practisableObjectives: number,
 ): ProgressState | null {
+  // Difficulty seen in several rounds is known, however little was done alone (#117, WP01).
+  if (rows.some((r) => r.difficulty === "established")) return "learning";
+  // A stored difficulty the records cannot settle: neither "needs help" nor "going well".
+  if (rows.some((r) => r.difficulty === "cannot_tell")) return "unknown";
   const mine = rows.filter((r) => r.level !== "not_started");
-  if (mine.length === 0) return null;
+  // Only ever tried with help: that is no level, but it was done, so the topic is not left out.
+  if (mine.length === 0) return rows.some((r) => r.practised?.answers) ? "unknown" : null;
   if (mine.length >= practisableObjectives && mine.every((r) => r.level === "strong"))
     return "alone";
   // The existing rule for saying anything at all: at least two sessions, never one sitting.
@@ -85,15 +103,22 @@ export async function childProgress(db: Db, child: Child, opts: { allowDraftCont
 }
 
 /** Every subject of the child, with what the existing rules can say about it (may be nothing). */
-export async function learningProgress(db: Db, child: Child, opts: { allowDraftContent: boolean }) {
+export async function learningProgress(
+  db: Db,
+  child: Child,
+  /** `evidence`: this child's own, where the page has read it already. */
+  opts: { allowDraftContent: boolean; evidence?: readonly EvidenceAnswer[] },
+) {
   const options = learnerOptions(child, opts.allowDraftContent);
   const { subjects } = await subjectsForGrade(db, options);
   const lists = (
     await Promise.all(subjects.map((s) => topicsForSubject(db, s.code, options)))
   ).filter((x) => x !== null);
   const ids = lists.flatMap((l) => l.terms.flatMap((t) => t.topics.map((x) => x.id)));
+  const evidence = opts.evidence ?? (await evidenceOf(db, child.id, ids));
+  const hows = howsOf(evidence);
   const [rows, questions, brains, taught] = await Promise.all([
-    ownProgress(db, child.id, ids),
+    progressFromOwnWork(db, child.id, ids, evidence),
     db.question.findMany({
       where: practiceQuestionWhere(child, ids, opts.allowDraftContent),
       select: { objectiveId: true, objective: { select: { topicId: true } } },
@@ -112,7 +137,8 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
     const items: LearningItem[] = [];
     const topicIds = l.terms.flatMap((t) => t.topics.map((x) => x.id));
     for (const topic of l.terms.flatMap((t) => t.topics)) {
-      const skills = (brains.get(topic.id)?.skills ?? []).flatMap((s) => {
+      const skills = (brains.get(topic.id)?.skills ?? []).flatMap((brain) => {
+        const s = asWorded(brain, hows, unusableIn(evidence));
         const state = skillState(s);
         return state
           ? [{ name: child.language === "af" ? s.childNameAf : s.childName, s, state }]
@@ -143,7 +169,7 @@ export async function learningProgress(db: Db, child: Child, opts: { allowDraftC
           topicId: topic.id,
           title: topic.title,
           state,
-          needsTeaching: state === "learning" && mine.some((r) => r.needsPractice),
+          needsTeaching: state === "learning" && mine.some((r) => r.difficulty === "established"),
           skill: null,
           taught: null,
         });

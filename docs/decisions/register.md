@@ -1459,3 +1459,19 @@ they are next relied on.
 - The first set: `docs/review/read-aloud-teaching-clips.md`, 29 lines in each language, about 4 minutes
   together. The words are drafts: a teacher and a language reviewer first.
 - Not built: the button in the phone app.
+
+### FD-0102 · Fairer progress reports (WP01) on the existing preview, with conditions
+
+- Date: 27 December 2026 · Category: technical integration · Status: approved with conditions; carried out only when
+  pull request #149 says so.
+- Source: the founder in the development chat; copied to issue #150.
+- Decision (exact): "I approve content version f3ab3abdeaf8b7be0f86068eb914b5807421a40a498db17c235af6f581354a8d for our
+  existing permanent integration preview, subject to ChatGPT's final technical clearance and successful hosted
+  read-only verification." Then: "Once all applicable checks pass, proceed with deployment to our existing integration
+  environment."
+- To keep: the founder's accounts, learners, database, and the website and phone connections.
+- Not authorised: a production release, a new environment, more spending, or protected Brain functionality.
+- Still open: WP03 (#38) and WP05 (#51) keep their requirement that the check-up report and the Brain follow the same
+  evidence rule. #117 stays open. The order of the test-readiness rules is unchanged.
+- Also decided that day: one permanent `integration` environment for website and phone. No temporary website, second
+  database or other preview. Reviewed and approved work is joined there regularly.

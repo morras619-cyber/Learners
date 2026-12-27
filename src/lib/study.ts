@@ -338,14 +338,16 @@ async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
   const rows = await progressForReady(db, learnerId, topicIds);
   const out = new Map<string, { evidence: Evidence; lastPractised: string | null }>();
   for (const id of new Set(topicIds)) {
-    const mine = rows.filter((r) => r.topicId === id && r.level !== "not_started");
+    const mine = rows.filter(
+      (r) => r.topicId === id && (r.level !== "not_started" || r.needsPractice),
+    );
     if (mine.length === 0) continue;
     const last = mine
       .map((r) => r.lastPractisedAt)
       .filter((d): d is Date => d !== null)
       .sort((a, b) => b.getTime() - a.getTime())[0];
     out.set(id, {
-      // needsPractice already needs several answers over at least two sessions.
+      // needsPractice needs several answers, with wrong ones in at least two sessions.
       evidence: mine.some((r) => r.needsPractice)
         ? "difficult"
         : mine.every((r) => r.level === "strong")

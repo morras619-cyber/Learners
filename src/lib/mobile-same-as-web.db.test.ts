@@ -385,7 +385,14 @@ describe("My Progress on the phone", () => {
       for (const ago of [4, 1]) {
         const when = new Date(Date.now() - ago * 86_400_000);
         const s = await db.practiceSession.create({
-          data: { learnerProfileId: kid.id, topicId, startedAt: when, completedAt: when },
+          // A round of today keeps `allowDraft` in its plan; without it help was not recorded yet.
+          data: {
+            learnerProfileId: kid.id,
+            topicId,
+            startedAt: when,
+            completedAt: when,
+            plan: { allowDraft: true },
+          },
         });
         await db.attempt.createMany({
           data: [0, 1, 2, 3, 4].map((i) => ({
@@ -394,7 +401,8 @@ describe("My Progress on the phone", () => {
             objectiveId: o.id,
             questionId: o.questions[0].id,
             questionIndex: i,
-            shown: { prompt: `Question ${ago}-${i}` },
+            // The top level, as a round keeps it with each answer.
+            shown: { prompt: `Question ${ago}-${i}`, level: 3 },
             answerGiven: "1",
             isCorrect: true,
             answeredAt: new Date(when.getTime() + i * 60_000),
