@@ -25,8 +25,9 @@ export const POINTS: Record<Exclude<ShapeName, "circle">, [number, number][]> = 
     [145, 148],
     [55, 148],
   ],
+  // Sides of 120, 150 and 175: nobody takes two of them for the same.
   scaleneTriangle: [
-    [65, 20],
+    [79, 44],
     [190, 145],
     [15, 145],
   ],

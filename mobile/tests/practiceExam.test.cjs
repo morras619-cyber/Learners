@@ -162,7 +162,15 @@ async function examCentre(lang, more = {}, gradeNumber = 6) {
   const app = await render(
     h(
       LiveConnection,
-      { value: { api, token: "child", buddy, onExpired } },
+      {
+        value: {
+          api,
+          token: "child",
+          profile: { nickname: "Neo", gradeNumber, language: lang ? "af" : "en" },
+          buddy,
+          onExpired,
+        },
+      },
       h(LiveLearner, {
         api,
         token: "child",
@@ -540,3 +548,118 @@ test("a late 'session ended' of the child before never signs out the next child"
   assert.match(app.text(), /Who is learning\?/);
   await app.close();
 });
+
+// #105: Grades 1 to 3 have no marked test, but a coming test always has something to do.
+for (const lang of [0, 1]) {
+  const w = WORDS[lang];
+  const code = ["en", "af"][lang];
+  const coming = (more) => ({
+    exams: async () => ({
+      ...(await replies(lang).exams()),
+      canChooseTest: false,
+      coming: [
+        { eventId: "e1", title: "Quiz", day: "2027-03-05", subjectName: null, canPractise: false, ...more },
+      ],
+    }),
+  });
+
+  test(`a young child's coming test offers the short check (${code})`, async () => {
+    const { app, calls, names, bigEnough } = await examCentre(
+      lang,
+      { ...coming({ check: { offered: true, continueTestId: null }, toLearn: false }), startTest: off },
+      2,
+    );
+    assert.ok(names().includes(w.test.checkStart) && !names().includes(w.exams.toSubject));
+    assert.ok(!names().includes(w.test.start));
+    bigEnough();
+    await app.tap(w.test.checkStart);
+    assert.ok(calls.some((c) => c[0] === "startTest" && c[1] === "e1" && c[2] === "check"));
+    await app.close();
+  });
+
+  test(`with no check now it leads to the child's next step (${code})`, async () => {
+    const { app, calls, names, bigEnough } = await examCentre(
+      lang,
+      coming({ check: null, toLearn: true }),
+      2,
+    );
+    assert.ok(names().includes(w.exams.toSubject) && !names().includes(w.test.checkStart));
+    bigEnough();
+    const before = calls.filter((c) => c[0] === "next").length;
+    await app.tap(w.exams.toSubject);
+    assert.ok(calls.filter((c) => c[0] === "next").length > before, "the tutor is asked");
+    await app.close();
+  });
+
+  test(`with nothing to offer next, it opens the subjects, never the same card again (${code})`, async () => {
+    const { app, calls, names } = await examCentre(
+      lang,
+      {
+        ...coming({ check: null, toLearn: true }),
+        // The server's own reply with the daily mission off.
+        next: async () => ({
+          version: 1,
+          next: { kind: "none" },
+          board: { title: "T", line: "L", action: "Choose" },
+          skillName: null,
+          showsDraft: false,
+        }),
+        subjects: async () => ({
+          version: 1,
+          subjects: [{ code: "MATH", name: SAID[lang].subject }],
+          showsDraft: true,
+        }),
+      },
+      2,
+    );
+    await app.tap(w.exams.toSubject);
+    await app.tap("Choose");
+    assert.ok(calls.some((c) => c[0] === "subjects"), "the subjects are asked for");
+    await app.layout(); // the grid of subjects needs a width
+    assert.ok(!names().includes(w.exams.toSubject), names().join(" | "));
+    assert.ok(names().some((n) => n?.includes(SAID[lang].subject)), names().join(" | "));
+    await app.tap(SAID[lang].back);
+    assert.ok(names().includes(w.exams.toSubject));
+    await app.close();
+  });
+
+  // #95: a question taken out while the check was open.
+  test(`an answer says which screen it was given on; an older one shows the test again (${code})`, async () => {
+    let screen = 1;
+    let refused = true;
+    const { app, calls } = await examCentre(lang, {
+      ...coming({ check: { offered: true, continueTestId: "x1" }, toLearn: false }),
+      test: async (id) => ({
+        version: 1,
+        id,
+        subjectCode: "MATH",
+        title: null,
+        index: 0,
+        total: 2,
+        completed: false,
+        kind: "check",
+        showsDraft: true,
+        onPaper: [],
+        screen,
+        current: { type: "multiple_choice", prompt: "Pick", choices: ["4", "9"], visual: null },
+      }),
+      answerTest: async () => {
+        if (refused) {
+          refused = false;
+          screen = 2;
+          throw Error("not_found");
+        }
+        return { version: 1, finished: false, replayed: false };
+      },
+    });
+    await app.tap(w.test.checkContinue);
+    for (const at of [1, 2]) {
+      await app.tap("9");
+      if (app.buttons().some((b) => app.nameOf(b) === w.test.next)) await app.tap(w.test.next);
+      const sent = calls.filter((c) => c[0] === "answerTest").at(-1);
+      assert.deepEqual(sent, ["answerTest", "x1", { index: 0, answer: "1", screen: at }]);
+      assert.ok(app.text().includes("Pick"), app.text());
+    }
+    await app.close();
+  });
+}

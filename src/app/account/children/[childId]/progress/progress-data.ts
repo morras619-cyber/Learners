@@ -8,6 +8,7 @@ import { parentProgress } from "@/dashboard/parent-progress";
 import { readFilter } from "@/dashboard/progress-filter";
 import { getDb } from "@/db/client";
 import { todayInSA } from "@/lib/calendar";
+import { shownReportTerm } from "@/lib/school-days";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError, listChildren } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
@@ -32,14 +33,17 @@ export async function progressPage(params: Promise<{ childId: string }>, search:
     if (e instanceof ChildNotFoundError) notFound();
     throw e;
   });
+  const today = todayInSA();
+  const term = shownReportTerm(today);
   return {
     parentId: parent.userId,
     language,
     allowDraftContent,
     view: {
       p,
-      filter: readFilter(q, p),
-      today: todayInSA(),
+      filter: readFilter(q, p, term),
+      today,
+      term,
       family: (await listChildren(db, parent.userId)).map(({ id, nickname, avatarKey }) => ({
         id,
         nickname,

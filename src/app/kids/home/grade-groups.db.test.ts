@@ -33,6 +33,7 @@ import { homeEn } from "@/i18n/home-en";
 import { invitationLibrary } from "@/i18n/invitations";
 import { approveTopicOf } from "@/learning/engine/__fixtures__/journeys";
 import { setClassTopic } from "@/lib/class-topics";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
@@ -295,4 +296,34 @@ it.each([2, 5, 7])("switch off, Grade %i: no grade look, no library, no note", a
     expect(html).not.toMatch(/data-grades|subject-invitation|\/sketch\//);
     expect(shown(html, hooks(grade, "en"))).toEqual([]);
   }
+});
+
+describe("a coming test on the home page as it was (#105)", () => {
+  it("always leads on to My Calendar, where its buttons are; other days need no button", async () => {
+    switchTo(false);
+    const c = await child(2);
+    const { id: parentId } = await db.user.findFirstOrThrow(); // the only family here
+    const add = (kind: "test" | "sport", title: string) =>
+      createEvent(
+        db,
+        parentId,
+        c.childId,
+        {
+          kind,
+          title,
+          date: addDays(todayInSA(), 1),
+          subjectCode: kind === "test" ? "MATH" : null,
+        },
+        { allowDraftContent: true },
+      );
+    const page = async () =>
+      renderPage((HomePage() as unknown as { props: { children: never } }).props.children);
+    const way = /<a[^>]*href="\/kids\/calendar"[^>]*>(?:(?!<\/a>)[\s\S])*My calendar<\/a>/g;
+    await add("sport", "Netball");
+    const without = (await page()).match(way)?.length ?? 0;
+    await add("test", "Maths test");
+    const html = await page();
+    expect(html).toContain("Maths test");
+    expect(html.match(way)?.length ?? 0).toBe(without + 1);
+  });
 });

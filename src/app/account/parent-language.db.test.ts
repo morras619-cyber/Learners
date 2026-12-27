@@ -2,7 +2,7 @@
  * LE8.25, with a real database and made-up families: the parent's own pages in the language the
  * parent chose, remembered in one cookie. With INTELLIGENT_HOME off the cookie changes nothing.
  */
-import type { ReactElement, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -19,13 +19,13 @@ vi.mock("@/db/client", async (importOriginal) => {
 vi.mock("@/lib/session", () => ({
   requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
 }));
-/** The school dates are not switched on yet (LE5.04): a test passes them in. */
+/** The school dates shown (LE5.04, #82): a test passes in the day it is about. */
 const school = vi.hoisted(() => ({ period: null as unknown }));
-vi.mock("@/lib/day-kind", async (importOriginal) => {
-  const real = await importOriginal<typeof import("@/lib/day-kind")>();
+vi.mock("@/lib/school-days", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@/lib/school-days")>();
   return {
     ...real,
-    activeSchoolPeriod: (day: string) => school.period ?? real.activeSchoolPeriod(day),
+    shownSchoolPeriod: () => school.period,
   };
 });
 vi.mock("next/headers", () => ({
@@ -36,7 +36,7 @@ vi.mock("next/headers", () => ({
   }),
 }));
 
-import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import { asked, renderPage } from "@/app/kids/__fixtures__/render-page";
 import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -149,7 +149,7 @@ afterAll(() => db.$disconnect());
 
 /** The part of a page that waits for the request (the first child of <Page>). */
 const inside = (page: ReactNode) => {
-  const c = (page as ReactElement<{ children: ReactNode }>).props.children;
+  const c = asked(page).props.children as ReactNode;
   return renderPage(Array.isArray(c) ? c[0] : c);
 };
 const props = (extra: Record<string, string> = {}) =>
@@ -211,6 +211,8 @@ describe("The parent's own pages in the parent's language", () => {
       // The language choice names each language in itself, and a panda is a panda.
       "English",
       "Panda",
+      // The app's own name, in the header.
+      "Wraggies",
     ]).filter((x) => !/^Do\. \d+ \S+?(, \d\d:\d\d)?$/.test(x)); // "Do. 24 Des.", with or without a time: Donderdag
 
     expect(

@@ -680,15 +680,17 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
 
   it("the web practice page and the phone route read the same server function", () => {
     // The web page renders practiceView; the phone route is mobilePracticeView, which returns
-    // practiceView. Both start rounds with startPractice. If either stops doing so, this fails and
+    // practiceView. Both start rounds with startOwnPractice, which calls startPractice (#98). If either stops doing so, this fails and
     // the consumption check above must be extended to the new path.
     const page = readFileSync("src/app/kids/practice/[sessionId]/page.tsx", "utf8");
-    expect(page).toContain("practiceView(getDb(), learner.id, sessionId)");
+    expect(page).toContain("practiceView(getLearnerDb(), learner.id, sessionId)");
     const actions = readFileSync("src/app/kids/practice/actions.ts", "utf8");
-    expect(actions).toMatch(/startPractice\(getDb\(\), learner, topicId/);
+    expect(actions).toMatch(/startOwnPractice\(getLearnerDb\(\), learner, topic/);
     const phone = readFileSync("src/lib/mobile-practice.ts", "utf8");
-    expect(phone).toContain("practiceView(getDb(), auth.session.learner.id, sessionId)");
-    expect(phone).toContain("startPractice(db, learner, topicId");
+    expect(phone).toContain("practiceView(getLearnerDb(), learner.id, sessionId)");
+    expect(phone).toContain("startOwnPractice(db, learner, topicId");
+    const own = readFileSync("src/practice/todays-holds.ts", "utf8");
+    expect(own).toContain("startPractice(db, learner, topicId");
     expect(readFileSync("src/app/api/mobile/v1/practice/[sessionId]/route.ts", "utf8")).toContain(
       "mobilePracticeView",
     );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Page } from "@/components/ui";
+import { ParentPage, ParentWaiting } from "@/components/parent/ParentPage";
 import { htmlLang } from "@/i18n/languages";
 import { parentLanguage } from "@/lib/parent-language";
 import { overviewWords } from "../overview-words";
@@ -17,23 +17,15 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 async function Details({ params, searchParams }: Props) {
   const { language, view } = await progressPage(params, searchParams);
   return (
-    <Page title={overviewWords(language).detail} lang={htmlLang(language)}>
+    <ParentPage lang={htmlLang(language)}>
       <ProgressDetails {...view} />
-    </Page>
+    </ParentPage>
   );
 }
 
 export default function ProgressDetailsPage(props: Props) {
   return (
-    <Suspense
-      fallback={
-        <Page title="Wraggies">
-          <p>
-            Loading... <span lang="af-ZA">Laai tans...</span>
-          </p>
-        </Page>
-      }
-    >
+    <Suspense fallback={<ParentWaiting />}>
       <Details {...props} />
     </Suspense>
   );

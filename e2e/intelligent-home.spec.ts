@@ -25,6 +25,7 @@ async function childAtHome(page: Page, tag: string, grade = "6", afrikaans = fal
   await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
   await page.getByLabel("Grade", { exact: true }).selectOption(grade);
   if (afrikaans) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
   // Grade 7 parents choose two Creative Arts forms; the form refuses fewer.
   if (grade === "7")
     for (const name of ["Drama", "Visual Arts"])
@@ -759,6 +760,7 @@ test.describe("switch on", () => {
     await page.goto("/account/children/new");
     await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
     await page.getByLabel("Grade", { exact: true }).selectOption("5");
+    await page.getByRole("radio", { name: /^English Home Language/ }).check();
     await page.locator("label", { hasText: "Elephant" }).click();
     await page.getByLabel("PIN (4 numbers)").fill("2580");
     await page.getByLabel("Type the PIN again").fill("2580");
@@ -903,6 +905,7 @@ test.describe("switch on", () => {
       await page.getByLabel("Nickname", { exact: true }).fill(name);
       await page.getByLabel("Grade", { exact: true }).selectOption("4");
       if (af) await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
+      await page.getByRole("radio", { name: /^English Home Language/ }).check();
       await page.locator("label", { hasText: animal }).click();
       await page.getByLabel("PIN (4 numbers)").fill("2580");
       await page.getByLabel("Type the PIN again").fill("2580");
@@ -1129,9 +1132,10 @@ test.describe("Homework Helper (LE6)", () => {
     await page.getByText("Settings for").click();
     await page.getByRole("link", { name: "How the Homework Helper works" }).click();
     await expect(page.getByRole("heading", { name: "What it does not do" })).toBeVisible();
-    // The made-up email holds clock digits, which can be 712 by chance: only that is left out.
+    // Nor in the data sent along with the page. The made-up email holds clock digits, and the names
+    // Next.js gives its actions are long hexadecimal codes: both can hold 712 by chance.
     const words = (await page.locator("body").textContent()) ?? "";
-    expect(words.replaceAll(email, "")).not.toContain("712");
+    expect(words.replaceAll(email, "")).not.toMatch(/(?<![0-9a-f])712(?![0-9a-f])/);
     await check(page, "how the homework helper works");
   });
 

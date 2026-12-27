@@ -44,7 +44,7 @@ export const howTo4Af: HowTo4Messages = {
     wholeNow: (kind) => `Nou is albei heelgetalle, in ${kind} getel.`,
     addWhole: (sum) => `Tel hulle soos gewone heelgetalle bymekaar: ${sum}.`,
     backAgain: (unit, kind, n, answer) =>
-      `${unit} ${kind} maak 1 hele. Dus is ${n} ${kind} ${answer}.`,
+      `${unit} ${kind} maak 1 hele. Dus is ${n} ${kind} gelyk aan ${answer}.`,
     yoursUnits:
       "Gee albei getalle ewe veel syfers ná die komma. Tel sonder die komma op. Sit dit dan terug.",
     gap: (from, to) => `'n Ander manier: hoe ver is dit van ${from} tot by ${to}?`,
@@ -310,7 +310,7 @@ export const howTo4Af: HowTo4Messages = {
     notPlus: (sum, k, n) =>
       `Dit is ${sum}. Ons het ${n} ${n === "1" ? "stuk" : "stukke"}, ${k} keer.`,
     found: (t, piece, all) => `${t} stukke van ${piece} is ${all}. Ons skuif hulle teenaan mekaar.`,
-    wholes: (d, all, mixed) => `${d} stukke vul 'n hele staaf. Dus is ${all} ${mixed}.`,
+    wholes: (d, all, mixed) => `${d} stukke vul 'n hele staaf. Dus is ${all} gelyk aan ${mixed}.`,
     simpler: (from, to, answer) => `${from} is net soveel as ${to}. Ons skryf dus ${answer}.`,
     yoursWhole: "Hoeveel stukke het jy altesaam? Maak heles. Kan die res eenvoudiger geskryf word?",
     line: (piece) => `'n Ander manier: spring op 'n getallelyn. Elke klein tree is ${piece}.`,
@@ -331,7 +331,7 @@ export const howTo4Af: HowTo4Messages = {
     divideBoth: (done, g, answer) =>
       `Vat elke keer ${g} klein dele saam. Dan is ${done} dieselfde as ${answer}.`,
     yoursPart:
-      "Maal die onderstes: al die klein dele. Maal die boonstes: die dele wat jy vat. Eenvoudiger?",
+      "Maal die onderste getalle: al die klein dele. Maal die boonste getalle: jou dele. Eenvoudiger?",
     onePiece: (second, unit, b) =>
       `'n Ander manier: ${second} is ingekleur. Sny elke ${unit} in ${b} klein stukke.`,
     tapCut: "Tik om al die dele kleiner te sny.",

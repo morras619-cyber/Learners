@@ -25,6 +25,9 @@ test("add a child, set up the device, child logs in with PIN, lockout and PIN re
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page.getByText("Use letters only")).toBeVisible();
   await expect(page.getByText(/tick the box/i)).toBeVisible();
+  // #104: the Home Language is never chosen for the parent.
+  await expect(page.getByText("Please choose the Home Language your child")).toBeVisible();
+  await page.getByRole("radio", { name: /^English Home Language/ }).check();
 
   await page.getByLabel("Nickname", { exact: true }).fill("Ayanda");
   await page.getByLabel("Grade", { exact: true }).selectOption("3");
@@ -107,6 +110,7 @@ test("child screens have big touch targets", async ({ page }) => {
   await page.getByLabel("PIN (4 numbers)").fill("4321");
   await page.getByLabel("Type the PIN again").fill("4321");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.locator('input[name="homeLanguage"][value="en"]').check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page).toHaveURL(/notice=child_added/);
   await page.getByRole("button", { name: "Set up this device for my children" }).click();

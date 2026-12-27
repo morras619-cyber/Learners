@@ -3,6 +3,7 @@
  * with inline SVG and HTML only (no images to download), each with a spoken description.
  * The answer is never written in a picture.
  */
+import "@/i18n/kabv-terms";
 import type { Messages } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
 import { POINTS } from "@/practice/shape-points";

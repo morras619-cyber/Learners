@@ -55,8 +55,6 @@ const EN = {
   coming: "Coming up",
   test: (day: string) => `Test on ${day}`,
   exam: (day: string) => `Exam on ${day}`,
-  ready: (n: number, of: number) => `${n} of ${of} topics ready`,
-  noTopics: "No topics chosen yet",
   detail: "Topics, answers and lessons",
   back: "Back to the overview",
 };
@@ -108,8 +106,6 @@ const AF: OverviewWords = {
   coming: "Wat voorlê",
   test: (day) => `Toets op ${day}`,
   exam: (day) => `Eksamen op ${day}`,
-  ready: (n, of) => `${n} van ${of} onderwerpe gereed`,
-  noTopics: "Nog geen onderwerpe gekies nie",
   detail: "Onderwerpe, antwoorde en lesse",
   back: "Terug na die oorsig",
 };

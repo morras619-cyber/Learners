@@ -3,7 +3,7 @@
  * check-up pages say the same of the same skill, in both languages. And after a first day the
  * parent reads what was done, beside "We don't know yet" (H1, M6). Real database, made-up children.
  */
-import { createElement, type ReactElement, type ReactNode } from "react";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,7 +27,7 @@ vi.mock("@/lib/session", () => ({
   requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
 }));
 
-import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import { asked, renderPage } from "@/app/kids/__fixtures__/render-page";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -70,11 +70,7 @@ const SKILLS = ["FR6-EQUIV", "FR6-COMPARE", "FR6-ADDSUB"];
 const page = (childId: string) =>
   // The page's own frame is around the part that is read from the database.
   renderPage(
-    (
-      CheckupReportPage({ params: Promise.resolve({ childId }) } as never) as ReactElement<{
-        children: ReactNode;
-      }>
-    ).props.children,
+    asked(CheckupReportPage({ params: Promise.resolve({ childId }) } as never)).props.children,
   );
 const text = (html: string) =>
   html
@@ -148,9 +144,13 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
     expect(report).toContain(language === "af" ? "Volgende:" : "Next:");
     const answer = text(renderToStaticMarkup(createElement(PlainAnswer, { p })));
     expect(answer).toContain(group.unknown);
+    // Told once, with the check-up they were in; not also as "6 questions in Mathematics".
     expect(answer).toMatch(
-      language === "af" ? /6 vrae in Wiskunde\./ : /6 questions in Mathematics\./,
+      language === "af"
+        ? /: 6 vrae oor Gewone breuke \(toets-jouself\)\./
+        : /: 6 questions on Common fractions \(check-up\)\./,
     );
+    expect(answer.match(/6 (questions (on|in)|vrae (oor|in))/g)).toHaveLength(1);
     // Nor is there anything to try for a skill of which the page says that we don't know yet.
     const try5 = await family();
     await checkupAnswers(db, try5.childId, "FR6-EQUIV", now, { answers: 5, right: 1, days: 2 });

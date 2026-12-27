@@ -1,7 +1,7 @@
 "use server";
 
 import { notFound, redirect } from "next/navigation";
-import { getDb } from "@/db/client";
+import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions } from "@/curriculum/browse";
 import { clearClassTopic, setClassTopic } from "@/lib/class-topics";
 import { requireChild } from "@/lib/child-session";
@@ -11,7 +11,7 @@ import { getConfig } from "@/lib/config";
 export async function markInClassAction(topicId: string) {
   const { learner } = await requireChild();
   const ok = await setClassTopic(
-    getDb(),
+    getLearnerDb(),
     learner.id,
     topicId,
     learnerOptions(learner, getConfig().allowDraftContent),
@@ -22,6 +22,6 @@ export async function markInClassAction(topicId: string) {
 
 export async function unmarkInClassAction(topicId: string) {
   const { learner } = await requireChild();
-  await clearClassTopic(getDb(), learner.id, topicId);
+  await clearClassTopic(getLearnerDb(), learner.id, topicId);
   redirect(`/kids/topics/${topicId}`);
 }

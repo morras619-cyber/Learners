@@ -34,9 +34,18 @@ export const howTo6En = {
     askEnough: (place: S, need: S) => `${place}: we must take away ${need}. Are there enough?`,
     yes: "Yes",
     no: "No",
-    count: (places: S, have: S) => `Count the ${places} in the picture. There are only ${have}.`,
+    count: (places: S, have: S) =>
+      `Count the ${places} in the picture. There ${have === "0" ? "are none" : have === "1" ? "is only 1" : `are only ${have}`}.`,
     notEnough: (have: S, need: S, next: S) =>
       `${have} is less than ${need}. So we open 1 ${next} first.`,
+    askSwap: (place: S, sum: S) => `${place}: ${sum}. Must we swap here?`,
+    onlyTen: (sum: S) => `We swap only when there are 10 or more. Here are ${sum}.`,
+    seeEnough: (places: S, have: S) => `Count the ${places} in the picture: ${have}.`,
+    askTen: (sum: S, places: S) => `${sum} ${places}. Is that enough for a new ten?`,
+    tenNeeds: (sum: S) => `A ten needs 10. Here are ${sum}.`,
+    askLand: (sum: S) => `Where do we land? ${sum}`,
+    wrongWay: "That is the wrong way. Look at the line: do the numbers go up or down?",
+    place: (n: S, d: S, places: S) => `${n} is ${d} ${places}. Look at that place again.`,
     tapOpen: (next: S) => `Tap to open 1 ${next}. Then take away.`,
     tapTake: (need: S, places: S) => `Tap to take away ${need} ${places}.`,
     opened: (next: S, places: S, sum: S) => `1 ${next} became 10 ${places}. Now ${sum}.`,
@@ -53,6 +62,14 @@ export const howTo6En = {
       "Now you. Start with the units. Not enough? Open 1 from the next place. Is that a 0? Go one place further.",
     yoursPlain:
       "Now you. Write units under units. Work from the units to the left, one place at a time.",
+  },
+
+  /** A story with bigger numbers: which sum it is; then the lesson for that sum. */
+  story: {
+    times: (a: S, b: S, sum: S) => `${a} equal groups of ${b}. That is ${sum}.`,
+    share: (n: S, k: S, who: S, sum: S) =>
+      `${n} shared equally between ${k} ${who}. That is ${sum}.`,
+    yours: "Your story: which sum is it? Write it down. Then work in easy parts.",
   },
 
   /** Multiply. */
@@ -85,6 +102,13 @@ export const howTo6En = {
     tooMuch: "That would be hundreds. We have tens.",
     tensAre: (n: S, all: S) => `${n} tens are ${all}.`,
     so: (sum: S) => `So ${sum}.`,
+    tensTens: (b: S, n: S, sum: S) =>
+      `${b} is ${n} × 10. So first ${sum}, and then 10 times as much.`,
+    tensMore: (last: S, whole: S) => `Now 10 times as much: ${last}. So ${whole}.`,
+    tensTable: (table: S, sum: S) =>
+      `Another way: ${table}. So ${sum}, and that must still go × 10.`,
+    yoursTensTens:
+      "Now you. Use your times table first. How many times must it go × 10 after that?",
     yoursTens:
       "How many tens are in your number? Use the times table on them. Then say it as tens.",
 
@@ -94,6 +118,18 @@ export const howTo6En = {
     lines: (half: boolean, tens: boolean) =>
       `Two times as many is double.${tens ? " 10 times is easy as well." : ""}${half ? " 5 times is half of that." : ""}`,
     pick: (b: S, parts: S) => `${b} is ${parts}. So we need only those lines.`,
+    askPick: (b: S) => `Which of these lines together make ${b}?`,
+    together: (b: S, wrong: S) => `Those make ${wrong}, not ${b}.`,
+    askLast: (known: S, next: S) => `${known}. How much is ${next}?`,
+    doubleAll: "Double means the whole line two times, not one more group.",
+    halfOfTen: "5 is half of 10, so take half of that line, not double.",
+    lastLine: (sum: S) => `So the last line is ${sum}.`,
+    askWorth: (d: S, b: S) => `How much is the ${d} in ${b} worth?`,
+    looksOnly: (d: S) => `Look at the place where the ${d} stands. It is worth more than ${d}.`,
+    tooBig: (d: S) => `Look at the place where the ${d} stands. That is too much.`,
+    askWrite: (sum: S) => `${sum}. Which digit do we write under the units?`,
+    oneDigit: "Only one digit fits in a column. The tens go above the next digit.",
+    thoseTens: "Those are the tens. They go above the next digit.",
     pickOne: (b: S) => `The line for ${b} is in the list already.`,
     tapPick: "Tap the lines that we need.",
     yoursDouble:
@@ -107,9 +143,9 @@ export const howTo6En = {
     firstRowPlain: (d: S, sum: S) => `First by the ${d} units, from right to left: ${sum}.`,
     tapNext: "Tap for the next row.",
     tensRow: (d: S, worth: S, sum: S) =>
-      `The ${d} is worth ${worth}. So write a 0 first. Then multiply by ${d}: ${sum}.`,
+      `The ${d} is worth ${worth}. A 0 comes first, for × 10. Then × ${d}: ${sum}.`,
     hundredsRow: (d: S, worth: S, sum: S) =>
-      `This ${d} is worth ${worth}. So write two zeros first: ${sum}.`,
+      `This ${d} is worth ${worth}. Two zeros come first, for × 100. Then × ${d}: ${sum}.`,
     addRows: (whole: S) => `Add the rows. So ${whole}.`,
     yoursColumnsOne:
       "Write your numbers in columns. Multiply digit by digit, from right to left. Keep the tens above.",
@@ -117,11 +153,20 @@ export const howTo6En = {
       "Multiply by your units first. What is the next digit worth? Then how many zeros do you write first?",
   },
 
+  /** × and ÷ by 10, 100 and 1 000: the digits move in a table of places. */
+  moving: {
+    which: "Which number is it now?",
+    filled: (n: S) => `A 0 fills each empty place. Now it says ${n}.`,
+    gone: (n: S) => `The zeros went out past the units. Now it says ${n}.`,
+    needZeros: "Without a 0 in each empty place, nobody sees that the digits moved.",
+    countZeros: "Look at the table again. In which column does each digit stand?",
+  },
+
   /** Divide. */
   divide: {
     altBar: (n: S, d: S) => `A bar of ${n}. We take groups of ${d} out of it.`,
     asks: (n: S, d: S) => `${n} ÷ ${d} asks: how many groups of ${d} fit into ${n}?`,
-    askFirst: (n: S) => `What is the biggest number of groups that fits into ${n}?`,
+    askFirst: (n: S) => `Which of these is the biggest that still fits into ${n}?`,
     tooMany: (sum: S, n: S) => `${sum}. That is more than ${n}.`,
     tooFew: (sum: S) => `${sum}. That fits, but more groups fit in one go.`,
     first: (sum: S, left: S) => `${sum} fits. Take it off: ${left} left.`,
@@ -131,7 +176,7 @@ export const howTo6En = {
     askMore: (r: S, d: S) => `${r} left. Does another group of ${d} fit?`,
     yes: "Yes",
     no: "No",
-    lookLeft: (r: S, d: S) => `A group needs ${d}. There are only ${r}.`,
+    lookLeft: (r: S, d: S) => `A group needs ${d}. There ${r === "1" ? "is" : "are"} only ${r}.`,
     rest: (r: S, d: S) => `${r} is less than ${d}. So ${r} stays over. That is the remainder.`,
     groups: (sum: S, whole: S) => `Count the groups: ${sum}. So ${whole}.`,
     oneChunk: (whole: S) => `So ${whole}.`,
@@ -151,6 +196,10 @@ export const howTo6En = {
       `${all} ${places}: each part gets ${each}. ${left} left over: open into ${made}.`,
     tooFewOpen: (all: S, places: S, d: S, made: S) =>
       `${all} ${places}: too few for ${d} parts. So open into ${made}.`,
+    askEach: (all: S, places: S, d: S) =>
+      `${all} ${places} for ${d} parts. How many does each part get?`,
+    eachMuch: (sum: S, all: S) => `${sum}. That is more than ${all}.`,
+    eachFew: (left: S, d: S) => `Then ${left} are left. That is enough for ${d} parts again.`,
     sharedRest: (all: S, places: S, each: S, r: S) =>
       `${all} ${places}: each part gets ${each}. ${r} cannot be shared.`,
     yoursShare:
@@ -160,12 +209,15 @@ export const howTo6En = {
     turn: (d: S, n: S) => `Another way: × undoes ÷. So ask: how many times ${d} makes ${n}?`,
     turnRest: (d: S, n: S) =>
       `Another way: × undoes ÷. How many times ${d} comes closest to ${n}, but not over it?`,
-    tapTry: (k: S) => `Tap to try ${k} times.`,
+    tapTry: (k: S) => `Tap to try ${k} ${k === "1" ? "time" : "times"}.`,
     little: (sum: S) => `${sum}. That is too little.`,
     much: (sum: S) => `${sum}. That is too much.`,
     fits: (lo: S, hi: S, sum: S) => `So it is between ${lo} and ${hi}. ${sum}: that fits.`,
+    askBetween: (lo: S, hi: S) => `${lo} is too little, ${hi} is too much. What do we try now?`,
+    stillLess: (lo: S) => `${lo} was too little already.`,
+    stillMore: (hi: S) => `${hi} was too much already.`,
     fitsRest: (lo: S, hi: S, sum: S, left: S) =>
-      `So it is between ${lo} and ${hi}. ${sum}. There are ${left} left.`,
+      `So it is between ${lo} and ${hi}. ${sum}. ${left} stays over.`,
     yoursTry:
       "Turn your sum around into a times sum. Try an easy number. Too little or too much? Try again.",
 
@@ -174,9 +226,9 @@ export const howTo6En = {
     askFits: (d: S, all: S) => `How many times does ${d} fit into ${all}?`,
     tapDigit: "Tap for the next digit of the answer.",
     longFirst: (all: S, places: S, d: S, k: S, left: S) =>
-      `${all} ${places}: ${d} fits ${k} times. Then ${left} is left.`,
+      `${all} ${places}: ${d} fits ${k} ${k === "1" ? "time" : "times"}. Then ${left} is left.`,
     bringDown: (digit: S, all: S, d: S, k: S, left: S) =>
-      `Bring down the ${digit}: ${all}. ${d} fits ${k} times. ${left} left.`,
+      `Bring down the ${digit}: ${all}. ${d} fits ${k} ${k === "1" ? "time" : "times"}. ${left} left.`,
     yoursLong:
       "Take enough digits from the left. How often does it fit? Multiply, subtract, bring down the next digit.",
   },

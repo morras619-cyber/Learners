@@ -1,13 +1,18 @@
 /**
  * The end of a practice round (LE1.06, LE2.13): what was worked on, and that stopping is fine. A
  * separate module because en.ts and af.ts are frozen. It never says that something was learnt, and
- * going on is only ever "if you want". The Afrikaans still needs a language reviewer.
+ * going on is only ever "if you want". Founder decision #86: after a round that went well, carrying
+ * on and stopping are equally easy; otherwise stopping comes first. The Afrikaans still needs a
+ * language reviewer.
  */
 const en = {
   workedOn: "You worked on:",
   goodStop: "This is a good place to stop.",
   ifMore: "Want to do more?",
   stop: "Stop for now",
+  /** Both buttons look the same: neither is the better answer. */
+  choose: "Carry on or stop? You choose.",
+  carryOn: "Carry on",
   /** Where no score is shown, "more" has nothing to add to. */
   withHelp: (n: number) => `You worked out ${n} with help.`,
 };
@@ -17,6 +22,8 @@ const af: SessionEndMessages = {
   goodStop: "Dit is ’n goeie plek om te stop.",
   ifMore: "Wil jy nog iets doen?",
   stop: "Stop vir eers",
+  choose: "Gaan aan of stop? Jy kies.",
+  carryOn: "Gaan aan",
   withHelp: (n) => `Jy het ${n} met hulp uitgewerk.`,
 };
 export const sessionEndMessagesFor = (language: string): SessionEndMessages =>

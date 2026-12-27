@@ -114,22 +114,18 @@ type Kid = Awaited<ReturnType<typeof child>>;
 const inClass = async (kid: Kid, topicId: string) =>
   expect(await setClassTopic(db, kid.id, topicId, learnerOptions(kid.learner, true))).toBe(true);
 /** Well past what the Brain asks for, because each day's questions are chosen anew. */
-const TWELVE_DAYS = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+const TWELVE_DAYS = [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4];
 /** Every check-up question right, alone, on several days, until the Brain itself says done. */
 async function allRight(kid: Kid, topicId: string, days = TWELVE_DAYS) {
   for (const n of days) await kit.checkup(kid.learner, topicId, daysAgo(n), () => "right");
   if (days !== TWELVE_DAYS) return;
   // The questions are drawn by chance: now and then one skill was asked too seldom, and the Brain
   // rightly wants more ("more_evidence"). Then the child does what it asks, all right again.
-  for (let n = 0; n < 6; n++) {
+  // Each on a day of its own: there is one check-up a day in a topic, at every hour of the clock.
+  for (const n of [3, 2, 1]) {
     const step = await tutor.tutorStepInTopic(db, kid.learner, topicId, opts);
     if (step?.kind !== "checkup" || step.why !== "more_evidence") break;
-    await kit.checkup(
-      kid.learner,
-      topicId,
-      new Date(Date.now() - (6 - n) * 3_600_000),
-      () => "right",
-    );
+    await kit.checkup(kid.learner, topicId, daysAgo(n), () => "right");
   }
 }
 /** A child whose class topic the Brain calls done. */

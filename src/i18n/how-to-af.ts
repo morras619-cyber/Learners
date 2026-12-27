@@ -159,28 +159,6 @@ export const howToAf: HowToMessages = {
     yoursAdd: "Eers die ene. 10 of meer? Maak een tien.",
   },
 
-  columns: {
-    one: ["eenheid", "tien", "honderd", "duisend", "tienduisend"],
-    splitWrite: (x, y) =>
-      `Breek ${x} en ${y} op. Skryf die dele in kolomme: eenhede onder eenhede. Begin by die eenhede.`,
-    place: (place, sum) => `${place}: ${sum}.`,
-    so: (s) => `Dus is ${s}.`,
-    put: (digit, places) => `Skryf ${digit} onder die ${places}.`,
-    carry: (digit, places, next, nexts) =>
-      `10 ${places} maak 1 ${next}. Skryf ${digit} hier en 1 bo die ${nexts}.`,
-    open: (place, need, have, next, places, now) =>
-      `${place}: ${have} is minder as ${need}. Maak 1 ${next} los. Dit gee 10 ${places}. Nou is daar ${now}.`,
-    openMore: (place, need, have, next, now, none) =>
-      `${place}: ${have} is minder as ${need}. ${none ? `Geen ${none} nie, maak dus 1 ${next} los` : `Maak ook 1 ${next} los`}. Nou ${now}.`,
-    openZero: (place, need, have, zeros, far, next, places, now) =>
-      `${place}: ${have} is minder as ${need}. Daar is geen ${zeros} nie. Maak 1 ${far} los: 10 ${zeros}. Maak 1 ${next} los: 10 ${places}. Nou is daar ${now}.`,
-    yours: "Nou jy. Skryf jou getalle in kolomme. Begin by die eenhede. Gaan dan na links.",
-    yoursAdd:
-      "Nou jy. Skryf jou getalle in kolomme. 10 of meer in een? Ruil 10 vir 1 in die kolom links daarvan.",
-    yoursOpen:
-      "Nou jy. Skryf jou getalle in kolomme. Nie genoeg nie? Maak 1 los van die kolom links daarvan. Is dit 'n 0? Gaan nog een na links.",
-  },
-
   fraction: {
     sameSize: (names) => `Die onderste getal sê hoe groot die stukke is. Albei is ${names}.`,
     colour: (a) => `Kleur ${a} in.`,

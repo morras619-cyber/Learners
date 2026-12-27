@@ -155,6 +155,25 @@ export function verifiedSchoolPeriod(
   return { kind: "holiday", next: next ? { term: next.number, start: next.start } : null };
 }
 
+/** The term a parent's report can be about: the one a day is in, or in a holiday the one before. */
+export type ReportTerm = { now: boolean; start: string; end: string };
+
+/** From checked calendars only; null where none says, or where no checked term came before. */
+export function verifiedReportTerm(
+  day: string,
+  calendars: readonly SchoolCalendarYear[] = SCHOOL_CALENDARS,
+): ReportTerm | null {
+  const period = verifiedSchoolPeriod(day, calendars);
+  if (!period) return null;
+  if (period.kind === "term") return { now: true, start: period.start, end: period.end };
+  const before = calendars
+    .filter((c) => c.status === "approved" && Number(day.slice(0, 4)) - c.year <= 1)
+    .flatMap((c) => c.terms)
+    .filter((t) => t.end < day)
+    .sort((a, b) => b.end.localeCompare(a.end))[0];
+  return before ? { now: false, start: before.start, end: before.end } : null;
+}
+
 /** Everything the app needs to know about one day. */
 export function dayInfo(day: string): DayInfo {
   const kind = dayKind(day);

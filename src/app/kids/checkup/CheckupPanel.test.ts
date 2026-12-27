@@ -5,6 +5,10 @@ import { expect, it, vi } from "vitest";
 const state = vi.hoisted(() => ({ dailyLimit: false, intelligentHome: true }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
+vi.mock("@/db/learner-db", () => ({ getLearnerDb: () => ({}) }));
+vi.mock("@/diagnosis/checkup-today", () => ({
+  checkupRests: async () => ({ resting: false, left: true }),
+}));
 vi.mock("@/lib/config", () => ({
   getConfig: () => ({ allowDraftContent: true, intelligentHome: state.intelligentHome }),
 }));

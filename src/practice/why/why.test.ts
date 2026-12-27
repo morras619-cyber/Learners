@@ -330,7 +330,8 @@ describe("second review of 26 December 2026", () => {
     ex.steps.some((s) => s.scene.kind !== "lines");
   it("an example shows the picture or the choices its words are about, and asks for the same (N1, N3)", () => {
     let seen = 0;
-    for (const x of asked(4)) {
+    // More rounds than before: every new lesson takes its kind out of this list.
+    for (const x of asked(5)) {
       if (howToLesson(x.row.templateKey, settingOf(x))) continue;
       const ex = example(x);
       if (!ex) continue;

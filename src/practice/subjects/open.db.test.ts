@@ -1,0 +1,96 @@
+/**
+ * The subject lessons as a child gets them, from the seeded question bank: every question on the list
+ * opens its drawn lesson, opening it is recorded as help, and a screen without pictures never gets a
+ * lesson that is about reading a map.
+ */
+import { afterAll, beforeAll, expect, it } from "vitest";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { seededRng } from "../numbers";
+import { createSession, questionsForTopics } from "../session";
+import { openWordLesson, wordLessonOffered } from "../words/open";
+import { ATTACHED } from "./attached";
+import { MAPS } from "./index";
+import type { SubjectKind } from "./types";
+
+const db = testDb();
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 240_000);
+afterAll(() => db.$disconnect());
+
+/** One round per question on the list, in this child's language. */
+async function rounds(gradeNumber: number, language: "en" | "af") {
+  const child = await db.learnerProfile.create({
+    data: { nickname: "Lindi", gradeNumber, language, avatarKey: "lion", pinHash: "x" },
+  });
+  const topics = await db.topic.findMany({
+    where: { curriculumVersion: { isActive: true }, grade: { number: gradeNumber } },
+    select: { id: true },
+  });
+  const bank = await questionsForTopics(
+    db,
+    child,
+    topics.map((t) => t.id),
+    true,
+  );
+  const mine = bank.filter((q) => q.authoredKey && ATTACHED[q.authoredKey]);
+  const out: { key: string; id: string }[] = [];
+  for (const q of mine) {
+    const id = await createSession(db, child, q.objective.topicId, [q], {
+      size: 1,
+      activity: "quick",
+      inOrder: true,
+      allowDraftContent: true,
+      rng: seededRng(out.length + 1),
+    });
+    out.push({ key: q.authoredKey!, id: id! });
+  }
+  return { child, out };
+}
+const planOf = async (id: string) =>
+  (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as {
+    exampleBefore?: number[];
+  };
+
+it("every question on the list opens its own drawn lesson, and that is help", async () => {
+  const drawn = { drafts: true, pictures: true, rng: seededRng(3) };
+  for (const language of ["en", "af"] as const) {
+    const seen: string[] = [];
+    for (const grade of [4, 5, 6, 7]) {
+      const { child, out } = await rounds(grade, language);
+      for (const { key, id } of out) {
+        expect(await wordLessonOffered(db, child.id, id, drawn), key).toBe(true);
+        expect((await planOf(id)).exampleBefore).toBeUndefined();
+        const lesson = await openWordLesson(db, child.id, id, drawn);
+        expect(lesson, key).toMatchObject({
+          language,
+          subject: { kind: ATTACHED[key].kind, grade },
+        });
+        expect((await planOf(id)).exampleBefore).toEqual([0]);
+        seen.push(key);
+      }
+    }
+    expect(seen.sort()).toEqual(Object.keys(ATTACHED).sort());
+  }
+}, 240_000);
+
+it("without pictures: never a map lesson; with drafts off: nothing", async () => {
+  const { child, out } = await rounds(4, "en");
+  const seen = new Set<SubjectKind>();
+  for (const { key, id } of out) {
+    expect(await openWordLesson(db, child.id, id, { drafts: false, pictures: true })).toBeNull();
+    const lesson = await openWordLesson(db, child.id, id, { drafts: true });
+    // A map cannot be told in words. The other kinds can: the same lesson, as word steps.
+    const { kind } = ATTACHED[key];
+    seen.add(kind);
+    if (MAPS.includes(kind)) expect(lesson?.subject, key).toBeUndefined();
+    else {
+      expect(lesson?.subject?.kind, key).toBe(kind);
+      expect(lesson!.steps.length, key).toBeGreaterThan(2);
+    }
+  }
+  expect([...seen].some((k) => MAPS.includes(k))).toBe(true);
+  expect([...seen].some((k) => !MAPS.includes(k))).toBe(true);
+}, 120_000);

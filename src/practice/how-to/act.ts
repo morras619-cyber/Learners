@@ -227,6 +227,8 @@ export type DoStep = Step & {
   /** A question the lesson asks itself, and the picture it is asked about. */
   choose?: Choose;
   before?: Pic;
+  /** The same thing over and over: after this many taps the rest follows by itself. */
+  taps?: number;
   /** Another number or another look, not a change to the picture before: nothing goes away. */
   fresh?: boolean;
 };
@@ -242,6 +244,14 @@ export const MAX_TAPS = 6;
 /** After this many the child has seen how it goes; the rest fills itself in. */
 const TAPS_WHEN_MANY = 3;
 export const maxActs = (grade: number) => (grade <= 3 ? 3 : 4);
+/**
+ * The most screens one way of a lesson may have: its steps, and every tap that shows a new picture.
+ * A long run of taps is shortened first; the rest of it then follows by itself.
+ */
+export const maxScreens = (grade: number) => (grade <= 3 ? 10 : 12);
+/** How many screens a child goes through: each step, each tap and each question. */
+export const screensOf = (acts: (Act | null)[]) =>
+  acts.reduce((n, a) => n + 1 + (a?.kind === "tap" ? a.taps : a?.kind === "pick" ? 1 : 0), 0);
 export const maxQuestions = (grade: number) => (grade <= 3 ? 1 : 2);
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
@@ -851,7 +861,7 @@ const isQuestion = (x: Found) => x.act.kind === "pick";
 
 export type ActOptions = {
   /** May the lesson ask something that can be answered wrong? Not when the answer is known. */
-  ask?: boolean;
+  ask?: boolean | "chosen";
   /** The last step goes back to the child's own question: nothing to act out there. */
   yours?: boolean;
 };
@@ -871,7 +881,8 @@ export function actsFor(
     .filter((x): x is Found => x !== null);
   const best = (list: Found[], count: number) =>
     [...list].sort((a, b) => b.weight - a.weight || a.at - b.at).slice(0, count);
-  const questions = ask ? best(all.filter(isQuestion), maxQuestions(grade)) : [];
+  const askable = all.filter((x) => isQuestion(x) && (ask !== "chosen" || steps[x.at].choose));
+  const questions = ask ? best(askable, maxQuestions(grade)) : [];
   const taps = all.filter((x) => !isQuestion(x));
   const kindOf = (x: Found) => (x.act.kind === "tap" ? x.act.ask : "");
   const todo = taps.filter(
@@ -881,7 +892,7 @@ export function actsFor(
       !taps.slice(k + 1).some((y) => kindOf(y) === kindOf(x)),
   );
   const chosen = [...questions, ...best(todo, maxActs(grade) - questions.length)];
-  return steps.map((s, i) => {
+  const acts = steps.map((s, i): Act | null => {
     const act = chosen.find((x) => x.at === i)?.act;
     if (!act) return same(pics[i], s.scene) ? null : { kind: "look", pic: pics[i] };
     // What the step points at is shown when the child has done it.
@@ -891,12 +902,30 @@ export function actsFor(
     const end = finish(act.frames[act.frames.length - 1]);
     const frames = [...(grade >= 7 ? act.frames.slice(0, 1) : act.frames.slice(0, -1)), end];
     const all = frames.length - 1;
-    return { ...act, frames, taps: all > MAX_TAPS ? TAPS_WHEN_MANY : all };
+    const taps = Math.min(all > MAX_TAPS ? TAPS_WHEN_MANY : all, s.taps ?? all);
+    return { ...act, frames, taps };
   });
+  // Too many screens: one tap fewer where there are most, until it fits. One tap always stays.
+  const done = acts.flatMap((a) => (a?.kind === "tap" ? [a] : []));
+  for (let over = screensOf(acts) - maxScreens(grade); over > 0; over--) {
+    const [most] = [...done].sort((a, b) => b.taps - a.taps);
+    if (!most || most.taps < 2) break;
+    most.taps--;
+  }
+  return acts;
 }
 
 /** What the child's screen needs to let the child take part. */
-export type HandsOn = { grade: number; ask: boolean };
+export type HandsOn = {
+  grade: number;
+  ask: boolean;
+  /** In the second way the result is known, so only the questions of the lesson itself: which way,
+   *  where, more or less. Left out: nothing is asked there. */
+  askSecond?: boolean;
+};
+/** What may be asked in this way of the lesson. */
+export const asksIn = (x: HandsOn, second: boolean): ActOptions["ask"] =>
+  second ? (x.ask && x.askSecond ? "chosen" : false) : x.ask;
 
 /**
  * On the server, where the child's own answer is known: no answer to choose in the example may be
@@ -907,20 +936,23 @@ export function handsOn(
   grade: number,
   yours: boolean,
   ownAnswer: string,
+  another: DoStep[] = [],
 ): HandsOn {
+  const bare = (t: string) =>
+    plain(t)
+      .replace(/(?<=\d) (?=\d{3})/g, "")
+      .replace(/^R/, "");
   const own = plain(ownAnswer)
     .replace(/(?<=\d) (?=\d{3})/g, "")
     .trim();
-  const clash = actsFor(steps, grade, { yours }).some(
-    (a) =>
-      a?.kind === "pick" &&
-      a.ask === "box" &&
-      a.options.some(
-        (o) =>
-          plain(o.text)
-            .replace(/(?<=\d) (?=\d{3})/g, "")
-            .replace(/^R/, "") === own,
-      ),
-  );
-  return { grade, ask: !clash };
+  const picks = (way: DoStep[], ask: ActOptions["ask"]) =>
+    actsFor(way, grade, { yours, ask }).filter((a) => a?.kind === "pick" && a.ask === "box");
+  const clash = (list: (Act | null)[]) =>
+    list.some((a) => a?.kind === "pick" && a.options.some((o) => bare(o.text) === own));
+  const second = picks(another, "chosen");
+  return {
+    grade,
+    ask: !clash(picks(steps, true)),
+    ...(second.length > 0 && !clash(second) ? { askSecond: true } : {}),
+  };
 }

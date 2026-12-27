@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   BookIcon,
@@ -9,7 +10,7 @@ import {
   StarIcon,
   TargetIcon,
 } from "@/components/kids/icons";
-import { IconTile, SOFT_SHADOW } from "@/components/kids/ui";
+import { BTN_QUIET, IconTile, SOFT_SHADOW } from "@/components/kids/ui";
 import sk from "@/components/sketch/sketch.module.css";
 import type { Messages } from "@/i18n";
 import { DONE_KINDS, daysBetween, type EventKind, type Occurrence } from "@/lib/calendar";
@@ -50,6 +51,8 @@ export function EventCard({
   back,
   canTest = false,
   check = null,
+  toLearn,
+  toCalendar,
   sketch = false,
 }: {
   event: Occurrence;
@@ -61,6 +64,10 @@ export function EventCard({
   canTest?: boolean;
   /** Stage 47: the "Where are we?" check is offered (continueId: one already started). */
   check?: { continueId: string | null } | null;
+  /** Grades 1 to 3 with no check to offer now (#105): the words of the way to Learn instead. */
+  toLearn?: string;
+  /** On the home page: the words of the way to My Calendar, where a test's buttons are (#105). */
+  toCalendar?: string;
   /** The Sketchbook look (intelligent homepage switch): looks only, the same actions. */
   sketch?: boolean;
 }) {
@@ -125,6 +132,16 @@ export function EventCard({
         </form>
       )}
       {check && <CheckButton eventId={event.id} check={check} m={m} sketch={sketch} />}
+      {toLearn && (
+        <Link href="/kids/home#subjects" className={sketch ? `${sk.go} w-full` : BTN_QUIET}>
+          <BookIcon className="h-6 w-6" /> {toLearn}
+        </Link>
+      )}
+      {toCalendar && (event.kind === "test" || event.kind === "exam") && (
+        <Link href="/kids/calendar" className={BTN_QUIET}>
+          <ClipboardIcon className="h-6 w-6" /> {toCalendar}
+        </Link>
+      )}
       {/* One thing to do at a time in the Sketchbook look: the quick check, then the practice
           test (which the Exam Centre always offers too). */}
       {canTest && !(sketch && check) && (

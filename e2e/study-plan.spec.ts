@@ -32,6 +32,7 @@ test("a parent sees and changes the study plan; the child opens today's session"
   await page.getByLabel("PIN (4 numbers)").fill("8642");
   await page.getByLabel("Type the PIN again").fill("8642");
   await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
+  await page.locator('input[name="homeLanguage"][value="en"]').check();
   await page.getByRole("button", { name: "Add child" }).click();
   await expect(page).toHaveURL(/notice=child_added/);
 

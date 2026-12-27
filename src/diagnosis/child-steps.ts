@@ -7,6 +7,7 @@ import type { Db } from "@/db/client";
 import { guardPlans } from "@/learning/engine/b51/guard";
 import { journeyCards } from "@/learning/engine/sitting";
 import type { Learner } from "./checkup";
+import { withoutHeldLesson } from "./held-steps";
 import { topicDiagnosis, type StepKind } from "./report";
 
 /** A step that opens now. */
@@ -26,10 +27,15 @@ export async function childSteps(
   const cards = await journeyCards(db, learner, topicId);
   const inJourney = new Set(cards.map((c) => c.skillId));
   // A-B51-3 (review B2; off unless B51_SLICE1): never a lesson step for a failed explanation.
-  const plans = await guardPlans(
+  // #114: nor one that is held back; practice stands in its place (held-steps.ts).
+  const plans = await withoutHeldLesson(
     db,
     learner.id,
-    d.plans.filter((p) => !inJourney.has(p.skillId)),
+    await guardPlans(
+      db,
+      learner.id,
+      d.plans.filter((p) => !inJourney.has(p.skillId)),
+    ),
   );
   const card = cards.find((c) => c.state !== "wait" && c.state !== "finished");
   // At the daily limit a planned step can be read but not opened (question 435).

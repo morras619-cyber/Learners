@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
+import { ChosenNow } from "@/components/parent/ChosenNow";
+import { ParentBody, ParentHead, ParentPage } from "@/components/parent/ParentPage";
 import { Page } from "@/components/ui";
 import { namesForParent } from "@/curriculum/browse";
 import { getDb } from "@/db/client";
@@ -10,9 +12,11 @@ import { parentProgress } from "@/dashboard/parent-progress";
 import { parentDiagnosis, type TopicDiagnosis } from "@/diagnosis/report";
 import { RULES } from "@/diagnosis/evidence";
 import type { SkillWord } from "@/diagnosis/progression";
+import { parentWords } from "@/i18n/parent";
 import { checkupWords, type CheckupWords } from "@/i18n/parent/checkup";
 import { topicInAfrikaans } from "@/i18n/parent/checkup-content-af";
 import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
+import { avatarFor } from "@/lib/avatars";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
@@ -304,17 +308,26 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
     const base = `/account/children/${child.id}`;
     return (
       <InLanguage language={language}>
-        {(p.showsDraft || topics.some((d) => d.showsDraft)) && (
-          <PrototypeBanner language={language} />
-        )}
-        <CalmCheckup topics={topics} p={p} t={t} inJourney={inJourney}>
-          <Rows>
-            <RowLink href={`${base}/progress`}>{progressWords(language).title}</RowLink>
-            {(child.gradeNumber === 6 || inJourney.size > 0) && (
-              <RowLink href={`${base}/learning`}>{t.knows}</RowLink>
-            )}
-          </Rows>
-        </CalmCheckup>
+        <ParentHead
+          title={parentWords(language).titles.checkup}
+          avatar={avatarFor(child.avatarKey).emoji}
+          under={`${child.nickname} · ${parentWords(language).grade(child.gradeNumber)}`}
+          back={{ href: base, text: child.nickname }}
+          language={language}
+          here={`${base}/checkup`}
+          draft={p.showsDraft || topics.some((d) => d.showsDraft)}
+          width="middle"
+        />
+        <ParentBody width="middle">
+          <CalmCheckup topics={topics} p={p} t={t} inJourney={inJourney}>
+            <Rows>
+              <RowLink href={`${base}/progress`}>{progressWords(language).title}</RowLink>
+              {(child.gradeNumber === 6 || inJourney.size > 0) && (
+                <RowLink href={`${base}/learning`}>{t.knows}</RowLink>
+              )}
+            </Rows>
+          </CalmCheckup>
+        </ParentBody>
       </InLanguage>
     );
   }
@@ -359,9 +372,15 @@ async function Checkup({ params }: { params: Promise<{ childId: string }> }) {
   );
 }
 
-export default function CheckupReportPage({
-  params,
-}: PageProps<"/account/children/[childId]/checkup">) {
+function CheckupReport({ params }: PageProps<"/account/children/[childId]/checkup">) {
+  if (getConfig().intelligentHome)
+    return (
+      <ParentPage>
+        <Suspense fallback={<p className="p-6">Loading...</p>}>
+          <Checkup params={params} />
+        </Suspense>
+      </ParentPage>
+    );
   return (
     <Page title={<ParentText of={(w) => w.titles.checkup} />}>
       <Suspense fallback={<p>Loading...</p>}>
@@ -369,4 +388,8 @@ export default function CheckupReportPage({
       </Suspense>
     </Page>
   );
+}
+
+export default function CheckupReportPage(props: Parameters<typeof CheckupReport>[0]) {
+  return <ChosenNow page={() => CheckupReport(props)} />;
 }

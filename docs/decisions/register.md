@@ -1375,3 +1375,87 @@ they are next relied on.
 - Decision: Wraggies should mark written answers itself wherever that is shown to be reliable, with as
   little work for parents as possible, inside the existing marking and evidence system. First step:
   the read-only audit (#133). It does not replace or delay the current teaching work.
+
+### FD-0098 · Educational excellence: the research must show in the app
+
+- Date: 26 December 2026 · Category: education, product · Status: Recorded; in force for development.
+- Source: the founder in the development chat, 26 December 2026, about 18:42 UTC, word for word in
+  `docs/founder/directives/2026-12-26-educational-excellence.md`, after reading the two private
+  reports of #125 (ten gaps; 69 research requirements).
+- Decision: address all ten gaps and implement every applicable research requirement to the highest
+  fitting standard, not the smallest change. Nine separate steps are recorded for each requirement,
+  from "specification completed" to "effectiveness validated"; one never stands for another.
+- It answers #146: when a difficulty persists, fitting teaching or a targeted check in that topic comes
+  before an unrelated topic, balanced with class work, tests, remembering, wellbeing and free choice.
+  A child is never sent back into the same unsuccessful practice without a change in the teaching.
+- Unchanged: Brain activation (#51), teacher and first-language reviews, legal and privacy steps, exact
+  content-version approvals, old marks and evidence, spending, real children, production.
+
+### FD-0099 · Seven bounded product decisions (issues #98, #95, #114, #104, #105, #86, #82)
+
+- Status: decided by the founder, 26 December 2026 (FD-0095, FD-0096), built for reversible development on a branch only.
+- Not authorised: merging, database or content changes, activation, spending, new thresholds, or
+  wording and numbers that a teacher must confirm.
+- #98 (question 403, option B): an ordinary round a child starts (Start, Practise again, puzzles)
+  leaves out the skill the child stopped for today, on the website and the phone, also when a round is
+  opened again. The rest of the topic and other topics stay open; no new rest is added. This changes
+  FD-0088's "an ordinary practice round that the child picks stays open".
+- #95 (questions 378 and 446): a topic check-up and the "Where are we?" check leave out a skill the
+  child stopped today, one whose practice the Brain stopped, and one that rests after a grown-up was
+  asked (the Brain's own 14 days, which a teacher still confirms). Everything else is still asked,
+  and answers already given stay. A skill that only waits for an earlier idea is still asked.
+  If the question on the screen may not be asked now, the two differ. "Where are we?" is offered once
+  per test: the question is taken out and the check carries on. A topic check-up ends there, with the
+  answers already given; with none given it is removed, so a new one can start (question 524). In both,
+  an answer already sent for that question is refused, never marked against the next one.
+  Consequence for a teacher to judge: with no answers collected during the rest, the app teaches the
+  skill again later than before (a made-up Grade 2 child: 31 days after asking, not 22).
+- #104 (question 442): a parent must choose the child's Home Language when adding a child. Nothing is
+  chosen beforehand and the learning language is never used instead. Children already added keep what
+  they have. The phone app cannot add a child, so the form on the website is the only place.
+- #114 (questions 310 and 313): every held question and lesson is out of reach of a learner on the
+  website and the phone, also where draft content is shown and where a database approved it before:
+  chosen rounds and tests, direct addresses, rounds and tests already open, homework, memory games
+  and teaching. The list is data/approval/hold-list.json plus the ids, each with a reason and a
+  source, in `src/curriculum/held-content.ts`. Answers already given stay; no content or database row
+  was changed. A teacher re-checks before anything comes back. A parent is not given a held question
+  to ask at supper either.
+  Consequence: "Learn it another way" is held for FR6-EQUIV and FR6-MIXED, so a child whose first
+  round failed has no second lesson there. The first one is not repeated: the round starts with
+  practice with hints, and a grown-up may help (`src/diagnosis/held-steps.ts`). The lesson page leads
+  back to the topic. This is less teaching than was planned until a teacher releases those lessons.
+- #105 (question 451): Grades 1 to 3 are never asked for the marked practice test: not on the
+  calendar, not under Tests and exams, not by a direct address. The short check that exists (six
+  questions, no mark shown) stays, and so do the calendar, the topics and the parent's dates. When no
+  check can be offered now, the test's card leads on to learning, never to nothing. A
+  teacher must still confirm the six questions.
+- #86 (question 376): after a round that went well, "Carry on" and "Stop for now" are equally easy.
+  After a round where fewer than half were right, or where a skill of the topic rests or was stopped,
+  "Stop for now" stays first and that skill is not offered. The existing half rule is reused.
+- #82 (question 375): on the preview the calendars show the checked public-school dates of 2026 and
+  2027 (Gazettes 52177 and 52178), and a parent can look at "This term", or in a holiday at "Last
+  term". Nothing the app asks of a child follows these dates yet.
+
+### FD-0100 · Read to me for Grades 1 to 3, in phases (issue #109)
+
+- Status: decided by the founder, 26 December 2026 ("Modified: phased essential read-aloud"), built on a branch only.
+- Source: issue #109, comment of 26 December 2026, 14:47 UTC. It says it is "not acceptance of implementation".
+- Decision: first the essential teaching lines, the mascot's instructions and help for Grades 1 to 3.
+  Build the button, the player and what happens without a recording now. Start with a small set;
+  rewritten and reviewed hints and explanations follow before release, as the read-aloud rule already
+  asks. Do not record thousands of changing lines.
+- Not authorised, each a separate decision: voices and licences, recordings, spending, any outside
+  service. No phone voice is used.
+- Built: one button, "Read to me" and "Stop", in English and Afrikaans. One recording at a time, heard
+  again as often as wanted, fetched only after a tap. It is there only when a person has approved a
+  recording for exactly those words; none exists, so no child sees it yet. A recording that does not
+  play takes its button away.
+- Independence: options, hints, explanations and passages are still never read. Tests and check-ups have no
+  button. Listening is not stored, counted or used as evidence.
+- Without a recording: very short lines, the hand that shows where to tap (Grades 1 to 3, also on "Next" and at
+  the end; never on an answer), and "Ask someone to read with you" with a picture only for a maths
+  story longer than ten words without a picture (Grades 1 to 3), and in Grade 1 at the first question
+  of a First Additional Language round. Never where the child must find a written word, never for a passage, the child's own language, a challenge, a test or a check-up.
+- The first set: `docs/review/read-aloud-teaching-clips.md`, 29 lines in each language, about 4 minutes
+  together. The words are drafts: a teacher and a language reviewer first.
+- Not built: the button in the phone app.
