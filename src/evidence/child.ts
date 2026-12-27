@@ -31,6 +31,8 @@ export type EvidenceAnswer = AnswerFact & {
   topicId: string;
   skillCode: string | null;
   how: EvidenceClass;
+  /** No hint and no example before this first answer (a question met before may still be). */
+  unaided: boolean;
   /** Later tries at the same question, after help: answers, but not one more question. */
   tries: { at: Date; correct: boolean }[];
 };
@@ -243,6 +245,7 @@ export async function evidenceOf(
       skillId: a.skillId,
       correct: a.isCorrect,
       base: baseOf(a),
+      unaided: !a.hintShown && !a.exampleShown,
       topicId:
         a.practiceSession.kind === "practice"
           ? a.objective.topicId
@@ -269,6 +272,7 @@ export async function evidenceOf(
         skillId: null,
         correct: t.marksAwarded === null ? null : t.isCorrect,
         // No help is given in a practice test.
+        unaided: true,
         base: familiar.has(id)
           ? ("supported" as const)
           : known(t.questionId, t.shown)
@@ -410,22 +414,61 @@ const LEVELS: OwnProgress["level"][] = [
   "building_confidence",
   "strong",
 ];
+/** "cannot_tell": a difficulty was stored, and the records cannot confirm or refute it. */
+export type Difficulty = "established" | "not_established" | "cannot_tell";
+/**
+ * Is there difficulty in several rounds of everyday practice on one objective? The answers
+ * themselves decide, with the existing WEAK numbers (src/practice/mastery.ts), never a stored flag:
+ * - only first answers that are marked, and whose question and help the records can show; a try
+ *   after help is not one more answer, and what the records cannot show proves nothing;
+ * - the wrong ones among the newest RECENT_WINDOW lie in WEAK.minSessions rounds: never one bad
+ *   round, also after good ones;
+ * - asked twice: of the answers without a hint or example (what the stored flag counts), so that
+ *   right answers with help do not hide it; and of all of them, so that a child who is still wrong
+ *   WITH help is seen. Right with help is counted as right, never as wrong.
+ * It says that teaching is needed. It says nothing about what the child can do alone.
+ */
+export function difficultyIn(
+  answers: readonly Pick<EvidenceAnswer, "correct" | "base" | "unaided" | "session">[],
+  storedFlag: boolean,
+): Difficulty {
+  const valid = answers.filter((a) => a.correct !== null && a.base !== "not_known");
+  const seenIn = (xs: typeof valid) => {
+    const recent = xs.slice(-RECENT_WINDOW);
+    const { needsPractice } = computeMastery({
+      attempts: xs.length,
+      sessions: new Set(xs.map((a) => a.session)).size,
+      recent: recent.map((a) => a.correct === true),
+    });
+    const wrongIn = new Set(recent.filter((a) => !a.correct).map((a) => a.session)).size;
+    return needsPractice && wrongIn >= WEAK.minSessions;
+  };
+  if (seenIn(valid.filter((a) => a.unaided)) || seenIn(valid)) return "established";
+  const incomplete = answers.length === 0 || valid.length < answers.length;
+  return storedFlag && incomplete ? "cannot_tell" : "not_established";
+}
+
+export type EvidenceProgress = OwnProgress & {
+  objectiveId: string;
+  difficulty: Difficulty;
+  /** All first answers in everyday practice, with or without help, and their rounds. */
+  practised: { answers: number; sessions: number };
+};
 /**
  * The stored progress per objective, never higher than the child's OWN answers alone would give
  * (the same rules and numbers, src/practice/mastery.ts). It can only lower a level. The cautious
  * "needs practice" flag and the date last practised stay as stored, so no difficulty is hidden.
  *
- * `difficulty` is read apart from `sessions` (#117, WP01): too few answers alone to say what the
- * child CAN do does not undo a difficulty already seen. A wrong answer straight after an
- * explanation is not own work, and still shows that help is needed. It is the stored flag, with the
- * wrong answers it rests on in at least WEAK.minSessions rounds: one bad round is never enough.
+ * `difficulty` is read apart from `sessions` (#117, WP01, difficultyIn): too few answers alone to
+ * say what the child CAN do does not undo a difficulty already seen. `needsPractice` stays the
+ * stored flag, unchanged; pages and plans that speak of difficulty read `difficulty`.
  */
 export async function progressFromOwnWork(
   db: Db,
   learnerId: string,
   topicIds: readonly string[],
   evidence?: readonly EvidenceAnswer[],
-): Promise<(OwnProgress & { objectiveId: string; difficulty: boolean })[]> {
+): Promise<EvidenceProgress[]> {
   const [rows, all] = await Promise.all([
     db.mastery.findMany({
       where: { learnerProfileId: learnerId, objective: { topicId: { in: [...topicIds] } } },
@@ -443,20 +486,13 @@ export async function progressFromOwnWork(
   return rows.map((r) => {
     const mine = all.filter((a) => a.kind === "practice" && a.objectiveId === r.objectiveId);
     const own = mine.filter((a) => isOwn(a.how));
-    // The answers the stored flag looks at: no hint, no example, marked, the newest few.
-    const wrongRounds = new Set(
-      mine
-        .filter((a) => a.how !== "supported" && a.correct !== null)
-        .slice(-RECENT_WINDOW)
-        .flatMap((a) => (a.correct ? [] : [a.session])),
-    ).size;
     const stored = {
       objectiveId: r.objectiveId,
       topicId: r.objective.topicId,
       level: r.level,
       needsPractice: r.needsPractice,
-      difficulty:
-        r.needsPractice && (mine.length === 0 ? r.sessionsCount : wrongRounds) >= WEAK.minSessions,
+      difficulty: difficultyIn(mine, r.needsPractice),
+      practised: { answers: mine.length, sessions: new Set(mine.map((a) => a.session)).size },
       sessions: r.sessionsCount,
       lastPractisedAt: r.lastPractisedAt,
     };

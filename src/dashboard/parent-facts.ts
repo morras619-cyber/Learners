@@ -10,6 +10,8 @@
  * Call after getChild (family scope). Read-only, and only this child's own rows.
  */
 import type { Db } from "@/db/client";
+import { testAnswerId } from "@/evidence/child";
+import { isOwn, type EvidenceClass } from "@/evidence/classes";
 import { checkedTestReport } from "@/exams/checked-answers";
 import { mondayOf, saDayStart, todayInSA } from "@/lib/calendar";
 
@@ -26,7 +28,10 @@ export type Facts = {
   };
   /** The topics with most questions not right at first; `helped`: of those, then right with help. */
   stuck: { topicId: string; notRight: number; of: number; helped: number }[];
-  /** Every checked question right at first: good news, however little is known yet. */
+  /**
+   * Every checked question right at first, each one the child's own work (src/evidence): right after
+   * a hint, an example or teaching is not told as this, and is never told as "not right" either.
+   */
   right: { topicId: string; of: number }[];
   /** Lessons opened, so far. Opened, never "learnt". */
   lessons: { topicId: string; times: number }[];
@@ -44,6 +49,8 @@ type Row = {
   /** Null: a written answer nobody has marked yet. */
   right: boolean | null;
   helped: boolean;
+  /** The child's own new work: no hint or example before it, not straight after teaching. */
+  own: boolean;
   checkup: boolean;
 };
 
@@ -73,7 +80,7 @@ export function factsOf(rows: readonly Row[], opened: readonly string[], now: Da
     .sort((a, b) => b.questions - a.questions);
   const checked = group(rows.filter((r) => r.right !== null));
   const right = checked
-    .filter(({ xs }) => xs.every((x) => x.right))
+    .filter(({ xs }) => xs.every((x) => x.right && x.own))
     .map(({ topicId, xs }) => ({ topicId, of: xs.length }))
     .sort((a, b) => b.of - a.of);
   const stuck = checked
@@ -106,12 +113,20 @@ export async function factsFor(
   db: Db,
   parentId: string,
   childId: string,
-  o: { allowDraftContent: boolean; now: Date; tests: { id: string; at: Date }[] },
+  o: {
+    allowDraftContent: boolean;
+    now: Date;
+    tests: { id: string; at: Date }[];
+    /** The class of each answer (howsOf, src/evidence/child.ts). */
+    hows: ReadonlyMap<string, EvidenceClass>;
+  },
 ): Promise<Facts | null> {
+  const own = (id: string) => isOwn(o.hows.get(id) ?? "not_known");
   const [attempts, sessions, tests] = await Promise.all([
     db.attempt.findMany({
       where: { learnerProfileId: childId },
       select: {
+        id: true,
         answeredAt: true,
         isCorrect: true,
         objective: { select: { topicId: true } },
@@ -134,6 +149,7 @@ export async function factsFor(
               at,
               right: a.marksAwarded === null ? null : a.correct === true,
               helped: false,
+              own: own(testAnswerId(id, a.index)),
               checkup: false,
             }))
           : [];
@@ -148,6 +164,7 @@ export async function factsFor(
       at: a.answeredAt,
       right: a.isCorrect,
       helped: a.helpTries.some((t) => t.isCorrect && !t.gaveUp),
+      own: own(a.id),
       checkup: a.practiceSession.kind === "checkup",
     })),
     ...tests.flat(),

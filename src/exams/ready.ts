@@ -94,7 +94,7 @@ async function masteryByTopic(read: Reader, topicIds: string[]) {
         .filter((l): l is TopicEvidence["levels"][number] => l !== "not_started"),
       needsPractice: mine.some((r) => r.needsPractice),
       ...(mine.some((r) => "difficulty" in r) && {
-        difficulty: mine.some((r) => "difficulty" in r && r.difficulty === true),
+        difficulty: mine.some((r) => "difficulty" in r && r.difficulty === "established"),
       }),
     });
   }

@@ -39,6 +39,7 @@ vi.mock("@/lib/session", () => {
   return { getParentSession: parent, requireParent: parent };
 });
 
+import { evidenceLines, taughtLine } from "@/i18n/parent/evidence";
 import { GET as calendarRoute } from "@/app/api/mobile/v1/calendar/route";
 import { POST as linkRoute } from "@/app/api/mobile/v1/device/link/route";
 import { GET as examSubjectRoute } from "@/app/api/mobile/v1/exams/[code]/route";
@@ -166,6 +167,8 @@ type Practised = {
   own: boolean;
   /** Another try at the same question after help: right or not, never one more question. */
   again?: true;
+  /** New to the child and no hint, but its answer had been explained earlier in this round. */
+  taught: boolean;
   /** First try without a hint, new or not. */
   unaided: boolean;
   right: boolean;
@@ -447,7 +450,14 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
       if (r.outcome !== "twin") explained(asked, r.explained);
       // A try after help is told as help, and "Show me the answer" is no answer at all.
       if (how !== "show")
-        k.practised.push({ ...last!, own: false, again: true, unaided: false, right });
+        k.practised.push({
+          ...last!,
+          own: false,
+          again: true,
+          unaided: false,
+          taught: false,
+          right,
+        });
       continue;
     }
     if (v.completed) return sessionId;
@@ -465,8 +475,9 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
     if (r.help) expect([r.correctAnswer, r.workedStep]).toEqual(["", ""]);
     else explained(authoredKey!, r);
     const own = !hint && !k.met.has(questionId) && !taughtNow.has(objectiveId);
+    const taught = !hint && !k.met.has(questionId) && taughtNow.has(objectiveId);
     if (!right) taughtNow.add(objectiveId);
-    last = { day: today, sessionId, topicId, objectiveId, own, unaided: !hint, right };
+    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided: !hint, right };
     k.practised.push(last);
     k.met.add(questionId);
   }
@@ -581,8 +592,36 @@ const tallyOf = (xs: Practised[]) => ({
   after: rightAfter(xs),
   note: null,
 });
-const truth = (k: Kid, topicId: string, until = today) =>
-  tallyOf(k.practised.filter((a) => a.topicId === topicId && a.day <= until));
+/**
+ * Why answers counted as they did, worked out from the children's own lists and never from the app:
+ * - "taught": explained earlier in the same round;
+ * - "later": the child's own, after 7 days or more without that work, once shown alone before;
+ * - "unsure": none, because every round here was played through the app, which kept its records.
+ */
+const kindsOf = (all: Practised[], xs: Practised[]) => {
+  const later = xs.filter((a) => {
+    if (!a.own) return false;
+    const before = all.filter(
+      (b) => b.objectiveId === a.objectiveId && b.sessionId !== a.sessionId && b.day <= a.day,
+    );
+    const last = Math.max(-Infinity, ...before.map((b) => b.day));
+    return before.some((b) => b.own && b.right) && a.day - last >= 7;
+  });
+  return { taught: count(xs.filter((a) => a.taught)), later: count(later), unsure: 0 };
+};
+const saysOf = (all: Practised[], xs: Practised[], language: "en" | "af") =>
+  evidenceLines(
+    {
+      own: count(xs.filter((a) => a.own)),
+      helped: count(xs.filter((a) => !a.own && !a.again)),
+      kinds: kindsOf(all, xs),
+    },
+    language,
+  );
+const truth = (k: Kid, topicId: string, until = today, language: "en" | "af" = "en") => {
+  const mine = k.practised.filter((a) => a.topicId === topicId && a.day <= until);
+  return { ...tallyOf(mine), kinds: saysOf(k.practised, mine, language) };
+};
 /**
  * The topics of which something may be said: at least one answer without a hint. A topic done only
  * with the hint has no line of its own (child-progress.db.test.ts, "only answers with a hint").
@@ -944,7 +983,7 @@ describe("what is said of a topic", () => {
             expect(
               itemOf(parentRead[k.name][day][language], t.id),
               `${k.name} ${t.code} day ${day}`,
-            ).toMatchObject({ group: may, answers: truth(k, t.id, day) });
+            ).toMatchObject({ group: may, answers: truth(k, t.id, day, language) });
         }
       }
     expect([...said].sort()).toEqual(["alone", "learning", "needs", "unknown"]);
@@ -1031,7 +1070,11 @@ describe("what is said of a topic", () => {
         const waiting = inTests.filter((a) => a.waits).length;
         for (const language of ["en", "af"] as const) {
           const { note, kinds, ...said } = parentRead[k.name][day][language].progress.answers;
-          expect(kinds).toBeDefined();
+          // Explained earlier in the round: only in practice, a test explains nothing.
+          const done = k.practised.filter((a) => a.day <= day);
+          const { taught } = kindsOf(k.practised, done);
+          expect(kinds.shown.includes(taughtLine(taught, language))).toBe(taught.of > 0);
+          if (inTests.length === 0) expect(kinds).toEqual(saysOf(k.practised, done, language));
           expect(said, `${k.name} day ${day}`).toEqual({
             ...{ own: plus(all.own, true), helped: plus(all.helped, false), after: all.after },
           });
@@ -1219,10 +1262,12 @@ describe("another family", () => {
     const real = truth(Themba, ems.id);
     // Ten wrong answers, none hidden: the first of each kind alone, the rest after its explanation.
     expect([real.own.right, real.helped.right]).toEqual([0, 0]);
-    expect(real.own.of).toBeGreaterThan(0);
+    // Exactly one of each kind of question was asked before any of that kind was explained.
+    const firsts = new Set(Themba.practised.map((a) => a.objectiveId)).size;
+    expect([real.own.of, real.kinds.shown.length]).toEqual([firsts, firsts < 10 ? 1 : 0]);
     expect(real.own.of + real.helped.of).toBe(10);
     expect(itemOf(his.en, ems.id)).toMatchObject({ group: "unknown", answers: real });
-    expect(his.en.progress.answers).toMatchObject(real);
+    expect(his.en.progress.answers).toEqual(real);
     expect(his.en.progress.tests).toEqual([]);
     for (const k of KIDS) {
       expect(JSON.stringify(his)).not.toContain(k.name);

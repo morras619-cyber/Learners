@@ -7,7 +7,8 @@
  */
 import type { Db } from "@/db/client";
 import { getConfig } from "@/lib/config";
-import { ownProgress, repeatedInTests, type OwnProgress } from "./own-work";
+import { progressFromOwnWork } from "@/evidence/child";
+import { repeatedInTests, type OwnProgress } from "./own-work";
 
 /** Progress per objective in these topics. */
 export async function progressForReady(
@@ -15,7 +16,12 @@ export async function progressForReady(
   learnerId: string,
   topicIds: string[],
 ): Promise<OwnProgress[]> {
-  if (getConfig().intelligentHome) return ownProgress(db, learnerId, topicIds);
+  // The one reader of evidence (#117, WP01): the study plan says "difficult" where the pages do.
+  if (getConfig().intelligentHome)
+    return (await progressFromOwnWork(db, learnerId, topicIds)).map((r) => ({
+      ...r,
+      needsPractice: r.difficulty === "established",
+    }));
   const rows = await db.mastery.findMany({
     where: { learnerProfileId: learnerId, objective: { topicId: { in: topicIds } } },
     select: {

@@ -136,9 +136,9 @@ export async function childProgress(
 ) {
   const child = await getChild(db, parentId, childId);
 
-  const [mastery, sessions] = await Promise.all([
+  const [stored, sessions] = await Promise.all([
     db.mastery.findMany({
-      where: { learnerProfileId: child.id, attemptsCount: { gt: 0 } },
+      where: { learnerProfileId: child.id },
       include: {
         objective: {
           select: {
@@ -188,13 +188,11 @@ export async function childProgress(
 
   // A label is never higher than the child's own work gives (src/evidence): right answers straight
   // after a lesson, or on a question met before, do not make a topic "Strong".
-  const practised = [...new Set(mastery.map((m) => m.objective.topic.id))];
+  const mastery = stored.filter((m) => m.attemptsCount > 0);
+  const practised = [...new Set(stored.map((m) => m.objective.topic.id))];
   const evidence = await (opts.evidence?.(child.id) ?? evidenceOf(db, child.id, practised));
   const own = new Map(
-    (await progressFromOwnWork(db, child.id, practised, evidence)).map((r) => [
-      r.objectiveId,
-      r.level,
-    ]),
+    (await progressFromOwnWork(db, child.id, practised, evidence)).map((r) => [r.objectiveId, r]),
   );
   // Beside the label: a child who answered well after an explanation never reads only as "started".
   const answersOn = (topicId: string) =>
@@ -235,7 +233,7 @@ export async function childProgress(
       };
       byTopic.set(t.id, entry);
     }
-    entry.levels.push(own.get(m.objectiveId) ?? m.level);
+    entry.levels.push(own.get(m.objectiveId)?.level ?? m.level);
     entry.row.objectivesPractised++;
   }
   // Topics where the child passed a mastery challenge (Stage 34; worked out, not stored).
@@ -264,17 +262,16 @@ export async function childProgress(
     term.topics.push(t);
   }
 
-  // Only objectives the cautious rule has flagged.
-  const suggestions = mastery
-    .filter((m) => m.needsPractice)
+  // Only objectives with difficulty in several rounds (#117, WP01): never one bad round.
+  const suggestions = stored
+    .filter((m) => own.get(m.objectiveId)?.difficulty === "established")
     .map((m) => ({
       objectiveId: m.objective.id,
       objectiveText: m.objective.text,
       topicId: m.objective.topic.id,
       topicTitle: m.objective.topic.title,
       subject: m.objective.topic.subject.name,
-      answers: m.attemptsCount,
-      sessions: m.sessionsCount,
+      ...own.get(m.objectiveId)!.practised,
     }));
 
   const names = await namesForParent(
@@ -416,6 +413,14 @@ export async function weeklySummary(
     children: await Promise.all(
       children.map(async (c) => {
         const week = await activitySince(db, c.id, start, end);
+        const stored = await db.mastery.findMany({
+          where: { learnerProfileId: c.id },
+          select: { objective: { select: { topicId: true } } },
+        });
+        const progress = await progressFromOwnWork(db, c.id, [
+          ...new Set(stored.map((m) => m.objective.topicId)),
+        ]);
+        const difficult = progress.filter((r) => r.difficulty === "established");
         const [topics, weak] = await Promise.all([
           db.topic.findMany({
             where: { id: { in: [...week.topicIds] } },
@@ -423,11 +428,7 @@ export async function weeklySummary(
             orderBy: { sortOrder: "asc" },
           }),
           db.topic.findMany({
-            where: {
-              objectives: {
-                some: { mastery: { some: { learnerProfileId: c.id, needsPractice: true } } },
-              },
-            },
+            where: { id: { in: difficult.map((r) => r.topicId) } },
             select: { title: true, subject: { select: { name: true } } },
             orderBy: { sortOrder: "asc" },
           }),

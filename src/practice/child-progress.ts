@@ -16,7 +16,13 @@ import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { asWorded } from "@/evidence/as-worded";
-import { evidenceOf, howsOf, progressFromOwnWork, type EvidenceAnswer } from "@/evidence/child";
+import {
+  evidenceOf,
+  howsOf,
+  progressFromOwnWork,
+  type Difficulty,
+  type EvidenceAnswer,
+} from "@/evidence/child";
 import type { OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { finishedWord } from "@/learning/engine/sitting";
@@ -58,13 +64,13 @@ export type LearningSubject = {
 
 /** One topic, from its objectives' progress. Null: not practised yet, so nothing is said. */
 export function topicState(
-  rows: readonly (OwnProgress & { difficulty?: boolean })[],
+  rows: readonly (OwnProgress & { difficulty?: Difficulty })[],
   practisableObjectives: number,
 ): ProgressState | null {
+  // Difficulty seen in several rounds is known, however little was done alone (#117, WP01).
+  if (rows.some((r) => r.difficulty === "established")) return "learning";
   const mine = rows.filter((r) => r.level !== "not_started");
   if (mine.length === 0) return null;
-  // Difficulty seen in several rounds is known, however little was done alone (#117, WP01).
-  if (mine.some((r) => r.difficulty)) return "learning";
   if (mine.length >= practisableObjectives && mine.every((r) => r.level === "strong"))
     return "alone";
   // The existing rule for saying anything at all: at least two sessions, never one sitting.
@@ -156,7 +162,7 @@ export async function learningProgress(
           topicId: topic.id,
           title: topic.title,
           state,
-          needsTeaching: state === "learning" && mine.some((r) => r.difficulty),
+          needsTeaching: state === "learning" && mine.some((r) => r.difficulty === "established"),
           skill: null,
           taught: null,
         });

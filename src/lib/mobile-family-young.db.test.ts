@@ -44,6 +44,7 @@ vi.mock("@/lib/child-session", async (importOriginal) => ({
   requireChild: async () => ({ learner: state.learner, deviceId: "none" }),
 }));
 
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { GET as checkupView } from "@/app/api/mobile/v1/checkups/[sessionId]/route";
 import { POST as checkupAnswer } from "@/app/api/mobile/v1/checkups/[sessionId]/answer/route";
 import { POST as checkupHelp } from "@/app/api/mobile/v1/checkups/[sessionId]/help/route";
@@ -115,6 +116,8 @@ type Practised = {
   own: boolean;
   /** Another try at the same question after help: right or not, never one more question. */
   again?: true;
+  /** New to the child and no hint, but its answer had been explained earlier in this round. */
+  taught: boolean;
   /** First try without a hint, new question or not: what the stored progress counts. */
   unaided: boolean;
   right: boolean;
@@ -332,7 +335,14 @@ async function round(k: Kid, topicId: string, way: Way) {
       expect((await got(practiceHelp(post(token, answer), s()))).outcome).toMatch(
         /^(got_it|twin_right)$/,
       );
-      k.practised.push({ ...last!, own: false, again: true, unaided: false, right: true });
+      k.practised.push({
+        ...last!,
+        own: false,
+        again: true,
+        unaided: false,
+        taught: false,
+        right: true,
+      });
       continue;
     }
     if (v.completed) return sessionId;
@@ -347,8 +357,9 @@ async function round(k: Kid, topicId: string, way: Way) {
     // While help is open the answer stays on the server.
     if (r.help) expect([r.correctAnswer, r.workedStep]).toEqual(["", ""]);
     const own = !hint && !k.met.has(questionId) && !taughtNow.has(objectiveId);
+    const taught = !hint && !k.met.has(questionId) && taughtNow.has(objectiveId);
     if (!right) taughtNow.add(objectiveId);
-    last = { day: today, sessionId, topicId, objectiveId, own, unaided: !hint, right };
+    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided: !hint, right };
     k.practised.push(last);
     k.met.add(questionId);
   }
@@ -454,13 +465,40 @@ const count = (xs: { right: boolean }[]) => ({
   of: xs.length,
 });
 /** The truth about a topic's everyday answers, from the test's own list. */
-const truth = (k: Kid, topicId: string, until = today) => {
+/**
+ * Why answers counted as they did, worked out from the children's own lists and never from the app:
+ * - "taught": explained earlier in the same round;
+ * - "later": the child's own, after 7 days or more without that work, once shown alone before;
+ * - "unsure": none, because every round here was played through the app, which kept its records.
+ */
+const kindsOf = (all: Practised[], xs: Practised[]) => {
+  const later = xs.filter((a) => {
+    if (!a.own) return false;
+    const before = all.filter(
+      (b) => b.objectiveId === a.objectiveId && b.sessionId !== a.sessionId && b.day <= a.day,
+    );
+    const last = Math.max(-Infinity, ...before.map((b) => b.day));
+    return before.some((b) => b.own && b.right) && a.day - last >= 7;
+  });
+  return { taught: count(xs.filter((a) => a.taught)), later: count(later), unsure: 0 };
+};
+const saysOf = (all: Practised[], xs: Practised[], language: "en" | "af") =>
+  evidenceLines(
+    {
+      own: count(xs.filter((a) => a.own)),
+      helped: count(xs.filter((a) => !a.own && !a.again)),
+      kinds: kindsOf(all, xs),
+    },
+    language,
+  );
+const truth = (k: Kid, topicId: string, until = today, language: "en" | "af" = "en") => {
   const mine = k.practised.filter((a) => a.topicId === topicId && a.day <= until);
   return {
     own: count(mine.filter((a) => a.own)),
     helped: count(mine.filter((a) => !a.own && !a.again)),
     after: rightAfter(mine),
     note: null,
+    kinds: saysOf(k.practised, mine, language),
   };
 };
 /**
@@ -796,9 +834,9 @@ it("before anything is done, nothing is said about any of them", () => {
     const { progress, lessons, tests } = parentRead[k.name][0].en;
     expect([progress.subjects, progress.improved, progress.tests]).toEqual([[], [], []]);
     expect([progress.journeys, lessons.lessons, tests.tests]).toEqual([[], [], []]);
-    expect(progress.answers).toMatchObject({
+    expect(progress.answers).toEqual({
       ...{ own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
-      ...{ after: null, note: null },
+      ...{ after: null, note: null, kinds: { shown: [], folded: [] } },
     });
   }
 });
@@ -817,7 +855,7 @@ it("every topic of another subject says exactly what the approved rules allow, o
       for (const language of ["en", "af"] as const) {
         const item = itemOf(parentRead[k.name][day][language], t.id);
         expect(item, `${k.name} ${t.title} day ${day}`).toMatchObject({
-          ...{ group: may, answers: truth(k, t.id, day) },
+          ...{ group: may, answers: truth(k, t.id, day, language) },
         });
       }
       expect(childItem(k, day, t.id).state).toBe(may === "needs" ? "learning" : may);
@@ -967,7 +1005,7 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
       );
       expect(tries.length).toBeGreaterThanOrEqual(5);
       const item = itemOf(parentRead.Mieke[day].en, topic.animals.id);
-      expect(item.answers, `day ${day}`).toMatchObject(real);
+      expect(item.answers, `day ${day}`).toEqual(real);
       expect(childItem(Mieke, day, topic.animals.id).state).not.toBe("alone");
       const { af } = parentRead.Mieke[day];
       expect(af.site.details).toContain(`0 van ${real.own.of} reg`);
@@ -1008,7 +1046,7 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
       const real = truth(Kagiso, topic.maps.id, day);
       expect(real.helped.right).toBeGreaterThan(0);
       const read = parentRead.Kagiso[day].en;
-      expect(itemOf(read, topic.maps.id).answers, `day ${day}`).toMatchObject(real);
+      expect(itemOf(read, topic.maps.id).answers, `day ${day}`).toEqual(real);
       expect(itemOf(read, topic.maps.id).group).not.toBe("alone");
       expect(childItem(Kagiso, day, topic.maps.id).state).not.toBe("alone");
       expect(read.site.details).toContain(`${real.own.right} of ${real.own.of} right`);
@@ -1059,9 +1097,7 @@ describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
     const [before, after] = seen.testChangesNothing;
     expect(after).toEqual(before);
     const read = parentRead.Kagiso[LAST_DAY].en;
-    expect(itemOf(read, topic.dissolving.id).answers).toMatchObject(
-      truth(Kagiso, topic.dissolving.id),
-    );
+    expect(itemOf(read, topic.dissolving.id).answers).toEqual(truth(Kagiso, topic.dissolving.id));
     const all = [topic.dissolving, topic.maps].map((t) => truth(Kagiso, t.id));
     const sum = (which: "own" | "helped") => ({
       right: all.reduce((n, x) => n + x[which].right, 0),
@@ -1163,7 +1199,7 @@ describe("another family", () => {
     const real = truth(Vusi, topic.dissolving.id);
     expect(real.own.right).toBe(0);
     expect(itemOf(his.en, topic.dissolving.id)).toMatchObject({ group: "unknown", answers: real });
-    expect(his.en.progress.answers).toMatchObject(real);
+    expect(his.en.progress.answers).toEqual(real);
     expect(his.en.progress.tests).toEqual([]);
     expect(JSON.stringify(his)).not.toContain("Kagiso");
     for (const k of KIDS) expect(JSON.stringify(parentRead[k.name])).not.toContain("Vusi");

@@ -213,13 +213,12 @@ export async function missionFacts(
 
   // Practised topics: their state and when they were last practised.
   const stored = await db.mastery.findMany({
-    where: { learnerProfileId: learner.id, level: { not: "not_started" } },
+    where: { learnerProfileId: learner.id },
     // A fixed order: without it, two equally due topics could change places from one day to the next.
     orderBy: { objectiveId: "asc" },
     select: {
       objectiveId: true,
       level: true,
-      needsPractice: true,
       lastPractisedAt: true,
       objective: {
         select: { topicId: true, topic: { select: { subject: { select: { code: true } } } } },
@@ -233,9 +232,16 @@ export async function missionFacts(
       await progressFromOwnWork(db, learner.id, [
         ...new Set(stored.map((r) => r.objective.topicId)),
       ])
-    ).map((r) => [r.objectiveId, r.level]),
+    ).map((r) => [r.objectiveId, r]),
   );
-  const rows = stored.map((r) => ({ ...r, level: own.get(r.objectiveId) ?? r.level }));
+  // "Flagged" is difficulty in several rounds, from the same reader as the pages (#117, WP01).
+  const rows = stored
+    .map((r) => ({
+      ...r,
+      level: own.get(r.objectiveId)?.level ?? r.level,
+      needsPractice: own.get(r.objectiveId)?.difficulty === "established",
+    }))
+    .filter((r) => r.level !== "not_started" || r.needsPractice);
   const byTopic = new Map<string, typeof rows>();
   for (const r of rows)
     byTopic.set(r.objective.topicId, [...(byTopic.get(r.objective.topicId) ?? []), r]);

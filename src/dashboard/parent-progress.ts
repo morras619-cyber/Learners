@@ -433,6 +433,7 @@ export async function parentProgress(
     ? await factsFor(db, parentId, childId, {
         ...drafts,
         now,
+        hows,
         tests: tested.tests.flatMap((t) =>
           t.completedAt ? [{ id: t.id, at: t.completedAt }] : [],
         ),
