@@ -39,6 +39,7 @@ const cases = [
   ],
   ["next", [child], "GET", "/next", child],
   ["home", [child], "GET", "/home", child],
+  ["openInvitation", [child, id, "MATH"], "POST", "/home", child, { topicId: id, subjectCode: "MATH" }],
   ["calendar", [child, "2026-03-02"], "GET", "/calendar?week=2026-03-02", child],
   ["calendarDone", [child, id, true], "POST", "/calendar/done", child, { eventId: id, done: true }],
   ["studyDone", [child], "POST", "/study/done", child, {}],

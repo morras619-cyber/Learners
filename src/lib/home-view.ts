@@ -6,7 +6,7 @@
  * with the intelligent homepage switch on. It reads; it never starts or records anything.
  */
 import type { Db } from "@/db/client";
-import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
+import { learnerOptions, subjectsForGrade, topicForLearner } from "@/curriculum/browse";
 import { messagesFor } from "@/i18n";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { homeMessagesFor } from "@/i18n/home";
@@ -14,6 +14,7 @@ import { homeworkMessagesFor } from "@/i18n/homework";
 import { invitationLibrary } from "@/i18n/invitations";
 import { notOpenYet } from "@/i18n/not-open-yet";
 import { boardFor, homeInvitation } from "@/learning/planner/home";
+import type { Candidate } from "@/learning/planner/types";
 import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
@@ -56,6 +57,32 @@ export async function childInvitation(db: Db, { deviceId, learner }: Session) {
     allowDraftContent: getConfig().allowDraftContent,
     inviter: inviterFor(learner),
   });
+}
+
+/**
+ * The tap on the invitation, for the website and the phone (#67 gap 11, LE2.13): the one planner
+ * is asked again, so a page left open never starts what is no longer offered. "stay": the parent
+ * switched suggestions off, or the child has no such topic. "topic": the invitation has changed,
+ * so the page of the topic the child tapped opens and nothing starts.
+ */
+export async function invitationAtTap(
+  db: Db,
+  session: Session,
+  shownTopicId: string,
+): Promise<
+  | { go: "activity"; activity: Candidate }
+  | { go: "topic"; topicId: string; subjectCode: string }
+  | { go: "stay" }
+> {
+  const { learner } = session;
+  if (!(await missionsOn(db, learner.id))) return { go: "stay" };
+  const { activity } = await childInvitation(db, session);
+  if (activity?.topicId === shownTopicId) return { go: "activity", activity };
+  const opts = learnerOptions(learner, getConfig().allowDraftContent);
+  const topic = await topicForLearner(db, shownTopicId, opts);
+  return topic
+    ? { go: "topic", topicId: topic.id, subjectCode: topic.subject.code }
+    : { go: "stay" };
 }
 
 /** Everything the home page shows. `world`: whether the caller can open Wraggies World now. */

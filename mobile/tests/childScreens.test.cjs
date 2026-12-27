@@ -139,6 +139,7 @@ function madeUp(more = {}) {
     exams: EXAMS,
     progress: PROGRESS,
     homework: { version: 1, words: HOMEWORK_WORDS, signs: ["+", "-"], maxLength: 40, showsDraft: true },
+    openInvitation: { version: 1, go: "activity", next: homeReply(0).next },
     startPractice: { version: 1, sessionId: "p1", resumed: false },
     startTest: { version: 1, testId: "x1" },
   };
@@ -213,8 +214,53 @@ for (const [lang, code] of LANGS) {
   test(`home (${code}): the invitation opens exactly the planner's step, and home asks again`, async () => {
     const { app, calls } = await openApp(lang);
     await app.tap(homeReply(lang).board.action);
+    assert.deepEqual(calls.find((c) => c[0] === "openInvitation").slice(0, 2), ["openInvitation", "t1"]);
     assert.ok(calls.some((c) => c[0] === "startPractice" && c[1] === "t1"));
     assert.ok(!calls.some((c) => c[0] === "next"));
+    await app.close();
+  });
+
+  test(`home (${code}): the tap opens what the server says now, not what the home showed`, async () => {
+    const next = { kind: "checkup", topicId: "t1", resume: false };
+    const { app, calls } = await openApp(lang, {
+      openInvitation: async () => ({ version: 1, go: "activity", next }),
+      startCheckup: async () => ({ version: 1, sessionId: "c1" }),
+    });
+    await app.tap(homeReply(lang).board.action);
+    assert.ok(calls.some((c) => c[0] === "startCheckup" && c[1] === "t1"));
+    assert.ok(!calls.some((c) => c[0] === "startPractice"));
+    await app.close();
+  });
+
+  test(`home (${code}): suggestions switched off meanwhile: the home shows anew, nothing starts`, async () => {
+    let on = true;
+    const plain = { ...homeReply(lang).board, title: "word:hello", line: "word:choose", action: "word:pick", hook: false };
+    const { app, calls } = await openApp(lang, {
+      home: async () => homeReply(lang, on ? {} : { next: { kind: "none" }, board: plain }),
+      openInvitation: async () => ({ version: 1, go: "stay" }),
+    });
+    on = false;
+    await app.tap(homeReply(lang).board.action);
+    assert.equal(names(app)[1], "word:pick");
+    assert.ok(!calls.some((c) => /^(start|extra)/.test(c[0])), JSON.stringify(calls));
+    await app.close();
+  });
+
+  test(`home (${code}): the invitation changed: the shown topic's own page, nothing starts`, async () => {
+    const { app, calls } = await openApp(lang, {
+      openInvitation: async () => ({ version: 1, go: "topic", topicId: "t9", subjectCode: "MATH" }),
+      topic: async () => ({
+        ...{ version: 1, topic: { id: "t9", title: "Breuke", objectives: [] }, showsDraft: true },
+        ...{ subject: { code: "MATH", name: "Wiskunde" }, activities: { practice: true }, objectives: [] },
+      }),
+    });
+    await app.tap(homeReply(lang).board.action);
+    assert.ok(calls.some((c) => c[0] === "topic" && c[1] === "t9"), JSON.stringify(calls));
+    assert.ok(app.text().includes("Breuke"), app.text());
+    assert.ok(!calls.some((c) => /^(start|extra)/.test(c[0])));
+    // The way back goes through the topic's subject.
+    await app.tap(["Back", "Terug"][lang]);
+    assert.ok(calls.some((c) => c[0] === "subject" && c[1] === "MATH"));
     await app.close();
   });
 
@@ -296,6 +342,93 @@ for (const [lang, code] of LANGS) {
       await app.close();
     });
 }
+
+/** A reply the test gives when it wants to. */
+const later = () => {
+  let give;
+  const reply = new Promise((done) => (give = done));
+  return { reply: () => reply, give };
+};
+const NOW = { version: 1, go: "activity", next: { kind: "topic", topicId: "t1", subjectCode: "MATH" } };
+
+test("the invitation: a double tap asks and starts once", async () => {
+  const wait = later();
+  const { app, calls } = await openApp(0, { openInvitation: wait.reply });
+  const button = app.buttons().find((b) => app.nameOf(b).includes("Let's try"));
+  button.props.onPress();
+  button.props.onPress();
+  wait.give(NOW);
+  await app.settle();
+  for (const asked of ["openInvitation", "startPractice"])
+    assert.equal(calls.filter((c) => c[0] === asked).length, 1, asked);
+  await app.close();
+});
+
+test("the invitation: what the child chooses while it is being asked goes first", async () => {
+  const wait = later();
+  const { app, calls } = await openApp(0, { openInvitation: wait.reply });
+  await app.tap("Let's try");
+  await app.tap("My Progress");
+  wait.give(NOW);
+  await app.settle();
+  assert.ok(headers(app).includes("My Progress"), app.text());
+  assert.ok(!calls.some((c) => c[0] === "startPractice"));
+  // Back home the invitation works again.
+  await app.tap("Home");
+  await app.layout();
+  await app.tap("Let's try");
+  assert.equal(calls.filter((c) => c[0] === "openInvitation").length, 2);
+  await app.close();
+});
+
+test("the invitation: no connection, or a reply it cannot read, starts nothing and can be tried again", async () => {
+  for (const wrong of [
+    () => Promise.reject(Error("network_error")),
+    async () => ({ version: 1, go: "activity", next: { kind: "none" } }),
+    async () => ({ version: 1, go: "elsewhere" }),
+  ]) {
+    let broken = true;
+    const { app, calls } = await openApp(0, { openInvitation: () => (broken ? wrong() : Promise.resolve(NOW)) });
+    await app.tap("Let's try");
+    assert.match(app.text(), /We can't open your page now/);
+    assert.ok(!calls.some((c) => c[0] === "startPractice"));
+    assert.ok(names(app).includes("My Progress. note:progress"), "the six pages stay open");
+    broken = false;
+    await app.tap("Try again");
+    await app.tap("Let's try");
+    assert.ok(calls.some((c) => c[0] === "startPractice"));
+    await app.close();
+  }
+});
+
+test("back in the app after a while away, the home asks again; on another page it does not", async () => {
+  const { app, calls } = await openApp(0);
+  const asked = () => calls.filter((c) => c[0] === "home").length;
+  await app.appState("inactive");
+  await app.appState("active");
+  assert.equal(asked(), 1, "a glance at a notification is not leaving");
+  await app.appState("background");
+  await app.appState("active");
+  assert.equal(asked(), 2);
+  await app.tap("Let's try");
+  assert.ok(calls.some((c) => c[0] === "startPractice"));
+  await app.appState("background");
+  await app.appState("active");
+  assert.equal(asked(), 2);
+  await app.close();
+});
+
+test("Wraggies World: ready only when the server has it on and this app holds the game", () => {
+  const { homePage } = require("../sketchHome.cjs");
+  const { gameReady } = loadScreen("PizzaShopPreview.js");
+  assert.equal(gameReady, false, "the repository holds no game");
+  const world = (ready) => ({ id: "world", label: "Wraggies World", note: ready ? "note:world" : "note:soon", ready });
+  for (const [server, build] of [[true, true], [true, false], [false, true], [false, false]]) {
+    const d = homeReply(0);
+    d.destinations[3] = world(server);
+    assert.deepEqual(homePage(d, build).destinations[3], world(server && build), `${server} ${build}`);
+  }
+});
 
 test("My Progress: a resting piece of work has the server's line and no button", async () => {
   const items = [
@@ -544,6 +677,44 @@ for (const [lang, code] of LANGS)
     assert.deepEqual(headers(app), ["word:subjects"]);
     await app.close();
   });
+
+test("a subject's invitation is asked again at the tap: opened, changed, or passed by", async () => {
+  const kept = { version: 1, go: "activity", next: SUBJECT(0).invitation.step };
+  const wait = later();
+  let now = async () => kept;
+  const { app, calls } = await openApp(0, {
+    subjects: async () => ({ version: 1, subjects: homeReply(0).subjects, showsDraft: true }),
+    subject: async () => SUBJECT(0),
+    openPractice: async () => ({ version: 1, open: [] }),
+    topic: async () => ({ version: 1, topic: { title: "word:two" }, objectives: [], activities: {}, showsDraft: true }),
+    topicSteps: off,
+    openInvitation: () => now(),
+  });
+  const times = (name) => calls.filter((c) => c[0] === name).length;
+  await app.tap(tile("practice", 0));
+  await app.tap("Mathematics");
+  // No longer the one: the page is asked for anew and says so; nothing starts.
+  now = async () => ({ version: 1, go: "stay" });
+  await app.tap("word:do");
+  assert.deepEqual(calls.find((c) => c[0] === "openInvitation"), ["openInvitation", "t2", "MATH"]);
+  assert.match(app.text(), /That one is not open just now/);
+  assert.equal(times("subject"), 2);
+  assert.equal(times("startPractice"), 0);
+  // The child opens a topic while it is being asked: that goes first.
+  now = wait.reply;
+  await app.tap("word:do");
+  await app.tap("word:one, word:now");
+  wait.give(kept);
+  await app.settle();
+  assert.equal(times("startPractice"), 0);
+  assert.ok(calls.some((c) => c[0] === "topic" && c[1] === "t1"));
+  // Still the one: it opens.
+  await app.tap("Back");
+  now = async () => kept;
+  await app.tap("word:do");
+  assert.equal(times("startPractice"), 1);
+  await app.close();
+});
 
 test("a long name on a note gets smaller letters, never below 14 and never bigger than asked", () => {
   const { labelSize } = require("../sketchHome.cjs");

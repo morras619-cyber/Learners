@@ -114,6 +114,12 @@ planner; the website's page and `GET /api/mobile/v1/home` both use it. The phone
   (`phone-art.test.ts` fails when they differ).
 - **Also brought into line:** a subject's page (one invitation, topic notes by term), what is coming
   up and the term or holiday in My Calendar, and the way on from an empty My Progress.
+- **At the tap:** both ask the planner again before anything opens, by one shared rule
+  (`invitationAtTap`). A home left open never starts what is no longer offered: after a change the
+  shown topic's page opens, and with suggestions switched off nothing does. The phone's home also
+  asks again when the child comes back to the app.
+- **Wraggies World** is ready only where the game can really open: the switch is on and that
+  website or app holds its copy. An app without it says "not yet", so this tile can differ.
 - **Switch off, or an older server:** the phone keeps its earlier home. Nothing new was switched on.
 - **Still in the older card look on the phone:** the lists inside the Exam Centre, the homework
   keypad, the calendar's day cards, and the topic, question, welcome and Pizza Shop screens.

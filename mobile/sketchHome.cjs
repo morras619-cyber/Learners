@@ -56,6 +56,17 @@ function homePage(d, world = true) {
   return { ...d, destinations, invites: d.next.kind !== "none" };
 }
 
+/** What a tapped invitation opens now (POST home), checked. "stay": nothing, the page shows anew. */
+function invitationNow(d) {
+  const ok =
+    d?.version === 1 &&
+    (d.go === "stay" ||
+      (d.go === "topic" && text(d.topicId) && text(d.subjectCode)) ||
+      (d.go === "activity" && launchOk(d.next) && d.next.kind !== "none"));
+  if (!ok) throw Error("invalid_response");
+  return d;
+}
+
 /** Notes to a row: two on a phone, one where big letters would not fit two. */
 function columnsFor(width, fontScale = 1, six = false) {
   if (width / fontScale < 240) return 1;
@@ -69,4 +80,4 @@ function labelSize(label, room, size) {
   return Math.max(14, Math.min(size, Math.floor(room / (longest * 0.6))));
 }
 
-module.exports = { homePage, columnsFor, labelSize, PAGES };
+module.exports = { homePage, invitationNow, columnsFor, labelSize, PAGES };

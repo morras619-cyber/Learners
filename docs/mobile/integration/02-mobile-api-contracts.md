@@ -437,6 +437,10 @@ The reply says only `{"version": 1, "finished": false, "replayed": false}`: no r
 - `board: {title, line, action, hook, subject}`: the one invitation. `next` is what its button opens, as in `GET next`, never why.
 - `somethingElse: {label, name}`: the equal other choice. `destinations[]`: `{id, label, note, ready}`, always `learn`, `exams`, `homework`, `world`, `calendar`, `progress`. `subjects[]`: the tiles on the Learn page.
 
+`POST home` `{topicId, subjectCode?}`: the child tapped an invitation, on the home or (with `subjectCode`) on that subject's page. The server asks the one planner again, by the same rule as the website (`invitationAtTap` in `src/lib/home-view.ts`), and starts nothing. The answer is one of: `{go: "activity", next}` (open this now, through its own start route), `{go: "topic", topicId, subjectCode}` (the invitation has changed: the shown topic's own page), or `{go: "stay"}` (the parent switched suggestions off, or it is not offered: the page shows anew). 400 `invalid_request`; 404 with the switch off.
+
+The `world` tile needs both answers: the server's switch, and a copy of the game in the app itself (the website checks its own copy).
+
 `GET subjects/{code}` adds `page` (the website's order of terms and topic notes) and its `invitation` adds `other: {short, name}`.
 
 ### My Calendar, study plan and Exam Centre (#67 Q6-b)

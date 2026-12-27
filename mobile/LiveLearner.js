@@ -4,7 +4,7 @@ import { WRAGGIES } from "./brandTheme";
 import { GoldButton } from "./PremiumUI";
 import React, { useEffect, useRef, useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { AppState, Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import PageScene from "./PageScene";
 import CentreIntro from "./CentreIntro";
 import AdventureHome from "./AdventureHome";
@@ -18,7 +18,7 @@ import { landscape, isRealArtwork } from "./PracticePolishArt";
 import SketchHome from "./SketchHome";
 import { DashedButton, Paper, SketchLook } from "./SketchParts";
 const { centres, intelligentHome } = require("./model.cjs");
-const { homePage, PAGES } = require("./sketchHome.cjs");
+const { homePage, invitationNow, PAGES } = require("./sketchHome.cjs");
 const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
 const { welcomeReply } = require("./welcomeFlow.cjs");
 // The Pizza Shop playtest: in preview builds and the test environment (founder, 18 December 2026:
@@ -27,6 +27,8 @@ const PizzaShopPreview =
   process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" || process.env.EXPO_PUBLIC_PIZZA_SHOP === "1"
     ? require("./PizzaShopPreview").default
     : null;
+// Only a game that is really in this build makes the home's tile ready, as on the website.
+const gameReady = !!PizzaShopPreview && require("./PizzaShopPreview").gameReady;
 
 export default function LiveLearner({
   api,
@@ -97,7 +99,7 @@ export default function LiveLearner({
     let live = true;
     api
       .home(token)
-      .then((data) => live && setReply({ visit, token, home: homePage(data, !!PizzaShopPreview) }))
+      .then((data) => live && setReply({ visit, token, home: homePage(data, gameReady) }))
       .catch((e) => {
         if (!live) return;
         if (e.message === "unauthorized") onExpired();
@@ -108,6 +110,52 @@ export default function LiveLearner({
     };
   }, [api, token, sketch, visit, onExpired]);
   const home = reply?.token === token ? reply.home : null;
+  // Back in the app after a while away: the home asks again what to offer now.
+  useEffect(() => {
+    if (!sketch || page !== "home") return;
+    let away = false;
+    const watch = AppState.addEventListener("change", (state) => {
+      if (state === "background") away = true;
+      else if (state === "active" && away) {
+        away = false;
+        setVisit((n) => n + 1);
+      }
+    });
+    return () => watch.remove();
+  }, [sketch, page]);
+  // The tap on the invitation: the server asks the planner again (as the website does) before
+  // anything starts. One tap at a time; what the child chooses meanwhile goes first.
+  const [offered, setOffered] = useState(null);
+  const [topicAt, setTopicAt] = useState(null);
+  const [asking, setAsking] = useState(false);
+  const tap = useRef(null);
+  useEffect(() => () => void (tap.current = null), []);
+  const invite = async () => {
+    if (tap.current) return;
+    const mine = (tap.current = {});
+    setAsking(true);
+    try {
+      const now = invitationNow(await api.openInvitation(token, home.next.topicId));
+      if (tap.current !== mine) return;
+      if (now.go === "activity") {
+        setOffered(now.next);
+        setPage("tutor");
+      } else if (now.go === "topic") {
+        setTopicAt({ topic: now.topicId, subject: now.subjectCode });
+        setAtPracticeRoot(false);
+        setPage("learn");
+      } else goHome();
+    } catch (e) {
+      if (tap.current !== mine) return;
+      if (e.message === "unauthorized") onExpired();
+      else setFailed(visit);
+    } finally {
+      if (tap.current === mine) {
+        tap.current = null;
+        setAsking(false);
+      }
+    }
+  };
   useEffect(() => {
     if (sketch || page !== "home") return;
     let live = true;
@@ -129,6 +177,9 @@ export default function LiveLearner({
   };
   const tutoring = page === "tutor" || page === "welcome" || page === "pizza-run";
   const open = (id) => {
+    tap.current = null;
+    setAsking(false);
+    setTopicAt(null);
     if (id === "practice") setAtPracticeRoot(true);
     setPage(id === "practice" ? "learn" : id);
   };
@@ -159,9 +210,9 @@ export default function LiveLearner({
         fresh={reply?.visit === visit}
         failed={failed === visit}
         lang={lang}
-        busy={busy}
+        busy={busy || asking}
         onRetry={goHome}
-        onInvite={() => setPage("tutor")}
+        onInvite={invite}
         onOpen={(id) => open(PAGES[id] === "learn" ? "practice" : PAGES[id])}
         onLogout={onLogout}
       />,
@@ -285,7 +336,7 @@ export default function LiveLearner({
                   lang={lang}
                   buddy={buddy}
                   // The board's own step: the button opens exactly what it said.
-                  step={sketch ? home?.next : undefined}
+                  step={sketch ? offered : undefined}
                   onExpired={onExpired}
                   onClose={goHome}
                   onOpenPractice={() => open("practice")}
@@ -299,6 +350,7 @@ export default function LiveLearner({
                   onExpired={onExpired}
                   onPracticeChange={practiceChanged}
                   homeWords={home?.words}
+                  start={topicAt}
                   onShow={(y) => scrollRef.current?.scrollTo({ y, animated: true })}
                   onRootChange={setAtPracticeRoot}
                   viewportHeight={viewportHeight}

@@ -17,6 +17,7 @@ import SketchSubject from "./SketchSubject";
 import { DashedButton, NoteGrid, PageTitle, StickyNote, SubjectPicture, useSketch } from "./SketchParts";
 import ChallengeCard from "./ChallengeCard";
 const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
+const { invitationNow } = require("./sketchHome.cjs");
 const { offeredStep, topicWork, WORDS: TUTOR } = require("./tutorFlow.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
@@ -39,14 +40,16 @@ export default function LiveLearningCentre({
   viewportHeight,
   homeWords,
   onShow,
+  // A topic to open first ({ subject, topic }): the way back goes through its subject.
+  start: openAt,
 }) {
   const sketch = useSketch();
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const layout = usePageLayout();
-  const [subject, S] = useState(null),
+  const [subject, S] = useState(openAt?.subject ?? null),
     [term, T] = useState(null),
-    [topic, Q] = useState(null),
+    [topic, Q] = useState(openAt?.topic ?? null),
     [retry, R] = useState(0);
   const [session, setSession] = useState(null);
   const sessionId = session?.id;
@@ -238,6 +241,34 @@ export default function LiveLearningCentre({
     setStep(offered);
     onPracticeChange?.(true);
   };
+  // The subject's invitation: asked again at the tap, as on the home. When it is no longer the
+  // one, the page shows what is offered now. What the child chooses meanwhile goes first.
+  const asked = useRef(null);
+  useEffect(() => () => void (asked.current = null), []);
+  const openInvitation = async (offered) => {
+    if (startLock.current) return;
+    startLock.current = true;
+    setStarting(true);
+    setStartError(false);
+    setChanged(false);
+    const mine = (asked.current = {});
+    try {
+      const now = invitationNow(await api.openInvitation(token, offered.topicId, subject));
+      if (asked.current !== mine) return;
+      if (now.go === "activity") openStep(now.next);
+      else {
+        setChanged(true);
+        R((n) => n + 1);
+      }
+    } catch (e) {
+      if (asked.current !== mine) return;
+      if (e.message === "unauthorized") onExpired();
+      else setStartError(true);
+    } finally {
+      startLock.current = false;
+      setStarting(false);
+    }
+  };
   const startDiagnostic = async () => {
     if (startLock.current || !currentDiagnostic || currentDiagnostic.checkup.doneToday) return;
     startLock.current = true;
@@ -342,10 +373,16 @@ export default function LiveLearningCentre({
           challenges={subjectChallenges(data)}
           starting={starting}
           startError={startError}
-          onStep={openStep}
+          onStep={openInvitation}
           onShow={onShow}
-          onTopic={Q}
-          onOpen={openSession}
+          onTopic={(id) => {
+            asked.current = null;
+            Q(id);
+          }}
+          onOpen={(...round) => {
+            asked.current = null;
+            openSession(...round);
+          }}
           onChallenge={startChallenge}
           onExpired={onExpired}
         />
@@ -370,7 +407,7 @@ export default function LiveLearningCentre({
         challenges={subjectChallenges(data)}
         onChallenge={startChallenge}
         invitation={offeredStep(data.invitation)}
-        onStep={openStep}
+        onStep={openInvitation}
         starting={starting}
         startError={startError}
       />
