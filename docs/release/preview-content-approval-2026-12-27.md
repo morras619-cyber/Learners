@@ -40,17 +40,22 @@ because the new reader loads them: `src/curriculum/approval.ts`, `src/curriculum
 | `src/lib/study.ts`            | 4 / 2       | The study plan sees a difficulty where all work was done with help                |
 
 Recalculated on 27 December for both sides with the build's own function: `integration` gives `2d31c570…`, the
-candidate gives `f3ab3abd…`. The unapplied patch `docs/specs/evidence-next-content-version.patch` (`5f1c05c6…`) is **not** part of this.
+candidate gives `f3ab3abd…`. The same two numbers came from clean checkouts
+of `bb4a924` (421 files) and `ad47b7f` (428 files); every file with its SHA-256 is in `content-version-f3ab3abd-manifest.txt`. To repeat:
+`npm ci`, `npx prisma generate`, then `contentFingerprint(process.cwd(), { isProduction: false })` of
+`scripts/db/content-fingerprint.ts`. The unapplied patch `docs/specs/evidence-next-content-version.patch` (`5f1c05c6…`) is **not** part of this.
 
 ## 3. The least that must be approved
 
-1. ChatGPT: independent check of this candidate.
+1. ChatGPT: independent check of this candidate. Given with conditions on 27 December (#149): the count of section 4, green phone
+   and full checks on the last commit, and the steps below.
 2. Founder: content version `f3ab3abd…`, for the preview and made-up families only.
 
 Not needed: a migration, a change in Neon or Vercel, a switch, a secret, money, or anything for `main` or production.
 
 After both, in this order. Any failure stops it, and the website stays as it is:
 
+0. The count of section 4: every "must_be_0" column is 0.
 1. The read-only check of the real preview database, on the exact candidate. **Not run yet for this version.** The last one
    (run 52036513202, 27 December) had the same question files and importer: no conflicts, 0 new questions, 0 changes.
 2. The approval file and the register; full checks on that commit; the version number calculated once more.
@@ -65,10 +70,15 @@ still count old answers to **seven check-up questions**: `FR6-EQUIV/simplify`, `
 `FR6-OF/of-missing-whole` and `FR5-OF/of-missing-whole`.
 
 - **No new harm:** neither file is changed. On the same data the check-up reports before and after are identical.
-- **No such answers are expected in this database:** the seven were retired on 10 December 2026 (`8b90bdb`) and are never
-  asked since. The preview database was first set up on 12 December, 12:40 UTC (its own migration record), and the test
-  family can only have been made after that. Every current branch except `main` has the retirement. This is a conclusion from
-  dates: the read-only login may not see check-up answers, so it was not counted directly.
+- **No such answers are expected in this database, but that is not proven yet.** The seven were retired on 10 December 2026
+  (`8b90bdb`); the preview database was first set up on 12 December, 12:40 UTC. ChatGPT rightly asks for a direct count
+  (#149, 27 December). The read-only login may not see the needed columns, and its rights are not widened. Instead the founder
+  runs one prepared SELECT in Neon: `retired-questions-count.sql`. It shows counts only, for all children together: answers by
+  linked question, answers by saved name, answers whose question cannot be told, rounds saved for later, and help. **Before
+  the merge every "must_be_0" column must be 0.** Tested on the local copy: all 0; with bad answers planted, each was found.
+- **They are not asked any more:** new check-ups, practice, re-checks and lessons (`src/diagnosis/checkup.ts`) and teaching
+  journeys (the question packs) leave them out, with tests (`held-fractions`, `checkup.db`, `same-day.db`, `grade6-fractions`).
+  A round saved before the retirement could still go on with one; the count covers saved rounds.
 - **Not solved for any other database.** Before real families or a release, the check-up report and the Brain must follow
   the same rule, together (WP03 #38, WP05 #51). #117 stays open. "All readers corrected" must not be claimed.
 - Brain v4.3 stays the default. v4.4, v4.5 and #51 stay off. The order of the test-readiness rules is unchanged and
