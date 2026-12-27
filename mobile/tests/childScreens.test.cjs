@@ -544,3 +544,14 @@ for (const [lang, code] of LANGS)
     assert.deepEqual(headers(app), ["word:subjects"]);
     await app.close();
   });
+
+test("a long name on a note gets smaller letters, never below 14 and never bigger than asked", () => {
+  const { labelSize } = require("../sketchHome.cjs");
+  assert.equal(labelSize("Learn", 140, 17), 17);
+  // The longest word counts, not the whole name.
+  assert.equal(labelSize("My Calendar", 140, 17), 17);
+  assert.equal(labelSize("Eksamensentrum", 130, 17), 15);
+  assert.equal(labelSize("Eksamensentrum", 60, 17), 14);
+  // Before the note is measured.
+  assert.equal(labelSize("Eksamensentrum", 0, 17), 17);
+});

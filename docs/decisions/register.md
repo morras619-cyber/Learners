@@ -1475,3 +1475,16 @@ they are next relied on.
   evidence rule. #117 stays open. The order of the test-readiness rules is unchanged.
 - Also decided that day: one permanent `integration` environment for website and phone. No temporary website, second
   database or other preview. Reviewed and approved work is joined there regularly.
+
+### FD-0103 · The phone shows the website's learner home
+
+- Date: 27 December 2026 · Category: learner experience · Status: directed; the founder has not yet accepted the result.
+- Source: the founder in the development chat, after testing on an iPhone. Work: #38 (WP03) and #67 (WP10).
+- Decision (exact): "I want us to prioritise synchronising the website and mobile learner experience with our previously
+  approved LE1–LE3 requirements. Use one authoritative educational planner, consistent functionality and the approved
+  visual direction across both platforms. Do not create another application, redesign the approved graphics
+  unnecessarily or simply activate unverified functionality."
+- What it changes in protected files: one fingerprint, for `mobile/LiveLearner.js` in
+  `mobile/wraggies-dashboard-baseline.json`. The earlier phone home and its artwork are untouched and still protected;
+  the phone uses them when the switch is off.
+- Not included: switching on anything new, a new environment, or a change to the Brain or the content version.

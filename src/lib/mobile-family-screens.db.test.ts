@@ -549,8 +549,8 @@ async function doesWhatIsOffered(k: Kid) {
     if (kind === "topic") await round(k);
     else if (["checkup", "journey", "practice"].includes(kind)) await sitting(k);
     else throw new Error(`the home offered something this family does not know: ${kind}`);
-    // "Stop for now" after a check-up goes home: these children take the home's next one there.
-    if (canTap(out(k)) && kind !== "checkup") break;
+    // A sitting ends at the home, as on the website: these children take its next one there.
+    if (kind === "topic") break;
   }
   reads(k);
 }
