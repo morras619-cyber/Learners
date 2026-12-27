@@ -1217,7 +1217,10 @@ describe("another family", () => {
     const ems = T("EMS-G7-T1-02");
     const his = await parentReads(Themba);
     const real = truth(Themba, ems.id);
-    expect(real.own).toEqual({ right: 0, of: 10 });
+    // Ten wrong answers, none hidden: the first of each kind alone, the rest after its explanation.
+    expect([real.own.right, real.helped.right]).toEqual([0, 0]);
+    expect(real.own.of).toBeGreaterThan(0);
+    expect(real.own.of + real.helped.of).toBe(10);
     expect(itemOf(his.en, ems.id)).toMatchObject({ group: "unknown", answers: real });
     expect(his.en.progress.answers).toMatchObject(real);
     expect(his.en.progress.tests).toEqual([]);
