@@ -31,7 +31,8 @@ vi.mock("@/lib/day-kind", async (importOriginal) => {
   };
 });
 /** What the page shows of the school dates (#82); "unknown" here is a year the app has no dates of. */
-vi.mock("@/lib/school-days", () => ({
+vi.mock("@/lib/school-days", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/school-days")>()),
   shownDayKind: () => (holidays.on ? "school_holiday" : "unknown"),
   shownSchoolPeriod: () =>
     holidays.on ? { kind: "holiday", next: { term: 4, start: "2026-10-06" } } : null,
