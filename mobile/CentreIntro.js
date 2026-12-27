@@ -3,6 +3,7 @@ import { View, Text, Image, StyleSheet } from "react-native";
 import { DISPLAY_BOLD, DISPLAY_SEMIBOLD } from "./displayTypography";
 import { usePageLayout } from "./PageScene";
 import { useLiveConnection } from "./liveConnection";
+import { DestinationPicture, PageTitle, useSketch } from "./SketchParts";
 import LiveCentre, { LIVE_CENTRES } from "./LiveCentres";
 const art = {
   homework: require("./assets/adventure/homework.webp"),
@@ -31,10 +32,23 @@ export default function CentreIntro(props) {
     />
   );
 }
+/** The home tile's own small picture, by centre (its place on the home). */
+const PICTURE = { exams: 1, homework: 2, world: 3, calendar: 4, plan: 4, club: 5 };
 function Card({ centre, lang, children, calendar = false, live = false }) {
   const { split, short } = usePageLayout();
   const t = (a, b) => (lang ? b : a);
   const key = calendar ? "calendar" : centre[0];
+  const sketch = useSketch();
+  // The website's page: a title on the squared paper, and the page itself.
+  if (sketch && children)
+    return (
+      <View style={[s.stage, { gap: 14 }]}>
+        <PageTitle picture={<DestinationPicture index={PICTURE[key]} size={36} />}>
+          {calendar ? t("My calendar", "My kalender") : centre[lang ? 3 : 2]}
+        </PageTitle>
+        {children}
+      </View>
+    );
   const panel = [s.card, split && s.column, short && { padding: 8, gap: 5 }];
   return (
     <View style={[s.stage, split && s.split]}>

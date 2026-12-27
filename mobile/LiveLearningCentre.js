@@ -13,6 +13,8 @@ import LiveCheckup from "./LiveCheckup";
 import LiveTutor from "./LiveTutor";
 import OpenPractice from "./OpenPractice";
 import SubjectOverview from "./SubjectOverview";
+import SketchSubject from "./SketchSubject";
+import { DashedButton, NoteGrid, PageTitle, StickyNote, SubjectPicture, useSketch } from "./SketchParts";
 import ChallengeCard from "./ChallengeCard";
 const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
 const { offeredStep, topicWork, WORDS: TUTOR } = require("./tutorFlow.cjs");
@@ -35,7 +37,10 @@ export default function LiveLearningCentre({
   onPracticeChange,
   onRootChange,
   viewportHeight,
+  homeWords,
+  onShow,
 }) {
+  const sketch = useSketch();
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const layout = usePageLayout();
@@ -313,7 +318,40 @@ export default function LiveLearningCentre({
         }}
       />
     );
-  if (subject && !term && !topic && data && !error)
+  const backButton = sketch ? (
+    <View style={{ flexDirection: "row" }}>
+      <DashedButton label={"← " + t("Back", "Terug")} name={t("Back", "Terug")} onPress={back} />
+    </View>
+  ) : (
+    button(t("Back", "Terug"), back)
+  );
+  if (sketch && subject && !topic && data?.page && !error)
+    return (
+      <View style={{ gap: 14 }}>
+        {backButton}
+        <SketchSubject
+          api={api}
+          token={token}
+          lang={lang}
+          grade={profile.gradeNumber}
+          buddy={buddy}
+          subjectCode={subject}
+          data={data}
+          changed={changed ? words.topic.changed : null}
+          invitation={offeredStep(data.invitation)}
+          challenges={subjectChallenges(data)}
+          starting={starting}
+          startError={startError}
+          onStep={openStep}
+          onShow={onShow}
+          onTopic={Q}
+          onOpen={openSession}
+          onChallenge={startChallenge}
+          onExpired={onExpired}
+        />
+      </View>
+    );
+  if (!sketch && subject && !term && !topic && data && !error)
     return (
       <SubjectOverview
         subject={data.subject}
@@ -346,8 +384,14 @@ export default function LiveLearningCentre({
       ]}
     >
       <View style={{ width: split ? layout.board : "100%", gap: 6 }}>
-        {subject && button(t("Back", "Terug"), back)}
-        {!subject ? (
+        {subject && backButton}
+        {sketch ? (
+          <PageTitle picture={subject && <SubjectPicture code={subject} />}>
+            {data?.topic?.title ||
+              data?.subject?.name ||
+              (subject ? "" : (homeWords?.subjects ?? t("Learning Centre", "Leersentrum")))}
+          </PageTitle>
+        ) : !subject ? (
           <PracticeCentreHeading lang={lang} grade={profile.gradeNumber} />
         ) : (
           <AdventureHeader
@@ -390,12 +434,29 @@ export default function LiveLearningCentre({
             )}
             {!subject ? (
               <>
-                <PracticeSubjectGrid
-                  subjects={subjects}
-                  art={art}
-                  lang={lang}
-                  onOpen={(x) => S(x.code)}
-                />
+                {sketch ? (
+                  <NoteGrid>
+                    {subjects.map((x, i) => (
+                      <StickyNote
+                        key={x.code}
+                        index={i}
+                        label={x.name}
+                        picture={<SubjectPicture code={x.code} />}
+                        onPress={() => S(x.code)}
+                      />
+                    ))}
+                  </NoteGrid>
+                ) : (
+                  <PracticeSubjectGrid
+                    subjects={subjects}
+                    art={art}
+                    lang={lang}
+                    onOpen={(x) => S(x.code)}
+                  />
+                )}
+                {sketch && !subjects.length && homeWords && (
+                  <Text style={s.body}>{homeWords.noSubjects}</Text>
+                )}
                 <OpenPractice
                   api={api}
                   token={token}

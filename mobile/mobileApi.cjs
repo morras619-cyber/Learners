@@ -120,6 +120,8 @@ function createMobileApi(base, fetcher = fetch) {
     boardPractice: (token, id, body) =>
       call("/practice/" + encodeURIComponent(id) + "/board", token, body),
     next: (token) => call("/next", token),
+    // The home page as on the website (LE2.14): only where the intelligent home is on.
+    home: (token) => call("/home", token),
     // Pizza Shop: one door for the game's checked messages; the reply keeps its status.
     pizza: async (token, body) => {
       try {

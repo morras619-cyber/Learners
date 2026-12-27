@@ -23,6 +23,8 @@ import {
   topicsForSubject,
 } from "@/curriculum/browse";
 import { topicContent } from "@/diagnosis/checkup";
+import { messagesFor } from "@/i18n";
+import { childPageWordsFor } from "@/i18n/child-pages";
 import { classTopicIds } from "@/lib/class-topics";
 import { challengeRests } from "@/learning/planner/practice-rests";
 import { getConfig } from "@/lib/config";
@@ -31,7 +33,7 @@ import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { ownPracticeToday } from "@/practice/todays-holds";
-import { topicsWithWork } from "@/practice/topics-with-work";
+import { subjectLayout, topicsWithWork } from "@/practice/topics-with-work";
 
 /**
  * #67 gap 13: with the intelligent homepage switch the phone also shows the challenges, left out
@@ -69,6 +71,34 @@ export async function mobileSubjects(db: Db, learner: MobileLearner, allowDraftC
     gradeNumber: learner.gradeNumber,
     subjects: subjects.map((s) => ({ code: s.code, name: s.name })),
     showsDraft,
+  };
+}
+
+/** What the Sketchbook subject page needs besides the topics: its order and the website's words. */
+function subjectPage(
+  learner: MobileLearner,
+  {
+    openTerm,
+    classCard,
+    classOnly,
+  }: Omit<ReturnType<typeof subjectLayout>, "classOnly"> & {
+    classOnly: { title: string }[];
+  },
+) {
+  const m = messagesFor(learner.language);
+  const w = childPageWordsFor(learner.language);
+  const topicName = childTopicName(learner);
+  return {
+    openTerm,
+    classCard,
+    classOnly: [...new Set(classOnly.map((t) => topicName(t.title)))],
+    words: {
+      inClassNow: m.kids.inClassNow,
+      carryOn: m.kids.continueBtn,
+      none: w.noneInSubject,
+      classOnly: w.classOnly,
+      classOnlyWhy: w.classOnlyWhy,
+    },
   };
 }
 
@@ -113,9 +143,13 @@ export async function mobileSubject(
         allowDraftContent,
       )
     : null;
-  const terms = data.terms
-    .map((term) => ({ ...term, topics: term.topics.filter((t) => !work || work.has(t.id)) }))
-    .filter((term) => !work || term.topics.length > 0);
+  const layout =
+    work &&
+    subjectLayout(data.terms, work, marked, {
+      topicId: invitation && "topicId" in invitation.step ? invitation.step.topicId : undefined,
+      opensTopic: invitation?.step.kind === "topic",
+    });
+  const terms = layout?.terms ?? data.terms;
   return {
     version: 1,
     subject: { code: data.subject.code, name: data.subject.name },
@@ -123,6 +157,7 @@ export async function mobileSubject(
     offers: { quick: offers.quick, memory: offers.memory },
     ...(rests && { challenges: { quick: challenges.quick, memory: challenges.memory } }),
     ...(invitation && { invitation }),
+    ...(layout && { page: subjectPage(learner, layout) }),
     terms: terms.map((term) => {
       // As on the website: two topics of one term never stand there under one name.
       const names = distinctTitles(term.topics, childTopicName(learner));

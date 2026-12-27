@@ -15,7 +15,10 @@ import Welcome from "./Welcome";
 import LivePractice from "./LivePractice";
 import { buddies } from "./mascotAssets";
 import { landscape, isRealArtwork } from "./PracticePolishArt";
-const { centres } = require("./model.cjs");
+import SketchHome from "./SketchHome";
+import { DashedButton, Paper, SketchLook } from "./SketchParts";
+const { centres, intelligentHome } = require("./model.cjs");
+const { homePage, PAGES } = require("./sketchHome.cjs");
 const { tutorNext, tutorWords } = require("./tutorFlow.cjs");
 const { welcomeReply } = require("./welcomeFlow.cjs");
 // The Pizza Shop playtest: in preview builds and the test environment (founder, 18 December 2026:
@@ -79,8 +82,34 @@ export default function LiveLearner({
   // The Home mission panel's one button: what the tutor says comes next (founder direction,
   // 18 December 2026). Asked again each time Home shows, so it follows the child's progress.
   const [next, setNext] = useState(null);
+  // With the server's intelligent home, the home is the website's own page (LE2.14), asked for
+  // each time it opens; an answer to an earlier visit is never shown as the invitation now.
+  const sketch = intelligentHome();
+  const [visit, setVisit] = useState(0);
+  const [reply, setReply] = useState(null);
+  const [failed, setFailed] = useState(null);
+  const goHome = () => {
+    setVisit((n) => n + 1);
+    setPage("home");
+  };
   useEffect(() => {
-    if (page !== "home") return;
+    if (!sketch) return;
+    let live = true;
+    api
+      .home(token)
+      .then((data) => live && setReply({ visit, token, home: homePage(data, !!PizzaShopPreview) }))
+      .catch((e) => {
+        if (!live) return;
+        if (e.message === "unauthorized") onExpired();
+        else setFailed(visit);
+      });
+    return () => {
+      live = false;
+    };
+  }, [api, token, sketch, visit, onExpired]);
+  const home = reply?.token === token ? reply.home : null;
+  useEffect(() => {
+    if (sketch || page !== "home") return;
     let live = true;
     api
       .next(token)
@@ -91,7 +120,7 @@ export default function LiveLearner({
     return () => {
       live = false;
     };
-  }, [api, token, page, onExpired]);
+  }, [api, token, sketch, page, onExpired]);
   const words = next && tutorWords(next, lang);
   const mission = words && {
     label: words.label,
@@ -120,11 +149,28 @@ export default function LiveLearner({
         onExpired={onExpired}
       />
     );
-  return (
+  const look = (what) => (
+    <SketchLook value={sketch && (home?.grades ?? "middle")}>{what}</SketchLook>
+  );
+  if (sketch && page === "home")
+    return look(
+      <SketchHome
+        home={home}
+        fresh={reply?.visit === visit}
+        failed={failed === visit}
+        lang={lang}
+        busy={busy}
+        onRetry={goHome}
+        onInvite={() => setPage("tutor")}
+        onOpen={(id) => open(PAGES[id] === "learn" ? "practice" : PAGES[id])}
+        onLogout={onLogout}
+      />,
+    );
+  const scene = (
     <PageScene
       home={page === "home"}
       source={
-        practice || tutoring
+        practice || tutoring || sketch
           ? undefined
           : page === "learn"
             ? showLandscape
@@ -133,13 +179,20 @@ export default function LiveLearner({
             : require("./assets/adventure/landscape.webp")
       }
     >
-      {!practice && !tutoring && page !== "home" && (
+      {sketch && <Paper />}
+      {/* One way back, as on the website; inside a subject its own page has it. */}
+      {sketch && !practice && !tutoring && (page !== "learn" || atPracticeRoot) && (
+        <View style={s.header}>
+          <DashedButton label={"← " + t("Home", "Tuis")} name={t("Home", "Tuis")} onPress={goHome} />
+        </View>
+      )}
+      {!sketch && !practice && !tutoring && page !== "home" && (
         <View style={s.header}>
           <BrandWordmark />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t("Home", "Tuis")}
-            onPress={() => setPage("home")}
+            onPress={goHome}
             style={s.homeButton}
           >
             <Ionicons name="home-outline" size={23} color={WRAGGIES.teal} />
@@ -173,7 +226,9 @@ export default function LiveLearner({
             nestedScrollEnabled
             contentContainerStyle={[
               s.content,
-              page !== "learn" && !tutoring && { flexGrow: 1, justifyContent: "center" },
+              page !== "learn" &&
+                !tutoring &&
+                !sketch && { flexGrow: 1, justifyContent: "center" },
               (practice || tutoring) && s.practiceContent,
             ]}
             keyboardShouldPersistTaps="handled"
@@ -184,6 +239,7 @@ export default function LiveLearner({
                 page === "learn" && s.learningPanel,
                 (showLandscape || page !== "learn") && s.landscapePanel,
                 (practice || tutoring) && s.practicePanel,
+                sketch && s.sketchPanel,
               ]}
             >
               {page === "pizza-run" && pizzaRun ? (
@@ -219,7 +275,7 @@ export default function LiveLearner({
                   onExpired={onExpired}
                   onDone={() => {
                     setWelcome(null);
-                    setPage("home");
+                    goHome();
                   }}
                 />
               ) : tutoring ? (
@@ -228,8 +284,10 @@ export default function LiveLearner({
                   token={token}
                   lang={lang}
                   buddy={buddy}
+                  // The board's own step: the button opens exactly what it said.
+                  step={sketch ? home?.next : undefined}
                   onExpired={onExpired}
-                  onClose={() => setPage("home")}
+                  onClose={goHome}
                   onOpenPractice={() => open("practice")}
                 />
               ) : page === "learn" ? (
@@ -240,6 +298,8 @@ export default function LiveLearner({
                   buddy={buddy}
                   onExpired={onExpired}
                   onPracticeChange={practiceChanged}
+                  homeWords={home?.words}
+                  onShow={(y) => scrollRef.current?.scrollTo({ y, animated: true })}
                   onRootChange={setAtPracticeRoot}
                   viewportHeight={viewportHeight}
                 />
@@ -283,6 +343,7 @@ export default function LiveLearner({
       )}
     </PageScene>
   );
+  return look(scene);
 }
 const s = StyleSheet.create({
   viewport: { flex: 1 },
@@ -302,6 +363,7 @@ const s = StyleSheet.create({
   panel: { padding: 12, gap: 12, backgroundColor: "#FFF7E6" },
   learningPanel: { paddingTop: 0 },
   landscapePanel: { backgroundColor: "transparent", paddingBottom: 18 },
+  sketchPanel: { backgroundColor: "transparent" },
   homeButton: {
     backgroundColor: "#fff7e6",
     borderRadius: 16,
