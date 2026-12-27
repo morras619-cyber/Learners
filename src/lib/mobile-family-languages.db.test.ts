@@ -414,6 +414,9 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
   const { sessionId } = await got(practiceStart(post(token, { topicId, ...(size && { size }) })));
   const s = () => at({ sessionId });
   const { items } = await planOf(sessionId);
+  // Approved rule (#94, FD-0096): once a wrong answer was explained, the rest of the round on that
+  // work is "straight after teaching", not the child's own. Kept here from the answers given.
+  const taughtNow = new Set<string>();
   let last: Practised | undefined;
   let open: (typeof wrongs)[number] | undefined;
   const explained = (key: string, e: Reply) => {
@@ -461,7 +464,8 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
     // While help is open the answer stays on the server; otherwise it is told now.
     if (r.help) expect([r.correctAnswer, r.workedStep]).toEqual(["", ""]);
     else explained(authoredKey!, r);
-    const own = !hint && !k.met.has(questionId);
+    const own = !hint && !k.met.has(questionId) && !taughtNow.has(objectiveId);
+    if (!right) taughtNow.add(objectiveId);
     last = { day: today, sessionId, topicId, objectiveId, own, unaided: !hint, right };
     k.practised.push(last);
     k.met.add(questionId);
@@ -599,9 +603,18 @@ function allowed(k: Kid, t: Topic, until = today) {
   const strong = (xs: Practised[]) => xs.length >= 8 && sessions(xs) >= 2 && share(xs) >= 0.8;
   const own = parts.map((xs) => xs.filter((a) => a.own));
   if (parts.every(strong) && own.every(strong)) return "alone";
+  // Difficulty is known however little was done alone (#117, WP01): the wrong answers of the last
+  // ten must lie in 2 sessions, so that one bad round is never enough.
+  const weak = parts.some(
+    (xs) =>
+      xs.length >= 6 &&
+      sessions(xs) >= 2 &&
+      share(xs) < 0.5 &&
+      sessions(xs.slice(-10).filter((a) => !a.right)) >= 2,
+  );
+  if (weak) return "needs";
   if (!own.some((xs) => sessions(xs) >= 2)) return "unknown";
-  const weak = parts.some((xs) => xs.length >= 6 && sessions(xs) >= 2 && share(xs) < 0.5);
-  return weak ? "needs" : "learning";
+  return "learning";
 }
 
 const childReads = async (k: Kid) => {
@@ -1017,7 +1030,8 @@ describe("what is said of a topic", () => {
         };
         const waiting = inTests.filter((a) => a.waits).length;
         for (const language of ["en", "af"] as const) {
-          const { note, ...said } = parentRead[k.name][day][language].progress.answers;
+          const { note, kinds, ...said } = parentRead[k.name][day][language].progress.answers;
+          expect(kinds).toBeDefined();
           expect(said, `${k.name} day ${day}`).toEqual({
             ...{ own: plus(all.own, true), helped: plus(all.helped, false), after: all.after },
           });
@@ -1205,7 +1219,7 @@ describe("another family", () => {
     const real = truth(Themba, ems.id);
     expect(real.own).toEqual({ right: 0, of: 10 });
     expect(itemOf(his.en, ems.id)).toMatchObject({ group: "unknown", answers: real });
-    expect(his.en.progress.answers).toEqual(real);
+    expect(his.en.progress.answers).toMatchObject(real);
     expect(his.en.progress.tests).toEqual([]);
     for (const k of KIDS) {
       expect(JSON.stringify(his)).not.toContain(k.name);
