@@ -131,6 +131,10 @@ on the family page and the progress pages (website and phone). No other parent s
   pages leave them out. That is a change of the Brain (WP05, issue #51, with WP03, issue #38) and needs its own
   approval; to be tested there on the real decision: a wrong key, a wrong mix-up name, a change of words only, and an
   ordinary question.
+- **The fractions check-up report (`src/diagnosis/report.ts`) still counts answers to the seven retired or held
+  check-up questions**, given before 10 December 2026. It reads them through one function that also decides when a
+  teaching journey starts, so it goes with the change of the Brain above. No name-only correction can reach it: those
+  are all questions from the question files, never check-up questions.
 - The list has the questions known to be wrong. A mistake not found yet, or an old question that was replaced
   without a note, is not on it.
 - `src/practice/activities.ts` (which challenges open) and the "improved" points in `session.ts` still read the
