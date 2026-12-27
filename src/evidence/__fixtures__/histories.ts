@@ -28,7 +28,10 @@ export type History = {
   confidence: "clear" | "arguable";
 };
 export const FILE = "docs/review/difficulty-histories/histories.json";
-export const histories = (): History[] => JSON.parse(readFileSync(FILE, "utf8")).histories;
+/** Written after the rule was corrected on the first set, and stored before the rule was run on it. */
+export const FILE_2 = "docs/review/difficulty-histories/histories-2.json";
+export const histories = (file: string = FILE): History[] =>
+  JSON.parse(readFileSync(file, "utf8")).histories;
 
 const MINUTE = 60_000;
 /** Day 1 at 08:00; a second round on a day starts two hours after the first. */
@@ -39,8 +42,16 @@ const startOf = (h: History, r: Round) => {
 
 /** The answers in their true order, as the app stores and classifies them. */
 export function answersOf(h: History) {
-  const order =
-    h.interleaved ?? h.rounds.flatMap((r) => [...r.answers].map((_, i) => [r.id, i] as const));
+  // `interleaved` names only the rounds that were open together; the others stay where they are.
+  const mixed = new Set((h.interleaved ?? []).map(([id]) => id));
+  const first = h.rounds.find((r) => mixed.has(r.id));
+  const order = h.rounds.flatMap((r) =>
+    r === first
+      ? h.interleaved!
+      : mixed.has(r.id)
+        ? []
+        : [...r.answers].map((_, i): [string, number] => [r.id, i]),
+  );
   let last = 0;
   const all = order.map(([id, i]) => {
     const round = h.rounds.find((r) => r.id === id)!;
