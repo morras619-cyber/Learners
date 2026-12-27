@@ -27,7 +27,7 @@ import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import { masteryStars, subjectOffers } from "@/practice/activities";
-import { topicsWithWork } from "@/practice/topics-with-work";
+import { subjectLayout, topicsWithWork } from "@/practice/topics-with-work";
 import { restedOpts } from "../../practice/rested-opts";
 import { startMemoryAction, startQuickAction } from "../../practice/actions";
 
@@ -91,24 +91,17 @@ async function Topics({ params, searchParams }: Props) {
     const grades = gradeGroup(learner.gradeNumber);
     const w = childPageWordsFor(learner.language);
     const draft = data.showsDraft && toLanguage(learner.language);
-    // Only topics with something to do are choices. The rest of the class plan is named in one
-    // closed list at the end, without links, so nothing is hidden and nothing leads nowhere.
+    // Only topics with something to do are choices (the phone's page is laid out the same way).
     const work = await topicsWithWork(
       getLearnerDb(),
       learner,
       allTopics.map((x) => x.id),
       getConfig().allowDraftContent,
     );
-    const terms = data.terms
-      .map((term) => ({ ...term, topics: term.topics.filter((x) => work.has(x.id)) }))
-      .filter((term) => term.topics.length > 0);
-    const classOnly = allTopics.filter((x) => !work.has(x.id));
-    // The term with the class topic, else the invited one, else the first.
-    const termOf = (id?: string) => terms.find((term) => term.topics.some((x) => x.id === id));
-    const openTerm = termOf(marked) ?? termOf(invitation?.target.split("/").at(-1)) ?? terms[0];
-    // The class topic keeps its own card, unless the invitation already opens that topic.
-    const classCard =
-      inClass && work.has(inClass.id) && invitation?.target !== `/kids/topics/${inClass.id}`;
+    const { terms, classOnly, openTerm, classCard } = subjectLayout(data.terms, work, marked, {
+      topicId: invitation?.target.split("/").at(-1),
+      opensTopic: invitation?.target.startsWith("/kids/topics/"),
+    });
     return (
       <SketchPage grades={grades} draft={draft}>
         <div lang={htmlLang(learner.language)} className="contents">
@@ -157,7 +150,7 @@ async function Topics({ params, searchParams }: Props) {
               </p>
             </section>
           )}
-          {classCard && (
+          {classCard && inClass && (
             <section className={sk.taped} data-testid="in-class">
               <h2 className={sk.kicker}>{t.inClassNow}</h2>
               <p className={sk.tapedLine}>{topicName(inClass.title)}</p>
@@ -179,7 +172,7 @@ async function Topics({ params, searchParams }: Props) {
               return (
                 <details
                   key={term.number}
-                  open={term === openTerm}
+                  open={term.number === openTerm}
                   name={grades === "senior" ? undefined : "term"}
                   className={sk.term}
                 >

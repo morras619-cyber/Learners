@@ -22,6 +22,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { buddyArt } from "@/components/sketch/buddy-art";
+import { NOTE_ICONS } from "@/components/sketch/note-icons";
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import type { GradeGroup } from "@/lib/grade-group";
@@ -46,10 +47,6 @@ export type SketchbookProps = {
   target: string;
   /** Opens the invited activity itself (#67 gap 11). Absent: the button follows `target`. */
   open?: () => Promise<void>;
-  /** The calendar note's small line ("Coming up" or "Don't forget"). */
-  calendar: string;
-  /** Something on the calendar is due, so its line is shown to the youngest too. */
-  calendarDue: boolean;
   account: ReactNode;
   warning: string | false;
   /** The short "Prototype" word shown beside the logo. */
@@ -67,24 +64,14 @@ export type SketchbookProps = {
   le2: {
     labels: string[];
     links: (string | null)[];
-    /** One small line under each destination, in the same order. */
-    notes: string[];
+    /** One small line under each destination, in the same order; null: only its name. */
+    notes: (string | null)[];
     somethingElse: { label: string; name: string };
     /** What a note says whose screen is not there yet. */
     later: { world: string; other: string };
     close: string;
   };
 };
-
-/** Stroke icons for the six notes, in board order. */
-const ICONS = [
-  "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
-  "M9 4h6v3H9zM7 5H5v16h14V5h-2M9 13l2 2 4-4",
-  "M4 20l1-4L16 5l3 3L8 19zM14 7l3 3M4 20h16",
-  "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
-  "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M8 14h3M8 17h6",
-  "M4 20h16M7 20V12M12 20V6M17 20v-9",
-];
 
 /** Wraggies World is the fourth note: its games may not be there yet. */
 const WORLD = 3;
@@ -229,13 +216,7 @@ export function Sketchbook(p: SketchbookProps) {
         {p.le2.labels.map((label, i) => {
           const link = p.le2.links[i];
           const isCalendar = link === "/kids/calendar";
-          // The youngest get a picture and a name: only a line that changes something stays.
-          const small =
-            p.grades === "young" && link && !(isCalendar && p.calendarDue)
-              ? null
-              : isCalendar
-                ? p.calendar
-                : p.le2.notes[i];
+          const small = p.le2.notes[i];
           const common = {
             index: i,
             ...(i === 0 ? { id: "destinations" } : {}),
@@ -244,7 +225,7 @@ export function Sketchbook(p: SketchbookProps) {
           const contents = (
             <>
               <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d={ICONS[i]} />
+                <path d={NOTE_ICONS[i]} />
               </svg>
               <strong>{label}</strong>
               {small && <small aria-hidden="true">{small}</small>}

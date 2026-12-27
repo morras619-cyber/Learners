@@ -20,6 +20,15 @@ function calendarView(data) {
     list(d.suggested, (s) => text(s?.subjectName) && Array.isArray(s.topics));
   }
   if (data.days.length !== 7) bad();
+  // An older server does not send the page's own words.
+  if (data.page) {
+    if (!text(data.page.weekTitle) || !text(data.page.emptyWeek)) bad();
+    const soon = data.page.comingUp;
+    if (soon) {
+      if (!text(soon.title) || !text(soon.none)) bad();
+      list(soon.events, (e) => text(e?.id) && text(e.kind) && text(e.title) && DAY.test(e.day));
+    }
+  }
   if (data.study !== null) {
     if (!["study", "review", "test_day"].includes(data.study?.kind)) bad();
     list(data.study.topics, (t) => text(t?.id) && text(t.title));

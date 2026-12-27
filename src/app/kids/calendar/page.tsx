@@ -31,7 +31,7 @@ import { studyOffers, testOffer } from "@/lib/test-offers";
 import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
 import { isHoliday } from "@/lib/day-kind";
-import { shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
+import { schoolPeriodLine, shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
 import { addDevicePhoneAction } from "../../account/notifications/actions";
 import { KidsPage } from "../KidsPage";
 import { StudySession } from "../study/StudySession";
@@ -176,10 +176,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
       </h2>
       {period && (
         <p className={sk.free} data-testid="school-period">
-          {period.kind === "term" ? cp.term(period.term) : cp.schoolHoliday}
-          {period.kind === "holiday" &&
-            period.next &&
-            `. ${cp.back(period.next.term, formatDay(period.next.start, lang))}`}
+          {schoolPeriodLine(period, learner.language)}
         </p>
       )}
       {emptyWeek && !nothingAtAll && (

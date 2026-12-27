@@ -309,6 +309,7 @@ const bold = "NunitoSans_800ExtraBold";
 const row = { flexDirection: "row", alignItems: "center", justifyContent: "space-between" };
 const s = StyleSheet.create({
   entry: {
+    minHeight: 98,
     ...row,
     borderRadius: 18,
     overflow: "hidden",

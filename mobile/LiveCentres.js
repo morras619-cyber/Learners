@@ -154,10 +154,43 @@ const Suggested = ({ day, w }) =>
 function Calendar({ data, w, lang, busy, act }) {
   // Today's session belongs to this week, as on the website.
   const thisWeek = data.days.some((d) => d.day === data.today);
-  const { days } = data;
+  // As on the website: what is coming up is said once, then only the days with something on (and
+  // today). An older server sends no page, and then every day is listed.
+  const { page } = data;
+  const soon = page?.comingUp;
+  const isSoon = (day, e) => !!soon?.events.some((x) => x.id === e.id && x.day === day);
+  const days = data.days
+    .map((d) => ({ ...d, had: d.events.length, events: d.events.filter((e) => !isSoon(d.day, e)) }))
+    .filter(
+      (d) =>
+        !page ||
+        d.events.length > 0 ||
+        d.suggested.length > 0 ||
+        (d.holiday && !page.allHoliday) ||
+        (d.day === data.today && !d.had),
+    );
   return (
     <>
       {thisWeek && <Study data={data} w={w} busy={busy} act={act} />}
+      {!!soon && (
+        <View style={s.card}>
+          <Heading>{soon.title}</Heading>
+          {!soon.events.length && <Text style={s.body}>{soon.none}</Text>}
+          {soon.events.map((e) => (
+            <View key={`${e.id}-${e.day}`} style={s.stack}>
+              <Text style={s.label}>{whenWords(e.day, data.today, w)}</Text>
+              <CalendarEvent event={e} w={w} busy={busy} act={act} />
+            </View>
+          ))}
+        </View>
+      )}
+      {!!page && (
+        <>
+          <Heading>{page.weekTitle}</Heading>
+          {!!page.period && <Text style={s.body}>{page.period}</Text>}
+          {!days.length && !page.period && <Text style={s.body}>{page.emptyWeek}</Text>}
+        </>
+      )}
       {days.map((d) => (
         <View key={d.day} style={s.card}>
           <Text accessibilityRole="header" style={s.label}>
@@ -290,6 +323,9 @@ function Progress({ data, w, busy, act, refused }) {
         </View>
       )}
       {!!data.none && <Text style={s.label}>{data.none}</Text>}
+      {!!data.none && !!data.choose && (
+        <Action primary label={data.choose} disabled={busy} onPress={act.learn} />
+      )}
       {refused && (
         <Text accessibilityLiveRegion="polite" style={s.label}>
           {w.exams.notNow}

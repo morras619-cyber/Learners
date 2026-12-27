@@ -22,22 +22,26 @@ import {
   wayToLearn,
 } from "@/exams/centre";
 import { examStart, startExam } from "@/exams/practice-exam";
+import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
+import { messagesFor } from "@/i18n";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import {
   addDays,
   childCalendar,
   DONE_KINDS,
+  formatDay,
   mondayOf,
   setDoneByChild,
   todayInSA,
   weekToShow,
   WEEKS_AHEAD,
   type EventKind,
+  type Occurrence,
 } from "@/lib/calendar";
 import { classTopicIds } from "@/lib/class-topics";
 import { getConfig } from "@/lib/config";
 import { isHoliday } from "@/lib/day-kind";
-import { shownDayKind } from "@/lib/school-days";
+import { schoolPeriodLine, shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import { markBookDayDone, todaysSession } from "@/lib/study";
@@ -68,13 +72,15 @@ export async function mobileCalendar(request: Request) {
   const thisMonday = mondayOf(today);
   const week = new URL(request.url).searchParams.get("week") ?? undefined;
   const monday = weekToShow(week, today);
-  const [{ subjects, showsDraft }, events, study] = await Promise.all([
+  const [{ subjects, showsDraft }, events, study, soon] = await Promise.all([
     subjectsForGrade(db, learnerOptions(learner, opts.allowDraftContent)),
     childCalendar(db, learner.id, monday, addDays(monday, 6)),
     todaysSession(db, learner, opts),
+    childCalendar(db, learner.id, today, addDays(today, 13)),
   ]);
   const subjectName = (code?: string) => subjects.find((s) => s.code === code)?.name ?? null;
-  const tests = events.filter((e) => (e.kind === "test" || e.kind === "exam") && e.day >= today);
+  const isTest = (e: Occurrence) => (e.kind === "test" || e.kind === "exam") && e.day >= today;
+  const tests = [...events, ...soon].filter(isTest);
   const offers = new Map(
     await Promise.all(
       [...new Set(tests.map((e) => e.id))].map(
@@ -84,6 +90,28 @@ export async function mobileCalendar(request: Request) {
   );
   const s = study.session;
   const mine = await studyOffers(db, learner, s, opts);
+  const c = messagesFor(learner.language).calendar;
+  const shown = (e: Occurrence) => {
+    const offer = isTest(e) ? offers.get(e.id) : undefined;
+    return {
+      id: e.id,
+      kind: e.kind,
+      title: e.title,
+      startTime: e.startTime,
+      endTime: e.endTime,
+      subjectCode: e.subject?.code ?? null,
+      subjectName: subjectName(e.subject?.code),
+      canTick: DONE_KINDS.includes(e.kind as EventKind),
+      done: e.done,
+      canPractise: offer?.canTest ?? false,
+      check: offer ? checkOf(offer) : null,
+      // #105, Grades 1 to 3: no check to offer now, so the way to learning stands there.
+      toLearn: !!offer && wayToLearn(learner, offer),
+    };
+  };
+  // The website's page: what is coming up, then the week with its term or holiday said once.
+  const lang = learner.language === "af" ? "af" : "en";
+  const period = shownSchoolPeriod(monday === thisMonday ? today : monday);
   return mobileJson({
     version: VERSION,
     today,
@@ -94,26 +122,7 @@ export async function mobileCalendar(request: Request) {
       day,
       /** Only on a verified date, and only on the preview (src/lib/school-days.ts, #82). */
       holiday: isHoliday(shownDayKind(day)),
-      events: events
-        .filter((e) => e.day === day)
-        .map((e) => {
-          const offer = tests.includes(e) ? offers.get(e.id) : undefined;
-          return {
-            id: e.id,
-            kind: e.kind,
-            title: e.title,
-            startTime: e.startTime,
-            endTime: e.endTime,
-            subjectCode: e.subject?.code ?? null,
-            subjectName: subjectName(e.subject?.code),
-            canTick: DONE_KINDS.includes(e.kind as EventKind),
-            done: e.done,
-            canPractise: offer?.canTest ?? false,
-            check: offer ? checkOf(offer) : null,
-            // #105, Grades 1 to 3: no check to offer now, so the way to learning stands there.
-            toLearn: !!offer && wayToLearn(learner, offer),
-          };
-        }),
+      events: events.filter((e) => e.day === day).map(shown),
       // Suggested study, kept apart from the recorded dates (LE5 section 2). Coming days only:
       // a day that has gone by is never sent as missed.
       suggested: study.plan
@@ -124,6 +133,21 @@ export async function mobileCalendar(request: Request) {
           topics: d.topics.map((t) => childTopicName(learner)(t.title)),
         })),
     })),
+    page: {
+      comingUp:
+        monday === thisMonday
+          ? {
+              title: c.comingUp,
+              none: c.nothing,
+              events: soon.slice(0, 6).map((e) => ({ ...shown(e), day: e.day })),
+            }
+          : null,
+      weekTitle: monday === thisMonday ? c.thisWeek : c.weekOf(formatDay(monday, lang)),
+      period: period && schoolPeriodLine(period, learner.language),
+      /** The period line has said it for every day. */
+      allHoliday: period?.kind === "holiday",
+      emptyWeek: calendarPlanMessagesFor(learner.language).emptyWeek,
+    },
     study: s && {
       kind: s.kind,
       eventId: s.test.eventId,

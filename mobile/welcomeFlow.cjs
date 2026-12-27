@@ -81,12 +81,17 @@ const words = (lang) => WORDS[lang ? 1 : 0];
 
 /**
  * The stops of the look around. The study plan is a stop only while the home has a tile for it:
- * with the intelligent home it is inside My Calendar (LE2.14).
+ * with the intelligent home it is inside My Calendar (LE2.14). The first stop has the name its
+ * tile has on the home now ("Learn & Practise" there).
  */
 const tourStops = (lang, centres) =>
-  words(lang).tour.filter(
-    ([id, title]) => id !== "plan" || centres.some((c) => c[lang ? 3 : 2] === title),
-  );
+  words(lang)
+    .tour.filter(([id, title]) => id !== "plan" || centres.some((c) => c[lang ? 3 : 2] === title))
+    .map(([id, title, about]) => [
+      id,
+      (id === "practice" && centres.find((c) => c[0] === id)?.[lang ? 3 : 2]) || title,
+      about,
+    ]);
 
 /** Tap a subject card: on, off, or nothing when three are already picked. */
 function togglePick(picks, code) {

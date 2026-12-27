@@ -514,34 +514,52 @@ async function welcome(k: Kid) {
   reads(k);
   await tap(w.lookAround);
   expect(stops.length).toBeGreaterThan(2);
-  const tiles = names().map((n) => n.toLowerCase());
+  const tiles = homeOf().destinations.map((d: Reply) => d.label.toLowerCase());
   for (const stop of stops) expect(tiles).toContain(stop.toLowerCase());
 }
 
+/** The home as the server sent it last: the website's own page (src/lib/home-view.ts). */
+const homeOf = (): Reply => replyOf(/^home$/)!.body;
+const out = (k: Kid) => say(k, "Log out", "Teken uit");
+/** A destination's button, by the server's words for it. */
+const tile = (id: string) => {
+  const { destinations, words } = homeOf();
+  const d = destinations.find((x: Reply) => x.id === id);
+  // This build has no games, so its tile says so (mobile/sketchHome.cjs).
+  const note = id === "world" ? words.soon : d.note;
+  return note ? `${d.label}. ${note}` : d.label;
+};
 /** The home's invitation, by the topic's right name, and then what it opens. */
 async function doesWhatIsOffered(k: Kid) {
-  const button = () => names().find((n) => /\. [^.]+$/.test(n));
   for (let n = 0; n < 2; n++) {
     reads(k);
-    const { next, board } = replyOf(/^next$/)!.body;
+    const { next, board, grades } = homeOf();
     const { kind, topicId = null, skillId = null } = next;
     k.offered.push({ day: today, kind, topicId, skillId });
-    expect(app.text()).toContain(board.line);
+    expect(app.text()).toContain(board.title);
+    // LE1.08: Grades 1 to 3 see the subject's picture and name in place of the plan's topic line.
+    if (grades === "young" && board.subject) expect(app.text()).toContain(board.subject.name);
+    else expect(app.text()).toContain(board.line);
     if (kind === "none") break;
-    expect(app.text()).toContain(await topicName(k, topicId));
-    await tap(n === 0 || !canTap(board.action) ? button()! : board.action);
+    if (grades !== "young") expect(board.line).toContain(await topicName(k, topicId));
+    // One invitation, and an equally clear other choice (LE2.17).
+    expect(names().filter((x) => x === `${board.action} →` || x === board.action)).toHaveLength(1);
+    expect(names()).toContain(homeOf().somethingElse.name);
+    await tap(board.action);
     if (kind === "topic") await round(k);
     else if (["checkup", "journey", "practice"].includes(kind)) await sitting(k);
     else throw new Error(`the home offered something this family does not know: ${kind}`);
-    // "Stop for now" after a check-up goes home: these children take the home's next one there.
-    if (canTap(say(k, "Sign out", "Meld af")) && kind !== "checkup") break;
+    // A sitting ends at the home, as on the website: these children take its next one there.
+    if (kind === "topic") break;
   }
   reads(k);
-  const home = say(k, "Back home", "Terug huis toe");
-  if (canTap(home)) await tap(home);
 }
 
-const goHome = (k: Kid) => tap(say(k, "Home", "Tuis"));
+/** Back out of a subject's pages first, one at a time, as on the website. */
+async function goHome(k: Kid) {
+  while (canTap(say(k, "Back", "Terug"))) await tap(say(k, "Back", "Terug"));
+  await tap(say(k, "Home", "Tuis"));
+}
 /** Opens a page of the home, keeps what it says, and goes back. */
 async function page(k: Kid, key: string, ...path: string[]) {
   for (const x of path) {
@@ -551,21 +569,27 @@ async function page(k: Kid, key: string, ...path: string[]) {
   k.pages[`${key}${today}`] = { text: app.text(), buttons: names() };
   await goHome(k);
 }
-const readsProgress = (k: Kid) => page(k, "progress", say(k, "My Progress", "My vordering"));
+const readsProgress = (k: Kid) => page(k, "progress", tile("progress"));
 
-/** Every button of the home opens a real page of its own. */
+/** The home: one invitation, one other choice and the six destinations; each opens its own page. */
 async function everyButtonOfTheHome(k: Kid) {
-  const out = say(k, "Sign out", "Meld af");
-  const world = say(k, "World", "Wêreld");
-  const all = names().filter((n) => n !== out && n !== say(k, "Home", "Tuis"));
-  expect(all.length).toBeGreaterThan(10);
-  for (const name of all.filter((n) => !/\. [^.]+$/.test(n))) {
-    await tap(name);
+  const { board, somethingElse, destinations, next, words } = homeOf();
+  const choices = next.kind === "none" ? [board.action] : [board.action, somethingElse.name];
+  const tiles = destinations.map((d: Reply) => tile(d.id));
+  expect(names()).toEqual([out(k), ...choices, ...tiles]);
+  expect(tiles).toHaveLength(6);
+  // The old home's empty card and doors are gone (LE2-AC03).
+  expect(app.text()).not.toMatch(/not connected|nie gekoppel|Upcoming school|Komende skool/i);
+  for (const d of destinations) {
+    await tap(tile(d.id));
     reads(k);
-    // Only the games page has nothing behind it here: the game is in test and preview builds.
-    const empty = /Not connected yet|Nog nie gekoppel nie/.test(app.text());
-    expect(empty, name).toBe(name === world || /^Wraggies/.test(name));
-    await goHome(k);
+    expect(app.text()).not.toMatch(/Not connected yet|Nog nie gekoppel nie/);
+    // Only the games are not here: the game is in test and preview builds. The tile says so.
+    if (d.id !== "world") await goHome(k);
+    else {
+      expect(app.text()).toContain(words.later.world);
+      await tap(words.close);
+    }
   }
 }
 
@@ -575,20 +599,15 @@ async function restingTest(k: Kid) {
   const date = new Date(Date.now() + 5 * DAY).toISOString().slice(0, 10);
   const input = { kind: "test" as const, title, date, subjectCode: "MATH", topicIds: [k.topicId] };
   await createEvent(db, state.parentId, k.id, input, { allowDraftContent: true });
-  await page(k, "exams", say(k, "Exam Centre", "Eksamensentrum"));
-  await page(
-    k,
-    "calendar",
-    say(k, "My Calendar", "My kalender"),
-    say(k, "Next week", "Volgende week"),
-  );
+  await page(k, "exams", tile("exams"));
+  await page(k, "calendar", tile("calendar"), say(k, "Next week", "Volgende week"));
   if (k !== Palesa) return;
-  await page(k, "choose", "Exam Centre", "Mathematics");
+  await page(k, "choose", tile("exams"), "Mathematics");
   const decimals = inClass(await topicName(k, k.topicId));
-  await page(k, "topic", "Practice Centre", "Mathematics", "Term 2", decimals);
+  await page(k, "topic", tile("learn"), "Mathematics", decimals);
 }
 /** On the topic list, the class's own topic says so. */
-const inClass = (title: string) => `${title} · In class`;
+const inClass = (title: string) => `${title}, In class now`;
 
 // ─── The weeks ───
 
@@ -680,7 +699,7 @@ beforeAll(async () => {
       }
       await doesWhatIsOffered(k);
       if (day === 12 || day === LAST_DAY) await readsProgress(k);
-      await tap(say(k, "Sign out", "Meld af"));
+      await tap(out(k));
     }
   }
   for (let day = LAST_DAY + 1; day <= RESTED_UNTIL; day++) {
@@ -694,7 +713,7 @@ beforeAll(async () => {
       await app.type("PIN", k.pin);
       await tap(names().find((n) => /^(Sign in|Meld aan)$/.test(n))!);
       await doesWhatIsOffered(k);
-      await tap(say(k, "Sign out", "Meld af"));
+      await tap(out(k));
     }
   }
 }, 900_000);
@@ -709,7 +728,7 @@ afterAll(async () => {
 
 /** Mieke's English lesson at school: English inside, her own language around it. */
 async function opensEnglish(k: Kid) {
-  await tap("Oefensentrum");
+  await tap(tile("learn"));
   reads(k);
   // The tiles use the subjects' official names.
   const official = await db.subject.findMany({
@@ -727,7 +746,8 @@ async function opensEnglish(k: Kid) {
     include: { term: true, objectives: true },
     orderBy: { code: "asc" },
   });
-  await tap(`Kwartaal ${lesson.term.number}`);
+  // The class's own term stands open already.
+  if (!canTap(named(k)(lesson.title))) await tap(`Kwartaal ${lesson.term.number}`);
   reads(k, { inEnglish: true });
   await tap(named(k)(lesson.title));
   reads(k, { inEnglish: true, work: lesson.objectives });

@@ -22,6 +22,8 @@ vi.mock("@/lib/child-session", async (importOriginal) => ({
   requireChild: async () => ({ learner: state.learner, deviceId: state.deviceId }),
 }));
 
+import { GET as calendarRoute } from "@/app/api/mobile/v1/calendar/route";
+import { GET as homeRoute, POST as tapRoute } from "@/app/api/mobile/v1/home/route";
 import { GET as homeworkGet, POST as homeworkPost } from "@/app/api/mobile/v1/homework/route";
 import { GET as nextRoute } from "@/app/api/mobile/v1/next/route";
 import { GET as roundRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route";
@@ -30,6 +32,9 @@ import { GET as subjectRoute } from "@/app/api/mobile/v1/subjects/[code]/route";
 import { GET as resultRoute } from "@/app/api/mobile/v1/tests/[testId]/result/route";
 import { POST as welcomeDoneRoute } from "@/app/api/mobile/v1/welcome/done/route";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import CalendarPage from "@/app/kids/calendar/page";
+import { openInvitationAction } from "@/app/kids/home/actions";
+import HomePage from "@/app/kids/home/page";
 import HomeworkPage from "@/app/kids/homework/page";
 import PracticePage from "@/app/kids/practice/[sessionId]/page";
 import ProgressPage from "@/app/kids/progress/page";
@@ -41,14 +46,17 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { startChosen } from "@/exams/centre";
 import { scriptedTestAnswer, submitTestAnswer } from "@/exams/practice-test";
+import * as game from "@/games/pizza/payload";
 import { formsFor } from "@/homework/forms";
 import { homeworkOpenFor } from "@/i18n/homework-open";
 import { homeworkMessagesFor } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
 import { REFERRED_SKILL, referredJourney } from "@/learning/planner/__fixtures__/referred";
 import * as tutor from "@/learning/tutor";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
+import * as dayKind from "@/lib/day-kind";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
@@ -102,7 +110,7 @@ async function child(gradeNumber = 6, language: "en" | "af" = "en") {
   const learner = await getChild(db, parent.id, c.id);
   state.learner = learner;
   state.deviceId = device.id;
-  return { id: c.id, token: login.sessionToken, learner };
+  return { id: c.id, parentId: parent.id, token: login.sessionToken, learner };
 }
 type Kid = Awaited<ReturnType<typeof child>>;
 
@@ -165,6 +173,228 @@ async function round(kid: Kid, topicId: string) {
   }
   return id;
 }
+
+describe("the home on the phone", () => {
+  const home = (kid: Kid) => json(homeRoute(get(kid.token)));
+  const page = async () =>
+    renderPage((HomePage() as unknown as { props: { children: never } }).props.children);
+
+  it.each([
+    [2, "en", "young"],
+    [4, "en", "middle"],
+    [4, "af", "middle"],
+    [7, "en", "senior"],
+    [2, "af", "young"],
+  ] as const)(
+    "Grade %i, %s: every word, tile and the one invitation are the website's own",
+    async (grade, language, grades) => {
+      const kid = await child(grade, language);
+      const topic = (await topics(grade))[1];
+      await inClass(kid, topic.id);
+      const phone = await home(kid);
+      const html = await page();
+      const web = words(html);
+      expect(phone.grades).toBe(grades);
+      expect(html).toContain(`data-grades="${grades}"`);
+      for (const said of [phone.greeting, phone.grade, phone.board.title, phone.board.action])
+        expect(web).toContain(said);
+      expect(web).toContain(phone.somethingElse.label);
+      expect(web).toContain(phone.words.pinned);
+      expect(web).toContain(phone.words.warning);
+      expect(web).toContain(grades === "young" ? phone.board.subject.name : phone.board.line);
+      // LE2.03: the six destinations, in the website's order, each with the same small line.
+      expect(phone.destinations.map((d: { id: string }) => d.id)).toEqual([
+        ...["learn", "exams", "homework", "world", "calendar", "progress"],
+      ]);
+      let from = web.indexOf(phone.words.pinned);
+      for (const d of phone.destinations.filter((x: { id: string }) => x.id !== "world")) {
+        const at = web.indexOf([d.label, d.note].filter(Boolean).join(" "), from);
+        expect(at, d.label).toBeGreaterThan(from);
+        from = at;
+      }
+      // It opens what the planner chose, and never says why.
+      expect(phone.next).toMatchObject({ topicId: topic.id });
+      expect(JSON.stringify(phone)).not.toMatch(/"why"|"on"|"skillIds"|resting|grown_up/);
+    },
+    120_000,
+  );
+
+  it("a parent who switched suggestions off: the plain choice, and nothing to open", async () => {
+    const kid = await child(4);
+    await inClass(kid, (await topics(4))[1].id);
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: false } });
+    const phone = await home(kid);
+    expect(phone.next).toEqual({ kind: "none" });
+    expect(phone.board.hook).toBe(false);
+    expect(words(await page())).toContain(phone.board.line);
+  }, 120_000);
+
+  it("only for a signed-in child, only with the switch, and always this child's own", async () => {
+    const [one, two] = [await child(4), await child(7)];
+    expect((await home(one)).grade).toBe("Grade 4");
+    expect((await home(two)).grade).toBe("Grade 7");
+    expect((await homeRoute(new Request(url))).status).toBe(401);
+    expect((await homeRoute(get("x".repeat(43)))).status).toBe(401);
+    switchTo(false);
+    expect((await homeRoute(get(one.token))).status).toBe(404);
+  }, 120_000);
+});
+
+describe("a tap on the invitation: the phone and the website ask again, and do the same", () => {
+  type Tapped = { go: string; topicId?: string; next?: { kind: string; topicId: string } };
+  const tap = (kid: Kid, topicId: string, subjectCode?: string): Promise<Tapped> =>
+    json(tapRoute(post(kid.token, { topicId, ...(subjectCode && { subjectCode }) })));
+  /** Where the website's button leads (redirect() throws its target). */
+  const webTap = async (topicId: string) => {
+    const e = await openInvitationAction(topicId).then(
+      () => null,
+      (error: { digest?: string }) => error,
+    );
+    return e?.digest?.split(";")[2];
+  };
+  const started = (kid: Kid) => db.practiceSession.count({ where: { learnerProfileId: kid.id } });
+
+  it("unchanged: the same activity; asking starts nothing on the phone", async () => {
+    const kid = await child(4);
+    const [, topic] = await topics(4);
+    await inClass(kid, topic.id);
+    const shown = (await json(homeRoute(get(kid.token)))).next;
+    const first = await tap(kid, topic.id);
+    expect(first).toEqual({ version: 1, go: "activity", next: shown });
+    expect(await tap(kid, topic.id)).toEqual(first);
+    expect(await started(kid)).toBe(0);
+    expect(await webTap(topic.id)).toMatch(/^\/kids\/(practice|checkup)\//);
+  }, 120_000);
+
+  it("the parent switched suggestions off after the home was shown: nothing opens", async () => {
+    const kid = await child(4);
+    const [, topic] = await topics(4);
+    await inClass(kid, topic.id);
+    expect((await tap(kid, topic.id)).go).toBe("activity");
+    await db.learnerProfile.update({ where: { id: kid.id }, data: { missionsOn: false } });
+    expect(await tap(kid, topic.id)).toEqual({ version: 1, go: "stay" });
+    expect(await tap(kid, topic.id, "MATH")).toEqual({ version: 1, go: "stay" });
+    expect(await webTap(topic.id)).toBe("/kids/home");
+    expect(await started(kid)).toBe(0);
+  }, 120_000);
+
+  it("the class moved on: the topic the child tapped opens as a page, and nothing starts", async () => {
+    const kid = await child(4);
+    const [old, topic] = await topics(4);
+    await inClass(kid, topic.id);
+    const now = { version: 1, go: "topic", topicId: old.id, subjectCode: "MATH" };
+    expect(await tap(kid, old.id)).toEqual(now);
+    expect(await webTap(old.id)).toBe(`/kids/topics/${old.id}`);
+    // On the subject's page the child is there already: it shows its new invitation.
+    expect(await tap(kid, old.id, "MATH")).toEqual({ version: 1, go: "stay" });
+    expect(await started(kid)).toBe(0);
+  }, 120_000);
+
+  it("a holiday began while the home stood open: the topic is there to choose, nothing starts", async () => {
+    const kid = await child(4);
+    const [, topic] = await topics(4);
+    await inClass(kid, topic.id);
+    expect((await tap(kid, topic.id)).go).toBe("activity");
+    // Verified holidays are not switched on in the app yet; this is what happens when they are.
+    vi.spyOn(dayKind, "activeDayKind").mockReturnValue("school_holiday");
+    expect(await tap(kid, topic.id)).toMatchObject({ go: "topic", topicId: topic.id });
+    expect(await tap(kid, topic.id, "MATH")).toEqual({ version: 1, go: "stay" });
+    expect(await webTap(topic.id)).toBe(`/kids/topics/${topic.id}`);
+    expect(await started(kid)).toBe(0);
+  }, 120_000);
+
+  it("a journey that rests for a grown-up is not opened by a home left open", async () => {
+    const kid = await child();
+    const held = await referredJourney(db, kid.id, new Date());
+    await inClass(kid, held.topicId);
+    const now = await tap(kid, held.topicId);
+    expect(now.next).not.toMatchObject({ skillId: held.skillId });
+    expect(JSON.stringify(now)).not.toMatch(/"why"|"on"|"skillIds"|resting|grown_up/);
+  }, 120_000);
+
+  it("the subject's own invitation: the same step while it is still the one", async () => {
+    const kid = await child(4);
+    await inClass(kid, (await topics(4))[1].id);
+    const { invitation } = await json(subjectRoute(get(kid.token), at({ code: "MATH" })));
+    const { step } = invitation;
+    expect(await tap(kid, step.topicId, "MATH")).toEqual({
+      ...{ version: 1, go: "activity", next: step },
+    });
+  }, 120_000);
+
+  it("another grade's topic, a wrong body, no sign-in or the switch off open nothing", async () => {
+    const kid = await child(4);
+    const [other] = await topics(7);
+    expect(await tap(kid, other.id)).toEqual({ version: 1, go: "stay" });
+    const { token } = kid;
+    for (const wrong of [{}, { topicId: "x" }, { topicId: other.id, learnerId: other.id }])
+      expect((await tapRoute(post(token, wrong))).status).toBe(400);
+    expect((await tapRoute(post("x".repeat(43), { topicId: other.id }))).status).toBe(401);
+    switchTo(false);
+    expect((await tapRoute(post(token, { topicId: other.id }))).status).toBe(404);
+  }, 120_000);
+});
+
+describe("Wraggies World's tile", () => {
+  it.each([
+    [true, true],
+    [true, false],
+    [false, true],
+    [false, false],
+  ])(
+    "switch %s, the game in the website %s: ready only when it can open",
+    async (on, held) => {
+      vi.stubEnv("PIZZA_SHOP", String(on));
+      resetConfigForTests();
+      vi.spyOn(game, "pizzaGameReady").mockResolvedValue(held);
+      const kid = await child(4);
+      const phone = await json(homeRoute(get(kid.token)));
+      const tile = phone.destinations.find((d: { id: string }) => d.id === "world");
+      // The phone holds its own copy of the game: it adds its own answer (mobile/sketchHome.cjs).
+      expect(tile.ready).toBe(on);
+      const html = await renderPage(
+        (HomePage() as unknown as { props: { children: never } }).props.children,
+      );
+      expect(html.includes('href="/kids/world/pizza"')).toBe(on && held);
+      if (on === held) expect(words(html)).toContain(`${tile.label} ${tile.note}`);
+    },
+    120_000,
+  );
+});
+
+describe("My Calendar on the phone", () => {
+  it.each(["en", "af"] as const)(
+    "%s: what is coming up and the term or holiday, said once, in the website's words",
+    async (language) => {
+      const kid = await child(4, language);
+      const calendar = () => json(calendarRoute(get(kid.token)));
+      const web = async () =>
+        words(await renderPage(CalendarPage({ searchParams: Promise.resolve({}) } as never)));
+      const { page } = await calendar();
+      expect(page.comingUp.events).toEqual([]);
+      const html = await web();
+      for (const said of [page.comingUp.title, page.comingUp.none, page.weekTitle])
+        expect(html).toContain(said);
+      if (page.period) expect(html).toContain(page.period);
+      const day = addDays(todayInSA(), 3);
+      await createEvent(
+        db,
+        kid.parentId,
+        kid.id,
+        { kind: "sport", title: "Netball", date: day, topicIds: [] } as never,
+        opts,
+      );
+      const soon = (await calendar()).page.comingUp.events;
+      expect(soon).toHaveLength(1);
+      expect(soon[0]).toMatchObject({ title: "Netball", day });
+      expect(await web()).toContain("Netball");
+      // Another family's child has nothing of it.
+      const other = await child(4);
+      expect((await json(calendarRoute(get(other.token)))).page.comingUp.events).toEqual([]);
+    },
+    120_000,
+  );
+});
 
 describe("a finished practice test on the phone", () => {
   it.each(["en", "af"] as const)(

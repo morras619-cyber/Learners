@@ -13,16 +13,20 @@ const id = (v) => typeof v === "string" && v.length > 0 && v.length <= 64;
 const boardOk = (b) =>
   !!b && [b.title, b.line, b.action].every((x) => typeof x === "string" && x && x.length <= 300);
 
+/** One activity the server names: only a kind this app can open, with what opening it needs. */
+const launchOk = (n) =>
+  !!n &&
+  KINDS.includes(n.kind) &&
+  (n.kind === "none" || id(n.topicId)) &&
+  (!["journey", "step", "practice"].includes(n.kind) || id(n.skillId)) &&
+  (n.kind !== "step" || (STEPS.includes(n.step) && [1, 2].includes(n.explanation)));
+
 /** The /next reply, checked. Anything unexpected is "invalid_response" (never guessed at). */
 function tutorNext(data) {
   const n = data?.next;
   const ok =
     data?.version === 1 &&
-    n &&
-    KINDS.includes(n.kind) &&
-    (n.kind === "none" || id(n.topicId)) &&
-    (!["journey", "step", "practice"].includes(n.kind) || id(n.skillId)) &&
-    (n.kind !== "step" || (STEPS.includes(n.step) && [1, 2].includes(n.explanation))) &&
+    launchOk(n) &&
     (data.skillName === null || typeof data.skillName === "string") &&
     typeof data.showsDraft === "boolean" &&
     (data.board === undefined ? n.kind !== "topic" : boardOk(data.board));
@@ -537,6 +541,7 @@ module.exports = {
   topicWork,
   offeredStep,
   leaveSitting,
+  launchOk,
   tutorNext,
   tutorWords,
   dayText,

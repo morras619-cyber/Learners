@@ -429,6 +429,20 @@ The reply says only `{"version": 1, "finished": false, "replayed": false}`: no r
 
 **Authorisation (all practice and test routes).** `Authorization: Bearer <child session token>` from `POST session`. Every query is limited to the signed-in child: another child's session, test or event, even a brother's or sister's in the same family, is answered with 404 as if it did not exist (tested for a sibling and for another family on every test route, including replaying the owner's exact answer). No token, or an expired one: 401 `unauthorized`. These routes return 404 in production until the phone app is approved for production use.
 
+### The child's home (LE1.03, LE2.02, LE2.03, LE2.14)
+
+`GET home`: the website's own home page, ready to draw (`src/lib/home-view.ts`; the phone checks it in `mobile/sketchHome.cjs`). **Only with the intelligent homepage switch**: with it off, or from an older server, 404 `not_available` and the phone keeps its earlier home. It records nothing.
+
+- `greeting`, `today`, `grade`, `grades` (`young`, `middle`, `senior`), `words`, `showsDraft`.
+- `board: {title, line, action, hook, subject}`: the one invitation. `next` is what its button opens, as in `GET next`, never why.
+- `somethingElse: {label, name}`: the equal other choice. `destinations[]`: `{id, label, note, ready}`, always `learn`, `exams`, `homework`, `world`, `calendar`, `progress`. `subjects[]`: the tiles on the Learn page.
+
+`POST home` `{topicId, subjectCode?}`: the child tapped an invitation, on the home or (with `subjectCode`) on that subject's page. The server asks the one planner again, by the same rule as the website (`invitationAtTap` in `src/lib/home-view.ts`), and starts nothing. The answer is one of: `{go: "activity", next}` (open this now, through its own start route), `{go: "topic", topicId, subjectCode}` (the invitation has changed: the shown topic's own page), or `{go: "stay"}` (the parent switched suggestions off, or it is not offered: the page shows anew). 400 `invalid_request`; 404 with the switch off.
+
+The `world` tile needs both answers: the server's switch, and a copy of the game in the app itself (the website checks its own copy).
+
+`GET subjects/{code}` adds `page` (the website's order of terms and topic notes) and its `invitation` adds `other: {short, name}`.
+
 ### My Calendar, study plan and Exam Centre (#67 Q6-b)
 
 The website's own calendar, study plan and Exam Centre for the phone. **Only with the intelligent homepage switch** (`INTELLIGENT_HOME`, off by default, refused in production): with it off every route below answers 404 `not_available` and the phone shows its "not connected yet" page. Tests are taken through the `tests` routes above.
@@ -449,6 +463,7 @@ The website's own calendar, study plan and Exam Centre for the phone. **Only wit
 - `days[].events` are what a parent recorded; `days[].suggested` is the study plan's suggestion and is always shown as such. Suggestions are only for coming days: a day that went by is never sent as missed.
 - A topic the Brain rests is not listed, not planned and not startable. The phone gets `not_available` and no reason; it says "Choose other topics for now".
 - With the switch on, `GET tests` and `POST tests` follow the same rests (`canPractise: false`, `openTestId: null`, 404 `not_available`). The "Where are we?" check keeps its own rule.
+- `page: {comingUp, weekTitle, period, allHoliday, emptyWeek}` adds what the website shows around the week: `comingUp` is `{title, none, events[]}` (the next two weeks, at most six), and `period` is the term or holiday as one line, or `null`.
 - `days[].holiday` is always `false` until the founder allows the app to read verified dates (`src/lib/day-kind.ts`).
 
 ### The same endings, My Progress and Homework Helper as the website (LE2.14, LE4.26, LE6.27)
@@ -469,7 +484,7 @@ lines[], celebrate}`. A check-up has no `end`: its last screen is the same for e
 - `GET subjects/{code}` adds `invitation` (a step) when the planner has one in this subject.
 - `POST welcome/done`: `tomorrow` asks what `GET next` asks (the planner; the tutor when off).
 - `GET progress`: `{none, subjects: [{code, name, items: [{id, topicId, title, state, says}],
-note}], showsDraft}`; `state` is `alone`, `learning` or `unknown`. Never a score. An item whose
+note}], choose, showsDraft}`; `choose` is the button for a child with nothing here yet; `state` is `alone`, `learning` or `unknown`. Never a score. An item whose
   topic rests also has `resting`, a line to show in place of its "Practise" button.
 - `GET homework`: `{words, signs, maxLength, showsDraft}`. Also needs draft content allowed.
 - `POST homework`: `{do: "read", sum}`, `{do: "example", sum}` or `{do: "answer", sum, answer,

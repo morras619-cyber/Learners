@@ -4,7 +4,7 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { React, loadScreen, render } = require("./fixtures/renderNative.cjs");
-const { bigEnough, PINNED } = require("./fixtures/bigEnough.cjs");
+const { bigEnough } = require("./fixtures/bigEnough.cjs");
 const { centres, studyInCalendar } = require("../model.cjs");
 const { WORDS } = require("../planWords.cjs");
 const h = React.createElement;
@@ -77,6 +77,53 @@ const PROGRESS = {
 const HOMEWORK_WORDS = Object.fromEntries(
   ["ask", "extraKeys", "read", "isThis", "yes", "no", "exampleTitle", "showAnother", "exampleWhy", "yourTurn", "answer", "whole", "top", "bottom", "leftOver", "check", "another", "practise"].map((k) => [k, `word:${k}`]),
 );
+/** The home as the server sends it (src/lib/home-view.ts; the two are compared for real in
+ *  src/lib/mobile-same-as-web.db.test.ts). */
+const homeReply = (lang, more = {}) => {
+  const t = (en, af) => (lang ? af : en);
+  const d = (id, en, af, note, ready = true) => ({ id, label: t(en, af), note, ready });
+  return {
+    version: 1,
+    showsDraft: true,
+    grades: "middle",
+    avatar: "lion",
+    buddyName: t("Lion", "Leeu"),
+    greeting: t("Hi, Neo!", "Hallo, Neo!"),
+    grade: t("Grade 6", "Graad 6"),
+    board: {
+      title: t("Shall we look at fractions?", "Sal ons na breuke kyk?"),
+      line: t("Mathematics · Fractions", "Wiskunde · Breuke"),
+      action: t("Let's try", "Kom ons probeer"),
+      hook: true,
+      subject: { code: "MATH", name: t("Mathematics", "Wiskunde") },
+    },
+    next: { kind: "topic", topicId: "t1", subjectCode: "MATH" },
+    somethingElse: { label: t("Something else", "Iets anders"), name: t("Choose something else", "Kies iets anders") },
+    destinations: [
+      d("learn", "Learn & Practise", "Leer en oefen", "note:learn"),
+      d("exams", "Exam Centre", "Eksamensentrum", "note:exams"),
+      d("homework", "Homework Helper", "Huiswerkhulp", "note:homework"),
+      d("world", "Wraggies World", "Wraggies-wêreld", "note:soon", false),
+      d("calendar", "My Calendar", "My kalender", "note:calendar"),
+      d("progress", "My Progress", "My vordering", "note:progress"),
+    ],
+    subjects: [{ code: "MATH", name: t("Mathematics", "Wiskunde") }],
+    words: {
+      ...{ homeName: "Home", logoAlt: "Wraggies", prototype: t("Prototype", "Prototipe") },
+      warning: t("Prototype - content not yet teacher-reviewed", "Prototipe – inhoud nog nie deur ’n onderwyser nagegaan nie"),
+      ...{ pinned: "word:pinned", subjects: "word:subjects", noSubjects: "word:none" },
+      ...{ later: { world: "word:laterWorld", other: "word:laterOther" }, close: "word:close", soon: "note:soon" },
+      logOut: t("Log out", "Teken uit"),
+    },
+    ...more,
+  };
+};
+/** A tile's button: its label, then its small line. */
+const TILE = { practice: "learn", plan: "calendar", club: "progress" };
+const tile = (id, lang) => {
+  const x = homeReply(lang).destinations.find((y) => y.id === (TILE[id] ?? id));
+  return `${x.label}. ${x.note}`;
+};
 const off = async () => {
   throw Error("not_available");
 };
@@ -92,6 +139,7 @@ function madeUp(more = {}) {
     exams: EXAMS,
     progress: PROGRESS,
     homework: { version: 1, words: HOMEWORK_WORDS, signs: ["+", "-"], maxLength: 40, showsDraft: true },
+    openInvitation: { version: 1, go: "activity", next: homeReply(0).next },
     startPractice: { version: 1, sessionId: "p1", resumed: false },
     startTest: { version: 1, testId: "x1" },
   };
@@ -105,7 +153,7 @@ function madeUp(more = {}) {
   return { api, calls };
 }
 async function openApp(lang, more) {
-  const { api, calls } = madeUp(more);
+  const { api, calls } = madeUp({ home: async () => homeReply(lang), ...more });
   const buddy = buddies.lion;
   const signedOut = [];
   const onExpired = () => {};
@@ -141,33 +189,108 @@ for (const [lang, code] of LANGS) {
   const w = WORDS[lang];
   const home = ["Home", "Tuis"][lang];
 
-  test(`home (${code}): the greeting, one main action, My Calendar and no Study plan tile`, async () => {
-    const { app, signedOut } = await openApp(lang);
-    assert.deepEqual(headers(app), [["Hi, Neo!", "Hallo, Neo!"][lang]]);
-    const all = names(app);
-    assert.ok(
-      all.some((n) => n.includes(["Explore your subjects", "Verken jou vakke"][lang])),
-      all.join(" | "),
-    );
-    for (const tile of [
-      ["Practice Centre", "Oefensentrum"],
-      ["Exam Centre", "Eksamensentrum"],
-      ["Homework Helper", "Huiswerkhulp"],
-      ["Wraggies World", "Wraggies-wêreld"],
-      ["My Calendar", "My kalender"],
-      ["My Progress", "My vordering"],
-    ])
-      assert.equal(all.filter((n) => n === tile[lang]).length, 1, tile[lang]);
-    assert.doesNotMatch(app.text(), /Study plan|Studieplan/);
-    bigEnough(app, PINNED);
-    await app.tap(["Sign out", "Meld af"][lang]);
+  test(`home (${code}): one invitation, an equal other choice and the six destinations`, async () => {
+    const { app, calls, signedOut } = await openApp(lang);
+    const reply = homeReply(lang);
+    assert.deepEqual(headers(app), [reply.greeting, "word:pinned"]);
+    // Nothing else can be tapped: no legacy bar, no "not connected" card (LE2-AC03, LE2.12).
+    assert.deepEqual(names(app), [
+      ["Log out", "Teken uit"][lang],
+      reply.board.action,
+      reply.somethingElse.name,
+      ...["learn", "exams", "homework", "world", "calendar", "progress"].map((x) => tile(x, lang)),
+    ]);
+    for (const words of [reply.board.title, reply.board.line, reply.grade, reply.words.warning])
+      assert.ok(app.text().includes(words), words);
+    assert.doesNotMatch(app.text(), /not connected|nie gekoppel|Study plan|Studieplan|TODAY|VANDAG/);
+    // The old mission question is not asked: the board has the one planner's answer.
+    assert.deepEqual(calls.filter((c) => ["home", "next"].includes(c[0])), [["home"]]);
+    bigEnough(app);
+    await app.tap(["Log out", "Teken uit"][lang]);
     assert.equal(signedOut.length, 1);
+    await app.close();
+  });
+
+  test(`home (${code}): the invitation opens exactly the planner's step, and home asks again`, async () => {
+    const { app, calls } = await openApp(lang);
+    await app.tap(homeReply(lang).board.action);
+    assert.deepEqual(calls.find((c) => c[0] === "openInvitation").slice(0, 2), ["openInvitation", "t1"]);
+    assert.ok(calls.some((c) => c[0] === "startPractice" && c[1] === "t1"));
+    assert.ok(!calls.some((c) => c[0] === "next"));
+    await app.close();
+  });
+
+  test(`home (${code}): the tap opens what the server says now, not what the home showed`, async () => {
+    const next = { kind: "checkup", topicId: "t1", resume: false };
+    const { app, calls } = await openApp(lang, {
+      openInvitation: async () => ({ version: 1, go: "activity", next }),
+      startCheckup: async () => ({ version: 1, sessionId: "c1" }),
+    });
+    await app.tap(homeReply(lang).board.action);
+    assert.ok(calls.some((c) => c[0] === "startCheckup" && c[1] === "t1"));
+    assert.ok(!calls.some((c) => c[0] === "startPractice"));
+    await app.close();
+  });
+
+  test(`home (${code}): suggestions switched off meanwhile: the home shows anew, nothing starts`, async () => {
+    let on = true;
+    const plain = { ...homeReply(lang).board, title: "word:hello", line: "word:choose", action: "word:pick", hook: false };
+    const { app, calls } = await openApp(lang, {
+      home: async () => homeReply(lang, on ? {} : { next: { kind: "none" }, board: plain }),
+      openInvitation: async () => ({ version: 1, go: "stay" }),
+    });
+    on = false;
+    await app.tap(homeReply(lang).board.action);
+    assert.equal(names(app)[1], "word:pick");
+    assert.ok(!calls.some((c) => /^(start|extra)/.test(c[0])), JSON.stringify(calls));
+    await app.close();
+  });
+
+  test(`home (${code}): the invitation changed: the shown topic's own page, nothing starts`, async () => {
+    const { app, calls } = await openApp(lang, {
+      openInvitation: async () => ({ version: 1, go: "topic", topicId: "t9", subjectCode: "MATH" }),
+      topic: async () => ({
+        ...{ version: 1, topic: { id: "t9", title: "Breuke", objectives: [] }, showsDraft: true },
+        ...{ subject: { code: "MATH", name: "Wiskunde" }, activities: { practice: true }, objectives: [] },
+      }),
+    });
+    await app.tap(homeReply(lang).board.action);
+    assert.ok(calls.some((c) => c[0] === "topic" && c[1] === "t9"), JSON.stringify(calls));
+    assert.ok(app.text().includes("Breuke"), app.text());
+    assert.ok(!calls.some((c) => /^(start|extra)/.test(c[0])));
+    // The way back goes through the topic's subject.
+    await app.tap(["Back", "Terug"][lang]);
+    assert.ok(calls.some((c) => c[0] === "subject" && c[1] === "MATH"));
+    await app.close();
+  });
+
+  test(`home (${code}): a destination that is not there yet says so and is no dead end`, async () => {
+    const { app, calls } = await openApp(lang);
+    await app.tap(tile("world", lang));
+    assert.ok(app.text().includes("word:laterWorld"));
+    bigEnough(app);
+    await app.tap("word:close");
+    assert.ok(!app.text().includes("word:laterWorld"));
+    assert.equal(calls.filter((c) => c[0] === "home").length, 1);
+    await app.close();
+  });
+
+  test(`home (${code}): nothing to suggest (a rest, a holiday): one plain choice, no second button`, async () => {
+    const plain = { ...homeReply(lang).board, title: "word:hello", line: "word:choose", action: "word:pick", hook: false };
+    const { app, calls } = await openApp(lang, {
+      home: async () => homeReply(lang, { next: { kind: "none" }, board: plain }),
+    });
+    assert.equal(names(app)[1], "word:pick");
+    assert.ok(!names(app).includes(homeReply(lang).somethingElse.name));
+    const before = calls.length;
+    await app.tap("word:pick");
+    assert.equal(calls.length, before, "it only shows the choices");
     await app.close();
   });
 
   test(`My Calendar (${code}): today's study session is there and opens from there`, async () => {
     const { app, calls } = await openApp(lang);
-    await app.tap(title("plan", lang));
+    await app.tap(tile("plan", lang));
     assert.ok(headers(app).includes(["My Calendar", "My kalender"][lang]));
     const text = app.text();
     // The session, the coming study days and the school dates, on one page.
@@ -177,21 +300,22 @@ for (const [lang, code] of LANGS) {
     assert.ok(text.includes("Bladsy 12"));
     assert.match(text, [/Prototype - content not yet/, /Prototipe – inhoud nog nie/][lang]);
     assert.ok(names(app).includes(w.nextWeek));
-    bigEnough(app, PINNED);
+    bigEnough(app);
     await app.tap("Breuke");
     assert.deepEqual(calls.at(-2), ["startPractice", "t1"]);
     assert.deepEqual(calls.at(-1), ["practice", "p1"], "the round opens");
     await app.close();
   });
 
-  test(`My Calendar (${code}): the calendar bar opens the same page, and Home goes back`, async () => {
+  test(`My Calendar (${code}): Home goes back, and the page is asked for anew`, async () => {
     const { app, calls } = await openApp(lang);
-    await app.tap(title("plan", lang));
+    await app.tap(tile("plan", lang));
     const fromTile = app.text();
     await app.tap(home);
     await app.layout();
-    assert.ok(names(app).includes(title("exams", lang)), "back at the home");
-    await app.tap(["Upcoming school tests", "Komende skooltoetse"][lang]);
+    assert.ok(names(app).includes(tile("exams", lang)), "back at the home");
+    assert.equal(calls.filter((c) => c[0] === "home").length, 2, "the invitation is asked again");
+    await app.tap(tile("plan", lang));
     assert.ok(app.text().includes(w.study.title));
     // Everything below the page's own heading is the same.
     const below = (x) => x.slice(x.indexOf(["Prototype", "Prototipe"][lang]));
@@ -207,17 +331,104 @@ for (const [lang, code] of LANGS) {
   ])
     test(`${title(id, 0)} (${code}): title, main action, big buttons and a way back`, async () => {
       const { app } = await openApp(lang);
-      await app.tap(title(id, lang));
+      await app.tap(tile(id, lang));
       assert.ok(headers(app).includes(title(id, lang)), headers(app).join(" | "));
       assert.ok(app.text().includes(replyWord), app.text());
       assert.ok(names(app).includes(main), names(app).join(" | "));
-      bigEnough(app, PINNED);
+      bigEnough(app);
       await app.tap(home);
       await app.layout();
-      assert.ok(names(app).includes(title("practice", lang)), "back at the home");
+      assert.ok(names(app).includes(tile("practice", lang)), "back at the home");
       await app.close();
     });
 }
+
+/** A reply the test gives when it wants to. */
+const later = () => {
+  let give;
+  const reply = new Promise((done) => (give = done));
+  return { reply: () => reply, give };
+};
+const NOW = { version: 1, go: "activity", next: { kind: "topic", topicId: "t1", subjectCode: "MATH" } };
+
+test("the invitation: a double tap asks and starts once", async () => {
+  const wait = later();
+  const { app, calls } = await openApp(0, { openInvitation: wait.reply });
+  const button = app.buttons().find((b) => app.nameOf(b).includes("Let's try"));
+  button.props.onPress();
+  button.props.onPress();
+  wait.give(NOW);
+  await app.settle();
+  for (const asked of ["openInvitation", "startPractice"])
+    assert.equal(calls.filter((c) => c[0] === asked).length, 1, asked);
+  await app.close();
+});
+
+test("the invitation: what the child chooses while it is being asked goes first", async () => {
+  const wait = later();
+  const { app, calls } = await openApp(0, { openInvitation: wait.reply });
+  await app.tap("Let's try");
+  await app.tap("My Progress");
+  wait.give(NOW);
+  await app.settle();
+  assert.ok(headers(app).includes("My Progress"), app.text());
+  assert.ok(!calls.some((c) => c[0] === "startPractice"));
+  // Back home the invitation works again.
+  await app.tap("Home");
+  await app.layout();
+  await app.tap("Let's try");
+  assert.equal(calls.filter((c) => c[0] === "openInvitation").length, 2);
+  await app.close();
+});
+
+test("the invitation: no connection, or a reply it cannot read, starts nothing and can be tried again", async () => {
+  for (const wrong of [
+    () => Promise.reject(Error("network_error")),
+    async () => ({ version: 1, go: "activity", next: { kind: "none" } }),
+    async () => ({ version: 1, go: "elsewhere" }),
+  ]) {
+    let broken = true;
+    const { app, calls } = await openApp(0, { openInvitation: () => (broken ? wrong() : Promise.resolve(NOW)) });
+    await app.tap("Let's try");
+    assert.match(app.text(), /We can't open your page now/);
+    assert.ok(!calls.some((c) => c[0] === "startPractice"));
+    assert.ok(names(app).includes("My Progress. note:progress"), "the six pages stay open");
+    broken = false;
+    await app.tap("Try again");
+    await app.tap("Let's try");
+    assert.ok(calls.some((c) => c[0] === "startPractice"));
+    await app.close();
+  }
+});
+
+test("back in the app after a while away, the home asks again; on another page it does not", async () => {
+  const { app, calls } = await openApp(0);
+  const asked = () => calls.filter((c) => c[0] === "home").length;
+  await app.appState("inactive");
+  await app.appState("active");
+  assert.equal(asked(), 1, "a glance at a notification is not leaving");
+  await app.appState("background");
+  await app.appState("active");
+  assert.equal(asked(), 2);
+  await app.tap("Let's try");
+  assert.ok(calls.some((c) => c[0] === "startPractice"));
+  await app.appState("background");
+  await app.appState("active");
+  assert.equal(asked(), 2);
+  await app.close();
+});
+
+test("Wraggies World: ready only when the server has it on and this app holds the game", () => {
+  const { homePage } = require("../sketchHome.cjs");
+  const { gameReady } = loadScreen("PizzaShopPreview.js");
+  assert.equal(gameReady, false, "the repository holds no game");
+  const world = (ready) => ({ id: "world", label: "Wraggies World", note: ready ? "note:world" : "note:soon", ready });
+  for (const [server, build] of [[true, true], [true, false], [false, true], [false, false]]) {
+    const d = homeReply(0);
+    d.destinations[3] = world(server);
+    assert.deepEqual(homePage(d, build).destinations[3], world(server && build), `${server} ${build}`);
+  }
+});
 
 test("My Progress: a resting piece of work has the server's line and no button", async () => {
   const items = [
@@ -308,7 +519,7 @@ test("a lost connection says so and can be tried again", async () => {
 test("the switch off: the Study plan tile and its 'not connected' page are as they were", async () => {
   studyInCalendar(false);
   for (const [lang] of LANGS) {
-    const { app } = await openApp(lang, { calendar: off, exams: off, progress: off, homework: off });
+    const { app } = await openApp(lang, { home: off, calendar: off, exams: off, progress: off, homework: off });
     const plan = ["Study plan", "Studieplan"][lang];
     assert.ok(names(app).includes(plan));
     assert.ok(!names(app).includes(["My Calendar", "My kalender"][lang]));
@@ -332,6 +543,7 @@ test("signing in: the server's reply decides which tile the home has, for each c
       "/profile": { version: 1, profile: child, ...(on && { studyInCalendar: true }) },
       "/welcome": { version: 1, needed: false },
       "/next": { version: 1, next: null, skillName: null, showsDraft: false },
+      ...(on && { "/home": homeReply(0) }),
     }[path];
     return { ok: !!reply, status: reply ? 200 : 404, url, json: async () => reply ?? { error: "not_available" } };
   };
@@ -346,12 +558,171 @@ test("signing in: the server's reply decides which tile the home has, for each c
     await app.layout();
   };
   await signIn();
-  assert.ok(names(app).includes("My Calendar"), app.text());
+  assert.ok(names(app).includes(tile("calendar", 0)), app.text());
   assert.doesNotMatch(app.text(), /Study plan/);
   on = false;
-  await app.tap("Sign out");
+  await app.tap("Log out");
   await signIn();
   assert.ok(names(app).includes("Study plan"), app.text());
   assert.ok(!names(app).includes("My Calendar"));
   await app.close();
+});
+
+// ─── The home's own states ───
+
+test("home: a lost connection says so, can be tried again, and never shows the old home", async () => {
+  let broken = true;
+  const { app } = await openApp(0, {
+    home: async () => {
+      if (broken) throw Error("network_error");
+      return homeReply(0);
+    },
+  });
+  assert.match(app.text(), /We can't open your page now/);
+  assert.doesNotMatch(app.text(), /Explore your subjects|not connected/);
+  assert.deepEqual(names(app), ["Log out", "Try again"]);
+  broken = false;
+  await app.tap("Try again");
+  assert.ok(names(app).includes("Let's try"));
+  await app.close();
+});
+
+test("home: a reply that is not the agreed one is never guessed at", async () => {
+  for (const wrong of [
+    { version: 2 },
+    { next: { kind: "surprise" } },
+    { next: undefined },
+    { destinations: homeReply(0).destinations.slice(1) },
+    { board: { ...homeReply(0).board, action: "" } },
+  ]) {
+    const { app } = await openApp(0, { home: async () => homeReply(0, wrong) });
+    assert.match(app.text(), /We can't open your page now/, JSON.stringify(wrong));
+    await app.close();
+  }
+});
+
+test("home, while it is asked again: an earlier invitation cannot be tapped", async () => {
+  let asked = 0;
+  const { app } = await openApp(0, {
+    home: () => (++asked === 1 ? Promise.resolve(homeReply(0)) : new Promise(() => {})),
+  });
+  await app.tap("My Progress");
+  await app.tap("Home");
+  assert.equal(asked, 2);
+  assert.ok(!names(app).includes("Let's try"), names(app).join(" | "));
+  assert.ok(names(app).includes(tile("exams", 0)), "the choices stay");
+  await app.close();
+});
+
+test("home, Grades 1 to 3: the subject's picture and name in place of the plan's topic line", async () => {
+  const young = homeReply(0, {
+    grades: "young",
+    destinations: homeReply(0).destinations.map((d) => (d.ready ? { ...d, note: null } : d)),
+  });
+  const { app } = await openApp(0, { home: async () => young });
+  assert.ok(app.text().includes("Mathematics") && !app.text().includes(young.board.line));
+  assert.equal(names(app)[3], "Learn & Practise");
+  bigEnough(app);
+  await app.close();
+});
+
+const SUBJECT = (lang) => ({
+  version: 1,
+  subject: { code: "MATH", name: ["Mathematics", "Wiskunde"][lang] },
+  inClassTopicId: "t1",
+  offers: { quick: true, memory: false },
+  terms: [
+    { number: 1, topics: [{ id: "t1", title: "word:one", weeks: null, inClass: true, star: false }] },
+    { number: 2, topics: [{ id: "t2", title: "word:two", weeks: null, inClass: false, star: true }] },
+  ],
+  page: {
+    ...{ openTerm: 1, classCard: "t1", classOnly: ["word:three"] },
+    words: { inClassNow: "word:now", carryOn: "word:open", none: "word:none", classOnly: "word:only", classOnlyWhy: "word:why" },
+  },
+  invitation: {
+    ...{ title: "word:hook", line: "word:line", action: "word:do" },
+    other: { short: "word:else", name: "word:somethingElse" },
+    step: { kind: "topic", topicId: "t2", subjectCode: "MATH" },
+  },
+  showsDraft: true,
+});
+for (const [lang, code] of LANGS)
+  test(`Learn & Practise (${code}): the subjects, then one subject as on the website`, async () => {
+    const back = ["Back", "Terug"][lang];
+    const { app, calls } = await openApp(lang, {
+      subjects: async () => ({ version: 1, subjects: homeReply(lang).subjects, showsDraft: true }),
+      subject: async () => SUBJECT(lang),
+      openPractice: async () => ({ version: 1, open: [] }),
+      topic: async () => ({ version: 1, topic: { title: "word:two" }, objectives: [], activities: {}, showsDraft: true }),
+      topicSteps: off,
+    });
+    await app.tap(tile("practice", lang));
+    assert.deepEqual(headers(app), ["word:subjects"]);
+    assert.deepEqual(names(app), [["Home", "Tuis"][lang], SUBJECT(lang).subject.name]);
+    bigEnough(app);
+    await app.tap(SUBJECT(lang).subject.name);
+    // One way back at a time; the invitation, its equal other choice, the class topic, the terms.
+    assert.deepEqual(names(app).slice(0, 6), [
+      ...[back, "word:do", "word:somethingElse", "word:open: word:one"],
+      ...[`${["Term", "Kwartaal"][lang]} 1`, "word:one, word:now"],
+    ]);
+    bigEnough(app);
+    await app.tap(`${["Term", "Kwartaal"][lang]} 2`);
+    await app.tap("word:two");
+    assert.ok(calls.some((c) => c[0] === "topic" && c[1] === "t2"));
+    await app.tap(back);
+    await app.tap("word:only");
+    assert.ok(app.text().includes("word:three") && app.text().includes("word:why"));
+    await app.tap(back);
+    assert.deepEqual(headers(app), ["word:subjects"]);
+    await app.close();
+  });
+
+test("a subject's invitation is asked again at the tap: opened, changed, or passed by", async () => {
+  const kept = { version: 1, go: "activity", next: SUBJECT(0).invitation.step };
+  const wait = later();
+  let now = async () => kept;
+  const { app, calls } = await openApp(0, {
+    subjects: async () => ({ version: 1, subjects: homeReply(0).subjects, showsDraft: true }),
+    subject: async () => SUBJECT(0),
+    openPractice: async () => ({ version: 1, open: [] }),
+    topic: async () => ({ version: 1, topic: { title: "word:two" }, objectives: [], activities: {}, showsDraft: true }),
+    topicSteps: off,
+    openInvitation: () => now(),
+  });
+  const times = (name) => calls.filter((c) => c[0] === name).length;
+  await app.tap(tile("practice", 0));
+  await app.tap("Mathematics");
+  // No longer the one: the page is asked for anew and says so; nothing starts.
+  now = async () => ({ version: 1, go: "stay" });
+  await app.tap("word:do");
+  assert.deepEqual(calls.find((c) => c[0] === "openInvitation"), ["openInvitation", "t2", "MATH"]);
+  assert.match(app.text(), /That one is not open just now/);
+  assert.equal(times("subject"), 2);
+  assert.equal(times("startPractice"), 0);
+  // The child opens a topic while it is being asked: that goes first.
+  now = wait.reply;
+  await app.tap("word:do");
+  await app.tap("word:one, word:now");
+  wait.give(kept);
+  await app.settle();
+  assert.equal(times("startPractice"), 0);
+  assert.ok(calls.some((c) => c[0] === "topic" && c[1] === "t1"));
+  // Still the one: it opens.
+  await app.tap("Back");
+  now = async () => kept;
+  await app.tap("word:do");
+  assert.equal(times("startPractice"), 1);
+  await app.close();
+});
+
+test("a long name on a note gets smaller letters, never below 14 and never bigger than asked", () => {
+  const { labelSize } = require("../sketchHome.cjs");
+  assert.equal(labelSize("Learn", 140, 17), 17);
+  // The longest word counts, not the whole name.
+  assert.equal(labelSize("My Calendar", 140, 17), 17);
+  assert.equal(labelSize("Eksamensentrum", 130, 17), 15);
+  assert.equal(labelSize("Eksamensentrum", 60, 17), 14);
+  // Before the note is measured.
+  assert.equal(labelSize("Eksamensentrum", 0, 17), 17);
 });

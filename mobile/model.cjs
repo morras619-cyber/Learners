@@ -78,7 +78,14 @@ const MY_CALENDAR = [
   "Skooldatums en jou studieplan.",
   "#E2EFF9",
 ];
+// "Learn & Practise" on the website's home; the same page as the Practice Centre.
+const PRACTICE = centres.findIndex((c) => c[0] === "practice");
+const PRACTICE_CENTRE = centres[PRACTICE];
+const LEARN = ["practice", "✏️", "Learn & Practise", "Leer en oefen", ...PRACTICE_CENTRE.slice(4)];
 function studyInCalendar(on) {
   centres[PLAN] = on ? MY_CALENDAR : STUDY_PLAN;
+  centres[PRACTICE] = on ? LEARN : PRACTICE_CENTRE;
 }
-module.exports = { centres, questions, studyInCalendar };
+/** True while the server's intelligent home is on: the approved Sketchbook look everywhere. */
+const intelligentHome = () => centres[PLAN] === MY_CALENDAR;
+module.exports = { centres, questions, studyInCalendar, intelligentHome };
