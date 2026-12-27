@@ -19,7 +19,7 @@ import { asWorded } from "@/evidence/as-worded";
 import {
   evidenceOf,
   howsOf,
-  withdrawnIn,
+  unusableIn,
   progressFromOwnWork,
   type Difficulty,
   type EvidenceAnswer,
@@ -138,7 +138,7 @@ export async function learningProgress(
     const topicIds = l.terms.flatMap((t) => t.topics.map((x) => x.id));
     for (const topic of l.terms.flatMap((t) => t.topics)) {
       const skills = (brains.get(topic.id)?.skills ?? []).flatMap((brain) => {
-        const s = asWorded(brain, hows, withdrawnIn(evidence));
+        const s = asWorded(brain, hows, unusableIn(evidence));
         const state = skillState(s);
         return state
           ? [{ name: child.language === "af" ? s.childNameAf : s.childName, s, state }]

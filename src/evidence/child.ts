@@ -26,7 +26,7 @@ import {
   type EvidenceClass,
   type Teaching,
 } from "./classes";
-import { markCounts } from "./corrections";
+import { usable } from "./corrections";
 
 export type EvidenceAnswer = AnswerFact & {
   kind: "practice" | "skill" | "journey" | "test";
@@ -47,6 +47,8 @@ export type EvidenceAnswer = AnswerFact & {
    * (Not knowing if there was help is something else: then the mark stands, and `traced` is false.)
    */
   withdrawn: boolean;
+  /** The mix-up it was taken to show may not be used: as `withdrawn`, or only that name was wrong. */
+  mixUpOut: boolean;
   /** The difficulty level the question was asked at, where it was kept. */
   level: number | null;
   /** Later tries at the same question, after help: answers, but not one more question. */
@@ -71,27 +73,6 @@ const known = (
     (typeof x.authoredKey !== "string" || x.authoredKey === question.authoredKey)
   );
 };
-/**
- * What was asked, by the name a correction uses. The one kept with the answer comes first: it stays
- * where the question itself is gone.
- */
-const keyOf = (shown: unknown, authoredKey?: string | null, skillCode?: string | null) => {
-  const x = (shown ?? {}) as { authoredKey?: unknown; generatorKey?: unknown };
-  if (typeof x.authoredKey === "string") return x.authoredKey;
-  return skillCode && typeof x.generatorKey === "string"
-    ? `${skillCode}/${x.generatorKey}`
-    : (authoredKey ?? null);
-};
-/** Can we tell which question it was? The names kept with the answer and in the bank must agree. */
-const identified = (
-  a: { questionId: string | null; shown: unknown; diagnosticItemId?: string | null },
-  question: { authoredKey: string | null } | null | undefined,
-) => {
-  const x = (a.shown ?? {}) as { authoredKey?: unknown; generatorKey?: unknown };
-  if (typeof x.authoredKey === "string") return !question || question.authoredKey === x.authoredKey;
-  return !!question || !!a.diagnosticItemId || typeof x.generatorKey === "string";
-};
-
 /** A journey sitting that gave a lesson, a scene or an example (not only the chance of a hint). */
 const taughtIn = (plan: unknown) => {
   const p = (plan ?? {}) as SittingPlan & { lesson?: unknown; taught?: unknown };
@@ -274,9 +255,8 @@ export async function evidenceOf(
     const { level } = (shown ?? {}) as { level?: unknown };
     return typeof level === "number" ? level : null;
   };
-  const taken = (a: (typeof attempts)[number]) =>
-    !identified(a, a.question) ||
-    !markCounts(keyOf(a.shown, a.question?.authoredKey, a.skill?.code), a.answeredAt);
+  const usableIn = (a: (typeof attempts)[number]) => usable(a, a.question, a.skill?.code);
+  const taken = (a: (typeof attempts)[number]) => !usableIn(a).mark;
   const tracedIn = (a: (typeof attempts)[number]) =>
     a.practiceSession.kind !== "practice" ||
     (known(a.questionId, a.question, a.shown) &&
@@ -310,6 +290,7 @@ export async function evidenceOf(
       skillId: a.skillId,
       correct: taken(a) ? null : a.isCorrect,
       withdrawn: taken(a),
+      mixUpOut: !usableIn(a).mixUp,
       base: baseOf(a),
       unaided: !a.hintShown && !a.exampleShown,
       traced: tracedIn(a),
@@ -325,8 +306,7 @@ export async function evidenceOf(
             !t.gaveUp &&
             !taken(a) &&
             // "Again" is the same question; a twin is a question of its own.
-            (t.step !== "twin" || identified(t, t.question)) &&
-            markCounts(keyOf(t.shown, t.question?.authoredKey), t.answeredAt),
+            (t.step !== "twin" || usable(t, t.question).mark),
         )
         .map((t) => ({ at: t.answeredAt, correct: t.isCorrect })),
       kind:
@@ -339,9 +319,8 @@ export async function evidenceOf(
     ...tests.map((t) => {
       const id = testAnswerId(t.practiceTestId, t.questionIndex);
       const question = asked.get(t.questionId);
-      const withdrawn =
-        !identified(t, question) ||
-        !markCounts(keyOf(t.shown, question?.authoredKey), t.answeredAt);
+      const may = usable(t, question);
+      const withdrawn = !may.mark;
       const isKnown = known(t.questionId, question, t.shown);
       return {
         id,
@@ -352,6 +331,7 @@ export async function evidenceOf(
         skillId: null,
         correct: withdrawn || t.marksAwarded === null ? null : t.isCorrect,
         withdrawn,
+        mixUpOut: !may.mixUp,
         // No help is given in a practice test.
         unaided: true,
         traced: isKnown,
@@ -465,6 +445,12 @@ export function evidenceReader(db: Db): EvidenceReader {
 /** Per answer: what it can show. */
 export const howsOf = (evidence: readonly EvidenceAnswer[]) =>
   new Map(evidence.map((a) => [a.id, a.how]));
+
+/** For words about a skill (as-worded.ts): whose mark, and whose named mix-up, cannot be used. */
+export const unusableIn = (evidence: readonly EvidenceAnswer[]) => ({
+  mark: withdrawnIn(evidence),
+  mixUp: new Set(evidence.flatMap((a) => (a.mixUpOut ? [a.id] : []))) as ReadonlySet<string>,
+});
 
 /** The answers whose mark cannot be used (`withdrawn`): never right, and never wrong. */
 export const withdrawnIn = (evidence: readonly EvidenceAnswer[]): ReadonlySet<string> =>
@@ -582,6 +568,8 @@ function levelOfDifficulty(xs: readonly DifficultyFact[]) {
  * as hard as what went wrong: doing well on easier questions alone never shows more than that (the
  * existing rule of the levels, src/practice/mastery.ts). Where the records do not say how hard the
  * work was, only the top level is certainly hard enough, or an answer whose records say as little.
+ * PROVISIONAL, on two points: that last one is a guess on both sides, and the same level is not the
+ * same idea. Which questions test one idea has no approved list yet (WP02, WP03, WP05).
  */
 const canEndIt = (a: DifficultyFact, hard: number | null) =>
   isOwn(a.how) &&
@@ -634,6 +622,14 @@ export type EvidenceProgress = OwnProgress & {
   /** All first answers in everyday practice, with or without help, and their rounds. */
   practised: { answers: number; sessions: number };
 };
+/**
+ * Do the records show that the top level was reached? An answer at it, or the newest one a step
+ * below: the stored level counts the climb itself (src/practice/session.ts).
+ */
+const reachedTop = (own: readonly EvidenceAnswer[]) =>
+  own.slice(-RECENT_WINDOW).some((a) => a.level === TOP_LEVEL) ||
+  own.at(-1)?.level === TOP_LEVEL - 1;
+
 /**
  * The stored progress per objective, never higher than the child's OWN answers alone would give
  * (the same rules and numbers, src/practice/mastery.ts). It can only lower a level. The cautious
@@ -703,7 +699,9 @@ export async function progressFromOwnWork(
         level: r.level === "not_started" ? r.level : ("getting_started" as const),
         sessions: Math.min(r.sessionsCount, 1),
       };
-    if (own.length === done.length) return stored;
+    // All of it alone: exactly what the existing rule stored. But "strong" there means the top level
+    // was reached, and an answer that kept no level cannot show that: then it is held as below.
+    if (own.length === done.length && (stored.level !== "strong" || reachedTop(own))) return stored;
     const alone = masteryOf(own).level;
     // Practised, but never yet on their own: started, and too early to tell.
     const atMost = alone === "not_started" ? "getting_started" : alone;

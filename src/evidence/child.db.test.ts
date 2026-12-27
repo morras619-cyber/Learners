@@ -256,7 +256,7 @@ describe("what is said", () => {
     await strong(f.childId);
     return f;
   }
-  /** The same work with the lessons on another day than the answers. */
+  /** The same work without a lesson, with the level everyday practice keeps with each answer. */
   async function alone() {
     const f = await family();
     for (const day of [5, 2])
@@ -264,7 +264,7 @@ describe("what is said", () => {
         await round(
           f.childId,
           ago(day, objective * 20),
-          Array.from({ length: 6 }, () => ({ objective })),
+          Array.from({ length: 6 }, () => ({ objective, level: TOP_LEVEL })),
         );
     await strong(f.childId);
     return f;
@@ -587,6 +587,28 @@ describe("what is said", () => {
       });
       await stored(g.childId, { needsPractice: true });
       expect((await read(g.childId)).difficulty).toBe("cannot_tell");
+    });
+
+    it("strong, all of it alone, but no level on record: not strong; with the top level: strong", async () => {
+      const of = async (...levels: (number | undefined)[]) => {
+        const f = await family();
+        await stored(f.childId);
+        for (const [i, level] of levels.entries())
+          await round(
+            f.childId,
+            ago(2 * (levels.length - i)),
+            right(5).map((q) => ({ ...q, level })),
+          );
+        expect(new Set(await classes(f.childId))).toEqual(new Set(["own"]));
+        return (await read(f.childId)).level;
+      };
+      expect(await of(undefined, undefined)).toBe("building_confidence");
+      expect(await of(1, 1)).toBe("building_confidence");
+      expect(await of(TOP_LEVEL, TOP_LEVEL)).toBe("strong");
+      // Some of it kept no level: the rest shows it. And the climb itself counts, as it is stored.
+      expect(await of(TOP_LEVEL, undefined)).toBe("strong");
+      expect(await of(1, TOP_LEVEL - 1)).toBe("strong");
+      expect(await of(undefined, 1)).toBe("building_confidence");
     });
 
     it("answers that cannot be used prove nothing: no question, no record of help, or taken out", async () => {

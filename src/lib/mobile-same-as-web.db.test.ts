@@ -401,7 +401,8 @@ describe("My Progress on the phone", () => {
             objectiveId: o.id,
             questionId: o.questions[0].id,
             questionIndex: i,
-            shown: { prompt: `Question ${ago}-${i}` },
+            // The top level, as a round keeps it with each answer.
+            shown: { prompt: `Question ${ago}-${i}`, level: 3 },
             answerGiven: "1",
             isCorrect: true,
             answeredAt: new Date(when.getTime() + i * 60_000),

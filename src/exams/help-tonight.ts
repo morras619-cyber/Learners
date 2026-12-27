@@ -15,7 +15,7 @@ import "@/practice/fair-draw";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { markCounts, mixUpCounts } from "@/evidence/corrections";
+import { usable } from "@/evidence/corrections";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { addDays, todayInSA } from "@/lib/calendar";
@@ -127,10 +127,13 @@ export async function helpTonight(
     },
     select: {
       questionId: true,
+      diagnosticItemId: true,
+      shown: true,
       isCorrect: true,
       misconceptionCode: true,
       answeredAt: true,
       question: { select: { authoredKey: true } },
+      skill: { select: { code: true } },
     },
     orderBy: { answeredAt: "desc" },
   });
@@ -138,7 +141,7 @@ export async function helpTonight(
   // Ask at supper: wrong recently, then not seen, then the rest (templates any time).
   const wrong = new Set(
     attempts
-      .filter((a) => !a.isCorrect && markCounts(a.question?.authoredKey, a.answeredAt))
+      .filter((a) => !a.isCorrect && usable(a, a.question, a.skill?.code).mark)
       .map((a) => a.questionId),
   );
   const seen = new Set(attempts.map((a) => a.questionId));
@@ -158,7 +161,7 @@ export async function helpTonight(
   const counts = new Map<string, number>();
   for (const a of attempts) {
     // Not where the question, or only the mix-up it named, was wrong (src/evidence/corrections.ts).
-    if (a.misconceptionCode && mixUpCounts(a.question?.authoredKey, a.answeredAt))
+    if (a.misconceptionCode && usable(a, a.question, a.skill?.code).mixUp)
       counts.set(a.misconceptionCode, (counts.get(a.misconceptionCode) ?? 0) + 1);
   }
   const mixUpText = (code: string) => {

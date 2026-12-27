@@ -4,10 +4,15 @@
  * mark but never makes a topic "Ready", supported practice never did, and a topic the Brain rests
  * is never "Ready". Made-up children only.
  */
+import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@/generated/prisma/client";
+import { countedOf } from "@/dashboard/day-work";
+import { parentProgress } from "@/dashboard/parent-progress";
+import { evidenceOf } from "@/evidence/child";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { testAnswersBesideBrain } from "@/learning/planner/test-answers-shadow";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
@@ -25,6 +30,8 @@ import {
   testResult,
 } from "./practice-test";
 import { readyForTest } from "./ready";
+
+vi.mock("server-only", () => ({}));
 
 const db = testDb();
 const opts = { allowDraftContent: true };
@@ -235,6 +242,54 @@ describe("a question of the test had a mistake, found later (#117, WP01, E05)", 
     await becomes(MARKING);
     const n = await db.practiceTestAnswer.count(mine);
     expect(await now()).toEqual({ ...before, next: 0, mixUps: 0, corrected: n, low: undefined });
+  });
+
+  it("we can no longer tell which question it was: every reader leaves the mark out", async () => {
+    const f = await family();
+    const { eventId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, { ...opts, kind: "check" }))!;
+    await take(f, testId, () => false);
+    const mine = { practiceTestId: testId };
+    const rows = await db.practiceTestAnswer.findMany({ where: mine });
+    const read = async () => {
+      const r = (await checkedTestReport(db, f.parentId, f.child.id, testId, opts))!;
+      const plan = await planFor(db, f.child, { ...opts, forParent: true });
+      const beside = await testAnswersBesideBrain(db, f.parentId, f.child.id, opts);
+      const evidence = await evidenceOf(db, f.child.id);
+      const page = await parentProgress(db, f.parentId, f.child.id, {
+        ...{ language: "en", teachingEngine: true, ...opts },
+      });
+      const { own, leftOut = 0 } = countedOf(page.work);
+      return {
+        report: [r.workOnNext.length, r.corrected.length],
+        marks: [r.test.marksAwarded, r.test.marksTotal],
+        low: plan.tests[0].topics[0].checkLow,
+        shadow: beside.reduce((n, t) => n + t.right + t.wrong, 0),
+        evidence: evidence.filter((a) => !a.withdrawn).length,
+        parent: [own.of, leftOut],
+      };
+    };
+    const n = rows.length;
+    // The control: sums made by a template have no name of their own, and all of them count.
+    const all = await read();
+    expect(all).toMatchObject({ report: [1, 0], low: true, shadow: n, evidence: n });
+    expect(all.parent).toEqual([n, 0]);
+    const out = { ...all, report: [0, n], low: undefined, shadow: 0, evidence: 0, parent: [0, n] };
+
+    // The name kept with the answer is another question's.
+    for (const r of rows)
+      await db.practiceTestAnswer.update({
+        where: { practiceTestId_questionIndex: { ...mine, questionIndex: r.questionIndex } },
+        data: { shown: { ...(r.shown as object), authoredKey: "NST-G6-T1-01-01-Q1" } },
+      });
+    expect(await read()).toEqual(out);
+    // No name was kept, and the question it points to is not there.
+    for (const r of rows)
+      await db.practiceTestAnswer.update({
+        where: { practiceTestId_questionIndex: { ...mine, questionIndex: r.questionIndex } },
+        data: { shown: r.shown as object, questionId: randomUUID() },
+      });
+    expect(await read()).toEqual(out);
   });
 
   it("right by a wrong key: a topic is not Ready from it", async () => {

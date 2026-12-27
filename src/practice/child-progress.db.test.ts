@@ -125,7 +125,8 @@ async function practise(
           objectiveId: o.id,
           questionId: o.questions[0].id,
           questionIndex: i,
-          shown: { prompt: repeat ? "The same one" : `Question ${d}-${i}` },
+          // The top level, as a round keeps it with each answer.
+          shown: { prompt: repeat ? "The same one" : `Question ${d}-${i}`, level: 3 },
           answerGiven: "1",
           isCorrect: i < right,
           hintShown: hint,

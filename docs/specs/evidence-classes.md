@@ -86,7 +86,11 @@ that were already in the code (6 answers, 2 rounds, under half of the newest 10 
 
 Right answers with help, straight after teaching, on a question met before or on easier questions do not end a
 difficulty. "As hard" means the level kept with the answer. The app has no approved list of which question forms
-test the same idea (WP03, WP05), so another form of question at the same level still counts.
+test the same idea (WP03, WP05), so another form of question at the same level still counts. Where neither the
+difficulty nor the right answer kept a level, the answer counts too. Both points are **provisional**.
+
+"Strong" needs the top level on record. Where every answer was alone but none kept its level, the stored "strong"
+is not repeated.
 
 How the rule compares with the old one, and what it still gets wrong: `docs/review/difficulty-histories/`.
 
@@ -96,9 +100,14 @@ How the rule compares with the old one, and what it still gets wrong: `docs/revi
 
 | What was wrong                         | The mark | The mix-up it named |
 | -------------------------------------- | -------- | ------------------- |
-| Marking (wrong key, held, off-grade)   | not used | not used            |
+| Marking (wrong key, held)              | not used | not used            |
+| Work of another grade                  | not used | not used            |
 | Only the name of the mix-up            | used     | not used            |
 | Only wording, same question and answer | used     | used                |
+
+`usable()` there is the one definition for every reader: practice, tests, plans, "Ready", "Help tonight", the parent's
+pages and the comparison with the Brain. Every entry says where its reason is written down and the day it was added,
+and is never changed: a later finding is a new entry.
 
 An answer whose question can no longer be named has no usable mark either. That is not the same as **unknown help**:
 there the mark stands, but it is no proof of "alone". A question that is asked again after its review counts from
@@ -118,8 +127,10 @@ on the family page and the progress pages (website and phone). No other parent s
 - The dated line looks at counted answers. Where only the word "remembers" was held back, it does not appear.
 - After one explained mistake, more answers in the same round are "with help". In the demo family 101 answers alone
   became 82, and 2 of 19 levels read one step lower.
-- The Brain and the planner still read the marks of a corrected question; only the words on the pages leave it out.
-  Changing that is a change of the Brain, which needs its own approval.
+- **The Brain still chooses the teaching from the marks and mix-ups of a corrected question.** Only the words on the
+  pages leave them out. That is a change of the Brain (WP05, issue #51, with WP03, issue #38) and needs its own
+  approval; to be tested there on the real decision: a wrong key, a wrong mix-up name, a change of words only, and an
+  ordinary question.
 - The list has the questions known to be wrong. A mistake not found yet, or an old question that was replaced
   without a note, is not on it.
 - `src/practice/activities.ts` (which challenges open) and the "improved" points in `session.ts` still read the

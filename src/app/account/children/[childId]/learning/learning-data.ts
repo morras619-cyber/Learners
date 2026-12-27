@@ -11,7 +11,7 @@ import { asWorded } from "@/evidence/as-worded";
 import {
   evidenceOf,
   howsOf,
-  withdrawnIn,
+  unusableIn,
   workedBeforeCheck,
   type EvidenceAnswer,
 } from "@/evidence/child";
@@ -61,7 +61,7 @@ export async function learningPageData(
   const hows = howsOf(evidence);
   const topics = brain.map((t) => ({
     ...t,
-    skills: t.skills.map((s) => asWorded(s, hows, withdrawnIn(evidence))),
+    skills: t.skills.map((s) => asWorded(s, hows, unusableIn(evidence))),
   }));
   const all = topics.flatMap((t) => t.skills);
   const workedBefore = await workedBeforeCheck(

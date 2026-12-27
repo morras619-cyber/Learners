@@ -85,8 +85,8 @@ export function evidenceLines(
 /** On one test: a mistake was found in some of its questions later. The mark stays as it was. */
 export const correctedLater = (n: number, language: ParentLanguage) =>
   language === "af"
-    ? `Ons het later 'n fout gekry in ${n === 1 ? "1 vraag" : `${n} vrae`} van hierdie toets. Die punt bly soos dit was, maar ons gebruik ${n === 1 ? "daardie vraag" : "daardie vrae"} nie om te besluit wat jou kind nou nodig het nie.`
-    : `We later found a mistake in ${n === 1 ? "1 question" : `${n} questions`} of this test. The mark stays as it was, but we do not use ${n === 1 ? "that question" : "those questions"} to decide what your child needs now.`;
+    ? `In ${n === 1 ? "1 vraag" : `${n} vrae`} van hierdie toets was daar 'n fout, of ons kan nie meer sien watter ${n === 1 ? "vraag dit was" : "vrae dit was"} nie. Die punt bly soos dit was, maar ons gebruik ${n === 1 ? "daardie vraag" : "daardie vrae"} nie om te besluit wat jou kind nou nodig het nie.`
+    : `${n === 1 ? "1 question" : `${n} questions`} of this test had a mistake, or we can no longer tell which ${n === 1 ? "question it was" : "questions they were"}. The mark stays as it was, but we do not use ${n === 1 ? "that question" : "those questions"} to decide what your child needs now.`;
 
 /** One dated line, for a child whose older answers were told as "alone" before (child.ts). */
 export const countedChange = (language: ParentLanguage) => wordsIn(language).changed;

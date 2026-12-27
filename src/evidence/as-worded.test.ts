@@ -14,6 +14,9 @@ function skill(
   how: (i: number) => EvidenceClass,
   /** Answers to a question that had a mistake. */
   withdrawn: (i: number) => boolean = () => false,
+  /** Answers of which only the mix-up they named was wrong; `mixUp`: what each one named. */
+  misnamed: (i: number) => boolean = () => false,
+  mixUp: string | null = null,
 ) {
   const answers = Array.from({ length: 12 }, (_, i) => ({
     attemptId: `a${i}`,
@@ -24,8 +27,8 @@ function skill(
     category: CATEGORIES[i % 3],
     correct: right(i),
     notSure: false,
-    misconception: null,
-    couldShow: [],
+    misconception: right(i) ? null : mixUp,
+    couldShow: mixUp ? [mixUp] : [],
     multipleChoice: false,
     hintBefore: false,
     exampleBefore: false,
@@ -43,7 +46,8 @@ function skill(
   } satisfies FractionsSkillBrain;
   const hows = new Map(answers.map((a, i) => [a.attemptId, how(i)]));
   const gone = new Set(answers.flatMap((a, i) => (withdrawn(i) ? [a.attemptId] : [])));
-  return { brain, said: asWorded(brain, hows, gone) };
+  const names = new Set(answers.flatMap((a, i) => (misnamed(i) ? [a.attemptId] : [])));
+  return { brain, said: asWorded(brain, hows, { mark: gone, mixUp: gone.union(names) }) };
 }
 
 describe("what is said of a skill the Brain follows", () => {
@@ -98,6 +102,25 @@ describe("answers to a question that had a mistake (#117, WP01, E05)", () => {
     expect(said.input.familiar).toHaveLength(3);
     // The Brain itself, and what it read, are untouched.
     expect(brain.input.history.answers).toHaveLength(12);
+  });
+  it("only the mix-up was named wrongly: it is not said, and every mark stays", () => {
+    const wrong = (i: number) => i % 4 === 0;
+    const of = (misnamed: (i: number) => boolean) =>
+      skill(
+        (i) => !wrong(i),
+        () => "own",
+        undefined,
+        misnamed,
+        "MIX_UP",
+      );
+    const { brain, said } = of(() => true);
+    expect(brain.evidence.mixUps.map((m) => m.code)).toEqual(["MIX_UP"]);
+    expect(said.evidence.mixUps).toEqual([]);
+    expect(said.input.history.answers.map((a) => a.correct)).toEqual(
+      brain.input.history.answers.map((a) => a.correct),
+    );
+    // Rightly named: exactly what the Brain says.
+    expect(of(() => false).said).toEqual(brain);
   });
   it("right by a wrong key: “alone” is not said from them", () => {
     const { brain, said } = skill(

@@ -138,7 +138,8 @@ async function practise(
           objectiveId: ob.id,
           questionId: ob.questions[0].id,
           questionIndex: i,
-          shown: { prompt: `Question ${d}-${i}-${hint}` },
+          // The top level, as a round keeps it with each answer.
+          shown: { prompt: `Question ${d}-${i}-${hint}`, level: 3 },
           answerGiven: "1",
           isCorrect: i < right,
           hintShown: hint,

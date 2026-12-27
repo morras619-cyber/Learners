@@ -8,7 +8,8 @@
  * It can only hold a claim back, never give one: the level is never higher than the Brain's, and
  * a pattern of mistakes or a mix-up the Brain saw always stays. The one exception: answers to a
  * question that had a mistake (corrections.ts) are left out first, and the Brain's function is asked
- * about the rest. Pure: no database.
+ * about the rest; where only the mix-up it named was wrong, the mark stays and that name goes, both
+ * as a sign of the mix-up and as a sign against it. Pure: no database.
  */
 import {
   classifyAnswers,
@@ -25,11 +26,16 @@ export const rowOf = (a: HistoryAnswer) => (a as { attemptId?: string }).attempt
 
 const RANK: Level[] = ["not_enough_evidence", "getting_it", "can_do_alone", "remembers_it"];
 
-function without<S extends FractionsSkillBrain>(s: S, withdrawn: ReadonlySet<string>): S {
+/** The answers whose mark, and whose named mix-up, may not be used (child.ts unusableIn). */
+export type Unusable = { mark: ReadonlySet<string>; mixUp: ReadonlySet<string> };
+
+function without<S extends FractionsSkillBrain>(s: S, out: Unusable): S {
   const { history, familiar, now } = s.input;
-  const stays = history.answers.map((a) => !withdrawn.has(rowOf(a)));
-  if (!stays.includes(false)) return s;
-  const answers = history.answers.filter((_, i) => stays[i]);
+  if (!history.answers.some((a) => out.mark.has(rowOf(a)) || out.mixUp.has(rowOf(a)))) return s;
+  const stays = history.answers.map((a) => !out.mark.has(rowOf(a)));
+  const answers = history.answers
+    .filter((_, i) => stays[i])
+    .map((a) => (out.mixUp.has(rowOf(a)) ? { ...a, misconception: null, couldShow: [] } : a));
   const input = {
     ...s.input,
     history: { ...history, answers },
@@ -42,9 +48,9 @@ function without<S extends FractionsSkillBrain>(s: S, withdrawn: ReadonlySet<str
 export function asWorded<S extends FractionsSkillBrain>(
   brain: S,
   hows: ReadonlyMap<string, EvidenceClass>,
-  withdrawn: ReadonlySet<string>,
+  out: Unusable,
 ): S {
-  const s = without(brain, withdrawn);
+  const s = without(brain, out);
   const { history, familiar, now } = s.input;
   const uses = classifyAnswers(history, familiar);
   // Only what the Brain read as the child's own: what it already knows as "after teaching" stays so.

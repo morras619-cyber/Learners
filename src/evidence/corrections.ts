@@ -4,6 +4,8 @@
  * given, in reports, totals and the export. Only what we CONCLUDE today leaves them out:
  *  - "marking": the answer key, an option, the format or the objective was wrong. Right or wrong
  *    says nothing about the child, and neither does the mix-up the question named.
+ *  - "grade": the question may be marked rightly, but asks work of another grade. It says nothing of
+ *    this grade's topic, so neither its mark nor its mix-up is used for it.
  *  - "label": only the mix-up a wrong option was taken to show was wrong. The mark still counts.
  *  - "wording": only words changed. Everything still counts.
  *
@@ -15,24 +17,37 @@
 import type { Db } from "@/db/client";
 import { HELD_QUESTIONS } from "@/curriculum/held-content";
 
-export type CorrectionKind = "marking" | "label" | "wording";
+export type CorrectionKind = "marking" | "grade" | "label" | "wording";
+/**
+ * "superseded": the question file's own list (what replaced it, and why). "also-held":
+ * held-content.ts ALSO_HELD. "hold-list": data/approval/hold-list.json. "retired-form":
+ * src/diagnosis/retired-forms.ts.
+ */
+export type CorrectionSource = "superseded" | "also-held" | "hold-list" | "retired-form";
 export type Correction = {
   /** The question's authored id, or "SKILL/form" for a check-up question made by the app. */
   key: string;
   kind: CorrectionKind;
+  /** Where the reason and the correction itself are written down: tested to be there. */
+  source: CorrectionSource;
+  /** The day it was put on this list. */
+  recorded: string;
   /**
    * Only for an id that was reviewed and is asked again: answers from this moment on count. Older
-   * ones never do. A corrected question gets a new id instead, so its entry has none.
+   * ones never do. A corrected question gets a new id instead, so its entry has none. A second
+   * mistake found later in such a question is a second entry, with its own `validFrom` or none:
+   * an answer is left out if any entry covers it. An entry is never changed or taken away.
    */
   validFrom?: string;
 };
-const all = (kind: CorrectionKind, ...keys: string[]): Correction[] =>
-  keys.map((key) => ({ key, kind }));
+const all = (kind: CorrectionKind, source: CorrectionSource, ...keys: string[]): Correction[] =>
+  keys.map((key) => ({ key, kind, source, recorded: "2026-12-27" }));
 
 export const CORRECTIONS: readonly Correction[] = [
   // Replaced by a corrected question (each question file's "superseded" list says by what and why).
   ...all(
     "marking",
+    "superseded",
     "LS-G1-T2-04-04-Q3",
     "LS-G1-T4-03-04-Q3",
     "LS-G1-T2-04-04-Q5",
@@ -48,79 +63,128 @@ export const CORRECTIONS: readonly Correction[] = [
   ),
   ...all(
     "label",
+    "superseded",
     "NST-G5-T4-01-01-Q2",
     "NST-G6-T2-03-02-Q2",
     "NST-G6-T4-03-01-Q1",
     "NST-G6-T4-03-02-Q2",
     "NST-G6-T4-04-02-Q3",
   ),
-  // Held for a known or suspected mistake in what is marked right (held-content.ts).
+  // Held for a known or suspected mistake in what is marked right .
   ...all(
     "marking",
+    "hold-list",
     "AFRFAL-G7-T1-02-01-Q6",
     "AFRFAL-G7-T3-02-01-Q7",
     "AFRFAL-G7-T3-02-02-Q8",
-    "AFRHL-G4-T1-04-03-Q3",
-    "AFRHL-G7-T2-04-04-Q4",
   ),
+  ...all("marking", "also-held", "AFRHL-G4-T1-04-03-Q3", "AFRHL-G7-T2-04-04-Q4"),
   // Check-up questions that asked Grade 7 work of a Grade 6 child (data/approval/hold-list.json).
   ...all(
     "marking",
+    "hold-list",
     "FR6-EQUIV/simplify",
     "FR6-MIXED/mixed-to-improper",
     "FR6-MIXED/improper-to-mixed",
   ),
+  // The other check-up questions the founder retired on 10 December 2026: in no Grade 4-6 document.
+  ...all(
+    "grade",
+    "retired-form",
+    "FR6-PERCENT/percent-story",
+    "FR6-PERCENT/percent-missing-whole",
+    "FR6-OF/of-missing-whole",
+    "FR5-OF/of-missing-whole",
+  ),
 ];
 
-const BY_KEY = new Map(CORRECTIONS.map((c) => [c.key, c]));
+const BY_KEY = Map.groupBy(CORRECTIONS, (c) => c.key);
+const covered = (key: string, kind: CorrectionKind, at: Date) =>
+  (BY_KEY.get(key) ?? []).some((c) => c.kind === kind && covers(c, at));
 
 /** Does the correction in the list still cover an answer given at this moment? */
-export const covers = (c: Correction | undefined, at: Date) =>
+export const covers = (c: Pick<Correction, "validFrom"> | undefined, at: Date) =>
   !!c && !(c.validFrom && at >= new Date(c.validFrom));
+
+/**
+ * What was asked, by the name a correction uses. The one kept with the answer comes first: it stays
+ * where the question itself is gone.
+ */
+const keyOf = (shown: unknown, authoredKey?: string | null, skillCode?: string | null) => {
+  const x = (shown ?? {}) as { authoredKey?: unknown; generatorKey?: unknown };
+  if (typeof x.authoredKey === "string") return x.authoredKey;
+  return skillCode && typeof x.generatorKey === "string"
+    ? `${skillCode}/${x.generatorKey}`
+    : (authoredKey ?? null);
+};
+/** Can we tell which question it was? The names kept with the answer and in the bank must agree. */
+const identified = (
+  a: { questionId: string | null; shown: unknown; diagnosticItemId?: string | null },
+  question: { authoredKey: string | null } | null | undefined,
+) => {
+  const x = (a.shown ?? {}) as { authoredKey?: unknown; generatorKey?: unknown };
+  if (typeof x.authoredKey === "string") return !question || question.authoredKey === x.authoredKey;
+  return !!question || !!a.diagnosticItemId || typeof x.generatorKey === "string";
+};
 
 type Key = string | null | undefined;
 /** May the mark of this answer say anything about the child? */
 export const markCounts = (key: Key, at: Date) => {
   if (!key) return true;
-  const c = BY_KEY.get(key);
-  return !HELD_QUESTIONS.has(key) && !(c?.kind === "marking" && covers(c, at));
+  return !HELD_QUESTIONS.has(key) && !covered(key, "marking", at) && !covered(key, "grade", at);
 };
 /** May the mix-up this answer was taken to show still be used? Never where the mark may not. */
 export const mixUpCounts = (key: Key, at: Date) => {
-  const c = key ? BY_KEY.get(key) : undefined;
-  return markCounts(key, at) && !(c?.kind === "label" && covers(c, at));
+  return markCounts(key, at) && !(key && covered(key, "label", at));
 };
 
-/** The authored ids of these questions, for rows that keep only the question's own id. */
-export async function keysOf(db: Db, questionIds: readonly (string | null)[]) {
-  const ids = [...new Set(questionIds.filter((x): x is string => !!x))];
-  const rows =
-    ids.length === 0
-      ? []
-      : await db.question.findMany({
-          where: { id: { in: ids } },
-          select: { id: true, authoredKey: true },
-        });
-  return new Map(rows.map((q) => [q.id, q.authoredKey]));
+/**
+ * THE ONE QUESTION every reader asks of a stored answer: may its mark, and the mix-up it named, be
+ * used now? Not where we cannot tell which question it was; else as the list says. `question`: the
+ * row it points to in the bank, if that is still there.
+ */
+export function usable(
+  a: {
+    questionId: string | null;
+    shown: unknown;
+    answeredAt: Date;
+    diagnosticItemId?: string | null;
+  },
+  question: { authoredKey: string | null } | null | undefined,
+  skillCode?: string | null,
+) {
+  const key = keyOf(a.shown, question?.authoredKey, skillCode);
+  const known = identified(a, question);
+  return {
+    mark: known && markCounts(key, a.answeredAt),
+    mixUp: known && mixUpCounts(key, a.answeredAt),
+  };
 }
 
 /** Per practice test, the positions of answers whose mark, or named mix-up, may not be used. */
 export async function correctedInTests(db: Db, learnerId: string, testIds: readonly string[]) {
   const answers = await db.practiceTestAnswer.findMany({
     where: { practiceTestId: { in: [...testIds] }, practiceTest: { learnerProfileId: learnerId } },
-    select: { practiceTestId: true, questionIndex: true, questionId: true, answeredAt: true },
+    select: {
+      practiceTestId: true,
+      questionIndex: true,
+      questionId: true,
+      shown: true,
+      answeredAt: true,
+    },
   });
-  const keys = await keysOf(
-    db,
-    answers.map((a) => a.questionId),
-  );
+  const rows = await db.question.findMany({
+    where: { id: { in: [...new Set(answers.map((a) => a.questionId))] } },
+    select: { id: true, authoredKey: true },
+  });
+  const asked = new Map(rows.map((q) => [q.id, q]));
   const out = new Map(
     testIds.map((id) => [id, { mark: new Set<number>(), mixUp: new Set<number>() }]),
   );
   for (const a of answers) {
-    const [key, test] = [keys.get(a.questionId), out.get(a.practiceTestId)!];
-    if (!markCounts(key, a.answeredAt)) test.mark.add(a.questionIndex);
-    if (!mixUpCounts(key, a.answeredAt)) test.mixUp.add(a.questionIndex);
+    const [may, test] = [usable(a, asked.get(a.questionId)), out.get(a.practiceTestId)!];
+    if (!may.mark) test.mark.add(a.questionIndex);
+    if (!may.mixUp) test.mixUp.add(a.questionIndex);
   }
   return out;
 }
