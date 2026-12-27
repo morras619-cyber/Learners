@@ -20,8 +20,8 @@ const EN = {
       : `For ${n} answers we do not know if there was help, so they are under “With help or seen before”.`,
   leftOut: (n: number) =>
     n === 1
-      ? "1 answer is not counted here, because we found a mistake in the question. The mark your child saw then has not changed."
-      : `${n} answers are not counted here, because we found a mistake in the questions. The marks your child saw then have not changed.`,
+      ? "1 answer is not counted here: the question had a mistake, or we can no longer tell which question it was. The mark your child saw then has not changed."
+      : `${n} answers are not counted here: the questions had a mistake, or we can no longer tell which questions they were. The marks your child saw then have not changed.`,
   transfer: "In a new kind of task: Wraggies cannot see this yet.",
   school: "School results: Wraggies has none.",
   changed: {
@@ -39,8 +39,8 @@ const AF: typeof EN = {
       : `By ${n} antwoorde weet ons nie of daar hulp was nie, so hulle is onder “Met hulp of voorheen gesien”.`,
   leftOut: (n) =>
     n === 1
-      ? "1 antwoord tel nie hier nie, want ons het 'n fout in die vraag gekry. Die punt wat jou kind toe gesien het, het nie verander nie."
-      : `${n} antwoorde tel nie hier nie, want ons het foute in die vrae gekry. Die punte wat jou kind toe gesien het, het nie verander nie.`,
+      ? "1 antwoord tel nie hier nie: daar was 'n fout in die vraag, of ons kan nie meer sien watter vraag dit was nie. Die punt wat jou kind toe gesien het, het nie verander nie."
+      : `${n} antwoorde tel nie hier nie: daar was foute in die vrae, of ons kan nie meer sien watter vrae dit was nie. Die punte wat jou kind toe gesien het, het nie verander nie.`,
   transfer: "In 'n nuwe soort taak: Wraggies kan dit nog nie sien nie.",
   school: "Skoolpunte: Wraggies het geen nie.",
   changed: {

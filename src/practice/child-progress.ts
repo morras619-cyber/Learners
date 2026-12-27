@@ -65,7 +65,10 @@ export type LearningSubject = {
 
 /** One topic, from its objectives' progress. Null: not practised yet, so nothing is said. */
 export function topicState(
-  rows: readonly (OwnProgress & { difficulty?: Difficulty })[],
+  rows: readonly (OwnProgress & {
+    difficulty?: Difficulty;
+    practised?: { answers: number };
+  })[],
   practisableObjectives: number,
 ): ProgressState | null {
   // Difficulty seen in several rounds is known, however little was done alone (#117, WP01).
@@ -73,7 +76,8 @@ export function topicState(
   // A stored difficulty the records cannot settle: neither "needs help" nor "going well".
   if (rows.some((r) => r.difficulty === "cannot_tell")) return "unknown";
   const mine = rows.filter((r) => r.level !== "not_started");
-  if (mine.length === 0) return null;
+  // Only ever tried with help: that is no level, but it was done, so the topic is not left out.
+  if (mine.length === 0) return rows.some((r) => r.practised?.answers) ? "unknown" : null;
   if (mine.length >= practisableObjectives && mine.every((r) => r.level === "strong"))
     return "alone";
   // The existing rule for saying anything at all: at least two sessions, never one sitting.

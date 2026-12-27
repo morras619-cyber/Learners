@@ -1,0 +1,1828 @@
+{
+  "histories": [
+    {
+      "id": "H01",
+      "group": "same-day",
+      "story": "Lebo has one bad practice sitting and nothing else.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "One bad session never proves a difficulty.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H02",
+      "group": "same-day",
+      "story": "Lebo has the same bad sitting and another two days later.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Eight of ten fresh, independent answers wrong on two separate days: it continues.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H03",
+      "group": "same-day",
+      "story": "Sipho sits three rounds in one afternoon and does badly in all of them.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 1,
+          "answers": "WCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 1,
+          "answers": "WWWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "A lot of wrong answers, but all in one afternoon; tiredness or a bad day cannot be ruled out until another day.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H04",
+      "group": "same-day",
+      "story": "Naledi gives the same answers as Sipho, but spread over eight days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "WWWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The same trouble returns on three separate days.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H05",
+      "group": "interleaved",
+      "story": "Kabelo keeps two rounds open on one day, switches between them and fails both.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 1,
+          "answers": "WCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Two open rounds are really one sitting on one day.",
+      "confidence": "arguable",
+      "interleaved": [
+        ["a", 0],
+        ["b", 0],
+        ["a", 1],
+        ["b", 1],
+        ["a", 2],
+        ["b", 2],
+        ["a", 3],
+        ["b", 3],
+        ["a", 4],
+        ["b", 4]
+      ]
+    },
+    {
+      "id": "H06",
+      "group": "interleaved",
+      "story": "Zanele had a bad day, then on day 4 swaps between two rounds, wrong at first and then right to the end.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WWWCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 4,
+          "answers": "WWCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "In true order the last seven answers are all right and unaided, so she seems to have worked it out; still only one day.",
+      "confidence": "arguable",
+      "interleaved": [
+        ["b", 0],
+        ["c", 0],
+        ["b", 1],
+        ["c", 1],
+        ["b", 2],
+        ["b", 3],
+        ["c", 2],
+        ["c", 3],
+        ["b", 4],
+        ["c", 4],
+        ["b", 5],
+        ["c", 5]
+      ]
+    },
+    {
+      "id": "H07",
+      "group": "interleaved",
+      "story": "Zandi has the same first day, then swaps between two rounds, right at first and then wrong to the end.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 4,
+          "answers": "CCCCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "A second day ends in a run of wrong answers after an earlier failed day; the early success did not hold, though fatigue is possible.",
+      "confidence": "arguable",
+      "interleaved": [
+        ["b", 0],
+        ["c", 0],
+        ["b", 1],
+        ["c", 1],
+        ["b", 2],
+        ["c", 2],
+        ["c", 3],
+        ["b", 3],
+        ["c", 4],
+        ["b", 4],
+        ["c", 5],
+        ["b", 5]
+      ]
+    },
+    {
+      "id": "H08",
+      "group": "abandoned",
+      "story": "Thabo opens three rounds on three days and stops each after one or two wrong answers.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "W",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "WW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Only five answers and he leaves at once; may be difficulty, may be not wanting to practise. Worth a sit-down check.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H09",
+      "group": "abandoned",
+      "story": "Themba keeps stopping early too, but does so on five days with nearly everything wrong.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "W",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 8,
+          "answers": "WWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 11,
+          "answers": "WW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Ten of eleven wrong over five days; the short rounds add up and giving up fits the difficulty.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H10",
+      "group": "abandoned",
+      "story": "Aisha stops after one wrong answer, then completes two good rounds later.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "W",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 2,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "One abandoned wrong answer means nothing beside nine of ten right.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H11",
+      "group": "strong-slip",
+      "story": "Pieter makes one slip in each of four rounds but is otherwise right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCWCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "WCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 15,
+          "answers": "CCCWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Isolated slips in steady success at grade level.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H12",
+      "group": "long-gap",
+      "story": "Nomsa struggled before the holiday and returns seven weeks later answering well.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 52,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 55,
+          "answers": "CCCWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Nine of ten fresh independent answers right on two days after a long gap.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H13",
+      "group": "long-gap",
+      "story": "Johan has one bad round, then nothing for six weeks, then another bad round.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 45,
+          "answers": "WCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Both sittings, far apart, show the same failure and nothing shows success; but each may be a separate bad day.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H14",
+      "group": "long-gap",
+      "story": "Nandi struggled before the holiday and returns to answer only two questions, one right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 52,
+          "answers": "CW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Clear earlier difficulty and two mixed answers do not show it is over, although the evidence is old.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H15",
+      "group": "long-gap",
+      "story": "Fatima did well before the holiday and has one weak round after it.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 52,
+          "answers": "WCWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Could be forgetting or just rust after the break; one round cannot tell.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H16",
+      "group": "repeated",
+      "story": "Bongani did badly twice and then got questions right that he had already seen.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "rrrrr",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 9,
+          "answers": "rrrr",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "He may remember the answers; nothing shows success on new questions.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H17",
+      "group": "repeated",
+      "story": "Busi did equally badly twice and then got new questions right on two days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 9,
+          "answers": "CCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Same start, but the later success is on fresh questions, alone, on two days.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H18",
+      "group": "repeated",
+      "story": "Ruan has only answered questions he had seen before in this record, mostly wrong.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "xxxxx",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 2,
+          "answers": "xxrx",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Failing the same few questions again could be one hard question set; new questions are needed.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H19",
+      "group": "helped",
+      "story": "Ayanda did badly twice and now succeeds, but uses a hint every time.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "ccccc",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 9,
+          "answers": "ccccc",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Help works, which is progress, but she has never done it alone; guided teaching should go on.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H20",
+      "group": "helped",
+      "story": "Anele has the same start and helped success, then succeeds alone on two later days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "ccccc",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 10,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 14,
+          "answers": "CCCWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "The help has been faded and success alone has held on two days.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H21",
+      "group": "helped",
+      "story": "Megan has only ever practised this with a hint on each question, and gets them right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "ccccc",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "ccccc",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "No failure, but no independent answer either.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H22",
+      "group": "failure-with-help",
+      "story": "Tshepo fails alone and goes on failing even with worked examples.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "wwwcw",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "wwcww",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Failing over three days even with support is a strong sign that a different explanation is needed.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H23",
+      "group": "failure-with-help",
+      "story": "Tumi failed even with help at first, then needed less help and now works alone.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "wwwww",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "wwcww",
+          "level": 3,
+          "help": "hint or worked example on every question",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "ccCCC",
+          "level": 3,
+          "help": "hint or worked example on some questions",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 17,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "The early failure was serious but recent independent work on several days is secure.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H24",
+      "group": "after-teaching",
+      "story": "Lerato did badly twice, had a lesson and got everything right straight after it.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": true
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Promising, but straight after a lesson; a later check decides whether it held.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H25",
+      "group": "after-teaching",
+      "story": "Lindiwe has the same record as Lerato and is still right on two later days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 17,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "The learning held later without a lesson.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H26",
+      "group": "after-teaching",
+      "story": "Lwazi has the same record as Lerato but fails again a week after the lesson.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The success did not last beyond the lesson and matches the earlier failure.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H27",
+      "group": "after-teaching",
+      "story": "Emma has only one round, all right, straight after a lesson.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": true
+        }
+      ],
+      "expect": "not_enough",
+      "why": "No sign of trouble, but this only shows she could follow the lesson that day.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H28",
+      "group": "levels",
+      "story": "Mpho does well on the easiest questions and then fails at grade level on two days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 1,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "CCCCC",
+          "level": 1,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 10,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Easy success does not cover the repeated failure at the grade level.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H29",
+      "group": "levels",
+      "story": "Musa fails at grade level on two days and is then right on the easiest questions.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "CCCCC",
+          "level": 1,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 10,
+          "answers": "CCCCC",
+          "level": 1,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "A good base to teach from, but nothing shows the grade-level difficulty is over.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H30",
+      "group": "levels",
+      "story": "Chanel failed the easiest questions early on, then succeeds at grade level on two days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 1,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WCWWW",
+          "level": 1,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Later independent success on harder work also answers the doubt about easier work.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H31",
+      "group": "levels",
+      "story": "Dineo gets the easy half of each round right and the grade-level half wrong.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCWWWW",
+          "levels": "1113333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCCWCWW",
+          "levels": "1113333",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Half right overall hides seven of eight wrong at grade level on two days.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H32",
+      "group": "levels",
+      "story": "Andile has only done the easiest questions, all right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 1,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCC",
+          "level": 1,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "No trouble seen, but grade-level work has not been tried.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H33",
+      "group": "inconsistent",
+      "story": "Keanu is about half right in two rounds.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CWCWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WCCWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Mixed answers from two rounds; could be carelessness, a partial idea or guessing.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H34",
+      "group": "inconsistent",
+      "story": "Kagiso stays about half right in six rounds over a month without getting better.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "WCCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 10,
+          "answers": "CWWCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 16,
+          "answers": "WCWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 23,
+          "answers": "CWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 30,
+          "answers": "WCWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Understanding is partial and has not grown in a month of practice; he will probably not fix this alone.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H35",
+      "group": "inconsistent",
+      "story": "Jade is right about seven times in ten, steadily, on three days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCWCCCWCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "CWCCCCWCWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 12,
+          "answers": "CCCWCCWCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Mostly right and steady; not fully secure, but more practice suits her better than intervention.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H36",
+      "group": "improvement",
+      "story": "Sibusiso starts almost all wrong and gets a little better each time until he is all right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WWCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CWCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "CCCWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 19,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Steady independent growth ending in nine of ten right.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H37",
+      "group": "improvement",
+      "story": "Sizwe starts all wrong and is improving, but is only just over half right so far.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "WCWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "WCCWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "He is still unsure, but practice is working; one more round will show whether he gets there or stalls.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H38",
+      "group": "decline",
+      "story": "Imraan did well for a week, then a month later fails on three separate days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 33,
+          "answers": "WCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 36,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 40,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "He has forgotten it: the recent failure is repeated and outweighs old success.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H39",
+      "group": "bad-day",
+      "story": "Carla has three excellent rounds and then one bad one.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "One bad day after a strong recent record is most likely just that; watch the next round.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H40",
+      "group": "bad-day",
+      "story": "Chloe has the same bad day as Carla and is right again a few days later.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 15,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "The bad day did not repeat.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H41",
+      "group": "relapse",
+      "story": "Palesa failed, recovered on two days, and then failed again on two days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 25,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 29,
+          "answers": "WCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The difficulty is back on two separate days; the recovery did not last.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H42",
+      "group": "relapse",
+      "story": "Portia failed, recovered on two days, and then has one bad round.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CCCCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 25,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Either a relapse or one bad day; her history makes a prompt check worthwhile.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H43",
+      "group": "guessing",
+      "story": "Siya is right about one time in four on multiple-choice questions on three days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CWWWCWWWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WWCWWWCWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 7,
+          "answers": "WWWCWWWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "About what guessing would give. Even if he is rushing, he shows no understanding on three days and an adult should step in.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H44",
+      "group": "same-day",
+      "story": "Hannah gets the first round mostly wrong, then does two perfect rounds the same afternoon without help.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 1,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "She found the way herself and ended with eleven right in a row; a check on another day would still be sensible.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "H45",
+      "group": "missing-records",
+      "story": "Karabo has three rounds, but the records do not show help or which questions were used.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "?????",
+          "level": 3,
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "?????",
+          "level": 3,
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "?????",
+          "level": 3,
+          "help": "unknown",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Missing records prove nothing.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H46",
+      "group": "missing-records",
+      "story": "Katlego has one bad round and one round with incomplete records.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "?????",
+          "level": 3,
+          "help": "unknown",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Only one usable bad session.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H47",
+      "group": "missing-records",
+      "story": "Kgomotso has two bad rounds on different days with an incompletely recorded round between them.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "?????",
+          "level": 3,
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 7,
+          "answers": "WWWCW",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The gap in the records does not cancel two clear failed days.",
+      "confidence": "clear"
+    },
+    {
+      "id": "H48",
+      "group": "strong-slip",
+      "story": "Liam gets one question wrong in fifteen.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCCCCCWC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCCCC",
+          "level": 3,
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "A single slip in strong independent work.",
+      "confidence": "clear"
+    }
+  ]
+}

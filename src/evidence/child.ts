@@ -41,8 +41,10 @@ export type EvidenceAnswer = AnswerFact & {
    */
   traced: boolean;
   /**
-   * The question had a mistake (corrections.ts), so its mark says nothing about the child: here
-   * `correct` is null and there are no `tries`. It was still answered. The stored row keeps its mark.
+   * The question had a mistake (corrections.ts), or the records no longer show which question it
+   * was, so nobody can check that it had none. Its mark says nothing about the child: here `correct`
+   * is null and there are no `tries`. It was still answered, and the stored row keeps its mark.
+   * (Not knowing if there was help is something else: then the mark stands, and `traced` is false.)
    */
   withdrawn: boolean;
   /** The difficulty level the question was asked at, where it was kept. */
@@ -79,6 +81,15 @@ const keyOf = (shown: unknown, authoredKey?: string | null, skillCode?: string |
   return skillCode && typeof x.generatorKey === "string"
     ? `${skillCode}/${x.generatorKey}`
     : (authoredKey ?? null);
+};
+/** Can we tell which question it was? The names kept with the answer and in the bank must agree. */
+const identified = (
+  a: { questionId: string | null; shown: unknown; diagnosticItemId?: string | null },
+  question: { authoredKey: string | null } | null | undefined,
+) => {
+  const x = (a.shown ?? {}) as { authoredKey?: unknown; generatorKey?: unknown };
+  if (typeof x.authoredKey === "string") return !question || question.authoredKey === x.authoredKey;
+  return !!question || !!a.diagnosticItemId || typeof x.generatorKey === "string";
 };
 
 /** A journey sitting that gave a lesson, a scene or an example (not only the chance of a hint). */
@@ -160,7 +171,9 @@ export async function evidenceOf(
         helpTries: {
           select: {
             help: true,
+            step: true,
             questionId: true,
+            question: { select: { authoredKey: true } },
             shown: true,
             answeredAt: true,
             isCorrect: true,
@@ -262,6 +275,7 @@ export async function evidenceOf(
     return typeof level === "number" ? level : null;
   };
   const taken = (a: (typeof attempts)[number]) =>
+    !identified(a, a.question) ||
     !markCounts(keyOf(a.shown, a.question?.authoredKey, a.skill?.code), a.answeredAt);
   const tracedIn = (a: (typeof attempts)[number]) =>
     a.practiceSession.kind !== "practice" ||
@@ -306,7 +320,14 @@ export async function evidenceOf(
           : (a.skill?.topicId ?? a.objective.topicId),
       skillCode: a.skill?.code ?? null,
       tries: a.helpTries
-        .filter((t) => !t.gaveUp && !taken(a) && markCounts(keyOf(t.shown), t.answeredAt))
+        .filter(
+          (t) =>
+            !t.gaveUp &&
+            !taken(a) &&
+            // "Again" is the same question; a twin is a question of its own.
+            (t.step !== "twin" || identified(t, t.question)) &&
+            markCounts(keyOf(t.shown, t.question?.authoredKey), t.answeredAt),
+        )
         .map((t) => ({ at: t.answeredAt, correct: t.isCorrect })),
       kind:
         a.practiceSession.kind === "practice"
@@ -318,7 +339,9 @@ export async function evidenceOf(
     ...tests.map((t) => {
       const id = testAnswerId(t.practiceTestId, t.questionIndex);
       const question = asked.get(t.questionId);
-      const withdrawn = !markCounts(keyOf(t.shown, question?.authoredKey), t.answeredAt);
+      const withdrawn =
+        !identified(t, question) ||
+        !markCounts(keyOf(t.shown, question?.authoredKey), t.answeredAt);
       const isKnown = known(t.questionId, question, t.shown);
       return {
         id,
@@ -443,7 +466,7 @@ export function evidenceReader(db: Db): EvidenceReader {
 export const howsOf = (evidence: readonly EvidenceAnswer[]) =>
   new Map(evidence.map((a) => [a.id, a.how]));
 
-/** The answers whose question had a mistake (corrections.ts): never right, and never wrong. */
+/** The answers whose mark cannot be used (`withdrawn`): never right, and never wrong. */
 export const withdrawnIn = (evidence: readonly EvidenceAnswer[]): ReadonlySet<string> =>
   new Set(evidence.flatMap((a) => (a.withdrawn ? [a.id] : [])));
 
@@ -487,29 +510,47 @@ type DifficultyFact = Pick<
   "correct" | "how" | "traced" | "unaided" | "session" | "level"
 >;
 
+const underHalf = (xs: readonly DifficultyFact[]) => {
+  const last = xs.slice(-RECENT_WINDOW);
+  return last.filter((a) => a.correct).length < last.length * WEAK.belowAccuracy;
+};
+/** The newest rounds that together hold the newest ten answers, and never fewer than two rounds. */
+function newestRounds(xs: readonly DifficultyFact[]) {
+  const rounds: DifficultyFact[][] = [];
+  for (const one of new Set(xs.map((a) => a.session).reverse())) {
+    if (rounds.length >= WEAK.minSessions && rounds.flat().length >= RECENT_WINDOW) break;
+    rounds.push(xs.filter((a) => a.session === one));
+  }
+  return rounds;
+}
 /**
  * The existing WEAK numbers (src/practice/mastery.ts), and never one bad round, also after good
- * ones: whichever one round is left out, the newest answers that remain are still under half right.
- * (Counting rounds among the newest ten is not enough: a round has ten questions.)
+ * ones. Either two of the newest rounds were each under half right, or, whichever one round is left
+ * out, the newest answers that remain are still under half right. The first is needed because good
+ * work from before would otherwise hide two bad rounds since.
  */
-function weakInSeveralRounds(xs: readonly DifficultyFact[]) {
+function weakAmong(xs: readonly DifficultyFact[]) {
   const recent = xs.slice(-RECENT_WINDOW);
   const { needsPractice } = computeMastery({
     attempts: xs.length,
     sessions: new Set(xs.map((a) => a.session)).size,
     recent: recent.map((a) => a.correct === true),
   });
-  const underHalf = (ys: readonly DifficultyFact[]) => {
-    const last = ys.slice(-RECENT_WINDOW);
-    return last.filter((a) => a.correct).length < last.length * WEAK.belowAccuracy;
-  };
   return (
     needsPractice &&
-    [...new Set(recent.map((a) => a.session))].every((one) =>
-      underHalf(xs.filter((a) => a.session !== one)),
-    )
+    (newestRounds(xs).filter(underHalf).length >= WEAK.minSessions ||
+      [...new Set(recent.map((a) => a.session))].every((one) =>
+        underHalf(xs.filter((a) => a.session !== one)),
+      ))
   );
 }
+/**
+ * The same question about all answers, and about the harder ones alone: right answers on easier
+ * questions must not hide what goes wrong on harder ones, as they must not end it (`canEndIt`).
+ */
+const weakInSeveralRounds = (xs: readonly DifficultyFact[]) =>
+  weakAmong(xs) ||
+  LEVELS_OF_WORK.some((l) => weakAmong(xs.filter((a) => a.level !== null && a.level >= l)));
 
 /**
  * How hard the work was that went wrong: the hardest level at which, or above which, answers were

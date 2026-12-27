@@ -3,7 +3,17 @@
  * lesson is never told as "alone", to the child, the parent or on the test card, on any device;
  * and what old records cannot tell is never told as "alone" either. No stored row changes.
  */
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 vi.mock("server-only", () => ({}));
 
@@ -469,8 +479,7 @@ describe("what is said", () => {
         const facts = await missionFacts(db, child, { allowDraftContent: true, now: NOW });
         return {
           state: item?.state,
-          // Not listed yet (only ever tried with help, once): nothing is said of it.
-          needs: item?.needsTeaching ?? false,
+          needs: item?.needsTeaching,
           stored,
           plan: plan.includes(true),
           mission: facts.topics.find((t) => t.id === topic.id)?.state === "flagged",
@@ -528,7 +537,9 @@ describe("what is said", () => {
       const c = await family();
       const seen = { state: "learning", needs: true, stored: false, plan: true, mission: true };
       await play(c, 9, false, true);
-      expect(await said(c)).toMatchObject({ needs: false, plan: false, mission: false });
+      // Tried once, with help only: shown as done and not known yet, neither left out nor a need.
+      const once = { state: "unknown", needs: false, plan: false, mission: false };
+      expect(await said(c)).toMatchObject(once);
       await play(c, 7, false, true);
       expect(await said(c)).toEqual(seen);
       expect(await toParent(c)).toEqual([1, 1]);
@@ -761,6 +772,119 @@ describe("what is said", () => {
           [true, null],
         ]);
       });
+    });
+
+    it("a question we can no longer name: done, but its mark is neither right nor wrong", async () => {
+      const f = await family();
+      await round(f.childId, ago(2), [...right(2), ...wrong(1)]);
+      const mine = { where: { learnerProfileId: f.childId } };
+      const counts = async () => {
+        const {
+          own,
+          helped,
+          leftOut = 0,
+        } = countedOf((await parentProgress(db, f.parentId, f.childId, o())).work);
+        return [own.of + helped.of, own.right + helped.right, leftOut];
+      };
+      expect(await counts()).toEqual([3, 2, 0]);
+      // Not knowing if there was help is something else: the marks stand, but nothing is "alone".
+      await db.practiceSession.updateMany({ ...mine, data: { plan: {} } });
+      expect(await counts()).toEqual([3, 2, 0]);
+      expect([...(await ownAnswerIds(db, f.childId))]).toEqual([]);
+      await db.attempt.updateMany({ ...mine, data: { questionId: null } });
+      expect(await counts()).toEqual([0, 0, 3]);
+    });
+
+    it("hard for the child at the grade's level: help, easier work and other work do not end it", async () => {
+      const f = await family();
+      await stored(f.childId, { level: "getting_started", needsPractice: true });
+      const at = (level: number, qs: Q[]) => qs.map((q) => ({ ...q, level }));
+      const now = async () => ({
+        difficulty: (await read(f.childId)).difficulty,
+        pages: await toParent(f),
+        plan: (await progressForReady(db, f.childId, [topic.id]))[0].needsPractice,
+      });
+      const needed = { difficulty: "established", pages: [1, 1], plan: true };
+      for (const day of [13, 12]) await round(f.childId, ago(day), at(TOP_LEVEL, wrong(5)));
+      expect(await now()).toEqual(needed);
+      const helped = right(10).map((q) => ({ ...q, hint: true }));
+      await round(f.childId, ago(10), at(TOP_LEVEL, helped));
+      expect(await now()).toEqual(needed);
+      for (const day of [8, 6]) await round(f.childId, ago(day), at(1, right(10)));
+      expect(await now()).toEqual(needed);
+      const other = at(TOP_LEVEL, right(10)).map((q) => ({ ...q, objective: 1 }));
+      await round(f.childId, ago(5), other);
+      expect(await now()).toEqual(needed);
+      // New questions, as hard, alone, on another day than any help: now it is over.
+      await round(f.childId, ago(2), at(TOP_LEVEL, right(10)));
+      expect(await now()).toEqual({ difficulty: "not_established", pages: [0, 0], plan: false });
+    });
+
+    it("two topics with one name (E07): what is hard in one is never said of the other", async () => {
+      const all = await db.topic.findMany({
+        where: {
+          subject: { code: "MATH" },
+          grade: { number: 6 },
+          kind: "topic",
+          code: { not: "G6-T2-05" },
+          objectives: { some: { questions: { some: { source: "template" } } } },
+        },
+        include: { objectives: { include: { questions: { take: 1 } } } },
+        orderBy: { code: "asc" },
+      });
+      const hard = all[0];
+      const fine = all.find((t) => t.termId !== hard.termId)!;
+      // No two Grade 6 maths topics with practice share a name, so here one is given the other's.
+      const { title } = fine;
+      await db.topic.update({ where: { id: fine.id }, data: { title: hard.title } });
+      onTestFinished(async () => {
+        await db.topic.update({ where: { id: fine.id }, data: { title } });
+      });
+      const f = await family();
+      for (const [t, correct] of [
+        [hard, false],
+        [fine, true],
+      ] as const) {
+        const { id: objectiveId, questions } = t.objectives.find((x) => x.questions.length > 0)!;
+        await stored(f.childId, {
+          objectiveId,
+          level: "getting_started",
+          needsPractice: !correct,
+          lastPractisedAt: ago(2),
+        });
+        for (const day of [6, 4, 2]) {
+          const id = await round(f.childId, ago(day), correct ? right(5) : wrong(5));
+          await db.practiceSession.update({ where: { id }, data: { topicId: t.id } });
+          const data = { objectiveId, questionId: questions[0].id };
+          await db.attempt.updateMany({ where: { practiceSessionId: id }, data });
+        }
+      }
+      const child = await getChild(db, f.parentId, f.childId);
+      const { subjects } = await learningProgress(db, child, { allowDraftContent: true });
+      const needs = subjects.flatMap((s) => s.items).filter((x) => x.needsTeaching);
+      expect(needs.map((x) => x.topicId)).toEqual([hard.id]);
+      const plan = await progressForReady(db, f.childId, [hard.id, fine.id]);
+      expect(plan.flatMap((r) => (r.needsPractice ? [r.topicId] : []))).toEqual([hard.id]);
+      const facts = await missionFacts(db, child, { allowDraftContent: true, now: NOW });
+      const flagged = facts.topics.filter((t) => t.state === "flagged");
+      expect(flagged.map((t) => t.id)).toEqual([hard.id]);
+      // On the parent's page each has its own name and its own counts.
+      const { subjects: page } = await parentProgress(db, f.parentId, f.childId, o());
+      const items = page.flatMap((s) => s.items);
+      const [a, b] = [hard, fine].map((t) => items.find((x) => x.id === t.id)!);
+      expect(a.title).not.toBe(b.title);
+      expect([a.group, b.group === "needs"]).toEqual(["needs", false]);
+      // (After a wrong answer, explained, the rest of that round is not "alone".)
+      expect([a, b].map((x) => [tally(x.answers).own, tally(x.answers).helped])).toEqual([
+        [
+          { right: 0, of: 3 },
+          { right: 0, of: 12 },
+        ],
+        [
+          { right: 15, of: 15 },
+          { right: 0, of: 0 },
+        ],
+      ]);
     });
 
     it("own work on easier questions, and the grade's own numbers only with help: not Strong", async () => {

@@ -170,7 +170,7 @@ describe("My Progress", () => {
     ["one good sitting is not enough", [1], {}, ["unknown"]],
     ["two sessions, mostly wrong", [4, 1], { right: 1 }, ["learning"]],
     ["the same question over and over", [4, 1], { repeat: true }, ["unknown"]],
-    ["only answers with a hint", [4, 1], { hint: true }, []],
+    ["only answers with a hint: done, and not known yet", [4, 1], { hint: true }, ["unknown"]],
   ])("%s", async (_, days, opts, expected) => {
     const f = await child(5);
     const topic = await aTopic();

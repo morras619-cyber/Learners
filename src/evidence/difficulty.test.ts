@@ -129,6 +129,17 @@ describe("difficulty in several rounds", () => {
       for (const level of [3, null])
         expect(difficultyIn([...old, ...at(level, 10, "c")], true)).toBe("not_established");
     });
+    it("nor hides one: two bad rounds since good ones, and easy answers beside hard ones", () => {
+      const good = [...at(3, 5, "a"), ...at(3, 5, "b")];
+      const bad = (session: string) => [...at(3, 4, session, false), ...at(3, 1, session)];
+      expect(difficultyIn([...good, ...bad("c")], true)).toBe("not_established");
+      expect(difficultyIn([...good, ...bad("c"), ...bad("d")], true)).toBe("established");
+      // Over once, and hard again.
+      expect(says(good, bad("c"), bad("d"))).toBe("established");
+      const mixed = (session: string) => [...at(1, 4, session), ...at(3, 3, session, false)];
+      expect(difficultyIn([...mixed("a"), ...mixed("b")], false)).toBe("established");
+      expect(difficultyIn([...mixed("a"), ...at(3, 3, "b")], true)).toBe("not_established");
+    });
     it("easier success never makes a difficulty either", () => {
       expect(difficultyIn([...at(1, 10, "a"), ...at(3, 10, "b", false)], true)).toBe(
         "not_established",
