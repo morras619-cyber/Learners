@@ -1,5 +1,5 @@
 {
-  "asOf": "33ef21c",
+  "asOf": "8171220",
   "asOfDate": "2026-12-28",
   "files": {
     "e2e/activities.spec.ts": {
@@ -45,7 +45,7 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "33ef21c",
+      "commit": "8171220",
       "date": "2026-12-28",
       "green": "changed",
       "integration": "changed"
