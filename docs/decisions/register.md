@@ -1491,8 +1491,8 @@ they are next relied on.
 
 ### FD-0104 · Improvement recognised fairly at the end of a round (WP01), on the existing preview
 
-- Date: 28 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
-  that carries this entry is merged and #117 says so.
+- Date: 28 December 2026 · Category: technical integration · Status: approved; carried out the same day (pull
+  request #154).
 - Source: the founder in the development chat; copied to #117. Technical clearance: #117, comment 8143171348, for
   `cb32eceb0e2b55140da5d9a060a48100ef9baabc`.
 - Decision (exact): "I approve the English and Afrikaans wording and the exact content fingerprint:
@@ -1505,4 +1505,21 @@ they are next relied on.
   Improvement on the same day counts. It never means mastered, remembered or done with help.
 - Still open: WP03 (#38), WP05 (#51), the test-readiness policy, and every release blocker. The wider WP01 study is not
   opened again without a confirmed material defect.
+- Not authorised: a production release, more spending, or protected Brain functionality.
+
+### FD-0105 · Fresh questions, fair teaching records and their wording (WP02), on the existing preview
+
+- Date: 28 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
+  that carries this entry is merged and #67 says so.
+- Source: the founder in the development chat; copied to #67, comment 8165172074. Technical clearance: #67, comment
+  8165059370, for `abc4817232d683cadb52e5c73d43d364a363d5f0`.
+- Decision (exact): "Yes I approve", in answer to: "Do you approve the English and Afrikaans wording in the file and
+  content version `59834253b77347d9575147679c56a8aa3a419d50b230f6c15a04773e2ff718bf` for the shared preview, and the
+  merge of WP02 (`abc4817`) into `integration`?"
+- The wording: every new sentence, button and topic name, listed in both languages in that file. In the code it is in
+  `src/i18n/` (`round-length.ts`, `lesson-first.ts`, `test-length.ts`, `help-end.ts`, `kind-names.ts`, `session-end.ts`).
+  The founder's approval is not a first-language review; that review is still open.
+- Watch on the phone: once, in local tests only, the end of a round took more than 5 seconds after "See my results". It
+  is looked into only if it comes back or stops a child.
+- Still open: open questions 550 to 553 and 565 to 567, WP03 (#38), WP05 (#51), and every release blocker.
 - Not authorised: a production release, more spending, or protected Brain functionality.
