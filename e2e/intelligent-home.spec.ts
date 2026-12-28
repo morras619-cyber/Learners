@@ -436,7 +436,12 @@ test.describe("switch on", () => {
           .catch(() => undefined);
       } else if (await tryNew.count()) await tryNew.click();
       else if (await show.count()) await show.click();
-      else if (await fresh.count()) await fresh.first().click();
+      else if (await fresh.count())
+        // The same: an answer can go while the one before it is being marked.
+        await fresh
+          .first()
+          .click({ timeout: 2_000 })
+          .catch(() => undefined);
       await page.waitForTimeout(250);
     }
     await expect(another).toBeVisible();
@@ -461,6 +466,9 @@ test.describe("switch on", () => {
       .getByRole("link")
       .or(page.getByRole("button", { name: "Practise again" }))
       .or(page.getByRole("link", { name: "Choose another topic" }))
+      // The answers above are guesses: when half of them happen to be right, carrying on is one of
+      // two equal buttons (#86, round-ending.ts) and stands beside "Stop for now".
+      .or(page.getByRole("link", { name: "Carry on", exact: true }))
       .filter({ visible: true });
     await expect(other).toHaveCount(1);
     // Ink buttons stay button-sized, never stretched into tall blocks.
