@@ -11,6 +11,7 @@ import type { Learner } from "@/diagnosis/checkup";
 import { heldObjectives } from "@/learning/planner/held-objectives";
 import { toLanguage } from "@/i18n/languages";
 import { HOW_TO_KINDS } from "./how-to";
+import type { Level } from "./levels";
 import { shuffle, type Rng } from "./numbers";
 import {
   createSession,
@@ -30,13 +31,17 @@ type Opts = {
   like?: string;
   rng?: Rng;
   now?: Date;
+  /** The planner's help round (help-round.ts): only questions that suit its way may come first. */
+  suits?: (q: PracticeQuestion) => boolean;
+  /** Also a kind of sum with no written lesson yet: "Show me how" then does an example of it. */
+  examples?: boolean;
 };
 
 /** Does a lesson exist for this question? The lessons are drafts: none where drafts are off. */
 function teaches(q: PracticeQuestion, subject: string, learner: Learner, rng: Rng) {
   if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey);
   const { tap, mark } = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), rng);
-  return hasWordLesson({ tap, mark }, subject, learner.gradeNumber);
+  return hasWordLesson({ authoredKey: q.authoredKey, tap, mark }, subject, learner.gradeNumber);
 }
 
 /** The questions a round may ask today, and the first of them (in this order) with a lesson. */
@@ -82,7 +87,11 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
         like,
       ]
     : inTurn;
-  const first = candidates.find((q) => teaches(q, topic.subject.code, learner, rng));
+  const first = candidates.find(
+    (q) =>
+      ((opts.examples && !!q.templateKey) || teaches(q, topic.subject.code, learner, rng)) &&
+      (opts.suits?.(q) ?? true),
+  );
   return first ? { questions, first } : null;
 }
 
@@ -115,7 +124,7 @@ export async function startWithLesson(
   db: Db,
   learner: Learner,
   topicId: string,
-  opts: Opts & { size?: RoundSize },
+  opts: Opts & { size?: RoundSize; fixedLevel?: Level },
 ): Promise<string | null> {
   const found = isId(topicId) ? await questionsAndFirst(db, learner, topicId, opts) : null;
   if (!found) return null;

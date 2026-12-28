@@ -128,21 +128,6 @@ async function current(db: Db, learnerId: string, sessionId: string) {
   return ask && topic ? { s, plan, index, ask, topic } : null;
 }
 
-/** Is there a lesson for this question, before it is in a round? */
-export function hasWordLesson(
-  item: Pick<Item, "tap" | "mark">,
-  subject: string,
-  grade: number,
-): boolean {
-  return wordLessonsFor(item, subject, grade).length > 0;
-}
-
-/** Every lesson for a question that is not in a round yet. */
-export function wordLessonsFor(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
-  const ask = askOf({ questionId: "", ...item }, subject, grade);
-  return ask ? lessonsFor(ask) : [];
-}
-
 /** The kind of a hand-written question (kinds.ts); null when no rule is sure. */
 export function wordKindOf(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
   const ask = askOf({ questionId: "", ...item }, subject, grade);
@@ -155,6 +140,28 @@ export function wordKindOf(item: Pick<Item, "tap" | "mark">, subject: string, gr
  */
 const drawnFor = (q: Ask, opts: { pictures?: boolean }): SubjectLesson[] =>
   subjectLessons(q).filter((l) => opts.pictures || !MAPS.includes(l.kind));
+
+/** A question before it is in a round. A drawn lesson belongs to its `authoredKey`. */
+type Unasked = Pick<Item, "tap" | "mark"> & { authoredKey?: string | null };
+const askUnasked = ({ authoredKey, ...item }: Unasked, subject: string, grade: number) => {
+  const ask = askOf({ questionId: "", ...item }, subject, grade);
+  return ask && authoredKey ? { ...ask, id: authoredKey } : ask;
+};
+
+/** Is there a lesson for this question, before it is in a round? */
+export function hasWordLesson(item: Unasked, subject: string, grade: number): boolean {
+  const ask = askUnasked(item, subject, grade);
+  return !!ask && (drawnFor(ask, {}).length > 0 || lessonsFor(ask).length > 0);
+}
+
+/** The real lessons (never a clue made from the question itself) for a question not asked yet: the drawn
+ * ones where there are any, as `openWordLesson` does (no maps: the phone cannot draw those). */
+export function wordLessonsFor(item: Unasked, subject: string, grade: number) {
+  const ask = askUnasked(item, subject, grade);
+  if (!ask) return [];
+  const drawn = drawnFor(ask, {});
+  return drawn.length > 0 ? drawn : lessonsFor(ask).filter((l) => l.kind !== "clue");
+}
 
 /** Is there a lesson for the question on the screen? Records nothing. */
 export async function wordLessonOffered(
@@ -257,10 +264,17 @@ export async function openWordLesson(
   for (let tries = 0; tries < 5; tries++) {
     const now = await current(db, learnerId, sessionId);
     const own = now ? drawnFor(now.ask, opts) : [];
-    const firstDrawn = own.length > 0 ? pick(rng, own) : null;
-    const firstWords = now && !firstDrawn ? wordLesson(now.ask, rng) : null;
-    if (!now || !(firstDrawn || firstWords)) return null;
+    const words = own.length === 0 && now ? wordLesson(now.ask, rng) : null;
+    if (!now || !(own.length > 0 || words)) return null;
     const other = await failedForThisKind(db, learnerId, now);
+    // When the second way comes first, a lesson that has one goes before a lesson that has not.
+    const twoWays = <T extends { another?: unknown[] }>(all: T[]) => {
+      const two = other ? all.filter((l) => !!l.another?.length) : [];
+      return two.length > 0 ? two : null;
+    };
+    const firstDrawn = own.length > 0 ? pick(rng, twoWays(own) ?? own) : null;
+    const wordsTwo = words && twoWays(lessonsFor(now.ask));
+    const firstWords = wordsTwo ? pick(rng, wordsTwo) : words;
     const drawn = firstDrawn && other ? secondWayFirst(firstDrawn) : firstDrawn;
     const lesson = firstWords && other ? secondWayFirst(firstWords) : firstWords;
     if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again

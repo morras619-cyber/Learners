@@ -40,8 +40,8 @@ import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { plannerFacts } from "@/learning/planner/facts";
-import { plan } from "@/learning/planner/plan";
-import type { ChosenBy, Purpose, Situation } from "@/learning/planner/types";
+import { plan, WAYS_TRIED, type Reason } from "@/learning/planner/plan";
+import type { Purpose, Situation } from "@/learning/planner/types";
 import { teachingRecord, type TeachingRecord } from "@/learning/teaching-record";
 import { todayInSA } from "@/lib/calendar";
 import { getChild } from "@/lib/learners";
@@ -182,7 +182,7 @@ export type TestResult = {
 export type Before = {
   title: string;
   why: "needs" | "notRight";
-  chosenBy: ChosenBy | null;
+  chosenBy: Reason | null;
   where?: "choice" | "plan";
 };
 
@@ -208,8 +208,11 @@ export type YouCan =
   /** `teacher`: we ask for a chat with the teacher, not for help at home (box.update.request). */
   | { kind: "asked"; title: string; status?: string; teacher?: true }
   | { kind: "check_answers"; count: number }
-  /** `needs`: named because it still needs more teaching. */
-  | { kind: "try_together"; title: string; needs?: true }
+  /**
+   * `needs`: named because it still needs more teaching. `tried`: Wraggies has used every way of
+   * helping it has here (planner, FD-0098).
+   */
+  | { kind: "try_together"; title: string; needs?: true; tried?: true }
   | { kind: "chat" }
   | { kind: "nothing" };
 
@@ -412,7 +415,7 @@ export async function parentProgress(
   const evidence = await (o.evidence?.(child.id) ?? evidenceOf(db, child.id));
   const hows = howsOf(evidence);
   const withdrawn = withdrawnIn(evidence);
-  const [progress, learning, toCheck, planned, tested, activity, checkups, helpLessons] =
+  const [progress, learning, toCheck, { planned, tried }, tested, activity, checkups, helpLessons] =
     await Promise.all([
       learningProgress(db, child, { ...drafts, evidence }),
       learningPageData(db, parentId, childId, {
@@ -609,7 +612,11 @@ export async function parentProgress(
         }
       : null;
   const before: Before | undefined =
-    notNext && notNext.title !== "" && (planned.kind === "offer" || planned.kind === "none")
+    notNext &&
+    notNext.title !== "" &&
+    // Said already, with what does help now ("tried", in youCan).
+    !tried.has(notNext.topicId) &&
+    (planned.kind === "offer" || planned.kind === "none")
       ? {
           title: notNext.title,
           why: notNext.why,
@@ -827,7 +834,7 @@ export async function parentProgress(
       lessons: named(facts.lessons),
     },
     // An old request is not repeated once the child can do that skill alone.
-    youCan: withFacts(youCan(notAlone, toCheck, subjects), named(facts?.stuck ?? [])),
+    youCan: withFacts(youCan(notAlone, toCheck, subjects, tried), named(facts?.stuck ?? [])),
     alsoAsked: asked.slice(1),
   };
 }
@@ -846,7 +853,7 @@ type Planned =
       topicId: string;
       skillId?: string;
       testDay?: string;
-      chosenBy: ChosenBy | null;
+      chosenBy: Reason | null;
       others: About[];
     }
   | { kind: "none"; situation: Situation; others: About[] }
@@ -878,18 +885,33 @@ async function whatNext(
   parentId: string,
   childId: string,
   o: { allowDraftContent: boolean; now: Date },
-): Promise<Planned> {
+): Promise<{ planned: Planned; tried: ReadonlySet<string> }> {
+  const none: ReadonlySet<string> = new Set();
   try {
-    const p = plan(await plannerFacts(db, parentId, childId, o), "home");
+    const facts = await plannerFacts(db, parentId, childId, o);
+    const p = plan(facts, "home");
+    const tried = new Set(p.forAdults.flatMap((a) => (a.reason === WAYS_TRIED ? [a.topicId] : [])));
     // The parent's own switch: the home then offers no topic (planner/home.ts).
-    if (!(await missionsOn(db, childId))) return { kind: "off" };
-    const others = p.alternatives.map(({ topicId, skillId }) => ({ topicId, skillId }));
-    if (!p.primary) return { kind: "none", situation: p.situation, others };
+    if (!(await missionsOn(db, childId))) return { planned: { kind: "off" }, tried };
+    // A hard topic that had its help today waits for tomorrow: "not planned yet" would be untrue.
+    // Not where nothing is left to offer: that is told to the adults instead.
+    const told = new Set(p.forAdults.map((a) => a.topicId));
+    const waiting = (facts.difficulties ?? []).filter(
+      (d) => !!facts.helpedToday?.includes(d.topicId) && !told.has(d.topicId),
+    );
+    const others: About[] = [
+      ...p.alternatives.map(({ topicId, skillId }) => ({ topicId, skillId })),
+      ...waiting.map(({ topicId }) => ({ topicId })),
+    ];
+    if (!p.primary) return { planned: { kind: "none", situation: p.situation, others }, tried };
     const { purpose, topicId, skillId, testDay } = p.primary;
-    return { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy, others };
+    return {
+      planned: { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy, others },
+      tried,
+    };
   } catch (error) {
     logServerError(error, { event: "parent_progress_next" });
-    return { kind: "unavailable" };
+    return { planned: { kind: "unavailable" }, tried: none };
   }
 }
 
@@ -921,10 +943,21 @@ export const teacherAskedAbout = (asked: readonly YouCan[], title: string) =>
   asked.some((x) => x.kind === "asked" && !!x.teacher && x.title === title);
 
 /** Only a real request asks something of the parent; everything else is optional. */
-export function youCan(boxes: Boxes, toCheck: number, subjects: readonly ParentSubject[]): YouCan {
+export function youCan(
+  boxes: Boxes,
+  toCheck: number,
+  subjects: readonly ParentSubject[],
+  /** Topics where every way of helping in the app was tried (planner). */
+  tried: ReadonlySet<string> = new Set(),
+): YouCan {
   const [first] = requests(boxes, toCheck);
   if (first) return first;
   const needs = subjects.flatMap((s) => s.items).filter((x) => x.group === "needs");
+  // The planner judges the whole topic, so it can be tried before one objective is flagged.
+  const stuck = subjects
+    .flatMap((s) => s.items)
+    .find((x) => x.group !== "alone" && tried.has(x.id));
+  if (stuck) return { kind: "try_together", title: stuck.title, tried: true };
   // Never "ask your child to show you" what was mostly not right: then only a chat.
   const together = needs.find((x) => {
     const { right, of } = count(x.answers.filter((a) => !a.again));

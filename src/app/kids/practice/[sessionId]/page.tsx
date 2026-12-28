@@ -40,7 +40,7 @@ import { gradeGroup } from "@/lib/grade-group";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
-import { subjectInvitation } from "@/learning/planner/home";
+import { subjectInvitation, topicHelp } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { opensWithLesson } from "@/practice/lesson-first";
@@ -208,6 +208,16 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         },
       )
     : null;
+  // FD-0098: every way of helping was tried here, so it says calmly who can help now.
+  const withGrownUp =
+    done &&
+    activity === "round" &&
+    short &&
+    (
+      await topicHelp(getLearnerDb(), deviceId, learner, view.topic.id, {
+        allowDraftContent: getConfig().allowDraftContent,
+      })
+    )?.way === null;
   // #86: after a round that went well, carrying on and stopping are two equal buttons; after a stop,
   // a rest or few right answers "Stop for now" comes first.
   const equal =
@@ -233,6 +243,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const finishLines = [
     ...(lengthNote ? [lengthNote] : []),
     ...(better ? [end.better] : []),
+    ...(withGrownUp ? [j.finishedGrownUp] : []),
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
       ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]

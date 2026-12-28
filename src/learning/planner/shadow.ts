@@ -17,10 +17,11 @@ import { makeMission } from "@/missions/plan";
 import { tutorNextStep } from "../tutor";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { plan } from "./plan";
-import type { ChosenBy, Exclusion, Plan } from "./types";
+import type { PlanResult, Reason } from "./plan";
+import type { Exclusion } from "./types";
 
 export type ShadowReport = {
-  plans: Record<"home" | "welcome" | "mission", Plan>;
+  plans: Record<"home" | "welcome" | "mission", PlanResult>;
   /** Today's tutor button: its kind and topic, or null for no button. */
   tutor: { kind: string; topicId: string } | null;
   /** Today's Mission's first step: its kind and topic, or null for an empty mission. */
@@ -38,7 +39,7 @@ export type ShadowReport = {
    * Why the home invitation differs from the tutor button (null when they agree): the planner's
    * approved rule, and the reason the tutor's own step was left out, when it was.
    */
-  differenceFromTutor: { chosenBy: ChosenBy | null; tutorStepExcluded: Exclusion | null } | null;
+  differenceFromTutor: { chosenBy: Reason | null; tutorStepExcluded: Exclusion | null } | null;
   /** Determinism check: one plan for every surface. True by construction until screens are
    * wired; FD-0064 behaviour 8 is proved only by per-screen comparisons. */
   surfacesAgree: boolean;
@@ -53,7 +54,7 @@ export function firstOpenStep(steps: OpenStep[]): { kind: string; topicId: strin
 }
 
 /** Why a plan's invitation differs from another recommender's (null when on the same topic). */
-export function differenceFrom(p: Plan, other: { topicId: string } | null) {
+export function differenceFrom(p: PlanResult, other: { topicId: string } | null) {
   if (sameTopic(p, other)) return null;
   const excluded = other
     ? p.excluded.find(
@@ -63,7 +64,7 @@ export function differenceFrom(p: Plan, other: { topicId: string } | null) {
   return { chosenBy: p.chosenBy, tutorStepExcluded: excluded?.why ?? null };
 }
 
-const sameTopic = (p: Plan, other: { topicId: string } | null) =>
+const sameTopic = (p: PlanResult, other: { topicId: string } | null) =>
   (p.primary?.topicId ?? null) === (other?.topicId ?? null);
 
 export async function shadowCompare(
@@ -100,7 +101,7 @@ export async function shadowCompare(
       ? { kind: built.kind, topicId: built.topic.id }
       : null;
   const agreesWithTutor = sameTopic(plans.home, tutor);
-  const key = (p: Plan) => (p.primary ? `${p.primary.kind}|${p.primary.topicId}` : "none");
+  const key = (p: PlanResult) => (p.primary ? `${p.primary.kind}|${p.primary.topicId}` : "none");
   return {
     plans,
     tutor,

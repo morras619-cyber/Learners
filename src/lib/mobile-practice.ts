@@ -26,9 +26,11 @@ import {
   type PhoneLesson,
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
-import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
+import { opensWithLesson } from "@/practice/lesson-first";
 import { roundWords, startLookAgain } from "@/practice/look-again";
 import { openRound } from "@/practice/open-round";
+import { topicHelp } from "@/learning/planner/home";
+import { startLessonRound } from "@/learning/planner/start-help";
 import {
   answeredResult,
   boardHelp,
@@ -250,13 +252,17 @@ export function mobileStart(kind: Kind) {
         };
       } else if (lookAgain) {
         begin = () => startLookAgain(db, learner, lookAgain, opts);
+      } else if (lesson) {
+        rested = await awake({ topicId });
+        begin = async () =>
+          (await startLessonRound(db, auth.session.deviceId, learner, topicId, {
+            ...opts,
+            size,
+          })) ?? (await startOwnPractice(db, learner, topicId, { ...opts, size }));
       } else {
         // #98: the child's own round leaves out a skill they stopped for today.
         rested = { ...opts, heldObjectives: await heldObjectives(db, learner, [topicId]) };
-        const own = () => startOwnPractice(db, learner, topicId, { ...opts, size });
-        begin = async () =>
-          (lesson && (await startWithLesson(db, learner, topicId, { ...rested, ...opts, size }))) ||
-          own();
+        begin = () => startOwnPractice(db, learner, topicId, { ...opts, size });
       }
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
@@ -516,6 +522,12 @@ async function roundEnd(
     topicIds: worked.map((t) => t.id),
   });
   const short = underHalf(view.correctCount, view.total);
+  // As on the website: every way of helping was tried here, so a grown-up can help now.
+  const withGrownUp =
+    view.activity === "round" &&
+    short &&
+    (await topicHelp(db, session.deviceId, learner, view.topic.id, { allowDraftContent }))?.way ===
+      null;
   const topicIds = worked.map((t) => t.id);
   const { correctCount, total } = view;
   const equal =
@@ -536,6 +548,7 @@ async function roundEnd(
       short
         ? journeyMessagesFor(learner.language).answered(view.total)
         : m.kids.youGot(view.correctCount, view.total),
+      ...(withGrownUp ? [journeyMessagesFor(learner.language).finishedGrownUp] : []),
       ...(worked.length > 0
         ? [`${w.workedOn} ${worked.map((t) => childTopicName(learner)(t.title)).join("; ")}`]
         : []),
