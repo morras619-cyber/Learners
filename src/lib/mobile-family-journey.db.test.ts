@@ -73,6 +73,7 @@ import { GET as testsRoute, POST as testStart } from "@/app/api/mobile/v1/tests/
 import LearningPage from "@/app/account/children/[childId]/learning/page";
 import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { countedOf, type Counted } from "@/dashboard/day-work";
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { parentMonth, parentWeek } from "@/dashboard/parent-week";
 import { seedCurriculum } from "@/db/seed";
@@ -465,8 +466,9 @@ async function parentReads(k: Kid) {
     const o = { language, allowDraftContent: true, teachingEngine: true };
     const web = await parentProgress(db, state.parentId, k.id, o);
     const { progress, week, month } = page;
-    const asSent = ({ unmarked, after, ...x }: Counted) => ({
+    const asSent = ({ unmarked, after, kinds, ...x }: Counted) => ({
       ...x,
+      kinds: evidenceLines({ unmarked, kinds, ...x }, language),
       after: after ? expect.any(String) : null,
       note: unmarked ? expect.any(String) : null,
     });

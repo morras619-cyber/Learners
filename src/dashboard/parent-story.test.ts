@@ -32,6 +32,11 @@ describe("the questions of a day", () => {
         helpedRight: 1,
         helpedUnmarked: 0,
         after: 1,
+        taught: 0,
+        taughtRight: 0,
+        later: 0,
+        laterRight: 0,
+        unsure: 0,
       },
       {
         day: "2027-03-02",
@@ -43,6 +48,11 @@ describe("the questions of a day", () => {
         helpedRight: 0,
         helpedUnmarked: 0,
         after: 0,
+        taught: 0,
+        taughtRight: 0,
+        later: 0,
+        laterRight: 0,
+        unsure: 0,
       },
     ]);
   });

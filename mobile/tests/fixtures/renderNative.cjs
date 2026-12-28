@@ -22,6 +22,7 @@ class Value {
 }
 const window = { width: 390, height: 844, fontScale: 1 };
 const backButton = new Set();
+const appState = new Set();
 /** What a test can set on the phone, and what the phone said aloud. */
 const phone = { reduceMotion: true, said: [] };
 /** The phone's safe storage. */
@@ -60,7 +61,13 @@ const native = {
     addEventListener: () => ({ remove() {} }),
     announceForAccessibility: (words) => void phone.said.push(words),
   },
-  AppState: { currentState: "active", addEventListener: () => ({ remove() {} }) },
+  AppState: {
+    currentState: "active",
+    addEventListener: (_, fn) => {
+      appState.add(fn);
+      return { remove: () => appState.delete(fn) };
+    },
+  },
   Keyboard: { dismiss() {}, addListener: () => ({ remove() {} }) },
   Platform: { OS: "android", select: (x) => x.android ?? x.default },
   PixelRatio: { get: () => 2, getFontScale: () => 1 },
@@ -87,6 +94,7 @@ const STAND_INS = {
     SafeAreaProvider: host("SafeAreaProvider"),
     useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
   },
+  "react-native-webview": { WebView: host("WebView") },
   "@expo/vector-icons": { Ionicons: host("Icon") },
   "@react-native-async-storage/async-storage": {
     default: { getItem: async () => null, setItem: async () => {} },
@@ -176,6 +184,11 @@ async function render(element, { caught } = {}) {
       const button = buttons().find((b) => nameOf(b).includes(name));
       if (!button) throw Error(`no button "${name}" among:\n${buttons().map(nameOf).join("\n")}`);
       button.props.onPress();
+      await settle();
+    },
+    /** The child leaves the app ("background") or comes back ("active"). */
+    async appState(state) {
+      for (const fn of [...appState]) fn(state);
       await settle();
     },
     /** Android's back button: a window over the screen gets it first, as on a phone. */

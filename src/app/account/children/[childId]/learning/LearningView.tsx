@@ -104,8 +104,10 @@ function Skill({
   journeys,
   language,
   oneNextStep,
+  practisedBefore,
 }: {
   s: FractionsSkillBrain;
+  practisedBefore: boolean;
   nickname: string;
   journeys: JourneyBoxProps[];
   language: ParentLanguage;
@@ -117,6 +119,8 @@ function Skill({
   const i = s.evidence.independent;
   const sup = s.evidence.supported;
   const u = s.understanding;
+  // Only the word is held back (#106); the Brain's own level is not changed.
+  const level = u.level === "remembers_it" && practisedBefore ? "can_do_alone" : u.level;
   const pattern = w.pattern[u.pattern];
   const name = skillName(s, language);
   const state = skillState(s);
@@ -164,12 +168,12 @@ function Skill({
         <h4 className="font-bold">{w.skill.say}</h4>
         <p className="flex flex-wrap items-center gap-2">
           <span
-            className={`rounded-full px-3 py-1 font-semibold ${group === "needs" && oneNextStep ? "bg-amber-100 text-amber-950" : LEVEL_STYLE[u.level]}`}
+            className={`rounded-full px-3 py-1 font-semibold ${group === "needs" && oneNextStep ? "bg-amber-100 text-amber-950" : LEVEL_STYLE[level]}`}
           >
-            {oneNextStep ? groupWord : w.level[u.level]}
+            {oneNextStep ? groupWord : w.level[level]}
           </span>
-          {oneNextStep && u.level === "remembers_it" && group === "alone" && (
-            <span className="text-sm">{w.level[u.level]}</span>
+          {oneNextStep && level === "remembers_it" && group === "alone" && (
+            <span className="text-sm">{w.level[level]}</span>
           )}
           <span className="text-sm text-zinc-700">{w.skill.howSure(w.sure[u.sure])}</span>
         </p>
@@ -246,6 +250,8 @@ export type LearningViewProps = {
   /** Journeys on skills outside Grade 6 fractions, by skill (names in the page's language). */
   others: { code: string; name: string; journeys: JourneyBoxProps[] }[];
   journeysOf: (skill: FractionsSkillBrain) => JourneyBoxProps[];
+  /** Skills practised shortly before their later check: "remembers it" is not said of them. */
+  practisedBefore?: ReadonlySet<string>;
   showsDraft: boolean;
   /** The intelligent homepage switch: a journey's own next step is the only one for its skill. */
   oneNextStep: boolean;
@@ -259,6 +265,7 @@ export function LearningView({
   topics,
   others,
   journeysOf,
+  practisedBefore,
   showsDraft,
   oneNextStep,
   pretendDay,
@@ -363,6 +370,7 @@ export function LearningView({
                       journeys={journeysOf(s)}
                       oneNextStep={oneNextStep}
                       language={language}
+                      practisedBefore={practisedBefore?.has(s.skillId) ?? false}
                     />
                   ))}
                 </ul>

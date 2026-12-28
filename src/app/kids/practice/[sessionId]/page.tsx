@@ -47,6 +47,7 @@ import { roundWords } from "@/practice/look-again";
 import { roundEnding } from "@/practice/round-ending";
 import { openRound } from "@/practice/open-round";
 import { topicsWorkedOn } from "@/practice/session-end";
+import { improvedIn } from "@/evidence/child";
 import { ownPracticeToday, waitsToday } from "@/practice/todays-holds";
 import { childTopicName } from "@/lib/topic-name";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -222,12 +223,15 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         allowDraftContent: getConfig().allowDraftContent,
       })
     : null;
+  // #117: "getting better" only where the one reader of evidence says so (the phone does the same).
+  const better = done && (await improvedIn(getLearnerDb(), learner.id, view.sessionId)).length > 0;
   const finishLines = [
-    ...(words?.managed ? [end.managed(words.managed)] : []),
+    ...(better ? [end.better] : []),
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
       ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
       : []),
+    ...(words?.managed ? [end.managed(words.managed)] : []),
     // LE1.09: the new experience has no XP line at all, so no line about its limit either.
     ...(view.xpEarned > 0 || sketch ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
   ];

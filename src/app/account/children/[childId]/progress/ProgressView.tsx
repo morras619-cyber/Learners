@@ -31,6 +31,7 @@ import { AboutNumbers, SeenChart, StatusNow, TestResults } from "./ProgressOverv
 import {
   asksParent,
   card,
+  CountedChange,
   NextLine,
   PlainAnswer,
   WhatYouCanDo,
@@ -203,6 +204,7 @@ export function ProgressView({
             </Link>
           ))}
         </nav>
+        <CountedChange on={all.recounted} language={p.language} />
         <AboutNumbers p={p} before={all} />
         <DraftNote language={p.language} />
       </ParentBody>

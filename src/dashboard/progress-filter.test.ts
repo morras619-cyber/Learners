@@ -56,6 +56,11 @@ const p = {
       helpedRight: 0,
       helpedUnmarked: 0,
       after: 0,
+      taught: 0,
+      taughtRight: 0,
+      later: 0,
+      laterRight: 0,
+      unsure: 0,
     },
     {
       day: "2027-02-26",
@@ -67,6 +72,11 @@ const p = {
       helpedRight: 0,
       helpedUnmarked: 0,
       after: 0,
+      taught: 0,
+      taughtRight: 0,
+      later: 0,
+      laterRight: 0,
+      unsure: 0,
     },
   ],
   next: { kind: "off" },
@@ -128,7 +138,17 @@ describe("the filter", () => {
   it("the bars of all answers count this term only, not the holiday after it", () => {
     const work = ["2027-02-10", "2027-02-26", "2027-03-01", "2027-03-02"].map((day) => ({
       ...{ day, subject: "MATH", alone: 1, right: 1, unmarked: 0 },
-      ...{ helped: 0, helpedRight: 0, helpedUnmarked: 0, after: 0 },
+      ...{
+        helped: 0,
+        helpedRight: 0,
+        helpedUnmarked: 0,
+        after: 0,
+        taught: 0,
+        taughtRight: 0,
+        later: 0,
+        laterRight: 0,
+        unsure: 0,
+      },
     }));
     const term = { now: false, start: "2027-02-26", end: "2027-03-01" };
     expect(countedIn({ ...p, work }, "term", today, term).own).toEqual({ right: 2, of: 2 });

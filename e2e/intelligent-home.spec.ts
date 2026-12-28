@@ -1132,9 +1132,10 @@ test.describe("Homework Helper (LE6)", () => {
     await page.getByText("Settings for").click();
     await page.getByRole("link", { name: "How the Homework Helper works" }).click();
     await expect(page.getByRole("heading", { name: "What it does not do" })).toBeVisible();
-    // The made-up email holds clock digits, which can be 712 by chance: only that is left out.
+    // Nor in the data sent along with the page. The made-up email holds clock digits, and the names
+    // Next.js gives its actions are long hexadecimal codes: both can hold 712 by chance.
     const words = (await page.locator("body").textContent()) ?? "";
-    expect(words.replaceAll(email, "")).not.toContain("712");
+    expect(words.replaceAll(email, "")).not.toMatch(/(?<![0-9a-f])712(?![0-9a-f])/);
     await check(page, "how the homework helper works");
   });
 

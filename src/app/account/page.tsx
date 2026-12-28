@@ -19,6 +19,7 @@ import { parentProgress, type ParentProgress } from "@/dashboard/parent-progress
 import { saidAtAGlance } from "@/dashboard/parent-story";
 import { formatDate, formatLastActive, formatMinutes } from "@/dashboard/format";
 import { avatarFor } from "@/lib/avatars";
+import { evidenceReader } from "@/evidence/child";
 import { upcomingReady } from "@/exams/ready";
 import { familyCalendar } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
@@ -37,6 +38,7 @@ import { Fold } from "./children/[childId]/progress/Fold";
 import {
   asksParent,
   card as box,
+  CountedChange,
   NextLine,
   PlainAnswer,
   requestsFirst,
@@ -73,13 +75,14 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   const language = await parentLanguage();
   const w = parentWords(language);
   const t = w.home;
+  const evidence = evidenceReader(db);
   const [children, devices, consents, calendar, ready, gradeQuestions] = await Promise.all([
     familyOverview(db, parent.userId),
     listDevices(db, parent.userId),
     listAccountConsents(db, parent.userId),
     familyCalendar(db, parent.userId, { days: 8, language }),
     // Stage 47: "Ready for Friday?" for every test in the next two weeks.
-    upcomingReady(db, parent.userId, { allowDraftContent, language }),
+    upcomingReady(db, parent.userId, { allowDraftContent, language, evidence }),
     // A-CAL-2: the January grade question; a grade never changes without the parent's answer.
     gradeYearQuestions(db, parent.userId),
   ]);
@@ -91,7 +94,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
     await Promise.all(
       children.map(async (c) => {
         try {
-          const o = { language, allowDraftContent, teachingEngine };
+          const o = { language, allowDraftContent, teachingEngine, evidence };
           learning.set(c.id, await parentProgress(db, parent.userId, c.id, o));
         } catch (error) {
           logServerError(error, { event: "account_page_learning" });
@@ -316,6 +319,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 </li>
               ))}
             </ul>
+            <CountedChange on={shown.some((p) => p.recounted)} language={language} />
             <Link
               href="/account/children/new"
               className="border-brand-teal text-brand-teal flex min-h-12 items-center justify-center rounded-xl border bg-white px-4 text-base font-semibold"

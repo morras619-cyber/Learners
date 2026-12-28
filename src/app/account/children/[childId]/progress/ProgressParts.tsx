@@ -21,6 +21,7 @@ import {
   type YouCan,
 } from "@/dashboard/parent-progress";
 import type { Counted } from "@/dashboard/day-work";
+import { countedChange, evidenceLines } from "@/i18n/parent/evidence";
 import { storyWords } from "@/i18n/parent/story";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { pageWords } from "../learning/page-words";
@@ -266,6 +267,11 @@ export function AnswerBars({
             </div>
           )}
         </div>
+      ))}
+      {evidenceLines(t, language).shown.map((x) => (
+        <p key={x} className="text-base" data-testid="answer-kind">
+          {x}
+        </p>
       ))}
       {t.after > 0 && <p className="text-base">{story.rightAfter(t.after)}</p>}
       {!!t.unmarked && <p className="text-sm text-zinc-700">{story.unmarked(t.unmarked)}</p>}
@@ -675,9 +681,25 @@ export function Answers({ counted, language }: { counted: Counted; language: Par
       </h2>
       <AnswerBars t={counted} language={language} />
       <BarKey language={language} />
-      <Fold title={w.how}>
+      <Fold title={w.how} testId="answers-how">
         <p className="text-sm">{w.answersNote}</p>
+        <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
+          {evidenceLines(counted, language).folded.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
       </Fold>
     </section>
+  );
+}
+
+/** Once on a page, and only where a number really is another one than before that day. */
+export function CountedChange({ on, language }: { on: boolean; language: ParentLanguage }) {
+  if (!on) return null;
+  const { title, text } = countedChange(language);
+  return (
+    <Fold title={title} testId="counted-change">
+      <p className="text-sm">{text}</p>
+    </Fold>
   );
 }

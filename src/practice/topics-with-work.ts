@@ -43,3 +43,34 @@ export async function topicsWithWork(
   });
   return new Set(rows.map((t) => t.id));
 }
+
+type Term<T> = { number: number; topics: T[] };
+
+/**
+ * How a subject's page is laid out, for the website and the phone (LE2.14). Only topics with
+ * something to do are choices; the rest of the class plan is named in one closed list. The open
+ * term is the one with the class topic, else the invited one, else the first. The class topic
+ * keeps its own card, unless the invitation already opens that topic.
+ */
+export function subjectLayout<T extends { id: string }>(
+  all: readonly Term<T>[],
+  work: ReadonlySet<string>,
+  classTopicId?: string | null,
+  invited: { topicId?: string; opensTopic?: boolean } = {},
+) {
+  const terms = all
+    .map((term) => ({ ...term, topics: term.topics.filter((t) => work.has(t.id)) }))
+    .filter((term) => term.topics.length > 0);
+  const termOf = (id?: string | null) =>
+    terms.find((term) => term.topics.some((t) => t.id === id))?.number;
+  const card =
+    !!classTopicId &&
+    termOf(classTopicId) !== undefined &&
+    !(invited.opensTopic && invited.topicId === classTopicId);
+  return {
+    terms,
+    classOnly: all.flatMap((term) => term.topics).filter((t) => !work.has(t.id)),
+    openTerm: termOf(classTopicId) ?? termOf(invited.topicId) ?? terms[0]?.number ?? null,
+    classCard: card ? classTopicId : null,
+  };
+}

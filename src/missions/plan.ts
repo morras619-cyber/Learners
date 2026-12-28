@@ -119,9 +119,10 @@ const daysBetween = (from: string, to: string) =>
 export function topicState(
   objectives: { level: string; needsPractice: boolean }[],
 ): TopicState | null {
+  // First: difficulty can be known where nothing was done without help yet (#117, WP01).
+  if (objectives.some((o) => o.needsPractice)) return "flagged";
   const practised = objectives.filter((o) => o.level !== "not_started");
   if (practised.length === 0) return null;
-  if (practised.some((o) => o.needsPractice)) return "flagged";
   if (practised.some((o) => o.level !== "strong")) return "learning";
   return "mastered";
 }

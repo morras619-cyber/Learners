@@ -104,9 +104,27 @@ works today was removed:
 
 ## Phone
 
-The phone app (Expo) is **not wired** to the planner. Its home still uses `tutorNextStep` and
-the pinned phone files are untouched. **Web and phone are not at parity.** That needs a separate
-assignment, and authorisation for the pinned files.
+The phone draws the same home (founder, 27 December 2026: "prioritise synchronising the website and
+mobile learner experience"; FD-0103). `src/lib/home-view.ts` works the page out once, from the one
+planner; the website's page and `GET /api/mobile/v1/home` both use it. The phone chooses nothing.
+
+- **The same on both:** the Sketchbook look by grade group, the one invitation and the equal other
+  choice, the six destinations in order with their small lines, English and Afrikaans, and the
+  parent's setting for suggestions. Pictures and icons come from the website's own files
+  (`phone-art.test.ts` fails when they differ).
+- **Also brought into line:** a subject's page (one invitation, topic notes by term), what is coming
+  up and the term or holiday in My Calendar, and the way on from an empty My Progress.
+- **At the tap:** both ask the planner again before anything opens, by one shared rule
+  (`invitationAtTap`). A home left open never starts what is no longer offered: after a change the
+  shown topic's page opens, and with suggestions switched off nothing does. The phone's home also
+  asks again when the child comes back to the app.
+- **Wraggies World** is ready only where the game can really open: the switch is on and that
+  website or app holds its copy. An app without it says "not yet", so this tile can differ.
+- **Switch off, or an older server:** the phone keeps its earlier home. Nothing new was switched on.
+- **Still in the older card look on the phone:** the lists inside the Exam Centre, the homework
+  keypad, the calendar's day cards, and the topic, question, welcome and Pizza Shop screens.
+- **Checked** with the real phone code in a browser beside the website, and in tests. A browser is
+  not a phone: **the founder's own iPhone check is still to come.**
 
 ## Measured cost
 
@@ -207,4 +225,4 @@ For a made-up Grade 7 child with three recorded tests, the board makes **71 data
   every practice test carry the prototype banner until a teacher has reviewed them.
 - **After a practice test** the result page offers the planner's own next step in that subject
   (LE4). It never reads the mark and says nothing about what the child can or cannot do.
-- **Phone parity** (see above).
+- **The founder's check on a real phone**, and the phone screens still in the older look (see above).

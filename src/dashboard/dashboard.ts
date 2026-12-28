@@ -11,7 +11,16 @@
 import { masteryStars } from "@/practice/activities";
 import type { Db } from "@/db/client";
 import { namesForParent } from "@/curriculum/browse";
+import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
+import {
+  countedDifferently,
+  evidenceOf,
+  progressFromOwnWork,
+  type EvidenceReader,
+} from "@/evidence/child";
+import { isOwn } from "@/evidence/classes";
+import { tally } from "./day-work";
 import { LEVEL_LABELS, type MasteryResult } from "@/practice/mastery";
 import { closedByApp, type SittingPlan } from "@/learning/engine/own-work";
 import { journeyTaught } from "@/learning/fractions-brain";
@@ -122,13 +131,15 @@ export async function childProgress(
   parentId: string,
   childId: string,
   /** Names in the parent's language: used for "recent activity" (LE8.25). */
-  opts: { language?: "en" | "af"; allowDraftContent: boolean } = { allowDraftContent: false },
+  opts: { language?: "en" | "af"; allowDraftContent: boolean; evidence?: EvidenceReader } = {
+    allowDraftContent: false,
+  },
 ) {
   const child = await getChild(db, parentId, childId);
 
-  const [mastery, sessions] = await Promise.all([
+  const [stored, sessions] = await Promise.all([
     db.mastery.findMany({
-      where: { learnerProfileId: child.id, attemptsCount: { gt: 0 } },
+      where: { learnerProfileId: child.id },
       include: {
         objective: {
           select: {
@@ -176,6 +187,28 @@ export async function childProgress(
     }),
   ]);
 
+  // A label is never higher than the child's own work gives (src/evidence): right answers straight
+  // after a lesson, or on a question met before, do not make a topic "Strong".
+  const mastery = stored.filter((m) => m.attemptsCount > 0);
+  const practised = [...new Set(stored.map((m) => m.objective.topic.id))];
+  const evidence = await (opts.evidence?.(child.id) ?? evidenceOf(db, child.id, practised));
+  const own = new Map(
+    (await progressFromOwnWork(db, child.id, practised, evidence)).map((r) => [r.objectiveId, r]),
+  );
+  // Beside the label: a child who answered well after an explanation never reads only as "started".
+  const answersOn = (topicId: string) =>
+    tally(
+      evidence
+        .filter((a) => a.kind === "practice" && a.topicId === topicId)
+        .map((a) => ({
+          at: a.at,
+          correct: a.correct === true,
+          own: isOwn(a.how),
+          how: a.how,
+          ...(a.withdrawn && { withdrawn: true as const }),
+        })),
+    );
+
   // Group objectives into topics, topics into subject + term.
   type TopicRow = {
     id: string;
@@ -207,14 +240,20 @@ export async function childProgress(
       };
       byTopic.set(t.id, entry);
     }
-    entry.levels.push(m.level);
+    entry.levels.push(own.get(m.objectiveId)?.level ?? m.level);
     entry.row.objectivesPractised++;
   }
   // Topics where the child passed a mastery challenge (Stage 34; worked out, not stored).
   const stars = await masteryStars(db, child.id, [...byTopic.keys()]);
   const topics = [...byTopic.values()].map(({ row, levels }) => {
     const level = topicLevel(levels);
-    return { ...row, level, label: LEVEL_LABELS[level], masteryStar: stars.has(row.id) };
+    return {
+      ...row,
+      level,
+      label: LEVEL_LABELS[level],
+      masteryStar: stars.has(row.id),
+      answers: answersOn(row.id),
+    };
   });
   topics.sort(
     (a, b) => a.subject.localeCompare(b.subject) || a.term - b.term || a.sortOrder - b.sortOrder,
@@ -230,17 +269,20 @@ export async function childProgress(
     term.topics.push(t);
   }
 
-  // Only objectives the cautious rule has flagged.
-  const suggestions = mastery
-    .filter((m) => m.needsPractice)
+  // Only objectives with difficulty in several rounds (#117, WP01): never one bad round. Without
+  // INTELLIGENT_HOME the page keeps reading the stored flag and its own counts, as before.
+  const home = getConfig().intelligentHome;
+  const suggestions = (home ? stored : mastery)
+    .filter((m) => (home ? own.get(m.objectiveId)?.difficulty === "established" : m.needsPractice))
     .map((m) => ({
       objectiveId: m.objective.id,
       objectiveText: m.objective.text,
       topicId: m.objective.topic.id,
       topicTitle: m.objective.topic.title,
       subject: m.objective.topic.subject.name,
-      answers: m.attemptsCount,
-      sessions: m.sessionsCount,
+      ...(home
+        ? own.get(m.objectiveId)!.practised
+        : { answers: m.attemptsCount, sessions: m.sessionsCount }),
     }));
 
   const names = await namesForParent(
@@ -266,7 +308,14 @@ export async function childProgress(
       (m) => m.objective.status !== "approved" || m.objective.topic.status !== "approved",
     ) || sessions.some((s) => s.topic.status !== "approved");
 
-  return { child, subjects, suggestions, recent, showsDraft };
+  return {
+    child,
+    subjects,
+    suggestions,
+    recent,
+    showsDraft,
+    recounted: countedDifferently(evidence),
+  };
 }
 
 /**
@@ -375,6 +424,19 @@ export async function weeklySummary(
     children: await Promise.all(
       children.map(async (c) => {
         const week = await activitySince(db, c.id, start, end);
+        const stored = await db.mastery.findMany({
+          where: { learnerProfileId: c.id },
+          select: { needsPractice: true, objective: { select: { topicId: true } } },
+        });
+        const topicIds = (rows: typeof stored) => [
+          ...new Set(rows.map((m) => m.objective.topicId)),
+        ];
+        // As on the family page: without INTELLIGENT_HOME, the stored flag.
+        const difficult = getConfig().intelligentHome
+          ? (await progressFromOwnWork(db, c.id, topicIds(stored)))
+              .filter((r) => r.difficulty === "established")
+              .map((r) => r.topicId)
+          : topicIds(stored.filter((m) => m.needsPractice));
         const [topics, weak] = await Promise.all([
           db.topic.findMany({
             where: { id: { in: [...week.topicIds] } },
@@ -382,11 +444,7 @@ export async function weeklySummary(
             orderBy: { sortOrder: "asc" },
           }),
           db.topic.findMany({
-            where: {
-              objectives: {
-                some: { mastery: { some: { learnerProfileId: c.id, needsPractice: true } } },
-              },
-            },
+            where: { id: { in: difficult } },
             select: { title: true, subject: { select: { name: true } } },
             orderBy: { sortOrder: "asc" },
           }),

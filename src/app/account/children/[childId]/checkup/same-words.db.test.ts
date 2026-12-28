@@ -3,7 +3,7 @@
  * check-up pages say the same of the same skill, in both languages. And after a first day the
  * parent reads what was done, beside "We don't know yet" (H1, M6). Real database, made-up children.
  */
-import { createElement, type ReactElement, type ReactNode } from "react";
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -27,7 +27,7 @@ vi.mock("@/lib/session", () => ({
   requireParent: async () => ({ userId: state.parentId, email: "p@example.test", role: "parent" }),
 }));
 
-import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import { asked, renderPage } from "@/app/kids/__fixtures__/render-page";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -70,11 +70,7 @@ const SKILLS = ["FR6-EQUIV", "FR6-COMPARE", "FR6-ADDSUB"];
 const page = (childId: string) =>
   // The page's own frame is around the part that is read from the database.
   renderPage(
-    (
-      CheckupReportPage({ params: Promise.resolve({ childId }) } as never) as ReactElement<{
-        children: ReactNode;
-      }>
-    ).props.children,
+    asked(CheckupReportPage({ params: Promise.resolve({ childId }) } as never)).props.children,
   );
 const text = (html: string) =>
   html

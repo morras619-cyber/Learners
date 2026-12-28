@@ -9,19 +9,20 @@
  * where the Brain leads, or `topic`: everyday practice on that topic) and `board` holds the
  * board's own words. No exclusion, rest or other reason is ever sent.
  */
+import { z } from "zod";
 import type { Db } from "@/db/client";
 import { getLearnerDb } from "@/db/learner-db";
 import { openTutorStep } from "@/diagnosis/held-steps";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Inviter } from "@/i18n/invitations";
-import { boardFor, homeInvitation, subjectStep, type Board } from "@/learning/planner/home";
+import { subjectStep, type Board } from "@/learning/planner/home";
 import type { Candidate } from "@/learning/planner/types";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
-import { missionsOn } from "@/missions/mission";
 import { getConfig } from "@/lib/config";
-import { inviterFor } from "@/lib/inviter";
+import { childInvitation, homeView, invitationAtTap } from "@/lib/home-view";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
+import { mobileBody } from "@/lib/mobile-device-api";
 
 type Launch = TutorStep | { kind: "topic"; topicId: string; subjectCode: string };
 type Session = { deviceId: string; learner: MobileLearner };
@@ -36,20 +37,85 @@ export async function phoneNext(
     const step = await tutorNextStep(db, learner, { allowDraftContent });
     return { next: await openTutorStep(db, learner, step, { allowDraftContent }) };
   }
-  const m = homeMessagesFor(learner.language);
-  // The parent's daily-mission setting also governs the invitation (founder decision 5, #38).
-  const { board, activity } = (await missionsOn(db, learner.id))
-    ? await homeInvitation(db, deviceId, learner, m, {
-        allowDraftContent,
-        inviter: inviterFor(learner),
-      })
-    : { board: boardFor(null, null, m), activity: null };
-  const next = await openable(db, learner, launchOf(activity));
-  return { next: withoutReason(next), board };
+  const { board, activity } = await childInvitation(db, { deviceId, learner });
+  return { next: await phoneLaunch(db, learner, activity), board };
+}
+
+/** What the phone opens for the planner's activity. */
+const phoneLaunch = async (db: Db, learner: MobileLearner, activity: Candidate | null) =>
+  withoutReason(await openable(db, learner, launchOf(activity)));
+
+/**
+ * GET home (LE2.14): the website's own home page for this child, with what the one invitation
+ * opens. Only with the intelligent homepage switch; without it the phone keeps its earlier home.
+ */
+export async function mobileHome(request: Request) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  const { intelligentHome, pizzaShop } = getConfig();
+  if (!intelligentHome) return mobileJson({ error: "not_available" }, 404);
+  const db = getLearnerDb();
+  const { activity, board, showsDraft, ...page } = await homeView(db, auth.session, {
+    world: pizzaShop,
+  });
+  return mobileJson({
+    version: 1,
+    ...page,
+    showsDraft,
+    board: {
+      title: board.title,
+      line: board.mission,
+      action: board.action,
+      // The mascot's own words: the title is then its hook, said big.
+      hook: !!board.mascot,
+      subject: board.subject ?? null,
+    },
+    next: await phoneLaunch(db, auth.session.learner, activity),
+  });
+}
+
+const Tap = z
+  .object({ topicId: z.uuid(), subjectCode: z.string().min(1).max(20).optional() })
+  .strict();
+
+/**
+ * POST home {topicId, subjectCode?}: the child tapped an invitation, on the home or (with
+ * `subjectCode`) on that subject's page. The server asks the one planner again, as the website
+ * does at the tap, and answers what to do now. It starts nothing: the start routes check again.
+ */
+export async function mobileInvitationTap(request: Request) {
+  const auth = await mobileLearner(request);
+  if (!auth.ok) return auth.response;
+  if (!getConfig().intelligentHome) return mobileJson({ error: "not_available" }, 404);
+  const input = Tap.safeParse(await mobileBody(request));
+  if (!input.success) return mobileJson({ error: "invalid_request" }, 400);
+  const { topicId, subjectCode } = input.data;
+  const db = getLearnerDb();
+  const learner = auth.session.learner;
+  if (subjectCode) {
+    // The child is on the subject's own page already: a changed invitation simply shows anew there.
+    const step = (await phoneSubjectStep(db, auth.session, subjectCode))?.step;
+    return mobileJson(
+      step && "topicId" in step && step.topicId === topicId
+        ? { version: 1, go: "activity", next: step }
+        : { version: 1, go: "stay" },
+    );
+  }
+  const tap = await invitationAtTap(db, auth.session, topicId);
+  if (tap.go !== "activity") return mobileJson({ version: 1, ...tap });
+  const next = await phoneLaunch(db, learner, tap.activity);
+  return mobileJson({ version: 1, go: "activity", next });
 }
 
 /** One step from the planner as the phone gets it: the board's words, and what the button opens. */
-export type PhoneStep = { title: string; line: string; action: string; step: Launch };
+export type PhoneStep = {
+  title: string;
+  line: string;
+  action: string;
+  /** The equal other choice (LE2 section 4), in the words of the website. */
+  other: { short: string; name: string };
+  step: Launch;
+};
 
 /** Only what opening it needs: never why the Brain chose it. */
 function withoutReason(step: Launch): Launch {
@@ -77,8 +143,9 @@ export async function phoneSubjectStep(
   });
   if (!found) return null;
   const next = await openable(db, learner, launchOf(found.activity));
-  const { title, mission, action } = found.board;
-  return { title, line: mission, action, step: withoutReason(next) };
+  const { title, mission, action, mascot } = found.board;
+  const other = mascot?.other ?? m.somethingElse;
+  return { title, line: mission, action, other, step: withoutReason(next) };
 }
 
 export async function mobileNextStep(request: Request) {

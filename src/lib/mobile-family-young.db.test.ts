@@ -44,6 +44,7 @@ vi.mock("@/lib/child-session", async (importOriginal) => ({
   requireChild: async () => ({ learner: state.learner, deviceId: "none" }),
 }));
 
+import { evidenceLines } from "@/i18n/parent/evidence";
 import { GET as checkupView } from "@/app/api/mobile/v1/checkups/[sessionId]/route";
 import { POST as checkupAnswer } from "@/app/api/mobile/v1/checkups/[sessionId]/answer/route";
 import { POST as checkupHelp } from "@/app/api/mobile/v1/checkups/[sessionId]/help/route";
@@ -115,6 +116,8 @@ type Practised = {
   own: boolean;
   /** Another try at the same question after help: right or not, never one more question. */
   again?: true;
+  /** New to the child and no hint, but its answer had been explained earlier in this round. */
+  taught: boolean;
   /** First try without a hint, new question or not: what the stored progress counts. */
   unaided: boolean;
   right: boolean;
@@ -317,6 +320,9 @@ async function round(k: Kid, topicId: string, way: Way) {
   const { sessionId } = await got(practiceStart(post(token, { topicId })));
   const s = () => at({ sessionId });
   const { items } = await planOf(sessionId);
+  // Approved rule (#94, FD-0096): once a wrong answer was explained, the rest of the round on that
+  // work is "straight after teaching", not the child's own. Kept here from the answers given.
+  const taughtNow = new Set<string>();
   let last: Practised | undefined;
   for (let guard = 0; guard < 60; guard++) {
     secondsLater(20);
@@ -329,7 +335,14 @@ async function round(k: Kid, topicId: string, way: Way) {
       expect((await got(practiceHelp(post(token, answer), s()))).outcome).toMatch(
         /^(got_it|twin_right)$/,
       );
-      k.practised.push({ ...last!, own: false, again: true, unaided: false, right: true });
+      k.practised.push({
+        ...last!,
+        own: false,
+        again: true,
+        unaided: false,
+        taught: false,
+        right: true,
+      });
       continue;
     }
     if (v.completed) return sessionId;
@@ -343,8 +356,10 @@ async function round(k: Kid, topicId: string, way: Way) {
     expect(r.correct).toBe(right);
     // While help is open the answer stays on the server.
     if (r.help) expect([r.correctAnswer, r.workedStep]).toEqual(["", ""]);
-    const own = !hint && !k.met.has(questionId);
-    last = { day: today, sessionId, topicId, objectiveId, own, unaided: !hint, right };
+    const own = !hint && !k.met.has(questionId) && !taughtNow.has(objectiveId);
+    const taught = !hint && !k.met.has(questionId) && taughtNow.has(objectiveId);
+    if (!right) taughtNow.add(objectiveId);
+    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided: !hint, right };
     k.practised.push(last);
     k.met.add(questionId);
   }
@@ -450,13 +465,40 @@ const count = (xs: { right: boolean }[]) => ({
   of: xs.length,
 });
 /** The truth about a topic's everyday answers, from the test's own list. */
-const truth = (k: Kid, topicId: string, until = today) => {
+/**
+ * Why answers counted as they did, worked out from the children's own lists and never from the app:
+ * - "taught": explained earlier in the same round;
+ * - "later": the child's own, after 7 days or more without that work, once shown alone before;
+ * - "unsure": none, because every round here was played through the app, which kept its records.
+ */
+const kindsOf = (all: Practised[], xs: Practised[]) => {
+  const later = xs.filter((a) => {
+    if (!a.own) return false;
+    const before = all.filter(
+      (b) => b.objectiveId === a.objectiveId && b.sessionId !== a.sessionId && b.day <= a.day,
+    );
+    const last = Math.max(-Infinity, ...before.map((b) => b.day));
+    return before.some((b) => b.own && b.right) && a.day - last >= 7;
+  });
+  return { taught: count(xs.filter((a) => a.taught)), later: count(later), unsure: 0 };
+};
+const saysOf = (all: Practised[], xs: Practised[], language: "en" | "af") =>
+  evidenceLines(
+    {
+      own: count(xs.filter((a) => a.own)),
+      helped: count(xs.filter((a) => !a.own && !a.again)),
+      kinds: kindsOf(all, xs),
+    },
+    language,
+  );
+const truth = (k: Kid, topicId: string, until = today, language: "en" | "af" = "en") => {
   const mine = k.practised.filter((a) => a.topicId === topicId && a.day <= until);
   return {
     own: count(mine.filter((a) => a.own)),
     helped: count(mine.filter((a) => !a.own && !a.again)),
     after: rightAfter(mine),
     note: null,
+    kinds: saysOf(k.practised, mine, language),
   };
 };
 /**
@@ -478,9 +520,21 @@ function allowed(k: Kid, t: { id: string; objectiveIds: string[] }, until = toda
   const strong = (xs: Practised[]) => xs.length >= 8 && sessions(xs) >= 2 && share(xs) >= 0.8;
   const own = parts.map((xs) => xs.filter((a) => a.own));
   if (parts.every(strong) && own.every(strong)) return "alone";
+  // Difficulty is known however little was done alone (#117, WP01): and one bad round is never
+  // enough: without any single round, under half of the last ten that remain must still be right.
+  const weak = parts.some(
+    (xs) =>
+      xs.length >= 6 &&
+      sessions(xs) >= 2 &&
+      share(xs) < 0.5 &&
+      [...new Set(xs.map((a) => a.sessionId))].every((one) => {
+        const rest = xs.filter((a) => a.sessionId !== one);
+        return share(rest) < 0.5;
+      }),
+  );
+  if (weak) return "needs";
   if (!own.some((xs) => sessions(xs) >= 2)) return "unknown";
-  const weak = parts.some((xs) => xs.length >= 6 && sessions(xs) >= 2 && share(xs) < 0.5);
-  return weak ? "needs" : "learning";
+  return "learning";
 }
 
 /** My Progress on the phone, held against the website's own page. */
@@ -785,7 +839,7 @@ it("before anything is done, nothing is said about any of them", () => {
     expect([progress.journeys, lessons.lessons, tests.tests]).toEqual([[], [], []]);
     expect(progress.answers).toEqual({
       ...{ own: { right: 0, of: 0 }, helped: { right: 0, of: 0 } },
-      ...{ after: null, note: null },
+      ...{ after: null, note: null, kinds: { shown: [], folded: [] } },
     });
   }
 });
@@ -804,7 +858,7 @@ it("every topic of another subject says exactly what the approved rules allow, o
       for (const language of ["en", "af"] as const) {
         const item = itemOf(parentRead[k.name][day][language], t.id);
         expect(item, `${k.name} ${t.title} day ${day}`).toMatchObject({
-          ...{ group: may, answers: truth(k, t.id, day) },
+          ...{ group: may, answers: truth(k, t.id, day, language) },
         });
       }
       expect(childItem(k, day, t.id).state).toBe(may === "needs" ? "learning" : may);

@@ -37,6 +37,8 @@ import {
   type BoardReveal,
   type BoardView,
 } from "./board";
+import { getConfig } from "@/lib/config";
+import { difficultiesEndedBy } from "@/evidence/child";
 import { messagesFor } from "@/i18n";
 import { boardWordsFor } from "@/i18n/board-words";
 import { toLanguage, type Language } from "@/i18n/languages";
@@ -1062,7 +1064,7 @@ export type AnswerResult =
       /** The tutor's step-by-step explanation of THIS question (shown after answering). */
       tutor: Step[] | null;
       finished: boolean;
-      /** The child moved up a level on this objective (time to celebrate). */
+      /** The round moved up a level (celebrated). Always false with INTELLIGENT_HOME. */
       levelUp: boolean;
       xp?: { earned: number; reachedDailyCap: boolean };
       /**
@@ -1219,6 +1221,7 @@ async function submitAnswerOnce(
   }
 
   // Move the level up or down, and set the level of the next question.
+  const { intelligentHome } = getConfig();
   const answeredAt: Level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
   let levelNow: Level = answeredAt;
   let levelUp = false;
@@ -1230,6 +1233,9 @@ async function submitAnswerOnce(
     levelNow = plan.level.level;
     const next = plan.items[input.index + 1];
     if (next) next.level = plan.level.level;
+    // A step up in difficulty is not the child moving up: it also follows right answers straight
+    // after teaching. With INTELLIGENT_HOME the questions get harder without a word (#117).
+    if (intelligentHome) levelUp = false;
   }
   // Board help also breaks a run of right answers, so the fresh check that follows cannot make
   // the child climb on its own (right straight after an explanation is not yet evidence).
@@ -1328,8 +1334,13 @@ async function submitAnswerOnce(
         create: { learnerProfileId: learnerId, objectiveId: slot.objectiveId, ...data },
         update: data,
       });
-      // "Improved" is an academic claim: only the child's own answer can show it.
-      if (independent && before?.needsPractice && !m.needsPractice) {
+      // "Improved" is an academic claim: only the child's own answer can show it. With
+      // INTELLIGENT_HOME the one reader of evidence says so, once the round is done: the stored
+      // flag also ends with right answers straight after teaching (#117, WP01).
+      if (intelligentHome) {
+        if (finished)
+          plan.improvedObjectiveIds = await difficultiesEndedBy(tx as Db, learnerId, s.id);
+      } else if (independent && before?.needsPractice && !m.needsPractice) {
         plan.improvedObjectiveIds = [...new Set([...plan.improvedObjectiveIds, slot.objectiveId])];
       }
 

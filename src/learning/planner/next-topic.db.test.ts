@@ -47,7 +47,12 @@ const db = testDb();
 state.db = db;
 const opts = { allowDraftContent: true };
 const kit = loopKit(db, opts);
-const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000);
+/**
+ * A row of days counted from one moment. The kit draws a day's questions from that day's time
+ * (modulo 997), and a day later is 20 less. Counted from a moving clock, check-ups of about 20 ms
+ * each got the same questions every day, and the Brain rightly did not count those as new evidence.
+ */
+const daysAgo = (n: number, from: number) => new Date(from - n * 86_400_000);
 
 /** Grade 6 Maths in the plan's order. The Brain leads the first and the last two of these. */
 let topics: { id: string; title: string; diagnosticSkills: { id: string }[] }[];
@@ -117,7 +122,8 @@ const inClass = async (kid: Kid, topicId: string) =>
 const TWELVE_DAYS = [15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4];
 /** Every check-up question right, alone, on several days, until the Brain itself says done. */
 async function allRight(kid: Kid, topicId: string, days = TWELVE_DAYS) {
-  for (const n of days) await kit.checkup(kid.learner, topicId, daysAgo(n), () => "right");
+  const from = Date.now();
+  for (const n of days) await kit.checkup(kid.learner, topicId, daysAgo(n, from), () => "right");
   if (days !== TWELVE_DAYS) return;
   // The questions are drawn by chance: now and then one skill was asked too seldom, and the Brain
   // rightly wants more ("more_evidence"). Then the child does what it asks, all right again.
@@ -125,7 +131,7 @@ async function allRight(kid: Kid, topicId: string, days = TWELVE_DAYS) {
   for (const n of [3, 2, 1]) {
     const step = await tutor.tutorStepInTopic(db, kid.learner, topicId, opts);
     if (step?.kind !== "checkup" || step.why !== "more_evidence") break;
-    await kit.checkup(kid.learner, topicId, daysAgo(n), () => "right");
+    await kit.checkup(kid.learner, topicId, daysAgo(n, from), () => "right");
   }
 }
 /** A child whose class topic the Brain calls done. */
@@ -211,8 +217,9 @@ describe("the next topic after one the Brain calls done", () => {
 
   it("teaching or open work in another topic still leads", async () => {
     const kid = await finished();
+    const from = Date.now();
     for (const n of [4, 3, 2])
-      await kit.checkup(kid.learner, fractions, daysAgo(n), (it) =>
+      await kit.checkup(kid.learner, fractions, daysAgo(n, from), (it) =>
         it.skillCode.endsWith("EQUIV") ? "wrong" : "right",
       );
     const teach = await surfaces(kid);

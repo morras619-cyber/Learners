@@ -16,6 +16,8 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, topicFilter } from "@/curriculum/browse";
 import { classTopicIds } from "@/lib/class-topics";
+import { getConfig } from "@/lib/config";
+import { progressFromOwnWork } from "@/evidence/child";
 import { fromStored, type StoredContent } from "@/questions/import";
 import { TOP_LEVEL } from "./levels";
 import { shuffle, type Rng } from "./numbers";
@@ -254,6 +256,15 @@ async function masteryReady(
 ) {
   const done = await practised(db, learnerId, [topicId]);
   if (done.length === 0 || done.some((d) => d.needsPractice)) return false;
+  // The stored flag also ends with right answers straight after teaching. Where the pages still
+  // say the topic is difficult, no challenge is offered either (#117, WP01).
+  if (
+    getConfig().intelligentHome &&
+    (await progressFromOwnWork(db, learnerId, [topicId])).some(
+      (r) => r.difficulty === "established",
+    )
+  )
+    return false;
   const answers = { learnerProfileId: learnerId, practiceSession: { kind: "practice" as const } };
   const [answerCount, sessions] = await Promise.all([
     db.attempt.count({ where: { ...answers, objective: { topicId } } }),

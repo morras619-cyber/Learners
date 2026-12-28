@@ -206,11 +206,13 @@ const NOT_BANK_CONTENT: Record<string, string> = {
   "assets/reading/newspaper/illustration-manifest.json":
     "newspaper picture list (passage ids and titles, file names; no questions); leak-scanned",
   "assets/mascots/inventory.json": "mascot picture list (file names and hashes); leak-scanned",
+  "sketchIcons.json": "drawn icons of the learner home (line shapes only); leak-scanned",
 };
 /** Bundled picture lists: not bank content, but scanned for answer keys like the rest. */
 const PICTURE_LISTS = [
   "assets/reading/newspaper/illustration-manifest.json",
   "assets/mascots/inventory.json",
+  "sketchIcons.json",
 ];
 
 /** Keys that would give an answer or the marking away (union of the existing no-leak rules). */

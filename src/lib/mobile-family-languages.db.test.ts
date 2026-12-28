@@ -39,6 +39,7 @@ vi.mock("@/lib/session", () => {
   return { getParentSession: parent, requireParent: parent };
 });
 
+import { evidenceLines, taughtLine } from "@/i18n/parent/evidence";
 import { GET as calendarRoute } from "@/app/api/mobile/v1/calendar/route";
 import { POST as linkRoute } from "@/app/api/mobile/v1/device/link/route";
 import { GET as examSubjectRoute } from "@/app/api/mobile/v1/exams/[code]/route";
@@ -166,6 +167,8 @@ type Practised = {
   own: boolean;
   /** Another try at the same question after help: right or not, never one more question. */
   again?: true;
+  /** New to the child and no hint, but its answer had been explained earlier in this round. */
+  taught: boolean;
   /** First try without a hint, new or not. */
   unaided: boolean;
   right: boolean;
@@ -414,6 +417,9 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
   const { sessionId } = await got(practiceStart(post(token, { topicId, ...(size && { size }) })));
   const s = () => at({ sessionId });
   const { items } = await planOf(sessionId);
+  // Approved rule (#94, FD-0096): once a wrong answer was explained, the rest of the round on that
+  // work is "straight after teaching", not the child's own. Kept here from the answers given.
+  const taughtNow = new Set<string>();
   let last: Practised | undefined;
   let open: (typeof wrongs)[number] | undefined;
   const explained = (key: string, e: Reply) => {
@@ -444,7 +450,14 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
       if (r.outcome !== "twin") explained(asked, r.explained);
       // A try after help is told as help, and "Show me the answer" is no answer at all.
       if (how !== "show")
-        k.practised.push({ ...last!, own: false, again: true, unaided: false, right });
+        k.practised.push({
+          ...last!,
+          own: false,
+          again: true,
+          unaided: false,
+          taught: false,
+          right,
+        });
       continue;
     }
     if (v.completed) return sessionId;
@@ -461,8 +474,10 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
     // While help is open the answer stays on the server; otherwise it is told now.
     if (r.help) expect([r.correctAnswer, r.workedStep]).toEqual(["", ""]);
     else explained(authoredKey!, r);
-    const own = !hint && !k.met.has(questionId);
-    last = { day: today, sessionId, topicId, objectiveId, own, unaided: !hint, right };
+    const own = !hint && !k.met.has(questionId) && !taughtNow.has(objectiveId);
+    const taught = !hint && !k.met.has(questionId) && taughtNow.has(objectiveId);
+    if (!right) taughtNow.add(objectiveId);
+    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided: !hint, right };
     k.practised.push(last);
     k.met.add(questionId);
   }
@@ -577,16 +592,42 @@ const tallyOf = (xs: Practised[]) => ({
   after: rightAfter(xs),
   note: null,
 });
-const truth = (k: Kid, topicId: string, until = today) =>
-  tallyOf(k.practised.filter((a) => a.topicId === topicId && a.day <= until));
+/**
+ * Why answers counted as they did, worked out from the children's own lists and never from the app:
+ * - "taught": explained earlier in the same round;
+ * - "later": the child's own, after 7 days or more without that work, once shown alone before;
+ * - "unsure": none, because every round here was played through the app, which kept its records.
+ */
+const kindsOf = (all: Practised[], xs: Practised[]) => {
+  const later = xs.filter((a) => {
+    if (!a.own) return false;
+    const before = all.filter(
+      (b) => b.objectiveId === a.objectiveId && b.sessionId !== a.sessionId && b.day <= a.day,
+    );
+    const last = Math.max(-Infinity, ...before.map((b) => b.day));
+    return before.some((b) => b.own && b.right) && a.day - last >= 7;
+  });
+  return { taught: count(xs.filter((a) => a.taught)), later: count(later), unsure: 0 };
+};
+const saysOf = (all: Practised[], xs: Practised[], language: "en" | "af") =>
+  evidenceLines(
+    {
+      own: count(xs.filter((a) => a.own)),
+      helped: count(xs.filter((a) => !a.own && !a.again)),
+      kinds: kindsOf(all, xs),
+    },
+    language,
+  );
+const truth = (k: Kid, topicId: string, until = today, language: "en" | "af" = "en") => {
+  const mine = k.practised.filter((a) => a.topicId === topicId && a.day <= until);
+  return { ...tallyOf(mine), kinds: saysOf(k.practised, mine, language) };
+};
 /**
  * The topics of which something may be said: at least one answer without a hint. A topic done only
  * with the hint has no line of its own (child-progress.db.test.ts, "only answers with a hint").
  */
 const practisedCodes = (k: Kid, until = today) =>
-  [...topics.values()].filter((t) =>
-    k.practised.some((a) => a.topicId === t.id && a.unaided && a.day <= until),
-  );
+  [...topics.values()].filter((t) => k.practised.some((a) => a.topicId === t.id && a.day <= until));
 /** What the approved rules allow to be said: see mobile-family-young.db.test.ts, `allowed`. */
 function allowed(k: Kid, t: Topic, until = today) {
   const mine = k.practised.filter((a) => a.topicId === t.id && a.unaided && a.day <= until);
@@ -599,9 +640,21 @@ function allowed(k: Kid, t: Topic, until = today) {
   const strong = (xs: Practised[]) => xs.length >= 8 && sessions(xs) >= 2 && share(xs) >= 0.8;
   const own = parts.map((xs) => xs.filter((a) => a.own));
   if (parts.every(strong) && own.every(strong)) return "alone";
+  // Difficulty is known however little was done alone (#117, WP01): and one bad round is never
+  // enough: without any single round, under half of the last ten that remain must still be right.
+  const weak = parts.some(
+    (xs) =>
+      xs.length >= 6 &&
+      sessions(xs) >= 2 &&
+      share(xs) < 0.5 &&
+      [...new Set(xs.map((a) => a.sessionId))].every((one) => {
+        const rest = xs.filter((a) => a.sessionId !== one);
+        return share(rest) < 0.5;
+      }),
+  );
+  if (weak) return "needs";
   if (!own.some((xs) => sessions(xs) >= 2)) return "unknown";
-  const weak = parts.some((xs) => xs.length >= 6 && sessions(xs) >= 2 && share(xs) < 0.5);
-  return weak ? "needs" : "learning";
+  return "learning";
 }
 
 const childReads = async (k: Kid) => {
@@ -931,7 +984,7 @@ describe("what is said of a topic", () => {
             expect(
               itemOf(parentRead[k.name][day][language], t.id),
               `${k.name} ${t.code} day ${day}`,
-            ).toMatchObject({ group: may, answers: truth(k, t.id, day) });
+            ).toMatchObject({ group: may, answers: truth(k, t.id, day, language) });
         }
       }
     expect([...said].sort()).toEqual(["alone", "learning", "needs", "unknown"]);
@@ -973,10 +1026,11 @@ describe("what is said of a topic", () => {
     expect(real).toMatchObject({ own: count([]), helped: { right: 30, of: 30 } });
     for (const day of READ_ON) {
       const said = childRead.Ruan[day].subjects.flatMap((x: Reply) => x.items);
-      expect(said.map((x: Reply) => x.id)).not.toContain(reading.id);
+      // Done, so it has a line; but nothing is known of what the child can do alone (#117, WP01).
+      expect(said.find((x: Reply) => x.id === reading.id).state).toBe("unknown");
       for (const language of ["en", "af"] as const) {
         const { progress } = parentRead.Ruan[day][language];
-        expect(itemOf(parentRead.Ruan[day][language], reading.id)).toBeUndefined();
+        expect(itemOf(parentRead.Ruan[day][language], reading.id).group).toBe("unknown");
         // The parent does read the answers, with help, in the totals.
         expect(progress.answers.helped.right).toBeGreaterThanOrEqual(
           truth(Ruan, reading.id, day).helped.right,
@@ -1017,7 +1071,12 @@ describe("what is said of a topic", () => {
         };
         const waiting = inTests.filter((a) => a.waits).length;
         for (const language of ["en", "af"] as const) {
-          const { note, ...said } = parentRead[k.name][day][language].progress.answers;
+          const { note, kinds, ...said } = parentRead[k.name][day][language].progress.answers;
+          // Explained earlier in the round: only in practice, a test explains nothing.
+          const done = k.practised.filter((a) => a.day <= day);
+          const { taught } = kindsOf(k.practised, done);
+          expect(kinds.shown.includes(taughtLine(taught, language))).toBe(taught.of > 0);
+          if (inTests.length === 0) expect(kinds).toEqual(saysOf(k.practised, done, language));
           expect(said, `${k.name} day ${day}`).toEqual({
             ...{ own: plus(all.own, true), helped: plus(all.helped, false), after: all.after },
           });
@@ -1203,7 +1262,12 @@ describe("another family", () => {
     const ems = T("EMS-G7-T1-02");
     const his = await parentReads(Themba);
     const real = truth(Themba, ems.id);
-    expect(real.own).toEqual({ right: 0, of: 10 });
+    // Ten wrong answers, none hidden: the first of each kind alone, the rest after its explanation.
+    expect([real.own.right, real.helped.right]).toEqual([0, 0]);
+    // Exactly one of each kind of question was asked before any of that kind was explained.
+    const firsts = new Set(Themba.practised.map((a) => a.objectiveId)).size;
+    expect([real.own.of, real.kinds.shown.length]).toEqual([firsts, firsts < 10 ? 1 : 0]);
+    expect(real.own.of + real.helped.of).toBe(10);
     expect(itemOf(his.en, ems.id)).toMatchObject({ group: "unknown", answers: real });
     expect(his.en.progress.answers).toEqual(real);
     expect(his.en.progress.tests).toEqual([]);

@@ -7,6 +7,8 @@ import { WRAGGIES } from "./brandTheme";
 const payload = require("./pizzaShopPreviewPayload.json");
 const { bridgeRequest, bridgeReply } = require("./pizzaBridge.cjs");
 const PREVIEW = "WRAGGIES_PIZZA_PREVIEW_ONLY";
+/** Whether this build of the app really holds the game (scripts/prepare-pizza-preview.py). */
+export const gameReady = typeof payload.html === "string" && payload.html.length > 1000;
 
 // The connected Pizza Shop. The game asks; this screen checks each message, adds the child's
 // sign-in and calls the server, which chooses the orders, marks answers and gives stars.
@@ -40,7 +42,6 @@ export default function PizzaShopPreview({ api, token, topicId, onClose, onCheck
     };
   }, [onClose]);
   const { split } = usePageLayout();
-  const prepared = typeof payload.html === "string" && payload.html.length > 1000;
   return (
     <SafeAreaView style={s.safe} edges={["top", "bottom", "left", "right"]}>
       <View style={split && { flexDirection: "row", alignItems: "center" }}>
@@ -59,7 +60,7 @@ export default function PizzaShopPreview({ api, token, topicId, onClose, onCheck
           PLAYTEST / SPEELTOETS · Prototype - content not yet teacher-reviewed
         </Text>
       </View>
-      {!prepared || error ? (
+      {!gameReady || error ? (
         <View style={s.message}>
           <Text style={s.body}>
             {error

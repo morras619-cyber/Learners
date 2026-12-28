@@ -4,16 +4,24 @@
  * mark but never makes a topic "Ready", supported practice never did, and a topic the Brain rests
  * is never "Ready". Made-up children only.
  */
+import { randomUUID } from "node:crypto";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@/generated/prisma/client";
+import { countedOf } from "@/dashboard/day-work";
+import { parentProgress } from "@/dashboard/parent-progress";
+import { evidenceOf } from "@/evidence/child";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { testAnswersBesideBrain } from "@/learning/planner/test-answers-shadow";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { planFor } from "@/lib/study";
+import { learningProgress } from "@/practice/child-progress";
+import { checkedTestReport } from "./checked-answers";
+import { helpTonight } from "./help-tonight";
 import { ownProgress, sameQuestionKey } from "./own-work";
 import {
   scriptedTestAnswer,
@@ -22,6 +30,8 @@ import {
   testResult,
 } from "./practice-test";
 import { readyForTest } from "./ready";
+
+vi.mock("server-only", () => ({}));
 
 const db = testDb();
 const opts = { allowDraftContent: true };
@@ -105,7 +115,13 @@ async function metBefore(learnerId: string, topicId: string, testId: string) {
     ).map((q) => [q.id, q.objectiveId]),
   );
   const session = await db.practiceSession.create({
-    data: { learnerProfileId: learnerId, topicId, startedAt: ago(3), completedAt: ago(3) },
+    data: {
+      learnerProfileId: learnerId,
+      topicId,
+      startedAt: ago(3),
+      completedAt: ago(3),
+      plan: { allowDraft: true },
+    },
   });
   await db.attempt.createMany({
     data: answers.map((a, i) => ({
@@ -175,44 +191,222 @@ describe("the Where are we? check", () => {
   });
 });
 
-describe("everyday practice", () => {
-  /** Two sessions of five right answers; the second on the same or on other questions. */
-  async function practise(f: Family, topicId: string, repeat: boolean, hintShown = false) {
-    const objective = await db.objective.findFirstOrThrow({
-      where: { topicId, questions: { some: {} } },
-      include: { questions: { take: 1 } },
+describe("a question of the test had a mistake, found later (#117, WP01, E05)", () => {
+  const [MARKING, LABEL] = ["NST-G5-T4-03-04-Q1", "NST-G6-T2-03-02-Q2"];
+  const questionAs = async (authoredKey: string, objectiveId: string) => {
+    const like = await db.question.findFirstOrThrow({
+      where: { source: "authored" },
+      omit: { id: true, createdAt: true, updatedAt: true },
     });
-    for (const day of [5, 2]) {
-      const session = await db.practiceSession.create({
-        data: { learnerProfileId: f.child.id, topicId, startedAt: ago(day), completedAt: ago(day) },
+    const data = { ...like, authoredKey, objectiveId, status: "retired" as const };
+    const q = await db.question.upsert({
+      where: { authoredKey },
+      create: data as Prisma.QuestionUncheckedCreateInput,
+      update: { objectiveId },
+    });
+    return q.id;
+  };
+  const objectiveOf = async (topicId: string) =>
+    (await db.objective.findFirstOrThrow({ where: { topicId, questions: { some: {} } } })).id;
+
+  it("the mark and the total stay; what the child needs now is not decided by it", async () => {
+    const f = await family();
+    const { eventId, topicId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, { ...opts, kind: "check" }))!;
+    await take(f, testId, () => false);
+    const mine = { where: { practiceTestId: testId } };
+    await db.practiceTestAnswer.updateMany({ ...mine, data: { misconceptionCode: "MIX_UP" } });
+    const now = async () => {
+      const r = (await checkedTestReport(db, f.parentId, f.child.id, testId, opts))!;
+      const plan = await planFor(db, f.child, { ...opts, forParent: true });
+      return {
+        marks: [r.test.marksAwarded, r.test.marksChecked, r.perTopic[0].marksChecked],
+        next: r.workOnNext.length,
+        mixUps: r.mixUps.length,
+        corrected: r.corrected.length,
+        low: plan.tests[0].topics[0].checkLow,
+        child: (await testResult(db, f.child.id, testId))!.marksAwarded,
+      };
+    };
+    const before = await now();
+    expect(before).toMatchObject({ next: 1, mixUps: 1, corrected: 0, low: true });
+    const objective = await objectiveOf(topicId);
+    const becomes = async (key: string) =>
+      db.practiceTestAnswer.updateMany({
+        ...mine,
+        data: { questionId: await questionAs(key, objective) },
       });
-      await db.attempt.createMany({
-        data: [0, 1, 2, 3, 4].map((i) => ({
-          practiceSessionId: session.id,
-          learnerProfileId: f.child.id,
-          objectiveId: objective.id,
-          questionId: objective.questions[0].id,
-          questionIndex: i,
-          shown: { prompt: `Question ${repeat ? 0 : day * 10 + i}` },
-          answerGiven: "1",
-          isCorrect: true,
-          hintShown,
-          answeredAt: ago(day, i),
-        })),
+    // Only the name of the mistake was wrong: the marks still count.
+    await becomes(LABEL);
+    expect(await now()).toEqual({ ...before, mixUps: 0 });
+    await becomes(MARKING);
+    const n = await db.practiceTestAnswer.count(mine);
+    expect(await now()).toEqual({ ...before, next: 0, mixUps: 0, corrected: n, low: undefined });
+  });
+
+  it("we can no longer tell which question it was: every reader leaves the mark out", async () => {
+    const f = await family();
+    const { eventId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, { ...opts, kind: "check" }))!;
+    await take(f, testId, () => false);
+    const mine = { practiceTestId: testId };
+    const rows = await db.practiceTestAnswer.findMany({ where: mine });
+    const read = async () => {
+      const r = (await checkedTestReport(db, f.parentId, f.child.id, testId, opts))!;
+      const plan = await planFor(db, f.child, { ...opts, forParent: true });
+      const beside = await testAnswersBesideBrain(db, f.parentId, f.child.id, opts);
+      const evidence = await evidenceOf(db, f.child.id);
+      const page = await parentProgress(db, f.parentId, f.child.id, {
+        ...{ language: "en", teachingEngine: true, ...opts },
       });
+      const { own, leftOut = 0 } = countedOf(page.work);
+      return {
+        report: [r.workOnNext.length, r.corrected.length],
+        marks: [r.test.marksAwarded, r.test.marksTotal],
+        low: plan.tests[0].topics[0].checkLow,
+        shadow: beside.reduce((n, t) => n + t.right + t.wrong, 0),
+        evidence: evidence.filter((a) => !a.withdrawn).length,
+        parent: [own.of, leftOut],
+      };
+    };
+    const n = rows.length;
+    // The control: sums made by a template have no name of their own, and all of them count.
+    const all = await read();
+    expect(all).toMatchObject({ report: [1, 0], low: true, shadow: n, evidence: n });
+    expect(all.parent).toEqual([n, 0]);
+    const out = { ...all, report: [0, n], low: undefined, shadow: 0, evidence: 0, parent: [0, n] };
+
+    // The name kept with the answer is another question's.
+    for (const r of rows)
+      await db.practiceTestAnswer.update({
+        where: { practiceTestId_questionIndex: { ...mine, questionIndex: r.questionIndex } },
+        data: { shown: { ...(r.shown as object), authoredKey: "NST-G6-T1-01-01-Q1" } },
+      });
+    expect(await read()).toEqual(out);
+    // No name was kept, and the question it points to is not there.
+    for (const r of rows)
+      await db.practiceTestAnswer.update({
+        where: { practiceTestId_questionIndex: { ...mine, questionIndex: r.questionIndex } },
+        data: { shown: r.shown as object, questionId: randomUUID() },
+      });
+    expect(await read()).toEqual(out);
+  });
+
+  it("right by a wrong key: a topic is not Ready from it", async () => {
+    const f = await family();
+    const { eventId, topicId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+    await take(f, testId, () => true);
+    const fresh = await card(f, eventId);
+    expect(fresh.topics[0].readiness).toBe("ready");
+    const questionId = await questionAs(MARKING, await objectiveOf(topicId));
+    await db.practiceTestAnswer.updateMany({
+      where: { practiceTestId: testId },
+      data: { questionId },
+    });
+    const later = await card(f, eventId);
+    expect(later.topics[0].readiness).toBe("too_early");
+    expect(later.dressRehearsal!.got).toBe(fresh.dressRehearsal!.got);
+  });
+
+  it("“Help tonight” does not tell a parent of a mix-up the question named wrongly", async () => {
+    const f = await family();
+    // A real mix-up with words of its own, in the topic's questions.
+    const q = (
+      await db.question.findMany({
+        // Of a subject this child takes, and not one the tests above put there.
+        where: {
+          source: "authored",
+          status: { not: "retired" },
+          objective: { topic: { subject: { code: "NST" }, grade: { number: 5 } } },
+        },
+        include: { objective: { include: { topic: true } } },
+        orderBy: { authoredKey: "asc" },
+      })
+    ).find((x) => Object.keys((x.content as { mixUpText?: object }).mixUpText ?? {}).length > 0)!;
+    const code = Object.keys((q.content as { mixUpText: object }).mixUpText)[0];
+    const session = await db.practiceSession.create({
+      data: { learnerProfileId: f.child.id, topicId: q.objective.topicId, plan: {} },
+    });
+    await db.attempt.createMany({
+      data: [0, 1, 2].map((i) => ({
+        practiceSessionId: session.id,
+        learnerProfileId: f.child.id,
+        objectiveId: q.objectiveId,
+        questionId: q.id,
+        questionIndex: i,
+        shown: { prompt: `P${i}` },
+        answerGiven: "b",
+        isCorrect: false,
+        misconceptionCode: code,
+        answeredAt: ago(1, i),
+      })),
+    });
+    const { id, title } = q.objective.topic;
+    const warns = async () =>
+      (await helpTonight(db, f.child, { id, title }, "NST", opts)).watchOut?.kind === "own";
+    expect(await warns()).toBe(true);
+    for (const key of [LABEL, MARKING]) {
+      const questionId = await questionAs(key, q.objectiveId);
+      await db.attempt.updateMany({
+        where: { practiceSessionId: session.id },
+        data: { questionId },
+      });
+      expect(await warns()).toBe(false);
     }
-    await db.mastery.create({
+  });
+});
+
+/** Two sessions of five right answers; the second on the same or on other questions. */
+async function practise(
+  f: Family,
+  topicId: string,
+  repeat: boolean,
+  hintShown = false,
+  isCorrect = true,
+) {
+  const objective = await db.objective.findFirstOrThrow({
+    where: { topicId, questions: { some: {} } },
+    include: { questions: { take: 1 } },
+  });
+  for (const day of [5, 2]) {
+    const session = await db.practiceSession.create({
       data: {
         learnerProfileId: f.child.id,
-        objectiveId: objective.id,
-        level: "building_confidence",
-        attemptsCount: 10,
-        correctCount: 10,
-        sessionsCount: 2,
+        topicId,
+        startedAt: ago(day),
+        completedAt: ago(day),
+        plan: { allowDraft: true },
       },
     });
+    await db.attempt.createMany({
+      data: [0, 1, 2, 3, 4].map((i) => ({
+        practiceSessionId: session.id,
+        learnerProfileId: f.child.id,
+        objectiveId: objective.id,
+        questionId: objective.questions[0].id,
+        questionIndex: i,
+        shown: { prompt: `Question ${repeat ? 0 : day * 10 + i}` },
+        answerGiven: "1",
+        isCorrect,
+        hintShown,
+        answeredAt: ago(day, i),
+      })),
+    });
   }
+  await db.mastery.create({
+    data: {
+      learnerProfileId: f.child.id,
+      objectiveId: objective.id,
+      level: "building_confidence",
+      attemptsCount: 10,
+      correctCount: 10,
+      sessionsCount: 2,
+    },
+  });
+}
 
+describe("everyday practice", () => {
   it("ten different questions can show it; the same question ten times cannot", async () => {
     for (const [repeat, expected] of [
       [false, "ready"],
@@ -244,18 +438,31 @@ it("a topic the Brain rests is never called Ready (switch on)", async () => {
   const f = await family(6);
   const { topicId } = await referredJourney(db, f.child.id, new Date());
   const { eventId } = await mathsTest(f, topicId);
-  for (const o of await db.objective.findMany({ where: { topicId } }))
-    await db.mastery.create({
-      data: {
-        learnerProfileId: f.child.id,
-        objectiveId: o.id,
-        level: "strong",
-        sessionsCount: 3,
-        attemptsCount: 20,
-        correctCount: 20,
-      },
-    });
+  // The same work that is "ready" above, where the topic does not rest.
+  await practise(f, topicId, false);
   expect((await card(f, eventId)).topics[0]).toMatchObject({ resting: true, readiness: "nearly" });
+});
+
+it("a good practice test, then two bad rounds after it: the card and the progress page", async () => {
+  const f = await family();
+  const { eventId, topicId } = await mathsTest(f);
+  const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+  await take(f, testId, () => true);
+  await db.practiceTest.update({ where: { id: testId }, data: { completedAt: ago(9) } });
+  await db.practiceTestAnswer.updateMany({
+    where: { practiceTestId: testId },
+    data: { answeredAt: ago(9) },
+  });
+  expect((await card(f, eventId)).topics[0].readiness).toBe("ready");
+  await practise(f, topicId, false, false, false);
+  // The approved order (Stage 47): a good enough test comes first, also when it is the older of the
+  // two. Changing that is the founder's decision (#117). The progress page does say it.
+  expect((await card(f, eventId)).topics[0].readiness).toBe("ready");
+  const { subjects } = await learningProgress(db, f.child, opts);
+  expect(subjects.flatMap((x) => x.items).find((x) => x.topicId === topicId)).toMatchObject({
+    state: "learning",
+    needsTeaching: true,
+  });
 });
 
 it("switch off: everything is read as Stage 47 always did (question 361, FD-0079)", async () => {

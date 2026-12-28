@@ -81,7 +81,7 @@ const WORDS = [
     helped: "With help or seen before",
     right: (right, of) => (of === 0 ? "no answers" : `${right} of ${of} right`),
     key: { right: "right", notYet: "not right yet" },
-    answersNote: "Alone: a first try, with no help, on a question that was new. With help or seen before: everything else, such as after a hint, after a lesson that day, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
+    answersNote: "Alone: a first try, with no help, on a question that was new. With help or seen before: everything else, such as after a hint, after a lesson that day or an explanation in the same round, on a question seen before, or when we cannot be sure. Only answers alone can show what your child can do alone. The questions differ, so these numbers are not a mark.",
     improvedTitle: "Now shown alone",
     improved: (n, x, day, level) => level === "remembers_it"
         ? `${x}: ${n} still remembered it at a later check (${day}).`
@@ -311,6 +311,8 @@ const WORDS = [
           `${of === 0 && waiting > 0 ? "No marks yet" : `${got} out of ${of}`}${waiting > 0 ? ` (${s(waiting, "answer", "answers")} still to check)` : ""}`,
         metBefore: (marks, n) =>
           `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on questions ${n} had seen before. They count in the mark, but not towards "Ready".`,
+        notAlone: (marks) =>
+          `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on work taught just before the test, or we cannot be sure. They count in the mark, but not towards "Ready".`,
         short: "There are not enough study days left for every topic.",
         over: "This test is over. Good luck with the results!",
         meaning: "What the words mean",
@@ -420,7 +422,7 @@ const WORDS = [
     helped: "Met hulp of voorheen gesien",
     right: (right, of) => (of === 0 ? "geen antwoorde nie" : `${right} van ${of} reg`),
     key: { right: "reg", notYet: "nog nie reg nie" },
-    answersNote: "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp of voorheen gesien: alles anders, soos ná 'n wenk, ná 'n les daardie dag, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
+    answersNote: "Alleen: 'n eerste probeerslag, sonder hulp, op 'n vraag wat nuut was. Met hulp of voorheen gesien: alles anders, soos ná 'n wenk, ná 'n les daardie dag of 'n verduideliking in dieselfde rondte, by 'n vraag wat al gesien is, of wanneer ons nie seker is nie. Net antwoorde alleen kan wys wat u kind alleen kan doen. Die vrae verskil, so hierdie getalle is nie 'n punt nie.",
     improvedTitle: "Nou self gewys",
     improved: (n, x, day, level) => level === "remembers_it"
         ? `${x}: ${n} het dit met 'n latere kontrole steeds onthou (${day}).`
@@ -654,6 +656,8 @@ const WORDS = [
           `${of === 0 && waiting > 0 ? "Nog geen punte nie" : `${got} uit ${of}`}${waiting > 0 ? ` (${s(waiting, "antwoord", "antwoorde")} moet nog nagegaan word)` : ""}`,
         metBefore: (marks, n) =>
           `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
+        notAlone: (marks) =>
+          `${s(marks, "punt", "punte")} van die kleedrepetisie was vir werk wat net voor die toets verduidelik is, of ons is nie seker nie. Dit tel in die punt, maar nie vir "Gereed" nie.`,
         short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",
         over: "Hierdie toets is verby. Sterkte met die uitslag!",
         meaning: "Wat die woorde beteken",

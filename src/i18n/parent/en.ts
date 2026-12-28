@@ -288,6 +288,8 @@ export const parentEn = {
       `${of === 0 && waiting > 0 ? "No marks yet" : `${got} out of ${of}`}${waiting > 0 ? ` (${s(waiting, "answer", "answers")} still to check)` : ""}`,
     metBefore: (marks: number, n: string) =>
       `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on questions ${n} had seen before. They count in the mark, but not towards "Ready".`,
+    notAlone: (marks: number) =>
+      `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on work taught just before the test, or we cannot be sure. They count in the mark, but not towards "Ready".`,
     short: "There are not enough study days left for every topic.",
     addDay: "Add a study day",
     all: "See every topic and how to help tonight",

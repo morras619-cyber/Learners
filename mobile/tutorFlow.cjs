@@ -13,16 +13,20 @@ const id = (v) => typeof v === "string" && v.length > 0 && v.length <= 64;
 const boardOk = (b) =>
   !!b && [b.title, b.line, b.action].every((x) => typeof x === "string" && x && x.length <= 300);
 
+/** One activity the server names: only a kind this app can open, with what opening it needs. */
+const launchOk = (n) =>
+  !!n &&
+  KINDS.includes(n.kind) &&
+  (n.kind === "none" || id(n.topicId)) &&
+  (!["journey", "step", "practice"].includes(n.kind) || id(n.skillId)) &&
+  (n.kind !== "step" || (STEPS.includes(n.step) && [1, 2].includes(n.explanation)));
+
 /** The /next reply, checked. Anything unexpected is "invalid_response" (never guessed at). */
 function tutorNext(data) {
   const n = data?.next;
   const ok =
     data?.version === 1 &&
-    n &&
-    KINDS.includes(n.kind) &&
-    (n.kind === "none" || id(n.topicId)) &&
-    (!["journey", "step", "practice"].includes(n.kind) || id(n.skillId)) &&
-    (n.kind !== "step" || (STEPS.includes(n.step) && [1, 2].includes(n.explanation))) &&
+    launchOk(n) &&
     (data.skillName === null || typeof data.skillName === "string") &&
     typeof data.showsDraft === "boolean" &&
     (data.board === undefined ? n.kind !== "topic" : boardOk(data.board));
@@ -226,8 +230,8 @@ const WORDS = [
     gotIt: "You got it! Well done for trying again.",
     hereIsHow: "Here's how it works.",
     nowYou: "Now try this one on your own.",
-    twinRight: "Well done! You did that one on your own.",
-    twinWrong: "Not right yet. Let's keep practising it.",
+    twinRight: "Well done! You got the second one right.",
+    twinWrong: "This one is tricky. Let's keep practising it.",
     shown: "Here's the answer. Let's keep practising it.",
     right: "That's right!",
     rightAnswer: "The right answer: ",
@@ -291,8 +295,8 @@ const WORDS = [
     gotIt: "Jy het dit! Mooi so dat jy weer probeer het.",
     hereIsHow: "Só werk dit.",
     nowYou: "Probeer nou hierdie een self.",
-    twinRight: "Mooi so! Jy het dit self gedoen.",
-    twinWrong: "Nog nie reg nie. Kom ons hou aan oefen.",
+    twinRight: "Mooi so! Jy het die tweede een reg.",
+    twinWrong: "Hierdie een is moeilik. Kom ons hou aan oefen.",
     shown: "Hier is die antwoord. Kom ons hou aan oefen.",
     right: "Dis reg!",
     rightAnswer: "Die regte antwoord: ",
@@ -537,6 +541,7 @@ module.exports = {
   topicWork,
   offeredStep,
   leaveSitting,
+  launchOk,
   tutorNext,
   tutorWords,
   dayText,

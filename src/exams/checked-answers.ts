@@ -30,7 +30,12 @@ export function onlyChecked<
   T extends { id: string },
   W extends { id: string },
   A extends Counted,
->(r: { perTopic: T[]; workOnNext: W[]; answers: A[] }) {
+>(r: {
+  perTopic: T[];
+  workOnNext: W[];
+  answers: (A & { index?: number })[];
+  corrected?: number[];
+}) {
   const of = (id: string) => r.answers.filter((a) => a.topicId === id);
   const checked = (id: string) => of(id).filter((a) => !waits(a)).length;
   const perTopic = r.perTopic.map((t) => ({
@@ -40,7 +45,11 @@ export function onlyChecked<
   }));
   return {
     perTopic,
-    workOnNext: r.workOnNext.filter((t) => checked(t.id) >= MIN_CHECKED),
+    workOnNext: r.workOnNext.filter(
+      (t) =>
+        of(t.id).filter((a) => !waits(a) && !r.corrected?.includes(a.index ?? -1)).length >=
+        MIN_CHECKED,
+    ),
     /** Too few checked answers to say anything, because answers still wait. */
     notKnownYet: perTopic.filter((t) => t.waiting > 0 && t.checked < MIN_CHECKED),
     marksChecked: sum(r.answers.filter((a) => !waits(a))),

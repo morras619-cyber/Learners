@@ -13,8 +13,11 @@ import LiveCheckup from "./LiveCheckup";
 import LiveTutor from "./LiveTutor";
 import OpenPractice from "./OpenPractice";
 import SubjectOverview from "./SubjectOverview";
+import SketchSubject from "./SketchSubject";
+import { DashedButton, NoteGrid, PageTitle, StickyNote, SubjectPicture, useSketch } from "./SketchParts";
 import ChallengeCard from "./ChallengeCard";
 const { CHALLENGES, subjectChallenges, masteryState } = require("./challengeWords.cjs");
+const { invitationNow } = require("./sketchHome.cjs");
 const { offeredStep, topicWork, WORDS: TUTOR } = require("./tutorFlow.cjs");
 const art = {
   math: require("./assets/subjects/math.webp"),
@@ -35,13 +38,18 @@ export default function LiveLearningCentre({
   onPracticeChange,
   onRootChange,
   viewportHeight,
+  homeWords,
+  onShow,
+  // A topic to open first ({ subject, topic }): the way back goes through its subject.
+  start: openAt,
 }) {
+  const sketch = useSketch();
   const lang = profile.language === "af" || profile.language === "af-ZA" ? 1 : 0;
   const t = (en, af) => (lang ? af : en);
   const layout = usePageLayout();
-  const [subject, S] = useState(null),
+  const [subject, S] = useState(openAt?.subject ?? null),
     [term, T] = useState(null),
-    [topic, Q] = useState(null),
+    [topic, Q] = useState(openAt?.topic ?? null),
     [retry, R] = useState(0);
   const [session, setSession] = useState(null);
   const sessionId = session?.id;
@@ -235,6 +243,34 @@ export default function LiveLearningCentre({
     setStep(offered);
     onPracticeChange?.(true);
   };
+  // The subject's invitation: asked again at the tap, as on the home. When it is no longer the
+  // one, the page shows what is offered now. What the child chooses meanwhile goes first.
+  const asked = useRef(null);
+  useEffect(() => () => void (asked.current = null), []);
+  const openInvitation = async (offered) => {
+    if (startLock.current) return;
+    startLock.current = true;
+    setStarting(true);
+    setStartError(false);
+    setChanged(false);
+    const mine = (asked.current = {});
+    try {
+      const now = invitationNow(await api.openInvitation(token, offered.topicId, subject));
+      if (asked.current !== mine) return;
+      if (now.go === "activity") openStep(now.next);
+      else {
+        setChanged(true);
+        R((n) => n + 1);
+      }
+    } catch (e) {
+      if (asked.current !== mine) return;
+      if (e.message === "unauthorized") onExpired();
+      else setStartError(true);
+    } finally {
+      startLock.current = false;
+      setStarting(false);
+    }
+  };
   const startDiagnostic = async () => {
     if (startLock.current || !currentDiagnostic || currentDiagnostic.checkup.doneToday) return;
     startLock.current = true;
@@ -315,7 +351,46 @@ export default function LiveLearningCentre({
         }}
       />
     );
-  if (subject && !term && !topic && data && !error)
+  const backButton = sketch ? (
+    <View style={{ flexDirection: "row" }}>
+      <DashedButton label={"← " + t("Back", "Terug")} name={t("Back", "Terug")} onPress={back} />
+    </View>
+  ) : (
+    button(t("Back", "Terug"), back)
+  );
+  if (sketch && subject && !topic && data?.page && !error)
+    return (
+      <View style={{ gap: 14 }}>
+        {backButton}
+        <SketchSubject
+          api={api}
+          token={token}
+          lang={lang}
+          grade={profile.gradeNumber}
+          buddy={buddy}
+          subjectCode={subject}
+          data={data}
+          changed={changed ? words.topic.changed : null}
+          invitation={offeredStep(data.invitation)}
+          challenges={subjectChallenges(data)}
+          starting={starting}
+          startError={startError}
+          onStep={openInvitation}
+          onShow={onShow}
+          onTopic={(id) => {
+            asked.current = null;
+            Q(id);
+          }}
+          onOpen={(...round) => {
+            asked.current = null;
+            openSession(...round);
+          }}
+          onChallenge={startChallenge}
+          onExpired={onExpired}
+        />
+      </View>
+    );
+  if (!sketch && subject && !term && !topic && data && !error)
     return (
       <SubjectOverview
         subject={data.subject}
@@ -334,7 +409,7 @@ export default function LiveLearningCentre({
         challenges={subjectChallenges(data)}
         onChallenge={startChallenge}
         invitation={offeredStep(data.invitation)}
-        onStep={openStep}
+        onStep={openInvitation}
         starting={starting}
         startError={startError}
       />
@@ -348,8 +423,14 @@ export default function LiveLearningCentre({
       ]}
     >
       <View style={{ width: split ? layout.board : "100%", gap: 6 }}>
-        {subject && button(t("Back", "Terug"), back)}
-        {!subject ? (
+        {subject && backButton}
+        {sketch ? (
+          <PageTitle picture={subject && <SubjectPicture code={subject} />}>
+            {data?.topic?.title ||
+              data?.subject?.name ||
+              (subject ? "" : (homeWords?.subjects ?? t("Learning Centre", "Leersentrum")))}
+          </PageTitle>
+        ) : !subject ? (
           <PracticeCentreHeading lang={lang} grade={profile.gradeNumber} />
         ) : (
           <AdventureHeader
@@ -392,12 +473,29 @@ export default function LiveLearningCentre({
             )}
             {!subject ? (
               <>
-                <PracticeSubjectGrid
-                  subjects={subjects}
-                  art={art}
-                  lang={lang}
-                  onOpen={(x) => S(x.code)}
-                />
+                {sketch ? (
+                  <NoteGrid>
+                    {subjects.map((x, i) => (
+                      <StickyNote
+                        key={x.code}
+                        index={i}
+                        label={x.name}
+                        picture={<SubjectPicture code={x.code} />}
+                        onPress={() => S(x.code)}
+                      />
+                    ))}
+                  </NoteGrid>
+                ) : (
+                  <PracticeSubjectGrid
+                    subjects={subjects}
+                    art={art}
+                    lang={lang}
+                    onOpen={(x) => S(x.code)}
+                  />
+                )}
+                {sketch && !subjects.length && homeWords && (
+                  <Text style={s.body}>{homeWords.noSubjects}</Text>
+                )}
                 <OpenPractice
                   api={api}
                   token={token}

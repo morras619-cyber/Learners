@@ -2,7 +2,7 @@
  * LE8.25, with a real database and made-up families: the parent's own pages in the language the
  * parent chose, remembered in one cookie. With INTELLIGENT_HOME off the cookie changes nothing.
  */
-import type { ReactElement, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 const state = vi.hoisted(() => ({
@@ -36,7 +36,7 @@ vi.mock("next/headers", () => ({
   }),
 }));
 
-import { renderPage } from "@/app/kids/__fixtures__/render-page";
+import { asked, renderPage } from "@/app/kids/__fixtures__/render-page";
 import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -149,7 +149,7 @@ afterAll(() => db.$disconnect());
 
 /** The part of a page that waits for the request (the first child of <Page>). */
 const inside = (page: ReactNode) => {
-  const c = (page as ReactElement<{ children: ReactNode }>).props.children;
+  const c = asked(page).props.children as ReactNode;
   return renderPage(Array.isArray(c) ? c[0] : c);
 };
 const props = (extra: Record<string, string> = {}) =>

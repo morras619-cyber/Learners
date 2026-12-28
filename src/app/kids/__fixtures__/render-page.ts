@@ -6,6 +6,7 @@ import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared
 import { createElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { renderToReadableStream } from "react-dom/server.edge";
+import { ChosenNow } from "@/components/parent/ChosenNow";
 
 const router = {
   back() {},
@@ -15,6 +16,12 @@ const router = {
   replace() {},
   prefetch() {},
 } as never;
+
+/** The page inside <ChosenNow>, as it is chosen when somebody asks for it; any other page as it is. */
+export function asked(page: ReactNode): ReactElement<{ children: ReactElement }> {
+  const e = page as ReactElement<{ children: ReactElement; page: () => ReactNode }>;
+  return e.type === ChosenNow ? asked(e.props.page()) : e;
+}
 
 export async function renderPage(page: ReactNode): Promise<string> {
   const part = (page as ReactElement<{ children: ReactElement }>).props.children;

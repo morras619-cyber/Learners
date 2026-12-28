@@ -39,11 +39,14 @@ import {
 } from "@/dashboard/parent-story";
 import { parentMonth, parentWeek, type ParentWeek } from "@/dashboard/parent-week";
 import { countedIn, filterProgress, readFilter, subjectsWorked } from "@/dashboard/progress-filter";
+import type { Counted } from "@/dashboard/day-work";
 import type { Db } from "@/db/client";
+import { evidenceReader } from "@/evidence/child";
 import { saDay } from "@/diagnosis/evidence";
 import { checkedTestReport, checkedTestsForParent } from "@/exams/checked-answers";
 import { readyForTest, ReadyNotFoundError, upcomingReady, type ReadyCard } from "@/exams/ready";
 import { helpLessons, lessonLines } from "@/i18n/help-lessons";
+import { correctedLater, countedChange, evidenceLines } from "@/i18n/parent/evidence";
 import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { waitingWords } from "@/i18n/waiting-answers";
@@ -193,13 +196,15 @@ function storyOf(
 }
 /** The questions of the bars, right and not; `after` and `note` are lines of words (story.ts). */
 const countedFor = (
-  { own, helped, after, unmarked = 0 }: Tally & { unmarked?: number },
+  { own, helped, after, unmarked = 0, kinds, leftOut }: Tally & Partial<Counted>,
   language: ParentLanguage,
 ) => ({
   own,
   helped,
   after: after > 0 ? storyWords(language).rightAfter(after) : null,
   note: unmarked > 0 ? storyWords(language).unmarked(unmarked) : null,
+  /** What the answers can and cannot show, in words (older apps leave it out). */
+  kinds: evidenceLines({ own, helped, unmarked, kinds, leftOut }, language),
 });
 /** This week, for one child of the family; null before the first work. */
 const weekStory = (p: ParentProgress, today: string) => {
@@ -226,15 +231,16 @@ const answerOf = (p: ParentProgress, growth = false, short = false) => {
 /** The family home (as src/app/account/page.tsx): each child with one line, and what is coming. */
 export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) {
   const { language, allowDraftContent, now } = o;
+  const evidence = evidenceReader(db);
   const [children, ready, calendar] = await Promise.all([
     familyOverview(db, parentId, now),
-    upcomingReady(db, parentId, { allowDraftContent, language, now }),
+    upcomingReady(db, parentId, { allowDraftContent, language, now, evidence }),
     familyCalendar(db, parentId, { days: 8, language, now }),
   ]);
   const learning = await Promise.all(
     children.map((c) =>
       // As on the website: one child's account that cannot be made never closes the page.
-      parentProgress(db, parentId, c.id, o).catch((error) => {
+      parentProgress(db, parentId, c.id, { ...o, evidence }).catch((error) => {
         logServerError(error, { event: "phone_parent_home" });
         return null;
       }),
@@ -287,6 +293,8 @@ export async function parentHome(db: Db, parentId: string, o: MobileParentOpts) 
         },
       };
     }),
+    /** Why some numbers are lower than before (as on the website); null where none is. */
+    changed: learning.some((p) => p?.recounted) ? countedChange(language) : null,
     coming: ready.cards.map(readyOf),
     reminders: calendar.reminders.map(eventOf),
   };
@@ -301,11 +309,18 @@ export const parentChildProgress = (
 ) =>
   ownOrNull(async () => {
     const { language, allowDraftContent, now } = o;
-    const all = await parentProgress(db, parentId, childId, o);
+    const evidence = evidenceReader(db);
+    const all = await parentProgress(db, parentId, childId, { ...o, evidence });
     const [family, tests] = await Promise.all([
       listChildren(db, parentId),
       // Without the coming tests the page still opens, as on the website.
-      upcomingReady(db, parentId, { allowDraftContent, language, now, childId }).catch((error) => {
+      upcomingReady(db, parentId, {
+        allowDraftContent,
+        language,
+        now,
+        childId,
+        evidence,
+      }).catch((error) => {
         logServerError(error, { event: "phone_parent_progress" });
         return { cards: [], showsDraft: false };
       }),
@@ -328,6 +343,7 @@ export const parentChildProgress = (
       choices: subjectsWorked(all),
       /** Before the filter: was anything practised, and is any skill followed in steps shown alone? */
       practised: all.subjects.length > 0,
+      changed: all.recounted ? countedChange(language) : null,
       aloneBefore: all.subjects.some((s) => s.items.some((x) => x.steps && x.group === "alone")),
       tests: p.tests.map(({ at, ...t }) => ({ ...t, day: saDay(at) })),
       improved: improvedOf(p.improved),
@@ -569,6 +585,8 @@ export const parentTestReport = (
       minutes: test.minutes,
       minutesTaken: test.minutesTaken,
       metBefore: r.metBefore,
+      /** A mistake was found in some of its questions later (older apps leave it out). */
+      corrected: r.corrected.length > 0 ? correctedLater(r.corrected.length, language) : null,
       perTopic: r.perTopic.map((t) => ({
         id: t.id,
         title: t.title,
@@ -656,6 +674,7 @@ export const parentReady = (db: Db, parentId: string, eventId: string, o: Mobile
         check: marks(r.card.check),
         rehearsal: marks(r.card.dressRehearsal),
         metBefore: r.card.dressRehearsal?.metBefore ?? 0,
+        notAlone: r.card.dressRehearsal?.notAlone ?? 0,
       },
       help: r.help && {
         topic: displayTitle(r.help.topic.title),

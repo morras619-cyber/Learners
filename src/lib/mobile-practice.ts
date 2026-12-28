@@ -67,6 +67,7 @@ import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { roundEnding } from "@/practice/round-ending";
 import { topicsWorkedOn } from "@/practice/session-end";
+import { improvedIn } from "@/evidence/child";
 import type { Visual } from "@/practice/visuals";
 
 const VERSION = 1;
@@ -513,6 +514,8 @@ async function roundEnd(
   const equal =
     (await roundEnding(db, learner, { correctCount, total, topicIds }, { allowDraftContent })) ===
     "choose";
+  // As on the website's practice page (#117).
+  const better = (await improvedIn(db, learner.id, view.sessionId)).length > 0;
   const again =
     !next &&
     view.activity === "round" &&
@@ -529,6 +532,7 @@ async function roundEnd(
       ...(worked.length > 0
         ? [`${w.workedOn} ${worked.map((t) => childTopicName(learner)(t.title)).join("; ")}`]
         : []),
+      ...(better ? [w.better] : []),
       ...(view.rightWithHelp > 0
         ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
         : []),
