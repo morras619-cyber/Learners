@@ -150,6 +150,19 @@ describe("the rules", () => {
     expect(given(apples(5))).toBe(false);
     expect(given({ prompt: "2 + 2", answer: "4" })).toBe(false);
   });
+  it("another picture is another question, once the record keeps the picture (WP02, Q01 and Q02)", () => {
+    const flat = { kind: "shape", sides: 4, side: 2 };
+    const same = { prompt: "What is this shape called?", answer: "square" };
+    const record = { prompt: same.prompt, correctAnswer: same.answer, visual: flat };
+    const given = givenBefore([{ ...record, choices: ["square", "circle"] }]);
+    expect(given({ ...same, visual: { ...flat, side: 5 } })).toBe(false);
+    expect(given({ ...same, visual: { side: 2, sides: 4, kind: "shape" } })).toBe(true);
+    expect(given({ ...same, visual: flat, choices: ["circle", "square"] })).toBe(true);
+    // One old record without a picture is enough to stay careful (Q03).
+    const older = { prompt: same.prompt, correctAnswer: same.answer };
+    expect(givenBefore([record, older])({ ...same, visual: { ...flat, side: 5 } })).toBe(true);
+    expect(givenBefore([{ ...older, visual: null }])({ ...same, visual: flat })).toBe(false);
+  });
   it("work the child has begun keeps its number of questions", () => {
     const items = [slot("a", "x"), slot("b", "y"), slot("b", "y"), slot("c", "z")];
     expect(withoutRepeats(items, at, () => null)).toHaveLength(3);

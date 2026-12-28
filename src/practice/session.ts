@@ -1018,6 +1018,8 @@ async function submitHelpOnce(
             shown: {
               prompt: question.prompt,
               choices: question.choices ?? null,
+              // null: it had no picture. Older records do not say (no-repeats.ts, givenBefore).
+              visual: question.visual ?? null,
               correctAnswer: question.answer,
               workedStep: question.workedStep,
               templateKey: p.twin!.templateKey ?? null,

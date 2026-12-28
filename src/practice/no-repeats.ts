@@ -52,7 +52,7 @@ export function questionKey(q: Asked): string {
   );
 }
 
-/** What the record of a second question after help keeps (session.ts): its words, never its picture. */
+/** The record of a second question after help (session.ts). Older ones do not say which picture it had. */
 type Shown = Asked & { correctAnswer?: unknown };
 const oneLine = (x: unknown) =>
   String(x ?? "")
@@ -61,9 +61,9 @@ const oneLine = (x: unknown) =>
 
 /**
  * Did the child just meet this one as a second question after help? It was explained, so it can
- * never come back as an own question. Where there is a picture the record has only the words and
- * the answer: the same words with the same answer then count as the same question, although the
- * picture may have been another one.
+ * never come back as an own question. Another picture makes it another question. Only an older
+ * record, which kept no picture, cannot tell: there the same words with the same answer count as
+ * the same question, although the picture may have been another one.
  */
 export function givenBefore(shown: readonly unknown[]): (q: Asked) => boolean {
   const list = shown.map((x) => (x ?? {}) as Shown);
@@ -71,7 +71,9 @@ export function givenBefore(shown: readonly unknown[]): (q: Asked) => boolean {
   const authored = new Set(list.flatMap((x) => x.authoredKey ?? []));
   const words = (prompt: unknown, answer: unknown) =>
     JSON.stringify([oneLine(prompt), oneLine(answer)]);
-  const said = new Set(list.map((x) => words(x.prompt, x.correctAnswer)));
+  const said = new Set(
+    list.filter((x) => x.visual === undefined).map((x) => words(x.prompt, x.correctAnswer)),
+  );
   return (q) =>
     keys.has(questionKey(q)) ||
     (!!q.authoredKey && authored.has(q.authoredKey)) ||
