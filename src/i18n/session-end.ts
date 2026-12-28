@@ -15,6 +15,11 @@ const en = {
   carryOn: "Carry on",
   /** Where no score is shown, "more" has nothing to add to. */
   withHelp: (n: number) => `You worked out ${n} with help.`,
+  /**
+   * Only where the child's own answers no longer show a difficulty they did show (#117). It says
+   * better, on this work: never that it is mastered, finished or remembered.
+   */
+  better: "Some of this was tricky for you before. You are getting better at it on your own!",
 };
 export type SessionEndMessages = typeof en;
 const af: SessionEndMessages = {
@@ -25,6 +30,7 @@ const af: SessionEndMessages = {
   choose: "Gaan aan of stop? Jy kies.",
   carryOn: "Gaan aan",
   withHelp: (n) => `Jy het ${n} met hulp uitgewerk.`,
+  better: "Van hierdie werk was vroeër vir jou moeilik. Jy word op jou eie al beter daarmee!",
 };
 export const sessionEndMessagesFor = (language: string): SessionEndMessages =>
   language.startsWith("af") ? af : en;

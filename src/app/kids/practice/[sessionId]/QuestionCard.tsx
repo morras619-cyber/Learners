@@ -920,6 +920,11 @@ export function QuestionCard(props: Props) {
               {t.levelUp}
             </p>
           )}
+          {feedback.harderNext && (
+            <p data-testid="harder-next" className="text-lg font-semibold text-zinc-700">
+              {calm.harderNext}
+            </p>
+          )}
           <div
             id={`${ids}r`}
             data-result={feedback.correct ? "right" : "wrong"}

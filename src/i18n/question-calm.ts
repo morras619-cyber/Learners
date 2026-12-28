@@ -19,6 +19,8 @@ type QuestionCalmMessages = {
   /** After a first mistake, above the first move of the lesson. */
   notQuite: string;
   seeExample: string;
+  /** Only about the next question: never that the child moved up or has mastered anything. */
+  harderNext: string;
 };
 
 const en: QuestionCalmMessages = {
@@ -31,6 +33,7 @@ const en: QuestionCalmMessages = {
   nowYou: "Now I'll try",
   notQuite: "Not quite.",
   seeExample: "See the example",
+  harderNext: "The next question is a bit harder. Give it a try!",
 };
 
 const af: QuestionCalmMessages = {
@@ -43,6 +46,7 @@ const af: QuestionCalmMessages = {
   nowYou: "Nou probeer ek",
   notQuite: "Nie heeltemal nie.",
   seeExample: "Kyk na die voorbeeld",
+  harderNext: "Die volgende vraag is ’n bietjie moeiliker. Probeer dit gerus!",
 };
 
 export const questionCalmFor = (language: string) => (language.startsWith("af") ? af : en);
