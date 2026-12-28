@@ -19,12 +19,15 @@ export function LookTogether({
   language,
   buddy,
   className,
+  beside,
   children,
 }: {
   sessionId: string;
   language: string;
   buddy: TutorBuddy;
   className: string;
+  /** Another way on, while the lesson is still offered. */
+  beside?: ReactNode;
   children: ReactNode;
 }) {
   const [lesson, setLesson] = useState<Together | null>(null);
@@ -49,6 +52,7 @@ export function LookTogether({
       >
         {kindEndMessagesFor(language).together}
       </button>
+      {beside}
       {/* On the page itself: inside the tilted paper card the lesson would be held in the card. */}
       {lesson &&
         createPortal(

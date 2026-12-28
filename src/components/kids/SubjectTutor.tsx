@@ -36,11 +36,14 @@ type Walked = { at: string; trail: string[] };
 export function SubjectTutor({
   lesson,
   language,
+  onWay,
   onClose,
 }: {
   lesson: WordLessonView & { subject: Subject };
   /** The child's own language, for the buttons. The lesson is in the language of the question. */
   language: string;
+  /** The child changed to the other way of explaining (true), or back (false). */
+  onWay?: (second: boolean) => void;
   onClose: () => void;
 }) {
   const { subject, language: lang } = lesson;
@@ -86,6 +89,7 @@ export function SubjectTutor({
   }, [onClose]);
 
   function go(to: number, way = second) {
+    if (way !== second) onWay?.(way);
     setSecond(way);
     setI(to);
     setDone(false);

@@ -36,6 +36,8 @@ import { homeMessagesFor } from "@/i18n/home";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { htmlLang, toLanguage } from "@/i18n/languages";
+import { testLengthLine } from "@/i18n/test-length";
+import { freshTest } from "@/practice/no-repeats";
 import { requireChild } from "@/lib/child-session";
 import { buddyOf, rewardsHidden } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
@@ -202,6 +204,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   // #95: a "Where are we?" check begun before never asks a skill that rests or was stopped today.
   const { allowDraftContent } = getConfig();
   const taken = await openTestToday(db, learner, testId, { allowDraftContent });
+  // No question twice in one test.
+  await freshTest(db, learner.id, testId);
   // The screen number before the question: if a question is taken out in between, the answer comes
   // with the old number and is refused, never marked against another question.
   const screen = await testScreen(db, learner.id, testId);
@@ -271,6 +275,8 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   if (!view.completed && view.current) {
     const intro =
       view.kind === "check" ? m.test.checkIntro : view.exam ? x.noHints : m.test.noHints;
+    // The true number, before the first answer (a check is not called a test).
+    const length = view.kind === "check" ? "" : testLengthLine(learner.language, view.total);
     // Stage 47: the "Where are we?" check has no clock.
     const clock = view.kind !== "check" && (
       <GentleClock
@@ -286,7 +292,9 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
         <h1 className="sr-only">{sketch ? name : m.test.title}</h1>
         {sketch ? (
           <>
-            {view.index === 0 && <p className="text-lg font-bold">{intro}</p>}
+            {view.index === 0 && (
+              <p className="text-lg font-bold">{length ? `${length} ${intro}` : intro}</p>
+            )}
             {view.exam?.section && view.exam.marks !== null && (
               <p className="text-lg font-bold" data-testid="exam-section">
                 {/* A written question says its own marks, beside the answer. */}
@@ -296,7 +304,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
             )}
           </>
         ) : (
-          view.index === 0 && <HelperBubble>{intro}</HelperBubble>
+          view.index === 0 && <HelperBubble>{length ? `${length} ${intro}` : intro}</HelperBubble>
         )}
         {!sketch && clock}
         <TestQuestion

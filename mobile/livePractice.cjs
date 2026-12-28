@@ -62,4 +62,13 @@ function optionWordHidden(tap, option) {
   return tap?.showWords === false && Boolean(option?.emoji);
 }
 
-module.exports = { answerFor, supported, optionWordHidden };
+/**
+ * Which way of explaining a lesson shows (its server sends `way`): the first one, and after "Another
+ * way" the other. Null where the server did not say: then nothing is told with the answer either.
+ */
+const WAYS = ["lesson", "second_way"];
+const wayOpened = (data) => (WAYS.includes(data?.way) ? { first: data.way, now: data.way } : null);
+const wayChanged = (way, second) =>
+  way && { ...way, now: second ? WAYS.find((w) => w !== way.first) : way.first };
+
+module.exports = { answerFor, supported, optionWordHidden, wayOpened, wayChanged };

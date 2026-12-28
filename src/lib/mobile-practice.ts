@@ -26,13 +26,14 @@ import {
   type PhoneLesson,
   type PhoneWordLesson,
 } from "@/lib/mobile-lesson";
-import { mendRound } from "@/practice/mend-round";
+import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
+import { roundWords, startLookAgain } from "@/practice/look-again";
+import { openRound } from "@/practice/open-round";
 import {
   answeredResult,
   boardHelp,
   practiceView,
   submitAnswer,
-  submitHelp,
   tutorExample,
   SHORT_SESSION_LENGTH,
   SESSION_LENGTH,
@@ -46,7 +47,7 @@ import { quickSubjects, startMastery, startMemory, startQuick } from "@/practice
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
-import { withFairTwins } from "@/practice/fair-twin";
+import { answerFairly, helpFairly } from "@/practice/fair-twin";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
 import {
   ownPracticeToday,
@@ -61,6 +62,7 @@ import { describe as describeVisual } from "@/components/kids/Visual";
 import { childTopicName } from "./topic-name";
 import { messagesFor } from "@/i18n";
 import { journeyMessagesFor } from "@/i18n/journey";
+import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
@@ -93,6 +95,10 @@ const TopicStart = z
     size: z.union([z.literal(SESSION_LENGTH), z.literal(SHORT_SESSION_LENGTH)]).optional(),
     /** The child's own finished check-up this follows: then today's rests and holds are kept. */
     after: z.uuid().optional(),
+    /** "Show me first": the lesson of the first question opens by itself. */
+    lesson: z.literal(true).optional(),
+    /** The child's own finished round: "Look again" at its end. */
+    lookAgain: z.uuid().optional(),
   })
   .strict();
 const SubjectStart = z.object({ subjectCode: z.string().min(1).max(16) }).strict();
@@ -109,6 +115,8 @@ const Answer = z
      * we do not know, so it counts as supported: never more independent than the evidence.
      */
     hintShown: z.boolean().default(true),
+    /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+    way: z.enum(["lesson", "second_way"]).optional(),
   })
   .strict();
 
@@ -118,6 +126,8 @@ const Help = z
     step: z.enum(["again", "twin"]),
     answer: z.string().max(50).optional(),
     gaveUp: z.boolean().optional(),
+    /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+    way: z.enum(["lesson", "second_way"]).optional(),
   })
   .strict()
   .refine((h) => h.gaveUp === true || h.answer !== undefined);
@@ -158,7 +168,11 @@ async function untouchedStart(
   db: Db,
   learnerId: string,
   kind: Kind,
-  match: { topicId: string; size?: number } | { subjectCode: string },
+  match:
+    | { topicId: string; size?: number; lesson?: boolean }
+    | { subjectCode: string }
+    /** "Look again" after this round: only the round it made itself, whatever its topic is. */
+    | { lookAgainOf: string },
   rests: Rests = {},
   now = new Date(),
 ) {
@@ -169,9 +183,11 @@ async function untouchedStart(
     completedAt: null,
     startedAt: { gte: new Date(now.getTime() - START_REUSE_MS) },
     attempts: { none: {} },
-    ...("topicId" in match
-      ? { topicId: match.topicId }
-      : { topic: { subject: { code: match.subjectCode } } }),
+    ...("lookAgainOf" in match
+      ? { plan: { path: ["lookAgainOf"], equals: match.lookAgainOf } }
+      : "topicId" in match
+        ? { topicId: match.topicId }
+        : { topic: { subject: { code: match.subjectCode } } }),
   };
   const rows = await db.practiceSession.findMany({
     where,
@@ -182,7 +198,12 @@ async function untouchedStart(
   const wanted = "size" in match && match.size ? match.size : SESSION_LENGTH;
   const same = rows.find(
     (r) =>
-      (kind !== "topic" || ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted) &&
+      (kind !== "topic" ||
+        "lookAgainOf" in match ||
+        (!(r.plan as { lookAgainOf?: string }).lookAgainOf &&
+          ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted &&
+          !!(r.plan as { lessonFirst?: boolean }).lessonFirst ===
+            ("lesson" in match && !!match.lesson))) &&
       !asksRested(r, 0, rests),
   );
   return same?.id ?? null;
@@ -219,18 +240,23 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, size, after } = input.data;
-      match = { topicId, size };
+      const { topicId, size, after, lesson, lookAgain } = input.data;
+      match = lookAgain ? { lookAgainOf: lookAgain } : { topicId, size, lesson };
       if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () => {
           const r = await practiseAfterCheckup(db, learner, after, opts);
           return r?.topicId === topicId ? r.sessionId : null;
         };
+      } else if (lookAgain) {
+        begin = () => startLookAgain(db, learner, lookAgain, opts);
       } else {
         // #98: the child's own round leaves out a skill they stopped for today.
         rested = { ...opts, heldObjectives: await heldObjectives(db, learner, [topicId]) };
-        begin = () => startOwnPractice(db, learner, topicId, { ...opts, size });
+        const own = () => startOwnPractice(db, learner, topicId, { ...opts, size });
+        begin = async () =>
+          (lesson && (await startWithLesson(db, learner, topicId, { ...rested, ...opts, size }))) ||
+          own();
       }
     } else if (kind === "quick" || kind === "memory") {
       const input = SubjectStart.safeParse(raw);
@@ -441,7 +467,7 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   if (!sessionId) return notFound();
   const { learner } = auth.session;
   if (await waitsToday(getLearnerDb(), learner, sessionId)) return waiting();
-  await mendRound(getLearnerDb(), learner.id, sessionId);
+  await openRound(getLearnerDb(), learner.id, sessionId);
   const view = await practiceView(getLearnerDb(), learner.id, sessionId);
   if (!view) return notFound();
   const { language } = learner;
@@ -449,8 +475,13 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...view,
+    // As on the website: said while it runs and at the end, when questions were taken out.
+    lengthNote: roundLengthLine(language, { ...view, completed: view.completed && !view.help }),
     // The phone has only the old steps (see mobileExample): calm, they wait for a tap there too.
-    startWithTutor: view.startWithTutor && !getConfig().intelligentHome,
+    // Unless the child asked for the lesson first.
+    startWithTutor:
+      (view.startWithTutor && !getConfig().intelligentHome) ||
+      (await opensWithLesson(getLearnerDb(), learner.id, sessionId)),
     topic: await inChildWords(getLearnerDb(), auth.session.learner, view.topic),
     xpEarned: shownXp(view.xpEarned),
     current: withVisualText(view.current, language),
@@ -498,6 +529,7 @@ async function roundEnd(
     (await ownPracticeToday(db, learner, view.topic.id, { allowDraftContent })).practice
       ? { label: m.kids.practiseAgain, topicId: view.topic.id }
       : null;
+  const own = await roundWords(db, learner, view.sessionId, { allowDraftContent });
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
@@ -511,7 +543,16 @@ async function roundEnd(
       ...(view.rightWithHelp > 0
         ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
         : []),
+      ...(own.managed ? [w.managed(own.managed)] : []),
     ],
+    ...(own.again && {
+      lookAgain: {
+        line: w.mayHelp,
+        label: w.lookAgain(own.again),
+        topicId: view.topic.id,
+        sessionId: view.sessionId,
+      },
+    }),
     goodStop: equal ? w.choose : w.goodStop,
     stop: w.stop,
     next: next && { ...next, line: equal ? next.line : `${w.ifMore} ${next.line}` },
@@ -551,13 +592,9 @@ export async function mobileAnswer(request: Request, ctx: Ctx) {
       help: await openHelpStep(learner, at, r.help),
       ...(r.help && (await wordLessonNow(learnerId, sessionId))),
     });
-  const result: Awaited<ReturnType<typeof submitAnswer>> = waits
+  const result: Awaited<ReturnType<typeof answerFairly>> = waits
     ? { ok: false, reason: "not_found" }
-    : await submitAnswer(
-        await withFairTwins(db, learnerId, { sessionId, index: input.data.index }),
-        learnerId,
-        { sessionId, ...input.data },
-      );
+    : await answerFairly(db, learnerId, { sessionId, ...input.data });
   if (result.ok) return reply(false, result);
   if (result.reason === "already_answered" || result.reason === "not_found") {
     // The same answer sent again (the first reply was lost), or the round already finished:
@@ -584,11 +621,7 @@ export async function mobileHelp(request: Request, ctx: Ctx) {
   if (!input.success) return invalid();
   const { learner } = auth.session;
   if (await waitsToday(getLearnerDb(), learner, sessionId)) return waiting();
-  const result = await submitHelp(
-    await withFairTwins(getLearnerDb(), learner.id, { sessionId, index: input.data.index }),
-    learner.id,
-    { sessionId, ...input.data },
-  );
+  const result = await helpFairly(getLearnerDb(), learner.id, { sessionId, ...input.data });
   if (!result.ok) return refused(result.reason);
   const at = { sessionId, index: input.data.index };
   return mobileJson({
@@ -634,7 +667,14 @@ export async function mobileExample(request: Request, ctx: Ctx) {
       shown && shown.handsOn
         ? phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language)
         : null;
-    return mobileJson({ version: VERSION, ...example, ...(lesson && { lesson }) });
+    // Only with the lesson: the plain steps above need not be the way the lesson would begin with.
+    const way = lesson && shown?.way;
+    return mobileJson({
+      version: VERSION,
+      ...example,
+      ...(way && { way }),
+      ...(lesson && { lesson }),
+    });
   }
   const found = await openWordLesson(db, learner.id, sessionId, drafts());
   if (!found) return mobileJson({ error: "not_available" }, 404);
@@ -643,6 +683,7 @@ export async function mobileExample(request: Request, ctx: Ctx) {
     version: VERSION,
     prompt: found.prompt,
     steps: found.steps.map(({ say }) => ({ say })),
+    way: found.way,
     wordLesson,
   });
 }

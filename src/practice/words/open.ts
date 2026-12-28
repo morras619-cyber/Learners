@@ -17,13 +17,22 @@ import type { Prisma } from "@/generated/prisma/client";
 import type { MarkKey, TapView } from "@/questions/formats";
 import { pick, shuffle, type Rng } from "../numbers";
 import { MAPS, subjectLessons } from "../subjects";
+import { ATTACHED } from "../subjects/attached";
 import type { SubjectLesson } from "../subjects/types";
 import { asWordSteps } from "../subjects/in-words";
+import { beginsWith, secondWayFirst, startsWithSecondWay, type Way } from "../way-that-failed";
 import { lessonsFor, wordLesson } from "./choose";
-import type { Ask } from "./kinds";
+import { wordKind, type Ask } from "./kinds";
 import type { Card, Judge, WordStep } from "./lesson";
 
-type Item = { questionId: string; tap?: TapView; mark?: MarkKey; prompt?: string; answer?: string };
+type Item = {
+  questionId: string;
+  authoredKey?: string;
+  tap?: TapView;
+  mark?: MarkKey;
+  prompt?: string;
+  answer?: string;
+};
 type Plan = {
   items: Item[];
   noHints?: boolean;
@@ -55,6 +64,8 @@ export type WordLessonView = {
   steps: StepView[];
   another?: StepView[];
 };
+/** `way`: which way `steps` are; `another` is the other one (show-me-how.ts, Example). */
+export type OpenedWordLesson = WordLessonView & { way: Way };
 
 /** What the rules of kinds.ts need, from the question as this child has it. */
 function askOf(item: Item, subject: string, grade: number): Ask | null {
@@ -114,7 +125,28 @@ async function current(db: Db, learnerId: string, sessionId: string) {
   const topic = question?.objective.topic;
   const asked = topic && askOf(item, topic.subject.code, topic.grade.number);
   const ask = asked && question.authoredKey ? { ...asked, id: question.authoredKey } : asked;
-  return ask ? { s, plan, index, ask } : null;
+  return ask && topic ? { s, plan, index, ask, topic } : null;
+}
+
+/** Is there a lesson for this question, before it is in a round? */
+export function hasWordLesson(
+  item: Pick<Item, "tap" | "mark">,
+  subject: string,
+  grade: number,
+): boolean {
+  return wordLessonsFor(item, subject, grade).length > 0;
+}
+
+/** Every lesson for a question that is not in a round yet. */
+export function wordLessonsFor(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
+  const ask = askOf({ questionId: "", ...item }, subject, grade);
+  return ask ? lessonsFor(ask) : [];
+}
+
+/** The kind of a hand-written question (kinds.ts); null when no rule is sure. */
+export function wordKindOf(item: Pick<Item, "tap" | "mark">, subject: string, grade: number) {
+  const ask = askOf({ questionId: "", ...item }, subject, grade);
+  return ask && wordKind(ask);
 }
 
 /**
@@ -170,8 +202,28 @@ function screenSteps(steps: WordStep[], rng: Rng): StepView[] {
   });
 }
 
+/** Did the first way not help this child with this kind of question today? */
+async function failedForThisKind(
+  db: Db,
+  learnerId: string,
+  { s, index, ask }: NonNullable<Awaited<ReturnType<typeof current>>>,
+): Promise<boolean> {
+  const kind = wordKind(ask);
+  const drawn = drawnKind(ask.id);
+  return startsWithSecondWay<Item>(db, learnerId, {
+    sessionId: s.id,
+    same: (item, place, at) => {
+      if (drawn) return drawnKind(item.authoredKey) === drawn;
+      // No rule for its kind (kinds.ts): then only the question itself counts.
+      if (!kind) return at.sessionId === s.id && at.index === index;
+      return wordKindOf(item, place.subject, place.grade) === kind;
+    },
+  });
+}
+const drawnKind = (key: string | undefined) => (key ? ATTACHED[key]?.kind : undefined);
+
 /** A drawn subject lesson, with the same lesson in words beside it. */
-function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng): WordLessonView {
+function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng, way: Way): OpenedWordLesson {
   const { kind, prompt, steps, another } = lesson;
   const inWords = (list: SubjectLesson["steps"]) =>
     screenSteps(withBoard(asWordSteps(list, q.language), prompt, q), rng);
@@ -188,6 +240,7 @@ function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng): WordLessonView {
       choices: q.options,
     },
     steps: inWords(steps),
+    way,
     ...(another && { another: inWords(another) }),
   };
 }
@@ -198,23 +251,27 @@ export async function openWordLesson(
   learnerId: string,
   sessionId: string,
   opts: { drafts: boolean; rng?: Rng; pictures?: boolean },
-): Promise<WordLessonView | null> {
+): Promise<OpenedWordLesson | null> {
   if (!opts.drafts) return null;
   const rng = opts.rng ?? Math.random;
   for (let tries = 0; tries < 5; tries++) {
     const now = await current(db, learnerId, sessionId);
     const own = now ? drawnFor(now.ask, opts) : [];
-    const drawn = own.length > 0 ? pick(rng, own) : null;
-    const lesson = now && !drawn ? wordLesson(now.ask, rng) : null;
-    if (!now || !(drawn || lesson)) return null;
+    const firstDrawn = own.length > 0 ? pick(rng, own) : null;
+    const firstWords = now && !firstDrawn ? wordLesson(now.ask, rng) : null;
+    if (!now || !(firstDrawn || firstWords)) return null;
+    const other = await failedForThisKind(db, learnerId, now);
+    const drawn = firstDrawn && other ? secondWayFirst(firstDrawn) : firstDrawn;
+    const lesson = firstWords && other ? secondWayFirst(firstWords) : firstWords;
     if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again
-    if (drawn) return drawnView(drawn, now.ask, rng);
+    if (drawn) return drawnView(drawn, now.ask, rng, beginsWith(drawn, other));
     if (!lesson) return null;
     return {
       language: now.ask.language,
       prompt: lesson.prompt,
       ...(lesson.kind === "clue" && { own: true as const }),
       steps: screenSteps(withBoard(lesson.steps, lesson.prompt, now.ask), rng),
+      way: beginsWith(lesson, other),
       ...(lesson.another && {
         another: screenSteps(withBoard(lesson.another, lesson.prompt, now.ask), rng),
       }),

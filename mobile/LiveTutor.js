@@ -77,7 +77,9 @@ export default function LiveTutor({
             setOpen({ kind: "lesson", skillId: n.skillId, lesson });
           } else setOpen({ kind: "session", source: "step", sessionId: r.sessionId });
         } else if (n.kind === "topic") {
-          const r = await api.startPractice(token, n.topicId);
+          const r = n.lookAgain
+            ? await api.lookAgain(token, n.topicId, n.lookAgain)
+            : await api.startPractice(token, n.topicId);
           if (r?.version !== 1 || typeof r.sessionId !== "string") throw Error("invalid_response");
           setOpen({
             kind: "round",

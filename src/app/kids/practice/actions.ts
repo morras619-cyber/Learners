@@ -9,15 +9,15 @@ import { getConfig } from "@/lib/config";
 import {
   answeredResult,
   helpedResult,
-  submitAnswer,
-  submitHelp,
   type AnswerResult,
   type Explained,
   type HelpResult,
 } from "@/practice/session";
-import { withFairTwins } from "@/practice/fair-twin";
+import { answerFairly, helpFairly } from "@/practice/fair-twin";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
+import { startWithLesson } from "@/practice/lesson-first";
+import { startLookAgain } from "@/practice/look-again";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startMemory, startQuick } from "@/practice/activities";
 import { startOwnPractice, startOwnPuzzles, waitsToday } from "@/practice/todays-holds";
@@ -30,6 +30,30 @@ export async function startPracticeAction(topicId: string) {
     allowDraftContent: getConfig().allowDraftContent,
   });
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
+}
+
+/** "Show me first": the same round, with the lesson of its first question open. */
+export async function startWithLessonAction(topicId: string) {
+  const { learner } = await requireChild();
+  const topic = Id.parse(topicId);
+  const id = await startWithLesson(
+    getLearnerDb(),
+    learner,
+    topic,
+    await restedOpts(learner, topic),
+  );
+  if (!id) return startPracticeAction(topic);
+  redirect(`/kids/practice/${id}`);
+}
+
+/** The end of a round, "Look again": a short round that opens with the lesson about that kind. */
+export async function startLookAgainAction(sessionId: string) {
+  const { learner } = await requireChild();
+  const { allowDraftContent } = getConfig();
+  const id = await startLookAgain(getLearnerDb(), learner, Id.parse(sessionId), {
+    allowDraftContent,
+  });
+  redirect(id ? `/kids/practice/${id}` : "/kids/home");
 }
 
 // Stage 34 activities. Each start function checks what this child may see and whether the
@@ -79,6 +103,8 @@ const AnswerInput = z.object({
   answer: z.string().max(50), // a number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word
   timeTakenMs: z.number().min(0).max(86_400_000).optional(),
   hintShown: z.boolean().optional(),
+  /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+  way: z.enum(["lesson", "second_way"]).optional(),
   /** The last send was lost on the way: if it did arrive, give back what was recorded. */
   resend: z.boolean().optional(),
 });
@@ -136,11 +162,7 @@ export async function answerAction(
   // submitAnswer checks the session belongs to THIS child.
   const r: AnswerResult = waits
     ? { ok: false, reason: "not_found" }
-    : await submitAnswer(
-        await withFairTwins(getLearnerDb(), learner.id, parsed.data),
-        learner.id,
-        parsed.data,
-      );
+    : await answerFairly(getLearnerDb(), learner.id, parsed.data);
   const { sessionId, index, answer, resend } = parsed.data;
   // Refused: it is on record already, or the round ended with it.
   if (resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
@@ -181,6 +203,8 @@ const HelpInput = z.object({
   step: z.enum(["again", "twin"]),
   answer: z.string().max(50).optional(),
   gaveUp: z.boolean().optional(),
+  /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+  way: z.enum(["lesson", "second_way"]).optional(),
   resend: z.boolean().optional(),
 });
 
@@ -197,11 +221,7 @@ export async function helpAction(
   // submitHelp checks the session belongs to THIS child and that this help step is open.
   const r: HelpResult = waits
     ? { ok: false, reason: "already_answered" }
-    : await submitHelp(
-        await withFairTwins(getLearnerDb(), learner.id, parsed.data),
-        learner.id,
-        parsed.data,
-      );
+    : await helpFairly(getLearnerDb(), learner.id, parsed.data);
   if (parsed.data.resend && !r.ok && r.reason === "already_answered")
     return ownSteps(
       learner.id,

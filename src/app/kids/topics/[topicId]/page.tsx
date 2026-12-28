@@ -13,7 +13,7 @@ import { ownPracticeToday } from "@/practice/todays-holds";
 import { topicContent } from "@/diagnosis/checkup";
 import { CheckupPanel } from "../../checkup/CheckupPanel";
 import { KidsPage } from "../../KidsPage";
-import { startPracticeAction } from "../../practice/actions";
+import { startPracticeAction, startWithLessonAction } from "../../practice/actions";
 import { markInClassAction, unmarkInClassAction } from "../actions";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
@@ -23,6 +23,7 @@ import { childProgressMessagesFor } from "@/i18n/child-progress";
 import {
   BackButton,
   BTN_PRIMARY,
+  BTN_QUIET,
   cardClass,
   HelperBubble,
   IconTile,
@@ -34,6 +35,8 @@ import { childTopicName } from "@/lib/topic-name";
 import { ActivityCard, ActivityNote } from "@/components/kids/ActivityCard";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
+import { lessonFirstMessagesFor } from "@/i18n/lesson-first";
+import { lessonFirstOffer } from "@/practice/lesson-first";
 import { topicOffers } from "@/practice/activities";
 import { restedOpts } from "../../practice/rested-opts";
 import { startMasteryAction, startPuzzlesAction } from "../../practice/actions";
@@ -69,10 +72,14 @@ async function Topic({
   const hasCheckup = !!(await topicContent(getLearnerDb(), learner, topic.id, allowDraftContent));
   const inClass =
     (await classTopicIds(getLearnerDb(), learner.id)).get(topic.subject.code) === topic.id;
+  const rested = await restedOpts(learner, topic.id);
   const offers = {
-    ...(await topicOffers(getLearnerDb(), learner, topic.id, await restedOpts(learner, topic.id))),
+    ...(await topicOffers(getLearnerDb(), learner, topic.id, rested)),
     puzzle: today.puzzles,
   };
+  // Only a choice: beside "Start practice", with a line where a lesson is likely to help.
+  const lesson = canPractise && (await lessonFirstOffer(getLearnerDb(), learner, topic.id, rested));
+  const lf = lessonFirstMessagesFor(learner.language);
   const subjectPage = `/kids/subjects/${topic.subject.code}`;
   const draft = topic.showsDraft && toLanguage(learner.language);
   const grownUps = (
@@ -137,6 +144,18 @@ async function Topic({
                   {t.startPractice} <span aria-hidden="true">→</span>
                 </button>
               </form>
+              {lesson && (
+                <form action={startWithLessonAction.bind(null, topic.id)} className="mt-4">
+                  {lesson.advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
+                  <button
+                    type="submit"
+                    data-testid="lesson-first"
+                    className={lesson.advised ? sk.other : "min-h-12 text-lg font-bold underline"}
+                  >
+                    {lf.showFirst}
+                  </button>
+                </form>
+              )}
             </section>
           ) : (
             (!hasCheckup || today.resting) && (
@@ -240,6 +259,14 @@ async function Topic({
         ) : (
           !hasCheckup &&
           !today.resting && <HelperBubble readIn={learner.language}>{t.noQuestions}</HelperBubble>
+        )}
+        {lesson && (
+          <form action={startWithLessonAction.bind(null, topic.id)} className="w-full">
+            {lesson.advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
+            <button type="submit" data-testid="lesson-first" className={BTN_QUIET}>
+              {lf.showFirst}
+            </button>
+          </form>
         )}
         {(offers.mastery || offers.puzzle || offers.masteryTriedToday) && (
           <section className="flex w-full flex-col gap-3">

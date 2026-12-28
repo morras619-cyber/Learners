@@ -7,7 +7,7 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { seededRng } from "../numbers";
-import { createSession, questionsForTopics } from "../session";
+import { createSession, questionsForTopics, scriptedAnswer, submitAnswer } from "../session";
 import { openWordLesson, wordLessonOffered } from "../words/open";
 import { ATTACHED } from "./attached";
 import { MAPS } from "./index";
@@ -93,4 +93,31 @@ it("without pictures: never a map lesson; with drafts off: nothing", async () =>
   }
   expect([...seen].some((k) => MAPS.includes(k))).toBe(true);
   expect([...seen].some((k) => !MAPS.includes(k))).toBe(true);
+}, 120_000);
+
+it("after a wrong answer the drawn lesson starts with its second way, not when only opened again", async () => {
+  const { child, out } = await rounds(6, "en");
+  let turned = 0;
+  for (const { id } of out) {
+    const open = () =>
+      openWordLesson(db, child.id, id, { drafts: true, pictures: true, rng: seededRng(4) });
+    const lesson = (await open())!;
+    const first = lesson.subject!;
+    expect((await open())!.subject!.steps).toEqual(first.steps);
+    await submitAnswer(db, child.id, {
+      sessionId: id,
+      index: 0,
+      answer: await scriptedAnswer(db, id, 0, false),
+      way: lesson.way, // as the screen says it
+    });
+    const after = (await open())?.subject;
+    // Every question here starts its own day: what failed is carried over to later rounds.
+    await db.practiceSession.delete({ where: { id } });
+    // A new question after the help has its own example: compared only while it is the same one.
+    if (!first.another || after?.question !== first.question) continue;
+    expect(after.steps).toEqual(first.another);
+    expect(after.another).toEqual(first.steps);
+    turned++;
+  }
+  expect(turned).toBeGreaterThan(0);
 }, 120_000);

@@ -298,7 +298,9 @@ export default function LiveTest({
         <>
           {view.index === 0 && (
             <Text style={s.body}>
-              {check ? w.checkIntro : `${exam ? x.noHints : w.noHints} ${study.minutes(view.minutes)}.`}
+              {check
+                ? w.checkIntro
+                : `${view.length ? `${view.length} ` : ""}${exam ? x.noHints : w.noHints} ${study.minutes(view.minutes)}.`}
             </Text>
           )}
           {!!exam?.section && Number.isInteger(exam.marks) && (

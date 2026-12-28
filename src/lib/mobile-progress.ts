@@ -27,7 +27,7 @@ export async function mobileProgress(request: Request) {
   return mobileJson({
     version: 1,
     // What the child did lately (facts about trying); an older app does not show it.
-    did: await whatIDid(db, learner, childTopicName(learner)),
+    did: await whatIDid(db, learner, childTopicName(learner), { allowDraftContent }),
     none: subjects.length === 0 ? w.none : null,
     choose: w.choose,
     subjects: subjects.map((s) => ({

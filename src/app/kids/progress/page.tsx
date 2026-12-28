@@ -36,7 +36,7 @@ async function Progress() {
   if (!intelligentHome) notFound();
   const p = childProgressMessagesFor(learner.language);
   const data = await childProgress(getLearnerDb(), learner, { allowDraftContent });
-  const did = await whatIDid(getLearnerDb(), learner, topicName);
+  const did = await whatIDid(getLearnerDb(), learner, topicName, { allowDraftContent });
   const grades = gradeGroup(learner.gradeNumber);
   const draft = data.showsDraft && toLanguage(learner.language);
   // A topic whose questions are no longer there keeps its place, but is not a way to an empty page.

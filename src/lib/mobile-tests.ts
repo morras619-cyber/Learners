@@ -12,6 +12,8 @@
  * memo; the result after the last answer holds only what the website's child result screen
  * shows (the parent's memo points are never sent to the child's phone).
  */
+import { testLengthLine } from "@/i18n/test-length";
+import { freshTest } from "@/practice/no-repeats";
 import { z } from "zod";
 import { getLearnerDb } from "@/db/learner-db";
 import type { Prisma } from "@/generated/prisma/client";
@@ -216,6 +218,7 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
   if (!testId) return notFound();
   const { allowDraftContent } = getConfig();
   await openTestToday(getLearnerDb(), auth.session.learner, testId, { allowDraftContent });
+  await freshTest(getLearnerDb(), auth.session.learner.id, testId);
   // The screen number first, as on the website: a question taken out in between is then noticed.
   const screen = await testScreen(getLearnerDb(), auth.session.learner.id, testId);
   const view = await testView(getLearnerDb(), auth.session.learner.id, testId);
@@ -234,7 +237,17 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
     section: view.exam.section,
     marks: view.exam.marks,
   };
-  return mobileJson({ version: VERSION, ...view, ...(exam && { exam }), screen, current });
+  // The true number of questions, as on the website (a check is not called a test).
+  const { language } = auth.session.learner;
+  const length = view.kind === "check" ? null : testLengthLine(language, view.total);
+  return mobileJson({
+    version: VERSION,
+    ...view,
+    ...(exam && { exam }),
+    ...(length && { length }),
+    screen,
+    current,
+  });
 }
 
 /**

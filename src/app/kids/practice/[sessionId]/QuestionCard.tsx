@@ -16,6 +16,7 @@ import { TutorDo } from "@/components/kids/TutorDo";
 import { SubjectTutor } from "@/components/kids/SubjectTutor";
 import { WordTutor } from "@/components/kids/WordTutor";
 import { workedSteps } from "@/components/kids/worked-steps";
+import { helpEndMessagesFor } from "@/i18n/help-end";
 import { messagesFor } from "@/i18n";
 import { questionCalmFor } from "@/i18n/question-calm";
 import { firstMove as firstMoveIn } from "@/practice/first-move";
@@ -23,6 +24,7 @@ import type { AnswerResult, Explained, HelpResult, HelpView } from "@/practice/s
 import type { HandsOn } from "@/practice/how-to/act";
 import type { Step } from "@/practice/tutor";
 import type { Visual as VisualData } from "@/practice/visuals";
+import type { Way } from "@/practice/way-that-failed";
 import type { WordLessonView } from "@/practice/words/open";
 import { answerAction, helpAction, tutorExampleAction, wordLessonAction } from "../actions";
 import { Visual } from "@/components/kids/Visual";
@@ -238,6 +240,15 @@ export function QuestionCard(props: Props) {
     if (index + 1 < total) keepHintNote(tabStore(), sessionId, index + 1, false);
     else dropHintNote(tabStore(), sessionId);
   };
+  // The way of explaining a lesson showed last before this try; the answer takes it along, so that
+  // no way is held to have failed that the child was not on (way-that-failed.ts).
+  const way = useRef<{ first: Way; now: Way } | null>(null);
+  const lessonOpened = (first?: Way) => (way.current = first ? { first, now: first } : null);
+  const onWay = (second: boolean) => {
+    if (!way.current) return;
+    const { first } = way.current;
+    way.current.now = !second ? first : first === "lesson" ? "second_way" : "lesson";
+  };
   const lessonSend = useSend();
   const loadingLesson = lessonSend.pending;
   const router = useRouter();
@@ -277,22 +288,26 @@ export function QuestionCard(props: Props) {
     openedFrom.current = document.activeElement;
     lessonSend.send(async () => {
       const ex = await tutorExampleAction(sessionId);
-      if (ex) setLesson({ heading: m.tutorUi.example, ...ex });
+      if (!ex) return;
+      lessonOpened(ex.way);
+      setLesson({ heading: m.tutorUi.example, ...ex });
     });
   }
   function showWordLesson() {
     openedFrom.current = document.activeElement;
     lessonSend.send(async () => {
       const found = await wordLessonAction(sessionId);
-      if (found) setWordLesson(found);
-      else setHasWordLesson(false);
+      if (!found) return setHasWordLesson(false);
+      lessonOpened(found.way);
+      setWordLesson(found);
     });
   }
   const opened = useRef(false);
   useEffect(() => {
     if (startWithTutor && !opened.current) {
       opened.current = true;
-      showExample();
+      if (hasWordLesson) showWordLesson();
+      else showExample();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only once, when the question appears
   }, [startWithTutor]);
@@ -330,6 +345,7 @@ export function QuestionCard(props: Props) {
 
   /** Stage 49a: show the next help step (a fresh try). */
   function openHelp(h: HelpView, twinLesson = false, tip: string | null = null) {
+    way.current = null;
     if (h.step === "twin") setHasWordLesson(twinLesson);
     setHelp(h);
     setStartTip(tip);
@@ -369,9 +385,13 @@ export function QuestionCard(props: Props) {
     setMessage(null);
     lessonSend.clear();
     const resend = lost;
+    const shown = way.current?.now;
     sending(async () => {
       if (help) {
-        handleHelp(await helpAction({ sessionId, index, step: help.step, answer, resend }), resend);
+        handleHelp(
+          await helpAction({ sessionId, index, step: help.step, answer, way: shown, resend }),
+          resend,
+        );
         return;
       }
       const r = await answerAction({
@@ -381,6 +401,7 @@ export function QuestionCard(props: Props) {
         timeTakenMs: shownAt.current === null ? undefined : performance.now() - shownAt.current,
         // Stage 49a: a hint opened (even if closed again) makes this answer "supported".
         hintShown: hintUsed.current,
+        way: shown,
         resend,
       });
       if (r.ok && r.help) {
@@ -876,7 +897,7 @@ export function QuestionCard(props: Props) {
                     ? h.twinRight
                     : done.outcome === "shown"
                       ? h.shown
-                      : h.twinWrong}
+                      : helpEndMessagesFor(props.language).stillNotRight}
               </span>
             </p>
             {!doneRight && (
@@ -996,6 +1017,7 @@ export function QuestionCard(props: Props) {
           ownChoices={choices}
           buddy={buddy}
           language={props.language}
+          onWay={onWay}
           onClose={(last) => {
             closeLesson();
             if (last) setFirstMove(look ? firstMoveIn(last) : last);
@@ -1006,11 +1028,17 @@ export function QuestionCard(props: Props) {
         <SubjectTutor
           lesson={{ ...wordLesson, subject: wordLesson.subject }}
           language={props.language}
+          onWay={onWay}
           onClose={closeLesson}
         />
       )}
       {wordLesson && !wordLesson.subject && (
-        <WordTutor lesson={wordLesson} language={props.language} onClose={closeLesson} />
+        <WordTutor
+          lesson={wordLesson}
+          language={props.language}
+          onWay={onWay}
+          onClose={closeLesson}
+        />
       )}
       {lesson && !lesson.handsOn && (
         <Tutor
@@ -1021,6 +1049,7 @@ export function QuestionCard(props: Props) {
           onesHeading={lesson.onesHeading}
           buddy={buddy}
           language={props.language}
+          onWay={onWay}
           onClose={closeLesson}
         />
       )}

@@ -169,6 +169,10 @@ describe.each(["en", "af"])("the end of a check-up (%s)", (language) => {
         // One calm sentence for every child, one lesson, and always a place to stop.
         expect(html).toContain(w.checkupThanks);
         expect(html).toContain(w.together);
+        // Whoever needs no lesson can go straight on to practice (third walk).
+        expect(html.indexOf('data-testid="practise-after"')).toBeGreaterThan(
+          html.indexOf(w.together),
+        );
         expect(html).toContain(sessionEndMessagesFor(language).stop);
       }
       const before = await answersAndRewards();

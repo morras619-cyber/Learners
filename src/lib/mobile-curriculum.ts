@@ -15,6 +15,7 @@
  */
 import { distinctTitles } from "@/components/kids/title";
 import { childTopicName } from "./topic-name";
+import { lessonFirstOffer } from "@/practice/lesson-first";
 import type { Db } from "@/db/client";
 import {
   learnerOptions,
@@ -193,6 +194,10 @@ export async function mobileTopic(
   const rests = await restsFor(db, learner, { topicId: topic.id }, allowDraftContent);
   const rested =
     rests && (await topicOffers(db, learner, topic.id, { allowDraftContent, ...rests }));
+  // "Show me first", as on the website's topic page.
+  const lessonFirst =
+    today.practice &&
+    (await lessonFirstOffer(db, learner, topic.id, { allowDraftContent, ...rests }));
   return {
     version: 1,
     topic: {
@@ -223,6 +228,7 @@ export async function mobileTopic(
         masteryTriedToday: offers.masteryTriedToday,
       },
     }),
+    ...(lessonFirst && { lessonFirst }),
     // Only when nothing else is left to practise here today (the website's own words).
     ...(today.resting && { resting: childProgressMessagesFor(learner.language).resting }),
     star: offers.star,

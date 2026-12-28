@@ -43,6 +43,7 @@ import { parentChildProgress, parentHome } from "@/lib/mobile-parent";
 import { childProgress as childOwnPage, learningProgress } from "@/practice/child-progress";
 import { TOP_LEVEL } from "@/practice/levels";
 import { computeMastery } from "@/practice/mastery";
+import { openRound } from "@/practice/open-round";
 import {
   practiceView,
   scriptedAnswer,
@@ -229,6 +230,14 @@ describe("the class of each answer", () => {
       heldObjectives,
     });
     if (typeof id !== "string") throw new Error("no round");
+    // Chance can draw the same question twice. Here it always does; opening the round, as the page
+    // and the phone do, puts another in its place (WP02).
+    const plan = (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as {
+      items: Prisma.InputJsonObject[];
+    };
+    plan.items[1] = { ...plan.items[0] };
+    await db.practiceSession.update({ where: { id }, data: { plan } });
+    expect(await openRound(db, f.childId, id)).toBe(true);
     expect(await tutorExample(db, f.childId, id)).not.toBeNull();
     for (const index of [0, 1, 2, 3]) {
       const answer = await scriptedAnswer(db, id, index, true);
@@ -451,6 +460,7 @@ describe("what is said", () => {
         const id = await startPractice(db, child, topic.id, o);
         if (typeof id !== "string") throw new Error("no round");
         for (let n = 1; n < 60; n++) {
+          await openRound(db, f.childId, id);
           const v = (await practiceView(db, f.childId, id))!;
           const at = ago(day, n);
           if (v.help) {

@@ -14,7 +14,12 @@ import { firstMoveFor, hasDraftLesson, ownQuestionSteps } from "@/practice/show-
 import { wordLessonOffered } from "@/practice/words/open";
 import { XP_DAILY_CAP } from "@/practice/xp";
 import { KidsPage } from "../../KidsPage";
-import { startPracticeAction, startPuzzlesAction, startQuickAction } from "../actions";
+import {
+  startLookAgainAction,
+  startPracticeAction,
+  startPuzzlesAction,
+  startQuickAction,
+} from "../actions";
 import { restedOpts } from "../rested-opts";
 import { practiseAgainAfterGameAction } from "../../world/pizza/actions";
 import { QuestionCard } from "./QuestionCard";
@@ -33,12 +38,15 @@ import { messagesFor, type Messages } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
 import { gradeGroup } from "@/lib/grade-group";
 import { journeyMessagesFor } from "@/i18n/journey";
+import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
+import { opensWithLesson } from "@/practice/lesson-first";
+import { roundWords } from "@/practice/look-again";
 import { roundEnding } from "@/practice/round-ending";
-import { mendRound } from "@/practice/mend-round";
+import { openRound } from "@/practice/open-round";
 import { topicsWorkedOn } from "@/practice/session-end";
 import { improvedIn } from "@/evidence/child";
 import { ownPracticeToday, waitsToday } from "@/practice/todays-holds";
@@ -67,7 +75,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   const waits = await waitsToday(getLearnerDb(), learner, sessionId);
   if (waits) redirect(`/kids/topics/${waits}?resting=1`);
   // Only this child's own sessions; anything else is "not found".
-  await mendRound(getLearnerDb(), learner.id, sessionId);
+  await openRound(getLearnerDb(), learner.id, sessionId);
   const view = await practiceView(getLearnerDb(), learner.id, sessionId);
   if (!view) notFound();
   // Opened again on the second question: the first one's steps teach how, as they did before.
@@ -95,6 +103,8 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     view.startWithTutor &&
     (!getConfig().intelligentHome ||
       (await hasDraftLesson(getLearnerDb(), learner.id, sessionId, lessons)));
+  // "Show me first" on the topic's page: the child asked for the lesson.
+  const lessonFirst = await opensWithLesson(getLearnerDb(), learner.id, sessionId);
   const wordLesson =
     !!view.current &&
     (await wordLessonOffered(getLearnerDb(), learner.id, sessionId, {
@@ -118,25 +128,29 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Quick and memory challenges can mix topics: they belong to the subject.
   const mixed = activity === "quick" || activity === "memory";
   const subjectHref = `/kids/subjects/${view.topic.subject.code}`;
-  const passed =
-    activity === "mastery" && view.passMark !== null && view.correctCount >= view.passMark;
+  // A challenge that lost questions on the way is not the whole one: no star, and no "not yet".
+  const wholeMastery = activity === "mastery" && !view.shorter;
+  const passed = wholeMastery && view.passMark !== null && view.correctCount >= view.passMark;
+  const lengthNote = roundLengthLine(learner.language, {
+    ...view,
+    completed: view.completed && !view.help,
+  });
   // Fewer than half right: "Good try!", how many were answered, and no celebration.
   const short = underHalf(view.correctCount, view.total);
   const j = journeyMessagesFor(learner.language);
-  const finishTitle =
-    activity === "mastery"
-      ? passed
-        ? a.masteryPassed
-        : a.masteryNotYet
-      : activity === "memory"
-        ? a.memoryDone(view.correctCount)
-        : activity === "puzzle"
-          ? a.puzzlesDone
-          : short
-            ? j.goodTry
-            : t.greatWork;
+  const finishTitle = wholeMastery
+    ? passed
+      ? a.masteryPassed
+      : a.masteryNotYet
+    : activity === "memory"
+      ? a.memoryDone(view.correctCount)
+      : activity === "puzzle"
+        ? a.puzzlesDone
+        : short
+          ? j.goodTry
+          : t.greatWork;
   const score = short ? j.answered(view.total) : t.youGot(view.correctCount, view.total);
-  const celebrate = !short && (activity !== "mastery" || passed);
+  const celebrate = !short && (!wholeMastery || passed);
   // #98: "again" only where something is left today, without what the child stopped.
   const left =
     !view.current && !mixed
@@ -208,14 +222,22 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       },
       { allowDraftContent: getConfig().allowDraftContent },
     )) === "choose";
+  // Personal, in one line each: what the child did alone, and which lesson may help next.
+  const words = done
+    ? await roundWords(getLearnerDb(), learner, view.sessionId, {
+        allowDraftContent: getConfig().allowDraftContent,
+      })
+    : null;
   // #117: "getting better" only where the one reader of evidence says so (the phone does the same).
   const better = done && (await improvedIn(getLearnerDb(), learner.id, view.sessionId)).length > 0;
   const finishLines = [
+    ...(lengthNote ? [lengthNote] : []),
     ...(better ? [end.better] : []),
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
       ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
       : []),
+    ...(words?.managed ? [end.managed(words.managed)] : []),
     // LE1.09: the new experience has no XP line at all, so no line about its limit either.
     ...(view.xpEarned > 0 || sketch ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
   ];
@@ -286,6 +308,16 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           </Link>
         </div>
       )}
+      {words?.again && (
+        <form
+          action={startLookAgainAction.bind(null, view.sessionId)}
+          data-testid="look-again"
+          className={sk.quietLinks}
+        >
+          <p className="text-lg font-semibold text-zinc-700">{end.mayHelp}</p>
+          <button type="submit">{end.lookAgain(words.again)}</button>
+        </form>
+      )}
       {done ? (
         // Calm: stopping and at most one other: the planner's step, else this round again, else the
         // subject. The cross at the top still leads to the topic or subject.
@@ -334,7 +366,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       level={view.current.level}
       buddy={buddy}
       language={learner.language}
-      startWithTutor={startWithTutor}
+      startWithTutor={startWithTutor || lessonFirst}
       firstMove={firstMove}
       noHints={view.noHints}
       grade={learner.gradeNumber}
@@ -360,6 +392,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       {activityName}
     </p>
   );
+  const lengthLine = view.current && lengthNote && (
+    <p data-testid="round-length" className="text-center text-lg font-semibold text-zinc-700">
+      {lengthNote}
+    </p>
+  );
   if (sketch)
     return (
       <SketchPage calm grades={grades}>
@@ -380,6 +417,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                   {[activityName, topic?.subject.name].filter(Boolean).join(", ")}
                 </h1>
               )}
+              {lengthLine}
               {question ? (
                 <Visit index={view.index}>{question}</Visit>
               ) : (
@@ -427,6 +465,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         />
         {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
         {activityLabel}
+        {lengthLine}
         {question ?? (
           <FinishCard
             title={finishTitle}

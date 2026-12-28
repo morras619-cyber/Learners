@@ -30,6 +30,8 @@ export type AskedItem = {
 type Plan = {
   screens?: number;
   items?: AskedItem[];
+  /** A round: how many questions were taken out since it was made (session.ts, practiceView). */
+  leftOut?: number;
   pending?: { index: number; twin?: AskedItem };
 };
 
@@ -83,6 +85,10 @@ export async function takeOut(
     const next = {
       ...plan,
       items: [...items.slice(0, answered), ...left],
+      ...(work === "session" &&
+        left.length < later.length && {
+          leftOut: (plan.leftOut ?? 0) + later.length - left.length,
+        }),
       ...(closesHelp && { pending: undefined }),
       ...(swaps && left.length > 0 && { screens: screenOf(plan) + 1 }),
     };

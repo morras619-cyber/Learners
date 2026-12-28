@@ -76,6 +76,9 @@ function solve(prompt: string, choices: string[]): string {
   throw new Error(`Unexpected question: ${prompt}`);
 }
 
+/** An example, or, where none is safe, the first steps of the child's own question (show-me-how.ts). */
+const LESSON = { en: /(An example|Your question):/, af: /('n Voorbeeld|Jou vraag):/ };
+
 test("a Grade 4 child practises multiplication and earns XP", async ({ page }) => {
   await signUpConfirmedParent(page, uniqueEmail("practice"));
   await addChild(page, "Sipho", "4", "2580");
@@ -107,7 +110,7 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   // First time on this topic: the teacher opens with a worked example, step by step.
   const tutor = page.getByRole("dialog", { name: "Let's learn!" });
   await expect(tutor).toBeVisible();
-  await expect(tutor).toContainText("An example:");
+  await expect(tutor).toContainText(LESSON.en);
   await expect(tutor.getByTestId("tutor-step")).toHaveText(/^Step 1 of \d+$/);
   const firstSay = await tutor.getByTestId("tutor-says").innerText();
   await tutor.getByRole("button", { name: /Next/ }).click();
@@ -117,7 +120,10 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   const onward = tutor.getByTestId("act-show-me").or(tutor.getByRole("button", { name: /Next/ }));
   while (!(await tutor.getByRole("button", { name: "I'm ready!" }).isVisible())) {
     await onward.click();
-    await expect(tutor.getByTestId("act-show-me").and(page.locator(":disabled"))).toHaveCount(0);
+    // Grey while the picture counts by itself, 0.42 s a jump: twelve jumps take over five seconds.
+    await expect(tutor.getByTestId("act-show-me").and(page.locator(":disabled"))).toHaveCount(0, {
+      timeout: 15_000,
+    });
   }
   await tutor.getByRole("button", { name: "I'm ready!" }).click();
   await expect(tutor).toBeHidden();
@@ -128,7 +134,7 @@ test("a Grade 4 child practises multiplication and earns XP", async ({ page }) =
   // "Show me how" explains a similar question with different numbers (checked in session.db.test).
   await page.getByRole("button", { name: "Show me how" }).click();
   await expect(tutor).toBeVisible();
-  await expect(tutor).toContainText("An example:");
+  await expect(tutor).toContainText(LESSON.en);
   await tutor.getByRole("button", { name: "Close" }).click();
   await expect(tutor).toBeHidden();
 
@@ -281,7 +287,7 @@ test("a child who learns in Afrikaans sees Afrikaans screens, questions and tuto
   // The tutor opens with an example, in Afrikaans.
   const tutor = page.getByRole("dialog", { name: "Kom ons leer!" });
   await expect(tutor).toBeVisible();
-  await expect(tutor).toContainText("'n Voorbeeld:");
+  await expect(tutor).toContainText(LESSON.af);
   await expect(tutor.getByTestId("tutor-step")).toHaveText(/^Stap 1 van \d+$/);
   await tutor.getByRole("button", { name: "Maak toe" }).click();
 

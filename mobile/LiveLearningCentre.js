@@ -169,13 +169,15 @@ export default function LiveLearningCentre({
     </Pressable>
   );
   const subjects = (data?.subjects || []).map((x) => ({ ...x, names: [x.name, x.name] }));
-  const start = async () => {
+  const start = async (lessonFirst = false) => {
     if (startLock.current || !data?.activities?.practice) return;
     startLock.current = true;
     setStarting(true);
     setStartError(false);
     try {
-      const round = await api.startPractice(token, topic);
+      const round = await (lessonFirst
+        ? api.startWithLesson(token, topic)
+        : api.startPractice(token, topic));
       if (round.version !== 1 || typeof round.sessionId !== "string")
         throw Error("invalid_response");
       openSession(round.sessionId, subject, round.resumed === false);
@@ -587,7 +589,7 @@ export default function LiveLearningCentre({
                   <Pressable
                     accessibilityRole="button"
                     disabled={starting}
-                    onPress={start}
+                    onPress={() => start()}
                     style={s.button}
                   >
                     <Text style={s.label}>
@@ -596,6 +598,27 @@ export default function LiveLearningCentre({
                         : t("Start practice", "Begin oefening")}
                     </Text>
                   </Pressable>
+                )}
+                {/* The child may want the lesson first; the line only where it is likely to help. */}
+                {data.activities?.practice && data.lessonFirst && (
+                  <>
+                    {data.lessonFirst.advised === true && (
+                      <Text style={s.body}>
+                        {t("Want to see how it works first?", "Wil jy eers sien hoe dit werk?")}
+                      </Text>
+                    )}
+                    <Pressable
+                      accessibilityRole="button"
+                      disabled={starting}
+                      onPress={() => start(true)}
+                      style={s.row}
+                    >
+                      <Text style={[s.label, { flex: 1, textAlign: "left" }]}>
+                        {t("Show me first", "Wys my eers")}
+                      </Text>
+                      <Ionicons name="chevron-forward" size={20} color={WRAGGIES.teal} />
+                    </Pressable>
+                  </>
                 )}
                 {masteryState(data) === "ready" && (
                   <ChallengeCard

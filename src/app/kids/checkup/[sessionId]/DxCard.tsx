@@ -7,6 +7,7 @@ import { ExplainFirst } from "@/components/kids/ExplainFirst";
 import { intoView, startHere, useNewQuestion } from "@/components/kids/into-view";
 import { playRight, playTryAgain } from "@/components/kids/sounds";
 import { workedSteps } from "@/components/kids/worked-steps";
+import { helpEndMessagesFor } from "@/i18n/help-end";
 import { messagesFor } from "@/i18n";
 import { kindEndMessagesFor } from "@/i18n/kind-end";
 import { questionCalmFor } from "@/i18n/question-calm";
@@ -760,7 +761,7 @@ export function DxCard({
                     ? h.twinRight
                     : helpDone.outcome === "shown"
                       ? h.shown
-                      : h.twinWrong}
+                      : helpEndMessagesFor(language).stillNotRight}
               </span>
             </p>
             {!helpRight && (

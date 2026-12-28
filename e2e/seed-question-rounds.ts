@@ -1,7 +1,9 @@
 /**
  * For the browser tests only: rounds for a made-up child whose questions are chosen by kind, each
  * with the longest answers the question bank has for the child's grade and language, so the screens
- * are looked at when they are fullest. One round of five (the same question) per kind. A kind is a
+ * are looked at when they are fullest. One round of five per kind: a question made by code five times
+ * (opening the round gives the repeats new numbers), or the fullest one from the question files and
+ * then four others of its kind, because the app never asks the same one twice. A kind is a
  * maths template ("order-numbers") or a tap format ("choose_one"); "fullest" stands for the kinds
  * with the longest answers and the longest words, and one of every tap format; "typed" for the
  * three longest questions answered on the number pad, "pictures" for picture answers. A kind the grade
@@ -110,7 +112,13 @@ async function main() {
     if (chosen.length === 0) throw new Error("None of these kinds for this grade.");
     const rounds: Round[] = [];
     for (const { kind, q, v } of chosen) {
-      const five = Array.from({ length: 5 }, () => q);
+      const near = (x: PracticeQuestion) => (x.objective.topicId === q.objective.topicId ? 0 : 1);
+      const others = inBank
+        .filter((x) => x.tap && x.kind === kind && x.q.id !== q.id)
+        .map((x) => x.q)
+        .sort((a, b) => near(a) - near(b));
+      const five =
+        q.source === "authored" ? [q, ...others.slice(0, 4)] : Array.from({ length: 5 }, () => q);
       const id = await createSession(db, child, q.objective.topicId, five, {
         size: five.length,
         activity: activity as Parameters<typeof createSession>[4]["activity"],
@@ -121,9 +129,10 @@ async function main() {
       const s = await db.practiceSession.findUniqueOrThrow({ where: { id: id! } });
       const plan = s.plan as unknown as { items: object[]; firstTime: boolean };
       plan.firstTime = !!process.env.FIRST_TIME; // else no example over the question
-      plan.items = plan.items.map((item) =>
-        q.source === "authored" ? { ...item, ...v } : { ...item, variants: LEVELS.map(() => v) },
-      );
+      plan.items = plan.items.map((item, i) => {
+        if (q.source !== "authored") return { ...item, variants: LEVELS.map(() => v) };
+        return i === 0 ? { ...item, ...v } : item;
+      });
       await db.practiceSession.update({
         where: { id: s.id },
         data: { plan: JSON.parse(JSON.stringify(plan)) },

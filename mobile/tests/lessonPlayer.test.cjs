@@ -594,6 +594,62 @@ test("in a real round: the lesson opens over the question, and its first move st
   await app.close();
 });
 
+test("the answer takes along the way that was open last: by hand, back again, or not known", async () => {
+  const words = [[{ say: "One way.", count: "Step 1 of 1" }], [{ say: "Other way.", count: "Step 1 of 1" }]];
+  const lesson = lessonOf([step(pic(PICTURES.jumps))], { ways: [[step(pic(PICTURES.jumps))], [step(pic(PICTURES.dots))]] });
+  const [more, back] = [EN.wordLesson.anotherWay, "Back to the first way"];
+  for (const [way, taps, expected] of [
+    ["lesson", 0, "lesson"], ["lesson", 1, "second_way"], ["lesson", 2, "lesson"],
+    ["second_way", 0, "second_way"], ["second_way", 1, "lesson"], [undefined, 1, undefined],
+  ]) for (const withWords of [false, true]) {
+    let sent;
+    const app = await open({
+      practice: async () => (withWords ? view(tapQuestion, { wordLesson: true }) : view(number)),
+      examplePractice: async () => ({
+        version: 1, prompt: "x", steps: [{ say: "Old words." }], ...(way && { way }),
+        ...(withWords ? { wordLesson: { ...wordLesson, ways: words } } : { lesson }),
+      }),
+      answerPractice: async (_token, _id, body) => ((sent = body), { version: 1, correct: true, correctAnswer: "7", workedStep: "", tutor: null, finished: false, help: null }),
+    });
+    if (withWords) await app.tap("Hint");
+    await app.tap("Show me how");
+    for (let i = 0; i < taps; i++) await app.tap([more, back][i]);
+    await app.tap("I'm ready");
+    if (withWords) await app.tap("snow");
+    else await app.type("Your answer", "7");
+    await app.tap("Check answer");
+    assert.equal(sent.way, expected, `${way} ${taps} ${withWords}`);
+    assert.equal("way" in sent, expected !== undefined);
+    await app.close();
+  }
+});
+
+test("only the plain steps in words: which way that was is not known, and nothing is told", async () => {
+  let sent;
+  const app = await open({
+    practice: async () => view(number),
+    examplePractice: async () => ({ version: 1, prompt: "x", steps: [{ say: "Old words." }], way: "second_way", lesson: { band: "young" } }),
+    answerPractice: async (_token, _id, body) => ((sent = body), { version: 1, correct: true, correctAnswer: "7", workedStep: "", tutor: null, finished: false, help: null }),
+  });
+  await app.tap("Show me how");
+  assert.ok(app.text().includes("Old words."));
+  await app.type("Your answer", "7");
+  await app.tap("Check answer");
+  assert.equal("way" in sent, false);
+  await app.close();
+});
+
+test("a shorter round: the phone says it while the round runs and at the end", async () => {
+  const lengthNote = "word:shorter today";
+  let app = await open({ practice: async () => ({ ...view(number), lengthNote }) });
+  assert.ok(app.text().includes(lengthNote));
+  await app.close();
+  app = await open({ practice: async () => ({ ...view(number), completed: true, current: null, activity: "mastery", total: 7, correctCount: 7, passMark: 7, shorter: true, lengthNote }) });
+  assert.ok(app.text().includes(lengthNote));
+  assert.doesNotMatch(app.text(), /Challenge done|tomorrow/i);
+  await app.close();
+});
+
 test("Android's back button closes the lesson, not the round, and gives no first move", async () => {
   const lesson = lessonOf([step(pic(PICTURES.jumps)), step(null, { say: "Start at 9." })]);
   const app = await open({
