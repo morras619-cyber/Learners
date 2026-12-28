@@ -667,8 +667,14 @@ export async function mobileExample(request: Request, ctx: Ctx) {
       shown && shown.handsOn
         ? phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language)
         : null;
-    const way = shown?.way ?? "lesson";
-    return mobileJson({ version: VERSION, ...example, way, ...(lesson && { lesson }) });
+    // Only with the lesson: the plain steps above need not be the way the lesson would begin with.
+    const way = lesson && shown?.way;
+    return mobileJson({
+      version: VERSION,
+      ...example,
+      ...(way && { way }),
+      ...(lesson && { lesson }),
+    });
   }
   const found = await openWordLesson(db, learner.id, sessionId, drafts());
   if (!found) return mobileJson({ error: "not_available" }, 404);

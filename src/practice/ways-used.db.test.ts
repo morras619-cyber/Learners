@@ -64,7 +64,7 @@ async function at(door: "website" | "phone") {
   };
   const doors: Record<typeof door, Door> = {
     website: {
-      open: async (id) => (await tutorExampleAction(id))!.way,
+      open: async (id) => (await tutorExampleAction(id))!.way!,
       answer: async (id, right, way) => {
         const answer = await scriptedAnswer(db, id, 0, right);
         expect(await answerAction({ sessionId: id, index: 0, answer, way })).toMatchObject({

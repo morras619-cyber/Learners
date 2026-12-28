@@ -514,8 +514,9 @@ export default function LivePractice({
   // The way of explaining a lesson showed last before this try; the answer takes it along, so that
   // no way is held to have failed that the child was not on.
   const way = useRef(null);
-  const lessonOpened = (data) => {
-    way.current = wayOpened(data);
+  // The plain steps in words are neither of the two ways, so then it is not known.
+  const lessonOpened = (data, played) => {
+    way.current = played ? wayOpened(data) : null;
   };
   const onWay = (second) => {
     way.current = wayChanged(way.current, second);
@@ -562,7 +563,7 @@ export default function LivePractice({
                 setExample(intro);
               }
               setExampleSeen(true);
-              lessonOpened(intro);
+              lessonOpened(intro, hands || words);
             }
           } catch (e) {
             // Some templates cannot produce a distinct example. The server explicitly
@@ -658,7 +659,7 @@ export default function LivePractice({
         setExample(data);
       }
       setExampleSeen(true);
-      lessonOpened(data);
+      lessonOpened(data, hands || words);
     });
   const closeLesson = (first) => {
     setLesson(null);

@@ -243,7 +243,7 @@ export function QuestionCard(props: Props) {
   // The way of explaining a lesson showed last before this try; the answer takes it along, so that
   // no way is held to have failed that the child was not on (way-that-failed.ts).
   const way = useRef<{ first: Way; now: Way } | null>(null);
-  const lessonOpened = (first: Way) => (way.current = { first, now: first });
+  const lessonOpened = (first?: Way) => (way.current = first ? { first, now: first } : null);
   const onWay = (second: boolean) => {
     if (!way.current) return;
     const { first } = way.current;

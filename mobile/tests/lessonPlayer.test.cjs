@@ -624,6 +624,21 @@ test("the answer takes along the way that was open last: by hand, back again, or
   }
 });
 
+test("only the plain steps in words: which way that was is not known, and nothing is told", async () => {
+  let sent;
+  const app = await open({
+    practice: async () => view(number),
+    examplePractice: async () => ({ version: 1, prompt: "x", steps: [{ say: "Old words." }], way: "second_way", lesson: { band: "young" } }),
+    answerPractice: async (_token, _id, body) => ((sent = body), { version: 1, correct: true, correctAnswer: "7", workedStep: "", tutor: null, finished: false, help: null }),
+  });
+  await app.tap("Show me how");
+  assert.ok(app.text().includes("Old words."));
+  await app.type("Your answer", "7");
+  await app.tap("Check answer");
+  assert.equal("way" in sent, false);
+  await app.close();
+});
+
 test("a shorter round: the phone says it while the round runs and at the end", async () => {
   const lengthNote = "word:shorter today";
   let app = await open({ practice: async () => ({ ...view(number), lengthNote }) });

@@ -217,8 +217,7 @@ describe("showMeHow", () => {
   it("where draft content is off, the lesson is exactly the one from before", async () => {
     const { child, id } = await orderRound(6);
     const now = await showMeHow(db, child.id, id, { drafts: false, rng: seededRng(9) });
-    const before = await tutorExample(db, child.id, id, seededRng(9));
-    expect(now).toEqual({ ...before, way: "lesson" });
+    expect(now).toEqual(await tutorExample(db, child.id, id, seededRng(9)));
     expect(now).not.toHaveProperty("another");
   });
 });

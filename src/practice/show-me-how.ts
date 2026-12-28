@@ -30,8 +30,11 @@ export type Example = {
   prompt: string;
   steps: Step[];
   another?: Step[];
-  /** Which way `steps` are; `another` is the other one. The screen sends back the one it showed last. */
-  way: Way;
+  /**
+   * Which way `steps` are; `another` is the other one. The screen sends back the one it showed last.
+   * Missing where draft content is off: there is only one way then.
+   */
+  way?: Way;
   /** Grades 1 to 3: the lesson says "ones", so the table heading must too. */
   onesHeading?: string;
   /** The child does the steps (draft, src/practice/how-to/act.ts). Without it: only looking. */
@@ -136,11 +139,10 @@ export async function showMeHow(
 ): Promise<Example | null> {
   const rng = opts.rng ?? Math.random;
   const example = await tutorExample(db, learnerId, sessionId, rng);
-  const old = example && { ...example, way: "lesson" as const };
-  if (!opts.drafts) return old;
+  if (!opts.drafts) return example;
   // Scoped by the child again: this query never trusts the one above.
   const draft = await draftFor(db, learnerId, sessionId, rng);
-  if (!draft) return old;
+  if (!draft) return example && { ...example, way: "lesson" };
   // Null can mean "no example of this kind differs from the answer", after the help was written
   // down. Then the child gets the lesson all the same; every other null stays null.
   if (!example && !draft.helped) return null;
