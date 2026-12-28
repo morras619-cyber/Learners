@@ -20,6 +20,15 @@ import { planReasons } from "@/learning/checkup-reasons";
 
 export const EXPORT_FORMAT_VERSION = 1;
 
+/** The stored rows are working notes: said in the file itself, so nobody reads them as a verdict. */
+const ABOUT_PROGRESS =
+  "The list 'progress' holds the working notes Wraggies stores for each part of a topic. They are " +
+  "not a conclusion about what your child can do. They count answers given without a hint or an " +
+  "example, but also answers given straight after an explanation, on easier numbers, or on a " +
+  "question seen before. So 'level' can look better than what your child can do alone, and " +
+  "'needsPractice: false' does not mean that a difficulty is over or that the work is remembered. " +
+  "'difficultyLevel' only says how hard the next questions start (1 to 3).";
+
 export async function exportChildData(db: Db, parentId: string, childId: string, now = new Date()) {
   const child = await getChild(db, parentId, childId);
   const id = child.id;
@@ -95,6 +104,9 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
             skill: { select: { code: true } },
             timeTakenMs: true,
             answeredAt: true,
+            // Which part of the topic it was on: without it the counts in "progress" cannot be
+            // followed back to the answers (#117).
+            objective: { select: { code: true } },
             // I3-0b: the teaching journey this answer belongs to (one owner per answer), if any.
             skillJourney: { select: { basis: true, mixUp: true, episode: true } },
             // Stage 49a: the tries after help that followed a wrong first answer.
@@ -322,6 +334,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       // answer?"), by question number. Codes from a fixed list; never free text.
       ...(x.kind === "checkup" && { reasonsChosen: planReasons(plan).reasons }),
     })),
+    aboutProgress: ABOUT_PROGRESS,
     progress: mastery,
     xp,
     /** Rewards only (cosmetic): never part of the learning record. */

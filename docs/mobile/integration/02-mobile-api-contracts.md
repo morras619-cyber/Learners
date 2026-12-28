@@ -113,7 +113,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 - Wrong first answer with help: `correctAnswer` and `workedStep` are `""`, `tutor` is `null`, and `help` is the open help step. The answer stays secret until help is finished.
 - `help.step: "again"`: `{step, ruledOut, hint, canShowExample, given}`: grey out the `ruledOut` choices, show `hint`, offer "Show me how" if `canShowExample`, then `POST help` with the new answer.
 - `help.step: "twin"`: `{step, first, twin}`: `first` explains the first question; `twin` is a similar question (same shape as `current`, `visualText` included) to try alone with `POST help` `step: "twin"`.
-- `finished: true` on the last question; `xp: {earned, reachedDailyCap}` comes once, with the reply that finished the round. `levelUp: true`: the child moved up a level (celebrate).
+- `finished: true` on the last question; `xp: {earned, reachedDailyCap}` comes once, with the reply that finished the round. `levelUp: true`: the round moved up a level (celebrate); always `false` with `INTELLIGENT_HOME` on. The questions then get harder without an announcement.
 
 **Help result** (`POST help`): `{version, outcome, explained, help, finished}`. `outcome` is `got_it`, `twin`, `explained`, `twin_right`, `twin_wrong` or `shown` (the child tapped "Show me the answer": send `{index, step, gaveUp: true}`). `explained` is `{correctAnswer, workedStep, tutor}` for the question just finished. Help tries never change the round's score, the level or XP; they are stored for the parent and the Learning Brain.
 

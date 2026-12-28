@@ -1462,8 +1462,8 @@ they are next relied on.
 
 ### FD-0102 · Fairer progress reports (WP01) on the existing preview, with conditions
 
-- Date: 27 December 2026 · Category: technical integration · Status: approved with conditions; carried out only when
-  pull request #149 says so.
+- Date: 27 December 2026 · Category: technical integration · Status: approved with conditions; carried out the same day
+  (pull request #149).
 - Source: the founder in the development chat; copied to issue #150.
 - Decision (exact): "I approve content version f3ab3abdeaf8b7be0f86068eb914b5807421a40a498db17c235af6f581354a8d for our
   existing permanent integration preview, subject to ChatGPT's final technical clearance and successful hosted
@@ -1488,3 +1488,21 @@ they are next relied on.
   `mobile/wraggies-dashboard-baseline.json`. The earlier phone home and its artwork are untouched and still protected;
   the phone uses them when the switch is off.
 - Not included: switching on anything new, a new environment, or a change to the Brain or the content version.
+
+### FD-0104 · Improvement recognised fairly at the end of a round (WP01), on the existing preview
+
+- Date: 28 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
+  that carries this entry is merged and #117 says so.
+- Source: the founder in the development chat; copied to #117. Technical clearance: #117, comment 8143171348, for
+  `cb32eceb0e2b55140da5d9a060a48100ef9baabc`.
+- Decision (exact): "I approve the English and Afrikaans wording and the exact content fingerprint:
+  7d99750def399a000492503538e68fb3adf3795e2f4d2f0725088558bf1ae932. Proceed with the standard pre-merge checks,
+  recovery point, protected integration merge and shared preview deployment."
+- The wording: "Some of this was tricky for you before. You are getting better at it on your own!" and "Van hierdie werk
+  was vroeër vir jou moeilik. Jy word op jou eie al beter daarmee!" The founder's approval is not a first-language
+  review; that review is still open.
+- Also decided (28 December): nothing announces that the next question is harder; questions still get harder as before.
+  Improvement on the same day counts. It never means mastered, remembered or done with help.
+- Still open: WP03 (#38), WP05 (#51), the test-readiness policy, and every release blocker. The wider WP01 study is not
+  opened again without a confirmed material defect.
+- Not authorised: a production release, more spending, or protected Brain functionality.

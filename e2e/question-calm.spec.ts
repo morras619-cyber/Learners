@@ -641,3 +641,21 @@ test("Grade 2: a new topic starts with the question unless there is a real lesso
   await expect(main.getByText("Sums", { exact: true }).first()).toBeAttached();
   await expect(main.getByText(/context-free|reliably/i)).toHaveCount(0);
 });
+
+test("two right in a row: the questions get harder without a word about it (#117)", async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  const [round] = rounds(await childOf(page, 4), "round", "divide-remainder");
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openRound(page, round);
+  for (const last of [false, true]) {
+    await seen(page, "choices")
+      .getByRole("button")
+      .nth(Number(stored(round).next!.right))
+      .click();
+    await expect(page.locator('[data-result="right"]')).toBeVisible();
+    await expect(page.getByText(/level|harder/i).filter({ visible: true })).toHaveCount(0);
+    if (!last) await button(page, "Next").click();
+  }
+});

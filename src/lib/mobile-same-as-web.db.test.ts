@@ -51,6 +51,7 @@ import { formsFor } from "@/homework/forms";
 import { homeworkOpenFor } from "@/i18n/homework-open";
 import { homeworkMessagesFor } from "@/i18n/homework";
 import { homeworkKindsFor } from "@/i18n/homework-kinds";
+import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { REFERRED_SKILL, referredJourney } from "@/learning/planner/__fixtures__/referred";
 import * as tutor from "@/learning/tutor";
 import { addDays, createEvent, todayInSA } from "@/lib/calendar";
@@ -61,7 +62,14 @@ import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
 import { seededRng } from "@/practice/numbers";
-import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
+import {
+  createSession,
+  practiceView,
+  scriptedAnswer,
+  startPractice,
+  submitAnswer,
+  submitHelp,
+} from "@/practice/session";
 
 const db = testDb();
 state.db = db;
@@ -505,6 +513,60 @@ describe("the end of a round on the phone", () => {
       expect(end.next.step).toEqual({ kind: "checkup", topicId: b.id, resume: false });
     },
     120_000,
+  );
+
+  it.each(["en", "af"] as const)(
+    "says 'getting better' in the same words, only after the child's own answers (%s)",
+    async (language) => {
+      const kid = await child(4, language);
+      const question = await db.question.findFirstOrThrow({
+        where: { templateKey: "divide-remainder", objective: { topic: { code: "G4-T2-02" } } },
+        include: {
+          objective: {
+            select: { topicId: true, status: true, topic: { select: { status: true } } },
+          },
+        },
+      });
+      const { better } = sessionEndMessagesFor(language);
+      const now = Date.now();
+      const play = async (daysAgo: number, right: (i: number) => boolean) => {
+        const when = (i: number) => new Date(now - daysAgo * 86_400_000 + i * 1000);
+        const id = (await createSession(db, kid.learner, question.objective.topicId, [question], {
+          ...opts,
+          now: when(0),
+          size: 10,
+          activity: "round",
+        }))!;
+        for (let i = 0; i < 10; i++) {
+          const answer = await scriptedAnswer(db, id, i, right(i));
+          await submitAnswer(db, kid.id, { sessionId: id, index: i, answer }, when(i));
+        }
+        // Help on a wrong last answer comes before the end of the round.
+        const { help } = (await practiceView(db, kid.id, id))!;
+        if (help)
+          await submitHelp(db, kid.id, { sessionId: id, index: 9, step: help.step, gaveUp: true });
+        played.push(id);
+        return says(id);
+      };
+      const played: string[] = [];
+      const says = async (id: string) => {
+        const { end } = await view(kid, id);
+        const web = words(await renderPage(PracticePage(at({ sessionId: id }) as never)));
+        expect(web.includes(better)).toBe(end.lines.includes(better));
+        // Never that the child moved up, mastered it or remembers it.
+        expect(end.lines.join(" ")).not.toMatch(/level|vlak|master|bemeester|remember|onthou/i);
+        return end.lines.includes(better);
+      };
+      expect(await play(9, () => false)).toBe(false);
+      expect(await play(6, () => false)).toBe(false);
+      // Nine right, straight after an explanation: a good round, and nothing more is claimed.
+      expect(await play(3, (i) => i > 0)).toBe(false);
+      expect(await play(1, () => true)).toBe(true);
+      // A bad round afterwards says nothing of its own, and takes nothing from the older one.
+      expect(await play(0.5, () => false)).toBe(false);
+      expect(await says(played[3])).toBe(true);
+    },
+    180_000,
   );
 
   it("only at the end, only for this child, and at most a stop when suggestions are off", async () => {

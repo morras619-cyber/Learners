@@ -82,6 +82,16 @@ describe("downloading a child's data", () => {
     const tries = data.practiceSessions[0].attempts.flatMap((a) => a.helpTries);
     expect(tries).toEqual([expect.objectContaining({ gaveUp: true, answerGiven: "" })]);
     expect(data.progress.length).toBeGreaterThan(0);
+    // The stored rows are working notes, and the file says so. Each answer names its part of the
+    // topic, so the counts can be followed back to the answers (#117).
+    expect(data.aboutProgress).toContain("not a conclusion about what your child can do");
+    const answers = data.practiceSessions[0].attempts.filter(
+      (a) => !a.hintShown && !a.exampleShown,
+    );
+    for (const p of data.progress)
+      expect(answers.filter((a) => a.objective.code === p.objective.code)).toHaveLength(
+        p.attemptsCount,
+      );
     expect(data.xp.length).toBeGreaterThan(0);
     expect(data.logIns).toHaveLength(1);
     expect(data.linkedPhones).toEqual([]);
