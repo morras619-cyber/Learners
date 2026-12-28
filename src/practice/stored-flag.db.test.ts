@@ -178,6 +178,18 @@ describe("improvement that is real is said, and no more than it is", () => {
     expect(await difficultiesEndedBy(db, t.childId, last)).toEqual([]);
   });
 
+  it("nor answers whose question was found wrong later: they are withdrawn", async () => {
+    const t = await sameDay();
+    const last = t.ids[2];
+    for (const x of await db.attempt.findMany({ where: { practiceSessionId: last } })) {
+      const shown = { ...(x.shown as object), authoredKey: "NST-G5-T4-03-04-Q1" };
+      await db.attempt.update({ where: { id: x.id }, data: { shown, questionId: null } });
+    }
+    const evidence = (await evidenceOf(db, t.childId)).filter((x) => x.session === last);
+    expect(evidence.every((x) => x.withdrawn)).toBe(true);
+    expect(await difficultiesEndedBy(db, t.childId, last)).toEqual([]);
+  });
+
   it("a wrong last answer: said once when the round is marked, and help after it adds nothing", async () => {
     home(true);
     const t = await setup();
