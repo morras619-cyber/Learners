@@ -101,12 +101,14 @@ it("after a wrong answer the drawn lesson starts with its second way, not when o
   for (const { id } of out) {
     const open = () =>
       openWordLesson(db, child.id, id, { drafts: true, pictures: true, rng: seededRng(4) });
-    const first = (await open())!.subject!;
+    const lesson = (await open())!;
+    const first = lesson.subject!;
     expect((await open())!.subject!.steps).toEqual(first.steps);
     await submitAnswer(db, child.id, {
       sessionId: id,
       index: 0,
       answer: await scriptedAnswer(db, id, 0, false),
+      way: lesson.way, // as the screen says it
     });
     const after = (await open())?.subject;
     // Every question here starts its own day: what failed is carried over to later rounds.
