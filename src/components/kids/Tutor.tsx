@@ -373,6 +373,7 @@ export function Tutor({
   onesHeading,
   buddy,
   language,
+  onWay,
   onClose,
 }: {
   /** "An example" or "Your question". */
@@ -385,6 +386,8 @@ export function Tutor({
   /** Table heading for ones when the lesson says "ones" (Grades 1 to 3); else the usual one. */
   onesHeading?: string;
   buddy: TutorBuddy;
+  /** The child changed to the other way of explaining (true), or back (false). */
+  onWay?: (second: boolean) => void;
   onClose: () => void;
 }) {
   const m = messagesFor(language);
@@ -506,7 +509,8 @@ export function Tutor({
             <button
               type="button"
               onClick={() => {
-                setSecond((x) => !x);
+                onWay?.(!second);
+                setSecond(!second);
                 setI(0);
                 setRound((r) => r + 1);
               }}

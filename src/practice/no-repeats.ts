@@ -217,6 +217,8 @@ type Plan = {
   pending?: unknown;
   /** Questions whose lesson was opened before the answer: the child has seen those. */
   exampleBefore?: number[];
+  /** How many questions were taken out since the round was made (session.ts, practiceView). */
+  leftOut?: number;
 };
 
 /** Makes new questions for the kinds in this plan; the settings are read once. */
@@ -300,6 +302,7 @@ export async function freshRound(
     ends = answered > 0 && items.length <= answered;
   }
   if (!moved && JSON.stringify(items) === JSON.stringify(plan.items)) return false;
+  const leftOut = (plan.leftOut ?? 0) + plan.items.length - items.length;
   const r = await db.practiceSession.updateMany({
     // Only if nothing else changed the round in the meantime (as in session.ts).
     where: {
@@ -309,7 +312,10 @@ export async function freshRound(
       plan: { equals: s.plan as Prisma.InputJsonValue },
       attempts: { none: { questionIndex: { gte: answered } } },
     },
-    data: { plan: stored({ ...plan, items }), ...(ends && { completedAt: new Date() }) },
+    data: {
+      plan: stored({ ...plan, items, ...(leftOut > 0 && { leftOut }) }),
+      ...(ends && { completedAt: new Date() }),
+    },
   });
   return r.count === 1;
 }

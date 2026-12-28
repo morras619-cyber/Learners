@@ -35,6 +35,10 @@ test("the end says what happened: a mastery challenge not passed is never called
   assert.deepEqual([0, 4, 5, 10].map((n) => celebrates(round(n))), [false, false, true, true]);
   assert.equal(celebrates(round(8, { activity: "mastery", passMark: 9 })), false);
   assert.equal(celebrates(round(9, { activity: "mastery", passMark: 9 })), true);
+  // A challenge that became shorter is never "done" and never "not yet": the server's line says it.
+  const shorter = { ...round(7, { activity: "mastery", passMark: 7 }), total: 7, shorter: true };
+  assert.equal(finishTitle(shorter, 0), null);
+  assert.equal(celebrates(shorter), true);
   assert.equal(isChallenge({ activity: "memory" }), true);
   assert.equal(isChallenge({ activity: "quick" }), false);
 });

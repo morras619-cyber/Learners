@@ -200,7 +200,7 @@ function Judge({ act, state, send, language }) {
   );
 }
 
-export default function WordLesson({ lesson: sent, buddy, lang = 0, onClose }) {
+export default function WordLesson({ lesson: sent, buddy, lang = 0, onWay, onClose }) {
   const { fontScale } = useWindowDimensions();
   const lesson = useMemo(() => playableWords(sent), [sent]);
   const [state, send] = useReducer((old, event) => afterWords(lesson, old, event), WORDS_START);
@@ -235,7 +235,10 @@ export default function WordLesson({ lesson: sent, buddy, lang = 0, onClose }) {
         <>
           {last && ready && lesson.ways.length > 1 && (
             <View style={s.row}>
-              <LessonButton label={way ? w.firstWay : w.anotherWay} onPress={() => send({ type: "otherWay" })} />
+              <LessonButton label={way ? w.firstWay : w.anotherWay} onPress={() => {
+                onWay?.(!way);
+                send({ type: "otherWay" });
+              }} />
             </View>
           )}
           <View style={s.row}>

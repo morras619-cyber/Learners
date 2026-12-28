@@ -62,6 +62,7 @@ import { describe as describeVisual } from "@/components/kids/Visual";
 import { childTopicName } from "./topic-name";
 import { messagesFor } from "@/i18n";
 import { journeyMessagesFor } from "@/i18n/journey";
+import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
@@ -114,6 +115,8 @@ const Answer = z
      * we do not know, so it counts as supported: never more independent than the evidence.
      */
     hintShown: z.boolean().default(true),
+    /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+    way: z.enum(["lesson", "second_way"]).optional(),
   })
   .strict();
 
@@ -123,6 +126,8 @@ const Help = z
     step: z.enum(["again", "twin"]),
     answer: z.string().max(50).optional(),
     gaveUp: z.boolean().optional(),
+    /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+    way: z.enum(["lesson", "second_way"]).optional(),
   })
   .strict()
   .refine((h) => h.gaveUp === true || h.answer !== undefined);
@@ -470,6 +475,8 @@ export async function mobilePracticeView(request: Request, ctx: Ctx) {
   return mobileJson({
     version: VERSION,
     ...view,
+    // As on the website: said while it runs and at the end, when questions were taken out.
+    lengthNote: roundLengthLine(language, { ...view, completed: view.completed && !view.help }),
     // The phone has only the old steps (see mobileExample): calm, they wait for a tap there too.
     // Unless the child asked for the lesson first.
     startWithTutor:
@@ -660,7 +667,8 @@ export async function mobileExample(request: Request, ctx: Ctx) {
       shown && shown.handsOn
         ? phoneLesson({ ...shown, handsOn: shown.handsOn }, learner.language)
         : null;
-    return mobileJson({ version: VERSION, ...example, ...(lesson && { lesson }) });
+    const way = shown?.way ?? "lesson";
+    return mobileJson({ version: VERSION, ...example, way, ...(lesson && { lesson }) });
   }
   const found = await openWordLesson(db, learner.id, sessionId, drafts());
   if (!found) return mobileJson({ error: "not_available" }, 404);
@@ -669,6 +677,7 @@ export async function mobileExample(request: Request, ctx: Ctx) {
     version: VERSION,
     prompt: found.prompt,
     steps: found.steps.map(({ say }) => ({ say })),
+    way: found.way,
     wordLesson,
   });
 }

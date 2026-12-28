@@ -20,7 +20,7 @@ import type { Rng } from "./numbers";
 import { safeMove } from "./safe-move";
 import { tutorExample } from "./session";
 import type { Step } from "./tutor";
-import { secondWayFirst, startsWithSecondWay } from "./way-that-failed";
+import { beginsWith, secondWayFirst, startsWithSecondWay, type Way } from "./way-that-failed";
 import { whyFor } from "./why";
 import { firstMoves, freshExample, stepsOf, type Shown } from "./why/example";
 
@@ -30,6 +30,8 @@ export type Example = {
   prompt: string;
   steps: Step[];
   another?: Step[];
+  /** Which way `steps` are; `another` is the other one. The screen sends back the one it showed last. */
+  way: Way;
   /** Grades 1 to 3: the lesson says "ones", so the table heading must too. */
   onesHeading?: string;
   /** The child does the steps (draft, src/practice/how-to/act.ts). Without it: only looking. */
@@ -134,10 +136,11 @@ export async function showMeHow(
 ): Promise<Example | null> {
   const rng = opts.rng ?? Math.random;
   const example = await tutorExample(db, learnerId, sessionId, rng);
-  if (!opts.drafts) return example;
+  const old = example && { ...example, way: "lesson" as const };
+  if (!opts.drafts) return old;
   // Scoped by the child again: this query never trusts the one above.
   const draft = await draftFor(db, learnerId, sessionId, rng);
-  if (!draft) return example;
+  if (!draft) return old;
   // Null can mean "no example of this kind differs from the answer", after the help was written
   // down. Then the child gets the lesson all the same; every other null stays null.
   if (!example && !draft.helped) return null;
@@ -146,12 +149,17 @@ export async function showMeHow(
   const lesson = draft.lesson && other ? secondWayFirst(draft.lesson) : draft.lesson;
   if (!lesson) {
     const same = draft.fresh();
-    return { ...same, handsOn: handsOn(same.steps, grade, !!same.another, answer, same.another) };
+    return {
+      ...same,
+      way: "lesson",
+      handsOn: handsOn(same.steps, grade, !!same.another, answer, same.another),
+    };
   }
   return {
     prompt: lesson.prompt,
     steps: lesson.steps,
     another: lesson.another,
+    way: beginsWith(lesson, other),
     handsOn: handsOn(lesson.steps, grade, true, answer, lesson.another),
     ...(grade <= 3 ? { onesHeading: h.onesLetter } : {}),
   };

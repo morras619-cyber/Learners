@@ -217,11 +217,17 @@ export async function masteryStars(db: Db, learnerId: string, topicIds: string[]
       completedAt: { not: null },
       questionCount: { gt: 0 },
     },
-    select: { topicId: true, questionCount: true, correctCount: true },
+    select: { id: true, topicId: true, questionCount: true, correctCount: true },
   });
-  return new Set(
-    rows.filter((r) => r.questionCount - r.correctCount <= MASTERY_MAX_WRONG).map((r) => r.topicId),
-  );
+  const passed = rows.filter((r) => r.questionCount - r.correctCount <= MASTERY_MAX_WRONG);
+  if (passed.length === 0) return new Set<string>();
+  // One that lost questions on the way is not the challenge the star is for (session.ts, `shorter`).
+  const shorter = await db.practiceSession.findMany({
+    where: { id: { in: passed.map((r) => r.id) }, plan: { path: ["leftOut"], gte: 1 } },
+    select: { id: true },
+  });
+  const short = new Set(shorter.map((r) => r.id));
+  return new Set(passed.filter((r) => !short.has(r.id)).map((r) => r.topicId));
 }
 
 /** The topic page: mastery challenge (offered, done today, star) and puzzles. */

@@ -42,6 +42,7 @@ import { difficultiesEndedBy } from "@/evidence/child";
 import { messagesFor } from "@/i18n";
 import { boardWordsFor } from "@/i18n/board-words";
 import { toLanguage, type Language } from "@/i18n/languages";
+import { wayKey, type Way } from "./way-that-failed";
 import { awardXp, XP_QUICK_CHALLENGE, XP_SESSION_COMPLETED, XP_WEAK_TOPIC_IMPROVED } from "./xp";
 import {
   firstHelpStep,
@@ -156,6 +157,10 @@ type Plan = {
    * Kept on the server, so clearing marks, restarting or changing device never erases it.
    */
   board?: Record<string, number>;
+  /** Which way of explaining was on the screen last before a try (way-that-failed.ts). */
+  ways?: Record<string, Way>;
+  /** Questions taken out since the round was made: nothing new was left, or one was withdrawn. */
+  leftOut?: number;
 };
 
 /** The question the child gets for this slot. */
@@ -671,6 +676,7 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
   const rightWithHelp = await db.helpTry.count({
     where: { attempt: { practiceSessionId: s.id }, isCorrect: true },
   });
+  const leftOut = plan.leftOut ?? 0;
   return {
     sessionId: s.id,
     topic: s.topic,
@@ -679,8 +685,18 @@ export async function practiceView(db: Db, learnerId: string, sessionId: string)
     noHints: !!plan.noHints,
     /** Started from the Pizza Shop: its check, or practice after a hard game. */
     fromGame: s.activity === "game_check" || !!plan.fromGame,
-    /** The challenge's pass mark (mastery challenge): at most one wrong. */
-    passMark: s.activity === "mastery" ? Math.max(1, plan.items.length - MASTERY_MAX_WRONG) : null,
+    /**
+     * The challenge's pass mark (mastery challenge): at most one wrong of the questions it was made
+     * with. Fewer were asked (`shorter`): the mark stays, and it is not a passed challenge.
+     */
+    passMark:
+      s.activity === "mastery"
+        ? Math.max(1, plan.items.length + leftOut - MASTERY_MAX_WRONG)
+        : null,
+    /** Questions were taken out since it was made, so it is shorter than it said. */
+    shorter: leftOut > 0,
+    /** The number of questions it was made with. */
+    planned: plan.items.length + leftOut,
     showsDraft: plan.showsDraft,
     total: plan.items.length,
     index,
@@ -944,6 +960,16 @@ export type HelpResult =
       reason: "not_found" | "already_answered" | "not_a_number" | "bad_choice" | "cannot_mark";
     };
 
+type HelpInput = {
+  sessionId: string;
+  index: number;
+  step: HelpStep;
+  answer?: string;
+  gaveUp?: boolean;
+  /** As in AnswerInput. */
+  way?: Way;
+};
+
 /**
  * A try after help, or "Show me the answer" (`gaveUp`). Checks the session is this child's
  * and that this help step is the one open. Stored in help_tries only: mastery, levels, the
@@ -952,7 +978,7 @@ export type HelpResult =
 export async function submitHelp(
   db: Db,
   learnerId: string,
-  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+  input: HelpInput,
   now = new Date(),
   rng: Rng = Math.random,
 ): Promise<HelpResult> {
@@ -962,7 +988,7 @@ export async function submitHelp(
 async function submitHelpOnce(
   db: Db,
   learnerId: string,
-  input: { sessionId: string; index: number; step: HelpStep; answer?: string; gaveUp?: boolean },
+  input: HelpInput,
   now: Date,
   rng: Rng,
 ): Promise<HelpResult> {
@@ -1003,6 +1029,9 @@ async function submitHelpOnce(
     if (twin) next = { index: p.index, step: "twin", ruledOut: [], twin };
   }
   const helpKind = helpBefore(question, p);
+  // Before the new question a word lesson opens without a record: that try is never the child's own.
+  if (input.way && (p.exampleShown || p.step === "twin"))
+    plan.ways = { ...plan.ways, [wayKey(p.index, p.step)]: input.way };
   plan.pending = next;
 
   try {
@@ -1088,6 +1117,8 @@ type AnswerInput = {
   timeTakenMs?: number;
   /** The child opened the question's hint before answering (Stage 49a). */
   hintShown?: boolean;
+  /** A lesson was open at this try: the way of explaining on its screen last. Missing: not known. */
+  way?: Way;
 };
 
 /** A fresh question from the same template, fair against the one just helped with. */
@@ -1209,6 +1240,8 @@ async function submitAnswerOnce(
   // A hint only counts as seen where there was one to open.
   const hintBefore = (!!input.hintShown && !!item.tap?.hint && !plan.noHints) || boardSteps > 0;
   const exampleBefore = !!plan.exampleBefore?.includes(input.index);
+  if (input.way && exampleBefore)
+    plan.ways = { ...plan.ways, [wayKey(input.index, "first")]: input.way };
   const { independent } = independence({ attempt: "first", hintBefore, exampleBefore });
 
   // Stage 49a: a wrong first answer opens help, then another try. The answer stays secret.

@@ -45,11 +45,14 @@ function BoardLine({ text, longest }: { text: string; longest: number }) {
 export function WordTutor({
   lesson,
   language,
+  onWay,
   onClose,
 }: {
   lesson: WordLessonView;
   /** The child's own language, for the buttons. The lesson is in the language of the question. */
   language: string;
+  /** The child changed to the other way of explaining (true), or back (false). */
+  onWay?: (second: boolean) => void;
   onClose: () => void;
 }) {
   const ui = messagesFor(language).tutorUi;
@@ -210,7 +213,8 @@ export function WordTutor({
             <button
               type="button"
               onClick={() => {
-                setSecond((x) => !x);
+                onWay?.(!second);
+                setSecond(!second);
                 go(0);
               }}
               className={`${BTN_QUIET} ${steps.length > 1 ? "" : "mt-auto"}`}

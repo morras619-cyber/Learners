@@ -68,6 +68,8 @@ type Props = {
   ownChoices?: string[];
   /** Not beside a question: there is no "Now you" at the end (LookTogether.tsx). */
   example?: boolean;
+  /** The child changed to the other way of explaining (true), or back (false). */
+  onWay?: (second: boolean) => void;
   /** `last`: the closing line, when the child went through the whole lesson. */
   onClose: (last?: string) => void;
 };
@@ -185,6 +187,7 @@ export function TutorDo(props: Props) {
     setRunning(false);
   }
   function restart(way: boolean) {
+    if (way !== second) props.onWay?.(way);
     setDone([]);
     go(0, way);
   }

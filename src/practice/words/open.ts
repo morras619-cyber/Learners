@@ -20,7 +20,7 @@ import { MAPS, subjectLessons } from "../subjects";
 import { ATTACHED } from "../subjects/attached";
 import type { SubjectLesson } from "../subjects/types";
 import { asWordSteps } from "../subjects/in-words";
-import { secondWayFirst, startsWithSecondWay } from "../way-that-failed";
+import { beginsWith, secondWayFirst, startsWithSecondWay, type Way } from "../way-that-failed";
 import { lessonsFor, wordLesson } from "./choose";
 import { wordKind, type Ask } from "./kinds";
 import type { Card, Judge, WordStep } from "./lesson";
@@ -64,6 +64,8 @@ export type WordLessonView = {
   steps: StepView[];
   another?: StepView[];
 };
+/** `way`: which way `steps` are; `another` is the other one (show-me-how.ts, Example). */
+export type OpenedWordLesson = WordLessonView & { way: Way };
 
 /** What the rules of kinds.ts need, from the question as this child has it. */
 function askOf(item: Item, subject: string, grade: number): Ask | null {
@@ -221,7 +223,7 @@ async function failedForThisKind(
 const drawnKind = (key: string | undefined) => (key ? ATTACHED[key]?.kind : undefined);
 
 /** A drawn subject lesson, with the same lesson in words beside it. */
-function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng): WordLessonView {
+function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng, way: Way): OpenedWordLesson {
   const { kind, prompt, steps, another } = lesson;
   const inWords = (list: SubjectLesson["steps"]) =>
     screenSteps(withBoard(asWordSteps(list, q.language), prompt, q), rng);
@@ -238,6 +240,7 @@ function drawnView(lesson: SubjectLesson, q: Ask, rng: Rng): WordLessonView {
       choices: q.options,
     },
     steps: inWords(steps),
+    way,
     ...(another && { another: inWords(another) }),
   };
 }
@@ -248,7 +251,7 @@ export async function openWordLesson(
   learnerId: string,
   sessionId: string,
   opts: { drafts: boolean; rng?: Rng; pictures?: boolean },
-): Promise<WordLessonView | null> {
+): Promise<OpenedWordLesson | null> {
   if (!opts.drafts) return null;
   const rng = opts.rng ?? Math.random;
   for (let tries = 0; tries < 5; tries++) {
@@ -261,13 +264,14 @@ export async function openWordLesson(
     const drawn = firstDrawn && other ? secondWayFirst(firstDrawn) : firstDrawn;
     const lesson = firstWords && other ? secondWayFirst(firstWords) : firstWords;
     if (!(await recordHelp(db, now))) continue; // the round changed meanwhile: look again
-    if (drawn) return drawnView(drawn, now.ask, rng);
+    if (drawn) return drawnView(drawn, now.ask, rng, beginsWith(drawn, other));
     if (!lesson) return null;
     return {
       language: now.ask.language,
       prompt: lesson.prompt,
       ...(lesson.kind === "clue" && { own: true as const }),
       steps: screenSteps(withBoard(lesson.steps, lesson.prompt, now.ask), rng),
+      way: beginsWith(lesson, other),
       ...(lesson.another && {
         another: screenSteps(withBoard(lesson.another, lesson.prompt, now.ask), rng),
       }),

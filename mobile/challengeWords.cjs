@@ -59,7 +59,8 @@ function masteryState(data) {
 function finishTitle(view, lang) {
   const w = CHALLENGES[lang ? 1 : 0];
   if (view?.activity === "memory") return w.memoryDone(view.correctCount);
-  if (view?.activity !== "mastery") return null;
+  // One that lost questions on the way is not the whole challenge: `lengthNote` says so instead.
+  if (view?.activity !== "mastery" || view.shorter) return null;
   return typeof view.passMark === "number" && view.correctCount >= view.passMark
     ? w.masteryPassed
     : w.masteryNotYet;
@@ -72,6 +73,7 @@ const roundNotYet = (view) => view?.total > 0 && view.correctCount * 2 < view.to
 const celebrates = (view) =>
   !roundNotYet(view) &&
   (view?.activity !== "mastery" ||
+    !!view.shorter ||
     (typeof view.passMark === "number" && view.correctCount >= view.passMark));
 
 const isChallenge = (view) => view?.activity === "memory" || view?.activity === "mastery";

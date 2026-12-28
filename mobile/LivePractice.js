@@ -14,7 +14,7 @@ import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
 const { allowsPracticeHelp, allowsPracticeTools } = require("./practiceDesk.cjs");
 const { CHALLENGES, finishTitle, roundNotYet, celebrates, isChallenge } = require("./challengeWords.cjs");
-const { answerFor, supported, optionWordHidden } = require("./livePractice.cjs");
+const { answerFor, supported, optionWordHidden, wayOpened, wayChanged } = require("./livePractice.cjs");
 const { readingLayout } = require("./readingPassage.cjs");
 const { playable, playableWords } = require("./sceneParts/lessonState.cjs");
 const { offeredStep, WORDS: TUTOR } = require("./tutorFlow.cjs");
@@ -427,6 +427,7 @@ function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
           (roundNotYet(view) && TUTOR[lang ? 1 : 0].goodTry) ||
           t("Well done! Round complete.", "Mooi so! Rondte voltooi.")}
       </Text>
+      {!!view.lengthNote && <Text style={s.body}>{view.lengthNote}</Text>}
       {(end?.lines || []).map((line) => (
         <Text key={line} style={s.body}>
           {line}
@@ -510,6 +511,15 @@ export default function LivePractice({
   const [reload, setReload] = useState(0);
   const [ready, setReady] = useState(false);
   const inFlight = useRef(false);
+  // The way of explaining a lesson showed last before this try; the answer takes it along, so that
+  // no way is held to have failed that the child was not on.
+  const way = useRef(null);
+  const lessonOpened = (data) => {
+    way.current = wayOpened(data);
+  };
+  const onWay = (second) => {
+    way.current = wayChanged(way.current, second);
+  };
   // Per question: was its hint opened? A question that is not in here is unknown, and unknown is told
   // to the server as "with a hint": an answer must never look more independent than we know.
   const hinted = useRef(new Map());
@@ -552,6 +562,7 @@ export default function LivePractice({
                 setExample(intro);
               }
               setExampleSeen(true);
+              lessonOpened(intro);
             }
           } catch (e) {
             // Some templates cannot produce a distinct example. The server explicitly
@@ -602,18 +613,21 @@ export default function LivePractice({
   const submit = (answer, hintShown, gaveUp = false) =>
     run(async () => {
       if (hintShown && !hinted.current.get(view.index)) throw Error("invalid_hint_state");
+      const shown = way.current && { way: way.current.now };
       const result = view.help
         ? await api.helpPractice(token, sessionId, {
             index: view.index,
             step: view.help.step,
-            ...(gaveUp ? { gaveUp: true } : { answer }),
+            ...(gaveUp ? { gaveUp: true } : { answer, ...shown }),
           })
         : await api.answerPractice(token, sessionId, {
             index: view.index,
             answer,
             hintShown: hinted.current.get(view.index) ?? true,
+            ...shown,
           });
       if (result.version !== 1) throw Error("invalid_response");
+      way.current = null;
       if (!result.help) unseen.current = view.index + 1;
       if (result.finished && !result.help) await forgetHints(sessionId);
       setExample(null);
@@ -644,6 +658,7 @@ export default function LivePractice({
         setExample(data);
       }
       setExampleSeen(true);
+      lessonOpened(data);
     });
   const closeLesson = (first) => {
     setLesson(null);
@@ -796,6 +811,7 @@ export default function LivePractice({
       )}
       {ready && (!view.completed || view.help) && (
         <>
+          {!!view.lengthNote && <Text style={s.lengthNote}>{view.lengthNote}</Text>}
           {view.noHints === false && !example && view.help?.step === "twin" && (
             <Explanation value={view.help.first}
               onSteps={(hands) => setLesson({ hands, own: view.current?.prompt })} />
@@ -895,13 +911,14 @@ export default function LivePractice({
       {lesson?.hands && (
         <HandsOnLesson lesson={lesson.hands} own={lesson.own || question?.prompt}
           ownPicture={lesson.own ? undefined : question} buddy={buddy} lang={lang}
-          onClose={closeLesson} />
+          onWay={lesson.own ? undefined : onWay} onClose={closeLesson} />
       )}
-      {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} lang={lang} onClose={closeLesson} />}
+      {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} lang={lang} onWay={onWay} onClose={closeLesson} />}
     </View>
   );
 }
 const s = StyleSheet.create({
+  lengthNote:{color:WRAGGIES.teal,fontSize:16,textAlign:"center",paddingHorizontal:12,fontFamily:"NunitoSans_700Bold"},
   guide:{minHeight:48,flexDirection:"row",alignItems:"center",gap:8},
   firstMove:{backgroundColor:"#FFF8E1",borderColor:"#FFC83D",borderWidth:1,borderRadius:16,padding:12},
   guideLabel:{color:WRAGGIES.teal,fontSize:18,fontFamily:"NunitoSans_700Bold"},

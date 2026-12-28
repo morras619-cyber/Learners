@@ -103,6 +103,8 @@ const AnswerInput = z.object({
   answer: z.string().max(50), // a number, a choice, tapped keys ("a,c", "a:1,b:2") or one spelled word
   timeTakenMs: z.number().min(0).max(86_400_000).optional(),
   hintShown: z.boolean().optional(),
+  /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+  way: z.enum(["lesson", "second_way"]).optional(),
   /** The last send was lost on the way: if it did arrive, give back what was recorded. */
   resend: z.boolean().optional(),
 });
@@ -201,6 +203,8 @@ const HelpInput = z.object({
   step: z.enum(["again", "twin"]),
   answer: z.string().max(50).optional(),
   gaveUp: z.boolean().optional(),
+  /** The way of explaining a lesson showed last before this try (way-that-failed.ts). */
+  way: z.enum(["lesson", "second_way"]).optional(),
   resend: z.boolean().optional(),
 });
 

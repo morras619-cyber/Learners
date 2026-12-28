@@ -11,6 +11,7 @@ import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Learner } from "@/diagnosis/checkup";
 import { ownAnswerIds } from "@/evidence/child";
+import { usable } from "@/evidence/corrections";
 import { restingTopics } from "@/exams/resting";
 import { kindNameFor } from "@/i18n/kind-names";
 import { heldObjectives } from "@/learning/planner/held-objectives";
@@ -29,7 +30,7 @@ type Kind = {
   wrong: number;
   /** A hint, the board or a lesson was used somewhere with this kind. */
   helped: boolean;
-  /** The answers about this kind. */
+  /** The answers counted in `right`. */
   ids: string[];
   last: Question;
   item: PlanItem;
@@ -81,12 +82,16 @@ async function kindsOf(db: Db, learner: Child, sessionId: string): Promise<Kind[
           id: true,
           questionIndex: true,
           isCorrect: true,
+          questionId: true,
+          shown: true,
+          answeredAt: true,
           hintShown: true,
           exampleShown: true,
           helpTries: { select: { help: true } },
           question: {
             select: {
               id: true,
+              authoredKey: true,
               objectiveId: true,
               objective: {
                 select: {
@@ -106,6 +111,9 @@ async function kindsOf(db: Db, learner: Child, sessionId: string): Promise<Kind[
   for (const a of s?.attempts ?? []) {
     const item = items[a.questionIndex];
     if (!item || !a.question) continue;
+    // The mark may not be used (#117): neither "you managed" nor "a lesson may help" rests on it.
+    // The child's score stays as it was given.
+    if (!usable(a, a.question).mark) continue;
     const subject = a.question.objective.topic.subject.code;
     const key = keyOf(item, subject, learner.gradeNumber);
     const name = key && !ASKING_ONLY.includes(key) && kindNameFor(key, learner.language ?? "en");
@@ -121,14 +129,16 @@ async function kindsOf(db: Db, learner: Child, sessionId: string): Promise<Kind[
       item,
     };
     const at = a.questionIndex;
-    k.ids.push(a.id);
     k.helped ||=
       a.hintShown ||
       a.exampleShown ||
       a.helpTries.length > 0 ||
       !!plan.exampleBefore?.includes(at) ||
       (plan.board?.[String(at)] ?? 0) > 0;
-    if (a.isCorrect && !ofTwo(item)) k.right++;
+    if (a.isCorrect && !ofTwo(item)) {
+      k.right++;
+      k.ids.push(a.id);
+    }
     if (!a.isCorrect) {
       k.wrong++;
       k.last = a.question;
@@ -202,7 +212,8 @@ export async function roundWords(
     kinds.filter((k) => k.wrong === 0 && !k.helped),
     "right",
   );
-  // "You worked this out by yourself: a question about ...": one such answer makes it true.
+  // "You worked this out by yourself: a question about ...": one answer makes it true, and it is the
+  // same one that is right, no guess between two, and the child's own.
   // "By yourself" is said by the one reader of evidence (evidence/child.ts): not straight after a
   // lesson, not for a question met before, not where the mark cannot be used.
   const topics = [...new Set(clean.map((k) => k.last.objective.topicId))];

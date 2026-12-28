@@ -81,13 +81,14 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 | POST `practice/{sessionId}/board`           | `{index, marks: [quantity ids], next: 0-5}`                                         | 200 `{version, index, steps: [{text, say}], more, notEnough}`. A step is recorded on the server (the answer is then supported) before it is sent; marks alone record nothing | 404 `not_available` (no board for this question, a fresh check, or help off), 409 `stale` (the screen is on another question). Smart Teaching Board; the question view's `current.board` gives quantity places and labels only                                             |
 
 **Session view** (`GET practice/{sessionId}`):
-`{version, sessionId, topic: {id, title, subject: {code}}, activity, noHints, passMark, showsDraft, total, index, completed, correctCount, rightWithHelp, xpEarned, startWithTutor, current, help, lastQuestion}`.
+`{version, sessionId, topic: {id, title, subject: {code}}, activity, noHints, passMark, showsDraft, total, planned, shorter, lengthNote, index, completed, correctCount, rightWithHelp, xpEarned, startWithTutor, current, help, lastQuestion}`.
 
 - `current` is the question to answer now, or `null` once the round is finished:
   `{type: "numeric"|"multiple_choice"|"tap", prompt, choices?, visual, visualText?, level, tap}`.
   It never contains the answer, the marking key, the worked step or the tutor's facts (tested).
 - `visual`: picture data (see "Visual data specification" below). `visualText`: the same picture in words, in the child's language (the website's screen-reader text): read it aloud, and show it if the phone cannot draw that `kind` yet.
 - `tap` (hand-written questions): `{format, prompt, options: [{key, text, emoji?}], targets?, passage?, picture?, showWords?, language?, hint, wordLanguage?}`. `hint` is `""` when hints are off (memory and mastery challenges).
+- `planned`, `shorter`, `lengthNote`: `total` is the number of questions the round really has, `planned` what it was made with. When there were no more different questions, `shorter` is `true` and `lengthNote` is the sentence that says so, in the child's language (else `null`): show it while the round runs and at its end. `passMark` always belongs to `planned`; a `shorter` mastery challenge is never shown as passed, nor as "not yet".
 - `noHints: true`: no Hint and no "Show me how" before answering.
 - `startWithTutor: true`: first question of a topic the child has never practised: open the worked example (`POST example`) straight away.
 - `showsDraft: true`: show the prototype banner.
@@ -106,6 +107,7 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
   - `spell`: the word typed on the letter keyboard (`wordLanguage` says which letters).
     An answer the code cannot read (unfinished, unknown key) gets 422 `cannot_mark` and is not counted.
 - `hintShown: true` if the child opened the hint first; it makes that answer **supported**, not independent (only where the question has a hint). **Left out counts as `true`**: send `false` only when the phone knows the hint was not opened (it noted that when the question opened; a round is new only when its start answered `resumed: false`). `timeTakenMs` is stored for the parent's minutes.
+- `way`: `"lesson"` or `"second_way"`, optional, on `POST answer` and `POST help`: the way of explaining that was on the screen last, if a lesson was opened since the child's last try. The reply of `POST example` says which way opened (`way`); "Another way" is the other one. Leave it out when not known: then no way is held to have failed.
 
 **Answer result** (`POST answer`): `{version, replayed, correct, correctAnswer, workedStep, tutor, finished, levelUp, xp?, help}`.
 

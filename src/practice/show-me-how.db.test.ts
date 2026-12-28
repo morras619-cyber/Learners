@@ -21,6 +21,7 @@ import {
   tutorExample,
 } from "./session";
 import { ownQuestionSteps, showMeHow } from "./show-me-how";
+import type { Way } from "./way-that-failed";
 import { lawOf } from "./why/kinds";
 
 const db = testDb();
@@ -95,19 +96,34 @@ describe("showMeHow", () => {
       data: { plan: plan as unknown as Prisma.InputJsonValue },
     });
     const at = (index: number) => ({ sessionId: r.id, index });
+    // As the screens do: the answer says which way was open last (way-that-failed.ts).
+    let way: Way | undefined;
+    const told = () => {
+      const now = way;
+      way = undefined;
+      return now;
+    };
     return {
       ...r,
       says: async () => {
         const x = await showMeHow(db, r.child.id, r.id, { drafts: true, rng: seededRng(3) });
+        way = x!.way;
         return [x!.steps, x!.another!].map((way) => way.map((step) => step.say));
       },
       answer: async (index: number, right: boolean) =>
         submitAnswer(db, r.child.id, {
           ...at(index),
           answer: await scriptedAnswer(db, r.id, index, right),
+          way: told(),
         }),
       help: async (index: number, answer?: string) =>
-        submitHelp(db, r.child.id, { ...at(index), step: "again", answer, gaveUp: !answer }),
+        submitHelp(db, r.child.id, {
+          ...at(index),
+          step: "again",
+          answer,
+          gaveUp: !answer,
+          way: told(),
+        }),
     };
   }
 
@@ -201,7 +217,8 @@ describe("showMeHow", () => {
   it("where draft content is off, the lesson is exactly the one from before", async () => {
     const { child, id } = await orderRound(6);
     const now = await showMeHow(db, child.id, id, { drafts: false, rng: seededRng(9) });
-    expect(now).toEqual(await tutorExample(db, child.id, id, seededRng(9)));
+    const before = await tutorExample(db, child.id, id, seededRng(9));
+    expect(now).toEqual({ ...before, way: "lesson" });
     expect(now).not.toHaveProperty("another");
   });
 });

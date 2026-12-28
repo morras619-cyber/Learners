@@ -96,14 +96,16 @@ describe("openWordLesson", () => {
       const { child, id } = await wordRound();
       const plan = await planOf(id);
       await store(id, { ...plan, items: [plan.items[0], plan.items[0]] });
+      let way: "lesson" | "second_way" | undefined;
       const says = async () => {
         const l = await openWordLesson(db, child.id, id, { drafts: true, rng: seededRng(5) });
-        return [l!.steps, l!.another!].map((way) => way.map((x) => x.say));
+        way = l!.way;
+        return [l!.steps, l!.another!].map((steps) => steps.map((x) => x.say));
       };
       const [way1, way2] = await says();
       expect(await says()).toEqual([way1, way2]);
       const answer = await answerFor(id, right);
-      await submitAnswer(db, child.id, { sessionId: id, index: 0, answer });
+      await submitAnswer(db, child.id, { sessionId: id, index: 0, answer, way });
       expect(await says()).toEqual(right ? [way1, way2] : [way2, way1]);
     }
   });

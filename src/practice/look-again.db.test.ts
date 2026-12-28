@@ -25,8 +25,11 @@ import { GET as viewRoute } from "@/app/api/mobile/v1/practice/[sessionId]/route
 import { renderWholePage } from "@/app/kids/__fixtures__/render-page";
 import { startLookAgainAction } from "@/app/kids/practice/actions";
 import PracticePage from "@/app/kids/practice/[sessionId]/page";
+import { HELD_QUESTIONS } from "@/curriculum/held-content";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { CORRECTIONS } from "@/evidence/corrections";
+import { Prisma } from "@/generated/prisma/client";
 import { kindNameFor } from "@/i18n/kind-names";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { childOnSkill, phoneOf, stopSwitches } from "@/learning/planner/__fixtures__/stopped";
@@ -264,7 +267,7 @@ it("explains in the second way next, and after both ways failed not again today"
       secondWay?: boolean;
       items: object[];
     };
-  for (const way of ["lesson", "second_way"]) {
+  for (const way of ["lesson", "second_way"] as const) {
     expect((await roundWords(db, learner, id, opts)).again).toBe(name);
     // By the phone's door, sent twice after a lost reply: the same round, and only that one.
     const ask = async (body: object) =>
@@ -280,9 +283,9 @@ it("explains in the second way next, and after both ways failed not again today"
       where: { id: next },
       data: { plan: { ...plan, items: plan.items.slice(0, 1) } as never },
     });
-    expect(await showMeHow(db, learner.id, next, on)).not.toBeNull();
+    expect(await showMeHow(db, learner.id, next, on)).toMatchObject({ way });
     const answer = await scriptedAnswer(db, next, 0, false);
-    const r = await submitAnswer(db, learner.id, { sessionId: next, index: 0, answer });
+    const r = await submitAnswer(db, learner.id, { sessionId: next, index: 0, answer, way });
     if (r.ok && r.help)
       await submitHelp(db, learner.id, {
         sessionId: next,
@@ -315,4 +318,98 @@ it("after 'stop for today' the skill is not offered again, by this door either",
   await k.stop();
   expect((await roundWords(db, learner, id, opts)).again).toBeNull();
   expect(await startLookAgain(db, learner, id, opts)).toBeNull();
+});
+
+it("an answer whose question was corrected says nothing here; the score stays (#67, WP01)", async () => {
+  const learner = (await childOnSkill(db, "corrected@example.test")).learner as Child;
+  const { topicId, a, b } = await twoKinds(learner);
+  const names = { managed: kindNameFor(a, "en"), again: kindNameFor(b, "en") };
+  const id = await finished(learner, topicId, [
+    [a, true],
+    [b, false],
+  ]);
+  const score = () =>
+    db.practiceSession.findUniqueOrThrow({
+      where: { id },
+      select: { questionCount: true, correctCount: true },
+    });
+  const before = await score();
+  /** For now, the question of this answer is the corrected one of that name. */
+  const asked = async (questionIndex: number, authoredKey: string) => {
+    const at = { practiceSessionId_questionIndex: { practiceSessionId: id, questionIndex } };
+    const row = await db.attempt.findUniqueOrThrow({ where: at, include: { question: true } });
+    const { source, prompt, answer, content } = row.question!;
+    // The bank's own question of that name, if it is still there, steps aside.
+    const aside = `${authoredKey}-aside`;
+    const name = (from: string, to: string) =>
+      db.question.updateMany({ where: { authoredKey: from }, data: { authoredKey: to } });
+    await name(authoredKey, aside);
+    const where = { id: row.questionId! };
+    const as = { source: "authored" as const, prompt: "x", answer: "x", content: {}, authoredKey };
+    await db.question.update({ where, data: as });
+    return async () => {
+      const was = { source, prompt, answer, content: content ?? Prisma.DbNull, authoredKey: null };
+      await db.question.update({ where, data: was });
+      await name(aside, authoredKey);
+    };
+  };
+  const words = () => roundWords(db, learner, id, opts);
+  expect(await words()).toEqual(names);
+  const label = CORRECTIONS.find((c) => c.kind === "label")!.key;
+  // Not a held one: that would never be asked again anyway, and prove nothing here.
+  const marking = CORRECTIONS.find((c) => c.kind === "marking" && !HELD_QUESTIONS.has(c.key))!.key;
+  // Only the name of the mix-up was wrong: right is still right, and wrong still wrong.
+  for (const index of [0, 1]) {
+    const back = await asked(index, label);
+    expect(await words()).toEqual(names);
+    await back();
+  }
+  // The answer key was wrong: a "wrong" answer is no reason for a lesson...
+  const back = await asked(1, marking);
+  expect((await words()).again).toBeNull();
+  expect(await startLookAgain(db, learner, id, opts)).toBeNull();
+  await back();
+  // ...and a "right" one is no praise.
+  const back2 = await asked(0, marking);
+  expect((await words()).managed).toBeNull();
+  await back2();
+  expect(await words()).toEqual(names);
+  expect(await score()).toEqual(before);
+});
+
+it("praise needs one answer that is both the child's own and no guess between two", async () => {
+  const learner = (await childOnSkill(db, "same-answer@example.test")).learner as Child;
+  const { topicId, a, b } = await twoKinds(learner);
+  const id = await finished(learner, topicId, [
+    [a, true],
+    [a, true],
+    [b, false],
+  ]);
+  const managed = async () => (await roundWords(db, learner, id, opts)).managed;
+  const row = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+  const plan = row.plan as { items: { variants: object[] }[] };
+  // The first is one of two choices (it may be a guess), but the child's own...
+  const items = plan.items.map((x, i) =>
+    i ? x : { ...x, variants: x.variants.map((v) => ({ ...v, choices: ["1", "2"] })) },
+  );
+  await db.practiceSession.update({
+    where: { id },
+    data: { plan: { ...plan, items } as never },
+  });
+  expect(await managed()).toBe(kindNameFor(a, "en"));
+  // ...and the second is no guess, but a question the child had met before.
+  const [first, second] = await db.attempt.findMany({
+    where: { practiceSessionId: id },
+    orderBy: { questionIndex: "asc" },
+  });
+  const met = await finished(learner, topicId, [[b, false]]);
+  await db.attempt.updateMany({
+    where: { practiceSessionId: met },
+    data: {
+      questionId: second.questionId,
+      shown: second.shown as object,
+      answeredAt: new Date(first.answeredAt.getTime() - 60_000),
+    },
+  });
+  expect(await managed()).toBeNull();
 });

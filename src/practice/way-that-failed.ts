@@ -1,40 +1,58 @@
 /**
  * Which ways of explaining a kind of question have not helped this child today (founder directive,
- * 26 December 2026, gap 3). A way failed when the lesson was opened and a wrong answer of that kind
- * followed. "Show me how" then starts with the second, different way, also in a later round of the
+ * 26 December 2026, gap 3). A way failed when it was the one on the lesson's screen last and a wrong
+ * answer of that kind followed: the child may have chosen the other way, or gone back, so the screen
+ * says which it was with the answer (`ways` in the plan). A lesson without that word (an older
+ * round, or a page opened again) says nothing about either way. "Show me how" then starts with the second, different way, also in a later round of the
  * same day; the first is the other button. Opening a lesson again, by itself, says nothing about it.
  *
  * The two ways have the planner's names for them ("lesson", "second_way"), and a round that begins
  * with the second way says so in its plan (`helpWay`, `secondWay`), so that the planner and the end
- * of a round read the same record. Nothing new is stored: the rounds themselves are the record, and
- * tomorrow starts afresh (DRAFT rule, open question 566). This module only reads.
+ * of a round read the same record. The rounds themselves are the record, and tomorrow starts afresh (DRAFT rule, open question 566). This module only reads.
  */
 import type { Db } from "@/db/client";
+import { usable } from "@/evidence/corrections";
 import { startOfSaDay } from "./xp";
 
 export type Way = "lesson" | "second_way";
 type Item = { questionId: string; templateKey?: string | null };
-type Plan<I> = { items?: I[]; exampleBefore?: number[]; secondWay?: boolean };
+type Plan<I> = { items?: I[]; exampleBefore?: number[]; ways?: Record<string, Way> };
+/** Where the plan keeps the way of a try: "2:again" is the second try at the third question. */
+export const wayKey = (index: number, step: string) => `${index}:${step}`;
 /** Where a question was asked: hand-written questions have a kind only within subject and grade. */
 export type Place = { subject: string; grade: number };
 
-type Try = { step: "first" | "again" | "twin"; lesson: boolean; wrong: boolean };
+/** `lesson`: one was opened just before; `way`: the one on its screen last, where that is known. */
+type Try = { step: "first" | "again" | "twin"; lesson: boolean; way?: Way; wrong: boolean };
 /** Where in the round: the child's first try, the try again, the new question after help. */
 const STEPS = ["first", "again", "twin"];
 
+/** What the shared list of corrections needs to know of an answer (#117). */
+const asked = {
+  questionId: true,
+  shown: true,
+  answeredAt: true,
+  question: { select: { authoredKey: true } },
+} as const;
+type Asked = Parameters<typeof usable>[0] & { question: Parameters<typeof usable>[1] };
+/** May a wrong try after help be used? A second try is at the same question as the first. */
+const counts = (first: Asked, t: Asked & { step: string }) =>
+  (t.step === "twin"
+    ? usable(t, t.question)
+    : usable({ ...first, answeredAt: t.answeredAt }, first.question)
+  ).mark;
+
 /** What the ways did in these rounds, in the order things happened. */
 export function failedWays(
-  rounds: readonly { secondWay: boolean; questions: readonly { index: number; tries: Try[] }[] }[],
+  rounds: readonly { questions: readonly { index: number; tries: Try[] }[] }[],
 ): Set<Way> {
   const failed = new Set<Way>();
   for (const round of rounds) {
     let seen: Way | null = null;
-    for (const { index, tries } of [...round.questions].sort((a, b) => a.index - b.index)) {
+    for (const { tries } of [...round.questions].sort((a, b) => a.index - b.index)) {
       const inTurn = [...tries].sort((a, b) => STEPS.indexOf(a.step) - STEPS.indexOf(b.step));
       for (const t of inTurn) {
-        // The same choice as the lesson itself makes (startsWithSecondWay).
-        if (t.lesson)
-          seen = failed.has("lesson") || (round.secondWay && index === 0) ? "second_way" : "lesson";
+        if (t.lesson || t.way) seen = t.way ?? null;
         if (t.wrong && seen) failed.add(seen);
       }
     }
@@ -72,7 +90,10 @@ export async function waysThatFailed<I extends Item>(
         select: {
           questionIndex: true,
           isCorrect: true,
-          helpTries: { select: { step: true, help: true, isCorrect: true, gaveUp: true } },
+          ...asked,
+          helpTries: {
+            select: { step: true, help: true, isCorrect: true, gaveUp: true, ...asked },
+          },
         },
       },
     },
@@ -86,17 +107,23 @@ export async function waysThatFailed<I extends Item>(
         const opened = !!plan.exampleBefore?.includes(index);
         if ((!a && !opened) || !same(item, place, { sessionId: id, index })) return [];
         const tries: Try[] = [
-          { step: "first", lesson: opened, wrong: !!a && !a.isCorrect },
+          {
+            step: "first",
+            lesson: opened,
+            way: plan.ways?.[wayKey(index, "first")],
+            wrong: !!a && !a.isCorrect && usable(a, a.question).mark,
+          },
           // "Show me the answer" is not a wrong answer.
           ...(a?.helpTries ?? []).map((t) => ({
             step: t.step,
             lesson: t.help === "example",
-            wrong: !t.isCorrect && !t.gaveUp,
+            way: plan.ways?.[wayKey(index, t.step)],
+            wrong: !t.isCorrect && !t.gaveUp && counts(a!, t),
           })),
         ];
         return [{ index, tries }];
       });
-      return { secondWay: !!plan.secondWay, questions };
+      return { questions };
     }),
   );
 }
@@ -121,3 +148,6 @@ export function secondWayFirst<S, L extends { steps: S[]; another?: S[] }>(lesso
   if (!lesson.another?.length) return lesson;
   return { ...lesson, steps: lesson.another, another: lesson.steps };
 }
+/** Which way such a lesson begins with. */
+export const beginsWith = (lesson: { another?: unknown[] }, other: boolean): Way =>
+  other && lesson.another?.length ? "second_way" : "lesson";

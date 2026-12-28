@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { answerFor, supported, optionWordHidden } = require("../livePractice.cjs");
+const { answerFor, supported, optionWordHidden, wayOpened, wayChanged } = require("../livePractice.cjs");
 const { subjectArtKey } = require("../subjectCarousel.cjs");
 
 const tap = (format) => ({
@@ -88,4 +88,17 @@ test("a hidden-words question never blanks a word-only option (A-SAF-5)", () => 
   const src = require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "LivePractice.js"), "utf8");
   assert.doesNotMatch(src, /showWords === false \?|hideWord=\{tap\?\.showWords === false\}|tap\.showWords !== false &&/);
   assert.equal((src.match(/optionWordHidden\(tap, option\)/g) || []).length, 3);
+});
+
+test("which way of explaining was on the screen: the one opened, the other, and back again", () => {
+  const first = wayOpened({ way: "lesson" });
+  assert.equal(first.now, "lesson");
+  assert.equal(wayChanged(first, true).now, "second_way");
+  assert.equal(wayChanged(wayChanged(first, true), false).now, "lesson");
+  // The server can open the second way first; "another way" is then the first one.
+  assert.equal(wayChanged(wayOpened({ way: "second_way" }), true).now, "lesson");
+  // An older server, or a word we do not know: nothing is told.
+  assert.equal(wayOpened({}), null);
+  assert.equal(wayOpened({ way: "x" }), null);
+  assert.equal(wayChanged(null, true), null);
 });

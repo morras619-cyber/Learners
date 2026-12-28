@@ -38,6 +38,7 @@ import { messagesFor, type Messages } from "@/i18n";
 import { homeMessagesFor } from "@/i18n/home";
 import { gradeGroup } from "@/lib/grade-group";
 import { journeyMessagesFor } from "@/i18n/journey";
+import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
@@ -127,25 +128,29 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Quick and memory challenges can mix topics: they belong to the subject.
   const mixed = activity === "quick" || activity === "memory";
   const subjectHref = `/kids/subjects/${view.topic.subject.code}`;
-  const passed =
-    activity === "mastery" && view.passMark !== null && view.correctCount >= view.passMark;
+  // A challenge that lost questions on the way is not the whole one: no star, and no "not yet".
+  const wholeMastery = activity === "mastery" && !view.shorter;
+  const passed = wholeMastery && view.passMark !== null && view.correctCount >= view.passMark;
+  const lengthNote = roundLengthLine(learner.language, {
+    ...view,
+    completed: view.completed && !view.help,
+  });
   // Fewer than half right: "Good try!", how many were answered, and no celebration.
   const short = underHalf(view.correctCount, view.total);
   const j = journeyMessagesFor(learner.language);
-  const finishTitle =
-    activity === "mastery"
-      ? passed
-        ? a.masteryPassed
-        : a.masteryNotYet
-      : activity === "memory"
-        ? a.memoryDone(view.correctCount)
-        : activity === "puzzle"
-          ? a.puzzlesDone
-          : short
-            ? j.goodTry
-            : t.greatWork;
+  const finishTitle = wholeMastery
+    ? passed
+      ? a.masteryPassed
+      : a.masteryNotYet
+    : activity === "memory"
+      ? a.memoryDone(view.correctCount)
+      : activity === "puzzle"
+        ? a.puzzlesDone
+        : short
+          ? j.goodTry
+          : t.greatWork;
   const score = short ? j.answered(view.total) : t.youGot(view.correctCount, view.total);
-  const celebrate = !short && (activity !== "mastery" || passed);
+  const celebrate = !short && (!wholeMastery || passed);
   // #98: "again" only where something is left today, without what the child stopped.
   const left =
     !view.current && !mixed
@@ -226,6 +231,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // #117: "getting better" only where the one reader of evidence says so (the phone does the same).
   const better = done && (await improvedIn(getLearnerDb(), learner.id, view.sessionId)).length > 0;
   const finishLines = [
+    ...(lengthNote ? [lengthNote] : []),
     ...(better ? [end.better] : []),
     // Stage 49a: answers put right after help, apart from the first-try score.
     ...(view.rightWithHelp > 0
@@ -386,6 +392,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       {activityName}
     </p>
   );
+  const lengthLine = view.current && lengthNote && (
+    <p data-testid="round-length" className="text-center text-lg font-semibold text-zinc-700">
+      {lengthNote}
+    </p>
+  );
   if (sketch)
     return (
       <SketchPage calm grades={grades}>
@@ -406,6 +417,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                   {[activityName, topic?.subject.name].filter(Boolean).join(", ")}
                 </h1>
               )}
+              {lengthLine}
               {question ? (
                 <Visit index={view.index}>{question}</Visit>
               ) : (
@@ -453,6 +465,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
         />
         {view.showsDraft && <PrototypeBanner language={toLanguage(learner.language)} />}
         {activityLabel}
+        {lengthLine}
         {question ?? (
           <FinishCard
             title={finishTitle}
