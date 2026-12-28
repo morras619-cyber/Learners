@@ -130,7 +130,8 @@ it("a sum is followed by the same kind of sum, and no question comes twice in a 
   const m = messagesFor("en");
   let asked = 0;
   let twins = 0;
-  const known = new Set<string>();
+  /** The picture of each second question, as the child saw it (null: none). */
+  const known = new Map<string, unknown>();
   for (const [n, t] of topics.filter((_, i) => i % 4 === 0).entries()) {
     const kid = await db.learnerProfile.create({
       data: { nickname: "Neo", gradeNumber: t.grade.number, avatarKey: "lion", pinHash: "x" },
@@ -155,7 +156,7 @@ it("a sum is followed by the same kind of sum, and no question comes twice in a 
       for (;;) {
         const twin = (await full(id)).pending?.twin;
         if (twin && !known.has(`${id}${index}`)) {
-          known.add(`${id}${index}`);
+          known.set(`${id}${index}`, twin.visual ?? null);
           twins++;
           expect(
             isFairSecond(slot.templateKey!, own, twin, new Set(seen), m),
@@ -174,6 +175,23 @@ it("a sum is followed by the same kind of sum, and no question comes twice in a 
   }
   expect(asked).toBeGreaterThan(100);
   expect(twins).toBeGreaterThan(50);
+  // The record keeps that picture: with it, another picture is another question (WP02, Q01).
+  const kept = await db.helpTry.findMany({
+    where: { step: "twin", attempt: { questionIndex: { gte: 0 } } },
+    select: {
+      shown: true,
+      attempt: { select: { practiceSessionId: true, questionIndex: true } },
+    },
+  });
+  const mine = kept.filter((k) =>
+    known.has(`${k.attempt.practiceSessionId}${k.attempt.questionIndex}`),
+  );
+  expect(mine).toHaveLength(known.size);
+  for (const { shown, attempt } of mine)
+    expect((shown as { visual?: unknown }).visual).toEqual(
+      known.get(`${attempt.practiceSessionId}${attempt.questionIndex}`),
+    );
+  expect([...known.values()].filter(Boolean).length).toBeGreaterThan(0);
 }, 300_000);
 
 it("two choices, the wrong one tapped: a new one in the same words, never only the answer", async () => {
