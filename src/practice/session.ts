@@ -24,15 +24,7 @@ import { visibleStatuses } from "@/curriculum/status";
 import { Prisma, type ActivityKind } from "@/generated/prisma/client";
 import { computeMastery, RECENT_WINDOW } from "./mastery";
 import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
-import {
-  nextLevel,
-  paramsForLevel,
-  questionAtLevel,
-  toLevel,
-  TOP_LEVEL,
-  LEVELS,
-  type Level,
-} from "./levels";
+import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } from "./levels";
 import type { Visual } from "./visuals";
 import type { Facts } from "./templates";
 import { explain, type Step } from "./tutor";
@@ -1074,8 +1066,6 @@ export type AnswerResult =
       finished: boolean;
       /** The round moved up a level (celebrated). Always false with INTELLIGENT_HOME. */
       levelUp: boolean;
-      /** INTELLIGENT_HOME: the next question is harder. About the question, not the child. */
-      harderNext?: true;
       xp?: { earned: number; reachedDailyCap: boolean };
       /**
        * Stage 49a: a wrong first answer opens help, and then correctAnswer, workedStep and
@@ -1097,17 +1087,6 @@ type AnswerInput = {
   /** The child opened the question's hint before answering (Stage 49a). */
   hintShown?: boolean;
 };
-
-/** Does this question really ask more at the new level? Some kinds are the same at every level. */
-async function harderAt(db: Db, slot: PlanItem, from: Level, to: Level) {
-  if (!slot.variants || !slot.templateKey) return false;
-  const q = await db.question.findUnique({
-    where: { id: slot.questionId },
-    select: { params: true },
-  });
-  const at = (l: Level) => JSON.stringify(paramsForLevel(slot.templateKey!, q?.params, l));
-  return !!q && at(from) !== at(to);
-}
 
 /** A fresh question from the same template, fair against the one just helped with. */
 async function freshCheck(db: Db, plan: Plan, slot: PlanItem, rng: Rng): Promise<PlanItem | null> {
@@ -1243,7 +1222,6 @@ async function submitAnswerOnce(
 
   // Move the level up or down, and set the level of the next question.
   const { intelligentHome } = getConfig();
-  let harderNext: true | undefined;
   const answeredAt: Level = slot.variants ? (slot.level ?? 1) : TOP_LEVEL;
   let levelNow: Level = answeredAt;
   let levelUp = false;
@@ -1256,11 +1234,8 @@ async function submitAnswerOnce(
     const next = plan.items[input.index + 1];
     if (next) next.level = plan.level.level;
     // A step up in difficulty is not the child moving up: it also follows right answers straight
-    // after teaching. With INTELLIGENT_HOME only what is true of the next question is said (#117).
-    if (intelligentHome && levelUp) {
-      if (next && (await harderAt(db, next, answeredAt, levelNow))) harderNext = true;
-      levelUp = false;
-    }
+    // after teaching. With INTELLIGENT_HOME the questions get harder without a word (#117).
+    if (intelligentHome) levelUp = false;
   }
   // Board help also breaks a run of right answers, so the fresh check that follows cannot make
   // the child climb on its own (right straight after an explanation is not yet evidence).
@@ -1394,7 +1369,6 @@ async function submitAnswerOnce(
         tutor: null,
         finished,
         levelUp,
-        ...(harderNext && { harderNext }),
         xp,
         help: helpView(plan, slot, item.type === "numeric" ? shownAnswerOf(answerGiven) : null),
       };
@@ -1405,7 +1379,6 @@ async function submitAnswerOnce(
       ...explained(item, plan.language),
       finished,
       levelUp,
-      ...(harderNext && { harderNext }),
       xp,
       help: null,
     };

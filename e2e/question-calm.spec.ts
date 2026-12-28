@@ -642,7 +642,7 @@ test("Grade 2: a new topic starts with the question unless there is a real lesso
   await expect(main.getByText(/context-free|reliably/i)).toHaveCount(0);
 });
 
-test("two right in a row: only the next question is harder, never 'level up' (#117)", async ({
+test("two right in a row: the questions get harder without a word about it (#117)", async ({
   page,
 }) => {
   test.setTimeout(150_000);
@@ -655,11 +655,7 @@ test("two right in a row: only the next question is harder, never 'level up' (#1
       .nth(Number(stored(round).next!.right))
       .click();
     await expect(page.locator('[data-result="right"]')).toBeVisible();
-    await expect(seen(page, "harder-next")).toHaveCount(last ? 1 : 0);
-    await expect(page.getByText(/level/i).filter({ visible: true })).toHaveCount(0);
+    await expect(page.getByText(/level|harder/i).filter({ visible: true })).toHaveCount(0);
     if (!last) await button(page, "Next").click();
   }
-  await expect(seen(page, "harder-next")).toHaveText(
-    "The next question is a bit harder. Give it a try!",
-  );
 });

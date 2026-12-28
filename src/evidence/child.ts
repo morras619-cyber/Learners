@@ -119,18 +119,27 @@ async function roundsOf(db: Db, learnerId: string) {
 /**
  * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
  * "seen before" and the teaching of the same work are still read whole).
+ *
+ * `until`: only what was finished by then, for looking back at a claim made at that moment. Help or
+ * a lesson that was still open then has no time of its own; it was weighed when the claim was made.
  */
 export async function evidenceOf(
   db: Db,
   learnerId: string,
   only?: readonly string[],
+  until?: Date,
 ): Promise<EvidenceAnswer[]> {
   const mine = { learnerProfileId: learnerId };
   const inTopics = only && { topicId: { in: [...only] } };
+  const answeredAt = until && { lte: until };
   const [attempts, tests, rounds, sessions] = await Promise.all([
     db.attempt.findMany({
-      where: { ...mine, ...(only && { OR: [{ objective: inTopics }, { skill: inTopics }] }) },
-      orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+      where: {
+        ...mine,
+        answeredAt,
+        ...(only && { OR: [{ objective: inTopics }, { skill: inTopics }] }),
+      },
+      orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }, { practiceSessionId: "asc" }],
       select: {
         id: true,
         practiceSessionId: true,
@@ -164,7 +173,7 @@ export async function evidenceOf(
       },
     }),
     db.practiceTestAnswer.findMany({
-      where: { practiceTest: mine, ...inTopics },
+      where: { practiceTest: mine, answeredAt, ...inTopics },
       select: {
         practiceTestId: true,
         questionIndex: true,
@@ -181,6 +190,7 @@ export async function evidenceOf(
       where: {
         ...mine,
         kind: { in: ["lesson", "guided", "journey"] },
+        completedAt: until && { lte: until },
         ...(only && {
           skill: {
             OR: [inTopics!, { objectives: { some: { objective: inTopics } } }],
@@ -358,7 +368,9 @@ export async function evidenceOf(
     attempts.map((a) => [a.practiceSessionId, a.practiceSession.startedAt]),
   );
   const answered = new Set(attempts.map((a) => `${a.practiceSessionId}:${a.questionIndex}`));
-  const unfinished = rounds.opened.filter((o) => !answered.has(`${o.session}:${o.index}`));
+  const unfinished = until
+    ? []
+    : rounds.opened.filter((o) => !answered.has(`${o.session}:${o.index}`));
   for (const s of await db.practiceSession.findMany({
     where: { ...mine, id: { in: unfinished.map((o) => o.session) } },
     select: { id: true, startedAt: true },
@@ -714,30 +726,80 @@ export async function progressFromOwnWork(
 }
 
 /**
- * Which difficulties did this round of everyday practice end? Those that the answers before it
- * showed (difficultyIn) and that all answers together no longer show. So a difficulty never ends
- * with right answers straight after teaching or with help, while the stored flag can (#117, WP01).
+ * The objectives on which this round ended a difficulty: there without the round, gone with it. An
+ * unfinished round takes no credit and gives none, but what goes wrong in it still counts against
+ * saying that a difficulty is over.
+ */
+async function endedBy(db: Db, learnerId: string, sessionId: string, until?: Date) {
+  const mine = { learnerProfileId: learnerId };
+  const objectives = await db.objective.findMany({
+    where: { attempts: { some: { ...mine, practiceSessionId: sessionId } } },
+    select: { id: true, topicId: true },
+  });
+  const [all, finished] = await Promise.all([
+    evidenceOf(db, learnerId, [...new Set(objectives.map((o) => o.topicId))], until),
+    db.practiceSession.findMany({
+      where: { ...mine, kind: "practice", completedAt: until ? { lte: until } : { not: null } },
+      select: { id: true },
+    }),
+  ]);
+  const done = new Set(finished.map((s) => s.id));
+  const hard = (xs: readonly EvidenceAnswer[]) => difficultyIn(xs, false) === "established";
+  return objectives
+    .filter(({ id }) => {
+      const work = all.filter((a) => a.kind === "practice" && a.objectiveId === id && !a.withdrawn);
+      const others = work.filter((a) => a.session !== sessionId);
+      return (
+        (hard(others) || hard(others.filter((a) => done.has(a.session)))) &&
+        !hard(work.filter((a) => a.session === sessionId || done.has(a.session))) &&
+        !hard(work)
+      );
+    })
+    .map((o) => o.id);
+}
+const storedImprovement = (plan: unknown) =>
+  (plan as { improvedObjectiveIds?: string[] } | null)?.improvedObjectiveIds ?? [];
+
+/**
+ * Asked once, as a round is marked done, and kept with the round: on which objectives did this
+ * round end a difficulty (`difficultyIn`: the child's own answers, on work as hard as what went
+ * wrong)? Of two rounds open at the same time only the first to finish is credited. It says
+ * improvement: not that the work is mastered or remembered.
  */
 export async function difficultiesEndedBy(
   db: Db,
   learnerId: string,
   sessionId: string,
 ): Promise<string[]> {
-  const session = { practiceSessionId: sessionId, learnerProfileId: learnerId };
-  const objectives = await db.objective.findMany({
-    where: { attempts: { some: session } },
-    select: { id: true, topicId: true },
+  const ended = await endedBy(db, learnerId, sessionId);
+  if (ended.length === 0) return ended;
+  const mine = { learnerProfileId: learnerId };
+  const { startedAt } = await db.practiceSession.findFirstOrThrow({
+    where: { ...mine, id: sessionId },
+    select: { startedAt: true },
   });
-  const all = await evidenceOf(db, learnerId, [...new Set(objectives.map((o) => o.topicId))]);
-  return objectives
-    .filter(({ id }) => {
-      const mine = all.filter((a) => a.kind === "practice" && a.objectiveId === id && !a.withdrawn);
-      const before = mine.filter((a) => a.session !== sessionId);
-      return (
-        difficultyIn(before, false) === "established" && difficultyIn(mine, false) !== "established"
-      );
-    })
-    .map((o) => o.id);
+  const meanwhile = await db.practiceSession.findMany({
+    where: { ...mine, kind: "practice", id: { not: sessionId }, completedAt: { gte: startedAt } },
+    select: { plan: true },
+  });
+  const credited = new Set(meanwhile.flatMap((s) => storedImprovement(s.plan)));
+  return ended.filter((id) => !credited.has(id));
+}
+
+/**
+ * What may still be said of that, whenever the round is looked at: what was kept when it was done,
+ * as long as the evidence up to that moment supports it. Work since then changes nothing; an answer
+ * that was withdrawn or corrected does (#117).
+ */
+export async function improvedIn(db: Db, learnerId: string, sessionId: string): Promise<string[]> {
+  const s = await db.practiceSession.findFirst({
+    where: { id: sessionId, learnerProfileId: learnerId },
+    select: { plan: true, completedAt: true },
+  });
+  const kept = storedImprovement(s?.plan);
+  if (!s?.completedAt || kept.length === 0) return [];
+  const ended = await endedBy(db, learnerId, sessionId, s.completedAt);
+  return ended.filter((id) => kept.includes(id));
 }
 
 /** Per practice test, the positions of the answers that are not the child's own new work. */

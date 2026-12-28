@@ -5,12 +5,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
-import { difficultiesEndedBy, evidenceOf, progressFromOwnWork } from "@/evidence/child";
+import { evidenceOf, improvedIn, progressFromOwnWork } from "@/evidence/child";
 import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { resetConfigForTests } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { startMastery, topicOffers } from "./activities";
-import { paramsForLevel } from "./levels";
 import {
   createSession,
   practiceView,
@@ -60,21 +59,24 @@ async function setup() {
     },
   });
   const ids: string[] = [];
-  const round = async (day: number, right: (i: number) => boolean, exampleFirst = false) => {
+  const start = async (day: number, size = 10) => {
     const id = (await createSession(db, learner, topic.id, [question], {
       ...opts,
       now: onDay(day),
-      size: 10,
+      size,
       activity: "round",
     }))!;
     ids.push(id);
+    return id;
+  };
+  const answer = async (id: string, i: number, isRight: boolean, day: number) => {
+    const given = await scriptedAnswer(db, id, i, isRight);
+    return submitAnswer(db, f.childId, { sessionId: id, index: i, answer: given }, onDay(day, i));
+  };
+  const round = async (day: number, isRight: (i: number) => boolean, exampleFirst = false) => {
+    const id = await start(day);
     if (exampleFirst) await tutorExample(db, f.childId, id);
-    for (let i = 0; i < 10; i++) {
-      const answer = await scriptedAnswer(db, id, i, right(i));
-      const input = { sessionId: id, index: i, answer };
-      const r = await submitAnswer(db, f.childId, input, onDay(day, i));
-      expect(r.ok).toBe(true);
-    }
+    for (let i = 0; i < 10; i++) expect((await answer(id, i, isRight(i), day)).ok).toBe(true);
     const s = await db.practiceSession.findUniqueOrThrow({ where: { id } });
     return (s.plan as { improvedObjectiveIds: string[] }).improvedObjectiveIds.length;
   };
@@ -87,7 +89,18 @@ async function setup() {
   });
   const challenge = (day: number) =>
     startMastery(db, learner, topic.id, { ...opts, now: onDay(day) });
-  return { round, now, challenge, ids, childId: f.childId, learner, topic, question };
+  return {
+    round,
+    start,
+    answer,
+    now,
+    challenge,
+    ids,
+    childId: f.childId,
+    learner,
+    topic,
+    question,
+  };
 }
 const wrong = () => false;
 const right = () => true;
@@ -162,9 +175,9 @@ describe("improvement that is real is said, and no more than it is", () => {
   ])("the same answers %s do not count as improvement", async (_name, data) => {
     const t = await sameDay();
     const last = t.ids[2];
-    expect(await difficultiesEndedBy(db, t.childId, last)).toEqual([t.question.objectiveId]);
+    expect(await improvedIn(db, t.childId, last)).toEqual([t.question.objectiveId]);
     await db.attempt.updateMany({ where: { practiceSessionId: last }, data });
-    expect(await difficultiesEndedBy(db, t.childId, last)).toEqual([]);
+    expect(await improvedIn(db, t.childId, last)).toEqual([]);
   });
 
   it("nor on questions the child met before", async () => {
@@ -175,7 +188,7 @@ describe("improvement that is real is said, and no more than it is", () => {
       where: { practiceSessionId: last },
       data: { shown: old.shown as object },
     });
-    expect(await difficultiesEndedBy(db, t.childId, last)).toEqual([]);
+    expect(await improvedIn(db, t.childId, last)).toEqual([]);
   });
 
   it("nor answers whose question was found wrong later: they are withdrawn", async () => {
@@ -187,7 +200,7 @@ describe("improvement that is real is said, and no more than it is", () => {
     }
     const evidence = (await evidenceOf(db, t.childId)).filter((x) => x.session === last);
     expect(evidence.every((x) => x.withdrawn)).toBe(true);
-    expect(await difficultiesEndedBy(db, t.childId, last)).toEqual([]);
+    expect(await improvedIn(db, t.childId, last)).toEqual([]);
   });
 
   it("a wrong last answer: said once when the round is marked, and help after it adds nothing", async () => {
@@ -212,70 +225,112 @@ describe("improvement that is real is said, and no more than it is", () => {
       where: { practiceSessionId: t.ids[2], questionIndex: 9 },
       data: { objectiveId: other.id },
     });
-    expect(await difficultiesEndedBy(db, t.childId, t.ids[2])).toEqual([t.question.objectiveId]);
+    expect(await improvedIn(db, t.childId, t.ids[2])).toEqual([t.question.objectiveId]);
+  });
+
+  it.each([
+    ["bad", wrong],
+    ["good", right],
+  ])(
+    "an older round keeps what it earned after later %s rounds, and they get no part of it",
+    async (_name, later) => {
+      const t = await sameDay();
+      const earned = t.ids[2];
+      for (const day of [6, 9]) expect(await t.round(day, later)).toBe(0);
+      expect((await t.now(9)).difficulty).toBe(later === wrong ? "established" : "not_established");
+      const said = await Promise.all(t.ids.map((id) => improvedIn(db, t.childId, id)));
+      expect(said).toEqual([[], [], [t.question.objectiveId], [], []]);
+      expect((await t.now(9)).bonus).toBe(1);
+
+      // Later work does not change it; finding out that its own answers cannot count does.
+      await db.attempt.updateMany({
+        where: { practiceSessionId: earned },
+        data: { questionId: null },
+      });
+      expect(await improvedIn(db, t.childId, earned)).toEqual([]);
+    },
+  );
+
+  it("help or a lesson opened afterwards does not reach back into an older round", async () => {
+    home(true);
+    const t = await setup();
+    await t.round(0, wrong);
+    await t.round(3, wrong);
+    // Opened first and left open, with one answer given.
+    const open = await t.start(3.05);
+    await t.answer(open, 0, true, 3.05);
+    expect(await t.round(3.1, right)).toBe(1);
+    const earned = t.ids.at(-1)!;
+    await tutorExample(db, t.childId, open);
+    expect(await improvedIn(db, t.childId, earned)).toEqual([t.question.objectiveId]);
+    await t.answer(open, 1, true, 3.2);
+    expect(await improvedIn(db, t.childId, earned)).toEqual([t.question.objectiveId]);
+  });
+
+  it("two rounds open at once: the one that finished first is credited, once", async () => {
+    home(true);
+    const t = await setup();
+    await t.round(0, wrong);
+    await t.round(3, wrong);
+    const open = await t.start(3.05);
+    for (let i = 0; i < 9; i++) await t.answer(open, i, true, 3.05);
+    expect(await t.round(3.1, right)).toBe(1);
+    const quicker = t.ids.at(-1)!;
+    await t.answer(open, 9, true, 3.2);
+    expect(await improvedIn(db, t.childId, quicker)).toEqual([t.question.objectiveId]);
+    expect(await improvedIn(db, t.childId, open)).toEqual([]);
+    expect((await t.now(3.2)).bonus).toBe(1);
+  });
+
+  it("rounds left open and going badly keep a difficulty from being called over", async () => {
+    home(true);
+    const t = await setup();
+    await t.round(0, wrong);
+    await t.round(3, wrong);
+    const good = await t.start(3.05);
+    for (let i = 0; i < 9; i++) await t.answer(good, i, true, 3.05);
+    for (const day of [3.1, 3.15]) {
+      const open = await t.start(day);
+      for (let i = 0; i < 9; i++) await t.answer(open, i, false, day);
+    }
+    await t.answer(good, 9, true, 3.2);
+    expect(await t.now(3.2)).toMatchObject({ difficulty: "established", bonus: 0 });
+    expect(await improvedIn(db, t.childId, good)).toEqual([]);
+  });
+
+  it("another child's round tells nothing", async () => {
+    const t = await sameDay();
+    const other = await makeFamily(db, "other@example.com", "Ayo");
+    expect(await improvedIn(db, other.childId, t.ids[2])).toEqual([]);
   });
 });
 
-describe("a harder question is not the child moving up a level", () => {
-  const said = async (on: boolean) => {
+describe("harder questions come without an announcement", () => {
+  const played = async (on: boolean) => {
     home(on);
     const t = await setup();
-    const id = (await createSession(db, t.learner, t.topic.id, [t.question], {
-      ...opts,
-      now: onDay(0),
-      size: 4,
-      activity: "round",
-    }))!;
-    const out: string[] = [];
+    const id = await t.start(0, 4);
+    const out: { levelUp: boolean; keys: string[] }[] = [];
     // Wrong and explained first: the two right answers after it come straight after teaching.
     for (let i = 0; i < 4; i++) {
-      const answer = await scriptedAnswer(db, id, i, i > 0);
-      const r = await submitAnswer(db, t.childId, { sessionId: id, index: i, answer }, onDay(0, i));
+      const r = await t.answer(id, i, i > 0, 0);
       if (!r.ok) throw new Error(r.reason);
-      out.push(r.levelUp ? "levelUp" : r.harderNext ? "harderNext" : "-");
+      out.push({ levelUp: r.levelUp, keys: Object.keys(r).sort() });
     }
-    return out;
+    const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+    const levels = (plan as { items: { level?: number }[] }).items.map((x) => x.level);
+    return { out, levels };
   };
-  it("with INTELLIGENT_HOME only the next question is spoken of; without it, as before", async () => {
-    expect(await said(true)).toEqual(["-", "-", "harderNext", "-"]);
+  it("with INTELLIGENT_HOME nothing is said and the levels climb the same; without it, as before", async () => {
+    const on = await played(true);
     await db.user.deleteMany();
     await db.learnerProfile.deleteMany();
-    expect(await said(false)).toEqual(["-", "-", "levelUp", "-"]);
-  });
-
-  it("nothing is said after the last question, or where the next one is no harder", async () => {
-    home(true);
-    const t = await setup();
-    const include = {
-      objective: {
-        select: { topicId: true, status: true, topic: { select: { status: true } } },
-      },
-    } as const;
-    const grade4 = await db.question.findMany({
-      where: { source: "template", objective: { topic: { grade: { number: 4 } } } },
-      include,
-    });
-    // Some kinds of question (naming shapes, for example) are the same at every level.
-    const at = (q: (typeof grade4)[number], l: 1 | 2) =>
-      JSON.stringify(paramsForLevel(q.templateKey!, q.params, l));
-    const flat = grade4.find((q) => at(q, 1) === at(q, 2))!;
-    const climb = async (question: (typeof grade4)[number], size: number) => {
-      const id = (await createSession(db, t.learner, question.objective.topicId, [question], {
-        ...opts,
-        now: onDay(size),
-        size,
-        activity: "round",
-      }))!;
-      const out: boolean[] = [];
-      for (let i = 0; i < 2; i++) {
-        const answer = await scriptedAnswer(db, id, i, true);
-        const input = { sessionId: id, index: i, answer };
-        const r = await submitAnswer(db, t.childId, input, onDay(size, i));
-        out.push(r.ok && !!r.harderNext);
-      }
-      return out;
-    };
-    expect(await climb(t.question, 2)).toEqual([false, false]);
-    expect(await climb(flat, 3)).toEqual([false, false]);
+    const off = await played(false);
+    expect(on.out.map((x) => x.levelUp)).toEqual([false, false, false, false]);
+    expect(off.out.map((x) => x.levelUp)).toEqual([false, false, true, false]);
+    // The reply has the same parts, so no other word about it travels to the website or the phone.
+    expect(on.out.map((x) => x.keys)).toEqual(off.out.map((x) => x.keys));
+    expect(on.levels).toEqual(off.levels);
+    expect(on.levels.at(-1)).toBeGreaterThan(on.levels[2]!);
   });
 });

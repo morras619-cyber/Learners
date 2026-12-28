@@ -40,7 +40,7 @@ import { justStarted } from "@/practice/just-started";
 import { roundEnding } from "@/practice/round-ending";
 import { mendRound } from "@/practice/mend-round";
 import { topicsWorkedOn } from "@/practice/session-end";
-import { difficultiesEndedBy } from "@/evidence/child";
+import { improvedIn } from "@/evidence/child";
 import { ownPracticeToday, waitsToday } from "@/practice/todays-holds";
 import { childTopicName } from "@/lib/topic-name";
 import { CalmSketchLook } from "@/components/sketch/QuestionLook";
@@ -209,8 +209,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
       { allowDraftContent: getConfig().allowDraftContent },
     )) === "choose";
   // #117: "getting better" only where the one reader of evidence says so (the phone does the same).
-  const better =
-    done && (await difficultiesEndedBy(getLearnerDb(), learner.id, view.sessionId)).length > 0;
+  const better = done && (await improvedIn(getLearnerDb(), learner.id, view.sessionId)).length > 0;
   const finishLines = [
     ...(better ? [end.better] : []),
     // Stage 49a: answers put right after help, apart from the first-try score.

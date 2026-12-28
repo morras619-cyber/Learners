@@ -545,6 +545,11 @@ describe("the end of a round on the phone", () => {
         const { help } = (await practiceView(db, kid.id, id))!;
         if (help)
           await submitHelp(db, kid.id, { sessionId: id, index: 9, step: help.step, gaveUp: true });
+        played.push(id);
+        return says(id);
+      };
+      const played: string[] = [];
+      const says = async (id: string) => {
         const { end } = await view(kid, id);
         const web = words(await renderPage(PracticePage(at({ sessionId: id }) as never)));
         expect(web.includes(better)).toBe(end.lines.includes(better));
@@ -557,6 +562,9 @@ describe("the end of a round on the phone", () => {
       // Nine right, straight after an explanation: a good round, and nothing more is claimed.
       expect(await play(3, (i) => i > 0)).toBe(false);
       expect(await play(1, () => true)).toBe(true);
+      // A bad round afterwards says nothing of its own, and takes nothing from the older one.
+      expect(await play(0.5, () => false)).toBe(false);
+      expect(await says(played[3])).toBe(true);
     },
     180_000,
   );
