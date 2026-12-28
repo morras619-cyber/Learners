@@ -10,6 +10,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Learner } from "@/diagnosis/checkup";
+import { ownAnswerIds } from "@/evidence/child";
 import { restingTopics } from "@/exams/resting";
 import { kindNameFor } from "@/i18n/kind-names";
 import { heldObjectives } from "@/learning/planner/held-objectives";
@@ -28,6 +29,8 @@ type Kind = {
   wrong: number;
   /** A hint, the board or a lesson was used somewhere with this kind. */
   helped: boolean;
+  /** The answers about this kind. */
+  ids: string[];
   last: Question;
   item: PlanItem;
 };
@@ -75,6 +78,7 @@ async function kindsOf(db: Db, learner: Child, sessionId: string): Promise<Kind[
       attempts: {
         orderBy: { questionIndex: "asc" },
         select: {
+          id: true,
           questionIndex: true,
           isCorrect: true,
           hintShown: true,
@@ -112,10 +116,12 @@ async function kindsOf(db: Db, learner: Child, sessionId: string): Promise<Kind[
       right: 0,
       wrong: 0,
       helped: false,
+      ids: [],
       last: a.question,
       item,
     };
     const at = a.questionIndex;
+    k.ids.push(a.id);
     k.helped ||=
       a.hintShown ||
       a.exampleShown ||
@@ -192,10 +198,16 @@ export async function roundWords(
   opts: Opts,
 ): Promise<RoundWords> {
   const kinds = await kindsOf(db, learner, sessionId);
-  const alone = mostFirst(
+  const clean = mostFirst(
     kinds.filter((k) => k.wrong === 0 && !k.helped),
     "right",
   );
+  // "You worked this out by yourself: a question about ...": one such answer makes it true.
+  // "By yourself" is said by the one reader of evidence (evidence/child.ts): not straight after a
+  // lesson, not for a question met before, not where the mark cannot be used.
+  const topics = [...new Set(clean.map((k) => k.last.objective.topicId))];
+  const own = clean.length > 0 && (await ownAnswerIds(db, learner.id, topics));
+  const alone = clean.filter((k) => own && k.ids.some((id) => own.has(id)));
   const again = await wrongKind(db, learner, kinds, opts);
   return {
     // With one kind of question the score has said it already.

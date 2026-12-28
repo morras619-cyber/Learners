@@ -33,6 +33,7 @@ import { childOnSkill, phoneOf, stopSwitches } from "@/learning/planner/__fixtur
 import { resetConfigForTests } from "@/lib/config";
 import { opensWithLesson } from "./lesson-first";
 import { roundWords, startLookAgain } from "./look-again";
+import { servedKey } from "./no-repeats";
 import { seededRng } from "./numbers";
 import {
   createSession,
@@ -64,16 +65,28 @@ afterAll(() => db.$disconnect());
 type PlanItemOf = { variants: object[] };
 type Child = Parameters<typeof roundWords>[1] & Parameters<typeof createSession>[1];
 
+async function repeats(id: string) {
+  const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+  const keys = (plan as unknown as { items: Parameters<typeof servedKey>[0][] }).items.map(
+    servedKey,
+  );
+  return new Set(keys).size < keys.length;
+}
 /** A finished round of these kinds, in this order; `right` says how each first answer went. */
 async function finished(learner: Child, topicId: string, plan: [kind: string, right: boolean][]) {
   const all = await questionsForTopics(db, learner, [topicId], true);
   const qs = plan.map(([kind]) => all.find((q) => q.templateKey === kind)!);
-  const id = (await createSession(db, learner, topicId, qs, {
-    size: qs.length,
-    activity: "round",
-    inOrder: true,
-    allowDraftContent: true,
-  }))!;
+  const make = async () =>
+    (await createSession(db, learner, topicId, qs, {
+      size: qs.length,
+      activity: "round",
+      inOrder: true,
+      allowDraftContent: true,
+    }))!;
+  // Chance can draw one question twice, and the second is then not the child's own.
+  let id = await make();
+  for (let n = 0; n < 20 && (await repeats(id)); n++) id = await make();
+  expect(await repeats(id)).toBe(false);
   for (const [index, [, right]] of plan.entries()) {
     const answer = await scriptedAnswer(db, id, index, right);
     const r = await submitAnswer(db, learner.id, { sessionId: id, index, answer });
@@ -180,6 +193,22 @@ it("an answer after a lesson or a hint is never 'by yourself'", async () => {
     data: { exampleShown: true },
   });
   expect((await roundWords(db, learner, id, opts)).managed).toBeNull();
+});
+
+it("right straight after a lesson in an earlier round is not 'by yourself' (WP01's one reader)", async () => {
+  const learner = (await childOnSkill(db, "after-lesson@example.test")).learner as Child;
+  const { topicId, a, b } = await twoKinds(learner);
+  const taught = await finished(learner, topicId, [[a, true]]);
+  const next = await finished(learner, topicId, [
+    [a, true],
+    [b, false],
+  ]);
+  expect((await roundWords(db, learner, next, opts)).managed).toBe(kindNameFor(a, "en"));
+  await db.attempt.updateMany({
+    where: { practiceSessionId: taught },
+    data: { exampleShown: true },
+  });
+  expect((await roundWords(db, learner, next, opts)).managed).toBeNull();
 });
 
 it("nothing is 'by yourself' when any answer of that kind had help, or was one of two", async () => {
