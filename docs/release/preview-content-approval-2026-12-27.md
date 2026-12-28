@@ -1,7 +1,7 @@
 # Existing preview: integration candidate WP01 (#117)
 
-**Status: prepared, NOT approved, NOT merged, NOT deployed.** It waits for ChatGPT's independent check of this
-candidate and then the founder's approval of the exact content version below.
+**Status: approved, merged and on the preview since 27 December 2026, 19:25 UTC (#149).** Replaced on 28 December by the
+version of FD-0104, once #117 says it is live. The rest of this page is as it was before the merge.
 
 |                          |                                                                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
