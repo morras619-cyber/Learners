@@ -29,6 +29,7 @@ import { pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import { awardXp, XP_SESSION_COMPLETED } from "@/practice/xp";
 import type { Visual } from "@/practice/visuals";
 import { RULES, saDay, type Category } from "./evidence";
+import { usable } from "@/evidence/corrections";
 import { getConfig } from "@/lib/config";
 import { bandOf, SAME_DAY_V45 } from "@/learning/engine/same-day-rules";
 import { questionsLeftToday } from "@/learning/engine/daily-limit";
@@ -442,9 +443,28 @@ export async function laterRecheckStatus(
         answeredAt: { gt: learntAt },
       },
       orderBy: { answeredAt: "asc" },
-      select: { id: true, isCorrect: true, answeredAt: true },
+      select: {
+        id: true,
+        isCorrect: true,
+        answeredAt: true,
+        practiceSessionId: true,
+        questionId: true,
+        question: { select: { authoredKey: true } },
+        shown: true,
+        diagnosticItemId: true,
+        diagnosticItem: { select: { generatorKey: true } },
+        skill: { select: { code: true } },
+      },
     });
-    const later = ownWork ? found.filter((a) => ownWork.has(a.id)) : found;
+    // A re-check that held a faulty question (#117, corrections.ts) cannot be finished or judged:
+    // it is asked again, by the same rule for the report and for choosing the questions.
+    const spoilt = new Set(
+      found
+        .filter((a) => !usable(a, a.question, a.skill?.code).mark)
+        .map((a) => a.practiceSessionId),
+    );
+    const whole = found.filter((a) => !spoilt.has(a.practiceSessionId));
+    const later = ownWork ? whole.filter((a) => ownWork.has(a.id)) : whole;
     const right = later.filter((a) => a.isCorrect).length;
     const complete = later.length >= RULES.retention.questions;
     out.push({

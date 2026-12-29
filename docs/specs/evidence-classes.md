@@ -139,7 +139,9 @@ on the family page and the progress pages (website and phone). No other parent s
 - **"Show what you learnt" keeps its stored score.** A skill's next step and its later check start from a pass of 4 out
   of 5, counted when the round was done. If one of the five was a faulty question, that score still stands: no rule
   says what a pass is out of four. It can only concern rounds before 10 December 2026. The same score is read by the
-  stickers.
+  stickers. A later check (a week on) that held a faulty question is asked again, whole.
+- A faulty question answered in practice with hints, on a day the child also worked alone, restarts the wait for the
+  later check; an ordinary one does not. The careful side: "remembers" can come later, never sooner.
 - The stop after a practice with nothing right (B51 slice, off) also reads the marks as given: a safety stop is never
   lifted by a correction.
 - The list has the questions known to be wrong. A mistake not found yet, or an old question that was replaced

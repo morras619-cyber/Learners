@@ -14,6 +14,7 @@ import { getChild } from "@/lib/learners";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { questionCouldShow } from "@/diagnosis/could-show";
 import {
+  afterTeachingFlags,
   classifyAnswers,
   familiarFlags,
   activity,
@@ -262,6 +263,12 @@ export function skillHistory(
     .filter((i) => t.answers[i].skillId === skillId && t.answers[i].counts);
   const mine = idx.map((i) => t.answers[i]);
   const tries = t.tries.filter((x) => x.skillId === skillId);
+  // Practice with hints teaches on each day it was answered (brain.ts afterTeachingFlags). Where the
+  // answer left out was the only sign of that day, the day is kept as a session. Only where it
+  // matters: a session also restarts the wait for the later check, which an answer does not.
+  const guided = all
+    .filter((a) => !a.counts && a.activity === "guided")
+    .map((a) => ({ kind: "guided" as const, startedAt: a.at, completedAt: null }));
   const sessionIds = new Set(all.map((a) => a.sessionId));
   const own = t.sessions
     .filter((x) => x.skillId === skillId || (x.kind === "checkup" && sessionIds.has(x.id)))
@@ -271,19 +278,17 @@ export function skillHistory(
     startedAt: x.startedAt,
     completedAt: t.before && x.completedAt && x.completedAt >= t.before ? null : x.completedAt,
   }));
+  const taught = (from: readonly LoadedAnswer[]) => {
+    const flags = afterTeachingFlags(from, { sessions, helpTries: tries });
+    return from.filter((a, i) => a.counts && flags[i]).length;
+  };
   return {
     history: {
       answers: mine,
       // The help was given (it still teaches), but what the child did with it says nothing: the
       // Brain reads that as it reads an answer that was only shown.
       helpTries: tries.map((x) => (x.counts ? x : { ...x, correct: false, gaveUp: true })),
-      sessions: [
-        ...sessions,
-        // Practice with hints teaches on each day it was answered (brain.ts afterTeachingFlags).
-        ...all
-          .filter((a) => !a.counts && a.activity === "guided")
-          .map((a) => ({ kind: "guided" as const, startedAt: a.at, completedAt: null })),
-      ],
+      sessions: guided.length && taught(all) > taught(mine) ? [...sessions, ...guided] : sessions,
     },
     did: { answers: all, helpTries: tries },
     childEnded: sessions.map((s, i) =>
