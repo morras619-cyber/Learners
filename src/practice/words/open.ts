@@ -227,6 +227,11 @@ async function failedForThisKind(
     },
   });
 }
+/** What the lesson of a question not asked yet is about: its drawn lesson, else its kind. */
+export const lessonKindOf = (item: Unasked, subject: string, grade: number) => {
+  const drawn = drawnKind(item.authoredKey ?? undefined);
+  return drawn ? `drawn ${drawn}` : wordKindOf(item, subject, grade);
+};
 const drawnKind = (key: string | undefined) => (key ? ATTACHED[key]?.kind : undefined);
 
 /** A drawn subject lesson, with the same lesson in words beside it. */

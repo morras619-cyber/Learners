@@ -124,7 +124,8 @@ tried, and adults are told only of the one on the screen.
    that round decides whether the difficulty is over; if it goes badly, another way comes next
    (draft, a teacher still reviews this: question 533). Otherwise a short "Show me first" round (5 questions, on the parts that were hard) that opens the lesson.
    A kind of sum with no written lesson yet opens with an example and its steps instead.
-3. The next time the same, but beginning with the lesson's second way.
+3. The next time the lesson's second way, about the same kind of sum or question that was explained
+   last. Where that kind may not be asked that day, the round begins with what there is.
 4. The topic's own check-up where it has one, which leads to the guided teaching; else a smaller step
    (the easiest level), for a child who works above it. The check-up leads as help once: when it goes
    badly after the last help, another one stays a choice behind everything else, and adults are told
