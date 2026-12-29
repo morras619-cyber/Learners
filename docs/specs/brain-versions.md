@@ -1,0 +1,38 @@
+# What each version of the Brain can do
+
+Issues #90 and #51 (WP05, part 05A). One line goes forward: `v4.3-b51`. Every version stays, so a journey always
+replays with the rules it started with. `src/learning/engine/b51/joined.test.ts` checks this table against the rules.
+
+| Version             | Issue #51 slice | Transfer check | Repeated kind (proposed) | v4.4 reteaching | Same-day teaching |
+| ------------------- | --------------- | -------------- | ------------------------ | --------------- | ----------------- |
+| `v4.3`              | No              | No             | No                       | No              | No                |
+| `v4.4`              | No              | Yes            | No                       | Yes             | No                |
+| `v4.5`              | No              | Yes            | No                       | Yes             | Yes               |
+| `v4.3-b51`          | Yes             | No             | No                       | No              | No                |
+| `v4.3-b51-transfer` | Yes             | Yes            | No                       | No              | No                |
+| `v4.3-b51-kind`     | Yes             | No             | Yes                      | No              | No                |
+| `v4.3-b51-joined`   | Yes             | Yes            | Yes                      | No              | No                |
+
+## Who can meet each one
+
+| Version             | Setting                           | Today                                                         |
+| ------------------- | --------------------------------- | ------------------------------------------------------------- |
+| `v4.3`              | none (the default)                | the only one in use                                           |
+| `v4.4`, `v4.5`      | `RETEACH_V44`, `TEACHING_V45`     | off everywhere                                                |
+| `v4.3-b51`          | `B51_SLICE1`                      | off everywhere; refused in production and with `RETEACH_V44`  |
+| `v4.3-b51-transfer` | the same with `B51_TRANSFER`      | off everywhere; refused in production                         |
+| `v4.3-b51-kind`     | the same with `B51_REPEATED_KIND` | off everywhere; refused in production and with `B51_TRANSFER` |
+| `v4.3-b51-joined`   | none                              | tests only: no setting chooses it and no pack lists it        |
+
+## Held, and not counted as passed
+
+The joined line does not have these. Each needs its own review and approval first.
+
+- **A journey on a skill with no named mix-up.** Needs `reteach`, whose other parts (a fixed step back, a third
+  explanation) the issue #51 decisions replaced. Not switched on just to get this one part.
+- **Teaching again on the same day.** Built on v4.4 only. The slice keeps one practice a day.
+- **The draft journeys** (other grades and topics). They run on v4.4 and v4.5 only.
+- **Reach.** The slice, and so each step on it, teaches only Grade 6 fractions journeys that start from a known mix-up.
+
+The repeated-kind numbers (two days, one question more) are a proposal for a teacher and the founder to judge
+(question 452). Tests here use made-up children: they show what the software does, never that children learn.
