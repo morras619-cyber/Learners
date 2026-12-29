@@ -70,7 +70,9 @@ import { GET as parentHomeRoute } from "@/app/api/mobile/v1/parent/home/route";
 import { GET as practiceView } from "@/app/api/mobile/v1/practice/[sessionId]/route";
 import { POST as practiceAnswer } from "@/app/api/mobile/v1/practice/[sessionId]/answer/route";
 import { POST as practiceHelp } from "@/app/api/mobile/v1/practice/[sessionId]/help/route";
+import { POST as practiceMemory } from "@/app/api/mobile/v1/practice/memory/route";
 import { POST as practiceStart } from "@/app/api/mobile/v1/practice/route";
+import { POST as practiceExample } from "@/app/api/mobile/v1/practice/[sessionId]/example/route";
 import { GET as progressRoute } from "@/app/api/mobile/v1/progress/route";
 import { POST as loginRoute } from "@/app/api/mobile/v1/session/login/route";
 import { GET as subjectRoute } from "@/app/api/mobile/v1/subjects/[code]/route";
@@ -142,16 +144,32 @@ type Kid = {
   /** Answers on the hard skill outside everyday rounds. */
   onSkill: { day: number; where: string; helped: boolean; right: boolean }[];
   practised: Practised[];
+  /** Lessons that were opened, each on one part of a topic (approved rule #94: a whole day). */
+  lessons: { day: number; objectiveId: string }[];
   /** Questions the child has met anywhere (practice, a second question after help, a test). */
   met: Set<string>;
-  offered: { day: number; kind: string; skillId: string | null; topicId: string | null }[];
+  offered: {
+    day: number;
+    kind: string;
+    skillId: string | null;
+    topicId: string | null;
+    begin: string | null;
+  }[];
 };
 const kid = (
   k: Pick<Kid, "name" | "grade" | "language" | "pin" | "classTopic" | "skill" | "knows">,
 ): Kid => ({
   ...k,
   ...{ id: "", parentId: "", deviceToken: "", skillId: "" },
-  ...{ explained: false, taught: [], ends: [], onSkill: [], practised: [], offered: [] },
+  ...{
+    explained: false,
+    taught: [],
+    ends: [],
+    onSkill: [],
+    practised: [],
+    offered: [],
+    lessons: [],
+  },
   met: new Set(),
 });
 const Zola = kid({
@@ -315,9 +333,18 @@ type Way = (n: number) => { right: boolean; hint?: boolean };
 const RIGHT: Way = () => ({ right: true });
 const WRONG: Way = () => ({ right: false });
 
+/** How the home's round begins (mobile/LiveTutor.js): its lesson, the memory challenge, or neither. */
+type Begin = { begin?: "lesson" | "memory"; subjectCode: string };
+
 /** An everyday round, to its end. After a wrong first answer the child gets it right with help. */
-async function round(k: Kid, topicId: string, way: Way) {
-  const { sessionId } = await got(practiceStart(post(token, { topicId })));
+async function round(k: Kid, chosen: string, way: Way, b?: Begin) {
+  const { sessionId } = await got(
+    b?.begin === "memory"
+      ? practiceMemory(post(token, { subjectCode: b.subjectCode }))
+      : practiceStart(
+          post(token, { topicId: chosen, ...(b?.begin === "lesson" && { lesson: true }) }),
+        ),
+  );
   const s = () => at({ sessionId });
   const { items } = await planOf(sessionId);
   // Approved rule (#94, FD-0096): once a wrong answer was explained, the rest of the round on that
@@ -348,6 +375,11 @@ async function round(k: Kid, topicId: string, way: Way) {
     if (v.completed) return sessionId;
     inChildsLanguage(k, v.current.prompt);
     const { questionId, objectiveId } = items[v.index];
+    // A memory challenge asks about more than one topic.
+    const { topicId } = await db.objective.findUniqueOrThrow({ where: { id: objectiveId } });
+    // The phone opens the lesson by itself where the server says so (LivePractice.js).
+    if (v.startWithTutor) await got(practiceExample(post(token, {}), s()));
+    const shown = !!v.startWithTutor;
     const { right, hint = false } = way(v.index);
     const answer = await scriptedAnswer(db, sessionId, v.index, right);
     const r = await got(
@@ -356,15 +388,30 @@ async function round(k: Kid, topicId: string, way: Way) {
     expect(r.correct).toBe(right);
     // While help is open the answer stays on the server.
     if (r.help) expect([r.correctAnswer, r.workedStep]).toEqual(["", ""]);
-    const own = !hint && !k.met.has(questionId) && !taughtNow.has(objectiveId);
-    const taught = !hint && !k.met.has(questionId) && taughtNow.has(objectiveId);
+    // A lesson counts for that whole day, also in the next round; help only for its own round.
+    const isTaught =
+      taughtNow.has(objectiveId) ||
+      k.lessons.some((x) => x.day === today && x.objectiveId === objectiveId);
+    const unaided = !hint && !shown;
+    const fresh = unaided && !k.met.has(questionId);
+    const [own, taught] = [fresh && !isTaught, fresh && isTaught];
     if (!right) taughtNow.add(objectiveId);
-    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided: !hint, right };
+    if (shown) k.lessons.push({ day: today, objectiveId });
+    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided, right };
     k.practised.push(last);
     k.met.add(questionId);
   }
   throw new Error("the round did not end");
 }
+
+/** The same child, whoever chose the round: what is hard for them is hard here too. */
+const HINTED: Way = (n) => ({ right: n % 3 !== 0, hint: n % 3 === 1 });
+const abilityOn = (k: Kid, topicId: string): Way =>
+  k === Mieke && topicId === topic.animals.id
+    ? WRONG
+    : k === Kagiso && topicId === topic.maps.id
+      ? HINTED
+      : RIGHT;
 
 /** Opens what the home offers and does it. False when the home offers nothing now. */
 async function doNext(k: Kid) {
@@ -372,7 +419,7 @@ async function doNext(k: Kid) {
   for (const x of [board.title, board.line, board.action]) expect(x).toMatch(/\S/);
   inChildsLanguage(k, board.title, board.line, board.action, skillName);
   const { kind, skillId = null, topicId = null } = next;
-  k.offered.push({ day: today, kind, skillId, topicId });
+  k.offered.push({ day: today, kind, skillId, topicId, begin: next.begin ?? null });
   if (kind === "none") return false;
   if (kind === "checkup") {
     const s = await got(checkupStart(post(token, { topicId })));
@@ -384,7 +431,7 @@ async function doNext(k: Kid) {
     if (kind === "journey" && skillId === k.skillId)
       k.ends.push({ day: today, memoryAsked, finished: end.finished, howItWent: end.howItWent });
   } else if (kind === "topic") {
-    await round(k, topicId, RIGHT);
+    await round(k, topicId, abilityOn(k, topicId), next);
   } else throw new Error(`the home offered something this family does not know: ${kind}`);
   secondsLater(120);
   return true;
@@ -520,18 +567,40 @@ function allowed(k: Kid, t: { id: string; objectiveIds: string[] }, until = toda
   const strong = (xs: Practised[]) => xs.length >= 8 && sessions(xs) >= 2 && share(xs) >= 0.8;
   const own = parts.map((xs) => xs.filter((a) => a.own));
   if (parts.every(strong) && own.every(strong)) return "alone";
-  // Difficulty is known however little was done alone (#117, WP01): and one bad round is never
-  // enough: without any single round, under half of the last ten that remain must still be right.
-  const weak = parts.some(
-    (xs) =>
-      xs.length >= 6 &&
-      sessions(xs) >= 2 &&
-      share(xs) < 0.5 &&
-      [...new Set(xs.map((a) => a.sessionId))].every((one) => {
-        const rest = xs.filter((a) => a.sessionId !== one);
-        return share(rest) < 0.5;
-      }),
-  );
+  // Difficulty is known however little was done alone (#117, WP01), and one bad round is never
+  // enough: without any single round, under half of the last ten that remain must still be right;
+  // or two of the newest rounds were each under half right, with six answers between them.
+  const bad = (xs: Practised[]) => share(xs) < 0.5;
+  const rounds = (xs: Practised[]) => [...Map.groupBy(xs, (a) => a.sessionId).values()];
+  const hard = (xs: Practised[]) => {
+    if (xs.length < 6 || sessions(xs) < 2 || !bad(xs)) return false;
+    const newest: Practised[][] = [];
+    for (const r of rounds(xs).reverse())
+      if (newest.length < 2 || newest.flat().length < 10) newest.push(r);
+    const two = newest.filter(bad);
+    return (
+      (two.length >= 2 && two.flat().length >= 6) ||
+      rounds(xs).every((r) => bad(xs.filter((a) => a.sessionId !== r[0].sessionId)))
+    );
+  };
+  // Once it is there, only right answers of the child's own can end it: never one with help or
+  // straight after a lesson (approved, #117). Looked at after every round.
+  const stays = (xs: Practised[]) => {
+    let [weak, counted, sofar] = [false, [] as Practised[], [] as Practised[]];
+    for (const r of rounds(xs)) {
+      sofar = [...sofar, ...r];
+      counted = [...counted, ...r.filter((a) => !weak || !a.right || a.own)];
+      const now = hard(counted);
+      if (weak && !now) counted = sofar;
+      weak = now;
+    }
+    return weak;
+  };
+  const first = k.practised.filter((a) => a.topicId === t.id && !a.again && a.day <= until);
+  const weak = t.objectiveIds.some((id) => {
+    const xs = first.filter((a) => a.objectiveId === id);
+    return stays(xs.filter((a) => a.unaided)) || stays(xs);
+  });
   if (weak) return "needs";
   if (!own.some((xs) => sessions(xs) >= 2)) return "unknown";
   return "learning";
@@ -630,11 +699,7 @@ const HAPPENS: { kid: Kid; days: number[]; what: () => Promise<void> }[] = [
     // Geography: wrong, right with a hint, right, and so on.
     kid: Kagiso,
     days: [3, 10, 17, 24],
-    what: async () =>
-      void (await chooses(Kagiso, "SSG", topic.maps.id, (n) => ({
-        right: n % 3 !== 0,
-        hint: n % 3 === 1,
-      }))),
+    what: async () => void (await chooses(Kagiso, "SSG", topic.maps.id, HINTED)),
   },
   {
     // The practice test for a test at school, on work he practised.
@@ -1029,10 +1094,18 @@ describe("Mieke, Grade 2, in Afrikaans: right only with help", () => {
 });
 
 describe("Kagiso, Grade 6: Natural Sciences and Social Sciences", () => {
-  it("the home invites him to what his class does, in Natural Sciences and Technology", () => {
+  it("the home invites him to what his class does, until Geography was hard on two days", () => {
     expect(Kagiso.offered.length).toBeGreaterThan(5);
+    // Geography went badly on days 3 and 10: one bad round changes nothing, two do (FD-0098). Then
+    // it leads, first with its lesson. That lesson's round went well enough (one of his two answers
+    // without help), so the next day asks for a round without the lesson (question 533).
     for (const o of Kagiso.offered)
-      expect(o).toMatchObject({ kind: "topic", topicId: topic.dissolving.id });
+      expect(o).toMatchObject({
+        kind: "topic",
+        topicId: o.day <= 10 ? topic.dissolving.id : topic.maps.id,
+        begin: o.day === 11 ? "lesson" : null,
+      });
+    expect(Kagiso.offered.map((o) => o.day).slice(-2)).toEqual([11, 12]);
   });
 
   it("'on my own' comes on the day his own new answers allow it, and not a day sooner", () => {

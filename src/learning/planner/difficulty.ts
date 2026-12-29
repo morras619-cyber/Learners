@@ -111,11 +111,15 @@ async function hardTopics(
 
   const partsOf = (xs: readonly EvidenceAnswer[]) =>
     xs.flatMap((a) => (a.objectiveId ? [a.objectiveId] : []));
-  // Over a whole topic, a round that opened with a lesson on one part is no proof about the topic: its
-  // right answers show the lesson was followed. So helped success never ends a difficulty here.
+  // Over a whole topic two kinds of right answers never end a difficulty (they still count for their
+  // own part): in a round that opened with a lesson on one part, for they show the lesson was
+  // followed; and on a part where nothing went wrong, for that says nothing about what did.
   const lessonRounds = new Set(helped.flatMap((x) => (x.way ? [x.id] : [])));
+  const wentWrong = new Set(partsOf(practised.filter((a) => !a.correct)));
+  const endsNothing = (a: EvidenceAnswer) =>
+    lessonRounds.has(a.session) || (!!a.objectiveId && !wentWrong.has(a.objectiveId));
   const overTopic = (a: EvidenceAnswer): EvidenceAnswer =>
-    lessonRounds.has(a.session) && isOwn(a.how) ? { ...a, how: "after_teaching" } : a;
+    a.correct && isOwn(a.how) && endsNothing(a) ? { ...a, how: "after_teaching" } : a;
   const mixUp = new Map(named.map((a) => [a.id, a.misconceptionCode]));
   for (const [topicId, all] of Map.groupBy(practised.map(overTopic), (a) => a.topicId)) {
     const at = all.at(-1)!.at;

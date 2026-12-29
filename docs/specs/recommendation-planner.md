@@ -96,17 +96,26 @@ the Brain's switches changed.
 
 | Kind       | Rule                                                                                                                                                                         | Where the numbers live                                    |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Persistent | the stored "needs practice" flag of an objective, or the same rule on the topic's own answers together: 6 answers, 2 sessions, under half of the last 10 right               | `WEAK`, `RECENT_WINDOW` (`practice/mastery.ts`)           |
+| Persistent | the child's own answers on an objective, or on the topic together: 6 answers, 2 sessions, under half of the last 10 right                                                    | `WEAK`, `RECENT_WINDOW` (`practice/mastery.ts`)           |
 |            | Grade 6 fractions: the Brain's own flag instead                                                                                                                              | `needsTeaching` (`practice/brain-states.ts`)              |
 | Once hard  | the topic's last round in the past 7 days had fewer than half right, or one mix-up came back twice in two sessions. It says nothing about the child and tells adults nothing | `underHalf`, `RULES.memory.daysAgo`, `MIX_UP_MIN`, `WEAK` |
 
-A persistent difficulty also needs two sessions that really went badly
-(`src/learning/planner/bad-sessions.ts`): of the sessions in the last 10 answers, and at least of the
-last two, two had 2 or more own answers and fewer than half right. One bad round after good ones, with
-or without a slip or one wrong answer before stopping, is never persistent, whatever is stored. Only
-the child's own work counts (one place: `src/learning/planner/own-work.ts`): no hint, no example, and
-no answer from a help round. "Show me first" that the child chose is a help round too. The parent's page waits for the same two sessions
-before it says "needs more teaching"; it only reads, the stored flag does not change (question 549).
+Every answer is read by the one evidence reader of WP01 (`src/evidence/child.ts`); the planner has no
+reading of its own. A difficulty is persistent when that reader calls it established (`difficultyIn`),
+on an objective or on the topic's answers together:
+
+- one bad round after good ones is never persistent, whatever is stored, and a stored "needs practice"
+  mark alone is not either;
+- an answer whose question was corrected later says nothing (`src/evidence/corrections.ts`);
+- right answers with help, straight after teaching or on easier work do not end it. For the topic as a
+  whole that includes a round that opened with a lesson (question 571), and right answers on a part
+  of the topic where nothing went wrong (question 572);
+- in Grade 6 fractions "not enough evidence yet" from the Brain does not end it (question 570).
+
+"Show me first" that the child chose is help too. The parent's page uses the same reader before it says
+"needs more teaching" (question 549). Which way a lesson was really explained comes from the round's own
+record (`src/practice/way-that-failed.ts`, WP02): when the child turned to the other way, both count as
+tried, and adults are told only of the one on the screen.
 
 **What is offered in the topic**
 

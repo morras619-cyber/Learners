@@ -74,6 +74,8 @@ type Line = {
   what: string;
   ordinary: boolean;
   right: number;
+  /** Was there other work to offer, that the child was not helped with already today? */
+  otherWork: boolean;
 };
 
 let made = 0;
@@ -221,6 +223,7 @@ async function play(s: Story, withHelp: boolean): Promise<Line[]> {
           what: `nothing${told}`,
           ordinary: false,
           right: 1,
+          otherWork: false,
         });
         continue;
       }
@@ -236,6 +239,9 @@ async function play(s: Story, withHelp: boolean): Promise<Line[]> {
         ordinary:
           a.kind === "practice" && ["class_topic", "next_topic", "calendar"].includes(a.source),
         right,
+        otherWork: p.alternatives.some(
+          (c) => c.topicId !== a.topicId && !facts.helpedToday?.includes(c.topicId),
+        ),
       });
     }
   }
@@ -313,10 +319,15 @@ describe("ten days of invitations", () => {
         const today = after.filter((y) => y.day === x.day && y.what.includes("help ("));
         expect(today.length).toBeLessThanOrEqual(1);
       });
-      // A check-up that went badly leads once more as help, never day after day.
+      // A check-up that went badly leads once more as help, never day after day: only when there is
+      // no other work left at all is it still there to do (plan.ts, `choose`; open question 568).
       for (const code of new Set(after.map((x) => x.code))) {
         const bad = after.filter(
-          (x) => x.code === code && x.right < 0.5 && x.what.includes(": checkup, diagnose"),
+          (x) =>
+            x.code === code &&
+            x.right < 0.5 &&
+            x.what.includes(": checkup, diagnose") &&
+            x.otherWork,
         );
         expect(bad.length, code).toBeLessThanOrEqual(2);
       }

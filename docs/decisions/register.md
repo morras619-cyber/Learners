@@ -1510,7 +1510,8 @@ they are next relied on.
 ### FD-0105 · Fresh questions, fair teaching records and their wording (WP02), on the existing preview
 
 - Date: 28 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
-  that carries this entry is merged and #67 says so.
+  that carries this entry is merged and #67 says so. Carried out on 28 December 2026 (#67, comment 8167186020); WP02
+  accepted by the founder and closed (#67, comment 8167927068).
 - Source: the founder in the development chat; copied to #67, comment 8165172074. Technical clearance: #67, comment
   8165059370, for `abc4817232d683cadb52e5c73d43d364a363d5f0`.
 - Decision (exact): "Yes I approve", in answer to: "Do you approve the English and Afrikaans wording in the file and

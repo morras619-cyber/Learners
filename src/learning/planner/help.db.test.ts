@@ -13,6 +13,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { scriptedDxAnswer, startCheckup, submitDx } from "@/diagnosis/checkup";
+import { CORRECTIONS } from "@/evidence/corrections";
 import { homeMessagesFor } from "@/i18n/home";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -552,5 +553,181 @@ describe("looking back at older work", () => {
     expect(
       (await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(9, 50) })).lookBack,
     ).toEqual([]);
+  });
+});
+
+describe("what may never make, end or offer help (WP03 negative controls)", () => {
+  /** Two rounds with nothing right on two days: a persistent difficulty with division. */
+  async function hardDivision() {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    const first = await round(f, division.id, 0, day(1));
+    const second = await round(f, division.id, 0, day(2));
+    const facts = (n: number, minutes = 0) =>
+      plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(n, minutes) });
+    return { f, division, rounds: [first, second], facts };
+  }
+
+  it("answers whose question turned out to be wrong make no difficulty; the marks stay", async () => {
+    const { f, facts } = await hardDivision();
+    expect((await facts(3)).difficulties).toMatchObject([{ persistent: true }]);
+    const mine = { learnerProfileId: f.child.id };
+    const answers = await db.attempt.findMany({ where: mine });
+    const keys = CORRECTIONS.filter((c) => c.kind === "marking" && c.source === "superseded");
+    const made: string[] = [];
+    const like = await db.question.findFirstOrThrow({
+      where: { source: "authored" },
+      omit: { id: true },
+    });
+    // Each answer was, for now, to one of the questions that were replaced later.
+    for (const [i, a] of answers.entries()) {
+      const { key } = keys[i % keys.length];
+      const q =
+        (await db.question.findUnique({ where: { authoredKey: key } })) ??
+        (await db.question.create({
+          // Any hand-written question will do: only its key says that it was replaced.
+          data: { ...like, objectiveId: a.objectiveId!, authoredKey: key } as never,
+        }));
+      made.push(q.id);
+      await db.attempt.update({ where: { id: a.id }, data: { questionId: q.id } });
+    }
+    expect((await facts(3)).difficulties).toEqual([]);
+    expect(plan(await facts(3), "home").forAdults).toEqual([]);
+    expect(await db.attempt.count({ where: { ...mine, isCorrect: false } })).toBe(answers.length);
+    await db.learnerProfile.deleteMany();
+    await db.question.deleteMany({ where: { id: { in: made } } });
+  });
+
+  it("success somewhere else, or with help, or in one part of the topic, ends nothing", async () => {
+    const { f, division, facts } = await hardDivision();
+    const addition = await topicBy("G4-T1-03");
+    await round(f, addition.id, 10, day(3), 10);
+    expect((await facts(4)).difficulties).toMatchObject([
+      { topicId: division.id, persistent: true },
+    ]);
+    // Everything that went wrong was in the other parts of division; now a round on one part that
+    // never went wrong, all right on another day. It says nothing about the parts that did.
+    const mine = { learnerProfileId: f.child.id };
+    const [never, wrong] = await db.objective.findMany({ where: { topicId: division.id } });
+    await db.attempt.updateMany({
+      where: { ...mine, objectiveId: never.id },
+      data: { objectiveId: wrong.id },
+    });
+    const id = await round(f, division.id, 5, day(4));
+    await db.attempt.updateMany({
+      where: { practiceSessionId: id },
+      data: { objectiveId: never.id },
+    });
+    expect((await facts(5)).difficulties).toMatchObject([
+      { topicId: division.id, persistent: true },
+    ]);
+  });
+
+  it("the way really on the screen counts: the child turned to the other way in the first round", async () => {
+    const { f, division, facts } = await hardDivision();
+    const id = (await startLessonRound(db, f.deviceId, f.child, division.id, {
+      ...drafts,
+      now: day(3),
+    }))!;
+    await finish(f, id, 0, day(3, 10));
+    const stored = await planOf(id);
+    expect(stored).toMatchObject({ helpWay: "lesson" });
+    const seen = { ...stored, ways: { "0:first": "second_way" } };
+    await db.practiceSession.update({ where: { id }, data: { plan: seen as never } });
+    const [d] = (await facts(4)).difficulties!;
+    // The first way was planned and opened, the second was read: neither comes again tomorrow...
+    expect([...d.failed].sort()).toEqual(["lesson", "second_way"]);
+    // ...and adults are only told of the one the answers followed.
+    expect(d.shown).toEqual(["second_way"]);
+    expect(plan(await facts(4), "home").primary).toMatchObject({
+      topicId: division.id,
+      kind: "checkup",
+    });
+  });
+
+  it('"Look again", the child\'s own choice, is never followed by an offer the planner did not make', async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    const id = (await startWithLesson(db, f.child, division.id, { ...drafts, now: day(1) }))!;
+    await finish(f, id, 10, day(1));
+    const stored = await planOf(id);
+    const as = async (extra: object) => {
+      await db.practiceSession.update({
+        where: { id },
+        data: { plan: { ...stored, ...extra } as never },
+      });
+      const at = { ...drafts, now: day(2) };
+      return (await plannerFacts(db, f.parentId, f.child.id, at)).difficulties;
+    };
+    expect(await as({ helpWay: "lesson", lookAgainOf: id })).toEqual([]);
+    // The planner's own help that went well: one ordinary round follows, and it is not persistent.
+    expect(await as({ helpWay: "lesson" })).toMatchObject([{ persistent: false, alone: true }]);
+  });
+
+  it("the offer is asked again at the tap: switched off meanwhile, no help round begins", async () => {
+    const { f, division } = await hardDivision();
+    const at = { ...drafts, now: day(3) };
+    const start = async () => {
+      const id = await startLessonRound(db, f.deviceId, f.child, division.id, at);
+      const { helpWay } = await planOf(id!);
+      await db.practiceSession.delete({ where: { id: id! } });
+      return helpWay;
+    };
+    expect(await topicHelp(db, f.deviceId, f.child, division.id, at)).toMatchObject({
+      way: "lesson",
+    });
+    await db.learnerProfile.update({ where: { id: f.child.id }, data: { missionsOn: false } });
+    expect(await start()).toBeUndefined();
+    await db.learnerProfile.update({ where: { id: f.child.id }, data: { missionsOn: true } });
+    expect(await start()).toBe("lesson");
+    vi.stubEnv("INTELLIGENT_HOME", "false");
+    resetConfigForTests();
+    expect(await start()).toBeUndefined();
+  });
+
+  it("declining costs nothing: another choice opens as always, and the offer stays the same", async () => {
+    const { f, division, facts } = await hardDivision();
+    const addition = await topicBy("G4-T1-03");
+    const before = (await facts(3)).difficulties;
+    expect((await home(f, day(3))).activity?.topicId).toBe(division.id);
+    const own = (await startPractice(db, f.child, addition.id, { ...drafts, now: day(3) }))!;
+    expect((await planOf(own)).helpWay).toBeUndefined();
+    await finish(f, own, 5, day(3));
+    // Division itself is still there as an ordinary round, for a child who wants just that.
+    const plain = await startPractice(db, f.child, division.id, { ...drafts, now: day(3) });
+    expect((await planOf(plain!)).helpWay).toBeUndefined();
+    await db.practiceSession.delete({ where: { id: plain! } });
+    expect((await facts(4)).difficulties).toEqual(before);
+    expect((await home(f, day(4))).activity?.topicId).toBe(division.id);
+  });
+
+  it("a class topic of another term neither ends nor forgets it, and all four places agree", async () => {
+    const { f, division, facts } = await hardDivision();
+    const later = await topicBy("G4-T4-01");
+    for (const topic of [await topicBy("G4-T1-03"), later]) {
+      await setClassTopic(db, f.child.id, topic.id, learnerOptions(f.child, true));
+      expect((await facts(3)).difficulties).toMatchObject([
+        { topicId: division.id, persistent: true, failed: [] },
+      ]);
+      const at = { ...drafts, now: day(3) };
+      expect((await home(f, day(3))).activity?.topicId).toBe(division.id);
+      const m = homeMessagesFor("en");
+      const page = await subjectStep(db, f.deviceId, f.child, "MATH", m, at);
+      expect(page?.activity.topicId).toBe(division.id);
+      expect(await topicHelp(db, f.deviceId, f.child, division.id, at)).toMatchObject({
+        way: "lesson",
+      });
+      expect(await topicHelp(db, f.deviceId, f.child, topic.id, at)).toBeNull();
+    }
+    // The help comes first that day, then the new class topic: one help a day, never two.
+    const id = await startLessonRound(db, f.deviceId, f.child, division.id, {
+      ...drafts,
+      now: day(3),
+    });
+    await finish(f, id!, 0, day(3, 10));
+    expect((await home(f, day(3, 30))).activity).toMatchObject({
+      topicId: later.id,
+      source: "class_topic",
+    });
   });
 });
