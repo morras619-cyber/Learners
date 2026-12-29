@@ -1,6 +1,6 @@
 {
-  "asOf": "8171220",
-  "asOfDate": "2026-12-28",
+  "asOf": "b0c25b9",
+  "asOfDate": "2026-12-29",
   "files": {
     "e2e/activities.spec.ts": {
       "commit": "7e1a610",
@@ -45,7 +45,7 @@
       "integration": "changed"
     },
     "e2e/intelligent-home.spec.ts": {
-      "commit": "8171220",
+      "commit": "46270c6",
       "date": "2026-12-28",
       "green": "changed",
       "integration": "changed"
@@ -225,10 +225,10 @@
       "integration": "new"
     },
     "src/app/kids/home/open-invitation.db.test.ts": {
-      "commit": "8a092c6",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "9268d75",
+      "date": "2026-12-26",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/app/kids/practice/challenge-rests.db.test.ts": {
       "commit": "0f3ed02",
@@ -735,14 +735,14 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "6d92ee7",
-      "date": "2026-12-26",
+      "commit": "b0c25b9",
+      "date": "2026-12-29",
       "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-family-languages.db.test.ts": {
-      "commit": "b816c31",
-      "date": "2026-12-27",
+      "commit": "b0c25b9",
+      "date": "2026-12-29",
       "green": "new",
       "integration": "new"
     },
@@ -753,8 +753,8 @@
       "integration": "new"
     },
     "src/lib/mobile-family-young.db.test.ts": {
-      "commit": "23c2efc",
-      "date": "2026-12-27",
+      "commit": "b0c25b9",
+      "date": "2026-12-29",
       "green": "new",
       "integration": "new"
     },
