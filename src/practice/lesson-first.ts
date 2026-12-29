@@ -22,13 +22,15 @@ import {
   type PracticeQuestion,
   type RoundSize,
 } from "./session";
-import { hasWordLesson, wordKindOf } from "./words/open";
+import { hasWordLesson, lessonKindOf } from "./words/open";
 
 type Opts = {
   allowDraftContent: boolean;
   heldObjectives?: ReadonlySet<string>;
   /** A question: the lesson must be about its kind (look-again.ts). */
   like?: string;
+  /** A question explained before (help-round.ts): its kind goes first, where it may be asked. */
+  explained?: string;
   rng?: Rng;
   now?: Date;
   /** The planner's help round (help-round.ts): only questions that suit its way may come first. */
@@ -74,19 +76,31 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
   const kind = (q: PracticeQuestion) => {
     if (q.templateKey) return q.templateKey;
     const item = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), rng);
-    return wordKindOf(item, topic.subject.code, learner.gradeNumber);
+    return lessonKindOf(
+      { authoredKey: q.authoredKey, ...item },
+      topic.subject.code,
+      learner.gradeNumber,
+    );
+  };
+  // The same setting of a sum gets new numbers; a hand-written one can only be asked again.
+  const ofTheKind = (one: PracticeQuestion) => {
+    const about = kind(one);
+    const own = inTurn.filter((q) => q === one);
+    return [
+      ...(one.templateKey ? own : []),
+      ...inTurn.filter((q) => q !== one && about && kind(q) === about),
+      ...own,
+    ];
   };
   const like = opts.like && inTurn.find((q) => q.id === opts.like);
   if (opts.like && !like) return null;
-  const about = like && kind(like);
-  // The same setting of a sum gets new numbers; a hand-written one can only be asked again.
+  // It may rest today, or be no longer hard, while another question of its kind may be asked.
+  const explained = opts.explained && found.find((q) => q.id === opts.explained);
   const candidates = like
-    ? [
-        ...(like.templateKey ? [like] : []),
-        ...inTurn.filter((q) => q !== like && about && kind(q) === about),
-        like,
-      ]
-    : inTurn;
+    ? ofTheKind(like)
+    : explained
+      ? [...ofTheKind(explained), ...inTurn]
+      : inTurn;
   const first = candidates.find(
     (q) =>
       ((opts.examples && !!q.templateKey) || teaches(q, topic.subject.code, learner, rng)) &&

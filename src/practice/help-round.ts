@@ -27,7 +27,6 @@ import {
   SHORT_SESSION_LENGTH,
   tapVariant,
   type PracticeQuestion,
-  type RoundSize,
 } from "./session";
 import { wordLessonsFor } from "./words/open";
 import { startOfSaDay } from "./xp";
@@ -146,23 +145,21 @@ export async function startHelpRound(
     way === "second_way"
       ? 2
       : Math.max(1, ...(way === "smaller" ? m.easier : m.questions).map(m.teach));
-  const round = {
-    ...opts,
-    heldObjectives: new Set([...(opts.heldObjectives ?? []), ...leftOut]),
-    size: SHORT_SESSION_LENGTH as RoundSize,
-    examples: true,
-    suits: (q: PracticeQuestion) => m.teach(q) >= best,
-    ...(way === "smaller" && { fixedLevel: EASIEST }),
-  };
   // Another way of what was explained: a second way about another kind of sum is not one. Where
   // that kind may not be asked now, the round begins with what there is.
   const explained =
     way === "second_way"
       ? before.findLast((r) => (r.used ?? r.way) === "lesson")?.first
       : undefined;
-  const id =
-    (explained && (await startWithLesson(db, learner, topicId, { ...round, like: explained }))) ||
-    (await startWithLesson(db, learner, topicId, round));
+  const id = await startWithLesson(db, learner, topicId, {
+    ...opts,
+    heldObjectives: new Set([...(opts.heldObjectives ?? []), ...leftOut]),
+    size: SHORT_SESSION_LENGTH,
+    examples: true,
+    suits: (q) => m.teach(q) >= best,
+    explained,
+    ...(way === "smaller" && { fixedLevel: EASIEST }),
+  });
   if (!id) return null;
   const mine = { id, learnerProfileId: learner.id };
   const { plan } = await db.practiceSession.findFirstOrThrow({

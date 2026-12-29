@@ -27,6 +27,7 @@ import { learningProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
 import { hasPracticeQuestions, startPractice } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
+import { ATTACHED } from "@/practice/subjects/attached";
 import { plannerFacts } from "./facts";
 import { homeInvitation, subjectStep, topicHelp } from "./home";
 import { plan } from "./plan";
@@ -277,33 +278,85 @@ describe("nothing right in division on two days (the real case)", () => {
     }
   });
 
+  /** Explains one kind on day 3; day 4 shows what "Another way" is about (seeded: never by chance). */
+  async function explainedTwice(f: Family, topicId: string, seed: number) {
+    const all = await db.objective.findMany({ where: { topicId } });
+    const hard = new Set(all.map((o) => o.id));
+    const start = async (way: "lesson" | "second_way", n: number) => {
+      const id = (await startHelpRound(db, f.child, topicId, way, hard, {
+        ...drafts,
+        rng: seededRng(seed + n * 100),
+        now: day(n),
+      }))!;
+      const first = (await planOf(id)).items[0] as unknown as {
+        templateKey?: string;
+        authoredKey?: string;
+      };
+      await finish(f, id, 0, day(n, 20));
+      return first;
+    };
+    const one = await start("lesson", 3);
+    return { one, two: await start("second_way", 4) };
+  }
+
   // Acceptance test of 29 December: remainders were explained, and "Another way" then explained a story sum.
   it.each(["en", "af"] as const)(
     "another way explains the same kind of sum again, not another kind (%s)",
     async (language) => {
       const division = await topicBy("G4-T2-02");
       const kinds = new Set<string>();
-      for (let child = 0; child < 6; child++) {
-        const f = await family(4, language);
-        await round(f, division.id, 0, day(1));
-        await round(f, division.id, 0, day(2));
-        const taught = async (n: number) => {
-          const id = (await startLessonRound(db, f.deviceId, f.child, division.id, {
-            ...drafts,
-            now: day(n),
-          }))!;
-          const { items, helpWay } = await planOf(id);
-          await finish(f, id, 0, day(n, 20));
-          return { helpWay, kind: items[0].templateKey! };
-        };
-        const one = await taught(3);
-        kinds.add(one.kind);
-        expect(await taught(4)).toEqual({ helpWay: "second_way", kind: one.kind });
+      for (let seed = 1; seed <= 8; seed++) {
+        const { one, two } = await explainedTwice(await family(4, language), division.id, seed);
+        kinds.add(one.templateKey!);
+        expect(two.templateKey).toBe(one.templateKey);
       }
       // Not simply one kind for everybody: the topic still teaches what comes up first.
       expect(kinds.size).toBeGreaterThan(1);
     },
   );
+
+  it("the kind stays when only the part it was explained in is not hard any more", async () => {
+    const division = await topicBy("G4-T2-02");
+    const parts = await db.objective.findMany({
+      where: { topicId: division.id, questions: { some: { templateKey: "divide" } } },
+    });
+    expect(parts.length).toBe(2);
+    let seen = 0;
+    for (let seed = 1; seed <= 8; seed++) {
+      const f = await family();
+      const all = await db.objective.findMany({ where: { topicId: division.id } });
+      const begin = (way: "lesson" | "second_way", n: number, without?: string) =>
+        startHelpRound(
+          db,
+          f.child,
+          division.id,
+          way,
+          new Set(all.map((o) => o.id).filter((id) => id !== without)),
+          { ...drafts, rng: seededRng(seed + n * 100), now: day(n) },
+        );
+      const one = (await begin("lesson", 3))!;
+      const first = (await planOf(one)).items[0] as { templateKey?: string; objectiveId?: string };
+      if (first.templateKey !== "divide") continue;
+      seen++;
+      await finish(f, one, 0, day(3, 20));
+      const two = (await planOf((await begin("second_way", 4, first.objectiveId))!)).items[0];
+      expect(two).toMatchObject({ templateKey: "divide" });
+      expect((two as { objectiveId?: string }).objectiveId).not.toBe(first.objectiveId);
+    }
+    expect(seen).toBeGreaterThan(1);
+  });
+
+  it("a hand-written question: another way stays with the drawn lesson that was shown", async () => {
+    const circuits = await topicBy("NST-G6-T3-01");
+    const kinds = new Set<string>();
+    for (let seed = 1; seed <= 10; seed++) {
+      const { one, two } = await explainedTwice(await family(6), circuits.id, seed);
+      const drawn = (q: typeof one) => ATTACHED[q.authoredKey!]?.kind;
+      kinds.add(`${drawn(one)}`);
+      expect(drawn(two)).toBe(drawn(one));
+    }
+    expect(kinds.size).toBeGreaterThan(1);
+  });
 
   it("where that kind may not be asked today, another way still begins", async () => {
     const f = await family();
