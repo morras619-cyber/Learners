@@ -200,7 +200,7 @@ describe("held questions (#114)", () => {
     expect(itemsOf(after)).toHaveLength(1);
     // What was answered is history, also when the question is held now.
     const kept = await db.attempt.findMany({ where: { practiceSessionId: r.id } });
-    expect(kept.map((a) => a.questionId)).toEqual([c.questionId]);
+    expect(kept).toMatchObject([{ questionId: c.questionId, answerGiven: "a", isCorrect: true }]);
   });
 
   it.each(["en", "af"] as const)(
