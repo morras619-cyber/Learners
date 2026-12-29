@@ -9,7 +9,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
-import type { Learner } from "@/diagnosis/checkup";
+import { laterRecheckStatus, type Learner } from "@/diagnosis/checkup";
 import { checkupMixUps, checkupSkillGap, topicDiagnosis } from "@/diagnosis/report";
 import { CORRECTIONS } from "@/evidence/corrections";
 import { DAY, makeFamily } from "@/learning/engine/__fixtures__/journeys";
@@ -17,6 +17,7 @@ import {
   childJourney,
   journeyStartCheck,
   NotLikelyError,
+  parentJourneys,
   positionOf,
   startJourney,
 } from "@/learning/engine/store";
@@ -58,14 +59,17 @@ type Given = {
   ago: number;
   right?: boolean;
   code?: string;
-  kind?: "checkup" | "guided" | "independent";
+  kind?: "checkup" | "guided" | "independent" | "retest";
+  /** Part of the check a week after the skill was learnt. */
+  later?: boolean;
   /** What the answer kept of the question. Default: words of its own, and its kind. */
   shown?: Record<string, unknown>;
-  tries?: { step: "again" | "twin"; right: boolean }[];
+  /** `form`: the kind of question a twin was (default: the same as the question). */
+  tries?: { step: "again" | "twin"; right: boolean; form?: string }[];
 };
 let word = 0;
 /** One session per call, answered on the days given; a minute between answers. */
-async function give(learner: Learner, given: Given[], minute = 0) {
+async function give(learner: Learner, given: Given[], minute = 0, unfinished = false) {
   const asked = given.map((g) => items.find((i) => `${i.skill.code}/${i.generatorKey}` === g.key)!);
   expect(asked).not.toContain(undefined);
   const at = (k: number) => new Date(+NOW - given[k].ago * DAY + (minute + k) * 60_000);
@@ -77,7 +81,9 @@ async function give(learner: Learner, given: Given[], minute = 0) {
       skillId: kind === "checkup" ? null : asked[0].skill.id,
       kind,
       startedAt: at(0),
-      completedAt: at(given.length - 1),
+      completedAt: unfinished ? null : at(given.length - 1),
+      questionCount: given.length,
+      correctCount: given.filter((g) => g.right).length,
       plan: {
         items: given.map((g, k) => ({
           generatorKey: asked[k].generatorKey,
@@ -104,6 +110,7 @@ async function give(learner: Learner, given: Given[], minute = 0) {
         diagnosticItemId: asked[k].id,
         skillId: asked[k].skill.id,
         category: asked[k].category,
+        laterRecheck: g.later ?? false,
         misconceptionCode: right ? null : (g.code ?? null),
         answeredAt: at(k),
         helpTries: {
@@ -113,11 +120,11 @@ async function give(learner: Learner, given: Given[], minute = 0) {
             help: "hint",
             answerGiven: "1",
             isCorrect: t.right,
-            answeredAt: at(k),
+            answeredAt: new Date(+at(k) + 30_000),
             ...(t.step === "twin" && {
               shown: {
                 prompt: `twin ${++word}`,
-                generatorKey: asked[k].generatorKey,
+                generatorKey: t.form ?? asked[k].generatorKey,
                 diagnosticItemId: asked[k].id,
               },
             }),
@@ -289,6 +296,85 @@ describe("what a faulty question taught still counts as teaching", () => {
   });
 });
 
+describe("checks of what was learnt", () => {
+  const forms = ["equiv-choose", "equiv-missing", "equiv-story", "equiv-odd-one-out"];
+  const right = (n: number, ago: number): Given[] =>
+    Array.from({ length: n }, (_, i) => ({
+      key: `FR6-EQUIV/${forms[i % forms.length]}`,
+      ago,
+      right: true,
+      kind: "independent",
+    }));
+
+  it("a faulty question in practice with hints never costs 'remembers it'", async () => {
+    const levels: [string, string][] = [];
+    for (const key of ["FR6-EQUIV/simplify", "FR6-EQUIV/equiv-same-amount"]) {
+      const { learner } = await child();
+      for (const ago of [20, 19, 18, 17]) await give(learner, right(3, ago), 60);
+      // Practice with hints, opened on the first day, one answer much later, never finished.
+      await give(
+        learner,
+        [
+          { key: "FR6-EQUIV/equiv-choose", ago: 20, kind: "guided", right: true },
+          { key, ago: 14, kind: "guided", right: true },
+        ],
+        600,
+        true,
+      );
+      await give(learner, right(3, 9), 60);
+      const b = await concluded(learner);
+      levels.push([key, b.brain.find((s) => s.code === "FR6-EQUIV")!.understanding.level]);
+    }
+    expect(levels.map(([, level]) => level)).toEqual(["remembers_it", "remembers_it"]);
+  });
+
+  it("a week-later check with a faulty question in it is asked again, not left hanging", async () => {
+    const skillId = items.find((i) => i.skill.code === "FR6-EQUIV")!.skill.id;
+    for (const [third, due, outcome] of [
+      ["FR6-EQUIV/simplify", true, null],
+      ["FR6-EQUIV/equiv-story", false, "fell_back"],
+    ] as const) {
+      const { learner } = await child();
+      await give(
+        learner,
+        right(5, 12).map((g) => ({ ...g, kind: "retest" })),
+      );
+      await give(
+        learner,
+        ["FR6-EQUIV/equiv-choose", "FR6-EQUIV/equiv-missing", third].map((key) => ({
+          key,
+          ago: 4,
+          later: true,
+        })),
+      );
+      // The same answer for the report and for choosing the next check's questions.
+      const [chosen] = await laterRecheckStatus(db, learner.id, [skillId], NOW);
+      const report = await topicDiagnosis(db, learner, topicId, { ...DRAFTS, now: NOW });
+      const said = report!.skills.find((s) => s.id === skillId)!.laterRecheck;
+      expect([chosen.due, chosen.outcome]).toEqual([due, outcome]);
+      expect(said).toEqual(chosen);
+    }
+  });
+
+  it("a faulty twin says nothing; the question it came from still counts", async () => {
+    const got = [];
+    for (const form of ["simplify", "equiv-missing"]) {
+      const { learner } = await child();
+      await give(learner, [
+        { key: "FR6-EQUIV/equiv-missing", ago: 3, tries: [{ step: "twin", right: true, form }] },
+      ]);
+      const { independent, supported } = (await concluded(learner)).brain.find(
+        (s) => s.code === "FR6-EQUIV",
+      )!.evidence;
+      got.push([form, independent.answers, supported.right]);
+    }
+    expect(got).toEqual([
+      ["simplify", 1, 0],
+      ["equiv-missing", 1, 1],
+    ]);
+  });
+});
+
 describe("only the mix-up it named was wrong", () => {
   const label = () => ({ authoredKey: LABEL_ONLY, prompt: `label ${++word}` });
 
@@ -334,6 +420,10 @@ describe("only the mix-up it named was wrong", () => {
       );
       const [found] = await checkupMixUps(db, learner.id, topicId);
       expect(found.status).toBe(status);
+      // The Brain itself, and what it teaches next.
+      const skill = (await concluded(learner)).brain.find((s) => s.code === "FR6-ADDSUB")!;
+      expect(skill.evidence.mixUps.map((m) => m.status)).toEqual([status]);
+      expect(skill.next.step === "look_underneath").toBe(status === "likely");
     }
   });
 });
@@ -371,6 +461,37 @@ describe("the start of teaching", () => {
     expect(after).toEqual(before);
     expect(positionOf(after)).toEqual(positionOf(before));
     expect(after.open).toBe(true);
+  });
+
+  it("a parent is not shown a mix-up seen in another journey's faulty question", async () => {
+    const f = await child();
+    await give(f.learner, seen("FR6-MIXED/mixed-add-sub"));
+    const j = await startJourney(db, f.childId, "FR6-ADDSUB", TOPS, NOW);
+    // Another journey of the same child owns both of these answers.
+    const row = (await childJourney(db, f.childId, j.id))!;
+    const other = await db.skillJourney.create({
+      data: {
+        ...row,
+        id: undefined,
+        focus: undefined,
+        mixUp: "ANOTHER_MIX_UP",
+        events: [],
+        eventCount: 0,
+      } as never,
+    });
+    await db.attempt.updateMany({
+      where: { learnerProfileId: f.childId },
+      data: { skillJourneyId: other.id },
+    });
+    const seenOf = async () =>
+      (await parentJourneys(db, f.parentId, f.childId)).find((x) => x.id === j.id)!.observations;
+    expect(await seenOf()).toHaveLength(2);
+    const faulty = items.find((i) => i.generatorKey === "mixed-to-improper")!;
+    await db.attempt.updateMany({
+      where: { learnerProfileId: f.childId, skillId: faulty.skill.id },
+      data: { diagnosticItemId: faulty.id, shown: {} },
+    });
+    expect(await seenOf()).toHaveLength(1);
   });
 
   it("an earlier skill's gap (the off B51 slice) is not read from a faulty question", async () => {

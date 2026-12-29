@@ -79,7 +79,7 @@ export type SkillPlan = {
  *
  * An answer whose mark may not be used (#117, corrections.ts) is left out; where only the mix-up it
  * named was wrong, the mark stays and the answer speaks for or against no mix-up. A journey start
- * reads this too, so neither the report nor the teaching rests on a faulty mark.
+ * reads this too. Not covered: the stored score of "show what you learnt" (open question 574).
  */
 async function evidenceAttempts(db: Db, learnerId: string, topicId: string, since?: Date) {
   const [rows, uses] = await Promise.all([

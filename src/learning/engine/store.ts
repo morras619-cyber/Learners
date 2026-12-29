@@ -24,6 +24,7 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { Prisma } from "@/generated/prisma/client";
+import { usable } from "@/evidence/corrections";
 import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { addDays, daysBetween, dateToDay, dayToDate, saDayStart, todayInSA } from "@/lib/calendar";
@@ -1230,9 +1231,21 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
       skillJourneyId: { not: null },
       misconceptionCode: { in: rows.flatMap((r) => (r.mixUp ? [r.mixUp] : [])) },
     },
-    select: { skillJourneyId: true, misconceptionCode: true, answeredAt: true },
+    select: {
+      skillJourneyId: true,
+      misconceptionCode: true,
+      answeredAt: true,
+      questionId: true,
+      question: { select: { authoredKey: true } },
+      shown: true,
+      diagnosticItemId: true,
+      diagnosticItem: { select: { generatorKey: true } },
+      skill: { select: { code: true } },
+    },
     orderBy: { answeredAt: "asc" },
   });
+  // Never from a question that had a mistake, or a mix-up that was wrongly named (#117).
+  const observed = seenElsewhere.filter((a) => usable(a, a.question, a.skill?.code).mixUp);
   return rows.map((r) => {
     const pos = historyOf(r);
     // A-B51-3 (G5): what the parent update reads, only on a "v4.3-b51" journey (every other
@@ -1271,7 +1284,7 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
         const m = /^taught explanation ([AB])$/.exec(st.what);
         return m ? [{ day: st.day, method: m[1] as "A" | "B" }] : [];
       }),
-      observations: seenElsewhere
+      observations: observed
         .filter(
           (a) => r.mixUp !== null && a.misconceptionCode === r.mixUp && a.skillJourneyId !== r.id,
         )
