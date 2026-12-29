@@ -23,11 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: 73efd08bddf5ff98aadc2e48e5b130707e18f54f
+          ref: a9bb450b41f40e93ac3d8f2bbf5109c94a09e078
           persist-credentials: false
       - name: Verify exact candidate (WP03, issue 38)
         run: |
-          test "$(git rev-parse HEAD)" = "73efd08bddf5ff98aadc2e48e5b130707e18f54f"
+          test "$(git rev-parse HEAD)" = "a9bb450b41f40e93ac3d8f2bbf5109c94a09e078"
           echo "Checked candidate: $(git rev-parse HEAD)"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
