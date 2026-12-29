@@ -12,6 +12,7 @@
  * as a sign of the mix-up and as a sign against it. Pure: no database.
  */
 import {
+  activity,
   classifyAnswers,
   nextStep,
   understandSkill,
@@ -42,7 +43,13 @@ function without<S extends FractionsSkillBrain>(s: S, out: Unusable): S {
     familiar: familiar.filter((_, i) => stays[i]),
   };
   const { evidence, understanding } = understandSkill(input.history, input.familiar, now);
-  return { ...s, evidence, understanding, next: nextStep(s.activity, understanding, now), input };
+  return {
+    ...s,
+    evidence,
+    understanding,
+    next: nextStep(activity(input.history), understanding, now),
+    input,
+  };
 }
 
 export function asWorded<S extends FractionsSkillBrain>(
@@ -69,7 +76,8 @@ export function asWorded<S extends FractionsSkillBrain>(
     ...s,
     evidence: { ...again.evidence, mixUps: s.evidence.mixUps },
     understanding,
-    next: nextStep(s.activity, understanding, now),
+    // As the Brain itself reads it: from the evidence, not from all the child did.
+    next: nextStep(activity(history), understanding, now),
     input: { ...s.input, familiar: seen },
   };
 }

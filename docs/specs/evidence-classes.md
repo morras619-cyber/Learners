@@ -108,12 +108,19 @@ How the rule compares with the old one, and what it still gets wrong: `docs/revi
 | Only wording, same question and answer | used     | used                |
 
 `usable()` there is the one definition for every reader: practice, tests, plans, "Ready", "Help tonight", the parent's
-pages and the comparison with the Brain. Every entry says where its reason is written down and the day it was added,
+pages, the check-up report, the Learning Brain and the start of a teaching journey. Every entry says where its reason is written down and the day it was added,
 and is never changed: a later finding is a new entry.
 
 An answer whose question can no longer be named has no usable mark either. That is not the same as **unknown help**:
 there the mark stands, but it is no proof of "alone". A question that is asked again after its review counts from
 that date on; its older answers stay out.
+
+**The Brain and the check-up report** (WP05, #51) leave such answers out where the child's history is read
+(`fractions-brain.ts`, `report.ts`), before any rule of the Brain is asked; the rules themselves are unchanged. Three
+things stay, because they happened: the question was seen (it is not new later), the help was given (it still counts as
+teaching), and "what they did" on the parent's page still counts it. An old check-up answer that did not keep its kind
+of question is looked up in the bank. A teaching journey that has already started keeps its own record and is not
+changed.
 
 ## The change of 27 December 2026
 
@@ -129,14 +136,12 @@ on the family page and the progress pages (website and phone). No other parent s
 - The dated line looks at counted answers. Where only the word "remembers" was held back, it does not appear.
 - After one explained mistake, more answers in the same round are "with help". In the demo family 101 answers alone
   became 82, and 2 of 19 levels read one step lower.
-- **The Brain still chooses the teaching from the marks and mix-ups of a corrected question.** Only the words on the
-  pages leave them out. That is a change of the Brain (WP05, issue #51, with WP03, issue #38) and needs its own
-  approval; to be tested there on the real decision: a wrong key, a wrong mix-up name, a change of words only, and an
-  ordinary question.
-- **The fractions check-up report (`src/diagnosis/report.ts`) still counts answers to the seven retired or held
-  check-up questions**, given before 10 December 2026. It reads them through one function that also decides when a
-  teaching journey starts, so it goes with the change of the Brain above. No name-only correction can reach it: those
-  are all questions from the question files, never check-up questions.
+- **"Show what you learnt" keeps its stored score.** A skill's next step and its later check start from a pass of 4 out
+  of 5, counted when the round was done. If one of the five was a faulty question, that score still stands: no rule
+  says what a pass is out of four. It can only concern rounds before 10 December 2026. The same score is read by the
+  stickers.
+- The stop after a practice with nothing right (B51 slice, off) also reads the marks as given: a safety stop is never
+  lifted by a correction.
 - The list has the questions known to be wrong. A mistake not found yet, or an old question that was replaced
   without a note, is not on it.
 - `src/practice/activities.ts` (which challenges open) and the "improved" points in `session.ts` still read the

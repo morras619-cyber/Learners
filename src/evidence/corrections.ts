@@ -108,14 +108,19 @@ export const covers = (c: Pick<Correction, "validFrom"> | undefined, at: Date) =
 
 /**
  * What was asked, by the name a correction uses. The one kept with the answer comes first: it stays
- * where the question itself is gone.
+ * where the question itself is gone. `form`: the check-up item's own kind in the bank, for an answer
+ * that kept none.
  */
-const keyOf = (shown: unknown, authoredKey?: string | null, skillCode?: string | null) => {
+const keyOf = (
+  shown: unknown,
+  authoredKey?: string | null,
+  skillCode?: string | null,
+  form?: string | null,
+) => {
   const x = (shown ?? {}) as { authoredKey?: unknown; generatorKey?: unknown };
   if (typeof x.authoredKey === "string") return x.authoredKey;
-  return skillCode && typeof x.generatorKey === "string"
-    ? `${skillCode}/${x.generatorKey}`
-    : (authoredKey ?? null);
+  const kind = typeof x.generatorKey === "string" ? x.generatorKey : form;
+  return skillCode && kind ? `${skillCode}/${kind}` : (authoredKey ?? null);
 };
 /** Can we tell which question it was? The names kept with the answer and in the bank must agree. */
 const identified = (
@@ -149,11 +154,12 @@ export function usable(
     shown: unknown;
     answeredAt: Date;
     diagnosticItemId?: string | null;
+    diagnosticItem?: { generatorKey: string } | null;
   },
   question: { authoredKey: string | null } | null | undefined,
   skillCode?: string | null,
 ) {
-  const key = keyOf(a.shown, question?.authoredKey, skillCode);
+  const key = keyOf(a.shown, question?.authoredKey, skillCode, a.diagnosticItem?.generatorKey);
   const known = identified(a, question);
   return {
     mark: known && markCounts(key, a.answeredAt),

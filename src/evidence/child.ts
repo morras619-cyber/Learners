@@ -155,6 +155,7 @@ export async function evidenceOf(
         skillId: true,
         category: true,
         diagnosticItemId: true,
+        diagnosticItem: { select: { generatorKey: true } },
         objective: { select: { topicId: true } },
         skill: { select: { topicId: true, code: true } },
         practiceSession: { select: { kind: true, startedAt: true } },
@@ -316,7 +317,7 @@ export async function evidenceOf(
             !t.gaveUp &&
             !taken(a) &&
             // "Again" is the same question; a twin is a question of its own.
-            (t.step !== "twin" || usable(t, t.question).mark),
+            (t.step !== "twin" || usable(t, t.question, a.skill?.code).mark),
         )
         .map((t) => ({ at: t.answeredAt, correct: t.isCorrect })),
       kind:

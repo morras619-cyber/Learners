@@ -18,6 +18,7 @@
 import type { Db } from "@/db/client";
 import { lessonFor } from "@/diagnosis/checkup";
 import { RULES, earlierVerdict, saDay, type EvidenceAttempt } from "@/diagnosis/evidence";
+import { usable } from "@/evidence/corrections";
 import { getConfig } from "@/lib/config";
 import { closedByApp, ownWork, teachingShownIn, type SittingPlan } from "../own-work";
 import type { EarlierState } from "../types";
@@ -38,6 +39,10 @@ type Session = {
     hintShown: boolean;
     shown: unknown;
     answeredAt: Date;
+    questionId: string | null;
+    diagnosticItemId: string | null;
+    diagnosticItem: { generatorKey: string } | null;
+    skill: { code: string } | null;
   }[];
 };
 type Own = { at: number; right: boolean };
@@ -48,7 +53,8 @@ function ownAnswers(sessions: Session[], skillId: string, kinds?: string[]): Own
   for (const s of sessions) {
     if (kinds && !kinds.includes(s.kind)) continue;
     for (const a of s.attempts) {
-      if (a.skillId !== skillId) continue;
+      // Never an answer to a question that had a mistake (#117, corrections.ts).
+      if (a.skillId !== skillId || !usable(a, null, a.skill?.code).mark) continue;
       const helped = a.hintShown || !!(a.shown as { exampleShown?: boolean } | null)?.exampleShown;
       const own =
         s.kind === "journey"
@@ -170,6 +176,10 @@ export async function earlierGapOf(
           hintShown: true,
           shown: true,
           answeredAt: true,
+          questionId: true,
+          diagnosticItemId: true,
+          diagnosticItem: { select: { generatorKey: true } },
+          skill: { select: { code: true } },
         },
       },
     },
