@@ -263,7 +263,7 @@ const AF: CalmWords = {
   checkUpOn: (x, day, questions) => `Toets-jouself op ${day}: ${questions} vrae oor ${x}.`,
   whyFirst: {
     open_work: "Dit is reeds begin, dus kom dit eerste.",
-    test_very_soon: "Daar is baie gou 'n toets daaroor, dus kom dit eerste.",
+    test_very_soon: "Daar is binnekort 'n toets oor die onderwerp, dus kom dit eerste.",
     class_topic: "Dit is nou die klas se onderwerp, dus kom dit eerste.",
     difficulty: null,
     hard_round: null,
