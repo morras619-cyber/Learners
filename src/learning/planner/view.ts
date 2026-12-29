@@ -35,7 +35,7 @@ const childActivity = (c: Candidate): ChildActivity => ({
 });
 
 /** The child-safe projection. The server revalidates any chosen activity before it starts. */
-export function childView(p: Plan): ChildView {
+export function childView(p: Omit<Plan, "chosenBy">): ChildView {
   return {
     situation: p.situation,
     invitation: p.primary ? childActivity(p.primary) : null,
@@ -46,6 +46,9 @@ export function childView(p: Plan): ChildView {
 
 /** The adult (parent) projection: only what the Brain addressed to adults. Audit data (exclusions,
  * conflicts, pending, provenance) stays in the server-side Plan for review and tests. */
-export function adultView(p: Plan): { forAdults: Plan["forAdults"]; uncertain: Plan["uncertain"] } {
+export function adultView(p: Omit<Plan, "chosenBy">): {
+  forAdults: Plan["forAdults"];
+  uncertain: Plan["uncertain"];
+} {
   return { forAdults: p.forAdults, uncertain: p.uncertain };
 }

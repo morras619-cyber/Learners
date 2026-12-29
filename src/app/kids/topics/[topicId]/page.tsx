@@ -37,6 +37,8 @@ import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { lessonFirstMessagesFor } from "@/i18n/lesson-first";
 import { lessonFirstOffer } from "@/practice/lesson-first";
+import { topicHelp } from "@/learning/planner/home";
+import { journeyMessagesFor } from "@/i18n/journey";
 import { topicOffers } from "@/practice/activities";
 import { restedOpts } from "../../practice/rested-opts";
 import { startMasteryAction, startPuzzlesAction } from "../../practice/actions";
@@ -47,7 +49,7 @@ async function Topic({
   params,
   searchParams,
 }: Pick<PageProps<"/kids/topics/[topicId]">, "params" | "searchParams">) {
-  const { learner } = await requireChild();
+  const { learner, deviceId } = await requireChild();
   const topicName = childTopicName(learner);
   const { topicId } = await params;
   const m = messagesFor(learner.language);
@@ -80,6 +82,12 @@ async function Topic({
   // Only a choice: beside "Start practice", with a line where a lesson is likely to help.
   const lesson = canPractise && (await lessonFirstOffer(getLearnerDb(), learner, topic.id, rested));
   const lf = lessonFirstMessagesFor(learner.language);
+  // FD-0098: when the planner has help here, the same button says which way it begins.
+  const help =
+    canPractise && getConfig().intelligentHome
+      ? await topicHelp(getLearnerDb(), deviceId, learner, topic.id, { allowDraftContent })
+      : null;
+  const grownUp = help && !help.way;
   const subjectPage = `/kids/subjects/${topic.subject.code}`;
   const draft = topic.showsDraft && toLanguage(learner.language);
   const grownUps = (
@@ -139,12 +147,25 @@ async function Topic({
           {resting && <ReadToMe text={resting} language={learner.language} part="mascot" />}
           {canPractise ? (
             <section className={sk.taped}>
+              {grownUp && (
+                <p data-testid="with-grown-up" className={sk.tapedLine}>
+                  {journeyMessagesFor(learner.language).finishedGrownUp}
+                </p>
+              )}
+              {help?.way && (
+                <form action={startWithLessonAction.bind(null, topic.id)} className="mb-4">
+                  <p className={sk.tapedLine}>{help.words.title}</p>
+                  <button type="submit" data-testid="help-offer" className={sk.go}>
+                    {help.words.action} <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+              )}
               <form action={startPracticeAction.bind(null, topic.id)}>
-                <button type="submit" className={sk.go}>
+                <button type="submit" className={help?.way ? sk.other : sk.go}>
                   {t.startPractice} <span aria-hidden="true">→</span>
                 </button>
               </form>
-              {lesson && (
+              {lesson && !help?.way && (
                 <form action={startWithLessonAction.bind(null, topic.id)} className="mt-4">
                   {lesson.advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
                   <button

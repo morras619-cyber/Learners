@@ -11,6 +11,7 @@ import { TOPIC_KINDS, addDays, childCalendar, todayInSA } from "@/lib/calendar";
 import { classTopicIds } from "@/lib/class-topics";
 import { activeDayKind, type DayKindOf } from "@/lib/day-kind";
 import { getChild } from "@/lib/learners";
+import { REHEARSAL_DAYS_BEFORE } from "@/lib/study-plan";
 import { RULES as MISSION_RULES } from "@/missions/plan";
 import { termOf } from "@/missions/mission";
 import { hasPracticeQuestions, topicsWithPracticeQuestions } from "@/practice/session";
@@ -18,7 +19,8 @@ import { topicsWithWork } from "@/practice/topics-with-work";
 import { checkupRests } from "@/diagnosis/checkup-today";
 import { tutorStepInTopic, tutorTopicOrder, type TutorStep } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
-import type { SequenceFacts, SequenceTopic } from "./plan";
+import { helpFacts } from "./difficulty";
+import type { HelpFacts, SequenceFacts, SequenceTopic } from "./plan";
 import type { BrainAdvice, PlannerFacts } from "./types";
 
 export type FactsOpts = {
@@ -33,7 +35,7 @@ export async function plannerFacts(
   parentId: string,
   childId: string,
   opts: FactsOpts,
-): Promise<PlannerFacts & SequenceFacts> {
+): Promise<PlannerFacts & SequenceFacts & HelpFacts> {
   const child = await getChild(db, parentId, childId);
   const now = opts.now ?? new Date();
   const today = todayInSA(now);
@@ -164,6 +166,11 @@ export async function plannerFacts(
     classTopics,
     brain,
     assessments,
+    ...(answered > 0 &&
+      (await helpFacts(db, child, { allowDraftContent: opts.allowDraftContent, now }))),
+    testedSoon: assessments
+      .filter((a) => a.day < addDays(today, REHEARSAL_DAYS_BEFORE))
+      .map((a) => a.topicId),
     sequences,
     termNow: termOf(today),
     noEvidenceYet: answered === 0,

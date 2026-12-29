@@ -54,7 +54,9 @@ import { GET as parentWeekRoute } from "@/app/api/mobile/v1/parent/children/[chi
 import { GET as practiceView } from "@/app/api/mobile/v1/practice/[sessionId]/route";
 import { POST as practiceAnswer } from "@/app/api/mobile/v1/practice/[sessionId]/answer/route";
 import { POST as practiceHelp } from "@/app/api/mobile/v1/practice/[sessionId]/help/route";
+import { POST as practiceMemory } from "@/app/api/mobile/v1/practice/memory/route";
 import { POST as practiceStart } from "@/app/api/mobile/v1/practice/route";
+import { POST as practiceExample } from "@/app/api/mobile/v1/practice/[sessionId]/example/route";
 import { GET as progressRoute } from "@/app/api/mobile/v1/progress/route";
 import { POST as loginRoute } from "@/app/api/mobile/v1/session/login/route";
 import { GET as subjectRoute } from "@/app/api/mobile/v1/subjects/[code]/route";
@@ -188,14 +190,22 @@ type Kid = {
   parentId: string;
   deviceToken: string;
   practised: Practised[];
+  /** Lessons that were opened, each on one part of a topic (approved rule #94: a whole day). */
+  lessons: { day: number; objectiveId: string }[];
+  /** How the child did on a topic they chose: the same when the home invites them to it. */
+  ways: Map<string, Way>;
   met: Set<string>;
   offered: { kind: string; topicId: string | null; subjectCode: string | null }[];
 };
 const kid = (
-  k: Omit<Kid, "id" | "parentId" | "deviceToken" | "practised" | "met" | "offered">,
+  k: Omit<
+    Kid,
+    "id" | "parentId" | "deviceToken" | "practised" | "met" | "offered" | "lessons" | "ways"
+  >,
 ): Kid => ({
   ...k,
   ...{ id: "", parentId: "", deviceToken: "", practised: [], met: new Set(), offered: [] },
+  ...{ lessons: [], ways: new Map() },
 });
 const Lindiwe = kid({
   ...{ name: "Lindiwe", grade: 3, language: "en", home: "en", pin: "1357" },
@@ -411,10 +421,17 @@ const MIX: Way = (n) => (["right", "wrong", "hint", "show", "twice"] as const)[n
 /** Every wrong first answer, and whether the child was shown what is right, and why. */
 const wrongs: { kid: string; key: string; explained: boolean }[] = [];
 
+/** How the home's round begins (mobile/LiveTutor.js): its lesson, the memory challenge, or neither. */
+type Begin = { begin?: "lesson" | "memory"; subjectCode: string };
+
 /** An everyday round, to its end, as the phone does it. */
-async function round(k: Kid, code: string, way: Way, size?: 5) {
-  const topicId = T(code).id;
-  const { sessionId } = await got(practiceStart(post(token, { topicId, ...(size && { size }) })));
+async function round(k: Kid, code: string, way: Way, size?: 5, b?: Begin) {
+  const start = { topicId: T(code).id, ...(size && { size }) };
+  const { sessionId } = await got(
+    b?.begin === "memory"
+      ? practiceMemory(post(token, { subjectCode: b.subjectCode }))
+      : practiceStart(post(token, { ...start, ...(b?.begin === "lesson" && { lesson: true }) })),
+  );
   const s = () => at({ sessionId });
   const { items } = await planOf(sessionId);
   // Approved rule (#94, FD-0096): once a wrong answer was explained, the rest of the round on that
@@ -462,6 +479,11 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
     }
     if (v.completed) return sessionId;
     const { questionId, objectiveId, authoredKey } = items[v.index];
+    // A memory challenge asks about more than one topic.
+    const { topicId } = await db.objective.findUniqueOrThrow({ where: { id: objectiveId } });
+    // The phone opens the lesson by itself where the server says so (LivePractice.js).
+    if (v.startWithTutor) await got(practiceExample(post(token, {}), s()));
+    const shown = !!v.startWithTutor;
     openQuestion(k, authoredKey!, v.current);
     const how = way(v.index);
     const right = how === "right" || how === "hint";
@@ -474,10 +496,16 @@ async function round(k: Kid, code: string, way: Way, size?: 5) {
     // While help is open the answer stays on the server; otherwise it is told now.
     if (r.help) expect([r.correctAnswer, r.workedStep]).toEqual(["", ""]);
     else explained(authoredKey!, r);
-    const own = !hint && !k.met.has(questionId) && !taughtNow.has(objectiveId);
-    const taught = !hint && !k.met.has(questionId) && taughtNow.has(objectiveId);
+    // A lesson counts for that whole day, also in the next round; help only for its own round.
+    const isTaught =
+      taughtNow.has(objectiveId) ||
+      k.lessons.some((x) => x.day === today && x.objectiveId === objectiveId);
+    const unaided = !hint && !shown;
+    const fresh = unaided && !k.met.has(questionId);
+    const [own, taught] = [fresh && !isTaught, fresh && isTaught];
     if (!right) taughtNow.add(objectiveId);
-    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided: !hint, right };
+    if (shown) k.lessons.push({ day: today, objectiveId });
+    last = { day: today, sessionId, topicId, objectiveId, own, taught, unaided, right };
     k.practised.push(last);
     k.met.add(questionId);
   }
@@ -495,7 +523,7 @@ async function home(k: Kid) {
   if (kind !== "topic") return;
   const code = [...topics.values()].find((t) => t.id === topicId)!.code;
   if (code.startsWith("MATH")) return;
-  await round(k, code, RIGHT);
+  await round(k, code, k.ways.get(code) ?? RIGHT, undefined, next);
 }
 
 /** The child's own choice: the subject's page, the topic on it, and "practise". */
@@ -505,6 +533,7 @@ async function chooses(k: Kid, code: string, way: Way, size?: 5) {
   const listed = page.terms.flatMap((t: Reply) => t.topics.map((x: Reply) => x.id));
   expect(listed).toContain(topicId);
   expect((await got(topicRoute(get(), at({ topicId })))).activities.practice).toBe(true);
+  k.ways.set(code, way);
   return round(k, code, way, size);
 }
 

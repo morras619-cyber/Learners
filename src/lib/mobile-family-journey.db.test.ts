@@ -63,7 +63,9 @@ import { GET as parentHomeRoute } from "@/app/api/mobile/v1/parent/home/route";
 import { GET as practiceView } from "@/app/api/mobile/v1/practice/[sessionId]/route";
 import { POST as practiceAnswer } from "@/app/api/mobile/v1/practice/[sessionId]/answer/route";
 import { POST as practiceHelp } from "@/app/api/mobile/v1/practice/[sessionId]/help/route";
+import { POST as practiceMemory } from "@/app/api/mobile/v1/practice/memory/route";
 import { POST as practiceStart } from "@/app/api/mobile/v1/practice/route";
+import { POST as practiceExample } from "@/app/api/mobile/v1/practice/[sessionId]/example/route";
 import { GET as progressRoute } from "@/app/api/mobile/v1/progress/route";
 import { POST as loginRoute } from "@/app/api/mobile/v1/session/login/route";
 import { GET as testView } from "@/app/api/mobile/v1/tests/[testId]/route";
@@ -123,7 +125,13 @@ type Kid = {
   /** Every answer, as the child gave it: the truth the parent's pages are held against. */
   answered: Answered[];
   /** What the phone's home offered, day by day. */
-  offered: { day: number; kind: string; skill: string | null; topicId: string | null }[];
+  offered: {
+    day: number;
+    kind: string;
+    skill: string | null;
+    topicId: string | null;
+    begin: string | null;
+  }[];
   /** How each teaching sitting on the skill ended, as the phone said it. */
   ends: { day: number; memoryAsked: boolean; finished: string | null; howItWent: string | null }[];
 };
@@ -166,7 +174,7 @@ const Naledi = kid({
 });
 const KIDS = [Thabo, Anika, Lwazi, Pieter, Naledi];
 /** Naledi forgets once, after this many days without the skill. */
-const FORGETS_AFTER = 6;
+const FORGETS_AFTER = 4;
 
 // ─── The phone ───
 
@@ -347,9 +355,16 @@ async function sitting(k: Kid, sessionId: string, door: typeof CHECKUP | typeof 
   throw new Error("the sitting did not end");
 }
 
+/** How the home's round begins (mobile/LiveTutor.js): its lesson, the memory challenge, or neither. */
+type Begin = { begin?: "lesson" | "memory"; subjectCode: string };
+const startAs = (topicId: string, b?: Begin) =>
+  b?.begin === "memory"
+    ? practiceMemory(post(token, { subjectCode: b.subjectCode }))
+    : practiceStart(post(token, { topicId, ...(b?.begin === "lesson" && { lesson: true }) }));
+
 /** An ordinary practice round on a topic, to its end. After a wrong answer: "Show me the answer". */
-async function round(k: Kid, topicId: string) {
-  const { sessionId } = await got(practiceStart(post(token, { topicId })));
+async function round(k: Kid, topicId: string, begin?: Begin) {
+  const { sessionId } = await got(startAs(topicId, begin));
   const s = () => at({ sessionId });
   for (let guard = 0; guard < 60; guard++) {
     const v = await got(practiceView(get(), s()));
@@ -363,7 +378,13 @@ async function round(k: Kid, topicId: string) {
     if (v.completed) return;
     keepsItsAnswer(v);
     inChildsLanguage(k, v.current.prompt);
-    const right = decides(k, topicId === k.topicId ? k.skill : "another topic", false, "round");
+    // The phone opens the lesson by itself where the server says so (LivePractice.js).
+    if (v.startWithTutor) await got(practiceExample(post(token, {}), s()));
+    const helped = !!v.startWithTutor;
+    const { objectiveId } = (await planOf(sessionId)).items[v.index] as { objectiveId?: string };
+    const about = await db.objective.findUniqueOrThrow({ where: { id: objectiveId } });
+    const skill = about.topicId === k.topicId ? k.skill : "another topic";
+    const right = decides(k, skill, helped, "round");
     const answer = await scriptedAnswer(db, sessionId, v.index, right);
     const r = await got(
       practiceAnswer(post(token, { index: v.index, answer, hintShown: false }), s()),
@@ -385,7 +406,7 @@ async function doNext(k: Kid) {
     : null;
   if (skill) expect(skillName).toBe(k.language === "af" ? skill.childNameAf : skill.childName);
   const offer = { day: today, kind: next.kind, skill: skill?.code ?? null };
-  k.offered.push({ ...offer, topicId: next.topicId ?? null });
+  k.offered.push({ ...offer, topicId: next.topicId ?? null, begin: next.begin ?? null });
   switch (next.kind) {
     case "none":
       return false;
@@ -404,7 +425,7 @@ async function doNext(k: Kid) {
       break;
     }
     case "topic":
-      await round(k, next.topicId);
+      await round(k, next.topicId, next);
       break;
     default:
       // A new kind of invitation must be lived too, never passed over.
@@ -794,8 +815,9 @@ describe("Anika, Grade 4, in Afrikaans: needs the second explanation", () => {
     const before = practised.filter((o) => o.day <= 24);
     expect(before.length).toBeGreaterThan(0);
     for (const o of before) expect(o.topicId, `day ${o.day}`).toBe(Anika.topicId);
-    // After the test she is not sent back to a topic she has finished: her home goes on.
-    for (const o of practised.filter((x) => x.day > 24))
+    // After the test she is not sent back to a topic she has finished: her home goes on. Only a
+    // memory challenge, which looks back at a whole subject, may ask about it again (FD-0098).
+    for (const o of practised.filter((x) => x.day > 24 && x.begin !== "memory"))
       expect(o.topicId, `day ${o.day}`).not.toBe(Anika.topicId);
     expect(seen.offered).toMatchObject({ canPractise: true, day: dateOf(24) });
   });

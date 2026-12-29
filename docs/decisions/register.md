@@ -1510,7 +1510,8 @@ they are next relied on.
 ### FD-0105 · Fresh questions, fair teaching records and their wording (WP02), on the existing preview
 
 - Date: 28 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
-  that carries this entry is merged and #67 says so.
+  that carries this entry is merged and #67 says so. Carried out on 28 December 2026 (#67, comment 8167186020); WP02
+  accepted by the founder and closed (#67, comment 8167927068).
 - Source: the founder in the development chat; copied to #67, comment 8165172074. Technical clearance: #67, comment
   8165059370, for `abc4817232d683cadb52e5c73d43d364a363d5f0`.
 - Decision (exact): "Yes I approve", in answer to: "Do you approve the English and Afrikaans wording in the file and
@@ -1522,4 +1523,22 @@ they are next relied on.
 - Watch on the phone: once, in local tests only, the end of a round took more than 5 seconds after "See my results". It
   is looked into only if it comes back or stops a child.
 - Still open: open questions 550 to 553 and 565 to 567, WP03 (#38), WP05 (#51), and every release blocker.
+- Not authorised: a production release, more spending, or protected Brain functionality.
+
+### FD-0106 · Help that stays with a hard topic (WP03) and its wording, on the existing preview
+
+- Date: 29 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
+  that carries this entry is merged and #38 says so.
+- Source: the founder in the development chat; copied to #38, comment 8173902413. Technical clearance: #38, comment
+  8173616003, for `a987626e64725572c15c42b1b729b0946a8da9fd`.
+- Decision (exact): "Afrikaans; Daar is binnekort 'n toets oor die onderwerp, dus kom dit eerste. Then approved", in
+  answer to: "Do you approve the English and Afrikaans wording above for the shared preview, and the merge of WP03
+  (`a987626`) into `integration`, the shared preview branch?"
+- The wording: `src/i18n/help-offer.ts`; `you.tried` in `progress-words.ts` and `mobile/parentWords.cjs`;
+  `whyFirst.test_very_soon` (the Afrikaans is the founder's own sentence) and `whyFirst.look_back` in `calm-words.ts`.
+  The founder's approval is not a first-language review; that review is still open.
+- Content version: unchanged, `59834253b77347d9575147679c56a8aa3a419d50b230f6c15a04773e2ff718bf` (FD-0105).
+- Still open: open questions 533, 536 and 568 to 573; the phone's topic page still says "Show me first" and has no line
+  about a grown-up; WP05 (#51), and every release blocker. The 14 days after which the ways of helping begin again are
+  not an approval of the recovery policy of #51.
 - Not authorised: a production release, more spending, or protected Brain functionality.

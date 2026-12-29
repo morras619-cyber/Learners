@@ -119,6 +119,8 @@ const EN = {
     checkLink: "Check the answers",
     together: (n: string, x: string, needs = false) =>
       `If you like, ask ${n} to show you one example of this and talk about it: ${x}${needs ? " (still needs more teaching)" : ""}. A few minutes is enough.`,
+    tried: (n: string, x: string) =>
+      `Wraggies has shown this in more than one way, and ${n} still finds it hard: ${x}. A few calm minutes together, or a word with the teacher, will help most now.`,
     chat: (n: string) => `If you like, ask ${n} to tell you about something new they learnt.`,
     nothing: "You do not need to do anything now.",
   },
@@ -246,6 +248,8 @@ const AF: ProgressWords = {
     checkLink: "Gaan die antwoorde na",
     together: (n, x, needs = false) =>
       `As u wil, vra ${n} om u een voorbeeld hiervan te wys en gesels daaroor: ${x}${needs ? " (het nog onderrig nodig)" : ""}. 'n Paar minute is genoeg.`,
+    tried: (n, x) =>
+      `Wraggies het dit op meer as een manier gewys, en ${n} vind dit nog moeilik: ${x}. 'n Paar rustige minute saam, of 'n woord met die onderwyser, sal nou die meeste help.`,
     chat: (n) => `As u wil, vra ${n} om u te vertel van iets nuuts wat hulle geleer het.`,
     nothing: "U hoef nou niks te doen nie.",
   },
@@ -297,7 +301,7 @@ export function youText(you: YouCan, n: string, w: ProgressWords) {
     case "check_answers":
       return w.you.check(n, you.count);
     case "try_together":
-      return w.you.together(n, you.title, you.needs);
+      return you.tried ? w.you.tried(n, you.title) : w.you.together(n, you.title, you.needs);
     case "chat":
       return w.you.chat(n);
     case "nothing":

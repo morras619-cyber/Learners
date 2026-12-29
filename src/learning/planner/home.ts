@@ -11,7 +11,9 @@
 import type { Db } from "@/db/client";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { displayTitle } from "@/components/kids/title";
+import { getConfig } from "@/lib/config";
 import { childTopicName } from "@/lib/topic-name";
+import { helpOfferFor } from "@/i18n/help-offer";
 import type { HomeMessages } from "@/i18n/home-en";
 import { logServerError } from "@/lib/server-log";
 import { howManyFirst } from "@/i18n/how-many-questions";
@@ -19,7 +21,7 @@ import { invitationFor, type Inviter } from "@/i18n/invitations";
 import { missionsOn } from "@/missions/mission";
 import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
-import { plan } from "./plan";
+import { NO_WAY_LEFT, plan, WAYS_TRIED, type HelpWay, type Reason } from "./plan";
 import { isHoliday, type Candidate, type Situation } from "./types";
 import { childView, type ChildView } from "./view";
 
@@ -99,6 +101,42 @@ export function boardFor(
 
 type Child = Parameters<typeof learnerOptions>[0] & { id: string };
 
+/** Which way of helping an activity is, when it is the planner's own help round. */
+const wayOf = (a: Candidate): HelpWay | null =>
+  a.source === "difficulty" ? ((a.detail as { way?: HelpWay } | undefined)?.way ?? null) : null;
+
+/**
+ * The planner's own two offers in their own words (help-offer.ts); everything else keeps the words
+ * of its purpose. A help round already begun today is simply carried on with. Looking back leads to
+ * the subject's page, where the memory challenge itself is.
+ */
+function ownWords(
+  child: Child,
+  a: Candidate,
+  topic: { title: string; subjectName: string },
+  b: Board,
+): Board {
+  const w = helpOfferFor(child.language ?? "en");
+  if (a.source === "look_back")
+    return {
+      ...b,
+      title: w.lookBack.title,
+      mission: w.lookBack.line(topic.subjectName),
+      action: w.lookBack.action,
+      target: `/kids/subjects/${a.subjectCode}`,
+    };
+  const way = wayOf(a);
+  if (!way || a.inProgress) return b;
+  // The youngest read a short note: a long topic name stands on the topic's own page.
+  const long = child.gradeNumber <= 3 && topic.title.split(/\s+/).length > 4;
+  return {
+    ...b,
+    title: w[way].title,
+    mission: long ? topic.subjectName : w[way].line(topic.title),
+    action: w[way].action,
+  };
+}
+
 /** "A few questions", said truly: how many a new check-up starts with, when only one or two. */
 async function withCount(db: Db, child: Child, a: Candidate, topic: string, b: Board, o: HomeOpts) {
   if (a.kind !== "checkup" || a.purpose !== "diagnose") return b;
@@ -111,7 +149,7 @@ async function withCount(db: Db, child: Child, a: Candidate, topic: string, b: B
 }
 
 /** The parent who set up the child's phone or browser, or null (defence in depth). */
-async function parentOf(db: Db, deviceId: string) {
+export async function parentOf(db: Db, deviceId: string) {
   const device = await db.familyDevice.findFirst({
     where: { id: deviceId, revokedAt: null },
     select: { userId: true },
@@ -174,7 +212,11 @@ export async function subjectStep(
     // never puts it before a memory check or teaching that is due (FD-0064, behaviour 4).
     const on = (ids?: readonly string[]) =>
       steps.find((s) => s.source !== "next_topic" && ids?.includes(s.topicId));
-    const step = on(opts.notYetIds) ?? on(opts.topicIds) ?? steps[0];
+    // What the planner puts first for a reason of its own (help on what is hard, a test tomorrow,
+    // work begun today, looking back once the class work of today is done) is not put aside for
+    // more of the topic the child has just worked on, so every surface offers the same.
+    const first = p.chosenBy && LEADS.includes(p.chosenBy) ? p.primary : null;
+    const step = on(opts.notYetIds) ?? first ?? on(opts.topicIds) ?? steps[0];
     if (!step) return null;
     const topic = await topicForLearner(
       db,
@@ -189,12 +231,62 @@ export async function subjectStep(
       m,
       opts.inviter,
     );
+    const names = { title: displayTitle(title), subjectName: topic.subject.name };
     return {
-      board: await withCount(db, child, step, displayTitle(title), board, opts),
+      board: await withCount(
+        db,
+        child,
+        step,
+        names.title,
+        ownWords(child, step, names, board),
+        opts,
+      ),
       activity: step,
     };
   } catch (error) {
     logServerError(error, { event: "subject_invitation" });
+    return null;
+  }
+}
+
+const LEADS: Reason[] = ["open_work", "test_very_soon", "difficulty", "look_back"];
+
+/**
+ * What the topic's own page says when the planner has help for it (FD-0098): the words and the way
+ * of the lesson-first round, or that a grown-up can help now, once every way was tried. Null: the
+ * page is as always, and so it is everywhere without the intelligent homepage switch. Starting an ordinary round there stays exactly as easy.
+ */
+export async function topicHelp(
+  db: Db,
+  deviceId: string,
+  child: Child,
+  topicId: string,
+  opts: FactsOpts,
+): Promise<{ way: HelpWay; words: { title: string; action: string } } | { way: null } | null> {
+  if (!getConfig().intelligentHome) return null;
+  try {
+    const [parentId, allowed] = await Promise.all([
+      parentOf(db, deviceId),
+      missionsOn(db, child.id),
+    ]);
+    if (!parentId || !allowed) return null;
+    const facts = await plannerFacts(db, parentId, child.id, opts);
+    const d = facts.difficulties?.find((x) => x.topicId === topicId);
+    if (!d || isHoliday(facts.dayKind)) return null;
+    const p = plan(facts, "subject", d.subjectCode);
+    const offer = [p.primary, ...p.alternatives].find((c) => c?.topicId === topicId && wayOf(c));
+    const way = offer && wayOf(offer);
+    if (way) {
+      const { title, action } = helpOfferFor(child.language ?? "en")[way];
+      return { way, words: { title, action } };
+    }
+    return p.forAdults.some(
+      (a) => a.topicId === topicId && [WAYS_TRIED, NO_WAY_LEFT].includes(a.reason),
+    )
+      ? { way: null }
+      : null;
+  } catch (error) {
+    logServerError(error, { event: "topic_help" });
     return null;
   }
 }
@@ -245,8 +337,10 @@ export async function homeInvitation(
       opts.inviter,
     );
     if (!topic || !p.primary) return { board, activity: topic ? p.primary : null };
+    const names = { title: displayTitle(title), subjectName: topic.subject.name };
+    const own = ownWords(child, p.primary, names, board);
     return {
-      board: await withCount(db, child, p.primary, displayTitle(title), board, opts),
+      board: await withCount(db, child, p.primary, names.title, own, opts),
       activity: p.primary,
     };
   } catch (error) {
