@@ -3,7 +3,8 @@
  * same round again. It is "Show me first" (lesson-first.ts), short, on the parts of the topic that
  * were hard; session.ts marks and records it as always. There are three ways:
  *  - "lesson": the lesson of the first question opens by itself;
- *  - "second_way": the same, beginning with the lesson's second way;
+ *  - "second_way": the lesson about the kind of question that was explained last, beginning with its
+ *    second way;
  *  - "smaller": the lesson and every question at the easiest level, for a child who works above it.
  * Which way comes next is the planner's (learning/planner/plan.ts, `nextHelp`). Opening the lesson
  * counts as help with that question, exactly as "Show me how" always does, and it can be closed at
@@ -26,6 +27,7 @@ import {
   SHORT_SESSION_LENGTH,
   tapVariant,
   type PracticeQuestion,
+  type RoundSize,
 } from "./session";
 import { wordLessonsFor } from "./words/open";
 import { startOfSaDay } from "./xp";
@@ -130,8 +132,9 @@ export async function startHelpRound(
 ): Promise<string | null> {
   if (!isId(topicId) || opts.resting?.has(topicId)) return null;
   const now = opts.now ?? new Date();
-  const begun = await helpRounds(db, learner.id, { topicId, since: startOfSaDay(now) });
-  const open = begun.find((r) => !r.finished);
+  const before = await helpRounds(db, learner.id, { topicId });
+  const today = startOfSaDay(now);
+  const open = before.find((r) => r.startedAt >= today && !r.finished);
   if (open) return open.id;
 
   const m = await material(db, learner, topicId, hard, opts);
@@ -143,14 +146,23 @@ export async function startHelpRound(
     way === "second_way"
       ? 2
       : Math.max(1, ...(way === "smaller" ? m.easier : m.questions).map(m.teach));
-  const id = await startWithLesson(db, learner, topicId, {
+  const round = {
     ...opts,
     heldObjectives: new Set([...(opts.heldObjectives ?? []), ...leftOut]),
-    size: SHORT_SESSION_LENGTH,
+    size: SHORT_SESSION_LENGTH as RoundSize,
     examples: true,
-    suits: (q) => m.teach(q) >= best,
+    suits: (q: PracticeQuestion) => m.teach(q) >= best,
     ...(way === "smaller" && { fixedLevel: EASIEST }),
-  });
+  };
+  // Another way of what was explained: a second way about another kind of sum is not one. Where
+  // that kind may not be asked now, the round begins with what there is.
+  const explained =
+    way === "second_way"
+      ? before.findLast((r) => (r.used ?? r.way) === "lesson")?.first
+      : undefined;
+  const id =
+    (explained && (await startWithLesson(db, learner, topicId, { ...round, like: explained }))) ||
+    (await startWithLesson(db, learner, topicId, round));
   if (!id) return null;
   const mine = { id, learnerProfileId: learner.id };
   const { plan } = await db.practiceSession.findFirstOrThrow({
@@ -218,7 +230,12 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
     (a) => a.session,
   );
   return rows.map(({ id, topicId, startedAt, completedAt, plan }) => {
-    const p = plan as { helpWay?: HelpWay; lookAgainOf?: string; exampleBefore?: number[] };
+    const p = plan as {
+      helpWay?: HelpWay;
+      lookAgainOf?: string;
+      exampleBefore?: number[];
+      items?: { questionId: string }[];
+    };
     const answers = bySession.get(id) ?? [];
     const unaided = answers.filter((a) => a.unaided);
     return {
@@ -227,6 +244,8 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
       startedAt,
       way: helpWayOf(plan),
       used: wayShownIn(plan),
+      /** The first question: the lesson was about its kind. */
+      first: p.items?.[0]?.questionId,
       /** Offered by the planner, not the child's own "Show me first" or "Look again". */
       offered: !!p.helpWay && !p.lookAgainOf,
       finished: completedAt !== null,

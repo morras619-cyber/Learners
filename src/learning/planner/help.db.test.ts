@@ -21,6 +21,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { phoneNext } from "@/lib/mobile-tutor";
 import { startMemory } from "@/practice/activities";
+import { startHelpRound } from "@/practice/help-round";
 import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
 import { learningProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
@@ -274,6 +275,60 @@ describe("nothing right in division on two days (the real case)", () => {
       );
       expect(later.forAdults).toMatchObject([{ topicId: division.id }]);
     }
+  });
+
+  // Acceptance test of 29 December: remainders were explained, and "Another way" then explained a story sum.
+  it.each(["en", "af"] as const)(
+    "another way explains the same kind of sum again, not another kind (%s)",
+    async (language) => {
+      const division = await topicBy("G4-T2-02");
+      const kinds = new Set<string>();
+      for (let child = 0; child < 6; child++) {
+        const f = await family(4, language);
+        await round(f, division.id, 0, day(1));
+        await round(f, division.id, 0, day(2));
+        const taught = async (n: number) => {
+          const id = (await startLessonRound(db, f.deviceId, f.child, division.id, {
+            ...drafts,
+            now: day(n),
+          }))!;
+          const { items, helpWay } = await planOf(id);
+          await finish(f, id, 0, day(n, 20));
+          return { helpWay, kind: items[0].templateKey! };
+        };
+        const one = await taught(3);
+        kinds.add(one.kind);
+        expect(await taught(4)).toEqual({ helpWay: "second_way", kind: one.kind });
+      }
+      // Not simply one kind for everybody: the topic still teaches what comes up first.
+      expect(kinds.size).toBeGreaterThan(1);
+    },
+  );
+
+  it("where that kind may not be asked today, another way still begins", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    const begin = { ...drafts, rng: seededRng(3) };
+    const all = await db.objective.findMany({ where: { topicId: division.id } });
+    const hard = new Set(all.map((o) => o.id));
+    const one = (await startHelpRound(db, f.child, division.id, "lesson", hard, {
+      ...begin,
+      now: day(3),
+    }))!;
+    const { objectiveId } = (await planOf(one)).items[0] as unknown as { objectiveId: string };
+    await finish(f, one, 0, day(3, 20));
+    const two = await startHelpRound(db, f.child, division.id, "second_way", hard, {
+      ...begin,
+      heldObjectives: new Set([objectiveId]),
+      now: day(4),
+    });
+    const { items, secondWay } = await planOf(two!);
+    expect(secondWay).toBe(true);
+    expect(items.map((i) => (i as unknown as { objectiveId: string }).objectiveId)).not.toContain(
+      objectiveId,
+    );
   });
 
   it("after help that went well: an ordinary round, and right alone there ends the help", async () => {
