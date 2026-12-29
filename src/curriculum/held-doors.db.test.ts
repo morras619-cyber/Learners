@@ -211,7 +211,7 @@ describe("the proposed correction (not in use)", () => {
     for (const id of ids) expect(HELD_QUESTIONS.has(id)).toBe(true);
   });
 
-  it("is a sound question, and marks days and months with a capital letter", () => {
+  it("is a sound question whose key is the proposed answer (the spelling itself is for a teacher)", () => {
     const right: Record<string, string> = {
       "AFRHL-G4-T1-04-03-Q3": "a,b,c",
       "AFRHL-G7-T2-04-04-Q4": "a,b,c,d",

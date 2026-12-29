@@ -1,5 +1,5 @@
 {
-  "note": "PROPOSAL ONLY (WP04, issue #114). Not used by the app and not in the question files. Both questions stay held until a first-language Afrikaans teacher agrees and the founder approves the new content version.",
+  "note": "PROPOSAL ONLY (WP04, issue #114). Not used by the app and not in the question files. Both questions stay held until a first-language Afrikaans teacher agrees (question for the teacher: \"Kry dae en maande altyd 'n hoofletter?\"; the project has no source that states the rule) and the founder approves the new content version.",
   "questions": [
     {
       "id": "AFRHL-G4-T1-04-03-Q3",
@@ -8,8 +8,8 @@
       "af": {
         "prompt": "Kies AL die woorde wat met 'n hoofletter moet begin.",
         "options": { "a": "thabo", "b": "johannesburg", "c": "maandag", "d": "hond" },
-        "hint": "Name van mense, plekke en dae van die week kry 'n hoofletter.",
-        "why": "Thabo en Johannesburg is eiename. Maandag is 'n dag van die week en kry ook 'n hoofletter. Hond is 'n gewone woord."
+        "hint": "Hoe skryf jy jou eie naam, jou dorp se naam en vandag se dag?",
+        "why": "Thabo en Johannesburg is eiename. Maandag is 'n dag van die week en kry ook 'n hoofletter. Die woord 'hond' is 'n gewone woord, nie 'n naam nie."
       },
       "answer": ["a", "b", "c"]
     },
@@ -21,7 +21,7 @@
         "prompt": "Kies AL die woorde wat altyd met 'n hoofletter geskryf moet word.",
         "options": { "a": "sipho", "b": "durban", "c": "maandag", "d": "desember", "e": "rivier" },
         "hint": "Watter woorde is die naam van 'n bepaalde persoon of plek? Dink ook aan die reël vir dae en maande.",
-        "why": "Sipho en Durban is eiename. Dae en maande (Maandag, Desember) kry in Afrikaans ook 'n hoofletter. Rivier is 'n gewone woord."
+        "why": "Sipho en Durban is eiename. Dae en maande (Maandag, Desember) kry in Afrikaans ook 'n hoofletter. Die woord 'rivier' is 'n gewone woord, nie 'n naam nie."
       },
       "answer": ["a", "b", "c", "d"]
     }
