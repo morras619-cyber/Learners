@@ -81,8 +81,11 @@ type Family = Awaited<ReturnType<typeof family>>;
 
 const topicBy = (code: string) => db.topic.findFirstOrThrow({ where: { code } });
 
-/** Answers a round by hand, the given number right, as submitAnswer stores first answers. */
-async function finish(f: Family, sessionId: string, right: number, at: Date) {
+/**
+ * Answers a round by hand, the given number right (or all but the question at `miss`), as
+ * submitAnswer stores first answers.
+ */
+async function finish(f: Family, sessionId: string, right: number, at: Date, miss?: number) {
   const s = await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } });
   const plan = s.plan as {
     items: { objectiveId: string; questionId: string }[];
@@ -104,7 +107,7 @@ async function finish(f: Family, sessionId: string, right: number, at: Date) {
         questionIndex: i,
         shown: { prompt: `${sessionId}-${i}` },
         answerGiven: "1",
-        isCorrect: i < right,
+        isCorrect: miss === undefined ? i < right : i !== miss,
         exampleShown: !!plan.exampleBefore?.includes(i),
         answeredAt: at,
       },
@@ -141,10 +144,14 @@ async function round(f: Family, topicId: string, right: number, at: Date, size: 
 const home = (f: Family, now: Date) =>
   homeInvitation(db, f.deviceId, f.child, homeMessagesFor(f.child.language), { ...drafts, now });
 const wayOf = (a: { detail?: unknown } | null) => (a?.detail as { way?: string } | undefined)?.way;
+const partsOf = (id: string) => planOf(id).then((p) => p.items.map((i) => i.objectiveId));
 const planOf = (id: string) =>
-  db.practiceSession
-    .findUniqueOrThrow({ where: { id } })
-    .then((s) => s.plan as Record<string, unknown> & { items: { templateKey?: string }[] });
+  db.practiceSession.findUniqueOrThrow({ where: { id } }).then(
+    (s) =>
+      s.plan as Record<string, unknown> & {
+        items: { objectiveId: string; templateKey?: string }[];
+      },
+  );
 
 describe("nothing right in division on two days (the real case)", () => {
   it("one bad day changes only the topic's next round; two days make help with division lead", async () => {
@@ -391,7 +398,11 @@ describe("nothing right in division on two days (the real case)", () => {
     await round(f, division.id, 0, day(2));
     const at = (n: number, minutes = 0) => ({ ...drafts, now: day(n, minutes) });
     const id = await startLessonRound(db, f.deviceId, f.child, division.id, at(3));
-    await finish(f, id!, 4, day(3));
+    // One mistake, on a part of the topic this round asked only once.
+    const parts = await partsOf(id!);
+    const miss = parts.findIndex((o, i) => i > 0 && parts.filter((x) => x === o).length === 1);
+    expect(miss).toBeGreaterThan(0);
+    await finish(f, id!, 4, day(3), miss);
     // Not the lesson again: the child shows it alone, in the ordinary words of a round.
     const next = await home(f, day(4));
     expect(next.activity).toMatchObject({
@@ -408,6 +419,28 @@ describe("nothing right in division on two days (the real case)", () => {
     expect(plan(later, "home").primary?.topicId).not.toBe(division.id);
     const facts = await plannerFacts(db, f.parentId, f.child.id, at(5));
     expect(facts.difficulties).toEqual([]);
+  });
+
+  it("taught the hardest part and wrong there again: one good round alone does not end it yet", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1));
+    await round(f, division.id, 0, day(2));
+    const at = (n: number) => ({ ...drafts, now: day(n) });
+    const id = await startLessonRound(db, f.deviceId, f.child, division.id, at(3));
+    // The part every round asks twice, wrong four times so far: the lesson and the next question.
+    const p = await planOf(id!);
+    const twice = (o: string) => p.items.filter((x) => x.objectiveId === o).length === 2;
+    p.items.sort((a, b) => Number(twice(b.objectiveId)) - Number(twice(a.objectiveId)));
+    expect(twice(p.items[1].objectiveId)).toBe(true);
+    await db.practiceSession.update({ where: { id: id! }, data: { plan: p as never } });
+    await finish(f, id!, 4, day(3), 1);
+    await round(f, division.id, 5, day(4));
+    // Its only answer alone after the lesson was wrong: by the existing rule, help carries on.
+    const facts = await plannerFacts(db, f.parentId, f.child.id, at(5));
+    expect(facts.difficulties).toMatchObject([
+      { topicId: division.id, persistent: true, alone: true },
+    ]);
   });
 
   it('a round the child began with "Show me first" is help too, never right alone', async () => {
