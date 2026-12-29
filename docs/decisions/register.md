@@ -1528,7 +1528,8 @@ they are next relied on.
 ### FD-0106 · Help that stays with a hard topic (WP03) and its wording, on the existing preview
 
 - Date: 29 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
-  that carries this entry is merged and #38 says so.
+  that carries this entry is merged and #38 says so. Carried out on 29 December 2026 (#38, comment 8175213872).
+  Technically closed the same day: FD-0107.
 - Source: the founder in the development chat; copied to #38, comment 8173902413. Technical clearance: #38, comment
   8173616003, for `a987626e64725572c15c42b1b729b0946a8da9fd`.
 - Decision (exact): "Afrikaans; Daar is binnekort 'n toets oor die onderwerp, dus kom dit eerste. Then approved", in
@@ -1541,4 +1542,24 @@ they are next relied on.
 - Still open: open questions 533, 536 and 568 to 573; the phone's topic page still says "Show me first" and has no line
   about a grown-up; WP05 (#51), and every release blocker. The 14 days after which the ways of helping begin again are
   not an approval of the recovery policy of #51.
+- Not authorised: a production release, more spending, or protected Brain functionality.
+
+### FD-0107 · Technical closeout of WP03 (help with hard topics) and WP04 (held content)
+
+- Date: 29 December 2026 · Category: technical acceptance · Status: accepted, for the shared preview only.
+- Source: the founder in the development chat. Independent review: #114, comment 8180563577 (WP04, and the WP03 fix).
+- Decision (exact, in part): "ChatGPT has independently reviewed and technically accepted WP04. … The WP03 synthetic
+  learner results and final merged checks are also accepted. … No additional WP03 or WP04 correction cycles are required
+  unless a genuine functional defect is discovered. Its approved for integration. Wait before starting with WP05".
+- WP03: merged in #159 (`7b7b4ae`); one fix after the nine made-up learner journeys, in #160 (`e0a2ddf`). Results: #38,
+  comment 8178519810. The journeys ran on a separate copy, not on the hosted preview.
+- WP04: the containment was already there (FD-0099). #162 (`aa762e0`) adds the evidence and an unused correction
+  proposal. Not every way in has its own test with a held question: homework, the Pizza Shop, the calendar, missions and
+  "Look again" rest on the shared protected view of the database.
+- Content version: unchanged, `59834253b77347d9575147679c56a8aa3a419d50b230f6c15a04773e2ff718bf` (FD-0105).
+- Still open for WP03: the founder's check on an iPhone; open questions 533, 536 and 568 to 573; first-language review of
+  the Afrikaans; the wording and grown-up line on the phone's topic page.
+- Still open for WP04: a teacher and first-language check of the two proposed corrections, then the founder's approval of
+  a new content version. Until then all five questions and both lessons stay held.
+- WP05 (#51) does not start until the founder says so. Every release blocker stays.
 - Not authorised: a production release, more spending, or protected Brain functionality.
