@@ -436,7 +436,8 @@ describe("nothing right in division on two days (the real case)", () => {
     await db.practiceSession.update({ where: { id: id! }, data: { plan: p as never } });
     await finish(f, id!, 4, day(3), 1);
     await round(f, division.id, 5, day(4));
-    // Its only answer alone after the lesson was wrong: by the existing rule, help carries on.
+    // Right alone twice, but wrong in three rounds before that: by the existing rule, the wrong
+    // answers still outnumber the right ones, so help carries on.
     const facts = await plannerFacts(db, f.parentId, f.child.id, at(5));
     expect(facts.difficulties).toMatchObject([
       { topicId: division.id, persistent: true, alone: true },
