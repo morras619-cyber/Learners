@@ -169,6 +169,9 @@ export const B51_NOT_YET_NOTES = {
     "no new question left on this skill; shown before, not at the latest later check, not known now",
   /** Everything needed for "can do it alone" but a story question, and no new one is left. */
   noStory: "right alone, but no new story question left to ask; not yet confirmed",
+  /** The same, after it was shown before and then not at a later check. */
+  noStoryAgain:
+    "right alone again after a later check, but no new story question left to ask; not yet confirmed",
 } as const;
 
 /** "v4.3-b51-kind" only: how the notes of its requests and of its change of teaching start. */

@@ -350,6 +350,7 @@ function* wholeJourney(
       throw new NoQuestionLeft(() => noQuestionLeft(purpose));
     }
     if (ev.type !== "ask") throw new Error(`expected an answer, got ${ev.type}`);
+    if (o.kind === "application" && purpose === "check") storiesGone = false;
     if ("meanwhile" in ev) {
       if (!whole) throw new Error("only the joined line reads what happened during a sitting");
       did(ev.meanwhile);
@@ -753,6 +754,16 @@ function* wholeJourney(
         : [];
     decide("not-yet-confirmed", missed ?? cut, note);
     return ending();
+  };
+  /** Everything needed for "can do it alone" but a story question, and none is left (joined line):
+   * more checks could never show it, so it ends here and says so. */
+  const endWithoutStory = (block: { i: number }[]): never => {
+    const before = t.decisions.some((d) => d.kind === "independent-confirmed");
+    const N = B51_NOT_YET_NOTES;
+    const seen = block.map((c) => c.i);
+    throw new NoQuestionLeft(() =>
+      noQuestionLeft("check", seen, before ? N.noStoryAgain : N.noStory),
+    );
   };
   const ending = (): EngineOutcome => {
     if (copyingNoticed) decide("copying-noticed", [], "follows the worked example; not yet alone");
@@ -1400,17 +1411,11 @@ function* wholeJourney(
             block.slice(firstPart ?? need).every((c) => c.a.correct);
           const clean = !mixUp && spread && (wrong.length === 0 || slipThenClean);
           const ok = clean && story;
-          // Everything but a story question, and none is left: more checks could never show it.
-          if (clean && !story && storiesGone) {
-            const seen = block.map((c) => c.i);
-            throw new NoQuestionLeft(() =>
-              noQuestionLeft("check", seen, B51_NOT_YET_NOTES.noStory),
-            );
-          }
           log(
             `check block of ${size} answers alone: ${size - wrong.length} right: ${ok ? "verified" : "not yet"}`,
           );
-          if (ok && K && repeatedKinds(t.answers, K).length) held = block;
+          if ((ok || (clean && storiesGone)) && K && repeatedKinds(t.answers, K).length)
+            held = block;
           else if (ok) {
             decide(
               "independent-confirmed",
@@ -1418,6 +1423,8 @@ function* wholeJourney(
               `${size - wrong.length} of ${size} new questions right alone, on ${new Set(block.map((c) => c.day)).size} days, with a story question`,
             );
             return "verified";
+          } else if (clean && storiesGone) {
+            return endWithoutStory(block);
           } else if (extending === 0 && wrong.length === 1 && !mixUp && !wrong[0].a.notSure) {
             extending = R.verify.extendBy;
             if (whole) firstPart = size;
@@ -1434,6 +1441,8 @@ function* wholeJourney(
           const kinds = yield* askKinds();
           held = [...held, ...checks.slice(from)];
           if (kinds === "clear") {
+            if (!held.some((c) => c.a.category === "application" && c.a.correct))
+              return endWithoutStory(held);
             const right = held.filter((c) => c.a.correct).length;
             decide(
               "independent-confirmed",

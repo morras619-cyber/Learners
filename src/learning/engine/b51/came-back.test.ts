@@ -20,11 +20,13 @@ import { ENGINE_RULES_V43_B51_JOINED } from "./joined";
 import { EXPLANATION_A } from "./strategies";
 import { parentUpdateOf, type ParentUpdateFacts } from "./parent-update";
 import { b51NotYetWords, transferCutShortWords } from "./parent-update-words";
+import { repeatedKinds } from "./repeated-kind";
 import { B51_NOT_YET_NOTES, TRANSFER_CUT_SHORT } from "./review";
 import {
   ENGINE_RULES_V43_B51,
   ENGINE_RULES_V43_B51_KIND,
   ENGINE_RULES_V43_B51_TRANSFER,
+  repeatedKindOf,
 } from "./rules";
 
 const JOINED = { ...ENGINE_RULES_V43_B51_JOINED, entryQuestions: 0 };
@@ -328,7 +330,7 @@ describe("no new question is left", () => {
     expect(run.outcome.verifiedDay).toBeNull();
     expect(noteAt(run).note).toBe(B51_NOT_YET_NOTES.poolEmptyLost);
     expect(b51NotYetWords(noteAt(run).note)!.status("Ana")).toMatch(
-      /before, but not at the latest check/,
+      /before, but not at the latest later check/,
     );
   });
 
@@ -394,6 +396,81 @@ describe("no new question is left", () => {
     expect(wrong.trace.decisions.map((d) => d.note)).not.toContain(B51_NOT_YET_NOTES.noStory);
     // Without a story question "can do it alone" is never said (RULES.verify stands).
     expect(r.trace.decisions.map((d) => d.kind)).not.toContain("independent-confirmed");
+  });
+
+  it("no story question left after a failed later check: the earlier success is told too", () => {
+    let later = 0;
+    const r = drive(
+      "MIX",
+      JOINED,
+      child((q) => {
+        if (q.purpose === "later-check") return ++later <= 4 ? "MIX" : "right";
+        return later && q.purpose === "check" && q.kind === "application" ? null : "right";
+      }),
+      20_000,
+      OPTS,
+    );
+    expect(noteAt(r).note).toBe(B51_NOT_YET_NOTES.noStoryAgain);
+    const en = b51NotYetWords(noteAt(r).note, "en")!.status("Ana");
+    expect(en).toMatch(/did this without help before, but not at the latest later check/);
+    expect(b51NotYetWords(noteAt(r).note, "af")!.status("Ana")).toMatch(/voorheen sonder hulp/);
+    expect(r.outcome.referred).toBeNull();
+  });
+
+  /** The child, with one thing about an answer changed. */
+  const changed = (
+    base: ReturnType<typeof child>,
+    how: (
+      q: Extract<EngineRequest, { type: "ask" }>,
+      a: Extract<EngineReply, { type: "ask" }>["answer"],
+    ) => Partial<Extract<EngineReply, { type: "ask" }>["answer"]>,
+  ) =>
+    drive<EngineReply>(
+      "MIX",
+      JOINED,
+      (q) => {
+        const got = base(q);
+        if (q.type !== "ask" || got.type !== "ask") return got;
+        return { ...got, answer: { ...got.answer, ...how(q, got.answer) } };
+      },
+      20_000,
+      OPTS,
+    );
+
+  it("no story question left and a kind missed on two days: that kind is asked again first", () => {
+    const missed = new Set<number>();
+    let again = 0;
+    const r = changed(
+      child((q, day, form) => {
+        if (q.kind === "application" && q.purpose === "check") return null;
+        if (missed.size === 2 && q.form === "f1") again++;
+        if (q.purpose !== "check" || form !== "f1" || missed.size === 2 || missed.has(day))
+          return "right";
+        missed.add(day);
+        return "MIX";
+      }),
+      // After the two misses the kind comes only when the Brain asks for it.
+      (q, a) =>
+        missed.size === 2 && !q.form && a.form === "f1" && a.correct ? { form: "f2" } : {},
+    );
+    expect(missed.size).toBe(2);
+    expect(again).toBeGreaterThan(0);
+    expect(noteAt(r).note).toBe(B51_NOT_YET_NOTES.noStory);
+    expect(repeatedKinds(r.trace.answers, repeatedKindOf(JOINED)!)).toEqual([]);
+  });
+
+  it("story questions that come back are used: it ends in 'can do it alone'", () => {
+    let asked = 0;
+    let checks = 0;
+    const r = changed(
+      child((q) =>
+        q.kind === "application" && q.purpose === "check" && ++asked === 1 ? null : "right",
+      ),
+      // One careless slip, so the checks go on long enough for a second story question.
+      (q) => (q.purpose === "check" && ++checks === 1 ? { correct: false } : {}),
+    );
+    expect(asked).toBeGreaterThan(1);
+    expect(r.trace.decisions.map((d) => d.kind)).toContain("independent-confirmed");
   });
 
   it.each([
