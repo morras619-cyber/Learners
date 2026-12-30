@@ -104,12 +104,16 @@ export const ENGINE_RULES_V43_B51_KIND: EngineRulesB51 = {
   repeatedKind: PROPOSED_REPEATED_KIND,
 };
 
-/** Every rules version built on the slice that a stored journey can have, so without the
- * test-only joined line (a stored journey keeps the one it started with). */
+/** The one consolidated line's label (its rules: joined.ts). */
+export const JOINED_VERSION = "v4.3-b51-joined";
+
+/** Every rules version built on the slice that a stored journey can have (a stored journey keeps
+ * the one it started with). rules.test.ts holds this list to the packs' own. */
 export const B51_VERSIONS: readonly string[] = [
   ENGINE_RULES_V43_B51.version,
   ENGINE_RULES_V43_B51_TRANSFER.version,
   ENGINE_RULES_V43_B51_KIND.version,
+  JOINED_VERSION,
 ];
 
 /** The transfer check of a rules version (v4.4 and later, or the slice's next step), or null. */

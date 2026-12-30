@@ -103,8 +103,8 @@ export type VisitFacts = {
   /** The test-only joined line (WP05 05D): the journey days with work on this skill outside this
    * journey. Practice history for a memory check only, never evidence (issue #106). */
   practisedOn?: number[];
-  /** The same line: later days on which the child worked on in a teaching sitting of THIS journey
-   * that was opened on an earlier day. Practice history only, never evidence. */
+  /** The same line: later days on which the child worked on in a sitting of THIS journey opened on
+   * an earlier day (never a memory check's own answers). Practice history only, never evidence. */
   workedOn?: number[];
 };
 export type EngineEvent =

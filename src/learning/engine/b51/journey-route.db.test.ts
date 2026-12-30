@@ -13,6 +13,7 @@
  * These tests show the rules hold; they say nothing about whether real children learn better.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { lineVersion } from "@/learning/engine/b51/__fixtures__/line";
 import { Prisma } from "@/generated/prisma/client";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -297,7 +298,7 @@ describe("only A failed: B only, across new journey ids", () => {
 
     const ep2 = await startJourney(db, childId, SKILL, MIX, NOW);
     expect(ep2.id).not.toBe(ep1.id);
-    expect(ep2.rulesVersion).toBe("v4.3-b51");
+    expect(ep2.rulesVersion).toBe(lineVersion());
     expect(ep2.eventCount).toBe(1);
     const [review] = ep2.events as StoreOnlyEvent[];
     expect(review).toMatchObject({

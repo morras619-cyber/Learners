@@ -336,6 +336,40 @@ describe("a practice sitting opened on one day and worked through on another", (
   );
 });
 
+describe("a sitting whose practice and checks were answered on different days", () => {
+  it("the day the child showed it alone counts: a check the day after is not a week's break", async () => {
+    use("joined");
+    const c = await begin("split-sitting@example.test");
+    let last = 0;
+    let split = false;
+    for (let open = 0; open < 60; open = last + 1) {
+      last = open;
+      const s = await startSkillSitting(db, c.learner, c.skill.id, at(open));
+      if (!s.ok) continue;
+      // Practice on the day it was opened, the checks alone six days later.
+      const done = await driveSitting(db, c.learner, s.sessionId, at(open), {
+        answer: right,
+        stopBefore: (item) => item.purpose === "check",
+      });
+      split = done === "stopped";
+      if (split) {
+        last = open + 6;
+        await driveSitting(db, c.learner, s.sessionId, at(last, 1), { answer: right });
+      }
+      if (kindsOf(await journeyOf(c.childId)).includes("independent_confirmed")) break;
+    }
+    expect(split).toBe(true);
+    const due = (await journeyOf(c.childId)).nextDueOn!;
+    const check = Math.max(last + 1, Math.ceil((due.getTime() - at(0).getTime()) / DAY));
+    expect(check - last).toBeLessThan(7);
+    await days(c, check, check + 1);
+    const row = await journeyOf(c.childId);
+    expect(kindsOf(row)).toContain("alone_while_practising");
+    expect(kindsOf(row)).not.toContain("remembered");
+    expectReplay(row);
+  }, 600_000);
+});
+
 describe("question records withdrawn while a journey is open", () => {
   const withdrawn: string[] = [];
   const withdraw = async (forms: string[]) => {

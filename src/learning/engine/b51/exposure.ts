@@ -6,7 +6,8 @@
  *     alone, while practising" and not "remembered" (founder, issue #106). Work with help and
  *     repeated questions count too: that is practice, never evidence.
  *   - `workedOn`: the one thing read from the journey's OWN sittings: later days on which the child
- *     worked on in a teaching sitting opened earlier. The engine dates a sitting by its opening.
+ *     worked on in a sitting opened earlier, whatever it asked. The engine dates a sitting by its
+ *     opening. Not the answers of a check that itself looks back (LOOKS_BACK).
  *   - `metForms`: the transfer kinds the child may have met, so they are not new.
  *
  * "The skill itself" is a question on the skill, or on one of the objectives the skill map gives
@@ -18,8 +19,7 @@
  * questions is seen.
  */
 import type { Db } from "@/db/client";
-import { REUSABLE } from "../sitting-rules";
-import type { VisitFacts } from "../types";
+import type { Purpose, VisitFacts } from "../types";
 
 /** Ordinary practice and test questions, by template, that were read against every transfer kind
  * and ask something else (a pair, not an order; an exact answer, not an estimate). Any other
@@ -32,6 +32,9 @@ const OTHER_KINDS: ReadonlySet<string> = new Set([
   "name-fraction",
   "simplify-fraction",
 ]);
+
+/** Checks made after "can do it alone" (or on another skill): never practice before themselves. */
+const LOOKS_BACK: readonly Purpose[] = ["later-check", "transfer", "earlier-check"];
 
 export type Exposure = Omit<VisitFacts, "earlier">;
 
@@ -143,8 +146,8 @@ export async function exposureOf(
   for (const a of attempts) {
     // The journey keeps its own answers: read here too, its transfer check would undo itself.
     if (a.skillJourneyId === journey.id) {
-      const purpose = (a.shown as { purpose?: string } | null)?.purpose;
-      if (a.practiceSession && (REUSABLE as readonly unknown[]).includes(purpose))
+      const purpose = (a.shown as { purpose?: Purpose } | null)?.purpose;
+      if (a.practiceSession && purpose && !LOOKS_BACK.includes(purpose))
         for (const at of [a.answeredAt, ...a.helpTries.map((t) => t.answeredAt)])
           later(a.practiceSession.startedAt, at);
       continue;

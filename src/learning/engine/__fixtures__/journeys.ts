@@ -143,8 +143,13 @@ export async function driveSitting(
   learner: Learner,
   sessionId: string,
   now: Date,
-  o: { answer: (q: PlanItem["q"], kind: string) => string; shown?: string[]; stopAtHelp?: boolean },
-): Promise<string | null | "help"> {
+  o: {
+    answer: (q: PlanItem["q"], kind: string) => string;
+    shown?: string[];
+    stopAtHelp?: boolean;
+    stopBefore?: (item: PlanItem) => boolean;
+  },
+): Promise<string | null | "help" | "stopped"> {
   const { scene } = syntheticChildren(db, now, { allowDraftContent: false });
   const child: Child = {
     name: "kit",
@@ -180,6 +185,7 @@ export async function driveSitting(
       continue;
     }
     const item = (await planItems(db, sessionId))[v.index];
+    if (o.stopBefore?.(item)) return "stopped";
     o.shown?.push(item.itemId);
     const r = await submitJourneyAnswer(
       db,

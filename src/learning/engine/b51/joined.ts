@@ -19,12 +19,13 @@ import {
   ENGINE_RULES_V43_B51,
   ENGINE_RULES_V43_B51_KIND,
   ENGINE_RULES_V43_B51_TRANSFER,
+  JOINED_VERSION,
   type EngineRulesB51,
 } from "./rules";
 
 export const ENGINE_RULES_V43_B51_JOINED: EngineRulesB51 = {
   ...ENGINE_RULES_V43_B51,
-  version: "v4.3-b51-joined",
+  version: JOINED_VERSION,
   transfer: ENGINE_RULES_V43_B51_TRANSFER.transfer,
   repeatedKind: ENGINE_RULES_V43_B51_KIND.repeatedKind,
   wholeDay: true,

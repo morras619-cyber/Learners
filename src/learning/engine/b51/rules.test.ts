@@ -10,7 +10,7 @@ import { ENGINE_RULES, ENGINE_RULES_V44 } from "../rules";
 import { PACKS } from "@/learning/packs";
 import { grade6Fractions } from "@/learning/packs/grade6-fractions";
 import { newJourneyRules, rulesOf } from "../store";
-import { ENGINE_RULES_V43_B51, b51Of, wholeDayOf } from "./rules";
+import { B51_VERSIONS, ENGINE_RULES_V43_B51, b51Of, wholeDayOf } from "./rules";
 import { ENGINE_RULES_V45 } from "../same-day-rules";
 
 const flags = vi.hoisted(() => ({ b51Slice1: false, reteachV44: false, teachingV45: false }));
@@ -75,6 +75,11 @@ const V43_SNAPSHOT = {
   },
   forgottenTwice: "revise",
 };
+
+it("every slice version a pack can start is in the list stored journeys are read by", () => {
+  const started = PACKS.flatMap((p) => p.ruleVersions.filter((R) => b51Of(R)));
+  expect([...new Set(started.map((R) => R.version))].sort()).toEqual([...B51_VERSIONS].sort());
+});
 
 describe("v4.3 is unchanged", () => {
   it("ENGINE_RULES deep-equals its snapshot", () => {
