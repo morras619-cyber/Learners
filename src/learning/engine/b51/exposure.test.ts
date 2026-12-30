@@ -163,3 +163,46 @@ it("no version a stored journey can have reads any of this", () => {
     expect(() => replay("MIX", R, evs, OPTS), R.version).toThrow("only the joined line");
   }
 });
+
+describe("explanation B is credited only when nothing else happened alongside it", () => {
+  // Every answer wrong after explanation A, right after explanation B.
+  const bRound = (practised: number[]) => {
+    let taughtB = false;
+    let day = -1;
+    return drive<EngineReply>(
+      "MIX",
+      JOINED,
+      (r) => {
+        if (r.type === "visit") {
+          day = Math.max(day + 1, r.notBefore ?? 0);
+          return { type: "visit", day, practisedOn: practised.filter((d) => d <= day) };
+        }
+        if (r.type === "session") {
+          if (r.kind === "lesson" && r.method === "B") taughtB = true;
+          return { type: "session" };
+        }
+        if (r.type === "help-again") return { type: "help-again", correct: true };
+        return {
+          type: "ask",
+          answer: {
+            correct: taughtB,
+            notSure: false,
+            misconception: taughtB ? null : "MIX",
+            form: r.form ?? "f1",
+            category: "procedural",
+          },
+        };
+      },
+      20_000,
+      OPTS,
+    ).trace.decisions;
+  };
+  it("practice elsewhere in the B round: not shown to be the cause; control: none, or before it", () => {
+    const helped = bRound([]).find((d) => d.kind === "b-helped")!;
+    expect(helped).toBeDefined();
+    expect(bRound([0]).map((d) => d.kind)).toContain("b-helped");
+    const during = bRound([helped.day]).map((d) => d.kind);
+    expect(during).toContain("b-not-shown");
+    expect(during).not.toContain("b-helped");
+  });
+});

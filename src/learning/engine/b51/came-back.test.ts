@@ -328,8 +328,30 @@ describe("no new question is left", () => {
     expect(run.outcome.verifiedDay).toBeNull();
     expect(noteAt(run).note).toBe(B51_NOT_YET_NOTES.poolEmptyLost);
     expect(b51NotYetWords(noteAt(run).note)!.status("Ana")).toMatch(
-      /before, but not yet at a later check/,
+      /before, but not at the latest check/,
     );
+  });
+
+  it("well at one later check and not at the next: 'latest' is true, 'not at a later check' is not", () => {
+    let later = 0;
+    const run = drive(
+      "MIX",
+      JOINED,
+      child((q) => {
+        if (q.purpose === "later-check") return ++later <= 4 ? "right" : "MIX";
+        return later > 4 ? null : "right";
+      }),
+      20_000,
+      OPTS,
+    );
+    const kinds = run.trace.decisions.map((d) => d.kind);
+    expect(kinds).toContain("remembered");
+    expect(kinds).toContain("forgotten");
+    expect(noteAt(run).note).toBe(B51_NOT_YET_NOTES.poolEmptyLost);
+    for (const l of ["en", "af"] as const)
+      expect(b51NotYetWords(noteAt(run).note, l)!.status("Ana")).not.toMatch(
+        /not yet at|nog nie by|worked on it again|weer daaraan/,
+      );
   });
 
   it("only one kind is used up: that is said, with its misses", () => {
@@ -352,37 +374,61 @@ describe("no new question is left", () => {
     expect(r.trace.answers.length).toBeGreaterThan(Math.max(...noteAt(r).evidence) + 1);
   });
 
-  it("no story question left: another new question is asked, and nothing ends because of it", () => {
+  it("no story question left: once all else is shown it ends, and the parent reads why", () => {
     let stories = 0;
     const r = endOf((q) => q.kind === "application" && ++stories > 0);
     expect(stories).toBeGreaterThan(0);
     expect(r.outcome.referred).toBeNull();
     expect(noteAt(r).kind).toBe("not-yet-confirmed");
+    expect(noteAt(r).note).toBe(B51_NOT_YET_NOTES.noStory);
+    expect(b51NotYetWords(noteAt(r).note, "en")!.status("Ana")).toMatch(/no new one left/);
+    expect(b51NotYetWords(noteAt(r).note, "af")!.status("Ana")).toMatch(/nie 'n nuwe een oor/);
+    // It rests on right answers alone, and does not go on asking for weeks.
+    expect(noteAt(r).evidence.every((i) => r.trace.answers[i].correct)).toBe(true);
+    const normal = endOf(() => false).trace.decisions.find(
+      (d) => d.kind === "independent-confirmed",
+    )!;
+    expect(noteAt(r).day).toBeLessThanOrEqual(normal.day + 7);
+    // Control: a child who gets them wrong never reads that the checks went well.
+    const wrong = endOf((q) => q.kind === "application", "MIX");
+    expect(wrong.trace.decisions.map((d) => d.note)).not.toContain(B51_NOT_YET_NOTES.noStory);
     // Without a story question "can do it alone" is never said (RULES.verify stands).
     expect(r.trace.decisions.map((d) => d.kind)).not.toContain("independent-confirmed");
   });
 
-  it("only extra practice is used up: both later checks still come", () => {
-    let early = 0;
-    const base = child((q) => (q.purpose === "extra-practice" ? null : "right"));
-    let day = 0;
-    const r = drive<EngineReply>(
-      "MIX",
-      JOINED,
-      (q) => {
-        // Comes once, two days before the first check is due: that sitting is extra practice.
-        if (q.type === "visit" && q.reason === "later-check" && q.notBefore && !early++)
-          return { type: "visit", day: Math.max(day, q.notBefore - 2) };
-        const got = base(q);
-        if (got.type === "visit") day = got.day;
-        return got;
-      },
-      20_000,
-      OPTS,
-    );
-    expect(r.events.some((e) => e.type === "no-question")).toBe(true);
-    expect(r.outcome.laterChecks.length).toBe(2);
-  });
+  it.each([
+    ["nothing asked: no practice is told", 0, "remembered"],
+    ["control: one question was asked", 1, "alone-while-practising"],
+  ] as const)(
+    "only extra practice is used up: both later checks still come (%s)",
+    (_, asked, kind) => {
+      let early = 0;
+      let extra = 0;
+      const base = child((q) =>
+        q.purpose === "extra-practice" && ++extra > asked ? null : "right",
+      );
+      let day = 0;
+      const r = drive<EngineReply>(
+        "MIX",
+        JOINED,
+        (q) => {
+          // Comes once, two days before the first check is due: that sitting is extra practice.
+          if (q.type === "visit" && q.reason === "later-check" && q.notBefore && !early++)
+            return { type: "visit", day: Math.max(day, q.notBefore - 2) };
+          const got = base(q);
+          if (got.type === "visit") day = got.day;
+          return got;
+        },
+        20_000,
+        OPTS,
+      );
+      expect(r.events.some((e) => e.type === "no-question")).toBe(true);
+      expect(r.outcome.laterChecks.length).toBe(2);
+      expect(r.trace.decisions.map((d) => d.kind)).toContain(kind);
+      if (!asked)
+        expect(r.trace.decisions.map((d) => d.kind)).not.toContain("alone-while-practising");
+    },
+  );
 
   it("a transfer check cut short: 'not shown' only when the missing questions could not change it", () => {
     const cut = (answers: ("right" | "wrong")[]) => {

@@ -272,11 +272,18 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} did this without help, and did it without help again at a later check. We don't know yet about a check after that: there were not enough new questions left.`,
       next: "This part ends here for now. Ordinary practice can go on.",
     },
+    noStory: {
+      decision: (n) =>
+        `The latest checks without help went well. We don't know yet whether ${n} can also use this in a story question: there was no new one left to ask.`,
+      status: (n) =>
+        `The latest checks without help went well. We don't know yet whether ${n} can also use this in a story question: there was no new one left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
     poolEmptyLost: {
       decision: (n) =>
-        `${n} did this without help before, but not yet at a later check, so we worked on it again. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
+        `${n} did this without help before, but not at the latest check. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
       status: (n) =>
-        `${n} did this without help before, but not yet at a later check, so we worked on it again. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
+        `${n} did this without help before, but not at the latest check. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
       next: "This part ends here for now. Ordinary practice can go on.",
     },
   },
@@ -360,11 +367,18 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie van 'n kykie daarna nie: daar was nie genoeg nuwe vrae oor nie.`,
       next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
+    noStory: {
+      decision: (n) =>
+        `Die jongste kykies sonder hulp het goed gegaan. Ons weet nog nie of ${n} dit ook in 'n storievraag kan gebruik nie: daar was nie 'n nuwe een oor om te vra nie.`,
+      status: (n) =>
+        `Die jongste kykies sonder hulp het goed gegaan. Ons weet nog nie of ${n} dit ook in 'n storievraag kan gebruik nie: daar was nie 'n nuwe een oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
     poolEmptyLost: {
       decision: (n) =>
-        `${n} het dit voorheen sonder hulp gedoen, maar nog nie by 'n latere kykie nie, en daarom het ons weer daaraan gewerk. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste kykie nie. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
       status: (n) =>
-        `${n} het dit voorheen sonder hulp gedoen, maar nog nie by 'n latere kykie nie, en daarom het ons weer daaraan gewerk. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste kykie nie. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
       next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
   },

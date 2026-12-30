@@ -178,13 +178,14 @@ export type JourneyOptions = {
   windowUsed?: number;
 };
 
-/** No new question is left for a request: the journey ends with what `end` says (WP05 05B). */
+/** What the checks alone can end in (the joined line reads the latest one when questions run out). */
 const ALONE_RESULTS: readonly DecisionKind[] = [
   ...SHOWN_ALONE,
   "forgotten",
   "not-shown-while-practising",
   "late-check-failed",
 ];
+/** No new question is left for a request: the journey ends with what `end` says (WP05 05B). */
 class NoQuestionLeft extends Error {
   constructor(readonly end: () => EngineOutcome) {
     super("no new question left");
@@ -273,6 +274,8 @@ function* wholeJourney(
   let metForms: readonly string[] = [];
   /** Joined line (WP05 05D): days with work on this skill outside this journey. */
   let practisedOn: readonly number[] = [];
+  /** Joined line: a check asked for a story question and there was no new one left. */
+  let storiesGone = false;
   const did = (f: Pick<VisitFacts, "metForms" | "practisedOn">) => {
     if (!whole) return;
     metForms = [...new Set([...metForms, ...(f.metForms ?? [])])];
@@ -342,6 +345,7 @@ function* wholeJourney(
       const missed = stillOpen && purpose === "check" ? missesOf(t.answers, o.form!) : [];
       if (missed.length) throw new NoQuestionLeft(() => noQuestionLeft(purpose, missed));
       const { form, kind, ...rest } = o;
+      if (kind === "application" && purpose === "check") storiesGone = true;
       if (form || (kind && kind !== "new")) return yield* ask(purpose, activity, rest);
       throw new NoQuestionLeft(() => noQuestionLeft(purpose));
     }
@@ -388,6 +392,7 @@ function* wholeJourney(
   const extra = function* (): Gen<void> {
     extras++;
     log("extra practice (teaching, not evidence)");
+    const [taught, sat, answered] = [lastTeach, sessions, t.answers.length];
     yield* session({ kind: "extra" });
     try {
       for (let i = 0; i < R.extraPractice.questions; i++) {
@@ -398,6 +403,11 @@ function* wholeJourney(
       // Only the extra practice stops: nothing rests on it, and the checks still come.
       if (!(e instanceof NoQuestionLeft)) throw e;
       log("no new question left for extra practice: it stops here");
+      // Nothing was asked at all: no practice took place, so none is counted or told.
+      if (t.answers.length === answered) {
+        [lastTeach, sessions] = [taught, sat];
+        extras--;
+      }
     }
   };
   /** The first sitting on a later calendar day; same-day sittings before it are extra practice. */
@@ -713,9 +723,13 @@ function* wholeJourney(
    * made up. The journey ends with "we don't know yet": never a request, never "can do it alone". A
    * "can do it alone" that was already reached stays, and so does what the later checks showed. The
    * decision names the answers of a check that could not be finished. `missed`: only one kind is
-   * used up, and those are its misses.
+   * used up, and those are its misses; or, with `why`, the answers that note is about.
    */
-  const noQuestionLeft = (purpose: Purpose, missed?: number[]): EngineOutcome => {
+  const noQuestionLeft = (
+    purpose: Purpose,
+    missed?: number[],
+    why: string = B51_NOT_YET_NOTES.noneLeft,
+  ): EngineOutcome => {
     log("no new question is left for this: it ends here, and we don't know yet");
     notYetConfirmed = verifiedDay === null;
     // A review that would have asked for help could not be finished: it is no failed teaching.
@@ -724,7 +738,7 @@ function* wholeJourney(
     const N = B51_NOT_YET_NOTES;
     const last = t.decisions.filter((d) => ALONE_RESULTS.includes(d.kind)).at(-1)?.kind;
     const note = missed
-      ? N.noneLeft
+      ? why
       : !last
         ? N.poolEmpty
         : last === "independent-confirmed"
@@ -783,6 +797,10 @@ function* wholeJourney(
   /** Extra practice sessions before the B round started (B is credited only with none since). */
   let extrasBeforeB = 0;
   let elsewhereBeforeB = 0;
+  /** Joined line: practice outside the journey since the round before B (that day included: which
+   * came first is not known). */
+  let bSince = 0;
+  const outsideDuringB = () => practisedOn.some((d) => d >= bSince && d <= day);
   /** v4.4: paused (the parent is told); nothing more is taught. */
   let paused = false;
   /** v4.4: how the step back went (null: none was tried). */
@@ -797,6 +815,7 @@ function* wholeJourney(
     if (m === "B") {
       extrasBeforeB = extras;
       elsewhereBeforeB = t.elsewhere.length;
+      bSince = day;
     }
     // The first lesson may be on the day the journey starts; each round after that on a new day.
     // (v4.4: after a step back first, the first lesson too is on a new day.)
@@ -874,7 +893,8 @@ function* wholeJourney(
       } else if (
         aRounds.every((x) => x <= R.bCredit.aMaxRight) &&
         extras === extrasBeforeB &&
-        t.elsewhere.length === elsewhereBeforeB
+        t.elsewhere.length === elsewhereBeforeB &&
+        !outsideDuringB()
       ) {
         worked = "B";
         bEffect = "B helped";
@@ -883,7 +903,7 @@ function* wholeJourney(
           ev,
           V ? "A showed no learning; B did" : "A twice showed no learning; B did",
         );
-      } else if (t.elsewhere.length !== elsewhereBeforeB) {
+      } else if (t.elsewhere.length !== elsewhereBeforeB || outsideDuringB()) {
         bEffect = "improved, B not shown to be the cause";
         log("practice on this skill in another journey during the B round: B is not credited");
         decide(
@@ -1372,13 +1392,21 @@ function* wholeJourney(
           const mixUp = block.some((c) => code !== null && c.a.misconception === code);
           const spread =
             new Set(shows.map((c) => c.day)).size >= R.verify.minDays &&
-            new Set(shows.map((c) => c.a.form)).size >= R.verify.minForms &&
-            block.some((c) => c.a.category === "application" && c.a.correct);
+            new Set(shows.map((c) => c.a.form)).size >= R.verify.minForms;
+          const story = block.some((c) => c.a.category === "application" && c.a.correct);
           const slipThenClean =
             extending > 0 &&
             block.slice(0, firstPart ?? need).filter((c) => !c.a.correct).length === 1 &&
             block.slice(firstPart ?? need).every((c) => c.a.correct);
-          const ok = !mixUp && spread && (wrong.length === 0 || slipThenClean);
+          const clean = !mixUp && spread && (wrong.length === 0 || slipThenClean);
+          const ok = clean && story;
+          // Everything but a story question, and none is left: more checks could never show it.
+          if (clean && !story && storiesGone) {
+            const seen = block.map((c) => c.i);
+            throw new NoQuestionLeft(() =>
+              noQuestionLeft("check", seen, B51_NOT_YET_NOTES.noStory),
+            );
+          }
           log(
             `check block of ${size} answers alone: ${size - wrong.length} right: ${ok ? "verified" : "not yet"}`,
           );

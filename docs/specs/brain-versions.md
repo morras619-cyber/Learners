@@ -57,6 +57,14 @@ The joined line does not have these. Each needs its own review and approval firs
   test, nor in a break during the transfer check itself. If we cannot tell what kind an earlier question was, the kind is
   not called new. Then nothing is said about using the idea in a new situation.
 
+- **Practice that never happened is not told, and "explanation B helped" needs B to stand alone.** An extra practice
+  with no question left counts for nothing. Practice elsewhere during explanation B's round means B is not credited.
+- **No new story question left:** once everything else is shown, it ends there with "we don't know yet", and the parent
+  reads that reason. "Can do it alone" still needs a story question.
+
+The same safety tests (requests, breaks, failed explanations, the earlier idea first) run on this line and on the first
+slice: `b51/policy-corrections`, `b51/policy-second-review` and `b51/earlier-first`.
+
 Homework done on paper is not known to the app, so it cannot count for either.
 
 **Not joined to the app:** the real app does not yet pass answers from other work, or "no question left", to this line,

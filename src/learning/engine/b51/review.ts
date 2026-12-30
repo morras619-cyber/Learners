@@ -164,9 +164,11 @@ export const B51_NOT_YET_NOTES = {
   /** The same, when a later check already went well: that result stays. */
   poolEmptyKept:
     "no new question left on this skill; still shown at a later check, not checked again",
-  /** The same, when a later check did not go well and it was being taught again. */
+  /** The same, when the latest later check did not go well. */
   poolEmptyLost:
-    "no new question left on this skill after teaching it again; shown before, not known now",
+    "no new question left on this skill; shown before, not at the latest later check, not known now",
+  /** Everything needed for "can do it alone" but a story question, and no new one is left. */
+  noStory: "right alone, but no new story question left to ask; not yet confirmed",
 } as const;
 
 /** "v4.3-b51-kind" only: how the notes of its requests and of its change of teaching start. */
