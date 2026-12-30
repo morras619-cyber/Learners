@@ -38,12 +38,12 @@ export type B51Rules = {
 
 export type EngineRulesB51 = EngineRules & {
   b51: B51Rules;
-  /** "v4.3-b51-transfer" only (question 357): the check with unfamiliar questions. */
+  /** "v4.3-b51-transfer" and the test-only joined line (question 357): the check with unfamiliar questions. */
   transfer?: ReteachRules["transfer"];
-  /** "v4.3-b51-kind" only (question 452; PROPOSED): one kind of question wrong again and again. */
+  /** "v4.3-b51-kind" and the test-only joined line (question 452; PROPOSED): one kind of question wrong again and again. */
   repeatedKind?: RepeatedKindRules;
   /** "v4.3-b51-joined" only (questions 334 and 339; approved for the new Brain, issue #91): "can
-   * do it alone" looks at every answer alone up to the moment it is decided, and only right
+   * do it alone" looks at every check answer since the current block began, and only right
    * answers show a second day or a second kind of question. No number. */
   wholeDay?: true;
 };
@@ -104,7 +104,8 @@ export const ENGINE_RULES_V43_B51_KIND: EngineRulesB51 = {
   repeatedKind: PROPOSED_REPEATED_KIND,
 };
 
-/** Every rules version built on the slice (a stored journey keeps the one it started with). */
+/** Every rules version built on the slice that a stored journey can have, so without the
+ * test-only joined line (a stored journey keeps the one it started with). */
 export const B51_VERSIONS: readonly string[] = [
   ENGINE_RULES_V43_B51.version,
   ENGINE_RULES_V43_B51_TRANSFER.version,
@@ -123,6 +124,6 @@ export const b51Of = (R: EngineRules): B51Rules | null =>
 export const wholeDayOf = (R: EngineRules): boolean =>
   (R as Partial<EngineRulesB51>).wholeDay === true;
 
-/** The repeated-kind rule of a rules version ("v4.3-b51-kind"), or null for every other version. */
+/** The repeated-kind rule of a rules version, or null if it has none. */
 export const repeatedKindOf = (R: EngineRules): RepeatedKindRules | null =>
   (R as Partial<EngineRulesB51>).repeatedKind ?? null;

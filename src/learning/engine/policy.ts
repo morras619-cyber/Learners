@@ -190,7 +190,7 @@ export function* journey(
   const B = b51Of(R);
   /** The transfer check (v4.4, v4.5 and "v4.3-b51-transfer"); null: this version has none. */
   const TR = transferOf(R);
-  /** Question 452 (PROPOSED; "v4.3-b51-kind" only): the repeated-kind rule; null: none. */
+  /** Question 452 (PROPOSED; "v4.3-b51-kind" and the joined line): the repeated-kind rule; null: none. */
   const K = repeatedKindOf(R);
   /** Questions 334 and 339 ("v4.3-b51-joined" only). */
   const whole = wholeDayOf(R);

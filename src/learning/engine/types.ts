@@ -41,7 +41,7 @@ export type EngineRequest =
    * Not a sitting to offer while that is open (sitting-rules.ts). */
   | { type: "visit"; notBefore: null; reason: "earlier-first" }
   /** Start a lesson (explanation A or B) or a guided-practice session at a help level.
-   * `form`, "v4.3-b51-kind" only: the worked example is of this kind of question. */
+   * `form`, only with the repeated-kind rule: the worked example is of this kind of question. */
   | { type: "session"; kind: "lesson"; day: number; method: Method }
   | { type: "session"; kind: "guided"; day: number; support: Support; form?: string }
   /** Extra practice in a sitting the engine cannot use for its next step (the same day again,
@@ -62,7 +62,7 @@ export type EngineRequest =
       exampleHidden: boolean;
       /** If the first try is wrong, the app gives help and another try ("help-again"). */
       helpAfterWrong: boolean;
-      /** "v4.3-b51-kind" only: a new question of exactly this kind (b51/repeated-kind.ts). */
+      /** Only with the repeated-kind rule: a new question of exactly this kind (b51/repeated-kind.ts). */
       form?: string;
     }
   /** Help after a wrong first try, then another try. Never counts as independent evidence. */

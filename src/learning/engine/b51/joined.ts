@@ -2,9 +2,10 @@
  * WP05 05A (issues #90 and #51): the ONE future line of the Brain, for testing only. It joins the
  * two switched-off steps built on the reviewed slice: the transfer check (question 357) and the
  * proposed repeated-kind rule (question 452, not approved). It also carries the two corrections to
- * "can do it alone" approved for the new Brain only (issue #91, questions 334 and 339): a wrong
- * answer given on the day of the decision is never missed, and only a right answer shows a second
- * day or a second kind of question. Nothing else.
+ * "can do it alone" approved for the new Brain only (issue #91, questions 334 and 339): every
+ * check answer since the current block began is read, the decision day's last one too, and only a
+ * right answer shows a second day or a second kind of question. Nothing else. A wrong first try in
+ * practice on that day does not delay the claim (open question 575).
  *
  * It cannot reach a child. No subject pack lists it, no setting chooses it, and config still
  * refuses B51_TRANSFER together with B51_REPEATED_KIND. Only tests run it, with made-up

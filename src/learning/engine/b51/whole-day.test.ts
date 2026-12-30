@@ -17,7 +17,7 @@ type Say = "right" | "slip" | "mix-up" | "not sure";
 /** `say(n)`: the n-th question alone (1, 2, ...). Everything else is right. `form(n)`: its kind. */
 function run(
   rules: typeof OLD,
-  say: (n: number) => Say,
+  say: (n: number, kind: string) => Say,
   form: (n: number) => string = (n) => `f${n % 3}`,
 ) {
   let day = -1;
@@ -31,14 +31,15 @@ function run(
     if (req.type === "help-again") return { type: "help-again", correct: true };
     const alone = req.purpose === "check";
     if (alone) n++;
-    const s = alone ? say(n) : "right";
+    const kind = req.form ?? (alone ? form(n) : "f0");
+    const s = alone ? say(n, kind) : "right";
     return {
       type: "ask",
       answer: {
         correct: s === "right",
         notSure: s === "not sure",
         misconception: s === "mix-up" ? "MIX" : null,
-        form: alone ? form(n) : "f0",
+        form: kind,
         category: req.kind === "application" ? "application" : "procedural",
       },
     };
@@ -95,6 +96,13 @@ describe("the last day's second answer (question 334)", () => {
       expect(now.claim!.evidence.every((i) => now.trace.answers[i].correct)).toBe(true);
       expect(now.claim!.evidence).not.toContain(now.checks[5].i);
     }
+  });
+
+  it("after a forgiven slip that did not end well, the next block keeps its full length", () => {
+    // Slips 1 (forgiven), 7 (new block), 11 and 12: the block after them needs 7, not 6.
+    const now = run(NEW, on({ 1: "slip", 7: "slip", 11: "slip", 12: "slip" }), (n) => `f${n % 5}`);
+    expect(now.claim!.evidence.length).toBeGreaterThanOrEqual(7);
+    expect(now.claim!.note).toMatch(/^8 of 8 /);
   });
 
   it("a slip in the four more answers starts a new block", () => {
@@ -158,6 +166,36 @@ describe("3,000 made-up children", () => {
     expect(old.missed).toBeGreaterThan(50);
     expect(now).toMatchObject({ missed: 0, earlier: 0 });
     expect(now.claims).toBeGreaterThan(1_000);
+  }, 60_000);
+
+  it("with the repeated-kind rule too: no mix-up, one slip at most, and the kinds asked again are in the evidence", () => {
+    const JOINED = { ...ENGINE_RULES_V43_B51_JOINED, entryQuestions: 0 };
+    let claims = 0;
+    let again = 0;
+    for (let c = 0; c < 3_000; c++) {
+      const p = 0.6 + 0.4 * pick(c, 0);
+      // Weak at two of eight kinds of question at first, then better at them.
+      const say = (n: number, kind: string): Say =>
+        pick(c, n) < ((kind === "f0" || kind === "f1") && n < 16 ? 0.2 : p)
+          ? "right"
+          : pick(c, n + 500) < 0.4
+            ? "mix-up"
+            : "slip";
+      const r = run(JOINED, say, (n) => `f${Math.floor(pick(c + 9_000, n) * 8)}`);
+      if (!r.claim) continue;
+      claims++;
+      const proof = r.claim.evidence.map((i) => r.trace.answers[i]);
+      expect(
+        proof.some((a) => a.misconception === "MIX"),
+        `child ${c}`,
+      ).toBe(false);
+      expect(proof.filter((a) => !a.correct).length, `child ${c}`).toBeLessThanOrEqual(1);
+      const first = r.claim.evidence[0];
+      expect(r.checks.filter((a) => a.i >= first).map((a) => a.i)).toEqual(r.claim.evidence);
+      if (r.claim.note.includes("asked again")) again++;
+    }
+    expect(claims).toBeGreaterThan(1_000);
+    expect(again).toBeGreaterThan(50);
   }, 60_000);
 });
 

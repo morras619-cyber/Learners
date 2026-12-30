@@ -14,8 +14,9 @@ replays with the rules it started with. `src/learning/engine/b51/joined.test.ts`
 | `v4.3-b51-joined`   | Yes             | Yes            | Yes                      | No              | No                |
 
 The joined line alone also has two corrections approved for the new Brain (issue #91, questions 334 and 339): "can do
-it alone" reads every answer given alone up to the moment it is decided, and only a right answer shows a second day or
-a second kind of question. The older versions keep their own behaviour, so their journeys replay exactly.
+it alone" reads every check answer since the current block of checks began, and only a right answer shows a second day
+or a second kind of question. (With today's numbers the second day is always shown by right answers already; that half
+is a safeguard.) Practice answers still never count, for or against (question 575). The older versions keep their own behaviour, so their journeys replay exactly.
 
 ## Who can meet each one
 
