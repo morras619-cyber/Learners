@@ -76,6 +76,8 @@ export interface SubjectPack {
   /** "v4.3-b51-kind" (question 452, proposed): the slice with the repeated-kind rule, when config's
    * `b51RepeatedKind` is on too (off by default everywhere, refused in production). */
   b51KindRules?: EngineRules;
+  /** The one consolidated line (WP05): off by default; config's b51Joined. */
+  b51JoinedRules?: EngineRules;
   /** Every rules version a stored journey of this pack may have (includes `rules`). */
   ruleVersions: readonly EngineRules[];
   /** v4.4: the questions TAGGED for the transfer check (decision 270) that this journey's own

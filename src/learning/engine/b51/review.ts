@@ -172,6 +172,11 @@ export const B51_NOT_YET_NOTES = {
   /** The same, after it was shown before and then not at a later check. */
   noStoryAgain:
     "right alone again after a later check, but no new story question left to ask; not yet confirmed",
+  /** The same two, when the right answers were all of one kind (question 578, FD-0109). */
+  noStoryOneKind:
+    "right alone in one kind of question only, and no new story question left to ask; not yet confirmed",
+  noStoryAgainOneKind:
+    "right alone again in one kind of question only, and no new story question left to ask; not yet confirmed",
 } as const;
 
 /** "v4.3-b51-kind" only: how the notes of its requests and of its change of teaching start. */

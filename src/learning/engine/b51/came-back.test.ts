@@ -398,6 +398,49 @@ describe("no new question is left", () => {
     expect(r.trace.decisions.map((d) => d.kind)).not.toContain("independent-confirmed");
   });
 
+  it.each(["once", "again after a later check"] as const)(
+    "question 578: right alone in one kind only, the parent reads that (%s)",
+    (when) => {
+      const end = (kinds: number) => {
+        let later = 0;
+        const after = () => when === "once" || later >= 4;
+        const base = child((r) => {
+          if (after() && r.purpose === "check" && r.kind === "application") return null;
+          return when !== "once" && r.purpose === "later-check" && ++later <= 4 ? "MIX" : "right";
+        });
+        return drive<EngineReply>(
+          "MIX",
+          JOINED,
+          (q) => {
+            const got = base(q);
+            const only = kinds === 1 && after() && q.type === "ask" && q.purpose === "check";
+            return only && got.type === "ask"
+              ? { ...got, answer: { ...got.answer, form: "only" } }
+              : got;
+          },
+          20_000,
+          OPTS,
+        );
+      };
+      const N = B51_NOT_YET_NOTES;
+      const [one, more] =
+        when === "once" ? [N.noStoryOneKind, N.noStory] : [N.noStoryAgainOneKind, N.noStoryAgain];
+      const r = end(1);
+      expect(noteAt(r).note).toBe(one);
+      expect(new Set(noteAt(r).evidence.map((i) => r.trace.answers[i].form)).size).toBe(1);
+      expect(noteAt(r).kind).toBe("not-yet-confirmed");
+      expect(r.outcome.referred).toBeNull();
+      expect(b51NotYetWords(one, "en")!.status("Ana")).toMatch(
+        /Ana got one kind of question about this right without help.*don't know yet whether Ana/,
+      );
+      expect(b51NotYetWords(one, "af")!.status("Ana")).toMatch(/een soort vraag.*weet nog nie/);
+      // Control: with more kinds shown, "one kind" is not said, and nothing else differs.
+      const m = end(2);
+      expect(noteAt(m).note).toBe(more);
+      expect(b51NotYetWords(more, "en")!.status("Ana")).not.toMatch(/one kind/);
+    },
+  );
+
   it("no story question left after a failed later check: the earlier success is told too", () => {
     let later = 0;
     const r = drive(
@@ -568,7 +611,9 @@ describe("no new question is left", () => {
         20_000,
         OPTS,
       );
-      expect(r.trace.decisions.at(-1)!.note).toBe(B51_NOT_YET_NOTES.noStory);
+      expect(r.trace.decisions.at(-1)!.note).toBe(
+        kinds === "one" ? B51_NOT_YET_NOTES.noStoryOneKind : B51_NOT_YET_NOTES.noStory,
+      );
       expect(r.trace.answers.length).toBeLessThan(30);
       expect(r.trace.decisions.map((d) => d.kind)).not.toContain("independent-confirmed");
       expect(r.trace.decisions.map((d) => d.kind)).not.toContain("parent-suggested");

@@ -28,7 +28,6 @@ import {
   submitJourneyAnswer,
 } from "../sitting";
 import { historyOf } from "../store";
-import { ENGINE_RULES_V43_B51_JOINED } from "./joined";
 import { B51_NOT_YET_NOTES } from "./review";
 
 vi.mock("server-only", () => ({}));
@@ -40,19 +39,18 @@ const START = new Date("2027-06-01T08:00:00Z");
 const at = (d: number, hours = 0) => new Date(START.getTime() + d * DAY + hours * 3_600_000);
 
 const pack = grade6Fractions;
-const slice = pack.b51Rules!;
 const realChoose = pack.choose;
 type Input = Parameters<typeof realChoose>[0];
 
-/** The pack as this test needs it. `line`: the rules a new journey starts with. */
+/** The settings and the pack as this test needs them. `line`: the rules a new journey starts with. */
 function use(line: "joined" | "slice", none: (i: Input) => boolean = () => false) {
-  pack.b51Rules = line === "joined" ? { ...ENGINE_RULES_V43_B51_JOINED, entryQuestions: 0 } : slice;
+  vi.stubEnv("B51_JOINED", line === "joined" ? "true" : "");
+  resetConfigForTests();
   pack.choose = (i) => {
     if (none(i)) throw new NoFreshQuestionError("made-up: no question left");
     return realChoose(i);
   };
 }
-const versions = pack.ruleVersions;
 
 beforeAll(async () => {
   await resetDb(db);
@@ -65,10 +63,9 @@ beforeEach(async () => {
   for (const k of ["B51_REPEATED_KIND", "B51_TRANSFER"]) vi.stubEnv(k, "");
   vi.stubEnv("RETEACH_V44", "false");
   resetConfigForTests();
-  pack.ruleVersions = [...versions, { ...ENGINE_RULES_V43_B51_JOINED, entryQuestions: 0 }];
 });
 afterEach(() => {
-  [pack.b51Rules, pack.choose, pack.ruleVersions] = [slice, realChoose, versions];
+  pack.choose = realChoose;
   vi.unstubAllEnvs();
   resetConfigForTests();
 });
@@ -90,7 +87,12 @@ const journeyOf = (childId: string) =>
     include: { decisions: { orderBy: { seq: "asc" } } },
   });
 type Row = Awaited<ReturnType<typeof journeyOf>>;
-type Kept = { type: string; practisedOn?: number[]; meanwhile?: { practisedOn?: number[] } };
+type Kept = {
+  type: string;
+  workedOn?: number[];
+  practisedOn?: number[];
+  meanwhile?: { practisedOn?: number[] };
+};
 const kept = (r: Row) => r.events as unknown as Kept[];
 const kindsOf = (r: Row) => r.decisions.map((d) => d.kind);
 
@@ -240,6 +242,33 @@ const giveAnswer = async (c: Child, sessionId: string, now: Date) => {
   expect(r.ok).toBe(true);
 };
 
+describe("which line a new journey starts with", () => {
+  it.each([
+    ["joined", "v4.3-b51-joined"],
+    ["slice", "v4.3-b51"],
+    ["off", "v4.3"],
+  ] as const)(
+    "%s: %s, and it keeps it when the setting changes",
+    async (line, version) => {
+      use(line === "off" ? "slice" : line);
+      if (line === "off") vi.stubEnv("B51_SLICE1", "");
+      resetConfigForTests();
+      const c = await begin(`line-${line}@example.test`);
+      await days(c, 0, 1);
+      expect((await journeyOf(c.childId)).rulesVersion).toBe(version);
+      // Switched the other way: a journey under way goes on with its own rules.
+      vi.stubEnv("B51_SLICE1", "true");
+      vi.stubEnv("B51_JOINED", line === "joined" ? "" : "true");
+      resetConfigForTests();
+      await days(c, 1, 3);
+      const row = await journeyOf(c.childId);
+      expect(row.rulesVersion).toBe(version);
+      expect(historyOf(row)!.trace.answers.length).toBeGreaterThan(0);
+    },
+    600_000,
+  );
+});
+
 describe("a check opened on one day and finished on another", () => {
   it.each([
     [0, 0, "alone_while_practising"],
@@ -264,6 +293,43 @@ describe("a check opened on one day and finished on another", () => {
       const LATER = ["remembered", "alone_while_practising", "forgotten"];
       expect(kindsOf(row).filter((k) => LATER.includes(k))).toEqual([expected]);
       expect(row.decisions.map((d) => d.note).join()).not.toMatch(/last -/);
+      expectReplay(row);
+    },
+    600_000,
+  );
+});
+
+describe("a practice sitting opened on one day and worked through on another", () => {
+  it.each([
+    [6, "alone_while_practising"],
+    [0, "remembered"],
+  ] as const)(
+    "worked through %s days later: at the check, %s",
+    async (wait, expected) => {
+      use("joined");
+      const c = await begin(`own-late-${wait}@example.test`);
+      // The last practice before "can do it alone" is the sitting opened on day `open`.
+      let open = 0;
+      for (; open < 30; open++) {
+        const s = await startSkillSitting(db, c.learner, c.skill.id, at(open));
+        if (!s.ok) continue;
+        const w = await waiting(c, s.sessionId, at(open));
+        const done = at(open + (w?.item.purpose === "practice" ? wait : 0), 1);
+        await driveSitting(db, c.learner, s.sessionId, done, { answer: right });
+        if (w?.item.purpose === "practice") open += wait;
+        if (kindsOf(await journeyOf(c.childId)).includes("independent_confirmed")) break;
+      }
+      const due = (await journeyOf(c.childId)).nextDueOn!;
+      const check = Math.max(
+        open + (wait ? 1 : 0),
+        Math.ceil((due.getTime() - at(open).getTime()) / DAY) + open,
+      );
+      await days(c, check, check + 1);
+      const row = await journeyOf(c.childId);
+      const LATER = ["remembered", "alone_while_practising", "forgotten"];
+      expect(kindsOf(row).filter((k) => LATER.includes(k))).toEqual([expected]);
+      const told = kept(row).flatMap((e) => (e.type === "visit" ? (e.workedOn ?? []) : []));
+      expect(told.length > 0).toBe(wait > 0);
       expectReplay(row);
     },
     600_000,
@@ -416,8 +482,11 @@ describe("no new question left, in the app", () => {
     await days(c, 0, 30);
     const row = await journeyOf(c.childId);
     expect(kindsOf(row)).not.toContain("independent_confirmed");
-    expect(row.decisions.at(-1)!.note).toBe(B51_NOT_YET_NOTES.noStory);
-    expect((await boxOf(c, 30)).view.status).toMatch(/story question: there was no new one left/);
+    // The right answers here were all one kind, so the parent reads that (question 578).
+    expect(row.decisions.at(-1)!.note).toBe(B51_NOT_YET_NOTES.noStoryOneKind);
+    const read = (await boxOf(c, 30)).view.status;
+    expect(read).toMatch(/Ana got one kind of question about this right without help/);
+    expect(read).toMatch(/don't know yet whether Ana can also do other kinds/);
   }, 600_000);
 
   it("a sitting with nothing to ask closes at once and gives no reward", async () => {

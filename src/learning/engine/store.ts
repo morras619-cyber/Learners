@@ -68,6 +68,7 @@ export const StoredEvent = z.discriminatedUnion("type", [
     metForms: metForms.optional(),
     // The test-only joined line (WP05 05D): days with work on this skill elsewhere (types.ts).
     practisedOn: practisedOn.optional(),
+    workedOn: practisedOn.optional(),
   }),
   z.object({ type: z.literal("session") }),
   z.object({
@@ -76,7 +77,11 @@ export const StoredEvent = z.discriminatedUnion("type", [
     attemptId: z.uuid().optional(),
     // The joined line only: what the child did elsewhere while this sitting was open.
     meanwhile: z
-      .object({ metForms: metForms.optional(), practisedOn: practisedOn.optional() })
+      .object({
+        metForms: metForms.optional(),
+        practisedOn: practisedOn.optional(),
+        workedOn: practisedOn.optional(),
+      })
       .optional(),
   }),
   // The joined line only: no new question was left for the engine's request. Every other version
@@ -246,6 +251,7 @@ export function newJourneyRules(pack: SubjectPack): EngineRules {
   // has it. Config refuses B51_SLICE1 together with RETEACH_V44. Off: exactly as before.
   if (c.b51Slice1 && pack.b51Rules)
     return (
+      (c.b51Joined && pack.b51JoinedRules) ||
       (c.b51RepeatedKind && pack.b51KindRules) ||
       (c.b51Transfer && pack.b51TransferRules) ||
       pack.b51Rules

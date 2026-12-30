@@ -262,6 +262,7 @@ function* wholeJourney(
       // Never later than the answers read so far, though it can be after `day`: a sitting opened
       // on one day may be finished on another, with practice elsewhere in between.
       ...practisedOn,
+      ...workedOn,
       Number.NEGATIVE_INFINITY,
     );
   /** Days the child actually came (learning days). Teaching progress counts these. */
@@ -277,12 +278,15 @@ function* wholeJourney(
   let metForms: readonly string[] = [];
   /** Joined line (WP05 05D): days with work on this skill outside this journey. */
   let practisedOn: readonly number[] = [];
+  /** Joined line: days the child worked on in one of its own teaching sittings, opened earlier. */
+  let workedOn: readonly number[] = [];
   /** Joined line: a check asked for a story question and there was no new one left. */
   let storiesGone = false;
-  const did = (f: Pick<VisitFacts, "metForms" | "practisedOn">) => {
+  const did = (f: Omit<VisitFacts, "earlier">) => {
     if (!whole) return;
     metForms = [...new Set([...metForms, ...(f.metForms ?? [])])];
     practisedOn = [...new Set([...practisedOn, ...(f.practisedOn ?? [])])];
+    workedOn = [...new Set([...workedOn, ...(f.workedOn ?? [])])];
   };
 
   /** The child's next sitting: the same day or later (time never goes backwards). */
@@ -760,13 +764,20 @@ function* wholeJourney(
   };
   /** Everything needed for "can do it alone" but a story question, and none is left (joined line):
    * more checks could never show it, so it ends here and says so. */
-  const endWithoutStory = (block: { i: number }[]): never => {
+  const endWithoutStory = (block: { a: EngineAnswer; i: number }[]): never => {
     const before = t.decisions.some((d) => d.kind === "independent-confirmed");
     const N = B51_NOT_YET_NOTES;
     const seen = block.map((c) => c.i);
-    throw new NoQuestionLeft(() =>
-      noQuestionLeft("check", seen, before ? N.noStoryAgain : N.noStory),
-    );
+    // Question 578: the parent is told when only one kind of question was right alone.
+    const one = new Set(block.filter((c) => c.a.correct).map((c) => c.a.form)).size === 1;
+    const note = before
+      ? one
+        ? N.noStoryAgainOneKind
+        : N.noStoryAgain
+      : one
+        ? N.noStoryOneKind
+        : N.noStory;
+    throw new NoQuestionLeft(() => noQuestionLeft("check", seen, note));
   };
   const ending = (): EngineOutcome => {
     if (copyingNoticed) decide("copying-noticed", [], "follows the worked example; not yet alone");

@@ -1,5 +1,5 @@
 /**
- * WP05 05A (issues #90 and #51): the ONE future line of the Brain, for testing only. It joins the
+ * WP05 05A (issues #90 and #51): the ONE future line of the Brain. It joins the
  * two switched-off steps built on the reviewed slice: the transfer check (question 357) and the
  * proposed repeated-kind rule (question 452, not approved). It also carries the two corrections to
  * "can do it alone" approved for the new Brain only (issue #91, questions 334 and 339): every
@@ -7,9 +7,9 @@
  * right answer shows a second day or a second kind of question. Nothing else. A wrong first try in
  * practice on that day does not delay the claim (open question 575).
  *
- * It cannot reach a child. No subject pack lists it, no setting chooses it, and config still
- * refuses B51_TRANSFER together with B51_REPEATED_KIND. Only tests run it, with made-up
- * children (joined.test.ts, which also checks that nothing else imports it; whole-day.test.ts).
+ * It is OFF: only B51_JOINED (with B51_SLICE1) chooses it for new journeys. Config refuses that in
+ * production and together with either single step. Made-up children only, until ChatGPT's
+ * independent review and the founder's own activation decision (joined.test.ts, whole-day.test.ts).
  *
  * NOT part of it, because each is still held: a journey on a skill without a named mix-up and the
  * step back inside a journey (both need v4.4's `reteach`), and teaching again on the same day

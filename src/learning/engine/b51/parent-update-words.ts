@@ -286,6 +286,20 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} did this without help before, but not at the latest later check. After working on it again, the checks without help went well. We don't know yet whether ${n} can do all of it without help again: there was no new story question left to ask.`,
       next: "This part ends here for now. Ordinary practice can go on.",
     },
+    noStoryOneKind: {
+      decision: (n) =>
+        `${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can also do other kinds, such as story questions: there was no new story question left to ask.`,
+      status: (n) =>
+        `${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can also do other kinds, such as story questions: there was no new story question left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    noStoryAgainOneKind: {
+      decision: (n) =>
+        `${n} did this without help before, but not at the latest later check. After working on it again, ${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can do the other kinds without help again: there was no new story question left to ask.`,
+      status: (n) =>
+        `${n} did this without help before, but not at the latest later check. After working on it again, ${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can do the other kinds without help again: there was no new story question left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
     poolEmptyLost: {
       decision: (n) =>
         `${n} did this without help before, but not at the latest later check. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
@@ -386,6 +400,20 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het die kykies sonder hulp goed gegaan. Ons weet nog nie of ${n} alles weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
       status: (n) =>
         `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het die kykies sonder hulp goed gegaan. Ons weet nog nie of ${n} alles weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    noStoryOneKind: {
+      decision: (n) =>
+        `${n} het een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} ook ander soorte kan doen nie, soos storievrae: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      status: (n) =>
+        `${n} het een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} ook ander soorte kan doen nie, soos storievrae: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    noStoryAgainOneKind: {
+      decision: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het ${n} een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} die ander soorte weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      status: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het ${n} een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} die ander soorte weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
       next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
     poolEmptyLost: {

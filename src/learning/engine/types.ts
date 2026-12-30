@@ -103,6 +103,9 @@ export type VisitFacts = {
   /** The test-only joined line (WP05 05D): the journey days with work on this skill outside this
    * journey. Practice history for a memory check only, never evidence (issue #106). */
   practisedOn?: number[];
+  /** The same line: later days on which the child worked on in a teaching sitting of THIS journey
+   * that was opened on an earlier day. Practice history only, never evidence. */
+  workedOn?: number[];
 };
 export type EngineEvent =
   | ({ type: "visit"; day: number } & VisitFacts)
@@ -123,7 +126,7 @@ export type EngineReply =
   | EngineEvent
   | { type: "no-question" }
   /** The same line: an answer, with what the child did elsewhere since the sitting began. */
-  | { type: "ask"; answer: EngineAnswer; meanwhile: Pick<VisitFacts, "metForms" | "practisedOn"> };
+  | { type: "ask"; answer: EngineAnswer; meanwhile: Omit<VisitFacts, "earlier"> };
 
 /** A conclusion the engine reached, with the answers it rests on (indexes into the answers,
  * in order of the "ask" events). Parents read these; nothing else may claim them. */

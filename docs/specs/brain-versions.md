@@ -20,14 +20,14 @@ is a safeguard.) Practice answers still never count, for or against (question 57
 
 ## Who can meet each one
 
-| Version             | Setting                           | Today                                                         |
-| ------------------- | --------------------------------- | ------------------------------------------------------------- |
-| `v4.3`              | none (the default)                | the only one in use                                           |
-| `v4.4`, `v4.5`      | `RETEACH_V44`, `TEACHING_V45`     | off everywhere                                                |
-| `v4.3-b51`          | `B51_SLICE1`                      | off everywhere; refused in production and with `RETEACH_V44`  |
-| `v4.3-b51-transfer` | the same with `B51_TRANSFER`      | off everywhere; refused in production                         |
-| `v4.3-b51-kind`     | the same with `B51_REPEATED_KIND` | off everywhere; refused in production and with `B51_TRANSFER` |
-| `v4.3-b51-joined`   | none                              | tests only: no setting chooses it and no pack lists it        |
+| Version             | Setting                           | Today                                                             |
+| ------------------- | --------------------------------- | ----------------------------------------------------------------- |
+| `v4.3`              | none (the default)                | the only one in use                                               |
+| `v4.4`, `v4.5`      | `RETEACH_V44`, `TEACHING_V45`     | off everywhere                                                    |
+| `v4.3-b51`          | `B51_SLICE1`                      | off everywhere; refused in production and with `RETEACH_V44`      |
+| `v4.3-b51-transfer` | the same with `B51_TRANSFER`      | off everywhere; refused in production                             |
+| `v4.3-b51-kind`     | the same with `B51_REPEATED_KIND` | off everywhere; refused in production and with `B51_TRANSFER`     |
+| `v4.3-b51-joined`   | the same with `B51_JOINED`        | off everywhere; refused in production and with either single step |
 
 ## Held, and not counted as passed
 
@@ -62,6 +62,7 @@ The joined line does not have these. Each needs its own review and approval firs
 - **No new story question left:** kinds the child missed on two days are asked again first. Then it ends with "we don't
   know yet", and the parent reads that reason, with what the child showed before. That holds even when only one
   other kind of question is left; otherwise a child who is always right would be asked for weeks. "Can do it alone" still needs a story question.
+  If the right answers were all one kind of question, the parent is told so (question 578).
 
 The same safety tests (requests, breaks, failed explanations, the earlier idea first) run on this line and on the first
 slice: `b51/policy-corrections`, `b51/policy-second-review` and `b51/earlier-first`.
@@ -75,10 +76,13 @@ what it did. A mix-up shown in other work (a check-up, a test) is not yet read f
 of question whose records were withdrawn counts as having none left, also while one waits for an answer, so the child
 goes on or the sitting ends; in every other version such a sitting cannot go on. Extra practice is the one exception
 here: with a withdrawn question waiting, that extra practice still cannot go on, as in every version.
-Practice elsewhere counts up to the last answer of a check, also when the check was opened on an earlier day.
+Practice elsewhere counts up to the last answer of a check, also when the check was opened on an earlier day. So does
+the journey's own practice, when its sitting was opened on one day and worked through on a later one. (`v4.3` and the
+other lines still date such practice by the day the sitting was opened: open question 579.)
 
-**Still out of reach:** no setting chooses this line and no pack lists it. Before it is ever switched on it also needs a
-language check of the new English and Afrikaans sentences.
+**Still off.** `B51_JOINED` (with `B51_SLICE1`) chooses it for new journeys; a journey under way keeps the rules it started
+with. Before it is switched on, on the preview too, it needs ChatGPT's independent review and the founder's own approval.
+The new English and Afrikaans sentences also still need a language check.
 
 The repeated-kind numbers (two days, one question more) are a proposal for a teacher and the founder to judge
 (question 452). Tests here use made-up children: they show what the software does, never that children learn.

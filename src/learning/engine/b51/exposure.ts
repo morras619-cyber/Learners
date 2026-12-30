@@ -1,10 +1,12 @@
 /**
  * WP05 05D (issue #106 and question 357), for the test-only joined line: what this child did with
- * the skill OUTSIDE the journey, read from every place an answer is kept. Two uses, both
- * only ever make a claim smaller:
+ * the skill OUTSIDE the journey, read from every place an answer is kept. Every use only ever makes
+ * a claim smaller:
  *   - `practisedOn`: the journey days with work on the skill itself. A memory check then says "still
  *     alone, while practising" and not "remembered" (founder, issue #106). Work with help and
  *     repeated questions count too: that is practice, never evidence.
+ *   - `workedOn`: the one thing read from the journey's OWN sittings: later days on which the child
+ *     worked on in a teaching sitting opened earlier. The engine dates a sitting by its opening.
  *   - `metForms`: the transfer kinds the child may have met, so they are not new.
  *
  * "The skill itself" is a question on the skill, or on one of the objectives the skill map gives
@@ -16,6 +18,7 @@
  * questions is seen.
  */
 import type { Db } from "@/db/client";
+import { REUSABLE } from "../sitting-rules";
 import type { VisitFacts } from "../types";
 
 /** Ordinary practice and test questions, by template, that were read against every transfer kind
@@ -30,7 +33,7 @@ const OTHER_KINDS: ReadonlySet<string> = new Set([
   "simplify-fraction",
 ]);
 
-export type Exposure = Pick<VisitFacts, "metForms" | "practisedOn">;
+export type Exposure = Omit<VisitFacts, "earlier">;
 
 /** What the journey's record does not say yet (null: nothing new), so nothing is kept twice. */
 export function newSince(
@@ -40,12 +43,15 @@ export function newSince(
   const known = events.flatMap((e) => [e, ...(e.meanwhile ? [e.meanwhile] : [])]);
   const forms = new Set(known.flatMap((e) => e.metForms ?? []));
   const days = new Set(known.flatMap((e) => e.practisedOn ?? []));
+  const own = new Set(known.flatMap((e) => e.workedOn ?? []));
   const metForms = all.metForms?.filter((f) => !forms.has(f)) ?? [];
   const practisedOn = all.practisedOn?.filter((d) => !days.has(d)) ?? [];
-  if (!metForms.length && !practisedOn.length) return null;
+  const workedOn = all.workedOn?.filter((d) => !own.has(d)) ?? [];
+  if (!metForms.length && !practisedOn.length && !workedOn.length) return null;
   return {
     ...(metForms.length && { metForms }),
     ...(practisedOn.length && { practisedOn }),
+    ...(workedOn.length && { workedOn }),
   };
 }
 
@@ -62,7 +68,7 @@ export async function exposureOf(
 ): Promise<Exposure> {
   const mine = { learnerProfileId };
   const until = { lte: now };
-  const [items, attempts, tests, lessons, skill] = await Promise.all([
+  const [items, attempts, tests, lessons, sittings, skill] = await Promise.all([
     db.diagnosticItem.findMany({
       where: { skillId: journey.skillId, generatorKey: { in: [...transferForms] } },
       select: { generatorKey: true, objectiveId: true },
@@ -74,6 +80,8 @@ export async function exposureOf(
         objectiveId: true,
         skillJourneyId: true,
         answeredAt: true,
+        shown: true,
+        practiceSession: { select: { startedAt: true } },
         diagnosticItem: { select: { generatorKey: true } },
         question: { select: { templateKey: true } },
         helpTries: { select: { answeredAt: true } },
@@ -87,6 +95,20 @@ export async function exposureOf(
     db.practiceSession.findMany({
       where: { ...mine, kind: "lesson", skillId: journey.skillId, completedAt: until },
       select: { completedAt: true },
+    }),
+    // This journey's own sittings with a lesson, finished.
+    db.practiceSession.findMany({
+      where: {
+        ...mine,
+        kind: "journey",
+        skillId: journey.skillId,
+        completedAt: until,
+        AND: [
+          { plan: { path: ["journeyId"], equals: journey.id } },
+          { plan: { path: ["taught"], equals: true } },
+        ],
+      },
+      select: { startedAt: true, completedAt: true },
     }),
     db.diagnosticItem.findMany({
       where: { skillId: journey.skillId },
@@ -112,9 +134,21 @@ export async function exposureOf(
     const d = dayOf(at);
     if (d >= 0) days.add(d);
   };
+  const workedOn = new Set<number>();
+  const later = (opened: Date, at: Date) => {
+    const d = dayOf(at);
+    if (at <= now && d > Math.max(0, dayOf(opened))) workedOn.add(d);
+  };
+  for (const s of sittings) later(s.startedAt, s.completedAt!);
   for (const a of attempts) {
     // The journey keeps its own answers: read here too, its transfer check would undo itself.
-    if (a.skillJourneyId === journey.id) continue;
+    if (a.skillJourneyId === journey.id) {
+      const purpose = (a.shown as { purpose?: string } | null)?.purpose;
+      if (a.practiceSession && (REUSABLE as readonly unknown[]).includes(purpose))
+        for (const at of [a.answeredAt, ...a.helpTries.map((t) => t.answeredAt)])
+          later(a.practiceSession.startedAt, at);
+      continue;
+    }
     const form = a.diagnosticItem?.generatorKey;
     if (form) forms.add(form);
     else if (!OTHER_KINDS.has(a.question?.templateKey ?? "")) unclear.add(a.objectiveId);
@@ -137,5 +171,6 @@ export async function exposureOf(
   return {
     ...(met.length && { metForms: [...new Set(met)].sort() }),
     ...(days.size && { practisedOn: [...days].sort((a, b) => a - b) }),
+    ...(workedOn.size && { workedOn: [...workedOn].sort((a, b) => a - b) }),
   };
 }

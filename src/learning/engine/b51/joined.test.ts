@@ -1,5 +1,5 @@
 /**
- * The joined line of the Brain ("v4.3-b51-joined", WP05 05A; test only) and the table of what each
+ * The joined line of the Brain ("v4.3-b51-joined", WP05 05A; off by default) and the table of what each
  * version can do (docs/specs/brain-versions.md). Made-up children: this shows what the software
  * does, never that children learn.
  */
@@ -69,13 +69,13 @@ describe("what each version can do", () => {
     expect(repeatedKind).toBe(ENGINE_RULES_V43_B51_KIND.repeatedKind);
   });
 
-  it("no pack lists the joined line, and only tests import it", () => {
-    for (const p of PACKS)
-      expect(p.ruleVersions.map((r) => r.version)).not.toContain(
-        ENGINE_RULES_V43_B51_JOINED.version,
-      );
-    // Control: the pack does list the steps it is made of.
-    expect(grade6Fractions.ruleVersions.map((r) => r.version)).toContain("v4.3-b51-kind");
+  it("only the Grade 6 fractions pack lists the joined line, and never as its own rules", () => {
+    const has = PACKS.filter((p) =>
+      p.ruleVersions.some((r) => r.version === ENGINE_RULES_V43_B51_JOINED.version),
+    );
+    expect(has).toEqual([grade6Fractions]);
+    expect(grade6Fractions.rules.version).toBe("v4.3");
+    expect(grade6Fractions.b51JoinedRules).toEqual(JOINED);
     const files = ["src", "scripts", "e2e"].flatMap((d) =>
       readdirSync(d, { recursive: true, encoding: "utf8" })
         .filter((f) => /\.tsx?$/.test(f) && !f.startsWith("generated"))
@@ -83,8 +83,9 @@ describe("what each version can do", () => {
     );
     expect(files.length).toBeGreaterThan(500);
     const importers = files.filter((f) => /b51\/joined"|\.\/joined"/.test(readFileSync(f, "utf8")));
-    expect(importers).toContain("src/learning/engine/b51/joined.test.ts");
-    expect(importers.filter((f) => !f.endsWith(".test.ts"))).toEqual([]);
+    expect(importers.filter((f) => !f.endsWith(".test.ts"))).toEqual([
+      "src/learning/packs/grade6-fractions.ts",
+    ]);
   });
 });
 

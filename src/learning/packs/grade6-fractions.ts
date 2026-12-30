@@ -37,6 +37,7 @@ import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.js
 import type { CheckKinds, PackQuestionKind, SubjectPack } from "@/learning/engine/pack";
 import { ENGINE_RULES, ENGINE_RULES_V44 } from "@/learning/engine/rules";
 import { ENGINE_RULES_V45 } from "@/learning/engine/same-day-rules";
+import { ENGINE_RULES_V43_B51_JOINED } from "@/learning/engine/b51/joined";
 import {
   ENGINE_RULES_V43_B51,
   ENGINE_RULES_V43_B51_KIND,
@@ -278,6 +279,8 @@ const RULES_V43_B51 = { ...ENGINE_RULES_V43_B51, entryQuestions: 0 };
 const RULES_V43_B51_TRANSFER = { ...ENGINE_RULES_V43_B51_TRANSFER, entryQuestions: 0 };
 // The slice with the repeated-kind rule (question 452, proposed; off; config's b51RepeatedKind).
 const RULES_V43_B51_KIND = { ...ENGINE_RULES_V43_B51_KIND, entryQuestions: 0 };
+// The one consolidated line (WP05; off by default; config's b51Joined).
+const RULES_V43_B51_JOINED = { ...ENGINE_RULES_V43_B51_JOINED, entryQuestions: 0 };
 
 export const grade6Fractions: SubjectPack = {
   key: "grade6-fractions",
@@ -290,6 +293,7 @@ export const grade6Fractions: SubjectPack = {
   b51Rules: RULES_V43_B51,
   b51TransferRules: RULES_V43_B51_TRANSFER,
   b51KindRules: RULES_V43_B51_KIND,
+  b51JoinedRules: RULES_V43_B51_JOINED,
   ruleVersions: [
     RULES_V43,
     RULES_V44,
@@ -297,6 +301,7 @@ export const grade6Fractions: SubjectPack = {
     RULES_V43_B51,
     RULES_V43_B51_TRANSFER,
     RULES_V43_B51_KIND,
+    RULES_V43_B51_JOINED,
   ],
   earlierSkill: earlierSkillOf,
   covers: (skillKey) => G6_SKILLS.has(skillKey),
