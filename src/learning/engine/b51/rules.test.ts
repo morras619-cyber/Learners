@@ -10,7 +10,7 @@ import { ENGINE_RULES, ENGINE_RULES_V44 } from "../rules";
 import { PACKS } from "@/learning/packs";
 import { grade6Fractions } from "@/learning/packs/grade6-fractions";
 import { newJourneyRules, rulesOf } from "../store";
-import { ENGINE_RULES_V43_B51, b51Of } from "./rules";
+import { ENGINE_RULES_V43_B51, b51Of, wholeDayOf } from "./rules";
 import { ENGINE_RULES_V45 } from "../same-day-rules";
 
 const flags = vi.hoisted(() => ({ b51Slice1: false, reteachV44: false, teachingV45: false }));
@@ -91,8 +91,13 @@ describe("v4.3 is unchanged", () => {
     for (const R of [ENGINE_RULES_V44, ENGINE_RULES_V45]) expect(b51Of(R)).toBeNull();
     for (const p of PACKS)
       for (const R of p.ruleVersions)
-        if (!["v4.3-b51", "v4.3-b51-transfer", "v4.3-b51-kind"].includes(R.version))
-          expect(b51Of(R), `${p.key} ${R.version}`).toBeNull();
+        if (R.version === "v4.3-b51-joined") expect(p.key).toBe("grade6-fractions");
+        else {
+          // The consolidated line's own corrections never reach another version.
+          expect(wholeDayOf(R), `${p.key} ${R.version}`).toBe(false);
+          if (!["v4.3-b51", "v4.3-b51-transfer", "v4.3-b51-kind"].includes(R.version))
+            expect(b51Of(R), `${p.key} ${R.version}`).toBeNull();
+        }
   });
 });
 
