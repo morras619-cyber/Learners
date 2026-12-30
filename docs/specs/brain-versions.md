@@ -71,8 +71,11 @@ Homework done on paper is not known to the app, so it cannot count for either.
 **What the app gives this line** (`b51/joined-app.db.test.ts`, real sittings in a test database): with each visit and
 answer, the work done elsewhere since; when no question is left, that fact, instead of an error; and to the parent's
 page, a mix-up that came back. A named kind of question is never replaced by another kind. Every other version keeps
-what it did. A mix-up shown in other work (a check-up, a test) is not yet read for "came back". If a question is
-withdrawn while it waits for an answer and nothing can replace it, that sitting still cannot go on, as in every version.
+what it did. A mix-up shown in other work (a check-up, a test) is not yet read for "came back". A kind
+of question whose records were withdrawn counts as having none left, also while one waits for an answer, so the child
+goes on or the sitting ends; in every other version such a sitting cannot go on. Extra practice is the one exception
+here: with a withdrawn question waiting, that extra practice still cannot go on, as in every version.
+Practice elsewhere counts up to the last answer of a check, also when the check was opened on an earlier day.
 
 **Still out of reach:** no setting chooses this line and no pack lists it. Before it is ever switched on it also needs a
 language check of the new English and Afrikaans sentences.

@@ -223,6 +223,164 @@ describe("work done elsewhere reaches the joined line", () => {
   }, 600_000);
 });
 
+/** The question the sitting waits on: its place in the sitting, its kind and its record. */
+async function waiting(c: Child, sessionId: string, now: Date) {
+  const v = await sittingView(db, c.childId, sessionId, now);
+  const item = v && !v.completed ? (await planItems(db, sessionId))[v.index] : undefined;
+  return v && item ? { index: v.index, item } : null;
+}
+const giveAnswer = async (c: Child, sessionId: string, now: Date) => {
+  const w = (await waiting(c, sessionId, now))!;
+  const r = await submitJourneyAnswer(
+    db,
+    c.learner,
+    { sessionId, index: w.index, answer: w.item.q.answer },
+    now,
+  );
+  expect(r.ok).toBe(true);
+};
+
+describe("a check opened on one day and finished on another", () => {
+  it.each([
+    [0, 0, "alone_while_practising"],
+    [1, 1, "alone_while_practising"],
+    [3, 3, "alone_while_practising"],
+    [null, 3, "remembered"],
+  ] as const)(
+    "practice %s days after it was opened, answered %s days after: %s",
+    async (practisedAfter, answeredAfter, expected) => {
+      use("joined");
+      const c = await begin(`late-${practisedAfter}-${answeredAfter}@example.test`);
+      const alone = await toAlone(c);
+      const due = (await journeyOf(c.childId)).nextDueOn!;
+      const open = Math.ceil((due.getTime() - at(alone).getTime()) / DAY) + alone;
+      const s = await startSkillSitting(db, c.learner, c.skill.id, at(open));
+      if (!s.ok) throw new Error("no check");
+      expect((await waiting(c, s.sessionId, at(open)))?.item.purpose).toBe("later-check");
+      if (practisedAfter !== null) await practise(c.childId, at(open + practisedAfter, 1));
+      const later = at(open + answeredAfter, 2);
+      while (await waiting(c, s.sessionId, later)) await giveAnswer(c, s.sessionId, later);
+      const row = await journeyOf(c.childId);
+      const LATER = ["remembered", "alone_while_practising", "forgotten"];
+      expect(kindsOf(row).filter((k) => LATER.includes(k))).toEqual([expected]);
+      expect(row.decisions.map((d) => d.note).join()).not.toMatch(/last -/);
+      expectReplay(row);
+    },
+    600_000,
+  );
+});
+
+describe("question records withdrawn while a journey is open", () => {
+  const withdrawn: string[] = [];
+  const withdraw = async (forms: string[]) => {
+    const xs = await db.diagnosticItem.findMany({
+      where: { generatorKey: { in: forms }, status: { not: "retired" } },
+      select: { id: true, status: true },
+    });
+    expect(xs.length).toBeGreaterThan(0);
+    withdrawn.push(...xs.map((x) => x.id));
+    await db.diagnosticItem.updateMany({
+      where: { id: { in: xs.map((x) => x.id) } },
+      data: { status: "retired" },
+    });
+  };
+  afterEach(async () => {
+    await db.diagnosticItem.updateMany({
+      where: { id: { in: withdrawn.splice(0) } },
+      data: { status: "draft" },
+    });
+  });
+
+  it("between sittings: no error, and only kinds the child may see are asked", async () => {
+    use("joined");
+    const c = await begin("withdrawn@example.test");
+    await days(c, 0, 1);
+    const n = historyOf(await journeyOf(c.childId))!.trace.answers.length;
+    const gone = ["add-missing", "add-sub"];
+    await withdraw(gone);
+    await days(c, 1, 45);
+    const row = await journeyOf(c.childId);
+    const after = historyOf(row)!.trace.answers.slice(n);
+    expect(after.length).toBeGreaterThan(5);
+    expect(after.filter((a) => gone.includes(a.form))).toEqual([]);
+    expect(row.finishedAt).not.toBeNull();
+    expect(kindsOf(row)).not.toContain("parent_suggested");
+    expectReplay(row);
+  }, 600_000);
+
+  it("the waiting question's kind: the child goes on with another, never the withdrawn one", async () => {
+    use("joined");
+    const c = await begin("waiting@example.test");
+    await days(c, 0, 2);
+    const s = await startSkillSitting(db, c.learner, c.skill.id, at(2));
+    if (!s.ok) throw new Error("no sitting");
+    const w = (await waiting(c, s.sessionId, at(2)))!;
+    await withdraw([w.item.generatorKey]);
+    const next = (await waiting(c, s.sessionId, at(2, 1)))!;
+    expect(next.index).toBe(w.index);
+    expect(next.item.generatorKey).not.toBe(w.item.generatorKey);
+    expect(await driveSitting(db, c.learner, s.sessionId, at(2, 1), { answer: right })).toBeNull();
+    expectReplay(await journeyOf(c.childId));
+  }, 600_000);
+
+  it.each(["named kind", "every kind"] as const)(
+    "%s waiting, then withdrawn: the sitting goes on or ends, never stuck",
+    async (which) => {
+      use("joined");
+      const c = await begin(`stuck-${which.replace(" ", "-")}@example.test`);
+      const KIND = "add-missing";
+      const answer: Answer = (q, kind) =>
+        which === "named kind" && kind === KIND
+          ? wrong(q as Parameters<typeof wrong>[0])
+          : q.answer;
+      await days(c, 0, 1, answer);
+      // Open sittings day by day until the engine's own request names the kind.
+      let stuck: { id: string; now: Date } | null = null;
+      for (let d = 1; d < 40 && !stuck; d++) {
+        const s = await startSkillSitting(db, c.learner, c.skill.id, at(d));
+        if (!s.ok) continue;
+        for (let w = await waiting(c, s.sessionId, at(d)); w;) {
+          const next = historyOf(await journeyOf(c.childId))!.next;
+          if (which === "every kind" || (next?.type === "ask" && next.form === KIND)) {
+            stuck = { id: s.sessionId, now: at(d, 1) };
+            break;
+          }
+          const r = await submitJourneyAnswer(
+            db,
+            c.learner,
+            {
+              sessionId: s.sessionId,
+              index: w.index,
+              answer: answer(w.item.q, w.item.generatorKey),
+            },
+            at(d),
+          );
+          if (!r.ok) break;
+          w = await waiting(c, s.sessionId, at(d));
+        }
+        if (!stuck) await driveSitting(db, c.learner, s.sessionId, at(d), { answer });
+      }
+      expect(stuck).not.toBeNull();
+      await withdraw(
+        which === "named kind"
+          ? [KIND]
+          : ["add-sub", "mixed-add-sub", "mixed-story", "add-estimate", KIND],
+      );
+      const v = await sittingView(db, c.childId, stuck!.id, stuck!.now);
+      expect(v).not.toBeNull();
+      const row = await journeyOf(c.childId);
+      expect(kept(row).at(-1)!.type).toBe("no-question");
+      expect(kindsOf(row)).not.toContain("parent_suggested");
+      if (which === "every kind") {
+        expect([v!.completed, row.finishedAt !== null]).toEqual([true, true]);
+        expect(row.decisions.at(-1)!.kind).toBe("not_yet_confirmed");
+      }
+      expectReplay(row);
+    },
+    600_000,
+  );
+});
+
 describe("no new question left, in the app", () => {
   it("checks have none: it ends with 'we don't know yet', no error and nobody is asked", async () => {
     let gone = false;

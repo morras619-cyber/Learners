@@ -258,7 +258,10 @@ function* wholeJourney(
   const lastPractice = () =>
     Math.max(
       lastTeach,
-      ...[...t.elsewhere, ...practisedOn].filter((d) => d <= day),
+      ...t.elsewhere.filter((d) => d <= day),
+      // Never later than the answers read so far, though it can be after `day`: a sitting opened
+      // on one day may be finished on another, with practice elsewhere in between.
+      ...practisedOn,
       Number.NEGATIVE_INFINITY,
     );
   /** Days the child actually came (learning days). Teaching progress counts these. */
@@ -811,7 +814,7 @@ function* wholeJourney(
   /** Joined line: practice outside the journey since the round before B (that day included: which
    * came first is not known). */
   let bSince = 0;
-  const outsideDuringB = () => practisedOn.some((d) => d >= bSince && d <= day);
+  const outsideDuringB = () => practisedOn.some((d) => d >= bSince);
   /** v4.4: paused (the parent is told); nothing more is taught. */
   let paused = false;
   /** v4.4: how the step back went (null: none was tried). */
@@ -1752,8 +1755,8 @@ function* wholeJourney(
           sessions -
           sessionsAtMilestone +
           (t.elsewhere.length - elsewhereAtMilestone) +
-          practisedOn.filter((d) => d > milestone && d <= day && !t.elsewhere.includes(d)).length,
-        daysSincePractice: day - lastPractice(),
+          practisedOn.filter((d) => d > milestone && !t.elsewhere.includes(d)).length,
+        daysSincePractice: Math.max(0, day - lastPractice()),
         mixUpShown,
       };
       const practised = check.daysSincePractice < P.withoutPracticeDays;

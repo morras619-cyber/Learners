@@ -811,12 +811,19 @@ function recordFor(ctx: Ctx, chosen: PackQuestion) {
   return { itemId: item.id, skillId: skill.id, objectiveId: item.objectiveId };
 }
 
+/** Has the child's content a record for this question (none: all of its kind are retired)? */
+const hasRecord = (ctx: Ctx, q: PackQuestion) =>
+  ctx.content.skills.some(
+    (s) => s.code === q.skill && s.items.some((i) => i.generatorKey === q.form),
+  );
+
 function choose(
   ctx: Ctx,
   plan: JPlan,
   request: { kind: "new" | "application" | "same-as-example"; purpose: Purpose },
   salt: string,
   exampleForm?: string,
+  without?: ReadonlySet<string>,
 ): PackQuestion & { repeat: boolean } {
   return chooseWithReuse(ctx.pack, {
     input: {
@@ -825,6 +832,7 @@ function choose(
       stepBackSkill: ctx.row.stepBackSkill,
       request,
       exampleForm,
+      ...(without?.size && { without }),
       seed: seedOf(`${ctx.row.id}:${salt}`),
       language: plan.language,
     },
@@ -842,8 +850,8 @@ function choose(
 /**
  * The question for the engine's request, or null when no new one is left for it. Null happens on
  * the joined line only (WP05 05B): the engine is then told so, and the child never sees an error.
- * There, a request that names one kind of question never gets another kind in its place. Every
- * other version keeps what it did.
+ * There, a request that names one kind of question never gets another kind in its place, and a kind
+ * whose records were all retired counts as having none left. Every other version keeps what it did.
  */
 function chooseFor(
   ctx: Ctx,
@@ -854,18 +862,23 @@ function chooseFor(
   const whole = wholeDayOf(engineOf(ctx.row).rules);
   const form = req.form ?? (req.kind === "same-as-example" ? plan.example?.form : undefined);
   if (whole && !form && req.kind === "same-as-example") return null; // no example was left either
+  // "v4.3-b51-kind" (question 452): the engine may name the kind of question.
+  const request = {
+    kind: req.form ? ("same-as-example" as const) : req.kind,
+    purpose: req.purpose,
+  };
+  if (!whole) return choose(ctx, plan, request, salt, form);
+  const retired = new Set<string>();
   try {
-    const chosen = choose(
-      ctx,
-      plan,
-      // "v4.3-b51-kind" (question 452): the engine may name the kind of question.
-      { kind: req.form ? "same-as-example" : req.kind, purpose: req.purpose },
-      salt,
-      form,
-    );
-    return whole && req.form && chosen.form !== req.form ? null : chosen;
+    for (;;) {
+      const chosen = choose(ctx, plan, request, salt, form, retired);
+      if (req.form && chosen.form !== req.form) return null;
+      // A pack that does not leave a retired kind out: recordFor says so, never an endless loop.
+      if (hasRecord(ctx, chosen) || retired.has(chosen.form)) return chosen;
+      retired.add(chosen.form);
+    }
   } catch (e) {
-    if (whole && e instanceof NoFreshQuestionError) return null;
+    if (e instanceof NoFreshQuestionError) return null;
     throw e;
   }
 }
@@ -1374,8 +1387,8 @@ async function ownSitting(db: Pick<Db, "practiceSession">, learnerId: string, se
  * content the child may see now; nothing was answered yet, so no evidence changes. Null when the
  * pack offers no visible question for that request (for example the only item of a required
  * form was retired): the sitting is then unavailable, as when its topic's content goes away,
- * and never shows or marks the retired question. Ending the engine's sitting there would need an
- * engine change (the engine waits for this answer), so it is left for the engine owner.
+ * and never shows or marks the retired question. Only the joined line (WP05) can go on there: its
+ * engine is told that no question is left, and does what comes next.
  */
 async function keepCurrentVisible(
   db: Db,
@@ -1383,6 +1396,7 @@ async function keepCurrentVisible(
   s: NonNullable<Awaited<ReturnType<typeof ownSitting>>>,
   plan: JPlan,
   row: JourneyRow,
+  at: Date,
 ): Promise<{ changed: boolean } | null> {
   const index = s._count.attempts;
   const item = plan.items[index];
@@ -1397,11 +1411,22 @@ async function keepCurrentVisible(
     content.skills.some((k) => k.items.some((i) => i.id === itemId));
   if (visible(item.itemId)) return { changed: false };
   if (plan.extra || index !== plan.items.length - 1) return null;
-  const next = positionOf(row).next;
+  const pos = positionOf(row);
+  const next = pos.next;
   if (next?.type !== "ask") return null;
+  // Only if nobody answered or changed the sitting in the meantime.
+  const unchanged = async (tx: Tx) => {
+    const now = await tx.practiceSession.findUnique({
+      where: { id: s.id },
+      select: { completedAt: true, plan: true, _count: { select: { attempts: true } } },
+    });
+    const was = now && readPlan(now.plan).items[index];
+    if (!now || now.completedAt || now._count.attempts !== index || was?.key !== item.key)
+      throw new JourneyChangedError();
+  };
   try {
     await db.$transaction(async (tx) => {
-      const ctx = await contextFor(tx, learner, row, content, s.id, new Date());
+      const ctx = await contextFor(tx, learner, row, content, s.id, at);
       const without = { ...plan, items: plan.items.slice(0, index) };
       for (let n = 0; n < 5; n++) {
         let chosen: (PackQuestion & { repeat: boolean }) | null;
@@ -1411,7 +1436,21 @@ async function keepCurrentVisible(
           // The joined line alone keeps to a kind the engine named; the others as before.
           const named = wholeDayOf(engineOf(row).rules) ? next.form : undefined;
           chosen = chooseFor(ctx, without, { ...next, form: named }, salt);
-          if (!chosen) break;
+          if (!chosen) {
+            await unchanged(tx);
+            plan.items = without.items;
+            const after = await appendEventsIn(
+              tx,
+              learnerId,
+              row.id,
+              row.eventCount,
+              [{ type: "no-question" }],
+              at,
+              { requireAttemptIds: true },
+            );
+            await advance(tx, ctx, s.id, plan, after, at);
+            return;
+          }
           record = recordFor(ctx, chosen);
         } catch (e) {
           if (e instanceof SittingError) continue;
@@ -1427,14 +1466,7 @@ async function keepCurrentVisible(
           ...(chosen.repeat ? { repeat: true } : { repeat: undefined }),
           q: dxOf(chosen),
         };
-        // Only if nobody answered or changed the sitting in the meantime.
-        const now = await tx.practiceSession.findUnique({
-          where: { id: s.id },
-          select: { completedAt: true, plan: true, _count: { select: { attempts: true } } },
-        });
-        const was = now && readPlan(now.plan).items[index];
-        if (!now || now.completedAt || now._count.attempts !== index || was?.key !== item.key)
-          throw new JourneyChangedError();
+        await unchanged(tx);
         await writePlan(tx, s.id, plan);
         return;
       }
@@ -2116,7 +2148,7 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string, 
   let s = await ownSitting(db, learnerId, sessionId);
   if (!s) return null;
   let plan = readPlan(s.plan);
-  const journey = await db.skillJourney.findFirst({
+  let journey = await db.skillJourney.findFirst({
     where: { id: plan.journeyId, learnerProfileId: learnerId },
   });
   if (!journey) return null;
@@ -2131,11 +2163,12 @@ export async function sittingView(db: Db, learnerId: string, sessionId: string, 
     !plan.lesson &&
     plan.items[s._count.attempts]
   ) {
-    const kept = await keepCurrentVisible(db, learnerId, s, plan, journey);
+    const kept = await keepCurrentVisible(db, learnerId, s, plan, journey, now);
     if (!kept) return null;
     if (kept.changed) {
       s = (await ownSitting(db, learnerId, sessionId))!;
       plan = readPlan(s.plan);
+      journey = (await childJourney(db, learnerId, plan.journeyId)) ?? journey;
     }
   }
   const p = plan.pending;

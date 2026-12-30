@@ -109,6 +109,8 @@ export interface SubjectPack {
     language: string;
     /** Questions the child already met elsewhere in the app (the pack's own key). */
     avoid?: ReadonlySet<string>;
+    /** Question kinds the child may not see now (retired records): never chosen. */
+    without?: ReadonlySet<string>;
   }): PackQuestion;
   /** The key `avoid` uses for a question the child met anywhere in the app, from what an answer
    * record stores (the question's prompt and right answer). */

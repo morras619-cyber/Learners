@@ -131,6 +131,8 @@ export function chooseQuestion(input: {
   messages: Messages;
   /** Questions the child already met elsewhere (seenKey). Never chosen again. */
   avoid?: ReadonlySet<string>;
+  /** Question kinds the child may not see now: never chosen. */
+  without?: ReadonlySet<string>;
   /** The pack's question kinds (default: the Grade 6 fractions file's). */
   items?: readonly PackItem[];
 }): ChosenQuestion {
@@ -138,6 +140,7 @@ export function chooseQuestion(input: {
   const seen = new Set(asked.map((a) => a.key));
   const avoid = input.avoid ?? new Set<string>();
   for (const k of kindsFor(code, input.request, asked, input.exampleForm, input.pool)) {
+    if (input.without?.has(k.form)) continue;
     const item = itemFor(k, input.items ?? diagnostics.items);
     if (!item || !isAnyGeneratorKey(item.generator)) continue;
     const mustShow = code !== null && canShow(item.generator, code);

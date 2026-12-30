@@ -125,6 +125,7 @@ export async function approveTopicOf(db: Db, skillCode: string) {
 type PlanItem = {
   itemId: string;
   generatorKey: string;
+  purpose: string;
   q: { answer: string; wrong: Record<string, unknown> };
 };
 export async function planItems(db: Db, sessionId: string) {
