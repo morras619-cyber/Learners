@@ -1578,3 +1578,20 @@ they are next relied on.
 - Still open: question 574 (the stored check-up score), the existing practice stop that reads the stored mark, the rest
   of WP05 (05A to 05D, not part of this approval), and every release blocker of #51.
 - Not authorised: production, more spending, a new default Brain, or any protected Brain function.
+
+### FD-0109 · Tell parents when only one kind of question could be checked (question 578)
+
+- Date: 30 December 2026 · Category: product direction · Status: Approved, being prepared (built on the new Brain line,
+  which is off).
+- Source: the founder in the development chat.
+- Decision (exact, in part): "my preferred product direction is that parents should be informed when independent
+  understanding could only be assessed using one kind of question. Communicate this positively and in simple language.
+  Distinguish demonstrated understanding from understanding across different question types. Do not change educational
+  thresholds without the applicable teacher review. Please continue towards completing WP05 and preparing the
+  consolidated Brain for controlled shared-preview activation. Once the implementation and verification are complete,
+  provide ChatGPT with the final candidate for independent review. Production activation remains unauthorised."
+- What it does: the parent reads what the child did alone in that one kind of question, and that we don't know yet about
+  other kinds. The days and kinds needed for "can do it alone" are unchanged.
+- Still open: a teacher's check, a first-language check of the Afrikaans, ChatGPT's review, and the founder's approval of
+  the exact version before any switch-on.
+- Not authorised: production, any changed threshold, or switching the new line on yet.
