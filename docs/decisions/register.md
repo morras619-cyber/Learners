@@ -1566,8 +1566,8 @@ they are next relied on.
 
 ### FD-0108 · Faulty questions no longer steer the Brain or the report (WP05 part 1), on the existing preview
 
-- Date: 30 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
-  that carries this entry is merged and #51 says so.
+- Date: 30 December 2026 · Category: technical integration · Status: Implemented on the shared preview on
+  30 December 2026 (PR #165, `93e06e6`; stored version read back: #51, comment 8238037921).
 - Source: the founder in the development chat; copied to #51, comment 8205708109. Technical acceptance: #51, comment
   8205669167, for `dbfe80f8a302e8b4b2dfc0619f5aa488a56b392c`.
 - Decision (exact, in part): "I approve commit dbfe80f8a302e8b4b2dfc0619f5aa488a56b392c and content version
@@ -1594,4 +1594,7 @@ they are next relied on.
   other kinds. The days and kinds needed for "can do it alone" are unchanged.
 - Still open: a teacher's check, a first-language check of the Afrikaans, ChatGPT's review, and the founder's approval of
   the exact version before any switch-on.
+- Added the same day: "Keep the existing thresholds unchanged and production untouched. Record question 579 separately
+  without expanding the current scope." Question 579 has its own card, #166. The next aim is controlled preview testing
+  and founder testing.
 - Not authorised: production, any changed threshold, or switching the new line on yet.

@@ -77,7 +77,8 @@ of question whose records were withdrawn counts as having none left, also while 
 goes on or the sitting ends; in every other version such a sitting cannot go on. Extra practice is the one exception
 here: with a withdrawn question waiting, that extra practice still cannot go on, as in every version.
 Practice elsewhere counts up to the last answer of a check, also when the check was opened on an earlier day. So does
-the journey's own practice, when its sitting was opened on one day and worked through on a later one. (`v4.3` and the
+work in the journey's own sittings, when one was opened on one day and worked through on a later one (not the memory
+check's own answers, and not a transfer check's). (`v4.3` and the
 other lines still date such practice by the day the sitting was opened: open question 579.)
 
 **Still off.** `B51_JOINED` (with `B51_SLICE1`) chooses it for new journeys; a journey under way keeps the rules it started
