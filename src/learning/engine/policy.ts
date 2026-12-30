@@ -50,6 +50,7 @@
  */
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
+import { SHOWN_ALONE } from "./b51/came-back";
 import { b51Of, repeatedKindOf, transferOf, wholeDayOf } from "./b51/rules";
 import { missesOf, repeatedKinds } from "./b51/repeated-kind";
 import { sufficient as enoughEvidence } from "./b51/choose";
@@ -64,9 +65,11 @@ import {
   requestNoteOf,
   reviewCheckpoint,
   type ReviewOutcome,
+  TRANSFER_CUT_SHORT,
 } from "./b51/review";
 import {
   SUPPORTS,
+  type DecisionKind,
   type EarlierState,
   type EngineAnswer,
   type EngineDecision,
@@ -175,6 +178,12 @@ export type JourneyOptions = {
 };
 
 /** No new question is left for a request: the journey ends with what `end` says (WP05 05B). */
+const ALONE_RESULTS: readonly DecisionKind[] = [
+  ...SHOWN_ALONE,
+  "forgotten",
+  "not-shown-while-practising",
+  "late-check-failed",
+];
 class NoQuestionLeft extends Error {
   constructor(readonly end: () => EngineOutcome) {
     super("no new question left");
@@ -313,7 +322,16 @@ function* wholeJourney(
       helpAfterWrong: !!o.helpAfterWrong,
       ...(o.form && { form: o.form }),
     };
-    if (ev.type === "no-question" && whole) throw new NoQuestionLeft(noQuestionLeft);
+    if (ev.type === "no-question" && whole) {
+      // Only the kind asked for is used up. A check of a kind missed before cannot go on without
+      // it; any other request takes a new question of any kind instead.
+      const stillOpen = K && o.form && repeatedKinds(t.answers, K).includes(o.form);
+      const missed = stillOpen && purpose === "check" ? missesOf(t.answers, o.form!) : [];
+      if (missed.length) throw new NoQuestionLeft(() => noQuestionLeft(purpose, missed));
+      const { form, kind, ...rest } = o;
+      if (form || (kind && kind !== "new")) return yield* ask(purpose, activity, rest);
+      throw new NoQuestionLeft(() => noQuestionLeft(purpose));
+    }
     if (ev.type !== "ask") throw new Error(`expected an answer, got ${ev.type}`);
     const helped = !!(o.hintBefore || o.exampleBefore);
     t.answers.push({ ...ev.answer, day, purpose, helped });
@@ -354,9 +372,15 @@ function* wholeJourney(
     extras++;
     log("extra practice (teaching, not evidence)");
     yield* session({ kind: "extra" });
-    for (let i = 0; i < R.extraPractice.questions; i++) {
-      const { a } = yield* ask("extra-practice", "guided", { helpAfterWrong: true });
-      if (!a.correct) yield* helpAgain();
+    try {
+      for (let i = 0; i < R.extraPractice.questions; i++) {
+        const { a } = yield* ask("extra-practice", "guided", { helpAfterWrong: true });
+        if (!a.correct) yield* helpAgain();
+      }
+    } catch (e) {
+      // Only the extra practice stops: nothing rests on it, and the checks still come.
+      if (!(e instanceof NoQuestionLeft)) throw e;
+      log("no new question left for extra practice: it stops here");
     }
   };
   /** The first sitting on a later calendar day; same-day sittings before it are extra practice. */
@@ -644,7 +668,10 @@ function* wholeJourney(
     const unfamiliar = fresh.length;
     const freshRight = fresh.filter((g) => g.a.correct).length;
     // Too few really unfamiliar questions: we don't know yet (neither shown nor not shown).
-    const shown = unfamiliar < T.passRight ? null : freshRight >= T.passRight && seen === 0;
+    // Cut short: only a "not shown" that the questions not asked could not change is said.
+    const missing = T.questions - got.length;
+    const open = missing > 0 && seen === 0 && freshRight + missing >= T.passRight;
+    const shown = open || unfamiliar < T.passRight ? null : freshRight >= T.passRight && seen === 0;
     transfer = { day, shown, unfamiliar, available: true };
     log(
       `transfer check: ${right} of ${got.length} right alone, ${freshRight} of ${unfamiliar} in a new form: ${shown === null ? "not enough evidence yet" : shown ? "shown" : "not shown"}`,
@@ -656,23 +683,40 @@ function* wholeJourney(
           ? "transfer-shown"
           : "transfer-not-shown",
       got.map((g) => g.i),
-      `${freshRight} of ${unfamiliar} questions in a form not met before in this journey right alone (${right} of ${got.length} in all${seen ? `; mix-up seen ${seen}` : ""}); not "can do it alone", not memory`,
+      `${missing > 0 && shown === null ? `${TRANSFER_CUT_SHORT}: ` : ""}${freshRight} of ${unfamiliar} questions in a form not met before in this journey right alone (${right} of ${got.length} in all${seen ? `; mix-up seen ${seen}` : ""}); not "can do it alone", not memory`,
     );
   };
 
   /**
    * The whole pool is used up (joined line only): nothing unrelated is asked instead and nothing is
    * made up. The journey ends with "we don't know yet": never a request, never "can do it alone". A
-   * "can do it alone" that was already reached stays; only whether it lasts is not known.
+   * "can do it alone" that was already reached stays, and so does what the later checks showed. The
+   * decision names the answers of a check that could not be finished. `missed`: only one kind is
+   * used up, and those are its misses.
    */
-  const noQuestionLeft = (): EngineOutcome => {
-    log("no new question is left on this: it ends here, and we don't know yet");
+  const noQuestionLeft = (purpose: Purpose, missed?: number[]): EngineOutcome => {
+    log("no new question is left for this: it ends here, and we don't know yet");
     notYetConfirmed = verifiedDay === null;
-    decide(
-      "not-yet-confirmed",
-      [],
-      verifiedDay === null ? B51_NOT_YET_NOTES.poolEmpty : B51_NOT_YET_NOTES.poolEmptyAfter,
-    );
+    // A review that would have asked for help could not be finished: it is no failed teaching.
+    const pending = t.reviews?.at(-1);
+    if (pending?.outcome === "c") pending.setAside = true;
+    const N = B51_NOT_YET_NOTES;
+    const last = t.decisions.filter((d) => ALONE_RESULTS.includes(d.kind)).at(-1)?.kind;
+    const note = missed
+      ? N.noneLeft
+      : !last
+        ? N.poolEmpty
+        : last === "independent-confirmed"
+          ? N.poolEmptyAfter
+          : SHOWN_ALONE.includes(last)
+            ? N.poolEmptyKept
+            : N.poolEmptyLost;
+    const said = Math.max(-1, ...t.decisions.flatMap((d) => d.evidence));
+    const cut =
+      purpose === "check" || purpose === "later-check"
+        ? t.answers.flatMap((a, i) => (i > said && a.purpose === purpose ? [i] : []))
+        : [];
+    decide("not-yet-confirmed", missed ?? cut, note);
     return ending();
   };
   const ending = (): EngineOutcome => {

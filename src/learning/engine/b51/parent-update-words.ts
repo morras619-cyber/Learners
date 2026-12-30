@@ -253,16 +253,30 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
     },
     poolEmpty: {
       decision: (n) =>
-        `We don't know yet whether ${n} can do this without help. There are no new questions left to ask on this.`,
+        `We don't know yet whether ${n} can do this without help. There are no new questions left on this for now.`,
       status: (n) =>
-        `We don't know yet whether ${n} can do this without help. There are no new questions left to ask on this.`,
+        `We don't know yet whether ${n} can do this without help. There are no new questions left on this for now.`,
       next: "This part ends here for now. Ordinary practice can go on.",
     },
     poolEmptyAfter: {
       decision: (n) =>
-        `${n} did this without help before. We don't know yet whether it stays: there are no new questions left to ask on this.`,
+        `${n} did this without help before. We don't know yet whether it stays: there were not enough new questions left to check.`,
       status: (n) =>
-        `${n} did this without help before. We don't know yet whether it stays: there are no new questions left to ask on this.`,
+        `${n} did this without help before. We don't know yet whether it stays: there were not enough new questions left to check.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    poolEmptyKept: {
+      decision: (n) =>
+        `${n} did this without help, and did it without help again at a later check. We don't know yet about a check after that: there were not enough new questions left.`,
+      status: (n) =>
+        `${n} did this without help, and did it without help again at a later check. We don't know yet about a check after that: there were not enough new questions left.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    poolEmptyLost: {
+      decision: (n) =>
+        `${n} did this without help before, but not yet at a later check, so we worked on it again. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
+      status: (n) =>
+        `${n} did this without help before, but not yet at a later check, so we worked on it again. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
       next: "This part ends here for now. Ordinary practice can go on.",
     },
   },
@@ -327,16 +341,30 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
     },
     poolEmpty: {
       decision: (n) =>
-        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is nie nuwe vrae hieroor oor om te vra nie.`,
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is vir eers geen nuwe vrae hieroor meer nie.`,
       status: (n) =>
-        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is nie nuwe vrae hieroor oor om te vra nie.`,
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is vir eers geen nuwe vrae hieroor meer nie.`,
       next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
     poolEmptyAfter: {
       decision: (n) =>
-        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar is nie nuwe vrae hieroor oor om te vra nie.`,
+        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
       status: (n) =>
-        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar is nie nuwe vrae hieroor oor om te vra nie.`,
+        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmptyKept: {
+      decision: (n) =>
+        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie van 'n kykie daarna nie: daar was nie genoeg nuwe vrae oor nie.`,
+      status: (n) =>
+        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie van 'n kykie daarna nie: daar was nie genoeg nuwe vrae oor nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmptyLost: {
+      decision: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nog nie by 'n latere kykie nie, en daarom het ons weer daaraan gewerk. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+      status: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nog nie by 'n latere kykie nie, en daarom het ons weer daaraan gewerk. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
       next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
   },
@@ -348,6 +376,12 @@ export function b51NotYetWords(note: string, language: UpdateLanguage = "en"): N
   );
   return key ? NOT_YET[language][key] : null;
 }
+
+/** A transfer check cut short because its questions ran out (joined line). DRAFT, as above. */
+export const transferCutShortWords = (n: string, language: UpdateLanguage = "en") =>
+  language === "af"
+    ? `Ons het vir ${n} vrae van 'n nuwe soort begin gee, maar daar was nie genoeg daarvan nie. Ons weet nog nie of ${n} dit in 'n nuwe situasie kan gebruik nie.`
+    : `We started ${n} on questions of a new kind, but there were not enough of them. We don't know yet whether ${n} can use this in a new situation.`;
 
 /** A memory check not passed, and why is not known (B51_WHY_UNKNOWN). DRAFT, as above. */
 export const whyUnknownWords = (n: string, check: string, language: UpdateLanguage = "en") =>

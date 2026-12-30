@@ -41,11 +41,12 @@ The joined line does not have these. Each needs its own review and approval firs
 
 ## Two more things only the joined line does (WP05 05B)
 
-- **An old mix-up that comes back** after "can do it alone" (question 341). The child's own answers after it, without
-  help, are read again, and the parent's update says it was seen again. It decides nothing: no new number, lesson or
+- **An old mix-up that comes back** after "can do it alone" (question 341). The child's own answers after it, in
+  checks without help (never practice), are read again, and the parent's update says it was seen again. It decides nothing: no new number, lesson or
   request. A newer check passed alone settles an older sign. `b51/came-back.ts`.
 - **No new question left.** The journey ends with "we don't know yet". Nothing unrelated is asked instead, nobody is
-  asked to help because of it, and a "can do it alone" from before stays as it was. If only the unfamiliar questions of
+  asked to help because of it, and what the child showed before is still told, the later checks included. If only one
+  kind missed before is used up, that is said. If only the unfamiliar questions of
   the transfer check are used up, there is no transfer result and the later checks still follow.
 
 **Not joined to the app:** the real app does not yet pass answers from other work, or "no question left", to this line,

@@ -161,12 +161,20 @@ export const B51_NOT_YET_NOTES = {
   poolEmpty: "no new question left on this skill; not yet confirmed",
   poolEmptyAfter:
     "no new question left on this skill for a later check; not known whether it lasts",
+  /** The same, when a later check already went well: that result stays. */
+  poolEmptyKept:
+    "no new question left on this skill; still shown at a later check, not checked again",
+  /** The same, when a later check did not go well and it was being taught again. */
+  poolEmptyLost:
+    "no new question left on this skill after teaching it again; shown before, not known now",
 } as const;
 
 /** "v4.3-b51-kind" only: how the notes of its requests and of its change of teaching start. */
 export const ONE_KIND_REQUEST = "one kind of question is not steady alone after teaching";
 export const MORE_KINDS_REQUEST =
   "more than one kind of question is not steady alone after teaching";
+/** The joined line: how the note of a transfer check cut short by its questions running out starts. */
+export const TRANSFER_CUT_SHORT = "the questions ran out before the check was done";
 export const ONE_KIND_SWITCH = "a kind of question was wrong again after teaching it";
 /** Whether a request is about one kind of question, more than one, or neither (null). */
 export const kindsInRequest = (note: string): "one" | "more" | null =>

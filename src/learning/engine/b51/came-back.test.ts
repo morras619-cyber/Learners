@@ -11,14 +11,16 @@ import {
 } from "@/learning/engine-regression/corrected-checks";
 import { newTrace } from "../policy";
 import { drive, replay, ReplayError } from "../replay";
-import { ENGINE_RULES, type EngineRules } from "../rules";
+import { ENGINE_RULES, ENGINE_RULES_V44, type EngineRules } from "../rules";
+import { ENGINE_RULES_V45 } from "../same-day-rules";
 import type { EngineReply, EngineRequest, Purpose } from "../types";
 import { cameBack } from "./came-back";
 import { failedStrategies, type TargetEpisode } from "./delivery";
 import { ENGINE_RULES_V43_B51_JOINED } from "./joined";
 import { EXPLANATION_A } from "./strategies";
 import { parentUpdateOf, type ParentUpdateFacts } from "./parent-update";
-import { b51NotYetWords } from "./parent-update-words";
+import { b51NotYetWords, transferCutShortWords } from "./parent-update-words";
+import { B51_NOT_YET_NOTES, TRANSFER_CUT_SHORT } from "./review";
 import {
   ENGINE_RULES_V43_B51,
   ENGINE_RULES_V43_B51_KIND,
@@ -92,7 +94,7 @@ describe("the claimed mix-up comes back (question 341)", () => {
   });
   const claim = (
     evidence: number[],
-    kind: "independent-confirmed" | "remembered",
+    kind: "independent-confirmed" | "remembered" | "alone-while-practising" | "late-check-passed",
     day: number,
   ) => ({
     kind,
@@ -120,6 +122,11 @@ describe("the claimed mix-up comes back (question 341)", () => {
     expect(cameBack(JOINED, "MIX", trace([ans("MIX"), ans(null), ans(null)]))).toBe(0);
     const other = trace([ans(null), ans(null), ans(null), ans("MIX", true), ans("OTHER")]);
     expect(cameBack(JOINED, "MIX", other)).toBe(0);
+    // Guided practice, a question straight after teaching, and the transfer check: never.
+    for (const p of ["practice", "extra-practice", "after-explain", "transfer"] as Purpose[]) {
+      const t = trace([ans(null), ans(null), ans(null), ans("MIX", false, p)]);
+      expect(cameBack(JOINED, "MIX", t), p).toBe(0);
+    }
     // Never shown alone: there is nothing to come back from.
     expect(cameBack(JOINED, "MIX", trace([ans("MIX")], []))).toBe(0);
     // A skill gap has no named mix-up.
@@ -128,9 +135,11 @@ describe("the claimed mix-up comes back (question 341)", () => {
 
   it("a newer check passed alone settles an older sign; a sign after it is told", () => {
     const xs = [ans(null), ans(null), ans(null), ans("MIX"), ans(null), ans(null), ans("MIX")];
-    const ds = [claim([1, 2], "independent-confirmed", 5), claim([4, 5], "remembered", 12)];
-    expect(cameBack(JOINED, "MIX", trace(xs.slice(0, 6), ds))).toBe(0);
-    expect(cameBack(JOINED, "MIX", trace(xs, ds))).toBe(1);
+    for (const kind of ["remembered", "alone-while-practising", "late-check-passed"] as const) {
+      const ds = [claim([1, 2], "independent-confirmed", 5), claim([4, 5], kind, 12)];
+      expect(cameBack(JOINED, "MIX", trace(xs.slice(0, 6), ds)), kind).toBe(0);
+      expect(cameBack(JOINED, "MIX", trace(xs, ds)), kind).toBe(1);
+    }
   });
 
   it("no version that a stored journey can have does this", () => {
@@ -195,6 +204,9 @@ describe("the claimed mix-up comes back (question 341)", () => {
     expect(wholeSkillProblems(claims, target, ["can_do_alone"], { claimedToo: true })).toEqual([
       "the skill's level is can_do_alone while the claimed mix-up showed alone again",
     ]);
+    // Shown alone once more since: the older sign is settled, as for the parent's update.
+    const twice = [...claims, { mixUp: "MIX", day: 30 }];
+    expect(wholeSkillProblems(twice, target, ["can_do_alone"], { claimedToo: true })).toEqual([]);
     const words = "Adds the tops and the bottoms.";
     const view = (level: string) => ({
       journeys: [
@@ -244,19 +256,28 @@ describe("no new question is left", () => {
         // A journey that ended before question k never met the end of the pool.
         if (!r.events.some((e) => (e as EngineReply).type === "no-question")) continue;
         expect(last.kind, `${say} ${k}`).toBe("not-yet-confirmed");
-        expect(last.evidence).toEqual([]);
+        // It names only checks alone that led to no conclusion yet, never more than that.
+        for (const i of last.evidence)
+          expect(["check", "later-check"]).toContain(r.trace.answers[i].purpose);
+        // A review that would have asked for help was not finished: never a failed explanation.
+        const review = r.trace.reviews?.at(-1);
+        if (review?.outcome === "c") expect(review.setAside, `${say} ${k}`).toBe(true);
         expect(r.outcome.referred, `${say} ${k}`).toBeNull();
         expect(r.outcome.notYetConfirmed).toBe(r.outcome.verifiedDay === null);
-        expect(r.events.filter((e) => (e as EngineReply).type === "no-question")).toHaveLength(1);
+        // Once, or twice when a story question was asked for first; then nothing more is asked.
+        const told = r.events.filter((e) => (e as EngineReply).type === "no-question").length;
+        expect([1, 2]).toContain(told);
+        expect((r.events.at(-1) as EngineReply).type).toBe("no-question");
         const words = b51NotYetWords(last.note, "en")!;
         const af = b51NotYetWords(last.note, "af")!;
         expect(words.status("Ana")).toMatch(/don't know yet/);
         expect(af.status("Ana")).toMatch(/weet nog nie/);
         for (const t of [words.status("Ana"), words.next, af.status("Ana"), af.next])
           expect(t).not.toMatch(UNTRUE);
-        expect(/did this without help before/.test(words.status("Ana"))).toBe(
-          r.outcome.verifiedDay !== null,
-        );
+        // What was shown before is never left out, also while it is being taught again.
+        const ever = r.trace.decisions.some((d) => d.kind === "independent-confirmed");
+        expect(/did this without help/.test(words.status("Ana")), `${say} ${k}`).toBe(ever);
+        expect(/sonder hulp gedoen/.test(af.status("Ana"))).toBe(ever);
         // Rebuilt from its record, it is the same.
         expect(replay("MIX", JOINED, r.events, OPTS).outcome).toEqual(r.outcome);
       }
@@ -282,9 +303,137 @@ describe("no new question is left", () => {
     expect(part.outcome.laterChecks.length).toBe(2);
   });
 
+  const noteAt = (r: ReturnType<typeof endOf>) => r.trace.decisions.at(-1)!;
+  it("remembered at one week, nothing left for three weeks: the first result is still told", () => {
+    let n = 0;
+    const r = endOf((q) => q.purpose === "later-check" && ++n > 4);
+    expect(r.trace.decisions.map((d) => d.kind)).toContain("remembered");
+    expect(noteAt(r).note).toBe(B51_NOT_YET_NOTES.poolEmptyKept);
+    expect(b51NotYetWords(noteAt(r).note)!.status("Ana")).toMatch(/again at a later check/);
+    expect(r.outcome.verifiedDay).not.toBeNull();
+  });
+
+  it("taught again after a later check: the parent reads both what was shown and what was not", () => {
+    let later = 0;
+    const run = drive(
+      "MIX",
+      JOINED,
+      child((q) => {
+        if (q.purpose === "later-check") return ++later <= 4 ? "MIX" : "right";
+        return later && q.purpose === "check" ? null : "right";
+      }),
+      20_000,
+      OPTS,
+    );
+    expect(run.outcome.verifiedDay).toBeNull();
+    expect(noteAt(run).note).toBe(B51_NOT_YET_NOTES.poolEmptyLost);
+    expect(b51NotYetWords(noteAt(run).note)!.status("Ana")).toMatch(
+      /before, but not yet at a later check/,
+    );
+  });
+
+  it("only one kind is used up: that is said, with its misses", () => {
+    const missed = new Set<number>();
+    const r = drive(
+      "MIX",
+      JOINED,
+      child((q, day, form) => {
+        if (q.form === "f1") return null;
+        if (q.purpose !== "check" || form !== "f1" || missed.size === 2 || missed.has(day))
+          return "right";
+        missed.add(day);
+        return "MIX";
+      }),
+      20_000,
+      OPTS,
+    );
+    expect(noteAt(r).note).toBe(B51_NOT_YET_NOTES.noneLeft);
+    expect(noteAt(r).evidence.map((i) => r.trace.answers[i].form)).toEqual(["f1", "f1"]);
+    expect(r.trace.answers.length).toBeGreaterThan(Math.max(...noteAt(r).evidence) + 1);
+  });
+
+  it("no story question left: another new question is asked, and nothing ends because of it", () => {
+    let stories = 0;
+    const r = endOf((q) => q.kind === "application" && ++stories > 0);
+    expect(stories).toBeGreaterThan(0);
+    expect(r.outcome.referred).toBeNull();
+    expect(noteAt(r).kind).toBe("not-yet-confirmed");
+    // Without a story question "can do it alone" is never said (RULES.verify stands).
+    expect(r.trace.decisions.map((d) => d.kind)).not.toContain("independent-confirmed");
+  });
+
+  it("only extra practice is used up: both later checks still come", () => {
+    let early = 0;
+    const base = child((q) => (q.purpose === "extra-practice" ? null : "right"));
+    let day = 0;
+    const r = drive<EngineReply>(
+      "MIX",
+      JOINED,
+      (q) => {
+        // Comes once, two days before the first check is due: that sitting is extra practice.
+        if (q.type === "visit" && q.reason === "later-check" && q.notBefore && !early++)
+          return { type: "visit", day: Math.max(day, q.notBefore - 2) };
+        const got = base(q);
+        if (got.type === "visit") day = got.day;
+        return got;
+      },
+      20_000,
+      OPTS,
+    );
+    expect(r.events.some((e) => e.type === "no-question")).toBe(true);
+    expect(r.outcome.laterChecks.length).toBe(2);
+  });
+
+  it("a transfer check cut short: 'not shown' only when the missing questions could not change it", () => {
+    const cut = (answers: ("right" | "wrong")[]) => {
+      let n = 0;
+      const base = child(() => "right");
+      return drive<EngineReply>(
+        "MIX",
+        JOINED,
+        (q) => {
+          const got = base(q);
+          if (q.type !== "ask" || q.purpose !== "transfer" || got.type !== "ask") return got;
+          const a = answers[n++];
+          if (!a) return { type: "no-question" };
+          return { ...got, answer: { ...got.answer, correct: a === "right" } };
+        },
+        20_000,
+        OPTS,
+      ).trace.decisions.find((d) => d.kind.startsWith("transfer"))!;
+    };
+    expect(cut(["right", "wrong"]).kind).toBe("transfer-not-enough-evidence");
+    expect(cut(["right", "right"]).kind).toBe("transfer-not-enough-evidence");
+    expect(cut(["wrong", "wrong"]).kind).toBe("transfer-not-shown");
+    expect(cut(["right", "right", "wrong"]).kind).toBe("transfer-shown");
+    expect(cut(["right", "wrong"]).note.startsWith(TRANSFER_CUT_SHORT)).toBe(true);
+    expect(transferCutShortWords("Ana")).toMatch(/not enough of them/);
+  });
+
+  it("an unfinished later check: the decision names the answers it did get", () => {
+    let n = 0;
+    const r = endOf((q) => q.purpose === "later-check" && ++n > 2);
+    expect(noteAt(r).evidence.map((i) => r.trace.answers[i].purpose)).toEqual([
+      "later-check",
+      "later-check",
+    ]);
+  });
+
+  it("the parent's words for a mix-up seen again, once and twice", () => {
+    const say = (cameBack: number, l: "en" | "af") =>
+      parentUpdateOf({ ...facts, cameBack }, l).back!.text;
+    expect(say(1, "en")).toContain("has shown once more in work without help");
+    expect(say(2, "en")).toContain("has shown 2 times more in work without help");
+    expect(say(1, "af")).toContain("weer een keer gewys in werk sonder hulp");
+    expect(say(2, "af")).toContain("weer 2 keer gewys in werk sonder hulp");
+  });
+
   it("every other version refuses it: a stored journey can never hold it", () => {
     for (const R of [
       ENGINE_RULES,
+      ENGINE_RULES_V44,
+      ENGINE_RULES_V45,
+      ENGINE_RULES_V43_B51_TRANSFER,
       ENGINE_RULES_V43_B51,
       ENGINE_RULES_V43_B51_KIND,
     ] as EngineRules[])

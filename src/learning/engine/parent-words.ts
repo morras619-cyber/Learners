@@ -12,8 +12,13 @@
  */
 import type { LearningDecisionKind } from "@/generated/prisma/client";
 import { addDays, dateToDay, daysBetween, formatStoredDay, todayInSA } from "@/lib/calendar";
-import { b51NotYetWords, oneKindWords, whyUnknownWords } from "./b51/parent-update-words";
-import { B51_NOT_YET_NOTES, B51_WHY_UNKNOWN } from "./b51/review";
+import {
+  b51NotYetWords,
+  oneKindWords,
+  transferCutShortWords,
+  whyUnknownWords,
+} from "./b51/parent-update-words";
+import { B51_NOT_YET_NOTES, B51_WHY_UNKNOWN, TRANSFER_CUT_SHORT } from "./b51/review";
 import type { EngineRequest } from "./types";
 import { PARENT_WORDS_AF } from "./parent-words-af";
 
@@ -488,7 +493,9 @@ export function decisionWords(
     case "transfer_shown":
       return say.transferShown(name);
     case "transfer_not_enough_evidence":
-      return say.transferNotEnough(name);
+      return d.note.startsWith(TRANSFER_CUT_SHORT)
+        ? transferCutShortWords(name, language)
+        : say.transferNotEnough(name);
     case "transfer_not_shown":
       return say.transferNotShown(name);
     default:

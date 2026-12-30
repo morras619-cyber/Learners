@@ -412,7 +412,10 @@ export function wholeSkillProblems(
   if (!high.length) return [];
   if (claims.some((c) => shownAloneSince(c.mixUp, c.day, targetAnswers).length))
     return [`the skill's level rose to ${high[0]} while another mix-up is still shown alone`];
-  return claims.some((c) => shownAloneSince(c.mixUp, c.day, targetAnswers, o).length)
+  // The latest time it was shown alone settles an older sign (b51/came-back.ts, the same rule).
+  const latest = (mixUp: string) =>
+    Math.max(...claims.filter((c) => c.mixUp === mixUp).map((c) => c.day));
+  return claims.some((c) => shownAloneSince(c.mixUp, latest(c.mixUp), targetAnswers, o).length)
     ? [`the skill's level is ${high[0]} while the claimed mix-up showed alone again`]
     : [];
 }
@@ -420,7 +423,8 @@ export function wholeSkillProblems(
 /**
  * Question 341 (issue #91: for the new Brain only). `claimedToo`: the claimed mix-up shown alone
  * again AFTER the claim's day counts like another one. Not given: as released, for every version
- * before the joined line (v4.3's behaviour stays pinned in chronology.test.ts).
+ * before the joined line (v4.3's behaviour stays pinned in chronology.test.ts). With it, `claims`
+ * holds every day the mix-up's skill was shown alone, later checks passed included.
  */
 export type RecurrenceOption = { claimedToo?: boolean };
 

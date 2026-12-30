@@ -112,7 +112,7 @@ export type EngineEvent =
 
 /**
  * What the engine can be told: an event, or (the test-only joined line, WP05 05B) that no new
- * question is left to ask. Every other version refuses the second, and it is not an EngineEvent,
+ * question is left for this request: none of the kind it names, or, if it names none, none at all. Every other version refuses the second, and it is not an EngineEvent,
  * so it is never stored.
  */
 export type EngineReply = EngineEvent | { type: "no-question" };
