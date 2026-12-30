@@ -14,6 +14,7 @@ import { getChild } from "@/lib/learners";
 import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { questionCouldShow } from "@/diagnosis/could-show";
 import {
+  afterTeachingFlags,
   classifyAnswers,
   familiarFlags,
   activity,
@@ -27,6 +28,7 @@ import {
   type SkillHistory,
 } from "./brain";
 import { closedByApp } from "@/learning/engine/own-work";
+import { usable } from "@/evidence/corrections";
 
 // ---------------------------------------------------------------------------------------
 // The learning history, as the Brain reads it (MIF1.2). Read by the Brain below and by the
@@ -80,12 +82,14 @@ type LoadedAnswer = HistoryAnswer & {
   skillId: string | null;
   sessionId: string;
   attemptId: string;
+  /** May the mark be used (#117, corrections.ts)? If not, the answer was given and says nothing. */
+  counts: boolean;
 };
 
 export type TopicHistory = {
   answers: LoadedAnswer[];
   familiar: boolean[];
-  tries: (HistoryHelpTry & { skillId: string | null })[];
+  tries: (HistoryHelpTry & { skillId: string | null; counts: boolean })[];
   sessions: {
     id: string;
     topicId: string;
@@ -120,6 +124,9 @@ export async function loadTopicHistory(
         skillId: true,
         practiceSessionId: true,
         questionIndex: true,
+        questionId: true,
+        question: { select: { authoredKey: true } },
+        skill: { select: { code: true } },
         shown: true,
         isCorrect: true,
         notSure: true,
@@ -133,7 +140,15 @@ export async function loadTopicHistory(
         practiceSession: { select: { kind: true } },
         helpTries: {
           ...(opts.before && { where: { answeredAt: { lt: opts.before } } }),
-          select: { step: true, shown: true, isCorrect: true, gaveUp: true, answeredAt: true },
+          select: {
+            step: true,
+            questionId: true,
+            question: { select: { authoredKey: true } },
+            shown: true,
+            isCorrect: true,
+            gaveUp: true,
+            answeredAt: true,
+          },
         },
       },
     }),
@@ -178,6 +193,7 @@ export async function loadTopicHistory(
     const key = a.diagnosticItem?.generatorKey ?? "";
     const g = isGeneratorKey(key) ? GENERATORS[key] : null;
     const qKey = questionKey(a.shown, a.id);
+    const may = usable(a, a.question, a.skill?.code);
     answers.push({
       attemptId: a.id,
       skillId: a.skillId,
@@ -189,13 +205,16 @@ export async function loadTopicHistory(
       category: a.category,
       correct: a.isCorrect,
       notSure: a.notSure,
-      misconception: a.misconceptionCode,
-      couldShow: questionCouldShow(
-        plans.get(a.practiceSessionId),
-        a.questionIndex,
-        key,
-        (a.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
-      ),
+      counts: may.mark,
+      misconception: may.mixUp ? a.misconceptionCode : null,
+      couldShow: may.mixUp
+        ? questionCouldShow(
+            plans.get(a.practiceSessionId),
+            a.questionIndex,
+            key,
+            (a.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
+          )
+        : [],
       multipleChoice: g?.type === "multiple_choice",
       hintBefore: a.hintShown,
       exampleBefore: a.exampleShown,
@@ -209,13 +228,19 @@ export async function loadTopicHistory(
         correct: t.isCorrect,
         gaveUp: t.gaveUp,
         sessionId: a.practiceSessionId,
+        // "Again" is the same question; a twin is a question of its own.
+        counts: may.mark && (t.step !== "twin" || usable(t, t.question, a.skill?.code).mark),
       });
     }
   }
   return { answers, familiar: familiarFlags(answers, tries), tries, sessions, before: opts.before };
 }
 
-/** One skill's history, in the Brain's shape, with each answer's attempt id. */
+/**
+ * One skill's history, in the Brain's shape, with each answer's attempt id. An answer whose mark may
+ * not be used is no evidence and is left out of `history`; that it was asked, and what was taught
+ * around it, stays: a question seen is still familiar, and help is still help.
+ */
 export function skillHistory(
   t: TopicHistory,
   skillId: string,
@@ -227,12 +252,24 @@ export function skillHistory(
    * side for evidence.
    */
   childEnded: HistorySession[];
+  /** What the child DID: every answer and try, whether or not its mark may be used. */
+  did: Pick<SkillHistory, "answers" | "helpTries">;
   familiar: boolean[];
   attemptIds: string[];
 } {
-  const idx = t.answers.map((a, i) => i).filter((i) => t.answers[i].skillId === skillId);
+  const all = t.answers.filter((a) => a.skillId === skillId);
+  const idx = t.answers
+    .map((a, i) => i)
+    .filter((i) => t.answers[i].skillId === skillId && t.answers[i].counts);
   const mine = idx.map((i) => t.answers[i]);
-  const sessionIds = new Set(mine.map((a) => a.sessionId));
+  const tries = t.tries.filter((x) => x.skillId === skillId);
+  // Practice with hints teaches on each day it was answered (brain.ts afterTeachingFlags). Where the
+  // answer left out was the only sign of that day, the day is kept as a session. Only where it
+  // matters: a session also restarts the wait for the later check, which an answer does not.
+  const guided = all
+    .filter((a) => !a.counts && a.activity === "guided")
+    .map((a) => ({ kind: "guided" as const, startedAt: a.at, completedAt: null }));
+  const sessionIds = new Set(all.map((a) => a.sessionId));
   const own = t.sessions
     .filter((x) => x.skillId === skillId || (x.kind === "checkup" && sessionIds.has(x.id)))
     .filter((x) => x.kind !== "journey" || journeyTaught(x.plan));
@@ -241,12 +278,19 @@ export function skillHistory(
     startedAt: x.startedAt,
     completedAt: t.before && x.completedAt && x.completedAt >= t.before ? null : x.completedAt,
   }));
+  const taught = (from: readonly LoadedAnswer[]) => {
+    const flags = afterTeachingFlags(from, { sessions, helpTries: tries });
+    return from.filter((a, i) => a.counts && flags[i]).length;
+  };
   return {
     history: {
       answers: mine,
-      helpTries: t.tries.filter((x) => x.skillId === skillId),
-      sessions,
+      // The help was given (it still teaches), but what the child did with it says nothing: the
+      // Brain reads that as it reads an answer that was only shown.
+      helpTries: tries.map((x) => (x.counts ? x : { ...x, correct: false, gaveUp: true })),
+      sessions: guided.length && taught(all) > taught(mine) ? [...sessions, ...guided] : sessions,
     },
+    did: { answers: all, helpTries: tries },
     childEnded: sessions.map((s, i) =>
       closedByApp(own[i].plan) ? { ...s, completedAt: null } : s,
     ),
@@ -343,7 +387,7 @@ export async function fractionsBrain(
     topic,
     showsDraft: content.showsDraft,
     skills: skills.map((s) => {
-      const { history, childEnded, familiar: familiarOwn } = skillHistory(loaded, s.id);
+      const { history, childEnded, did, familiar: familiarOwn } = skillHistory(loaded, s.id);
       const brain = understandSkill(history, familiarOwn, now);
       return {
         skillId: s.id,
@@ -352,7 +396,7 @@ export async function fractionsBrain(
         childName: s.childName,
         childNameAf: s.childNameAf,
         ...brain,
-        activity: activity({ ...history, sessions: childEnded }),
+        activity: activity({ ...did, sessions: childEnded }),
         input: { history, familiar: familiarOwn, now },
       };
     }),

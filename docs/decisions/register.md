@@ -1563,3 +1563,18 @@ they are next relied on.
   a new content version. Until then all five questions and both lessons stay held.
 - WP05 (#51) does not start until the founder says so. Every release blocker stays.
 - Not authorised: a production release, more spending, or protected Brain functionality.
+
+### FD-0108 · Faulty questions no longer steer the Brain or the report (WP05 part 1), on the existing preview
+
+- Date: 30 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
+  that carries this entry is merged and #51 says so.
+- Source: the founder in the development chat; copied to #51, comment 8205708109. Technical acceptance: #51, comment
+  8205669167, for `dbfe80f8a302e8b4b2dfc0619f5aa488a56b392c`.
+- Decision (exact, in part): "I approve commit dbfe80f8a302e8b4b2dfc0619f5aa488a56b392c and content version
+  1d586449d43d4d44621dc4403c803d6793e0e13bbfa154bea229d3f98995804d for shared-preview integration. … Preserve all existing
+  educational safeguards and outstanding release conditions. Production activation is not authorised."
+- What it does: an answer to a retired or held check-up question stays stored as it was, but the Brain, the check-up
+  report and the start of a journey no longer draw a conclusion from it.
+- Still open: question 574 (the stored check-up score), the existing practice stop that reads the stored mark, the rest
+  of WP05 (05A to 05D, not part of this approval), and every release blocker of #51.
+- Not authorised: production, more spending, a new default Brain, or any protected Brain function.

@@ -128,6 +128,7 @@ export async function helpTonight(
     select: {
       questionId: true,
       diagnosticItemId: true,
+      diagnosticItem: { select: { generatorKey: true } },
       shown: true,
       isCorrect: true,
       misconceptionCode: true,

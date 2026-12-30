@@ -7,6 +7,7 @@
  */
 import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
+import { markCounts } from "@/evidence/corrections";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild } from "@/lib/learners";
 import {
@@ -54,10 +55,13 @@ export async function checkupAnswers(
   o: { answers: number; right: number; days: number; code?: string },
 ) {
   const skill = await skillRow(db, skillCode);
-  const items = await db.diagnosticItem.findMany({
+  const bank = await db.diagnosticItem.findMany({
     where: { skillId: skill.id },
     orderBy: [{ category: "asc" }, { generatorKey: "asc" }],
   });
+  // Only questions whose answers still count: one that was retired for a mistake is no evidence
+  // (#117, corrections.ts; what happens to those is tested in corrected-answers.db.test.ts).
+  const items = bank.filter((i) => markCounts(`${skillCode}/${i.generatorKey}`, now));
   const asked = Array.from({ length: o.answers }, (_, k) => items[k % items.length]);
   const session = await db.practiceSession.create({
     data: {

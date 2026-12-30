@@ -7,6 +7,7 @@
  */
 import type { Db } from "@/db/client";
 import { visibleStatuses } from "@/curriculum/status";
+import { usable } from "@/evidence/corrections";
 import { getChild } from "@/lib/learners";
 import { toLanguage } from "@/i18n/languages";
 import {
@@ -75,6 +76,10 @@ export type SkillPlan = {
  * report and the learning page read the same answers the same way (founder, 20 December 2026):
  * skill strength reads the child's own answers only; mix-ups also read WRONG answers given
  * straight after teaching, never right ones.
+ *
+ * An answer whose mark may not be used (#117, corrections.ts) is left out; where only the mix-up it
+ * named was wrong, the mark stays and the answer speaks for or against no mix-up. A journey start
+ * reads this too. Not covered: the stored score of "show what you learnt" (open question 574).
  */
 async function evidenceAttempts(db: Db, learnerId: string, topicId: string, since?: Date) {
   const [rows, uses] = await Promise.all([
@@ -102,6 +107,8 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
         id: true,
         practiceSessionId: true,
         questionIndex: true,
+        questionId: true,
+        question: { select: { authoredKey: true } },
         shown: true,
       },
     }),
@@ -121,7 +128,9 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
     ).map((s) => [s.id, s.plan]),
   );
 
-  return rows.map((r) => {
+  return rows.flatMap((r) => {
+    const may = usable(r, r.question, r.skill!.code);
+    if (!may.mark) return [];
     const key = r.diagnosticItem?.generatorKey ?? "";
     const g = isGeneratorKey(key) ? GENERATORS[key] : null;
     return {
@@ -137,13 +146,15 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
         category: r.category!,
         correct: r.isCorrect,
         notSure: r.notSure,
-        misconception: r.misconceptionCode,
-        couldShow: questionCouldShow(
-          plans.get(r.practiceSessionId),
-          r.questionIndex,
-          key,
-          (r.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
-        ),
+        misconception: may.mixUp ? r.misconceptionCode : null,
+        couldShow: may.mixUp
+          ? questionCouldShow(
+              plans.get(r.practiceSessionId),
+              r.questionIndex,
+              key,
+              (r.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
+            )
+          : [],
         multipleChoice: g?.type === "multiple_choice",
         at: r.answeredAt,
       } satisfies EvidenceAttempt,
