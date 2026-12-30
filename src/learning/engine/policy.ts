@@ -70,7 +70,7 @@ import {
   type EarlierState,
   type EngineAnswer,
   type EngineDecision,
-  type EngineEvent,
+  type EngineReply,
   type EngineOutcome,
   type EngineRequest,
   type Method,
@@ -137,7 +137,7 @@ export function newTrace(): Trace {
   return { steps: [], decisions: [], answers: [], phase: "starting", rung: null, elsewhere: [] };
 }
 
-type Gen<T> = Generator<EngineRequest, T, EngineEvent>;
+type Gen<T> = Generator<EngineRequest, T, EngineReply>;
 
 /** Options for one journey. */
 export type JourneyOptions = {
@@ -174,8 +174,24 @@ export type JourneyOptions = {
   windowUsed?: number;
 };
 
+/** No new question is left for a request: the journey ends with what `end` says (WP05 05B). */
+class NoQuestionLeft extends Error {
+  constructor(readonly end: () => EngineOutcome) {
+    super("no new question left");
+  }
+}
+
 /** The journey for one skill. `code` is the suspected mix-up (null if none was seen). */
-export function* journey(
+export function* journey(...args: Parameters<typeof wholeJourney>): Gen<EngineOutcome> {
+  try {
+    return yield* wholeJourney(...args);
+  } catch (e) {
+    if (e instanceof NoQuestionLeft) return e.end();
+    throw e;
+  }
+}
+
+function* wholeJourney(
   code: string | null,
   R: EngineRules,
   t: Trace,
@@ -297,6 +313,7 @@ export function* journey(
       helpAfterWrong: !!o.helpAfterWrong,
       ...(o.form && { form: o.form }),
     };
+    if (ev.type === "no-question" && whole) throw new NoQuestionLeft(noQuestionLeft);
     if (ev.type !== "ask") throw new Error(`expected an answer, got ${ev.type}`);
     const helped = !!(o.hintBefore || o.exampleBefore);
     t.answers.push({ ...ev.answer, day, purpose, helped });
@@ -612,7 +629,13 @@ export function* journey(
     const met = new Set([...t.answers.map((a) => a.form), ...metForms]);
     t.phase = "checking";
     const got: { a: EngineAnswer; i: number }[] = [];
-    for (let i = 0; i < T.questions; i++) got.push(yield* ask("transfer", "independent"));
+    try {
+      for (let i = 0; i < T.questions; i++) got.push(yield* ask("transfer", "independent"));
+    } catch (e) {
+      // Its own pool is used up: too few answers say nothing, and the memory checks still follow.
+      if (!(e instanceof NoQuestionLeft)) throw e;
+      if (!got.length) return notAvailable();
+    }
     const right = got.filter((g) => g.a.correct).length;
     const seen = got.filter((g) => code !== null && g.a.misconception === code).length;
     // Only answers in a form the child had not met in this journey (B: nor anywhere else) are transfer evidence.
@@ -624,7 +647,7 @@ export function* journey(
     const shown = unfamiliar < T.passRight ? null : freshRight >= T.passRight && seen === 0;
     transfer = { day, shown, unfamiliar, available: true };
     log(
-      `transfer check: ${right} of ${T.questions} right alone, ${freshRight} of ${unfamiliar} in a new form: ${shown === null ? "not enough evidence yet" : shown ? "shown" : "not shown"}`,
+      `transfer check: ${right} of ${got.length} right alone, ${freshRight} of ${unfamiliar} in a new form: ${shown === null ? "not enough evidence yet" : shown ? "shown" : "not shown"}`,
     );
     decide(
       shown === null
@@ -633,8 +656,48 @@ export function* journey(
           ? "transfer-shown"
           : "transfer-not-shown",
       got.map((g) => g.i),
-      `${freshRight} of ${unfamiliar} questions in a form not met before in this journey right alone (${right} of ${T.questions} in all${seen ? `; mix-up seen ${seen}` : ""}); not "can do it alone", not memory`,
+      `${freshRight} of ${unfamiliar} questions in a form not met before in this journey right alone (${right} of ${got.length} in all${seen ? `; mix-up seen ${seen}` : ""}); not "can do it alone", not memory`,
     );
+  };
+
+  /**
+   * The whole pool is used up (joined line only): nothing unrelated is asked instead and nothing is
+   * made up. The journey ends with "we don't know yet": never a request, never "can do it alone". A
+   * "can do it alone" that was already reached stays; only whether it lasts is not known.
+   */
+  const noQuestionLeft = (): EngineOutcome => {
+    log("no new question is left on this: it ends here, and we don't know yet");
+    notYetConfirmed = verifiedDay === null;
+    decide(
+      "not-yet-confirmed",
+      [],
+      verifiedDay === null ? B51_NOT_YET_NOTES.poolEmpty : B51_NOT_YET_NOTES.poolEmptyAfter,
+    );
+    return ending();
+  };
+  const ending = (): EngineOutcome => {
+    if (copyingNoticed) decide("copying-noticed", [], "follows the worked example; not yet alone");
+    t.phase = "finished";
+    const v44 = V ? { transfer, stepBacks, switchedEarly } : TR ? { transfer } : {};
+    return {
+      ...v44,
+      worked,
+      bEffect,
+      explanationsTried,
+      copyingNoticed,
+      lowestRung,
+      verifiedDay,
+      decisions,
+      laterChecks,
+      retaught,
+      practisedAgain,
+      revised,
+      referred,
+      notYetConfirmed,
+      insufficientRecentEvidence,
+      missedChecks,
+      lastTeachingDay: lastTeach,
+    };
   };
 
   // 0. Start.
@@ -1854,26 +1917,5 @@ export function* journey(
     }
   }
 
-  if (copyingNoticed) decide("copying-noticed", [], "follows the worked example; not yet alone");
-  t.phase = "finished";
-  const v44 = V ? { transfer, stepBacks, switchedEarly } : TR ? { transfer } : {};
-  return {
-    ...v44,
-    worked,
-    bEffect,
-    explanationsTried,
-    copyingNoticed,
-    lowestRung,
-    verifiedDay,
-    decisions,
-    laterChecks,
-    retaught,
-    practisedAgain,
-    revised,
-    referred,
-    notYetConfirmed,
-    insufficientRecentEvidence,
-    missedChecks,
-    lastTeachingDay: lastTeach,
-  };
+  return ending();
 }

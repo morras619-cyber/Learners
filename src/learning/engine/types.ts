@@ -110,6 +110,13 @@ export type EngineEvent =
    * (decision 2). It counts in the practice history only; it is never evidence. */
   | { type: "elsewhere"; day: number };
 
+/**
+ * What the engine can be told: an event, or (the test-only joined line, WP05 05B) that no new
+ * question is left to ask. Every other version refuses the second, and it is not an EngineEvent,
+ * so it is never stored.
+ */
+export type EngineReply = EngineEvent | { type: "no-question" };
+
 /** A conclusion the engine reached, with the answers it rests on (indexes into the answers,
  * in order of the "ask" events). Parents read these; nothing else may claim them. */
 export type DecisionKind =

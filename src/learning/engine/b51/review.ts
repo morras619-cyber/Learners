@@ -157,6 +157,10 @@ export const B51_NOT_YET_NOTES = {
   oneKind: "one kind of question not steady alone at the end; not yet confirmed",
   moreKinds: "more than one kind of question not steady alone at the end; not yet confirmed",
   noneLeft: "no new question left of a kind wrong on different days; not yet confirmed",
+  /** The test-only joined line: no new question of any kind is left. */
+  poolEmpty: "no new question left on this skill; not yet confirmed",
+  poolEmptyAfter:
+    "no new question left on this skill for a later check; not known whether it lasts",
 } as const;
 
 /** "v4.3-b51-kind" only: how the notes of its requests and of its change of teaching start. */

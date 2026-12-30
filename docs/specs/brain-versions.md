@@ -39,8 +39,18 @@ The joined line does not have these. Each needs its own review and approval firs
 - **The draft journeys** (other grades and topics). They run on v4.4 and v4.5 only.
 - **Reach.** The slice, and so each step on it, teaches only Grade 6 fractions journeys that start from a known mix-up.
 
-Also not built yet: an old mix-up that comes back after "can do it alone" reaching the wider checks and the parent's
-words (question 341).
+## Two more things only the joined line does (WP05 05B)
+
+- **An old mix-up that comes back** after "can do it alone" (question 341). The child's own answers after it, without
+  help, are read again, and the parent's update says it was seen again. It decides nothing: no new number, lesson or
+  request. A newer check passed alone settles an older sign. `b51/came-back.ts`.
+- **No new question left.** The journey ends with "we don't know yet". Nothing unrelated is asked instead, nobody is
+  asked to help because of it, and a "can do it alone" from before stays as it was. If only the unfamiliar questions of
+  the transfer check are used up, there is no transfer result and the later checks still follow.
+
+**Not joined to the app:** the real app does not yet pass answers from other work, or "no question left", to this line,
+because no real journey can use it. That is work for before it is ever switched on, with a language check of the new
+English and Afrikaans sentences.
 
 The repeated-kind numbers (two days, one question more) are a proposal for a teacher and the founder to judge
 (question 452). Tests here use made-up children: they show what the software does, never that children learn.

@@ -47,6 +47,9 @@ type Words = {
   next: Record<Intended, (name: string) => string>;
   changeTitle: string;
   change: Record<ChangeWord, (name: string) => string>;
+  /** The mix-up came back after "can do it alone" (question 341). */
+  backTitle: string;
+  back: (name: string, times: number) => string;
   requestTitle: string;
   /** `before`: the child did it alone earlier, so "not yet shown" would be untrue. */
   requestTried: (
@@ -109,6 +112,9 @@ const EN: Words = {
     went_back: (n) => `${n} gets fewer right without help than before the teaching began.`,
     "too-early-to-tell": () => "Too early to tell: not enough answers without help yet.",
   },
+  backTitle: "Seen again",
+  back: (n, times) =>
+    `Since ${n} did this without help, the same mix-up has shown ${times === 1 ? "once" : `${times} times`} more in work without help. So we don't say yet that it stays.`,
   requestTitle: "A request for help",
   requestTried: (n, tried, before, kinds) => {
     const now = kinds
@@ -159,6 +165,9 @@ const AF: Words = {
     went_back: (n) => `${n} kry minder reg sonder hulp as voordat die onderrig begin het.`,
     "too-early-to-tell": () => "Te vroeg om te sê: nog nie genoeg antwoorde sonder hulp nie.",
   },
+  backTitle: "Weer gesien",
+  back: (n, times) =>
+    `Sedert ${n} dit sonder hulp gedoen het, het dieselfde verwarring weer ${times === 1 ? "een keer" : `${times} keer`} gewys in werk sonder hulp. Daarom sê ons nog nie dat dit bly nie.`,
   requestTitle: "'n Versoek om hulp",
   requestTried: (n, tried, before, kinds) => {
     const now = kinds
@@ -242,6 +251,20 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `We don't know yet whether ${n} can do all of this without help. A kind of question went wrong on different days, and there are no new ones left to ask.`,
       next: "This part ends here for now. Ordinary practice can go on.",
     },
+    poolEmpty: {
+      decision: (n) =>
+        `We don't know yet whether ${n} can do this without help. There are no new questions left to ask on this.`,
+      status: (n) =>
+        `We don't know yet whether ${n} can do this without help. There are no new questions left to ask on this.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    poolEmptyAfter: {
+      decision: (n) =>
+        `${n} did this without help before. We don't know yet whether it stays: there are no new questions left to ask on this.`,
+      status: (n) =>
+        `${n} did this without help before. We don't know yet whether it stays: there are no new questions left to ask on this.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
   },
   af: {
     thin: {
@@ -300,6 +323,20 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `Ons weet nog nie of ${n} dit alles sonder hulp kan doen nie. 'n Soort vraag was op verskillende dae verkeerd, en daar is nie nuwe vrae van daardie soort oor nie.`,
       status: (n) =>
         `Ons weet nog nie of ${n} dit alles sonder hulp kan doen nie. 'n Soort vraag was op verskillende dae verkeerd, en daar is nie nuwe vrae van daardie soort oor nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmpty: {
+      decision: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is nie nuwe vrae hieroor oor om te vra nie.`,
+      status: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is nie nuwe vrae hieroor oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmptyAfter: {
+      decision: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar is nie nuwe vrae hieroor oor om te vra nie.`,
+      status: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar is nie nuwe vrae hieroor oor om te vra nie.`,
       next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
     },
   },

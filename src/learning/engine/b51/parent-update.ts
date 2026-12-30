@@ -47,6 +47,8 @@ export type ParentUpdateFacts = {
   requested: boolean;
   /** The child was shown to do it alone earlier in this journey (independent_confirmed). */
   confirmedBefore: boolean;
+  /** Question 341, the test-only joined line: how often the mix-up showed again (came-back.ts). */
+  cameBack?: number;
   /** "v4.3-b51-kind" only: the request is about one or more kinds of question (question 452). */
   kinds?: "one" | "more" | null;
   /** D3: closed because another journey on the skill asked for help. */
@@ -65,6 +67,8 @@ export type ParentUpdate = {
   did: { title: string; items: string[] };
   next: { title: string; planned: true; intended: Intended; text: string };
   change: { title: string; word: ChangeWord; text: string };
+  /** Only when the mix-up came back after "can do it alone" (question 341). */
+  back?: { title: string; text: string };
   request: { title: string; tried: string; ask: string; noRush: string } | null;
   /** OQ327: never true in slice 1 (no review outcome justifies it). */
   noActionLine: false;
@@ -152,6 +156,7 @@ export function parentUpdateOf(
     did: { title: w.didTitle, items: did.length ? did : [w.didNothingYet(f.name)] },
     next: { title: w.nextTitle, planned: true, intended, text: w.next[intended](f.name) },
     change: { title: w.changeTitle, word, text: w.change[word](f.name) },
+    ...(f.cameBack && { back: { title: w.backTitle, text: w.back(f.name, f.cameBack) } }),
     request:
       f.requested && !f.closedAtRequest
         ? {
