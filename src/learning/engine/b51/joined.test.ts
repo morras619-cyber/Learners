@@ -60,15 +60,16 @@ describe("what each version can do", () => {
   });
 
   it("the joined line is the slice plus the two steps with their own numbers, and nothing else", () => {
-    const { version, transfer, repeatedKind, ...rest } = ENGINE_RULES_V43_B51_JOINED;
+    const { version, transfer, repeatedKind, wholeDay, ...rest } = ENGINE_RULES_V43_B51_JOINED;
     const { version: old, ...slice } = ENGINE_RULES_V43_B51;
     expect([version, old]).toEqual(["v4.3-b51-joined", "v4.3-b51"]);
     expect(rest).toStrictEqual(slice);
     expect(transfer).toBe(ENGINE_RULES_V43_B51_TRANSFER.transfer);
+    expect(wholeDay).toBe(true);
     expect(repeatedKind).toBe(ENGINE_RULES_V43_B51_KIND.repeatedKind);
   });
 
-  it("no pack lists the joined line, and nothing but this test imports it", () => {
+  it("no pack lists the joined line, and only tests import it", () => {
     for (const p of PACKS)
       expect(p.ruleVersions.map((r) => r.version)).not.toContain(
         ENGINE_RULES_V43_B51_JOINED.version,
@@ -81,9 +82,9 @@ describe("what each version can do", () => {
         .map((f) => join(d, f)),
     );
     expect(files.length).toBeGreaterThan(500);
-    expect(files.filter((f) => /b51\/joined"|\.\/joined"/.test(readFileSync(f, "utf8")))).toEqual([
-      "src/learning/engine/b51/joined.test.ts",
-    ]);
+    const importers = files.filter((f) => /b51\/joined"|\.\/joined"/.test(readFileSync(f, "utf8")));
+    expect(importers).toContain("src/learning/engine/b51/joined.test.ts");
+    expect(importers.filter((f) => !f.endsWith(".test.ts"))).toEqual([]);
   });
 });
 
@@ -148,6 +149,11 @@ function run(n: number, rules: typeof SLICE, inTransfer: Transfer = "guess") {
   const r = drive("MIX", rules, respond, 50_000, { transferForms: ["new-kind"] });
   return { ...r, kinds: r.trace.decisions.map((d) => d.kind) };
 }
+/** Each step on its own, with the joined line's two corrections (whole-day.test.ts). */
+const [SLICE_W, TRANSFER_W, KIND_W] = [SLICE, TRANSFER, KIND].map((r) => ({
+  ...r,
+  wholeDay: true as const,
+}));
 type Run = ReturnType<typeof run>;
 const isTransfer = (k: string) => k.startsWith("transfer-");
 /** Every decision but the transfer check's own. */
@@ -167,10 +173,10 @@ describe("1,500 made-up children on the joined line", () => {
     let requests = 0;
     for (const n of CHILDREN) {
       const joined = run(n, JOINED);
-      const kind = run(n, KIND);
+      const kind = run(n, KIND_W);
       // Until "can do it alone", the joined line is the repeated-kind rule alone.
       expect(upToAble(joined), `child ${n}`).toEqual(upToAble(kind));
-      if (kind.trace.answers.length !== run(n, SLICE).trace.answers.length) differ++;
+      if (kind.trace.answers.length !== run(n, SLICE_W).trace.answers.length) differ++;
       if (!joined.trace.answers.some((a) => a.purpose === "transfer")) continue;
       checked++;
       // Right or wrong in the transfer check, every other decision is the same: it opens no kind,
@@ -193,10 +199,10 @@ describe("1,500 made-up children on the joined line", () => {
   it("a child with no repeated kind meets the transfer step alone, exactly", () => {
     let same = 0;
     for (const n of CHILDREN) {
-      const kind = run(n, KIND);
-      const slice = run(n, SLICE);
+      const kind = run(n, KIND_W);
+      const slice = run(n, SLICE_W);
       if (JSON.stringify(kind.trace) !== JSON.stringify(slice.trace)) continue;
-      const [a, b] = [run(n, JOINED), run(n, TRANSFER)];
+      const [a, b] = [run(n, JOINED), run(n, TRANSFER_W)];
       expect(a.trace, `child ${n}`).toEqual(b.trace);
       expect(a.outcome, `child ${n}`).toEqual(b.outcome);
       same++;

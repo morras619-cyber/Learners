@@ -1,11 +1,14 @@
 /**
  * WP05 05A (issues #90 and #51): the ONE future line of the Brain, for testing only. It joins the
  * two switched-off steps built on the reviewed slice: the transfer check (question 357) and the
- * proposed repeated-kind rule (question 452, not approved). Nothing else.
+ * proposed repeated-kind rule (question 452, not approved). It also carries the two corrections to
+ * "can do it alone" approved for the new Brain only (issue #91, questions 334 and 339): a wrong
+ * answer given on the day of the decision is never missed, and only a right answer shows a second
+ * day or a second kind of question. Nothing else.
  *
  * It cannot reach a child. No subject pack lists it, no setting chooses it, and config still
- * refuses B51_TRANSFER together with B51_REPEATED_KIND. Only the tests beside this file run it,
- * with made-up children (joined.test.ts, which also checks that nothing else imports it).
+ * refuses B51_TRANSFER together with B51_REPEATED_KIND. Only tests run it, with made-up
+ * children (joined.test.ts, which also checks that nothing else imports it; whole-day.test.ts).
  *
  * NOT part of it, because each is still held: a journey on a skill without a named mix-up and the
  * step back inside a journey (both need v4.4's `reteach`), and teaching again on the same day
@@ -23,4 +26,5 @@ export const ENGINE_RULES_V43_B51_JOINED: EngineRulesB51 = {
   version: "v4.3-b51-joined",
   transfer: ENGINE_RULES_V43_B51_TRANSFER.transfer,
   repeatedKind: ENGINE_RULES_V43_B51_KIND.repeatedKind,
+  wholeDay: true,
 };

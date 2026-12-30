@@ -42,6 +42,10 @@ export type EngineRulesB51 = EngineRules & {
   transfer?: ReteachRules["transfer"];
   /** "v4.3-b51-kind" only (question 452; PROPOSED): one kind of question wrong again and again. */
   repeatedKind?: RepeatedKindRules;
+  /** "v4.3-b51-joined" only (questions 334 and 339; approved for the new Brain, issue #91): "can
+   * do it alone" looks at every answer alone up to the moment it is decided, and only right
+   * answers show a second day or a second kind of question. No number. */
+  wholeDay?: true;
 };
 
 /** The numbers of the repeated-kind rule (b51/repeated-kind.ts). */
@@ -114,6 +118,10 @@ export const transferOf = (R: EngineRules): ReteachRules["transfer"] | null =>
 /** The slice's flags of a rules version ("v4.3-b51"), or null for every other version. */
 export const b51Of = (R: EngineRules): B51Rules | null =>
   (R as Partial<EngineRulesB51>).b51 ?? null;
+
+/** Whether "can do it alone" reads the whole decision day (questions 334, 339). */
+export const wholeDayOf = (R: EngineRules): boolean =>
+  (R as Partial<EngineRulesB51>).wholeDay === true;
 
 /** The repeated-kind rule of a rules version ("v4.3-b51-kind"), or null for every other version. */
 export const repeatedKindOf = (R: EngineRules): RepeatedKindRules | null =>

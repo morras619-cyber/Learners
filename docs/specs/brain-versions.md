@@ -13,6 +13,10 @@ replays with the rules it started with. `src/learning/engine/b51/joined.test.ts`
 | `v4.3-b51-kind`     | Yes             | No             | Yes                      | No              | No                |
 | `v4.3-b51-joined`   | Yes             | Yes            | Yes                      | No              | No                |
 
+The joined line alone also has two corrections approved for the new Brain (issue #91, questions 334 and 339): "can do
+it alone" reads every answer given alone up to the moment it is decided, and only a right answer shows a second day or
+a second kind of question. The older versions keep their own behaviour, so their journeys replay exactly.
+
 ## Who can meet each one
 
 | Version             | Setting                           | Today                                                         |
@@ -33,6 +37,9 @@ The joined line does not have these. Each needs its own review and approval firs
 - **Teaching again on the same day.** Built on v4.4 only. The slice keeps one practice a day.
 - **The draft journeys** (other grades and topics). They run on v4.4 and v4.5 only.
 - **Reach.** The slice, and so each step on it, teaches only Grade 6 fractions journeys that start from a known mix-up.
+
+Also not built yet: an old mix-up that comes back after "can do it alone" reaching the wider checks and the parent's
+words (question 341).
 
 The repeated-kind numbers (two days, one question more) are a proposal for a teacher and the founder to judge
 (question 452). Tests here use made-up children: they show what the software does, never that children learn.

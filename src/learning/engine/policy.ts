@@ -50,7 +50,7 @@
  */
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
-import { b51Of, repeatedKindOf, transferOf } from "./b51/rules";
+import { b51Of, repeatedKindOf, transferOf, wholeDayOf } from "./b51/rules";
 import { missesOf, repeatedKinds } from "./b51/repeated-kind";
 import { sufficient as enoughEvidence } from "./b51/choose";
 import {
@@ -192,6 +192,8 @@ export function* journey(
   const TR = transferOf(R);
   /** Question 452 (PROPOSED; "v4.3-b51-kind" only): the repeated-kind rule; null: none. */
   const K = repeatedKindOf(R);
+  /** Questions 334 and 339 ("v4.3-b51-joined" only). */
+  const whole = wholeDayOf(R);
   /** K: the kinds already taught once with a worked example of that kind (never a loop). */
   const kindsTaught = new Set<string>();
   const band: Band = opts.band ?? "intermediate";
@@ -864,6 +866,8 @@ export function* journey(
     let blockStart = 0;
     let need: number = R.verify.firstBlock;
     let extending = 0;
+    /** `whole` only: how many answers the block had when its one slip was forgiven. */
+    let firstPart: number | null = null;
     let checkDays = 0;
     const startLearn = learn;
     let startDay = day;
@@ -1031,6 +1035,7 @@ export function* journey(
       blockStart = checks.length;
       need += R.verify.growBy;
       extending = 0;
+      firstPart = null;
     };
     /**
      * The kind was wrong again. First a worked example of that kind. Wrong again: the explanation
@@ -1227,19 +1232,24 @@ export function* journey(
             if (g.a.form === form && !g.a.correct) wrongKind = form;
           }
         }
-        const size = need + extending;
-        if (!held && !wrongKind && checks.length - blockStart >= size) {
-          const block = checks.slice(blockStart, blockStart + size);
+        const wanted = (firstPart ?? need) + extending;
+        if (!held && !wrongKind && checks.length - blockStart >= wanted) {
+          // Question 334: the answers come two a day, so the last day can hold one more than the
+          // block needs. It was given before this decision, so it is read too.
+          const block = checks.slice(blockStart, whole ? undefined : blockStart + wanted);
+          const size = block.length;
+          // Question 339: a wrong answer never shows the second day or the second kind.
+          const shows = whole ? block.filter((c) => c.a.correct) : block;
           const wrong = block.filter((c) => !c.a.correct);
           const mixUp = block.some((c) => code !== null && c.a.misconception === code);
           const spread =
-            new Set(block.map((c) => c.day)).size >= R.verify.minDays &&
-            new Set(block.map((c) => c.a.form)).size >= R.verify.minForms &&
+            new Set(shows.map((c) => c.day)).size >= R.verify.minDays &&
+            new Set(shows.map((c) => c.a.form)).size >= R.verify.minForms &&
             block.some((c) => c.a.category === "application" && c.a.correct);
           const slipThenClean =
             extending > 0 &&
-            block.slice(0, need).filter((c) => !c.a.correct).length === 1 &&
-            block.slice(need).every((c) => c.a.correct);
+            block.slice(0, firstPart ?? need).filter((c) => !c.a.correct).length === 1 &&
+            block.slice(firstPart ?? need).every((c) => c.a.correct);
           const ok = !mixUp && spread && (wrong.length === 0 || slipThenClean);
           log(
             `check block of ${size} answers alone: ${size - wrong.length} right: ${ok ? "verified" : "not yet"}`,
@@ -1254,11 +1264,13 @@ export function* journey(
             return "verified";
           } else if (extending === 0 && wrong.length === 1 && !mixUp && !wrong[0].a.notSure) {
             extending = R.verify.extendBy;
+            if (whole) firstPart = size;
             log(`one careless slip: ${extending} more fresh answers, all must be right`);
           } else {
             blockStart = checks.length;
             need += R.verify.growBy;
             extending = 0;
+            firstPart = null;
           }
         }
         if (held && waiting) {
