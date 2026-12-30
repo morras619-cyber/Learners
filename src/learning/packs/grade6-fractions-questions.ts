@@ -36,7 +36,11 @@ import { generateAny, isAnyGeneratorKey, revealsOf } from "@/diagnosis/registry"
 import type { Messages } from "@/i18n";
 import { seededRng } from "@/practice/numbers";
 import type { EngineAnswer, EngineRequest, Purpose } from "@/learning/engine/types";
-import type { CheckKinds, PackQuestionKind } from "@/learning/engine/pack";
+import {
+  NoFreshQuestionError,
+  type CheckKinds,
+  type PackQuestionKind,
+} from "@/learning/engine/pack";
 import { mixUpKinds } from "./grade6-fractions";
 
 type Ask = Extract<EngineRequest, { type: "ask" }>;
@@ -153,7 +157,9 @@ export function chooseQuestion(input: {
       };
     }
   }
-  throw new Error(`no fresh question for ${code ?? "the skill"} (${input.request.kind})`);
+  throw new NoFreshQuestionError(
+    `no fresh question for ${code ?? "the skill"} (${input.request.kind})`,
+  );
 }
 
 /**

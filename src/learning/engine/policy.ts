@@ -1401,21 +1401,24 @@ function* wholeJourney(
           const shows = whole ? block.filter((c) => c.a.correct) : block;
           const wrong = block.filter((c) => !c.a.correct);
           const mixUp = block.some((c) => code !== null && c.a.misconception === code);
-          const spread =
-            new Set(shows.map((c) => c.day)).size >= R.verify.minDays &&
-            new Set(shows.map((c) => c.a.form)).size >= R.verify.minForms;
+          const onDays = new Set(shows.map((c) => c.day)).size >= R.verify.minDays;
+          const spread = onDays && new Set(shows.map((c) => c.a.form)).size >= R.verify.minForms;
           const story = block.some((c) => c.a.category === "application" && c.a.correct);
           const slipThenClean =
             extending > 0 &&
             block.slice(0, firstPart ?? need).filter((c) => !c.a.correct).length === 1 &&
             block.slice(firstPart ?? need).every((c) => c.a.correct);
-          const clean = !mixUp && spread && (wrong.length === 0 || slipThenClean);
+          const allRight = !mixUp && (wrong.length === 0 || slipThenClean);
+          const clean = allRight && spread;
+          // No story question is left, so "can do it alone" can no longer be shown. It ends once
+          // the rest is shown, even with one kind of question only: when just one other kind is
+          // left, waiting for a second kind would ask a child who is always right for weeks.
+          const onlyStoryMissing = storiesGone && allRight && onDays;
           const ok = clean && story;
           log(
             `check block of ${size} answers alone: ${size - wrong.length} right: ${ok ? "verified" : "not yet"}`,
           );
-          if ((ok || (clean && storiesGone)) && K && repeatedKinds(t.answers, K).length)
-            held = block;
+          if ((ok || onlyStoryMissing) && K && repeatedKinds(t.answers, K).length) held = block;
           else if (ok) {
             decide(
               "independent-confirmed",
@@ -1423,7 +1426,7 @@ function* wholeJourney(
               `${size - wrong.length} of ${size} new questions right alone, on ${new Set(block.map((c) => c.day)).size} days, with a story question`,
             );
             return "verified";
-          } else if (clean && storiesGone) {
+          } else if (onlyStoryMissing) {
             return endWithoutStory(block);
           } else if (extending === 0 && wrong.length === 1 && !mixUp && !wrong[0].a.notSure) {
             extending = R.verify.extendBy;

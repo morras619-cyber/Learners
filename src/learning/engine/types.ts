@@ -117,7 +117,7 @@ export type EngineEvent =
  * What the engine can be told: an event, or, on the test-only joined line (WP05), that no new
  * question is left for this request (none of the kind it names, or, if it names none, none at
  * all), or what the child did elsewhere while a sitting was open. Every other version refuses
- * these, and they are not EngineEvents, so they are never stored.
+ * these, so the store can only keep them for a journey on that line.
  */
 export type EngineReply =
   | EngineEvent

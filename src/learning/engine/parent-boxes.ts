@@ -164,6 +164,7 @@ export async function parentJourneyBoxes(
       closedAtRequest: r.closedReason === "closed_at_request",
       before: r.observed ? { answers: r.observed.answers, right: r.observed.right } : null,
       answers: r.answers,
+      ...(r.b51.cameBack && { cameBack: r.b51.cameBack }),
     });
     return { ...box, b51: true as const, update };
   };

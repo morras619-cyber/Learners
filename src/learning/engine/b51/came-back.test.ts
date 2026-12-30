@@ -551,6 +551,30 @@ describe("no new question is left", () => {
     expect(say(2, "af")).toContain("weer 2 keer gewys in werk sonder hulp");
   });
 
+  it.each(["one", "two"] as const)(
+    "no story question and %s other kind(s) left: it ends within days, not after weeks",
+    (kinds) => {
+      let n = 0;
+      const base = child((q) => (q.kind === "application" ? null : "right"));
+      const r = drive<EngineReply>(
+        "MIX",
+        JOINED,
+        (q) => {
+          const got = base(q);
+          if (got.type !== "ask") return got;
+          const form = kinds === "one" ? "only" : `f${++n % 2}`;
+          return { ...got, answer: { ...got.answer, form } };
+        },
+        20_000,
+        OPTS,
+      );
+      expect(r.trace.decisions.at(-1)!.note).toBe(B51_NOT_YET_NOTES.noStory);
+      expect(r.trace.answers.length).toBeLessThan(30);
+      expect(r.trace.decisions.map((d) => d.kind)).not.toContain("independent-confirmed");
+      expect(r.trace.decisions.map((d) => d.kind)).not.toContain("parent-suggested");
+    },
+  );
+
   it("every other version refuses it: a stored journey can never hold it", () => {
     for (const R of [
       ENGINE_RULES,

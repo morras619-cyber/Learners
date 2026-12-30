@@ -33,12 +33,13 @@ import { checkupMixUps, checkupSkillGap, type CheckupSkillGap } from "@/diagnosi
 import { lessonFor, topicContent } from "@/diagnosis/checkup";
 import { RULES } from "@/diagnosis/evidence";
 import type { EngineRules } from "./rules";
+import { cameBack } from "./b51/came-back";
 import { b51Of, transferOf } from "./b51/rules";
 import { EXPLANATION_A, EXPLANATION_B } from "./b51/strategies";
 import { bandOf, sameDayOf } from "./same-day-rules";
 import type { SubjectPack } from "./pack";
 import { replay, type Position } from "./replay";
-import type { DecisionKind, EngineEvent } from "./types";
+import type { DecisionKind, EngineReply } from "./types";
 import type { JourneyOptions, Trace } from "./policy";
 import { SITTING_CLOSED_AT_REQUEST } from "./own-work";
 
@@ -53,6 +54,8 @@ const Answer = z.object({
   form: z.string().max(80),
   category: z.string().max(40),
 });
+const metForms = z.array(z.string().max(80)).max(50);
+const practisedOn = z.array(z.number().int().min(0).max(100_000)).max(2_000);
 /** One stored event: an engine event, plus (for answers) the id of the app's answer record. */
 export const StoredEvent = z.discriminatedUnion("type", [
   z.object({
@@ -62,10 +65,23 @@ export const StoredEvent = z.discriminatedUnion("type", [
     // Written by the server only.
     earlier: z.enum(["open", "reassess", "reassessed", "unavailable"]).optional(),
     // "v4.3-b51-transfer" only: the transfer kinds the child had met by then (types.ts).
-    metForms: z.array(z.string().max(80)).max(50).optional(),
+    metForms: metForms.optional(),
+    // The test-only joined line (WP05 05D): days with work on this skill elsewhere (types.ts).
+    practisedOn: practisedOn.optional(),
   }),
   z.object({ type: z.literal("session") }),
-  z.object({ type: z.literal("ask"), answer: Answer, attemptId: z.uuid().optional() }),
+  z.object({
+    type: z.literal("ask"),
+    answer: Answer,
+    attemptId: z.uuid().optional(),
+    // The joined line only: what the child did elsewhere while this sitting was open.
+    meanwhile: z
+      .object({ metForms: metForms.optional(), practisedOn: practisedOn.optional() })
+      .optional(),
+  }),
+  // The joined line only: no new question was left for the engine's request. Every other version
+  // refuses it when it is replayed, so nothing is saved.
+  z.object({ type: z.literal("no-question") }),
   z.object({ type: z.literal("help-again"), correct: z.boolean() }),
   // Practice on this skill in another journey (v4.3, decision 2): practice history only, never
   // evidence. Added by the store, never by a child's device.
@@ -491,11 +507,15 @@ function observedToday(rules: EngineRules, e: CheckupSkillGap["evidence"]) {
 const GAP_STATES: readonly Observed["state"][] = ["needs_help", "still_learning"];
 
 /** The engine's events of a stored record: store-only events (review, closing) left out. */
-export const engineEventsOf = (events: readonly StoredRecord[]): EngineEvent[] =>
-  events.flatMap((e): EngineEvent[] =>
+export const engineEventsOf = (events: readonly StoredRecord[]): EngineReply[] =>
+  events.flatMap((e): EngineReply[] =>
     e.type === "review" || e.type === "closing" || e.type === "closed"
       ? []
-      : [e.type === "ask" ? { type: "ask", answer: e.answer } : e],
+      : [
+          e.type === "ask"
+            ? { type: "ask", answer: e.answer, ...(e.meanwhile && { meanwhile: e.meanwhile }) }
+            : e,
+        ],
   );
 
 /** The calendar date of a journey day. */
@@ -1253,12 +1273,15 @@ export async function parentJourneys(db: Db, parentId: string, childId: string) 
     const pack = packByKey(r.packKey);
     const R = pack && rulesOf(pack, r.rulesVersion);
     const b51 = R && b51Of(R)?.parentUpdate && pos;
+    // Question 341, the joined line only (0 on every other): from this journey's own answers.
+    const back = b51 ? cameBack(R, r.mixUp, pos.trace) : 0;
     return {
       ...(b51 && {
         b51: {
           skillId: r.skillId,
           reviews: pos.trace.reviews ?? [],
           next: pos.next,
+          ...(back && { cameBack: back }),
         },
       }),
       id: r.id,

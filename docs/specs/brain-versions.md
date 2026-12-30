@@ -59,17 +59,23 @@ The joined line does not have these. Each needs its own review and approval firs
 
 - **Practice that never happened is not told, and "explanation B helped" needs B to stand alone.** An extra practice
   with no question left counts for nothing. Practice elsewhere during explanation B's round means B is not credited.
-- **No new story question left:** once everything else is shown, it ends there with "we don't know yet", and the parent
-  reads that reason. "Can do it alone" still needs a story question.
+- **No new story question left:** kinds the child missed on two days are asked again first. Then it ends with "we don't
+  know yet", and the parent reads that reason, with what the child showed before. That holds even when only one
+  other kind of question is left; otherwise a child who is always right would be asked for weeks. "Can do it alone" still needs a story question.
 
 The same safety tests (requests, breaks, failed explanations, the earlier idea first) run on this line and on the first
 slice: `b51/policy-corrections`, `b51/policy-second-review` and `b51/earlier-first`.
 
 Homework done on paper is not known to the app, so it cannot count for either.
 
-**Not joined to the app:** the real app does not yet pass answers from other work, or "no question left", to this line,
-because no real journey can use it. That is work for before it is ever switched on, with a language check of the new
-English and Afrikaans sentences.
+**What the app gives this line** (`b51/joined-app.db.test.ts`, real sittings in a test database): with each visit and
+answer, the work done elsewhere since; when no question is left, that fact, instead of an error; and to the parent's
+page, a mix-up that came back. A named kind of question is never replaced by another kind. Every other version keeps
+what it did. A mix-up shown in other work (a check-up, a test) is not yet read for "came back". If a question is
+withdrawn while it waits for an answer and nothing can replace it, that sitting still cannot go on, as in every version.
+
+**Still out of reach:** no setting chooses this line and no pack lists it. Before it is ever switched on it also needs a
+language check of the new English and Afrikaans sentences.
 
 The repeated-kind numbers (two days, one question more) are a proposal for a teacher and the founder to judge
 (question 452). Tests here use made-up children: they show what the software does, never that children learn.

@@ -61,16 +61,17 @@ import {
 } from "@/diagnosis/checkup";
 import { checkupMixUps } from "@/diagnosis/report";
 import { packByKey } from "@/learning/packs";
-import type { PackQuestion, SubjectPack } from "./pack";
+import { NoFreshQuestionError, type PackQuestion, type SubjectPack } from "./pack";
 import type { Position } from "./replay";
-import type { Purpose, Support, EngineOutcome } from "./types";
+import type { EngineRequest, EngineOutcome, Purpose, Support } from "./types";
 import { chooseWithReuse, seedOf, visitToday } from "./sitting-rules";
 import { sameDayOf } from "./same-day-rules";
 import { earlierOnVisit } from "./b51/earlier-first";
 import { practiceStopped } from "./b51/practice-stop";
 import { servesTeaching } from "./b51/purpose";
 import { ownWork, teachingShownIn } from "./own-work";
-import { b51Of } from "./b51/rules";
+import { exposureOf, newSince, type Exposure } from "./b51/exposure";
+import { b51Of, wholeDayOf } from "./b51/rules";
 import { metFormsOnVisit, withoutTransfer } from "./b51/transfer";
 import { ENGINE_RULES } from "./rules";
 import { questionsLeftToday, sittingFitsToday } from "./daily-limit";
@@ -497,7 +498,14 @@ async function sittingState(db: Db, learnerId: string, row: JourneyRow, now: Dat
 async function today(
   db: Pick<
     Db,
-    "practiceSession" | "attempt" | "learnerProfile" | "diagnosticSkill" | "skillLesson"
+    | "practiceSession"
+    | "attempt"
+    | "learnerProfile"
+    | "diagnosticSkill"
+    | "skillLesson"
+    | "practiceTestAnswer"
+    | "diagnosticItem"
+    | "question"
   >,
   learnerId: string,
   row: JourneyRow,
@@ -529,7 +537,9 @@ async function today(
   const visit = b51Of(rules)
     ? {
         ...(await earlierOnVisit(db, learnerId, row.skillId, now)),
-        ...(await metFormsOnVisit(db, learnerId, opts.transferForms ?? [])),
+        ...(wholeDayOf(rules)
+          ? await outsideWork(db, learnerId, row, opts.transferForms, now)
+          : await metFormsOnVisit(db, learnerId, opts.transferForms ?? [])),
       }
     : {};
   const v = { ...visitToday(row.mixUp, rules, events, opts, day, visit), visit };
@@ -560,6 +570,16 @@ async function today(
   }
   return v;
 }
+
+/** The joined line only (WP05 05D): what this child did with the skill outside the journey. */
+const outsideWork = (
+  db: Parameters<typeof exposureOf>[0],
+  learnerId: string,
+  row: JourneyRow,
+  transferForms: readonly string[] | undefined,
+  now: Date,
+): Promise<Exposure> =>
+  exposureOf(db, learnerId, row, transferForms ?? [], (at) => dayOf(row.startedOn, at), now);
 
 /** The unfinished sitting of a journey, if any (the child's own). */
 async function openSitting(db: Pick<Db, "practiceSession">, learnerId: string, row: JourneyRow) {
@@ -820,6 +840,37 @@ function choose(
 }
 
 /**
+ * The question for the engine's request, or null when no new one is left for it. Null happens on
+ * the joined line only (WP05 05B): the engine is then told so, and the child never sees an error.
+ * There, a request that names one kind of question never gets another kind in its place. Every
+ * other version keeps what it did.
+ */
+function chooseFor(
+  ctx: Ctx,
+  plan: JPlan,
+  req: Pick<Extract<EngineRequest, { type: "ask" }>, "kind" | "purpose" | "form">,
+  salt: string,
+): (PackQuestion & { repeat: boolean }) | null {
+  const whole = wholeDayOf(engineOf(ctx.row).rules);
+  const form = req.form ?? (req.kind === "same-as-example" ? plan.example?.form : undefined);
+  if (whole && !form && req.kind === "same-as-example") return null; // no example was left either
+  try {
+    const chosen = choose(
+      ctx,
+      plan,
+      // "v4.3-b51-kind" (question 452): the engine may name the kind of question.
+      { kind: req.form ? "same-as-example" : req.kind, purpose: req.purpose },
+      salt,
+      form,
+    );
+    return whole && req.form && chosen.form !== req.form ? null : chosen;
+  } catch (e) {
+    if (whole && e instanceof NoFreshQuestionError) return null;
+    throw e;
+  }
+}
+
+/**
  * After the journey's events changed: do what the engine asks next, within the sitting. A
  * guided-practice session starts at once; a lesson waits for the child to read it; a question is
  * chosen and waits for the answer; a wait for a visit (or the end of the journey) ends the
@@ -886,16 +937,18 @@ async function advance(
       plan.support = req.support;
       plan.example = undefined;
       if (req.support === "example") {
-        const ex = choose(
+        const ex = chooseFor(
           ctx,
           plan,
-          { kind: req.form ? "same-as-example" : "new", purpose: "practice" },
+          { kind: "new", purpose: "practice", form: req.form },
           `example:${pos.eventCount}`,
-          req.form,
         );
-        recordFor(ctx, ex); // a form the app can show
-        plan.example = { form: ex.form, key: ex.key, q: dxOf(ex) };
-        plan.shownKeys.push({ form: ex.form, key: ex.key });
+        // Null (the joined line only): no new example is left, so none is shown.
+        if (ex) {
+          recordFor(ctx, ex); // a form the app can show
+          plan.example = { form: ex.form, key: ex.key, q: dxOf(ex) };
+          plan.shownKeys.push({ form: ex.form, key: ex.key });
+        }
       }
       pos = await appendEventsIn(
         tx,
@@ -911,14 +964,19 @@ async function advance(
       continue;
     }
     if (req.type === "ask") {
-      const chosen = choose(
-        ctx,
-        plan,
-        // "v4.3-b51-kind" (question 452): the engine may name the kind of question.
-        { kind: req.form ? "same-as-example" : req.kind, purpose: req.purpose },
-        `ask:${pos.trace.answers.length}`,
-        req.form ?? (req.kind === "same-as-example" ? plan.example?.form : undefined),
-      );
+      const chosen = chooseFor(ctx, plan, req, `ask:${pos.trace.answers.length}`);
+      if (!chosen) {
+        pos = await appendEventsIn(
+          tx,
+          ctx.learnerId,
+          ctx.row.id,
+          pos.eventCount,
+          [{ type: "no-question" }],
+          now,
+          { requireAttemptIds: true },
+        );
+        continue;
+      }
       plan.items.push({
         ...recordFor(ctx, chosen),
         category: chosen.category,
@@ -1162,6 +1220,9 @@ async function completeSitting(tx: Tx, ctx: Ctx, sessionId: string, plan: JPlan,
   plan.support = undefined;
   plan.example = undefined;
   await writePlan(tx, sessionId, plan, { completedAt: now });
+  // The joined line only: no question was left at all, so there was nothing to do or to reward.
+  if (!plan.items.length && !plan.scene && wholeDayOf(engineOf(ctx.row).rules))
+    return { finished: true };
   const xp = await awardXp(
     tx,
     ctx.learnerId,
@@ -1189,12 +1250,18 @@ async function nextExtra(
     plan.end = "visit";
     return completeSitting(tx, ctx, sessionId, plan, now);
   }
-  const chosen = choose(
+  const chosen = chooseFor(
     ctx,
     plan,
     { kind: "new", purpose: "extra-practice" },
     `extra:${sessionId}:${plan.items.length}`,
   );
+  if (!chosen) {
+    // The joined line only. Nothing at all to ask: it never starts (startExtraPractice).
+    if (!plan.items.length) throw new NoFreshQuestionError("no question left for extra practice");
+    plan.end = "visit";
+    return completeSitting(tx, ctx, sessionId, plan, now);
+  }
   plan.items.push({
     ...recordFor(ctx, chosen),
     category: chosen.category,
@@ -1281,6 +1348,8 @@ export async function startExtraPractice(
     return { ok: true, sessionId };
   } catch (e) {
     if (changedMeanwhile(e)) return { ok: false, reason: "not_available" };
+    if (wholeDayOf(engineOf(row).rules) && e instanceof NoFreshQuestionError)
+      return { ok: false, reason: "not_available" };
     throw e;
   }
 }
@@ -1335,16 +1404,14 @@ async function keepCurrentVisible(
       const ctx = await contextFor(tx, learner, row, content, s.id, new Date());
       const without = { ...plan, items: plan.items.slice(0, index) };
       for (let n = 0; n < 5; n++) {
-        let chosen: PackQuestion & { repeat: boolean };
+        let chosen: (PackQuestion & { repeat: boolean }) | null;
         let record: ReturnType<typeof recordFor>;
         try {
-          chosen = choose(
-            ctx,
-            without,
-            { kind: next.kind, purpose: next.purpose },
-            `ask:${positionOf(row).trace.answers.length}:retired:${n}`,
-            next.kind === "same-as-example" ? plan.example?.form : undefined,
-          );
+          const salt = `ask:${positionOf(row).trace.answers.length}:retired:${n}`;
+          // The joined line alone keeps to a kind the engine named; the others as before.
+          const named = wholeDayOf(engineOf(row).rules) ? next.form : undefined;
+          chosen = chooseFor(ctx, without, { ...next, form: named }, salt);
+          if (!chosen) break;
           record = recordFor(ctx, chosen);
         } catch (e) {
           if (e instanceof SittingError) continue;
@@ -1463,6 +1530,15 @@ export async function submitJourneyAnswer(
 
   try {
     const result = await db.$transaction(async (tx) => {
+      const { rules, opts } = engineOf(row);
+      // The joined line only, read before this answer is saved: work done elsewhere since.
+      const meanwhile =
+        !plan.extra && wholeDayOf(rules)
+          ? newSince(
+              positionOf(row).events,
+              await outsideWork(tx, learner.id, row, opts.transferForms, now),
+            )
+          : null;
       const attempt = await tx.attempt.create({
         data: {
           practiceSessionId: s.id,
@@ -1525,7 +1601,7 @@ export async function submitJourneyAnswer(
         learner.id,
         row.id,
         row.eventCount,
-        [{ type: "ask", answer, attemptId: attempt.id }],
+        [{ type: "ask", answer, attemptId: attempt.id, ...(meanwhile && { meanwhile }) }],
         now,
         { requireAttemptIds: true },
       );

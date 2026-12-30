@@ -11,8 +11,9 @@
  * it: not the rest of the topic. Story problems have one objective shared by several skills, so
  * ordinary practice of those is not counted for any one skill (open question 577).
  *
- * Reads only, always scoped by the child's own id. Not joined to the app: no stored journey can
- * have this line. The sitting under way is included, so practice between two of its questions is seen.
+ * Reads only, always scoped by the child's own id. The sitting code writes it into the journey's
+ * record, on this line only. The sitting under way is included, so practice between two of its
+ * questions is seen.
  */
 import type { Db } from "@/db/client";
 import type { VisitFacts } from "../types";
@@ -30,6 +31,23 @@ const OTHER_KINDS: ReadonlySet<string> = new Set([
 ]);
 
 export type Exposure = Pick<VisitFacts, "metForms" | "practisedOn">;
+
+/** What the journey's record does not say yet (null: nothing new), so nothing is kept twice. */
+export function newSince(
+  events: readonly ({ type: string } & Exposure & { meanwhile?: Exposure })[],
+  all: Exposure,
+): Exposure | null {
+  const known = events.flatMap((e) => [e, ...(e.meanwhile ? [e.meanwhile] : [])]);
+  const forms = new Set(known.flatMap((e) => e.metForms ?? []));
+  const days = new Set(known.flatMap((e) => e.practisedOn ?? []));
+  const metForms = all.metForms?.filter((f) => !forms.has(f)) ?? [];
+  const practisedOn = all.practisedOn?.filter((d) => !days.has(d)) ?? [];
+  if (!metForms.length && !practisedOn.length) return null;
+  return {
+    ...(metForms.length && { metForms }),
+    ...(practisedOn.length && { practisedOn }),
+  };
+}
 
 export async function exposureOf(
   db: Pick<

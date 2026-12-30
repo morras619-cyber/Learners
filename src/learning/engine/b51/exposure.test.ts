@@ -8,7 +8,7 @@ import type { JourneyOptions } from "../policy";
 import { drive, replay } from "../replay";
 import { ENGINE_RULES, type EngineRules } from "../rules";
 import type { EngineReply, EngineRequest } from "../types";
-import type { Exposure } from "./exposure";
+import { newSince, type Exposure } from "./exposure";
 import { ENGINE_RULES_V43_B51_JOINED } from "./joined";
 import {
   ENGINE_RULES_V43_B51,
@@ -204,5 +204,23 @@ describe("explanation B is credited only when nothing else happened alongside it
     const during = bRound([helped.day]).map((d) => d.kind);
     expect(during).toContain("b-not-shown");
     expect(during).not.toContain("b-helped");
+  });
+});
+
+describe("what the journey's record does not say yet", () => {
+  const events = [
+    { type: "visit", metForms: ["t0"], practisedOn: [1] },
+    { type: "ask", meanwhile: { practisedOn: [3] } },
+  ];
+  it("keeps only the new facts, whether told at a visit or in between", () => {
+    expect(newSince(events, { metForms: ["t0", "t1"], practisedOn: [1, 3, 5] })).toEqual({
+      metForms: ["t1"],
+      practisedOn: [5],
+    });
+    expect(newSince([], { practisedOn: [2] })).toEqual({ practisedOn: [2] });
+  });
+  it("is nothing when all of it is known, or there is none", () => {
+    expect(newSince(events, { metForms: ["t0"], practisedOn: [3, 1] })).toBeNull();
+    expect(newSince(events, {})).toBeNull();
   });
 });

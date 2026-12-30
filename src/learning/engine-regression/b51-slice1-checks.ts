@@ -15,7 +15,7 @@
 
 import { journey, newTrace, type JourneyOptions } from "@/learning/engine/policy";
 import type { EngineRules } from "@/learning/engine/rules";
-import type { EngineEvent } from "@/learning/engine/types";
+import type { EngineReply } from "@/learning/engine/types";
 import checkKindsFile from "../../../data/engine/grade6-fractions-check-kinds.json";
 import { misconceptionFindings, type Category, type EvidenceAttempt } from "@/diagnosis/evidence";
 
@@ -53,7 +53,7 @@ export type DeliveryLevel = "offered" | "exposure" | "participation";
 export type Delivery = { strategy: Strategy; day: number; level: DeliveryLevel };
 
 /** A stored journey event, as the engine reads it (the stored answer id left out). */
-export type JourneyEvent = EngineEvent;
+export type JourneyEvent = EngineReply;
 
 /**
  * The lessons a journey delivered: each lesson the engine asked for AND the child finished

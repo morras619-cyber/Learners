@@ -44,6 +44,9 @@ export type CheckKinds = {
   application: PackQuestionKind[];
 };
 
+/** The pack has no new question left for a request: not a fault, but something to say plainly. */
+export class NoFreshQuestionError extends Error {}
+
 export interface SubjectPack {
   /** Stable key stored with every journey (e.g. "grade6-fractions"). */
   key: string;
