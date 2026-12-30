@@ -103,7 +103,8 @@ function refused(where: string, reason: string): never {
 }
 
 function useEngine(env: Record<string, string>) {
-  for (const k of ["RETEACH_V44", "TEACHING_V45", "B51_SLICE1"]) delete process.env[k];
+  for (const k of ["RETEACH_V44", "TEACHING_V45", "B51_SLICE1", "B51_JOINED"])
+    delete process.env[k];
   Object.assign(process.env, { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "false" }, env);
   resetConfigForTests();
 }
@@ -593,6 +594,7 @@ for (const order of ORDERS)
         "RETEACH_V44",
         "TEACHING_V45",
         "B51_SLICE1",
+        "B51_JOINED",
       ])
         delete process.env[k];
       resetConfigForTests();

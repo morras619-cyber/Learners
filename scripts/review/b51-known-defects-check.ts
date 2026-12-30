@@ -38,6 +38,9 @@ import {
   SLICE_MEASURED,
 } from "../../src/learning/engine-regression/b51-known-defects";
 
+/** As B51_LINES in standard.ts, which cannot be loaded outside a test run. */
+const B51_LINES = ["v4.3-b51", "v4.3-b51-joined"];
+
 type Assertion = {
   ancestorTitles: string[];
   title: string;
@@ -69,8 +72,8 @@ const allTests = files
     message: (a.failureMessages ?? []).join("\n"),
   }));
 
-/** "v4.3-b51" is checked apart (below), so the older engines' pins are read as they always were. */
-const isB51 = (t: { name: string }) => /: v4\.3-b51,/.test(t.name);
+/** The #51 lines are checked apart (below), so the older engines' pins are read as they always were. */
+const isB51 = (t: { name: string }) => /: v4\.3-b51(-joined)?,/.test(t.name);
 const tests = allTests.filter((t) => !isB51(t));
 
 const sliceName = (scenario: string, title: string) => {
@@ -203,29 +206,31 @@ console.log(
 );
 if (args.includes("--list"))
   for (const [k, v] of Object.entries(columns)) for (const n of v) console.log(`${k}\t${n}`);
-// "v4.3-b51" (A-B51-3 step 10): exactly the pinned checks fail, each because it saw nothing.
-const b51Tests = allTests.filter(isB51);
-const b51Unseen = new Set(V43_B51_NOT_OBSERVABLE.map((x) => x.title));
-const b51RoutesUnseen = new Set(V43_B51_ROUTES_NOT_OBSERVABLE.map((x) => x.title));
-const b51Failed = b51Tests.filter((t) => t.status === "failed");
-// It passes only because the route tests it names exist: never counted as observed here.
-const b51Named = b51Tests.filter(
-  (t) => t.status === "passed" && /NOT OBSERVABLE here/.test(t.title),
-);
-console.log(
-  `v4.3-b51: tests ${b51Tests.length}, passing ${b51Tests.filter((t) => t.status === "passed").length - b51Named.length}, named as NOT OBSERVABLE here ${b51Named.length}, NOT OBSERVABLE (failing, never counted as verified) ${b51Failed.filter(notObservable).length}, observed failures ${b51Failed.filter((t) => !notObservable(t)).length}`,
-);
-if (b51Tests.length !== V43_B51_TESTS)
-  faults.push(`v4.3-b51: expected ${V43_B51_TESTS} tests, found ${b51Tests.length}`);
-const b51Titles = new Set(b51Tests.map((t) => t.title));
-for (const t of [...b51Unseen, ...b51RoutesUnseen])
-  if (!b51Titles.has(t)) faults.push(`v4.3-b51: missing from the report: ${t}`);
-for (const t of b51Tests) {
-  const pin = (/slice 1/.test(t.name) ? b51Unseen : b51RoutesUnseen).has(t.title);
-  if (t.status !== "passed" && t.status !== "failed") faults.push(`not run: ${t.name}`);
-  else if (t.status === "failed" && !notObservable(t)) problems.push(`v4.3-b51 fails: ${t.name}`);
-  else if (t.status === "failed" && !pin) problems.push(`v4.3-b51 saw nothing: ${t.name}`);
-  else if (t.status === "passed" && pin) problems.push(`v4.3-b51 now observes: ${t.name}`);
+// The #51 lines (A-B51-3 step 10; WP05), each held to the same pins: exactly the pinned checks fail, each because it saw nothing.
+for (const line of B51_LINES) {
+  const b51Tests = allTests.filter((t) => t.name.includes(`: ${line},`));
+  const b51Unseen = new Set(V43_B51_NOT_OBSERVABLE.map((x) => x.title));
+  const b51RoutesUnseen = new Set(V43_B51_ROUTES_NOT_OBSERVABLE.map((x) => x.title));
+  const b51Failed = b51Tests.filter((t) => t.status === "failed");
+  // It passes only because the route tests it names exist: never counted as observed here.
+  const b51Named = b51Tests.filter(
+    (t) => t.status === "passed" && /NOT OBSERVABLE here/.test(t.title),
+  );
+  console.log(
+    `${line}: tests ${b51Tests.length}, passing ${b51Tests.filter((t) => t.status === "passed").length - b51Named.length}, named as NOT OBSERVABLE here ${b51Named.length}, NOT OBSERVABLE (failing, never counted as verified) ${b51Failed.filter(notObservable).length}, observed failures ${b51Failed.filter((t) => !notObservable(t)).length}`,
+  );
+  if (b51Tests.length !== V43_B51_TESTS)
+    faults.push(`${line}: expected ${V43_B51_TESTS} tests, found ${b51Tests.length}`);
+  const b51Titles = new Set(b51Tests.map((t) => t.title));
+  for (const t of [...b51Unseen, ...b51RoutesUnseen])
+    if (!b51Titles.has(t)) faults.push(`${line}: missing from the report: ${t}`);
+  for (const t of b51Tests) {
+    const pin = (/slice 1/.test(t.name) ? b51Unseen : b51RoutesUnseen).has(t.title);
+    if (t.status !== "passed" && t.status !== "failed") faults.push(`not run: ${t.name}`);
+    else if (t.status === "failed" && !notObservable(t)) problems.push(`${line} fails: ${t.name}`);
+    else if (t.status === "failed" && !pin) problems.push(`${line} saw nothing: ${t.name}`);
+    else if (t.status === "passed" && pin) problems.push(`${line} now observes: ${t.name}`);
+  }
 }
 if (faults.length) {
   console.log(`FAULT (${faults.length}):\n  ${faults.join("\n  ")}`);
