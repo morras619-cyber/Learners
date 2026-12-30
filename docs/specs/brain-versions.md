@@ -39,7 +39,7 @@ The joined line does not have these. Each needs its own review and approval firs
 - **The draft journeys** (other grades and topics). They run on v4.4 and v4.5 only.
 - **Reach.** The slice, and so each step on it, teaches only Grade 6 fractions journeys that start from a known mix-up.
 
-## Two more things only the joined line does (WP05 05B)
+## What only the joined line does (WP05 05B and 05D)
 
 - **An old mix-up that comes back** after "can do it alone" (question 341). The child's own answers after it, in
   checks without help (never practice), are read again, and the parent's update says it was seen again. It decides nothing: no new number, lesson or
@@ -48,6 +48,16 @@ The joined line does not have these. Each needs its own review and approval firs
   asked to help because of it, and what the child showed before is still told, the later checks included. If only one
   kind missed before is used up, that is said. If only the unfamiliar questions of
   the transfer check are used up, there is no transfer result and the later checks still follow.
+
+- **Remembering is said only after a real break** (issue #106). Ordinary practice, check-ups, practice tests and
+  lessons on the same skill now count as practice in between, with help or not, and also while the check is open. Then
+  the parent reads "still there with practice", never "remembered". The approved 7 days without practice, and the checks
+  after one and three weeks, are unchanged. Another skill never counts. `b51/exposure.ts`.
+- **A new kind of question is new only if it was met nowhere** (question 357): not in a check-up, practice or a practice
+  test, nor in a break during the transfer check itself. If we cannot tell what kind an earlier question was, the kind is
+  not called new. Then nothing is said about using the idea in a new situation.
+
+Homework done on paper is not known to the app, so it cannot count for either.
 
 **Not joined to the app:** the real app does not yet pass answers from other work, or "no question left", to this line,
 because no real journey can use it. That is work for before it is ever switched on, with a language check of the new

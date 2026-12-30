@@ -100,6 +100,9 @@ export type VisitFacts = {
   /** "v4.3-b51-transfer": the transfer kinds (question forms) this child had already met by
    * then, in any sitting: they are not new, so never transfer evidence (question 357). */
   metForms?: string[];
+  /** The test-only joined line (WP05 05D): the journey days with work on this skill outside this
+   * journey. Practice history for a memory check only, never evidence (issue #106). */
+  practisedOn?: number[];
 };
 export type EngineEvent =
   | ({ type: "visit"; day: number } & VisitFacts)
@@ -111,11 +114,16 @@ export type EngineEvent =
   | { type: "elsewhere"; day: number };
 
 /**
- * What the engine can be told: an event, or (the test-only joined line, WP05 05B) that no new
- * question is left for this request: none of the kind it names, or, if it names none, none at all. Every other version refuses the second, and it is not an EngineEvent,
- * so it is never stored.
+ * What the engine can be told: an event, or, on the test-only joined line (WP05), that no new
+ * question is left for this request (none of the kind it names, or, if it names none, none at
+ * all), or what the child did elsewhere while a sitting was open. Every other version refuses
+ * these, and they are not EngineEvents, so they are never stored.
  */
-export type EngineReply = EngineEvent | { type: "no-question" };
+export type EngineReply =
+  | EngineEvent
+  | { type: "no-question" }
+  /** The same line: an answer, with what the child did elsewhere since the sitting began. */
+  | { type: "ask"; answer: EngineAnswer; meanwhile: Pick<VisitFacts, "metForms" | "practisedOn"> };
 
 /** A conclusion the engine reached, with the answers it rests on (indexes into the answers,
  * in order of the "ask" events). Parents read these; nothing else may claim them. */

@@ -82,6 +82,7 @@ import {
   type Activity,
   type Step,
   type Support,
+  type VisitFacts,
 } from "./types";
 
 /** What the generator writes as it goes (rebuilt on every replay). */
@@ -254,7 +255,11 @@ function* wholeJourney(
   let practisedAgain = false;
   /** The latest day of practice on this skill, here or in another open journey. */
   const lastPractice = () =>
-    Math.max(lastTeach, ...t.elsewhere.filter((d) => d <= day), Number.NEGATIVE_INFINITY);
+    Math.max(
+      lastTeach,
+      ...[...t.elsewhere, ...practisedOn].filter((d) => d <= day),
+      Number.NEGATIVE_INFINITY,
+    );
   /** Days the child actually came (learning days). Teaching progress counts these. */
   let learn = 0;
   let lastTeach = 0;
@@ -266,6 +271,13 @@ function* wholeJourney(
   let earlierGap: EarlierState | null = null;
   /** B: the transfer kinds the child had met anywhere by the latest visit (types.ts). */
   let metForms: readonly string[] = [];
+  /** Joined line (WP05 05D): days with work on this skill outside this journey. */
+  let practisedOn: readonly number[] = [];
+  const did = (f: Pick<VisitFacts, "metForms" | "practisedOn">) => {
+    if (!whole) return;
+    metForms = [...new Set([...metForms, ...(f.metForms ?? [])])];
+    practisedOn = [...new Set([...practisedOn, ...(f.practisedOn ?? [])])];
+  };
 
   /** The child's next sitting: the same day or later (time never goes backwards). */
   const visit = function* (
@@ -277,6 +289,7 @@ function* wholeJourney(
     if (ev.day < day) throw new Error(`visit day ${ev.day} is before ${day}`);
     if (B) earlierGap = ev.earlier ?? null;
     if (B) metForms = ev.metForms ?? [];
+    did(ev);
     return ev.day;
   };
   const session = function* (
@@ -333,6 +346,10 @@ function* wholeJourney(
       throw new NoQuestionLeft(() => noQuestionLeft(purpose));
     }
     if (ev.type !== "ask") throw new Error(`expected an answer, got ${ev.type}`);
+    if ("meanwhile" in ev) {
+      if (!whole) throw new Error("only the joined line reads what happened during a sitting");
+      did(ev.meanwhile);
+    }
     const helped = !!(o.hintBefore || o.exampleBefore);
     t.answers.push({ ...ev.answer, day, purpose, helped });
     return { a: ev.answer, i: t.answers.length - 1 };
@@ -652,9 +669,13 @@ function* wholeJourney(
     if (noNewKind()) return notAvailable(); // B: met elsewhere since "can do it alone"
     const met = new Set([...t.answers.map((a) => a.form), ...metForms]);
     t.phase = "checking";
-    const got: { a: EngineAnswer; i: number }[] = [];
+    const got: { a: EngineAnswer; i: number; known: boolean }[] = [];
     try {
-      for (let i = 0; i < T.questions; i++) got.push(yield* ask("transfer", "independent"));
+      for (let i = 0; i < T.questions; i++) {
+        const g = yield* ask("transfer", "independent");
+        // What the child had met by this answer, during a break in this same sitting too.
+        got.push({ ...g, known: met.has(g.a.form) || metForms.includes(g.a.form) });
+      }
     } catch (e) {
       // Its own pool is used up: too few answers say nothing, and the memory checks still follow.
       if (!(e instanceof NoQuestionLeft)) throw e;
@@ -664,7 +685,7 @@ function* wholeJourney(
     const seen = got.filter((g) => code !== null && g.a.misconception === code).length;
     // Only answers in a form the child had not met in this journey (B: nor anywhere else) are transfer evidence.
     const tags = opts.transferForms ? new Set(opts.transferForms) : null;
-    const fresh = got.filter((g) => !met.has(g.a.form) && (!tags || tags.has(g.a.form)));
+    const fresh = got.filter((g) => !g.known && (!tags || tags.has(g.a.form)));
     const unfamiliar = fresh.length;
     const freshRight = fresh.filter((g) => g.a.correct).length;
     // Too few really unfamiliar questions: we don't know yet (neither shown nor not shown).
@@ -1688,7 +1709,10 @@ function* wholeJourney(
         number: n,
         late,
         practiceSessions:
-          sessions - sessionsAtMilestone + (t.elsewhere.length - elsewhereAtMilestone),
+          sessions -
+          sessionsAtMilestone +
+          (t.elsewhere.length - elsewhereAtMilestone) +
+          practisedOn.filter((d) => d > milestone && d <= day && !t.elsewhere.includes(d)).length,
         daysSincePractice: day - lastPractice(),
         mixUpShown,
       };
