@@ -302,8 +302,8 @@ Notes:
   child on a day, why (for example "revision: last practised 8 days ago" or "get ready for the
   Maths test"), and which activity ticked each step. It is worked out from data we already keep
   (the study plan, check-ups, `mastery`, "in class now"), so it is no new kind of information
-  about the child. The child's answering pace, used to size the steps, is calculated when needed
-  from `attempts.timeTakenMs` and **not stored**. The mission's bonus is one `xp_ledger` row
+  about the child. How fast the child answers is not used
+  (#116). The mission's bonus is one `xp_ledger` row
   linked by `dailyMissionId`, which the database allows only once per mission. Missions are
   deleted 3 months after their day (the same clean-up as calendar events); whether 3 months is
   right goes to the lawyer with the calendar question. `learner_profiles.missionsOn` is the
