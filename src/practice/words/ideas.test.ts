@@ -41,7 +41,7 @@ describe("which idea of the subject is asked", () => {
       expect(ideaKind(ask("NS-G7-T3-03-01-Q1", { format }))).toBeNull();
   });
 
-  it("leaves out the questions that ask only for a name or a unit", () => {
+  it("leaves out the questions it does not fit, or whose answer it says", () => {
     const ids = new Set(questions.map((q) => q.id));
     for (const id of NOT_THESE) {
       expect(ids.has(id), id).toBe(true);
@@ -60,7 +60,7 @@ describe("the lessons", () => {
         expect(
           own.filter((q) => lessonsFor(q).length > 0).length,
           `${kind} ${language}`,
-        ).toBeGreaterThan(5);
+        ).toBeGreaterThan(3);
       }
   });
 

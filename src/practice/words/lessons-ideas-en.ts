@@ -22,7 +22,11 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       "A dove: feathers and a beak, and it lays eggs",
     ),
     tryOut("Which clue tells you the bat's group?", [
-      card("Fur, and milk for its babies", true, "All mammals share these. So a bat is a mammal."),
+      card(
+        "Fur, and milk for its babies",
+        true,
+        "All mammals feed their babies milk. So a bat is a mammal.",
+      ),
       card("It flies.", false, "Bees fly too. What an animal can do does not decide its group."),
       card("It sleeps in a cave.", false, "Very different animals can share one home."),
     ]),
@@ -53,7 +57,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ]),
     tell(
       "Two steps, two names. Do not mix them up.",
-      "Pollen arrives: [pollination]",
+      "Pollen of the same species arrives: [pollination]",
       "Two cells join: [fertilisation]",
     ),
     tryOut("A bee has brought pollen. Is that enough for a seed?", [
@@ -108,9 +112,9 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ),
     tryOut("What shows that they are one species?", [
       card(
-        "Together they can have puppies.",
+        "Their puppies can have puppies too.",
         true,
-        "Living things of one species can have young together. Both are dogs.",
+        "All kinds of dogs can have puppies together, and those puppies grow up to have puppies too.",
       ),
       card("Both have four legs.", false, "So do cats and cows. One shared feature is not enough."),
       card(
@@ -122,7 +126,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     tell(
       "One species can have many looks. We call that variation.",
       "Other colour, size or shape: can be one species",
-      "Can have young together: one species",
+      "Their young can have young too: one species",
     ),
     tell("Now you. One species, or two? Think of the pug and the sheepdog."),
   ),
@@ -130,10 +134,10 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "idea-metal",
     "Sulfur is a yellow solid. Is it a metal?",
     tell(
-      "Put the clues together. One clue is not enough.",
-      "Metals: shiny, bend, conduct; left on the table",
-      "Non-metals: often dull, break or are gases; right",
-      "In between: some clues of each",
+      "Put the clues together. One clue, like colour, can trick you.",
+      "Metals: shiny, bend, conduct; left of the Periodic Table",
+      "Non-metals: often dull and brittle, or gases; right side",
+      "Semi-metals, in between: some clues of each",
     ),
     tryOut("Which clue about sulfur helps you most?", [
       card(
@@ -169,7 +173,9 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ]),
     tell(
       "Every way of separating uses one difference.",
-      "Size: by hand, with a sieve or a filter",
+      "Looks different: pick it out by hand",
+      "Dry pieces of different sizes: a sieve",
+      "Solid bits in a liquid: a filter",
       "Iron or steel in it: a magnet",
       "A solid dissolved in water: evaporate or distil",
       "Colours in ink: chromatography",
@@ -186,11 +192,11 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       "Neutral: both papers stay as they are",
     ),
     tryOut("The red paper turned blue. What is soapy water?", [
-      card("a base", true, "Only a base turns the red paper blue. One change is enough to know."),
+      card("a base", true, "Only a base turns the red paper blue. The blue paper then checks it."),
       card("an acid", false, "An acid changes the other paper: from blue to red."),
       card("I cannot tell yet", false, "You can. The paper changed, and only one group does that."),
     ]),
-    tell("If one paper stays the same, two groups are still possible. Then use the other colour."),
+    tell("We always use both colours. If one paper stays the same, two groups are still possible."),
     tell("Now you. Which paper is it, and did it change? What can it still be?"),
   ),
   idea(
@@ -222,7 +228,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
   ),
   idea(
     "idea-fossil",
-    "Where does the heat of a coal fire come from in the end?",
+    "How did sunlight get into a piece of coal?",
     inOrder("Tap the story of coal in order.", [
       card("A plant takes in sunlight.", true, "Yes. The energy starts here, long ago."),
       card(
@@ -232,7 +238,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
         "First the plant must live and store energy.",
       ),
       card(
-        "Mud and soil press on it for a very long time.",
+        "Mud and soil press on it for millions of years.",
         true,
         "More layers press harder. Slowly the remains change.",
         "What is there to press on? Something must be buried first.",
@@ -244,10 +250,10 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
         "It is not coal yet. What must still happen under the ground?",
       ),
     ]),
-    tryOut("Why can a leaf on the grass not turn into coal?", [
-      card("Nothing presses on it.", true, "It must be buried deep, and for a very long time."),
+    tryOut("Which buried plants become coal?", [
+      card("those under many heavy layers", true, "It must be buried deep, under many layers."),
       card(
-        "It is too small.",
+        "only the very big ones",
         false,
         "Size is not the reason. Coal formed from many small leaves too.",
       ),
@@ -267,7 +273,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       card(
         "the swing held up high",
         false,
-        "It is still. Its energy is stored and waiting: potential.",
+        "It is not moving. Its energy is stored and waiting: potential.",
       ),
       card("a full battery in a drawer", false, "Nothing moves. Its energy is stored and waiting."),
     ]),
@@ -284,7 +290,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       card(
         "in the sound and in warm hands",
         true,
-        "It moved on and changed form. That always happens.",
+        "It was passed on and changed form. None of it was lost.",
       ),
       card("nowhere: it was used up", false, "It is not gone. Listen, and feel your hands."),
       card(
@@ -323,8 +329,8 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "idea-heat-way",
     "Your feet are on a hot-water bottle in bed. How does the heat get to them?",
     tell(
-      "Heat has three ways. Ask what is between the hot thing and the other.",
-      "They touch: [conduction]",
+      "Heat travels in three ways. Ask what is between the hot thing and the other.",
+      "Through a solid, or where things touch: [conduction]",
       "Warm liquid or gas moves along: [convection]",
       "Nothing is needed between them: [radiation]",
     ),
@@ -337,7 +343,9 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       ),
       card("radiation", false, "That way needs no touching. Here your feet do touch the bottle."),
     ]),
-    tell("Now you. Do things touch? Does air or water move? Or is nothing needed between?"),
+    tell(
+      "Now you. Do things touch? Does moving air or water carry the heat there? Or is nothing needed?",
+    ),
   ),
   idea(
     "idea-insulate",
@@ -353,9 +361,9 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       card("It lets heat through quickly.", false, "Then you would soon be cold. Metals do that."),
     ]),
     tell(
-      "Slow works both ways: hot stays hot, and cold stays cold.",
-      "Quick: most metals, good conductors",
-      "Slow: wool, wood, foam and still air, insulators",
+      "An insulator works both ways: hot stays hot, and cold stays cold.",
+      "Quick (good conductors): most metals",
+      "Slow (insulators): wool, wood, foam and still air",
     ),
     tell("Now you. Must the heat get through quickly here, or slowly?"),
   ),
@@ -364,8 +372,8 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "Two cars stand in the sun. Which seat gets hot first: black or white?",
     tell(
       "The same sunshine falls on both seats. What do they do with it?",
-      "Dark and dull: takes in most of the heat",
-      "Light or shiny: sends most of it back",
+      "Dark and dull: takes heat in (absorbs)",
+      "Light colour or shiny: sends heat back (reflects)",
     ),
     tryOut("Which seat would you rather not sit on in shorts?", [
       card("the black one", true, "It takes in more heat, so it gets hot faster."),
@@ -409,20 +417,20 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "idea-seasons",
     "Why is it hot in South Africa in January, but cold in France?",
     tell(
-      "The Earth leans, always at the same angle and in the same direction.",
+      "The Earth's axis is tilted, so one half of the Earth leans towards the Sun.",
       "January: our half leans towards the Sun",
       "July: our half leans away from the Sun",
     ),
     tryOut("Why does it get hot on the half that leans towards the Sun?", [
       card(
-        "The light falls straight down more.",
+        "The light falls more directly.",
         true,
         "Then each piece of ground gets more. The days are longer there too.",
       ),
       card(
         "That half is much closer to the Sun.",
         false,
-        "France and we are on the same Earth, equally far away. Still they have winter then.",
+        "France is on the same Earth, almost exactly as far from the Sun. Yet it is winter there.",
       ),
       card(
         "The Sun burns hotter then.",
@@ -447,7 +455,11 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       "The grass ... ?",
     ),
     tryOut("Where did the grass get its energy?", [
-      card("from light", true, "Grass uses light to make its own food. There the energy begins."),
+      card(
+        "from sunlight",
+        true,
+        "Grass uses light from the Sun to make its own food. So the energy began in the Sun.",
+      ),
       card(
         "from the soil",
         false,
@@ -461,7 +473,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     "idea-gravity",
     "Does a pencil pull on you?",
     tell(
-      "All things pull each other, big and small, with or without air.",
+      "All things pull each other, with or without air. We call this pull gravity.",
       "More mass: a stronger pull",
       "Further apart: a weaker pull",
     ),
@@ -506,7 +518,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       ),
     ]),
     tell(
-      "At New Moon and Full Moon, the Sun and the Moon pull in one line.",
+      "At New Moon and Full Moon, the Sun and the Moon pull in one line: spring tides.",
       "High water is then extra high",
       "Low water is then extra low",
       "In every season of the year",

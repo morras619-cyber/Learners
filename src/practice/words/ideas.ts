@@ -83,20 +83,72 @@ const GOALS: Record<IdeaKind, string[]> = {
 };
 const IDEA_OF = new Map(IDEA_KINDS.flatMap((k) => GOALS[k].map((goal) => [goal, k] as const)));
 
-/** Same goal, but it asks for a name, a number or a unit that the lesson does not teach. */
+/**
+ * Questions of these goals that do not get the lesson, found by reading them all. First those that ask
+ * for something else (a name, a number, a unit, another part of the goal); then those whose answer the
+ * lesson says nearly word for word.
+ */
 export const NOT_THESE = new Set([
   "NS-G7-T1-02-03-Q1",
   "NS-G7-T1-02-03-Q3",
-  "NS-G7-T2-01-05-Q2", // which metal is a liquid
-  "NS-G7-T2-01-05-Q7", // melting
+  "NS-G7-T1-03-06-Q2",
+  "NS-G7-T1-03-09-Q4",
+  "NS-G7-T2-01-05-Q2",
+  "NS-G7-T2-01-05-Q3",
+  "NS-G7-T2-01-05-Q5",
+  "NS-G7-T2-01-05-Q7",
   "NS-G7-T2-01-06-Q7",
   "NS-G7-T2-01-06-Q8",
-  "NS-G7-T3-01-03-Q3", // the name "hydro"
-  "NS-G7-T3-02-02-Q2", // the unit
+  "NS-G7-T2-01-07-Q2",
+  "NS-G7-T3-01-02-Q4",
+  "NS-G7-T3-01-03-Q3",
+  "NS-G7-T3-01-03-Q5",
+  "NS-G7-T3-02-02-Q2",
   "NS-G7-T3-02-02-Q4",
-  "NS-G7-T4-01-07-Q2", // the word "intensity"
-  "NS-G7-T4-01-15-Q5", // the name
-  "NS-G7-T4-01-14-Q7", // warmth, not food
+  "NS-G7-T3-02-02-Q6",
+  "NS-G7-T3-03-09-Q4",
+  "NS-G7-T3-03-09-Q7",
+  "NS-G7-T3-03-09-Q8",
+  "NS-G7-T3-04-01-Q3",
+  "NS-G7-T3-05-05-Q4",
+  "NS-G7-T4-01-07-Q2",
+  "NS-G7-T4-01-14-Q7",
+  "NS-G7-T4-01-15-Q2",
+  "NS-G7-T4-01-15-Q5",
+  "NS-G7-T4-02-02-Q3",
+  "NS-G7-T4-02-04-Q4",
+  "NS-G7-T4-02-05-Q4",
+  "NS-G7-T4-02-05-Q7",
+  "NS-G7-T4-02-07-Q3",
+  "NS-G7-T4-02-09-Q7",
+  "NS-G7-T4-02-11-Q3",
+  // The lesson says the answer.
+  "NS-G7-T1-03-03-Q4",
+  "NS-G7-T1-03-06-Q5",
+  "NS-G7-T1-03-06-Q7",
+  "NS-G7-T1-03-09-Q2",
+  "NS-G7-T1-03-09-Q5",
+  "NS-G7-T2-01-06-Q5",
+  "NS-G7-T2-04-07-Q3",
+  "NS-G7-T2-04-08-Q2",
+  "NS-G7-T2-04-08-Q3",
+  "NS-G7-T3-02-05-Q1",
+  "NS-G7-T3-03-02-Q2",
+  "NS-G7-T3-03-13-Q5",
+  "NS-G7-T3-05-04-Q6",
+  "NS-G7-T4-01-12-Q2",
+  "NS-G7-T4-01-12-Q3",
+  "NS-G7-T4-01-14-Q2",
+  "NS-G7-T4-01-14-Q3",
+  "NS-G7-T4-01-16-Q7",
+  "NS-G7-T4-02-02-Q1",
+  "NS-G7-T4-02-02-Q2",
+  "NS-G7-T4-02-02-Q4",
+  "NS-G7-T4-02-03-Q1",
+  "NS-G7-T4-02-03-Q2",
+  "NS-G7-T4-02-08-Q2",
+  "NS-G7-T4-02-09-Q1",
+  "NS-G7-T4-02-11-Q5",
 ]);
 
 /** The other formats have their own lesson: decide about each answer with the question's clue. */
