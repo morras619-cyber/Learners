@@ -1611,3 +1611,19 @@ they are next relied on.
   verification."
 - Not authorised: a new number (if no approved rule fits question 581, a proposal goes to the founder and a teacher), and
   any activation or production release.
+
+### FD-0111 · The consolidated Brain on the shared preview, switched off, then for the founder's own test (WP05)
+
+- Date: 31 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request that
+  carries this entry is merged and #51 says so.
+- Source: the founder in the development chat; copied to #51, comment 8240492156. Technical acceptance: #51, comment
+  8240352925.
+- Decision (exact, in part): "I formally approve the following: Commit: 80e8c575883b87b3767bbfee1e9468af70e073b7 · Content
+  version: 75ce96df7d953c960e2a1d48a59a7479f2f637fc64ad89ec354c8d4bf114a7e3 … Merge through the normal protected integration
+  process, with all new Brain switches initially off. … Preserve the 28 outstanding safety verification requirements and
+  separately tracked issues for resolution before commercial release. Keep production untouched."
+- Limits: made-up children only. The founder switches `B51_SLICE1` and `B51_JOINED` on in the preview. Switching them off
+  stops the new Brain for new journeys only; a journey already begun keeps its rules, so going back needs a new made-up child.
+- Still open: the 28 checks (#170), #166, #167, #168, the two proposed numbers (question 452), a phone, a teacher, a
+  first-language reader and every release blocker of #51.
+- Not authorised: production, real children, more spending, or a new default Brain.
