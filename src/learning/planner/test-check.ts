@@ -2,8 +2,9 @@
  * After a practice test: a short fresh check on exactly the part that was not right there (founder,
  * 31 December 2026, #176 E3; settles question 550). READ-ONLY until the child starts it.
  *
- * "Part" here is ONE OBJECTIVE of the school plan, the smallest thing a test answer is linked to. It
- * says nothing narrower: not which step or kind of question inside the objective was hard.
+ * "Part" here is ONE OBJECTIVE of the school plan, the smallest thing a test answer is linked to.
+ * Inside it the kind of question that was missed is asked first (lesson-first.ts, `kindsMissed`),
+ * where that is known. That only chooses the new questions: nothing narrower is said of the child.
  *
  * A test mark never says anything about the child. It only asks for a few NEW questions on that
  * part; those are an ordinary short round, so the existing evidence rules alone decide what they
@@ -28,6 +29,8 @@ import {
   questionsForTopics,
   SHORT_SESSION_LENGTH,
 } from "@/practice/session";
+import { kindOf, kindsMissed } from "@/practice/lesson-first";
+import { shuffle } from "@/practice/numbers";
 import { EARLY_HELP } from "../early-help";
 import { heldObjectives } from "./held-objectives";
 import { challengeRests } from "./practice-rests";
@@ -71,16 +74,25 @@ async function missedParts(db: Db, learnerId: string, now: Date, topicId?: strin
     tests.map((t) => t.id),
   );
   // The latest test that asked a part speaks for it.
-  const parts = new Map<string, { topicId: string; lost: number; at: Date }>();
+  type Part = { topicId: string; lost: number; at: Date; questions: string[] };
+  const parts = new Map<string, Part>();
   for (const t of tests) {
     const items = readPlan(t.plan).items;
-    const inTest = new Map<string, { topicId: string; lost: number; at: Date }>();
+    const inTest = new Map<string, Part>();
     for (const a of t.answers) {
       const objectiveId = items[a.questionIndex]?.objectiveId;
       if (!objectiveId || a.markedBy === "waiting" || a.marksAwarded === null) continue;
       if (out.get(t.id)!.has(a.questionIndex)) continue;
-      const p = inTest.get(objectiveId) ?? { topicId: a.topicId, lost: 0, at: t.completedAt! };
-      p.lost += a.marks - a.marksAwarded;
+      const p = inTest.get(objectiveId) ?? {
+        topicId: a.topicId,
+        lost: 0,
+        at: t.completedAt!,
+        questions: [],
+      };
+      const lost = a.marks - a.marksAwarded;
+      p.lost += lost;
+      const { questionId } = items[a.questionIndex];
+      if (lost > 0 && questionId) p.questions.push(questionId);
       inTest.set(objectiveId, p);
     }
     for (const [id, p] of inTest) parts.set(id, p);
@@ -96,7 +108,7 @@ async function missedParts(db: Db, learnerId: string, now: Date, topicId?: strin
   return missed
     .filter(([id, p]) => !((last.get(id) ?? new Date(0)) > p.at))
     .sort(([, a], [, b]) => b.lost - a.lost)
-    .map(([objectiveId, p]) => ({ objectiveId, topicId: p.topicId }));
+    .map(([objectiveId, p]) => ({ objectiveId, topicId: p.topicId, questions: p.questions }));
 }
 
 /** New questions to ask on these parts today: never a held part, never a question met before. */
@@ -111,9 +123,9 @@ async function freshQuestions(db: Db, child: Child, topicIds: string[], opts: Op
     child.id,
     open.filter((q) => q.source === "authored").map((q) => q.id),
   );
-  return open.filter((q) => !met.has(q.id));
+  return { all, fresh: open.filter((q) => !met.has(q.id)) };
 }
-type Fresh = Awaited<ReturnType<typeof freshQuestions>>;
+type Fresh = Awaited<ReturnType<typeof freshQuestions>>["fresh"];
 
 /** The parts, most marks lost first, that have enough new questions (made by code: always). */
 const partsToAsk = (missed: { objectiveId: string; topicId: string }[], fresh: Fresh) =>
@@ -138,7 +150,7 @@ export async function testChecks(db: Db, child: Child, opts: Opts): Promise<Test
     },
     select: { id: true, status: true, subject: { select: { code: true } } },
   });
-  const fresh = await freshQuestions(
+  const { fresh } = await freshQuestions(
     db,
     child,
     topics.map((t) => t.id),
@@ -152,6 +164,22 @@ export async function testChecks(db: Db, child: Child, opts: Opts): Promise<Test
       ? [{ topicId: id, subjectCode: t.subject.code, approved: t.status === "approved" }]
       : [];
   });
+}
+
+/** So many questions, first of the one list, then of the other. A hand-written one comes once. */
+function turnByTurn(one: Fresh, other: Fresh, size: number): Fresh {
+  const lists = [[...one], [...other]];
+  const out: Fresh = [];
+  while (out.length < size && lists.some((l) => l.length > 0)) {
+    const list =
+      lists.find((l, i) => l.length > 0 && i === out.length % 2) ??
+      lists.find((l) => l.length > 0)!;
+    const q = list.shift()!;
+    out.push(q);
+    // Made by code: new numbers every time.
+    if (q.source === "template") list.push(q);
+  }
+  return out;
 }
 
 /**
@@ -168,20 +196,32 @@ export async function startTestCheck(
   if (missed.length === 0) return null;
   const { resting } = await challengeRests(db, child, { topicId }, opts);
   if (resting.has(topicId)) return null;
-  const fresh = await freshQuestions(db, child, [topicId], opts);
+  const { all, fresh } = await freshQuestions(db, child, [topicId], opts);
   const parts = partsToAsk(missed, fresh);
   if (parts.length === 0) return null;
   // Turn by turn over the parts: a part with many questions in the bank does not crowd out another.
   const lists = parts.map((id) => fresh.filter((q) => q.objectiveId === id));
   const each = Math.ceil(SHORT_SESSION_LENGTH / lists.length);
-  const rng = Math.random;
-  const questions = lists.flatMap((list) =>
-    [...list]
-      .map((q) => ({ q, r: rng() }))
-      .sort((a, b) => a.r - b.r)
-      .slice(0, each)
-      .map((x) => x.q),
+  const topic = await db.topic.findUniqueOrThrow({
+    where: { id: topicId },
+    select: { subject: { select: { code: true } } },
+  });
+  const subject = topic.subject.code;
+  // Inside a part the kind that was missed goes first, turn by turn with its other kinds.
+  const kinds = new Set(
+    missed.flatMap((m) =>
+      parts.includes(m.objectiveId) ? kindsMissed(m.questions, all, subject, child) : [],
+    ),
   );
+  const wasMissed = (q: Fresh[number]) => kinds.has(kindOf(q, subject, child) ?? "");
+  const questions = lists.flatMap((list) => {
+    const mixed = shuffle(Math.random, list);
+    return turnByTurn(
+      mixed.filter(wasMissed),
+      mixed.filter((q) => !wasMissed(q)),
+      each,
+    );
+  });
   return createSession(db, child, topicId, questions, {
     allowDraftContent: opts.allowDraftContent,
     now: opts.now,

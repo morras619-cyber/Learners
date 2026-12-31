@@ -265,10 +265,31 @@ async function badCheckups(
 
 /** What the start of a help round needs, asked again at the tap: the objectives it is about. */
 export async function hardObjectives(db: Db, child: Child, topicId: string, opts: Opts) {
+  return (await hardParts(db, child, topicId, opts)).objectives;
+}
+
+/**
+ * The same, with the questions that went wrong there lately (newest first), so that the lesson can
+ * be about that kind of question and not another one of the same part. Only answers whose mark can
+ * be used, among the last ones on the topic (RECENT_WINDOW).
+ */
+export async function hardParts(db: Db, child: Child, topicId: string, opts: Opts) {
   const evidence = await evidenceOf(db, child.id);
   const rounds = await topicRounds(db, child.id, evidence);
   const hard = await hardTopics(db, child, opts, evidence, rounds);
-  return hard.get(topicId)?.objectives ?? new Set<string>();
+  const objectives = hard.get(topicId)?.objectives ?? new Set<string>();
+  const wrong = evidence
+    .filter((a) => a.kind === "practice" && a.topicId === topicId && a.correct !== null)
+    .slice(-RECENT_WINDOW)
+    .filter((a) => !a.correct && !!a.objectiveId && objectives.has(a.objectiveId))
+    .map((a) => a.id)
+    .reverse();
+  const rows = await db.attempt.findMany({
+    where: { id: { in: wrong }, learnerProfileId: child.id },
+    select: { id: true, questionId: true },
+  });
+  const asked = new Map(rows.map((r) => [r.id, r.questionId]));
+  return { objectives, missed: wrong.flatMap((id) => asked.get(id) ?? []) };
 }
 
 /** Subjects with enough older work, oldest first: none on a day with a memory challenge already. */

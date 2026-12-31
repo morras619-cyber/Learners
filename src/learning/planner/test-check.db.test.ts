@@ -142,6 +142,38 @@ async function finish(f: Family, id: string, correct: boolean) {
 }
 
 describe("a part that was not right in a practice test", () => {
+  it("asks the kind of question that was missed first, where the part has more than one", async () => {
+    const f = await family(4);
+    const part = await db.objective.findFirstOrThrow({
+      where: { code: "G4-T2-02-04" },
+      select: { id: true, topicId: true, questions: { select: { id: true, templateKey: true } } },
+    });
+    for (const kind of ["word-problem", "ratio-rate"]) {
+      await db.practiceTest.deleteMany({ where: { learnerProfileId: f.child.id } });
+      await db.practiceSession.deleteMany({ where: { learnerProfileId: f.child.id } });
+      const testId = (await startChosenTest(
+        db,
+        f.child,
+        { subjectCode: "MATH", topicIds: [part.topicId] },
+        { ...opts, rng: seededRng(7) },
+      ))!;
+      const missed = part.questions.find((q) => q.templateKey === kind)!.id;
+      const { items } = (await db.practiceTest.findUniqueOrThrow({ where: { id: testId } }))
+        .plan as unknown as Items;
+      expect(items.some((x) => x.questionId === missed)).toBe(true);
+      for (const [index, item] of items.entries()) {
+        const answer = await scriptedTestAnswer(db, testId, index, item.questionId !== missed);
+        await submitTestAnswer(db, f.child.id, { testId, index, answer });
+      }
+      const id = (await startTestCheck(db, f.child, part.topicId, opts))!;
+      const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+      const asks = (plan as unknown as Items).items;
+      expect(new Set(asks.map((x) => x.objectiveId))).toEqual(new Set([part.id]));
+      // Five questions over the two kinds: three of the missed one, two of the other.
+      expect(asks.filter((x) => x.questionId === missed)).toHaveLength(3);
+    }
+  });
+
   it("asks for a short check on exactly that part, on every door, with new questions", async () => {
     const f = await family();
     const t = await missedOne(f);

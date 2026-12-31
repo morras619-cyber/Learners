@@ -10,7 +10,7 @@ import { getChild } from "@/lib/learners";
 import { startHelpRound } from "@/practice/help-round";
 import { startWithLesson } from "@/practice/lesson-first";
 import type { RoundSize } from "@/practice/session";
-import { hardObjectives } from "./difficulty";
+import { hardParts } from "./difficulty";
 import { parentOf, topicHelp } from "./home";
 import { challengeRests } from "./practice-rests";
 
@@ -34,8 +34,13 @@ export async function startLessonRound(
   const parentId = help?.way && (await parentOf(db, deviceId));
   if (help?.way && parentId) {
     const own = await getChild(db, parentId, child.id);
-    const hard = await hardObjectives(db, own, topicId, { ...rest, now });
-    const id = await startHelpRound(db, child, topicId, help.way, hard, { ...rest, ...rests, now });
+    const { objectives, missed } = await hardParts(db, own, topicId, { ...rest, now });
+    const id = await startHelpRound(db, child, topicId, help.way, objectives, {
+      ...rest,
+      ...rests,
+      missed,
+      now,
+    });
     if (id) return id;
   }
   if (rests.resting?.has(topicId)) return null;
