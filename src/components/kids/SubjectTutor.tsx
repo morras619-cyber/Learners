@@ -146,8 +146,11 @@ export function SubjectTutor({
           ? { ...(step.scene as TownScene), walker: walked.at, trail: walked.trail }
           : step.scene;
   const spots = doing && (act.kind === "spots" || act.kind === "trace") ? act.spots : [];
-  /** A card that already lies on the line of time cannot be tapped again. */
-  const gone = act?.kind === "trace" && scene?.kind === "time" ? act.frames.slice(0, frame) : [];
+  /** A card that already lies on the line of time or in the food chain cannot be tapped again. */
+  const gone =
+    act?.kind === "trace" && (scene?.kind === "time" || scene?.kind === "food")
+      ? act.frames.slice(0, frame)
+      : [];
   const part = !act ? words.you : step.alone ? own.alone : words.together;
   const note = (done ? step.note?.after : undefined) ?? step.note?.always;
   const options = act?.kind === "pick" || act?.kind === "guess" ? act.options : null;

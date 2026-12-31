@@ -16,6 +16,9 @@ export type Attached = { read: { en: string; af: string } } & (
   | { kind: "source"; object?: true }
   | { kind: "compare" }
   | { kind: "budget"; stall?: true }
+  | { kind: "lever" }
+  | { kind: "food" }
+  | { kind: "leverClass"; own: "broom" | "suitcase" }
 );
 
 export const ATTACHED: Record<string, Attached> = {
@@ -206,4 +209,75 @@ export const ATTACHED: Record<string, Attached> = {
   "EMS-G7-T2-04-02-Q2": { kind: "budget", stall: true, read: { en: "f95ad853", af: "79b4bbd7" } },
   "EMS-G7-T2-04-02-Q4": { kind: "budget", stall: true, read: { en: "7f11a8fd", af: "f4ed2368" } },
   "EMS-G7-T3-02-06-Q8": { kind: "budget", stall: true, read: { en: "61bb5867", af: "7a6b89b4" } },
+
+  // Technology: where the pivot of a lever must be, and what it gains.
+  "TECH-G7-T1-02-01-Q3": { kind: "lever", read: { en: "278c18a5", af: "5551da8f" } },
+  "TECH-G7-T1-02-01-Q4": { kind: "lever", read: { en: "4cb08803", af: "fa7d05e9" } },
+  "TECH-G7-T1-02-01-Q5": { kind: "lever", read: { en: "895a5cd9", af: "a5965465" } },
+  "TECH-G7-T1-02-01-Q6": { kind: "lever", read: { en: "d583533e", af: "4fec8420" } },
+  "TECH-G7-T3-04-01-Q3": { kind: "lever", read: { en: "b5c58c39", af: "d6f6b895" } },
+  // Technology: what is in the middle of a tool.
+  "TECH-G7-T1-02-01-Q7": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "de328a3b", af: "f095fe84" },
+  },
+  "TECH-G7-T1-02-02-Q1": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "21151fa4", af: "0da3be3b" },
+  },
+  "TECH-G7-T1-02-02-Q2": {
+    kind: "leverClass",
+    own: "suitcase",
+    read: { en: "73491996", af: "1b797066" },
+  },
+  "TECH-G7-T1-02-02-Q3": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "9253a05b", af: "53757b0f" },
+  },
+  "TECH-G7-T1-02-02-Q4": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "c80f9235", af: "53d1a999" },
+  },
+  "TECH-G7-T1-02-02-Q5": {
+    kind: "leverClass",
+    own: "suitcase",
+    read: { en: "a53e5c74", af: "0023cd38" },
+  },
+  "TECH-G7-T1-02-02-Q7": {
+    kind: "leverClass",
+    own: "broom",
+    read: { en: "b202203e", af: "c6d43231" },
+  },
+
+  // Life and living: who eats whom, and where the energy goes.
+  "NST-G5-T1-04-03-Q2": { kind: "food", read: { en: "4358f44f", af: "615f4548" } },
+  "NST-G5-T1-04-03-Q3": { kind: "food", read: { en: "8d56ce8a", af: "faf0a4c3" } },
+  "NST-G5-T1-04-03-Q8": { kind: "food", read: { en: "279d7b39", af: "2399a46b" } },
+  "NST-G5-T1-04-04-Q4": { kind: "food", read: { en: "5169f0e7", af: "b9533763" } },
+  "NST-G5-T1-04-04-Q5": { kind: "food", read: { en: "54304788", af: "06665626" } },
+  "NST-G5-T1-04-04-Q6": { kind: "food", read: { en: "ec6827f2", af: "76667043" } },
+  "NST-G5-T1-04-04-Q7": { kind: "food", read: { en: "98b3e949", af: "e2df70f1" } },
+  "NST-G5-T1-04-05-Q1": { kind: "food", read: { en: "d58ed7a4", af: "ee9dbfc3" } },
+  "NST-G5-T1-04-05-Q2": { kind: "food", read: { en: "f0179a2f", af: "a2473dfe" } },
+  "NST-G5-T1-04-05-Q3": { kind: "food", read: { en: "0b81292c", af: "22757066" } },
+  "NST-G5-T1-04-05-Q4": { kind: "food", read: { en: "5f3870c9", af: "9de297fe" } },
+  "NST-G5-T1-04-05-Q5": { kind: "food", read: { en: "0c1aa455", af: "1fd78ef5" } },
+  "NST-G5-T1-04-05-Q6": { kind: "food", read: { en: "bb37fd30", af: "26b2bf1a" } },
+  "NST-G5-T1-04-05-Q7": { kind: "food", read: { en: "39afec9d", af: "10fa923d" } },
+  "NST-G5-T1-04-06-Q1": { kind: "food", read: { en: "26583374", af: "1f280bfe" } },
+  "NST-G5-T1-04-06-Q2": { kind: "food", read: { en: "e73053ba", af: "569aa5df" } },
+  "NST-G5-T1-04-06-Q3": { kind: "food", read: { en: "6f1aa391", af: "bcf23917" } },
+  "NST-G5-T1-04-06-Q5": { kind: "food", read: { en: "6ae564f5", af: "3dac8e7f" } },
+  "NST-G5-T1-04-06-Q6": { kind: "food", read: { en: "f77cec9a", af: "438d1d73" } },
+  "NST-G5-T1-04-06-Q7": { kind: "food", read: { en: "d70f4ec0", af: "c99f5b03" } },
+  "NST-G5-T1-04-06-Q8": { kind: "food", read: { en: "a25059f6", af: "2ca16c05" } },
+  "NST-G6-T1-04-04-Q4": { kind: "food", read: { en: "096c7d63", af: "01dbc3ab" } },
+  "NST-G6-T1-04-04-Q5": { kind: "food", read: { en: "16f8adcf", af: "5eb873e4" } },
+  "NST-G6-T1-04-04-Q6": { kind: "food", read: { en: "c0bb7696", af: "17937416" } },
+  "NST-G6-T1-04-04-Q8": { kind: "food", read: { en: "17c80300", af: "6701525f" } },
+  "NST-G6-T1-04-05-Q1": { kind: "food", read: { en: "f548fe8d", af: "c1bfe727" } },
 };

@@ -7,12 +7,14 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { STAND } from "@/components/kids/HistoryPics";
+import { endsOf, PLACES } from "@/components/kids/LeverPics";
 import { barX } from "@/components/kids/MoneyPics";
 import { ScenePic, spotOf, sizeOf } from "@/components/kids/SubjectPics";
 import { askedQuestions } from "../words/bank";
 import { ATTACHED } from "./attached";
 import { ITEMS, works, type CircuitScene } from "./circuit";
 import { asWordSteps, sceneLines } from "./in-words";
+import type { Living } from "./food";
 import { PARTS, POT } from "./history";
 import { compassLesson } from "./map-lessons";
 import { MAPS, printOf, subjectLessons } from "./index";
@@ -21,6 +23,9 @@ import { at, COLS, DIRS, direction, ROWS, TOWNS, type TownScene } from "./town";
 import type { Lang, Scene, SubjectKind, SubjectLesson, SubjectStep } from "./types";
 import { AF } from "./words-af";
 import { EN } from "./words-en";
+
+/** Where the middle of the plank rests on the pivot, in the picture. */
+const GROUND_AT_PIVOT = 136 - 5 - 22;
 
 const bank = askedQuestions(process.cwd());
 const mine = bank.filter((q) => ATTACHED[q.id]);
@@ -77,7 +82,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(90);
+    expect(seen.length).toBe(128);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -127,9 +132,9 @@ describe("a card, a button or a reply", () => {
                   ? x.blocks.map((e) => e.name)
                   : [],
           );
-          // A map lesson always offers all four directions to walk and to choose from:
-          // there a button that is not the right one may name it.
-          const act = MAPS.includes(l.kind) ? s.do : undefined;
+          // A map lesson always offers all four directions to walk and to choose from, and the
+          // tools always all three classes: there a button that is not the right one may name it.
+          const act = MAPS.includes(l.kind) || l.kind === "leverClass" ? s.do : undefined;
           const wrongButtons =
             act?.kind === "pick"
               ? act.options.filter((_, k) => k !== act.right).map((o) => o.text)
@@ -813,6 +818,301 @@ describe("a plan that must balance", () => {
             for (const o of q.options)
               for (const e of named) expect(plain(o), name).not.toBe(plain(e.name));
           }
+  });
+});
+
+describe("levers", () => {
+  const levers = () => of("lever");
+  const kinds = () => of("leverClass");
+  /** The turning effect on each side, worked out apart from the lesson. */
+  const enough = (load: number, a: number, effort: number, b: number) => effort * b >= load * a;
+  const lever = (x?: Scene) => {
+    if (x?.kind !== "lever") throw new Error("lever");
+    return x;
+  };
+  const numberIn = (t: string) => Number(/\d+/.exec(t)![0]);
+
+  it("the load is up in the picture exactly when the effort is enough", () => {
+    let [up, down] = [0, 0];
+    for (const { l } of levers())
+      for (const x of stepsOf(l).flatMap(scenes)) {
+        if (x.kind !== "lever" || x.pivot === undefined) continue;
+        const e = endsOf(x);
+        const should = !!x.tried && enough(x.load, x.pivot, x.effort, 8 - x.pivot);
+        expect(e.load < e.effort).toBe(should);
+        if (should) up++;
+        else down++;
+        // The plank is straight and lies on the pivot.
+        const at = e.load + ((e.effort - e.load) * x.pivot) / 8;
+        expect(at).toBeCloseTo(GROUND_AT_PIVOT, 5);
+      }
+    expect(Math.min(up, down)).toBeGreaterThan(0);
+  });
+  it("the first try and its two replies say what the picture then shows", () => {
+    for (const { lang, l } of levers()) {
+      const s = l.steps[0];
+      const x = lever(s.after);
+      const lifted = endsOf(x).load < endsOf(x).effort;
+      if (s.do?.kind !== "guess") throw new Error("guess");
+      const says = lang === "en" ? /: It (lifts|stays down)/ : /: Dit (lig op|bly onder)/;
+      for (const [i, o] of s.do.options.entries()) {
+        expect(says.exec(o.reply)![1]).toMatch(lifted ? /lifts|lig op/ : /stays down|bly onder/);
+        expect(/^(You guessed it|Jy het reg geraai)/.test(o.reply)).toBe((i === 0) === lifted);
+      }
+      // "The short side" of the effort is the short one.
+      expect(8 - x.pivot!).toBeLessThan(x.pivot!);
+    }
+  });
+  it("only one place of the pivot is good enough for the same effort", () => {
+    for (const { l } of levers()) {
+      const s = l.steps[1];
+      const x = lever(s.scene);
+      if (s.do?.kind !== "spots") throw new Error("spots");
+      const right = s.do.right;
+      for (const p of s.do.spots) {
+        const a = Number(p.id);
+        expect(enough(x.load, a, x.effort, 8 - a), p.id).toBe(p.id === right);
+        expect((p.label.match(/\d+/g) ?? []).map(Number)).toEqual([a, 8 - a]);
+        if (p.id !== right) expect(/equally long|ewe lank/.test(p.reply)).toBe(a === 4);
+        if (a > 4) expect(p.reply).toMatch(/short side|kort kant/);
+      }
+      expect(lever(s.after).pivot).toBe(Number(right));
+    }
+  });
+  it("load ÷ effort, and the effort for the pivot on the other side, have one right answer", () => {
+    for (const { l } of levers()) {
+      const [, , divide, turn] = l.steps;
+      if (divide.do?.kind !== "pick" || turn.do?.kind !== "pick") throw new Error("pick");
+      const x = lever(divide.scene);
+      const right = divide.do.right;
+      divide.do.options.forEach((o, i) =>
+        expect(Number(o.text) === x.load / x.effort, o.text).toBe(i === right),
+      );
+      expect(divide.say).toContain(`${x.load} ÷ ${x.effort} = ${x.load / x.effort}`);
+      const y = lever(turn.scene);
+      const good = turn.do.right;
+      turn.do.options.forEach((o, i) => {
+        const n = numberIn(o.text);
+        expect(enough(y.load, y.pivot!, n, 8 - y.pivot!), o.text).toBe(i === good);
+        // "Enough only if both sides are equally long" is said of the same weight only.
+        if (i !== good) expect(/equally long|ewe lank/.test(o.reply)).toBe(n === y.load);
+      });
+      expect(numberIn(turn.do.options[good].text)).toBeGreaterThan(y.load);
+      // The picture does not show the effort that is asked for.
+      expect(y.effort).toBe(0);
+    }
+  });
+  it("one of the three levers to compare needs the smallest effort, and not always the same one", () => {
+    const at = new Set<string>();
+    for (const { l } of levers()) {
+      const s = l.steps[4];
+      if (s.scene?.kind !== "levers" || s.do?.kind !== "spots") throw new Error("levers");
+      const { items, load } = s.scene;
+      const need = items.map((x) => (load * x.pivot) / (8 - x.pivot));
+      const best = need.filter((n) => n === Math.min(...need));
+      expect(best).toHaveLength(1);
+      expect(s.do.right).toBe(String(need.indexOf(best[0])));
+      expect(items.some((x) => x.mirrored)).toBe(true);
+      at.add(s.do.right);
+      s.do.spots.forEach((p, i) => {
+        if (p.id !== (s.do as { right: string }).right)
+          expect(/equally long|ewe lank/.test(p.reply)).toBe(items[i].pivot === 4);
+      });
+    }
+    expect(at.size).toBeGreaterThan(1);
+  });
+  it("both ends move as far in the picture as the numbers say", () => {
+    for (const { l } of levers())
+      for (const s of l.another!.filter((x) => x.do)) {
+        const x = lever(s.after);
+        const [now, before] = [endsOf(x), endsOf({ ...x, tried: undefined })];
+        const [down, rise] = [now.effort - before.effort, before.load - now.load];
+        const [cm, up] = [numberIn(x.moved!.effort), numberIn(x.moved!.load)];
+        expect(rise / down).toBeCloseTo(up / cm, 5);
+        expect(lever(s.scene).moved!.load).toBe("?");
+        if (s.do?.kind !== "pick") throw new Error("pick");
+        const right = s.do.right;
+        s.do.options.forEach((o, i) => {
+          const n = numberIn(o.text);
+          const ok = /^(More|Meer)/.test(o.text)
+            ? up > n
+            : /^(Less|Minder)/.test(o.text)
+              ? up < n
+              : up === n;
+          expect(ok, o.text).toBe(i === right);
+        });
+      }
+  });
+  it("the part in the middle of a drawn tool decides its class", () => {
+    const CLASS = { pivot: /^(First|Eerste)/, load: /^(Second|Tweede)/, effort: /^(Third|Derde)/ };
+    const PART = { pivot: /pivot|spil/, load: /load|las/, effort: /effort|krag/ };
+    let seen = 0;
+    for (const { l } of kinds())
+      for (const s of l.steps) {
+        if (s.scene?.kind !== "tool") continue;
+        const places = Object.entries(PLACES[s.scene.tool]).sort((a, b) => a[1].x - b[1].x);
+        const middle = places[1][0] as keyof typeof CLASS;
+        expect(s.scene.named).toEqual([]);
+        if (s.do?.kind === "trace") {
+          expect(s.do.frames.map((f) => f.tap)).toEqual(["pivot", "load", "effort"]);
+          expect(middle).toBe("pivot");
+          continue;
+        }
+        if (s.do?.kind !== "pick") throw new Error("pick");
+        const right = s.do.right;
+        const list = s.alone ? CLASS : PART;
+        s.do.options.forEach((o, i) => expect(list[middle].test(o.text)).toBe(i === right));
+        seen++;
+      }
+    expect(seen).toBeGreaterThan(5);
+  });
+  it("on the stick you build, one effort is the smallest that lifts", () => {
+    for (const { l } of kinds()) {
+      const [build, ...force] = l.another!.filter((s) => s.do);
+      if (build.after?.kind !== "build" || build.do?.kind !== "spots") throw new Error("build");
+      expect(build.do.right).toBe("1");
+      expect(build.after.places[1]).toBe("effort");
+      for (const s of force) {
+        if (s.scene?.kind !== "build" || s.do?.kind !== "pick") throw new Error("force");
+        const { places, load } = s.scene;
+        expect(places[0]).toBe("pivot");
+        const lifting = s.do.options
+          .map((o) => numberIn(o.text))
+          .filter((n) => enough(load!, places.indexOf("load"), n, places.indexOf("effort")));
+        const { right, options } = s.do;
+        options.forEach((o, i) => {
+          const n = numberIn(o.text);
+          expect(n === Math.min(...lifting), o.text).toBe(i === right);
+          if (i !== right)
+            expect(/^(Not enough|Nie genoeg)/.test(o.reply)).toBe(!lifting.includes(n));
+        });
+        expect(s.scene.effort).toBeUndefined();
+      }
+    }
+  });
+  it("never lets the child do a tool, or answer with a class, from the own question", () => {
+    for (const { q, name, lessons } of made)
+      for (const l of lessons) {
+        if (l.kind !== "leverClass") continue;
+        const alone = l.steps.find((s) => s.alone)!;
+        if (alone.do?.kind !== "pick") throw new Error("pick");
+        const text = alone.do.options[alone.do.right].text;
+        for (const r of q.right) expect(plain(r), name).not.toBe(plain(text));
+        expect(plain([q.prompt, ...q.options].join(" "))).not.toMatch(
+          / (crowbar|garlic|tongs|broom|suitcase|koevoet|knoffel\S*|braaitang|besem|tas) /,
+        );
+      }
+  });
+});
+
+describe("food chains", () => {
+  /** Read by hand: who eats whom in the example, eater first. */
+  const TRUE = [
+    "aphid eats rose",
+    "spider eats aphid",
+    "caneRat eats reed",
+    "python eats caneRat",
+    "snail eats lettuce",
+    "duck eats snail",
+    "caracal eats duck",
+  ];
+  const chains = () => of("food");
+  const food = (x?: Scene) => {
+    if (x?.kind !== "food") throw new Error("food");
+    return x;
+  };
+  const isChain = (xs: string[]) =>
+    xs.length > 1 && xs.slice(1).every((x, i) => TRUE.includes(`${x} eats ${xs[i]}`));
+
+  it("every arrow in every picture goes from the food to the one that eats it", () => {
+    let seen = 0;
+    for (const { l } of chains())
+      for (const x of stepsOf(l).flatMap(scenes)) {
+        if (x.kind !== "food" || x.chain.length < 2) continue;
+        expect(isChain(x.chain), x.chain.join()).toBe(true);
+        // It starts with one that eats nothing.
+        expect(TRUE.some((t) => t.startsWith(`${x.chain[0]} eats`))).toBe(false);
+        if (x.gone) expect(x.chain).toContain(x.gone);
+        seen++;
+      }
+    expect(seen).toBeGreaterThan(20);
+  });
+  it("is built in the only right order, from loose cards that are not in that order", () => {
+    for (const { l } of chains())
+      for (const s of [l.steps[0], l.steps[4]]) {
+        if (s.do?.kind !== "trace") throw new Error("trace");
+        const taps = s.do.frames.map((f) => f.tap);
+        expect(isChain(taps)).toBe(true);
+        const loose = food(s.scene).loose;
+        expect([...loose].sort()).toEqual([...taps].sort());
+        expect(loose).not.toEqual(taps);
+        expect(loose[0]).not.toBe(taps[0]);
+        s.do.frames.forEach((f, i) => expect(food(f.scene).chain).toEqual(taps.slice(0, i + 1)));
+        // Up to four in a chain, as the plan for Grade 5 says.
+        expect(taps.length).toBeLessThanOrEqual(4);
+      }
+  });
+  it("the eater gets the energy, and an arrow is read as eating", () => {
+    for (const { l } of chains()) {
+      const [, gets, read, source] = l.steps;
+      const names = food(gets.scene).names;
+      const chain = food(gets.scene).chain.map((x) => names[x]);
+      expect(food(gets.scene).arrows).toBeUndefined();
+      if (gets.do?.kind !== "pick" || read.do?.kind !== "pick") throw new Error("pick");
+      const [g, r] = [gets.do, read.do];
+      g.options.forEach((o, i) =>
+        expect(plain(o.text).endsWith(plain(chain[2]))).toBe(i === g.right),
+      );
+      expect(read.ask).toContain(`${chain[0]} → ${chain[1]}`);
+      r.options.forEach((o, i) => {
+        const says = plain(o.text);
+        const order = says.indexOf(plain(chain[1])) < says.lastIndexOf(plain(chain[0]));
+        expect(/ (eats|eet) /.test(says) && order, o.text).toBe(i === r.right);
+      });
+      if (source.do?.kind !== "spots") throw new Error("spots");
+      expect(source.do.right).toBe(food(source.scene).chain[0]);
+    }
+  });
+  it("one written chain fits the two sentences, and only what loses its food goes hungry", () => {
+    for (const { l } of chains()) {
+      const [tell, lose, start] = l.another!;
+      if (tell.do?.kind !== "pick" || lose.do?.kind !== "pick" || start.do?.kind !== "pick")
+        throw new Error("pick");
+      const [t, a, b] = [tell.do, lose.do, start.do];
+      const { names, chain } = food(tell.after);
+      const id = (name: string) => Object.keys(names).find((k) => names[k as Living] === name)!;
+      t.options.forEach((o, i) =>
+        expect(isChain(o.text.split(" → ").map(id)), o.text).toBe(i === t.right),
+      );
+      // Who has no food left when one is gone, step by step.
+      const hungry = (gone: string) => {
+        const out = [gone];
+        for (const x of chain)
+          if (TRUE.some((s) => out.some((g) => s === `${x} eats ${g}`))) out.push(x);
+        return out.slice(1).map((x) => names[x as Living]);
+      };
+      expect(hungry(food(lose.scene).gone!)).toEqual([names[chain[2]]]);
+      a.options.forEach((o, i) =>
+        expect(plain(o.text).endsWith(plain(names[chain[2]]))).toBe(i === a.right),
+      );
+      expect(hungry(food(start.scene).gone!)).toEqual([names[chain[1]], names[chain[2]]]);
+      b.options.forEach((o, i) => expect(/^(Both|Altwee)/.test(o.text)).toBe(i === b.right));
+    }
+  });
+  it("uses no living thing that the child's own question names", () => {
+    for (const { q, name, lessons } of made)
+      for (const l of lessons)
+        if (l.kind === "food")
+          for (const s of stepsOf(l).flatMap(scenes))
+            for (const x of [...food(s).chain, ...food(s).loose])
+              if (x)
+                expect(plain([q.prompt, ...q.options].join(" ")), name).not.toContain(
+                  plain(food(s).names[x]),
+                );
+  });
+  it("does not say 'a plant' as the start: some questions ask exactly that", () => {
+    for (const { l } of chains())
+      for (const t of stepsOf(l).flatMap(said)) expect(t).not.toMatch(/\bplant(s|e)?\b/i);
   });
 });
 
