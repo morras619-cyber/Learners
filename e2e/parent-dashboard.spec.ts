@@ -1,5 +1,5 @@
 /**
- * WP10 (#83): the approved Parent Dashboard V1.0 as the parent's first page, on the server with
+ * WP10 (#67): the approved Parent Dashboard V1.0 as the parent's first page, on the server with
  * PARENT_DASHBOARD on (port 3103). Made-up families only. A test browser is not a phone.
  */
 import { execFileSync } from "node:child_process";

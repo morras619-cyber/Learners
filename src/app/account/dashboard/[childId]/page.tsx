@@ -1,5 +1,5 @@
 /**
- * Parent Dashboard V1.0 (issue #83, WP10), behind PARENT_DASHBOARD. Only the parent who signed in,
+ * Parent Dashboard V1.0 (issue #67, WP10), behind PARENT_DASHBOARD. Only the parent who signed in,
  * and only their own child: another family's child, or the switch off, is "not found".
  */
 import type { Metadata } from "next";

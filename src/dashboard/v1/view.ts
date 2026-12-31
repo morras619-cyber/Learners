@@ -1,5 +1,5 @@
 /**
- * Parent Dashboard V1.0 (issue #83): what the approved screens show, taken from the accounts the
+ * Parent Dashboard V1.0 (issue #67): what the approved screens show, taken from the accounts the
  * app already makes for a parent (parent-progress.ts, parent-week.ts, the family calendar). It
  * only arranges them. No level, count or advice is worked out here that those did not already
  * decide, so the dashboard cannot say something else than "How it is going" does.

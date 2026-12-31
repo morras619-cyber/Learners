@@ -1,4 +1,4 @@
-/** Parent Dashboard V1.0 (#83): the arranging rules, on made-up accounts and without a database. */
+/** Parent Dashboard V1.0 (#67): the arranging rules, on made-up accounts and without a database. */
 import { describe, expect, it } from "vitest";
 import type { Answer, Group, ParentProgress } from "@/dashboard/parent-progress";
 import type { ParentWeek } from "@/dashboard/parent-week";

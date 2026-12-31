@@ -1,5 +1,5 @@
 /**
- * Parent Dashboard V1.0 (#83), with a real database and made-up children: it says the same as the
+ * Parent Dashboard V1.0 (#67), with a real database and made-up children: it says the same as the
  * parent's other pages, reads fully in both languages, and never shows another family's child.
  */
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from "vitest";

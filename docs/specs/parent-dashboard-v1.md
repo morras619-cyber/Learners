@@ -1,4 +1,4 @@
-# Parent Dashboard V1.0 in the app (WP10, issue #83)
+# Parent Dashboard V1.0 in the app (WP10, issue #67)
 
 Status: **candidate, off.** Switch `PARENT_DASHBOARD` (off by default everywhere, needs
 `INTELLIGENT_HOME`, refused in production). The design was made by Astra and approved by the founder; its

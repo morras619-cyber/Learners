@@ -1,5 +1,5 @@
 /**
- * The words of Parent Dashboard V1.0 (issue #83), from the approved package (app.js), in English
+ * The words of Parent Dashboard V1.0 (issue #67), from the approved package (app.js), in English
  * and Afrikaans. The four groups, what they mean, and every sentence about a child are the words
  * the parent's other pages already use (progress-words.ts, calm-words.ts), not repeated here: the
  * package itself asks for the app's own terms wherever they differ from its examples.

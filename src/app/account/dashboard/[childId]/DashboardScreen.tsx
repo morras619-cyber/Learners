@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Parent Dashboard V1.0 (issue #83): the approved screens, built from the preserved package
+ * Parent Dashboard V1.0 (issue #67): the approved screens, built from the preserved package
  * (tag parent-dashboard-v1.0.0, app.js) with the same parts, order and class names. The examples of
  * the package are gone: everything shown comes from DashboardView, and React writes it as plain
  * text. Which view, subject and month is open stands in the address, so "back" works on a phone.
