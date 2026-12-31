@@ -21,9 +21,15 @@ export async function startLessonRound(
   deviceId: string,
   child: Child,
   topicId: string,
-  opts: { allowDraftContent: boolean; now?: Date; size?: RoundSize },
+  opts: {
+    allowDraftContent: boolean;
+    now?: Date;
+    size?: RoundSize;
+    /** The parts a test asks (study-round.ts): never goes on with a round that asks others. */
+    only?: readonly string[];
+  },
 ): Promise<string | null> {
-  const { size, ...rest } = opts;
+  const { size, only, ...rest } = opts;
   const now = opts.now ?? new Date();
   // As on the page (rested-opts.ts): rests count where the intelligent homepage is on.
   const rests: { resting?: ReadonlySet<string>; heldObjectives?: ReadonlySet<string> } = getConfig()
@@ -39,6 +45,7 @@ export async function startLessonRound(
       ...rest,
       ...rests,
       missed,
+      only,
       now,
     });
     if (id) return id;

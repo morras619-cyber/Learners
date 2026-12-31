@@ -130,13 +130,19 @@ export async function startHelpRound(
   opts: Opts & {
     /** What went wrong there lately, newest first: the lesson is about its kind, where one exists. */
     missed?: readonly string[];
+    /** For a test that asks only these parts: an unfinished round that asks more is not its own. */
+    only?: readonly string[];
   },
 ): Promise<string | null> {
   if (!isId(topicId) || opts.resting?.has(topicId)) return null;
   const now = opts.now ?? new Date();
   const before = await helpRounds(db, learner.id, { topicId });
   const today = startOfSaDay(now);
-  const open = before.find((r) => r.startedAt >= today && !r.finished);
+  const { only } = opts;
+  const open = before.find(
+    (r) =>
+      r.startedAt >= today && !r.finished && (!only || r.asks.every((id) => only.includes(id))),
+  );
   if (open) return open.id;
 
   const m = await material(db, learner, topicId, hard, opts);
@@ -238,7 +244,7 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
       helpWay?: HelpWay;
       lookAgainOf?: string;
       exampleBefore?: number[];
-      items?: { questionId: string }[];
+      items?: { questionId: string; objectiveId: string }[];
     };
     const answers = bySession.get(id) ?? [];
     const unaided = answers.filter((a) => a.unaided);
@@ -250,6 +256,8 @@ export async function topicRounds(db: Db, learnerId: string, evidence?: readonly
       used: wayShownIn(plan),
       /** The first question: the lesson was about its kind. */
       first: p.items?.[0]?.questionId,
+      /** The parts of the topic it asks. */
+      asks: (p.items ?? []).map((i) => i.objectiveId),
       /** Offered by the planner, not the child's own "Show me first" or "Look again". */
       offered: !!p.helpWay && !p.lookAgainOf,
       finished: completedAt !== null,
