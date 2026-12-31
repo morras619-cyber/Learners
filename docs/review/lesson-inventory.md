@@ -7,7 +7,7 @@ teacher and no first-language Afrikaans reader has judged one.
 
 **In one line:** of 7 276 objectives, 3 660 are not measured by the app at all (speaking, listening, drawing,
 making, moving, playing: done with people or real things) and 24 maths objectives have no question yet. Of the
-3 592 the app does ask about, 3 243 have a lesson for all or some of their questions and 349 have none.
+3 592 the app does ask about, 3 252 have a lesson for all or some of their questions and 340 have none.
 In maths a lesson is the rule. In the other subjects it is still the exception.
 
 ## Maths by CAPS content area
@@ -31,10 +31,10 @@ In maths a lesson is the rule. In the other subjects it is still the exception.
 | Numbers, operations, relationships · Grade 1 | 195 | 153                         | 35       | 7        | 0                                             | 0               |
 | Numbers, operations, relationships · Grade 2 | 175 | 141                         | 27       | 7        | 0                                             | 0               |
 | Numbers, operations, relationships · Grade 3 | 189 | 169                         | 20       | 0        | 0                                             | 0               |
-| Numbers, operations, relationships · Grade 4 | 26  | 19                          | 2        | 4        | 0                                             | 1               |
-| Numbers, operations, relationships · Grade 5 | 22  | 15                          | 3        | 2        | 0                                             | 2               |
-| Numbers, operations, relationships · Grade 6 | 41  | 32                          | 4        | 4        | 0                                             | 1               |
-| Numbers, operations, relationships · Grade 7 | 37  | 21                          | 4        | 4        | 1                                             | 7               |
+| Numbers, operations, relationships · Grade 4 | 26  | 22                          | 2        | 1        | 0                                             | 1               |
+| Numbers, operations, relationships · Grade 5 | 22  | 17                          | 3        | 0        | 0                                             | 2               |
+| Numbers, operations, relationships · Grade 6 | 41  | 34                          | 4        | 2        | 0                                             | 1               |
+| Numbers, operations, relationships · Grade 7 | 37  | 23                          | 4        | 2        | 1                                             | 7               |
 | Patterns, functions, algebra · Grade 1       | 15  | 4                           | 0        | 0        | 11                                            | 0               |
 | Patterns, functions, algebra · Grade 2       | 8   | 4                           | 0        | 0        | 4                                             | 0               |
 | Patterns, functions, algebra · Grade 3       | 6   | 4                           | 0        | 0        | 2                                             | 0               |
@@ -57,10 +57,9 @@ belong to Numbers.
 
 - Shape and space: naming shapes, geometric patterns, kinds of triangles, problems on shape properties, enlarging.
 - Measurement: the calendar, units of time, longest and shortest.
-- Numbers: ordinal numbers, repeated addition, factors, multiples, prime numbers, ratio and rate, exponents,
-  mixed powers, simple interest, simplifying a fraction (Grade 7), adding fractions as a tap question (Grade 4),
+- Numbers: ordinal numbers, repeated addition, prime numbers, simplifying a fraction (Grade 7), adding fractions as a tap question (Grade 4),
   a missing addend, decimal place value (one kind).
-- Algebra and data: substitution, pie charts, outcomes. Also three puzzles, which are games and not lessons.
+- Data: pie charts, outcomes. Also three puzzles, which are games and not lessons.
 
 **Objectives with no question yet (24):** G4-T3-02-03, G4-T4-01-05, G5-T2-03-01, G5-T2-03-06, G5-T4-01-05,
 G6-T2-06-01, G6-T3-06-06, G6-T3-06-07, G6-T4-02-05, and 15 in Grade 7, five of them on area, surface area and
