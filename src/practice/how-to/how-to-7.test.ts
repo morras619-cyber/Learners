@@ -172,7 +172,7 @@ describe("the seventh set", () => {
   it("time-24h: for 12:00 itself the last line says noon or midnight, not before or after noon", () => {
     const last = {
       en: { noon: /Your time is noon itself/, midnight: /Your time is midnight itself/ },
-      af: { noon: /Jou tyd is presies die middag/, midnight: /Jou tyd is presies middernag/ },
+      af: { noon: /Jou tyd is presies die middaguur/, midnight: /Jou tyd is presies middernag/ },
     };
     const asked = new Map<string, number>();
     const given: Record<string, "noon" | "midnight"> = {
@@ -211,7 +211,7 @@ describe("the seventh set", () => {
   it("time-24h: with 12 or 00 in it the child first decides: before or after noon?", () => {
     let twelve = 0;
     for (const { own, lesson, lang } of lessons("time-24h", 30)) {
-      expect(all(lesson)).not.toMatch(/After noon we go on: 13|Ná die middag gaan ons aan: 13/);
+      expect(all(lesson)).not.toMatch(/After noon we go on: 13|Ná die middaguur gaan ons aan: 13/);
       const [, h] = /(\d\d):\d\d/.exec(
         `${plain(lesson.prompt)} ${plain(lesson.answer)}`.replace(/\d+:\d+ [apvn]\.?m\./, ""),
       )!;
