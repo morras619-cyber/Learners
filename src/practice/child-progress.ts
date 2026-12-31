@@ -24,6 +24,7 @@ import {
   progressFromOwnWork,
   type Difficulty,
   type EvidenceAnswer,
+  type EvidenceProgress,
 } from "@/evidence/child";
 import type { OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
@@ -49,6 +50,8 @@ export type LearningItem = ProgressItem & {
   fromTeaching?: true;
   /** Elsewhere: the skill a teaching journey is about, when the item is that skill. */
   taught: TaughtSkill["skill"] | null;
+  /** A topic told as one topic: its objectives' progress, and how many can be practised. */
+  whole?: { progress: EvidenceProgress[]; practisable: number };
 };
 export type LearningSubject = {
   code: string;
@@ -169,6 +172,7 @@ export async function learningProgress(
           needsTeaching: state === "learning" && mine.some((r) => r.difficulty === "established"),
           skill: null,
           taught: null,
+          whole: { progress: mine, practisable: practisable.get(topic.id) ?? 0 },
         });
       for (const x of lessons)
         items.push({

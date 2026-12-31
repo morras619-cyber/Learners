@@ -102,6 +102,27 @@ const ITEMS = [
   ],
   ["e2", "ENGHL", ["Verbs", "Werkwoorde"], "learning", [["2027-03-01", 3, 6, 1, 2]]],
 ];
+/** Which part goes well and which does not, as the server words it (src/i18n/parent/topic-says.ts). */
+const GROUP_SAYS = {
+  alone: [["Doing well", "Gaan goed"], ["All of it so far.", "Alles tot dusver."]],
+  learning: [["Getting there", "Op pad"], ["Most of this topic.", "Die meeste van hierdie onderwerp."]],
+  needs: [["Needs attention", "Het aandag nodig"], ["Comparing decimals.", "Desimale vergelyk."]],
+};
+const GROUP_LABEL = {
+  alone: ["Can do alone", "Kan dit alleen doen"],
+  learning: ["Getting there", "Op pad"],
+  needs: ["Needs more teaching", "Het nog onderrig nodig"],
+  unknown: ["We don't know yet", "Ons weet nog nie"],
+};
+const TOO_EARLY = ["It is too early to say more.", "Dit is nog te vroeg om meer te sê."];
+const EVIDENCE = ["See the evidence", "Sien die bewyse"];
+const saysOf = (group, w) => ({
+  label: w(GROUP_LABEL[group]),
+  means: GROUP_SAYS[group] ? null : w(TOO_EARLY),
+  lines: GROUP_SAYS[group] ? [{ title: w(GROUP_SAYS[group][0]), text: w(GROUP_SAYS[group][1]) }] : [],
+  moreTitle: w(EVIDENCE),
+  more: [],
+});
 const TESTS = [
   ["t1", "MATH", "2027-02-05", 11, 20, 0],
   ["t2", "MATH", "2027-02-19", 14, 20, 0, 2],
@@ -526,6 +547,7 @@ function sampleParent() {
                 slippedSince: x.steps?.slippedSince ?? null,
                 notYetLater: x.steps?.notYetLater ?? null,
                 answers: withKinds(sum(x.rows), w),
+                says: saysOf(x.group, w),
               })),
           })),
         answers: withKinds(sum(items.flatMap((x) => x.rows)), w),

@@ -192,3 +192,27 @@ test("with the switch off the page does not exist", async ({ page }) => {
   await page.goto(`http://localhost:3102${path}`);
   await expect(page.getByRole("heading", { name: "We can't find that page" })).toBeVisible();
 });
+
+test("one hard part of a topic is told as that part, with what goes well and what comes next", async ({
+  page,
+}) => {
+  const email = uniqueEmail("pd-parts");
+  await signUpConfirmedParent(page, email);
+  await addChild(page, "Neo", 4);
+  execFileSync("npx", ["tsx", "e2e/seed-parts.ts", email, "Neo"], { stdio: "inherit" });
+  const base = await open(page);
+  await page.goto(`${base}?view=progress&subject=MATH`);
+  const topic = page.locator("[data-topic]").first();
+  await expect(topic.locator("summary").first()).toContainText("1 part needs more teaching");
+  await topic.locator("summary").first().click();
+  await expect(topic).toContainText("12 of 14 questions answered correctly alone.");
+  await expect(topic.locator('[data-part="well"]')).toContainText("Adding.");
+  await expect(topic.locator('[data-part="needs"]')).toContainText("Story sums.");
+  await expect(topic.locator('[data-part="next"]')).toContainText("A short lesson");
+  // The evidence waits behind its own fold.
+  const why = topic.getByText("in more than one round");
+  await expect(why).toBeHidden();
+  await topic.getByText("See the evidence").click();
+  await expect(why).toBeVisible();
+  await check(page, "dashboard: the parts of a topic");
+});

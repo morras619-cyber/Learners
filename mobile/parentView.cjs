@@ -24,6 +24,15 @@ const day = (v) => typeof v === "string" && DAY.test(v);
 const must = (ok) => (ok ? undefined : bad());
 const each = (v, ok) => must(Array.isArray(v) && v.every(ok));
 const count = (c) => whole(c?.right) && whole(c.of) && c.right <= c.of;
+/** A topic in the website's own words; an older server sends none. */
+const saysOk = (y) =>
+  text(y?.label) &&
+  (y.means === null || text(y.means)) &&
+  Array.isArray(y.lines) &&
+  y.lines.every((l) => text(l?.title) && text(l.text)) &&
+  text(y.moreTitle) &&
+  Array.isArray(y.more) &&
+  y.more.every(text);
 /** `kinds`: lines about what the answers can show, some behind a fold; an older server sends none. */
 const kindsOk = (k) => [k?.shown, k?.folded].every((x) => Array.isArray(x) && x.every(text));
 const tally = (t) =>
@@ -120,7 +129,8 @@ function progressView(d) {
           tally(x.answers) &&
           typeof x.steps === "boolean" &&
           dayOrNone(x.slippedSince) &&
-          dayOrNone(x.notYetLater),
+          dayOrNone(x.notYetLater) &&
+          (x.says === undefined || saysOk(x.says)),
       ),
   );
   each(d.coming, card);

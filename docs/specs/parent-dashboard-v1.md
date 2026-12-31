@@ -61,3 +61,31 @@ The switch `PARENT_DASHBOARD` lives in `src/lib/config.ts`, like every setting. 
 also loads that file, so the content version changes with it: `75ce96df…` becomes `8f7f371d…`. No
 question, answer, topic, objective, table or migration differs; that one file is the only difference.
 It still needs the founder's approval as a new version before this joins `integration`.
+
+## The parts of a topic (WP10 follow-up, 31 December 2026)
+
+Founder: "less text, more precision, balanced feedback and meaningful action". The design is unchanged.
+
+**What was wrong.** A topic was called "Needs more teaching" as soon as one of its objectives had an
+established difficulty (`difficultyIn`, `src/evidence/child.ts`), and which one was lost before the
+page. The page showed only the answers given alone, while the rule also reads wrong answers given
+with help or on questions seen before. So "12 of 14 right alone" and "Needs more teaching" could both
+be true and still not explain each other.
+
+**What a parent reads now**, for each topic: how many right alone; Doing well; Needs attention; Getting
+there; What Wraggies will do next. Behind a fold: why, the counts per part, the answers with help,
+a mix-up that came back, what is too early to say, and what was not tried yet.
+
+- **Who decides.** `src/evidence/parts.ts` asks the existing rules again about one objective, and
+  about one kind of question where the app makes several. There is no new number, and no group changes.
+- **Hard on the harder questions only** is said only where the easier ones reach the existing
+  "strong" numbers. **Better than before** is said only where the existing rule itself let the
+  difficulty go: the child's own answers, on work as hard.
+- **Next step.** From the one planner (`whatNext`, `src/dashboard/parent-progress.ts`). Where it
+  has nothing, the page says only that no next activity is recommended here right now: the study plan or a
+  safety rule may still hold the topic.
+- **Names.** Kinds of question have a parent name in English and Afrikaans (DRAFT). Other parts use
+  the school plan's own words if they are short enough; else "1 part of this topic".
+- **Same words** on the dashboard, the progress page and the phone (`src/i18n/parent/topic-says.ts`).
+
+**Limits.** See open question 588.

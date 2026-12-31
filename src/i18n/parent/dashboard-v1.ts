@@ -74,11 +74,6 @@ const EN = {
   teachingRecord: "Teaching record",
   topicDetails: "Topic details",
   remembered: (day: string) => `Still remembered at a later check on ${day}.`,
-  helpedToo: (n: number) =>
-    n === 1
-      ? "1 more question with help or seen before."
-      : `${n} more questions with help or seen before.`,
-  aloneCount: (text: string) => `Alone: ${text}.`,
   upcoming: "Upcoming assessments",
   noTests: "No tests or exams on the calendar.",
   testsUnavailable: "We can't show the tests now. Please look again later.",
@@ -217,11 +212,6 @@ const AF: DashboardWords = {
   teachingRecord: "Onderrigrekord",
   topicDetails: "Onderwerpe",
   remembered: (day) => `Met 'n latere kontrole op ${day} steeds onthou.`,
-  helpedToo: (n) =>
-    n === 1
-      ? "Nog 1 vraag met hulp of voorheen gesien."
-      : `Nog ${n} vrae met hulp of voorheen gesien.`,
-  aloneCount: (text) => `Alleen: ${text}.`,
   upcoming: "Komende assesserings",
   noTests: "Geen toetse of eksamens op die kalender nie.",
   testsUnavailable: "Ons kan nie nou die toetse wys nie. Kyk asseblief later weer.",

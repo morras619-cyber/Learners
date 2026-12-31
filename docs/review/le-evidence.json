@@ -1,5 +1,5 @@
 {
-  "asOf": "f864b54",
+  "asOf": "ed7782a",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -135,7 +135,7 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "751ede5",
+      "commit": "170a04e",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
@@ -765,8 +765,8 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "9a5b114",
-      "date": "2026-12-27",
+      "commit": "170a04e",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },

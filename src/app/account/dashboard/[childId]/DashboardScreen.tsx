@@ -400,7 +400,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
               <b>{s.name}</b>
               <small>
                 {t.exploredCount(s.topics.length)}
-                {focus && ` · ${t.focus(focus.title)}`}
+                {focus && ` · ${t.focus(focus.named)}`}
               </small>
             </span>
             <span
@@ -557,17 +557,40 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
 
   const topicSays = (x: TopicView) => (
     <>
-      <p>
-        {w.groupMeans[x.group](child.nickname)}
-        {x.slippedSince && ` ${w.slipped(day(x.slippedSince))}`}
-        {x.notYetLater && ` ${w.notYetLater(day(x.notYetLater))}`}
-      </p>
-      <p>
-        {t.aloneCount(w.right(x.own.right, x.own.of))}
-        {x.helped > 0 && ` ${t.helpedToo(x.helped)}`}
-      </p>
-      {x.rememberedOn && <small>{t.remembered(day(x.rememberedOn))}</small>}
-      {x.leftOut && <p>{x.leftOut}</p>}
+      {x.says.alone && (
+        <p>
+          <strong>{x.says.alone}</strong>
+        </p>
+      )}
+      {x.says.means && <p>{x.says.means}</p>}
+      {x.says.lines.map((l) => (
+        <p key={l.id} className="part" data-part={l.id}>
+          <b>{l.title}</b>
+          {l.text}
+        </p>
+      ))}
+      {x.says.notes.map((n) => (
+        <p key={n}>{n}</p>
+      ))}
+      {x.rememberedOn && <p>{t.remembered(day(x.rememberedOn))}</p>}
+      {x.says.next && (
+        <p className="part" data-part="next">
+          <b>{x.says.next.title}</b>
+          {x.says.next.text}
+        </p>
+      )}
+      {(x.says.more.length + x.says.counts.length > 0 || x.leftOut) && (
+        <details className="more">
+          <summary>
+            {x.says.moreTitle}
+            <Icon name="chevron-down" size={14} />
+          </summary>
+          {[...x.says.more, ...x.says.counts].map((m) => (
+            <p key={m}>{m}</p>
+          ))}
+          {x.leftOut && <p>{x.leftOut}</p>}
+        </details>
+      )}
     </>
   );
   const topicList = (s: SubjectView) => (
@@ -579,7 +602,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
             <b>{x.title}</b>
             <span>
               <i style={{ background: `var(--s${GROUP_ORDER.indexOf(x.group)})` }} />
-              {w.group[x.group]}
+              {x.says.label}
             </span>
             <Icon name="chevron-down" size={16} />
           </summary>
@@ -633,7 +656,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
     if (x.scope.length === 0) return t.prepare.none;
     if (!first) return x.scope.some((s) => s.part) ? t.prepare.part : t.prepare.alone;
     const mine = x.scope.filter((s) => s.group === first);
-    return t.prepare[first](mine[0].title, mine.length - 1);
+    return t.prepare[first](mine[0].named ?? mine[0].title, mine.length - 1);
   };
   const testDetail = (x: TestView) => {
     const own = data.subjects.find((s) => s.code === x.subject?.code);
@@ -647,7 +670,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         {x.scope.map((s) => (
           <div key={s.id} className="row">
             <b>{s.title}</b>
-            <span>{w.group[s.group]}</span>
+            <span>{s.label ?? w.group[s.group]}</span>
           </div>
         ))}
         <p>{x.scope.length > 0 ? t.scopeSource : t.scopePendingText}</p>
@@ -771,16 +794,23 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
     </section>
   );
 
-  const named = (g: Group) => topics.filter((x) => x.group === g).map((x) => x.title);
+  const named = (g: Group) => topics.filter((x) => x.group === g).map((x) => x.named);
   const some = (xs: string[]) =>
     xs.length > 3 ? `${xs.slice(0, 3).join(", ")} (+${xs.length - 3})` : xs.join(", ");
-  const careful = topics.filter((x) => x.group !== "needs" && (x.slippedSince || x.notYetLater));
+  const careful = topics.filter((x) => x.group !== "needs" && x.says.notes.length > 0);
+  // Parts that go well inside a topic that is not all there yet: balanced, not only what is hard.
+  const partsWell = topics.flatMap((x) =>
+    x.group === "alone" ? [] : x.says.lines.filter((l) => l.id === "well").map((l) => ({ x, l })),
+  );
   const lines: [string, string[]][] = [
     [
       t.soFar,
       [
         data.answer.text ?? t.notEnough,
         ...(named("alone").length > 0 ? [`${w.group.alone}: ${some(named("alone"))}.`] : []),
+        ...partsWell
+          .slice(0, 2)
+          .map(({ x, l }) => `${l.title}: ${x.title} (${l.text.slice(0, -1)}).`),
       ],
     ],
     [
@@ -791,13 +821,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
           : data.answer.early
             ? t.needsUnknown
             : t.needsNone,
-        ...careful
-          .slice(0, 2)
-          .map((x) =>
-            x.slippedSince
-              ? `${x.title}: ${w.slipped(day(x.slippedSince))}`
-              : `${x.title}: ${w.notYetLater(day(x.notYetLater!))}`,
-          ),
+        ...careful.slice(0, 2).map((x) => `${x.title}: ${x.says.notes[0]}`),
       ],
     ],
     [
@@ -1024,7 +1048,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
                 onClick={() => go({ view: "progress", subject: x.code })}
               >
                 <SubjectIcon code={x.code} />
-                {y.title}
+                {y.named}
                 <Icon name="chevron-right" />
               </button>
             ))}

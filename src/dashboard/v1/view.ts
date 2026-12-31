@@ -27,6 +27,7 @@ import { count } from "@/dashboard/day-work";
 import type { Group, ParentProgress, YouCan } from "@/dashboard/parent-progress";
 import type { ParentWeek } from "@/dashboard/parent-week";
 import { countedChange, leftOutLine } from "@/i18n/parent/evidence";
+import { titleWithPart, topicSays, type TopicSays } from "@/i18n/parent/topic-says";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 
 export type Child = { id: string; nickname: string; grade: number; avatarKey: string };
@@ -35,13 +36,15 @@ export type TopicView = {
   /** The topic it belongs to: the same id, unless it is one skill of a topic. */
   topicId: string;
   title: string;
+  /** The title, with the one part that is hard where only a part is. */
+  named: string;
   group: Group;
+  /** What goes well, what needs attention, what comes next, and the evidence for a fold. */
+  says: TopicSays;
   own: { right: number; of: number };
   helped: number;
   /** Said when some answers are counted nowhere (the question had a mistake); null: none. */
   leftOut: string | null;
-  slippedSince: string | null;
-  notYetLater: string | null;
   /** The day of a later check at which it was still remembered. */
   rememberedOn: string | null;
 };
@@ -72,6 +75,9 @@ export type TestView = {
     id: string;
     title: string;
     group: Group;
+    /** Its group in words, and the title with its hard part: absent where nothing was seen yet. */
+    label?: string;
+    named?: string;
     /** Only single skills of its topic were seen so far, so nothing is said of the whole topic. */
     part?: true;
   }[];
@@ -180,12 +186,12 @@ export function dashboardView(
           id: x.id,
           topicId: x.topicId ?? x.id,
           title: displayTitle(x.title),
+          named: titleWithPart(x),
           group: x.group,
+          says: topicSays(x, p.child.nickname, p.language),
           own: count(first.filter((a) => a.own)),
           helped: first.filter((a) => !a.own).length,
           leftOut: leftOut(x.answers.filter((a) => a.withdrawn && !a.again).length),
-          slippedSince: x.slippedSince ?? null,
-          notYetLater: x.notYetLater ?? null,
           rememberedOn: x.notYetLater ? null : rememberedOn(s.code, x.title, s.items),
         };
       }),
@@ -252,14 +258,16 @@ export function dashboardView(
         return {
           ...t,
           // A topic followed skill by skill stands there with each skill: they are never joined.
-          scope: chosen.flatMap((x) => {
+          scope: chosen.flatMap((x): TestView["scope"] => {
             const mine = known.filter((k) => k.topicId === x.id);
             const whole = mine.some((k) => k.id === k.topicId);
             return mine.length > 0
-              ? mine.map(({ id, title, group }) => ({
+              ? mine.map(({ id, title, group, named, says }) => ({
                   id,
                   title,
                   group,
+                  named,
+                  label: says.label,
                   ...(!whole && { part: true as const }),
                 }))
               : [{ id: x.id, title: displayTitle(x.title), group: "unknown" as const }];
