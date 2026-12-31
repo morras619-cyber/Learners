@@ -176,6 +176,9 @@ function testView(d) {
 function readyView(d) {
   must(d?.version === 1 && day(d.today) && childOk(d.child) && day(d.event?.day));
   must(d.card === null || (card(d.card) && typeof d.card.sentence === "string"));
+  // An older server sends no short answer; one that is there is whole.
+  const brief = d.card?.brief;
+  must(!brief || (text(brief.scope) && Array.isArray(brief.lines) && brief.lines.every((x) => text(x?.title) && text(x.text))));
   if (d.help) each(d.help.questions, (q) => text(q?.question) && text(q.answer));
   return d;
 }

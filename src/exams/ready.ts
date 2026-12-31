@@ -13,6 +13,8 @@ import { getChild, listChildren } from "@/lib/learners";
 import type { Language } from "@/i18n/languages";
 import { planFor } from "@/lib/study";
 import type { PlanTopic } from "@/lib/study-plan";
+import { parentProgress } from "@/dashboard/parent-progress";
+import { readyBrief } from "./ready-brief";
 import { helpTonight, helpTopic } from "./help-tonight";
 import {
   evidenceOf,
@@ -335,8 +337,25 @@ export async function readyForTest(
         opts,
       )
     : null;
+  // The parts, as "How it is going" tells them. A card without them still stands (#176).
+  const brief =
+    card && getConfig().intelligentHome
+      ? await parentProgress(db, parentId, child.id, {
+          language: opts.language ?? "en",
+          allowDraftContent: opts.allowDraftContent,
+          teachingEngine: getConfig().teachingEngine,
+          now: opts.now,
+        }).then((p) =>
+          readyBrief(
+            card.topics,
+            p.subjects.flatMap((s) => s.items),
+            opts.language ?? "en",
+          ),
+        )
+      : null;
   return {
     help,
+    brief,
     child,
     event: { id: event.id, title: event.title, day: dateToDay(event.date) },
     today: data.today,

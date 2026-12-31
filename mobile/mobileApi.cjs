@@ -121,6 +121,8 @@ function createMobileApi(base, fetcher = fetch) {
       call("/practice", token, { topicId, ...(after && { after }) }),
     // "Show me first": the server opens the lesson of the first question (startWithTutor).
     startWithLesson: (token, topicId) => call("/practice", token, { topicId, lesson: true }),
+    // After a practice test: a few new questions on what was not right there.
+    startFresh: (token, topicId) => call("/practice", token, { topicId, fresh: true }),
     // The end of a round: a short one that opens with the lesson about what went wrong most.
     lookAgain: (token, topicId, sessionId) =>
       call("/practice", token, { topicId, lookAgain: sessionId }),

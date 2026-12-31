@@ -22,6 +22,7 @@ import {
   dateToDay,
   dayToDate,
   saDayStart,
+  timeInSA,
   todayInSA,
 } from "./calendar";
 import { getConfig } from "./config";
@@ -29,7 +30,9 @@ import { activeDayKind, isHoliday, type DayKindOf } from "./day-kind";
 import { getChild } from "./learners";
 import {
   DEFAULT_AVAILABILITY,
+  PLAN_DAYS,
   SESSION_MINUTES,
+  isOptional,
   makePlan,
   roundsFor,
   type Availability,
@@ -250,9 +253,11 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
   const dayKindOf = opts.dayKindOf ?? activeDayKind;
   const holidays = new Set<string>();
   for (let d = today; d <= last; d = addDays(d, 1)) if (isHoliday(dayKindOf(d))) holidays.add(d);
+  const examWeeks = getConfig().intelligentHome;
   const plan = makePlan({
     today,
-    tests,
+    tests: examWeeks ? await withWorkDone(db, learner.id, tests, today) : tests,
+    examWeeks,
     availability,
     busyDays,
     holidays,
@@ -273,12 +278,57 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
   };
 }
 
+/** Sittings that are a practice round of the study plan (see todaysSession). */
+const rounds = (intelligentHome: boolean) =>
+  intelligentHome
+    ? {
+        OR: [
+          { kind: "practice" as const, activity: "round" as const },
+          { kind: { notIn: ["practice" as const, "lesson" as const] } },
+        ],
+      }
+    : { kind: "practice" as const, activity: "round" as const };
+
+/** Each paper with the days before today on which the child finished work on it (study-plan.ts). */
+async function withWorkDone(db: Db, learnerId: string, tests: PlanTest[], today: string) {
+  // One paper shares its days with no other: nothing to weigh.
+  if (tests.length < 2) return tests;
+  const completedAt = {
+    gte: saDayStart(addDays(tests[0].day, -PLAN_DAYS)),
+    lt: saDayStart(today),
+  };
+  const topicId = { in: tests.flatMap((t) => t.topics.map((x) => x.id)) };
+  const [sittings, answers] = await Promise.all([
+    db.practiceSession.findMany({
+      where: { learnerProfileId: learnerId, ...rounds(true), completedAt, topicId },
+      select: { topicId: true, completedAt: true },
+    }),
+    db.practiceTestAnswer.findMany({
+      where: { topicId, practiceTest: { learnerProfileId: learnerId, completedAt } },
+      select: { topicId: true, practiceTest: { select: { completedAt: true } } },
+    }),
+  ]);
+  const work = [
+    ...sittings,
+    ...answers.map((a) => ({ topicId: a.topicId, completedAt: a.practiceTest.completedAt })),
+  ].map((w) => ({ topicId: w.topicId, day: todayInSA(w.completedAt!) }));
+  return tests.map((t) => {
+    const from = addDays(t.day, -PLAN_DAYS);
+    const days = new Set(
+      work.flatMap((w) =>
+        w.day >= from && t.topics.some((x) => x.id === w.topicId) ? [w.day] : [],
+      ),
+    );
+    return { ...t, had: { days: days.size, last: [...days].sort().at(-1) ?? "" } };
+  });
+}
+
 /** A topic went poorly in a "Where are we?" check: under half its marks, with at least 2. */
 export const CHECK_LOW = { minMarks: 2, share: 0.5 } as const;
 
 /**
  * Stage 47: for each test, the topics that went poorly in its latest finished "Where are we?"
- * check. Used only to share out the study days; never shown as a judgement of the child.
+ * check or, in exam weeks (#176), its latest finished practice test, whichever was last. Used only to share out the study days; never shown as a judgement of the child.
  */
 async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
   const out = new Map<string, Set<string>>();
@@ -287,7 +337,7 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
     where: {
       learnerProfileId: learnerId,
       calendarEventId: { in: eventIds },
-      kind: "check",
+      ...(!getConfig().intelligentHome && { kind: "check" as const }),
       completedAt: { not: null },
     },
     orderBy: { completedAt: "desc" },
@@ -359,35 +409,132 @@ async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
   return out;
 }
 
-/** Start of a South African day as a moment in time (South Africa has no summer time). */
-
 /** Today's session for a child: what to do, and how much is done. */
 export async function todaysSession(db: Db, learner: Learner, opts: PlanOpts) {
   const data = await planFor(db, learner, { ...opts, forParent: false });
-  const day = data.plan.find((d) => d.day === data.today);
-  if (!day) return { ...data, session: null };
-  const testTopics = data.tests.find((t) => t.eventId === day.test.eventId)!.topics;
-  // Rounds done today on any topic of this test (the plan may move topics after a session).
-  const roundsDone = await db.practiceSession.count({
+  const todays = data.plan.filter((d) => d.day === data.today);
+  const papers = todays.filter((d) => d.kind === "test_day");
+  // A paper that is written needs no warm-up any more (#176); until then it is the day's card.
+  const written =
+    papers.length > 0 && getConfig().intelligentHome
+      ? await papersWritten(db, learner.id, papers, opts.now)
+      : new Set<string>();
+  const planned = todays.filter((d) => d.kind !== "test_day" || !written.has(d.test.eventId));
+  if (planned.length === 0) return { ...data, session: null };
+  // Ordinary rounds only: Stage 34 challenges are the child's own extra choice. Where a study card
+  // opens the Brain's own step (#176), that sitting is the round, so the work is never doubled.
+  const finished = await db.practiceSession.findMany({
     where: {
       learnerProfileId: learner.id,
-      kind: "practice",
-      // Ordinary rounds only: Stage 34 challenges are the child's own extra choice.
-      activity: "round",
+      ...rounds(getConfig().intelligentHome),
       completedAt: { gte: saDayStart(data.today), lt: saDayStart(addDays(data.today, 1)) },
-      topicId: { in: testTopics.map((t) => t.id) },
     },
+    select: { topicId: true },
   });
-  const bookOnly = day.kind !== "test_day" && day.topics.every((t) => !t.practise);
+  // Rounds done today on any topic of this test (the plan may move topics after a session).
+  const doneFor = (d: PlanDay) => {
+    const topics = data.tests.find((t) => t.eventId === d.test.eventId)!.topics;
+    return finished.filter((r) => topics.some((t) => t.id === r.topicId)).length;
+  };
+  const isBook = (d: PlanDay) => !isOptional(d) && d.topics.every((t) => !t.practise);
+  const next = planned.find((d) => d.kind === "next_paper");
+  if (next && papers.length > 0) {
+    // The next paper's one round counts inside the day's own minutes, with everything else done.
+    const used = await doneToday(db, learner.id, data.today);
+    const open = used < data.rounds && doneFor(next) === 0;
+    const paper = planned.find((d) => d.kind === "test_day");
+    const view = { roundsDone: 0, bookOnly: false };
+    return paper
+      ? {
+          ...data,
+          session: {
+            ...paper,
+            ...view,
+            done: false,
+            // No minutes left today: no more rounds, not for this paper either.
+            ...(used >= data.rounds && { topics: [] }),
+            also: open ? next : null,
+          } satisfies SessionView,
+        }
+      : {
+          ...data,
+          rounds: 1,
+          session: { ...next, ...view, done: !open, also: null } satisfies SessionView,
+        };
+  }
+  const day = planned[0];
+  const second = planned.find((d) => d !== day && d.rounds !== undefined);
+  if (second && day.rounds !== undefined) {
+    // Two papers share the session: each its own round, one that is only in the book apart.
+    const toDo = [day, second].filter((d) => !isBook(d));
+    if (toDo.length > 0) {
+      const rounds = toDo.reduce((s, d) => s + d.rounds!, 0);
+      const roundsDone = toDo.reduce((s, d) => s + Math.min(d.rounds!, doneFor(d)), 0);
+      return {
+        ...data,
+        rounds,
+        session: {
+          ...day,
+          roundsDone,
+          bookOnly: false,
+          done: roundsDone >= rounds,
+          also: second,
+        } satisfies SessionView,
+      };
+    }
+  }
+  const roundsDone = doneFor(day);
+  const bookOnly = isBook(day) && (!second || isBook(second));
   const bookDone =
     bookOnly &&
     (await db.studyDay.count({
       where: { learnerProfileId: learner.id, day: dayToDate(data.today), change: "done" },
     })) > 0;
   const done = day.kind === "test_day" ? false : bookOnly ? bookDone : roundsDone >= data.rounds;
-  return { ...data, session: { ...day, roundsDone, bookOnly, done } satisfies SessionView };
+  return {
+    ...data,
+    session: { ...day, roundsDone, bookOnly, done, also: second ?? null } satisfies SessionView,
+  };
 }
-export type SessionView = PlanDay & { roundsDone: number; bookOnly: boolean; done: boolean };
+export type SessionView = PlanDay & {
+  roundsDone: number;
+  bookOnly: boolean;
+  done: boolean;
+  /** Close papers: the other one that shares today's session, or one optional look at the next. */
+  also: PlanDay | null;
+};
+
+/** The topics today's session shows to practise, each with its subject. */
+export const sessionTopics = (s: SessionView) =>
+  [{ ...s, topics: s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics }, s.also].flatMap((d) =>
+    (d?.topics ?? [])
+      .filter((t) => t.practise)
+      .map((t) => ({ id: t.id, subjectCode: d!.test.subject.code })),
+  );
+
+/** Every sitting finished today, of any kind: practice, a check, a lesson step, a practice test. */
+async function doneToday(db: Db, learnerId: string, today: string) {
+  const completedAt = { gte: saDayStart(today), lt: saDayStart(addDays(today, 1)) };
+  const where = { learnerProfileId: learnerId, completedAt };
+  const [sittings, tests] = await Promise.all([
+    db.practiceSession.count({ where }),
+    db.practiceTest.count({ where }),
+  ]);
+  return sittings + tests;
+}
+
+/** Without an end time on the calendar, a school paper is taken as written by now. */
+export const SCHOOL_DAY_ENDS = "14:00";
+
+/** Which of today's papers are behind the child, so the page stops wishing them luck with those. */
+async function papersWritten(db: Db, learnerId: string, papers: PlanDay[], now?: Date) {
+  const rows = await db.calendarEvent.findMany({
+    where: { learnerProfileId: learnerId, id: { in: papers.map((p) => p.test.eventId) } },
+    select: { id: true, endTime: true },
+  });
+  const time = timeInSA(now ?? new Date());
+  return new Set(rows.filter((r) => time >= (r.endTime ?? SCHOOL_DAY_ENDS)).map((r) => r.id));
+}
 
 /** The child taps "I did it" on a day with only school-book revision. Today only. */
 export async function markBookDayDone(db: Db, learner: Learner, opts: PlanOpts) {

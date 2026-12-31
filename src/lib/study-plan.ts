@@ -22,7 +22,18 @@
  * - Missed days (LE5.13): the plan is always worked out from today, with what is left. A missed
  *   session is never carried over, added to another day or counted; a day still has one session
  *   of the same length.
- * - A topic with no practice questions in the app yet is still planned, marked "revise from
+ * - Several papers close together (`examWeeks`; founder, 31 December 2026, #176):
+ *   - what a paper already had counts: days still go to the papers that had least, and of those
+ *     to the one left longest. Only work that was done counts, never a day that was missed;
+ *   - the review days found above are handed out in the order of the papers, so no paper waits
+ *     longest for no reason;
+ *   - where there are fewer study days than papers, two papers share one session: one round each,
+ *     in the same minutes. Never more than two, and never a longer session;
+ *   - on a paper's own day, one round at most (optional) for the NEXT paper, only when no ordinary
+ *     study day lies between them. It counts inside the day's minutes, and a day that is busy,
+ *     skipped, a holiday or not a study day gets none. Where nothing fits, nothing is planned:
+ *     the parent's page says so.
+ * - A topic with no practice questions is still planned, marked "revise from
  *   your school book".
  */
 import { addDays, daysBetween, weekdayOf } from "./calendar";
@@ -67,12 +78,20 @@ export type PlanTest = {
   day: string;
   subject: { code: string; name: string };
   topics: PlanTopic[];
+  /**
+   * Days before today with finished work on its topics, in this paper's own weeks, and the last of
+   * them. The plan is made again every day: without this, a paper that had its days would ask for
+   * them again and the others would never get theirs (`examWeeks`).
+   */
+  had?: { days: number; last: string };
 };
 export type Availability = { weekdays: number[]; minutes: number; busyDaysOff: boolean };
 export type PlanInput = {
   today: string;
   tests: PlanTest[];
   availability: Availability;
+  /** Papers close together share days and get a last look (#176). Off: the plan of Stage 31/47. */
+  examWeeks?: boolean;
   /** Days with sport, school events or "other" on the calendar. */
   busyDays: Set<string>;
   /** School and public holidays (verified dates only): no study is asked for on them. */
@@ -82,14 +101,24 @@ export type PlanInput = {
 };
 export type PlanDay = {
   day: string;
-  test: Omit<PlanTest, "topics">;
-  /** study: one or two topics; review: all the test's topics; test_day: optional warm-up. */
-  kind: "study" | "review" | "test_day";
+  test: Omit<PlanTest, "topics" | "had">;
+  /**
+   * study: one or two topics; review: all the test's topics; test_day: optional warm-up;
+   * next_paper: on another paper's day, one optional round for this one.
+   */
+  kind: "study" | "review" | "test_day" | "next_paper";
   topics: PlanTopic[];
+  /** Two papers share this day's session: practice rounds for this one. Absent: all of them. */
+  rounds?: number;
 };
+/** Something the child may do, never something to be asked, reminded or counted for. */
+export const isOptional = (d: Pick<PlanDay, "kind">) =>
+  d.kind === "test_day" || d.kind === "next_paper";
 
+/** One practice round, in minutes. */
+export const ROUND_MINUTES = 10;
 /** Practice rounds (10 questions, about 10 minutes each) in a session of this length. */
-export const roundsFor = (minutes: number) => Math.max(1, Math.floor(minutes / 10));
+export const roundsFor = (minutes: number) => Math.max(1, Math.floor(minutes / ROUND_MINUTES));
 
 const shares = (t: PlanTopic) => SHARES[t.evidence] + (t.checkLow ? 1 : 0);
 
@@ -98,6 +127,14 @@ const byNeed = (a: PlanTopic, b: PlanTopic) =>
   Number(!!b.checkLow) - Number(!!a.checkLow) ||
   (a.lastPractised ?? "").localeCompare(b.lastPractised ?? "") ||
   a.title.localeCompare(b.title);
+
+const paperOf = ({ eventId, title, kind, day, subject }: PlanTest) => ({
+  eventId,
+  title,
+  kind,
+  day,
+  subject,
+});
 
 export function makePlan(input: PlanInput): PlanDay[] {
   const { today, availability } = input;
@@ -112,17 +149,30 @@ export function makePlan(input: PlanInput): PlanDay[] {
     return { from: start > today ? start : today, to: addDays(t.day, -1) };
   };
 
+  const mayStudy = (d: string) =>
+    !input.skipped.has(d) &&
+    (input.extra.has(d) ||
+      (!input.holidays?.has(d) &&
+        availability.weekdays.includes(weekdayOf(d)) &&
+        !(availability.busyDaysOff && input.busyDays.has(d))));
+
   // Every day that can hold a session.
   const last = tests[tests.length - 1].day;
   const free: string[] = [];
   for (let d = today; d < last; d = addDays(d, 1)) {
-    if (testDays.has(d) || input.skipped.has(d)) continue;
-    const usual =
-      !input.holidays?.has(d) &&
-      availability.weekdays.includes(weekdayOf(d)) &&
-      !(availability.busyDaysOff && input.busyDays.has(d));
-    if (usual || input.extra.has(d)) free.push(d);
+    if (testDays.has(d) || !mayStudy(d)) continue;
+    free.push(d);
   }
+
+  // A paper's own day leads to the next paper day, where no ordinary study day lies between them.
+  const paperDays = [...testDays].sort();
+  const lastLook = new Map<string, string>();
+  if (input.examWeeks)
+    paperDays.forEach((d, i) => {
+      const next = paperDays[i + 1];
+      if (next && mayStudy(d) && !free.some((x) => x > d && x < next)) lastLook.set(next, d);
+    });
+  const had = (t: PlanTest) => (input.examWeeks && t.had) || { days: 0, last: "" };
 
   const owner = new Map<string, { test: PlanTest; review: boolean }>();
   const inWindow = (t: PlanTest, d: string) => {
@@ -132,7 +182,15 @@ export function makePlan(input: PlanInput): PlanDay[] {
   // 1. Each test's review day (the dress rehearsal, Stage 47): the last free day at least
   //    REHEARSAL_DAYS_BEFORE before the test, so a day or two is left to work on what it shows,
   //    when there is a study day before it; otherwise its last free day (earliest test first).
-  for (const t of tests) {
+  //    In exam weeks a paper without a last look comes first, then the paper that had least.
+  const claims = [...tests].sort(
+    (a, b) =>
+      Number(lastLook.has(a.day)) - Number(lastLook.has(b.day)) ||
+      had(a).days - had(b).days ||
+      had(a).last.localeCompare(had(b).last) ||
+      tests.indexOf(a) - tests.indexOf(b),
+  );
+  for (const t of input.examWeeks ? claims : tests) {
     const open = [...free].reverse().filter((x) => inWindow(t, x) && !owner.has(x));
     // Early only when a study day is still left before it (a test added late: the last day).
     const early = open.find(
@@ -141,8 +199,21 @@ export function makePlan(input: PlanInput): PlanDay[] {
     const d = early ?? open[0];
     if (d) owner.set(d, { test: t, review: true });
   }
+  if (input.examWeeks) {
+    // Papers with such a last look can wait a little longer than those without: each group shares
+    // its own days, earliest paper first. Every day stays inside its paper's window that way.
+    const days = (looked: boolean) =>
+      [...owner].filter(([, o]) => lastLook.has(o.test.day) === looked);
+    for (const group of [days(false), days(true)]) {
+      const mine = group.map(([d]) => d).sort();
+      const papers = group
+        .map(([, o]) => o.test)
+        .sort((a, b) => tests.indexOf(a) - tests.indexOf(b));
+      mine.forEach((d, i) => owner.set(d, { test: papers[i], review: true }));
+    }
+  }
   // 2. The other days go to the test with the fewest days so far for its topics.
-  const given = new Map<string, number>(tests.map((t) => [t.eventId, 0]));
+  const given = new Map<string, number>(tests.map((t) => [t.eventId, had(t).days]));
   const need = (t: PlanTest) => t.topics.reduce((s, x) => s + shares(x), 0);
   for (const d of free) {
     if (owner.has(d)) continue;
@@ -155,19 +226,75 @@ export function makePlan(input: PlanInput): PlanDay[] {
     owner.set(d, { test: t, review: false });
   }
 
+  // Fewer days than papers: two papers share a session, one round each (examWeeks).
+  const second = new Map<string, PlanTest>();
+  if (input.examWeeks && roundsFor(availability.minutes) >= 2) {
+    const daysOf = (t: PlanTest) => [...owner].filter(([, o]) => o.test === t);
+    for (const t of tests) {
+      if (given.get(t.eventId)! > 0) continue;
+      const reviewed = daysOf(t).length > 0;
+      const open = free.filter((d) => inWindow(t, d) && owner.has(d) && !second.has(d));
+      const mostDays = (ds: string[]) =>
+        ds.reduce<string | undefined>(
+          (best, d) =>
+            !best || daysOf(owner.get(d)!.test).length >= daysOf(owner.get(best)!.test).length
+              ? d
+              : best,
+          undefined,
+        );
+      // A review day is only shared for a paper that would otherwise get no day at all.
+      const day =
+        mostDays(open.filter((d) => !owner.get(d)!.review)) ??
+        (reviewed ? undefined : mostDays(open.filter((d) => owner.get(d)!.test !== t)));
+      if (!day || owner.get(day)!.test === t) continue;
+      second.set(day, t);
+      owner.set(day, { ...owner.get(day)!, review: false });
+    }
+  }
+
   // 3. Topics for each test's study days.
   const plan: PlanDay[] = [];
   for (const t of tests) {
-    const { topics, ...test } = t;
+    const { topics } = t;
+    const test = paperOf(t);
     const sorted = [...topics].sort(byNeed);
-    const days = free.filter((d) => owner.get(d)?.test === t && !owner.get(d)!.review);
+    const days = free.filter(
+      (d) => (owner.get(d)?.test === t && !owner.get(d)!.review) || second.get(d) === t,
+    );
     const sessions = shareTopics(sorted, days.length);
-    days.forEach((day, i) => plan.push({ day, test, kind: "study", topics: sessions[i] }));
+    // Half a session holds one topic; what it cannot hold goes to a later session with room.
+    let over: PlanTopic[] = [];
+    days.forEach((day, i) => {
+      const shared = second.has(day);
+      const all = [...over, ...sessions[i].filter((x) => !over.includes(x))];
+      const room = shared ? 1 : 2;
+      over = all.slice(room);
+      plan.push({
+        day,
+        test,
+        kind: "study",
+        topics: all.slice(0, room),
+        ...(shared && { rounds: 1 }),
+      });
+    });
     const review = free.find((d) => owner.get(d)?.test === t && owner.get(d)!.review);
     if (review) plan.push({ day: review, test, kind: "review", topics: sorted });
     // Test day: a light warm-up on the topic the child knows best (optional).
     const warmUp = [...sorted].reverse().find((x) => x.practise);
     plan.push({ day: t.day, test, kind: "test_day", topics: warmUp ? [warmUp] : [] });
+  }
+  // 4. The last look: one paper of the next paper day, the one with the least so far.
+  for (const [next, day] of lastLook) {
+    const planned = (t: PlanTest) =>
+      plan.filter((d) => d.test.eventId === t.eventId && !isOptional(d)).length;
+    const t = tests
+      .filter((x) => x.day === next && inWindow(x, day))
+      .reduce<PlanTest | null>((a, b) => (!a || planned(b) < planned(a) ? b : a), null);
+    // Something already met before something new: this is the evening before a paper.
+    const topic = t && [...t.topics].sort(byNeed).filter((x) => x.practise);
+    const pick = topic && (topic.find((x) => x.evidence !== "new") ?? topic[0]);
+    if (!t || !pick) continue;
+    plan.push({ day, test: paperOf(t), kind: "next_paper", topics: [pick], rounds: 1 });
   }
   return plan.sort((a, b) => a.day.localeCompare(b.day) || a.test.day.localeCompare(b.test.day));
 }

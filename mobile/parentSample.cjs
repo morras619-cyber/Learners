@@ -748,6 +748,22 @@ function sampleParent() {
             "Neo is ready for two of the three topics. The plan gives decimal fractions more time.",
             "Neo is gereed vir twee van die drie onderwerpe. Die plan gee desimale breuke meer tyd.",
           ]),
+          brief: {
+            lines: [
+              {
+                title: w(["Going well", "Gaan goed"]),
+                text: w(["Common fractions; Whole numbers.", "Gewone breuke; Heelgetalle."]),
+              },
+              {
+                title: w(["Needs attention", "Het aandag nodig"]),
+                text: w(["Decimal fractions.", "Desimale breuke."]),
+              },
+            ],
+            scope: w([
+              "This is only about the topics ticked for this test, and what was practised here. The school's paper may ask other things too.",
+              "Dit gaan net oor die onderwerpe wat vir hierdie toets gemerk is, en wat hier geoefen is. Die skool se vraestel kan ook ander dinge vra.",
+            ]),
+          },
           shortOfDays: false,
           check: { got: 6, of: 10, waiting: 0 },
           rehearsal: null,

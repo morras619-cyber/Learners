@@ -686,6 +686,11 @@ export const parentReady = (db: Db, parentId: string, eventId: string, o: Mobile
       card: r.card && {
         ...readyOf(r.card),
         sentence: r.card.sentence,
+        // The website's own three lines, in the parent's language.
+        brief: r.brief && {
+          lines: r.brief.lines.map(({ title, text }) => ({ title, text })),
+          scope: r.brief.scope,
+        },
         shortOfDays: r.card.shortOfDays,
         check: marks(r.card.check),
         rehearsal: marks(r.card.dressRehearsal),

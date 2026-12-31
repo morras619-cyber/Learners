@@ -31,7 +31,15 @@ function calendarView(data) {
   }
   if (data.study !== null) {
     if (!["study", "review", "test_day"].includes(data.study?.kind)) bad();
-    list(data.study.topics, (t) => text(t?.id) && text(t.title));
+    const topics = (xs) =>
+      list(xs, (t) => text(t?.id) && text(t.title) && (!t.step || (text(t.step.title) && text(t.step.open?.kind))));
+    topics(data.study.topics);
+    // The other paper of a shared session, or one round for the next paper. An older server sends none.
+    const { also } = data.study;
+    if (also) {
+      if (!text(also.testTitle) || !DAY.test(also.testDay) || !text(also.subjectName)) bad();
+      topics(also.topics);
+    }
   }
   return data;
 }

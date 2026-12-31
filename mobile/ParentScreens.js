@@ -870,6 +870,11 @@ export function Ready({ d }) {
       </T>
       <Columns>
         <Card key="topics">
+          {(c.brief?.lines ?? []).map((x) => (
+            <T key={x.title}>
+              <T kind="strong">{x.title}:</T> {x.text}
+            </T>
+          ))}
           {c.topics.length === 0 && <T>{t.noTopics}</T>}
           {c.topics.map((x) => (
             <View key={x.id} accessible style={{ gap: 2 }}>
@@ -880,6 +885,7 @@ export function Ready({ d }) {
             </View>
           ))}
           <T>{c.sentence}</T>
+          {!!c.brief && <T kind="small">{c.brief.scope}</T>}
           {[marks(t.check, c.check), marks(t.rehearsal, c.rehearsal)].filter(Boolean).map((x) => (
             <T key={x}>{x}</T>
           ))}

@@ -19,6 +19,7 @@ import { ChildNotFoundError } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import { studyPlanForParent } from "@/lib/study";
+import { isOptional } from "@/lib/study-plan";
 import { saveStudyTimesAction, studyDayAction } from "../actions";
 import { StudyTimesForm } from "../StudyTimesForm";
 import { missionsOn } from "@/missions/mission";
@@ -69,6 +70,11 @@ async function Plan({
       ) : (
         p.tests.map((test) => {
           const days = p.plan.filter((d) => d.test.eventId === test.eventId);
+          const sessions = days.filter((d) => !isOptional(d));
+          // Said plainly when time runs out (LE5.22): a topic that no session or review holds.
+          const left = test.topics.filter(
+            (x) => !x.held && !sessions.some((d) => d.topics.some((y) => y.id === x.id)),
+          );
           return (
             <section
               key={test.eventId}
@@ -95,8 +101,13 @@ async function Plan({
                   </p>
                 ))}
               {test.topics.length === 0 && <p className="text-base text-zinc-700">{t.noTopics}</p>}
-              {days.length <= 1 && test.topics.some((x) => !x.held) && (
+              {sessions.length === 0 && left.length > 0 && (
                 <p className="text-base text-zinc-700">{t.noDays}</p>
+              )}
+              {sessions.length > 0 && left.length > 0 && (
+                <p className="text-base text-zinc-700">
+                  {t.noRoom(left.map((x) => x.title).join(", "))}
+                </p>
               )}
               <ol className="flex flex-col gap-2">
                 {days.map((d) => (
@@ -109,6 +120,9 @@ async function Plan({
                       {formatDay(d.day, language)}
                     </span>
                     <span className="text-sm font-semibold text-zinc-700">{kind(d.kind)}</span>
+                    {d.kind === "study" && d.rounds !== undefined && (
+                      <span className="text-sm text-zinc-700">{t.shared}</span>
+                    )}
                     {d.kind !== "test_day" && (
                       <ul className="list-disc pl-5 text-base">
                         {d.topics.map((x) => (

@@ -7,11 +7,13 @@
  */
 import type { Db } from "@/db/client";
 import { learnerOptions, subjectsForGrade, topicFilter } from "@/curriculum/browse";
-import { TOPIC_KINDS, addDays, childCalendar, todayInSA } from "@/lib/calendar";
+import { TOPIC_KINDS, addDays, childCalendar, timeInSA, todayInSA } from "@/lib/calendar";
 import { classTopicIds } from "@/lib/class-topics";
 import { activeDayKind, type DayKindOf } from "@/lib/day-kind";
+import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
-import { REHEARSAL_DAYS_BEFORE } from "@/lib/study-plan";
+import { SCHOOL_DAY_ENDS, todaysSession } from "@/lib/study";
+import { isOptional, REHEARSAL_DAYS_BEFORE } from "@/lib/study-plan";
 import { RULES as MISSION_RULES } from "@/missions/plan";
 import { termOf } from "@/missions/mission";
 import { hasPracticeQuestions, topicsWithPracticeQuestions } from "@/practice/session";
@@ -21,6 +23,7 @@ import { tutorStepInTopic, tutorTopicOrder, type TutorStep } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import { helpFacts } from "./difficulty";
 import type { HelpFacts, SequenceFacts, SequenceTopic } from "./plan";
+import { testChecks } from "./test-check";
 import type { BrainAdvice, PlannerFacts } from "./types";
 
 export type FactsOpts = {
@@ -82,9 +85,14 @@ export async function plannerFacts(
     brain.push(...pausedHolds(topic, paused), adviceFromTutor({ ...topic, hasPractice }, step));
   }
 
+  // A paper of today that is behind the child asks for no more preparation (#176).
+  const written = (o: { day: string; endTime: string | null }) =>
+    o.day === today && timeInSA(now) >= (o.endTime ?? SCHOOL_DAY_ENDS);
   // Recorded tests and exams with recorded topics, in the existing "test soon" window.
   const soon = await childCalendar(db, child.id, today, addDays(today, MISSION_RULES.testSoonDays));
-  const tested = soon.filter((o) => TOPIC_KINDS.includes(o.kind) && o.subject && !o.done);
+  const tested = soon.filter(
+    (o) => TOPIC_KINDS.includes(o.kind) && o.subject && !o.done && !written(o),
+  );
   const testTopicIds = [...new Set(tested.flatMap((o) => o.topics.map((t) => t.id)))];
   const testTopics = new Map(
     (
@@ -157,6 +165,22 @@ export async function plannerFacts(
       });
   }
 
+  // The study plan's own last days before a paper. What the plan has for today comes first, so the
+  // home and My Calendar name the same topic; on a paper's own day only that counts (#176).
+  const near = assessments.filter((a) => a.day < addDays(today, REHEARSAL_DAYS_BEFORE));
+  const session =
+    near.length > 0 && getConfig().intelligentHome
+      ? (await todaysSession(db, child, { ...opts, now })).session
+      : null;
+  const planned = session?.done
+    ? []
+    : [...(session?.topics ?? []), ...(session?.also?.topics ?? [])].map((t) => t.id);
+  const paperDay = session && isOptional(session);
+  const testedSoon = [
+    ...planned.filter((id) => assessments.some((a) => a.topicId === id)),
+    ...(paperDay ? [] : near.map((a) => a.topicId)),
+  ];
+
   const answered = await db.attempt.count({ where: { learnerProfileId: child.id }, take: 1 });
   return {
     today,
@@ -168,9 +192,8 @@ export async function plannerFacts(
     assessments,
     ...(answered > 0 &&
       (await helpFacts(db, child, { allowDraftContent: opts.allowDraftContent, now }))),
-    testedSoon: assessments
-      .filter((a) => a.day < addDays(today, REHEARSAL_DAYS_BEFORE))
-      .map((a) => a.topicId),
+    testChecks: await testChecks(db, child, { ...opts, now }),
+    testedSoon: [...new Set(testedSoon)],
     sequences,
     termNow: termOf(today),
     noEvidenceYet: answered === 0,

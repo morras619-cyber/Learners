@@ -295,6 +295,15 @@ export const parentAf: ParentWords = {
     isToday: (n, kind) => `${n}: die ${KIND[kind]} is vandag`,
     readyFor: (n, when) => `${n}: gereed vir ${when}?`,
     noTopics: "Nog geen onderwerpe vir hierdie toets gemerk nie.",
+    brief: {
+      well: "Gaan goed",
+      needs: "Het aandag nodig",
+      unknown: "Nog nie genoeg nagegaan nie",
+      parts: (n, topic) => `${s(n, "deel", "dele")} van ${topic}`,
+      more: (n) => `nog ${n}`,
+      scope:
+        "Dit gaan net oor die onderwerpe wat vir hierdie toets gemerk is, en wat hier geoefen is. Die skool se vraestel kan ook ander dinge vra.",
+    },
     book: "Hersien uit die skoolboek",
     count: (ready, of) => `${ready} van ${of} ${of === 1 ? "onderwerp" : "onderwerpe"} gereed`,
     check: "Waar staan ons?-toets",
@@ -350,7 +359,12 @@ export const parentAf: ParentWords = {
       study: "Studeer",
       review: "Gaan oor al die onderwerpe, of probeer 'n oefentoets",
       test_day: "Toetsdag: hoogstens 'n kort opwarming",
+      next_paper:
+        "Net as u kind wil: hoogstens 10 minute vir hierdie vraestel, ná die een wat vandag geskryf word",
     },
+    shared: "Twee vraestelle deel hierdie dag: een kort rondte elk.",
+    noRoom: (x) =>
+      `Geen sessie pas voor hierdie toets in vir: ${x} nie. Voeg hieronder 'n studiedag by, of gaan saam daardeur.`,
     intro: (n) =>
       `'n Voorgestelde plan vir ${n} se toetse en eksamens, gemaak uit die onderwerpe wat u gemerk het en wat ${n} geoefen het. Dit verander vanself ná elke sessie en wanneer 'n dag gemis word. U besluit: slaan dae oor, voeg dae by of verander die toets se onderwerpe.`,
     none: "Nog geen plan nie. Voeg 'n toets of eksamen met sy onderwerpe by die kalender, dan verskyn 'n plan hier.",

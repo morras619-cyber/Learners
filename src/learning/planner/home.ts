@@ -14,6 +14,7 @@ import { displayTitle } from "@/components/kids/title";
 import { getConfig } from "@/lib/config";
 import { childTopicName } from "@/lib/topic-name";
 import { helpOfferFor } from "@/i18n/help-offer";
+import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
 import { logServerError } from "@/lib/server-log";
 import { howManyFirst } from "@/i18n/how-many-questions";
@@ -22,6 +23,7 @@ import { missionsOn } from "@/missions/mission";
 import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { NO_WAY_LEFT, plan, WAYS_TRIED, type HelpWay, type Reason } from "./plan";
+import { testChecks } from "./test-check";
 import { isHoliday, type Candidate, type Situation } from "./types";
 import { childView, type ChildView } from "./view";
 
@@ -248,6 +250,71 @@ export async function subjectStep(
     return null;
   }
 }
+
+/** What a study card says and opens, when that is more than an ordinary round on the topic. */
+export type StudyStep = { title: string; action: string; activity: Candidate };
+
+/**
+ * The planner's own step on each of these topics, for today's study session (#176): the lesson, the
+ * second way, the fresh check or the Brain's step that is right for the topic now. A topic without
+ * one is simply practised as before. The same Brain, holds and rules as the board; one reading.
+ */
+export async function studySteps(
+  db: Db,
+  deviceId: string,
+  child: Child,
+  topics: readonly { id: string; subjectCode: string }[],
+  m: HomeMessages,
+  opts: FactsOpts,
+): Promise<Map<string, StudyStep>> {
+  const out = new Map<string, StudyStep>();
+  if (topics.length === 0 || !getConfig().intelligentHome) return out;
+  try {
+    const [parentId, allowed] = await Promise.all([
+      parentOf(db, deviceId),
+      missionsOn(db, child.id),
+    ]);
+    if (!parentId || !allowed) return out;
+    const facts = await plannerFacts(db, parentId, child.id, opts);
+    if (isHoliday(facts.dayKind)) return out;
+    const w = helpOfferFor(child.language ?? "en");
+    for (const [code, mine] of Map.groupBy(topics, (t) => t.subjectCode)) {
+      const p = plan(facts, "subject", code);
+      const steps = p.primary ? [p.primary, ...p.alternatives] : [];
+      for (const { id } of mine) {
+        const activity = steps.find((c) => c.topicId === id && !ORDINARY.includes(c.source));
+        if (!activity) continue;
+        const way = activity.inProgress ? null : wayOf(activity);
+        const { title, action } = way
+          ? w[way]
+          : m.invitation[activity.inProgress ? "resume" : activity.purpose];
+        out.set(id, { title, action, activity });
+      }
+    }
+    return out;
+  } catch (error) {
+    logServerError(error, { event: "study_steps" });
+    return new Map();
+  }
+}
+
+/** The topic's own page: the fresh check after a practice test, when the planner has one here. */
+export async function freshCheckHere(
+  db: Db,
+  deviceId: string,
+  child: Child & Parameters<typeof testChecks>[1],
+  topic: { id: string; subject: { code: string } },
+  opts: FactsOpts,
+): Promise<StudyStep | null> {
+  // Asked first by itself: on most days there is none, and the planner need not be read.
+  const any = await testChecks(db, child, opts).catch(() => []);
+  if (!any.some((t) => t.topicId === topic.id)) return null;
+  const m = homeMessagesFor(child.language);
+  const on = [{ id: topic.id, subjectCode: topic.subject.code }];
+  const step = (await studySteps(db, deviceId, child, on, m, opts)).get(topic.id);
+  return step?.activity.source === "test_check" ? step : null;
+}
+const ORDINARY = ["class_topic", "calendar", "next_topic", "look_back"];
 
 const LEADS: Reason[] = ["open_work", "test_very_soon", "difficulty", "look_back"];
 

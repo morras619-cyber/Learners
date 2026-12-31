@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReadyCard as Card } from "@/exams/ready";
+import type { ReadyBrief } from "@/exams/ready-brief";
 import { dayName, type Readiness } from "@/exams/readiness";
 import type { Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
@@ -20,6 +21,7 @@ export function ReadyCard({
   today,
   full = false,
   short = false,
+  brief,
   language = "en",
 }: {
   card: Card;
@@ -27,6 +29,8 @@ export function ReadyCard({
   full?: boolean;
   /** One line and the link; the plan and the marks are on the card's own page. */
   short?: boolean;
+  /** What goes well, what needs attention and what is not known yet, before the list. */
+  brief?: ReadyBrief | null;
   language?: Language;
 }) {
   const w = parentWords(language);
@@ -60,6 +64,16 @@ export function ReadyCard({
       <p className="text-base">
         {w.kinds[card.kind]}: <strong>{card.title}</strong> · {card.subjectName}
       </p>
+      {brief && (
+        <dl className="flex flex-col gap-1 text-base" data-testid="ready-brief">
+          {brief.lines.map((x) => (
+            <div key={x.id}>
+              <dt className="font-bold">{x.title}</dt>
+              <dd>{x.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {card.topics.length === 0 ? (
         <p className="text-base text-zinc-700">{t.noTopics}</p>
       ) : full ? (
@@ -82,6 +96,7 @@ export function ReadyCard({
         <p className="text-base">{t.count(card.ready, card.topics.length)}</p>
       )}
       <p className="text-base">{card.sentence}</p>
+      {brief && <p className="text-sm text-zinc-700">{brief.scope}</p>}
       {(card.check || card.dressRehearsal) && (
         <dl className="grid grid-cols-2 gap-x-3 text-base">
           {card.check && (

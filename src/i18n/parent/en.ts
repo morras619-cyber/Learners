@@ -276,6 +276,16 @@ export const parentEn = {
     isToday: (n: string, kind: "test" | "exam") => `${n}: the ${kind} is today`,
     readyFor: (n: string, when: string) => `${n}: ready for ${when}?`,
     noTopics: "No topics ticked for this test yet.",
+    /** The short answer (exams/ready-brief.ts). */
+    brief: {
+      well: "Going well",
+      needs: "Needs attention",
+      unknown: "Not checked enough yet",
+      parts: (n: number, topic: string) => `${s(n, "part", "parts")} of ${topic}`,
+      more: (n: number) => `${n} more`,
+      scope:
+        "This is only about the topics ticked for this test, and what was practised here. The school's paper may ask other things too.",
+    },
     book: "Revise from the school book",
     count: (ready: number, of: number) =>
       `${ready} of ${of} ${of === 1 ? "topic" : "topics"} ready`,
@@ -332,7 +342,11 @@ export const parentEn = {
       study: "Study",
       review: "Go over all the topics, or try a practice test",
       test_day: "Test day: a short warm-up at most",
+      next_paper: "Only if wanted: 10 minutes at most for this paper, after the one written today",
     },
+    shared: "Two papers share this day: one short round each.",
+    noRoom: (x: string) =>
+      `No session fits before this test for: ${x}. Add a study day below, or go over it together.`,
     intro: (n: string) =>
       `A suggested plan for ${n}'s tests and exams, made from the topics you ticked and what ${n} has practised. It changes by itself after each session and when a day is missed. You decide: skip days, add days or change the topics on the test.`,
     none: "No plan yet. Add a test or exam with its topics to the calendar, and a plan appears here.",

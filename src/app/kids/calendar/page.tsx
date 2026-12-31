@@ -26,7 +26,9 @@ import {
 } from "@/lib/calendar";
 import { requireChild } from "@/lib/child-session";
 import { deviceMayNotify } from "@/lib/push";
-import { todaysSession } from "@/lib/study";
+import { sessionTopics, todaysSession } from "@/lib/study";
+import { isOptional } from "@/lib/study-plan";
+import { studySteps } from "@/learning/planner/home";
 import { studyOffers, testOffer } from "@/lib/test-offers";
 import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
@@ -95,8 +97,21 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
     study && monday === thisMonday
       ? await studyOffers(db, learner, session, { allowDraftContent: allowDraft })
       : null;
+  // #176: each topic of today opens what is right for it now (a lesson, a fresh check, the Brain's
+  // step), not always the same round again.
+  const steps =
+    session && sessionOffers
+      ? await studySteps(
+          db,
+          deviceId,
+          learner,
+          sessionTopics(session),
+          homeMessagesFor(learner.language),
+          { allowDraftContent: allowDraft },
+        )
+      : undefined;
   // Later study days only: a day that has gone by is never shown as missed or still to do.
-  const suggested = (study?.plan ?? []).filter((d) => d.day > today && d.kind !== "test_day");
+  const suggested = (study?.plan ?? []).filter((d) => d.day > today && !isOptional(d));
   // LE5.20: the only place a child can say yes to the reminder the parent switched on for this
   // phone (it was on the old home page). Gone once the phone has said yes.
   const pushKey = sketch ? getConfig().push?.publicKey : undefined;
@@ -287,7 +302,15 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
           <h2 id="todays-study" className={h2}>
             {heading(m.study.title)}
           </h2>
-          <StudySession data={study} offers={sessionOffers} m={m} sketch name={topicName} />
+          <StudySession
+            data={study}
+            offers={sessionOffers}
+            m={m}
+            sketch
+            steps={steps}
+            words={cp}
+            name={topicName}
+          />
           <p className={sk.free}>{cp.missedDay}</p>
         </section>
       )}

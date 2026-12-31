@@ -34,7 +34,13 @@ async function Ready({ params }: { params: Promise<{ eventId: string }> }) {
     <InLanguage language={language}>
       {data.showsDraft && <PrototypeBanner language={language} />}
       {data.card ? (
-        <ReadyCard card={data.card} today={data.today} language={language} full />
+        <ReadyCard
+          card={data.card}
+          today={data.today}
+          language={language}
+          brief={data.brief}
+          full
+        />
       ) : (
         <p className="text-base">{data.event.day < data.today ? t.over : t.tick}</p>
       )}

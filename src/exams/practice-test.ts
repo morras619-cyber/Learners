@@ -480,6 +480,30 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
   /** Questions this child has not met yet first; otherwise the order stays as shuffled. */
   const newFirst = <T extends { id: string }>(list: T[]) =>
     [...list].sort((a, b) => Number(met.has(a.id)) - Number(met.has(b.id)));
+  /**
+   * The same, and turn by turn over the topic's parts, so a few questions look at as many different
+   * parts as they can (#176). It changes only which question comes: never how many, their form,
+   * marks or level. Off, and in the short check: as before.
+   */
+  const spread = <T extends { id: string; objectiveId: string }>(list: T[], had: T[] = []) => {
+    const ordered = newFirst(list);
+    if (isCheck || !getConfig().intelligentHome) return ordered;
+    const turns = new Map<string, number>();
+    const turnOf = (q: T) => {
+      const n =
+        turns.get(q.objectiveId) ?? had.filter((x) => x.objectiveId === q.objectiveId).length;
+      turns.set(q.objectiveId, n + 1);
+      return { q, n };
+    };
+    return [false, true].flatMap((seen) => {
+      turns.clear();
+      return ordered
+        .filter((q) => met.has(q.id) === seen)
+        .map(turnOf)
+        .sort((a, b) => a.n - b.n)
+        .map((x) => x.q);
+    });
+  };
 
   // Hand-written questions are asked once each, so a topic with few of them gets fewer.
   const capacity = (id: string) => {
@@ -529,7 +553,7 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
     const want = counts.get(t.id)!;
     const isWritten = (q: (typeof pool)[number]) => WRITTEN_DB_TYPES.includes(q.type as never);
     const tapPool = pool.filter((q) => !isWritten(q));
-    const writtenPool = newFirst(
+    const writtenPool = spread(
       shuffle(
         rng,
         pool.filter((q) => isWritten(q)),
@@ -555,7 +579,7 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
     const tapWanted = Math.min(want - pickedWritten.length, tapCapacity);
     let picked: typeof pool = [];
     while (tapPool.length && picked.length < tapWanted) {
-      for (const q of newFirst(shuffle(rng, tapPool))) {
+      for (const q of spread(shuffle(rng, tapPool), pickedWritten)) {
         if (picked.length === tapWanted) break;
         if (q.source === "authored" && picked.includes(q)) continue;
         picked.push(q);

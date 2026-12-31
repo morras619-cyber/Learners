@@ -307,6 +307,41 @@ for (const [lang, code] of LANGS) {
     await app.close();
   });
 
+  test(`My Calendar (${code}): papers close together, and a topic with its own next step (#176)`, async () => {
+    const step = { kind: "topic", topicId: "t1", subjectCode: "MATH", begin: "fresh" };
+    const also = {
+      testTitle: "Toets 2",
+      testDay: "2027-03-10",
+      subjectCode: "AFRFAL",
+      subjectName: "Afrikaans",
+      minutes: 10,
+      topics: [{ id: "t2", title: "Leesbegrip", practise: true }],
+    };
+    const shown = (study) => ({ calendar: async () => ({ ...CALENDAR, study: { ...CALENDAR.study, ...study } }) });
+    const shared = await openApp(lang, {
+      ...shown({
+        topics: [{ id: "t1", title: "Breuke", practise: true, step: { title: "Your turn", open: step } }],
+        also: { ...also, ifWanted: false },
+      }),
+      startFresh: async () => ({ version: 1, sessionId: "p1", resumed: false }),
+    });
+    await shared.app.tap(tile("plan", lang));
+    assert.ok(shared.app.text().includes(w.plan.andThis), shared.app.text());
+    assert.ok(shared.app.text().includes("Leesbegrip"));
+    assert.ok(!shared.app.text().includes(w.plan.ifYouWant));
+    bigEnough(shared.app);
+    await shared.app.tap("Breuke · Your turn");
+    assert.ok(shared.calls.some((c) => c[0] === "startFresh" && c[1] === "t1"), JSON.stringify(shared.calls));
+    await shared.app.close();
+
+    // On a paper's own day: one round for the next paper, and only if wanted.
+    const day = await openApp(lang, shown({ kind: "test_day", also: { ...also, ifWanted: true } }));
+    await day.app.tap(tile("plan", lang));
+    assert.ok(day.app.text().includes(w.plan.ifYouWant));
+    assert.ok(!day.app.text().includes(w.plan.andThis));
+    await day.app.close();
+  });
+
   test(`My Calendar (${code}): Home goes back, and the page is asked for anew`, async () => {
     const { app, calls } = await openApp(lang);
     await app.tap(tile("plan", lang));

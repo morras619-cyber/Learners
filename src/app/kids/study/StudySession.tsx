@@ -19,10 +19,12 @@ import {
 import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import type { Messages } from "@/i18n";
+import type { CalendarPlanMessages } from "@/i18n/calendar-plan";
 import type { todaysSession } from "@/lib/study";
-import type { PlanTopic } from "@/lib/study-plan";
+import { ROUND_MINUTES, type PlanDay, type PlanTopic } from "@/lib/study-plan";
 import type { TestOffer } from "@/lib/test-offers";
 import { CheckButton, whenWords } from "../calendar/EventCard";
+import { openStudyTopicAction } from "../home/actions";
 import { startTestAction } from "../test/actions";
 import { bookDayDoneAction } from "./actions";
 
@@ -34,6 +36,7 @@ function TopicCard({
   bookLabel,
   sketch = false,
   index = 0,
+  step,
   name,
 }: {
   topic: PlanTopic;
@@ -41,11 +44,20 @@ function TopicCard({
   bookLabel: string;
   sketch?: boolean;
   index?: number;
+  /** What the planner has for this topic now, when that is more than an ordinary round (#176). */
+  step?: { title: string };
   name: (title: string) => string;
 }) {
   if (sketch) {
     // A topic to practise is a pinned sticky note; school-book revision is a plain card.
-    return topic.practise ? (
+    return topic.practise && step ? (
+      <form action={openStudyTopicAction.bind(null, topic.id)}>
+        <StickyNote index={index} submit data={{ step: "" }}>
+          <strong>{name(topic.title)}</strong>
+          <span className="block text-base font-bold">{step.title}</span>
+        </StickyNote>
+      </form>
+    ) : topic.practise ? (
       <StickyNote index={index} href={`/kids/topics/${topic.id}`}>
         <strong>{name(topic.title)}</strong>
       </StickyNote>
@@ -97,12 +109,18 @@ export function StudySession({
   offers: { canTest, check },
   m,
   sketch,
+  steps,
+  words,
   name,
 }: {
   data: Today;
   offers: TestOffer;
   m: Messages;
   sketch: boolean;
+  /** By topic: what the planner has for it now (home.ts, studySteps). */
+  steps?: ReadonlyMap<string, { title: string }>;
+  /** My Calendar's own words, for papers close together. */
+  words: Pick<CalendarPlanMessages, "andThis" | "ifYouWant">;
   /** A topic's name as this child reads it. */
   name: (title: string) => string;
 }) {
@@ -119,6 +137,7 @@ export function StudySession({
               bookLabel={t.book}
               sketch
               index={i}
+              step={steps?.get(x.id)}
               name={name}
             />
           </li>
@@ -133,6 +152,34 @@ export function StudySession({
         ))}
       </ul>
     );
+
+  const panel = sketch
+    ? `${sk.taped} flex w-full flex-col gap-1 text-left`
+    : `flex w-full flex-col gap-1 rounded-[24px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`;
+  const paper = (d: PlanDay) => (
+    <span className="text-base font-semibold text-zinc-500">
+      {t.forTest(d.test.title, whenWords(d.test.day, today, m.calendar))}
+    </span>
+  );
+  const also = session?.also;
+  /** The other paper: half of a shared session, or one round for the next paper, if wanted. */
+  const other = also && (
+    <section
+      className="flex w-full flex-col gap-3 text-left"
+      data-testid={also.kind === "next_paper" ? "next-paper" : "also-today"}
+    >
+      <div className={panel}>
+        <span className="text-lg font-bold">
+          {also.kind === "next_paper" ? words.ifYouWant : words.andThis}
+        </span>
+        {paper(also)}
+        <span className="text-xl font-extrabold text-[#1b2540]">
+          {also.test.subject.name} · {t.minutes(ROUND_MINUTES)}
+        </span>
+      </div>
+      {topics(also.topics, also.test.subject.code)}
+    </section>
+  );
 
   return (
     <>
@@ -156,23 +203,23 @@ export function StudySession({
               {topics([session.topics[0]], session.test.subject.code)}
             </section>
           )}
+          {other}
         </>
       ) : (
         <>
           <div
-            className={
-              sketch
-                ? `${sk.taped} flex w-full flex-col gap-1 text-left`
-                : `flex w-full flex-col gap-1 rounded-[24px] bg-white p-4 text-left ring-1 ring-black/5 ${SOFT_SHADOW}`
-            }
+            className={panel}
+            data-testid={session.kind === "next_paper" ? "next-paper" : undefined}
           >
-            <span className="text-base font-semibold text-zinc-500">
-              {t.forTest(session.test.title, whenWords(session.test.day, today, m.calendar))}
-            </span>
+            {session.kind === "next_paper" && (
+              <span className="text-lg font-bold">{words.ifYouWant}</span>
+            )}
+            {paper(session)}
             <span className="text-xl font-extrabold text-[#1b2540]">
-              {session.test.subject.name} · {t.minutes(availability.minutes)}
+              {session.test.subject.name} ·{" "}
+              {t.minutes(session.kind === "next_paper" ? ROUND_MINUTES : availability.minutes)}
             </span>
-            {!session.bookOnly && (
+            {!session.bookOnly && session.kind !== "next_paper" && (
               <span className="text-lg font-bold text-zinc-600">
                 {t.rounds(Math.min(session.roundsDone, rounds), rounds)}
               </span>
@@ -201,7 +248,10 @@ export function StudySession({
               </button>
             </form>
           )}
-          {topics(session.topics, session.test.subject.code)}
+          {/* A finished look at the next paper is finished: nothing more is asked today. */}
+          {!(session.kind === "next_paper" && session.done) &&
+            topics(session.topics, session.test.subject.code)}
+          {other}
           {session.bookOnly && !session.done && (
             <form action={bookDayDoneAction} className="w-full">
               <button type="submit" className={sketch ? sk.check : BTN_CHECK}>
