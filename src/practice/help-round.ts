@@ -19,7 +19,7 @@ import type { HelpWay } from "@/learning/planner/plan";
 import type { Learner } from "@/diagnosis/checkup";
 import { HOW_TO_KINDS } from "./how-to";
 import { LEVELS } from "./levels";
-import { startWithLesson } from "./lesson-first";
+import { kindOf, kindsMissed, startWithLesson } from "./lesson-first";
 import type { Rng } from "./numbers";
 import {
   isPuzzle,
@@ -93,7 +93,7 @@ async function material(
   const easier = questions.filter(
     (q) => !!q.templateKey && above.has(q.objectiveId) && teach(q) > 0,
   );
-  return { all, questions, teach, easier };
+  return { all, questions, teach, easier, subject: topic.subject.code };
 }
 
 /** The ways to help that exist for this child on this topic today, or null: nothing to ask. */
@@ -127,7 +127,10 @@ export async function startHelpRound(
   topicId: string,
   way: HelpWay,
   hard: ReadonlySet<string>,
-  opts: Opts,
+  opts: Opts & {
+    /** What went wrong there lately, newest first: the lesson is about its kind, where one exists. */
+    missed?: readonly string[];
+  },
 ): Promise<string | null> {
   if (!isId(topicId) || opts.resting?.has(topicId)) return null;
   const now = opts.now ?? new Date();
@@ -141,10 +144,13 @@ export async function startHelpRound(
   const may = new Set((way === "smaller" ? m.easier : m.questions).map((q) => q.objectiveId));
   const leftOut = m.all.map((q) => q.objectiveId).filter((id) => !may.has(id));
   // A lesson with two ways goes before a plain example; the second way needs one.
-  const best =
-    way === "second_way"
-      ? 2
-      : Math.max(1, ...(way === "smaller" ? m.easier : m.questions).map(m.teach));
+  // But help with the kind that went wrong goes before a fuller lesson on a kind that did not.
+  const from = way === "smaller" ? m.easier : m.questions;
+  const { missed = [] } = opts;
+  const wrong = kindsMissed(missed, m.all, m.subject, learner)
+    .map((k) => from.filter((q) => kindOf(q, m.subject, learner) === k))
+    .find((qs) => qs.some((q) => m.teach(q) > 0));
+  const best = way === "second_way" ? 2 : Math.max(1, ...(wrong ?? from).map(m.teach));
   // Another way of what was explained: a second way about another kind of sum is not one. Where
   // that kind may not be asked now, the round begins with what there is.
   const explained =
@@ -158,6 +164,7 @@ export async function startHelpRound(
     examples: true,
     suits: (q) => m.teach(q) >= best,
     explained,
+    missed,
     ...(way === "smaller" && { fixedLevel: EASIEST }),
   });
   if (!id) return null;

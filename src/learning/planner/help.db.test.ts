@@ -22,10 +22,10 @@ import { createChild, getChild } from "@/lib/learners";
 import { phoneNext } from "@/lib/mobile-tutor";
 import { startMemory } from "@/practice/activities";
 import { startHelpRound } from "@/practice/help-round";
-import { opensWithLesson, startWithLesson } from "@/practice/lesson-first";
+import { kindOf, opensWithLesson, startWithLesson } from "@/practice/lesson-first";
 import { learningProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
-import { hasPracticeQuestions, startPractice } from "@/practice/session";
+import { hasPracticeQuestions, questionsForTopics, startPractice } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
 import { ATTACHED } from "@/practice/subjects/attached";
 import { plannerFacts } from "./facts";
@@ -322,6 +322,85 @@ describe("nothing right in division on two days (the real case)", () => {
     },
   );
 
+  // Word problems and rates are two kinds of sum in ONE part of the plan: that part being hard does
+  // not say which of the two needs the lesson. The answers do.
+  it.each(["word-problem", "ratio-rate", "divide-remainder"])(
+    "the lesson is about the kind that went wrong, which is then tried alone (%s)",
+    async (kind) => {
+      const division = await topicBy("G4-T2-02");
+      const idOf = async (templateKey: string) =>
+        (
+          await db.question.findFirstOrThrow({
+            where: { templateKey, objective: { topicId: division.id } },
+          })
+        ).id;
+      for (let seed = 1; seed <= 3; seed++) {
+        const f = await family();
+        for (const n of [1, 2, 3]) {
+          const practiceSessionId = await round(f, division.id, 10, day(n), 10);
+          await db.attempt.updateMany({
+            where: { practiceSessionId, questionId: await idOf(kind) },
+            data: { isCorrect: false },
+          });
+          // Its neighbour in the same part went wrong too, but only every other time.
+          const other = kind === "word-problem" ? "ratio-rate" : "word-problem";
+          if (kind !== "divide-remainder")
+            await db.attempt.updateMany({
+              where: { practiceSessionId, questionIndex: { lt: 5 }, questionId: await idOf(other) },
+              data: { isCorrect: false },
+            });
+        }
+        const id = await startLessonRound(db, f.deviceId, f.child, division.id, {
+          ...drafts,
+          now: day(4),
+        });
+        const plan = await planOf(id!);
+        expect(plan).toMatchObject({ helpWay: "lesson", lessonFirst: true });
+        const kinds = plan.items.map((x) => x.templateKey);
+        expect(kinds).toHaveLength(5);
+        expect(kinds.slice(0, 2)).toEqual([kind, kind]);
+        // Turn by turn with what else is hard, where there is more than this one kind.
+        if (kind !== "divide-remainder") expect(new Set(kinds).size).toBeGreaterThan(1);
+      }
+    },
+  );
+
+  it("in a language too: a slip in one kind of question is not answered with a lesson on another", async () => {
+    let topics = 0;
+    let kinds = 0;
+    for (const t of await db.topic.findMany({
+      where: { code: { startsWith: "ENGHL-G6" }, kind: "topic" },
+      orderBy: { code: "asc" },
+    })) {
+      const f = await family(6);
+      const all = await questionsForTopics(db, f.child, [t.id], true);
+      const byKind = Map.groupBy(all, (q) => kindOf(q, "ENGHL", f.child));
+      byKind.delete(null);
+      if (byKind.size < 2 || topics === 3) continue;
+      topics++;
+      const hard = new Set(all.map((q) => q.objectiveId));
+      for (const [kind, [one]] of [...byKind].slice(0, 4)) {
+        const kid = (await family(6)).child;
+        const id = await startHelpRound(db, kid, t.id, "lesson", hard, {
+          ...drafts,
+          missed: [one.id],
+          now: day(1),
+        });
+        const [first] = (await planOf(id!)).items as unknown as { questionId: string }[];
+        expect(
+          kindOf(
+            all.find((q) => q.id === first.questionId)!,
+            "ENGHL",
+            kid,
+          ),
+        ).toBe(kind);
+        kinds++;
+      }
+    }
+    expect(topics).toBe(3);
+    expect(kinds).toBeGreaterThan(5);
+  });
+
   it("the kind stays when only the part it was explained in is not hard any more", async () => {
     const division = await topicBy("G4-T2-02");
     const parts = await db.objective.findMany({
@@ -424,15 +503,19 @@ describe("nothing right in division on two days (the real case)", () => {
   it("taught the hardest part and wrong there again: one good round alone does not end it yet", async () => {
     const f = await family();
     const division = await topicBy("G4-T2-02");
-    await round(f, division.id, 0, day(1));
+    const ordinary = await planOf(await round(f, division.id, 0, day(1)));
     await round(f, division.id, 0, day(2));
     const at = (n: number) => ({ ...drafts, now: day(n) });
     const id = await startLessonRound(db, f.deviceId, f.child, division.id, at(3));
-    // The part every round asks twice, wrong four times so far: the lesson and the next question.
+    // The part every ordinary round asks twice, wrong four times so far: made the lesson and the
+    // next question here, with three questions on the other parts after it.
     const p = await planOf(id!);
-    const twice = (o: string) => p.items.filter((x) => x.objectiveId === o).length === 2;
-    p.items.sort((a, b) => Number(twice(b.objectiveId)) - Number(twice(a.objectiveId)));
-    expect(twice(p.items[1].objectiveId)).toBe(true);
+    const twice = ordinary.items.filter(
+      (x) => ordinary.items.filter((y) => y.objectiveId === x.objectiveId).length === 2,
+    );
+    expect(twice).toHaveLength(2);
+    const others = ordinary.items.filter((x) => !twice.includes(x));
+    p.items = [...twice, ...others];
     await db.practiceSession.update({ where: { id: id! }, data: { plan: p as never } });
     await finish(f, id!, 4, day(3), 1);
     await round(f, division.id, 5, day(4));

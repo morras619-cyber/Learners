@@ -460,20 +460,21 @@ const TABLE: [string, Story, Expected][] = [
       inClass: ["ENG"],
       right: (x, h) => (x.topic !== "DIV" ? 0.9 : h.includes("second_way") ? 1 : 0),
     },
-    // Worked out before the run. It is over when the evidence reader says so for every part of the
-    // topic (evidence/child.ts). Word problems had 8 wrong answers before and 1 or 2 with the first
-    // lesson. When the second lesson was about another part, its 2 right answers count, and with the
-    // 4 of day 3 that is 6 of the last 10: over. When it was about word problems they do not (help,
-    // and straight after teaching): 4 of the last 10, so one more round alone. The other parts are
-    // over after day 3 in both cases. Looking back comes 7 days after the last round.
+    // It is over when the evidence reader says so for every part of the topic (evidence/child.ts).
+    // The part with two kinds of sum (word problems and rates) had 8 wrong answers before, each other
+    // part 4. After a lesson the round now asks its own kind twice more, alone (lesson-first.ts):
+    // both wrong with the first lesson, so 6 for one of the other parts. Right answers straight after
+    // the second lesson end nothing. An ordinary round then asks that part twice: 2 of 8, 4 of 10,
+    // 6 of 10 right, over after three. A lesson on the part with two kinds: asked four times in a
+    // round, so 4 of the last 10, then 8, over after two. Looking back comes 7 days later.
     either(
       [
         "1: DIV lesson | ENG round",
         "2: DIV second_way | ENG round",
-        "3: DIV alone | ENG round",
-        "4-9: ENG round | ENG round",
-        "10: ENG round | look back",
-        "11-14: ENG round | ENG round",
+        "3-5: DIV alone | ENG round",
+        "6-11: ENG round | ENG round",
+        "12: ENG round | look back",
+        "13-14: ENG round | ENG round",
       ],
       [
         "1: DIV lesson | ENG round",
