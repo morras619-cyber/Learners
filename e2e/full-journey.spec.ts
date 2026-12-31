@@ -77,26 +77,37 @@ test("a made-up family of six children lives some weeks with the app", async ({ 
 
 const SUM = "Adding and subtracting fractions";
 const ALONE_NOW = `${SUM}: X has now shown this alone`;
-const ASKED = `Please help a little with this: ${SUM}`;
+/** The Brain line the server and the made-up weeks run on: set the same for both. */
+const JOINED = process.env.B51_JOINED === "true";
+/** The slice's request asks for a chat with the teacher (parent page of 45669cd); older ones ask for help. */
+const ASKED = `Please have a short chat with X's teacher about: ${SUM}`;
+const HELP = `Please help a little with this: ${SUM}`;
 /** What each child's own weeks must lead to, on the parent's page (say, never say). */
 const PARENT: Record<string, { say: (string | RegExp)[]; never: (string | RegExp)[] }> = {
   // Improved after a different explanation, alone, and still knew it later.
-  // Both pages say so: the steps on the overview know the teaching sittings' own later checks.
-  Zinzi: {
-    say: ["still there at the later checks", `${SUM}: X still remembered it`],
-    never: [ASKED],
-  },
+  // The consolidated line (B51_JOINED) also counts Zinzi's own practice between the checks, so it
+  // may only say "alone while practising", never "remembered" (#106).
+  Zinzi: JOINED
+    ? {
+        say: ["We don't know yet whether it stays without practice", `${SUM} can do this alone`],
+        never: [ASKED, HELP, "still there at the later checks", `${SUM}: X still remembered it`],
+      }
+    : {
+        // The overview no longer says "remembered" after practice between the checks (WP03).
+        say: ["still there at the later checks", `${SUM} can do this alone`],
+        never: [ASKED, HELP],
+      },
   // Improving gradually, still with help: no claim yet, and no alarm.
-  Bongi: { say: [`${SUM} (Practising)`], never: [ASKED, ALONE_NOW] },
+  Bongi: { say: [`${SUM} (Practising)`], never: [ASKED, HELP, ALONE_NOW] },
   // Kept struggling after two explanations: a real request, no claim of success.
   Marike: { say: [ASKED], never: [ALONE_NOW] },
   // An earlier idea was missing; taught first, then the later skill. No request needed.
   Lerato: {
     say: [/Equivalent fractions: Lerato (still remembered|has now shown)/],
-    never: [ASKED],
+    never: [ASKED, HELP],
   },
   // Forgot it after days without practice, was taught again: waiting to see whether it stays.
-  Fikile: { say: ["Now we wait, to see whether it stays"], never: [ASKED, ALONE_NOW] },
+  Fikile: { say: ["Now we wait, to see whether it stays"], never: [ASKED, HELP, ALONE_NOW] },
   // Right only after a hint: said as help, never as alone.
   Hanna: { say: [ASKED], never: [ALONE_NOW] },
 };
@@ -110,6 +121,10 @@ for (const name of NAMES) {
     for (const part of ["progress", "progress/details", "learning", "week", "month"]) {
       await page.goto(`/account/children/${ids[name]}/${part}`);
       parent[part] = await words(page);
+      // How the teaching went opens with a tap: those words count too.
+      if (part === "progress/details")
+        parent[part] +=
+          ` ${(await page.getByTestId("taught-journey").allTextContents()).join(" ")}`;
       await shot(page, `${name}-parent-${part.replace("/", "-")}`);
       expect(parent[part]).not.toMatch(/undefined|NaN|\bnull\b|struggl|behind|fail/i);
     }
