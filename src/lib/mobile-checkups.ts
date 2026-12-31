@@ -38,6 +38,7 @@ import {
 import { markDx, type DxQuestion } from "@/diagnosis/generators";
 import {
   startOpenStep,
+  stepsWaitToday,
   withoutHeldLesson,
   type OpenPlan,
   onlyRepeats,
@@ -184,6 +185,8 @@ export async function childTopicSteps(
               : null;
   // Today's check-up is done: no button until tomorrow.
   // v4.5: at the daily question limit there is no check-up today either.
+  // #99: the steps wait too, also while a check-up is still open.
+  const limit = await stepsWaitToday(db, learner.id, now);
   const done = (d.checkups.doneToday || d.checkups.dailyLimit) && !d.checkups.unfinished;
   return {
     version: VERSION,
@@ -196,7 +199,7 @@ export async function childTopicSteps(
         : rests.resting && !done && { rests: restingMessagesFor(language).skipped }),
       unfinished: d.checkups.unfinished,
       // v4.5: enough questions for today: the phone offers nothing more here. Absent otherwise.
-      ...(d.checkups.dailyLimit && { dailyLimit: true as const }),
+      ...(limit && { dailyLimit: true as const }),
       firstTime: d.checkups.finished === 0 && !d.checkups.unfinished,
     },
     journeys: cards.map((c) => cardForPhone(c, language)),

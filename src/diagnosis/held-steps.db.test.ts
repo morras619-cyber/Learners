@@ -57,12 +57,14 @@ import { getLearnerDb } from "@/db/learner-db";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { heldLessonMessagesFor } from "@/i18n/held-lesson";
+import { journeyMessagesFor } from "@/i18n/journey";
+import { saDayStart, todayInSA } from "@/lib/calendar";
 import { makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { phoneOf, stopSwitches } from "@/learning/planner/__fixtures__/stopped";
 import { tutorStepInTopic } from "@/learning/tutor";
 import { lessonWay } from "@/learning/engine/b51/guard";
 import { getConfig, resetConfigForTests } from "@/lib/config";
-import { openTutorStep, startOpenStep } from "./held-steps";
+import { openTutorStep, startOpenStep, stepsWaitToday } from "./held-steps";
 import { day, loopKit, type KitItem } from "./loop-test-kit";
 import { stepEnd } from "./step-end";
 import { dxView } from "./checkup";
@@ -267,5 +269,112 @@ describe("a held 'Learn it another way' (#114)", () => {
     const other = await makeFamily(db, "mine@example.test");
     const r = await startOpenStep(db, other.learner, c.topicId, c.skillId, "guided", opts);
     expect(r).toEqual({ ok: false, reason: "not_next" });
+  });
+});
+
+describe("the daily limit also covers the learning steps (#99)", () => {
+  const limitOn = () => {
+    vi.stubEnv("B51_SLICE1", "false"); // not together with v4.5
+    vi.stubEnv("RETEACH_V44", "true");
+    vi.stubEnv("TEACHING_V45", "true");
+    resetConfigForTests();
+  };
+  /** Copies one check-up answer until the day's questions are used up (Grade 6: 35). */
+  async function fullDay(c: Child, when = new Date()) {
+    const { id: _a, ...a } = await db.attempt.findFirstOrThrow({
+      where: { learnerProfileId: c.childId, practiceSession: { kind: "checkup" } },
+    });
+    const { id: _s, ...ses } = await db.practiceSession.findUniqueOrThrow({
+      where: { id: a.practiceSessionId },
+    });
+    void [_a, _s];
+    for (let n = 0; n < 35; n++) {
+      const made = await db.practiceSession.create({
+        data: { ...ses, plan: ses.plan as object, startedAt: when, completedAt: when } as never,
+      });
+      await db.attempt.create({
+        data: {
+          ...a,
+          practiceSessionId: made.id,
+          shown: a.shown as object,
+          answeredAt: when,
+        } as never,
+      });
+    }
+  }
+  const phoneStart = (c: Child, kind: string) =>
+    startRoute(c.phone(`topics/${c.topicId}/steps`, { skillId: c.skillId, kind }), at(c.topicId));
+  const phoneTopic = async (c: Child) =>
+    (await stepsRoute(c.phone(`topics/${c.topicId}/steps`), at(c.topicId))).json();
+  const SAID = journeyMessagesFor("en").dailyLimit.replace(/'/g, "&#x27;");
+
+  it("website and phone: nothing opens today, it is said once, and it is not lost", async () => {
+    const c = await notYet("FR6-EQUIV", "limit@example.test");
+    limitOn();
+    // Left halfway before the limit: this is the child's place.
+    const begun = await startOpenStep(db, c.learner, c.topicId, c.skillId, "guided", opts);
+    if (!begun.ok || begun.kind !== "session") throw new Error("the step should open");
+    await fullDay(c);
+    expect(await stepsWaitToday(db, c.childId)).toBe(true);
+
+    for (const kind of ["guided", "lesson"] as const)
+      expect(await went(startStepAction(c.topicId, c.skillId, kind))).toBe(
+        `to:/kids/topics/${c.topicId}`,
+      );
+    const html = await topicPage(c);
+    expect(html.split(SAID)).toHaveLength(2);
+    const refused = await phoneStart(c, "guided");
+    expect(refused.status).toBe(409);
+    expect(await refused.json()).toEqual({ error: "not_next" });
+    expect((await phoneTopic(c)).checkup.dailyLimit).toBe(true);
+
+    // Tomorrow the same step opens where the child left it; nothing new was started.
+    const tomorrow = new Date(saDayStart(todayInSA()).getTime() + 86_400_000 + 9 * 3_600_000);
+    expect(
+      await startOpenStep(db, c.learner, c.topicId, c.skillId, "guided", {
+        ...opts,
+        now: tomorrow,
+      }),
+    ).toEqual(begun);
+  });
+
+  it("a check-up still open can be finished, but no step opens beside it", async () => {
+    const c = await notYet("FR6-EQUIV", "open@example.test");
+    limitOn();
+    await fullDay(c);
+    const one = await db.practiceSession.findFirstOrThrow({
+      where: { learnerProfileId: c.childId, kind: "checkup", topicId: c.topicId },
+    });
+    const { id: _id, ...copy } = one;
+    void _id;
+    await db.practiceSession.create({
+      data: {
+        ...copy,
+        plan: copy.plan as object,
+        startedAt: new Date(),
+        completedAt: null,
+      } as never,
+    });
+    const html = await topicPage(c);
+    expect(html).toContain("Carry on");
+    expect(html.split(SAID)).toHaveLength(2);
+    expect(await went(startStepAction(c.topicId, c.skillId, "guided"))).toBe(
+      `to:/kids/topics/${c.topicId}`,
+    );
+    const phone = (await phoneTopic(c)).checkup;
+    expect(phone).toMatchObject({ dailyLimit: true, unfinished: true, doneToday: false });
+  });
+
+  it("control: before the limit, or where there is none, the step opens", async () => {
+    const c = await notYet("FR6-EQUIV", "control@example.test");
+    limitOn();
+    expect(await stepsWaitToday(db, c.childId)).toBe(false);
+    expect((await phoneStart(c, "guided")).status).toBe(201);
+    await fullDay(c);
+    vi.stubEnv("TEACHING_V45", "false");
+    resetConfigForTests();
+    expect(await stepsWaitToday(db, c.childId)).toBe(false);
+    expect((await phoneStart(c, "guided")).status).toBe(201);
+    expect((await phoneTopic(c)).checkup).not.toHaveProperty("dailyLimit");
   });
 });

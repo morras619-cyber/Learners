@@ -55,7 +55,7 @@ export async function CheckupPanel({
     allowDraftContent: getConfig().allowDraftContent,
   });
   if (!steps) return null;
-  const { d, cards, plans } = steps;
+  const { d, cards, plans, stepsWait } = steps;
   // #95: without a skill that rests or was stopped today; the rest is asked as always.
   const rests = await checkupRests(getLearnerDb(), learner, topicId, {
     allowDraftContent: getConfig().allowDraftContent,
@@ -158,6 +158,12 @@ export async function CheckupPanel({
           <h3 className={`text-xl font-extrabold ${sketch ? "" : "text-[#1b2540]"}`}>
             {t.nextSteps}
           </h3>
+          {/* A check-up is still open, so the line above did not say it. */}
+          {stepsWait && d.checkups.unfinished && (
+            <p className="text-lg font-semibold text-zinc-600" data-testid="daily-limit">
+              {j.dailyLimit}
+            </p>
+          )}
           {plans.map((p) => (
             <div key={p.skillId} className="flex flex-col gap-2">
               <p className="text-lg font-bold text-zinc-600">
@@ -173,7 +179,7 @@ export async function CheckupPanel({
                   className="absolute top-7 bottom-7 left-7 w-1 -translate-x-1/2 rounded-full bg-[#ece6d8]"
                   aria-hidden
                 />
-                {/* At the daily limit nothing more is offered here, as on the phone (question 435). */}
+                {/* At the daily limit nothing more is offered here, as on the phone (#99). */}
                 {p.steps.map((s) => {
                   const Icon = STEP_ICON[s.kind];
                   const label = stepLabel(s.kind, s.status, p.explanation);
@@ -191,7 +197,7 @@ export async function CheckupPanel({
                   );
                   return (
                     <li key={s.kind} className="relative">
-                      {s.status === "next" && !d.checkups.dailyLimit ? (
+                      {s.status === "next" && !stepsWait ? (
                         <form action={startStepAction.bind(null, topicId, p.skillId, s.kind)}>
                           <button
                             type="submit"

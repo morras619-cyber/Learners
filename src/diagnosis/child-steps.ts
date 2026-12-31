@@ -7,7 +7,7 @@ import type { Db } from "@/db/client";
 import { guardPlans } from "@/learning/engine/b51/guard";
 import { journeyCards } from "@/learning/engine/sitting";
 import type { Learner } from "./checkup";
-import { withoutHeldLesson } from "./held-steps";
+import { stepsWaitToday, withoutHeldLesson } from "./held-steps";
 import { topicDiagnosis, type StepKind } from "./report";
 
 /** A step that opens now. */
@@ -38,8 +38,9 @@ export async function childSteps(
     ),
   );
   const card = cards.find((c) => c.state !== "wait" && c.state !== "finished");
-  // At the daily limit a planned step can be read but not opened (question 435).
-  const [planned] = d.checkups.dailyLimit
+  // At the daily limit a planned step can be read but not opened (#99).
+  const stepsWait = await stepsWaitToday(db, learner.id);
+  const [planned] = stepsWait
     ? []
     : plans.flatMap((p) =>
         p.steps
@@ -47,5 +48,5 @@ export async function childSteps(
           .map((s) => ({ kind: "step" as const, skillId: p.skillId, step: s.kind })),
       );
   const now: StepNow | null = card ? { kind: "journey", skillId: card.skillId } : (planned ?? null);
-  return { d, cards, plans, now };
+  return { d, cards, plans, now, stepsWait };
 }

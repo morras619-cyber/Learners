@@ -17,6 +17,9 @@ vi.mock("@/learning/engine/sitting", () => ({ journeyCards: async () => [] }));
 vi.mock("@/learning/engine/b51/guard", () => ({
   guardPlans: async (_db: unknown, _id: string, plans: unknown) => plans,
 }));
+vi.mock("@/learning/engine/daily-limit", () => ({
+  questionsLeftToday: async () => (state.dailyLimit ? 0 : null),
+}));
 vi.mock("@/diagnosis/report", () => ({
   topicDiagnosis: async () => ({
     checkups: { dailyLimit: state.dailyLimit, unfinished: false, doneToday: false, finished: 1 },
