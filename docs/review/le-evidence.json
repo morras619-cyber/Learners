@@ -1,5 +1,5 @@
 {
-  "asOf": "cd3dedd",
+  "asOf": "751ede5",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -135,8 +135,8 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "ad47b7f",
-      "date": "2026-12-27",
+      "commit": "751ede5",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
