@@ -332,6 +332,18 @@ describe("for the parent", () => {
     expect(exported.practiceTests).toHaveLength(1);
     expect(exported.practiceTests[0].answers.length).toBeGreaterThan(0);
     expect(exported.practiceTests[0].subject).toBe("MATH");
+    // #117: each answer says which part of the topic it was on, like ordinary practice.
+    const kept = await db.practiceTestAnswer.findMany({
+      where: { practiceTestId: id },
+      orderBy: { questionIndex: "asc" },
+    });
+    for (const [i, a] of kept.entries()) {
+      const q = await db.question.findUniqueOrThrow({
+        where: { id: a.questionId },
+        select: { objective: { select: { code: true } } },
+      });
+      expect(exported.practiceTests[0].answers[i].objective).toBe(q.objective.code);
+    }
 
     expect(await deletePracticeTest(db, parentId, child.id, id)).toBe(true);
     expect(await db.practiceTest.count()).toBe(0);

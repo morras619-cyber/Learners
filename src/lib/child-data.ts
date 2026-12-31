@@ -217,6 +217,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
           orderBy: { questionIndex: "asc" },
           select: {
             questionIndex: true,
+            questionId: true,
             topic: { select: { code: true } },
             shown: true,
             answerGiven: true,
@@ -315,6 +316,13 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     targetType: "learner",
     targetId: id,
   });
+  // Which part of the topic each test answer was on, as for practice (#117).
+  const tested = await db.question.findMany({
+    where: { id: { in: [...new Set(tests.flatMap((t) => t.answers.map((a) => a.questionId)))] } },
+    select: { id: true, objective: { select: { code: true } } },
+  });
+  const testedOn = new Map(tested.map((q) => [q.id, q.objective.code]));
+
   return {
     about:
       "Everything Wraggies stores about this child. The PIN is only stored in a scrambled form " +
@@ -359,7 +367,11 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
       ...t,
       subject: subject.code,
       forTest: calendarEvent?.title ?? null,
-      answers: answers.map(({ topic, ...a }) => ({ ...a, topic: topic.code })),
+      answers: answers.map(({ topic, questionId, ...a }) => ({
+        ...a,
+        topic: topic.code,
+        objective: testedOn.get(questionId) ?? null,
+      })),
     })),
     dailyMissions: missions.map((m) => ({ ...m, day: m.day.toISOString().slice(0, 10) })),
     gameSessions: games,
