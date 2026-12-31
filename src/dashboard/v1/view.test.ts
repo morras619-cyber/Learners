@@ -2,8 +2,10 @@
 import { describe, expect, it } from "vitest";
 import type { Answer, Group, ParentProgress } from "@/dashboard/parent-progress";
 import type { ParentWeek } from "@/dashboard/parent-week";
+import { progressWords } from "@/app/account/children/[childId]/progress/progress-words";
 import { dashboardWords, dayText } from "@/i18n/parent/dashboard-v1";
-import { dashboardView, EVENTS, type CalendarTest } from "./view";
+import { latestEvents } from "./latest-events";
+import { dashboardView, type CalendarTest } from "./view";
 
 const NOW = new Date("2027-03-03T10:00:00Z");
 const answer = (x: Partial<Answer> = {}) =>
@@ -32,6 +34,7 @@ function week(o: { language?: "en" | "af"; p?: object; w?: object } = {}): Paren
     checkups: [],
     activity: null,
     helpLessons: 7,
+    recounted: false,
     facts: null,
     ...o.p,
   } as unknown as ParentProgress;
@@ -96,6 +99,41 @@ describe("what is known of a topic", () => {
     expect(t.helped).toBe(1);
   });
 
+  it("says how many answers are counted nowhere, for the topic and for the week", () => {
+    const answers = [
+      answer(),
+      answer({ withdrawn: true }),
+      answer({ withdrawn: true, again: true }),
+    ];
+    const v = view(
+      week({
+        p: { recounted: true, subjects: [subject("MATH", [item("a", "learning", { answers })])] },
+        w: {
+          work: { bars: [{ from: "2027-03-01", alone: 1, helped: 0, ahead: false, leftOut: 2 }] },
+        },
+      }),
+    );
+    expect(v.subjects[0].topics[0].leftOut).toContain("1 answer is not counted here");
+    expect(v.week.leftOut).toContain("2 answers are not counted here");
+    expect(v.recounted?.title).toBe("Why some numbers are lower now");
+    expect([view(week()).week.leftOut, view(week()).recounted]).toEqual([null, null]);
+  });
+
+  it("'remembered' is claimed for neither of two skills with one name", () => {
+    const improved = [{ level: "remembers_it", subject: "MATH", title: "Same", day: "2027-02-20" }];
+    const items = ["a", "b"].map((id) => item(id, "alone", { title: "Same" }));
+    const v = view(week({ p: { improved, subjects: [subject("MATH", items)] } }));
+    expect(v.subjects[0].topics.map((t) => t.rememberedOn)).toEqual([null, null]);
+  });
+
+  it("nothing practised is not said to a child who did a practice test only", () => {
+    const at = new Date("2027-03-01T09:00:00Z");
+    const only = { subject: "MATH", at, marks: 9, of: 20, waiting: 0, metBefore: 0 };
+    const said = view(week({ p: { tests: [only] } })).answer.text;
+    expect(said).toBe(progressWords("en").noItems);
+    expect(view(week()).answer.text).toBe(progressWords("en").nothingYet("Neo"));
+  });
+
   it("'remembered' stands only while no later check went poorly, in its own subject", () => {
     const improved = [
       { level: "remembers_it", subject: "MATH", title: "Topic a", day: "2027-02-20" },
@@ -126,9 +164,9 @@ it("a line of understanding is withheld and never drawn from practice", () => {
   expect(v.understanding).toEqual({ state: "withheld", reason: "no_comparable_checks" });
 });
 
-it("the week and 'so far' keep their own counts of opened help, and a day ahead is not a zero", () => {
+it("opened help is counted so far, and a day ahead is not a zero", () => {
   const v = view(week());
-  expect([v.week.helpOpened, v.helpOpened]).toEqual([2, 7]);
+  expect(v.helpOpened).toBe(7);
   expect(v.week.days.map((d) => d.ahead)).toEqual([false, true]);
 });
 
@@ -156,9 +194,22 @@ describe("tests", () => {
     };
     // Two topics with the same name are two topics: they are matched by id, not by name.
     expect(view(week({ p }), [test1]).tests![0].scope).toEqual([
-      { id: "s1", title: "Topic s1", group: "alone" },
-      { id: "s2", title: "Topic s2", group: "needs" },
+      { id: "s1", title: "Topic s1", group: "alone", part: true },
+      { id: "s2", title: "Topic s2", group: "needs", part: true },
       { id: "t2", title: "Fractions", group: "unknown" },
+    ]);
+  });
+
+  it("one skill shown alone is part of a topic; the topic itself is the whole of it", () => {
+    const scope = (items: object[]) =>
+      view(week({ p: { subjects: [subject("MATH", items)] } }), [
+        { ...test1, topics: [{ id: "t1", title: "Fractions" }] },
+      ]).tests![0].scope.map((x) => !!x.part);
+    expect(scope([item("s1", "alone", { topicId: "t1" })])).toEqual([true]);
+    expect(scope([item("t1", "alone")])).toEqual([false]);
+    expect(scope([item("t1", "alone"), item("s1", "alone", { topicId: "t1" })])).toEqual([
+      false,
+      false,
     ]);
   });
 
@@ -213,12 +264,35 @@ it("the line of help shows the latest things that happened, in order, then what 
       },
     }),
   );
-  expect(v.events.map((e) => e.title)).toEqual([
+  // Every event is kept, so that a week or a subject misses none of its own.
+  expect(v.events).toHaveLength(9);
+  expect(latestEvents(v.events).map((e) => e.title)).toEqual([
     ...[3, 4, 5, 6].map((n) => `Lesson ${n}`),
     "Topic x",
     "Open one",
   ]);
-  expect(v.events.filter((e) => e.day !== null)).toHaveLength(EVENTS);
+  expect(v.events.find((e) => e.title === "Closed one")).toMatchObject({
+    kind: "finished",
+    day: null,
+  });
+  expect(latestEvents(v.events, "NST")).toEqual([]);
+});
+
+it("a subject keeps its own older events beside newer ones of another, finished teaching too", () => {
+  const lesson = (subject: string, n: number) => ({
+    subject,
+    title: `Topic ${subject.toLowerCase()} ${n}`,
+    record: { taughtAt: new Date(`2027-02-${10 + n}T09:00:00Z`), verdict: "too_early" },
+  });
+  const v = view(
+    week({
+      p: {
+        lessons: [lesson("NST", 1), ...[2, 3, 4, 5, 6, 7].map((n) => lesson("MATH", n))],
+        journeys: [{ subject: "NST", title: "Closed one", status: "Done", open: false }],
+      },
+    }),
+  );
+  expect(latestEvents(v.events, "NST").map((e) => e.title)).toEqual(["Closed one", "Topic nst 1"]);
 });
 
 it("both languages have every word, and none of the words a parent must not be told", () => {

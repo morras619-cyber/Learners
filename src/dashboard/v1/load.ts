@@ -12,10 +12,11 @@ import type { ParentLanguage } from "@/learning/engine/parent-words";
 import { childCalendar, todayInSA } from "@/lib/calendar";
 import { listChildren } from "@/lib/learners";
 import { logServerError } from "@/lib/server-log";
+import { tellApart } from "../tell-apart";
 import { dashboardView, type CalendarTest, type DashboardView } from "./view";
 
-/** The months the calendar shows: this one and the next five (old events are cleaned away). */
-const MONTHS = 5;
+/** This month and the next 24: as far ahead as a test can be put on the calendar (calendar.ts). */
+const MONTHS = 24;
 const monthOn = (month: string, n: number) => {
   const d = new Date(`${month}-01T00:00:00Z`);
   d.setUTCMonth(d.getUTCMonth() + n);
@@ -73,13 +74,34 @@ async function testsOf(
     await childCalendar(db, child.id, `${months.from}-01`, last.toISOString().slice(0, 10))
   ).filter((e) => e.kind === "test" || e.kind === "exam");
   const ids = [...new Set(events.flatMap((e) => e.topics.map((t) => t.id)))];
-  const [names, waiting] = await Promise.all([
+  const [names, plan] = await Promise.all([
     namesForParent(db, ids, o),
-    db.topic.count({ where: { id: { in: ids }, status: { not: "approved" } } }),
+    db.topic.findMany({
+      where: { id: { in: ids } },
+      select: { id: true, status: true, weeks: true, term: { select: { number: true } } },
+    }),
   ]);
   const nameOf = parentTopicName({ gradeNumber: child.grade, language: o.language });
+  // The same printed name in two terms of the plan: each says which one it is.
+  const apart = (chosen: { id: string; title: string }[]) => {
+    const told = tellApart(
+      chosen.map((t) => {
+        const at = plan.find((x) => x.id === t.id);
+        const title = nameOf(names.topics.get(t.id) ?? t.title);
+        return {
+          id: t.id,
+          title,
+          subject: null,
+          term: at?.term.number ?? 0,
+          weeks: at?.weeks ?? "",
+        };
+      }),
+      o.language,
+    );
+    return chosen.map((t) => ({ id: t.id, title: told.get(t.id) ?? t.title }));
+  };
   return {
-    draft: waiting > 0,
+    draft: plan.some((t) => t.status !== "approved"),
     items: events.map((e) => ({
       id: e.id,
       kind: e.kind as "test" | "exam",
@@ -89,7 +111,7 @@ async function testsOf(
         code: e.subject.code,
         name: names.subjects.get(e.subject.code) ?? e.subject.name,
       },
-      topics: e.topics.map((t) => ({ id: t.id, title: nameOf(names.topics.get(t.id) ?? t.title) })),
+      topics: apart(e.topics),
     })),
   };
 }

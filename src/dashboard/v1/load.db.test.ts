@@ -62,12 +62,18 @@ async function checkups(f: Awaited<ReturnType<typeof family>>) {
       it.skillCode === "FR6-EQUIV" ? "wrong" : "right",
     );
 }
-const addTest = async (f: Awaited<ReturnType<typeof family>>, title: string, topicIds: string[]) =>
+const addTest = async (
+  f: Awaited<ReturnType<typeof family>>,
+  title: string,
+  topicIds: string[],
+  date = "2027-03-10",
+  subjectCode = "MATH",
+) =>
   createEvent(
     db,
     f.parentId,
     f.childId,
-    { kind: "test", date: "2027-03-10", subjectCode: "MATH", title, topicIds },
+    { kind: "test", date, subjectCode, title, topicIds },
     { allowDraftContent: true, now: NOW },
   );
 
@@ -100,6 +106,35 @@ it("says the same as the parent's other pages, in both languages", async () => {
   expect(af.subjects[0].name).toBe("Wiskunde");
   expect(af.answer.text).not.toBe(v.answer.text);
   expect(v.draft).toBe(true);
+});
+
+it("a test far ahead is on the list, and two topics with one name say which is which", async () => {
+  const f = await family("Neo");
+  // "Listening and speaking" stands in every term of the plan.
+  const pair = await db.topic.findMany({
+    where: {
+      kind: "topic",
+      title: "LISTENING AND SPEAKING",
+      subject: { code: "ENGHL" },
+      grade: { number: 6 },
+      curriculumVersion: { isActive: true },
+    },
+    select: { id: true },
+    take: 2,
+  });
+  expect(pair).toHaveLength(2);
+  await addTest(
+    f,
+    "Next year",
+    pair.map((t) => t.id),
+    "2029-03-02",
+    "ENGHL",
+  );
+  const v = await loadDashboard(db, f.parentId, f.childId, opts());
+  expect(v.tests!.map((t) => t.title)).toEqual(["Next year"]);
+  expect(v.months).toEqual({ from: "2027-03", to: "2029-03" });
+  const titles = v.tests![0].scope.map((x) => x.title);
+  expect(new Set(titles).size).toBe(2);
 });
 
 it("another family's child is not found, and nothing of another family is carried along", async () => {

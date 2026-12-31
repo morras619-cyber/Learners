@@ -26,6 +26,7 @@ import { saDay } from "@/diagnosis/evidence";
 import { count } from "@/dashboard/day-work";
 import type { Group, ParentProgress, YouCan } from "@/dashboard/parent-progress";
 import type { ParentWeek } from "@/dashboard/parent-week";
+import { countedChange, leftOutLine } from "@/i18n/parent/evidence";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
 
 export type Child = { id: string; nickname: string; grade: number; avatarKey: string };
@@ -34,10 +35,11 @@ export type TopicView = {
   /** The topic it belongs to: the same id, unless it is one skill of a topic. */
   topicId: string;
   title: string;
-  official: string | null;
   group: Group;
   own: { right: number; of: number };
   helped: number;
+  /** Said when some answers are counted nowhere (the question had a mistake); null: none. */
+  leftOut: string | null;
   slippedSince: string | null;
   notYetLater: string | null;
   /** The day of a later check at which it was still remembered. */
@@ -56,7 +58,8 @@ export type HelpEvent = {
       verdict: ParentProgress["lessons"][number]["record"]["verdict"] | "mixed";
     }
   | { kind: "shown" | "remembered"; day: string }
-  | { kind: "journey"; day: null; status: string }
+  /** Teaching step by step: under way now, or finished on a day the records do not give. */
+  | { kind: "journey" | "finished"; day: null; status: string }
 );
 export type TestView = {
   id: string;
@@ -65,7 +68,13 @@ export type TestView = {
   title: string;
   subject: { code: string; name: string } | null;
   /** The topics the family chose for it, each as it stands; empty: none chosen yet. */
-  scope: { id: string; title: string; group: Group }[];
+  scope: {
+    id: string;
+    title: string;
+    group: Group;
+    /** Only single skills of its topic were seen so far, so nothing is said of the whole topic. */
+    part?: true;
+  }[];
   /** The latest finished practice test in the same subject: its own marks, never a forecast. */
   practice: {
     day: string;
@@ -79,15 +88,16 @@ export type DashboardView = {
   version: 1;
   language: ParentLanguage;
   today: string;
-  /** When this was read: every number is as it stood then. */
-  asOf: string;
   child: Child;
   family: Child[];
   draft: boolean;
   subjects: SubjectView[];
   understanding: { state: "withheld"; reason: "no_comparable_checks" };
-  week: { from: string; to: string; days: Day[]; helpOpened: number; lessonsOpened: number };
+  week: { from: string; to: string; days: Day[]; leftOut: string | null };
   helpOpened: number;
+  /** Older answers count as "alone" no longer: the page says why, as the other pages do. */
+  recounted: { title: string; text: string } | null;
+  /** All of them, oldest first; the screen chooses its subject or week and then shows the latest. */
   events: HelpEvent[];
   /** "How is my child?" in the app's one plain answer; `early`: nothing can be said yet. */
   answer: { early: boolean; text: string | null };
@@ -108,9 +118,6 @@ export type Day = { day: string; alone: number; helped: number; ahead: boolean }
 export type CalendarTest = Pick<TestView, "id" | "kind" | "day" | "title" | "subject"> & {
   topics: { id: string; title: string }[];
 };
-
-/** How many things that happened stand in the line of help. */
-export const EVENTS = 5;
 
 /** The planner's offer and the requests, in the sentences the parent's other pages use. */
 function sayings(p: ParentProgress) {
@@ -154,11 +161,14 @@ export function dashboardView(
 ): DashboardView {
   const { p } = w;
   const answer = plainAnswer(p);
-  const remembered = new Map(
-    p.improved
-      .filter((x) => x.level === "remembers_it")
-      .map((x) => [`${x.subject} ${x.title}`, x.day]),
-  );
+  const leftOut = (n: number) => (n > 0 ? leftOutLine(n, p.language) : null);
+  // An improvement is a skill's, told by its name: where two skills share it, neither is claimed.
+  const rememberedOn = (subject: string, title: string, items: readonly { title: string }[]) =>
+    items.filter((x) => x.title === title).length === 1
+      ? (p.improved.find(
+          (x) => x.level === "remembers_it" && x.subject === subject && x.title === title,
+        )?.day ?? null)
+      : null;
   const subjects = p.subjects
     .filter((s) => s.items.length > 0)
     .map((s) => ({
@@ -170,13 +180,13 @@ export function dashboardView(
           id: x.id,
           topicId: x.topicId ?? x.id,
           title: displayTitle(x.title),
-          official: x.official ?? null,
           group: x.group,
           own: count(first.filter((a) => a.own)),
           helped: first.filter((a) => !a.own).length,
+          leftOut: leftOut(x.answers.filter((a) => a.withdrawn && !a.again).length),
           slippedSince: x.slippedSince ?? null,
           notYetLater: x.notYetLater ?? null,
-          rememberedOn: x.notYetLater ? null : (remembered.get(`${s.code} ${x.title}`) ?? null),
+          rememberedOn: x.notYetLater ? null : rememberedOn(s.code, x.title, s.items),
         };
       }),
     }));
@@ -198,11 +208,18 @@ export function dashboardView(
       day: x.day,
     })),
   ];
+  const taught = p.journeys.map((j, i) => ({
+    id: `journey-${i}`,
+    kind: j.open ? ("journey" as const) : ("finished" as const),
+    subject: j.subject || null,
+    title: displayTitle(j.title),
+    day: null,
+    status: j.status,
+  }));
   return {
     version: 1,
     language: p.language,
     today: saDay(o.now),
-    asOf: o.now.toISOString(),
     child: p.child,
     family: o.family,
     draft: p.showsDraft,
@@ -217,22 +234,14 @@ export function dashboardView(
         helped: b.helped,
         ahead: b.ahead,
       })),
-      helpOpened: w.helpLessons,
-      lessonsOpened: w.opened,
+      leftOut: leftOut(w.work.bars.reduce((n, b) => n + (b.leftOut ?? 0), 0)),
     },
     helpOpened: p.helpLessons,
+    recounted: p.recounted ? countedChange(p.language) : null,
     events: [
-      ...happened.sort((a, b) => a.day.localeCompare(b.day)).slice(-EVENTS),
-      ...p.journeys
-        .filter((j) => j.open)
-        .map((j, i) => ({
-          id: `journey-${i}`,
-          kind: "journey" as const,
-          subject: j.subject || null,
-          title: displayTitle(j.title),
-          day: null,
-          status: j.status,
-        })),
+      ...taught.filter((j) => j.kind === "finished"),
+      ...happened.sort((a, b) => a.day.localeCompare(b.day)),
+      ...taught.filter((j) => j.kind === "journey"),
     ],
     answer: { early: answer.early, text: answer.main },
     ...sayings(p),
@@ -245,8 +254,14 @@ export function dashboardView(
           // A topic followed skill by skill stands there with each skill: they are never joined.
           scope: chosen.flatMap((x) => {
             const mine = known.filter((k) => k.topicId === x.id);
+            const whole = mine.some((k) => k.id === k.topicId);
             return mine.length > 0
-              ? mine.map(({ id, title, group }) => ({ id, title, group }))
+              ? mine.map(({ id, title, group }) => ({
+                  id,
+                  title,
+                  group,
+                  ...(!whole && { part: true as const }),
+                }))
               : [{ id: x.id, title: displayTitle(x.title), group: "unknown" as const }];
           }),
           practice: done

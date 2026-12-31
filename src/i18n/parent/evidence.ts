@@ -82,6 +82,9 @@ export function evidenceLines(
   };
 }
 
+/** Answers that are in none of the numbers beside this line. */
+export const leftOutLine = (n: number, language: ParentLanguage) => wordsIn(language).leftOut(n);
+
 /** On one test: a mistake was found in some of its questions later. The mark stays as it was. */
 export const correctedLater = (n: number, language: ParentLanguage) =>
   language === "af"

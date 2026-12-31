@@ -61,6 +61,21 @@ test("a parent reads every screen, on every size and in both languages", async (
   await page.getByRole("button", { name: "Add to the calendar" }).click();
   await expect(page.getByText("Added to the calendar.")).toBeVisible();
 
+  // Leaving through a link in an open sheet: nothing of it lies over the next page, or over this
+  // one after "back" (Next.js keeps the page that was left, hidden).
+  await page.goto(`${base}?view=tests`);
+  const row = page.getByTestId("upcoming").getByRole("button", { name: /Maths test/ });
+  await row.click();
+  await page.getByRole("dialog").getByRole("link", { name: "Open the preparation" }).click();
+  await expect(page).toHaveURL(/\/ready/);
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/view=tests/);
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await row.filter({ visible: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+
   for (const language of ["English", "Afrikaans"]) {
     await page.goto(base);
     await page.getByRole("button", { name: /^(Language|Taal):/ }).click();

@@ -12,6 +12,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { setParentLanguageAction } from "@/app/account/language-action";
 import { progressWords } from "@/app/account/children/[childId]/progress/progress-words";
 import { PrototypeBanner } from "@/components/PrototypeBanner";
+import { latestEvents } from "@/dashboard/v1/latest-events";
 import type {
   Child,
   DashboardView,
@@ -62,6 +63,7 @@ type Sheet =
   | { kind: "profile" | "language" | "insights" | "alerts" | "evidence" | "method" }
   | { kind: "activity" | "help" }
   | { kind: "test"; id: string }
+  | { kind: "tests"; day: string }
   | { kind: "day"; index: number }
   | { kind: "group"; group: Group };
 
@@ -102,6 +104,14 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
     if (!sheet && d.open) d.close();
     d.scrollTop = 0;
   }, [sheet]);
+  // Next.js keeps a page that was left, hidden. An open dialog would then still cover every page.
+  useEffect(() => {
+    const d = dialog.current;
+    return () => {
+      d?.close();
+      setSheet(null);
+    };
+  }, []);
 
   const base = `/account/dashboard/${child.id}`;
   const go = (to: { view: View; subject?: string; month?: string }) => {
@@ -372,7 +382,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         <h2>{t.subjects}</h2>
         {info({ kind: "evidence" })}
       </div>
-      {data.subjects.length === 0 && <p className="empty">{t.noSubjects}</p>}
+      {data.subjects.length === 0 && <p className="empty">{data.answer.text ?? t.notEnough}</p>}
       {data.subjects.map((s) => {
         const n = groupCounts(s.topics);
         const focus =
@@ -470,11 +480,12 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
       case "remembered":
         return w.improved(child.nickname, e.title, day(e.day), "remembers_it");
       case "journey":
+      case "finished":
         return e.status;
     }
   };
   const helping = (only?: SubjectView) => {
-    const events = data.events.filter((e) => !only || e.subject === only.code);
+    const events = latestEvents(data.events, only?.code);
     const next = only ? null : data.next;
     if (only)
       return (
@@ -509,23 +520,37 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         {events.map((e) => (
           <details key={e.id} data-event={e.kind}>
             <summary>
-              <small>{e.day ? day(e.day, "weekday") : t.now}</small>
+              <small>
+                {e.day ? day(e.day, "weekday") : e.kind === "finished" ? t.earlier : t.now}
+              </small>
               {t.events[e.kind](e.title)}
               <Icon name="chevron-down" size={16} />
             </summary>
             <p>{eventText(e)}</p>
           </details>
         ))}
-        {next && (
-          <details data-event="next">
-            <summary>
-              <small>{next.recommended ? t.recommended : t.nextStep}</small>
-              {next.text}
-              <Icon name="chevron-down" size={16} />
-            </summary>
-            <p>{next.why ?? w.choice(child.nickname)}</p>
-          </details>
-        )}
+        {next &&
+          (() => {
+            const why = next.why ?? (next.recommended ? w.choice(child.nickname) : null);
+            const says = (
+              <>
+                <small>{next.recommended ? t.recommended : t.nextStep}</small>
+                {next.text}
+              </>
+            );
+            // Nothing behind it: then it does not look as if it opens.
+            return why ? (
+              <details data-event="next">
+                <summary>
+                  {says}
+                  <Icon name="chevron-down" size={16} />
+                </summary>
+                <p>{why}</p>
+              </details>
+            ) : (
+              <div data-event="next">{says}</div>
+            );
+          })()}
       </div>
     );
   }
@@ -541,9 +566,8 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         {t.aloneCount(w.right(x.own.right, x.own.of))}
         {x.helped > 0 && ` ${t.helpedToo(x.helped)}`}
       </p>
-      {!x.notYetLater && (
-        <small>{x.rememberedOn ? t.remembered(day(x.rememberedOn)) : t.noLater}</small>
-      )}
+      {x.rememberedOn && <small>{t.remembered(day(x.rememberedOn))}</small>}
+      {x.leftOut && <p>{x.leftOut}</p>}
     </>
   );
   const topicList = (s: SubjectView) => (
@@ -607,7 +631,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
       x.scope.some((s) => s.group === g),
     );
     if (x.scope.length === 0) return t.prepare.none;
-    if (!first) return t.prepare.alone;
+    if (!first) return x.scope.some((s) => s.part) ? t.prepare.part : t.prepare.alone;
     const mine = x.scope.filter((s) => s.group === first);
     return t.prepare[first](mine[0].title, mine.length - 1);
   };
@@ -632,7 +656,11 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         <p className="hint">
           {x.practice
             ? [
-                t.practice(x.practice.marks, x.practice.of, day(x.practice.day)),
+                x.practice.waiting === 0
+                  ? t.practice(x.practice.marks, x.practice.of, day(x.practice.day))
+                  : x.practice.of > 0
+                    ? t.practiceSoFar(x.practice.marks, x.practice.of, day(x.practice.day))
+                    : t.practiceUnmarked(day(x.practice.day)),
                 x.practice.waiting > 0 && t.waiting(x.practice.waiting),
                 x.practice.metBefore > 0 && t.metBefore(x.practice.metBefore),
                 t.practiceNote,
@@ -720,9 +748,11 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
             <button
               key={d}
               type="button"
-              className={`event${d === today ? "today" : ""}`}
+              className={d === today ? "event today" : "event"}
               aria-label={`${i + 1}: ${on.map((x) => x.title).join(", ")}`}
-              onClick={() => setSheet({ kind: "test", id: on[0].id })}
+              onClick={() =>
+                setSheet(on.length > 1 ? { kind: "tests", day: d } : { kind: "test", id: on[0].id })
+              }
             >
               {i + 1}
               <i />
@@ -777,10 +807,16 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         ...data.events
           .filter((e) => e.day && e.day >= data.week.from && e.day <= data.week.to)
           .map((e) => `${day(e.day!)}: ${t.events[e.kind](e.title)}.`),
+        ...(data.week.leftOut ? [data.week.leftOut] : []),
       ],
     ],
     [t.nextStep, [data.next?.text, ask?.text ?? data.idea].filter((x) => x != null)],
   ];
+  const recounted = data.recounted && (
+    <p data-testid="recounted">
+      <b>{data.recounted.title}.</b> {data.recounted.text}
+    </p>
+  );
   const report = (
     <article className="panel report" data-testid="report">
       <div className="panelTitle">
@@ -807,6 +843,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         ))}
       </div>
       <small>{t.reportCounted}</small>
+      {recounted}
       {lines.map(([title, says]) => (
         <section key={title}>
           <h3>{title}</h3>
@@ -869,7 +906,20 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         </div>
       ))}
       <p>{t.groupsNote}</p>
+      {recounted}
     </>
+  );
+  const testRow = (x: TestView) => (
+    <button
+      key={`${x.id}-${x.day}`}
+      type="button"
+      className="row"
+      onClick={() => setSheet({ kind: "test", id: x.id })}
+    >
+      <Icon name="calendar-days" />
+      {day(x.day)} · {x.title}
+      <Icon name="chevron-right" />
+    </button>
   );
   const sheetOf = (s: Sheet): [string, ReactNode] => {
     switch (s.kind) {
@@ -913,7 +963,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
           t.notifications,
           <>
             {data.asks.map((a, i) => (
-              <Link key={i} className="row" href={askHref(a.kind)}>
+              <Link key={i} className="row" href={askHref(a.kind)} onClick={() => setSheet(null)}>
                 <Icon name="info" />
                 <span>
                   {a.text}
@@ -922,18 +972,7 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
                 <Icon name="chevron-right" />
               </Link>
             ))}
-            {soon.slice(0, 3).map((x) => (
-              <button
-                key={`${x.id}-${x.day}`}
-                type="button"
-                className="row"
-                onClick={() => setSheet({ kind: "test", id: x.id })}
-              >
-                <Icon name="calendar-days" />
-                {day(x.day)} · {x.title}
-                <Icon name="chevron-right" />
-              </button>
-            ))}
+            {soon.slice(0, 3).map(testRow)}
             {data.asks.length === 0 && soon.length === 0 && <p>{t.nothingNew}</p>}
             {link(t.weeklyReport, () => go({ view: "reports" }))}
           </>,
@@ -942,6 +981,11 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         const x = (data.tests ?? []).find((y) => y.id === s.id);
         return x ? [x.title, testDetail(x)] : [t.upcoming, <p key="none">{t.noTests}</p>];
       }
+      case "tests":
+        return [
+          day(s.day, "long"),
+          <>{(data.tests ?? []).filter((x) => x.day === s.day).map(testRow)}</>,
+        ];
       case "day": {
         const d = days[s.index];
         const all = d.alone + d.helped;
@@ -993,7 +1037,13 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
       case "method":
         return [t.understanding, <p key="method">{t.method}</p>];
       case "activity":
-        return [t.weekly, <p key="activity">{t.weeklyNote}</p>];
+        return [
+          t.weekly,
+          <>
+            <p>{t.weeklyNote}</p>
+            {data.week.leftOut && <p>{data.week.leftOut}</p>}
+          </>,
+        ];
       case "help":
         return [
           t.guide,

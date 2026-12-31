@@ -49,7 +49,6 @@ const EN = {
   subjects: "Subjects",
   exploredCount: (n: number) => `${n} explored`,
   focus: (x: string) => `Focus on ${x}`,
-  noSubjects: "Nothing has been practised yet.",
   weekly: "Weekly activity",
   practised: (n: number): string => (n === 1 ? "question practised" : "questions practised"),
   alone: "alone",
@@ -62,17 +61,18 @@ const EN = {
   showMe: (n: number) => `${n === 1 ? "question" : "questions"} with "Show me how" opened`,
   showMeNote: "So far. Opened help, not completed lessons.",
   now: "Now",
+  earlier: "Earlier",
   recommended: "Recommended",
   events: {
     lesson: (x: string) => `Lesson: ${x}`,
     shown: (x: string) => `Shown alone: ${x}`,
     remembered: (x: string) => `Still remembered: ${x}`,
     journey: (x: string) => `Being taught step by step: ${x}`,
+    finished: (x: string) => `Taught step by step: ${x}`,
   },
   notEnough: "There isn't enough to show yet. We'll show details when there are some.",
   teachingRecord: "Teaching record",
   topicDetails: "Topic details",
-  noLater: "No later check recorded for this topic.",
   remembered: (day: string) => `Still remembered at a later check on ${day}.`,
   helpedToo: (n: number) =>
     n === 1
@@ -87,7 +87,8 @@ const EN = {
   scopePending: "Topics not chosen yet",
   scope: "What the test covers",
   scopePendingText: "Nobody has chosen the topics yet. Ask the teacher what will be asked.",
-  scopeSource: "The topics your family chose on the calendar. The school has not confirmed them.",
+  scopeSource:
+    "The topics your family chose on the calendar. Check with the school that they are right.",
   preparation: "Preparation and next step",
   prepare: {
     needs: (x: string, more: number) =>
@@ -97,14 +98,18 @@ const EN = {
     unknown: (x: string, more: number) =>
       `We don't know yet how it goes with ${x}${more > 0 ? ` and ${more} more` : ""}. A few questions will show it.`,
     alone: "Every chosen topic was shown alone. A short look back keeps it fresh.",
+    part: "What was practised of the chosen topics was shown alone. There may be more in them that we have not seen yet.",
     none: "Choose the topics, then Wraggies can help to prepare.",
   },
   practice: (marks: number, of: number, day: string) =>
     `${marks} of ${of} marks in the latest practice test in this subject, ${day}.`,
+  practiceSoFar: (marks: number, of: number, day: string) =>
+    `Latest practice test in this subject, ${day}: ${marks} of ${of} marks so far. This is not final.`,
+  practiceUnmarked: (day: string) => `Latest practice test in this subject, ${day}: no marks yet.`,
   waiting: (n: number) =>
     n === 1 ? "1 answer still waits for you." : `${n} answers still wait for you.`,
   metBefore: (n: number) => (n === 1 ? "1 question was not new." : `${n} questions were not new.`),
-  practiceNone: "No practice test finished in this subject yet.",
+  practiceNone: "No full practice test finished in this subject yet.",
   practiceNote: "Not a school mark.",
   openPreparation: "Open the preparation",
   viewSubject: "View subject",
@@ -187,7 +192,6 @@ const AF: DashboardWords = {
   subjects: "Vakke",
   exploredCount: (n) => `${n} verken`,
   focus: (x) => `Fokus op ${x}`,
-  noSubjects: "Niks is nog geoefen nie.",
   weekly: "Weekaktiwiteit",
   practised: (n) => (n === 1 ? "vraag geoefen" : "vrae geoefen"),
   alone: "alleen",
@@ -200,17 +204,18 @@ const AF: DashboardWords = {
   showMe: (n) => `${n === 1 ? "vraag" : "vrae"} waar "Wys my hoe" oopgemaak is`,
   showMeNote: "Tot dusver. Hulp oopgemaak, nie voltooide lesse nie.",
   now: "Nou",
+  earlier: "Vroeër",
   recommended: "Aanbeveel",
   events: {
     lesson: (x) => `Les: ${x}`,
     shown: (x) => `Alleen gewys: ${x}`,
     remembered: (x) => `Steeds onthou: ${x}`,
     journey: (x) => `Word stap vir stap geleer: ${x}`,
+    finished: (x) => `Stap vir stap geleer: ${x}`,
   },
   notEnough: "Daar is nog nie genoeg om te wys nie. Meer besonderhede sal later verskyn.",
   teachingRecord: "Onderrigrekord",
   topicDetails: "Onderwerpe",
-  noLater: "Geen latere kontrole vir hierdie onderwerp aangeteken nie.",
   remembered: (day) => `Met 'n latere kontrole op ${day} steeds onthou.`,
   helpedToo: (n) =>
     n === 1
@@ -227,7 +232,7 @@ const AF: DashboardWords = {
   scopePendingText:
     "Niemand het nog die onderwerpe gekies nie. Vra die onderwyser wat gevra gaan word.",
   scopeSource:
-    "Die onderwerpe wat u gesin op die kalender gekies het. Die skool het dit nie bevestig nie.",
+    "Die onderwerpe wat u gesin op die kalender gekies het. Maak by die skool seker dat dit reg is.",
   preparation: "Voorbereiding en volgende stap",
   prepare: {
     needs: (x, more) =>
@@ -237,13 +242,17 @@ const AF: DashboardWords = {
     unknown: (x, more) =>
       `Ons weet nog nie hoe dit gaan met ${x}${more > 0 ? ` en nog ${more}` : ""} nie. 'n Paar vrae sal dit wys.`,
     alone: "Elke gekose onderwerp is alleen gewys. 'n Kort terugkyk hou dit vars.",
+    part: "Wat van die gekose onderwerpe geoefen is, is alleen gewys. Daar kan nog dele wees wat ons nie gesien het nie.",
     none: "Kies die onderwerpe, dan kan Wraggies help voorberei.",
   },
   practice: (marks, of, day) =>
     `${marks} uit ${of} punte in die jongste oefentoets in hierdie vak, ${day}.`,
+  practiceSoFar: (marks, of, day) =>
+    `Jongste oefentoets in hierdie vak, ${day}: ${marks} uit ${of} punte tot dusver. Dit is nog nie finaal nie.`,
+  practiceUnmarked: (day) => `Jongste oefentoets in hierdie vak, ${day}: nog geen punte nie.`,
   waiting: (n) => (n === 1 ? "1 antwoord wag nog vir u." : `${n} antwoorde wag nog vir u.`),
   metBefore: (n) => (n === 1 ? "1 vraag was nie nuut nie." : `${n} vrae was nie nuut nie.`),
-  practiceNone: "Nog geen oefentoets in hierdie vak voltooi nie.",
+  practiceNone: "Nog geen volledige oefentoets in hierdie vak voltooi nie.",
   practiceNote: "Nie 'n skoolpunt nie.",
   openPreparation: "Maak die voorbereiding oop",
   viewSubject: "Sien vak",

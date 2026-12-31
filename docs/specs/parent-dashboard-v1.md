@@ -29,6 +29,18 @@ its stylesheet in `dashboard.css`, words in `src/i18n/parent/dashboard-v1.ts`).
 | Example parent name, "Demo data", demo footer             | Left out; the footer says it is only what was practised in Wraggies                                                        | The app does not store a parent's name, and nothing shown is an example.                                                                                          |
 | The story of one division problem                         | The app's plain answer, and the planner's next step                                                                        | A story like it needs a record of one task from start to end, which does not exist.                                                                               |
 | –                                                         | "Prototype - content not yet teacher-reviewed", links to add a test, the full calendar, earlier weeks and account settings | The banner is a rule of this project; the links reach what the package left to the app.                                                                           |
+| "View teaching insights" always                           | A real request to the parent takes its place, with the button that answers it                                              | A request may not wait behind a second screen.                                                                                                                    |
+| Five example events                                       | The five latest of what is shown (all, a subject, or the week), then teaching under way                                    | Finished step-by-step teaching has no day in the records, so it stands first as "Earlier".                                                                        |
+| Any month                                                 | This month and the next 24                                                                                                 | That is as far ahead as a test can be added. Past months are on the full calendar.                                                                                |
+
+## What it never says
+
+- "No later check": the app cannot always know that there was none, so it says nothing.
+- "Every chosen topic was shown alone" while only single skills of a topic were seen.
+- Final marks for a practice test while an answer still waits to be checked.
+- That nothing was practised, when a practice test was done.
+- Lower numbers without the reason: answers left out because a question had a mistake, and the change of
+  27 December 2026, are told in the same sentences as on the parent's other pages.
 
 ## Checked
 
