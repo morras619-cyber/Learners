@@ -60,7 +60,13 @@ export const howTo11Af: HowTo11Messages = {
       pens
         ? `Elke pen kos nog ${b}. Dus kos ${a} penne ${a} keer ${b}: ${sum}.`
         : `Elke sakkie bring nog ${b}. Dus het ${a} sakkies ${a} keer ${b}: ${sum}.`,
-    yoursOne: "Jou storie: hoeveel is in 1? In 2? Sê dan die som vir almal.",
+    turned: (sum, other) => `Draai dit om: ${sum} is dieselfde as ${other}.`,
+    round: (one, each, k, all) =>
+      `Gee elke ${one} ${each}: dit vat ${k}. Hoeveel keer ${k} maak ${all}?`,
+    yoursOne: (pens) =>
+      pens
+        ? "Jou storie: hoeveel kos 1? En 2? Sê dan die som vir al die penne."
+        : "Jou storie: hoeveel is in 1 sakkie? In 2? Sê dan die som vir al die sakkies.",
     wholeBar: "Die hele staaf",
     onePart: "Een deel",
     askBar: (n, k) => `Die staaf is ${n}, in ${k} gelyke dele gesny. Wat soek ons?`,

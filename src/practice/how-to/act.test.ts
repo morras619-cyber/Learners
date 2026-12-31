@@ -14,6 +14,7 @@ import { howToMessagesFor } from "@/i18n/how-to";
 import { questionAtLevel } from "../levels";
 import { seededRng } from "../numbers";
 import { explain, type Scene, type Step } from "../tutor";
+import type { Visual } from "../visuals";
 import {
   actsFor,
   asksIn,
@@ -25,7 +26,9 @@ import {
   maxScreens,
   screensOf,
   type Act,
+  type Blocks,
   type DoStep,
+  type Pic,
 } from "./act";
 import { HOW_TO_KINDS, howToLesson } from "./index";
 import { lessons as drafted } from "./test-lessons";
@@ -310,6 +313,37 @@ describe("one kind at a time", () => {
       frames: [{ blocks: { tens: 0, ones: 12 } }, { blocks: { tens: 1, ones: 2 } }],
     });
   });
+
+  it("a swap never changes the number, in any lesson: 10 loose ones are 1 ten, both ways", () => {
+    const worth = (pic: Pic): number | null => {
+      const p = pic as { kind: string; visual?: Visual; blocks?: Blocks };
+      if (p.kind === "blocks" && p.blocks)
+        return p.blocks.hundreds * 100 + p.blocks.tens * 10 + p.blocks.ones;
+      const v = p.kind === "visual" ? p.visual : undefined;
+      // Bigger numbers stay a sum on the board: 200 + 110 + 5 is still 315.
+      const open = p.kind === "lines" ? blocksOf(pic) : null;
+      if (open) return open.hundreds * 100 + open.tens * 10 + open.ones;
+      return v?.kind === "bundles" ? (v.hundreds ?? 0) * 100 + v.tens * 10 + v.ones : null;
+    };
+    const SWAPS =
+      /^(openTen|openHundred|openTenBlock|openHundredBlock|tieOnes|makeTen|makeHundred)$/;
+    const done = new Map<string, number>();
+    for (const { steps, grade, yours, key, lang } of lessons(3))
+      for (const [i, a] of actsFor(steps, grade, { yours }).entries()) {
+        if (a?.kind !== "tap" || !SWAPS.test(a.ask)) continue;
+        const all = a.frames.map(worth);
+        const about = `${key} grade ${grade} ${lang}, ${a.ask}: ${steps[i].say}`;
+        expect(all, about).not.toContain(null);
+        expect(new Set(all).size, about).toBe(1);
+        done.set(a.ask, (done.get(a.ask) ?? 0) + 1);
+        // Opening a ten: the words say it is still the same number, and which.
+        if (a.ask === "openTen" && /^(Open one ten\.|Maak een tien los\.)/.test(steps[i].say))
+          expect(steps[i].say, about).toMatch(new RegExp(`(Still|Steeds) ${all[0]}:`));
+      }
+    // Both ways round: a ten is opened, and ten loose ones are tied.
+    expect(done.get("openTen") ?? 0).toBeGreaterThan(5);
+    expect(done.get("tieOnes") ?? 0).toBeGreaterThan(5);
+  }, 60_000);
 
   it("another number is a new picture: nothing is 'taken away' to get there", () => {
     const sticks = (tens: number, ones: number): Scene => ({

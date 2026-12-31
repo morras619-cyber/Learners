@@ -68,7 +68,15 @@ export const howTo11En = {
       pens
         ? `Each pen costs ${b} more. So ${a} pens cost ${a} times ${b}: ${sum}.`
         : `Each bag brings ${b} more. So ${a} bags have ${a} times ${b}: ${sum}.`,
-    yoursOne: "Your story: how much is in 1? In 2? Then say the sum for all of them.",
+    /** Between the picture and the working out: the same total with the numbers turned round. */
+    turned: (sum: S, other: S) => `Turn it round: ${sum} is the same as ${other}.`,
+    /** One round of sharing takes one for each child: so we ask how many rounds there are. */
+    round: (one: S, each: S, k: S, all: S) =>
+      `Give each ${one} ${each}: that takes ${k}. How many times ${k} makes ${all}?`,
+    yoursOne: (pens: boolean): S =>
+      pens
+        ? "Your story: what does 1 cost? And 2? Then say the sum for all the pens."
+        : "Your story: how many are in 1 bag? In 2? Then say the sum for all the bags.",
     // The whole, cut into equal parts.
     wholeBar: "The whole bar",
     onePart: "One part",

@@ -159,6 +159,30 @@ function seenAgain(s: Setting, op: "×" | "÷", p: number, q: number, money: boo
   ];
 }
 
+/**
+ * From the picture of the story into the working out. The lesson for the sum starts with "Another
+ * way": here the child is already in it. Where that lesson turns 76 × 3 into 3 × 76, or asks how
+ * many times 14 makes 210, the child hears first what that has to do with bags or children.
+ */
+function joined(s: Setting, op: "×" | "÷", p: number, q: number, money: boolean, work: Step[]) {
+  const c = words11(s).story;
+  const w = words6(s);
+  const [first, ...rest] = work;
+  const own = first.say
+    .replace(/^(?:Another way|'n Ander manier): /, "")
+    .replace(/^\p{Ll}/u, (x) => x.toUpperCase());
+  const turned = `${f(q)} × ${f(p)}`;
+  let words = own;
+  if (op === "×" && (first.say === w.multiply.double(f(p)) || first.say.includes(turned)))
+    words = `${c.turned(`${f(p)} × ${f(q)}`, turned)} ${own}`;
+  if (op === "÷" && first.say === w.divide.turn(f(q), f(p))) {
+    const who = money ? s.h.story.friends : s.h.story.children;
+    const rand = money ? "R" : "";
+    words = c.round(who.one, `${rand}1`, `${rand}${f(q)}`, `${rand}${f(p)}`);
+  }
+  return [{ ...first, say: words }, ...rest];
+}
+
 /** Beyond the times tables: which sum it is, and then the lesson for that sum. */
 function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   const { m, rng } = s;
@@ -211,8 +235,8 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
     prompt,
     another: [
       ...(work.length > 4 ? again.slice(1) : again),
-      ...work,
-      say(op === "×" ? c.yoursOne : c.yoursPart),
+      ...joined(s, op, p, q, money, work),
+      say(op === "×" ? c.yoursOne(money) : c.yoursPart),
     ],
     steps: [
       say(know, two(p, q)),

@@ -59,6 +59,26 @@ describe("bigger stories (× and ÷ beyond the times tables)", () => {
         steps.flatMap((x) => (x.choose ? [plain(x.choose.question)] : []));
       const twice = asked(second).filter((q) => asked(first).includes(q));
       expect(twice, about).toEqual([]);
+      // The sum never turns round, and a list is never made for the bags, without saying so.
+      const [p, q] = plain(lesson.prompt).match(/\d+(?: \d{3})*/g) ?? [];
+      const says = second.map((x) => plain(x.say));
+      const at = says.findIndex((x) =>
+        times
+          ? x.includes(`${q} × ${p}`) || / (?:list for|lys vir) /.test(x)
+          : /How many times|Hoeveel keer/.test(x),
+      );
+      if (
+        at >= 0 &&
+        times &&
+        p !== q &&
+        !new RegExp(` (?:list for|lys vir) ${q}\\.`).test(says[at])
+      )
+        expect(says[at], about).toContain(
+          `: ${p} × ${q} is ${lang === "en" ? "the same" : "dieselfde"} as ${q} × ${p}.`,
+        );
+      // "How many times 14 makes 210?" is a round of sharing: 1 for each child.
+      if (at >= 0 && share) expect(says[at], about).toMatch(/^(Give each|Gee elke) /);
+      expect(says.join(" "), about).not.toMatch(/Another way|'n Ander manier/);
       // Both ways end with the same sum, worked out differently.
       const works = (steps: typeof first) => steps.map((x) => plain(x.say)).join("\n");
       expect(works(second), about).not.toBe(works(first));

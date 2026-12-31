@@ -197,7 +197,8 @@ export const howTo10Af: HowTo10Messages = {
     inside: (sum) => `${sum} tel die blokkies binne. Ons bedek die buitekant.`,
     twice: (sum) => `Elke vlak is twee keer daar: ${sum}.`,
     sixTimes: (sum) => `6 gelyke vlakke: ${sum}.`,
-    yoursPairs: "Nou jy. Watter drie vlakke verskil? Elkeen van hulle is twee keer daar.",
+    yoursPairs:
+      "Nou jy. Hoe groot is die voorkant? Een sykant? Die bokant? Elkeen is twee keer daar.",
     yoursCube: "Nou jy. Al jou vlakke is gelyk. Hoe groot is een vlak, en hoeveel is daar?",
 
     altStrip:

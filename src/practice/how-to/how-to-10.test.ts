@@ -422,3 +422,15 @@ describe("surface-area", () => {
     expect(made).toBeGreaterThan(asked("surface-area", TIMES) * 0.98);
   });
 });
+
+describe("the last line of a surface area lesson, for the child's own box", () => {
+  it("is true for every box, also with two equal edges: front, side and top, each twice", () => {
+    let square = 0;
+    for (const { lesson } of lessons("surface-area", 40)) {
+      const last = plain(lesson.steps.at(-1)!.say);
+      expect(last).not.toMatch(/three faces are different|drie vlakke verskil/);
+      if (/front|voorkant/.test(last)) square++;
+    }
+    expect(square).toBeGreaterThan(0);
+  });
+});

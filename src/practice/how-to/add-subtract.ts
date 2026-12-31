@@ -368,7 +368,7 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
     } else if (!big) steps.push({ ...say(few, sticks(x)), draw: named(s, sticks(x)) });
     top[1] -= 10;
     top[2] += 10;
-    if (!big) steps.push(say(h.opened(top[1] / 10, top[2]), sticks(x, 10)));
+    if (!big) steps.push(say(h.opened(top[1] / 10, top[2], f(x)), sticks(x, 10)));
     else
       steps.push(
         say(

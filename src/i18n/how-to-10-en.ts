@@ -204,7 +204,7 @@ export const howTo10En = {
     inside: (sum: S) => `${sum} counts the cubes inside. We are covering the outside.`,
     twice: (sum: S) => `Every face is there twice: ${sum}.`,
     sixTimes: (sum: S) => `6 equal faces: ${sum}.`,
-    yoursPairs: "Now you. Which three faces are different? Each of them is there twice.",
+    yoursPairs: "Now you. How big is the front? One side? The top? Each of them is there twice.",
     yoursCube: "Now you. All your faces are equal. How big is one face, and how many are there?",
 
     altStrip: "A box. Then its four sides unrolled in one strip, and the top and bottom apart.",

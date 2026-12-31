@@ -410,8 +410,10 @@ export const ALGEBRA_TEMPLATES = {
         answer = s * b + pow;
         first = `√${f(s * s)} = ${f(s)}, ${power(f(a), e)} = ${f(pow)}`;
       } else if (form === "a^e×b−c") {
-        text = `${power(f(a), e)} × ${f(b)} − ${f(c)}`;
-        answer = pow * b - c;
+        // Whole numbers in exponential form: 2² × 2 − 9 would go below zero.
+        const less = Math.min(c, pow * b - 1);
+        text = `${power(f(a), e)} × ${f(b)} − ${f(less)}`;
+        answer = pow * b - less;
         first = `${power(f(a), e)} = ${f(pow)}, ${f(pow)} × ${f(b)} = ${f(pow * b)}`;
       } else {
         const t = Math.min(s, 6);
