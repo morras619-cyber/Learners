@@ -79,10 +79,19 @@ test("log in, type the password, read the code, open the app", async ({ page, pl
   await expect(page.getByText("You are now logged out in this browser.")).toHaveCount(0);
   await page.reload();
   await expect(page.getByText(/This page is too old/)).toBeVisible();
+  // Nothing came of it: one tap logs this browser out (here only looked at, used below).
+  await expect(page.getByRole("button", { name: "Log out of this browser" })).toBeVisible();
   await page.goto("/account?view=account");
   await page.getByRole("button", { name: "Close it on all phones" }).click();
   await expect(page.getByRole("button", { name: "Close it on all phones" })).toHaveCount(0);
   expect((await app.get("home", asParent)).status()).toBe(401);
+
+  // Stopping halfway, on the form itself.
+  await page.goto((await start()).path);
+  await page.getByRole("button", { name: "Log out of this browser" }).click();
+  await expect(page.getByText("You have been logged out.")).toBeVisible();
+  await page.goto("/account");
+  await expect(page).toHaveURL(/\/login/);
   await app.dispose();
 });
 

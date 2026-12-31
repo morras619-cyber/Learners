@@ -26,6 +26,8 @@ export default function ParentSignIn({ base, fetcher, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const running = useRef(false);
+  /** Did the parent leave the app while the code was being checked? */
+  const left = useRef(false);
   const w = SIGN_IN_WORDS[lang];
 
   const run = async (fn) => {
@@ -56,9 +58,15 @@ export default function ParentSignIn({ base, fetcher, onClose }) {
     });
   const enter = () =>
     run(async () => {
+      left.current = false;
       const r = await api.finish(waiting, code);
       setWaiting(null);
       setCode("");
+      if (left.current) {
+        // It must not open by itself for whoever picks the phone up.
+        api.end(r.parentToken).catch(() => {});
+        return setError("ended");
+      }
       setSignedIn({ token: r.parentToken, seconds: r.seconds });
     });
   /** Closes the area here first, whatever the server says, and then tells the server. */
@@ -70,7 +78,9 @@ export default function ParentSignIn({ base, fetcher, onClose }) {
   };
 
   const away = useEffectEvent((state) => {
-    if (state === "background" && signedIn) end("ended");
+    if (state !== "background") return;
+    left.current = true;
+    if (signedIn) end("ended");
   });
   useEffect(() => {
     const watch = AppState.addEventListener("change", (state) => away(state));

@@ -9,7 +9,7 @@ import { parentAreaOn } from "@/lib/mobile-parent-api";
 import { parentLanguage } from "@/lib/parent-language";
 import { parentPhoneWaiting, RequestSchema } from "@/lib/parent-phone";
 import { getParentSession, requireParent } from "@/lib/session";
-import { PhoneSignInForm } from "./PhoneSignInForm";
+import { LogOutHere, PhoneSignInForm } from "./PhoneSignInForm";
 
 export const metadata: Metadata = { title: "Wraggies" };
 
@@ -31,7 +31,10 @@ async function Gate({ searchParams }: { searchParams: Search }) {
       {waiting ? (
         <PhoneSignInForm request={asked.data} t={t} />
       ) : (
-        <Alert kind="error">{t.gone}</Alert>
+        <>
+          <Alert kind="error">{t.gone}</Alert>
+          <LogOutHere t={t} />
+        </>
       )}
     </InLanguage>
   );

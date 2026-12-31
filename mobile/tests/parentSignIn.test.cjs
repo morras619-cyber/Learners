@@ -34,7 +34,7 @@ function website(over = {}) {
     }
     if (at === "/sign-in/finish")
       return JSON.parse(init.body).code === "123456"
-        ? reply(200, { parentToken: TOKEN, seconds: 1800 })
+        ? reply(200, { parentToken: TOKEN, seconds: 20 })
         : reply(400, { error: "bad_code" });
     if (at === "/sign-in/end") return reply(200, { ok: true });
     if (site.over || init.headers.Authorization !== `Parent ${TOKEN}`)
@@ -84,6 +84,33 @@ test("waiting in the browser keeps the request; leaving the open area closes it 
   assert.deepEqual([site.calls.at(-1).at, site.calls.at(-1).auth], ["/sign-in/end", `Parent ${TOKEN}`]);
   await screen.appState("active");
   assert.doesNotMatch(screen.text(), /Neo/);
+  await screen.close();
+});
+
+test("leaving the app while the code is being checked: it does not open by itself", async () => {
+  const site = website();
+  let answer;
+  const held = new Promise((done) => (answer = done));
+  const quick = site.fetcher;
+  site.fetcher = async (url, init) => {
+    const reply = await quick(url, init);
+    if (url.endsWith("/sign-in/finish")) await held;
+    return reply;
+  };
+  const screen = await show(site);
+  await screen.tap(w.open);
+  await screen.type(w.code, "123456");
+  await screen.tap(w.enter);
+  await screen.appState("background");
+  answer();
+  await screen.settle();
+  await screen.appState("active");
+  assert.doesNotMatch(screen.text(), /Neo/);
+  assert.ok(screen.text().includes(w.ended));
+  assert.deepEqual(
+    [site.calls.at(-1).at, site.calls.at(-1).auth],
+    ["/sign-in/end", `Parent ${TOKEN}`],
+  );
   await screen.close();
 });
 
