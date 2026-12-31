@@ -1,5 +1,5 @@
 {
-  "asOf": "c0f7e75",
+  "asOf": "2ebcff6",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -117,13 +117,13 @@
       "integration": "changed"
     },
     "mobile/tests/api-contract.test.cjs": {
-      "commit": "50fc74a",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
     "mobile/tests/childScreens.test.cjs": {
-      "commit": "50fc74a",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
@@ -213,7 +213,7 @@
       "integration": "changed"
     },
     "src/app/kids/calendar/calendar-study.db.test.ts": {
-      "commit": "283eef0",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
@@ -273,10 +273,10 @@
       "integration": "changed"
     },
     "src/exams/after-test.db.test.ts": {
-      "commit": "5509e6c",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "c47f0b0",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/exams/blueprints.test.ts": {
       "commit": "5ba0695",
@@ -717,7 +717,7 @@
       "integration": "same"
     },
     "src/lib/mobile-calendar.db.test.ts": {
-      "commit": "1be325c",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
@@ -765,7 +765,7 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "c0f7e75",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
