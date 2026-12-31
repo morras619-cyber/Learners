@@ -6,7 +6,7 @@
  * explanations and passages are never given an address. Tests, check-ups and the questions of a
  * guided adventure do not come through here.
  */
-import { findsWrittenWord, needsReader } from "@/questions/ask-to-read";
+import { needsReader } from "@/questions/ask-to-read";
 import { clipUrl, readText, type ReadPart } from "@/questions/read-aloud";
 import type { PhoneLesson, PhoneWordLesson } from "./mobile-lesson";
 
@@ -63,8 +63,7 @@ export function withReading<T extends Shown | null>(
 ): T & { read?: string; askToRead?: true } {
   if (!q) return q as T & { read?: string };
   const own = q.tap?.language ?? learner.language;
-  // Never where finding the written word is the task: hearing it would do the task.
-  const read = q.tap && !findsWrittenWord(q.prompt) ? clipUrl(lang(own), q.prompt) : null;
+  const read = q.tap ? clipUrl(lang(own), q.prompt) : null;
   const ask = needsReader({
     grade: learner.gradeNumber,
     index: at.index,

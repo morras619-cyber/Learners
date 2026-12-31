@@ -151,6 +151,30 @@ describe("playback safety", () => {
     }
   });
 
+  it("never reads a question where reading the word is the task, on either platform (#109)", () => {
+    const all = foundationTexts();
+    const task = {
+      en: [...all.en].filter((t) => /^Find (this|these) word/.test(t)),
+      af: [...all.af].filter((t) =>
+        /^Soek dié woord|^Watter woord is dieselfde|dieselfde woord\.$/.test(t),
+      ),
+    };
+    expect(task.en.length).toBeGreaterThan(100);
+    expect(task.af.length).toBeGreaterThan(300);
+    for (const lang of ["en", "af"] as const)
+      for (const text of task[lang]) {
+        const undo = withClip(lang, text, {});
+        expect(clipUrl(lang, text), text).toBeNull();
+        undo();
+      }
+    // Control: an instruction that names no word to find is still read.
+    for (const text of ["Pas dieselfde woorde.", "Watter twee is dieselfde woord?"]) {
+      const undo = withClip("af", text, {});
+      expect(clipUrl("af", text), text).not.toBeNull();
+      undo();
+    }
+  });
+
   it("the question screen reads only the prompt, and two fixed lines when help opens (#109)", () => {
     const card = readFileSync("src/app/kids/practice/[sessionId]/QuestionCard.tsx", "utf8");
     const uses = card.match(/<ReadToMe[\s\S]*?\/>/g) ?? [];

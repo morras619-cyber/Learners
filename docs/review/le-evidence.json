@@ -1,5 +1,5 @@
 {
-  "asOf": "ee3a217",
+  "asOf": "6a21128",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -117,14 +117,14 @@
       "integration": "changed"
     },
     "mobile/tests/api-contract.test.cjs": {
-      "commit": "70347d5",
-      "date": "2026-12-28",
+      "commit": "c9f4ef8",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
     "mobile/tests/childScreens.test.cjs": {
-      "commit": "70347d5",
-      "date": "2026-12-28",
+      "commit": "c9f4ef8",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
@@ -771,7 +771,7 @@
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "8eb3106",
+      "commit": "c8b0f40",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
