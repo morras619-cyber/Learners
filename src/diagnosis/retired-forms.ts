@@ -25,3 +25,20 @@ export const RETIRED_FORMS: Readonly<Record<string, string>> = {
 export function isRetiredForm(form: string): boolean {
   return form in RETIRED_FORMS;
 }
+
+/**
+ * A question kind that moved to another category in its journey file. The import never removes a
+ * row, so a database filled before the move still holds the old one beside the new. Served
+ * twice, one kind of question would count as two kinds of evidence, so only the new row is asked.
+ * Every answer already given to the old row stays as it is.
+ * Add a line here whenever a "category" in data/journeys changes.
+ */
+export const MOVED_FROM: Readonly<Record<string, string>> = {
+  // Grade 7 fractions of amounts: from "procedural" to "application" (#23, 31 December 2026).
+  "j-g7-frac-of-check": "procedural",
+};
+
+/** Whether a stored question kind may still be asked. */
+export function isServed(item: { category: string; generatorKey: string }): boolean {
+  return !isRetiredForm(item.generatorKey) && MOVED_FROM[item.generatorKey] !== item.category;
+}

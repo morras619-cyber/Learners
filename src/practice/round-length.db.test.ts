@@ -200,9 +200,12 @@ it("a shorter mastery challenge keeps its pass mark and gives no star; a whole o
 });
 
 it.each([
-  ["Grade 1 shapes", "name-shape", 1],
-  ["Grade 5 moves", "transformation", 5],
-])("%s: few different questions, so a short round that says so", async (_, templateKey, grade) => {
+  // Shapes are drawn turned, small and in other ways (#30), so a whole round of different ones.
+  ["Grade 1 shapes", "name-shape", 1, false],
+  // Only so many solids to name, each with one picture.
+  ["Grade 2 solids", "name-solid", 2, true],
+  ["Grade 5 moves", "transformation", 5, true],
+])("%s: a short round says so, a whole one does not", async (_, templateKey, grade, shorter) => {
   const q = await db.question.findFirstOrThrow({
     where: { templateKey, objective: { topic: { grade: { number: grade } } } },
     select: { id: true, objective: { select: { topicId: true } } },
@@ -220,8 +223,9 @@ it.each([
   ))!;
   const view = await c.app(id);
   const { items } = await planOf(id);
-  expect(view).toMatchObject({ total: items.length, planned: 10, shorter: true });
-  expect(view.lengthNote).toBe(line("en", items.length, 10, false));
+  expect(view).toMatchObject({ total: items.length, planned: 10, shorter });
+  expect(items.length < 10).toBe(shorter);
+  expect(view.lengthNote).toBe(shorter ? line("en", items.length, 10, false) : null);
   // Only this kind of question: nothing else fills the places.
   expect(new Set(items.map((x) => x.questionId))).toEqual(new Set([q.id]));
   expect(items.length).toBeGreaterThan(0);

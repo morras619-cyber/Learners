@@ -6,14 +6,14 @@ account or public release is authorised (founder, 23 December 2026: no additiona
 
 ## Ready in the code (local only)
 
-| Item                  | Where                                                                                                                                                                              | Notes                                                                                                                                          |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| App icon              | `mobile/app.json` `icon` → `mobile/assets/app/icon.png`                                                                                                                            | A byte-exact copy of the approved home-screen lion (`public/icon-512.png`). Tested in `mobile/tests/releaseConfig.test.cjs`.                   |
-| Android adaptive icon | `android.adaptiveIcon`: the same picture on its own teal `#105B56`                                                                                                                 | Android's round mask hides the teal ring and the edge of the cream circle; the lion's face stays whole (checked on a generated launcher icon). |
-| Splash screen         | `expo-splash-screen` plugin: the approved Wraggies hero logo on the app's cream `#FFF7E6`, 240 px wide                                                                             | `expo-splash-screen` (Expo's own module, MIT, no tracking) was added to `mobile/package.json` and the lock file.                               |
-| Version numbers       | `version` 0.1.0, `android.versionCode` 1, `ios.buildNumber` "1"                                                                                                                    | Raise `versionCode` and `buildNumber` by one for every store upload.                                                                           |
-| Build profiles        | `mobile/eas.json`: `development`, `preview`, `production`                                                                                                                          | No secrets, account IDs or Apple/Google keys. The founder's preview tools are off in `preview` and `production`.                               |
-| App size              | The large unused source pictures (about 70 MB in `mobile/assets/mascots/front-facing`, `full-body`, `poses` masters) are not in the app: Expo bundles only pictures the code uses. | Offline export (Android): 3.6 MB code, 34 MB pictures (272 files), including the animated teachers (Skia, 60 pose paintings).                  |
+| Item                  | Where                                                                                                                                                                              | Notes                                                                                                                         |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| App icon              | `mobile/app.json` `icon` → `mobile/assets/app/icon.png`                                                                                                                            | The Teaching Board icon at 1024 × 1024, no see-through parts (#31; concept approved by the founder on 22 December 2026).      |
+| Android adaptive icon | `android.adaptiveIcon`: the wordmark (`android-foreground.png`) on the board (`board.png`)                                                                                         | A round mask can crop the wooden edge; the words stay inside the safe circle. Still to be seen on a real phone.               |
+| Splash screen         | `expo-splash-screen` plugin: the approved Wraggies hero logo on the app's cream `#FFF7E6`, 240 px wide                                                                             | `expo-splash-screen` (Expo's own module, MIT, no tracking) was added to `mobile/package.json` and the lock file.              |
+| Version numbers       | `version` 0.1.0, `android.versionCode` 1, `ios.buildNumber` "1"                                                                                                                    | Raise `versionCode` and `buildNumber` by one for every store upload.                                                          |
+| Build profiles        | `mobile/eas.json`: `development`, `preview`, `production`                                                                                                                          | No secrets, account IDs or Apple/Google keys. The founder's preview tools are off in `preview` and `production`.              |
+| App size              | The large unused source pictures (about 70 MB in `mobile/assets/mascots/front-facing`, `full-body`, `poses` masters) are not in the app: Expo bundles only pictures the code uses. | Offline export (Android): 3.6 MB code, 34 MB pictures (272 files), including the animated teachers (Skia, 60 pose paintings). |
 
 ## After founder verification
 
@@ -40,9 +40,8 @@ Also update the test that pins the line (`mobile/tests/livingMascotSwitch.test.c
    one identifier on both platforms: Android package and iPhone bundle ID `za.co.wraggies.app`
    (set in `mobile/app.json`). "Wraggies Kids" is the website's home-screen shortcut for children,
    not a separate store app.
-4. **Icon artwork for the stores.** Apple asks for a 1024 × 1024 icon; the approved lion is
-   512 × 512. A larger master (and a padded Android foreground, if the teal ring should show)
-   is a graphics task for the approved artist, not new artwork made here.
+4. **Icon artwork for the stores.** In place since #31 (1024 × 1024). Left: look at it on a real
+   iPhone and Android phone, and make the 512 × 512 Play listing picture from the same master.
 5. **The server the app talks to** (`EXPO_PUBLIC_LEARNERS_API_URL`, a public address, not a secret).
    Real families need South African hosting first (CLAUDE.md, "South Africa first").
 6. **Children's category rules.** Apple "Kids" category and Google "Designed for Families" add

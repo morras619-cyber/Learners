@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { noIndexHeaders } from "./src/lib/no-index";
 
 // Security headers for every response.
 //
@@ -61,7 +62,7 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [{ source: "/:path*", headers: [...securityHeaders, ...noIndexHeaders(process.env)] }];
   },
 };
 

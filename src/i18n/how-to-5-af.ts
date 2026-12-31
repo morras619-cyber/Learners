@@ -402,9 +402,9 @@ export const howTo5Af: HowTo5Messages = {
     askHow: "Hoe kan die blou een daar kom?",
     turning: "deur te draai, soos 'n wiel",
     flipping: "deur om te slaan, soos 'n bladsy",
-    notFlip: "'n Vorm wat omslaan, staan nog regop. Hierdie een lê op sy sy.",
+    notFlip: "As dit omgeslaan het, sou dit nog regop staan. Hierdie een lê op sy sy.",
     notTurn:
-      "As dit gedraai het, lê dit op sy sy. Hierdie een staan regop, maar die voet wys terug.",
+      "As dit gedraai het, sou dit nie regop staan nie. Hierdie een staan regop, maar die voet wys terug.",
     byTurning: "Dit lê nou op sy sy. Dit het dus gedraai.",
     byFlipping:
       "Dit is soos 'n prentjie in 'n spieël: links het regs geword. Dit het dus omgeslaan.",
@@ -414,7 +414,8 @@ export const howTo5Af: HowTo5Messages = {
       rotation: (name) => `Dit gaan om een punt, die oranje een: ${name}.`,
       reflection: (name) => `Dit gaan oor die stippellyn, soos 'n bladsy: ${name}.`,
     },
-    yours: "Wys dit na dieselfde kant? Geskuif. Op sy sy? Gedraai. Soos 'n spieël? Omgeslaan.",
+    yours:
+      "Wys dit na dieselfde kant? Geskuif. Soos 'n spieël? Omgeslaan. Anders, maar nie soos 'n spieël nie? Gedraai.",
     paper: "'n Ander manier: teken die blou vorm op deurskynende papier. Beweeg die papier.",
     tapPaper: "Tik om die papier te beweeg.",
     slid: "skuif",

@@ -8,6 +8,7 @@
 import type { Db } from "@/db/client";
 import { HELD_LESSONS } from "@/curriculum/held-content";
 import { saDayStart, todayInSA } from "@/lib/calendar";
+import { questionsLeftToday } from "@/learning/engine/daily-limit";
 import type { TutorStep } from "@/learning/tutor";
 import { startSkillSession, type Learner } from "./checkup";
 import {
@@ -101,8 +102,18 @@ async function heldPlan(db: Db, learner: Learner, topicId: string, skillId: stri
 }
 
 /**
+ * The day's questions are used up (#99): no learning step opens until tomorrow, on the website or
+ * the phone, also while a check-up is still open. A step the child is busy with is never cut off
+ * here, and one left halfway opens tomorrow where it was. Always false where no daily limit applies.
+ */
+export async function stepsWaitToday(db: Db, learnerId: string, now?: Date) {
+  const left = await questionsLeftToday(db, learnerId, now);
+  return left !== null && left < 1;
+}
+
+/**
  * startPlannedStep, for the website and the phone. Asking for the held lesson (the home page's own
- * next step) opens the step that stands in its place.
+ * next step) opens the step that stands in its place. Nothing opens at the daily limit (#99).
  */
 export async function startOpenStep(
   db: Db,
@@ -112,6 +123,7 @@ export async function startOpenStep(
   kind: StepKind,
   opts: Opts & { rng?: () => number },
 ): Promise<PlannedStep> {
+  if (await stepsWaitToday(db, learner.id, opts.now)) return { ok: false, reason: "not_next" };
   const plan = await heldPlan(db, learner, topicId, skillId, opts);
   if (!plan) return startPlannedStep(db, learner, topicId, skillId, kind, opts);
   const next = plan.steps.find((s) => s.status === "next")?.kind;

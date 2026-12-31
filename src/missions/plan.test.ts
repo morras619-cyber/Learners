@@ -13,6 +13,7 @@ import {
   type TopicFact,
   type TopicRef,
 } from "./plan";
+import { SESSION_MINUTES } from "@/lib/study-plan";
 
 /** Wednesday 10 March 2027. */
 const DAY = "2027-03-10";
@@ -55,7 +56,6 @@ function input(over: Partial<MissionInput> = {}): MissionInput {
     testSubjects: [],
     inClass: [],
     nextNew: [],
-    secondsPerQuestion: 60,
     practisedToday: [],
     ...over,
   };
@@ -336,11 +336,10 @@ describe("tests and subject balance", () => {
   });
 });
 
-describe("time and pace", () => {
-  const busy = (minutes: number, secondsPerQuestion: number, withTest = false) =>
+describe("time", () => {
+  const busy = (minutes: number, withTest = false) =>
     input({
       minutes,
-      secondsPerQuestion,
       planToday: withTest ? [test("e1", 4, ["t1", "t2"])] : [],
       testSubjects: withTest ? ["MATH"] : [],
       fixTopics: [ref("fx", "NST")],
@@ -353,34 +352,22 @@ describe("time and pace", () => {
       nextNew: [ref("n", "MATH")],
     });
 
-  for (const minutes of [5, 10, 15, 20, 25]) {
-    for (const [pace, spq] of [
-      ["fast", 30],
-      ["average", 60],
-      ["slow", 120],
-    ] as const) {
-      for (const withTest of [false, true]) {
-        it(`${minutes} minutes, a ${pace} child${withTest ? ", a test coming up" : ""}`, () => {
-          const m = makeMission(busy(minutes, spq, withTest));
-          expect(m.steps.length).toBeGreaterThanOrEqual(1);
-          expect(m.steps.length).toBeLessThanOrEqual(RULES.maxSteps);
-          // Over by at most 3 minutes, unless the one step there is cannot be smaller.
-          if (m.steps.length > 1) expect(m.minutes).toBeLessThanOrEqual(minutes + 3);
-          expect(new Set(m.steps.map((s) => s.topic.id)).size).toBe(m.steps.length);
-        });
-      }
+  for (const minutes of [5, ...SESSION_MINUTES]) {
+    for (const withTest of [false, true]) {
+      it(`${minutes} minutes${withTest ? ", a test coming up" : ""}`, () => {
+        const m = makeMission(busy(minutes, withTest));
+        expect(m.steps.length).toBeGreaterThanOrEqual(1);
+        expect(m.steps.length).toBeLessThanOrEqual(RULES.maxSteps);
+        // Over by at most 3 minutes, unless the one step there is cannot be smaller.
+        if (m.steps.length > 1) expect(m.minutes).toBeLessThanOrEqual(minutes + 3);
+        expect(new Set(m.steps.map((s) => s.topic.id)).size).toBe(m.steps.length);
+      });
     }
   }
 
-  it("a faster child gets more in the same time", () => {
-    expect(makeMission(busy(20, 30)).steps.length).toBeGreaterThan(
-      makeMission(busy(20, 120)).steps.length,
-    );
-  });
-
-  it("sizes rounds from the child's pace", () => {
-    const m = makeMission(input({ secondsPerQuestion: 90, inClass: [ref("c")] }));
-    expect(m.steps[0]).toMatchObject({ size: 10, minutes: 15 });
+  it("counts about a minute a question", () => {
+    const m = makeMission(input({ inClass: [ref("c")] }));
+    expect(m.steps[0]).toMatchObject({ size: 10, minutes: 10 });
   });
 
   it("keeps words as they are (an Afrikaans child sees Afrikaans topic names)", () => {
@@ -389,26 +376,29 @@ describe("time and pace", () => {
   });
 });
 
-describe("pace (A-SAF-7, open question 318)", () => {
-  // Pinned as it is today, not as it should be: the founder decides (open question 318).
-  it("decides how many steps fit, so it can change which topics are offered and which is first", () => {
-    const day = (secondsPerQuestion: number) =>
-      kinds(
-        input({
-          minutes: 10,
-          planToday: [test("e1", 3, ["T1"])],
-          testSubjects: ["MATH"],
-          fixTopics: [ref("F1")],
-          nextNew: [ref("N1")],
-          secondsPerQuestion,
-        }),
-      );
-    const quick = day(30);
-    const slow = day(120);
-    expect(quick).not.toEqual(slow);
-    expect(quick[0]).not.toEqual(slow[0]);
-    // A slow child at 10 minutes loses Get ready before the test.
-    expect(quick.some((k) => k.startsWith("get_ready:"))).toBe(true);
-    expect(slow.some((k) => k.startsWith("get_ready:"))).toBe(false);
+describe("what matters most comes first, then the day is shortened from the end (#115)", () => {
+  const day = (minutes: number, practise = true) =>
+    kinds(
+      input({
+        minutes,
+        planToday: [test("e1", 3, ["T1"], "MATH", "study", practise)],
+        testSubjects: ["MATH"],
+        fixTopics: [ref("F1")],
+        topics: [fact("R1", "learning", 9, "NST")],
+        nextNew: [ref("N1", "SS")],
+      }),
+    );
+
+  for (const minutes of SESSION_MINUTES) {
+    it(`${minutes} minutes: the coming test is never what falls away`, () => {
+      expect(day(minutes)[0]).toBe("get_ready:T1");
+      expect(day(minutes, false)[0]).toBe("book:T1");
+    });
+  }
+
+  it("fewer minutes drop later steps only", () => {
+    const longest = day(SESSION_MINUTES.at(-1)!);
+    expect(day(SESSION_MINUTES[0]).length).toBeLessThan(longest.length);
+    expect(longest).toEqual(expect.arrayContaining(day(SESSION_MINUTES[0])));
   });
 });

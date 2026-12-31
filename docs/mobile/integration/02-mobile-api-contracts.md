@@ -38,12 +38,12 @@ Until then, ChatGPT can build screens against the exact response shapes below. T
 
 ### Phone link and child sign-in (device token)
 
-| Method and path       | Body                                                  | Success                                                 | Errors                                                                                                                               |
-| --------------------- | ----------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| POST `device/link`    | `{"code": "..."}` (JSON, at most 2 KB)                | 200 `{deviceToken}`                                     | 400 `invalid_request`, 400 `bad_code`, 429 `busy`                                                                                    |
-| GET `device/children` | (device token)                                        | 200 `{children: [{id, nickname, avatarKey, language}]}` | 401 `unauthorized`                                                                                                                   |
-| POST `session/login`  | `{"childId": uuid, "pin": "4 digits"}` (device token) | 200 `{sessionToken, expiresAt}`                         | 400 `invalid_request`; 401 `wrong_pin` + `triesLeft`; 401 `not_found`; 429 `locked` + `until`; 429 `device_busy`; 401 `unauthorized` |
-| POST `session/logout` | (session token)                                       | 200 `{ok: true}`                                        | 401 `unauthorized`                                                                                                                   |
+| Method and path       | Body                                                  | Success                                                 | Errors                                                                                                                                               |
+| --------------------- | ----------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POST `device/link`    | `{"code": "..."}` (JSON, at most 2 KB)                | 200 `{deviceToken}`                                     | 400 `invalid_request`, 400 `bad_code`, 429 `busy`                                                                                                    |
+| GET `device/children` | (device token)                                        | 200 `{children: [{id, nickname, avatarKey, language}]}` | 401 `unauthorized`                                                                                                                                   |
+| POST `session/login`  | `{"childId": uuid, "pin": "4 digits"}` (device token) | 200 `{sessionToken, expiresAt}`                         | 400 `invalid_request`; 401 `wrong_pin` + `triesLeft`; 401 `not_found`; 429 `locked` + `until` + `waitMinutes`; 429 `device_busy`; 401 `unauthorized` |
+| POST `session/logout` | (session token)                                       | 200 `{ok: true}`                                        | 401 `unauthorized`                                                                                                                                   |
 
 ### Child data (session token; 401 `unauthorized` if missing, expired or revoked)
 
@@ -89,6 +89,9 @@ Source: `src/lib/mobile-practice.ts`; tests: `src/lib/mobile-practice.db.test.ts
 - `visual`: picture data (see "Visual data specification" below). `visualText`: the same picture in words, in the child's language (the website's screen-reader text): read it aloud, and show it if the phone cannot draw that `kind` yet.
 - `tap` (hand-written questions): `{format, prompt, options: [{key, text, emoji?}], targets?, passage?, picture?, showWords?, language?, hint, wordLanguage?}`. `hint` is `""` when hints are off (memory and mastery challenges).
 - `planned`, `shorter`, `lengthNote`: `total` is the number of questions the round really has, `planned` what it was made with. When there were no more different questions, `shorter` is `true` and `lengthNote` is the sentence that says so, in the child's language (else `null`): show it while the round runs and at its end. `passMark` always belongs to `planned`; a `shorter` mastery challenge is never shown as passed, nor as "not yet".
+- **Read aloud (#109, optional fields; an older app ignores them).** `current.read` and `help.twin.read`: the address of an approved recording of a hand-written question's `prompt`, `/audio/{en|af}/{clip id}.mp3` on the same server (a public file: send no token). `reads` on `lesson`, on `wordLesson` and on a stored lesson: `{"exact words of a line": address}`. There are no recordings today, so none of these is sent. Never sent for options, the hint, a passage or a question that asks the child to find a written word.
+- `askToRead: true` on `current` or `help.twin`: show "Ask someone to read with you." when there is no button to press, and never while `noHints` is true. The rule is the website's (`src/questions/ask-to-read.ts`).
+- The phone app cannot play sound yet: `mobile/readPlayer.cjs` has no player, so it shows no button and shows the line. Playing needs a sound package with native code (for example `expo-audio`) and a new app build.
 - `noHints: true`: no Hint and no "Show me how" before answering.
 - `startWithTutor: true`: first question of a topic the child has never practised: open the worked example (`POST example`) straight away.
 - `showsDraft: true`: show the prototype banner.
@@ -750,7 +753,8 @@ Codes such as `overall`, `word` and `level` are worded on the phone exactly as t
 On `home` each child's `learning` has `groups` (how many topics stand where), `youCan` and `alsoAsked` (every further request, without how the teaching stands). In `lessons`, `mixUp: true` means that `about` names a mix-up; otherwise it says what is practised.
 
 - `404 not_available` unless `MOBILE_PARENT_AREA` **and** `INTELLIGENT_HOME` are on. Both are off by default and refused in production.
-- Only the website's own parent sign-in counts, with current consent (`403 consent_needed` without it). Any `Authorization` header is refused with 401, so a child's session or a linked phone's token can never open these routes.
+- The parent's own sign-in counts, with current consent (`403 consent_needed` without it): the website's cookie, or `Authorization: Parent <token>` from the sign-in below. Any other `Authorization` header is refused with 401, and never judged by a cookie instead, so a child's session or a linked phone's token can never open these routes.
+- **Sign-in (#83, `src/lib/parent-phone.ts`), all POST and 404 without the switches:** `parent/sign-in/start` → `{request, secret, path}`; open `path` in the phone's browser (never put the secret there), where the parent logs in, types the password and reads a code; `parent/sign-in/finish` `{request, secret, code}` → `{parentToken, seconds}`, or `400 bad_code`, or `404 not_found` (too late, used, or five wrong codes: start again); `parent/sign-in/end` signs out. Keep the token in memory only, and drop it when the app goes to the background.
 - Another family's child, test or event: `404 not_found`.
 - The phone app does not call them. How a parent signs in on the phone (D2) is open question 430; the app shows the screens only in a preview build, with a made-up family (`mobile/parentSample.cjs`).
 

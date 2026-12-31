@@ -1,6 +1,6 @@
 {
-  "asOf": "b0c25b9",
-  "asOfDate": "2026-12-29",
+  "asOf": "f864b54",
+  "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
       "commit": "7e1a610",
@@ -15,8 +15,8 @@
       "integration": "changed"
     },
     "e2e/children.spec.ts": {
-      "commit": "7e1a610",
-      "date": "2026-12-26",
+      "commit": "3d5c1ff",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
@@ -39,8 +39,8 @@
       "integration": "new"
     },
     "e2e/full-journey.spec.ts": {
-      "commit": "d9c93c0",
-      "date": "2026-12-26",
+      "commit": "575d3eb",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
@@ -51,8 +51,8 @@
       "integration": "changed"
     },
     "e2e/le-parent.spec.ts": {
-      "commit": "7e1a610",
-      "date": "2026-12-26",
+      "commit": "7511222",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
@@ -117,14 +117,14 @@
       "integration": "changed"
     },
     "mobile/tests/api-contract.test.cjs": {
-      "commit": "70347d5",
-      "date": "2026-12-28",
+      "commit": "c9f4ef8",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
     "mobile/tests/childScreens.test.cjs": {
-      "commit": "70347d5",
-      "date": "2026-12-28",
+      "commit": "c9f4ef8",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
@@ -135,8 +135,8 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "ad47b7f",
-      "date": "2026-12-27",
+      "commit": "751ede5",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
@@ -309,10 +309,10 @@
       "integration": "new"
     },
     "src/exams/practice-test.db.test.ts": {
-      "commit": "1ad323b",
-      "date": "2026-12-06",
-      "green": "same",
-      "integration": "same"
+      "commit": "0f6ad8f",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/exams/readiness.test.ts": {
       "commit": "79d4866",
@@ -429,22 +429,22 @@
       "integration": "same"
     },
     "src/learning/engine-regression/b51-demo.engine-regression.test.ts": {
-      "commit": "d0e53c5",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "98e3616",
+      "date": "2026-12-30",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine-regression/b51-learners.engine-regression.test.ts": {
-      "commit": "e19ece9",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "02cfd08",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine-regression/b51-routes.engine-regression.test.ts": {
-      "commit": "996d106",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "98e3616",
+      "date": "2026-12-30",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine-regression/b51-slice1-checks.test.ts": {
       "commit": "c5a0bd6",
@@ -453,10 +453,10 @@
       "integration": "same"
     },
     "src/learning/engine-regression/b51-slice1.db.test.ts": {
-      "commit": "204041b",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "98e3616",
+      "date": "2026-12-30",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine-regression/b51-slice1.engine-regression.test.ts": {
       "commit": "996d106",
@@ -525,10 +525,10 @@
       "integration": "same"
     },
     "src/learning/engine/b51/earlier-first.db.test.ts": {
-      "commit": "1694b16",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "0071515",
+      "date": "2026-12-30",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine/b51/history.db.test.ts": {
       "commit": "c5a0bd6",
@@ -555,10 +555,10 @@
       "integration": "same"
     },
     "src/learning/engine/b51/policy-second-review.test.ts": {
-      "commit": "57e78de",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "c5ec63f",
+      "date": "2026-12-30",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine/b51/practice-stop.db.test.ts": {
       "commit": "c6d0e92",
@@ -567,10 +567,10 @@
       "integration": "changed"
     },
     "src/learning/engine/b51/stop.db.test.ts": {
-      "commit": "1694b16",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "0071515",
+      "date": "2026-12-30",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine/b51/transfer.db.test.ts": {
       "commit": "f7c8eeb",
@@ -597,8 +597,8 @@
       "integration": "same"
     },
     "src/learning/planner/b51-holds.db.test.ts": {
-      "commit": "c5f41d5",
-      "date": "2026-12-27",
+      "commit": "0071515",
+      "date": "2026-12-30",
       "green": "changed",
       "integration": "changed"
     },
@@ -651,10 +651,10 @@
       "integration": "new"
     },
     "src/learning/timing-is-not-evidence.db.test.ts": {
-      "commit": "4bc6769",
-      "date": "2026-12-24",
-      "green": "same",
-      "integration": "same"
+      "commit": "ee3a217",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/why.test.ts": {
       "commit": "4094825",
@@ -687,15 +687,15 @@
       "integration": "same"
     },
     "src/lib/config.b51.test.ts": {
-      "commit": "d779273",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "9ecced6",
+      "date": "2026-12-30",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/lib/config.test.ts": {
-      "commit": "fcf8952",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "15085ab",
+      "date": "2026-12-31",
+      "green": "changed",
       "integration": "changed"
     },
     "src/lib/day-kind.test.ts": {
@@ -771,7 +771,7 @@
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "8eb3106",
+      "commit": "c8b0f40",
       "date": "2026-12-26",
       "green": "changed",
       "integration": "changed"
@@ -825,14 +825,14 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "836a035",
-      "date": "2026-12-27",
+      "commit": "15e5019",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
     "src/practice/session-end.db.test.ts": {
-      "commit": "629b405",
-      "date": "2026-12-26",
+      "commit": "3cb0f8b",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },

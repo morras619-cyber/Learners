@@ -12,7 +12,7 @@ import { runJourney } from "./fingerprint";
 import { breakSecond, isLessonQuestion } from "./forms";
 import { JOURNEYS, journeyByKey } from "./load";
 import { leakOf } from "@/practice/picture-leaks";
-import { answerInPicture } from "./validate";
+import { answerInPicture, validateJourney } from "./validate";
 
 const FORMS = JOURNEYS.flatMap((j) => j.file.forms.map((f) => ({ j, f })));
 const ask = (form: string, seed: number, lang: "en" | "af" = "en") =>
@@ -127,8 +127,8 @@ describe("batch 2 (22 December 2026): review lessons applied up front", () => {
       for (let seed = 1; seed <= 200; seed++)
         for (const lang of ["en", "af"] as const) {
           const q = ask(id, seed, lang);
-          const change = !/^(What|Wat) is/.test(q.prompt);
-          expect(/[+−] [\d ]+ = [\d ]+\.$/.test(plain(q.workedStep)), q.prompt).toBe(change);
+          expect(q.prompt).not.toMatch(/^(What|Wat) is/);
+          expect(plain(q.workedStep), q.prompt).toMatch(/[+−] [\d ]+ = [\d ]+\.$/);
         }
   });
   it("the earlier skills of Grades 1, 3, 4 and 5 have lessons A and B, so a step back exists", () => {
@@ -334,4 +334,88 @@ describe("batch 2 review B1: no broken words in any journey question", () => {
         }
     },
   );
+});
+
+describe("batch 2 re-audit (31 December 2026)", () => {
+  const nums = (t: string) => (joined(t).match(/\d+/g) ?? []).map(Number);
+  const each = (
+    id: string,
+    seeds: number,
+    check: (q: ReturnType<typeof ask>, lang: "en" | "af") => void,
+  ) => {
+    for (let seed = 1; seed <= seeds; seed++)
+      for (const lang of ["en", "af"] as const) check(ask(id, seed, lang), lang);
+  };
+
+  it("G7-1: 10% of 10 is not an increase or a decrease", () => {
+    // The seed the audit found.
+    expect(ask("j-g7-pct-change", 6739082).prompt).not.toMatch(/^What is/);
+    for (const id of ["j-g7-pct-change", "j-g7-pct-problems"])
+      each(id, 4000, (q) => expect(q.prompt).not.toMatch(/^(What|Wat) is \d+%/));
+  });
+
+  it("G7-2: how the percentage is found is always worked out, and every sum is right", () => {
+    for (const id of ["j-g7-pct-of", "j-g7-pct-check", "j-g7-pct-change", "j-g7-pct-problems"])
+      each(id, 1500, (q) => {
+        const step = joined(q.workedStep);
+        expect(step, q.prompt).toMatch(/^(\d+% = \d+\/\d+\. |10% (of|van) )/);
+        const sums = [...step.matchAll(/(\d+) ([+−×÷]) (\d+) = (\d+)/g)];
+        expect(sums.length, step).toBeGreaterThan(0);
+        for (const [, a, op, b, c] of sums) {
+          const [x, y] = [Number(a), Number(b)];
+          const right = op === "+" ? x + y : op === "−" ? x - y : op === "×" ? x * y : x / y;
+          expect(right, step).toBe(Number(c));
+        }
+        expect(Number(sums.at(-1)![4]), step).toBe(Number(q.answer));
+        const [, p, top, bottom] = /^(\d+)% = (\d+)\/(\d+)/.exec(step) ?? [];
+        if (p) expect(Number(top) * 100).toBe(Number(p) * Number(bottom));
+      });
+  });
+
+  it("G7-3: no question asks what the percentage lessons show", () => {
+    each("j-g7-fp", 1500, (q) =>
+      expect(plain(q.workedStep), q.prompt).not.toMatch(/^(1\/4|1\/2|25\/100|50\/100) /),
+    );
+    each("j-g7-pct-of", 3000, (q) =>
+      expect(plain(q.prompt)).not.toMatch(/ (20% (of|van) R?450|25% (of|van) R?360)\?/),
+    );
+  });
+
+  it("G6-1: using it somewhere new asks 5- and 6-digit numbers, and only the number is typed", () => {
+    each("j-g6-measure", 1500, (q) => {
+      const [x, y] = nums(q.prompt);
+      expect(Math.min(x, y), q.prompt).toBeGreaterThanOrEqual(10_000);
+      expect([x + y, x - y], q.prompt).toContain(Number(q.answer));
+      const more = /Rain adds|altogether|kom by|altesaam/.test(q.prompt);
+      expect(Number(q.answer), q.prompt).toBe(more ? x + y : x - y);
+      expect(q.hint).not.toMatch(/unit|eenheid/);
+      expect(q.prompt).not.toMatch(/[{}]|undefined/);
+    });
+  });
+
+  it("G6-2: the later story asks another kind of question than the practice story", () => {
+    each("j-g6-story-check", 1500, (q) => {
+      const [x, y] = nums(q.prompt);
+      expect(Math.min(x, y), q.prompt).toBeGreaterThanOrEqual(10_000);
+      expect(Math.abs(x - y), q.prompt).toBe(Number(q.answer));
+      expect(q.prompt).not.toMatch(/spends|spandeer/);
+      expect(q.hint).not.toMatch(/subtract|trek af/i);
+    });
+    each("j-g7-frac-of-check", 1500, (q) => {
+      expect(q.prompt).toMatch(/walk|stap|eggs|eiers/);
+      expect(Number(q.answer)).toBeGreaterThanOrEqual(10);
+    });
+  });
+
+  it("a check that only repeats part of another kind is refused", () => {
+    const j = journeyByKey("grade6-add-subtract-6-digit");
+    for (const only of [undefined, "five-digits"] as const) {
+      const forms = j.file.forms.map((f) =>
+        f.id === "j-g6-story-check" ? { ...f, story: undefined, only } : f,
+      );
+      expect(validateJourney({ ...j, file: { ...j.file, forms } })).toContain(
+        "form j-g6-story-check: asks only questions j-g6-story-money already asks",
+      );
+    }
+  });
 });

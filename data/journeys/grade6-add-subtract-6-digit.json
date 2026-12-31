@@ -5,7 +5,7 @@
     "key": "grade6-add-subtract-6-digit",
     "label": "Grade 6 adding and subtracting 5- and 6-digit numbers, skill gaps only (DRAFT, for teacher review)",
     "grades": [6],
-    "poolVersion": "j6-pool-1"
+    "poolVersion": "j6-pool-2"
   },
   "curriculumVersion": "2026 ATP",
   "topicCode": "G6-T1-02",
@@ -178,10 +178,28 @@
         "money": true
       },
       "hint": {
-        "en": "Something is taken away or spent: subtract. Write the number sentence.",
-        "af": "Iets word weggeneem of spandeer: trek af. Skryf die getallesin."
+        "en": "What do you know, and what must you find? Write the number sentence.",
+        "af": "Wat weet jy, en wat moet jy uitvind? Skryf die getallesin."
       },
-      "use": "recheck"
+      "use": "recheck",
+      "only": "five-digits",
+      "story": [
+        {
+          "op": "−",
+          "en": "A house costs R{x}. A piece of land costs R{y}. How many rand more does the house cost?",
+          "af": "'n Huis kos R{x}. 'n Stuk grond kos R{y}. Hoeveel rand meer kos die huis?"
+        },
+        {
+          "op": "−",
+          "en": "A shop wants to earn R{x} this year. So far it has earned R{y}. How many rand must it still earn?",
+          "af": "'n Winkel wil vanjaar R{x} verdien. Tot nou toe het dit R{y} verdien. Hoeveel rand moet dit nog verdien?"
+        },
+        {
+          "op": "−",
+          "en": "A farm earned R{y} last year and R{x} this year. How many rand more did it earn this year?",
+          "af": "'n Plaas het verlede jaar R{y} verdien en vanjaar R{x}. Hoeveel rand meer het dit vanjaar verdien?"
+        }
+      ]
     },
     {
       "id": "j-g6-measure",
@@ -192,13 +210,42 @@
       "params": {
         "kinds": ["length", "mass", "capacity"],
         "ops": ["+", "−"],
-        "max": 9999
+        "max": 999999
       },
       "hint": {
-        "en": "Same unit? Add or subtract, then write the unit.",
-        "af": "Dieselfde eenheid? Tel op of trek af, en skryf die eenheid."
+        "en": "Do you add or subtract? Type only the number.",
+        "af": "Tel jy op of trek jy af? Tik net die getal."
       },
-      "use": "recheck"
+      "use": "recheck",
+      "only": "five-digits",
+      "beyondLink": "The template file's own measuring sums stop at 99 999; this skill also needs 6-digit numbers, so the check for using it somewhere new must reach them (re-audit, 31 December 2026).",
+      "story": [
+        {
+          "op": "+",
+          "en": "There are {x} litres of water in a farm dam. Rain adds {y} litres. How many litres are in the dam now?",
+          "af": "Daar is {x} liter water in 'n plaasdam. Dit reën, en {y} liter kom by. Hoeveel liter is nou in die dam?"
+        },
+        {
+          "op": "+",
+          "en": "A farmer sends {x} kg of maize to the mill in May and {y} kg in June. How many kilograms is that altogether?",
+          "af": "'n Boer stuur in Mei {x} kg mielies na die meul en in Junie {y} kg. Hoeveel kilogram is dit altesaam?"
+        },
+        {
+          "op": "−",
+          "en": "A town's water tank has {x} litres of water in it. {y} litres are used. How many litres are left?",
+          "af": "'n Dorp se watertenk het {x} liter water in. {y} liter word gebruik. Hoeveel liter bly oor?"
+        },
+        {
+          "op": "−",
+          "en": "A ship carries {x} kg of fruit. At the first harbour {y} kg is taken off. How many kilograms are still on the ship?",
+          "af": "'n Skip dra {x} kg vrugte. By die eerste hawe word {y} kg afgelaai. Hoeveel kilogram is nog op die skip?"
+        },
+        {
+          "op": "−",
+          "en": "A road is {x} m long. {y} m has been tarred. How many metres must still be tarred?",
+          "af": "'n Pad is {x} m lank. {y} m is al geteer. Hoeveel meter moet nog geteer word?"
+        }
+      ]
     },
     {
       "id": "j-g6-digit",
@@ -227,8 +274,8 @@
         "max": 999999
       },
       "hint": {
-        "en": "Write the value of each digit, then add them.",
-        "af": "Skryf die waarde van elke syfer, en tel hulle dan bymekaar."
+        "en": "Look at each digit. Which digit's value is missing?",
+        "af": "Kyk na elke syfer. Watter syfer se waarde ontbreek?"
       },
       "use": "recheck",
       "picture": "plain"
@@ -681,7 +728,7 @@
     "The place-value earlier skill keeps to 6-digit numbers, though the ATP says 'to at least 9-digit numbers'. Right for a step back?",
     "The 2023/24 Grade 6 ATP is cited; whether it applies in 2026 for Intermediate Phase Mathematics is open question 285.",
     "First-language reviewer to confirm all Afrikaans (KABV terms: 'dra oor', 'ruil', 'omgekeerde bewerking', 'afrond en kompenseer').",
-    "Measurement stories now stay below 10 000 (review N2), but the template's contexts can still be unrealistic for some units (a 9 000 kg bag). Keep, or limit to lengths in metres?",
+    "Measuring stories (a dam, maize, a ship, a road) and the 'how much more' money stories were written on 31 December 2026 with 5- and 6-digit numbers. Are the situations clear and believable for Grade 6, and the Afrikaans natural?",
     "The lessons say 'ones'; CAPS Intermediate Phase and the app's templates say 'units' (review N7). Which term should this journey use throughout?"
   ]
 }

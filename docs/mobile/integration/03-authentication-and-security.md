@@ -24,7 +24,7 @@ Status: The current state is [CONFIRMED]. The proposals are [PROPOSED].
 3. **Expiry.** On HTTP 401 the phone returns to the buddy/PIN screen; it does not retry in a loop.
 4. **Revocation.** When a parent removes a phone, withdraws consent or deletes the account, the device token stops working at once. This already happens through `revokeDevice`, `revokeAllDevices` and the consent check in `findDevice`. [CONFIRMED]
 5. **Rate limits** are kept exactly as they are:
-   - PIN: 5 tries, then a 15-minute lock; 20 tries per device per 15 minutes.
+   - PIN: 5 tries, then a 15-minute lock; five more, then 1 hour, and so on (FD-0101, draft times); one count for the website and all phones; a parent can open it at once; 20 tries per device per 15 minutes.
    - Link codes: 10 per hour per parent; 120 redemptions per 10 minutes globally.
 6. **Body size.** Mobile request bodies are already capped at 2 KB on the mobile branch. Keep this, and set a separate cap for the sync batch.
 

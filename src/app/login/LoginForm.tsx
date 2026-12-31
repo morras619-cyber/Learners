@@ -8,6 +8,14 @@ import { authClient } from "@/lib/auth-client";
 
 const SERVER_PROBLEM = "Something went wrong on our side. Please try again later.";
 
+/** Back to signing in on the phone app (#83), or the account. Only a request number, never an address. */
+function afterLogin() {
+  const request = new URLSearchParams(window.location.search).get("phone");
+  return request && /^[A-Za-z0-9_-]{22}$/.test(request)
+    ? `/account/phone-sign-in?request=${request}`
+    : "/account";
+}
+
 export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +39,7 @@ export function LoginForm() {
         return setError("Too many tries. Please wait a minute and try again.");
       return setError("That code did not work. Please try the newest code from your app.");
     }
-    router.push("/account");
+    router.push(afterLogin());
     router.refresh();
   }
 
@@ -44,7 +52,7 @@ export function LoginForm() {
     const { data, error } = await authClient.signIn.email({
       email: String(form.get("email") ?? "").trim(),
       password: String(form.get("password") ?? ""),
-      callbackURL: "/account",
+      callbackURL: afterLogin(),
     });
     setBusy(false);
     if (error) {
@@ -61,6 +69,8 @@ export function LoginForm() {
       }
       // Opened at another address (a preview has several): the password was not even looked at.
       if (error.code === "INVALID_ORIGIN") return router.replace("/login?notice=other_address");
+      if (error.code === "DEMO_CLOSED")
+        return setError("The demo login is switched off on this test version.");
       if (error.code === "INVALID_EMAIL") return setError("Please check your email address.");
       // Any other refusal (e.g. the preview's own sign-in has run out) never reached the password.
       if (error.code !== "INVALID_EMAIL_OR_PASSWORD")
@@ -70,7 +80,7 @@ export function LoginForm() {
       return setError("That email and password do not match. Please try again.");
     }
     if (data && "twoFactorRedirect" in data && data.twoFactorRedirect) return setNeedsCode(true);
-    router.push("/account");
+    router.push(afterLogin());
     router.refresh();
   }
 

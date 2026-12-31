@@ -11,6 +11,8 @@
  */
 import type { Db } from "@/db/client";
 import { audit } from "./audit";
+import { openKey } from "./family-device";
+import { clearRateLimit } from "./rate-limit";
 
 export async function removeFamilyData(db: Db, userId: string) {
   return db.$transaction(async (tx) => {
@@ -24,6 +26,7 @@ export async function removeFamilyData(db: Db, userId: string) {
     // Password-reset requests and similar tokens that point at this user.
     await tx.verification.deleteMany({ where: { value: userId } });
     for (const id of onlyThisParent) {
+      await clearRateLimit(tx, openKey(id));
       await audit(tx, {
         action: "learner.deleted",
         actorType: "parent",

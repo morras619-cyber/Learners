@@ -11,6 +11,7 @@ import { LiveConnection } from "./liveConnection";
 import { BrandHero } from "./BrandLogo";
 import { buddies } from "./mascotAssets";
 const { studyInCalendar } = require("./model.cjs");
+const { pinMessage } = require("./pinWords.cjs");
 const { createMobileApi } = require("./mobileApi.cjs");
 const { createDeviceStorage } = require("./deviceStorage.cjs");
 const { connectionDiagnostic } = require("./connectionDiagnostic.cjs");
@@ -155,6 +156,8 @@ export default function MobileAccess({
         if (e.message === "unauthorized") await resetDevice();
         if (e.message === "wrong_pin" && Number.isInteger(e.triesLeft))
           throw Error("wrong_pin:" + e.triesLeft, { cause: e });
+        if (e.message === "locked" && Number.isInteger(e.waitMinutes))
+          throw Error("locked:" + e.waitMinutes, { cause: e });
         throw e;
       } finally {
         P("");
@@ -196,10 +199,7 @@ export default function MobileAccess({
     });
   const messages = {
     bad_code: t("Invalid or expired code.", "Ongeldige of verstreke kode."),
-    wrong_pin: t("Incorrect PIN.", "Verkeerde PIN."),
-    locked: t("Profile temporarily locked.", "Profiel tydelik gesluit."),
     busy: t("Try again later.", "Probeer later weer."),
-    device_busy: t("Try again later.", "Probeer later weer."),
   };
   if (stage === "profile" && profile && sessionToken) {
     return (
@@ -318,12 +318,7 @@ export default function MobileAccess({
             {error && (
               <Text accessibilityRole="alert" style={s.body}>
                 {messages[error] ||
-                  (error.startsWith("wrong_pin:")
-                    ? t(
-                        "Incorrect PIN. Attempts remaining: ",
-                        "Verkeerde PIN. Oorblywende pogings: ",
-                      ) + error.split(":")[1]
-                    : null) ||
+                  pinMessage(error, t(0, 1)) ||
                   (process.env.EXPO_PUBLIC_PREVIEW_TOOLS === "1" &&
                   /^(Network request failed|The preview server|Preview access refused|Preview API not found|Preview server|The server did not return|Connection could not be verified)/.test(
                     error,

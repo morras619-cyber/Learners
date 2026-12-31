@@ -14,7 +14,7 @@ import {
   endLearnerSession,
   findLearnerSession,
   listDevices,
-  LOCK_MINUTES,
+  PIN_WAITS,
   revokeDevice,
 } from "./family-device";
 import {
@@ -418,7 +418,7 @@ describe("children's PIN log-in", () => {
       ok: false,
       reason: "locked",
     });
-    const afterLock = new Date(now.getTime() + (LOCK_MINUTES + 1) * 60_000);
+    const afterLock = new Date(now.getTime() + (PIN_WAITS[0] + 1) * 60_000);
     expect((await childLogin(db, token, child.id, "1234", afterLock)).ok).toBe(true);
     expect(await db.auditLog.count({ where: { action: "learner.login_failed" } })).toBe(5);
     expect(await db.auditLog.count({ where: { action: "learner.locked" } })).toBe(1);
@@ -578,9 +578,10 @@ describe("PIN tries per device", () => {
         await childLogin(db, token, kids[1].id, "1001", t0);
       }
       expect(said).toEqual(["wrong_pin", "wrong_pin", "wrong_pin", "wrong_pin", "locked"]);
-      // Even the right PIN is refused while locked, and that try counts too.
+      // Even the right PIN is refused while locked. No PIN is looked at, so that try does not count
+      // for the device (security review of #127, 26 December 2026).
       expect(reason(await childLogin(db, token, kids[0].id, "1000", t0))).toBe("locked");
-      expect(await count()).toBe(6);
+      expect(await count()).toBe(5);
     });
 
     it("tries at the same moment are each counted once", async () => {

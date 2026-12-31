@@ -21,22 +21,26 @@ import {
   type StreetScene,
   type TimeScene,
 } from "./history";
-import type { Lang, Option, SubjectLesson, SubjectStep } from "./types";
+import { pick } from "./pick";
+import type { Lang, SubjectLesson, SubjectStep } from "./types";
 import { AF } from "./words-af";
 import { EN } from "./words-en";
 
 const wordsFor = (lang: Lang) => (lang === "af" ? AF : EN);
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-/** The right one in a chosen place: never "always the first one". */
-const pick = (right: string, wrong: Option[], turn: number) => {
-  const at = turn % (wrong.length + 1);
-  return {
-    kind: "pick" as const,
-    options: [...wrong.slice(0, at), { text: right, reply: "" }, ...wrong.slice(at)],
-    right: at,
-  };
+/** "This town is made up" stays on the screen for every step with the same kind of picture. */
+const saidMadeUp = (steps: SubjectStep[]): SubjectStep[] => {
+  let [kind, note]: [string | undefined, SubjectStep["note"]] = [undefined, undefined];
+  return steps.map((s) => {
+    if (s.note) [kind, note] = [s.scene?.kind, s.note];
+    return !s.note && s.scene && s.scene.kind === kind ? { ...s, note } : s;
+  });
 };
-
+const inEveryStep = (l: SubjectLesson): SubjectLesson => ({
+  ...l,
+  steps: saidMadeUp(l.steps),
+  another: l.another && saidMadeUp(l.another),
+});
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export type TimeOptions = {
   from: number;
   step: number;
@@ -120,7 +124,7 @@ export function timelineLesson(lang: Lang, o: TimeOptions): SubjectLesson {
   });
   const [one, two, three] = order;
   const second = the(o.built[1]);
-  return {
+  return inEveryStep({
     kind: "timeline",
     prompt: t.prompt,
     answers: [],
@@ -223,7 +227,7 @@ export function timelineLesson(lang: Lang, o: TimeOptions): SubjectLesson {
       },
       { ask: o.undated ? t.yoursUndated : t.yours },
     ],
-  };
+  });
 }
 
 /** `object`: the question is about a thing without writing, so the pot comes first. */
@@ -317,13 +321,13 @@ export function sourceLesson(lang: Lang, object = false): SubjectLesson {
     },
   ];
   const [first, second] = object ? [pot, street] : [street, pot];
-  return {
+  return inEveryStep({
     kind: "source",
     prompt: t.prompt,
     answers: [],
     steps: [...first, alone, { ask: t.yours }],
     another: [...second, { ask: t.yours }],
-  };
+  });
 }
 
 export function compareLesson(lang: Lang): SubjectLesson {
@@ -332,7 +336,7 @@ export function compareLesson(lang: Lang): SubjectLesson {
   const both = { kind: "pages" as const, pages: [a, b] };
   const match = { kind: "pages" as const, pages: [t.match] };
   const sign = { kind: "sign" as const, names: t.names };
-  return {
+  return inEveryStep({
     kind: "compare",
     prompt: t.prompt,
     answers: [],
@@ -429,5 +433,5 @@ export function compareLesson(lang: Lang): SubjectLesson {
       },
       { ask: t.yours },
     ],
-  };
+  });
 }

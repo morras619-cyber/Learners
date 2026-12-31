@@ -1458,7 +1458,39 @@ they are next relied on.
   of a First Additional Language round. Never where the child must find a written word, never for a passage, the child's own language, a challenge, a test or a check-up.
 - The first set: `docs/review/read-aloud-teaching-clips.md`, 29 lines in each language, about 4 minutes
   together. The words are drafts: a teacher and a language reviewer first.
-- Not built: the button in the phone app.
+- The phone app has the same button, "Ask someone" line and rules, built up to the player. It
+  cannot play sound yet, so a child there sees the line and never the button.
+- Not built: sound in the phone app. It needs a sound package with native code (for example
+  expo-audio) and a new app build, which the founder approves first (open question 564). The
+  app's own fixed lines (such as when the lion rests) have no button on the phone.
+
+### FD-0101 · Waits after wrong PINs that grow, and "Open it now" for the parent (issue #127)
+
+- Status: decided by the founder, 26 December 2026 ("Modified: progressive child PIN protection with
+  recovery"), built on a branch only. FD-0096 lists the decision; this is the design.
+- Source: issue #127, comment of 26 December 2026, 14:48 UTC; open question 465. It says it is "not
+  acceptance of implementation".
+- The times are a draft: five wrong PINs, 15 minutes; five more, 1 hour; then 1 hour after every
+  five. A right PIN, a new PIN, the parent, or 12 quiet hours start again from the first wait. The
+  proposed third step, "until a parent resets it", is not built: no lock may be permanent.
+- One count for each child, for the website, the phone app and all devices together. Only the
+  server's clock counts.
+- The parent: "Open it now" keeps the PIN; "Set a new PIN" works as before. Both also end the
+  15 minutes of "lots of tries" on the family's own devices. From the second lock in 7 days the parent reads
+  how often it happened and what to do.
+- The child: "Closed for now. Ask a grown-up, or try again in 15 minutes." No blame, because the
+  child reading it may not be the one who typed. Before the last try: "One more try, then a break."
+- Nothing new is stored and the database does not change: the count of wrong PINs now goes on after a lock.
+- "Open it now" works 3 times a day for one child (draft, open question 563). A new PIN always works.
+- Tries at a closed profile do not count for the device, so they cannot close it for a brother or
+  sister (security review, 26 December 2026).
+- No off switch: over a day there are far fewer guesses than before (at most about 140, it was 480).
+  Over a short time there can be more: a parent's own signed-in browser can open the profile three
+  times, and at the moment the 12 quiet hours end nine tries can follow each other.
+- The audit log says on which device a wrong PIN was typed, so a parent can be told which one to
+  remove (security review, 31 December 2026).
+- An independent AI security re-review on 31 December 2026: passed with changes, made the same day.
+  Not a professional security approval. Still open: questions 560 and 563, and #128.
 
 ### FD-0102 · Fairer progress reports (WP01) on the existing preview, with conditions
 
@@ -1626,3 +1658,29 @@ they are next relied on.
 - Still open: the 28 checks (#170), #166, #167, #168, the two proposed numbers (question 452), a phone, a teacher, a
   first-language reader and every release blocker of #51.
 - Not authorised: production, real children, more spending, or a new default Brain.
+
+### FD-0112 · The joined application on the shared preview, with the new Brain and the website Parent Dashboard
+
+- Date: 31 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request that
+  carries this entry is merged and #67 says so.
+- Source: the founder in the development chat; copied to #67, comment 8250072748. Independent acceptance: #67, comment 8249957633.
+- Decision (exact, in part): "I formally approve the following candidate: Commit: e7f13b20fe0952f93fb76813c191241d62fd2914 ·
+  Content version: c28781bcd345c223fed734cb7542527a8eb2c49cedffe312bc88017c9743cd55 … Please proceed with the protected
+  integration process, required hosted database verification and deployment to our existing preview. I also authorise
+  controlled preview activation of the consolidated Educational Brain, Intelligent Homepage and website Parent Dashboard,
+  subject to ChatGPT's documented safeguards. … Keep the native parent area switched off and production untouched. Do not add
+  further functionality to this candidate."
+- On in the preview: `INTELLIGENT_HOME`, `PARENT_DASHBOARD`, `B51_SLICE1`, `B51_JOINED`. Off: `B51_TRANSFER`,
+  `B51_REPEATED_KIND`, `RETEACH_V44`, `TEACHING_V45`, `MOBILE_PARENT_AREA`.
+- Limits: made-up families only. Going back is by the switches; a journey already begun keeps its rules.
+- Still open: #166, #168, #170, a teacher, a first-language reader, a lawyer, a real phone and every release blocker.
+- Not authorised: production, real children, a commercial launch.
+
+### FD-0113 · Teach again sooner when practice stays unsuccessful (#168)
+
+- Date: 31 December 2026 · Category: educational rule · Status: approved in principle; not built.
+- Source: the founder in the development chat; copied to #168, comment 8250072944.
+- Decision (exact): "I approve the proposed earlier re-teaching rule under #168 in principle, subject to educational testing
+  and teacher validation. Keep this separate from the current integration."
+- The rule proposed: after a missed memory check, fewer than half right of the last six answers alone starts a new lesson.
+- Not authorised: building it into the joined application of FD-0112, or switching it on before the testing and the teacher.

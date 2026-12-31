@@ -28,6 +28,8 @@ const phone = { reduceMotion: true, said: [] };
 /** The phone's safe storage. */
 /** What the phone's secure storage holds. */
 const stored = new Map();
+/** The addresses the app opened in the phone's browser. */
+const opened = [];
 const native = {
   View: host("View"),
   Text: host("Text"),
@@ -80,6 +82,7 @@ const native = {
     flatten: (x) => Object.assign({}, ...[x].flat(9).filter(Boolean)),
   },
   useWindowDimensions: () => window,
+  Linking: { openURL: async (url) => void opened.push(url) },
   BackHandler: {
     addEventListener: (_, fn) => {
       backButton.add(fn);
@@ -207,4 +210,4 @@ async function render(element, { caught } = {}) {
     },
   };
 }
-module.exports = { React, loadScreen, render, stored, phone, window, flatten: native.StyleSheet.flatten };
+module.exports = { React, loadScreen, render, opened, stored, phone, window, flatten: native.StyleSheet.flatten };

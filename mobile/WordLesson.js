@@ -7,10 +7,12 @@
 import React, { useMemo, useReducer } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import ReadToMe from "./ReadToMe";
 import BuddyPortrait from "./BuddyPortrait";
 import { buddies } from "./mascotAssets";
 import LessonFrame, { LessonButton, Say, Steps, useRest } from "./sceneParts/LessonFrame";
 import { BOLD, INK, Pop, range, TEAL } from "./sceneParts/kit";
+const { readOf } = require("./readPlayer.cjs");
 const { WORDS_START, afterWords, cardSign, pairsOver, playableWords, spoken } = require("./sceneParts/lessonState.cjs");
 
 /** One line on the board; [square brackets] light up a part. */
@@ -200,7 +202,7 @@ function Judge({ act, state, send, language }) {
   );
 }
 
-export default function WordLesson({ lesson: sent, buddy, lang = 0, onWay, onClose }) {
+export default function WordLesson({ lesson: sent, buddy, lang = 0, audio, onWay, onClose }) {
   const { fontScale } = useWindowDimensions();
   const lesson = useMemo(() => playableWords(sent), [sent]);
   const [state, send] = useReducer((old, event) => afterWords(lesson, old, event), WORDS_START);
@@ -264,6 +266,8 @@ export default function WordLesson({ lesson: sent, buddy, lang = 0, onWay, onClo
           {steps.length > 1 && <Steps i={i} n={steps.length} part="" count={step.count} />}
           <Say text={state.reply ?? step.say} band={lesson.band} language={speak}
             turn={turn} buddy={last ? buddy : undefined} portrait={!alone} />
+          <ReadToMe text={state.reply ?? step.say} path={readOf(lesson.reads, state.reply ?? step.say)}
+            audio={audio} lang={lesson.language === "af" ? 1 : 0} />
           {(!!step.show || !!step.emoji) && (
             <View accessible accessibilityLanguage={speak} style={[s.board, step.act ? s.lowBoard : { flexGrow: 1 }]}
               accessibilityLabel={(step.show ?? []).map(spoken).join(". ").replace(/[[\]]/g, "")}>

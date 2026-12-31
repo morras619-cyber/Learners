@@ -10,7 +10,7 @@ are marked _Built_ in the text.**
 | --- | ---------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
 | 1   | Test preparation and balance | 2.3      | Tests get at most about two-thirds of a mission; other subjects always keep a place; several tests share fairly     |
 | 2   | Remember vs Keep it strong   | 2.2, 2.4 | "Still learning" topics go to Remember, mastered topics to Keep it strong; a topic is never in both                 |
-| 3   | Time management              | 2.5      | Each child's own pace sets the size; no clock, nothing rushes; pause and resume without losing anything             |
+| 3   | Time management              | 2.5      | The parent's minutes set the size; no clock, nothing rushes; pause and resume without losing anything               |
 | 4   | Study plans without a test   | 2.6      | Study days and minutes still shape every mission; the study plan's work is never dropped                            |
 | 5   | End-of-adventure screen      | 2.9, 3   | The animal celebrates; what was done and practised; XP; level-ups and the next unlock. No weaknesses                |
 | 6   | XP and completion safeguards | 2.8, 5.4 | One activity counts once; the bonus is given once (database rule); daily cap always kept; a kind message at the cap |
@@ -20,7 +20,7 @@ are marked _Built_ in the text.**
 ## 1. In one paragraph
 
 When a child opens Learners, their animal shows **today's adventure**. It has 1 to 4 short
-steps, chosen for this child today, that fit the time the parent set and the child's own pace.
+steps, chosen for this child today, that fit the time the parent set.
 The steps come from what the app already knows:
 
 - tests coming up and the study plan;
@@ -110,7 +110,7 @@ Counted from the last time the topic was practised:
 The most overdue topic comes first. These intervals are a starting proposal for a teacher to
 review.
 
-### 2.5 Time and the child's own pace (refinement 3)
+### 2.5 Time (refinement 3)
 
 - **The time:**
   - On a study day the mission is planned to fit the study minutes the parent set (default
@@ -118,11 +118,10 @@ review.
   - On other days there is a **light mission** of about 5 minutes: one Remember or Keep it
     strong step, if one is due.
   - On a **test day** there is only the study plan's warm-up.
-- **The child's own pace:** the size of each step is estimated from the child's own answering
-  time. This is the median time per answer over their last 50 answers. It is already recorded
-  as `timeTakenMs`; long breaks (over 3 minutes) are left out. It is kept between 30 seconds and
-  2 minutes per question. A new child is counted at 1 minute per question. A lesson or check-up
-  "learn it" step counts as 6 minutes.
+- **The same for every child** (founder, 26 December 2026, #115 and #116): a question counts as
+  about 1 minute and a lesson or check-up "learn it" step as 6 minutes. Until 31 December 2026 the
+  child's own answering time was used; a child who worked slowly could then lose "Get ready"
+  before a test. How fast a child answers no longer decides anything in a mission.
 - **Fitting the time:** steps are added in order of importance while the estimate stays within
   the minutes. The last step may go over by at most 3 minutes, because a short round cannot be
   split. There is always at least one step.
@@ -130,7 +129,6 @@ review.
   - There is no clock and no countdown on mission steps. The mission says only "about 20
     minutes".
   - Taking longer changes nothing: no message, no lost XP.
-  - The estimate adapts the next day.
 - **Pause and resume:**
   - Every answer is already saved as it is given.
   - A child can leave in the middle of a step and come back later. The step shows "Carry on (3
@@ -275,7 +273,7 @@ touch targets at least 48 px. The full age-adapted look comes in Stage 40.
   from one session.
 - **Keeping pace with school:** In class now and Something new follow the ATP's order.
 - **Competence, autonomy and relatedness:**
-  - a short plan the child can finish, sized to their own pace (competence);
+  - a short plan the child can finish, sized to the time they have (competence);
   - swaps, free order and pausing (autonomy);
   - the companion going along (relatedness).
 
@@ -291,10 +289,8 @@ touch targets at least 48 px. The full age-adapted look comes in Stage 40.
   - topic states and last-practised dates;
   - subjects with tests in the next 7 days;
   - in-class topics and next new topics;
-  - the child's pace;
   - yesterday's balance choice;
   - topics already practised today.
-- **`src/missions/pace.ts`:** the child's median seconds per answer (2.5).
 - **`src/missions/mission.ts`:** the database side:
   - gather the facts with the existing functions (`planFor`/`todaysSession`, the check-up next
     steps, `mastery`, `classTopicIds`, the curriculum helpers);
@@ -371,7 +367,7 @@ touch targets at least 48 px. The full age-adapted look comes in Stage 40.
 - **One new table, `daily_missions`, and one new setting, `missionsOn`.**
   - The table holds only which steps were suggested, why, and what ticked them. It is worked out
     from data we already keep, so it is no new kind of information about the child.
-  - The child's pace is calculated when needed and **not stored**.
+  - How fast the child answers is not used.
 - No free text, no tracking, no outside services, no notifications.
 - Added to:
   - the data inventory, with purposes and the 3-month deletion;
@@ -383,7 +379,7 @@ touch targets at least 48 px. The full age-adapted look comes in Stage 40.
 
 ## 7. Testing requirements
 
-- **Unit tests for the rules** (`plan.ts`, `pace.ts`):
+- **Unit tests for the rules** (`plan.ts`):
   - each kind of step, and the order of importance;
   - **the two-thirds cap for tests, other subjects keeping a place, two and three tests close
     together, alternating days**;
@@ -458,9 +454,9 @@ touch targets at least 48 px. The full age-adapted look comes in Stage 40.
 - [ ] On a study day without a test the mission fills the study minutes; skipped days get no
       mission, extra days a full one, other days at most a light one, test days only the warm-up.
 
-**Time and pace**
+**Time**
 
-- [ ] The planned time fits the parent's minutes, using the child's own pace, going over by at
+- [ ] The planned time fits the parent's minutes, going over by at
       most 3 minutes, never under one step.
 - [ ] No clock or countdown on missions; taking longer changes nothing.
 - [ ] Leaving in the middle of a step and coming back carries on where the child stopped; done
@@ -489,14 +485,14 @@ touch targets at least 48 px. The full age-adapted look comes in Stage 40.
 
 - [ ] Days are South African days, including around midnight and on a UTC server (tests).
 - [ ] Missions are in the data download, deleted with the child and after 3 months; listed in
-      the data inventory; the pace is not stored.
+      the data inventory; answering speed is not used.
 - [ ] English and Afrikaans; accessibility checks pass; touch targets at least 48 px.
 - [ ] The parent dashboard, calendar, study plans, practice tests and check-ups work as before.
 - [ ] `npm run ci` passes.
 
 ## 11. Build steps (each ends with checks; one report at the end of the stage)
 
-- **32a:** the rules (`plan.ts`, `pace.ts`) with unit tests; short rounds.
+- **32a:** the rules (`plan.ts`) with unit tests; short rounds.
 - **32b:** the `daily_missions` table and `missionsOn`; keeping the day's mission, ticking
   steps, swaps, carry on, bonus XP and the cap; database and security tests; export, clean-up
   and data inventory.

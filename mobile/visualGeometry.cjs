@@ -43,16 +43,16 @@ const shapes = {
     [15, 125],
   ],
   parallelogram: [
-    [55, 35],
-    [190, 35],
-    [145, 130],
-    [10, 130],
+    [55, 45],
+    [195, 45],
+    [145, 118],
+    [5, 118],
   ],
   rhombus: [
     [100, 8],
-    [165, 80],
+    [145, 80],
     [100, 152],
-    [35, 80],
+    [55, 80],
   ],
   kite: [
     [100, 8],
@@ -140,16 +140,113 @@ const fShape = [
   [10, 50],
   [0, 50],
 ];
-function transformPoints(move) {
-  const before = fShape.map(([x, y]) => [30 + x * 1.4, 45 + y * 1.4]);
-  const after = before.map(([x, y]) =>
-    move === "translation"
-      ? [x + 105, y + 25]
-      : move === "reflection"
-        ? [230 - x, y]
-        : [95 - (y - 120), 120 + (x - 95)],
-  );
-  return { before, after };
+const turned = ([x, y], degrees, [cx, cy]) => {
+  const a = (degrees * Math.PI) / 180;
+  return [
+    cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a),
+    cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a),
+  ];
+};
+
+/**
+ * The corners of a shape as it is drawn this time (turned, small, another triangle), always inside
+ * the box of 200 by 160. The website draws the same (src/practice/shape-points.ts;
+ * compared in shape-points.test.ts).
+ */
+function drawnPoints(shape, { turn = 0, small, like, thin } = {}) {
+  let points = shapes[shape === "triangle" && like ? like : shape];
+  if (!turn && !small && !like && !thin) return points;
+  if (thin && shape === "rectangle") points = points.map(([x, y]) => [x, 80 + (y - 80) * 0.45]);
+  points = points.map((p) => turned(p, turn, [100, 80]));
+  const [xs, ys] = [points.map((p) => p[0]), points.map((p) => p[1])];
+  const [left, right] = [Math.min(...xs), Math.max(...xs)];
+  const [top, bottom] = [Math.min(...ys), Math.max(...ys)];
+  const scale = Math.min(1, 184 / (right - left), 144 / (bottom - top)) * (small ? 0.6 : 1);
+  return points.map(([x, y]) => [
+    100 + (x - (left + right) / 2) * scale,
+    80 + (y - (top + bottom) / 2) * scale,
+  ]);
+}
+
+/** The small square at the right angle (corner 0) of a right triangle, however it is turned. */
+function rightAngleMark([c, a, b]) {
+  const to = (q) => {
+    const d = Math.hypot(q[0] - c[0], q[1] - c[1]);
+    return [((q[0] - c[0]) / d) * 15, ((q[1] - c[1]) / d) * 15];
+  };
+  const [u, w] = [to(a), to(b)];
+  return [
+    [c[0] + u[0], c[1] + u[1]],
+    [c[0] + u[0] + w[0], c[1] + u[1] + w[1]],
+    [c[0] + w[0], c[1] + w[1]],
+  ];
+}
+
+/** Before and after a move, in a box of 230 by 170, with what shows how it moved. */
+function transformPoints(move, shown = 0) {
+  const look = [1, 2].includes(shown) ? shown : 0;
+  const from = {
+    translation: [
+      [30, 45],
+      [30, 45],
+      [30, 90],
+    ],
+    reflection: [
+      [30, 45],
+      [94, 8],
+      [158, 45],
+    ],
+    rotation: [
+      [30, 45],
+      [30, 45],
+      [150, 45],
+    ],
+  };
+  const [x0, y0] = from[move][look] ?? from[move][0];
+  const before = fShape.map(([x, y]) => [x0 + x * 1.4, y0 + y * 1.4]);
+  if (move === "translation") {
+    const [dx, dy] = [
+      [105, 25],
+      [110, 0],
+      [105, -65],
+    ][look];
+    const arrow = [
+      [
+        [80, 60],
+        [128, 80],
+      ],
+      [
+        [82, 80],
+        [132, 80],
+      ],
+      [
+        [82, 105],
+        [126, 78],
+      ],
+    ][look];
+    return { before, after: before.map(([x, y]) => [x + dx, y + dy]), arrow };
+  }
+  if (move === "reflection") {
+    const mirror =
+      look === 1
+        ? [
+            [40, 85],
+            [190, 85],
+          ]
+        : [
+            [115, 20],
+            [115, 150],
+          ];
+    return {
+      before,
+      after: before.map(([x, y]) => (look === 1 ? [x, 170 - y] : [230 - x, y])),
+      mirror,
+    };
+  }
+  // A quarter turn clockwise, a half turn, a quarter turn the other way.
+  const centre = [[95, 120], [115, 85], [130, 120]][look];
+  const degrees = [90, 180, -90][look];
+  return { before, after: before.map((p) => turned(p, degrees, centre)), centre };
 }
 // A sector uses two clipped half-discs; no per-degree views or image requests.
 function pieSectors(slices) {
@@ -177,4 +274,14 @@ function pieSectors(slices) {
     return sector;
   });
 }
-module.exports = { shapes, anglePoint, edges, sideLabels, transformPoints, pieSectors };
+module.exports = {
+  shapes,
+  anglePoint,
+  edges,
+  sideLabels,
+  turned,
+  drawnPoints,
+  rightAngleMark,
+  transformPoints,
+  pieSectors,
+};

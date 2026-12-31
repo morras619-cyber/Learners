@@ -67,6 +67,15 @@ export function readText(text: string): string {
   return text.normalize("NFC").trim();
 }
 
+/**
+ * "Find this word: bag", "Soek dié woord: tas", "Watter woord is dieselfde as pen?", "kind en wind
+ * is dieselfde woord.": reading the word is the task, so hearing it would do the task. Never read
+ * aloud, on the website or the phone, even if a recording exists.
+ */
+const FIND_WORD =
+  /^(Find (this|these) words?|Soek dié woorde?):|^Watter woord is dieselfde as | is dieselfde woord\.$/;
+export const findsWrittenWord = (prompt: string) => FIND_WORD.test(readText(prompt));
+
 /** A text worth reading: it has at least one letter or digit (not "!", "■" or "• • •"). */
 export function hasWords(text: string): boolean {
   return /[\p{L}\p{N}]/u.test(text);
@@ -81,7 +90,7 @@ export function clipUrl(
   text: string,
   part: ReadPart = "prompt",
 ): string | null {
-  if (!mayReadAloud(part)) return null;
+  if (!mayReadAloud(part) || findsWrittenWord(text)) return null;
   const words = readText(text);
   if (!hasWords(words)) return null;
   const r = RECORDED[language].get(words);

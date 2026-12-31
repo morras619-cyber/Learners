@@ -409,8 +409,9 @@ export const howTo5En = {
     askHow: "How can the blue one get there?",
     turning: "by turning, like a wheel",
     flipping: "by flipping, like a page",
-    notFlip: "A flipped shape still stands upright. This one lies on its side.",
-    notTurn: "Turned, it would lie on its side. This one stands upright, but the foot points back.",
+    notFlip: "If it had flipped, it would still stand upright. This one lies on its side.",
+    notTurn:
+      "If it had turned, it would not stand upright. This one does, but the foot points back.",
     byTurning: "It lies on its side now. So it turned.",
     byFlipping: "It is like a picture in a mirror: left has become right. So it flipped over.",
     tapMove: "Tap to let it move.",
@@ -419,7 +420,8 @@ export const howTo5En = {
       rotation: (name: S) => `It goes round one point, the orange one: ${name}.`,
       reflection: (name: S) => `It goes over the dotted line, like a page: ${name}.`,
     },
-    yours: "Same way round? It slid. On its side? It turned. Like a mirror? It flipped.",
+    yours:
+      "Same way round? It slid. Like a mirror? It flipped. Another way, but not like a mirror? It turned.",
     paper: "Another way: draw the blue shape on see-through paper. Move the paper.",
     tapPaper: "Tap to move the paper.",
     slid: "slide",

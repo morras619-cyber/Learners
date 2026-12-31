@@ -1,14 +1,19 @@
 /**
  * Story sums (Grades 1-6): what do we know, see it as a picture, then the sum, then check. Never
- * "look for the word that tells you the sum": the picture shows why it is that sum.
+ * "look for the word that tells you the sum": the picture shows why it is that sum. What a child may
+ * think: "more" means plus, each number goes into the sum as it comes, or the last number is the
+ * answer. So the child chooses the sum, and says where on the number line the answer stands.
  */
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import type { DoStep } from "./act";
 import { biggest, f, jumps, line, lines, numbersIn, say, search, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { bothKnown } from "./kit-2";
+import { bothKnown, point } from "./kit-2";
+import { W, box, drawn, open, text, upToLit, type Drawn, type Part } from "./draw";
+import { ask, askEither, show } from "./kit-3";
 import { words6 } from "./kit-6";
+import { words11 } from "./kit-11";
 import { howToDivide } from "./divide";
 import { howToMultiply } from "./multiply";
 
@@ -54,6 +59,148 @@ function jumpAll(h: Setting["h"]["story"], k: number, stops: number[], hide = fa
   ];
 }
 
+/** At most six equal boxes in a row; with more, the first ones, a gap, and the last one. */
+const boxesFor = (k: number) => {
+  const all = k <= 6;
+  const slots = all ? k : 5;
+  const wide = (W - 8) / slots;
+  return Array.from({ length: slots }, (_, i) => i)
+    .filter((i) => all || i !== 3)
+    .map((i) => ({ x: 4 + i * wide, wide, no: !all && i === 4 ? k : i + 1 }));
+};
+const dots = (k: number): Part[] => (k <= 6 ? [] : [text([4 + 3.5 * ((W - 8) / 5), 60], "…", 26)]);
+
+/** A row of equal bags or pens: first one, then two, then all of them. The number is under each. */
+function groupsRow(alt: string, a: number, each: string, total: string): Drawn {
+  const boxes = boxesFor(a);
+  const parts: Part[] = boxes.flatMap(({ x, wide, no }, i): Part[] => {
+    const from = Math.min(i, 2);
+    return [
+      box(i === 0 ? "a" : i === 1 ? "b" : "pale", x + 2, 34, wide - 4, 50, { from }),
+      text([x + wide / 2, 60], each, each.length > 4 ? 15 : 20, { from }),
+      text([x + wide / 2, 98], f(no), 15, { ink: "soft", from }),
+    ];
+  });
+  return drawn(108, alt, [
+    ...parts,
+    ...dots(a).map((p) => ({ ...p, from: 2 })),
+    text([W / 2, 14], total, 21, { ink: "lit", from: 2 }),
+  ]);
+}
+
+/** One long bar for everything, cut into equal parts; what one part holds is not known yet. */
+function partsBar(alt: string, whole: string, k: number): Drawn {
+  const boxes = boxesFor(k);
+  return drawn(108, alt, [
+    text([W / 2, 14], whole, 22),
+    open("thin", [
+      [4, 28],
+      [W - 4, 28],
+    ]),
+    box("pale", 4, 34, W - 8, 50),
+    ...boxes.flatMap(({ x, wide, no }, i): Part[] => [
+      ...(i === 0 ? [box("glow", x, 34, wide, 50, { from: 1 })] : []),
+      box("outline", x, 34, wide, 50),
+      text([x + wide / 2, 60], "?", 22, { ink: i === 0 ? "lit" : "soft", from: i === 0 ? 1 : 2 }),
+      text([x + wide / 2, 98], f(no), 15, { ink: "soft" }),
+    ]),
+    ...dots(k),
+  ]);
+}
+
+/**
+ * The second way to see a bigger story, not only a second way to work it out. ×: what one bag
+ * brings, then two, so every bag brings it again. ÷: the whole is known and cut into equal parts,
+ * and all the parts together must make the whole again.
+ */
+function seenAgain(s: Setting, op: "×" | "÷", p: number, q: number, money: boolean): DoStep[] {
+  const c = words11(s).story;
+  const { rng } = s;
+  if (op === "×") {
+    const one = money ? `R${f(q)}` : f(q);
+    const two = money ? `R${f(2 * q)}` : f(2 * q);
+    const row = groupsRow(c.altGroups(f(p), one), p, one, "?");
+    return [
+      {
+        ...show(c.twoOf(one, two, money), upToLit(row, 1)),
+        before: row,
+        ...ask(rng, c.askTwo(one, money), two, [
+          q === 2
+            ? [one, c.onlyOne(money)]
+            : [money ? `R${f(q + 2)}` : f(q + 2), c.countsTwo(one, money)],
+        ]),
+      },
+      {
+        ...show(c.everyOne(f(p), one, `${f(p)} × ${f(q)}`, money), upToLit(row, 2)),
+        before: upToLit(row, 2),
+        ...askEither(
+          c.askLook,
+          money ? [c.allPens, c.onePen] : [c.allBags, c.oneBag],
+          0,
+          c.oneKnown(one, money),
+        ),
+      },
+    ];
+  }
+  const whole = money ? `R${f(p)}` : f(p);
+  const bar = partsBar(c.altParts(whole, f(q)), whole, q);
+  const who = money ? s.h.story.friends : s.h.story.children;
+  return [
+    {
+      ...show(c.partFor(f(q), who.one), upToLit(bar, 1)),
+      before: bar,
+      ...askEither(c.askBar(whole, f(q)), [c.wholeBar, c.onePart], 1, c.barKnown(whole)),
+    },
+    {
+      ...show(c.partsBack(`${f(q)} × □ = ${f(p)}`, `${f(p)} ÷ ${f(q)}`), upToLit(bar, 2)),
+      before: upToLit(bar, 1),
+      ...ask(rng, c.askBack(f(q)), whole, [[money ? `R${f(q)}` : f(q), c.isParts(f(q))]]),
+    },
+  ];
+}
+
+/**
+ * From the picture of the story into the working out. The lesson for the sum starts with "Another
+ * way": here the child is already in it. Where that lesson turns 76 × 3 into 3 × 76, or asks how
+ * many times 14 makes 210, the child hears first what that has to do with bags or children.
+ */
+function joined(s: Setting, op: "×" | "÷", p: number, q: number, money: boolean, work: Step[]) {
+  const c = words11(s).story;
+  const w = words6(s);
+  const [first, ...rest] = work;
+  // Short sums are kept on one line with other spaces: compared without looking at those.
+  const plain = (t: string) => t.replace(/\u00a0/g, " ");
+  const said = plain(first.say);
+  const own = first.say
+    .replace(/^(?:Another way|'n Ander manier): /, "")
+    .replace(/^\p{Ll}/u, (x) => x.toUpperCase());
+  const turned = `${f(q)} × ${f(p)}`;
+  let words = own;
+  if (op === "×" && (said === plain(w.multiply.double(f(p))) || said.includes(plain(turned))))
+    words = `${c.turned(`${f(p)} × ${f(q)}`, turned)} ${own}`;
+  const opening = [w.divide.turn(f(q), f(p)), w.divide.asks(f(p), f(q))].map(plain);
+  if (op === "÷" && opening.includes(said)) {
+    const { one, each, rand } = sharer(s, q, money);
+    words = c.round(one, `${rand}1`, each, `${rand}${f(p)}`);
+  }
+  return [{ ...first, say: words }, ...rest];
+}
+
+const sharer = (s: Setting, q: number, money: boolean) => {
+  const rand = money ? "R" : "";
+  return { one: (money ? s.h.story.friends : s.h.story.children).one, each: rand + f(q), rand };
+};
+
+/** The story shares; "how many groups of 14 fit into 210?" follows from one round of sharing. */
+function fromSharing(s: Setting, p: number, q: number, money: boolean, work: Step[]): Step[] {
+  const plain = (t: string) => t.replace(/\u00a0/g, " ");
+  const [first, ...rest] = work;
+  if (!plain(first.say).startsWith(plain(words6(s).divide.asks(f(p), f(q))))) return work;
+  const { one, each, rand } = sharer(s, q, money);
+  const before = words11(s).story.oneRound(one, `${rand}1`, each);
+  return [{ ...first, say: `${before} ${first.say}` }, ...rest];
+}
+
 /** Beyond the times tables: which sum it is, and then the lesson for that sum. */
 function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   const { m, rng } = s;
@@ -79,19 +226,46 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
       : money
         ? m.mq.storyShareMoney(f(p), f(q))
         : m.mq.storyShare(f(p), thing, f(q));
-  const first =
+  const c = words11(s).story;
+  const know =
     op === "×"
-      ? w.times(f(p), money ? `R${f(q)}` : f(q), sum)
-      : w.share(
+      ? c.knowTimes(f(p), money ? `R${f(q)}` : f(q))
+      : c.knowShare(
           money ? `R${f(p)}` : f(p),
           f(q),
           (money ? s.h.story.friends : s.h.story.children).many,
-          sum,
         );
+  const wrong: [string, string][] =
+    op === "×"
+      ? [[`${f(p)} + ${f(q)}`, c.joinsOnce(f(p), f(q))]]
+      : [
+          [`${f(p)} × ${f(q)}`, c.sharedOut],
+          [`${f(q)} ÷ ${f(p)}`, c.startWhole(f(p))],
+        ];
+  // The working out follows the new picture. A long division ends one step sooner: what fits, and so.
+  let work = x.another.slice(0, -1);
+  const [fits, so] = work.slice(-2);
+  if (op === "÷" && work.length > 4)
+    work = [...work.slice(0, -2), { ...fits, draw: so.draw, say: `${fits.say} ${so.say}` }];
+  const again = seenAgain(s, op, p, q, money);
   return {
     ...x,
     prompt,
-    steps: [say(first, line(sum)), ...x.steps.slice(0, -1), say(w.yours)],
+    another: [
+      ...(work.length > 4 ? again.slice(1) : again),
+      ...joined(s, op, p, q, money, work),
+      say(op === "×" ? c.yoursOne(money) : c.yoursPart),
+    ],
+    steps: [
+      ...(x.steps.length < 6 ? [say(know, two(p, q))] : []),
+      {
+        // 43 × 25 takes all the steps a lesson may have: then what we know is said with the sum.
+        ...say(x.steps.length < 6 ? c.soSum(sum) : `${know} ${c.soSum(sum)}`, line(sum)),
+        ...ask(rng, c.askSum, sum, wrong),
+      },
+      ...(op === "÷" ? fromSharing(s, p, q, money, x.steps.slice(0, -1)) : x.steps.slice(0, -1)),
+      say(w.yours),
+    ],
   };
 }
 
@@ -108,6 +282,11 @@ export function howToStory(s: Setting): HowTo | null {
   const who = pick(rng, m.mq.names);
   const thing = pick(rng, m.mq.storyThings);
   const amount = (n: number) => (money ? `R${f(n)}` : `${f(n)} ${thing}`);
+  const c = words11(s).story;
+  /** From Grade 4 a second question, and a third choice: Grades 1 to 3 get one easy choice. */
+  const older = s.grade >= 4;
+  const seeIt = (right: string, wrong: string, tip: string) =>
+    ask(rng, c.askSee, right, [[wrong, tip]]);
   const notOwn = (answer: number) => String(answer) !== s.own.answer;
 
   if (op === "+" || op === "−") {
@@ -150,15 +329,28 @@ export function howToStory(s: Setting): HowTo | null {
         answer: String(whole),
         steps: [
           say(h.addKnow(amount(part), money ? amount(other) : f(other)), two(part, other)),
-          say(h.addPicture(f(part), f(other)), picture),
-          say(h.addWhy(sum), picture),
+          {
+            ...say(h.addPicture(f(part), f(other)), picture),
+            ...(older
+              ? askEither(c.askLook, [c.whole, c.part], 0, c.partsKnown(amount(part), f(other)))
+              : {}),
+          },
+          {
+            ...point(say(h.addWhy(sum), picture), { on: "all", text: sum }),
+            ...ask(rng, c.askSum, `${f(part)} + ${f(other)}`, [
+              [`${f(part)} − ${f(other)}`, c.moreCame],
+            ]),
+          },
           say(h.addCheck(f(whole), f(part)), line(sum)),
           say(big || h.yoursBar),
         ],
         another: [
           say(h.onFrom(f(part), f(other)), jumps(stops, 0)),
           ...jumpSteps,
-          say(h.landed(f(whole)), jumps(stops)),
+          {
+            ...point(say(h.landed(f(whole)), jumps(stops)), { on: "land" }),
+            ...seeIt(c.land, c.far, c.onlyCame(f(other))),
+          },
           yoursLine,
         ],
       };
@@ -172,8 +364,21 @@ export function howToStory(s: Setting): HowTo | null {
       answer: String(other),
       steps: [
         say(h.subKnow(amount(whole), money ? amount(part) : f(part)), two(whole, part)),
-        say(h.subPicture(f(whole), f(part)), picture),
-        bothKnown(say(h.subWhy(sum), picture)),
+        older
+          ? {
+              ...say(c.left(f(whole), f(part)), picture),
+              ...askEither(c.askLook, [c.whole, c.part], 1, c.wholeKnown(amount(whole))),
+            }
+          : say(h.subPicture(f(whole), f(part)), picture),
+        {
+          ...bothKnown(say(h.subWhy(sum), picture)),
+          ...ask(rng, c.askSum, `${f(whole)} − ${f(part)}`, [
+            [`${f(whole)} + ${f(part)}`, c.wentAway],
+            ...(older
+              ? [[`${f(part)} − ${f(whole)}`, c.startWhole(f(whole))] as [string, string]]
+              : []),
+          ]),
+        },
         say(h.subCheck(`${f(other)} + ${f(part)} = ${f(whole)}`), line(sum)),
         say(big || h.yoursBar),
       ],
@@ -181,10 +386,16 @@ export function howToStory(s: Setting): HowTo | null {
         // The child knows where it ends; the jump is what we look for. So no "?" at the end.
         say(h.upFrom(f(part), f(whole)), jumps(stops, 0, true)),
         ...jumpSteps,
-        say(
-          `${sizes.length > 1 ? h.jumpsMake(`${sizes.map(f).join(" + ")} = ${f(other)}`) : h.oneJump(f(other))} ${h.left(money ? `R${f(other)}` : f(other), money || other === 1)}`,
-          jumps(stops),
-        ),
+        {
+          ...point(
+            say(
+              `${sizes.length > 1 ? h.jumpsMake(`${sizes.map(f).join(" + ")} = ${f(other)}`) : h.oneJump(f(other))} ${h.left(money ? `R${f(other)}` : f(other), money || other === 1)}`,
+              jumps(stops),
+            ),
+            { on: "span", text: f(other) },
+          ),
+          ...seeIt(c.far, c.land, c.wasFirst(f(whole))),
+        },
         yoursLine,
       ],
     };
@@ -216,14 +427,41 @@ export function howToStory(s: Setting): HowTo | null {
       steps: [
         say(money ? h.penKnow(f(a), amount(b)) : h.timesKnow(f(a), amount(b)), two(a, b)),
         say(money ? h.penPicture(f(b)) : h.timesPicture(f(b)), rows),
-        say(h.timesWhy(f(b), again), rows),
-        ...(signs ? [say(h.timesSign(`${f(a)} × ${f(b)} = ${f(a * b)}`), rows)] : []),
+        {
+          ...point(say(h.timesWhy(f(b), again), rows), { on: "all", text: again }),
+          // 2 + 2 is right for 2 groups of 2, whatever the child was thinking.
+          ...(a === 2 && b === 2
+            ? {}
+            : ask(rng, c.askRows, Array.from({ length: a }, () => f(b)).join(" + "), [
+                [`${f(a)} + ${f(b)}`, (money ? c.countsPens : c.countsGroups)(f(a), amount(b))],
+              ])),
+        },
+        ...(signs
+          ? [
+              {
+                ...point(say(h.timesSign(`${f(a)} × ${f(b)} = ${f(a * b)}`), rows), {
+                  on: "all",
+                  text: `${f(a)} × ${f(b)} = ${f(a * b)}`,
+                }),
+                ...(older && !(a === 2 && b === 2)
+                  ? ask(rng, c.askSum, `${f(a)} × ${f(b)}`, [
+                      [`${f(a)} + ${f(b)}`, c.joinsOnce(f(a), f(b))],
+                    ])
+                  : {}),
+              },
+            ]
+          : []),
         say(money ? h.yoursPens : h.yoursTimes),
       ],
       another: [
         say(money ? h.penJumps(f(b), f(a)) : h.groupJumps(f(b), f(a)), jumps(stops, 0)),
         ...jumpAll(h, b, stops),
-        say(money ? h.penLanded(f(a * b)) : h.landedAll(f(a * b)), jumps(stops)),
+        {
+          ...point(say(money ? h.penLanded(f(a * b)) : h.landedAll(f(a * b)), jumps(stops)), {
+            on: "land",
+          }),
+          ...seeIt(c.land, c.jumps, (money ? c.isPens : c.isGroups)(f(a))),
+        },
         say(h.yoursJumps),
       ],
     };
@@ -264,20 +502,45 @@ export function howToStory(s: Setting): HowTo | null {
     steps: [
       say(h.shareKnow(amount(n), f(k), sharers), two(n, k)),
       deal(money ? h.moneyRound(f(k)) : h.shareRound(f(k), sharers), k),
-      deal(left ? h.shareUntil(f(r), f(left), left === 1) : h.shareAgain(f(r), f(n)), n),
-      deal(
-        left
-          ? h.shareLeft(
-              f(dealt),
-              signs ? `${f(r)}: ${f(dealt)} ÷ ${f(k)} = ${f(r)}` : f(r),
-              f(left),
-              sharers,
-              left === 1,
+      deal(left ? c.rounds(f(r), f(left), left === 1) : h.shareAgain(f(r), f(n)), n),
+      {
+        ...point(
+          deal(
+            left
+              ? h.shareLeft(f(dealt), f(r), f(left), sharers, left === 1)
+              : h.shareWhy(f(r), sharers),
+            n,
+          ),
+          { on: "each", text: f(r) },
+        ),
+        ...(left
+          ? askEither(
+              c.askMore(sharers.one),
+              [c.yes, c.no],
+              1,
+              c.tooFew(f(k), sharers.many, f(left)),
             )
-          : h.shareWhy(f(r), sharers),
-        n,
-      ),
-      ...(signs && !left ? [say(h.timesSign(sign), line(sign))] : []),
+          : ask(rng, (money ? c.askRand : c.askEach)(sharers.one), f(r), [
+              [f(k), c.isSharers(f(k), sharers.many)],
+              [f(n), c.isAll(money ? amount(n) : f(n))],
+            ])),
+      },
+      ...(signs && !left
+        ? [
+            {
+              ...say(h.timesSign(sign), line(sign)),
+              ...(older
+                ? ask(rng, c.askSum, `${f(n)} ÷ ${f(k)}`, [
+                    [`${f(n)} × ${f(k)}`, c.sharedOut],
+                    // 4 − 2 = 4 ÷ 2: then it is no mistake that can be seen.
+                    ...(n - k === r
+                      ? []
+                      : [[`${f(n)} − ${f(k)}`, c.onlyOnce(f(k), f(r))] as [string, string]]),
+                  ])
+                : {}),
+            },
+          ]
+        : []),
       say(h.shareCheck(back, left > 0), line(back)),
       say(left ? h.yoursLeft : h.yoursShare),
     ],
@@ -285,7 +548,10 @@ export function howToStory(s: Setting): HowTo | null {
       say((left ? h.shareNear : h.shareJumps)(f(k), f(n)), jumps(stops, 0, true)),
       ...jumpAll(h, k, stops, true),
       ...(left ? [say(h.shareStop(f(dealt), f(n), f(left), left === 1), jumps(stops))] : []),
-      say(h.countJumps(f(r), sharers), jumps(stops)),
+      {
+        ...point(say(h.countJumps(f(r), sharers), jumps(stops)), { on: "count" }),
+        ...seeIt(c.jumps, c.land, c.notAll(money ? amount(dealt) : f(dealt), sharers.one)),
+      },
       say(left ? h.yoursPast : h.yoursJumps),
     ],
   };

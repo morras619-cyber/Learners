@@ -141,7 +141,8 @@ describe("an example for the child's own question", () => {
     const none: number[][] = [];
     let taught = 0;
     let seen = 0;
-    for (const x of helped(5)) {
+    // Every new drafted lesson takes questions out of `seen`: so six of each row, not five.
+    for (const x of helped(6)) {
       if (x.lesson) {
         taught++;
         if (!asHard(x.key, x.setting.own, x.lesson))

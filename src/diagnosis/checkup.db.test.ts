@@ -29,6 +29,7 @@ import {
   startCheckup,
   startSkillSession,
   submitDx,
+  topicContent,
 } from "./checkup";
 import {
   checkDiagnosticFile,
@@ -44,7 +45,8 @@ import { importQuestionTemplates, readTemplateFile } from "@/practice/import-tem
 const TEMPLATE_FILE = "data/curriculum/grade6_maths_question_templates.json";
 import { en } from "@/i18n/en";
 import { GENERATORS, isGeneratorKey } from "./generators";
-import { isRetiredForm } from "./retired-forms";
+import { isRetiredForm, MOVED_FROM } from "./retired-forms";
+import { JOURNEYS } from "@/learning/journeys/load";
 import { resetConfigForTests } from "@/lib/config";
 import { SAME_DAY_V45 } from "@/learning/engine/same-day-rules";
 
@@ -395,6 +397,38 @@ async function digDeeper(seed: number) {
   });
   expect(stored.misconceptionCode).toBe(code);
 }
+
+describe("a question kind that moved to another category", () => {
+  it("is asked from its new row only, in a database that still holds the old one", async () => {
+    const child = await makeChild(7);
+    const form = "j-g7-frac-of-check";
+    const now = await db.diagnosticItem.findMany({
+      where: { generatorKey: form },
+      include: { skill: { select: { topicId: true } } },
+    });
+    expect(now.map((i) => i.category)).toEqual(["application"]);
+    // What a database filled before the move still holds.
+    const { skillId, objectiveId, use } = now[0];
+    const old = await db.diagnosticItem.create({
+      data: { skillId, objectiveId, use, category: "procedural", generatorKey: form, params: {} },
+    });
+    try {
+      const content = await topicContent(db, learnerOf(child), now[0].skill.topicId, true);
+      const served = content!.skills.flatMap((s) => s.items).filter((i) => i.generatorKey === form);
+      expect(served.map((i) => i.id)).toEqual([now[0].id]);
+    } finally {
+      await db.diagnosticItem.delete({ where: { id: old.id } });
+    }
+  });
+  it("matches the journey files: the category a kind left is not the one it has", () => {
+    const forms = JOURNEYS.flatMap((j) => j.file.forms);
+    for (const [id, left] of Object.entries(MOVED_FROM)) {
+      const form = forms.find((f) => f.id === id);
+      expect(form, id).toBeDefined();
+      expect(form!.category, id).not.toBe(left);
+    }
+  });
+});
 
 describe("answering a check-up", () => {
   it("shows no marks, records 'not sure', and gives XP for finishing", async () => {

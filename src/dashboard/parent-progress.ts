@@ -115,6 +115,8 @@ export type ParentItem = {
   steps?: true;
   /** The name in the school plan, where `title` is a friendlier one (small print). */
   official?: string | null;
+  /** The topic a single skill belongs to; absent where the item is the topic itself. */
+  topicId?: string;
 };
 export type ParentSubject = {
   code: string;
@@ -537,12 +539,16 @@ export async function parentProgress(
       id: x.id,
       title: x.skill || x.taught ? skillName((x.skill ?? x.taught)!) : topicName(x.topicId),
       ...(!x.skill && !x.taught && { official: official.get(x.topicId) ?? null }),
+      ...(x.id !== x.topicId && { topicId: x.topicId }),
       group: x.needsTeaching ? ("needs" as const) : x.state,
-      ...(x.skill?.understanding.laterCheck?.passed === false && {
-        notYetLater: x.skill.understanding.laterCheck.day,
-      }),
+      // Shown alone and remembered in the teaching sittings since: the Brain's flags are older.
+      ...(x.skill?.understanding.laterCheck?.passed === false &&
+        !x.fromTeaching && {
+          notYetLater: x.skill.understanding.laterCheck.day,
+        }),
       ...(x.skill && { steps: true as const }),
       ...(x.skill &&
+        !x.fromTeaching &&
         slippedSince(x.skill.understanding) && {
           slippedSince: slippedSince(x.skill.understanding)!,
         }),

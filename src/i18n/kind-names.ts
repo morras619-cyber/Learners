@@ -70,6 +70,12 @@ const en: Record<string, string> = {
   "round-off": "rounding off",
   tally: "tally marks",
   "time-24h": "24-hour time",
+  "compare-measures": "comparing measurements",
+  "flow-diagram": "flow diagrams",
+  "name-lines": "names of lines",
+  "data-summary": "mean, median, mode and range",
+  volume: "volume",
+  "surface-area": "surface area",
   // Hand-written questions (src/practice/words/kinds.ts)
   "gap-word": "the missing word",
   "gap-who": "is, are and other small words",
@@ -127,6 +133,12 @@ const en: Record<string, string> = {
   "adj-form": "forms of describing words",
 };
 const af: Record<string, string> = {
+  "compare-measures": "mates vergelyk",
+  "flow-diagram": "vloeidiagramme",
+  "name-lines": "name van lyne",
+  "data-summary": "gemiddelde, mediaan, modus, omvang",
+  volume: "volume",
+  "surface-area": "buiteoppervlakte",
   "time-24h": "24-uur-tyd",
   add: "optel",
   subtract: "aftrek",

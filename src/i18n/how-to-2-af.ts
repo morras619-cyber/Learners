@@ -531,7 +531,7 @@ export const howTo2Af: HowTo2Messages = {
     join: (way, sum) => `${way}. Tel dus bymekaar: ${sum}.`,
     up: (sum) => `Die prys styg. Tel dit dus by die ou prys: ${sum}.`,
     down: (sum) => `Die prys daal. Trek dit dus van die ou prys af: ${sum}.`,
-    yoursOf: "Nou jou vraag. Wat is 100%? Watter maklike persentasie kan jy eerste uitwerk?",
+    yoursOf: "Nou jy. Wat is 100%? Watter maklike persentasie kan jy eerste uitwerk?",
     parts: (p, n, d) => `${p}% is ${p} uit elke 100. Dit is ${n} uit elke ${d}.`,
     cut: (d, sum) => `Verdeel die bedrag dus in ${d} gelyke dele. Een deel: ${sum}.`,
     take: (n, sum) => `Ons soek ${n} van daardie dele: ${sum}.`,
@@ -544,7 +544,7 @@ export const howTo2Af: HowTo2Messages = {
       "Nou jou prys. Verdeel dit in gelyke dele. Watter dele kom by of gaan weg? Tel by, of trek af.",
     yoursPrice:
       "Nou jou prys. Werk eers 'n maklike persentasie uit. Styg die prys? Tel by. Daal dit? Trek af.",
-    yoursParts: "Nou jou vraag. Hoeveel uit 100? Maak dit 'n eenvoudiger breuk.",
+    yoursParts: "Nou jy. Hoeveel uit 100? Maak dit 'n eenvoudiger breuk.",
   },
   minutes: {
     meet: (a, hour, n) =>

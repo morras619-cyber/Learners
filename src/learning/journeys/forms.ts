@@ -28,6 +28,7 @@ import { formatNumber as f, pick, type Rng } from "@/practice/numbers";
 import { generateQuestion, isTemplateKey, TEMPLATES } from "@/practice/templates";
 import { RAW_JOURNEYS } from "./files";
 
+type Story = { en: string; af: string; op?: "+" | "−" };
 type Options = {
   picture?: "plain" | "none";
   only?:
@@ -39,8 +40,9 @@ type Options = {
     | "two-or-more-groups"
     | "past-99"
     | "change-prices"
-    | "ten-or-more-groups";
-  story?: { en: string; af: string }[];
+    | "ten-or-more-groups"
+    | "five-digits";
+  story?: Story[];
   worked?: "break-second" | "steps" | "percent-change" | "inverse" | "percent-of" | "add-prices";
 };
 type RawForm = Options & {
@@ -111,6 +113,18 @@ function calcOf(prompt: string): { a: number; op: string; b: number } | null {
 const numbersIn = (t: string) =>
   (t.replace(/\u00a0/g, " ").match(/\d{1,3}(?: \d{3})+(?!\d)|\d+/g) ?? []).map(num);
 
+/** "What is 50% of 668?" names the percentage first; "A price of R668 goes down by 50%" the
+ * amount: only the second is a change (never told apart by the numbers: 10% of 10, 50% of 50). */
+const percentFirst = (prompt: string) => /^\D*\d+%/.test(prompt);
+
+/** The sum at the end of a worked step: "... number sentence: 859 323 − 92 516 = 766 807." */
+function sumOf(step: string): { x: number; op: string; y: number } | null {
+  const c = /(\d{1,3}(?: \d{3})*) ([+−]) (\d{1,3}(?: \d{3})*) = [\d ]+\.?$/.exec(
+    step.replace(/\u00a0/g, " "),
+  );
+  return c ? { x: num(c[1]), op: c[2], y: num(c[3]) } : null;
+}
+
 /** Whether a question passes the file's "only" option and the singular rule (B2). */
 function wanted(template: string, q: Generated, only: Options["only"]): boolean {
   if (template === "word-problem" && numbersIn(q.prompt).includes(1)) return false;
@@ -120,11 +134,10 @@ function wanted(template: string, q: Generated, only: Options["only"]): boolean 
     if (!c) return false;
     return c.op === "+" ? (c.a % 10) + (c.b % 10) >= 10 : c.a % 10 < c.b % 10;
   }
-  if (only === "change") {
-    // "A price of R668 goes down by 50%" names the amount first; "What is 50% of 668?" the
-    // percentage first (as percentChange reads them).
-    const step = numbersIn(q.workedStep);
-    return numbersIn(q.prompt)[0] === step[1];
+  if (only === "change") return !percentFirst(q.prompt);
+  if (only === "five-digits") {
+    const c = sumOf(q.workedStep);
+    return !!c && c.x >= 10_000 && c.y >= 10_000;
   }
   if (only === "non-unit") {
     // "60 ÷ 4 = 15, and 15 × 3 = 45.": the last factor is the numerator.
@@ -209,38 +222,43 @@ export function inverseOf(q: Generated, af = false): string | null {
  * A percentage of an amount worked through a fraction or through 10% (review of batch 2, N3):
  *   "What is 25% of 8?"    -> "25% = 1/4. 8 ÷ 4 = 2."
  *   "What is 30% of 650?"  -> "10% of 650 is 65. 30% is 3 × 65 = 195."
- * Otherwise the template's own step (p/100 × n).
+ *   "What is 15% of 1 700?" -> "10% of 1 700 is 170. 5% is half of that, 85. 170 + 85 = 255."
+ *   "What is 40% of 805?" -> "40% = 2/5. 805 ÷ 5 = 161. 2 × 161 = 322."
+ * A percentage with a whole-number answer always has one of these ways.
  */
+function partOf(p: number, n: number, af: boolean): string {
+  const part = (p * n) / 100;
+  const ten = af ? `10% van ${f(n)} is ${f(n / 10)}.` : `10% of ${f(n)} is ${f(n / 10)}.`;
+  if (100 % p === 0 && n % (100 / p) === 0)
+    return `${p}% = 1/${100 / p}. ${f(n)} ÷ ${100 / p} = ${f(part)}.`;
+  if (p % 10 === 0 && n % 10 === 0) return `${ten} ${p}% is ${p / 10} × ${f(n / 10)} = ${f(part)}.`;
+  if (p === 15 && n % 20 === 0)
+    return `${ten} 5% is ${af ? "die helfte daarvan" : "half of that"}, ${f(n / 20)}. ${f(n / 10)} + ${f(n / 20)} = ${f(part)}.`;
+  let by = 100;
+  while (p % by || 100 % by) by--;
+  const [top, bottom] = [p / by, 100 / by];
+  return `${p}% = ${top}/${bottom}. ${f(n)} ÷ ${bottom} = ${f(n / bottom)}. ${top} × ${f(n / bottom)} = ${f(part)}.`;
+}
 export function percentOf(q: Generated, af = false): string {
   if (q.type !== "numeric") return q.workedStep;
   const m = /(\d+)% (?:of|van) R?(\d{1,3}(?: \d{3})*)/.exec(q.prompt.replace(/\u00a0/g, " "));
   if (!m) return q.workedStep;
   const [p, n] = [Number(m[1]), num(m[2])];
   if ((p * n) / 100 !== q.answer) return q.workedStep;
-  if (100 % p === 0 && n % (100 / p) === 0)
-    return `${p}% = 1/${100 / p}. ${f(n)} ÷ ${100 / p} = ${f(q.answer)}.`;
-  if (p % 10 === 0 && n % 10 === 0)
-    return af
-      ? `10% van ${f(n)} is ${f(n / 10)}. ${p}% is ${p / 10} × ${f(n / 10)} = ${f(q.answer)}.`
-      : `10% of ${f(n)} is ${f(n / 10)}. ${p}% is ${p / 10} × ${f(n / 10)} = ${f(q.answer)}.`;
-  return q.workedStep;
+  return partOf(p, n, af);
 }
 
 /**
- * A percentage increase or decrease worked to the end: the template's "25% of 8 is 2." then
- * "8 + 2 = 10." (or "8 − 2 = 6."), in numerals only, so in either language.
+ * A percentage increase or decrease worked to the end: how the part is found (partOf), then
+ * "8 + 2 = 10." (or "8 − 2 = 6.").
  */
-function percentChange(q: Generated): string {
-  if (q.type !== "numeric") return q.workedStep;
-  const [, amount, part] = numbersIn(q.workedStep);
+function percentChange(q: Generated, af: boolean): string {
+  if (q.type !== "numeric" || percentFirst(q.prompt)) return q.workedStep;
+  const [p, amount, part] = numbersIn(q.workedStep);
   if (amount === undefined || part === undefined) return q.workedStep;
-  // "What is 50% of 668?" names the percentage first; "A price of R668 goes down by 50%" the
-  // amount first: only the second is a change, worked to the new price.
-  if (numbersIn(q.prompt)[0] !== amount) return q.workedStep;
-  if (q.answer === amount + part)
-    return `${q.workedStep} ${f(amount)} + ${f(part)} = ${f(q.answer)}.`;
-  if (q.answer === amount - part)
-    return `${q.workedStep} ${f(amount)} − ${f(part)} = ${f(q.answer)}.`;
+  const found = partOf(p, amount, af);
+  if (q.answer === amount + part) return `${found} ${f(amount)} + ${f(part)} = ${f(q.answer)}.`;
+  if (q.answer === amount - part) return `${found} ${f(amount)} − ${f(part)} = ${f(q.answer)}.`;
   return q.workedStep;
 }
 
@@ -252,10 +270,13 @@ function stepsOf(q: Generated): string | null {
   return facts.steps.map((t) => (t.show ? `${t.say} ${t.show}` : t.say)).join(" ");
 }
 
-/** "What is 3/4 of 20?", or a change question, as a story of the file: only the numbers are
- * filled in. */
-function told(prompt: string, story: { en: string; af: string }, af: boolean): string {
+/** "What is 3/4 of 20?", a change question or a sum, as a story of the file: only the numbers
+ * are filled in. */
+function told({ prompt, workedStep }: Generated, rng: Rng, stories: Story[], af: boolean): string {
+  const sum = stories[0].op ? sumOf(workedStep) : null;
+  const story = pick(rng, sum ? stories.filter((s) => s.op === sum.op) : stories);
   const words = af ? story.af : story.en;
+  if (sum) return words.replace("{x}", f(sum.x)).replace("{y}", f(sum.y));
   if (words.includes("{a}")) {
     const [a, b, p] = numbersIn(prompt);
     return words.replace("{a}", f(a)).replace("{b}", f(b)).replace("{p}", f(p));
@@ -312,7 +333,7 @@ export function templateQuestion(
         : form.worked === "steps"
           ? (stepsOf(q) ?? q.workedStep)
           : form.worked === "percent-change"
-            ? percentChange(q)
+            ? percentChange(q, af)
             : form.worked === "inverse"
               ? (inverseOf(q, af) ?? q.workedStep)
               : form.worked === "percent-of"
@@ -328,7 +349,7 @@ export function templateQuestion(
         throw new Error(`${form.id}: a typed answer must be a whole number (${q.answer})`);
       return {
         type: "numeric",
-        prompt: form.story ? told(q.prompt, pick(rng, form.story), af) : q.prompt,
+        prompt: form.story ? told(q, rng, form.story, af) : q.prompt,
         answer: String(q.answer),
         wrong: {},
         hint,

@@ -153,10 +153,13 @@ export const whyAf: WhyMessages = {
     n === 1
       ? "Daar is net 1 manier om dit te vou sodat die helftes presies pas."
       : `Daar is ${n} maniere om dit te vou sodat die helftes presies pas.`,
-  foldBoth: "Vou links op regs. Vou dan bo op onder: 2. Vou dit van hoek tot hoek: nog 2.",
-  foldFlat: "Vou links op regs. Vou dan bo op onder. Van hoek tot hoek pas die helftes nie.",
+  foldBoth:
+    "Vou van die middel van 'n sy tot die middel van die sy oorkant: 2 maniere. Vou van hoek tot hoek: nog 2.",
+  foldFlat:
+    "Vou van die middel van 'n sy tot die middel van die sy oorkant, op albei maniere. Van hoek tot hoek pas die helftes nie.",
   foldCorners: "Vou dit van hoek tot hoek, op albei maniere.",
-  foldTop: "Vou dit van die boonste punt reguit af, sodat links op regs val.",
+  foldTip: "Vou van die hoek tussen die twee gelyke sye tot by die middel van die derde sy.",
+  foldKite: "Vou van die hoek tussen die twee kort sye tot by die hoek tussen die twee lang sye.",
   foldOdd: (n) => `Vou van elke hoek tot by die middel van die sy oorkant. Daar is ${n} hoeke.`,
   foldEven: (half, sum) =>
     `Vou van hoek tot oorstaande hoek: ${half}. Vou van die middel van 'n sy tot die middel van die sy oorkant: ${half}. ${sum}.`,
@@ -459,8 +462,9 @@ export const whyAf: WhyMessages = {
         : `${x} hou dus meer.`,
   moved: {
     translation: "Dit wys nog na dieselfde kant. Dit het net geskuif: 'n translasie.",
-    reflection: "Links en regs het omgeruil, soos in 'n spieël. Dit het omgeslaan: 'n refleksie.",
-    rotation: "Dit lê nou skuins, maar dit is nie 'n spieëlbeeld nie. Dit het gedraai: 'n rotasie.",
+    reflection: "Dit is andersom, soos 'n prentjie in 'n spieël. Dit het omgeslaan: 'n refleksie.",
+    rotation:
+      "Dit wys nou na 'n ander kant, maar dit is nie 'n spieëlbeeld nie. Dit het gedraai: 'n rotasie.",
   },
   balance: (k, n, sum) =>
     `Albei kante weeg ewe veel: ${k} bokse is so swaar soos ${n} albasters. Verdeel die albasters gelykop tussen die bokse: ${sum}.`,
@@ -498,7 +502,7 @@ export const whyAf: WhyMessages = {
       "Priemgetal: presies twee faktore, 1 en homself. Saamgestelde getal: meer as twee faktore.",
   },
   yours: {
-    both: "Nou joune. Watter een van die twee is dit? Sê hoekom.",
+    both: "Nou jy. Watter een van die twee is dit? Sê hoekom.",
     "+": "Nou jou som. Doen dieselfde stappe. Kontroleer: trek een getal af. Bly die ander een oor?",
     "−": "Nou jou som. Doen dieselfde stappe. Kontroleer: tel terug by. Kry jy die eerste getal?",
     "×": "Nou jou som. Doen dieselfde stappe. Kontroleer: rond die getalle af. Is jou antwoord naby?",

@@ -134,7 +134,7 @@ export const howToAf: HowToMessages = {
       `Maak ${n} met stokkies: ${count(t, "tien", "tiene")} en ${count(o, "een", "ene")}.`,
     notEnough: (need, have) =>
       `Ons moet ${need} ${need === "1" ? "een" : "ene"} wegneem. Daar is ${have === "0" ? "geen ene nie" : `net ${have}`}.`,
-    opened: (t, o) => `Maak een tien los: nou ${count(t, "tien", "tiene")} en ${o} ene.`,
+    opened: (t, o, x) => `Maak een tien los. Steeds ${x}: ${count(t, "tien", "tiene")}, ${o} ene.`,
     enoughOnes: (s) => `Begin by die ene. Daar is genoeg: ${s}.`,
     noTens: "Te min ene, en geen tiene nie. Maak honderd los.",
     openHundred: (need, have, now) => `Net ${have}. Ons soek ${need}. Maak 1 honderd los: ${now}.`,

@@ -56,7 +56,7 @@ export const parentEn = {
     children: "Your children",
     noChildren: "No children added yet.",
     progress: "Progress",
-    locked: "Locked (too many wrong PINs). Open Progress to set a new PIN.",
+    locked: "Closed for a while after too many wrong PINs. You can open it now under Progress.",
     lastActive: "Last active",
     notYet: "Has not practised yet",
     sessions: "Sessions this week",
@@ -123,9 +123,6 @@ export const parentEn = {
     and: " and ",
     artsNotChosen: "not chosen yet (all four shown).",
     chooseTwo: "Choose two",
-    lockedBefore: (n: string) => `${n}'s profile is locked after too many wrong PINs.`,
-    newPin: "Set a new PIN",
-    lockedAfter: "to unlock it now, or wait 15 minutes.",
     checkups: "Check-ups",
     checkupsHow:
       "Short check-ups that look for which part of a topic is hard, and why. Labels only appear once there is enough evidence.",

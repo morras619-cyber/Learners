@@ -157,7 +157,9 @@ export const howToEn = {
       `Make ${n} with sticks: ${count(t, "ten", "tens")} and ${count(o, "one", "ones")}.`,
     notEnough: (need: S, have: S) =>
       `We must take away ${need} ${need === "1" ? "one" : "ones"}. There ${have === "0" ? "are none" : have === "1" ? "is only 1" : `are only ${have}`}.`,
-    opened: (t: number, o: number) => `Open one ten: now ${count(t, "ten", "tens")} and ${o} ones.`,
+    /** The number does not change: that is why a ten may be opened. */
+    opened: (t: number, o: number, x: S) =>
+      `Open one ten. Still ${x}: ${count(t, "ten", "tens")} and ${o} ones.`,
     enoughOnes: (s: S) => `Start with the ones. There are enough: ${s}.`,
     noTens: "Too few ones, and no tens. Open one hundred.",
     openHundred: (need: S, have: S, now: S) =>

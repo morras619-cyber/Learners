@@ -1,6 +1,6 @@
 // LE8.01, LE8.25, LE8.33: the parent area on the phone. The screens are the website's dashboard
-// for a phone and a tablet, in two languages; there is no way in for a real parent yet (D2), so
-// they open only in a preview build, with a made-up family.
+// for a phone and a tablet, in two languages. No store build contains them. The
+// sign-in that opens them in a preview build has its own tests: parentSignIn.test.cjs.
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -21,6 +21,8 @@ const FILES = [
   "parentView.cjs",
   "parentWords.cjs",
 ];
+/** The sign-in (#83, parentSignIn.test.cjs): the one other file that opens the parent area. */
+const SIGN_IN = ["ParentSignIn.js", "parentApi.cjs", "parentSignInWords.cjs"];
 const [neo, lwazi, zanele] = SAMPLE_CHILDREN;
 /** Parent wording rules, in both languages (as the website's parent-progress.db.test.ts). */
 const FORBIDDEN =
@@ -38,7 +40,7 @@ const open = (props = {}) =>
 
 // ─── No way in ───
 
-test("only the preview app opens the parent area, and only with the made-up family", () => {
+test("only the preview app opens the parent area", () => {
   // App.js opens the preview launcher only with the preview tools on; only the launcher opens this.
   assert.match(
     read("App.js"),
@@ -48,7 +50,7 @@ test("only the preview app opens the parent area, and only with the made-up fami
   assert.match(launcher, /import ParentAreaPreview from "\.\/ParentAreaPreview";/);
   const others = fs
     .readdirSync(dir)
-    .filter((f) => /\.(js|cjs)$/.test(f) && !FILES.includes(f) && f !== "DiaryPreviewLauncher.js");
+    .filter((f) => /\.(js|cjs)$/.test(f) && !FILES.includes(f) && !SIGN_IN.includes(f) && f !== "DiaryPreviewLauncher.js");
   for (const f of others)
     assert.doesNotMatch(
       read(f),
@@ -74,10 +76,10 @@ test("nothing a store build starts from reaches the parent area", () => {
   };
   walk("StoreApp.js");
   assert.ok(seen.has("LiveLearner.js"), "the walk finds the live app");
-  for (const f of FILES) assert.ok(!seen.has(f), f);
+  for (const f of [...FILES, ...SIGN_IN]) assert.ok(!seen.has(f), f);
   // The scan of the finished store bundle refuses them too.
   const { DEV_ONLY } = require("../../scripts/review/store-bundle-scan.cjs");
-  for (const f of FILES) assert.ok(DEV_ONLY.includes(f), f);
+  for (const f of [...FILES, ...SIGN_IN]) assert.ok(DEV_ONLY.includes(f), f);
 });
 
 test("the parent area holds no sign-in, no token, no storage and no address", () => {

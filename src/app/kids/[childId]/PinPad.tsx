@@ -1,8 +1,10 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { useRouter } from "next/navigation";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import type { PinState } from "../actions";
 import { messagesFor } from "@/i18n";
+import { pinWords } from "@/i18n/pin-words";
 import { Backspace } from "@/components/kids/icons";
 import { PreviewError } from "@/components/PreviewErrorBox";
 import sk from "@/components/sketch/sketch.module.css";
@@ -12,16 +14,36 @@ const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "back", "0"] as const
 export function PinPad({
   action,
   language,
+  closedMinutes = null,
   sketch = false,
 }: {
   action: (prev: PinState, form: FormData) => Promise<PinState>;
   language: string;
+  /** Closed after wrong PINs: the minutes left, by the server's clock. Null: open. */
+  closedMinutes?: number | null;
   /** The Sketchbook look (intelligent homepage switch); behaviour is the same. */
   sketch?: boolean;
 }) {
   const t = messagesFor(language).kids;
   const [state, dispatch, pending] = useActionState(action, undefined);
   const [digits, setDigits] = useState("");
+
+  const w = pinWords(language);
+  const router = useRouter();
+  const closed = closedMinutes !== null;
+  // While closed the page asks the server once a minute, so it opens by itself when the time is
+  // over or a parent opened it. The clock of the phone or computer plays no part.
+  useEffect(() => {
+    if (!closed) return;
+    const timer = setInterval(() => router.refresh(), 60_000);
+    return () => clearInterval(timer);
+  }, [closed, router]);
+  function say() {
+    if (pending) return "";
+    if (closed) return w.child.closed(w.time(closedMinutes));
+    if (!state?.message) return "";
+    return state.message === "lastTry" ? w.child.lastTry : t[state.message];
+  }
 
   function press(key: (typeof KEYS)[number]) {
     if (pending) return;
@@ -51,8 +73,11 @@ export function PinPad({
           />
         ))}
       </div>
-      <p className="min-h-8 text-xl font-semibold text-red-800" role="alert">
-        {pending || !state?.message ? "" : t[state.message]}
+      <p
+        className={`min-h-8 max-w-xs text-center text-xl font-semibold ${closed ? "" : "text-red-800"}`}
+        role="alert"
+      >
+        {say()}
       </p>
       {state?.previewError && <PreviewError text={state.previewError} />}
       <div className="grid w-full max-w-xs grid-cols-3 gap-3">
@@ -61,7 +86,7 @@ export function PinPad({
             key={k}
             type="button"
             onClick={() => press(k)}
-            disabled={pending || (state?.locked ?? false)}
+            disabled={pending || closed}
             aria-label={k === "back" ? t.deleteKey : k}
             className={
               sketch

@@ -7,13 +7,14 @@
  *   back where its answers came straight after teaching it cannot see (src/evidence/as-worded.ts);
  * - every other topic: the approved progress rules (mastery), from the child's own answers to
  *   questions new to them, not straight after teaching (src/evidence/child.ts);
- * - a skill outside those fractions that Wraggies teaches step by step: the teaching journey's own
- *   outcome (sitting.ts finishedWord), so weeks of lessons never read "nothing to show yet".
+ * - a skill that Wraggies teaches step by step: the teaching journey's own outcome (sitting.ts
+ *   finishedWord), so weeks of lessons never read "nothing to show yet". In Grade 6 fractions the
+ *   Brain cannot see those sittings: there the outcome counts only when it is "alone" and still
+ *   stands, so one skill never has two statuses (question 580, FD-0110).
  * "On my own" is said only when EVERY part of the topic that can be practised is there.
  * Read-only, and only this child's records.
  */
 import { learnerOptions, subjectsForGrade, topicsForSubject } from "@/curriculum/browse";
-import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { asWorded } from "@/evidence/as-worded";
 import {
@@ -26,12 +27,10 @@ import {
 } from "@/evidence/child";
 import type { OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
-import { finishedWord } from "@/learning/engine/sitting";
-import { historyOf, QUESTIONS_CHANGED } from "@/learning/engine/store";
-import { getConfig } from "@/lib/config";
 import { brainsOf, needsTeaching, skillState, type ProgressState } from "./brain-states";
 import { WEAK } from "./mastery";
 import { practiceQuestionWhere } from "./session";
+import { aloneByTeaching, taughtSkills, type TaughtSkill } from "./taught-skills";
 
 export type { ProgressState };
 export type ProgressItem = { id: string; topicId: string; title: string; state: ProgressState };
@@ -46,15 +45,10 @@ export type LearningItem = ProgressItem & {
   needsTeaching: boolean;
   /** Grade 6 fractions: the Brain's own conclusions on this skill. */
   skill: FractionsSkillBrain | null;
+  /** "Alone" by the teaching sittings, which the Brain does not see: its own flags are older. */
+  fromTeaching?: true;
   /** Elsewhere: the skill a teaching journey is about, when the item is that skill. */
   taught: TaughtSkill["skill"] | null;
-};
-type TaughtSkill = {
-  skill: { id: string; code: string; name: string; childName: string; childNameAf: string };
-  topicId: string;
-  state: "alone" | "learning";
-  needsTeaching: boolean;
-  draft: boolean;
 };
 export type LearningSubject = {
   code: string;
@@ -145,16 +139,19 @@ export async function learningProgress(
           : [];
       });
       if (skills.length > 0) {
-        for (const { name, s, state } of skills)
+        for (const { name, s, state } of skills) {
+          const known = state !== "alone" && aloneByTeaching(s, taught);
           items.push({
             id: s.skillId,
             topicId: topic.id,
             title: name,
-            state,
-            needsTeaching: needsTeaching(s, state),
+            state: known ? "alone" : state,
+            needsTeaching: !known && needsTeaching(s, state),
+            ...(known && { fromTeaching: true as const }),
             skill: s,
             taught: null,
           });
+        }
         continue;
       }
       const lessons = taught.filter((x) => x.topicId === topic.id);
@@ -190,83 +187,4 @@ export async function learningProgress(
     out.push({ code: l.subject.code, name: l.subject.name, items, topicIds });
   }
   return { subjects: out, showsDraft };
-}
-
-/**
- * The skills in these topics that Wraggies has taught this child step by step, each with what its
- * journeys themselves say (nothing is worked out again): "alone" only when every one ended with the
- * child still knowing it at the later check, and no check-up answer on it was wrong since (OQ447).
- * A grown-up is asked for until newer teaching began, or ended with a result of its own. Lessons
- * whose questions were changed afterwards still happened: that skill is being learned.
- */
-async function taughtSkills(
-  db: Db,
-  childId: string,
-  topicIds: string[],
-  allowDraftContent: boolean,
-): Promise<TaughtSkill[]> {
-  if (!getConfig().teachingEngine) return [];
-  const rows = await db.skillJourney.findMany({
-    where: {
-      learnerProfileId: childId,
-      skill: { topicId: { in: topicIds }, status: { in: visibleStatuses(allowDraftContent) } },
-    },
-    orderBy: [{ skill: { sortOrder: "asc" } }, { episode: "desc" }],
-    include: {
-      skill: {
-        select: {
-          id: true,
-          code: true,
-          name: true,
-          childName: true,
-          childNameAf: true,
-          topicId: true,
-          status: true,
-        },
-      },
-    },
-  });
-  const missed = await db.attempt.findMany({
-    where: {
-      learnerProfileId: childId,
-      skillId: { in: [...new Set(rows.map((r) => r.skillId))] },
-      isCorrect: false,
-      practiceSession: { kind: { not: "journey" } },
-    },
-    select: { skillId: true, answeredAt: true },
-  });
-  const out: TaughtSkill[] = [];
-  for (const id of new Set(rows.map((r) => r.skillId))) {
-    const all = rows.filter((r) => r.skillId === id);
-    // The newest journey of each kind (its focus); the rows are newest first. One closed because its
-    // questions changed ended with nothing said.
-    const ends = all
-      .filter((r, i) => all.findIndex((x) => x.focus === r.focus) === i)
-      .map((r) => {
-        const outcome = r.closedReason === QUESTIONS_CHANGED ? null : historyOf(r)?.outcome;
-        const word = !outcome ? null : !r.open || outcome.referred ? finishedWord(outcome) : null;
-        return { open: !!r.open, started: +r.startedOn, ended: +(r.finishedAt ?? 0), word };
-      });
-    const last = Math.max(...ends.map((e) => e.ended));
-    const askedAt = ends.flatMap((e) =>
-      e.word === "grown-up" ? [e.open ? Infinity : e.ended] : [],
-    );
-    const asked = askedAt.length > 0 ? Math.max(...askedAt) : null;
-    // Newer teaching than the request, begun or ended with a result of its own.
-    const since = ends.some((e) =>
-      e.open ? e.started > asked! : e.word && e.word !== "grown-up" && e.ended > asked!,
-    );
-    const { topicId, status, ...skill } = all[0].skill;
-    const alone =
-      ends.every((e) => e.word === "alone") &&
-      !missed.some((m) => m.skillId === id && +m.answeredAt > last);
-    out.push({
-      skill,
-      topicId,
-      state: alone ? "alone" : "learning",
-      needsTeaching: asked !== null && !since,
-      draft: status !== "approved",
-    });
-  }
-  return out;
 }

@@ -3,7 +3,7 @@
  * triangles, circles, lines, symmetry, transformations and position.
  */
 import { z } from "zod";
-import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
+import { formatNumber as f, pick, randomInt, shuffle, type Rng } from "../numbers";
 import { choicesWith, define } from "../template-kit";
 import {
   CIRCLE_PARTS,
@@ -14,6 +14,7 @@ import {
   type ShapeName,
   type SolidName,
 } from "../visuals";
+import { MOVE_LOOKS, turnsOf, type ShapeLook } from "../shape-points";
 import { firstPart, step } from "./kit";
 
 const shapeList = z.array(z.enum(SHAPES)).min(2);
@@ -41,6 +42,29 @@ const SIDES: Record<ShapeName, number> = {
   scaleneTriangle: 3,
   rightTriangle: 3,
 };
+
+/**
+ * How the shape is drawn this time. CAPS asks for other sizes, other positions and triangles and
+ * rectangles that are shaped differently (Foundation Phase Mathematics, pp. 158, 279, 374). The
+ * first level keeps the shape upright.
+ */
+function lookOf(rng: Rng, shape: ShapeName, upright?: boolean): ShapeLook {
+  const look: ShapeLook = {};
+  const turn = upright ? 0 : pick(rng, turnsOf(shape));
+  if (turn) look.turn = turn;
+  if (rng() < 0.4) look.small = true;
+  if (shape === "triangle") {
+    const like = pick(rng, [
+      undefined,
+      "scaleneTriangle",
+      "isoscelesTriangle",
+      "rightTriangle",
+    ] as const);
+    if (like) look.like = like;
+  }
+  if (shape === "rectangle" && rng() < 0.5) look.thin = true;
+  return look;
+}
 
 /** Lines of symmetry of the shapes as we draw them (regular polygons for the plain names). */
 const SYMMETRY: Partial<Record<ShapeName, number>> = {
@@ -73,11 +97,12 @@ export const SHAPE_TEMPLATES = {
   "name-shape": define({
     type: "multiple_choice",
     description: "Name the flat (2-D) shape in the picture.",
-    params: z.object({ shapes: shapeList }),
+    params: z.object({ shapes: shapeList, upright: z.boolean().optional() }),
     easier: (p, level) => ({
       shapes: p.shapes.slice(0, Math.max(2, Math.ceil((p.shapes.length * level) / 3))),
+      ...(level === 1 && { upright: true }),
     }),
-    generate: ({ shapes }, rng, m) => {
+    generate: ({ shapes, upright }, rng, m) => {
       const shape = pick(rng, shapes);
       const answer = m.mq.shapeName[shape];
       return {
@@ -89,7 +114,7 @@ export const SHAPE_TEMPLATES = {
           shapes.map((s) => m.mq.shapeName[s]),
         ),
         answer,
-        visual: { kind: "shape", shape },
+        visual: { kind: "shape", shape, ...lookOf(rng, shape, upright) },
         workedStep: m.mq.shapeStep(answer, f(SIDES[shape])),
         facts: {
           kind: "steps",
@@ -102,8 +127,13 @@ export const SHAPE_TEMPLATES = {
   "count-sides": define({
     type: "numeric",
     description: "How many sides (or corners) does the shape have?",
-    params: z.object({ shapes: shapeList, ask: z.array(z.enum(["sides", "corners"])).min(1) }),
-    generate: ({ shapes, ask }, rng, m) => {
+    params: z.object({
+      shapes: shapeList,
+      ask: z.array(z.enum(["sides", "corners"])).min(1),
+      upright: z.boolean().optional(),
+    }),
+    easier: (p, level) => ({ ...p, ...(level === 1 && { upright: true }) }),
+    generate: ({ shapes, ask, upright }, rng, m) => {
       const usable = shapes.filter((s) => s !== "circle");
       const shape = pick(rng, usable.length ? usable : ["triangle" as const]);
       const what = pick(rng, ask);
@@ -111,7 +141,7 @@ export const SHAPE_TEMPLATES = {
         type: "numeric",
         prompt: what === "sides" ? m.mq.howManySides : m.mq.howManyCorners,
         answer: SIDES[shape],
-        visual: { kind: "shape", shape },
+        visual: { kind: "shape", shape, ...lookOf(rng, shape, upright) },
         workedStep: m.mq.shapeStep(m.mq.shapeName[shape], f(SIDES[shape])),
         facts: {
           kind: "steps",
@@ -127,8 +157,9 @@ export const SHAPE_TEMPLATES = {
   symmetry: define({
     type: "numeric",
     description: "How many lines of symmetry does the shape have?",
-    params: z.object({ shapes: shapeList }),
-    generate: ({ shapes }, rng, m) => {
+    params: z.object({ shapes: shapeList, upright: z.boolean().optional() }),
+    easier: (p, level) => ({ ...p, ...(level === 1 && { upright: true }) }),
+    generate: ({ shapes, upright }, rng, m) => {
       const known = shapes.filter((s) => SYMMETRY[s] !== undefined);
       const shape = pick(rng, known.length ? known : ["square" as const]);
       const n = SYMMETRY[shape] ?? 0;
@@ -136,7 +167,7 @@ export const SHAPE_TEMPLATES = {
         type: "numeric",
         prompt: m.mq.linesOfSymmetry,
         answer: n,
-        visual: { kind: "shape", shape },
+        visual: { kind: "shape", shape, ...lookOf(rng, shape, upright) },
         workedStep: m.mq.symmetryStep(m.mq.shapeName[shape], f(n)),
         facts: {
           kind: "steps",
@@ -418,6 +449,7 @@ export const SHAPE_TEMPLATES = {
     params: z.object({ parts: z.array(z.enum(CIRCLE_PARTS)).min(2) }),
     generate: ({ parts }, rng, m) => {
       const part = pick(rng, parts);
+      const turn = pick(rng, [0, 50, 100, 150]);
       const answer = m.mq.circlePart[part];
       return {
         type: "multiple_choice",
@@ -428,7 +460,11 @@ export const SHAPE_TEMPLATES = {
           parts.map((p) => m.mq.circlePart[p]),
         ),
         answer,
-        visual: { kind: "circle", part },
+        visual: {
+          kind: "circle",
+          part,
+          ...(turn && ["radius", "diameter", "chord"].includes(part) && { turn }),
+        },
         workedStep: m.mq.circlePartRule[part],
         facts: { kind: "steps", steps: [step(m.mq.circlePartRule[part])] },
       };
@@ -441,6 +477,7 @@ export const SHAPE_TEMPLATES = {
     params: z.object({ lines: z.array(z.enum(LINES)).min(2) }),
     generate: ({ lines }, rng, m) => {
       const l = pick(rng, lines);
+      const turn = pick(rng, [0, 30, 60, 90, 135]);
       const answer = m.mq.lineName[l];
       return {
         type: "multiple_choice",
@@ -451,7 +488,7 @@ export const SHAPE_TEMPLATES = {
           lines.map((x) => m.mq.lineName[x]),
         ),
         answer,
-        visual: { kind: "lines", lines: l },
+        visual: { kind: "lines", lines: l, ...(turn && { turn }) },
         workedStep: m.mq.lineRule[l],
         facts: { kind: "steps", steps: [step(m.mq.lineRule[l])] },
       };
@@ -464,12 +501,13 @@ export const SHAPE_TEMPLATES = {
     params: z.object({}),
     generate: (_, rng, m) => {
       const move = pick(rng, ["translation", "reflection", "rotation"] as const);
+      const look = randomInt(rng, 0, MOVE_LOOKS - 1);
       return {
         type: "multiple_choice",
         prompt: m.mq.whichMove,
         choices: [m.mq.moveName.translation, m.mq.moveName.reflection, m.mq.moveName.rotation],
         answer: m.mq.moveName[move],
-        visual: { kind: "transform", move },
+        visual: { kind: "transform", move, ...(look && { look }) },
         workedStep: m.mq.moveRule[move],
         facts: { kind: "steps", steps: [step(m.mq.moveRule[move])] },
       };

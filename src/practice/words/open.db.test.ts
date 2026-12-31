@@ -9,8 +9,10 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import type { Prisma } from "@/generated/prisma/client";
 import type { MarkKey, TapView } from "@/questions/formats";
 import { seededRng } from "../numbers";
-import { startPractice, submitAnswer, submitHelp } from "../session";
-import { openWordLesson, wordLessonOffered } from "./open";
+import { startPractice, submitAnswer, submitHelp, tapVariant } from "../session";
+import { MAPS } from "../subjects";
+import { ATTACHED } from "../subjects/attached";
+import { openWordLesson, subjectLessonsOf, wordLessonOffered, wordLessonsFor } from "./open";
 
 const db = testDb();
 type Item = { tap?: TapView; mark?: MarkKey };
@@ -185,5 +187,30 @@ describe("openWordLesson", () => {
   it("an Afrikaans language subject is taught in Afrikaans, whatever the child's app is in", async () => {
     const { child, id } = await wordRound("AFRFAL", 2, "en");
     expect(await openWordLesson(db, child.id, id, on)).toMatchObject({ language: "af" });
+  });
+
+  it("every question with a drawn lesson has it as the app stores and shows it, in both languages", async () => {
+    let found = 0;
+    for (const [id, use] of Object.entries(ATTACHED)) {
+      const q = await db.question.findFirstOrThrow({
+        where: { authoredKey: id },
+        include: { objective: { include: { topic: { include: { grade: true, subject: true } } } } },
+      });
+      const { grade, subject } = q.objective.topic;
+      for (const language of ["en", "af"] as const) {
+        const { tap, mark } = tapVariant(id, q.content, language, seededRng(found + 1));
+        const item = { authoredKey: id, tap, mark };
+        const lesson = wordLessonsFor(item, subject.code, grade.number)[0];
+        // The phone gets no maps; every other one is there, of its own kind.
+        if (!MAPS.includes(use.kind as (typeof MAPS)[number]))
+          expect(lesson?.kind, `${id} ${language}`).toBe(use.kind);
+        expect(
+          subjectLessonsOf(item, subject.code, grade.number).length,
+          `${id} ${language}`,
+        ).toBeGreaterThan(0);
+        found++;
+      }
+    }
+    expect(found).toBe(2 * Object.keys(ATTACHED).length);
   });
 });

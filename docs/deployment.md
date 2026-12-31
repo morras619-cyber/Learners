@@ -19,9 +19,10 @@ Hosting for **preview/test links only** while we build. No real family data goes
   Account", connected to the **Preview** environment only, prefix `DATABASE`, so the app gets
   `DATABASE_URL` and `DATABASE_URL_UNPOOLED`). It is outside South Africa, so **only made-up
   data** may be typed in. The demo parent, demo children and demo admin are added on every
-  build (see README "Demo family").
+  build (see README "Demo family"). They cannot log in on the hosted preview
+  (#113): use the test family there.
 - **Sign-up on preview links does not work yet:** it needs an email service to send
-  confirmation links. No email provider is chosen (cost decision). Use the demo accounts, or
+  confirmation links. No email provider is chosen (cost decision). Use the test family, or
   try sign-up locally with Mailpit.
 
 ## Before real users (decisions for the founder)

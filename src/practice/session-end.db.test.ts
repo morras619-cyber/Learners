@@ -152,7 +152,8 @@ describe("the end of a round", () => {
     const f = await child();
     const list = await topics();
     const before = new Date(Date.now() - 10 * 86_400_000);
-    for (const t of list) await round(f.learner, t.id, before);
+    // Three answers a topic: fewer objectives than the memory round asks, so it never fits in one.
+    for (const t of list) await round(f.learner, t.id, before, 3);
     const id = (await startMemory(db, f.learner, { subjectCode: "MATH" }, opts))!;
     await play(f.learner, id);
     const asked = await db.attempt.findMany({

@@ -11,7 +11,7 @@ const EN = {
     `${n} gets no practice tests: in Grades 1 to 3 the calendar offers a short check-up without marks instead.`,
 };
 const AF: typeof EN = {
-  review: "Gaan rustig oor al die onderwerpe",
+  review: "Gaan rustig weer deur al die onderwerpe",
   none: (n) =>
     `${n} kry nie oefentoetse nie: in Graad 1 tot 3 bied die kalender eerder ’n kort toetsie sonder punte aan.`,
 };

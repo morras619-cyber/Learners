@@ -57,6 +57,41 @@ export const SAY_EN = {
   pot: "A clay pot with a handle. The bottom is black. A piece is broken off the rim.",
   sign: (a: S, b: S) =>
     `A sign with two sides. ${a} stands on the side with a sun, ${b} on the side with a moon.`,
+  entry: (it: S, n: S) => `${it} ${n}`,
+  total: (n: S) => `, total ${n}`,
+  crossed: (it: S) => `Crossed out: ${it}.`,
+  bar: (n: S, list: S) =>
+    `A bar as long as the income, ${n}. Under it, from left to right: ${list}.`,
+  free: "Then comes an empty piece, up to the end of the income.",
+  lever: (load: S, effort: S) =>
+    `A plank. At one end a load of ${load}, at the other end ${effort}.`,
+  noEffort: (load: S) => `A plank. At one end a load of ${load}. At the other end goes the effort.`,
+  pivotAt: (a: number, b: number) =>
+    `The pivot is ${a} marks from the load and ${b} marks from the effort.`,
+  noPivot: "There is no pivot yet.",
+  up: "The load is up in the air.",
+  level: "The plank hangs level: it balances.",
+  swing: "Both ends turn around the pivot, like a see-saw.",
+  down: "The load is still on the ground.",
+  wentUp: (cm: S) => `The load went up ${cm}.`,
+  oneOf: (n: number, a: number, b: number) =>
+    `Lever ${n}: the pivot is ${a} marks from the load, ${b} from the effort.`,
+  tools: {
+    crowbar: "The tip is under the crate. The bar lies on a brick. A hand pushes the far end down.",
+    press: "The hinge is at one end, then comes the garlic, and hands press the far end.",
+    tongs: "The arms are joined at one end. Fingers press halfway. The meat is at the tips.",
+    broom: "One hand holds the top. The other hand is halfway down. The brush is at the bottom.",
+    suitcase:
+      "The wheels are at the bottom, then comes the suitcase, and the handle is at the top.",
+  },
+  stick: (list: S) => `A stick with three places. ${list}.`,
+  spot: (n: number, it: S) => `Place ${n}: ${it}`,
+  bare: "empty",
+  table: (list: S) => `Cards on the table: ${list}.`,
+  chain: (list: S) => `The chain: ${list}.`,
+  row: (list: S) => `In a row: ${list}.`,
+  gone: (x: S) => `Gone: ${x}.`,
+  sun: "The sun shines on the first one.",
 };
 export const SAY_AF: typeof SAY_EN = {
   item: AF.item,
@@ -106,4 +141,40 @@ export const SAY_AF: typeof SAY_EN = {
   pot: "'n Kleipot met 'n oor. Die boom is swart. 'n Stukkie van die rand is afgebreek.",
   sign: (a: S, b: S) =>
     `'n Bord met twee kante. ${a} staan aan die kant met 'n son, ${b} aan die kant met 'n maan.`,
+  entry: (it: S, n: S) => `${it} ${n}`,
+  total: (n: S) => `, totaal ${n}`,
+  crossed: (it: S) => `Doodgetrek: ${it}.`,
+  bar: (n: S, list: S) =>
+    `'n Balk so lank soos die inkomste, ${n}. Daaronder, van links na regs: ${list}.`,
+  free: "Dan kom 'n leë stuk, tot waar die inkomste eindig.",
+  lever: (load: S, effort: S) =>
+    `'n Plank. Aan een punt 'n las van ${load}, aan die ander punt ${effort}.`,
+  noEffort: (load: S) =>
+    `'n Plank. Aan een punt 'n las van ${load}. Aan die ander punt kom die krag.`,
+  pivotAt: (a: number, b: number) =>
+    `Die spil is ${a} merkies van die las en ${b} merkies van die krag.`,
+  noPivot: "Daar is nog geen spil nie.",
+  up: "Die las is in die lug.",
+  level: "Die plank hang gelyk: dit balanseer.",
+  swing: "Albei kante draai om die spil, soos 'n wipplank.",
+  down: "Die las is nog op die grond.",
+  wentUp: (cm: S) => `Die las het ${cm} gestyg.`,
+  oneOf: (n: number, a: number, b: number) =>
+    `Hefboom ${n}: die spil is ${a} merkies van die las, ${b} van die krag.`,
+  tools: {
+    crowbar:
+      "Die punt is onder die krat. Die staaf lê op 'n baksteen. 'n Hand druk die ver punt af.",
+    press: "Die skarnier is aan een punt, dan kom die knoffel, en hande druk die ver punt.",
+    tongs: "Die arms is aan een punt verbind. Vingers druk halfpad. Die vleis is by die punte.",
+    broom: "Een hand hou die bopunt vas. Die ander hand is halfpad af. Die borsel is onder.",
+    suitcase: "Die wiele is onder, dan kom die tas, en die handvatsel is bo.",
+  },
+  stick: (list: S) => `'n Stok met drie plekke. ${list}.`,
+  spot: (n: number, it: S) => `Plek ${n}: ${it}`,
+  bare: "leeg",
+  table: (list: S) => `Kaartjies op die tafel: ${list}.`,
+  chain: (list: S) => `Die ketting: ${list}.`,
+  row: (list: S) => `In 'n ry: ${list}.`,
+  gone: (x: S) => `Weg: ${x}.`,
+  sun: "Die son skyn op die eerste een.",
 };

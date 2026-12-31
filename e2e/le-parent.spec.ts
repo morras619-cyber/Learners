@@ -6,6 +6,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
+import { bigTargets } from "./a11y";
 import { freshVisitor, logIn, signUpConfirmedParent, uniqueEmail } from "./helpers";
 
 test.use({ baseURL: "http://localhost:3102", actionTimeout: 20_000 });
@@ -149,7 +150,15 @@ test("the main screens fit every size and open on a slow phone (LE9.26)", async 
   const CHILD = ["home", "calendar", "exams", "homework", "progress"];
   for (const [name, width, height] of SIZES) {
     await page.setViewportSize({ width, height });
-    for (const p of CHILD) await fits(`/kids/${p}`, name);
+    for (const p of CHILD) {
+      await fits(`/kids/${p}`, name);
+      // #32: and everything a child taps is big enough, also on the smallest phone.
+      await expect(page.locator("main :is(a, button)").filter({ visible: true })).not.toHaveCount(
+        0,
+      );
+      await page.waitForLoadState("networkidle");
+      await bigTargets(page, `${name} ${p}`);
+    }
   }
 
   // A cheap phone on slow data: four times slower, about 400 kbit/s. No time limit is claimed

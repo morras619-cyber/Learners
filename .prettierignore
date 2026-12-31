@@ -36,3 +36,9 @@ data/simulation/difficulty/records-r2.sha256
 
 # Astra G2 approved teaching compositions (7781c54): byte-exact, checksummed in SHA256SUMS; never reformat.
 /docs/design/intelligent-teaching/
+
+# Prerequisite checks (#39): the reviewers' original files stay byte-exact; a test checks their hashes.
+docs/review/prerequisites/originals/
+docs/review/prerequisites/links-ai-checked.json
+# Built by scripts/curriculum/build-prerequisite-review.ts; a test checks it matches the builder.
+docs/review/prerequisites/dispositions.json

@@ -38,6 +38,7 @@ import {
 import { markDx, type DxQuestion } from "@/diagnosis/generators";
 import {
   startOpenStep,
+  stepsWaitToday,
   withoutHeldLesson,
   type OpenPlan,
   onlyRepeats,
@@ -60,6 +61,7 @@ import { rewardsHidden, shownXp } from "@/lib/calm-rewards";
 import { getConfig } from "@/lib/config";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
+import { readsFor } from "@/lib/mobile-read-aloud";
 import fractionsFile from "../../data/diagnostics/grade6_fractions.json";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { childTopicName } from "@/lib/topic-name";
@@ -183,6 +185,8 @@ export async function childTopicSteps(
               : null;
   // Today's check-up is done: no button until tomorrow.
   // v4.5: at the daily question limit there is no check-up today either.
+  // #99: the steps wait too, also while a check-up is still open.
+  const limit = await stepsWaitToday(db, learner.id, now);
   const done = (d.checkups.doneToday || d.checkups.dailyLimit) && !d.checkups.unfinished;
   return {
     version: VERSION,
@@ -195,7 +199,7 @@ export async function childTopicSteps(
         : rests.resting && !done && { rests: restingMessagesFor(language).skipped }),
       unfinished: d.checkups.unfinished,
       // v4.5: enough questions for today: the phone offers nothing more here. Absent otherwise.
-      ...(d.checkups.dailyLimit && { dailyLimit: true as const }),
+      ...(limit && { dailyLimit: true as const }),
       firstTime: d.checkups.finished === 0 && !d.checkups.unfinished,
     },
     journeys: cards.map((c) => cardForPhone(c, language)),
@@ -560,6 +564,11 @@ export function lessonForPhone(
 ) {
   const m = messagesFor(lesson.english ? "en" : language);
   return {
+    ...readsFor(
+      lesson.english ? "en" : language,
+      lesson.steps.map((s) => s.text),
+      "lesson",
+    ),
     skillId: lesson.skillId,
     /**
      * The phone's hands-on fraction explorer (P0.1) belongs to the Grade 6 fractions lessons

@@ -4,12 +4,13 @@ import { Text, TextInput, Pressable, StyleSheet, ScrollView } from "react-native
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as SecureStore from "expo-secure-store";
 import MobileAccess from "./MobileAccess";
+import ParentSignIn from "./ParentSignIn";
 const { previewOrigin, previewFetch } = require("./previewTransport.cjs");
 const { createMobileApi } = require("./mobileApi.cjs");
 const { connectionDiagnostic } = require("./connectionDiagnostic.cjs");
 const KEY = "learners.preview.connection.v1";
 const options = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
-export default function PreviewConnection({ onClose }) {
+export default function PreviewConnection({ onClose, parents = false }) {
   const [config, C] = useState(null),
     [url, U] = useState(""),
     [key, K] = useState(""),
@@ -82,6 +83,8 @@ export default function PreviewConnection({ onClose }) {
       <Text style={s.label}>{label}</Text>
     </Pressable>
   );
+  if (config && parents)
+    return <ParentSignIn base={config.base} fetcher={fetcher} onClose={onClose} />;
   if (config) return <MobileAccess base={config.base} fetcher={fetcher} onClose={reset} />;
   return (
     <SafeAreaView style={s.safe}>

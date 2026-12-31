@@ -193,6 +193,7 @@ export default function DiaryPreviewLauncher({ onClose }) {
   const [connected, setConnected] = useState(false);
   const [pizza, setPizza] = useState(false);
   const [parentArea, setParentArea] = useState(false);
+  const [parents, setParents] = useState(false);
   const [selected, setSelected] = useState(null);
   const [poetrySubject, setPoetrySubject] = useState("featured");
   const [informationSubject, setInformationSubject] = useState("enghl");
@@ -201,6 +202,7 @@ export default function DiaryPreviewLauncher({ onClose }) {
   const [dramaSubject, setDramaSubject] = useState("enghl");
   if (pizza) return <PizzaShopPreview onClose={() => setPizza(false)} />;
   if (parentArea) return <ParentAreaPreview onClose={() => setParentArea(false)} />;
+  if (parents) return <PreviewConnection parents onClose={() => setParents(false)} />;
   if (connected) return <PreviewConnection onClose={() => setConnected(false)} />;
   if (selected?.dramaEntry) return <DramaSample key={selected.dramaEntry.passageId} entry={selected.dramaEntry} onClose={() => setSelected(null)} />;
   if (selected?.storyEntry) return <StorySample key={selected.storyEntry.passageId} entry={selected.storyEntry} onClose={() => setSelected(null)} />;
@@ -216,8 +218,10 @@ export default function DiaryPreviewLauncher({ onClose }) {
         <Text style={s.body}>Original offline game. Sample play only; no learner results or rewards are recorded by Wraggies.</Text>
         <Action label="Play Pizza Shop / Speel Pizzawinkel" onPress={() => setPizza(true)} />
         <Text style={s.title}>Parent area · sample family</Text>
-        <Text style={s.body}>What a parent will read. Made-up children only; there is no parent sign-in on the phone yet.</Text>
+        <Text style={s.body}>What a parent will read. Made-up children only.</Text>
         <Action label="Open the parent area / Maak die ouergedeelte oop" onPress={() => setParentArea(true)} />
+        <Text style={s.body}>Or with your test family, through the website's own sign-in. Works only where it is switched on.</Text>
+        <Action label="Parent sign-in / Ouer meld aan" onPress={() => setParents(true)} />
         <Text style={s.body}>Diary and poetry device check — no login required. Real curriculum samples, no account data or saved results.</Text>
         {[...fixtures].sort((a, b) => rank(a) - rank(b)).map((f) => {
           const e = entries.find((entry) => entry.source === f.source && entry.key === f.key);

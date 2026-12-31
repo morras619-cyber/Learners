@@ -126,7 +126,7 @@ const DEV_ONLY = [
   "learningPreview.cjs",
   "pizzaBridge.cjs",
   "pizzaShopPreviewPayload.json",
-  // The parent area (LE8.01): no way in until a parent's sign-in on the phone is decided (D2).
+  // The parent area (LE8.01): no way in until the parent's sign-in (#83) is reviewed and approved.
   "ParentArea.js",
   "ParentAreaPreview.js",
   "ParentParts.js",
@@ -134,6 +134,9 @@ const DEV_ONLY = [
   "parentSample.cjs",
   "parentView.cjs",
   "parentWords.cjs",
+  "ParentSignIn.js",
+  "parentApi.cjs",
+  "parentSignInWords.cjs",
 ];
 const DEV_ONLY_PATTERN = /PreviewFixtures\.json$/;
 // Text that exists only in development-only files (the sample learner's and family's ids).
