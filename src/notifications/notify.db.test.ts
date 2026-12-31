@@ -360,6 +360,6 @@ describe("a child's phone", () => {
       return forChild(sent)[0].payload.body;
     };
     expect(await words("en")).toBe("Wraggies is ready when you are.");
-    expect(await words("af")).toBe("Wraggies is reg wanneer jy is.");
+    expect(await words("af")).toBe("Wraggies is reg vir jou wanneer jy reg is!");
   });
 });
