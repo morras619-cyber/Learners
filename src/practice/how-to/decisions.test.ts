@@ -107,7 +107,103 @@ function storyOf(prompt: string) {
   return { a, b, sign, answer };
 }
 
+/** The biggest number that divides into both, and the three kinds of triangle (0, 1, 2). */
+const inBoth = (x: number, y: number): number => (y ? inBoth(y, x % y) : x);
+const triangleKind = (text: string) => {
+  const [a, b, c] = numbers(text);
+  if (!text.includes("°")) return new Set([a, b, c]).size - 1;
+  const big = Math.max(a, b, c);
+  return big < 90 ? 0 : big === 90 ? 1 : 2;
+};
 const JUDGES: Judge[] = [
+  // The thirteenth set
+  [
+    /^Which sum gives the same answer\?|^Watter som gee dieselfde antwoord\?/,
+    (_, a) => a.o.includes("×"),
+  ],
+  [/how many tens is that|hoeveel tiene is dit/, (_, a) => n(a.o) === numbers(a.q)[0] * 6],
+  [
+    /^(?:How much|Hoeveel) is (\d+ × (?:5|10|20))\?$/,
+    (m, a) => {
+      const [x, y] = numbers(m[0]);
+      return n(a.o) === x * y;
+    },
+  ],
+  [
+    /How many factors does (\d+)|Hoeveel faktore het (\d+)/,
+    (m, a) =>
+      Array.from({ length: Number(m[0]) }, (_, i) => i + 1).filter((x) => Number(m[0]) % x === 0)
+        .length === n(a.o),
+  ],
+  [
+    /divides exactly into (\d+)|deel presies in (\d+)/,
+    (m, a) => fits(n(a.o), Number(m[0])) || fits(Number(m[0]), n(a.o)),
+  ],
+  [
+    /How many sides are the same length|Hoeveel sye is ewe lank/,
+    (_, a) =>
+      triangleKind(a.prompt) ===
+      [/^(All three|Al drie)$/, /^(Two|Twee)$/, /^(None|Geen)$/].findIndex((re) => re.test(a.o)),
+  ],
+  [
+    /^Which name fits|^Watter naam pas/,
+    (_, a) =>
+      triangleKind(a.prompt) ===
+      (a.prompt.includes("°")
+        ? [/^(Acute|Skerp)/, /^(Right|Reg)/, /^(Obtuse|Stomp)/]
+        : [/^(Equilateral|Gelyk.?sydig)/, /^(Isosceles|Gelykbenig)/, /^(Scalene|Ongelyk)/]
+      ).findIndex((re) => re.test(a.o)),
+  ],
+  [
+    /^Which angle do we look at|^Na watter hoek/,
+    (_, a) => numbers(a.o)[0] === Math.max(...numbers(a.prompt)),
+  ],
+  [
+    /is that smaller than 90|is dit kleiner as 90/,
+    (_, a) =>
+      triangleKind(a.prompt) ===
+      [/^(Smaller|Kleiner)/, /^(Exactly|Presies)/, /^(Bigger|Groter)/].findIndex((re) =>
+        re.test(a.o),
+      ),
+  ],
+  [/have two angles of 90|twee hoeke van 90/, oneOf(/^(No|Nee)$/)],
+  [
+    /biggest number that divides|grootste getal wat/,
+    (_, a) => {
+      const [x, y] = numbers(a.q);
+      return n(a.o) === inBoth(x, y);
+    },
+  ],
+  [
+    /^Is (\d+)\/(\d+) (?:the simplest|die eenvoudigste)/,
+    (m, a) => /^(Yes|Ja)$/.test(a.o) === (inBoth(Number(m[0]), Number(m[1])) === 1),
+  ],
+  [
+    // Before the comma we count from the right, after it from the left.
+    /^In which column is the \d\?$|^In watter kolom is die \d\?$/,
+    (_, a) => {
+      const [, digit, whole, after] = /(\d) \S+ ([\d ]+)(?:,(\d+))?\?$/.exec(a.prompt)!;
+      const left = [...whole.replace(/ /g, "")].reverse();
+      const names = after
+        ? [/^(tenths|tiendes)$/, /^(hundredths|honderdstes)$/, /^(thousandths|duisendstes)$/]
+        : [
+            /^(ones|units|ene|eenhede)$/,
+            /^(tens|tiene)$/,
+            /^(hundreds|honderde)$/,
+            /^(thousands|duisende)$/,
+            /^(ten|tien) /,
+            /^(hundred|honderd) /,
+          ];
+      return names[after ? after.indexOf(digit) : left.indexOf(digit)].test(a.o);
+    },
+  ],
+  [
+    /in a short way|op die kort manier/,
+    (_, a) => {
+      const [, digit, after] = /(\d) \S+ [\d ]+,(\d+)\?$/.exec(a.prompt)!;
+      return a.o === `0,${"0".repeat(after.indexOf(digit))}${digit}`;
+    },
+  ],
   [
     /^Which sum fits the story|^Watter som pas by die storie/,
     (_, a) => {
@@ -424,6 +520,11 @@ const PER: Record<string, number> = {
 };
 /** Kinds in which every question must be worked out again here. */
 const ALL_JUDGED = [
+  "time-units",
+  "prime-composite",
+  "triangle-type",
+  "simplify-fraction",
+  "decimal-place-value",
   "lcm-hcf",
   "number-properties",
   "add-zero",
