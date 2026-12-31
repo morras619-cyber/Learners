@@ -70,7 +70,7 @@ export function refundRateLimit(db: Db, key: string, limit: Limit, now: Date) {
 }
 
 /** Starts one count again, after the parent has proved in another way who they are. */
-export const clearRateLimit = (db: Db, key: string) =>
+export const clearRateLimit = (db: Pick<Db, "rateLimit">, key: string) =>
   db.rateLimit.deleteMany({ where: { key: `app:${key}` } });
 
 /**

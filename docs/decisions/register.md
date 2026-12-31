@@ -1484,8 +1484,13 @@ they are next relied on.
 - "Open it now" works 3 times a day for one child (draft, open question 563). A new PIN always works.
 - Tries at a closed profile do not count for the device, so they cannot close it for a brother or
   sister (security review, 26 December 2026).
-- No off switch: nobody ever gets more guesses than before.
-- Still needed before activation: an independent security review (questions 560 and 563).
+- No off switch: over a day there are far fewer guesses than before (at most about 140, it was 480).
+  Over a short time there can be more: a parent's own signed-in browser can open the profile three
+  times, and at the moment the 12 quiet hours end nine tries can follow each other.
+- The audit log says on which device a wrong PIN was typed, so a parent can be told which one to
+  remove (security review, 31 December 2026).
+- An independent AI security re-review on 31 December 2026: passed with changes, made the same day.
+  Not a professional security approval. Still open: questions 560 and 563, and #128.
 
 ### FD-0102 · Fairer progress reports (WP01) on the existing preview, with conditions
 

@@ -148,6 +148,9 @@ export async function clearDeviceTries(db: Db, parentId: string) {
   for (const d of devices) await clearRateLimit(db, `pin:${d.id}`);
 }
 
+/** The limit key of "Open it now". It holds the child's ID, so it goes when the child is deleted. */
+export const openKey = (childId: string) => `pin-open:${childId}`;
+
 /**
  * "Open it now": the signed-in parent ends the wait after wrong PINs and keeps the PIN (for a
  * brother or sister who was playing). Setting a new PIN does the same (resetChildPin). False when
@@ -155,8 +158,7 @@ export async function clearDeviceTries(db: Db, parentId: string) {
  */
 export async function openProfile(db: Db, parentId: string, childId: string, now = new Date()) {
   const child = await getChild(db, parentId, childId); // only their own child
-  if (!(await hitRateLimit(db, `pin-open:${child.id}`, LIMITS.openProfilePerChild, now)))
-    return false;
+  if (!(await hitRateLimit(db, openKey(child.id), LIMITS.openProfilePerChild, now))) return false;
   await db.learnerProfile.update({
     where: { id: child.id },
     data: { pinFailedAttempts: 0, pinLockedUntil: null },
@@ -334,6 +336,7 @@ export async function childLogin(
       actorType: "anonymous",
       targetType: "learner",
       targetId: child.id,
+      metadata: { device: device.id },
     });
     const minutes = waitAfter(claim.tries);
     if (!minutes) return { ok: false, reason: "wrong_pin", triesLeft: triesLeft(claim.tries) };
@@ -354,7 +357,7 @@ export async function childLogin(
       actorType: "system",
       targetType: "learner",
       targetId: child.id,
-      metadata: { minutes },
+      metadata: { minutes, device: device.id },
     });
     return locked(new Date(now.getTime() + minutes * 60_000));
   };

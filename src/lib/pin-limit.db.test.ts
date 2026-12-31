@@ -20,6 +20,8 @@ vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 import { openProfileAction, resetPinAction } from "@/app/account/children/actions";
 import { pinLoginAction } from "@/app/kids/actions";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { removeFamilyData } from "./account-deletion";
+import { deleteChild } from "./child-data";
 import { giveAccountConsent } from "./consent";
 import {
   childForDevice,
@@ -412,13 +414,102 @@ it("the security record has the waits and never a PIN; the parent sees how often
   await f.wrong(16);
   const rows = await db.auditLog.findMany({ where: { targetId: f.lindi.id } });
   const locks = rows.filter((r) => r.action === "learner.locked").map((r) => r.metadata);
-  expect(locks).toEqual(expect.arrayContaining([{ minutes: 15 }, { minutes: 60 }]));
+  const device = f.tablet.device.id;
+  expect(locks).toHaveLength(2);
+  expect(locks).toEqual(
+    expect.arrayContaining([
+      { minutes: 15, device },
+      { minutes: 60, device },
+    ]),
+  );
   for (const r of rows.filter((r) => r.action === "learner.login_failed"))
-    expect(r.metadata).toBeNull();
-  expect(JSON.stringify(rows.map((r) => r.metadata))).not.toMatch(/9999|1234|"\d{4}"/);
+    expect(r.metadata).toEqual({ device }); // which device, and nothing that was typed
+  const typed = rows.flatMap((r) => Object.values((r.metadata ?? {}) as object)).map(String);
+  expect(typed.filter((v) => ["9999", "1234", "5678"].includes(v))).toEqual([]);
   expect(await locksThisWeek(db, f.parent.id, f.lindi.id)).toBe(2);
   expect(await locksThisWeek(db, f.parent.id, f.neo.id)).toBe(0);
   expect(await locksThisWeek(db, f.parent.id, f.lindi.id, new Date(Date.now() + 8 * 864e5))).toBe(
     0,
   );
+});
+
+describe("the security review of 31 December 2026", () => {
+  /** Wrong PINs that were really checked (the audit log can only grow, so count from here). */
+  const checkedSoFar = () => db.auditLog.count({ where: { action: "learner.login_failed" } });
+
+  it("guesses at the same moment from two devices: 5 are checked in all", async () => {
+    const f = await family();
+    const all = await Promise.all(
+      Array.from({ length: 18 }, (_, i) =>
+        childLogin(db, i % 2 ? f.tablet.token : f.phone.token, f.lindi.id, "9999", at(0)),
+      ),
+    );
+    expect(all.filter((r) => !r.ok && r.reason === "wrong_pin")).toHaveLength(4);
+    expect(await db.auditLog.count({ where: { action: "learner.login_failed" } })).toBe(5);
+    expect(await db.auditLog.count({ where: { action: "learner.locked" } })).toBe(1);
+  });
+
+  it("at the end of the quiet hours at most 4 and then 5 tries follow each other", async () => {
+    const f = await family();
+    await f.wrong(0); // closed until minute 15
+    const calm = 15 + PIN_CALM_HOURS * 60;
+    for (let i = 0; i < 4; i++)
+      await childLogin(db, f.tablet.token, f.lindi.id, "9999", at(calm - 1));
+    expect(await f.wrong(calm, f.phone.token)).toEqual(FIVE(15));
+    // And at the same moment: the count starts again once, not once for every guess.
+    const before = await checkedSoFar();
+    const later = at(calm + 15 + PIN_CALM_HOURS * 60);
+    await Promise.all(
+      Array.from({ length: 15 }, () => childLogin(db, f.tablet.token, f.lindi.id, "9999", later)),
+    );
+    expect((await checkedSoFar()) - before).toBe(5);
+  });
+
+  it("while closed, the right PIN and a wrong one get exactly the same answer", async () => {
+    const f = await family();
+    await f.wrong(0);
+    const right = await childLogin(db, f.tablet.token, f.lindi.id, "1234", at(5));
+    const wrong = await childLogin(db, f.tablet.token, f.lindi.id, "9999", at(5));
+    expect(right).toEqual(wrong);
+    expect(right).toMatchObject({ ok: false, reason: "locked" });
+  });
+
+  it("opening at the same moment as guesses never leaves more than five new tries", async () => {
+    const f = await family();
+    await f.wrong(0);
+    const before = await checkedSoFar();
+    await Promise.all([
+      openProfile(db, f.parent.id, f.lindi.id, at(1)),
+      ...Array.from({ length: 12 }, () =>
+        childLogin(db, f.tablet.token, f.lindi.id, "9999", at(1)),
+      ),
+    ]);
+    expect((await checkedSoFar()) - before).toBeLessThanOrEqual(5);
+  });
+
+  it("the log says on which device it was, and never the PIN", async () => {
+    const f = await family();
+    await f.wrong(0, f.phone.token);
+    const lines = await db.auditLog.findMany({
+      where: { action: { in: ["learner.login_failed", "learner.locked"] } },
+    });
+    expect(lines).toHaveLength(6);
+    for (const l of lines) expect(l.metadata).toMatchObject({ device: f.phone.device.id });
+    for (const l of lines)
+      expect(Object.keys(l.metadata as object).sort()).toEqual(
+        l.action === "learner.locked" ? ["device", "minutes"] : ["device"],
+      );
+  });
+
+  it("deleting the child, or the account, leaves no limit key with the child's ID", async () => {
+    const f = await family();
+    const keys = () => db.rateLimit.count({ where: { key: { contains: "pin-open:" } } });
+    await openProfile(db, f.parent.id, f.lindi.id, at(0));
+    await openProfile(db, f.parent.id, f.neo.id, at(0));
+    expect(await keys()).toBe(2);
+    await deleteChild(db, f.parent.id, f.lindi.id, "Lindi");
+    expect(await keys()).toBe(1);
+    await removeFamilyData(db, f.parent.id);
+    expect(await keys()).toBe(0);
+  });
 });

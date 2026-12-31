@@ -15,7 +15,9 @@
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import { audit } from "./audit";
+import { openKey } from "./family-device";
 import { ChildNotFoundError, getChild } from "./learners";
+import { clearRateLimit } from "./rate-limit";
 import { planReasons } from "@/learning/checkup-reasons";
 
 export const EXPORT_FORMAT_VERSION = 1;
@@ -404,6 +406,7 @@ export async function deleteChild(db: Db, parentId: string, childId: string, typ
       where: { id: child.id, guardianLinks: { some: { userId: parentId } } },
     });
     if (count !== 1) throw new ChildNotFoundError();
+    await clearRateLimit(tx, openKey(child.id));
     await audit(tx, {
       action: "learner.deleted",
       actorType: "parent",
