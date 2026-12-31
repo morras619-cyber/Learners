@@ -1733,3 +1733,19 @@ they are next relied on.
   E4 and E5: parts of a topic, and prescribed books, prepared as a proposal only
   ([exam scope and prescribed works](../proposals/exam-scope-and-prescribed-works.md)).
 - Not authorised: the database changes of E4 and E5, the native parent area, production.
+
+## FD-0118: What the test really covers, and prescribed works: local build and rehearsal
+
+- Date: 31 December 2026 · Category: product direction; implementation; database · Status: Approved for local work only
+- Source: the founder in the development chat. ChatGPT's review of the proposal: #176, 31 December 2026, 16:46 UTC.
+- Decision (exact): "I approve the local development and database rehearsal of steps 5 and 6, subject to ChatGPT's review and
+  safeguards. Please proceed with: Precise selection of examinable curriculum concepts. Confirmed, partly known and unknown
+  assessment scopes. Recording prescribed books, stories, plays and poems, including relevant chapters and page ranges.
+  Integrating these requirements into personalised study planning. Appropriate privacy, security, data export and deletion
+  safeguards. The shared preview database and production must remain untouched until I separately approve the exact changes.
+  Regarding prescribed literature, I accept the proposed general reading and comprehension support as the initial
+  implementation. However, our longer-term objective should include meaningful preparation for specific prescribed works
+  wherever legally permitted and educationally reviewed content is available."
+- Long-term objective (kept open): real preparation for a named work, only with the legal right to use it and reviewed content.
+- Not authorised: any hosted database change, the content version of this work, text or uploads of a work, real families before
+  the lawyer has looked at it, production.

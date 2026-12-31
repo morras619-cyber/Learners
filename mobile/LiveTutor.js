@@ -79,7 +79,9 @@ export default function LiveTutor({
         } else if (n.kind === "topic") {
           const r = n.lookAgain
             ? await api.lookAgain(token, n.topicId, n.lookAgain)
-            : n.begin === "lesson"
+            : n.forTest
+              ? await api.startForTest(token, n.topicId, n.forTest)
+              : n.begin === "lesson"
               ? await api.startWithLesson(token, n.topicId)
               : n.begin === "memory"
                 ? await api.startMemory(token, n.subjectCode)

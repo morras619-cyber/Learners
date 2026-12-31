@@ -1,0 +1,420 @@
+/**
+ * What a test really covers (founder, 31 December 2026, #176, steps 5 and 6), on a real database
+ * with a made-up family: how sure the parent is, only some parts of a topic, and prescribed works.
+ * Every write is checked, edits too; nothing outside the ticked parts is planned, asked or counted;
+ * nothing is said of a book the app does not have; and no other family reaches any of it.
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
+import { learnerOptions } from "@/curriculum/browse";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import {
+  practiceTestReport,
+  scriptedTestAnswer,
+  startPracticeTest,
+  submitTestAnswer,
+  testScope,
+} from "@/exams/practice-test";
+import { readyForTest } from "@/exams/ready";
+import { testWithParts, tickedParts } from "@/exams/test-parts";
+import { referredJourney } from "@/learning/planner/__fixtures__/referred";
+import { eventPracticeHeld } from "@/learning/planner/test-holds";
+import { startStudyRound, studyStepsFor } from "@/learning/planner/study-round";
+import { seededRng } from "@/practice/numbers";
+import { hasPracticeQuestions } from "@/practice/session";
+import {
+  addDays,
+  CalendarInputError,
+  createEvent,
+  deleteEvent,
+  EventNotFoundError,
+  getEvent,
+  topicParts,
+  updateEvent,
+  type EventInput,
+} from "./calendar";
+import { setClassTopic } from "./class-topics";
+import { exportChildData } from "./child-data";
+import { resetConfigForTests } from "./config";
+import { giveAccountConsent } from "./consent";
+import { createChild, getChild } from "./learners";
+import { saveAvailability, sessionTopics, studyPlanForParent, todaysSession } from "./study";
+
+const db = testDb();
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+}, 600_000);
+beforeEach(async () => {
+  await db.user.deleteMany();
+  await db.learnerProfile.deleteMany();
+  vi.stubEnv("INTELLIGENT_HOME", "true");
+  vi.stubEnv("ALLOW_DRAFT_CONTENT", "true");
+  resetConfigForTests();
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+// A Monday, with the test on the Friday.
+const TODAY = "2027-04-12";
+const TEST_DAY = "2027-04-16";
+const now = new Date(`${TODAY}T08:00:00+02:00`);
+const opts = { allowDraftContent: true, now };
+let made = 0;
+async function family() {
+  const parent = await db.user.create({
+    data: { email: `scope-${++made}@example.test`, emailVerified: true },
+  });
+  await giveAccountConsent(db, parent.id);
+  const c = await createChild(db, parent.id, {
+    nickname: "Lindi",
+    gradeNumber: 6,
+    avatarKey: "lion",
+    language: "en",
+    homeLanguage: "en",
+    pin: "1234",
+    consent: true,
+  });
+  await saveAvailability(db, parent.id, c.id, {
+    weekdays: [1, 2, 3, 4],
+    minutes: 20,
+    busyDaysOff: true,
+  });
+  const device = await db.familyDevice.create({
+    data: { userId: parent.id, tokenHash: `hash-scope-${made}` },
+  });
+  return {
+    parentId: parent.id,
+    childId: c.id,
+    deviceId: device.id,
+    child: await getChild(db, parent.id, c.id),
+  };
+}
+type Family = Awaited<ReturnType<typeof family>>;
+
+/** Topics of a subject that have practice questions. */
+async function topicsOf(f: Family, code: string, n = 1) {
+  const all = await db.topic.findMany({
+    where: { subject: { code }, grade: { number: 6 }, kind: "topic" },
+    orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+    include: { objectives: { orderBy: { sortOrder: "asc" }, select: { id: true } } },
+  });
+  const out: typeof all = [];
+  for (const t of all)
+    if (out.length < n && (await hasPracticeQuestions(db, f.child, t.id, true))) out.push(t);
+  return out;
+}
+/** A mathematics topic with one part that has questions, and one part that has not. */
+async function mathsParts() {
+  const topics = await db.topic.findMany({
+    where: { subject: { code: "MATH" }, grade: { number: 6 }, kind: "topic" },
+    orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+    include: { objectives: { select: { id: true, _count: { select: { questions: true } } } } },
+  });
+  const t = topics.find(
+    (x) => x.objectives.filter((o) => o._count.questions > 0).length > 1 && x.objectives.length > 2,
+  )!;
+  const asked = t.objectives.filter((o) => o._count.questions > 0).map((o) => o.id);
+  return { id: t.id, one: asked[0], other: asked[1], all: t.objectives.map((o) => o.id) };
+}
+const maths = (more: Partial<EventInput> = {}): EventInput => ({
+  kind: "test",
+  title: "Maths test",
+  date: TEST_DAY,
+  subjectCode: "MATH",
+  ...more,
+});
+const BOOK = { kind: "novel", title: "A made-up book", range: "chapters", from: 3, to: 5 } as const;
+const english = (more: Partial<EventInput> = {}): EventInput => ({
+  kind: "test",
+  title: "English test",
+  date: TEST_DAY,
+  subjectCode: "ENGHL",
+  ...more,
+});
+const add = async (f: Family, input: EventInput) =>
+  (await createEvent(db, f.parentId, f.childId, input, opts))[0];
+const refused = async (write: Promise<unknown>) => {
+  const e = await write.then(
+    () => null,
+    (x: unknown) => x,
+  );
+  expect(e).toBeInstanceOf(CalendarInputError);
+};
+type Items = { items: { objectiveId: string; topicId: string }[] };
+
+describe("what the parent writes down", () => {
+  it("keeps the scope, parts and works, and an event without an answer stays unanswered", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const id = await add(f, maths({ scope: "partly", topicIds: [t.id], partIds: [t.one] }));
+    expect(await getEvent(db, f.parentId, id)).toMatchObject({
+      scope: "partly",
+      topics: [{ id: t.id, parts: [t.one] }],
+      works: [],
+    });
+    const book = await add(f, english({ scope: "confirmed", works: [BOOK] }));
+    expect((await getEvent(db, f.parentId, book)).works).toEqual([BOOK]);
+    const old = await add(f, maths({ topicIds: [t.id] }));
+    expect((await getEvent(db, f.parentId, old)).scope).toBeNull();
+  });
+
+  it("refuses the same wrong things on a new event and on a change", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const foreign = (await db.objective.findFirstOrThrow({ where: { topicId: { not: t.id } } })).id;
+    const id = await add(f, maths({ topicIds: [t.id], partIds: [t.one] }));
+    const works = (n: number) => Array.from({ length: n }, () => BOOK);
+    for (const wrong of [
+      maths({ topicIds: [t.id], partIds: [foreign] }), // a part of another topic
+      maths({ topicIds: [], partIds: [t.one] }), // a part without its topic
+      maths({ topicIds: [t.id], works: [BOOK] }), // no book in a maths test
+      maths({ scope: "unknown", topicIds: [t.id] }),
+      maths({ scope: "confirmed", topicIds: [] }),
+      english({ works: works(6) }),
+      english({ works: [{ ...BOOK, to: null as never }] }),
+      english({ works: [{ ...BOOK, from: 9 }] }),
+      english({ works: [{ ...BOOK, title: "write to me@example.test" }] }),
+      { kind: "sport", title: "Rugby", date: TEST_DAY, scope: "confirmed" } as EventInput,
+    ]) {
+      await refused(createEvent(db, f.parentId, f.childId, wrong, opts));
+      await refused(updateEvent(db, f.parentId, id, wrong, opts));
+    }
+    // A refused change leaves the event as it was.
+    expect((await getEvent(db, f.parentId, id)).topics).toMatchObject([
+      { id: t.id, parts: [t.one] },
+    ]);
+  });
+
+  it("two saves at once never add up to more than five works", async () => {
+    const f = await family();
+    const id = await add(f, english({ works: [BOOK] }));
+    const save = (title: string) =>
+      updateEvent(
+        db,
+        f.parentId,
+        id,
+        english({ works: Array.from({ length: 5 }, () => ({ ...BOOK, title })) }),
+        opts,
+      );
+    await Promise.all([save("One"), save("Two"), save("Three")]);
+    const { works } = await getEvent(db, f.parentId, id);
+    expect(works).toHaveLength(5);
+    expect(new Set(works.map((w) => w.title)).size).toBe(1);
+  });
+
+  it("the database itself refuses a half-filled page range, a sixth place and a scope on sport", async () => {
+    const f = await family();
+    const id = await add(f, english({ works: [BOOK] }));
+    const row = { eventId: id, kind: "poem", title: "x", range: "pages" } as const;
+    for (const wrong of [
+      { ...row, sortOrder: 1, from: 3, to: null },
+      { ...row, sortOrder: 1, from: null, to: 3 },
+      { ...row, sortOrder: 1, from: 5, to: 3 },
+      { ...row, sortOrder: 5, from: 3, to: 4 },
+    ])
+      await expect(db.calendarEventWork.create({ data: wrong })).rejects.toThrow();
+    const sport = await add(f, { kind: "sport", title: "Rugby", date: TEST_DAY });
+    await expect(
+      db.calendarEvent.update({ where: { id: sport }, data: { scope: "confirmed" } }),
+    ).rejects.toThrow();
+  });
+});
+
+describe("only some parts of a topic", () => {
+  it("study rounds and the practice test ask nothing outside them", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const eventId = await add(f, maths({ scope: "confirmed", topicIds: [t.id], partIds: [t.one] }));
+    const session = (await todaysSession(db, f.child, opts)).session!;
+    const mine = sessionTopics(session).find((x) => x.id === t.id)!;
+    expect(mine.parts).toEqual([t.one]);
+    // No step of the planner is shown that is about another part.
+    expect((await studyStepsFor(db, f.deviceId, f.child, [mine], opts)).size).toBe(0);
+    const id = (await startStudyRound(db, f.deviceId, f.child, { topicId: t.id, eventId }, opts))!;
+    const round = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+    const asked = (round.plan as unknown as Items).items.map((i) => i.objectiveId);
+    expect(asked.length).toBeGreaterThan(0);
+    expect(new Set(asked)).toEqual(new Set([t.one]));
+
+    const testId = (await startPracticeTest(db, f.child, eventId, {
+      ...opts,
+      rng: seededRng(3),
+    }))!;
+    const test = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
+    for (const i of (test.plan as unknown as Items).items) expect(i.objectiveId).toBe(t.one);
+    // Another one after it stays on the same parts.
+    const scope = await testScope(db, f.childId, testId);
+    expect(scope?.parts?.get(t.id)).toEqual([t.one]);
+  });
+
+  it("parts without questions: no practice in their place, and the result names them", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    await db.question.updateMany({ where: { objectiveId: t.other }, data: { status: "retired" } });
+    const only = await add(f, maths({ topicIds: [t.id], partIds: [t.other] }));
+    const s = (await todaysSession(db, f.child, opts)).session;
+    const there = s ? [...s.topics, ...(s.also?.topics ?? [])].find((x) => x.id === t.id) : null;
+    expect(there?.practise ?? false).toBe(false);
+    expect(
+      await startStudyRound(db, f.deviceId, f.child, { topicId: t.id, eventId: only }, opts),
+    ).toBeNull();
+    expect(await startPracticeTest(db, f.child, only, { ...opts, rng: seededRng(3) })).toBeNull();
+    await deleteEvent(db, f.parentId, only);
+
+    const both = await add(f, maths({ topicIds: [t.id], partIds: [t.one, t.other] }));
+    const testId = (await startPracticeTest(db, f.child, both, { ...opts, rng: seededRng(3) }))!;
+    const { items } = (await db.practiceTest.findUniqueOrThrow({ where: { id: testId } }))
+      .plan as unknown as Items;
+    for (let index = 0; index < items.length; index++) {
+      const answer = await scriptedTestAnswer(db, testId, index, true);
+      await submitTestAnswer(db, f.childId, { testId, index, answer }, now);
+    }
+    const report = await practiceTestReport(db, f.parentId, f.childId, testId);
+    expect(report!.partsNotAsked).toHaveLength(1);
+    await db.question.updateMany({ where: { objectiveId: t.other }, data: { status: "draft" } });
+  });
+
+  it("only the child's own test counts, on its own day", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const eventId = await add(f, maths({ topicIds: [t.id], partIds: [t.one] }));
+    const on = { topicId: t.id, testDay: TEST_DAY };
+    expect(await testWithParts(db, f.childId, on)).toBe(eventId);
+    expect(await testWithParts(db, f.childId, { ...on, testDay: TODAY })).toBeNull();
+    const g = await family();
+    expect(await testWithParts(db, g.childId, on)).toBeNull();
+    expect((await tickedParts(db, g.childId, eventId)).size).toBe(0);
+    expect(
+      await startStudyRound(db, g.deviceId, g.child, { topicId: t.id, eventId }, opts),
+    ).toBeNull();
+  });
+});
+
+describe("what the Brain rests, and what changes", () => {
+  it("a topic the Brain rests stays resting, whatever parts of it are ticked", async () => {
+    const f = await family();
+    const { topicId } = await referredJourney(db, f.childId, now);
+    const { objectives } = await db.topic.findUniqueOrThrow({
+      where: { id: topicId },
+      select: { objectives: { select: { id: true } } },
+    });
+    const partIds = objectives.slice(0, 1).map((o) => o.id);
+    const eventId = await add(f, maths({ scope: "confirmed", topicIds: [topicId], partIds }));
+    const { plan } = await studyPlanForParent(db, f.parentId, f.childId, opts);
+    expect(plan.flatMap((d) => d.topics.map((x) => x.id))).not.toContain(topicId);
+    expect(await startStudyRound(db, f.deviceId, f.child, { topicId, eventId }, opts)).toBeNull();
+    // The practice test for it is withheld too, by the rule every way in asks (test-offers.ts).
+    expect(await eventPracticeHeld(db, f.child, eventId, opts)).toBe(true);
+  });
+
+  it("another date and other parts: the plan and the next round follow, nothing old stays", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const eventId = await add(f, maths({ topicIds: [t.id], partIds: [t.one] }));
+    const later = addDays(TEST_DAY, 7);
+    await updateEvent(
+      db,
+      f.parentId,
+      eventId,
+      maths({ scope: "partly", date: later, topicIds: [t.id], partIds: [t.other] }),
+      opts,
+    );
+    const { plan } = await studyPlanForParent(db, f.parentId, f.childId, opts);
+    expect(plan.find((d) => d.kind === "test_day")!.day).toBe(later);
+    for (const x of plan.flatMap((d) => d.topics)) expect(x.parts).toEqual([t.other]);
+    const id = (await startStudyRound(db, f.deviceId, f.child, { topicId: t.id, eventId }, opts))!;
+    const round = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+    const asked = (round.plan as unknown as Items).items.map((i) => i.objectiveId);
+    expect(new Set(asked)).toEqual(new Set([t.other]));
+  });
+});
+
+describe("what is not known, and books", () => {
+  it("unknown: general revision of the class topic, said to be that, and no word on readiness", async () => {
+    const f = await family();
+    const [t] = await topicsOf(f, "MATH");
+    await setClassTopic(db, f.childId, t.id, learnerOptions(f.child, true));
+    const eventId = await add(f, maths({ scope: "unknown" }));
+    const s = (await todaysSession(db, f.child, opts)).session!;
+    expect(s.topics.length).toBeGreaterThan(0);
+    expect(s.topics.every((x) => x.general)).toBe(true);
+    const { card } = await readyForTest(db, f.parentId, eventId, { ...opts, language: "en" });
+    expect(card).toMatchObject({ topics: [], ready: 0 });
+    expect(card!.about.join(" ")).toContain("not known yet");
+    expect(card!.sentence).not.toContain("0 of 0");
+  });
+
+  it("a book: read in the child's own copy, on study days, never called practised or ready", async () => {
+    const f = await family();
+    const eventId = await add(f, english({ scope: "confirmed", works: [BOOK] }));
+    const plan = await studyPlanForParent(db, f.parentId, f.childId, opts);
+    const days = plan.plan.filter((d) => d.test.eventId === eventId && d.kind === "study");
+    expect(days.length).toBeGreaterThan(0);
+    const works = days.flatMap((d) => d.topics).filter((x) => x.work);
+    expect(works[0].title).toBe("“A made-up book”, chapters 3 to 5");
+    expect(works.every((w) => !w.practise)).toBe(true);
+    for (const language of ["en", "af"] as const) {
+      const { card } = await readyForTest(db, f.parentId, eventId, { ...opts, language });
+      expect(card!.topics.some((x) => /made-up/.test(x.title))).toBe(false);
+      const about = card!.about.join(" ");
+      expect(about).toContain("A made-up book");
+      expect(about).toMatch(language === "en" ? /cannot check it/ : /kan dit nie nagaan nie/);
+    }
+  });
+
+  it("the plan never passes the family's minutes with a book beside other tests", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    await add(f, english({ works: [BOOK, { ...BOOK, title: "Another" }] }));
+    await add(f, maths({ date: addDays(TEST_DAY, 3), topicIds: [t.id], partIds: [t.one] }));
+    const { plan: days } = await studyPlanForParent(db, f.parentId, f.childId, opts);
+    // 20 minutes are two short things: rounds and reading together, over all tests of that day.
+    const byDay = new Map<string, number>();
+    for (const d of days.filter((x) => x.kind === "study"))
+      byDay.set(d.day, (byDay.get(d.day) ?? 0) + d.topics.length);
+    expect(byDay.size).toBeGreaterThan(0);
+    for (const [day, n] of byDay) expect(n, day).toBeLessThanOrEqual(2);
+  });
+});
+
+describe("whose it is", () => {
+  it("another family reads, changes, ticks and deletes nothing of it", async () => {
+    const f = await family();
+    const g = await family();
+    const t = await mathsParts();
+    const id = await add(f, maths({ topicIds: [t.id], partIds: [t.one] }));
+    await expect(getEvent(db, g.parentId, id)).rejects.toBeInstanceOf(EventNotFoundError);
+    await expect(
+      updateEvent(db, g.parentId, id, maths({ topicIds: [t.id] }), opts),
+    ).rejects.toBeInstanceOf(EventNotFoundError);
+    await expect(deleteEvent(db, g.parentId, id)).rejects.toBeInstanceOf(EventNotFoundError);
+    await expect(topicParts(db, g.parentId, f.childId, t.id, true)).rejects.toThrow();
+    expect(await db.calendarEventPart.count({ where: { eventId: id } })).toBe(1);
+    expect((await topicParts(db, f.parentId, f.childId, t.id, true))!.map((p) => p.id)).toContain(
+      t.one,
+    );
+  });
+
+  it("is in the child's download, and goes with the event and with the child", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const a = await add(f, maths({ scope: "partly", topicIds: [t.id], partIds: [t.one] }));
+    await add(f, english({ scope: "confirmed", works: [BOOK] }));
+    const file = JSON.stringify(await exportChildData(db, f.parentId, f.childId));
+    expect(file).toContain("A made-up book");
+    expect(file).toContain('"scope":"partly"');
+    const code = (await db.objective.findUniqueOrThrow({ where: { id: t.one } })).code;
+    expect(file).toContain(code);
+    await deleteEvent(db, f.parentId, a);
+    expect(await db.calendarEventPart.count()).toBe(0);
+    await db.learnerProfile.delete({ where: { id: f.childId } });
+    expect(await db.calendarEventWork.count()).toBe(0);
+  });
+});

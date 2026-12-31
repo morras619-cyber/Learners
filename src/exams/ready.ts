@@ -23,7 +23,11 @@ import {
 } from "@/evidence/child";
 import { getConfig } from "@/lib/config";
 import { notCountedInTests, progressForReady } from "./ready-evidence";
+import { parentWords } from "@/i18n/parent";
+import { workName } from "@/i18n/works";
+import { inside } from "./test-parts";
 import {
+  dayName,
   planSentence,
   readiness,
   READINESS_ORDER,
@@ -83,23 +87,22 @@ async function readFor(db: Db, learnerId: string, reader?: EvidenceReader) {
 type Reader = Awaited<ReturnType<typeof readFor>>;
 
 /** Mastery evidence per topic: sessions, levels, the cautious "needs practice" flag. */
-async function masteryByTopic(read: Reader, topicIds: string[]) {
+async function masteryOf(read: Reader, topicIds: string[]) {
   const rows = await read.progress(topicIds);
-  const out = new Map<string, Omit<TopicEvidence, "test">>();
-  for (const id of topicIds) {
-    const mine = rows.filter((r) => r.topicId === id);
-    out.set(id, {
+  return ({ id, parts }: Pick<PlanTopic, "id" | "parts">): Omit<TopicEvidence, "test"> => {
+    const mine = rows.filter((r) => r.topicId === id && (!parts || parts.includes(r.objectiveId)));
+    const levels = mine
+      .map((r) => r.level)
+      .filter((l): l is TopicEvidence["levels"][number] => l !== "not_started");
+    return {
       sessions: Math.max(0, ...mine.map((r) => r.sessions)),
-      levels: mine
-        .map((r) => r.level)
-        .filter((l): l is TopicEvidence["levels"][number] => l !== "not_started"),
+      levels,
       needsPractice: mine.some((r) => r.needsPractice),
       difficulty: (["established", "cannot_tell", "not_established"] as const).find((d) =>
         mine.some((r) => "difficulty" in r && r.difficulty === d),
       ),
-    });
-  }
-  return out;
+    };
+  };
 }
 
 /**
@@ -123,7 +126,14 @@ async function workedOn(db: Db, learnerId: string, topicIds: string[]) {
  * The latest finished practice test of each kind for these events. The score is the test's own;
  * the marks per topic, which can make a topic "Ready", leave out what is not the child's own work.
  */
-async function testsFor(db: Db, read: Reader, learnerId: string, eventIds: string[]) {
+async function testsFor(
+  db: Db,
+  read: Reader,
+  learnerId: string,
+  eventIds: string[],
+  /** By test and topic: the ticked parts, where only some are asked (#176). */
+  ticked: ReadonlyMap<string, ReadonlyMap<string, readonly string[]>>,
+) {
   const tests = await db.practiceTest.findMany({
     where: {
       learnerProfileId: learnerId,
@@ -136,6 +146,7 @@ async function testsFor(db: Db, read: Reader, learnerId: string, eventIds: strin
       calendarEventId: true,
       kind: true,
       completedAt: true,
+      ...(ticked.size > 0 && { plan: true }),
       answers: {
         select: {
           questionIndex: true,
@@ -172,7 +183,12 @@ async function testsFor(db: Db, read: Reader, learnerId: string, eventIds: strin
     };
     const byTopic = new Map<string, { got: number; of: number }>();
     const leftOut = new Set<string>();
+    // Taken before only some parts were ticked: an answer on another part says nothing of this test.
+    const parts = ticked.get(t.calendarEventId);
+    const items = parts ? (t.plan as { items: { objectiveId: string }[] }).items : [];
     for (const a of t.answers) {
+      const mine = parts?.get(a.topicId);
+      const outside = mine && !mine.includes(items[a.questionIndex]?.objectiveId ?? "");
       if (a.markedBy === "waiting") {
         marks.waiting++;
         continue;
@@ -187,6 +203,7 @@ async function testsFor(db: Db, read: Reader, learnerId: string, eventIds: strin
         leftOut.add(a.topicId);
         continue;
       }
+      if (outside) continue;
       const m = byTopic.get(a.topicId) ?? { got: 0, of: 0 };
       m.got += a.marksAwarded ?? 0;
       m.of += a.marks;
@@ -231,18 +248,27 @@ async function cardsFromPlan(
   reader?: EvidenceReader,
 ) {
   const tests = data.tests.filter((t) => eventIds.includes(t.eventId));
-  const topicIds = [...new Set(tests.flatMap((t) => t.topics.map((x) => x.id)))];
+  // Only the parent's own ticks: general revision says nothing about this test (#176).
+  const ticked = (t: (typeof tests)[number]) => t.topics.filter((x) => !x.general);
+  const topicIds = [...new Set(tests.flatMap((t) => ticked(t).map((x) => x.id)))];
   const read = await readFor(db, child.id, reader);
   const [mastery, worked, practice] = await Promise.all([
-    masteryByTopic(read, topicIds),
+    masteryOf(read, topicIds),
     workedOn(db, child.id, topicIds),
     testsFor(
       db,
       read,
       child.id,
       tests.map((t) => t.eventId),
+      new Map(
+        tests.flatMap((t) => {
+          const some = ticked(t).filter((x) => x.parts);
+          return some.length > 0 ? [[t.eventId, new Map(some.map((x) => [x.id, x.parts!]))]] : [];
+        }),
+      ),
     ),
   ]);
+  const w = parentWords(language ?? "en").ready;
   return tests.map((t) => {
     const ours = data.plan.filter((d) => d.test.eventId === t.eventId && d.day >= data.today);
     const sessions = new Map<string, number>();
@@ -253,16 +279,17 @@ async function cardsFromPlan(
     // Tried, but nothing to say yet. What the Brain knows of a topic is read by withBrain instead.
     const triedOnly = (x: PlanTopic) =>
       !!marks?.triedOnly?.has(x.id) || (!x.brain && worked.has(x.id));
-    const topics: ReadyTopic[] = t.topics
+    const topics: ReadyTopic[] = ticked(t)
       .map((x) => ({
         id: x.id,
         title: x.title,
         practise: x.practise,
+        ...(x.parts && { parts: x.parts }),
         ...(x.held && { resting: true }),
         ...((x.brain || triedOnly(x)) && { tried: true }),
         readiness: withBrain(
           readiness({
-            ...mastery.get(x.id)!,
+            ...mastery(x),
             test: marks?.fullByTopic?.get(x.id) ?? null,
             triedOnly: triedOnly(x),
           }),
@@ -275,6 +302,10 @@ async function cardsFromPlan(
           a.title.localeCompare(b.title),
       );
     const rehearsal = ours.find((d) => d.kind === "review")?.day ?? null;
+    const works = (t.works ?? []).flatMap((x) =>
+      x.work ? [workName(x.work, language ?? "en")] : [],
+    );
+    const coming = ours.filter((d) => d.kind === "study").length;
     return {
       eventId: t.eventId,
       title: t.title,
@@ -283,14 +314,22 @@ async function cardsFromPlan(
       subjectName: t.subject.name,
       child: { id: child.id, nickname: child.nickname },
       topics,
-      sentence: planSentence({
-        today: data.today,
-        testDay: t.day,
-        topics,
-        sessions,
-        rehearsal,
-        language,
-      }),
+      /** What the parent said of what the test covers, and its books (#176). */
+      about: [
+        ...(t.scope ? [w.scopes[t.scope]] : []),
+        ...(works.length > 0 ? [w.works(works.join("; "))] : []),
+      ],
+      sentence:
+        topics.length === 0 && t.day > data.today
+          ? w.planned(coming, dayName(t.day, data.today, language))
+          : planSentence({
+              today: data.today,
+              testDay: t.day,
+              topics,
+              sessions,
+              rehearsal,
+              language,
+            }),
       shortOfDays: t.day > data.today && shortOfDays(topics, sessions),
       rehearsal,
       check: marks?.check ?? null,
@@ -329,7 +368,8 @@ export async function readyForTest(
   // #114: no held question, also not one for a parent to ask at supper.
   const help = topic
     ? await helpTonight(
-        withoutHeld(db),
+        // Only parts that are in the test, where the parent ticked some.
+        await inside(withoutHeld(db), new Map(topic.parts ? [[topic.id, topic.parts]] : [])),
         child,
         { id: topic.id, title: topic.title },
         subjectCode,

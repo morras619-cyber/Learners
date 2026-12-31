@@ -460,7 +460,8 @@ function answerBars(t) {
 
 /** The first topic of a coming test that is not ready, with its own word (as still-to-do.ts). */
 function readyLine(c, w) {
-  if (c.topics.length === 0) return w.parent.ready.noTopics;
+  // Without a topic: what is planned, once the parent said something of the test (#176).
+  if (c.topics.length === 0) return (c.about?.length > 0 && c.sentence) || w.parent.ready.noTopics;
   const first = c.topics.find((t) => t.readiness !== "ready");
   return first ? `${first.title}: ${w.parent.ready.words[first.readiness]}` : null;
 }
@@ -476,7 +477,7 @@ function eventLine(e, w) {
     [e.startTime, e.endTime].filter(Boolean).join(" - "),
     w.parent.kinds[e.kind],
     e.subjectName,
-    e.topics > 0 ? c.topicsChosen(e.topics, true) : isTest && c.topicsUnknown,
+    e.topics > 0 ? c.topicsChosen(e.topics, true) : isTest && !e.hasWorks && c.topicsUnknown,
     e.weekly && c.everyWeek,
   ]
     .filter(Boolean)

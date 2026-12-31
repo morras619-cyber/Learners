@@ -305,6 +305,7 @@ const WORDS = [
         readyFor: (n, when) => `${n}: ready for ${when}?`,
         noTopics: "No topics ticked for this test yet.",
         book: "Revise from the school book",
+        onlyParts: "Only the parts you ticked",
         count: (ready, of) => `${ready} of ${of} ${of === 1 ? "topic" : "topics"} ready`,
         check: "Where are we? check",
         rehearsal: "Dress rehearsal",
@@ -374,6 +375,7 @@ const WORDS = [
         onPaper: "The school test also has parts done on paper:",
         noQuestions:
           "These ticked topics have no questions in the app yet (revise from the school book):",
+        partsNotAsked: "Ticked parts that this practice test did not ask:",
         every: "Every answer",
         answer: (n) => `${n}'s answer:`,
         right: "right",
@@ -651,6 +653,7 @@ const WORDS = [
         readyFor: (n, when) => `${n}: gereed vir ${when}?`,
         noTopics: "Nog geen onderwerpe vir hierdie toets gemerk nie.",
         book: "Hersien uit die skoolboek",
+        onlyParts: "Net die dele wat u gemerk het",
         count: (ready, of) => `${ready} van ${of} ${of === 1 ? "onderwerp" : "onderwerpe"} gereed`,
         check: "Waar staan ons?-toets",
         rehearsal: "Kleedrepetisie",
@@ -723,6 +726,7 @@ const WORDS = [
         onPaper: "Die skooltoets het ook dele wat op papier gedoen word:",
         noQuestions:
           "Hierdie gemerkte onderwerpe het nog geen vrae in die toep nie (hersien uit die skoolboek):",
+        partsNotAsked: "Gemerkte dele wat hierdie oefentoets nie gevra het nie:",
         every: "Elke antwoord",
         answer: (n) => `${n} se antwoord:`,
         right: "reg",

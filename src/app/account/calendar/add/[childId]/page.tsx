@@ -55,6 +55,7 @@ async function AddEvent({ params }: { params: Promise<{ childId: string }> }) {
           reminderDaysBefore: "2",
         }}
         subjects={data.subjects}
+        coverFor={getConfig().intelligentHome ? data.child.id : undefined}
         suggested={getConfig().intelligentHome ? await suggestedScopes(getDb(), data) : undefined}
         others={data.others}
         submitLabel={t.addTitle}

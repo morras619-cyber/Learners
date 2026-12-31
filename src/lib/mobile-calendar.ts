@@ -12,7 +12,7 @@
 import { z } from "zod";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
 import { getLearnerDb } from "@/db/learner-db";
-import { childTopicName } from "./topic-name";
+import { childTopicName, planTopicName } from "./topic-name";
 import {
   canChooseTest,
   examCentre,
@@ -44,8 +44,8 @@ import { isHoliday } from "@/lib/day-kind";
 import { schoolPeriodLine, shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
-import { homeMessagesFor } from "@/i18n/home";
-import { studySteps, type StudyStep } from "@/learning/planner/home";
+import type { StudyStep } from "@/learning/planner/home";
+import { studyStepsFor } from "@/learning/planner/study-round";
 import { phoneLaunch } from "@/lib/mobile-tutor";
 import { markBookDayDone, sessionTopics, todaysSession } from "@/lib/study";
 import { isOptional, minutesOf, type PlanTopic } from "@/lib/study-plan";
@@ -115,14 +115,7 @@ export async function mobileCalendar(request: Request) {
   };
   // #176: what the planner has for each topic now, as on the website.
   const steps = s
-    ? await studySteps(
-        db,
-        auth.session.deviceId,
-        learner,
-        sessionTopics(s),
-        homeMessagesFor(learner.language),
-        opts,
-      )
+    ? await studyStepsFor(db, auth.session.deviceId, learner, sessionTopics(s), opts)
     : new Map<string, StudyStep>();
   const opens = new Map(
     await Promise.all(
@@ -132,12 +125,29 @@ export async function mobileCalendar(request: Request) {
       ),
     ),
   );
-  const topicOf = (t: PlanTopic) => ({
-    id: t.id,
-    title: childTopicName(learner)(t.title),
-    practise: t.practise,
-    ...(opens.has(t.id) && { step: opens.get(t.id) }),
-  });
+  // #176: only some parts of the topic are in that test, so its button starts a round on those. The
+  // Brain's own step opens as it is.
+  const cp = calendarPlanMessagesFor(learner.language);
+  const partsStep = (t: PlanTopic, test: { eventId: string; subject: { code: string } }) => {
+    const step = opens.get(t.id);
+    if (!t.practise || !t.parts || (step && step.open.kind !== "topic")) return step;
+    const { eventId, subject } = test;
+    return {
+      title: [step?.title, cp.onlyParts].filter(Boolean).join(" · "),
+      open: { kind: "topic", topicId: t.id, subjectCode: subject.code, forTest: eventId },
+    };
+  };
+  const topicOf = (test: Parameters<typeof partsStep>[1]) => (t: PlanTopic) => {
+    const step = partsStep(t, test);
+    return {
+      id: t.id,
+      title: planTopicName(learner)(t),
+      practise: t.practise,
+      ...(step && { step }),
+      ...(t.work && { reads: true }),
+      ...(t.general && { general: true }),
+    };
+  };
   // The website's page: what is coming up, then the week with its term or holiday said once.
   const lang = learner.language === "af" ? "af" : "en";
   const period = shownSchoolPeriod(monday === thisMonday ? today : monday);
@@ -159,7 +169,7 @@ export async function mobileCalendar(request: Request) {
         .map((d) => ({
           subjectName: d.test.subject.name,
           kind: d.kind,
-          topics: d.topics.map((t) => childTopicName(learner)(t.title)),
+          topics: d.topics.map(planTopicName(learner)),
         })),
     })),
     page: {
@@ -191,7 +201,7 @@ export async function mobileCalendar(request: Request) {
       roundsDone: Math.min(s.roundsDone, study.rounds),
       done: s.done,
       bookOnly: s.bookOnly,
-      topics: (s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics).map(topicOf),
+      topics: (s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics).map(topicOf(s.test)),
       also: s.also && {
         ifWanted: s.also.kind === "next_paper",
         testTitle: s.also.test.title,
@@ -199,7 +209,7 @@ export async function mobileCalendar(request: Request) {
         subjectCode: s.also.test.subject.code,
         subjectName: s.also.test.subject.name,
         minutes: minutesOf(s.also, study.availability.minutes),
-        topics: s.also.topics.map(topicOf),
+        topics: s.also.topics.map(topicOf(s.also.test)),
       },
       canPractise: mine.canTest,
       check: checkOf(mine),

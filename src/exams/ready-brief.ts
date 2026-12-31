@@ -28,12 +28,18 @@ type Item = Pick<ParentItem, "id" | "topicId" | "title" | "group" | "parts" | "u
 
 const STATE = { alone: "well", needs: "needs", learning: "learning", unknown: "unknown" } as const;
 /** The parts of a topic: its own, or the skills the Brain follows one by one. */
-const partsOf = (topicId: string, items: readonly Item[]): NamedPart[] => [
-  ...(items.find((x) => x.id === topicId)?.parts ?? []),
-  ...items
-    .filter((x) => x.topicId === topicId)
-    .map((x) => ({ name: x.title, state: STATE[x.group], answers: [] })),
-];
+const partsOf = ({ id, parts }: ReadyTopic, items: readonly Item[]): NamedPart[] => {
+  const own = items.find((x) => x.id === id)?.parts ?? [];
+  // Only some parts are in the test: nothing is said here of the others, also not of a skill the
+  // Brain follows, which is not tied to one part.
+  if (parts) return own.filter((p) => p.objectiveIds?.some((x) => parts.includes(x)));
+  return [
+    ...own,
+    ...items
+      .filter((x) => x.topicId === id)
+      .map((x) => ({ name: x.title, state: STATE[x.group], answers: [] })),
+  ];
+};
 
 /** What the card's own word says of a topic of which no part can be told apart. */
 const WHOLE = {
@@ -59,14 +65,18 @@ export function readyBrief(
   };
   for (const topic of topics) {
     const title = displayTitle(topic.title);
-    const parts = partsSaid(partsOf(topic.id, items), language);
+    const mine = partsOf(topic, items);
+    const parts = partsSaid(mine, language);
     for (const id of LINES) if (parts[id]) said[id].push(`${title}: ${parts[id]}`);
     // The whole topic only where nothing its parts say goes against it: a hard part, named or not,
     // never leaves the topic "going well".
     const whole = WHOLE[topic.readiness];
     const against = whole === "well" && (parts.well || parts.needs || parts.learning);
     if (!parts[whole] && !against) said[whole].push(title);
-    const untried = items.find((x) => x.id === topic.id)?.untried ?? 0;
+    const tried = new Set(mine.flatMap((p) => p.objectiveIds ?? []));
+    const untried = topic.parts
+      ? topic.parts.filter((id) => !tried.has(id)).length
+      : (items.find((x) => x.id === topic.id)?.untried ?? 0);
     if (untried > 0 && whole !== "unknown") said.unknown.push(t.parts(untried, title));
   }
   const text = (xs: string[]) =>

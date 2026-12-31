@@ -41,7 +41,7 @@ export function ReadyCard({
     card.day === today
       ? t.isToday(card.child.nickname, card.kind)
       : t.readyFor(card.child.nickname, dayName(card.day, today, language));
-  const left = stillToDo(card.topics, language);
+  const left = stillToDo(card.topics, language, card);
   if (short)
     return (
       <Link
@@ -74,8 +74,13 @@ export function ReadyCard({
           ))}
         </dl>
       )}
+      {card.about.map((x) => (
+        <p key={x} className="text-base">
+          {x}
+        </p>
+      ))}
       {card.topics.length === 0 ? (
-        <p className="text-base text-zinc-700">{t.noTopics}</p>
+        card.about.length === 0 && <p className="text-base text-zinc-700">{t.noTopics}</p>
       ) : full ? (
         <ul className="flex flex-col gap-1">
           {card.topics.map((topic) => (
@@ -83,6 +88,7 @@ export function ReadyCard({
               <span>
                 {topic.title}
                 {!topic.practise && <span className="block text-sm text-zinc-600">{t.book}</span>}
+                {topic.parts && <span className="block text-sm text-zinc-600">{t.onlyParts}</span>}
               </span>
               <span
                 className={`shrink-0 rounded px-2 py-0.5 text-sm font-semibold ${TONE[topic.readiness]}`}

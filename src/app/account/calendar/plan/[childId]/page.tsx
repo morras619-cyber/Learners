@@ -72,7 +72,8 @@ async function Plan({
           const days = p.plan.filter((d) => d.test.eventId === test.eventId);
           const sessions = days.filter((d) => !isOptional(d));
           // Said plainly when time runs out (LE5.22): a topic that no session or review holds.
-          const left = test.topics.filter(
+          const ticked = test.topics.filter((x) => !x.general).length;
+          const left = [...test.topics, ...(test.works ?? [])].filter(
             (x) => !x.held && !sessions.some((d) => d.topics.some((y) => y.id === x.id)),
           );
           return (
@@ -85,7 +86,9 @@ async function Plan({
                 {test.title} · {formatDay(test.day, language)}
               </h2>
               <p className="text-sm text-zinc-700">
-                {test.subject.name} · {t.topics(test.topics.length)} ·{" "}
+                {test.subject.name} · {/* A book, or not known yet: no "0 topics". */}
+                {(ticked > 0 || (!test.works?.length && test.scope !== "unknown")) &&
+                  `${t.topics(ticked)} · `}
                 <Link
                   href={`/account/calendar/event/${test.eventId}`}
                   className="text-blue-700 underline"
@@ -100,7 +103,13 @@ async function Plan({
                     {t.resting(x.title)}
                   </p>
                 ))}
-              {test.topics.length === 0 && <p className="text-base text-zinc-700">{t.noTopics}</p>}
+              {test.scope === "unknown" ? (
+                <p className="text-base text-zinc-700">{t.unknown(test.topics.length > 0)}</p>
+              ) : (
+                test.topics.length + (test.works ?? []).length === 0 && (
+                  <p className="text-base text-zinc-700">{t.noTopics}</p>
+                )
+              )}
               {sessions.length === 0 && left.length > 0 && (
                 <p className="text-base text-zinc-700">{t.noDays}</p>
               )}
@@ -119,7 +128,13 @@ async function Plan({
                       {d.day === p.today ? `${w.today}, ` : ""}
                       {formatDay(d.day, language)}
                     </span>
-                    <span className="text-sm font-semibold text-zinc-700">{kind(d.kind)}</span>
+                    <span className="text-sm font-semibold text-zinc-700">
+                      {kind(
+                        d.kind === "review" && d.topics.length > 0 && d.topics.every((x) => x.work)
+                          ? "read_again"
+                          : d.kind,
+                      )}
+                    </span>
                     {d.kind === "study" && d.rounds !== undefined && (
                       <span className="text-sm text-zinc-700">{t.shared}</span>
                     )}
@@ -128,7 +143,9 @@ async function Plan({
                         {d.topics.map((x) => (
                           <li key={x.id}>
                             {x.title}
-                            {!x.practise && t.book}
+                            {x.work ? t.reads : !x.practise && t.book}
+                            {x.parts && t.onlyParts}
+                            {x.general && t.general}
                             {x.evidence === "difficult" && t.hard}
                           </li>
                         ))}

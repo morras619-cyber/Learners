@@ -371,24 +371,32 @@ function sampleParent() {
     day: add(TODAY, 5),
     subjectName: w(SUBJECTS.MATH),
     ready: 2,
+    about: [w(["You said this is what the school asks.", "U het gesê dit is wat die skool vra."])],
+    sentence: w([
+      "Neo is ready for two of the three topics. The plan gives decimal fractions more time.",
+      "Neo is gereed vir twee van die drie onderwerpe. Die plan gee desimale breuke meer tyd.",
+    ]),
     topics: [
       {
         id: "m6",
         title: w(["Decimal fractions", "Desimale breuke"]),
         readiness: "needs_work",
         practise: true,
+        onlyParts: false,
       },
       {
         id: "m2",
         title: w(["Equivalent fractions", "Ekwivalente breuke"]),
         readiness: "ready",
         practise: true,
+        onlyParts: false,
       },
       {
         id: "m3",
         title: w(["Adding fractions", "Breuke optel"]),
         readiness: "ready",
         practise: true,
+        onlyParts: false,
       },
     ],
   });
@@ -404,6 +412,7 @@ function sampleParent() {
         endTime: kind === "sport" ? "16:00" : null,
         topics,
         weekly,
+        hasWorks: false,
         done: false,
         child: familyFor().find((c) => c.id === childId),
       }),
@@ -728,6 +737,7 @@ function sampleParent() {
         mixUps: [],
         onPaper: [],
         missingTopics: [],
+        partsNotAsked: [],
         corrected: null,
         exam: null,
         answers,
@@ -744,10 +754,6 @@ function sampleParent() {
         event: { id: "ev2", title: card.title, day: card.day },
         card: {
           ...card,
-          sentence: w([
-            "Neo is ready for two of the three topics. The plan gives decimal fractions more time.",
-            "Neo is gereed vir twee van die drie onderwerpe. Die plan gee desimale breuke meer tyd.",
-          ]),
           brief: {
             lines: [
               {

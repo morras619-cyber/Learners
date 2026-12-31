@@ -389,7 +389,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const names = (ids: string[]) =>
     ids.flatMap((id) => childTopicName(learner)(titles.get(id) ?? "") || []);
   const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
-  const notAsked = names(r.missingTopicIds);
+  const notAsked = [...names(r.missingTopicIds), ...r.partsNotAsked];
   const nextOn = went.notYet.find((id) => next?.target === `/kids/topics/${id}`);
   // #105: a Grade 1 to 3 child is not offered another marked test, also after an older one.
   const again = !canChooseTest(learner)

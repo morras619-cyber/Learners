@@ -131,13 +131,15 @@ async function dueForParents(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]
     if (s.readyCard) {
       for (const c of cards.filter((x) => x.day === addDays(today, READY_DAYS_BEFORE))) {
         const n = c.topics.length;
+        // Nothing to count (a book, or not known yet what is in it): only that there is a plan.
+        const count = n === 0 ? "" : ` ${c.ready} of ${n} ${n === 1 ? "topic" : "topics"} ready.`;
         out.push({
           owner,
           kind: "ready_card",
           ref: c.eventId,
           payload: {
             title: `Ready for ${dayName(c.day, today)}?`,
-            body: `${c.subjectName} ${c.kind} on ${dayName(c.day, today)}: ${c.ready} of ${n} ${n === 1 ? "topic" : "topics"} ready. See the plan.`,
+            body: `${c.subjectName} ${c.kind} on ${dayName(c.day, today)}${n === 0 ? "." : ":"}${count} See the plan.`,
             url: `/account/calendar/event/${c.eventId}/ready`,
           },
         });

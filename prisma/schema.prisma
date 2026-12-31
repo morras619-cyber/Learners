@@ -258,6 +258,7 @@ model Objective {
   names           ObjectiveTranslation[]
   skillLinks      DiagnosticSkillObjective[]
   diagnosticItems DiagnosticItem[]
+  eventParts      CalendarEventPart[]
 
   @@unique([curriculumVersionId, code])
   @@index([topicId, sortOrder])
@@ -1161,7 +1162,11 @@ model CalendarEvent {
   doneAt             DateTime? // projects and homework only (CHECK); ticked by the child or the parent
   createdAt          DateTime             @default(now())
   updatedAt          DateTime             @updatedAt
+  /// How sure the parent is of what the test covers (#176, step 5). Tests and exams only (CHECK).
+  /// NULL: never asked or not answered, which is never read as confirmed.
+  scope              ExamScope?
   topics             CalendarEventTopic[]
+  works              CalendarEventWork[]
   practiceTests      PracticeTest[]
 
   @@index([learnerProfileId, date])
@@ -1169,16 +1174,79 @@ model CalendarEvent {
   @@schema("app")
 }
 
+enum ExamScope {
+  confirmed
+  partly
+  unknown
+
+  @@schema("app")
+}
+
 /// The curriculum topics a test or exam covers, chosen from a list (no typing).
 model CalendarEventTopic {
-  eventId String        @db.Uuid
-  event   CalendarEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  topicId String        @db.Uuid
-  topic   Topic         @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  eventId String              @db.Uuid
+  event   CalendarEvent       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  topicId String              @db.Uuid
+  topic   Topic               @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  parts   CalendarEventPart[]
 
   @@id([eventId, topicId])
   @@index([topicId])
   @@map("calendar_event_topics")
+  @@schema("app")
+}
+
+/// Which parts of a ticked topic the test covers (#176, step 5): lines of the school plan, ticked
+/// from a list. No rows for a topic: the whole topic, as before. That a part belongs to its topic
+/// is checked on every write (src/lib/calendar.ts).
+model CalendarEventPart {
+  eventId     String             @db.Uuid
+  topicId     String             @db.Uuid
+  eventTopic  CalendarEventTopic @relation(fields: [eventId, topicId], references: [eventId, topicId], onDelete: Cascade)
+  objectiveId String             @db.Uuid
+  objective   Objective          @relation(fields: [objectiveId], references: [id], onDelete: Restrict)
+
+  @@id([eventId, objectiveId])
+  @@index([eventId, topicId])
+  @@index([objectiveId])
+  @@map("calendar_event_parts")
+  @@schema("app")
+}
+
+/// A prescribed book, story, play or poem in a language test (#176, step 6), at most five a test:
+/// its name and which part of it. Never its text, its writer, an upload or a school's name.
+model CalendarEventWork {
+  id        String        @id @default(uuid()) @db.Uuid
+  eventId   String        @db.Uuid
+  event     CalendarEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  sortOrder Int
+  kind      WorkKind
+  title     String // 1-80 characters, no line breaks (CHECK), no contact details (Zod)
+  range     WorkRange
+  from      Int? // first chapter or page (CHECK: with "to", unless the whole work)
+  to        Int?
+
+  @@unique([eventId, sortOrder])
+  @@map("calendar_event_works")
+  @@schema("app")
+}
+
+enum WorkKind {
+  novel
+  short_story
+  drama
+  folktale
+  poem
+  other
+
+  @@schema("app")
+}
+
+enum WorkRange {
+  all
+  chapters
+  pages
+
   @@schema("app")
 }
 

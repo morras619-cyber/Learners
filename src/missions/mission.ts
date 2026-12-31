@@ -185,12 +185,15 @@ export async function missionFacts(
       title: d.test.title,
       testDay: d.test.day,
       kind: d.kind,
-      topics: d.topics.map((t) => ({
-        id: t.id,
-        subjectCode: d.test.subject.code,
-        title: t.title,
-        practise: t.practise,
-      })),
+      // A book to read is no topic of the app: My Calendar has it.
+      topics: d.topics
+        .filter((t) => !t.work)
+        .map((t) => ({
+          id: t.id,
+          subjectCode: d.test.subject.code,
+          title: t.title,
+          practise: t.practise,
+        })),
     }));
   const testSubjects = [
     ...new Set(

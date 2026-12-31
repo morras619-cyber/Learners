@@ -27,7 +27,7 @@ export function EventLine({
     // LE5.08: only the parent's own ticks are ever the scope, so say whose they are.
     item.topics.length > 0
       ? t.topicsChosen(item.topics.length, scopes)
-      : scopes && isTest && t.topicsUnknown,
+      : scopes && isTest && item.works.length === 0 && t.topicsUnknown,
     item.repeatsWeeklyUntil && t.everyWeek,
   ].filter(Boolean);
   const daysLeft = daysBetween(today, item.day);

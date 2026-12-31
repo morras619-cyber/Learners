@@ -80,6 +80,8 @@ export type ReadyTopic = {
   resting?: boolean;
   /** Work the Brain or a test has seen, so the sentence never says "not practised yet". */
   tried?: boolean;
+  /** Only these parts (objectives) of it are in the test, as the parent ticked (#176). */
+  parts?: string[];
 };
 
 /** "Friday", "tomorrow", "today" or "Friday 12 June" (more than a week away), for a "YYYY-MM-DD". */

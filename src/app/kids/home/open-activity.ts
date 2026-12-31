@@ -1,6 +1,8 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { getLearnerDb } from "@/db/learner-db";
+import { testWithParts } from "@/exams/test-parts";
+import { startPartsRound } from "@/learning/planner/study-round";
 import type { Candidate } from "@/learning/planner/types";
 import type { TutorStep } from "@/learning/tutor";
 import type { requireChild } from "@/lib/child-session";
@@ -46,6 +48,17 @@ export async function openActivity(learner: Learner, activity: Candidate) {
   if (activity.source === "difficulty" && !alone) return startWithLessonAction(activity.topicId);
   if (activity.source === "test_check") return startTestCheckAction(activity.topicId);
   if (activity.source === "look_back") return startMemoryAction(activity.subjectCode);
+  // A coming test of which only some parts of this topic are asked: a round on those (#176).
+  const eventId = await testWithParts(getLearnerDb(), learner.id, activity);
+  if (eventId) {
+    const id = await startPartsRound(
+      getLearnerDb(),
+      learner,
+      { topicId: activity.topicId, eventId },
+      { allowDraftContent: getConfig().allowDraftContent },
+    );
+    redirect(id ? `/kids/practice/${id}` : topicPage);
+  }
   // A class topic or a coming test: one ordinary practice round on the topic.
   if (
     await hasPracticeQuestions(

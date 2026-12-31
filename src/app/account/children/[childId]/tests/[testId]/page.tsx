@@ -349,7 +349,7 @@ async function Report({
         </section>
       )}
 
-      {(r.onPaper.length > 0 || r.missingTopics.length > 0) && (
+      {r.onPaper.length + r.missingTopics.length + r.partsNotAsked.length > 0 && (
         <section className="flex flex-col gap-2" aria-labelledby="not-in-test">
           <h2 id="not-in-test" className="text-xl font-bold">
             {t.notIn}
@@ -369,6 +369,16 @@ async function Report({
               <p className="text-base">{exam ? x.parent.missingTopics : t.noQuestions}</p>
               <ul className="list-disc pl-5 text-base">
                 {r.missingTopics.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {r.partsNotAsked.length > 0 && (
+            <>
+              <p className="text-base">{t.partsNotAsked}</p>
+              <ul className="list-disc pl-5 text-base">
+                {r.partsNotAsked.map((x) => (
                   <li key={x}>{x}</li>
                 ))}
               </ul>

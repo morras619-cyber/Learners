@@ -334,6 +334,28 @@ for (const [lang, code] of LANGS) {
     assert.ok(shared.calls.some((c) => c[0] === "startFresh" && c[1] === "t1"), JSON.stringify(shared.calls));
     await shared.app.close();
 
+    // Only some parts of it in the test, and a book the child reads in their own copy.
+    const forTest = { kind: "topic", topicId: "t1", subjectCode: "MATH", forTest: "e1" };
+    const parts = await openApp(lang, {
+      ...shown({
+        topics: [
+          { id: "t1", title: "Breuke", practise: true, step: { title: w.plan.onlyParts, open: forTest } },
+          { id: "w1", title: "“Die Boek”", practise: false, reads: true },
+        ],
+      }),
+      startForTest: async () => ({ version: 1, sessionId: "p1", resumed: false }),
+    });
+    await parts.app.tap(tile("plan", lang));
+    assert.ok(parts.app.text().includes(w.plan.read), parts.app.text());
+    assert.ok(parts.app.text().includes("“Die Boek”"));
+    bigEnough(parts.app);
+    await parts.app.tap(`Breuke · ${w.plan.onlyParts}`);
+    assert.ok(
+      parts.calls.some((c) => c[0] === "startForTest" && c[1] === "t1" && c[2] === "e1"),
+      JSON.stringify(parts.calls),
+    );
+    await parts.app.close();
+
     // On a paper's own day: one round for the next paper, and only if wanted.
     const day = await openApp(lang, shown({ kind: "test_day", also: { ...also, ifWanted: true } }));
     await day.app.tap(tile("plan", lang));

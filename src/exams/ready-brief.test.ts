@@ -43,6 +43,34 @@ describe("how ready, in a few short lines", () => {
     expect(b!.scope).toContain("only about the topics ticked");
   });
 
+  it("of a topic with ticked parts, only those are said and counted (#176)", () => {
+    const named = (name: string, state: "well" | "needs", id: string) => ({
+      ...part(name, state),
+      objectiveIds: [id],
+    });
+    const b = readyBrief(
+      [{ ...topic("a", "Whole numbers", "nearly"), parts: ["o1", "o3"] }],
+      [
+        {
+          id: "a",
+          title: "Whole numbers",
+          group: "needs",
+          parts: [named("Rounding off", "well", "o1"), named("Prime numbers", "needs", "o2")],
+          untried: 5,
+        },
+        // A skill the Brain follows is not tied to one part.
+        { id: "s1", topicId: "a", title: "Place value", group: "needs" },
+      ],
+      "en",
+    );
+    const all = JSON.stringify(b);
+    expect(text(b, "well")).toBe("Whole numbers: Rounding off.");
+    expect(all).not.toContain("Prime numbers");
+    expect(all).not.toContain("Place value");
+    // o3 was ticked and never tried; the four other untried parts are not in the test.
+    expect(text(b, "unknown")).toContain("1 part of Whole numbers");
+  });
+
   it("a hard part of a topic that is 'ready' by its test is still said", () => {
     const b = readyBrief(
       [topic("a", "Fractions", "ready")],

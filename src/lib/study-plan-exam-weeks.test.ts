@@ -291,3 +291,37 @@ describe("other weeks", () => {
     }
   });
 });
+
+describe("books, stories, plays and poems (#176, step 6)", () => {
+  const book = (id: string, evidence: Evidence = "new") => ({
+    id,
+    title: id,
+    practise: false,
+    evidence,
+    lastPractised: null,
+    work: { kind: "novel", title: id, range: "all", from: null, to: null } as const,
+  });
+  const reading = (plan: PlanDay[], code: string) =>
+    of(plan, code)
+      .filter((d) => d.kind === "study")
+      .flatMap((d) => d.topics.filter((t) => t.work).map((t) => t.id));
+
+  it("every work gets a turn, in the family's own minutes, and none pushes the topics out", () => {
+    const eng = { ...paper("ENG", addDays(MONDAY, 1)), works: [book("w1"), book("w2")] };
+    const tests = [eng, paper("MATH", addDays(MONDAY, 3))];
+    const plan = planned({ tests });
+    sane(plan);
+    expect(new Set(reading(plan, "ENG"))).toEqual(new Set(["w1", "w2"]));
+    const studied = of(plan, "ENG").flatMap((d) => d.topics.filter((t) => !t.work));
+    expect(new Set(studied.map((t) => t.id)).size).toBe(3);
+    expect(of(plan, "MATH").length).toBeGreaterThan(0);
+  });
+
+  it("only a book: days to read, and no practice in its place", () => {
+    const eng = { ...paper("ENG", addDays(MONDAY, 1), 0), works: [book("w1")] };
+    const plan = planned({ tests: [eng] });
+    sane(plan);
+    expect(reading(plan, "ENG").length).toBeGreaterThan(0);
+    expect(plan.flatMap((d) => d.topics).every((t) => t.work && !t.practise)).toBe(true);
+  });
+});

@@ -214,7 +214,7 @@ describe("My Calendar holds the whole study plan (switch on)", () => {
     expect(s.also).toBeTruthy();
     const html = await calendar();
     expect(html).toContain('data-testid="also-today"');
-    expect(text(html)).toContain("And one round for this:");
+    expect(text(html)).toContain("And this too:");
     // Ten minutes for each paper, inside the day's twenty, and one count after both.
     expect(text(html).match(/About 10 minutes/g)).toHaveLength(2);
     expect(text(html)).not.toContain("About 20 minutes");

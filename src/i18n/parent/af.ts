@@ -249,6 +249,39 @@ export const parentAf: ParentWords = {
     suggestionHow:
       'Uit die skoolplan: die onderwerpe van die kwartaal waarmee die klas besig is, tot by die onderwerp wat as "nou in die klas" gemerk is. Die skool besluit wat in die toets is, so kyk eers na die klas se kennisgewing.',
     tickThese: "Merk hierdie, en gaan dit dan na",
+    sure: (kind) => `Weet u wat in die ${KIND[kind]} is?`,
+    scopes: {
+      confirmed: "Ja, uit die skool se kennisgewing",
+      partly: "Net gedeeltelik",
+      unknown: "Nog nie",
+    },
+    notAnswered: "Kies",
+    unknownPlan:
+      "Totdat u weet, het die plan algemene hersiening van die klaswerk, sodra u merk waarmee die klas besig is. Dit is dalk nie wat die skool vra nie.",
+    parts: "Net sekere dele van hierdie onderwerp?",
+    partsHint: "Merk net wat in die toets is. Niks gemerk nie beteken die hele onderwerp.",
+    partsTicked: (n) => `${s(n, "deel", "dele")} gekies`,
+    partsFailed: "Die dele kon nie oopmaak nie. Probeer asseblief weer.",
+    works: "Is daar 'n boek, storie, toneelstuk of gedig in?",
+    worksHint:
+      "Net die naam, en watter deel. Moenie name van mense of skole byvoeg nie. Wraggies het nie die boek nie: u kind lees verder in hul eie boek, en oefen lees en begrip in die algemeen.",
+    work: (n) => `Boek, storie, toneelstuk of gedig ${n}`,
+    workKinds: {
+      novel: "Boek (roman)",
+      short_story: "Kortverhaal",
+      drama: "Toneelstuk",
+      folktale: "Volksverhaal",
+      poem: "Gedig",
+      other: "Iets anders om te lees",
+    },
+    workKind: "Watter soort?",
+    workTitle: "Naam",
+    workRange: "Watter deel?",
+    workRanges: { all: "Alles", chapters: "Hoofstukke", pages: "Bladsye" },
+    workFrom: "Van",
+    workTo: "Tot",
+    addWork: "Voeg 'n boek, storie, toneelstuk of gedig by",
+    removeWork: "Haal hierdie een weg",
   },
   titles: {
     addChild: "Voeg 'n kind by",
@@ -279,6 +312,21 @@ export const parentAf: ParentWords = {
       "Net toetse, eksamens, projekte en huiswerk het 'n vak.",
     "Please choose the subject.": "Kies asseblief die vak.",
     "Only tests and exams have topics.": "Net toetse en eksamens het onderwerpe.",
+    "Only a test or exam in a language has a book, story, play or poem.":
+      "Net 'n toets of eksamen in 'n taal het 'n boek, storie, toneelstuk of gedig.",
+    "If you know some of it, please choose 'Only partly'.":
+      "As u 'n deel daarvan weet, kies asseblief 'Net gedeeltelik'.",
+    "Please tick at least one topic, or choose 'Not yet'.":
+      "Merk asseblief ten minste een onderwerp, of kies 'Nog nie'.",
+    "At most five books, stories, plays or poems for one test.":
+      "Hoogstens vyf boeke, stories, toneelstukke of gedigte vir een toets.",
+    "Please fill in the first and the last chapter or page.":
+      "Vul asseblief die eerste en die laaste hoofstuk of bladsy in.",
+    "The last chapter or page must not be before the first.":
+      "Die laaste hoofstuk of bladsy mag nie voor die eerste wees nie.",
+    "Please fill in the name of the book, story, play or poem.":
+      "Vul asseblief die naam van die boek, storie, toneelstuk of gedig in.",
+    "Please keep it to 80 letters or fewer.": "Hou dit asseblief by 80 letters of minder.",
     "That event or child was not found.": "Daardie inskrywing of kind is nie gevind nie.",
     "Child not found.": "Kind nie gevind nie.",
   },
@@ -294,6 +342,18 @@ export const parentAf: ParentWords = {
     },
     isToday: (n, kind) => `${n}: die ${KIND[kind]} is vandag`,
     readyFor: (n, when) => `${n}: gereed vir ${when}?`,
+    scopes: {
+      confirmed: "U het gesê dit is wat die skool vra.",
+      partly: "U weet net 'n deel van wat in hierdie toets is. Niks hier gaan oor die res nie.",
+      unknown:
+        "Dit is nog nie bekend wat in hierdie toets is nie, so ons kan nie sê hoe gereed u kind is nie. Merk die onderwerpe sodra u dit weet.",
+    },
+    works: (names) =>
+      `${names}: u kind lees dit in hul eie boek. Wraggies het dit nie en kan dit nie nagaan nie. Vra vanaand: waaroor gaan hierdie deel, en hoe weet jy dit?`,
+    planned: (n, when) =>
+      n === 0
+        ? "Daar is nog geen studiesessie daarvoor beplan nie."
+        : `${s(n, "studiesessie is", "studiesessies is")} voor ${when} beplan.`,
     noTopics: "Nog geen onderwerpe vir hierdie toets gemerk nie.",
     brief: {
       well: "Gaan goed",
@@ -306,6 +366,7 @@ export const parentAf: ParentWords = {
         "Dit gaan net oor die onderwerpe wat vir hierdie toets gemerk is, en wat hier geoefen is. Die skool se vraestel kan ook ander dinge vra.",
     },
     book: "Hersien uit die skoolboek",
+    onlyParts: "Net die dele wat u gemerk het",
     count: (ready, of) => `${ready} van ${of} ${of === 1 ? "onderwerp" : "onderwerpe"} gereed`,
     check: "Waar staan ons?-toets",
     rehearsal: "Kleedrepetisie",
@@ -359,11 +420,12 @@ export const parentAf: ParentWords = {
     kind: {
       study: "Studeer",
       review: "Gaan oor al die onderwerpe, of probeer 'n oefentoets",
+      read_again: "Lees dit weer een keer deur",
       test_day: "Toetsdag: hoogstens 'n kort opwarming",
       next_paper:
         "Net as u kind wil: hoogstens 10 minute vir hierdie vraestel, ná die een wat vandag geskryf word",
     },
-    shared: "Twee vraestelle deel hierdie dag: een kort rondte elk.",
+    shared: "Twee vraestelle deel hierdie dag: iets korts vir elk.",
     noRoom: (x) =>
       `Geen sessie pas voor hierdie toets in vir: ${x} nie. Voeg hieronder 'n studiedag by, of gaan saam daardeur.`,
     intro: (n) =>
@@ -377,6 +439,11 @@ export const parentAf: ParentWords = {
     noDays:
       "Daar is geen studiedae oor voor hierdie toets nie. Voeg hieronder 'n ekstra dag by as u wil.",
     book: " (hersien uit die skoolboek: nog geen oefening in die toep nie)",
+    reads: " (lees in hul eie boek)",
+    onlyParts: " (net die dele wat u gemerk het)",
+    general: " (algemene hersiening, nie uit die toets nie)",
+    unknown: (planned) =>
+      `Dit is nog nie bekend wat in hierdie toets is nie. ${planned ? "Totdat u die onderwerpe merk, is dit algemene hersiening van die klaswerk." : "Merk waarmee die klas nou besig is, dan word algemene hersiening daarvan hier beplan."}`,
     hard: " · ekstra tyd: was moeilik",
     skip: "Slaan hierdie dag oor",
     change: "Verander die dae",
@@ -444,6 +511,7 @@ export const parentAf: ParentWords = {
     onPaper: "Die skooltoets het ook dele wat op papier gedoen word:",
     noQuestions:
       "Hierdie gemerkte onderwerpe het nog geen vrae in die toep nie (hersien uit die skoolboek):",
+    partsNotAsked: "Gemerkte dele wat hierdie oefentoets nie gevra het nie:",
     every: "Elke antwoord",
     answer: (n) => `${n} se antwoord:`,
     right: "reg",

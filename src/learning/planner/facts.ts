@@ -15,6 +15,7 @@ import { getChild } from "@/lib/learners";
 import { PREPARE_UNTIL, todaysSession } from "@/lib/study";
 import { isOptional, REHEARSAL_DAYS_BEFORE } from "@/lib/study-plan";
 import { RULES as MISSION_RULES } from "@/missions/plan";
+import { inside } from "@/exams/test-parts";
 import { termOf } from "@/missions/mission";
 import { hasPracticeQuestions, topicsWithPracticeQuestions } from "@/practice/session";
 import { topicsWithWork } from "@/practice/topics-with-work";
@@ -106,12 +107,23 @@ export async function plannerFacts(
   // A test may cover work the app has no question for: that topic is never an invitation, because
   // its button would open a page with nothing to do. Its holds are still asked for below.
   const startable = await topicsWithWork(db, child, [...testTopics.keys()], opts.allowDraftContent);
+  // Only some parts of it in the test (#176): then there must be work on those.
+  const partsOpen = async (o: (typeof tested)[number]) => {
+    const some = o.topics.filter((t) => t.parts.length > 0 && startable.has(t.id));
+    const only = await inside(db, new Map(some.map((t) => [t.id, t.parts])));
+    const ids = some.map((t) => t.id);
+    const open = await topicsWithPracticeQuestions(only, child, ids, opts.allowDraftContent);
+    return ids.filter((id) => !open.has(id));
+  };
+  const nothingIn = new Map(
+    await Promise.all(tested.map(async (o) => [o.id, await partsOpen(o)] as const)),
+  );
   const assessments = tested
     .sort((a, b) => a.day.localeCompare(b.day))
     .flatMap((o) =>
       o.topics.flatMap((tp) => {
         const t = testTopics.get(tp.id);
-        return t && startable.has(t.id)
+        return t && startable.has(t.id) && !nothingIn.get(o.id)!.includes(t.id)
           ? [
               {
                 topicId: t.id,

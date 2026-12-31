@@ -380,7 +380,7 @@ async function afterTest(
   const names = (ids: string[]) =>
     ids.flatMap((id) => childTopicName(learner)(titles.get(id) ?? "") || []);
   const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
-  const notAsked = names(r.missingTopicIds);
+  const notAsked = [...names(r.missingTopicIds), ...r.partsNotAsked];
   // Marks still waiting for a grown-up are said apart, never counted as wrong.
   const waiting = r.answers.reduce((s, a) => s + (a.markedBy === "waiting" ? a.marks : 0), 0);
   const before = r.previous;

@@ -5,8 +5,11 @@
  *   ID and only touches events of that parent's own children; anything else is "not found".
  * - Children only see their own events and can only tick "done" on their own homework and
  *   projects. They never type anything.
- * - The title is the only free text. It is typed by a parent, at most 60 characters, and may
- *   not hold an email address or a phone number.
+ * - The title is free text, typed by a parent: at most 60 characters, no email address or phone
+ *   number. So is the name of a prescribed book, story, play or poem (at most 80, #176).
+ * - What a test covers (#176): the parent says how sure that is, may tick only some parts of a
+ *   topic, and may name up to five prescribed works in a language test. Checked on every write.
+ *   Not answered stays "not answered": it is never read as confirmed.
  * - Dates are South African calendar days ("YYYY-MM-DD"). Sport, school events and "other"
  *   can repeat weekly for up to a year.
  * - Events are deleted 3 months after their date (or their last repeat); the retention period
@@ -21,6 +24,7 @@ import {
   topicFilter,
   topicsForSubject,
 } from "@/curriculum/browse";
+import { visibleStatuses } from "@/curriculum/status";
 import { getChild, ChildNotFoundError } from "./learners";
 
 export const EVENT_KINDS = [
@@ -43,6 +47,25 @@ export const DONE_KINDS: readonly EventKind[] = ["project", "homework"];
 /** Can repeat weekly. */
 export const REPEAT_KINDS: readonly EventKind[] = ["sport", "school_event", "other"];
 export const REMINDER_DAYS = [1, 2, 7] as const;
+
+/** How sure the parent is of what the test covers. */
+export const SCOPES = ["confirmed", "partly", "unknown"] as const;
+export type Scope = (typeof SCOPES)[number];
+/** Prescribed works: only in a test or exam of a language. */
+export const WORK_KINDS = ["novel", "short_story", "drama", "folktale", "poem", "other"] as const;
+export type WorkKind = (typeof WORK_KINDS)[number];
+export const WORK_RANGES = ["all", "chapters", "pages"] as const;
+export type WorkRange = (typeof WORK_RANGES)[number];
+export const WORKS_MAX = 5;
+export const WORK_TITLE_MAX = 80;
+export const isLanguageSubject = (code: string) => /^(ENG|AFR)(HL|FAL)$/.test(code);
+export type Work = {
+  kind: WorkKind;
+  title: string;
+  range: WorkRange;
+  from: number | null;
+  to: number | null;
+};
 
 export const KIND_NAMES: Record<EventKind, string> = {
   test: "Test",
@@ -102,16 +125,48 @@ const Day = z
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { error: "Please choose a time." });
 const blankToUndefined = (v: unknown) => (v === "" || v === null ? undefined : v);
 
-/** Short, one line, and no contact details (the title is the only free text). */
-export const TitleSchema = z
-  .string()
-  .trim()
-  .min(1, { error: "Please give it a short name, for example 'Project A' or 'Rugby'." })
-  .max(60, { error: "Please keep it to 60 letters or fewer." })
-  .refine((t) => !/[\r\n\t]/.test(t), { error: "Please keep it to one line." })
-  .refine((t) => !t.includes("@") && !/\d[\d ]{6,}\d/.test(t), {
-    error: "Please leave out email addresses and phone numbers.",
-  });
+/** One line and no contact details: the only free text is typed by a parent. */
+const plainLine = (s: z.ZodString) =>
+  s
+    .refine((t) => !/[\r\n\t]/.test(t), { error: "Please keep it to one line." })
+    .refine((t) => !t.includes("@") && !/\d[\d ]{6,}\d/.test(t), {
+      error: "Please leave out email addresses and phone numbers.",
+    });
+export const TitleSchema = plainLine(
+  z
+    .string()
+    .trim()
+    .min(1, { error: "Please give it a short name, for example 'Project A' or 'Rugby'." })
+    .max(60, { error: "Please keep it to 60 letters or fewer." }),
+);
+
+const WHERE = "Please fill in the first and the last chapter or page.";
+const Place = z.preprocess(
+  (v) => (blankToUndefined(v) === undefined ? null : Number(v)),
+  z.number({ error: WHERE }).int({ error: WHERE }).min(1, { error: WHERE }).max(2000).nullable(),
+);
+const WorkSchema = z
+  .object({
+    kind: z.enum(WORK_KINDS),
+    title: plainLine(
+      z
+        .string()
+        .trim()
+        .min(1, { error: "Please fill in the name of the book, story, play or poem." })
+        .max(WORK_TITLE_MAX, { error: "Please keep it to 80 letters or fewer." }),
+    ),
+    range: z.enum(WORK_RANGES),
+    from: Place.default(null),
+    to: Place.default(null),
+  })
+  .superRefine((w, ctx) => {
+    const issue = (message: string) => ctx.addIssue({ code: "custom", message });
+    if (w.range === "all") return;
+    if (w.from === null || w.to === null) issue(WHERE);
+    else if (w.to < w.from) issue("The last chapter or page must not be before the first.");
+  })
+  // The whole work has no first and last page, whatever was typed before.
+  .transform((w) => (w.range === "all" ? { ...w, from: null, to: null } : w));
 
 export const EventInputSchema = z
   .object({
@@ -123,6 +178,13 @@ export const EventInputSchema = z
     repeatsWeeklyUntil: z.preprocess(blankToUndefined, Day.optional()),
     subjectCode: z.preprocess(blankToUndefined, z.string().max(20).optional()),
     topicIds: z.array(z.uuid()).max(60).default([]),
+    scope: z.preprocess(blankToUndefined, z.enum(SCOPES).optional()),
+    /** Only these parts of the ticked topics. A topic without parts here is the whole topic. */
+    partIds: z.array(z.uuid()).max(400).default([]),
+    works: z
+      .array(WorkSchema)
+      .max(WORKS_MAX, { error: "At most five books, stories, plays or poems for one test." })
+      .default([]),
     reminderDaysBefore: z.preprocess(
       (v) => (blankToUndefined(v) === undefined ? undefined : Number(v)),
       z.union([z.literal(1), z.literal(2), z.literal(7)]).optional(),
@@ -153,7 +215,23 @@ export const EventInputSchema = z
     if (v.topicIds.length > 0 && !TOPIC_KINDS.includes(v.kind)) {
       issue("topicIds", "Only tests and exams have topics.");
     }
+    if (v.scope && !TOPIC_KINDS.includes(v.kind)) {
+      issue("scope", "Only tests and exams have topics.");
+    }
+    if (v.works.length > 0 && !(TOPIC_KINDS.includes(v.kind) && isLanguage(v.subjectCode))) {
+      issue("works", "Only a test or exam in a language has a book, story, play or poem.");
+    }
+    if (v.scope === "unknown" && v.topicIds.length + v.works.length > 0) {
+      issue("scope", "If you know some of it, please choose 'Only partly'.");
+    }
+    if (
+      (v.scope === "confirmed" || v.scope === "partly") &&
+      !(v.topicIds.length || v.works.length)
+    ) {
+      issue("scope", "Please tick at least one topic, or choose 'Not yet'.");
+    }
   });
+const isLanguage = (code?: string) => !!code && isLanguageSubject(code);
 export type EventInput = z.input<typeof EventInputSchema>;
 type ValidInput = z.output<typeof EventInputSchema>;
 
@@ -190,9 +268,17 @@ function parseInput(input: EventInput, today: string, isNew: boolean): ValidInpu
 
 type Child = Awaited<ReturnType<typeof getChild>>;
 
-/** The subject's ID and checked topic IDs for this child, or a CalendarInputError. */
-async function subjectAndTopics(db: Db, child: Child, v: ValidInput, allowDraftContent: boolean) {
-  if (!v.subjectCode) return { subjectId: null, topicIds: [] as string[] };
+type Checked = { subjectId: string | null; topicIds: string[]; parts: Part[] };
+type Part = { topicId: string; objectiveId: string };
+
+/** The subject's ID and checked topics and parts for this child, or a CalendarInputError. */
+async function subjectAndTopics(
+  db: Db,
+  child: Child,
+  v: ValidInput,
+  allowDraftContent: boolean,
+): Promise<Checked> {
+  if (!v.subjectCode) return { subjectId: null, topicIds: [], parts: [] };
   const opts = { ...learnerOptions(child, allowDraftContent), language: undefined };
   const { subjects } = await subjectsForGrade(db, opts);
   const subject = subjects.find((s) => s.code === v.subjectCode);
@@ -208,7 +294,44 @@ async function subjectAndTopics(db: Db, child: Child, v: ValidInput, allowDraftC
       throw new CalendarInputError({ topicIds: "Please choose topics from the list." });
     }
   }
-  return { subjectId: subject.id, topicIds };
+  const partIds = [...new Set(v.partIds)];
+  // Only parts of the topics ticked in this same form, as this child's lists show them.
+  const parts = partIds.length
+    ? await db.objective.findMany({
+        where: {
+          id: { in: partIds },
+          topicId: { in: topicIds },
+          status: { in: visibleStatuses(allowDraftContent) },
+        },
+        select: { id: true, topicId: true },
+      })
+    : [];
+  if (parts.length !== partIds.length) {
+    throw new CalendarInputError({ topicIds: "Please choose topics from the list." });
+  }
+  return {
+    subjectId: subject.id,
+    topicIds,
+    parts: parts.map((o) => ({ topicId: o.topicId, objectiveId: o.id })),
+  };
+}
+
+type Reader = Parameters<Parameters<Db["$transaction"]>[0]>[0];
+
+/**
+ * The topics, parts and works of an event, in place of what was there. Call it inside a transaction
+ * that holds the event's row, so two saves at once can never add up.
+ */
+async function writeCover(tx: Reader, eventId: string, c: Checked, v: ValidInput) {
+  await tx.calendarEventTopic.deleteMany({ where: { eventId } }); // its parts go with it
+  await tx.calendarEventWork.deleteMany({ where: { eventId } });
+  await tx.calendarEventTopic.createMany({
+    data: c.topicIds.map((topicId) => ({ eventId, topicId })),
+  });
+  await tx.calendarEventPart.createMany({ data: c.parts.map((p) => ({ eventId, ...p })) });
+  await tx.calendarEventWork.createMany({
+    data: v.works.map((w, sortOrder) => ({ eventId, sortOrder, ...w })),
+  });
 }
 
 const eventData = (v: ValidInput, subjectId: string | null) => ({
@@ -220,6 +343,7 @@ const eventData = (v: ValidInput, subjectId: string | null) => ({
   repeatsWeeklyUntil: v.repeatsWeeklyUntil ? dayToDate(v.repeatsWeeklyUntil) : null,
   subjectId,
   reminderDaysBefore: v.reminderDaysBefore ?? null,
+  scope: v.scope ?? null,
 });
 
 // ─── For a parent (always scoped to the parent's own children) ───
@@ -252,16 +376,16 @@ export async function createEvent(
   for (const id of others) children.push(await getChild(db, parentId, id));
   const ids: string[] = [];
   for (const child of children) {
-    const { subjectId, topicIds } = await subjectAndTopics(db, child, v, opts.allowDraftContent);
-    const event = await db.calendarEvent.create({
-      data: {
-        learnerProfileId: child.id,
-        ...eventData(v, subjectId),
-        topics: { create: topicIds.map((topicId) => ({ topicId })) },
-      },
-      select: { id: true },
+    const id = await db.$transaction(async (tx) => {
+      const cover = await subjectAndTopics(tx as Db, child, v, opts.allowDraftContent);
+      const event = await tx.calendarEvent.create({
+        data: { learnerProfileId: child.id, ...eventData(v, cover.subjectId) },
+        select: { id: true },
+      });
+      await writeCover(tx, event.id, cover, v);
+      return event.id;
     });
-    ids.push(event.id);
+    ids.push(id);
   }
   return ids;
 }
@@ -282,19 +406,22 @@ export async function updateEvent(
   if (!existing) throw new EventNotFoundError();
   const v = parseInput(input, todayInSA(opts.now), false);
   const child = await getChild(db, parentId, existing.learnerProfileId);
-  const { subjectId, topicIds } = await subjectAndTopics(db, child, v, opts.allowDraftContent);
-  await db.$transaction([
-    db.calendarEventTopic.deleteMany({ where: { eventId } }),
-    db.calendarEvent.update({
+  await db.$transaction(async (tx) => {
+    // One save at a time for this event: what it covers is taken away and written again below.
+    const row = await tx.$queryRaw<unknown[]>`
+      SELECT 1 FROM "app"."calendar_events" WHERE "id" = ${eventId}::uuid FOR UPDATE`;
+    if (row.length === 0) throw new EventNotFoundError();
+    const cover = await subjectAndTopics(tx as Db, child, v, opts.allowDraftContent);
+    await tx.calendarEvent.update({
       where: { id: eventId },
       data: {
-        ...eventData(v, subjectId),
+        ...eventData(v, cover.subjectId),
         // "Done" only makes sense for projects and homework.
         doneAt: DONE_KINDS.includes(v.kind) ? existing.doneAt : null,
-        topics: { create: topicIds.map((topicId) => ({ topicId })) },
       },
-    }),
-  ]);
+    });
+    await writeCover(tx, eventId, cover, v);
+  });
 }
 
 export async function deleteEvent(db: Db, parentId: string, eventId: string) {
@@ -412,9 +539,17 @@ const eventSelect = {
   repeatsWeeklyUntil: true,
   reminderDaysBefore: true,
   doneAt: true,
+  scope: true,
   subject: { select: { code: true, name: true } },
   topics: {
-    select: { topic: { select: { id: true, title: true, term: { select: { number: true } } } } },
+    select: {
+      topic: { select: { id: true, title: true, term: { select: { number: true } } } },
+      parts: { select: { objectiveId: true } },
+    },
+  },
+  works: {
+    orderBy: { sortOrder: "asc" },
+    select: { kind: true, title: true, range: true, from: true, to: true },
   },
 } as const;
 
@@ -429,8 +564,13 @@ type Row = {
   repeatsWeeklyUntil: Date | null;
   reminderDaysBefore: number | null;
   doneAt: Date | null;
+  scope: Scope | null;
   subject: { code: string; name: string } | null;
-  topics: { topic: { id: string; title: string; term: { number: number } } }[];
+  topics: {
+    topic: { id: string; title: string; term: { number: number } };
+    parts: { objectiveId: string }[];
+  }[];
+  works: Work[];
 };
 
 const toEvent = (e: Row) => ({
@@ -445,8 +585,16 @@ const toEvent = (e: Row) => ({
   reminderDaysBefore: e.reminderDaysBefore,
   done: e.doneAt !== null,
   subject: e.subject,
+  scope: e.scope,
+  works: e.works,
   topics: e.topics
-    .map((t) => ({ id: t.topic.id, title: t.topic.title, term: t.topic.term.number }))
+    .map((t) => ({
+      id: t.topic.id,
+      title: t.topic.title,
+      term: t.topic.term.number,
+      /** Only these parts of the topic; none: the whole topic. */
+      parts: t.parts.map((p) => p.objectiveId),
+    }))
     .sort((a, b) => a.term - b.term || a.title.localeCompare(b.title)),
 });
 export type CalendarEventView = ReturnType<typeof toEvent>;
@@ -560,6 +708,49 @@ export async function eventFormChoices(
   return { child, subjects: out, others, showsDraft };
 }
 
+/** `under`: the heading of the plan it stands under, where the line does not name it itself. */
+export type TopicPart = { id: string; name: string; under: string | null };
+
+/**
+ * The parts of one topic, for the parent's form: the lines of the school plan, word for word. Asked
+ * only when the parent opens them, so the form stays light. Null: not a topic of this child.
+ */
+export async function topicParts(
+  db: Db,
+  parentId: string,
+  childId: string,
+  topicId: string,
+  allowDraftContent: boolean,
+  language: "en" | "af" = "en",
+): Promise<TopicPart[] | null> {
+  const child = await getChild(db, parentId, childId);
+  if (!z.uuid().safeParse(topicId).success) return null;
+  const statuses = visibleStatuses(allowDraftContent);
+  const topic = await db.topic.findFirst({
+    where: { id: topicId, ...topicFilter(learnerOptions(child, allowDraftContent)) },
+    select: {
+      objectives: {
+        where: { status: { in: statuses } },
+        orderBy: { sortOrder: "asc" },
+        select: {
+          id: true,
+          concept: true,
+          text: true,
+          names: {
+            where: { language, status: { in: statuses } },
+            select: { concept: true, text: true },
+          },
+        },
+      },
+    },
+  });
+  if (!topic) return null;
+  return topic.objectives.map((o) => {
+    const { concept, text } = o.names[0] ?? o;
+    return { id: o.id, name: text, under: concept && !text.includes(concept) ? concept : null };
+  });
+}
+
 /** "Tuesday 2 March" in English or Afrikaans. */
 export function formatDay(
   day: string,
@@ -594,6 +785,34 @@ export function eventInputFromForm(form: FormData): EventInput {
     repeatsWeeklyUntil: repeats ? text("repeatsWeeklyUntil") : "",
     subjectCode: text("subjectCode"),
     topicIds: form.getAll("topicIds").map(String),
+    scope: text("scope") as Scope | "",
+    partIds: form.getAll("parts").map((x) => String(x).split(":")[1] ?? ""),
+    works: worksFromForm(form),
     reminderDaysBefore: text("reminderDaysBefore"),
   };
+}
+
+/** Every row of the form has the same five fields, in order. A row left empty is no work. */
+function worksFromForm(form: FormData): NonNullable<EventInput["works"]> {
+  const all = (k: string) => form.getAll(k).map(String);
+  const [kinds, titles, ranges, from, to] = [
+    "workKind",
+    "workTitle",
+    "workRange",
+    "workFrom",
+    "workTo",
+  ].map(all);
+  return titles.flatMap((title, i) =>
+    title.trim() || from[i] || to[i]
+      ? [
+          {
+            kind: kinds[i] as WorkKind,
+            title,
+            range: ranges[i] as WorkRange,
+            from: from[i],
+            to: to[i],
+          },
+        ]
+      : [],
+  );
 }

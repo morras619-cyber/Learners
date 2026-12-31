@@ -20,6 +20,8 @@ export type NamedPart = {
   only?: "easier" | "harder";
   /** It was hard before, and the child's own later answers have ended that. */
   better?: true;
+  /** The lines of the school plan it stands for. */
+  objectiveIds?: string[];
   answers: EvidenceAnswer[];
 };
 export type ItemParts = {
@@ -53,6 +55,7 @@ function joined(xs: readonly Named[]): NamedPart[] {
       state,
       ...(only && { only }),
       ...(state !== "unknown" && speak.every((p) => p.overcomeOn) && { better: true as const }),
+      objectiveIds: [...new Set(group.map((g) => g.part.objectiveId))],
       answers: group.flatMap((g) => g.part.answers).sort((a, b) => +a.at - +b.at),
     };
   });

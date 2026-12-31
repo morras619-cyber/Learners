@@ -147,11 +147,12 @@ export async function startChosen(
   learner: Learner,
   input: { subjectCode: string; topicIds: string[] },
   opts: Opts,
+  parts?: Parameters<typeof startChosenTest>[4],
 ): Promise<StartResult> {
   if (!canChooseTest(learner)) return { ok: false, reason: "nothing" };
   if (await testPracticeHeld(db, learner, input.topicIds, opts))
     return { ok: false, reason: "held" };
-  const testId = await startChosenTest(db, learner, input, opts);
+  const testId = await startChosenTest(db, learner, input, opts, parts);
   return testId ? { ok: true, testId } : { ok: false, reason: "nothing" };
 }
 
@@ -171,5 +172,8 @@ export async function startAnother(
       ? { ok: true, testId: id, subjectCode }
       : { ok: false, reason: "nothing", subjectCode };
   }
-  return { ...(await startChosen(db, learner, scope, opts)), subjectCode: scope.subjectCode };
+  return {
+    ...(await startChosen(db, learner, scope, opts, scope.parts)),
+    subjectCode: scope.subjectCode,
+  };
 }

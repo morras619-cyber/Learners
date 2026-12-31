@@ -35,8 +35,11 @@
  *     the parent's page says so.
  * - A topic with no practice questions is still planned, marked "revise from
  *   your school book".
+ * - Prescribed works (#176, step 6): the child reads on in the book, story, play or poem at every
+ *   study session of that paper, one round's time of the SAME minutes, the works turn by turn. In a
+ *   session of one round, reading and a topic take turns by day. The review has them all.
  */
-import { addDays, daysBetween, weekdayOf } from "./calendar";
+import { addDays, daysBetween, weekdayOf, type Scope, type Work } from "./calendar";
 
 export const PLAN_DAYS = 21;
 /** Stage 47: the dress rehearsal is at least this many days before the test, when it can be. */
@@ -70,6 +73,12 @@ export type PlanTopic = {
   held?: boolean;
   /** `evidence` is the Educational Brain's own reading of the topic (Grade 6 fractions). */
   brain?: boolean;
+  /** Only these parts (objectives) of the topic are in the test, as the parent ticked. */
+  parts?: string[];
+  /** Not in the test as far as we know: general revision, and named so. */
+  general?: true;
+  /** Not a topic but a prescribed work: `id` is the work's own, and it is only ever read. */
+  work?: Work;
 };
 export type PlanTest = {
   eventId: string;
@@ -78,6 +87,10 @@ export type PlanTest = {
   day: string;
   subject: { code: string; name: string };
   topics: PlanTopic[];
+  /** The prescribed works, in the parent's order. */
+  works?: PlanTopic[];
+  /** How sure the parent is of what it covers. Null: not answered, never read as confirmed. */
+  scope?: Scope | null;
   /**
    * Days before today with finished work on its topics, in this paper's own weeks, and the last of
    * them. The plan is made again every day: without this, a paper that had its days would ask for
@@ -101,7 +114,7 @@ export type PlanInput = {
 };
 export type PlanDay = {
   day: string;
-  test: Omit<PlanTest, "topics" | "had">;
+  test: Omit<PlanTest, "topics" | "works" | "had">;
   /**
    * study: one or two topics; review: all the test's topics; test_day: optional warm-up;
    * next_paper: on another paper's day, one optional round for this one.
@@ -131,19 +144,24 @@ const byNeed = (a: PlanTopic, b: PlanTopic) =>
   (a.lastPractised ?? "").localeCompare(b.lastPractised ?? "") ||
   a.title.localeCompare(b.title);
 
-const paperOf = ({ eventId, title, kind, day, subject }: PlanTest) => ({
+const paperOf = ({ eventId, title, kind, day, subject, scope }: PlanTest) => ({
   eventId,
   title,
   kind,
   day,
   subject,
+  ...(scope !== undefined && { scope }),
 });
+
+/** Does this day hold reading beside a round? Then the round's own part is one round less. */
+export const readsToo = (d: Pick<PlanDay, "topics">) =>
+  d.topics.some((t) => t.work) && d.topics.some((t) => t.practise);
 
 export function makePlan(input: PlanInput): PlanDay[] {
   const { today, availability } = input;
   const tests = input.tests
     .map((t) => ({ ...t, topics: t.topics.filter((x) => !x.held) }))
-    .filter((t) => t.topics.length > 0 && t.day >= today)
+    .filter((t) => t.topics.length + (t.works?.length ?? 0) > 0 && t.day >= today)
     .sort((a, b) => a.day.localeCompare(b.day) || a.eventId.localeCompare(b.eventId));
   if (tests.length === 0) return [];
   const testDays = new Set(tests.map((t) => t.day));
@@ -217,7 +235,8 @@ export function makePlan(input: PlanInput): PlanDay[] {
   }
   // 2. The other days go to the test with the fewest days so far for its topics.
   const given = new Map<string, number>(tests.map((t) => [t.eventId, had(t).days]));
-  const need = (t: PlanTest) => t.topics.reduce((s, x) => s + shares(x), 0);
+  const need = (t: PlanTest) =>
+    [...t.topics, ...(t.works ?? [])].reduce((s, x) => s + shares(x), 0);
   for (const d of free) {
     if (owner.has(d)) continue;
     const candidates = tests.filter((t) => inWindow(t, d));
@@ -258,30 +277,46 @@ export function makePlan(input: PlanInput): PlanDay[] {
   // 3. Topics for each test's study days.
   const plan: PlanDay[] = [];
   for (const t of tests) {
-    const { topics } = t;
+    const { topics, works = [] } = t;
     const test = paperOf(t);
     const sorted = [...topics].sort(byNeed);
     const days = free.filter(
       (d) => (owner.get(d)?.test === t && !owner.get(d)!.review) || second.get(d) === t,
     );
-    const sessions = shareTopics(sorted, days.length);
+    const oneRound = (day: string) => second.has(day) || roundsFor(availability.minutes) < 2;
+    /** What is read on this day: turn by turn, the same however often the plan is made again. */
+    const reading = (day: string) => {
+      const n = daysBetween(day, t.day);
+      if (works.length === 0 || (sorted.length > 0 && oneRound(day) && n % 2 === 0)) return null;
+      return works[(sorted.length > 0 && oneRound(day) ? (n - 1) / 2 : n) % works.length];
+    };
+    /** Only reading: there is no topic, or this one round is the book's turn. */
+    const onlyReads = (day: string) => !!reading(day) && (sorted.length === 0 || oneRound(day));
+    const sessions = shareTopics(sorted, days.filter((d) => !onlyReads(d)).length);
     // Half a session holds one topic; what it cannot hold goes to a later session with room.
     let over: PlanTopic[] = [];
-    days.forEach((day, i) => {
+    let i = 0;
+    days.forEach((day) => {
       const shared = second.has(day);
-      const all = [...over, ...sessions[i].filter((x) => !over.includes(x))];
-      const room = shared ? 1 : 2;
+      const work = reading(day);
+      const rounds = shared && { rounds: 1 };
+      if (work && onlyReads(day)) {
+        plan.push({ day, test, kind: "study", topics: [work], ...rounds });
+        return;
+      }
+      const all = [...over, ...sessions[i++].filter((x) => !over.includes(x))];
+      const room = shared || work ? 1 : 2;
       over = all.slice(room);
       plan.push({
         day,
         test,
         kind: "study",
-        topics: all.slice(0, room),
-        ...(shared && { rounds: 1 }),
+        topics: [...all.slice(0, room), ...(work ? [work] : [])],
+        ...rounds,
       });
     });
     const review = free.find((d) => owner.get(d)?.test === t && owner.get(d)!.review);
-    if (review) plan.push({ day: review, test, kind: "review", topics: sorted });
+    if (review) plan.push({ day: review, test, kind: "review", topics: [...sorted, ...works] });
     // Test day: a light warm-up on the topic the child knows best (optional).
     const warmUp = [...sorted].reverse().find((x) => x.practise);
     plan.push({ day: t.day, test, kind: "test_day", topics: warmUp ? [warmUp] : [] });

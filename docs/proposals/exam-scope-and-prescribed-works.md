@@ -1,6 +1,8 @@
 # Exam preparation, steps 5 and 6: what the school's paper really covers
 
-**Status: proposal for the founder (31 December 2026, #176, E4 and E5). Nothing here is built. No database was changed.**
+**Status: built and rehearsed on local copies only (31 December 2026, #176, E4 and E5; decision FD-0118).** The shared preview
+database and production are untouched: each needs the founder's separate approval of the exact change. What was rehearsed:
+[exam-scope-2026-12-31](../release/exam-scope-2026-12-31/README.md).
 
 ## In short
 

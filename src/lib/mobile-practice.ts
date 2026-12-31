@@ -32,7 +32,9 @@ import { roundWords, startLookAgain } from "@/practice/look-again";
 import { openRound } from "@/practice/open-round";
 import { topicHelp } from "@/learning/planner/home";
 import { startLessonRound } from "@/learning/planner/start-help";
+import { startStudyRound } from "@/learning/planner/study-round";
 import { startTestCheck } from "@/learning/planner/test-check";
+import { tickedParts } from "@/exams/test-parts";
 import {
   answeredResult,
   boardHelp,
@@ -103,6 +105,8 @@ const TopicStart = z
     lesson: z.literal(true).optional(),
     /** After a practice test: a few new questions on what was not right there (#176). */
     fresh: z.literal(true).optional(),
+    /** From today's study: the child's own test, of which only some parts of the topic are asked. */
+    forTest: z.uuid().optional(),
     /** The child's own finished round: "Look again" at its end. */
     lookAgain: z.uuid().optional(),
   })
@@ -176,6 +180,8 @@ async function untouchedStart(
   kind: Kind,
   match:
     | { topicId: string; size?: number; lesson?: boolean }
+    /** A round for a test on these parts only: never another round on the topic (#176). */
+    | { topicId: string; within: readonly string[] }
     | { subjectCode: string }
     /** "Look again" after this round: only the round it made itself, whatever its topic is. */
     | { lookAgainOf: string },
@@ -206,7 +212,9 @@ async function untouchedStart(
     (r) =>
       (kind !== "topic" ||
         "lookAgainOf" in match ||
-        (!(r.plan as { lookAgainOf?: string }).lookAgainOf &&
+        ("within" in match && onlyOn(r.plan, match.within)) ||
+        (!("within" in match) &&
+          !(r.plan as { lookAgainOf?: string }).lookAgainOf &&
           ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted &&
           !!(r.plan as { lessonFirst?: boolean }).lessonFirst ===
             ("lesson" in match && !!match.lesson))) &&
@@ -214,6 +222,12 @@ async function untouchedStart(
   );
   return same?.id ?? null;
 }
+
+/** Does this round ask only these parts? */
+const onlyOn = (plan: unknown, parts: readonly string[]) =>
+  ((plan as { items?: { objectiveId?: string }[] }).items ?? []).every(
+    (i) => !!i.objectiveId && parts.includes(i.objectiveId),
+  );
 
 type Rests = { resting?: ReadonlySet<string>; heldObjectives?: ReadonlySet<string> };
 /** Would this unfinished challenge still ask what the Brain rests or holds now (question 373)? */
@@ -246,10 +260,19 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, after, lesson, lookAgain, fresh } = input.data;
+      const { topicId, after, lesson, lookAgain, fresh, forTest } = input.data;
+      const parts = forTest && (await tickedParts(db, learner.id, forTest)).get(topicId);
       const size = fresh ? SHORT_SESSION_LENGTH : input.data.size;
-      match = lookAgain ? { lookAgainOf: lookAgain } : { topicId, size, lesson };
-      if (after) {
+      match = lookAgain
+        ? { lookAgainOf: lookAgain }
+        : parts
+          ? { topicId, within: parts }
+          : { topicId, size, lesson };
+      if (forTest && parts) {
+        rested = await awake({ topicId });
+        const on = { topicId, eventId: forTest };
+        begin = () => startStudyRound(db, auth.session.deviceId, learner, on, opts);
+      } else if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () => {
           const r = await practiseAfterCheckup(db, learner, after, opts);

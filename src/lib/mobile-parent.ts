@@ -146,11 +146,15 @@ const readyOf = (c: ReadyCard) => ({
   day: c.day,
   subjectName: c.subjectName,
   ready: c.ready,
+  /** What the parent said of what the test covers, and its books, in the website's words. */
+  about: c.about,
+  sentence: c.sentence,
   topics: c.topics.map((t) => ({
     id: t.id,
     title: displayTitle(t.title),
     readiness: t.readiness,
     practise: t.practise,
+    onlyParts: !!t.parts,
   })),
 });
 type FamilyItem = Awaited<ReturnType<typeof familyCalendar>>["items"][number];
@@ -163,6 +167,8 @@ const eventOf = (e: FamilyItem) => ({
   startTime: e.startTime,
   endTime: e.endTime,
   topics: e.topics.length,
+  /** A book, story, play or poem is recorded: then "topics not known yet" is not said. */
+  hasWorks: e.works.length > 0,
   weekly: e.repeatsWeeklyUntil !== null,
   done: e.done,
   child: { id: e.child.id, nickname: e.child.nickname, avatarKey: e.child.avatarKey },
@@ -622,6 +628,7 @@ export const parentTestReport = (
       mixUps: r.mixUps,
       onPaper: r.onPaper,
       missingTopics: r.missingTopics,
+      partsNotAsked: r.partsNotAsked,
       /** A practice exam (LE4.09): the website's own words on what it is and is not. */
       exam: !r.exam
         ? null

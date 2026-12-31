@@ -42,7 +42,7 @@ async function Study() {
           m={m}
           sketch={false}
           words={calendarPlanMessagesFor(learner.language)}
-          name={displayTitle}
+          name={(t) => displayTitle(t.title)}
         />
       </div>
     </KidsPage>
