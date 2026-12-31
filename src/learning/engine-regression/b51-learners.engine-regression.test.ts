@@ -84,6 +84,7 @@ describe.each(
   ),
 )("A-B51-4 SIMULATED child $name, $line: $about", ({ line, kind }) => {
   const raw = testDb();
+  const JOINED = line === "v4.3-b51-joined";
   let story: Story;
 
   beforeAll(async () => {
@@ -194,15 +195,20 @@ describe.each(
       expect(full(SKILL)).toBeGreaterThan(full("FR6-EQUIV"));
     },
     Fikile: () => {
-      expect(day("independent_confirmed")).toBeLessThan(day("forgotten"));
+      // The consolidated line also counts practice outside the journey, so it may say "not alone,
+      // while practising" where the slice says "forgotten". What the child gets is the same.
+      const lost = Math.min(
+        day("forgotten"),
+        day(JOINED ? "not_shown_while_practising" : "forgotten"),
+      );
+      expect(day("independent_confirmed")).toBeLessThan(lost);
       // Time without practice, not the mix-up: the Brain must not call it the mix-up again.
       const notes = main().flatMap((j) => j.decisions.map((d) => d.note ?? ""));
       expect(notes.filter((n) => /mix-up showed again/.test(n))).toEqual([]);
-      expect(kinds()).toContain("retaught");
+      expect(day("retaught") - lost).toBeLessThanOrEqual(1); // taught again at the next visit
       const again = main().flatMap((j) =>
         j.decisions.filter(
-          (d) =>
-            d.day > day("forgotten") && ["independent_confirmed", "remembered"].includes(d.kind),
+          (d) => d.day > lost && ["independent_confirmed", "remembered"].includes(d.kind),
         ),
       );
       expect(again.length).toBeGreaterThan(0);
@@ -252,7 +258,8 @@ describe.each(
       expect(took(EXPLANATION_B)).toBeGreaterThan(again[0].day);
       expect(took(EXPLANATION_B) - again[0].day).toBeLessThanOrEqual(4);
       expect(kinds()).toContain("switched_method");
-      expect(kinds()).toContain("remembered");
+      // Rudi keeps practising between the checks: only the consolidated line sees it, and says so.
+      expect(kinds()).toContain(JOINED ? "alone_while_practising" : "remembered");
       expect(requests()).toEqual([]);
     },
   };

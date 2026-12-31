@@ -81,6 +81,10 @@ work in the journey's own sittings, when one was opened on one day and worked th
 check's own answers, and not a transfer check's). (`v4.3` and the
 other lines still date such practice by the day the sitting was opened: open question 579.)
 
+Practice elsewhere only changes what is said. It never decides whether the child is taught again: after a memory check
+that was not passed, the line teaches again exactly when the slice would (found and corrected in the safety simulation,
+31 December 2026).
+
 **Still off.** `B51_JOINED` (with `B51_SLICE1`) chooses it for new journeys; a journey under way keeps the rules it started
 with. Before it is switched on, on the preview too, it needs ChatGPT's independent review and the founder's own approval.
 The new English and Afrikaans sentences also still need a language check.

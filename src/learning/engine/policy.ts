@@ -248,6 +248,8 @@ function* wholeJourney(
   /** The last memory check not passed: was it after recent practice, did the mix-up show? */
   let lastFailed: {
     practised: boolean;
+    /** The same, by the journey's own dates only: the one that chooses what the child gets next. */
+    ownPractice: boolean;
     mixUpShown: boolean;
     late: boolean;
     /** B only: some answers showed a mix-up, but not this one clearly: why is not known. */
@@ -255,15 +257,17 @@ function* wholeJourney(
   } | null = null;
   let practisedAgain = false;
   /** The latest day of practice on this skill, here or in another open journey. */
+  const ownLastPractice = () =>
+    Math.max(lastTeach, ...t.elsewhere.filter((d) => d <= day), Number.NEGATIVE_INFINITY);
+  /** The joined line's extra facts only make a claim smaller. They never decide whether the child
+   * is taught again (`ownPractice`): found in the safety simulation, 31 December 2026. */
   const lastPractice = () =>
     Math.max(
-      lastTeach,
-      ...t.elsewhere.filter((d) => d <= day),
+      ownLastPractice(),
       // Never later than the answers read so far, though it can be after `day`: a sitting opened
       // on one day may be finished on another, with practice elsewhere in between.
       ...practisedOn,
       ...workedOn,
-      Number.NEGATIVE_INFINITY,
     );
   /** Days the child actually came (learning days). Teaching progress counts these. */
   let learn = 0;
@@ -1771,7 +1775,9 @@ function* wholeJourney(
         mixUpShown,
       };
       const practised = check.daysSincePractice < P.withoutPracticeDays;
-      if (!shown) lastFailed = { practised, mixUpShown: clearlyBack, late, whyUnknown };
+      const ownPractice = day - ownLastPractice() < P.withoutPracticeDays;
+      if (!shown)
+        lastFailed = { practised, ownPractice, mixUpShown: clearlyBack, late, whyUnknown };
       const notForgetting = practised && P.failedWhilePractising === "v4.3";
       if (late) {
         log(
@@ -1877,7 +1883,7 @@ function* wholeJourney(
       return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window, true));
     }
     const whilePractising =
-      R.retention.failedWhilePractising === "v4.3" && lastFailed?.practised === true;
+      R.retention.failedWhilePractising === "v4.3" && lastFailed?.ownPractice === true;
     if (whilePractising && !lastFailed!.mixUpShown) {
       // v4.3: the check was not passed after recent practice and the mix-up did not show. No new
       // lesson; practice at the lightest help, then "can do it alone" must be shown again under
@@ -1934,12 +1940,16 @@ function* wholeJourney(
           ? "mix-up showed again while practising: taught again, then daily practice and checks"
           : forgot
             ? "forgotten: taught again, then daily practice and checks"
-            : "catch-up check not passed: taught again, then daily practice and checks"
+            : lastFailed && !lastFailed.late
+              ? "not shown alone: taught again, then daily practice and checks"
+              : "catch-up check not passed: taught again, then daily practice and checks"
         : whilePractising
           ? "not shown alone again: revision and teaching again, then checks alone"
           : forgot
             ? "forgotten again: revision and teaching again, then checks alone"
-            : "catch-up check not passed again: revision and teaching again, then checks alone",
+            : lastFailed && !lastFailed.late
+              ? "not shown alone again: revision and teaching again, then checks alone"
+              : "catch-up check not passed again: revision and teaching again, then checks alone",
     );
     decide(
       why,
@@ -1955,7 +1965,9 @@ function* wholeJourney(
               ? "taught again with the explanation that worked; why it did not last is not known yet"
               : forgot
                 ? "taught again after forgetting"
-                : "taught again after a catch-up check was not passed",
+                : lastFailed && !lastFailed.late
+                  ? "taught again with the explanation that worked; practised in the days before, so not called forgetting"
+                  : "taught again after a catch-up check was not passed",
     );
     verifiedDay = null;
     return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window, true));

@@ -27,6 +27,8 @@ function run(
     onVisit?: (day: number) => Exposure;
     during?: (r: Ask, nth: number) => Exposure | null;
     wrong?: (r: Ask) => boolean;
+    /** Wrong without any sign of a mix-up. */
+    plainWrong?: true;
   },
   R: EngineRules = JOINED,
 ) {
@@ -52,7 +54,7 @@ function run(
         answer: {
           correct: !wrong,
           notSure: false,
-          misconception: wrong ? "MIX" : null,
+          misconception: wrong ? (o.plainWrong ? null : "MIX") : null,
           form: r.form ?? (r.purpose === "transfer" ? `t${n % 4}` : `f${n % 5}`),
           category: r.kind === "application" ? "application" : "procedural",
         },
@@ -102,6 +104,25 @@ describe("practice in between a memory check (issue #106)", () => {
       onVisit: (d) => ({ practisedOn: [milestone + 5].filter((p) => p <= d) }),
     });
     expect(checks(x)[0].kind).toBe("not-shown-while-practising");
+  });
+
+  // Safety simulation, 31 December 2026: a child who forgot, but had practised elsewhere, got twelve
+  // days of practice, all wrong, before any teaching. The facts change the words, never the lesson.
+  it("not right after practice elsewhere: taught again just as soon as without it", () => {
+    const wrong = (r: Ask) => r.purpose === "later-check";
+    const next = (x: ReturnType<typeof run>) =>
+      x.trace.decisions
+        .filter((d) => ["retaught", "practise-again", "revision-needed"].includes(d.kind))
+        .map((d) => [d.kind, d.day]);
+    const without = next(run({ wrong, plainWrong: true }));
+    expect(without[0][0]).toBe("retaught");
+    for (const facts of [{ practisedOn: [milestone + 5] }, { workedOn: [milestone + 5] }]) {
+      const x = run({ wrong, plainWrong: true, onVisit: (d) => (milestone + 5 <= d ? facts : {}) });
+      expect(checks(x)[0].kind).toBe("not-shown-while-practising");
+      expect(next(x)).toEqual(without);
+      const again = x.trace.decisions.find((d) => d.kind === "retaught")!;
+      expect(again.note).toContain("not called forgetting");
+    }
   });
 
   it("practice while the check itself is open counts too", () => {
