@@ -26,7 +26,7 @@
  */
 import { journey, newTrace, type B51Review, type JourneyOptions } from "../policy";
 import type { EngineRules } from "../rules";
-import type { DecisionKind, EngineEvent } from "../types";
+import type { DecisionKind, EngineReply } from "../types";
 import { strategyOfMethod, strategyOfStepBack, type Strategy } from "./strategies";
 
 export type DeliveryLevel = "offered" | "exposure" | "participation";
@@ -94,7 +94,7 @@ export function journeyWalk(
   mixUp: string | null,
   rules: EngineRules,
   opts: JourneyOptions,
-  events: readonly EngineEvent[],
+  events: readonly EngineReply[],
   stepBackSkill: string | null,
 ): {
   /** Lessons read: the "session" event that answered the engine's lesson request. */

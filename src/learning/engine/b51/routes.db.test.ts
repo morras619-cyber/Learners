@@ -27,6 +27,7 @@ vi.mock("@/db/client", async (importOriginal) => {
 // The web topic panel's form actions import the child's session (server-only); never called here.
 vi.mock("server-only", () => ({}));
 
+import { lineVersion } from "@/learning/engine/b51/__fixtures__/line";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { CheckupPanel } from "@/app/kids/checkup/CheckupPanel";
@@ -456,7 +457,7 @@ describe("D3: no stale resume after a request on the skill", () => {
     await checkupAnswers(db, f.childId, SKILL, NOW, { answers: 6, right: 0, days: 3, code: C2 });
     const other = await startJourney(db, f.childId, SKILL, C2, NOW);
     const asking = await startJourney(db, f.childId, SKILL, C1, NOW);
-    expect(other.rulesVersion).toBe("v4.3-b51");
+    expect(other.rulesVersion).toBe(lineVersion());
     // The other journey is part-way through its first lesson's questions.
     const o = madeUpChild(() => true);
     let asks = 0;

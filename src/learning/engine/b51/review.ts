@@ -27,7 +27,14 @@ import { changeAfterPractice, type Change, type Count } from "@/diagnosis/progre
 import type { EngineRules } from "../rules";
 import type { Strategy } from "./strategies";
 
-export type ReviewPoint = "start" | "day-12" | "window-end" | "q107" | "after-reteach";
+export type ReviewPoint =
+  | "start"
+  | "day-12"
+  | "window-end"
+  | "q107"
+  | "after-reteach"
+  /** "v4.3-b51-kind" only: one kind of question still wrong after it was taught. */
+  | "repeated-kind";
 export type ReviewOutcome = "a" | "b" | "c" | "d";
 
 export type ReviewInput = {
@@ -145,7 +152,43 @@ export const B51_NOT_YET_NOTES = {
   earlierFirst: "an earlier idea is taught and checked first; not yet confirmed",
   steady: "about half right alone, not yet steady; not yet confirmed",
   afterRevision: "not remembered after revision; not enough evidence to decide yet",
+  /** "v4.3-b51-kind" only (question 452). */
+  kindFirst: "a kind of question wrong on different days is practised first; not yet confirmed",
+  oneKind: "one kind of question not steady alone at the end; not yet confirmed",
+  moreKinds: "more than one kind of question not steady alone at the end; not yet confirmed",
+  noneLeft: "no new question left of a kind wrong on different days; not yet confirmed",
+  /** The test-only joined line: no new question of any kind is left. */
+  poolEmpty: "no new question left on this skill; not yet confirmed",
+  poolEmptyAfter:
+    "no new question left on this skill for a later check; not known whether it lasts",
+  /** The same, when a later check already went well: that result stays. */
+  poolEmptyKept:
+    "no new question left on this skill; still shown at a later check, not checked again",
+  /** The same, when the latest later check did not go well. */
+  poolEmptyLost:
+    "no new question left on this skill; shown before, not at the latest later check, not known now",
+  /** Everything needed for "can do it alone" but a story question, and no new one is left. */
+  noStory: "right alone, but no new story question left to ask; not yet confirmed",
+  /** The same, after it was shown before and then not at a later check. */
+  noStoryAgain:
+    "right alone again after a later check, but no new story question left to ask; not yet confirmed",
+  /** The same two, when the right answers were all of one kind (question 578, FD-0109). */
+  noStoryOneKind:
+    "right alone in one kind of question only, and no new story question left to ask; not yet confirmed",
+  noStoryAgainOneKind:
+    "right alone again in one kind of question only, and no new story question left to ask; not yet confirmed",
 } as const;
+
+/** "v4.3-b51-kind" only: how the notes of its requests and of its change of teaching start. */
+export const ONE_KIND_REQUEST = "one kind of question is not steady alone after teaching";
+export const MORE_KINDS_REQUEST =
+  "more than one kind of question is not steady alone after teaching";
+/** The joined line: how the note of a transfer check cut short by its questions running out starts. */
+export const TRANSFER_CUT_SHORT = "the questions ran out before the check was done";
+export const ONE_KIND_SWITCH = "a kind of question was wrong again after teaching it";
+/** Whether a request is about one kind of question, more than one, or neither (null). */
+export const kindsInRequest = (note: string): "one" | "more" | null =>
+  note.startsWith(ONE_KIND_REQUEST) ? "one" : note.startsWith(MORE_KINDS_REQUEST) ? "more" : null;
 
 /**
  * The note of a memory check that was not passed with some sign of a mix-up, but not a clear one
@@ -205,3 +248,7 @@ export function reconsidered(
   const now = most >= clear && top.length === 1 && shows(latest, top[0]) ? top[0] : null;
   return { first: code, now };
 }
+
+/** The joined line: the only recent practice was one the journey's own dates do not show, so the child is
+ * taught again next, and the parent is not promised more practice first. */
+export const PRACTISED_ELSEWHERE = "; practice the journey's own dates do not show";

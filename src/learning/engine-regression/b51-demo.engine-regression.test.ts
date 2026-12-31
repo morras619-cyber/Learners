@@ -46,7 +46,7 @@ import {
   NOTHING_TO_DO,
   type Delivery,
 } from "./b51-slice1-checks";
-import { ENGINE_VERSIONS, SEEDS } from "./standard";
+import { B51_LINES, ENGINE_VERSIONS, SEEDS } from "./standard";
 
 const START = new Date("2027-03-01T07:00:00Z");
 /** The question order: the first standard one, or B51_DEMO_SEED. */
@@ -68,7 +68,7 @@ type Got = {
   category: string | null;
 };
 
-describe("A-B51-4 demonstration: one SIMULATED child, v4.3-b51", () => {
+describe.each(B51_LINES)("A-B51-4 demonstration: one SIMULATED child, %s", (line) => {
   const raw = testDb();
   const log: string[] = [];
   const pages: Page[] = [];
@@ -80,7 +80,7 @@ describe("A-B51-4 demonstration: one SIMULATED child, v4.3-b51", () => {
   let decisions: { kind: string; day: number }[] = [];
 
   beforeAll(async () => {
-    const env = ENGINE_VERSIONS.find((e) => e.version === "v4.3-b51")!.env;
+    const env = ENGINE_VERSIONS.find((e) => e.version === line)!.env;
     Object.assign(process.env, { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "false" }, env);
     resetConfigForTests();
     const restore = repeatable(SEED);
@@ -233,7 +233,7 @@ describe("A-B51-4 demonstration: one SIMULATED child, v4.3-b51", () => {
     )?.day ?? Infinity;
 
   it("1-2. the difficulty shows in the check-up, and the journey is about that mix-up", () => {
-    expect(version).toBe("v4.3-b51");
+    expect(version).toBe(line);
     expect(checkup.filter((a) => a.mixUp === MIX).length).toBeGreaterThan(1);
     expect(mixUp).toBe(MIX);
   });

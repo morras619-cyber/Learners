@@ -37,6 +37,16 @@ e2e/full-journey.spec.ts --workers=1` with the same database settings. Pictures 
 Every run makes a new family (a run changes Bongi's day, so one family does not fit twice).
 GitHub's checks skip it, because it needs its own server with switches that are off by default.
 
+## Result, 31 December 2026 (the consolidated Brain, `B51_JOINED=true` for the server and the test)
+
+9 of 9 passed, and 9 of 9 with the switch off, each with its own new family. The switch changes one child's words: Zinzi
+practised between the checks, so the page says Zinzi can do it alone while practising and that we do not know yet whether
+it stays without practice. With the switch off, the teaching part says "still there at the later checks" while the
+overview does not. The test was also behind on the approved request for a chat with the teacher; corrected.
+
+Seen with the switch on and off, not changed: Lerato's overview still says "needs more teaching" for a skill the
+teaching sittings have shown alone (open question 580).
+
 ## Result, 25 December 2026
 
 9 of 9 passed on commit d422aa5 (branch `night-2-candidate`; all switches still off by default).

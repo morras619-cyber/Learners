@@ -30,10 +30,12 @@ import {
   STORE_ONLY_TYPES,
 } from "./b51-slice1";
 import {
+  B51_LINES,
   checkTitles,
   D3_SUPERSEDED,
   DEFAULT_ENGINE,
   ENGINE_VERSIONS,
+  isB51Line,
   ORDERS,
   PERSONAS,
   SEEDS,
@@ -45,21 +47,22 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const root = path.resolve(here, "../../..");
 const source = (file: string) => readFileSync(path.join(here, file), "utf8");
 
-describe("D3: the two rows replaced in v4.3-b51 only (founder approval, 25 December 2026)", () => {
-  it("v4.3, v4.4 and v4.5 keep both rows; v4.3-b51 drops exactly those two", () => {
+describe("D3: the two rows replaced in the #51 lines only (founder approval, 25 December 2026)", () => {
+  it("v4.3, v4.4 and v4.5 keep both rows; the #51 lines drop exactly those two", () => {
     expect(D3_SUPERSEDED).toHaveLength(2);
+    expect(B51_LINES).toEqual(["v4.3-b51", "v4.3-b51-joined"]);
     const all = checkTitles("v4.3").slice(1);
     for (const { version } of ENGINE_VERSIONS)
       expect(checkTitles(version).slice(1), version).toEqual(
-        version === "v4.3-b51" ? all.filter((t) => !D3_SUPERSEDED.includes(t)) : all,
+        isB51Line(version) ? all.filter((t) => !D3_SUPERSEDED.includes(t)) : all,
       );
     for (const t of D3_SUPERSEDED) expect(all).toContain(t);
   });
 
-  it("the replacements run wherever the slice suite runs for v4.3-b51, which it does", () => {
+  it("the replacements run wherever the slice suite runs for a #51 line, which it does", () => {
     const read = (f: string) => readFileSync(path.join(import.meta.dirname, f), "utf8");
     expect(read("b51-slice1.ts")).toMatch(
-      /if \(version === "v4\.3-b51"\) \{\s+for \(const c of B51_CHECKS\)\s+it\(c\.title/,
+      /if \(isB51Line\(version\)\) \{\s+for \(const c of B51_CHECKS\)\s+it\(c\.title/,
     );
     expect(read("b51-slice1.engine-regression.test.ts")).toMatch(
       /for \(const e of ENGINE_VERSIONS\)\s+if \(e\.version !== DEFAULT_ENGINE\) for \(const order of ORDERS\) sliceSuite\(e\.version, order\);/,
@@ -82,6 +85,8 @@ describe("A-B51-2 guard: the slice's checks and known defects", () => {
       "v4.5 desc",
       "v4.3-b51 asc",
       "v4.3-b51 desc",
+      "v4.3-b51-joined asc",
+      "v4.3-b51-joined desc",
     ]);
     expect(SLICE_CHECK_TITLES).toEqual([
       "D1/G6: a failed intervention is never delivered again for the same child and target while the difficulty is open, whatever the journey id",

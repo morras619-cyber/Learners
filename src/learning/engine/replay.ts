@@ -6,7 +6,7 @@
  */
 import { journey, newTrace, type JourneyOptions, type Trace } from "./policy";
 import type { EngineRules } from "./rules";
-import type { EngineEvent, EngineOutcome, EngineRequest } from "./types";
+import type { EngineEvent, EngineReply, EngineOutcome, EngineRequest } from "./types";
 
 export type Position = {
   /** What the engine wants next; null when the journey has finished. */
@@ -21,7 +21,7 @@ export class ReplayError extends Error {}
 export function replay(
   code: string | null,
   rules: EngineRules,
-  events: EngineEvent[],
+  events: readonly EngineReply[],
   opts: JourneyOptions = {},
 ): Position {
   const trace = newTrace();
@@ -55,7 +55,8 @@ export function replay(
  * Whether an event is a reply to a request. A visit may come before a later check is due
  * (decision D: it becomes practice); the engine itself refuses a visit that goes back in time.
  */
-export function fits(req: EngineRequest, ev: EngineEvent): boolean {
+export function fits(req: EngineRequest, ev: EngineReply): boolean {
+  if (ev.type === "no-question") return req.type === "ask";
   if (req.type !== ev.type) return false;
   if (ev.type === "visit") return Number.isInteger(ev.day) && ev.day >= 0;
   return true;
@@ -65,17 +66,17 @@ export function fits(req: EngineRequest, ev: EngineEvent): boolean {
  * Run a whole journey with a responder (the simulation, or a test). Returns the trace, the
  * outcome and the full event list, which replay() turns back into the same position.
  */
-export function drive(
+export function drive<E extends EngineReply = EngineEvent>(
   code: string | null,
   rules: EngineRules,
   /** The reply to a request, optionally preceded by "elsewhere" events (tests). */
-  respond: (req: EngineRequest) => EngineEvent | EngineEvent[],
+  respond: (req: EngineRequest) => E | E[],
   maxEvents = 10_000,
   opts: JourneyOptions = {},
-): { outcome: EngineOutcome; trace: Trace; events: EngineEvent[] } {
+): { outcome: EngineOutcome; trace: Trace; events: E[] } {
   const trace = newTrace();
   const gen = journey(code, rules, trace, opts);
-  const events: EngineEvent[] = [];
+  const events: E[] = [];
   let step = gen.next();
   while (!step.done) {
     if (events.length >= maxEvents) throw new Error("journey did not finish");

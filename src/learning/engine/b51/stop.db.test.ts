@@ -17,6 +17,7 @@ vi.mock("@/db/client", async (importOriginal) => {
   return { ...real, getDb: () => state.db };
 });
 
+import { lineVersion } from "@/learning/engine/b51/__fixtures__/line";
 import { POST as stopRoute } from "@/app/api/mobile/v1/journeys/[sessionId]/stop/route";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
@@ -121,7 +122,7 @@ describe("G7: the child's stop has no side effects (AC7)", () => {
     const journey = await db.skillJourney.findFirstOrThrow({
       where: { learnerProfileId: k.childId },
     });
-    expect(journey.rulesVersion).toBe("v4.3-b51");
+    expect(journey.rulesVersion).toBe(lineVersion());
     const before = await footprint(k.childId, k.sessionId);
     expect((await sittingView(db, k.childId, k.sessionId, NOW))?.canStop).toBe(true);
 

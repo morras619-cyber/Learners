@@ -55,6 +55,8 @@ export const PARENT_WORDS_AF: ParentWords = {
       `By die ${check}, ná 'n tyd sonder oefening, kon ${n} dit nog nie sonder hulp doen nie. Dit is normaal; ons sal dit weer leer.`,
     notShownWhilePractising: (n, check) =>
       `By die ${check} kon ${n} dit nog nie sonder hulp doen nie, al het ${n} geoefen. Dit kan gebeur wanneer daar nog hulp by die oefening is. Ons oefen dit nog 'n bietjie, en toets dan weer sonder hulp voordat ons besluit wat volgende kom.`,
+    notShownPractisedElsewhere: (n, check) =>
+      `By die ${check} kon ${n} dit nog nie sonder hulp doen nie, al het ${n} geoefen.`,
     practiseAgain: (n) =>
       `${n} doen dit steeds die beste met 'n bietjie hulp. Ons oefen dit met al hoe minder hulp, en toets dan weer sonder hulp.`,
     revisionPractice: (n) =>

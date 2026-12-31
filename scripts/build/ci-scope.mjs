@@ -19,6 +19,8 @@ export const DOCS_READ_BY_TESTS = [
   // WUI4: CRA registry, release-candidate proposal and learner-schema guard records.
   "docs/specs/cra5e1/",
   "docs/specs/cra5c1-source-reconciliation.md",
+  // WP05: src/learning/engine/b51/joined.test.ts compares this table with the rules.
+  "docs/specs/brain-versions.md",
   "docs/recovery/",
   // One record per LE requirement (scripts/review/le-trace.test.ts).
   "docs/reconciliation/car1/",

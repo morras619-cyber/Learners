@@ -7,7 +7,7 @@ This standard is how we check that.
 ## The suite
 
 `src/learning/engine-regression/standard.ts` runs 45 simulated days (twice per version, see below) of made-up Grade 6 fractions
-children for each engine version in `ENGINE_VERSIONS` (now v4.3, v4.4 and v4.5). 45 days reach
+children for each engine version in `ENGINE_VERSIONS` (now v4.3, v4.4, v4.5, and the two lines of issue #51, v4.3-b51 and v4.3-b51-joined). 45 days reach
 past the 14-day rest after a grown-up is called in (about day 19 under v4.3, so the rest ends
 about day 33). The children are:
 

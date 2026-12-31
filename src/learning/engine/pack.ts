@@ -44,6 +44,9 @@ export type CheckKinds = {
   application: PackQuestionKind[];
 };
 
+/** The pack has no new question left for a request: not a fault, but something to say plainly. */
+export class NoFreshQuestionError extends Error {}
+
 export interface SubjectPack {
   /** Stable key stored with every journey (e.g. "grade6-fractions"). */
   key: string;
@@ -70,6 +73,11 @@ export interface SubjectPack {
   /** "v4.3-b51-transfer": the same with the transfer check, when config's `b51Transfer` is on too
    * (off by default everywhere, refused in production). */
   b51TransferRules?: EngineRules;
+  /** "v4.3-b51-kind" (question 452, proposed): the slice with the repeated-kind rule, when config's
+   * `b51RepeatedKind` is on too (off by default everywhere, refused in production). */
+  b51KindRules?: EngineRules;
+  /** The one consolidated line (WP05): off by default; config's b51Joined. */
+  b51JoinedRules?: EngineRules;
   /** Every rules version a stored journey of this pack may have (includes `rules`). */
   ruleVersions: readonly EngineRules[];
   /** v4.4: the questions TAGGED for the transfer check (decision 270) that this journey's own
@@ -103,6 +111,8 @@ export interface SubjectPack {
     language: string;
     /** Questions the child already met elsewhere in the app (the pack's own key). */
     avoid?: ReadonlySet<string>;
+    /** Question kinds the child may not see now (retired records): never chosen. */
+    without?: ReadonlySet<string>;
   }): PackQuestion;
   /** The key `avoid` uses for a question the child met anywhere in the app, from what an answer
    * record stores (the question's prompt and right answer). */

@@ -14,7 +14,7 @@
  *     nag or a condition for the child's other learning.
  */
 import type { Language } from "@/i18n/languages";
-import { B51_NOT_YET_NOTES } from "./review";
+import { B51_NOT_YET_NOTES, kindsInRequest, ONE_KIND_SWITCH } from "./review";
 
 export type UpdateLanguage = Extract<Language, "en" | "af">;
 
@@ -47,12 +47,35 @@ type Words = {
   next: Record<Intended, (name: string) => string>;
   changeTitle: string;
   change: Record<ChangeWord, (name: string) => string>;
+  /** The mix-up came back after "can do it alone" (question 341). */
+  backTitle: string;
+  back: (name: string, times: number) => string;
   requestTitle: string;
   /** `before`: the child did it alone earlier, so "not yet shown" would be untrue. */
-  requestTried: (name: string, tried: string[], before: boolean) => string;
+  requestTried: (
+    name: string,
+    tried: string[],
+    before: boolean,
+    kinds?: "one" | "more" | null,
+  ) => string;
   requestAsk: (name: string, skill: string) => string;
   requestNoRush: (name: string) => string;
 };
+
+/**
+ * "v4.3-b51-kind" (question 452): what is known of the open kinds. Only what the answers show: how
+ * many kinds, and that each went wrong on different days. Nothing about the rest of the skill.
+ */
+const KINDS = {
+  en: {
+    one: "One kind of question about this is not steady yet: it went wrong on different days.",
+    more: "More than one kind of question about this is not steady yet: they went wrong on different days.",
+  },
+  af: {
+    one: "Een soort vraag hieroor is nog nie vas nie: dit was op verskillende dae verkeerd.",
+    more: "Meer as een soort vraag hieroor is nog nie vas nie: hulle was op verskillende dae verkeerd.",
+  },
+} as const;
 
 const EN: Words = {
   heading: "Update from Wraggies (draft)",
@@ -89,11 +112,16 @@ const EN: Words = {
     went_back: (n) => `${n} gets fewer right without help than before the teaching began.`,
     "too-early-to-tell": () => "Too early to tell: not enough answers without help yet.",
   },
+  backTitle: "Seen again",
+  back: (n, times) =>
+    `Since ${n} did this without help, the same mix-up has shown ${times === 1 ? "once" : `${times} times`} more in work without help. So we don't say yet that it stays.`,
   requestTitle: "A request for help",
-  requestTried: (n, tried, before) => {
-    const now = before
-      ? `${n} has done this without help before, but it has not lasted yet.`
-      : `${n} has not yet shown it without help.`;
+  requestTried: (n, tried, before, kinds) => {
+    const now = kinds
+      ? KINDS.en[kinds]
+      : before
+        ? `${n} has done this without help before, but it has not lasted yet.`
+        : `${n} has not yet shown it without help.`;
     return tried.length ? `Wraggies tried: ${tried.join(" ")} ${now}` : now;
   },
   requestAsk: (n, skill) => `Could you have a short chat with ${n}'s teacher about ${skill}?`,
@@ -137,11 +165,16 @@ const AF: Words = {
     went_back: (n) => `${n} kry minder reg sonder hulp as voordat die onderrig begin het.`,
     "too-early-to-tell": () => "Te vroeg om te sê: nog nie genoeg antwoorde sonder hulp nie.",
   },
+  backTitle: "Weer gesien",
+  back: (n, times) =>
+    `Sedert ${n} dit sonder hulp gedoen het, het dieselfde verwarring weer ${times === 1 ? "een keer" : `${times} keer`} gewys in werk sonder hulp. Daarom sê ons nog nie dat dit bly nie.`,
   requestTitle: "'n Versoek om hulp",
-  requestTried: (n, tried, before) => {
-    const now = before
-      ? `${n} het dit al voorheen sonder hulp gedoen, maar dit het nog nie gehou nie.`
-      : `${n} het dit nog nie sonder hulp gewys nie.`;
+  requestTried: (n, tried, before, kinds) => {
+    const now = kinds
+      ? KINDS.af[kinds]
+      : before
+        ? `${n} het dit al voorheen sonder hulp gedoen, maar dit het nog nie gehou nie.`
+        : `${n} het dit nog nie sonder hulp gewys nie.`;
     return tried.length ? `Wraggies het probeer: ${tried.join(" ")} ${now}` : now;
   },
   requestAsk: (n, skill) => `Kan u asseblief kortliks met ${n} se onderwyser oor ${skill} gesels?`,
@@ -195,6 +228,85 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} did not yet show this without help at the later check. We don't know yet why.`,
       next: "More questions on this later, to find out.",
     },
+    kindFirst: {
+      decision: (n) =>
+        `The same kind of question went wrong on different days, so we don't say yet that ${n} can do this alone. The plan: practise that kind first, then ask it again.`,
+      status: () => "The same kind of question went wrong on different days.",
+      next: "Practice of that kind, then questions without help.",
+    },
+    oneKind: {
+      decision: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.one}`,
+      status: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.one}`,
+      next: "More questions on this later, to see how it goes.",
+    },
+    moreKinds: {
+      decision: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.more}`,
+      status: (n) => `We don't say yet that ${n} can do this alone. ${KINDS.en.more}`,
+      next: "More questions on this later, to see how it goes.",
+    },
+    noneLeft: {
+      decision: (n) =>
+        `We don't know yet whether ${n} can do all of this without help. A kind of question went wrong on different days, and there are no new ones left to ask.`,
+      status: (n) =>
+        `We don't know yet whether ${n} can do all of this without help. A kind of question went wrong on different days, and there are no new ones left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    poolEmpty: {
+      decision: (n) =>
+        `We don't know yet whether ${n} can do this without help. There are no new questions left on this for now.`,
+      status: (n) =>
+        `We don't know yet whether ${n} can do this without help. There are no new questions left on this for now.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    poolEmptyAfter: {
+      decision: (n) =>
+        `${n} did this without help before. We don't know yet whether it stays: there were not enough new questions left to check.`,
+      status: (n) =>
+        `${n} did this without help before. We don't know yet whether it stays: there were not enough new questions left to check.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    poolEmptyKept: {
+      decision: (n) =>
+        `${n} did this without help, and did it without help again at a later check. We don't know yet about a check after that: there were not enough new questions left.`,
+      status: (n) =>
+        `${n} did this without help, and did it without help again at a later check. We don't know yet about a check after that: there were not enough new questions left.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    noStory: {
+      decision: (n) =>
+        `The latest checks without help went well. We don't know yet whether ${n} can also use this in a story question: there was no new one left to ask.`,
+      status: (n) =>
+        `The latest checks without help went well. We don't know yet whether ${n} can also use this in a story question: there was no new one left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    noStoryAgain: {
+      decision: (n) =>
+        `${n} did this without help before, but not at the latest later check. After working on it again, the checks without help went well. We don't know yet whether ${n} can do all of it without help again: there was no new story question left to ask.`,
+      status: (n) =>
+        `${n} did this without help before, but not at the latest later check. After working on it again, the checks without help went well. We don't know yet whether ${n} can do all of it without help again: there was no new story question left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    noStoryOneKind: {
+      decision: (n) =>
+        `${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can also do other kinds, such as story questions: there was no new story question left to ask.`,
+      status: (n) =>
+        `${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can also do other kinds, such as story questions: there was no new story question left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    noStoryAgainOneKind: {
+      decision: (n) =>
+        `${n} did this without help before, but not at the latest later check. After working on it again, ${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can do the other kinds without help again: there was no new story question left to ask.`,
+      status: (n) =>
+        `${n} did this without help before, but not at the latest later check. After working on it again, ${n} got one kind of question about this right without help, on different days. We don't know yet whether ${n} can do the other kinds without help again: there was no new story question left to ask.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
+    poolEmptyLost: {
+      decision: (n) =>
+        `${n} did this without help before, but not at the latest later check. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
+      status: (n) =>
+        `${n} did this without help before, but not at the latest later check. We don't know yet whether ${n} can do it without help now: there were not enough new questions left to check.`,
+      next: "This part ends here for now. Ordinary practice can go on.",
+    },
   },
   af: {
     thin: {
@@ -232,6 +344,85 @@ const NOT_YET: Record<UpdateLanguage, Record<keyof typeof B51_NOT_YET_NOTES, Not
         `${n} het dit nog nie by die latere toets sonder hulp gewys nie. Ons weet nog nie hoekom nie.`,
       next: "Later meer vrae hieroor, om uit te vind.",
     },
+    kindFirst: {
+      decision: (n) =>
+        `Dieselfde soort vraag was op verskillende dae verkeerd. Daarom sê ons nog nie dat ${n} dit alleen kan doen nie. Die plan: oefen eers daardie soort en vra dit dan weer.`,
+      status: () => "Dieselfde soort vraag was op verskillende dae verkeerd.",
+      next: "Oefening met daardie soort, dan vrae sonder hulp.",
+    },
+    oneKind: {
+      decision: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.one}`,
+      status: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.one}`,
+      next: "Later meer vrae hieroor, om te sien hoe dit gaan.",
+    },
+    moreKinds: {
+      decision: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.more}`,
+      status: (n) => `Ons sê nog nie dat ${n} dit alleen kan doen nie. ${KINDS.af.more}`,
+      next: "Later meer vrae hieroor, om te sien hoe dit gaan.",
+    },
+    noneLeft: {
+      decision: (n) =>
+        `Ons weet nog nie of ${n} dit alles sonder hulp kan doen nie. 'n Soort vraag was op verskillende dae verkeerd, en daar is nie nuwe vrae van daardie soort oor nie.`,
+      status: (n) =>
+        `Ons weet nog nie of ${n} dit alles sonder hulp kan doen nie. 'n Soort vraag was op verskillende dae verkeerd, en daar is nie nuwe vrae van daardie soort oor nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmpty: {
+      decision: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is vir eers geen nuwe vrae hieroor meer nie.`,
+      status: (n) =>
+        `Ons weet nog nie of ${n} dit sonder hulp kan doen nie. Daar is vir eers geen nuwe vrae hieroor meer nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmptyAfter: {
+      decision: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+      status: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen. Ons weet nog nie of dit bly nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmptyKept: {
+      decision: (n) =>
+        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie van 'n kykie daarna nie: daar was nie genoeg nuwe vrae oor nie.`,
+      status: (n) =>
+        `${n} het dit sonder hulp gedoen, en by 'n latere kykie weer sonder hulp. Ons weet nog nie van 'n kykie daarna nie: daar was nie genoeg nuwe vrae oor nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    noStory: {
+      decision: (n) =>
+        `Die jongste kykies sonder hulp het goed gegaan. Ons weet nog nie of ${n} dit ook in 'n storievraag kan gebruik nie: daar was nie 'n nuwe een oor om te vra nie.`,
+      status: (n) =>
+        `Die jongste kykies sonder hulp het goed gegaan. Ons weet nog nie of ${n} dit ook in 'n storievraag kan gebruik nie: daar was nie 'n nuwe een oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    noStoryAgain: {
+      decision: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het die kykies sonder hulp goed gegaan. Ons weet nog nie of ${n} alles weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      status: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het die kykies sonder hulp goed gegaan. Ons weet nog nie of ${n} alles weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    noStoryOneKind: {
+      decision: (n) =>
+        `${n} het een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} ook ander soorte kan doen nie, soos storievrae: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      status: (n) =>
+        `${n} het een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} ook ander soorte kan doen nie, soos storievrae: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    noStoryAgainOneKind: {
+      decision: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het ${n} een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} die ander soorte weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      status: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Nadat ons weer daaraan gewerk het, het ${n} een soort vraag hieroor op verskillende dae sonder hulp reg gekry. Ons weet nog nie of ${n} die ander soorte weer sonder hulp kan doen nie: daar was nie 'n nuwe storievraag oor om te vra nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
+    poolEmptyLost: {
+      decision: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+      status: (n) =>
+        `${n} het dit voorheen sonder hulp gedoen, maar nie by die jongste latere kykie nie. Ons weet nog nie of ${n} dit nou sonder hulp kan doen nie: daar was nie genoeg nuwe vrae oor om te kyk nie.`,
+      next: "Hierdie deel eindig vir eers hier. Gewone oefening kan aangaan.",
+    },
   },
 };
 
@@ -241,6 +432,12 @@ export function b51NotYetWords(note: string, language: UpdateLanguage = "en"): N
   );
   return key ? NOT_YET[language][key] : null;
 }
+
+/** A transfer check cut short because its questions ran out (joined line). DRAFT, as above. */
+export const transferCutShortWords = (n: string, language: UpdateLanguage = "en") =>
+  language === "af"
+    ? `Ons het vir ${n} vrae van 'n nuwe soort begin gee, maar daar was nie genoeg daarvan nie. Ons weet nog nie of ${n} dit in 'n nuwe situasie kan gebruik nie.`
+    : `We started ${n} on questions of a new kind, but there were not enough of them. We don't know yet whether ${n} can use this in a new situation.`;
 
 /** A memory check not passed, and why is not known (B51_WHY_UNKNOWN). DRAFT, as above. */
 export const whyUnknownWords = (n: string, check: string, language: UpdateLanguage = "en") =>
@@ -265,3 +462,20 @@ export const reconsideredWords = (
     : now
       ? `At first it was this: ${first} The newer answers show something else: ${now}`
       : `At first it was this: ${first} The newer answers don't show that any more, but it is still hard. We don't know yet why.`;
+
+/**
+ * "v4.3-b51-kind" (question 452): the words for a request, or a change of teaching, about one or
+ * more kinds of question. Null for every other note. DRAFT, for the same reviews as above.
+ */
+export function oneKindWords(note: string, language: UpdateLanguage = "en"): string | null {
+  const kinds = kindsInRequest(note);
+  if (kinds)
+    return language === "af"
+      ? `${KINDS.af[kinds]} 'n Gesprek met die onderwyser kan help.`
+      : `${KINDS.en[kinds]} A chat with the teacher could help.`;
+  if (note.startsWith(ONE_KIND_SWITCH))
+    return language === "af"
+      ? "'n Soort vraag was weer verkeerd nadat ons dit geleer het, so ons verduidelik dit nou op 'n ander manier."
+      : "A kind of question went wrong again after we taught it, so we're now explaining it a different way.";
+  return null;
+}

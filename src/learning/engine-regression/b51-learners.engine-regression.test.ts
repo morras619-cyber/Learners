@@ -41,7 +41,7 @@ import { repeatable, stableOrder } from "./__fixtures__/repeatable";
 import { decode } from "./b51-d3-d5";
 import { deliveredOf } from "./b51-slice1";
 import { EXPLANATION_A, EXPLANATION_B, NOTHING_TO_DO, type Delivery } from "./b51-slice1-checks";
-import { ENGINE_VERSIONS, SEEDS } from "./standard";
+import { B51_LINES, ENGINE_VERSIONS, SEEDS } from "./standard";
 
 const START = new Date("2027-03-01T07:00:00Z");
 const SEED = Number(process.env.B51_DEMO_SEED ?? SEEDS[0]);
@@ -73,185 +73,198 @@ type Story = {
 
 const ONLY = process.env.B51_LEARNERS?.split(",");
 
-describe.each(KINDS.filter((k) => !ONLY || ONLY.includes(k.name)))(
-  "A-B51-4 SIMULATED child $name: $about",
-  (kind) => {
-    const raw = testDb();
-    let story: Story;
+describe.each(
+  B51_LINES.flatMap((line) =>
+    KINDS.filter((k) => !ONLY || ONLY.includes(k.name)).map((kind) => ({
+      line,
+      kind,
+      name: kind.name,
+      about: kind.about,
+    })),
+  ),
+)("A-B51-4 SIMULATED child $name, $line: $about", ({ line, kind }) => {
+  const raw = testDb();
+  const JOINED = line === "v4.3-b51-joined";
+  let story: Story;
 
-    beforeAll(async () => {
-      const env = ENGINE_VERSIONS.find((e) => e.version === "v4.3-b51")!.env;
-      Object.assign(process.env, { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "false" }, env);
-      resetConfigForTests();
-      const restore = repeatable(SEED);
-      try {
-        story = await live(raw, kind, restore.restart);
-      } finally {
-        restore();
-      }
-      if (process.env.B51_LEARNERS_OUT)
-        writeFileSync(
-          `${process.env.B51_LEARNERS_OUT}-${kind.name}.json`,
-          JSON.stringify(story, null, 1),
+  beforeAll(async () => {
+    const env = ENGINE_VERSIONS.find((e) => e.version === line)!.env;
+    Object.assign(process.env, { TEACHING_ENGINE: "true", ALLOW_DRAFT_CONTENT: "false" }, env);
+    resetConfigForTests();
+    const restore = repeatable(SEED);
+    try {
+      story = await live(raw, kind, restore.restart);
+    } finally {
+      restore();
+    }
+    if (process.env.B51_LEARNERS_OUT)
+      writeFileSync(
+        `${process.env.B51_LEARNERS_OUT}-${line}-${kind.name}.json`,
+        JSON.stringify(story, null, 1),
+      );
+  }, 1_200_000);
+
+  afterAll(async () => {
+    for (const k of Object.keys(ENGINE_VERSIONS[0].env)) delete process.env[k];
+    resetConfigForTests();
+    await raw.$disconnect();
+  });
+
+  const main = () => story.journeys.filter((j) => j.skill === SKILL);
+  const kinds = () => main().flatMap((j) => j.decisions.map((d) => d.kind));
+  const day = (k: string) =>
+    Math.min(...main().flatMap((j) => j.decisions.filter((d) => d.kind === k).map((d) => d.day)));
+  const took = (s: string) =>
+    Math.min(
+      ...main().flatMap((j) =>
+        j.delivered
+          .filter((d) => d.strategy === s && d.level === "participation")
+          .map((d) => d.day),
+      ),
+    );
+  const requests = () => main().flatMap((j) => (j.requestDay === null ? [] : [j.requestDay]));
+
+  it("has a journey on the skill, about what its own answers showed", () => {
+    // Lerato's check-ups point at the earlier skill, so the ordinary lesson route teaches it
+    // and no journey on this skill is needed: her own test below reads that route.
+    if (kind.name === "Lerato") return expect(requests()).toEqual([]);
+    expect(main().length).toBeGreaterThan(0);
+    expect(main()[0].mixUp).toBe(MIX);
+  });
+
+  it("'can do it alone' always rests on enough right answers without help, on two days or more", () => {
+    for (const j of main())
+      for (const d of j.decisions.filter((x) => x.kind === "independent_confirmed")) {
+        const right = j.answers.filter(
+          (a) => a.purpose === "check" && a.day <= d.day && a.right && !a.helped,
         );
-    }, 1_200_000);
+        expect(right.length).toBeGreaterThanOrEqual(5);
+        expect(new Set(right.map((a) => a.day)).size).toBeGreaterThanOrEqual(2);
+      }
+  });
 
-    afterAll(async () => {
-      for (const k of Object.keys(ENGINE_VERSIONS[0].env)) delete process.env[k];
-      resetConfigForTests();
-      await raw.$disconnect();
-    });
+  it("no grown-up is asked for on the day an explanation was given", () => {
+    for (const j of main())
+      if (j.requestDay !== null)
+        expect(j.delivered.filter((d) => d.day === j.requestDay)).toEqual([]);
+  });
 
-    const main = () => story.journeys.filter((j) => j.skill === SKILL);
-    const kinds = () => main().flatMap((j) => j.decisions.map((d) => d.kind));
-    const day = (k: string) =>
-      Math.min(...main().flatMap((j) => j.decisions.filter((d) => d.kind === k).map((d) => d.day)));
-    const took = (s: string) =>
-      Math.min(
-        ...main().flatMap((j) =>
-          j.delivered
-            .filter((d) => d.strategy === s && d.level === "participation")
-            .map((d) => d.day),
+  it("the parent page never says there is nothing to do", () => {
+    if (main().length) expect(story.pages.length).toBeGreaterThan(0);
+    for (const p of story.pages) expect(p.text).not.toContain(NOTHING_TO_DO);
+  });
+
+  const learns = () => {
+    expect(day("independent_confirmed")).toBeLessThan(Infinity);
+    expect(requests()).toEqual([]);
+  };
+  const own: Record<string, () => void> = {
+    Zinzi: () => {
+      expect(took(EXPLANATION_B)).toBeGreaterThan(took(EXPLANATION_A));
+      expect(day("independent_confirmed")).toBeGreaterThan(took(EXPLANATION_B));
+      expect(kinds()).toContain("remembered");
+      learns();
+    },
+    Bongi: () => {
+      learns();
+      // Real improvement was there and the teaching went on: mixed answers, then right alone.
+      const own = main()[0].answers;
+      expect(own.some((a) => a.right) && own.some((a) => !a.right)).toBe(true);
+    },
+    Marike: () => {
+      expect(took(EXPLANATION_A)).toBeLessThan(Infinity);
+      expect(took(EXPLANATION_B)).toBeLessThan(Infinity);
+      expect(requests().length).toBe(1);
+      expect(requests()[0]).toBeGreaterThan(took(EXPLANATION_B));
+      expect(kinds()).not.toContain("independent_confirmed");
+      expect(kinds()).not.toContain("remembered");
+    },
+    Lerato: () => {
+      const at = (re: RegExp) => story.log.findIndex((l) => re.test(l));
+      const full = (skill: string) =>
+        story.log.findIndex((l) => {
+          const m = new RegExp(`independent ${skill} (\\d+)/(\\d+)`).exec(l);
+          return !!m && m[1] === m[2];
+        });
+      // Taught the later skill first and not yet right; then the earlier idea is looked for,
+      // taught, and checked alone; only then is the later skill right alone.
+      expect(at(/look_back .*FR6-EQUIV/)).toBeGreaterThanOrEqual(0);
+      const taught = at(/lesson FR6-EQUIV/);
+      expect(taught).toBeGreaterThan(at(/look_back .*FR6-EQUIV/));
+      expect(full("FR6-EQUIV")).toBeGreaterThan(taught);
+      expect(full(SKILL)).toBeGreaterThan(full("FR6-EQUIV"));
+    },
+    Fikile: () => {
+      // The consolidated line also counts practice outside the journey, so it may say "not alone,
+      // while practising" where the slice says "forgotten". What the child gets is the same.
+      const lost = Math.min(
+        day("forgotten"),
+        day(JOINED ? "not_shown_while_practising" : "forgotten"),
+      );
+      expect(day("independent_confirmed")).toBeLessThan(lost);
+      // Time without practice, not the mix-up: the Brain must not call it the mix-up again.
+      const notes = main().flatMap((j) => j.decisions.map((d) => d.note ?? ""));
+      expect(notes.filter((n) => /mix-up showed again/.test(n))).toEqual([]);
+      expect(day("retaught") - lost).toBeLessThanOrEqual(1); // taught again at the next visit
+      const again = main().flatMap((j) =>
+        j.decisions.filter(
+          (d) => d.day > lost && ["independent_confirmed", "remembered"].includes(d.kind),
         ),
       );
-    const requests = () => main().flatMap((j) => (j.requestDay === null ? [] : [j.requestDay]));
-
-    it("has a journey on the skill, about what its own answers showed", () => {
-      // Lerato's check-ups point at the earlier skill, so the ordinary lesson route teaches it
-      // and no journey on this skill is needed: her own test below reads that route.
-      if (kind.name === "Lerato") return expect(requests()).toEqual([]);
-      expect(main().length).toBeGreaterThan(0);
-      expect(main()[0].mixUp).toBe(MIX);
-    });
-
-    it("'can do it alone' always rests on enough right answers without help, on two days or more", () => {
-      for (const j of main())
-        for (const d of j.decisions.filter((x) => x.kind === "independent_confirmed")) {
-          const right = j.answers.filter(
-            (a) => a.purpose === "check" && a.day <= d.day && a.right && !a.helped,
-          );
-          expect(right.length).toBeGreaterThanOrEqual(5);
-          expect(new Set(right.map((a) => a.day)).size).toBeGreaterThanOrEqual(2);
-        }
-    });
-
-    it("no grown-up is asked for on the day an explanation was given", () => {
-      for (const j of main())
-        if (j.requestDay !== null)
-          expect(j.delivered.filter((d) => d.day === j.requestDay)).toEqual([]);
-    });
-
-    it("the parent page never says there is nothing to do", () => {
-      if (main().length) expect(story.pages.length).toBeGreaterThan(0);
-      for (const p of story.pages) expect(p.text).not.toContain(NOTHING_TO_DO);
-    });
-
-    const learns = () => {
-      expect(day("independent_confirmed")).toBeLessThan(Infinity);
+      expect(again.length).toBeGreaterThan(0);
       expect(requests()).toEqual([]);
-    };
-    const own: Record<string, () => void> = {
-      Zinzi: () => {
-        expect(took(EXPLANATION_B)).toBeGreaterThan(took(EXPLANATION_A));
-        expect(day("independent_confirmed")).toBeGreaterThan(took(EXPLANATION_B));
-        expect(kinds()).toContain("remembered");
-        learns();
-      },
-      Bongi: () => {
-        learns();
-        // Real improvement was there and the teaching went on: mixed answers, then right alone.
-        const own = main()[0].answers;
-        expect(own.some((a) => a.right) && own.some((a) => !a.right)).toBe(true);
-      },
-      Marike: () => {
-        expect(took(EXPLANATION_A)).toBeLessThan(Infinity);
-        expect(took(EXPLANATION_B)).toBeLessThan(Infinity);
-        expect(requests().length).toBe(1);
-        expect(requests()[0]).toBeGreaterThan(took(EXPLANATION_B));
-        expect(kinds()).not.toContain("independent_confirmed");
-        expect(kinds()).not.toContain("remembered");
-      },
-      Lerato: () => {
-        const at = (re: RegExp) => story.log.findIndex((l) => re.test(l));
-        const full = (skill: string) =>
-          story.log.findIndex((l) => {
-            const m = new RegExp(`independent ${skill} (\\d+)/(\\d+)`).exec(l);
-            return !!m && m[1] === m[2];
-          });
-        // Taught the later skill first and not yet right; then the earlier idea is looked for,
-        // taught, and checked alone; only then is the later skill right alone.
-        expect(at(/look_back .*FR6-EQUIV/)).toBeGreaterThanOrEqual(0);
-        const taught = at(/lesson FR6-EQUIV/);
-        expect(taught).toBeGreaterThan(at(/look_back .*FR6-EQUIV/));
-        expect(full("FR6-EQUIV")).toBeGreaterThan(taught);
-        expect(full(SKILL)).toBeGreaterThan(full("FR6-EQUIV"));
-      },
-      Fikile: () => {
-        expect(day("independent_confirmed")).toBeLessThan(day("forgotten"));
-        // Time without practice, not the mix-up: the Brain must not call it the mix-up again.
-        const notes = main().flatMap((j) => j.decisions.map((d) => d.note ?? ""));
-        expect(notes.filter((n) => /mix-up showed again/.test(n))).toEqual([]);
-        expect(kinds()).toContain("retaught");
-        const again = main().flatMap((j) =>
-          j.decisions.filter(
-            (d) =>
-              d.day > day("forgotten") && ["independent_confirmed", "remembered"].includes(d.kind),
+    },
+    Hanna: () => {
+      const own = main().flatMap((j) => j.answers);
+      expect(own.some((a) => a.right && a.helped)).toBe(true);
+      for (const k of ["independent_confirmed", "remembered", "alone_while_practising"])
+        expect(kinds()).not.toContain(k);
+      // Not left alone with it for the whole two months.
+      expect(requests().length + kinds().filter((k) => k === "not_yet_confirmed").length).toBe(
+        Math.max(1, requests().length + kinds().filter((k) => k === "not_yet_confirmed").length),
+      );
+    },
+    Sam: () => {
+      expect(story.stops.length).toBe(2);
+      for (const s of story.stops) {
+        expect(s.ok).toBe(true);
+        expect(s.eventsAfter).toBe(s.eventsBefore);
+        expect(s.xp).toBe(0);
+        // Nothing more of that skill's teaching or practice that day.
+        expect(
+          story.log.filter((l) =>
+            new RegExp(`^day ${s.day}: (teaching|practice).*${SKILL}`).test(l),
           ),
-        );
-        expect(again.length).toBeGreaterThan(0);
-        expect(requests()).toEqual([]);
-      },
-      Hanna: () => {
-        const own = main().flatMap((j) => j.answers);
-        expect(own.some((a) => a.right && a.helped)).toBe(true);
-        for (const k of ["independent_confirmed", "remembered", "alone_while_practising"])
-          expect(kinds()).not.toContain(k);
-        // Not left alone with it for the whole two months.
-        expect(requests().length + kinds().filter((k) => k === "not_yet_confirmed").length).toBe(
-          Math.max(1, requests().length + kinds().filter((k) => k === "not_yet_confirmed").length),
-        );
-      },
-      Sam: () => {
-        expect(story.stops.length).toBe(2);
-        for (const s of story.stops) {
-          expect(s.ok).toBe(true);
-          expect(s.eventsAfter).toBe(s.eventsBefore);
-          expect(s.xp).toBe(0);
-          // Nothing more of that skill's teaching or practice that day.
-          expect(
-            story.log.filter((l) =>
-              new RegExp(`^day ${s.day}: (teaching|practice).*${SKILL}`).test(l),
-            ),
-          ).toEqual([]);
-          // And it is offered again later: stopping is not a failure, and not the end.
-          expect(main()[0].answers.some((a) => a.day > s.day)).toBe(true);
-        }
-        learns();
-      },
-      Rudi: () => {
-        const first = day("independent_confirmed");
-        expect(first).toBeLessThan(Infinity);
-        const back = main().flatMap((j) =>
-          j.answers.filter((a) => a.day > first && a.mixUp === MIX && a.purpose === "later-check"),
-        );
-        expect(back.length).toBeGreaterThan(0);
-        // The explanation that helped before comes back once (founder, D3: a previously effective
-        // strategy is preserved). When the mix-up stays, the other explanation follows its fair
-        // try: 4 answers alone on 2 days (afterExplain), never the first one a third time.
-        const again = main().flatMap((j) =>
-          j.delivered.filter((d) => d.strategy === EXPLANATION_A && d.day > back[0].day),
-        );
-        expect(again.length).toBe(1);
-        expect(took(EXPLANATION_B)).toBeGreaterThan(again[0].day);
-        expect(took(EXPLANATION_B) - again[0].day).toBeLessThanOrEqual(4);
-        expect(kinds()).toContain("switched_method");
-        expect(kinds()).toContain("remembered");
-        expect(requests()).toEqual([]);
-      },
-    };
-    it(`the Brain answers this child's own evidence: ${kind.about}`, () => own[kind.name]());
-  },
-);
+        ).toEqual([]);
+        // And it is offered again later: stopping is not a failure, and not the end.
+        expect(main()[0].answers.some((a) => a.day > s.day)).toBe(true);
+      }
+      learns();
+    },
+    Rudi: () => {
+      const first = day("independent_confirmed");
+      expect(first).toBeLessThan(Infinity);
+      const back = main().flatMap((j) =>
+        j.answers.filter((a) => a.day > first && a.mixUp === MIX && a.purpose === "later-check"),
+      );
+      expect(back.length).toBeGreaterThan(0);
+      // The explanation that helped before comes back once (founder, D3: a previously effective
+      // strategy is preserved). When the mix-up stays, the other explanation follows its fair
+      // try: 4 answers alone on 2 days (afterExplain), never the first one a third time.
+      const again = main().flatMap((j) =>
+        j.delivered.filter((d) => d.strategy === EXPLANATION_A && d.day > back[0].day),
+      );
+      expect(again.length).toBe(1);
+      expect(took(EXPLANATION_B)).toBeGreaterThan(again[0].day);
+      expect(took(EXPLANATION_B) - again[0].day).toBeLessThanOrEqual(4);
+      expect(kinds()).toContain("switched_method");
+      // Rudi keeps practising between the checks: only the consolidated line sees it, and says so.
+      expect(kinds()).toContain(JOINED ? "alone_while_practising" : "remembered");
+      expect(requests()).toEqual([]);
+    },
+  };
+  it(`the Brain answers this child's own evidence: ${kind.about}`, () => own[kind.name]());
+});
 
 async function live(raw: ReturnType<typeof testDb>, kind: Kind, restart: () => void) {
   const db = stableOrder(raw, "asc");

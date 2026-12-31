@@ -1566,8 +1566,8 @@ they are next relied on.
 
 ### FD-0108 · Faulty questions no longer steer the Brain or the report (WP05 part 1), on the existing preview
 
-- Date: 30 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request
-  that carries this entry is merged and #51 says so.
+- Date: 30 December 2026 · Category: technical integration · Status: Implemented on the shared preview on
+  30 December 2026 (PR #165, `93e06e6`; stored version read back: #51, comment 8238037921).
 - Source: the founder in the development chat; copied to #51, comment 8205708109. Technical acceptance: #51, comment
   8205669167, for `dbfe80f8a302e8b4b2dfc0619f5aa488a56b392c`.
 - Decision (exact, in part): "I approve commit dbfe80f8a302e8b4b2dfc0619f5aa488a56b392c and content version
@@ -1578,3 +1578,51 @@ they are next relied on.
 - Still open: question 574 (the stored check-up score), the existing practice stop that reads the stored mark, the rest
   of WP05 (05A to 05D, not part of this approval), and every release blocker of #51.
 - Not authorised: production, more spending, a new default Brain, or any protected Brain function.
+
+### FD-0109 · Tell parents when only one kind of question could be checked (question 578)
+
+- Date: 30 December 2026 · Category: product direction · Status: Approved, being prepared (built on the new Brain line,
+  which is off).
+- Source: the founder in the development chat.
+- Decision (exact, in part): "my preferred product direction is that parents should be informed when independent
+  understanding could only be assessed using one kind of question. Communicate this positively and in simple language.
+  Distinguish demonstrated understanding from understanding across different question types. Do not change educational
+  thresholds without the applicable teacher review. Please continue towards completing WP05 and preparing the
+  consolidated Brain for controlled shared-preview activation. Once the implementation and verification are complete,
+  provide ChatGPT with the final candidate for independent review. Production activation remains unauthorised."
+- What it does: the parent reads what the child did alone in that one kind of question, and that we don't know yet about
+  other kinds. The days and kinds needed for "can do it alone" are unchanged.
+- Still open: a teacher's check, a first-language check of the Afrikaans, ChatGPT's review, and the founder's approval of
+  the exact version before any switch-on.
+- Added the same day: "Keep the existing thresholds unchanged and production untouched. Record question 579 separately
+  without expanding the current scope." Question 579 has its own card, #166. The next aim is controlled preview testing
+  and founder testing.
+- Not authorised: production, any changed threshold, or switching the new line on yet.
+
+### FD-0110 · Two corrections before commercial release: one status per skill, and no long wait for teaching (questions 580, 581)
+
+- Date: 31 December 2026 · Category: product direction · Status: approved in principle; not built. Cards #167 and #168.
+- Source: the founder in the development chat.
+- Decision on 580 (exact): "Approved in principle. Parent reporting must accurately reflect the child's confirmed educational
+  evidence and must not present contradictory learning statuses."
+- Decision on 581 (exact): "Approved in principle. Persistent unsuccessful practice must trigger an appropriate educational
+  intervention rather than unnecessarily delaying teaching. Preserve the existing learning safeguards and thresholds."
+- "Track both corrections separately and address them before commercial release. Do not interrupt the current WP05
+  verification."
+- Not authorised: a new number (if no approved rule fits question 581, a proposal goes to the founder and a teacher), and
+  any activation or production release.
+
+### FD-0111 · The consolidated Brain on the shared preview, switched off, then for the founder's own test (WP05)
+
+- Date: 31 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request that
+  carries this entry is merged and #51 says so.
+- Source: the founder in the development chat; copied to #51, comment 8240492156. Technical acceptance: #51, comment 8240352925.
+- Decision (exact, in part): "I formally approve the following: Commit: 80e8c575883b87b3767bbfee1e9468af70e073b7 · Content
+  version: 75ce96df7d953c960e2a1d48a59a7479f2f637fc64ad89ec354c8d4bf114a7e3 … Merge through the normal protected integration
+  process, with all new Brain switches initially off. … Preserve the 28 outstanding safety verification requirements and
+  separately tracked issues for resolution before commercial release. Keep production untouched."
+- Limits: made-up children only. The founder switches `B51_SLICE1` and `B51_JOINED` on in the preview. Switching them off
+  stops the new Brain for new journeys only; a journey already begun keeps its rules, so going back needs a new made-up child.
+- Still open: the 28 checks (#170), #166, #167, #168, the two proposed numbers (question 452), a phone, a teacher, a
+  first-language reader and every release blocker of #51.
+- Not authorised: production, real children, more spending, or a new default Brain.

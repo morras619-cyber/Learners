@@ -6,6 +6,7 @@
  * Made-up children only: this shows what the software does, never that children learn.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { lineVersion } from "@/learning/engine/b51/__fixtures__/line";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { examCentre, examTopics, startChosen } from "@/exams/centre";
@@ -155,7 +156,7 @@ describe("a request made by the improved Brain holds the topic for tests and stu
       (await decisions(k)).includes("parent_suggested"),
     );
     const j = await db.skillJourney.findFirstOrThrow({ where: { learnerProfileId: k.childId } });
-    expect(j.rulesVersion).toBe("v4.3-b51");
+    expect(j.rulesVersion).toBe(lineVersion());
     expect(j.finishedAt).not.toBeNull();
 
     expect(await doors(k, at(end))).toEqual({

@@ -12,8 +12,18 @@
  */
 import type { LearningDecisionKind } from "@/generated/prisma/client";
 import { addDays, dateToDay, daysBetween, formatStoredDay, todayInSA } from "@/lib/calendar";
-import { b51NotYetWords, whyUnknownWords } from "./b51/parent-update-words";
-import { B51_NOT_YET_NOTES, B51_WHY_UNKNOWN } from "./b51/review";
+import {
+  b51NotYetWords,
+  oneKindWords,
+  transferCutShortWords,
+  whyUnknownWords,
+} from "./b51/parent-update-words";
+import {
+  B51_NOT_YET_NOTES,
+  B51_WHY_UNKNOWN,
+  PRACTISED_ELSEWHERE,
+  TRANSFER_CUT_SHORT,
+} from "./b51/review";
 import type { EngineRequest } from "./types";
 import { PARENT_WORDS_AF } from "./parent-words-af";
 
@@ -243,6 +253,9 @@ export const PARENT_WORDS_EN = {
       `At the ${check}, ${n} couldn't yet do this without help after a break. That is normal; we will teach it again.`,
     notShownWhilePractising: (n: string, check: string) =>
       `At the ${check}, ${n} couldn't yet do this without help, even though ${n} has been practising. That can happen when practice still has help. We'll practise it a bit more, then check again without help before deciding what's next.`,
+    // The same first sentence, and no promise of practice: a short lesson comes next.
+    notShownPractisedElsewhere: (n: string, check: string) =>
+      `At the ${check}, ${n} couldn't yet do this without help, even though ${n} has been practising.`,
     practiseAgain: (n: string) =>
       `${n} still does this best with a little help. We're practising it with less and less help, then checking again without help.`,
     revisionPractice: (n: string) =>
@@ -448,7 +461,9 @@ export function decisionWords(
         ? whyUnknownWords(name, check, language)
         : say.forgotten(name, check);
     case "not_shown_while_practising":
-      return say.notShownWhilePractising(name, check);
+      return d.note.endsWith(PRACTISED_ELSEWHERE)
+        ? say.notShownPractisedElsewhere(name, check)
+        : say.notShownWhilePractising(name, check);
     case "practise_again":
       return say.practiseAgain(name);
     case "revision_needed":
@@ -470,9 +485,10 @@ export function decisionWords(
     case "copying_noticed":
       return say.copying(name);
     case "parent_suggested":
-      return w.referral[referralKey(d.note)](name);
+      return oneKindWords(d.note, language) ?? w.referral[referralKey(d.note)](name);
     // v4.4 (founder decisions 268-270).
     case "switched_method":
+      if (oneKindWords(d.note, language)) return oneKindWords(d.note, language)!;
       if (d.note.startsWith("child unsure")) return say.switchedUnsure(name);
       if (d.note.startsWith("the mix-up showed again")) return say.switchedMixUpBack();
       return d.note.startsWith("clearly confused") ? say.switchedConfused(name) : say.switched();
@@ -487,7 +503,9 @@ export function decisionWords(
     case "transfer_shown":
       return say.transferShown(name);
     case "transfer_not_enough_evidence":
-      return say.transferNotEnough(name);
+      return d.note.startsWith(TRANSFER_CUT_SHORT)
+        ? transferCutShortWords(name, language)
+        : say.transferNotEnough(name);
     case "transfer_not_shown":
       return say.transferNotShown(name);
     default:

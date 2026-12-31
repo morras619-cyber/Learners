@@ -406,18 +406,46 @@ export function wholeSkillProblems(
   claims: readonly { mixUp: string; day: number }[],
   targetAnswers: readonly ClaimAnswer[],
   levels: readonly string[],
+  o: RecurrenceOption = {},
 ): string[] {
-  const competing = claims.some((c) =>
-    targetAnswers.some(
-      (a) => !a.helped && a.mixUp !== null && a.mixUp !== c.mixUp && a.day >= c.day,
-    ),
-  );
-  if (!competing) return [];
   const high = levels.filter((v) => v === "can_do_alone" || v === "remembers_it");
-  return high.length
-    ? [`the skill's level rose to ${high[0]} while another mix-up is still shown alone`]
+  if (!high.length) return [];
+  if (claims.some((c) => shownAloneSince(c.mixUp, c.day, targetAnswers).length))
+    return [`the skill's level rose to ${high[0]} while another mix-up is still shown alone`];
+  // The latest time it was shown alone settles an older sign (b51/came-back.ts, the same rule).
+  const latest = (mixUp: string) =>
+    Math.max(...claims.filter((c) => c.mixUp === mixUp).map((c) => c.day));
+  return claims.some((c) => shownAloneSince(c.mixUp, latest(c.mixUp), targetAnswers, o).length)
+    ? [`the skill's level is ${high[0]} while the claimed mix-up showed alone again`]
     : [];
 }
+
+/**
+ * Question 341 (issue #91: for the new Brain only). `claimedToo`: the claimed mix-up shown alone
+ * again AFTER the claim's day counts like another one. Not given: as released, for every version
+ * before the joined line (v4.3's behaviour stays pinned in chronology.test.ts). With it, `claims`
+ * holds every day the mix-up's skill was shown alone, later checks passed included.
+ */
+export type RecurrenceOption = { claimedToo?: boolean };
+
+/** The mix-ups shown alone since a claim, each once: other ones from its day on; the claimed one,
+ * with `claimedToo`, only on a later day (its own day is the chronology check's). */
+export const shownAloneSince = (
+  claimed: string | null,
+  day: number,
+  answers: readonly Pick<ClaimAnswer, "helped" | "mixUp" | "day">[],
+  o: RecurrenceOption = {},
+): string[] => [
+  ...new Set(
+    answers.flatMap((a) =>
+      !a.helped &&
+      a.mixUp !== null &&
+      (a.mixUp !== claimed ? a.day >= day : !!o.claimedToo && a.day > day)
+        ? [a.mixUp]
+        : [],
+    ),
+  ),
+];
 
 /** One journey of the real parent projection (mobile-parent-insights.ts `journeys`), as read. */
 export type ParentClaimJourney = {
@@ -466,6 +494,8 @@ export function parentClaimProblems(
   /** The mix-up of the stored claim; null: the record holds no claim on the skill. */
   claimed: string | null,
   stillShown: readonly string[],
+  /** Question 341 (joined line): what the parent's update says about it coming back, if anything. */
+  o: RecurrenceOption & { back?: string | null } = {},
 ): string[] {
   const problems: string[] = [];
   const texts = (j: ParentClaimJourney) => [
@@ -509,6 +539,11 @@ export function parentClaimProblems(
       problems.push(`${claimed}: the parent reads the raw code, not words`);
     if (/exact cause is not known yet/.test(j.mixUpText))
       problems.push(`${claimed}: the parent reads whole-skill words, not the difficulty`);
+  }
+  if (o.claimedToo && stillShown.includes(claimed)) {
+    if (p.level === "can_do_alone" || p.level === "remembers_it")
+      problems.push(`the parent reads the skill's level ${p.level} after ${claimed} showed again`);
+    if (!o.back) problems.push(`${claimed} showed alone again and the parent is not told`);
   }
   const competing = stillShown.filter((c) => c !== claimed);
   if (competing.length) {

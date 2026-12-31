@@ -40,9 +40,10 @@ export type EngineRequest =
   /** "v4.3-b51" only (FD-0067 3a): this skill waits until an earlier idea is taught and checked.
    * Not a sitting to offer while that is open (sitting-rules.ts). */
   | { type: "visit"; notBefore: null; reason: "earlier-first" }
-  /** Start a lesson (explanation A or B) or a guided-practice session at a help level. */
+  /** Start a lesson (explanation A or B) or a guided-practice session at a help level.
+   * `form`, only with the repeated-kind rule: the worked example is of this kind of question. */
   | { type: "session"; kind: "lesson"; day: number; method: Method }
-  | { type: "session"; kind: "guided"; day: number; support: Support }
+  | { type: "session"; kind: "guided"; day: number; support: Support; form?: string }
   /** Extra practice in a sitting the engine cannot use for its next step (the same day again,
    * or before a later check is due). Teaching only: its answers are never evidence. */
   | { type: "session"; kind: "extra"; day: number }
@@ -61,6 +62,8 @@ export type EngineRequest =
       exampleHidden: boolean;
       /** If the first try is wrong, the app gives help and another try ("help-again"). */
       helpAfterWrong: boolean;
+      /** Only with the repeated-kind rule: a new question of exactly this kind (b51/repeated-kind.ts). */
+      form?: string;
     }
   /** Help after a wrong first try, then another try. Never counts as independent evidence. */
   | { type: "help-again"; day: number };
@@ -97,6 +100,12 @@ export type VisitFacts = {
   /** "v4.3-b51-transfer": the transfer kinds (question forms) this child had already met by
    * then, in any sitting: they are not new, so never transfer evidence (question 357). */
   metForms?: string[];
+  /** The test-only joined line (WP05 05D): the journey days with work on this skill outside this
+   * journey. Practice history for a memory check only, never evidence (issue #106). */
+  practisedOn?: number[];
+  /** The same line: later days on which the child worked on in a sitting of THIS journey opened on
+   * an earlier day (never a memory check's own answers). Practice history only, never evidence. */
+  workedOn?: number[];
 };
 export type EngineEvent =
   | ({ type: "visit"; day: number } & VisitFacts)
@@ -106,6 +115,18 @@ export type EngineEvent =
   /** Not a reply: the child had a sitting on this skill in ANOTHER open journey on this day
    * (decision 2). It counts in the practice history only; it is never evidence. */
   | { type: "elsewhere"; day: number };
+
+/**
+ * What the engine can be told: an event, or, on the test-only joined line (WP05), that no new
+ * question is left for this request (none of the kind it names, or, if it names none, none at
+ * all), or what the child did elsewhere while a sitting was open. Every other version refuses
+ * these, so the store can only keep them for a journey on that line.
+ */
+export type EngineReply =
+  | EngineEvent
+  | { type: "no-question" }
+  /** The same line: an answer, with what the child did elsewhere since the sitting began. */
+  | { type: "ask"; answer: EngineAnswer; meanwhile: Omit<VisitFacts, "earlier"> };
 
 /** A conclusion the engine reached, with the answers it rests on (indexes into the answers,
  * in order of the "ask" events). Parents read these; nothing else may claim them. */

@@ -32,10 +32,15 @@ import type { Db } from "@/db/client";
 import { testDb } from "@/db/test-helpers";
 import { addDays, dateToDay, daysBetween, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
-import { engineOf, parentJourneys, StoredEvent, StoredRecord } from "@/learning/engine/store";
+import {
+  engineEventsOf,
+  engineOf,
+  parentJourneys,
+  StoredEvent,
+  StoredRecord,
+} from "@/learning/engine/store";
 import { parentHeadsUps } from "@/learning/engine/sitting";
 import { headsUpWords, journeyFocusWords, journeyForParent } from "@/learning/engine/parent-words";
-import type { EngineEvent } from "@/learning/engine/types";
 import {
   B51_CHECKS,
   collectB51,
@@ -46,6 +51,7 @@ import {
 } from "./b51-d3-d5";
 import {
   ENGINE_VERSIONS,
+  isB51Line,
   ORDERS,
   PERSONAS,
   REFERRED,
@@ -243,9 +249,7 @@ export async function deliveredOf(
   );
   const { rules, opts } = engineOf(row);
   const stored = engineRecordsOf(row.events);
-  const events = stored.map((ev): EngineEvent =>
-    ev.type === "ask" ? { type: "ask", answer: ev.answer } : ev,
-  );
+  const events = engineEventsOf(stored);
   const lessons = lessonDeliveries(row.mixUp, rules, opts, events, row.stepBackSkill, (d) =>
     journeyDay(row.startedOn, d),
   );
@@ -569,7 +573,7 @@ export function sliceSuite(version: EngineVersion, order: Order, select: SliceSe
       const run = await runVersion(engine.env, order, SLICE_SEED as (typeof SEEDS)[number]);
       kids = await collectSlice(testDb(), run);
       // LAST: it withdraws the made-up parents' consent (D5).
-      if (version === "v4.3-b51")
+      if (isB51Line(version))
         b51 = await collectB51(
           testDb(),
           kids,
@@ -584,7 +588,7 @@ export function sliceSuite(version: EngineVersion, order: Order, select: SliceSe
         delete process.env[k];
       resetConfigForTests();
     });
-    if (version === "v4.3-b51") {
+    if (isB51Line(version)) {
       for (const c of B51_CHECKS)
         it(c.title, () => {
           const got = c.run(b51, needsHelp(PERSONAS, REFERRED));

@@ -9,7 +9,7 @@
 import { replay, ReplayError } from "./replay";
 import type { EngineRules } from "./rules";
 import type { JourneyOptions } from "./policy";
-import type { VisitFacts, EngineEvent, Purpose } from "./types";
+import type { VisitFacts, EngineReply, Purpose } from "./types";
 import type { PackQuestion, SubjectPack } from "./pack";
 
 export type VisitToday =
@@ -26,7 +26,7 @@ const MAX_VISITS = 3;
 export function visitToday(
   code: string | null,
   rules: EngineRules,
-  events: EngineEvent[],
+  events: EngineReply[],
   opts: JourneyOptions,
   today: number,
   /** "v4.3-b51": what the store writes with today's visit (b51/earlier-first.ts). */

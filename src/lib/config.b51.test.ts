@@ -84,3 +84,57 @@ describe("parseConfig: B51_TRANSFER (question 357, FD-0086)", () => {
       expect(() => parseConfig({ ...env, B51_TRANSFER: "true" })).toThrow(/without B51_SLICE1/);
   });
 });
+
+describe("parseConfig: B51_REPEATED_KIND (question 452, proposed)", () => {
+  const both = { B51_SLICE1: "true", B51_REPEATED_KIND: "true" };
+  it("is off by default everywhere, also when the slice is on", () => {
+    for (const env of [dev, test, preview, prod])
+      expect(parseConfig(env).b51RepeatedKind).toBe(false);
+    expect(parseConfig({ ...dev, B51_SLICE1: "true" }).b51RepeatedKind).toBe(false);
+    for (const env of [dev, test, preview])
+      expect(parseConfig({ ...env, ...both }).b51RepeatedKind).toBe(true);
+  });
+  it("is refused in production, without the slice, and together with the transfer check", () => {
+    expect(() => parseConfig({ ...prod, ...both })).toThrow(
+      /B51_REPEATED_KIND is true in production/,
+    );
+    for (const env of [dev, test, preview]) {
+      expect(() => parseConfig({ ...env, B51_REPEATED_KIND: "true" })).toThrow(
+        /B51_REPEATED_KIND needs B51_SLICE1/,
+      );
+      expect(() => parseConfig({ ...env, ...both, B51_TRANSFER: "true" })).toThrow(
+        /not tested together/,
+      );
+    }
+  });
+});
+
+describe("parseConfig: B51_JOINED (WP05, the consolidated line)", () => {
+  const both = { B51_SLICE1: "true", B51_JOINED: "true" };
+  it("is off by default everywhere, also when the slice or a single step is on", () => {
+    for (const env of [dev, test, preview, prod]) expect(parseConfig(env).b51Joined).toBe(false);
+    for (const step of ["B51_TRANSFER", "B51_REPEATED_KIND"])
+      expect(parseConfig({ ...preview, B51_SLICE1: "true", [step]: "true" }).b51Joined).toBe(false);
+    for (const env of [dev, test, preview])
+      expect(parseConfig({ ...env, ...both })).toMatchObject({
+        b51Joined: true,
+        b51Transfer: false,
+        b51RepeatedKind: false,
+        reteachV44: false,
+      });
+  });
+  it("is refused in production, without the slice, with a single step and with v4.4", () => {
+    expect(() => parseConfig({ ...prod, ...both })).toThrow(/B51_JOINED is true in production/);
+    expect(() => parseConfig({ ...prod, B51_JOINED: "true" })).toThrow(/B51_JOINED is true/);
+    for (const env of [dev, test, preview]) {
+      expect(() => parseConfig({ ...env, B51_JOINED: "true" })).toThrow(/needs B51_SLICE1/);
+      for (const step of ["B51_TRANSFER", "B51_REPEATED_KIND"])
+        expect(() => parseConfig({ ...env, ...both, [step]: "true" })).toThrow(
+          /already has both steps/,
+        );
+      expect(() => parseConfig({ ...env, ...both, RETEACH_V44: "true" })).toThrow(
+        /B51_SLICE1 and RETEACH_V44/,
+      );
+    }
+  });
+});

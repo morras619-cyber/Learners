@@ -5,6 +5,7 @@
  * never that children learn.
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { lineVersion } from "@/learning/engine/b51/__fixtures__/line";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { completeLesson, submitDx, submitDxHelp } from "@/diagnosis/checkup";
@@ -147,7 +148,7 @@ describe("the earlier idea first (B51_SLICE1)", () => {
     expect(d).toBeLessThan(45);
     const [j, ...more] = await journeys(k);
     expect(more).toEqual([]);
-    expect(j.rulesVersion).toBe("v4.3-b51");
+    expect(j.rulesVersion).toBe(lineVersion());
     expect(j.finishedAt).toBeNull();
     expect(j.decisions.map((x) => x.kind)).not.toContain("parent_suggested");
     expect(j.decisions.at(-1)!.note).toBe(B51_NOT_YET_NOTES.earlierFirst);

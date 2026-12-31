@@ -50,20 +50,38 @@ import {
 
 /** Every engine version the standard covers, oldest first. Add new versions; never remove. */
 export const ENGINE_VERSIONS = [
-  { version: "v4.3", env: { RETEACH_V44: "false", TEACHING_V45: "false", B51_SLICE1: "false" } },
-  { version: "v4.4", env: { RETEACH_V44: "true", TEACHING_V45: "false", B51_SLICE1: "false" } },
-  { version: "v4.5", env: { RETEACH_V44: "true", TEACHING_V45: "true", B51_SLICE1: "false" } },
+  {
+    version: "v4.3",
+    env: { RETEACH_V44: "false", TEACHING_V45: "false", B51_SLICE1: "false", B51_JOINED: "false" },
+  },
+  {
+    version: "v4.4",
+    env: { RETEACH_V44: "true", TEACHING_V45: "false", B51_SLICE1: "false", B51_JOINED: "false" },
+  },
+  {
+    version: "v4.5",
+    env: { RETEACH_V44: "true", TEACHING_V45: "true", B51_SLICE1: "false", B51_JOINED: "false" },
+  },
   // A-B51-3 step 10 (founder approval, 25 December 2026): issue #51's first slice. Off by default;
   // config refuses it with RETEACH_V44. Runs the same assertions as every other version.
   {
     version: "v4.3-b51",
-    env: { RETEACH_V44: "false", TEACHING_V45: "false", B51_SLICE1: "true" },
+    env: { RETEACH_V44: "false", TEACHING_V45: "false", B51_SLICE1: "true", B51_JOINED: "false" },
+  },
+  // WP05 (#51): the one consolidated line. Off everywhere; held to every check "v4.3-b51" is.
+  {
+    version: "v4.3-b51-joined",
+    env: { RETEACH_V44: "false", TEACHING_V45: "false", B51_SLICE1: "true", B51_JOINED: "true" },
   },
 ] as const;
 export type EngineVersion = (typeof ENGINE_VERSIONS)[number]["version"];
 
 /** The default engine (FD-0069: v4.3). It runs in the db project and gates `npm run ci`. */
 export const DEFAULT_ENGINE: EngineVersion = "v4.3";
+
+/** The lines of issue #51: approved D3 and D5 checks run for exactly these. */
+export const B51_LINES = ["v4.3-b51", "v4.3-b51-joined"] as const satisfies EngineVersion[];
+export const isB51Line = (version: string) => (B51_LINES as readonly string[]).includes(version);
 
 /** The engine version a config runs for new journeys (v4.5 needs v4.4: FD-0067 correction c). */
 /** "v4.3-b51-transfer" (B51_TRANSFER) runs the same assertions as "v4.3-b51": the same Brain, with
@@ -72,8 +90,17 @@ export const versionOf = (c: {
   reteachV44: boolean;
   teachingV45: boolean;
   b51Slice1?: boolean;
+  b51Joined?: boolean;
 }): EngineVersion =>
-  c.b51Slice1 ? "v4.3-b51" : c.reteachV44 ? (c.teachingV45 ? "v4.5" : "v4.4") : "v4.3";
+  c.b51Slice1
+    ? c.b51Joined
+      ? "v4.3-b51-joined"
+      : "v4.3-b51"
+    : c.reteachV44
+      ? c.teachingV45
+        ? "v4.5"
+        : "v4.4"
+      : "v4.3";
 
 /** The made-up children (the guided Grade 6 fractions personas). */
 export const PERSONAS: Profile[] = [
@@ -528,7 +555,7 @@ const referrals = (log: string[]) =>
  * every version.
  */
 /**
- * The two rows approved D3 replaces, for "v4.3-b51" ONLY (founder approval, 25 December 2026):
+ * The two rows approved D3 replaces, for the #51 lines ONLY (B51_LINES; founder approval, 25 December 2026):
  * its own D3 checks run instead (b51-d3-d5.ts, in b51-slice1.engine-regression.test.ts; the
  * guard in b51-slice1.db.test.ts keeps them there). Every other version keeps both rows.
  */
@@ -537,7 +564,7 @@ export const D3_SUPERSEDED: readonly string[] = [
   "no automatic restart of the same unsuccessful cycle after the rest",
 ];
 const supersededFor = (version: EngineVersion, title: string) =>
-  version === "v4.3-b51" && D3_SUPERSEDED.includes(title);
+  isB51Line(version) && D3_SUPERSEDED.includes(title);
 
 /** Every check of the standard, by its test name, in order (the suite asserts this list). */
 export const checkTitles = (version: EngineVersion) =>
