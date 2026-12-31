@@ -23,11 +23,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: 80e8c575883b87b3767bbfee1e9468af70e073b7
+          ref: e7f13b20fe0952f93fb76813c191241d62fd2914
           persist-credentials: false
-      - name: Verify exact candidate (WP05 consolidated Brain, issue 51)
+      - name: Verify exact candidate (joined application, issue 67)
         run: |
-          test "$(git rev-parse HEAD)" = "80e8c575883b87b3767bbfee1e9468af70e073b7"
+          test "$(git rev-parse HEAD)" = "e7f13b20fe0952f93fb76813c191241d62fd2914"
           echo "Checked candidate: $(git rev-parse HEAD)"
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
