@@ -50,6 +50,7 @@ import {
 import { Glance } from "./children/[childId]/progress/Glance";
 import { calmWords } from "./children/[childId]/progress/calm-words";
 import { GradeYearCard } from "./children/GradeYearCard";
+import { ParentPhones } from "./ParentPhones";
 
 export async function generateMetadata(): Promise<Metadata> {
   const language = await parentLanguage();
@@ -362,6 +363,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
                 </form>
               </>
             )}
+            <ParentPhones userId={parent.userId} language={language} />
             <Fold title={calm.howPhones}>
               <p>{t.phonesHow}</p>
               {children.length > 0 && (
@@ -486,6 +488,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
           </>
         )}
         {devices.length > 0 && deviceList}
+        <ParentPhones userId={parent.userId} language={language} />
       </section>
 
       <Link

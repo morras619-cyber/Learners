@@ -8,6 +8,14 @@ import { authClient } from "@/lib/auth-client";
 
 const SERVER_PROBLEM = "Something went wrong on our side. Please try again later.";
 
+/** Back to signing in on the phone app (#83), or the account. Only a request number, never an address. */
+function afterLogin() {
+  const request = new URLSearchParams(window.location.search).get("phone");
+  return request && /^[A-Za-z0-9_-]{22}$/.test(request)
+    ? `/account/phone-sign-in?request=${request}`
+    : "/account";
+}
+
 export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +39,7 @@ export function LoginForm() {
         return setError("Too many tries. Please wait a minute and try again.");
       return setError("That code did not work. Please try the newest code from your app.");
     }
-    router.push("/account");
+    router.push(afterLogin());
     router.refresh();
   }
 
@@ -72,7 +80,7 @@ export function LoginForm() {
       return setError("That email and password do not match. Please try again.");
     }
     if (data && "twoFactorRedirect" in data && data.twoFactorRedirect) return setNeedsCode(true);
-    router.push("/account");
+    router.push(afterLogin());
     router.refresh();
   }
 
