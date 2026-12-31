@@ -8,7 +8,12 @@ import { getConfig } from "@/lib/config";
 import { hasPracticeQuestions } from "@/practice/session";
 import { startCheckupAction, startStepAction } from "../checkup/actions";
 import { startExtraPracticeAction, startJourneyAction } from "../journey/actions";
-import { startMemoryAction, startPracticeAction, startWithLessonAction } from "../practice/actions";
+import {
+  startMemoryAction,
+  startPracticeAction,
+  startTestCheckAction,
+  startWithLessonAction,
+} from "../practice/actions";
 
 type Learner = Awaited<ReturnType<typeof requireChild>>["learner"];
 
@@ -39,6 +44,7 @@ export async function openActivity(learner: Learner, activity: Candidate) {
   // After help that went well comes an ordinary round, to see it alone (below).
   const alone = !!(activity.detail as { alone?: true } | undefined)?.alone;
   if (activity.source === "difficulty" && !alone) return startWithLessonAction(activity.topicId);
+  if (activity.source === "test_check") return startTestCheckAction(activity.topicId);
   if (activity.source === "look_back") return startMemoryAction(activity.subjectCode);
   // A class topic or a coming test: one ordinary practice round on the topic.
   if (

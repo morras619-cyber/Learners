@@ -1,5 +1,5 @@
 {
-  "asOf": "ed7782a",
+  "asOf": "c0f7e75",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -117,13 +117,13 @@
       "integration": "changed"
     },
     "mobile/tests/api-contract.test.cjs": {
-      "commit": "c9f4ef8",
+      "commit": "50fc74a",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
     "mobile/tests/childScreens.test.cjs": {
-      "commit": "c9f4ef8",
+      "commit": "50fc74a",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
@@ -213,8 +213,8 @@
       "integration": "changed"
     },
     "src/app/kids/calendar/calendar-study.db.test.ts": {
-      "commit": "c4e04f3",
-      "date": "2026-12-27",
+      "commit": "283eef0",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
@@ -315,8 +315,8 @@
       "integration": "changed"
     },
     "src/exams/readiness.test.ts": {
-      "commit": "79d4866",
-      "date": "2026-12-27",
+      "commit": "283eef0",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
@@ -633,10 +633,10 @@
       "integration": "same"
     },
     "src/learning/planner/study-holds.db.test.ts": {
-      "commit": "e901763",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "0257a32",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/planner/subject-page.db.test.ts": {
       "commit": "08fe21a",
@@ -717,9 +717,9 @@
       "integration": "same"
     },
     "src/lib/mobile-calendar.db.test.ts": {
-      "commit": "abc7816",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "1be325c",
+      "date": "2026-12-31",
+      "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-challenges.db.test.ts": {
@@ -765,7 +765,7 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "170a04e",
+      "commit": "c0f7e75",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "new"

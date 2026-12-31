@@ -35,6 +35,22 @@ const LOAD = {
 export const LIVE_CENTRES = Object.keys(LOAD);
 
 /** Today's session from the one study plan: topics to practise, a test or the quick check. */
+const StudyTopic = ({ topic, subjectCode, w, busy, act }) =>
+  topic.practise ? (
+    <Action
+      // What the planner has for this topic now (a lesson, a fresh check), as on the website.
+      label={topic.step ? `${topic.title} · ${topic.step.title}` : topic.title}
+      disabled={busy}
+      onPress={() =>
+        topic.step ? act.step(topic.step.open) : act.practise(topic.id, subjectCode)
+      }
+    />
+  ) : (
+    <Text style={s.body}>
+      {w.study.book}: {topic.title}
+    </Text>
+  );
+
 function Study({ data, w, busy, act }) {
   const study = data.study;
   if (!study) return null;
@@ -48,11 +64,12 @@ function Study({ data, w, busy, act }) {
         <Text style={s.label}>{w.study.goodLuck}</Text>
       ) : (
         <>
+          {study.ifWanted && <Text style={s.label}>{w.plan.ifYouWant}</Text>}
           <Text style={s.body}>{w.study.forTest(study.testTitle, when)}</Text>
           <Text style={s.label}>
             {study.subjectName} · {w.study.minutes(study.minutes)}
           </Text>
-          {!study.bookOnly && (
+          {!study.bookOnly && !study.ifWanted && !study.also && (
             <Text style={s.body}>{w.study.rounds(study.roundsDone, study.rounds)}</Text>
           )}
           {study.done && <Text style={s.label}>{w.study.done}</Text>}
@@ -82,19 +99,40 @@ function Study({ data, w, busy, act }) {
       {study.kind === "test_day" && study.topics.length > 0 && (
         <Text style={s.body}>{w.study.warmUp}</Text>
       )}
-      {study.topics.map((topic) =>
-        topic.practise ? (
-          <Action
+      {!(study.ifWanted && study.done) &&
+        study.topics.map((topic) => (
+          <StudyTopic
             key={topic.id}
-            label={topic.title}
-            disabled={busy}
-            onPress={() => act.practise(topic.id, study.subjectCode)}
+            topic={topic}
+            subjectCode={study.subjectCode}
+            w={w}
+            busy={busy}
+            act={act}
           />
-        ) : (
-          <Text key={topic.id} style={s.body}>
-            {w.study.book}: {topic.title}
+        ))}
+      {study.also && (
+        <>
+          <Text style={s.label}>{study.also.ifWanted ? w.plan.ifYouWant : w.plan.andThis}</Text>
+          <Text style={s.body}>
+            {w.study.forTest(study.also.testTitle, whenWords(study.also.testDay, data.today, w))}
           </Text>
-        ),
+          <Text style={s.label}>
+            {study.also.subjectName} · {w.study.minutes(study.also.minutes)}
+          </Text>
+          {study.also.topics.map((topic) => (
+            <StudyTopic
+              key={topic.id}
+              topic={topic}
+              subjectCode={study.also.subjectCode}
+              w={w}
+              busy={busy}
+              act={act}
+            />
+          ))}
+          {!study.also.ifWanted && !study.bookOnly && (
+            <Text style={s.body}>{w.study.rounds(study.roundsDone, study.rounds)}</Text>
+          )}
+        </>
       )}
       {study.bookOnly && !study.done && study.kind !== "test_day" && (
         <Action primary label={w.study.didIt} disabled={busy} onPress={act.studyDone} />
@@ -644,6 +682,8 @@ export default function LiveCentre({ page, connection, lang, intro }) {
               ? { checkupId: id, topicId }
               : { sittingId: id, source: kind },
       ),
+    /** One step the planner named, opened directly. */
+    step: (step) => setOpen({ step }),
     /** The tutor's own next step, as from the home page. */
     learn: () => setOpen({ learn: true }),
     tick: (eventId, done) =>

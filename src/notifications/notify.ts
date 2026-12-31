@@ -19,11 +19,12 @@ import { Prisma } from "@/generated/prisma/client";
 import { upcomingReady } from "@/exams/ready";
 import { dayName } from "@/exams/readiness";
 import { reminderWords } from "@/i18n/reminder";
-import { addDays, familyCalendar, todayInSA, weekdayOf } from "@/lib/calendar";
+import { addDays, familyCalendar, timeInSA, todayInSA, weekdayOf } from "@/lib/calendar";
 import { hasCurrentConsent } from "@/lib/consent";
 import { DEFAULT_SETTINGS } from "@/lib/push";
 import { activeDayKind, isHoliday, type DayKindOf } from "@/lib/day-kind";
 import { availabilityFor, planFor } from "@/lib/study";
+import { isOptional } from "@/lib/study-plan";
 
 export const QUIET = { from: "20:00", until: "07:00" } as const;
 /** Children's phones: never after this time. */
@@ -39,15 +40,6 @@ export type Payload = { title: string; body: string; url: string };
 export type Target = { id: string; endpoint: string; p256dh: string; auth: string };
 /** Sends one message; "gone" means the phone no longer accepts them (forget its address). */
 export type Sender = (to: Target, payload: Payload) => Promise<"ok" | "gone" | "error">;
-
-/** "HH:MM" in South Africa (no summer time). */
-export const timeInSA = (now: Date) =>
-  new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-    timeZone: "Africa/Johannesburg",
-  }).format(now);
 
 export const isQuiet = (time: string) => time >= QUIET.from || time < QUIET.until;
 
@@ -181,7 +173,7 @@ async function studyToday(db: Db, parentId: string, today: string, opts: NotifyO
   for (const c of children) {
     const data = await planFor(db, c, { ...opts, forParent: true, now });
     for (const d of data.plan) {
-      if (d.day === today && d.kind !== "test_day") out.add(d.test.eventId);
+      if (d.day === today && !isOptional(d)) out.add(d.test.eventId);
     }
   }
   return out;
@@ -218,7 +210,7 @@ async function dueForChildPhones(db: Db, now: Date, opts: NotifyOpts): Promise<D
         where: { learnerProfileId: c.id, day: new Date(`${today}T00:00:00Z`), change: "skip" },
       });
       const plan = await planFor(db, c, { ...opts, forParent: false, now });
-      const planned = plan.plan.some((x) => x.day === today && x.kind !== "test_day");
+      const planned = plan.plan.some((x) => x.day === today && !isOptional(x));
       // Never a reminder in a school holiday, unless a study day is planned (LE5.18).
       const holiday = isHoliday((opts.dayKindOf ?? activeDayKind)(today));
       if (

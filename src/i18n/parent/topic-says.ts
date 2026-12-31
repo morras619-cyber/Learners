@@ -179,15 +179,16 @@ function planSays(plan: ItemPlan, title: string, n: string, language: ParentLang
   }
 }
 
-export function topicSays(x: ParentItem, nickname: string, language: ParentLanguage): TopicSays {
+/**
+ * The parts of a topic by how they are going, in words: "Subtracting (harder questions), 1 other
+ * part of this topic". A part without a name is counted, never dropped, and "easier questions so
+ * far" is always said. Null: no such part. Also the short answer before a test (exams/ready-brief).
+ */
+export function partsSaid(
+  parts: readonly NamedPart[],
+  language: ParentLanguage,
+): Record<PartState, string | null> {
   const t = topicWords(language);
-  const w = progressWords(language);
-  const day = (d: string) => shortDate(new Date(`${d}T12:00:00Z`), language);
-  const parts = x.parts ?? [];
-  const first = x.answers.filter((a) => !a.again && !a.withdrawn);
-  const own = count(first.filter((a) => a.own));
-  const helped = count(first.filter((a) => !a.own));
-
   const named = (xs: { p: NamedPart; note?: string }[]) => {
     const said = xs.flatMap(({ p, note }) =>
       p.name
@@ -204,20 +205,40 @@ export function topicSays(x: ParentItem, nickname: string, language: ParentLangu
     return [...shown, ...(rest > 0 ? [t.unnamed(rest, shown.length > 0)] : [])].join(", ");
   };
   const of = (s: PartState) => parts.filter((p) => p.state === s);
-  const groups = {
+  const groups: Record<PartState, { p: NamedPart; note?: string }[]> = {
     well: [
       ...of("well").map((p) => ({ p, note: p.only && t.easierSoFar })),
       ...of("needs").flatMap((p) => (p.only ? [{ p, note: t.easier }] : [])),
     ],
     needs: of("needs").map((p) => ({ p, note: p.only && t.harder })),
     learning: of("learning").map((p) => ({ p })),
+    unknown: of("unknown").map((p) => ({ p })),
   };
+  const text = (id: PartState) => (groups[id].length > 0 ? named(groups[id]) : null);
+  return {
+    well: text("well"),
+    needs: text("needs"),
+    learning: text("learning"),
+    unknown: text("unknown"),
+  };
+}
+
+export function topicSays(x: ParentItem, nickname: string, language: ParentLanguage): TopicSays {
+  const t = topicWords(language);
+  const w = progressWords(language);
+  const day = (d: string) => shortDate(new Date(`${d}T12:00:00Z`), language);
+  const parts = x.parts ?? [];
+  const first = x.answers.filter((a) => !a.again && !a.withdrawn);
+  const own = count(first.filter((a) => a.own));
+  const helped = count(first.filter((a) => !a.own));
+
+  const of = (state: PartState) => parts.filter((p) => p.state === state);
+  const said = partsSaid(parts, language);
   const lines = (["well", "needs", "learning"] as const).flatMap((id) =>
-    groups[id].length > 0 ? [{ id, title: t.line[id], text: `${named(groups[id])}.` }] : [],
+    said[id] ? [{ id, title: t.line[id], text: `${said[id]}.` }] : [],
   );
-  const hard = groups.needs.length;
-  const isPart =
-    x.group === "needs" && hard > 0 && (hard < parts.length || !!groups.needs[0].p.only);
+  const hard = of("needs").length;
+  const isPart = x.group === "needs" && hard > 0 && (hard < parts.length || !!of("needs")[0].only);
   const later = evidenceLines(tally(x.answers), language).shown;
   const early = of("unknown");
   const lineOf = (p: NamedPart) => {
@@ -258,7 +279,7 @@ export function topicSays(x: ParentItem, nickname: string, language: ParentLangu
       ...parts.flatMap((p) => (p.better && p.name ? [t.better2(p.name)] : [])),
       ...(x.mixUps ?? []).map(t.mixUp),
       ...(parts.length > 1 ? parts.flatMap(lineOf) : []),
-      ...(lines.length > 0 && early.length > 0 ? [t.early(named(early.map((p) => ({ p }))))] : []),
+      ...(lines.length > 0 && early.length > 0 ? [t.early(said.unknown!)] : []),
       ...(parts.length > 0 && x.untried ? [t.untried(x.untried)] : []),
     ],
     counts: [...(helped.of > 0 ? [t.helped(helped.right, helped.of)] : []), ...later],

@@ -165,6 +165,34 @@ describe("the phone's calendar and study plan", () => {
     for (const d of suggested) expect(d.day > todayInSA()).toBe(true);
   });
 
+  it("two tests close together: the phone shows the website's shared day, never a longer one (#176)", async () => {
+    const kid = await phoneChild();
+    await db.studyAvailability.create({
+      data: {
+        learnerProfileId: kid.id,
+        weekdays: [1, 2, 3, 4, 5, 6, 7],
+        minutes: 20,
+        busyDaysOff: false,
+      },
+    });
+    const [a, b] = await subjectTopics(kid);
+    await add(kid, "test", 2, [a.id]);
+    await add(kid, "test", 4, [b.id]);
+    const learner = (await getChild(db, kid.parentId, kid.id))!;
+    const { session } = await todaysSession(db, learner, opts);
+    const { study } = await json(calendarRoute(get(kid.token)));
+    expect(session!.also).toBeTruthy();
+    expect(study.also).toMatchObject({
+      ifWanted: false,
+      testDay: session!.also!.test.day,
+      subjectCode: "MATH",
+    });
+    expect(study.also.topics.map((t: { id: string }) => t.id)).toEqual(
+      session!.also!.topics.map((t) => t.id),
+    );
+    expect([study.minutes, study.also.minutes, study.rounds]).toEqual([10, 10, 2]);
+  });
+
   it("a week far away or not a date shows this week", async () => {
     const kid = await phoneChild();
     for (const week of ["2031-01-06", "nonsense", ""])

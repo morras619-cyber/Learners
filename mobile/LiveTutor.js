@@ -83,7 +83,9 @@ export default function LiveTutor({
               ? await api.startWithLesson(token, n.topicId)
               : n.begin === "memory"
                 ? await api.startMemory(token, n.subjectCode)
-                : await api.startPractice(token, n.topicId);
+                : n.begin === "fresh"
+                  ? await api.startFresh(token, n.topicId)
+                  : await api.startPractice(token, n.topicId);
           if (r?.version !== 1 || typeof r.sessionId !== "string") throw Error("invalid_response");
           setOpen({
             kind: "round",

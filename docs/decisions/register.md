@@ -1684,3 +1684,63 @@ they are next relied on.
   and teacher validation. Keep this separate from the current integration."
 - The rule proposed: after a missed memory check, fewer than half right of the last six answers alone starts a new lesson.
 - Not authorised: building it into the joined application of FD-0112, or switching it on before the testing and the teacher.
+
+### FD-0114 · 27 product decisions, with ten amendments
+
+- Date: 31 December 2026 · Category: product direction · Status: Approved, being prepared (each one closes on its own issue).
+- Source: the founder in the development chat; copied to the issue of each decision.
+- Decision (exact, in part): "I approve all 27 recommendations, subject to the following amendments: 2. Wait, but preserve this
+  as an outstanding commercial release obligation. 3. Approved as an interim marking safeguard. The long-term objective remains
+  reliable automatic marking with minimal parent involvement. … 4. Retain as draft content until a mathematics teacher
+  confirms CAPS and ATP alignment. 5. Use age-appropriate terminology reflecting actual South African school assessments. 6.
+  Approved in principle, subject to privacy and security review before activating the external service. 7. Postpone the optional
+  Sunday parent progress notification rather than permanently removing it. 8. Use accurate wording explaining that children's
+  homework answers are not sent to external AI services, provided this accurately reflects the implementation. 9. English
+  approved. Proposed Afrikaans wording: "Wraggies is reg vir jou wanneer jy reg is!" 10. Reconcile the game standard with our
+  approved WILE and WGI1 programmes, Taalwêreld gameplay standard and future Wiskundewêreld direction. … All other
+  recommendations are approved as written, with their existing educational, security, legal and technical verification
+  conditions preserved."
+- Amendments by issue: 2 is #166, 3 is #144, 4 is #147, 5 is #102, 6 is #112, 7 is #123, 8 is #103, 9 is #87, 10 is #89.
+- Not authorised: "No additional spending, production changes or hosted database modifications are authorised by these
+  product-direction approvals."
+
+### FD-0115 · A private parent login on the shared preview
+
+- Date: 31 December 2026 · Category: implementation · Status: In force
+- Source: the founder in the development chat; #113.
+- Decision (summary): the made-up demo parent on the preview was turned into the founder's own private test login. The learners
+  and their answers were kept. The publicly known demo password stays unusable, and Vercel's protection stays on.
+- Not authorised: production; any new account, database or cost.
+
+### FD-0116 · Precise and balanced parent feedback
+
+- Date: 31 December 2026 · Category: product direction; implementation · Status: Approved, being prepared
+- Source: the founder in the development chat; #67.
+- Decision (summary): the more precise Parent Dashboard feedback is approved, "subject to ChatGPT's minor wording correction and
+  successful final checks", for the shared preview. The approved design is preserved and production is untouched.
+
+### FD-0117 · Intelligent Exam Preparation (E1 to E5)
+
+- Date: 31 December 2026 · Category: product direction; implementation · Status: Approved, being prepared
+- Source: the founder in the development chat; #176, comment 8258887151. Safeguards: #176, comment 8258861349.
+- Decision (exact, in part): "I approve E1, E2, E3, E4 and E5, subject to the safeguards recorded in ChatGPT's independent
+  review on issue #176. Please proceed with steps 1–4 as a coordinated Intelligent Exam Preparation implementation programme for
+  our shared preview. Prepare steps 5 and 6 and bring the proposed database changes and privacy requirements back to me for
+  approval. … keep production untouched."
+- E1: fair planning, a study day that opens the right help, results that lead to teaching, a short answer for the parent.
+  E2: in exam weeks one optional revision of at most 10 minutes for the next paper, inside the day's own minutes.
+  E3: after a weak practice test, a short fresh check on exactly that part (settles OQ 550); a test mark alone never labels.
+  E4 and E5: parts of a topic, and prescribed books, prepared as a proposal only
+  ([exam scope and prescribed works](../proposals/exam-scope-and-prescribed-works.md)).
+- Not authorised: the database changes of E4 and E5, the native parent area, production.
+
+### FD-0119 · Exam preparation steps 1 to 4: approved for the shared preview
+
+- Date: 31 December 2026 · Category: release to the shared preview; content version · Status: Approved
+- Source: the founder in the development chat. Independent review: #176, 31 December 2026, 18:16 UTC (accepted for the protected
+  synthetic preview). FD-0118 (local work on steps 5 and 6) is recorded with that work, on its own branch.
+- Decision (exact, in part): "I approve Intelligent Exam Preparation steps 1–4 for deployment to our shared preview. Approved
+  commit: c47f0b007ef6efb5406ed382d587246dcedb7db4. Approved content version:
+  15452cb7330e52190f483271322efc356f22c8a5399a3dc8fb93cc415e2a6899. Please proceed through the normal protected integration and
+  deployment process … Production remains untouched."
+- Not authorised: steps 5 and 6 on any hosted database, the native parent area, production.

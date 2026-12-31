@@ -44,7 +44,11 @@ import { isHoliday } from "@/lib/day-kind";
 import { schoolPeriodLine, shownDayKind, shownSchoolPeriod } from "@/lib/school-days";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
-import { markBookDayDone, todaysSession } from "@/lib/study";
+import { homeMessagesFor } from "@/i18n/home";
+import { studySteps, type StudyStep } from "@/learning/planner/home";
+import { phoneLaunch } from "@/lib/mobile-tutor";
+import { markBookDayDone, sessionTopics, todaysSession } from "@/lib/study";
+import { isOptional, minutesOf, type PlanTopic } from "@/lib/study-plan";
 import { studyOffers, testOffer, type TestOffer } from "@/lib/test-offers";
 
 const VERSION = 1;
@@ -109,6 +113,31 @@ export async function mobileCalendar(request: Request) {
       toLearn: !!offer && wayToLearn(learner, offer),
     };
   };
+  // #176: what the planner has for each topic now, as on the website.
+  const steps = s
+    ? await studySteps(
+        db,
+        auth.session.deviceId,
+        learner,
+        sessionTopics(s),
+        homeMessagesFor(learner.language),
+        opts,
+      )
+    : new Map<string, StudyStep>();
+  const opens = new Map(
+    await Promise.all(
+      [...steps].map(
+        async ([id, x]) =>
+          [id, { title: x.title, open: await phoneLaunch(db, learner, x.activity) }] as const,
+      ),
+    ),
+  );
+  const topicOf = (t: PlanTopic) => ({
+    id: t.id,
+    title: childTopicName(learner)(t.title),
+    practise: t.practise,
+    ...(opens.has(t.id) && { step: opens.get(t.id) }),
+  });
   // The website's page: what is coming up, then the week with its term or holiday said once.
   const lang = learner.language === "af" ? "af" : "en";
   const period = shownSchoolPeriod(monday === thisMonday ? today : monday);
@@ -126,7 +155,7 @@ export async function mobileCalendar(request: Request) {
       // Suggested study, kept apart from the recorded dates (LE5 section 2). Coming days only:
       // a day that has gone by is never sent as missed.
       suggested: study.plan
-        .filter((d) => d.day === day && d.day > today && d.kind !== "test_day")
+        .filter((d) => d.day === day && d.day > today && !isOptional(d))
         .map((d) => ({
           subjectName: d.test.subject.name,
           kind: d.kind,
@@ -149,22 +178,29 @@ export async function mobileCalendar(request: Request) {
       emptyWeek: calendarPlanMessagesFor(learner.language).emptyWeek,
     },
     study: s && {
-      kind: s.kind,
+      // One round for the next paper, if wanted: an earlier phone app shows it as a study day.
+      kind: s.kind === "next_paper" ? "study" : s.kind,
+      ...(s.kind === "next_paper" && { ifWanted: true }),
       eventId: s.test.eventId,
       testTitle: s.test.title,
       testDay: s.test.day,
       subjectCode: s.test.subject.code,
       subjectName: s.test.subject.name,
-      minutes: study.availability.minutes,
+      minutes: minutesOf(s, study.availability.minutes),
       rounds: study.rounds,
       roundsDone: Math.min(s.roundsDone, study.rounds),
       done: s.done,
       bookOnly: s.bookOnly,
-      topics: (s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics).map((t) => ({
-        id: t.id,
-        title: childTopicName(learner)(t.title),
-        practise: t.practise,
-      })),
+      topics: (s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics).map(topicOf),
+      also: s.also && {
+        ifWanted: s.also.kind === "next_paper",
+        testTitle: s.also.test.title,
+        testDay: s.also.test.day,
+        subjectCode: s.also.test.subject.code,
+        subjectName: s.also.test.subject.name,
+        minutes: minutesOf(s.also, study.availability.minutes),
+        topics: s.also.topics.map(topicOf),
+      },
       canPractise: mine.canTest,
       check: checkOf(mine),
     },

@@ -110,7 +110,13 @@ const topics = (book = false) =>
     take: book ? 1 : 2,
   });
 
-async function testIn(f: { parentId: string; childId: string }, days: number, book = false) {
+async function testIn(
+  f: { parentId: string; childId: string },
+  days: number,
+  book = false,
+  /** Today's paper: still to be written, whatever the clock says now (the real one is used here). */
+  written = false,
+) {
   const list = await topics(book);
   await createEvent(
     db,
@@ -122,6 +128,10 @@ async function testIn(f: { parentId: string; childId: string }, days: number, bo
       date: addDays(today, days),
       subjectCode: book ? "LS" : "MATH",
       topicIds: list.map((t) => t.id),
+      ...(days === 0 &&
+        (written
+          ? { startTime: "00:00", endTime: "00:01" }
+          : { startTime: "00:00", endTime: "23:59" })),
     },
     { allowDraftContent: true },
   );
@@ -172,6 +182,43 @@ describe("My Calendar holds the whole study plan (switch on)", () => {
     const html = await calendar();
     expect(text(html)).toContain("Good luck today!");
     expect(html).toContain(`href="/kids/topics/${s.topics[0].id}"`);
+  });
+
+  it("the test is written: no more good luck and no more warm-up for it (#176)", async () => {
+    await testIn(await child(), 0, false, true);
+    expect(await calendar()).not.toContain("calendar-study");
+  });
+
+  it("two tests close together: the other one stands beside today's, one round each", async () => {
+    const f = await child();
+    const [a, b] = await topics();
+    // Too few days before the first test, so today is shared (study-plan.ts).
+    for (const [days, t] of [
+      [2, a],
+      [4, b],
+    ] as const)
+      await createEvent(
+        db,
+        f.parentId,
+        f.childId,
+        {
+          kind: "test",
+          title: `Test ${days}`,
+          date: addDays(today, days),
+          subjectCode: "MATH",
+          topicIds: [t.id],
+        },
+        { allowDraftContent: true },
+      );
+    const s = await today$();
+    expect(s.also).toBeTruthy();
+    const html = await calendar();
+    expect(html).toContain('data-testid="also-today"');
+    expect(text(html)).toContain("And one round for this:");
+    // Ten minutes for each paper, inside the day's twenty, and one count after both.
+    expect(text(html).match(/About 10 minutes/g)).toHaveLength(2);
+    expect(text(html)).not.toContain("About 20 minutes");
+    expect(text(html).match(/of 2 practice rounds done/g)).toHaveLength(1);
   });
 
   it("coming study days are suggestions, apart from recorded dates; nothing is called missed", async () => {

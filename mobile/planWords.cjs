@@ -39,6 +39,8 @@ const WORDS = [
       suggested: "Suggested study",
       goOver: "Go over all the topics",
       holiday: "Holiday",
+      andThis: "And one round for this:",
+      ifYouWant: "Only if you want to. A rest is fine too.",
       missedDay: "Missed a day? No problem. The plan changes by itself.",
     },
     test: {
@@ -148,6 +150,8 @@ const WORDS = [
       suggested: "Voorgestelde studie",
       goOver: "Gaan deur al die onderwerpe",
       holiday: "Vakansie",
+      andThis: "En een rondte hiervoor:",
+      ifYouWant: "Net as jy wil. Rus is ook goed.",
       missedDay: "’n Dag gemis? Geen probleem nie. Die plan verander vanself.",
     },
     test: {

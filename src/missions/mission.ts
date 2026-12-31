@@ -179,7 +179,7 @@ export async function missionFacts(
           ? "skipped"
           : "off";
   const planToday = study.plan
-    .filter((d) => d.day === today)
+    .flatMap((d) => (d.day === today && d.kind !== "next_paper" ? [{ ...d, kind: d.kind }] : []))
     .map((d) => ({
       eventId: d.test.eventId,
       title: d.test.title,

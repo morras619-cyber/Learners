@@ -41,6 +41,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { plannerFacts } from "@/learning/planner/facts";
 import { childView } from "@/learning/planner/view";
 import { plan } from "@/learning/planner/plan";
+import { startTestCheck } from "@/learning/planner/test-check";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
@@ -161,6 +162,28 @@ const nextLink = (html: string) =>
   html.split('data-testid="next-step"')[1]?.match(/href="\/kids\/topics\/([^"]+)"/)?.[1];
 const CALM = /weak|struggl|fail|bad|poor|behind|diagnos|master|%/i;
 
+/** Every question of a practice round answered alone and right. */
+async function answerRound(id: string, learnerProfileId: string) {
+  const { items } = (await db.practiceSession.findUniqueOrThrow({ where: { id } }))
+    .plan as unknown as { items: { questionId: string; objectiveId: string }[] };
+  await db.attempt.createMany({
+    data: items.map((x, questionIndex) => ({
+      practiceSessionId: id,
+      learnerProfileId,
+      objectiveId: x.objectiveId,
+      questionId: x.questionId,
+      questionIndex,
+      shown: { prompt: `${id}-${questionIndex}` },
+      answerGiven: "1",
+      isCorrect: true,
+    })),
+  });
+  await db.practiceSession.update({
+    where: { id },
+    data: { completedAt: new Date(), questionCount: items.length, correctCount: items.length },
+  });
+}
+
 describe("the child's result page", () => {
   it("says what went well, and offers a step on the topic that did not", async () => {
     const f = await child();
@@ -241,6 +264,13 @@ describe("the child's result page", () => {
     const missed = all.find((t) => !offered.includes(t.id))!;
     const id = await start(f.learner, [missed.id, offered[0]]);
     await finish(f.learner, id, (t) => t !== missed.id);
+    // Since #176 (E3) the planner does have a step on it: a few new questions on what was missed.
+    expect(nextLink(await childPage(id))).toBe(missed.id);
+    // Those were answered since, all right: no step on it is left, and the page points elsewhere.
+    for (let n = 0, round; (round = await startTestCheck(db, f.learner, missed.id, opts)); n++) {
+      expect(n).toBeLessThan(10);
+      await answerRound(round, f.childId);
+    }
     const html = await childPage(id);
     expect(nextLink(html)).toBe(offered[0]);
     expect(part(html, "not-yet")).toBeUndefined();

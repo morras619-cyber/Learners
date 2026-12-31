@@ -127,7 +127,7 @@ export function planSentence(input: SentenceInput): string {
   const when = dayName(testDay, today);
   if (testDay === today) return "The test is today. A short warm-up is all that is planned.";
   const rehearsalWords = rehearsal
-    ? `the dress rehearsal is ${rehearsal === today ? "today" : `on ${dayName(rehearsal, today)}`}`
+    ? `the dress rehearsal is ${dayName(rehearsal, today).replace(/^(?!today|tomorrow)/, "on ")}`
     : "";
   const work = topics.filter((t) => t.readiness === "needs_work");
   const notYet = topics.filter((t) => t.readiness === "not_started" || t.readiness === "too_early");

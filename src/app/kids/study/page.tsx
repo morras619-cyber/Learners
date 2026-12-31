@@ -12,6 +12,7 @@ import { todaysSession } from "@/lib/study";
 import { studyOffers } from "@/lib/test-offers";
 import { displayTitle } from "@/components/kids/title";
 import { KidsPage } from "../KidsPage";
+import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
 import { StudySession } from "./StudySession";
 
 export const metadata: Metadata = { title: "Today's session - Wraggies" };
@@ -35,7 +36,14 @@ async function Study() {
             {m.study.title}
           </h1>
         </TopBar>
-        <StudySession data={data} offers={offers} m={m} sketch={false} name={displayTitle} />
+        <StudySession
+          data={data}
+          offers={offers}
+          m={m}
+          sketch={false}
+          words={calendarPlanMessagesFor(learner.language)}
+          name={displayTitle}
+        />
       </div>
     </KidsPage>
   );

@@ -32,6 +32,7 @@ import { roundWords, startLookAgain } from "@/practice/look-again";
 import { openRound } from "@/practice/open-round";
 import { topicHelp } from "@/learning/planner/home";
 import { startLessonRound } from "@/learning/planner/start-help";
+import { startTestCheck } from "@/learning/planner/test-check";
 import {
   answeredResult,
   boardHelp,
@@ -100,6 +101,8 @@ const TopicStart = z
     after: z.uuid().optional(),
     /** "Show me first": the lesson of the first question opens by itself. */
     lesson: z.literal(true).optional(),
+    /** After a practice test: a few new questions on what was not right there (#176). */
+    fresh: z.literal(true).optional(),
     /** The child's own finished round: "Look again" at its end. */
     lookAgain: z.uuid().optional(),
   })
@@ -243,7 +246,8 @@ export function mobileStart(kind: Kind) {
     if (kind === "topic") {
       const input = TopicStart.safeParse(raw);
       if (!input.success) return invalid();
-      const { topicId, size, after, lesson, lookAgain } = input.data;
+      const { topicId, after, lesson, lookAgain, fresh } = input.data;
+      const size = fresh ? SHORT_SESSION_LENGTH : input.data.size;
       match = lookAgain ? { lookAgainOf: lookAgain } : { topicId, size, lesson };
       if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
@@ -253,6 +257,11 @@ export function mobileStart(kind: Kind) {
         };
       } else if (lookAgain) {
         begin = () => startLookAgain(db, learner, lookAgain, opts);
+      } else if (fresh && intelligentHome) {
+        rested = await awake({ topicId });
+        begin = async () =>
+          (await startTestCheck(db, learner, topicId, opts)) ??
+          (await startOwnPractice(db, learner, topicId, opts));
       } else if (lesson) {
         rested = await awake({ topicId });
         begin = async () =>

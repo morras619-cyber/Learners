@@ -37,7 +37,8 @@ import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
 import sk from "@/components/sketch/sketch.module.css";
 import { lessonFirstMessagesFor } from "@/i18n/lesson-first";
 import { lessonFirstOffer } from "@/practice/lesson-first";
-import { topicHelp } from "@/learning/planner/home";
+import { freshCheckHere, topicHelp } from "@/learning/planner/home";
+import { openStudyTopicAction } from "../../home/actions";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { topicOffers } from "@/practice/activities";
 import { restedOpts } from "../../practice/rested-opts";
@@ -86,6 +87,11 @@ async function Topic({
   const help =
     canPractise && getConfig().intelligentHome
       ? await topicHelp(getLearnerDb(), deviceId, learner, topic.id, { allowDraftContent })
+      : null;
+  // #176, E3: after a practice test, a few new questions on what was not right there.
+  const fresh =
+    canPractise && !help && getConfig().intelligentHome
+      ? await freshCheckHere(getLearnerDb(), deviceId, learner, topic, { allowDraftContent })
       : null;
   const grownUp = help && !help.way;
   const subjectPage = `/kids/subjects/${topic.subject.code}`;
@@ -160,8 +166,16 @@ async function Topic({
                   </button>
                 </form>
               )}
+              {fresh && (
+                <form action={openStudyTopicAction.bind(null, topic.id)} className="mb-4">
+                  <p className={sk.tapedLine}>{fresh.title}</p>
+                  <button type="submit" data-testid="fresh-check" className={sk.go}>
+                    {fresh.action} <span aria-hidden="true">→</span>
+                  </button>
+                </form>
+              )}
               <form action={startPracticeAction.bind(null, topic.id)}>
-                <button type="submit" className={help?.way ? sk.other : sk.go}>
+                <button type="submit" className={help?.way || fresh ? sk.other : sk.go}>
                   {t.startPractice} <span aria-hidden="true">→</span>
                 </button>
               </form>

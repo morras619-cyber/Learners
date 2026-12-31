@@ -81,7 +81,12 @@ export type Difficulty = {
   checked?: boolean;
 };
 
+/** A topic with a part that was not right in a practice test and not looked at since (test-check.ts). */
+export type TestCheck = { topicId: string; subjectCode: string; approved: boolean };
+
 export type HelpFacts = {
+  /** A few new questions may be offered here (#176, E3). Never a statement about the child. */
+  testChecks?: TestCheck[];
   /** Longest without help first, so several hard topics take turns. */
   difficulties?: Difficulty[];
   /** Topics where the child had a help or teaching sitting today: enough of them for one day. */
@@ -98,7 +103,8 @@ export type HelpFacts = {
 type Facts = PlannerFacts & SequenceFacts & HelpFacts;
 
 /** Why the invitation was chosen: the frozen reasons of types.ts and those of FD-0098. */
-export type Reason = ChosenBy | "test_very_soon" | "difficulty" | "hard_round" | "look_back";
+export type Reason =
+  ChosenBy | "test_very_soon" | "difficulty" | "hard_round" | "test_check" | "look_back";
 export type PlanResult = Omit<Plan, "chosenBy"> & { chosenBy: Reason | null };
 
 /**
@@ -110,7 +116,7 @@ export const WAYS_TRIED = "help_ways_tried";
 export const NO_WAY_LEFT = "help_no_way_left";
 
 /** Offers this planner adds itself. Every hold on their topic stops them. */
-const OWN_SOURCES = ["calendar", "difficulty", "look_back"];
+const OWN_SOURCES = ["calendar", "difficulty", "test_check", "look_back"];
 
 /** What the Brain holds: a topic, a skill, or one teaching method on a skill. */
 export type Held = {
@@ -452,13 +458,42 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
 }
 
 /**
+ * After a practice test (#176, E3): a few new questions on the part that was not right, in place of
+ * an ordinary round on the topic. The Brain's own step, or help the topic already gets, comes
+ * instead of it; where the Brain has nothing more for today, or a part is held, there is none.
+ */
+function testChecksFor(facts: Facts, inScope: (code: string) => boolean): Candidate[] {
+  const leads = new Set(
+    facts.brain.filter((a) => !["not_led", "done"].includes(a.advice)).map((a) => a.topicId),
+  );
+  return (facts.testChecks ?? [])
+    .filter(
+      (t) =>
+        inScope(t.subjectCode) &&
+        !leads.has(t.topicId) &&
+        !facts.difficulties?.some((d) => d.topicId === t.topicId) &&
+        !facts.helpedToday?.includes(t.topicId),
+    )
+    .map((t) => ({
+      kind: "practice",
+      purpose: "independent_check",
+      subjectCode: t.subjectCode,
+      topicId: t.topicId,
+      classTopic: facts.classTopics[t.subjectCode] === t.topicId,
+      source: "test_check",
+      approved: t.approved,
+    }));
+}
+
+/**
  * Step 3: the choice. The documented order (FD-0064, FD-0098; open questions 531 to 535):
  *  0. rests, stops and other holds were already taken out: they always win;
  *  1. open work is not interrupted: it is the invitation, but never forced;
  *  2. a recorded test today or tomorrow (the study plan's own last days, REHEARSAL_DAYS_BEFORE);
  *  3. a persistent difficulty, unless the child had a help or teaching sitting today;
  *  4. the class topic, even from another term (FD-0064: several memory checks never block it);
- *  5. a memory check the Brain says is due, then a topic whose last round was hard;
+ *  5. a memory check the Brain says is due, then a topic whose last round was hard, then a few new
+ *     questions on what was not right in a practice test;
  *  6. the Brain's own order for the rest, first check-ups included;
  *  7. the next topic after a finished one, and looking back at older work.
  * After a round on a class topic today: the class topic of another subject, then step 5, then
@@ -484,7 +519,8 @@ function choose(
   // Other hard topics wait for another day, behind everything else.
   const waits = (c: Candidate) =>
     helped.size > 0 && c.source === "difficulty" && !c.inProgress && !c.classTopic;
-  const isGentle = (c: Candidate) => help.gentle.includes(c) && c.source === "difficulty";
+  const isGentle = (c: Candidate) =>
+    help.gentle.includes(c) && ["difficulty", "test_check"].includes(c.source);
   const isLookBack = (c: Candidate) => c.source === "look_back";
 
   // 5 and 6: the Brain's order, with what is due and what was hard before a first check-up.
@@ -560,7 +596,9 @@ function choose(
             : classOnes.includes(primary)
               ? "class_topic"
               : isGentle(primary)
-                ? "hard_round"
+                ? primary.source === "test_check"
+                  ? "test_check"
+                  : "hard_round"
                 : byPriority
                   ? "brain_priority"
                   : "brain_order";
@@ -710,13 +748,21 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
     }));
   // The offers made here pass the same safety filter as everything else.
   const own = (c: Candidate) => c.source === "difficulty";
-  const safe = filterCandidates([...help.eligible.filter(own), ...looking], facts, held);
+  const checks = testChecksFor(facts, inScope);
+  const safe = filterCandidates([...help.eligible.filter(own), ...checks, ...looking], facts, held);
   excluded.push(...safe.excluded);
-  const all = [...help.eligible.filter((c) => !own(c)), ...safe.eligible];
+  // The fresh check stands in the place of the same topic's ordinary round.
+  const checked = new Set(
+    safe.eligible.flatMap((c) => (c.source === "test_check" ? [c.topicId] : [])),
+  );
+  const others = help.eligible.filter((c) => !own(c));
+  const replaced = others.filter((c) => checked.has(c.topicId) && ordinaryRound(c));
+  excluded.push(...replaced.map((candidate) => ({ candidate, why: "duplicate" as const })));
+  const all = [...others.filter((c) => !replaced.includes(c)), ...safe.eligible];
   const kept = (cs: Candidate[]) => cs.filter((c) => all.includes(c));
   const chosen = choose(all, facts, {
     persistent: kept(help.persistent),
-    gentle: kept(help.gentle),
+    gentle: kept([...help.gentle, ...checks]),
     again: kept(help.again),
   });
   pending.push(...chosen.pending);

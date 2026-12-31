@@ -30,9 +30,10 @@ type Launch =
       kind: "topic";
       topicId: string;
       subjectCode: string;
-      /** The round begins with its lesson ("Show me first"), or is the memory challenge. A phone
+      /** The round begins with its lesson ("Show me first"), is the memory challenge, or asks
+       *  a few new questions after a practice test. A phone
        *  that does not know these yet opens an ordinary round on the topic. */
-      begin?: "lesson" | "memory";
+      begin?: "lesson" | "memory" | "fresh";
     };
 type Session = { deviceId: string; learner: MobileLearner };
 
@@ -51,7 +52,7 @@ export async function phoneNext(
 }
 
 /** What the phone opens for the planner's activity. */
-const phoneLaunch = async (db: Db, learner: MobileLearner, activity: Candidate | null) =>
+export const phoneLaunch = async (db: Db, learner: MobileLearner, activity: Candidate | null) =>
   withoutReason(await openable(db, learner, launchOf(activity)));
 
 /**
@@ -188,7 +189,7 @@ const openable = async (db: Db, learner: MobileLearner, step: Launch): Promise<L
     : openTutorStep(db, learner, step, { allowDraftContent: getConfig().allowDraftContent });
 
 /** The planner's activity as something the phone can open. Its routes check everything again. */
-function launchOf(a: Candidate | null): Launch {
+export function launchOf(a: Candidate | null): Launch {
   if (!a) return { kind: "none" };
   // Where the Brain leads, the launch detail is the tutor's own step (brain-v43.ts).
   if (a.source.startsWith("brain:") && a.detail) return a.detail as TutorStep;
@@ -198,7 +199,9 @@ function launchOf(a: Candidate | null): Launch {
       ? "lesson"
       : a.source === "look_back"
         ? "memory"
-        : undefined;
+        : a.source === "test_check"
+          ? "fresh"
+          : undefined;
   return {
     kind: "topic",
     topicId: a.topicId,

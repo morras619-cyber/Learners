@@ -26,6 +26,7 @@ const cases = [
   ["startPractice", [child, id], "POST", "/practice", child, { topicId: id }],
   ["lookAgain", [child, id, id], "POST", "/practice", child, { topicId: id, lookAgain: id }],
   ["startWithLesson", [child, id], "POST", "/practice", child, { topicId: id, lesson: true }],
+  ["startFresh", [child, id], "POST", "/practice", child, { topicId: id, fresh: true }],
   ["openPractice", [child], "GET", "/practice/open", child],
   ["practice", [child, id], "GET", "/practice/" + id, child],
   ["answerPractice", [child, id, answer], "POST", "/practice/" + id + "/answer", child, answer],

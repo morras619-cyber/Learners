@@ -12,6 +12,10 @@ const en = {
   term: (n: number) => `School term ${n}`,
   schoolHoliday: "School holiday",
   back: (n: number, day: string) => `Term ${n} starts on ${day}.`,
+  /** Two papers share today's session: above the second one. */
+  andThis: "And one round for this:",
+  /** On a paper's own day, above one round for the next paper. Never asked for. */
+  ifYouWant: "Only if you want to. A rest is fine too.",
   /** Always the same words: the app never says that a day was missed, or how many. */
   missedDay: "Missed a day? No problem. The plan changes by itself.",
 };
@@ -24,6 +28,8 @@ const af: CalendarPlanMessages = {
   term: (n) => `Skoolkwartaal ${n}`,
   schoolHoliday: "Skoolvakansie",
   back: (n, day) => `Kwartaal ${n} begin op ${day}.`,
+  andThis: "En een rondte hiervoor:",
+  ifYouWant: "Net as jy wil. Rus is ook goed.",
   missedDay: "’n Dag gemis? Geen probleem nie. Die plan verander vanself.",
 };
 export const calendarPlanMessagesFor = (language: string): CalendarPlanMessages =>

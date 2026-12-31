@@ -68,6 +68,15 @@ const SA_DAY = new Intl.DateTimeFormat("en-CA", {
   month: "2-digit",
   day: "2-digit",
 });
+/** "HH:MM" in South Africa (no summer time). */
+export const timeInSA = (now: Date) =>
+  new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Africa/Johannesburg",
+  }).format(now);
+
 /** Today's date in South Africa, "YYYY-MM-DD". */
 export const todayInSA = (now = new Date()) => SA_DAY.format(now);
 export const dayToDate = (day: string) => new Date(`${day}T00:00:00.000Z`);

@@ -141,6 +141,7 @@ const EN = {
     class_topic: "It is the class topic now, so it comes first.",
     difficulty: null,
     hard_round: null,
+    test_check: "It was not all right yet in the practice test, so a few new questions come first.",
     look_back: "It is a short look back at older work.",
     brain_priority: null,
     brain_order: null,
@@ -268,6 +269,8 @@ const AF: CalmWords = {
     class_topic: "Dit is nou die klas se onderwerp, dus kom dit eerste.",
     difficulty: null,
     hard_round: null,
+    test_check:
+      "Dit was nog nie alles reg in die oefentoets nie, dus kom 'n paar nuwe vrae eerste.",
     look_back: "Dit is 'n kort terugkyk na ouer werk.",
     brain_priority: null,
     brain_order: null,
