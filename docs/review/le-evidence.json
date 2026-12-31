@@ -1,5 +1,5 @@
 {
-  "asOf": "3d5c1ff",
+  "asOf": "6a16c61",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -309,10 +309,10 @@
       "integration": "new"
     },
     "src/exams/practice-test.db.test.ts": {
-      "commit": "1ad323b",
-      "date": "2026-12-06",
-      "green": "same",
-      "integration": "same"
+      "commit": "0f6ad8f",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/exams/readiness.test.ts": {
       "commit": "79d4866",
