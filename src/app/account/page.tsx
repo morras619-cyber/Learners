@@ -27,6 +27,7 @@ import { PrototypeBanner } from "@/components/PrototypeBanner";
 import { listAccountConsents } from "@/lib/consent";
 import { listDevices } from "@/lib/family-device";
 import { gradeYearQuestions } from "@/lib/grade-year";
+import { listChildren } from "@/lib/learners";
 import { parentLanguage } from "@/lib/parent-language";
 import { logServerError } from "@/lib/server-log";
 import { requireParent } from "@/lib/session";
@@ -63,15 +64,22 @@ const CONSENT_NAMES: Record<string, string> = {
   child_data_processing: "Child's data",
 };
 
-type Search = { error?: string; notice?: string };
+type Search = { error?: string; notice?: string; view?: string };
 
 async function AccountPanel({ searchParams }: { searchParams: Promise<Search> }) {
-  const { error, notice } = await searchParams;
+  const { error, notice, view } = await searchParams;
   // A failed email-confirmation link lands here with ?error=...
   if (error) redirect("/login?notice=verify_error");
   const parent = await requireParent();
   const db = getDb();
-  const { intelligentHome, allowDraftContent, teachingEngine } = getConfig();
+  const { intelligentHome, parentDashboard, allowDraftContent, teachingEngine } = getConfig();
+  // Parent Dashboard V1.0 (#67) is the first page; this one stays the family's account behind it.
+  // A message, or a question only this page asks (the January grade), is never jumped over.
+  if (parentDashboard && view !== "account" && !notice && parent.role !== "admin") {
+    const [first] = await listChildren(db, parent.userId);
+    if (first && (await gradeYearQuestions(db, parent.userId)).length === 0)
+      redirect(`/account/dashboard/${first.id}`);
+  }
   const language = await parentLanguage();
   const w = parentWords(language);
   const t = w.home;
@@ -237,7 +245,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
         <ParentHead
           title={calm.family}
           language={language}
-          here="/account"
+          here={parentDashboard ? "/account?view=account" : "/account"}
           draft={ready.showsDraft || shown.some((p) => p.showsDraft)}
         >
           <a

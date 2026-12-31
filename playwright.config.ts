@@ -49,5 +49,18 @@ export default defineConfig({
       timeout: 120_000,
       env: { APP_URL: "http://localhost:3102", INTELLIGENT_HOME: "true", PIZZA_SHOP: "true" },
     },
+    {
+      // WP10 (#67): Parent Dashboard V1.0 as the parent's first page (off by default everywhere,
+      // refused in production). e2e/parent-dashboard.spec.ts runs against it.
+      command: "npm run start -- -p 3103",
+      url: "http://localhost:3103/api/health",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      env: {
+        APP_URL: "http://localhost:3103",
+        INTELLIGENT_HOME: "true",
+        PARENT_DASHBOARD: "true",
+      },
+    },
   ],
 });

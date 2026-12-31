@@ -200,6 +200,14 @@ describe("parseConfig: approved features are on everywhere (founder directive, 2
     expect(() => parseConfig({ ...prod, INTELLIGENT_HOME: "true" })).toThrow(/INTELLIGENT_HOME/);
   });
 
+  it("PARENT_DASHBOARD is off by default, needs INTELLIGENT_HOME and is refused in production", () => {
+    for (const env of [base, preview, prod]) expect(parseConfig(env).parentDashboard).toBe(false);
+    const on = { PARENT_DASHBOARD: "true", INTELLIGENT_HOME: "true" };
+    expect(parseConfig({ ...preview, ...on }).parentDashboard).toBe(true);
+    expect(() => parseConfig({ ...preview, PARENT_DASHBOARD: "true" })).toThrow(/INTELLIGENT_HOME/);
+    expect(() => parseConfig({ ...prod, ...on })).toThrow(/PARENT_DASHBOARD/);
+  });
+
   it("MOBILE_PARENT_AREA is off everywhere by default and refused in production (D2 is open)", () => {
     for (const env of [
       { ...base, APP_ENV: "development" },
