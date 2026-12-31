@@ -386,7 +386,7 @@ describe("batch 2 re-audit (31 December 2026)", () => {
       const [x, y] = nums(q.prompt);
       expect(Math.min(x, y), q.prompt).toBeGreaterThanOrEqual(10_000);
       expect([x + y, x - y], q.prompt).toContain(Number(q.answer));
-      const more = /Rain adds|altogether|voeg|altesaam/.test(q.prompt);
+      const more = /Rain adds|altogether|kom by|altesaam/.test(q.prompt);
       expect(Number(q.answer), q.prompt).toBe(more ? x + y : x - y);
       expect(q.hint).not.toMatch(/unit|eenheid/);
       expect(q.prompt).not.toMatch(/[{}]|undefined/);
@@ -409,12 +409,13 @@ describe("batch 2 re-audit (31 December 2026)", () => {
 
   it("a check that only repeats part of another kind is refused", () => {
     const j = journeyByKey("grade6-add-subtract-6-digit");
-    const forms = j.file.forms.map((f) =>
-      f.id === "j-g6-story-check" ? { ...f, story: undefined, only: undefined } : f,
-    );
-    const old = { ...j, file: { ...j.file, forms } };
-    expect(validateJourney(old)).toContain(
-      "form j-g6-story-check: asks only questions j-g6-story-money already asks",
-    );
+    for (const only of [undefined, "five-digits"] as const) {
+      const forms = j.file.forms.map((f) =>
+        f.id === "j-g6-story-check" ? { ...f, story: undefined, only } : f,
+      );
+      expect(validateJourney({ ...j, file: { ...j.file, forms } })).toContain(
+        "form j-g6-story-check: asks only questions j-g6-story-money already asks",
+      );
+    }
   });
 });

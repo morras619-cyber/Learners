@@ -210,8 +210,8 @@
       "only": "ten-or-more-groups",
       "story": [
         {
-          "en": "{f} of the {n} learners at a school walk to school. How many learners walk?",
-          "af": "{f} van die {n} leerders by 'n skool stap skool toe. Hoeveel leerders stap?"
+          "en": "{f} of the {n} learners at a sports day walk home. How many learners walk home?",
+          "af": "{f} van die {n} leerders by 'n sportdag stap huis toe. Hoeveel leerders stap huis toe?"
         },
         {
           "en": "A farmer has {n} eggs and sells {f} of them. How many eggs are sold?",

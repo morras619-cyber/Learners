@@ -186,8 +186,8 @@
       "story": [
         {
           "op": "−",
-          "en": "A truck costs R{x}. A trailer costs R{y}. How many rand more does the truck cost?",
-          "af": "'n Vragmotor kos R{x}. 'n Sleepwa kos R{y}. Hoeveel rand meer kos die vragmotor?"
+          "en": "A house costs R{x}. A piece of land costs R{y}. How many rand more does the house cost?",
+          "af": "'n Huis kos R{x}. 'n Stuk grond kos R{y}. Hoeveel rand meer kos die huis?"
         },
         {
           "op": "−",
@@ -218,12 +218,12 @@
       },
       "use": "recheck",
       "only": "five-digits",
-      "beyondLink": "The template file's own measuring sums stay small; this skill is about 5- and 6-digit numbers, so the check for using it somewhere new must reach them (re-audit, 31 December 2026).",
+      "beyondLink": "The template file's own measuring sums stop at 99 999; this skill also needs 6-digit numbers, so the check for using it somewhere new must reach them (re-audit, 31 December 2026).",
       "story": [
         {
           "op": "+",
           "en": "There are {x} litres of water in a farm dam. Rain adds {y} litres. How many litres are in the dam now?",
-          "af": "Daar is {x} liter water in 'n plaasdam. Reën voeg {y} liter by. Hoeveel liter is nou in die dam?"
+          "af": "Daar is {x} liter water in 'n plaasdam. Dit reën, en {y} liter kom by. Hoeveel liter is nou in die dam?"
         },
         {
           "op": "+",

@@ -128,13 +128,16 @@ export function answerInPicture(q: ReturnType<typeof sample>): string | null {
 
 type AnyForm = Journey["file"]["forms"][number];
 /**
- * Whether every question of one kind is also a question of the other (re-audit of batch 2, 31
- * December 2026): the same template, options and stories, and each setting is the same or a part
- * of the other's (fewer signs, a smaller maximum). Such a check is the practice asked again.
+ * Whether it is plain that one kind asks only questions of the other (re-audit of batch 2, 31
+ * December 2026): the same template, picture and stories, the same "only" (or the other has none),
+ * and each setting is the same or a part of the other's (fewer signs, a smaller maximum). Such a
+ * check is the practice asked again. false is no proof that two kinds never share a question:
+ * settings that are ranges are only compared as a whole.
  */
 export function asksPartOf(f: AnyForm, other: AnyForm): boolean {
-  const how = (x: AnyForm) => JSON.stringify([x.template, x.only, x.story, x.picture]);
+  const how = (x: AnyForm) => JSON.stringify([x.template, x.story, x.picture]);
   if (!f.template || how(f) !== how(other)) return false;
+  if (other.only && f.only !== other.only) return false;
   const [mine, theirs] = [f.params, other.params];
   return Object.keys({ ...mine, ...theirs }).every((k) => {
     const [a, b] = [mine[k], theirs[k]];
