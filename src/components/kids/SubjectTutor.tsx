@@ -194,7 +194,7 @@ export function SubjectTutor({
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1.5">
+        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1">
           <div className="flex items-center gap-3">
             <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
               {part}
@@ -300,7 +300,7 @@ export function SubjectTutor({
             <p
               lang={lang}
               data-testid="tutor-note"
-              className="px-1 text-center text-base leading-tight font-semibold text-[#4a5573]"
+              className="px-1 text-center text-base leading-tight font-semibold text-[#4a5573] [@media(max-height:600px)]:text-sm [@media(max-height:600px)]:leading-tight"
             >
               {note}
             </p>
@@ -311,7 +311,7 @@ export function SubjectTutor({
               lang={lang}
               role="group"
               aria-label={words.choose}
-              className={`grid gap-2 [@media(max-height:600px)]:gap-1.5 ${short ? "grid-cols-2" : "grid-cols-1"}`}
+              className={`grid gap-2 [@media(max-height:600px)]:gap-1 ${short ? "grid-cols-2" : "grid-cols-1"}`}
             >
               {options.map((o, k) => {
                 const right = done && act?.kind === "pick" && k === act.right;
