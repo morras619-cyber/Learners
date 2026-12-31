@@ -73,7 +73,7 @@ async function AccountPanel({ searchParams }: { searchParams: Promise<Search> })
   const parent = await requireParent();
   const db = getDb();
   const { intelligentHome, parentDashboard, allowDraftContent, teachingEngine } = getConfig();
-  // Parent Dashboard V1.0 (#83) is the first page; this one stays the family's account behind it.
+  // Parent Dashboard V1.0 (#67) is the first page; this one stays the family's account behind it.
   // A message, or a question only this page asks (the January grade), is never jumped over.
   if (parentDashboard && view !== "account" && !notice && parent.role !== "admin") {
     const [first] = await listChildren(db, parent.userId);

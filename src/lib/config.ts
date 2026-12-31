@@ -109,7 +109,7 @@ export type AppConfig = {
    */
   intelligentHome: boolean;
   /**
-   * Parent Dashboard V1.0 (WP10, issue #83; docs/specs/parent-dashboard-v1.md): the approved
+   * Parent Dashboard V1.0 (WP10, issue #67; docs/specs/parent-dashboard-v1.md): the approved
    * design as the parent's first page, fed by the same accounts as the other parent pages. OFF by
    * default everywhere until it is independently reviewed and the founder switches it on. Needs
    * INTELLIGENT_HOME; made-up children only, and production refuses to start with it.
@@ -321,7 +321,7 @@ export function parseConfig(env: Env): AppConfig {
     problems.push(
       isProduction
         ? "PARENT_DASHBOARD is true in production. The parent dashboard stays off until it is " +
-            "independently reviewed and the founder approves its release (issue #83)."
+            "independently reviewed and the founder approves its release (issue #67)."
         : "PARENT_DASHBOARD needs INTELLIGENT_HOME=true: it shows the same accounts of learning.",
     );
   }

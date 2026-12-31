@@ -50,7 +50,7 @@ export default defineConfig({
       env: { APP_URL: "http://localhost:3102", INTELLIGENT_HOME: "true", PIZZA_SHOP: "true" },
     },
     {
-      // WP10 (#83): Parent Dashboard V1.0 as the parent's first page (off by default everywhere,
+      // WP10 (#67): Parent Dashboard V1.0 as the parent's first page (off by default everywhere,
       // refused in production). e2e/parent-dashboard.spec.ts runs against it.
       command: "npm run start -- -p 3103",
       url: "http://localhost:3103/api/health",

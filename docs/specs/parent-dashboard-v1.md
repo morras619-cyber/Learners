@@ -58,6 +58,6 @@ in both languages, accessibility, print, quick switching between children, anoth
 ## Content version
 
 The switch `PARENT_DASHBOARD` lives in `src/lib/config.ts`, like every setting. The curriculum import
-also loads that file, so the content version changes with it: `75ce96df…` becomes `5df3f788…`. No
+also loads that file, so the content version changes with it: `75ce96df…` becomes `8f7f371d…`. No
 question, answer, topic, objective, table or migration differs; that one file is the only difference.
 It still needs the founder's approval as a new version before this joins `integration`.
