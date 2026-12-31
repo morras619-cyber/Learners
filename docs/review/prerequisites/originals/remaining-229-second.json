@@ -1,0 +1,1376 @@
+[
+ {
+  "id": "L051",
+  "verdict": "needs",
+  "reason": "Continuing a simple shape pattern is the same skill with easier patterns; the later goal adds growing patterns and finding the rule.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L052",
+  "verdict": "needs",
+  "reason": "Continuing a simple shape pattern is the same skill with easier patterns; the later goal adds growing patterns and finding the rule.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L053",
+  "verdict": "unsure",
+  "reason": "Describing a simple pattern leads to describing its rule, but copying, extending and describing are bundled, so an answer does not show which failed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L054",
+  "verdict": "unsure",
+  "reason": "Bundles making a pattern with describing it; only describing is used, and an own-made pattern has no fixed answer to check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L055",
+  "verdict": "unsure",
+  "reason": "Describing a simple pattern leads to describing its rule, but copying, extending and describing are bundled, so an answer does not show which failed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L056",
+  "verdict": "needs",
+  "reason": "Extending number patterns with smaller numbers and fewer step sizes is the same skill the later goal widens.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L057",
+  "verdict": "needs",
+  "reason": "Extending number patterns with smaller numbers and fewer step sizes is the same skill the later goal widens.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L058",
+  "verdict": "needs",
+  "reason": "Skip counting is how a constant-difference sequence is continued.",
+  "onlyWhen": "the pattern has a constant difference of 2, 3, 4, 5 or 10"
+ },
+ {
+  "id": "L059",
+  "verdict": "unsure",
+  "reason": "Seeing the constant step is needed, but the earlier goal bundles copying, extending, describing and creating, so an answer does not show which failed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L060",
+  "verdict": "unsure",
+  "reason": "Seeing the constant step is needed, but the earlier goal bundles copying, extending, describing and creating, so an answer does not show which failed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L061",
+  "verdict": "needs",
+  "reason": "Naming these basic shapes is the same naming skill with fewer kinds.",
+  "onlyWhen": "the shape is one of the basic shapes named in the earlier goal"
+ },
+ {
+  "id": "L062",
+  "verdict": "unsure",
+  "reason": "Naming shapes is used, but the earlier goal bundles naming, describing, sorting and comparing, and gives no list of shapes.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L063",
+  "verdict": "needs",
+  "reason": "Naming these basic shapes is the same naming skill with fewer kinds.",
+  "onlyWhen": "the shape is one of the basic shapes named in the earlier goal"
+ },
+ {
+  "id": "L064",
+  "verdict": "unsure",
+  "reason": "Describing and sorting by features is the same skill, but naming, describing, sorting and comparing are bundled in one goal.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L065",
+  "verdict": "needs",
+  "reason": "Seeing straight or round sides and counting them is exactly what the later sorting uses.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L066",
+  "verdict": "unsure",
+  "reason": "Features of shapes are used, but recognising shapes is bundled with them, so an answer does not say which failed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L067",
+  "verdict": "unsure",
+  "reason": "Straight and round sides matter, but this goal is about objects and bundles rolling and sliding, which the later goal does not use.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L068",
+  "verdict": "needs",
+  "reason": "Naming boxes, balls and cylinders is the same skill with fewer objects; pyramids are added later.",
+  "onlyWhen": "the object is a box, ball or cylinder"
+ },
+ {
+  "id": "L069",
+  "verdict": "unsure",
+  "reason": "Knowing 3-D objects is used, but the earlier goal bundles 3-D objects, 2-D shapes and their features.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L070",
+  "verdict": "no",
+  "reason": "Knowing which objects roll or slide is a different fact; naming an object does not use it.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L080",
+  "verdict": "unsure",
+  "reason": "Collecting data about the class is practical work a screen cannot check; the later tallying can start from data already given.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L081",
+  "verdict": "needs",
+  "reason": "Tallying means putting each item into its right category, which is sorting.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L082",
+  "verdict": "needs",
+  "reason": "Tallying means putting each item into its right category, which is sorting.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L083",
+  "verdict": "needs",
+  "reason": "Tallying means putting each item into its right category, which is sorting.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L084",
+  "verdict": "unsure",
+  "reason": "Tables are used for recording but bar graphs are not; the two are bundled in one goal.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L085",
+  "verdict": "needs",
+  "reason": "Knowing how a bar graph or table shows amounts is needed to draw one.",
+  "onlyWhen": "the graph is a bar graph"
+ },
+ {
+  "id": "L086",
+  "verdict": "needs",
+  "reason": "Showing sorted data is the same skill; the later goal names the graph kinds.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L087",
+  "verdict": "unsure",
+  "reason": "Bundles measuring, collecting, sorting, representing and interpreting; only representing in a pictograph is used.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L088",
+  "verdict": "unsure",
+  "reason": "One-to-one pictographs are used, but the earlier goal bundles naming, discussing and comparing, and does not clearly ask for drawing.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L089",
+  "verdict": "needs",
+  "reason": "Answering questions from simpler data displays is the same skill; the later goal adds kinds of display.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L090",
+  "verdict": "needs",
+  "reason": "Answering questions from simpler data displays is the same skill; the later goal adds kinds of display.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L091",
+  "verdict": "needs",
+  "reason": "Reading a one-to-one pictograph is the same skill with only one kind of display.",
+  "onlyWhen": "the data is shown in a pictograph"
+ },
+ {
+  "id": "L092",
+  "verdict": "needs",
+  "reason": "Answering questions from simpler data displays is the same skill; the later goal adds kinds of display.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L093",
+  "verdict": "no",
+  "reason": "Comparing and recording grams and kilograms uses number size and units, not bricks or blocks as units.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L094",
+  "verdict": "unsure",
+  "reason": "Comparing masses is shared, but non-standard measuring is not used and the goal bundles practical measuring, comparing and recording.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L095",
+  "verdict": "no",
+  "reason": "Comparing and recording grams and kilograms uses number size and units, not bricks or blocks as units.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L096",
+  "verdict": "needs",
+  "reason": "Knowing grams and kilograms and reading a scale are steps in measuring and recording mass.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L097",
+  "verdict": "needs",
+  "reason": "Finding or naming a line of symmetry uses this skill; putting shapes together without symmetry does not.",
+  "onlyWhen": "the question asks about symmetry"
+ },
+ {
+  "id": "L098",
+  "verdict": "needs",
+  "reason": "Finding or naming a line of symmetry uses this skill; putting shapes together without symmetry does not.",
+  "onlyWhen": "the question asks about symmetry"
+ },
+ {
+  "id": "L099",
+  "verdict": "needs",
+  "reason": "Finding or naming a line of symmetry uses this skill; putting shapes together without symmetry does not.",
+  "onlyWhen": "the question asks about symmetry"
+ },
+ {
+  "id": "L100",
+  "verdict": "needs",
+  "reason": "To count days between dates on a calendar the child must first find the dates.",
+  "onlyWhen": "the days are counted with a calendar"
+ },
+ {
+  "id": "L101",
+  "verdict": "needs",
+  "reason": "To count days between dates on a calendar the child must first find the dates.",
+  "onlyWhen": "the days are counted with a calendar"
+ },
+ {
+  "id": "L102",
+  "verdict": "same",
+  "reason": "Both ask the child to read and find dates on a calendar; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L103",
+  "verdict": "same",
+  "reason": "Both ask the child to read and find dates on a calendar; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L104",
+  "verdict": "needs",
+  "reason": "Working out lengths in days, weeks and months is part of the later time-interval goal.",
+  "onlyWhen": "the interval is in days, weeks or months"
+ },
+ {
+  "id": "L105",
+  "verdict": "needs",
+  "reason": "Working out days and weeks on a calendar is a smaller range of the later interval work.",
+  "onlyWhen": "the interval is in days or weeks"
+ },
+ {
+  "id": "L106",
+  "verdict": "needs",
+  "reason": "Intervals in whole and half hours are the easy cases of the later hours and minutes intervals.",
+  "onlyWhen": "the interval is in hours or minutes"
+ },
+ {
+  "id": "L107",
+  "verdict": "needs",
+  "reason": "Telling 12-hour analogue time is the smaller range, and clock times must be read before finding the interval between them.",
+  "onlyWhen": "the question uses clock times"
+ },
+ {
+  "id": "L108",
+  "verdict": "no",
+  "reason": "Hand spans and other informal units are not used when measuring, recording or comparing in millimetres to kilometres.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L109",
+  "verdict": "needs",
+  "reason": "Knowing longer and shorter is needed to compare and order lengths.",
+  "onlyWhen": "the question compares or orders lengths"
+ },
+ {
+  "id": "L110",
+  "verdict": "no",
+  "reason": "Hand spans and other informal units are not used when measuring, recording or comparing in millimetres to kilometres.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L111",
+  "verdict": "no",
+  "reason": "Measuring around a shape with a ruler uses measuring and adding lengths, not money or measurement word problems.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L112",
+  "verdict": "no",
+  "reason": "The earlier wording names no definite skill, so nothing in measuring perimeter can be said to use it.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L113",
+  "verdict": "no",
+  "reason": "Cups and spoons as informal units are not used to record or compare millilitres and litres.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L114",
+  "verdict": "unsure",
+  "reason": "Mixes comparison language with facts about cups and teaspoons; only some litre and millilitre questions use those facts.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L115",
+  "verdict": "needs",
+  "reason": "Knowing the litre and millilitre is the starting point for recording and converting them.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L116",
+  "verdict": "needs",
+  "reason": "Comparing capacities of packaged items is the same skill with fewer kinds of object.",
+  "onlyWhen": "the question compares, orders or records capacity"
+ },
+ {
+  "id": "L117",
+  "verdict": "unsure",
+  "reason": "Measuring with spoons, cups and jugs is practical; knowing 250 ml and 5 ml helps only for some questions.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L161",
+  "verdict": "same",
+  "reason": "The two goals have the same wording and no wider range is printed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L162",
+  "verdict": "no",
+  "reason": "Continuing a number sequence with a constant difference or ratio does not use shape patterns.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L163",
+  "verdict": "same",
+  "reason": "The two goals have the same wording and no wider range is printed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L164",
+  "verdict": "unsure",
+  "reason": "Putting a rule into words is shared, but the earlier goal was taught with shape patterns, which number sequences do not use.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L165",
+  "verdict": "same",
+  "reason": "Same naming skill with the same shapes; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L166",
+  "verdict": "same",
+  "reason": "Same naming skill with the same shapes; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L167",
+  "verdict": "needs",
+  "reason": "Naming four basic shapes is the same skill with fewer kinds.",
+  "onlyWhen": "the shape is a rectangle, triangle, circle or square"
+ },
+ {
+  "id": "L168",
+  "verdict": "same",
+  "reason": "Same sorting by straight or curved sides and number of sides; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L169",
+  "verdict": "needs",
+  "reason": "Same naming skill with fewer objects; cubes, cones and other prisms are added later.",
+  "onlyWhen": "the object is a kind already named in the earlier goal"
+ },
+ {
+  "id": "L170",
+  "verdict": "needs",
+  "reason": "Knowing face shapes and flat or curved surfaces is the smaller range; counting faces is added.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L171",
+  "verdict": "unsure",
+  "reason": "Same wording, but making models from cut-outs is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L172",
+  "verdict": "same",
+  "reason": "Same tally marks and tables skill; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L173",
+  "verdict": "needs",
+  "reason": "One picture for one item, and bar graphs, are the easier kinds that many-to-one pictographs extend.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L174",
+  "verdict": "same",
+  "reason": "Same skill with the same kinds of display.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L175",
+  "verdict": "needs",
+  "reason": "Answering questions about data categories is the smaller range; sources and contexts are added.",
+  "onlyWhen": "the question is about data categories"
+ },
+ {
+  "id": "L176",
+  "verdict": "unsure",
+  "reason": "A shorter version of the same skill, but spoken or written summaries have no single answer a screen can check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L177",
+  "verdict": "unsure",
+  "reason": "Listing outcomes helps, but results already given can be counted without it, and doing the experiment is practical.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L178",
+  "verdict": "unsure",
+  "reason": "Same wording, but estimating and measuring with real instruments is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L179",
+  "verdict": "same",
+  "reason": "Same length skill in the same units; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L180",
+  "verdict": "same",
+  "reason": "Same length skill in the same units; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L181",
+  "verdict": "needs",
+  "reason": "Changing between neighbouring units is the smaller range; the later goal allows any pair of these units.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L182",
+  "verdict": "same",
+  "reason": "Same conversion limit, whole numbers and common fractions.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L183",
+  "verdict": "unsure",
+  "reason": "Same wording, but measuring perimeter with a ruler or tape is practical work a screen cannot properly check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L184",
+  "verdict": "same",
+  "reason": "Same counting-squares skill; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L185",
+  "verdict": "same",
+  "reason": "Same wording and same time units; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L186",
+  "verdict": "same",
+  "reason": "Same wording and same time units; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L187",
+  "verdict": "same",
+  "reason": "Same wording and same time units; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L188",
+  "verdict": "same",
+  "reason": "Same wording and same time units; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L189",
+  "verdict": "no",
+  "reason": "Wrong match: this is informal measuring of length, but the later goal is capacity in millilitres and litres.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L190",
+  "verdict": "no",
+  "reason": "Wrong match: this is informal measuring of length, but the later goal is capacity in millilitres and litres.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L191",
+  "verdict": "unsure",
+  "reason": "Same wording, but estimating and measuring with real instruments is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L192",
+  "verdict": "same",
+  "reason": "Same grams and kilograms skill; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L193",
+  "verdict": "same",
+  "reason": "Same grams and kilograms skill; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L194",
+  "verdict": "unsure",
+  "reason": "Building shapes from others is a simpler version, but it is hands-on work and the later method is tracing and moving.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L195",
+  "verdict": "unsure",
+  "reason": "Packing shapes to tile is a simpler version, but it is hands-on work and the later method is tracing and moving.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L196",
+  "verdict": "needs",
+  "reason": "Using words for lines, shapes and symmetry is the smaller range; turns, slides and flips are added.",
+  "onlyWhen": "the description uses lines, shapes, objects or symmetry"
+ },
+ {
+  "id": "L213",
+  "verdict": "needs",
+  "reason": "Constant difference or ratio sequences are the easier kinds; the later goal adds other sequences and tables.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L214",
+  "verdict": "no",
+  "reason": "Continuing number sequences and tables does not use shape patterns.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L215",
+  "verdict": "needs",
+  "reason": "Describing rules with a constant difference or ratio is the smaller range; the later goal is not limited to these.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L216",
+  "verdict": "unsure",
+  "reason": "Putting a rule into words is shared, but the earlier goal was taught with shape patterns, which number patterns do not use.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L217",
+  "verdict": "needs",
+  "reason": "Describing rules with a constant difference or ratio is the smaller range; the later goal is not limited to these.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L218",
+  "verdict": "unsure",
+  "reason": "Putting a rule into words is shared, but the earlier goal was taught with shape patterns, which number patterns do not use.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L219",
+  "verdict": "same",
+  "reason": "Same input, output and rule skill with flow diagrams and tables.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L220",
+  "verdict": "needs",
+  "reason": "Same input, output and rule skill with fewer kinds; tables are added later.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L221",
+  "verdict": "same",
+  "reason": "Same shape-pattern skill; no real wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L222",
+  "verdict": "unsure",
+  "reason": "A shape pattern can be continued by drawing or by counting into a number sequence, so it depends on the method.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L223",
+  "verdict": "same",
+  "reason": "Same shape-pattern skill; no real wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L224",
+  "verdict": "unsure",
+  "reason": "Helps only if the shape pattern is turned into numbers with a constant difference or ratio; otherwise not used.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L235",
+  "verdict": "unsure",
+  "reason": "Same skill, but estimating and measuring with real instruments is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L236",
+  "verdict": "same",
+  "reason": "Same recording, comparing and ordering of lengths in the same units.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L237",
+  "verdict": "unsure",
+  "reason": "Same skill, but estimating and measuring with real instruments is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L238",
+  "verdict": "same",
+  "reason": "Same recording, comparing and ordering of lengths in the same units.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L239",
+  "verdict": "needs",
+  "reason": "Same unit conversions; the later goal adds decimal fractions to two places.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L240",
+  "verdict": "same",
+  "reason": "Same length problem goal; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L241",
+  "verdict": "needs",
+  "reason": "Whole-number and common-fraction conversions are the smaller range; decimal fractions are added.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L242",
+  "verdict": "needs",
+  "reason": "Same unit conversions; the later goal adds decimal fractions to two places.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L243",
+  "verdict": "needs",
+  "reason": "Counting and comparing sides is the smaller range; side lengths and angles are added.",
+  "onlyWhen": "the question uses the number of sides"
+ },
+ {
+  "id": "L244",
+  "verdict": "no",
+  "reason": "No later goal is named, and the topic's goals found here are about symmetry and moving shapes, so there is no step to link.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L245",
+  "verdict": "no",
+  "reason": "No later goal is named, and the topic's goals found here are about symmetry and moving shapes, so there is no step to link.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L246",
+  "verdict": "same",
+  "reason": "Same line-of-symmetry skill; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L247",
+  "verdict": "unsure",
+  "reason": "Same wording, but tracing and moving shapes is hands-on work and bundles turns, slides, flips and symmetry.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L248",
+  "verdict": "no",
+  "reason": "No later goal is named, and symmetry and moving shapes do not use facts about 3-D objects.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L249",
+  "verdict": "no",
+  "reason": "No later goal is named, and symmetry and moving shapes do not use facts about 3-D objects.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L250",
+  "verdict": "unsure",
+  "reason": "Same skill, but weighing with real scales is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L251",
+  "verdict": "same",
+  "reason": "Same recording, comparing and ordering in grams and kilograms.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L252",
+  "verdict": "unsure",
+  "reason": "Same skill, but weighing with real scales is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L253",
+  "verdict": "same",
+  "reason": "Same recording, comparing and ordering in grams and kilograms.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L254",
+  "verdict": "needs",
+  "reason": "Whole-number and fraction conversions are the smaller range; decimals to two places are added.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L255",
+  "verdict": "same",
+  "reason": "Same mass problem goal; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L256",
+  "verdict": "needs",
+  "reason": "Whole-number and fraction conversions are the smaller range; decimals to two places are added.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L257",
+  "verdict": "needs",
+  "reason": "Counting days between dates is one kind of the later interval questions.",
+  "onlyWhen": "the interval is between dates, in days, weeks or months"
+ },
+ {
+  "id": "L258",
+  "verdict": "needs",
+  "reason": "Same interval skill with fewer units; centuries are added, and time-zone differences use hours.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L259",
+  "verdict": "unsure",
+  "reason": "Many capacity problems can be solved without writing a number sentence, so it depends on the method.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L260",
+  "verdict": "no",
+  "reason": "No later goal is named, and no goal in the capacity topic shown here asks for number sentences.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L261",
+  "verdict": "no",
+  "reason": "No later goal is named, and no goal in the capacity topic shown here asks for number sentences.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L262",
+  "verdict": "unsure",
+  "reason": "Adding or subtracting is used in some problems, but 5- and 6-digit numbers are much wider than most need.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L263",
+  "verdict": "unsure",
+  "reason": "Multiplying is used in some problems, but 4-digit by 3-digit is much harder than most need.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L264",
+  "verdict": "unsure",
+  "reason": "Dividing is used in some problems, but 4-digit by 3-digit is much harder than most need.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L265",
+  "verdict": "needs",
+  "reason": "Adding or subtracting fractions of a litre is a step in such problems.",
+  "onlyWhen": "the problem adds or subtracts fractions with related denominators"
+ },
+ {
+  "id": "L266",
+  "verdict": "needs",
+  "reason": "Adding or subtracting decimal litres is a step in such problems.",
+  "onlyWhen": "the problem adds or subtracts decimal amounts"
+ },
+ {
+  "id": "L267",
+  "verdict": "unsure",
+  "reason": "These conversions multiply or divide by 1 000, which can be done in tens and hundreds or another way.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L309",
+  "verdict": "unsure",
+  "reason": "Bundles ordering, properties and all operations; a pattern uses only some small part of these.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L310",
+  "verdict": "unsure",
+  "reason": "Patterns use adding and subtracting, but 5- and 6-digit numbers are much wider than needed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L311",
+  "verdict": "unsure",
+  "reason": "Some patterns use multiplying, but 4-digit by 3-digit is much harder than needed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L312",
+  "verdict": "unsure",
+  "reason": "Some patterns use dividing, but 4-digit by 3-digit is much harder than needed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L313",
+  "verdict": "unsure",
+  "reason": "Inverse operations can help find a rule, but the earlier goal bundles many techniques and lets the child choose any two.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L314",
+  "verdict": "unsure",
+  "reason": "Inverse operations can help find a rule, but the earlier goal bundles many techniques and lets the child choose any two.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L315",
+  "verdict": "unsure",
+  "reason": "Inverse operations can help find a rule, but the earlier goal bundles many techniques and lets the child choose any two.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L316",
+  "verdict": "needs",
+  "reason": "Number patterns are one of the two kinds in the later goal.",
+  "onlyWhen": "the pattern is a number pattern or in a table"
+ },
+ {
+  "id": "L317",
+  "verdict": "needs",
+  "reason": "Shape patterns are one of the two kinds in the later goal.",
+  "onlyWhen": "the pattern is shown in shapes or diagrams"
+ },
+ {
+  "id": "L318",
+  "verdict": "needs",
+  "reason": "Describing rules with a constant difference or ratio is the smaller range; justifying and other rules are added.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L319",
+  "verdict": "needs",
+  "reason": "Describing a rule comes before justifying it, which the later goal adds.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L320",
+  "verdict": "needs",
+  "reason": "Describing the rule of a shape pattern comes before justifying it.",
+  "onlyWhen": "the pattern is shown in shapes or diagrams"
+ },
+ {
+  "id": "L321",
+  "verdict": "needs",
+  "reason": "Same input, output and rule skill with fewer kinds; formulae are added later.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L322",
+  "verdict": "needs",
+  "reason": "Same input, output and rule skill with fewer kinds; formulae are added later.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L323",
+  "verdict": "needs",
+  "reason": "Same matching of descriptions with fewer kinds; formulae and justifying are added later.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L324",
+  "verdict": "needs",
+  "reason": "Same matching of descriptions with fewer kinds; formulae and justifying are added later.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L325",
+  "verdict": "no",
+  "reason": "Putting numbers into a given formula does not need the child to have developed or explained the area or volume rule.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L326",
+  "verdict": "no",
+  "reason": "Putting numbers into a given formula does not need the child to have developed or explained the area or volume rule.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L327",
+  "verdict": "no",
+  "reason": "No later goal is named, and measuring angles with a protractor does not use straight or curved sides.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L328",
+  "verdict": "needs",
+  "reason": "Classifying an angle needs the angle names and what each looks like.",
+  "onlyWhen": "the question asks for the type of angle"
+ },
+ {
+  "id": "L329",
+  "verdict": "unsure",
+  "reason": "Angle types are used, but the earlier goal bundles number of sides, side lengths and six angle types.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L330",
+  "verdict": "unsure",
+  "reason": "Triangle and quadrilateral names are used, but the goal reaches to octagons, so a wrong answer may be about unused shapes.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L331",
+  "verdict": "unsure",
+  "reason": "Side lengths and angles are used, but the goal bundles number of sides, lengths and six angle types.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L332",
+  "verdict": "needs",
+  "reason": "Comparing two kinds of quadrilateral is the same skill with fewer kinds.",
+  "onlyWhen": "the shapes are rectangles or parallelograms"
+ },
+ {
+  "id": "L333",
+  "verdict": "unsure",
+  "reason": "Mainly right angles are used; reflex, straight and revolution are not, so the earlier goal is wider than needed.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L334",
+  "verdict": "unsure",
+  "reason": "Angle types are used, but the earlier goal bundles number of sides, side lengths and six angle types.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L335",
+  "verdict": "same",
+  "reason": "Same skill of finding and drawing lines of symmetry; no real wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L336",
+  "verdict": "unsure",
+  "reason": "Knowing the words turn, slide and flip helps, but the earlier goal bundles these with lines, objects, symmetry and pattern contexts.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L337",
+  "verdict": "needs",
+  "reason": "Enlarging triangles and quadrilaterals is the same skill with fewer kinds of figure.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L338",
+  "verdict": "unsure",
+  "reason": "Knowing perimeter is the distance around is used, but measuring with a ruler is practical and not needed when lengths are given.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L339",
+  "verdict": "unsure",
+  "reason": "Counting squares gives area its meaning, but a child can use a given formula without it.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L340",
+  "verdict": "unsure",
+  "reason": "Telling perimeter from area is used, but the relationship itself is needed only in some problems.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L341",
+  "verdict": "needs",
+  "reason": "Square and cubic conversions are worked out from the length facts, such as 1 cm = 10 mm.",
+  "onlyWhen": "the child works out the conversion instead of recalling it"
+ },
+ {
+  "id": "L342",
+  "verdict": "no",
+  "reason": "Surface area and volume formulae use side lengths; counting squares on a grid is not a step.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L343",
+  "verdict": "unsure",
+  "reason": "Packing cubes gives volume its meaning, but it is practical and the formula can be used without it.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L344",
+  "verdict": "unsure",
+  "reason": "Packing cubes gives volume its meaning, but it is practical and the formula can be used without it.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L345",
+  "verdict": "needs",
+  "reason": "Tally marks and tables are the smaller range; grouping and stem-and-leaf displays are added.",
+  "onlyWhen": "the question uses tally marks or tables"
+ },
+ {
+  "id": "L346",
+  "verdict": "needs",
+  "reason": "Bar and double bar graphs are the smaller range; histograms and pie charts are added.",
+  "onlyWhen": "the graph is a bar or double bar graph"
+ },
+ {
+  "id": "L347",
+  "verdict": "needs",
+  "reason": "Same reading skill with fewer kinds; histograms are added.",
+  "onlyWhen": "the display is not a histogram"
+ },
+ {
+  "id": "L348",
+  "verdict": "needs",
+  "reason": "Median, mode and questions about categories are the smaller range; mean and graph scales are added.",
+  "onlyWhen": "the question uses median, mode, categories or sources"
+ },
+ {
+  "id": "L349",
+  "verdict": "unsure",
+  "reason": "A shorter version of the same skill, but written summaries have no single answer a screen can check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L350",
+  "verdict": "no",
+  "reason": "No later goal is named, so there is no step that could use naming the days or months.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L359",
+  "verdict": "needs",
+  "reason": "To follow left and right directions the child must know left from right; the other position words are extra.",
+  "onlyWhen": "the direction uses a position word such as left or right"
+ },
+ {
+  "id": "L360",
+  "verdict": "needs",
+  "reason": "To follow left and right directions the child must know left from right; the other position words are extra.",
+  "onlyWhen": "the direction uses a position word such as left or right"
+ },
+ {
+  "id": "L366",
+  "verdict": "unsure",
+  "reason": "Nearly the same skill, but moving around the classroom is practical work a screen cannot check.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L367",
+  "verdict": "needs",
+  "reason": "To follow left and right directions the child must know left from right; the other position words are extra.",
+  "onlyWhen": "the direction uses a position word such as left or right"
+ },
+ {
+  "id": "L369",
+  "verdict": "no",
+  "reason": "No later goal is named, so there is no step that could use naming the days or months.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L372",
+  "verdict": "no",
+  "reason": "No later goal is named, so there is no step that could use naming the days or months.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L381",
+  "verdict": "needs",
+  "reason": "To follow left and right directions the child must know left from right; the other position words are extra.",
+  "onlyWhen": "the direction uses a position word such as left or right"
+ },
+ {
+  "id": "L398",
+  "verdict": "needs",
+  "reason": "Same money skill; CAPS sets amounts to R10 in Term 2 and R20 in Term 3, though the goal wording prints no amount.",
+  "onlyWhen": "the amount is within or just past R10"
+ },
+ {
+  "id": "L399",
+  "verdict": "needs",
+  "reason": "The child must know what each coin and note is worth before finding totals or change.",
+  "onlyWhen": "the question shows coins or notes"
+ },
+ {
+  "id": "L407",
+  "verdict": "unsure",
+  "reason": "Knowing the front of a line helps to find first, but the earlier goal bundles many position words that ordinals do not use.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L408",
+  "verdict": "unsure",
+  "reason": "First, last, before and after are used, but they are bundled with comparing numbers as more or less.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L409",
+  "verdict": "same",
+  "reason": "Same money skill; CAPS sets R20 for both terms.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L449",
+  "verdict": "unsure",
+  "reason": "Order of the months is used, but it is bundled with days of the week and today or yesterday words.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L450",
+  "verdict": "unsure",
+  "reason": "Order of the months and birthdays are used, but bundled with parts of the day, days and long or short times.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L461",
+  "verdict": "needs",
+  "reason": "Comparing two lengths is the easy case of comparing and ordering several.",
+  "onlyWhen": "the question compares or orders lengths"
+ },
+ {
+  "id": "L462",
+  "verdict": "needs",
+  "reason": "The child must know the words long, short and longer to compare lengths.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L463",
+  "verdict": "needs",
+  "reason": "Comparing two lengths is the easy case of comparing and ordering several.",
+  "onlyWhen": "the question compares or orders lengths"
+ },
+ {
+  "id": "L474",
+  "verdict": "same",
+  "reason": "Same money skill; CAPS keeps rand amounts to R20 in both terms and only the cents range grows a little.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L478",
+  "verdict": "same",
+  "reason": "The two goals have the same wording; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L479",
+  "verdict": "needs",
+  "reason": "Copying and extending simple patterns is the smaller range; describing and creating are added.",
+  "onlyWhen": "the question asks to copy or extend a pattern"
+ },
+ {
+  "id": "L502",
+  "verdict": "needs",
+  "reason": "Same money skill; CAPS sets rands to R20 in Term 1 and R50 in Term 2, though the goal wording prints no amount.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L510",
+  "verdict": "same",
+  "reason": "The two goals have the same wording; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L511",
+  "verdict": "same",
+  "reason": "The two goals have the same wording; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L512",
+  "verdict": "needs",
+  "reason": "Copying and extending simple patterns is the smaller range; describing and creating are added.",
+  "onlyWhen": "the question asks to copy or extend a pattern"
+ },
+ {
+  "id": "L533",
+  "verdict": "needs",
+  "reason": "Copying and describing simple patterns is the same skill, now used on patterns in nature and daily life.",
+  "onlyWhen": "the question asks to copy or describe a pattern"
+ },
+ {
+  "id": "L544",
+  "verdict": "needs",
+  "reason": "The child must know what each coin and note is worth before finding totals or change.",
+  "onlyWhen": "the question shows coins or notes"
+ },
+ {
+  "id": "L545",
+  "verdict": "needs",
+  "reason": "Same money skill; CAPS sets rands to R75 in Term 3 and R99 in Term 4, though the goal wording prints no amount.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L560",
+  "verdict": "unsure",
+  "reason": "Knowing 3-D objects is used, but the earlier goal bundles 3-D objects, 2-D shapes and their features.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L561",
+  "verdict": "same",
+  "reason": "Same rolling, sliding and straight or round sides skill; no wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L569",
+  "verdict": "needs",
+  "reason": "The child must know what each coin and note is worth before finding totals or change.",
+  "onlyWhen": "the question shows coins or notes"
+ },
+ {
+  "id": "L570",
+  "verdict": "needs",
+  "reason": "Grade 1 coins, totals and change are the same money skill with smaller amounts.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L571",
+  "verdict": "needs",
+  "reason": "Reading a date uses the names and order of the days and months.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L572",
+  "verdict": "needs",
+  "reason": "Reading a date uses the names and order of the days and months.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L573",
+  "verdict": "needs",
+  "reason": "Knowing the months and placing birthdays is the smaller range; holidays and events are added.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L574",
+  "verdict": "needs",
+  "reason": "Hours, half hours and quarter hours are the smaller range; minutes and digital clocks are added.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L575",
+  "verdict": "no",
+  "reason": "Reading the time on a clock does not use working out how long something lasts.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L577",
+  "verdict": "same",
+  "reason": "Same skill of answering questions from data shown; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L584",
+  "verdict": "same",
+  "reason": "Same position words; no real wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L585",
+  "verdict": "same",
+  "reason": "Same position words; no real wider range.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L592",
+  "verdict": "same",
+  "reason": "Same wording for totals and change; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L600",
+  "verdict": "same",
+  "reason": "Same wording for totals and change; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L611",
+  "verdict": "needs",
+  "reason": "The child must read the start and end times before finding the time between them.",
+  "onlyWhen": "the times are shown on clocks"
+ },
+ {
+  "id": "L632",
+  "verdict": "no",
+  "reason": "No later goal is named in this term's block, so there is no step to link.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L633",
+  "verdict": "no",
+  "reason": "No later goal is named in this term's block, so there is no step to link.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L685",
+  "verdict": "same",
+  "reason": "Same wording for totals and change; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L686",
+  "verdict": "same",
+  "reason": "Same wording for totals and change; no wider range is stated.",
+  "onlyWhen": null
+ },
+ {
+  "id": "L696",
+  "verdict": "needs",
+  "reason": "Telling the time is the same skill; the later goal adds length of time, which uses it.",
+  "onlyWhen": "the question uses a clock; for only telling the time it is a repeat"
+ },
+ {
+  "id": "L697",
+  "verdict": "needs",
+  "reason": "Telling the time is the same skill; the later goal adds length of time, which uses it.",
+  "onlyWhen": "the question uses a clock; for only telling the time it is a repeat"
+ }
+]

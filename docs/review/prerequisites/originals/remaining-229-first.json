@@ -1,0 +1,3202 @@
+[
+ {
+  "id": "L051",
+  "to": [
+   "G4-T2-03-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Before finding a rule, the child must see what changes from one picture to the next (1, 3, 5 dots: two more each time).",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Pictures have 1, 3, 5 dots. How many dots does the next picture have?",
+   "answer": "7"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L052",
+  "to": [
+   "G4-T2-03-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "This goal is about shapes that repeat in the same way (red, blue, red, blue). A growing pattern has no repeating part, so no step uses it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use L051 instead"
+ },
+ {
+  "id": "L053",
+  "to": [
+   "G4-T2-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "One goal asks for copy, extend and describe. A right \"extend\" answer does not show that the child can describe the rule.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs a question tagged \"describe\""
+ },
+ {
+  "id": "L054",
+  "to": [
+   "G4-T2-03-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Making a pattern of your own is not a step in describing a given one. The app also cannot mark an own pattern.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L055",
+  "to": [
+   "G4-T2-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "One goal asks for copy, extend and describe. A right \"extend\" answer does not show that the child can describe the rule.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs a question tagged \"describe\""
+ },
+ {
+  "id": "L056",
+  "to": [
+   "G4-T2-04-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Extending 340, 345, 350 uses the same step as 135, 140, 145: find what is added each time and add it again.",
+  "onlyWhen": "the numbers go up or down by the same amount",
+  "otherWay": null,
+  "probe": {
+   "question": "135, 140, 145, __",
+   "answer": "150"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L057",
+  "to": [
+   "G4-T2-04-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "As L056, with numbers to 150.",
+  "onlyWhen": "the numbers go up or down by the same amount",
+  "otherWay": null,
+  "probe": {
+   "question": "120, 122, 124, __",
+   "answer": "126"
+  },
+  "recommendation": "keep, but L056 is the main one"
+ },
+ {
+  "id": "L058",
+  "to": [
+   "G4-T2-04-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "Once the rule \"add 4\" is seen, the child still has to count on in 4s without slipping.",
+  "onlyWhen": "the pattern goes up or down in 2s, 3s, 4s, 5s or 10s",
+  "otherWay": "adding the step with a written sum",
+  "probe": {
+   "question": "340, 344, 348, __",
+   "answer": "352"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L059",
+  "to": [
+   "G4-T2-04-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "One goal asks for copy, extend, describe and create. Extending rightly does not show that the child can say the rule.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs a question tagged \"describe\""
+ },
+ {
+  "id": "L060",
+  "to": [
+   "G4-T2-04-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "One goal asks for copy, extend, describe and create. Extending rightly does not show that the child can say the rule.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs a question tagged \"describe\""
+ },
+ {
+  "id": "L061",
+  "to": [
+   "G4-T2-05-01",
+   "G4-T2-05-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same naming with four shapes, before pentagons, hexagons and heptagons join.",
+  "onlyWhen": "the question is about naming a triangle, square, rectangle or circle",
+  "otherWay": null,
+  "probe": {
+   "question": "This shape has three straight sides that meet. What is it?",
+   "answer": "a triangle"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L062",
+  "to": [
+   "G4-T2-05-01",
+   "G4-T2-05-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Naming, describing, sorting and comparing sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only naming questions"
+ },
+ {
+  "id": "L063",
+  "to": [
+   "G4-T2-05-01",
+   "G4-T2-05-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same naming with three shapes (no rectangle).",
+  "onlyWhen": "the question is about naming a triangle, square or circle",
+  "otherWay": null,
+  "probe": {
+   "question": "Which shape is round with no corners?",
+   "answer": "a circle"
+  },
+  "recommendation": "keep, but L061 is the main one"
+ },
+ {
+  "id": "L064",
+  "to": [
+   "G4-T2-05-03"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Naming, describing, sorting and comparing sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions about sides"
+ },
+ {
+  "id": "L065",
+  "to": [
+   "G4-T2-05-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "To sort by straight or curved sides and by number of sides, the child must be able to point to a side and count the sides of one shape.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "How many straight sides does a rectangle have?",
+   "answer": "4"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L066",
+  "to": [
+   "G4-T2-05-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Taught again later in the same Grade 3 term with no bigger range than L065.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L067",
+  "to": [
+   "G4-T2-05-03"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "This goal is about objects that roll or slide. The teaching plan asks for flat shapes.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: G3-T2-10-02 (features of shapes)"
+ },
+ {
+  "id": "L068",
+  "to": [
+   "G4-T2-06-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same naming with three everyday objects, before prisms and pyramids get their names.",
+  "onlyWhen": "the question is about a ball, a box or a cylinder",
+  "otherWay": null,
+  "probe": {
+   "question": "A tin of beans, a ball and a shoe box. Which one is a cylinder?",
+   "answer": "the tin of beans"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L069",
+  "to": [
+   "G4-T2-06-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Flat shapes and solid objects sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions about objects"
+ },
+ {
+  "id": "L070",
+  "to": [
+   "G4-T2-06-01"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "Rolling and sliding is about surfaces, not names. It fits comparing flat and curved surfaces better.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: later goal G4-T2-06-02"
+ },
+ {
+  "id": "L080",
+  "to": [
+   "G4-T3-03-01"
+  ],
+  "status": "uncertain",
+  "relation": "practical-work-not-measured",
+  "reason": "Collecting data in class is practical work. The app has no right or wrong answer that shows it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: not measured by the app"
+ },
+ {
+  "id": "L081",
+  "to": [
+   "G4-T3-03-01"
+  ],
+  "status": "uncertain",
+  "relation": "practical-work-not-measured",
+  "reason": "Collecting is practical work; only the sorting part could be asked on a screen.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: not measured by the app"
+ },
+ {
+  "id": "L082",
+  "to": [
+   "G4-T3-03-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Collecting and sorting sit in one goal. Sorting into groups is used when a tally table is filled in; collecting is practical.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only sorting questions"
+ },
+ {
+  "id": "L083",
+  "to": [
+   "G4-T3-03-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words as L082, one term earlier.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L084",
+  "to": [
+   "G4-T3-03-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Tables and bar graphs sit in one goal. Only the table part is used for recording.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only table questions"
+ },
+ {
+  "id": "L085",
+  "to": [
+   "G4-T3-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Tables and bar graphs sit in one goal. Only the bar graph part is used here.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only bar graph questions"
+ },
+ {
+  "id": "L086",
+  "to": [
+   "G4-T3-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "The Grade 3 goal does not say how the data is shown (pictures, table or bars).",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: G3-T1-13-03 with bar graph questions"
+ },
+ {
+  "id": "L087",
+  "to": [
+   "G4-T3-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Measuring, collecting, sorting, drawing and reading data all sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only picture graph questions"
+ },
+ {
+  "id": "L088",
+  "to": [
+   "G4-T3-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "This goal is about reading picture graphs; the later goal here is drawing them.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: later goal G4-T3-03-03"
+ },
+ {
+  "id": "L089",
+  "to": [
+   "G4-T3-03-03",
+   "G4-T3-03-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same reading of a graph, with smaller data. The child must match a picture or bar to its group and to a number.",
+  "onlyWhen": "the question gives a picture graph or a bar graph",
+  "otherWay": null,
+  "probe": {
+   "question": "One picture stands for one child. Apples have 6 pictures, pears have 4. How many more children chose apples?",
+   "answer": "2"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L090",
+  "to": [
+   "G4-T3-03-03",
+   "G4-T3-03-04"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same skill as L089, one term earlier.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L091",
+  "to": [
+   "G4-T3-03-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Reading a picture graph where one picture stands for one thing.",
+  "onlyWhen": "the question gives a picture graph where one picture stands for one thing",
+  "otherWay": null,
+  "probe": {
+   "question": "One picture stands for one dog. There are 5 pictures. How many dogs?",
+   "answer": "5"
+  },
+  "recommendation": "keep, but L089 is the main one"
+ },
+ {
+  "id": "L092",
+  "to": [
+   "G4-T3-03-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same answering of questions about data, with smaller data.",
+  "onlyWhen": "the question gives a picture graph or a bar graph",
+  "otherWay": null,
+  "probe": {
+   "question": "Red has 7 pictures and blue has 3. Which colour was chosen least?",
+   "answer": "blue"
+  },
+  "recommendation": "keep, but L089 is the main one"
+ },
+ {
+  "id": "L093",
+  "to": [
+   "G4-T3-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Weighing with blocks builds the idea of mass. No step of reading or ordering grams and kilograms uses blocks.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use L096 instead"
+ },
+ {
+  "id": "L094",
+  "to": [
+   "G4-T3-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Weighing with blocks builds the idea of mass. No step of reading or ordering grams and kilograms uses blocks.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use L096 instead"
+ },
+ {
+  "id": "L095",
+  "to": [
+   "G4-T3-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Weighing with blocks builds the idea of mass. No step of reading or ordering grams and kilograms uses blocks.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use L096 instead"
+ },
+ {
+  "id": "L096",
+  "to": [
+   "G4-T3-04-01",
+   "G4-T3-04-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To write or compare a mass the child must read the scale and know whether it shows grams or kilograms.",
+  "onlyWhen": "the mass is read from a scale",
+  "otherWay": "the mass is given in the question",
+  "probe": {
+   "question": "A scale has one line halfway between 200 g and 300 g. The needle is on it. What is the mass?",
+   "answer": "250 g"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L097",
+  "to": [
+   "G4-T3-05-01",
+   "G4-T3-05-02",
+   "G4-T3-05-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To say where a made-up shape or pattern has line symmetry, the child must be able to find the line that gives two matching halves.",
+  "onlyWhen": "the question asks about line symmetry",
+  "otherWay": null,
+  "probe": {
+   "question": "A square is folded from corner to corner. Do the two halves match?",
+   "answer": "yes"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L098",
+  "to": [
+   "G4-T3-05-01",
+   "G4-T3-05-02",
+   "G4-T3-05-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "As L097, from an earlier grade.",
+  "onlyWhen": "the question asks about line symmetry",
+  "otherWay": null,
+  "probe": {
+   "question": "A heart has a line from top to bottom through the middle. Do the two halves match?",
+   "answer": "yes"
+  },
+  "recommendation": "keep, but L097 is the main one"
+ },
+ {
+  "id": "L099",
+  "to": [
+   "G4-T3-05-01",
+   "G4-T3-05-02",
+   "G4-T3-05-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "As L097, from an earlier grade.",
+  "onlyWhen": "the question asks about line symmetry",
+  "otherWay": null,
+  "probe": {
+   "question": "A heart has a line from top to bottom through the middle. Do the two halves match?",
+   "answer": "yes"
+  },
+  "recommendation": "keep, but L097 is the main one"
+ },
+ {
+  "id": "L100",
+  "to": [
+   "G4-T4-01-05"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To count the days from 28 March to 4 April on a calendar, the child must first find both dates on it.",
+  "onlyWhen": "the child uses a calendar",
+  "otherWay": "working it out from the number of days in each month",
+  "probe": {
+   "question": "On this calendar 1 May is a Friday. What day is 5 May?",
+   "answer": "Tuesday"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L101",
+  "to": [
+   "G4-T4-01-05"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words as L100, three terms earlier.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L102",
+  "to": [
+   "G4-T4-01-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Placing a birthday on a calendar and reading a date are the same skill with no bigger range in Grade 4.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L103",
+  "to": [
+   "G4-T4-01-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Placing a birthday on a calendar and reading a date are the same skill with no bigger range in Grade 4.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L104",
+  "to": [
+   "G4-T4-01-06"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same change between days and weeks, before hours, years and decades join.",
+  "onlyWhen": "the time is in days and weeks",
+  "otherWay": null,
+  "probe": {
+   "question": "How many days are in 3 weeks?",
+   "answer": "21"
+  },
+  "recommendation": "keep; leave out weeks to months, because months differ in length"
+ },
+ {
+  "id": "L105",
+  "to": [
+   "G4-T4-01-05",
+   "G4-T4-01-06"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same counting of days and weeks, without changing one into the other.",
+  "onlyWhen": "the time is in days and weeks",
+  "otherWay": null,
+  "probe": {
+   "question": "A holiday starts on Monday 6 July and ends on Monday 20 July. How many weeks is that?",
+   "answer": "2"
+  },
+  "recommendation": "keep, but L104 is the main one"
+ },
+ {
+  "id": "L106",
+  "to": [
+   "G4-T4-01-06"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same count from one time to another, in hours and half hours only.",
+  "onlyWhen": "the time is in hours and minutes",
+  "otherWay": null,
+  "probe": {
+   "question": "How long is it from 3 o'clock to half past 5?",
+   "answer": "2 and a half hours"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L107",
+  "to": [
+   "G4-T4-01-01",
+   "G4-T4-01-06"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Grade 4 adds 24-hour time and seconds to the same clock reading. To find how long something took from two clocks, both must first be read.",
+  "onlyWhen": "the time is shown on a clock face",
+  "otherWay": "the times are given in words or figures",
+  "probe": {
+   "question": "The long hand is on 3. The short hand is just past 4. What time is it?",
+   "answer": "quarter past 4"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L108",
+  "to": [
+   "G4-T4-02-01",
+   "G4-T4-02-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Measuring in hand spans or paces builds the idea of length. No step of working in mm, cm, m or km uses it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: G3-T1-12-05 (centimetres with a ruler)"
+ },
+ {
+  "id": "L109",
+  "to": [
+   "G4-T4-02-01",
+   "G4-T4-02-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Measuring in hand spans or paces builds the idea of length. No step of working in mm, cm, m or km uses it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: G3-T1-12-05 (centimetres with a ruler)"
+ },
+ {
+  "id": "L110",
+  "to": [
+   "G4-T4-02-01",
+   "G4-T4-02-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Measuring in hand spans or paces builds the idea of length. No step of working in mm, cm, m or km uses it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: G3-T1-12-05 (centimetres with a ruler)"
+ },
+ {
+  "id": "L111",
+  "to": [
+   "G4-T4-03-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "One word-problem goal mixes money and measuring and several operations. Measuring a perimeter does not need all of it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions that add lengths"
+ },
+ {
+  "id": "L112",
+  "to": [
+   "G4-T4-03-01"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "\"Factor in problem solving sums\" names no skill that can be checked.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold"
+ },
+ {
+  "id": "L113",
+  "to": [
+   "G4-T4-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Filling with cups and spoons builds the idea of capacity. No step of comparing ml and litres uses it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use L115 instead"
+ },
+ {
+  "id": "L114",
+  "to": [
+   "G4-T4-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "Knowing that a cup holds 250 ml helps an estimate. No step of comparing or ordering given amounts uses it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L115",
+  "to": [
+   "G4-T4-04-02",
+   "G4-T4-04-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "The child must know that litres and millilitres both say how much something holds, and which one is the small unit.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which is the better unit for the medicine in a teaspoon: millilitres or litres?",
+   "answer": "millilitres"
+  },
+  "recommendation": "keep, narrow"
+ },
+ {
+  "id": "L116",
+  "to": [
+   "G4-T4-04-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Practical measuring and comparing labels sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions that compare labels"
+ },
+ {
+  "id": "L117",
+  "to": [
+   "G4-T4-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "The plan asks for reading a jug near a line. The linked goal is about cups and teaspoons.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: no Grade 3 goal in the map says \"read a jug\""
+ },
+ {
+  "id": "L161",
+  "to": [
+   "G5-T2-05-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The Grade 5 goal has the same words as the Grade 4 goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L162",
+  "to": [
+   "G5-T2-05-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "A number pattern can be extended and described without any picture pattern.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L163",
+  "to": [
+   "G5-T2-05-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The Grade 5 goal has the same words as the Grade 4 goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L164",
+  "to": [
+   "G5-T2-05-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "A number pattern can be extended and described without any picture pattern.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L165",
+  "to": [
+   "G5-T2-06-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The Grade 5 goal has the same words as the Grade 4 goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L166",
+  "to": [
+   "G5-T2-06-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The Grade 5 goal has the same words as the Grade 4 goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L167",
+  "to": [
+   "G5-T2-06-01",
+   "G5-T2-06-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same naming with four shapes only.",
+  "onlyWhen": "the question is about naming a triangle, square, rectangle or circle",
+  "otherWay": null,
+  "probe": {
+   "question": "This shape has four equal straight sides and square corners. What is it?",
+   "answer": "a square"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L168",
+  "to": [
+   "G5-T2-06-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The Grade 5 goal has the same words as the Grade 4 goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L169",
+  "to": [
+   "G5-T3-02-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same naming, before cubes, cones and other prisms join.",
+  "onlyWhen": "the question is about a rectangular prism, cylinder or pyramid",
+  "otherWay": null,
+  "probe": {
+   "question": "A shoe box is closed. Which object is it: rectangular prism, cylinder or pyramid?",
+   "answer": "rectangular prism"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L170",
+  "to": [
+   "G5-T3-02-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same comparing by shape of faces and by flat or curved surfaces, before the number of faces joins.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which has a curved surface: a cylinder or a rectangular prism?",
+   "answer": "a cylinder"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L171",
+  "to": [
+   "G5-T3-02-04"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same practical work with the same words. The app does not measure it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L172",
+  "to": [
+   "G5-T3-03-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L173",
+  "to": [
+   "G5-T3-03-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "In Grade 5 one picture stands for many. The child must first be able to draw one picture for one thing.",
+  "onlyWhen": "the graph is a picture graph",
+  "otherWay": null,
+  "probe": {
+   "question": "One picture stands for one child. 7 children like soccer. How many pictures do you draw?",
+   "answer": "7"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L174",
+  "to": [
+   "G5-T3-03-04"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The part the two grades share has the same words and no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L175",
+  "to": [
+   "G5-T3-03-05"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The part the two grades share has the same words and no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L176",
+  "to": [
+   "G5-T3-03-06"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The part the two grades share has the same words and no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L177",
+  "to": [
+   "G5-T3-03-09"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To count how often each outcome came up and compare them, the child must first know which outcomes are possible, also the ones that never came up.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "You roll a die once. Which numbers can come up?",
+   "answer": "1, 2, 3, 4, 5, 6"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L178",
+  "to": [
+   "G5-T3-04-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L179",
+  "to": [
+   "G5-T3-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L180",
+  "to": [
+   "G5-T3-04-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L181",
+  "to": [
+   "G5-T3-04-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Grade 4 changes between neighbouring units. In Grade 5 a unit may be skipped (metres to millimetres), which can be done in two Grade 4 steps.",
+  "onlyWhen": "the later question skips a unit",
+  "otherWay": "knowing that 1 m is 1 000 mm",
+  "probe": {
+   "question": "How many centimetres are in 3 metres?",
+   "answer": "300"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L182",
+  "to": [
+   "G5-T3-04-05"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "This line says how far the work goes (whole numbers and common fractions). It is not a skill by itself.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use L181 instead"
+ },
+ {
+  "id": "L183",
+  "to": [
+   "G5-T3-05-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L184",
+  "to": [
+   "G5-T3-05-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L185",
+  "to": [
+   "G5-T4-01-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L186",
+  "to": [
+   "G5-T4-01-05"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L187",
+  "to": [
+   "G5-T4-01-06"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L188",
+  "to": [
+   "G5-T4-01-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L189",
+  "to": [
+   "G5-T4-02-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "wrong-or-weak-match",
+  "reason": "The Grade 5 plan prints two lines about measuring length in the capacity column. No step of working with ml and litres uses hand spans or paces.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove"
+ },
+ {
+  "id": "L190",
+  "to": [
+   "G5-T4-02-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "wrong-or-weak-match",
+  "reason": "The Grade 5 plan prints two lines about measuring length in the capacity column. No step of working with ml and litres uses hand spans or paces.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove"
+ },
+ {
+  "id": "L191",
+  "to": [
+   "G5-T4-03-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L192",
+  "to": [
+   "G5-T4-03-04"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L193",
+  "to": [
+   "G5-T4-03-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L194",
+  "to": [
+   "G5-T4-04-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same putting together of shapes, before turning, sliding and flipping are named.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Two equal squares are put side by side. Which shape do they make?",
+   "answer": "a rectangle"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L195",
+  "to": [
+   "G5-T4-04-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same packing without gaps, before turning, sliding and flipping are named.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which shapes can cover a floor with no gaps: equal squares or equal circles?",
+   "answer": "equal squares"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L196",
+  "to": [
+   "G5-T4-04-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same describing with lines and symmetry, before turning, sliding and flipping join.",
+  "onlyWhen": "the question asks about lines, shapes or symmetry",
+  "otherWay": null,
+  "probe": {
+   "question": "A butterfly has one line down the middle and both sides match. What is that line called?",
+   "answer": "a line of symmetry"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L213",
+  "to": [
+   "G6-T2-03-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Patterns that add or multiply by the same number come before patterns that do not. The first question is the same: what happens from one number to the next?",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "7, 14, 21, __",
+   "answer": "28"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L214",
+  "to": [
+   "G6-T2-03-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "A number pattern can be extended and described without any picture pattern.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L215",
+  "to": [
+   "G6-T2-03-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Saying what happens each time when the same number is added or multiplied comes before rules that change.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "3, 6, 12, 24. What happens each time?",
+   "answer": "the number is multiplied by 2"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L216",
+  "to": [
+   "G6-T2-03-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "A number pattern can be extended and described without any picture pattern.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L217",
+  "to": [
+   "G6-T2-03-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same link as L215, listed a second time under another line of the plan.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "5, 9, 13, 17. What happens each time?",
+   "answer": "4 is added"
+  },
+  "recommendation": "keep, but count L215 and L217 once"
+ },
+ {
+  "id": "L218",
+  "to": [
+   "G6-T2-03-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "A number pattern can be extended and described without any picture pattern.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L219",
+  "to": [
+   "G6-T2-03-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with flow diagrams and tables, with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L220",
+  "to": [
+   "G6-T2-03-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with flow diagrams and tables, with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L221",
+  "to": [
+   "G6-T2-04-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L222",
+  "to": [
+   "G6-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Some children turn the pictures into numbers and extend those. Others draw the next picture. Only the first way uses this skill.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only when the question gives a table of numbers with the pictures"
+ },
+ {
+  "id": "L223",
+  "to": [
+   "G6-T2-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L224",
+  "to": [
+   "G6-T2-04-02"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Some children turn the pictures into numbers and extend those. Others draw the next picture. Only the first way uses this skill.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only when the question gives a table of numbers with the pictures"
+ },
+ {
+  "id": "L235",
+  "to": [
+   "G6-T3-02-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same practical work with the same words. L235 and L237 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L236",
+  "to": [
+   "G6-T3-02-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades. L236 and L238 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L237",
+  "to": [
+   "G6-T3-02-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same practical work with the same words. L235 and L237 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L238",
+  "to": [
+   "G6-T3-02-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades. L236 and L238 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L239",
+  "to": [
+   "G6-T3-02-04",
+   "G6-T3-02-05"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same changing of units with whole numbers and fractions, before decimal numbers with two places join.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "How many metres are in 2 kilometres?",
+   "answer": "2 000"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L240",
+  "to": [
+   "G6-T3-02-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L241",
+  "to": [
+   "G6-T3-02-05"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "This line says how far the work goes. It is not a skill by itself.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use L239 instead"
+ },
+ {
+  "id": "L242",
+  "to": [
+   "G6-T3-02-04",
+   "G6-T3-02-05"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same link as L239, listed a second time under another line of the plan.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "How many millimetres are in 4 centimetres?",
+   "answer": "40"
+  },
+  "recommendation": "keep, but count L239 and L242 once"
+ },
+ {
+  "id": "L243",
+  "to": [
+   "G6-T3-03-03"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same comparing by number of sides, before length of sides and size of angles join.",
+  "onlyWhen": "the question is about the sides",
+  "otherWay": null,
+  "probe": {
+   "question": "How many sides does a hexagon have?",
+   "answer": "6"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L244",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No step of finding symmetry, moving a shape or enlarging it needs its name or a count of its sides.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L245",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No step of finding symmetry, moving a shape or enlarging it needs its name or a count of its sides.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L246",
+  "to": [
+   "G6-T3-04-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L247",
+  "to": [
+   "G6-T3-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L248",
+  "to": [],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "The plan prints this in one column that also leads to 3-D objects. It has nothing to do with symmetry.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: later topic G6-T3-05 (3-D objects)"
+ },
+ {
+  "id": "L249",
+  "to": [],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "The plan prints this in one column that also leads to 3-D objects. It has nothing to do with symmetry.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: later topic G6-T3-05 (3-D objects)"
+ },
+ {
+  "id": "L250",
+  "to": [
+   "G6-T4-01-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same practical work with the same words. L250 and L252 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L251",
+  "to": [
+   "G6-T4-01-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades. L251 and L253 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L252",
+  "to": [
+   "G6-T4-01-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same practical work with the same words. L250 and L252 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L253",
+  "to": [
+   "G6-T4-01-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades. L251 and L253 are one link listed twice.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L254",
+  "to": [
+   "G6-T4-01-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same changing between g and kg, before decimal numbers join.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "How many grams are in 3 kilograms?",
+   "answer": "3 000"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L255",
+  "to": [
+   "G6-T4-01-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words in both grades.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L256",
+  "to": [
+   "G6-T4-01-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same link as L254, listed a second time under another line of the plan.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "How many grams are in half a kilogram?",
+   "answer": "500"
+  },
+  "recommendation": "keep, but count L254 and L256 once"
+ },
+ {
+  "id": "L257",
+  "to": [
+   "G6-T4-02-06"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Grade 6 has no separate goal for days between two dates. It falls inside time intervals, with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L258",
+  "to": [
+   "G6-T4-02-05",
+   "G6-T4-02-06"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Time zones ask the child to add or take away hours from a clock time. Grade 6 also adds centuries to the same intervals.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "How long is it from 08:45 to 10:15?",
+   "answer": "1 hour 30 minutes"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L259",
+  "to": [
+   "G6-T4-03-03"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "A problem about litres can be solved without writing a number sentence.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold"
+ },
+ {
+  "id": "L260",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No goal in this capacity topic asks the child to solve or check a number sentence.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L261",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No goal in this capacity topic asks the child to solve or check a number sentence.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L262",
+  "to": [
+   "G6-T4-03-03"
+  ],
+  "status": "uncertain",
+  "relation": "source-skill-wider-than-needed",
+  "reason": "Problems about capacity do not need five-digit adding, or multiplying and dividing by three-digit numbers.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use a goal with the size of numbers in the question"
+ },
+ {
+  "id": "L263",
+  "to": [
+   "G6-T4-03-03"
+  ],
+  "status": "uncertain",
+  "relation": "source-skill-wider-than-needed",
+  "reason": "Problems about capacity do not need five-digit adding, or multiplying and dividing by three-digit numbers.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use a goal with the size of numbers in the question"
+ },
+ {
+  "id": "L264",
+  "to": [
+   "G6-T4-03-03"
+  ],
+  "status": "uncertain",
+  "relation": "source-skill-wider-than-needed",
+  "reason": "Problems about capacity do not need five-digit adding, or multiplying and dividing by three-digit numbers.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use a goal with the size of numbers in the question"
+ },
+ {
+  "id": "L265",
+  "to": [
+   "G6-T4-03-03"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Fractions or decimals of a litre can first be changed to millilitres, so adding fractions or decimals is only one way.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only when the question must be answered in fractions or decimals"
+ },
+ {
+  "id": "L266",
+  "to": [
+   "G6-T4-03-03"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Fractions or decimals of a litre can first be changed to millilitres, so adding fractions or decimals is only one way.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only when the question must be answered in fractions or decimals"
+ },
+ {
+  "id": "L267",
+  "to": [
+   "G6-T4-03-04"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "1,25 litres can be read as 1 litre and 250 ml. Multiplying by 1 000 is only one way.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: teacher to decide"
+ },
+ {
+  "id": "L309",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Ordering, properties and all four operations sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs questions tagged by operation"
+ },
+ {
+  "id": "L310",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "source-skill-wider-than-needed",
+  "reason": "Finding a pattern needs small sums, not sums with four, five or six digits.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use a goal with small numbers"
+ },
+ {
+  "id": "L311",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "source-skill-wider-than-needed",
+  "reason": "Finding a pattern needs small sums, not sums with four, five or six digits.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use a goal with small numbers"
+ },
+ {
+  "id": "L312",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "source-skill-wider-than-needed",
+  "reason": "Finding a pattern needs small sums, not sums with four, five or six digits.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use a goal with small numbers"
+ },
+ {
+  "id": "L313",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "\"Use any two techniques\" does not promise that working backwards was taught or checked.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs its own question"
+ },
+ {
+  "id": "L314",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "\"Use any two techniques\" does not promise that working backwards was taught or checked.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs its own question"
+ },
+ {
+  "id": "L315",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "\"Use any two techniques\" does not promise that working backwards was taught or checked.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: needs its own question"
+ },
+ {
+  "id": "L316",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Grade 6 already works with patterns that do not add or multiply by the same number. No bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L317",
+  "to": [
+   "G7-T2-04-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Grade 6 already works with patterns that do not add or multiply by the same number. No bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L318",
+  "to": [
+   "G7-T2-04-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Saying the rule when the same number is added or multiplied comes before saying and defending any rule.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "3, 7, 11, 15. What happens each time?",
+   "answer": "4 is added"
+  },
+  "recommendation": "keep, but L319 is the main one"
+ },
+ {
+  "id": "L319",
+  "to": [
+   "G7-T2-04-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Grade 7 asks the child to say why the rule holds. The child must first be able to say the rule.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "2, 6, 18, 54. What happens each time?",
+   "answer": "the number is multiplied by 3"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L320",
+  "to": [
+   "G7-T2-04-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Grade 7 asks the child to say why the rule holds. The child must first be able to say the rule.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "2, 6, 18, 54. What happens each time?",
+   "answer": "the number is multiplied by 3"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L321",
+  "to": [
+   "G7-T2-05-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same work with flow diagrams and tables, before a formula joins.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Rule: times 3, then add 1. The input is 5. What is the output?",
+   "answer": "16"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L322",
+  "to": [
+   "G7-T2-05-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same skill as L321, from the picture pattern topic.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Rule: times 2, then take away 1. The input is 6. What is the output?",
+   "answer": "11"
+  },
+  "recommendation": "keep, but L321 is the main one"
+ },
+ {
+  "id": "L323",
+  "to": [
+   "G7-T2-05-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same matching of words, diagram, table and number sentence, before formulae join.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which number sentence says \"double the number, then add 3\" for 5? 5 × 2 + 3 or 5 + 2 × 3",
+   "answer": "5 × 2 + 3"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L324",
+  "to": [
+   "G7-T2-05-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same skill as L323, from the picture pattern topic.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Does the table 1 to 4, 2 to 8, 3 to 12 fit \"times 4\"?",
+   "answer": "yes"
+  },
+  "recommendation": "keep, but L323 is the main one"
+ },
+ {
+  "id": "L325",
+  "to": [
+   "G7-T2-05-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "The area and volume rules are examples of a formula. No general step of finding inputs and outputs needs them.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L326",
+  "to": [
+   "G7-T2-05-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "The area and volume rules are examples of a formula. No general step of finding inputs and outputs needs them.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L327",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No step of measuring angles or drawing lines sorts shapes by straight or curved sides.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L328",
+  "to": [
+   "G7-T3-02-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "Knowing whether an angle is smaller or bigger than a right angle tells the child which row of numbers on the protractor to read, and is the name asked for.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "An angle is bigger than a right angle and smaller than a straight line. What kind is it?",
+   "answer": "obtuse"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L329",
+  "to": [
+   "G7-T3-02-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Number of sides, length of sides and size of angles sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions tagged for that one feature"
+ },
+ {
+  "id": "L330",
+  "to": [
+   "G7-T3-03-01",
+   "G7-T3-03-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To sort triangles and quadrilaterals the child must first know which shapes have three sides and which have four.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "What do we call any shape with four straight sides?",
+   "answer": "a quadrilateral"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L331",
+  "to": [
+   "G7-T3-03-01",
+   "G7-T3-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Number of sides, length of sides and size of angles sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions tagged for that one feature"
+ },
+ {
+  "id": "L332",
+  "to": [
+   "G7-T3-03-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same comparing for two quadrilaterals, before the others join.",
+  "onlyWhen": "the question compares quadrilaterals",
+  "otherWay": null,
+  "probe": {
+   "question": "Must a parallelogram have four right angles?",
+   "answer": "no"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L333",
+  "to": [
+   "G7-T3-03-01",
+   "G7-T3-03-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To call a triangle right-angled, or to say a quadrilateral has right angles, the child must recognise a right angle.",
+  "onlyWhen": "the question is about angles",
+  "otherWay": null,
+  "probe": {
+   "question": "Which angle is the size of the corner of a square: acute, right or obtuse?",
+   "answer": "right"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L334",
+  "to": [
+   "G7-T3-03-01",
+   "G7-T3-03-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Number of sides, length of sides and size of angles sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions tagged for that one feature"
+ },
+ {
+  "id": "L335",
+  "to": [
+   "G7-T3-04-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L336",
+  "to": [
+   "G7-T3-04-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Lines, shapes, objects, symmetry and movements sit in one goal about describing patterns.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: G6-T3-04-02 (moving a shape by turning, sliding and flipping)"
+ },
+ {
+  "id": "L337",
+  "to": [
+   "G7-T3-04-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same work with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L338",
+  "to": [
+   "G7-T4-01-01",
+   "G7-T4-01-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "Calculating a perimeter means adding all the side lengths. The child must know that the perimeter is the whole way round.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "A triangle has sides of 3 cm, 4 cm and 5 cm. How far is it all the way round?",
+   "answer": "12 cm"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L339",
+  "to": [
+   "G7-T4-01-02"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Counting squares shows why the formula works. A child can still use the formula without counting.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: teacher to decide"
+ },
+ {
+  "id": "L340",
+  "to": [
+   "G7-T4-01-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No step of finding a perimeter or an area uses the relationship between the two.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L341",
+  "to": [
+   "G7-T4-02-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To change cm² to mm² or m³ to cm³ the child must know how many of the small length units fit in the big one.",
+  "onlyWhen": null,
+  "otherWay": "knowing the square and cube units by heart",
+  "probe": {
+   "question": "How many centimetres are in 1 metre?",
+   "answer": "100"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L342",
+  "to": [
+   "G7-T4-02-01"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Counting squares or packing cubes shows why the formula works. A child can still use the formula without it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: teacher to decide"
+ },
+ {
+  "id": "L343",
+  "to": [
+   "G7-T4-02-01"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Counting squares or packing cubes shows why the formula works. A child can still use the formula without it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: teacher to decide"
+ },
+ {
+  "id": "L344",
+  "to": [
+   "G7-T4-02-01"
+  ],
+  "status": "uncertain",
+  "relation": "technique-not-guaranteed",
+  "reason": "Counting squares or packing cubes shows why the formula works. A child can still use the formula without it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: teacher to decide"
+ },
+ {
+  "id": "L345",
+  "to": [
+   "G7-T4-03-05"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same tally marks and tables, before stem-and-leaf displays and groups join.",
+  "onlyWhen": "the data is recorded with tally marks or in a table",
+  "otherWay": null,
+  "probe": {
+   "question": "A tally shows one bundle of five and two more marks. How many is that?",
+   "answer": "7"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L346",
+  "to": [
+   "G7-T4-03-09"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same drawing with a scale, before histograms and pie charts join.",
+  "onlyWhen": "the graph is a bar graph or a double bar graph",
+  "otherWay": null,
+  "probe": {
+   "question": "The scale goes up in tens. A bar ends halfway between 10 and 20. What number does it show?",
+   "answer": "15"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L347",
+  "to": [
+   "G7-T4-03-10"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same reading of graphs, before histograms join.",
+  "onlyWhen": "the graph is not a histogram",
+  "otherWay": null,
+  "probe": {
+   "question": "In a double bar graph 12 boys and 9 girls chose soccer. How many more boys than girls?",
+   "answer": "3"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L348",
+  "to": [
+   "G7-T4-03-07",
+   "G7-T4-03-11"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Reading groups, asking where data comes from, and finding the mode and median sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions tagged mode or median"
+ },
+ {
+  "id": "L349",
+  "to": [
+   "G7-T4-03-12"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Writing a short summary is the same kind of open work. The app does not mark it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L350",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No Grade 1 Term 2 goal in the map asks for days or months, so nothing in these weeks can depend on it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L359",
+  "to": [
+   "G1-T2-13-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To follow \"go right\" the child must know left from right.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Is the cup on the left or the right of the plate?",
+   "answer": "as in the picture"
+  },
+  "recommendation": "keep, but count L359, L360 and L367 as one skill"
+ },
+ {
+  "id": "L360",
+  "to": [
+   "G1-T2-13-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To follow \"go right\" the child must know left from right.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Is the cup on the left or the right of the plate?",
+   "answer": "as in the picture"
+  },
+  "recommendation": "keep, but count L359, L360 and L367 as one skill"
+ },
+ {
+  "id": "L366",
+  "to": [
+   "G1-T2-13-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Following directions is the same work one term earlier.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L367",
+  "to": [
+   "G1-T2-13-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "The same link as L360, listed again two weeks later.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Is the cup on the left or the right of the plate?",
+   "answer": "as in the picture"
+  },
+  "recommendation": "keep, but count L359, L360 and L367 as one skill"
+ },
+ {
+  "id": "L369",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No Grade 1 Term 2 goal in the map asks for days or months, so nothing in these weeks can depend on it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L372",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No Grade 1 Term 2 goal in the map asks for days or months, so nothing in these weeks can depend on it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L381",
+  "to": [
+   "G1-T3-10-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To follow \"go right\" the child must know left from right.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Is the dog in front of or behind the tree?",
+   "answer": "as in the picture"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L398",
+  "to": [
+   "G1-T3-08-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L399",
+  "to": [
+   "G1-T3-08-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To add up money the child must know what each coin or note is worth.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "What is this coin worth? (a picture of a R5 coin)",
+   "answer": "R5"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L407",
+  "to": [
+   "G1-T4-06-03"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "\"In front of\" and \"behind\" help the child see who is first, but the later goal is about order words.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: teacher to decide"
+ },
+ {
+  "id": "L408",
+  "to": [
+   "G1-T4-06-03"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "More, less, after, before, between, first and last sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions tagged \"first, last, between\""
+ },
+ {
+  "id": "L409",
+  "to": [
+   "G1-T4-08-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L449",
+  "to": [
+   "G2-T1-09-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Days, months and times of the day sit in one goal. Only the months are used here.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions about months"
+ },
+ {
+  "id": "L450",
+  "to": [
+   "G2-T1-09-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Days, months and times of the day sit in one goal. Only the months are used here.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions about months"
+ },
+ {
+  "id": "L461",
+  "to": [
+   "G2-T1-10-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same comparing of two things, before a third thing and ordering join.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which pencil is longer: the red one or the blue one?",
+   "answer": "as in the picture"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L462",
+  "to": [
+   "G2-T1-10-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "The child must know what longer and shorter mean before using longest and shortest.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "The snake is longer than the worm. Which one is shorter?",
+   "answer": "the worm"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L463",
+  "to": [
+   "G2-T1-10-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same comparing of two things, before a third thing and ordering join.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which pencil is longer: the red one or the blue one?",
+   "answer": "as in the picture"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L474",
+  "to": [
+   "G2-T1-07-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Knowing the coins and solving money problems sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions tagged for one of the two"
+ },
+ {
+  "id": "L478",
+  "to": [
+   "G2-T2-12-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L479",
+  "to": [
+   "G2-T2-12-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Copying and extending a pattern comes before describing it and making one.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "red, blue, red, blue, __",
+   "answer": "red"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L502",
+  "to": [
+   "G2-T2-07-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L510",
+  "to": [
+   "G2-T3-11-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L511",
+  "to": [
+   "G2-T3-11-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L512",
+  "to": [
+   "G2-T3-11-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Copying and extending a pattern comes before describing it and making one.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "circle, square, circle, square, __",
+   "answer": "circle"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L533",
+  "to": [
+   "G2-T4-12-01"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L544",
+  "to": [
+   "G2-T4-07-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To add up money the child must know what each coin or note is worth.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "What is this coin worth? (a picture of a R2 coin)",
+   "answer": "R2"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L545",
+  "to": [
+   "G2-T4-07-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L560",
+  "to": [
+   "G3-T1-15-01"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Flat shapes and solid objects sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions about objects"
+ },
+ {
+  "id": "L561",
+  "to": [
+   "G3-T1-15-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "Rolling, sliding, straight and curved: the same work with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L569",
+  "to": [
+   "G3-T1-07-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To add up money the child must know what each coin or note is worth.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "What is this coin worth? (a picture of a R1 coin)",
+   "answer": "R1"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L570",
+  "to": [
+   "G3-T1-07-02"
+  ],
+  "status": "uncertain",
+  "relation": "bundled-objective",
+  "reason": "Knowing the coins and solving money problems sit in one goal.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "hold: use only questions tagged for one of the two"
+ },
+ {
+  "id": "L571",
+  "to": [
+   "G3-T1-10-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To find a date on a calendar the child must know the order of the days and the months.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which month comes after August?",
+   "answer": "September"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L572",
+  "to": [
+   "G3-T1-10-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "The same link as L571, listed a second time under another line of the plan.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which day comes after Tuesday?",
+   "answer": "Wednesday"
+  },
+  "recommendation": "keep, but count L571 and L572 once"
+ },
+ {
+  "id": "L573",
+  "to": [
+   "G3-T1-10-01"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To find a date on a calendar the child must know the order of the months.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": {
+   "question": "Which month comes before April?",
+   "answer": "March"
+  },
+  "recommendation": "keep, but L571 is the main one"
+ },
+ {
+  "id": "L574",
+  "to": [
+   "G3-T1-10-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "Hours, half hours and quarter hours come before minutes and digital clocks.",
+  "onlyWhen": "the time is on the hour, half hour or quarter hour",
+  "otherWay": null,
+  "probe": {
+   "question": "The long hand is on 6. The short hand is between 2 and 3. What time is it?",
+   "answer": "half past 2"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L575",
+  "to": [
+   "G3-T1-10-02"
+  ],
+  "status": "uncertain",
+  "relation": "wrong-or-weak-match",
+  "reason": "The earlier goal is working out how long something took. The Grade 3 goal in these weeks is reading a clock.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "fix-target: later goal G3-T2-12-02 (length of time)"
+ },
+ {
+  "id": "L577",
+  "to": [
+   "G3-T1-13-04"
+  ],
+  "status": "genuine-dependency",
+  "relation": "same-skill-smaller-numbers",
+  "reason": "The same answering of questions about data, with smaller data.",
+  "onlyWhen": "the question gives a picture graph or a bar graph",
+  "otherWay": null,
+  "probe": {
+   "question": "Dogs have 6 blocks and cats have 4 blocks. Which has more?",
+   "answer": "dogs"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L584",
+  "to": [
+   "G3-T1-15-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same position words with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L585",
+  "to": [
+   "G3-T1-15-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same position words with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L592",
+  "to": [
+   "G3-T2-07-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L600",
+  "to": [
+   "G3-T2-07-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L611",
+  "to": [
+   "G3-T2-12-02"
+  ],
+  "status": "genuine-dependency",
+  "relation": "component-step",
+  "reason": "To find how long something took from two clocks, both clocks must first be read.",
+  "onlyWhen": "the times are shown on clocks",
+  "otherWay": "the times are given in words",
+  "probe": {
+   "question": "The long hand is on 12. The short hand is on 7. What time is it?",
+   "answer": "7 o'clock"
+  },
+  "recommendation": "keep"
+ },
+ {
+  "id": "L632",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No Grade 3 Term 3 goal in the map is about picture patterns, so nothing in these weeks can depend on it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L633",
+  "to": [],
+  "status": "curriculum-order-only",
+  "relation": "no-step-found",
+  "reason": "No Grade 3 Term 3 goal in the map is about picture patterns, so nothing in these weeks can depend on it.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "remove from step-back use"
+ },
+ {
+  "id": "L685",
+  "to": [
+   "G3-T4-07-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L686",
+  "to": [
+   "G3-T4-07-03"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same words with no bigger range given.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L696",
+  "to": [
+   "G3-T4-10-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same clock reading with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ },
+ {
+  "id": "L697",
+  "to": [
+   "G3-T4-10-02"
+  ],
+  "status": "curriculum-order-only",
+  "relation": "same-skill-repeated",
+  "reason": "The same clock reading with no bigger range.",
+  "onlyWhen": null,
+  "otherWay": null,
+  "probe": null,
+  "recommendation": "use only as an earlier check of the same skill"
+ }
+]
