@@ -14,23 +14,38 @@ import { energyLesson, gapLesson, pathLesson, type GapThings } from "./circuit-l
 import { ITEMS, type ItemKey } from "./circuit";
 import { compareLesson, sourceLesson, timelineLesson, type TimeOptions } from "./history-lessons";
 import { compassLesson, gridLesson, scaleLesson, type ScaleOptions } from "./map-lessons";
+import { foodLesson, type FoodOptions } from "./food-lessons";
+import { leverClassLesson, leverLesson, type LeverOptions } from "./lever-lessons";
+import { budgetLesson, type BudgetOptions } from "./money-lessons";
 import { TOWNS } from "./town";
 import type { Lang, SubjectKind, SubjectLesson } from "./types";
 
-type Read = Pick<Ask, "prompt" | "options" | "right"> & { targets?: string[] };
-/** A short print of a question: its words, whatever order the answers stand in. */
-export const printOf = (q: Read): string =>
+/**
+ * A print of everything about a question that a lesson was read against: which question it is, for which
+ * grade and language, its words, its text and pictures, and its answers, in whatever order those stand.
+ * Another print means that the question changed: then it has no lesson until somebody reads it again.
+ */
+export const printOf = (q: Ask): string =>
   createHash("sha256")
     .update(
       JSON.stringify([
+        q.id,
+        q.subject,
+        q.grade,
+        q.language,
+        q.format,
         q.prompt,
         [...q.options].sort(),
         [...q.right].sort(),
         [...(q.targets ?? [])].sort(),
+        q.passage ?? "",
+        q.picture ?? "",
+        (q.pictures ?? []).filter((x) => !!x).sort(),
+        !!q.hideWords,
       ]),
     )
     .digest("hex")
-    .slice(0, 8);
+    .slice(0, 16);
 
 /** Things named in the question, in either language: the lesson tests other things. */
 const NAMED: Record<string, RegExp> = {
@@ -65,7 +80,7 @@ const PAIRS: [ItemKey, ItemKey][] = [
 ];
 
 /** Things to test that the child's question does not name. */
-export function thingsFor(q: Read): GapThings | null {
+export function thingsFor(q: Pick<Ask, "prompt" | "options">): GapThings | null {
   const text = [q.prompt, ...q.options].join(" ");
   const free = (i: ItemKey) =>
     !(SHAPE[i] && NAMED[SHAPE[i]!].test(text)) && !NAMED[ITEMS[i]]?.test(text);
@@ -183,6 +198,176 @@ const TIMES: TimeOptions[] = [
   },
 ];
 
+/** Made-up plans: two of a learner's month, two of a stall. */
+const PLANS: BudgetOptions[] = [
+  {
+    income: ["carWash", 240],
+    out: [
+      ["taxi", 120],
+      ["soap", 35],
+      ["airtime", 55],
+      ["movie", 80],
+    ],
+    less: [2, 20],
+    table: [2, 1, 0, 4, 3],
+    own: {
+      income: [
+        ["garden", 180],
+        ["gift", 100],
+      ],
+      out: [
+        ["taxi", 130],
+        ["airtime", 45],
+        ["book", 70],
+      ],
+    },
+    bar: {
+      income: 300,
+      extra: ["eggs", 60],
+      blocks: [
+        ["taxi", 120],
+        ["airtime", 80],
+        ["game", 140],
+      ],
+      instead: ["movie", 60],
+    },
+  },
+  {
+    income: ["dogs", 320],
+    out: [
+      ["taxi", 140],
+      ["treats", 40],
+      ["data", 75],
+      ["game", 125],
+    ],
+    less: [2, 25],
+    table: [3, 2, 4, 0, 1],
+    own: {
+      income: [
+        ["eggs", 150],
+        ["gift", 90],
+      ],
+      out: [
+        ["taxi", 140],
+        ["airtime", 60],
+        ["shirt", 75],
+      ],
+    },
+    bar: {
+      income: 400,
+      extra: ["garden", 90],
+      blocks: [
+        ["taxi", 150],
+        ["data", 110],
+        ["game", 180],
+      ],
+      instead: ["movie", 80],
+    },
+  },
+  {
+    stall: true,
+    income: ["customers", 480],
+    out: [
+      ["oranges", 260],
+      ["cups", 90],
+      ["ice", 80],
+      ["music", 120],
+    ],
+    less: [1, 20],
+    table: [1, 4, 2, 0, 3],
+    own: {
+      income: [
+        ["friday", 210],
+        ["saturday", 240],
+      ],
+      out: [
+        ["fruit", 230],
+        ["bowls", 95],
+        ["spoons", 40],
+      ],
+    },
+    bar: {
+      income: 500,
+      extra: ["buyers", 40],
+      blocks: [
+        ["fruit", 200],
+        ["cups", 120],
+        ["tent", 220],
+      ],
+      instead: ["flags", 90],
+    },
+  },
+  {
+    stall: true,
+    income: ["customers", 320],
+    out: [
+      ["maize", 150],
+      ["oil", 60],
+      ["boxes", 70],
+      ["balloons", 90],
+    ],
+    less: [2, 30],
+    table: [4, 3, 1, 2, 0],
+    own: {
+      income: [
+        ["friday", 160],
+        ["saturday", 190],
+      ],
+      out: [
+        ["rolls", 120],
+        ["sausages", 190],
+        ["sauce", 75],
+      ],
+    },
+    bar: {
+      income: 360,
+      extra: ["buyers", 30],
+      blocks: [
+        ["maize", 150],
+        ["oil", 90],
+        ["tent", 160],
+      ],
+      instead: ["flags", 70],
+    },
+  },
+];
+
+const LEVERS: LeverOptions[] = [
+  {
+    load: 6,
+    light: 2,
+    cm: 60,
+    own: [{ pivot: 4 }, { pivot: 2, mirrored: true }, { pivot: 6 }],
+    turns: [1, 2, 0, 1],
+  },
+  {
+    load: 12,
+    light: 4,
+    cm: 45,
+    own: [{ pivot: 6, mirrored: true }, { pivot: 4 }, { pivot: 2 }],
+    turns: [2, 1, 1, 0],
+  },
+];
+
+const FOODS: FoodOptions[] = [
+  {
+    last: "spider",
+    own: "caracal",
+    other: "python",
+    table: [1, 2, 0],
+    ownTable: [2, 0, 3, 1],
+    turns: [1, 2, 1, 0, 2],
+  },
+  {
+    last: "python",
+    own: "caracal",
+    other: "spider",
+    table: [2, 0, 1],
+    ownTable: [3, 1, 0, 2],
+    turns: [2, 0, 2, 1, 1],
+  },
+];
+
 const words = (s: string) => s.toLocaleLowerCase("en").match(/[\p{L}\p{N}'-]+/gu) ?? [];
 /** Is this answer, as whole words, the child's own answer? */
 const tells = (answer: string, right: string[]) => {
@@ -228,6 +413,14 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
         return [sourceLesson(lang, use.object)];
       case "compare":
         return [compareLesson(lang)];
+      case "budget":
+        return PLANS.filter((p) => !!p.stall === !!use.stall).map((p) => budgetLesson(lang, p));
+      case "lever":
+        return LEVERS.map((x) => leverLesson(lang, x));
+      case "food":
+        return FOODS.map((x) => foodLesson(lang, { ...x, producer: q.grade >= 6 }));
+      case "leverClass":
+        return [leverClassLesson(lang, use.own)];
     }
   })();
   // A block named in the question at all ("the school is in C2") is not used as an example either.

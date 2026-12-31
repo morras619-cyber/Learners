@@ -198,7 +198,7 @@ export const howTo8En = {
     addsOnly: (a: S) => `That adds ${a}. The rule is × ${a}.`,
     askRule: "Which rule fits 1 and also 2?",
     onlyFirst: (sum: S, out: S) => `It fits 1. But ${sum}, and the table says ${out}.`,
-    askFar: (k: S) => `${k} more go in. How much more comes out?`,
+    askFar: (k: S) => `${k} more go in than for 4. How much more comes out than for 4?`,
     addNotTimes: (a: S) => `Every 1 more gives ${a} more. So multiply, do not add.`,
     fromStart: (x: S, k: S) => `${x} columns is too many. We already stand on 4, so ${k} more.`,
     askOut: (x: S) => `What comes out for ${x}?`,

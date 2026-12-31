@@ -10,7 +10,7 @@ const en = {
 };
 const af: typeof en = {
   why: "Oefen met wenke. 'n Grootmens kan jou ook help.",
-  end: "Nog nie, en dis reg so. Volgende keer oefen ons met wenke. 'n Grootmens kan jou ook help.",
+  end: "Nog nie, en dis reg so. Nou oefen ons met wenke. 'n Grootmens kan jou ook help.",
 };
 export const heldLessonMessagesFor = (language: unknown): typeof en =>
   language === "af" ? af : en;

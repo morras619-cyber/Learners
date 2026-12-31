@@ -760,3 +760,15 @@ describe("Stage 38 EMS money sums: the code's answer is right", () => {
     }
   });
 });
+
+describe("powers in a longer sum (Grade 7: whole numbers in exponential form)", () => {
+  it("never goes below zero: 2² × 2 − 9 is not asked", () => {
+    let taken = 0;
+    for (let seed = 1; seed <= 6000; seed++) {
+      const q = generateQuestion("powers-mixed", { maxBase: 6 }, seededRng(seed));
+      expect(Number(q.answer), q.prompt).toBeGreaterThan(0);
+      if (q.prompt.replace(/\u00a0/g, " ").startsWith("2² × 2 − 7")) taken++;
+    }
+    expect(taken).toBeGreaterThan(0);
+  });
+});

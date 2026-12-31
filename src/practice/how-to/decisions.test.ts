@@ -64,7 +64,171 @@ const out = (t: ReturnType<typeof table>, x: number) => t.first + (x - 1) * t.by
 const oneOf = (yes: RegExp) => (_: string[], a: Asked) => yes.test(a.o);
 const N = String.raw`(\d+(?: \d{3})*)`;
 
+// ---------- The ninth set ----------
+
+const UNIT_PER: Record<string, number> = {
+  "cm mm": 10,
+  "m cm": 100,
+  "km m": 1000,
+  "kg g": 1000,
+  "ℓ mℓ": 1000,
+  "kℓ ℓ": 1000,
+};
+/** "Which is heavier: 3 kg 390 g or 2 960 g?" with both amounts in the small unit. */
+function measures(prompt: string) {
+  const m = /: ([\d ]+) (\S+) ([\d ]+) (\S+) (?:or|of) ([\d ]+) (\S+)\?$/.exec(prompt)!;
+  const per = UNIT_PER[`${m[2]} ${m[4]}`];
+  return { per, big: m[2], small: m[4], whole: n(m[1]), a: n(m[1]) * per + n(m[3]), b: n(m[5]) };
+}
+/** "5 goes into the box × 2, and then into − 4": 5 and what each box does. */
+function flowOf(prompt: string) {
+  const [start] = numbers(prompt);
+  const boxes = [...prompt.matchAll(/([+−×]) (\d+)/g)].map(([, sign, k]) => (x: number) => {
+    const y = Number(k);
+    return sign === "+" ? x + y : sign === "−" ? x - y : x * y;
+  });
+  return { start, boxes, end: (x: number) => boxes.reduce((v, box) => box(v), x) };
+}
+
+// ---------- The oldest lessons ----------
+
+/** What the example itself asks for: only its own words and numbers. */
+function storyOf(prompt: string) {
+  const p = plain(prompt);
+  const [a, b] = numbers(p);
+  const sign = /shared|gedeel/.test(p)
+    ? "÷"
+    : /bags with|sakkies met|pens at|penne teen/.test(p)
+      ? "×"
+      : / more| nog /.test(p)
+        ? "+"
+        : "−";
+  const answer = { "+": a + b, "−": a - b, "×": a * b, "÷": Math.floor(a / b) }[sign]!;
+  return { a, b, sign, answer };
+}
+
 const JUDGES: Judge[] = [
+  [
+    /^Which sum fits the story|^Watter som pas by die storie/,
+    (_, a) => {
+      const x = storyOf(a.prompt);
+      return numbers(a.o).join() === [x.a, x.b].join() && a.o.includes(` ${x.sign} `);
+    },
+  ],
+  [
+    // "How many altogether, how much now?" asks for the whole; what each one gets, or what is left, is a part.
+    /What do we look for\?$|Wat soek ons\?$/,
+    (_, a) =>
+      /whole|geheel|hele staaf|^All the|^Al die/i.test(a.o) ===
+      ["+", "×"].includes(storyOf(a.prompt).sign),
+  ],
+  [
+    // One bag has 24, so what do two have? From the story, not from the lesson.
+    /^1 (?:bag has|pen costs|sakkie het|pen kos) (\S+)[.,] /,
+    (m, a) => {
+      const x = storyOf(a.prompt);
+      expect(valueOf(m[0])).toBe(x.b);
+      return valueOf(a.o) === 2 * x.b;
+    },
+  ],
+  [
+    // All the equal parts together make everything that was shared.
+    /^Put the .* parts together again|^Sit die .* dele weer bymekaar/,
+    (_, a) => valueOf(a.o) === storyOf(a.prompt).a,
+  ],
+  [
+    /^Which sum fits the rows|^Watter som pas by die rye/,
+    (_, a) => {
+      const x = storyOf(a.prompt);
+      return numbers(a.o).length === x.a && numbers(a.o).every((k) => k === x.b);
+    },
+  ],
+  [
+    /^How many( rand)? did each|^Hoeveel( rand)? het elke/,
+    (_, a) => n(a.o) === storyOf(a.prompt).answer,
+  ],
+  [
+    /get 1 more|nog 1 kry/,
+    (_, a) => {
+      const x = storyOf(a.prompt);
+      return /^(Yes|Ja)$/.test(a.o) === x.a % x.b >= x.b;
+    },
+  ],
+  [
+    /^Where do you see the answer|^Waar sien jy die antwoord/,
+    (_, a) => {
+      // Worked out on the line itself: where the jumps end, how long they are, how many there are.
+      const { scene } = a.step;
+      if (scene.kind !== "jumps") throw new Error("no jumps");
+      const { stops } = scene;
+      const at = /landed|geland/.test(a.o)
+        ? stops.at(-1)!
+        : /How far|Hoe ver/.test(a.o)
+          ? stops.at(-1)! - stops[0]
+          : stops.length - 1;
+      return at === storyOf(a.prompt).answer;
+    },
+  ],
+
+  [
+    /^How many \S+ are in \d|^Hoeveel \S+ is daar in \d/,
+    (_, a) => valueOf(a.o) === measures(a.prompt).a,
+  ],
+  [
+    /^Now both are in|^Nou is albei in/,
+    (_, a) => {
+      const x = measures(a.prompt);
+      return valueOf(a.o) === Math.max(x.a, x.b);
+    },
+  ],
+  [
+    /^Where does .* lie on the line|^Waar lê .* op die lyn/,
+    (_, a) => {
+      const x = measures(a.prompt);
+      const [from, to] = numbers(a.o).map((v) => v * x.per);
+      return from < x.b && x.b < to;
+    },
+  ],
+  [
+    /^What decides here|^Waarna moet ons hier kyk/,
+    (_, a) => {
+      // The big unit decides exactly when there are not as many whole ones in both.
+      const x = measures(a.prompt);
+      const differ = Math.floor(x.b / x.per) !== x.whole;
+      return a.o.endsWith(` ${differ ? x.big : x.small}`);
+    },
+  ],
+  [
+    /^What does the box .* make of|^Wat maak die blokkie/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      const [k, from] = numbers(a.o);
+      const means = /times|keer/.test(a.o) ? k * from : /more|meer/.test(a.o) ? from + k : from - k;
+      return from === x.start && means === x.end(x.start);
+    },
+  ],
+  [
+    /^What comes out\?|^Wat kom uit\?|^What comes out at the end|^Wat kom aan die einde/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      return n(a.o) === x.end(x.start);
+    },
+  ],
+  [
+    /^Which number goes into the second|^Watter getal gaan in die tweede/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      return n(a.o) === x.boxes[0](x.start);
+    },
+  ],
+  [
+    /^Now 1 more counter goes in|^Nou gaan 1 teller meer in/,
+    (_, a) => {
+      const x = flowOf(a.prompt);
+      return n(a.o) === x.end(x.start + 1) - x.end(x.start);
+    },
+  ],
+
   // The eighth set
   [
     /Where do both rows end together|Waar eindig albei rye/,
@@ -95,7 +259,7 @@ const JUDGES: Judge[] = [
     /counters are there altogether|tellers is daar altesaam/,
     (_, a) => n(a.o) === numbers(a.prompt).reduce((x, y) => x * y, 1),
   ],
-  [/Which jump leaves you|Watter sprong laat/, (_, a) => valueOf(a.o.replace(/^\+ /, "")) === 0],
+  [/Which jump leaves you|watter sprong staan/, (_, a) => valueOf(a.o.replace(/^\+ /, "")) === 0],
   [
     /How do we write (\d+) groups of (\d+)|Hoe skryf ons (\d+) groepe van (\d+)/,
     (m, a) => {
@@ -152,7 +316,76 @@ const JUDGES: Judge[] = [
   ],
   [/is a bigger unit|groter eenheid/, oneOf(/^(Fewer|Minder)$/)],
 
+  // The working out of bigger × and ÷ sums, also inside a story
+  [
+    /too little, .* is too much\. What do we try now|te min, .* is te veel\. Wat probeer ons nou/,
+    (_, a) => {
+      const [low, by, high] = numbers(a.q);
+      const [k, times] = numbers(a.o);
+      expect(times).toBe(by);
+      return low < k && k < high;
+    },
+  ],
+  [
+    new RegExp(`= ${N}\\. (?:Which digit do we write|Watter syfer skryf ons)`),
+    (m, a) => n(a.o) === n(m[0]) % 10,
+  ],
+  [
+    new RegExp(
+      `^${N} \\S+ (?:for|vir) ${N} (?:parts|dele)\\. (?:How many does each part|Hoeveel kry elke deel)`,
+    ),
+    (m, a) => n(a.o) === Math.floor(n(m[0]) / n(m[1])),
+  ],
+  [
+    new RegExp(`lines together make ${N}|reëls maak saam ${N}`),
+    (m, a) => same(valueOf(a.o), n(m[0])),
+  ],
+  [
+    new RegExp(`\\. (?:How much is|Hoeveel is) (${NUMBER} [×÷] ${NUMBER})\\?$`),
+    (m, a) => same(valueOf(a.o), valueOf(m[0])),
+  ],
+  [
+    new RegExp(`(?:How much is the|Hoeveel is die) (\\d) in ${N} (?:worth|werd)`),
+    (m, a) => {
+      const all = String(n(m[1]));
+      // A digit that stands there twice would have two answers.
+      expect(all.split(m[0])).toHaveLength(2);
+      return n(a.o) === Number(m[0]) * 10 ** (all.length - 1 - all.indexOf(m[0]));
+    },
+  ],
+  [
+    new RegExp(`^${N} (?:tens|tiene)\\. (?:How much is that|Hoeveel is dit)`),
+    (m, a) => n(a.o) === n(m[0]) * 10,
+  ],
+
+  [
+    // After every digit has moved: the answer of the whole sum, of the story, or in the other unit.
+    /^Which number is it now|^Watter getal is dit nou/,
+    (_, a) => {
+      const unit = /([\d ,]+) (\S+) = □ (\S+)/.exec(a.prompt);
+      if (unit) {
+        const [, amount, from, to] = unit;
+        const [up, down] = [UNIT_PER[`${from} ${to}`], UNIT_PER[`${to} ${from}`]];
+        return same(valueOf(a.o), up ? valueOf(amount)! * up : valueOf(amount)! / down);
+      }
+      return (
+        n(a.o) ===
+        (/[×÷]/.test(a.prompt)
+          ? valueOf(a.prompt.split("=")[0].replace(/ ?\?$/, ""))
+          : storyOf(a.prompt).answer)
+      );
+    },
+  ],
+
   // Older kinds, where the question alone gives the answer
+  [
+    new RegExp(`biggest that still fits into ${N}|grootste wat nog in ${N} pas`),
+    (m, a) => {
+      const most = n(m[0]);
+      const fit = a.step.choose!.options.map((o) => valueOf(o.text)!).filter((x) => x <= most);
+      return same(valueOf(a.o), Math.max(...fit));
+    },
+  ],
   [
     /Which sum fits|Watter som pas/,
     (_, a) => same(valueOf(a.o), numbers(String(a.step.say).split("=").at(-1)!)[0]),
@@ -197,6 +430,9 @@ const ALL_JUDGED = [
   "convert-decimal-units",
   "table-rule",
   "perimeter",
+  "compare-measures",
+  "flow-diagram",
+  "word-problem",
 ];
 /** The question is how to write it, or which part of a sum comes first, so two choices may have the same worth. */
 const ABOUT_THE_FORM =
@@ -244,10 +480,15 @@ const PICTURE_WORDS = /\bplates?\b|\bborde?\b|\brow ends\b|\bry eindig\b/;
 
 /** "That is 4 + 26", "Dit is 7 × 3 ...": what the choice is said to be. */
 const saysItIs = new RegExp(String.raw`^(?:That is|Dit is) (${EXPR})(?=[.:]|$)`);
+/** The whole number after the "=": in "10 × 200 = 2 000, not 1 000" that is 2 000, not 2. */
 const equation = new RegExp(
   String.raw`(?<![\d,+−×÷] ?)(${EXPR}) = (${NUMBER})(?![\d/]|,\d| \d{3}| ?[+−×÷])`,
   "g",
 );
+
+/** "3 is less than 4", both in the same unit. */
+const LESS =
+  /(?<![\d,/−+×÷] ?)(\d+(?: \d{3})*) is (?:less than|minder as) (\d+(?: \d{3})*)(?! ?[\p{L}\d,/+×÷−])/gu;
 
 describe.each(HOW_TO_KINDS)("%s", (kind) => {
   it("one right choice, wrong ones that are wrong, replies that are true", () => {
@@ -255,6 +496,10 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
     for (const { lesson } of lessons(kind, 25))
       for (const way of both(lesson))
         way.forEach((step, i) => {
+          // "How many more come out?" may also mean: more than go in. So the question says than what.
+          const asked = plain(step.choose?.question ?? "");
+          if (/how (?:many|much) more|hoeveel meer/i.test(asked))
+            expect(asked).toMatch(/\bthan\b|(?<=hoeveel meer.*) as /i);
           const c = step.choose;
           if (!c) return;
           const q = plain(c.question);
@@ -280,6 +525,8 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
             const tip = plain(o.tip);
             for (const [, sum, is] of tip.matchAll(equation))
               expect(same(valueOf(sum), valueOf(is)), about).toBe(true);
+            for (const [, x, y] of tip.matchAll(LESS))
+              expect(numbers(x)[0], about).toBeLessThan(numbers(y)[0]);
             const said = saysItIs.exec(tip)?.[1];
             if (said && /[+−×÷]/.test(said) && valueOf(text) !== null)
               // "6/3: that is 5 + 1": the pieces are counted, not the wholes.

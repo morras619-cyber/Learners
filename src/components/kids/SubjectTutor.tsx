@@ -22,6 +22,7 @@ import { AF } from "@/practice/subjects/words-af";
 import { EN } from "@/practice/subjects/words-en";
 import type { WordLessonView } from "@/practice/words/open";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
+import { Sheet } from "./MoneyPics";
 import { ScenePic, sizeOf, spotOf } from "./SubjectPics";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
 
@@ -145,8 +146,11 @@ export function SubjectTutor({
           ? { ...(step.scene as TownScene), walker: walked.at, trail: walked.trail }
           : step.scene;
   const spots = doing && (act.kind === "spots" || act.kind === "trace") ? act.spots : [];
-  /** A card that already lies on the line of time cannot be tapped again. */
-  const gone = act?.kind === "trace" && scene?.kind === "time" ? act.frames.slice(0, frame) : [];
+  /** A card that already lies on the line of time or in the food chain cannot be tapped again. */
+  const gone =
+    act?.kind === "trace" && (scene?.kind === "time" || scene?.kind === "food")
+      ? act.frames.slice(0, frame)
+      : [];
   const part = !act ? words.you : step.alone ? own.alone : words.together;
   const note = (done ? step.note?.after : undefined) ?? step.note?.always;
   const options = act?.kind === "pick" || act?.kind === "guess" ? act.options : null;
@@ -190,7 +194,7 @@ export function SubjectTutor({
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1.5">
+        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1">
           <div className="flex items-center gap-3">
             <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
               {part}
@@ -296,7 +300,7 @@ export function SubjectTutor({
             <p
               lang={lang}
               data-testid="tutor-note"
-              className="px-1 text-center text-base leading-tight font-semibold text-[#4a5573]"
+              className="px-1 text-center text-base leading-tight font-semibold text-[#4a5573] [@media(max-height:600px)]:text-sm [@media(max-height:600px)]:leading-tight"
             >
               {note}
             </p>
@@ -307,7 +311,7 @@ export function SubjectTutor({
               lang={lang}
               role="group"
               aria-label={words.choose}
-              className={`grid gap-2 [@media(max-height:600px)]:gap-1.5 ${short ? "grid-cols-2" : "grid-cols-1"}`}
+              className={`grid gap-2 [@media(max-height:600px)]:gap-1 ${short ? "grid-cols-2" : "grid-cols-1"}`}
             >
               {options.map((o, k) => {
                 const right = done && act?.kind === "pick" && k === act.right;
@@ -487,12 +491,16 @@ function Board({
         ))}
       </div>
     );
+  const box = `flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`;
+  if (scene.kind === "sheet")
+    return (
+      <div data-testid="tutor-scene" lang={lang} className={`${box} items-center`}>
+        <Sheet scene={scene} />
+      </div>
+    );
   const { w, h } = sizeOf(scene);
   return (
-    <div
-      data-testid="tutor-scene"
-      className={`flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
-    >
+    <div data-testid="tutor-scene" className={box}>
       <div
         className="flex min-h-0 flex-1 items-center justify-center"
         style={{ containerType: "size" }}

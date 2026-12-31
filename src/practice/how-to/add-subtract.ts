@@ -5,7 +5,7 @@
  * together: count up. The example has the same shape as the child's sum (shapeOf).
  */
 import { placeWords } from "@/i18n/how-to";
-import { randomInt } from "../numbers";
+import { pick, randomInt } from "../numbers";
 import type { Step, Token } from "../tutor";
 import type { DoStep } from "./act";
 import {
@@ -160,10 +160,19 @@ function pickLike(s: Setting, add: boolean, max: number, own: number[], most = 3
   ];
   const [xs, ys] = [range(ox), range(oy)];
   if (xs[0] > xs[1] || ys[0] > ys[1]) return null;
+  const shorter = String(ox - oy).length < String(ox).length;
   const zeros = (n: number) => String(n).includes("0");
   const far = most === 4 && shape === "zero" && /00/.test(String(ox));
+  // 96 800 or 900 141: the example has four digits, so it takes four in a row with those zeros.
+  const four = Array.from({ length: Math.max(1, String(ox).length - 3) }, (_, i) =>
+    String(ox).slice(i, i + 4),
+  ).filter((t) => /^[1-9].*00/.test(t));
   const sameZeros = () =>
-    Number([...String(ox)].map((d) => (d === "0" ? d : randomInt(s.rng, 1, 9))).join(""));
+    Number(
+      [...(four.length > 0 ? pick(s.rng, four) : String(ox))]
+        .map((d) => (d === "0" ? d : randomInt(s.rng, 1, 9)))
+        .join(""),
+    );
   const make = (shared: boolean) => () => {
     const x = far ? sameZeros() : randomInt(s.rng, ...xs);
     if (x > xs[1]) return null;
@@ -176,8 +185,8 @@ function pickLike(s: Setting, add: boolean, max: number, own: number[], most = 3
     if (shape === "zero" ? !far && !oneZero(x) : only && ox % 10 === 0 ? x % 10 !== 0 : zeros(x))
       return null;
     if (!only && shape !== "zero" && (x > 99 ? zeros(answer) : answer % 10 === 0)) return null;
-    // In columns every place of the answer has something to write.
-    if (most === 4 && !add && String(answer).length < String(x).length) return null;
+    // In columns every place of the answer has something to write, unless the child's own has not.
+    if (most === 4 && !add && !shorter && String(answer).length < String(x).length) return null;
     // 107 rather than 200, unless the child's own sum also has no ones to start with.
     if (shape === "zero" && ox % 10 > 0 && x % 10 === 0) return null;
     const same = [x, y].filter((n) => own.includes(n)).length;
@@ -368,7 +377,7 @@ function takeApart(s: Setting, { x, y, answer }: Sum): Step[] {
     } else if (!big) steps.push({ ...say(few, sticks(x)), draw: named(s, sticks(x)) });
     top[1] -= 10;
     top[2] += 10;
-    if (!big) steps.push(say(h.opened(top[1] / 10, top[2]), sticks(x, 10)));
+    if (!big) steps.push(say(h.opened(top[1] / 10, top[2], f(x)), sticks(x, 10)));
     else
       steps.push(
         say(
