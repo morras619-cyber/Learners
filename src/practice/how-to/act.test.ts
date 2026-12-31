@@ -183,8 +183,14 @@ describe("every lesson", () => {
             // "Yes" and "no" are answered in the words, not in the sum.
             /\d/.test(texts[a.right]) &&
             !texts[a.right].includes("/")
-          )
-            expect(` ${later} `, where).toContain(` ${texts[a.right].replace(/^R/, "")} `);
+          ) {
+            // "10 ÷ 5" is a sum to choose: all of it is said, with its sign.
+            if (/\d ?[+−×÷] ?\d/.test(texts[a.right]))
+              expect(plain(steps[i].say).replace(/ /g, ""), where).toContain(
+                texts[a.right].replace(/ /g, ""),
+              );
+            else expect(` ${later} `, where).toContain(` ${texts[a.right].replace(/^R/, "")} `);
+          }
         }
       });
     }

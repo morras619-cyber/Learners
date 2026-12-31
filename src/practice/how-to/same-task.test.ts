@@ -18,7 +18,8 @@ const size = (t: string) =>
 /** Numbers that grow by themselves: 2, 20, 200 ...; and roots, where 8 and 216 are 2 and 6. */
 const GROWS = ["number-pattern", "puzzle.number-chain", "squares-cubes"];
 /** Asked in a picture or in other words than the example, so the signs say nothing. */
-const OTHER_WORDS = ["expand-number"];
+// The boxes of a flow diagram stand only in the picture: how-to-9.test.ts compares them.
+const OTHER_WORDS = ["expand-number", "flow-diagram"];
 
 /** The hard part of a question, in words; the example must have the same hard part. */
 function hardPart(kind: string, prompt: string): string[] {

@@ -1,14 +1,18 @@
 /**
  * Story sums (Grades 1-6): what do we know, see it as a picture, then the sum, then check. Never
- * "look for the word that tells you the sum": the picture shows why it is that sum.
+ * "look for the word that tells you the sum": the picture shows why it is that sum. What a child may
+ * think: "more" means plus, each number goes into the sum as it comes, or the last number is the
+ * answer. So the child chooses the sum, and says where on the number line the answer stands.
  */
 import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import type { DoStep } from "./act";
 import { biggest, f, jumps, line, lines, numbersIn, say, search, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { bothKnown } from "./kit-2";
+import { bothKnown, point } from "./kit-2";
+import { ask, askEither } from "./kit-3";
 import { words6 } from "./kit-6";
+import { words11 } from "./kit-11";
 import { howToDivide } from "./divide";
 import { howToMultiply } from "./multiply";
 
@@ -63,7 +67,7 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   const most = Math.max(biggest(s.params, 20), a, b, numbersIn(s.own.answer)[0]);
   const x = search(() => {
     const made = (op === "×" ? howToMultiply : howToDivide)({ ...s, own, params: null });
-    return made && made.steps.length < 7 && numbersIn(made.answer)[0] <= most ? made : null;
+    return made && made.steps.length < 6 && numbersIn(made.answer)[0] <= most ? made : null;
     // Each try is a whole lesson: a few are enough, or the page would have to wait.
   }, 6);
   if (!x) return null;
@@ -79,19 +83,31 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
       : money
         ? m.mq.storyShareMoney(f(p), f(q))
         : m.mq.storyShare(f(p), thing, f(q));
-  const first =
+  const c = words11(s).story;
+  const know =
     op === "×"
-      ? w.times(f(p), money ? `R${f(q)}` : f(q), sum)
-      : w.share(
+      ? c.knowTimes(f(p), money ? `R${f(q)}` : f(q))
+      : c.knowShare(
           money ? `R${f(p)}` : f(p),
           f(q),
           (money ? s.h.story.friends : s.h.story.children).many,
-          sum,
         );
+  const wrong: [string, string][] =
+    op === "×"
+      ? [[`${f(p)} + ${f(q)}`, c.joinsOnce(f(p), f(q))]]
+      : [
+          [`${f(p)} × ${f(q)}`, c.sharedOut],
+          [`${f(q)} ÷ ${f(p)}`, c.startWhole(f(p))],
+        ];
   return {
     ...x,
     prompt,
-    steps: [say(first, line(sum)), ...x.steps.slice(0, -1), say(w.yours)],
+    steps: [
+      say(know, two(p, q)),
+      { ...say(c.soSum(sum), line(sum)), ...ask(rng, c.askSum, sum, wrong) },
+      ...x.steps.slice(0, -1),
+      say(w.yours),
+    ],
   };
 }
 
@@ -108,6 +124,11 @@ export function howToStory(s: Setting): HowTo | null {
   const who = pick(rng, m.mq.names);
   const thing = pick(rng, m.mq.storyThings);
   const amount = (n: number) => (money ? `R${f(n)}` : `${f(n)} ${thing}`);
+  const c = words11(s).story;
+  /** From Grade 4 a second question, and a third choice: Grades 1 to 3 get one easy choice. */
+  const older = s.grade >= 4;
+  const seeIt = (right: string, wrong: string, tip: string) =>
+    ask(rng, c.askSee, right, [[wrong, tip]]);
   const notOwn = (answer: number) => String(answer) !== s.own.answer;
 
   if (op === "+" || op === "−") {
@@ -150,15 +171,28 @@ export function howToStory(s: Setting): HowTo | null {
         answer: String(whole),
         steps: [
           say(h.addKnow(amount(part), money ? amount(other) : f(other)), two(part, other)),
-          say(h.addPicture(f(part), f(other)), picture),
-          say(h.addWhy(sum), picture),
+          {
+            ...say(h.addPicture(f(part), f(other)), picture),
+            ...(older
+              ? askEither(c.askLook, [c.whole, c.part], 0, c.partsKnown(amount(part), f(other)))
+              : {}),
+          },
+          {
+            ...point(say(h.addWhy(sum), picture), { on: "all", text: sum }),
+            ...ask(rng, c.askSum, `${f(part)} + ${f(other)}`, [
+              [`${f(part)} − ${f(other)}`, c.moreCame],
+            ]),
+          },
           say(h.addCheck(f(whole), f(part)), line(sum)),
           say(big || h.yoursBar),
         ],
         another: [
           say(h.onFrom(f(part), f(other)), jumps(stops, 0)),
           ...jumpSteps,
-          say(h.landed(f(whole)), jumps(stops)),
+          {
+            ...point(say(h.landed(f(whole)), jumps(stops)), { on: "land" }),
+            ...seeIt(c.land, c.far, c.onlyCame(f(other))),
+          },
           yoursLine,
         ],
       };
@@ -172,8 +206,21 @@ export function howToStory(s: Setting): HowTo | null {
       answer: String(other),
       steps: [
         say(h.subKnow(amount(whole), money ? amount(part) : f(part)), two(whole, part)),
-        say(h.subPicture(f(whole), f(part)), picture),
-        bothKnown(say(h.subWhy(sum), picture)),
+        older
+          ? {
+              ...say(c.left(f(whole), f(part)), picture),
+              ...askEither(c.askLook, [c.whole, c.part], 1, c.wholeKnown(amount(whole))),
+            }
+          : say(h.subPicture(f(whole), f(part)), picture),
+        {
+          ...bothKnown(say(h.subWhy(sum), picture)),
+          ...ask(rng, c.askSum, `${f(whole)} − ${f(part)}`, [
+            [`${f(whole)} + ${f(part)}`, c.wentAway],
+            ...(older
+              ? [[`${f(part)} − ${f(whole)}`, c.startWhole(f(whole))] as [string, string]]
+              : []),
+          ]),
+        },
         say(h.subCheck(`${f(other)} + ${f(part)} = ${f(whole)}`), line(sum)),
         say(big || h.yoursBar),
       ],
@@ -181,10 +228,16 @@ export function howToStory(s: Setting): HowTo | null {
         // The child knows where it ends; the jump is what we look for. So no "?" at the end.
         say(h.upFrom(f(part), f(whole)), jumps(stops, 0, true)),
         ...jumpSteps,
-        say(
-          `${sizes.length > 1 ? h.jumpsMake(`${sizes.map(f).join(" + ")} = ${f(other)}`) : h.oneJump(f(other))} ${h.left(money ? `R${f(other)}` : f(other), money || other === 1)}`,
-          jumps(stops),
-        ),
+        {
+          ...point(
+            say(
+              `${sizes.length > 1 ? h.jumpsMake(`${sizes.map(f).join(" + ")} = ${f(other)}`) : h.oneJump(f(other))} ${h.left(money ? `R${f(other)}` : f(other), money || other === 1)}`,
+              jumps(stops),
+            ),
+            { on: "span", text: f(other) },
+          ),
+          ...seeIt(c.far, c.land, c.wasFirst(f(whole))),
+        },
         yoursLine,
       ],
     };
@@ -216,14 +269,41 @@ export function howToStory(s: Setting): HowTo | null {
       steps: [
         say(money ? h.penKnow(f(a), amount(b)) : h.timesKnow(f(a), amount(b)), two(a, b)),
         say(money ? h.penPicture(f(b)) : h.timesPicture(f(b)), rows),
-        say(h.timesWhy(f(b), again), rows),
-        ...(signs ? [say(h.timesSign(`${f(a)} × ${f(b)} = ${f(a * b)}`), rows)] : []),
+        {
+          ...point(say(h.timesWhy(f(b), again), rows), { on: "all", text: again }),
+          // 2 + 2 is right for 2 groups of 2, whatever the child was thinking.
+          ...(a === 2 && b === 2
+            ? {}
+            : ask(rng, c.askRows, Array.from({ length: a }, () => f(b)).join(" + "), [
+                [`${f(a)} + ${f(b)}`, (money ? c.countsPens : c.countsGroups)(f(a), amount(b))],
+              ])),
+        },
+        ...(signs
+          ? [
+              {
+                ...point(say(h.timesSign(`${f(a)} × ${f(b)} = ${f(a * b)}`), rows), {
+                  on: "all",
+                  text: `${f(a)} × ${f(b)} = ${f(a * b)}`,
+                }),
+                ...(older && !(a === 2 && b === 2)
+                  ? ask(rng, c.askSum, `${f(a)} × ${f(b)}`, [
+                      [`${f(a)} + ${f(b)}`, c.joinsOnce(f(a), f(b))],
+                    ])
+                  : {}),
+              },
+            ]
+          : []),
         say(money ? h.yoursPens : h.yoursTimes),
       ],
       another: [
         say(money ? h.penJumps(f(b), f(a)) : h.groupJumps(f(b), f(a)), jumps(stops, 0)),
         ...jumpAll(h, b, stops),
-        say(money ? h.penLanded(f(a * b)) : h.landedAll(f(a * b)), jumps(stops)),
+        {
+          ...point(say(money ? h.penLanded(f(a * b)) : h.landedAll(f(a * b)), jumps(stops)), {
+            on: "land",
+          }),
+          ...seeIt(c.land, c.jumps, (money ? c.isPens : c.isGroups)(f(a))),
+        },
         say(h.yoursJumps),
       ],
     };
@@ -264,20 +344,45 @@ export function howToStory(s: Setting): HowTo | null {
     steps: [
       say(h.shareKnow(amount(n), f(k), sharers), two(n, k)),
       deal(money ? h.moneyRound(f(k)) : h.shareRound(f(k), sharers), k),
-      deal(left ? h.shareUntil(f(r), f(left), left === 1) : h.shareAgain(f(r), f(n)), n),
-      deal(
-        left
-          ? h.shareLeft(
-              f(dealt),
-              signs ? `${f(r)}: ${f(dealt)} ÷ ${f(k)} = ${f(r)}` : f(r),
-              f(left),
-              sharers,
-              left === 1,
+      deal(left ? c.rounds(f(r), f(left), left === 1) : h.shareAgain(f(r), f(n)), n),
+      {
+        ...point(
+          deal(
+            left
+              ? h.shareLeft(f(dealt), f(r), f(left), sharers, left === 1)
+              : h.shareWhy(f(r), sharers),
+            n,
+          ),
+          { on: "each", text: f(r) },
+        ),
+        ...(left
+          ? askEither(
+              c.askMore(sharers.one),
+              [c.yes, c.no],
+              1,
+              c.tooFew(f(k), sharers.many, f(left)),
             )
-          : h.shareWhy(f(r), sharers),
-        n,
-      ),
-      ...(signs && !left ? [say(h.timesSign(sign), line(sign))] : []),
+          : ask(rng, (money ? c.askRand : c.askEach)(sharers.one), f(r), [
+              [f(k), c.isSharers(f(k), sharers.many)],
+              [f(n), c.isAll(money ? amount(n) : f(n))],
+            ])),
+      },
+      ...(signs && !left
+        ? [
+            {
+              ...say(h.timesSign(sign), line(sign)),
+              ...(older
+                ? ask(rng, c.askSum, `${f(n)} ÷ ${f(k)}`, [
+                    [`${f(n)} × ${f(k)}`, c.sharedOut],
+                    // 4 − 2 = 4 ÷ 2: then it is no mistake that can be seen.
+                    ...(n - k === r
+                      ? []
+                      : [[`${f(n)} − ${f(k)}`, c.onlyOnce(f(k), f(r))] as [string, string]]),
+                  ])
+                : {}),
+            },
+          ]
+        : []),
       say(h.shareCheck(back, left > 0), line(back)),
       say(left ? h.yoursLeft : h.yoursShare),
     ],
@@ -285,7 +390,10 @@ export function howToStory(s: Setting): HowTo | null {
       say((left ? h.shareNear : h.shareJumps)(f(k), f(n)), jumps(stops, 0, true)),
       ...jumpAll(h, k, stops, true),
       ...(left ? [say(h.shareStop(f(dealt), f(n), f(left), left === 1), jumps(stops))] : []),
-      say(h.countJumps(f(r), sharers), jumps(stops)),
+      {
+        ...point(say(h.countJumps(f(r), sharers), jumps(stops)), { on: "count" }),
+        ...seeIt(c.jumps, c.land, c.notAll(money ? amount(dealt) : f(dealt), sharers.one)),
+      },
       say(left ? h.yoursPast : h.yoursJumps),
     ],
   };

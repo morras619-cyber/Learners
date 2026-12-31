@@ -352,6 +352,35 @@ function tables the child says how far one jump is, or makes the jump, before a 
 of 1 m" is now said. The other kinds listed in this audit still have second ways with taps only, or with nothing to
 do: they are next, most used first (story sums, times tables, missing numbers, adding and subtracting).
 
+**Two measures in different units (26 December 2026, Grades 4 to 6).** Which is heavier, 2 kg 50 g or 1 980 g?
+
+- What a child may think now: 2 kg 50 g is 250 g, because the numbers stand side by side.
+- First way: the child opens each kg into 1 000 g, says how many grams that is, and compares digits.
+- Second way: a line with a mark at every kg. The child says where the amount lies, and which unit decides.
+- Independent check after it (a design, not built): "Write a mass in grams that lies between 3 kg 90 g and 3 kg 200 g."
+- Pages, looked up by the writer: CAPS Intermediate Phase Mathematics p. 79 and 169 (pages of the PDF file).
+
+**Flow diagrams (26 December 2026, Grades 4 to 7).** 5 goes into the box × 2, and then into − 4. What comes out?
+
+- What a child may think now: every box works with the first number; or the number that leaves the first box is the end.
+- First way: the child says what the box makes, which number goes into the second box, and what comes out. Then
+  back through the boxes as a check.
+- Second way: counters. The child does what the box says, then decides: if 1 more goes in, how many more come out?
+  After + 5 it is 1 more; after × 2 it is 2 more. So the child sees what a rule does to every number, not to one.
+- Independent check after it (a design, not built): "A box makes 12 of 4 and 15 of 5. What does the box say?"
+- Page, looked up by the writer: CAPS Intermediate Phase Mathematics p. 51 (page of the PDF file).
+
+**Story sums, made again (26 December 2026, Grades 1 to 6).** The child used to tap and read; now the child decides.
+
+- What a child may think now: "more" always means plus; the numbers go into the sum as they come; the last number
+  is the answer.
+- First way: the child sees the picture, then chooses the sum that fits the story. From Grade 4 also: do we look for
+  the whole or a part? With something left over: can each child get 1 more?
+- Second way: the number line, and then "Where do you see the answer?" It is where we landed (adding, groups), how
+  far we jumped (taking away) or how many jumps (sharing). The same line, but another answer for each kind of story.
+- Independent check after it (a design, not built): "Make up a story for 15 − 7. Now one for 15 ÷ 3."
+- Page: CAPS Intermediate Phase Mathematics p. 41 to 44 for number sentences; the CAPS specialist must still check it.
+
 **How long a lesson is.** Counted per way: each step, each tap and each question is one screen, over every kind
 with a draft lesson. A times-table example is now about as big as the child's own sum: 3 × 2 gets 2 × 5 (9 screens),
 not 4 × 10. Long runs of taps are cut short, and the rest follows by itself.

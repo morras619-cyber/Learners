@@ -498,7 +498,7 @@ export const whyAf: WhyMessages = {
       "Priemgetal: presies twee faktore, 1 en homself. Saamgestelde getal: meer as twee faktore.",
   },
   yours: {
-    both: "Nou joune. Watter een van die twee is dit? Sê hoekom.",
+    both: "Nou jy. Watter een van die twee is dit? Sê hoekom.",
     "+": "Nou jou som. Doen dieselfde stappe. Kontroleer: trek een getal af. Bly die ander een oor?",
     "−": "Nou jou som. Doen dieselfde stappe. Kontroleer: tel terug by. Kry jy die eerste getal?",
     "×": "Nou jou som. Doen dieselfde stappe. Kontroleer: rond die getalle af. Is jou antwoord naby?",

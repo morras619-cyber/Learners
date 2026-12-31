@@ -53,6 +53,8 @@ import { howToTimes } from "./times";
 import { howToCommon } from "./common";
 import { howToAddZero, howToLaws } from "./laws";
 import { howToUnitComma } from "./unit-comma";
+import { howToMoreMeasure } from "./measures";
+import { howToFlow } from "./flow";
 import { asHard, LESSONS } from "../why/like";
 import { deciding } from "./exchange";
 import { howToMultiply } from "./multiply";
@@ -138,6 +140,9 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "number-properties": howToLaws,
   "add-zero": howToAddZero,
   "convert-decimal-units": howToUnitComma,
+  // The ninth set: two measures in different units, and flow diagrams.
+  "compare-measures": howToMoreMeasure,
+  "flow-diagram": howToFlow,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
