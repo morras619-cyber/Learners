@@ -244,6 +244,16 @@ describe("written-question file checks", () => {
     });
     expect(writtenFileProblems(file([two])).join()).toMatch(/more than one word/);
   });
+  it("closed is for language structure or where spelling counts, never for content (#144)", () => {
+    const word = { accept: ["rain"], model: "rain" };
+    const closed = (spellingCounts: boolean) =>
+      q({
+        ...{ format: "type_word", closed: true, spellingCounts },
+        ...{ en: { ...q().en, ...word }, af: { ...q().af, ...word } },
+      });
+    expect(writtenFileProblems(file([closed(false)])).join()).toMatch(/closed is only for/);
+    expect(writtenFileProblems(file([closed(true)]))).toEqual([]);
+  });
   it("ids follow the objective, -W and a number", () => {
     expect(writtenFileProblems(file([q({ id: "NST-G6-T1-01-Q1" })])).join()).toMatch(
       /-W and a number/,

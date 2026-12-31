@@ -533,7 +533,7 @@ Reading passage: t4-graph (Graph (described in words): Rainfall in Durban).
 | Marking points         | 1. July                         |
 | Accepted typed answers | July                            |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## ENGFAL-G7-T4-04-02
 

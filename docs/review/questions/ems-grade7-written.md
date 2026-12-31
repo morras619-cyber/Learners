@@ -31,7 +31,7 @@ Note: Stage 48: written answers for practice tests only (Grades 4-7). Drafted by
 | Marking points         | 1. Writes “bartering” (barter)                                      | 1. Skryf “ruilhandel”                                                            |
 | Accepted typed answers | bartering; barter                                                   | ruilhandel; ruil                                                                 |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ### EMS-G7-T1-02-01-W2: Written answer, typed (the parent marks it with the memo), 2 marks
 
@@ -170,7 +170,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “capital”                                                                 | 1. Skryf “kapitaal”                                                                     |
 | Accepted typed answers | capital                                                                             | kapitaal                                                                                |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ### EMS-G7-T2-02-01-W3: Written answer, typed (the parent marks it with the memo), 2 marks
 

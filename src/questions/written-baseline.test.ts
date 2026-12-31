@@ -80,22 +80,32 @@ describe("the written questions, counted", () => {
 });
 
 describe("121 invented answers", () => {
-  it("are marked exactly as in the audit, but for the signs that can now be sent", () => {
+  it("are marked exactly as in the audit, but for the signs (B4) and unknown words (#144)", () => {
     const moved = cases.filter((c) => now(c).verdict !== c.then).map((c) => [c.n, now(c).verdict]);
     // 2% is right; R10 000 and a plus sign go to the parent (item B4 of the audit).
-    expect(moved).toEqual([
+    const signs = [75, 119, 120];
+    expect(moved.filter(([n]) => signs.includes(n as number))).toEqual([
       [75, "right"],
       [119, "parent"],
       [120, "parent"],
     ]);
+    // #144: an unknown word in a content question waits; it was 0 at once. Nothing became right.
+    const unknown = moved.filter(([n]) => !signs.includes(n as number));
+    expect(unknown.map(([n]) => n)).toEqual([
+      3, 4, 5, 7, 8, 12, 13, 14, 17, 18, 35, 38, 39, 41, 42, 43, 46, 47, 48, 49, 52, 56, 59, 60, 66,
+      70, 71, 72, 74,
+    ]);
+    for (const [n, verdict] of unknown) {
+      expect(verdict, String(n)).toBe("parent");
+      expect(cases.find((c) => c.n === n)!.then, String(n)).toBe("wrong");
+    }
   });
 
-  it("still holds the known faults, no more and no fewer (#144 waits for the founder)", () => {
+  it("still holds the known faults, no more and no fewer", () => {
     const wrongly = (fair: Case["fair"], verdict: string) =>
       cases.filter((c) => c.fair === fair && now(c).verdict === verdict).map((c) => c.n);
-    expect(wrongly("mark", "wrong")).toEqual([
-      3, 4, 7, 12, 18, 38, 46, 47, 48, 56, 59, 60, 70, 71, 72, 81, 96, 97,
-    ]);
+    // 18 before #144. These three are language questions, where only the listed words are right.
+    expect(wrongly("mark", "wrong")).toEqual([81, 96, 97]);
     expect(wrongly("no mark", "right")).toEqual([87, 105]);
   });
 

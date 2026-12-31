@@ -10,8 +10,9 @@
  *
  * The one rule: the code gives a mark by itself only when it is certain. A typed answer that
  * matches an accepted answer (after tidying capitals, spaces, quotes and a final full stop) is
- * right. A "closed" one-word question (only these words can be right, like the plural of "child")
- * marks anything else wrong. Everything else goes to the parent, with the memo: it is never
+ * right. A "closed" one-word question about language (only these words can be right, like the plural
+ * of "child") marks anything else wrong; no question about content or reading is closed, because an
+ * unknown word there may be the right one, spelled by ear (#144). Everything else goes to the parent, with the memo: it is never
  * guessed, and an answer the code does not recognise is never marked wrong by the code.
  *
  * Written questions are used ONLY in practice tests, Grades 4-7. They live in their own files
@@ -69,7 +70,10 @@ export const WrittenQuestionSchema = z
      * (parent pages are in English).
      */
     pointsEn: z.array(Text(200)).optional(),
-    /** type_word only: only the accepted words can be right, so anything else is wrong. */
+    /**
+     * type_word only: only the accepted words can be right, so anything else is wrong. For language
+     * structure, or where spelling counts; never for content (#144).
+     */
     closed: z.boolean().optional(),
     /**
      * type_word / type_short: does spelling count? True for language questions (spelling,
@@ -446,6 +450,9 @@ export function writtenFileProblems(
       p.push(`${q.id}: an Afrikaans language question needs pointsEn (for the parent)`);
     }
     if (own !== "af" && q.pointsEn) p.push(`${q.id}: pointsEn is for Afrikaans language subjects`);
+    // #144: "fotosinthesis" for photosynthesis waits for the parent; it is not 0 at once.
+    if (q.closed && !q.spellingCounts && !(own && /-T\d-04-/.test(q.objective)))
+      p.push(`${q.id}: closed is only for language structure, or where spelling counts`);
     for (const problem of writtenQuestionProblems(q, languages)) p.push(`${q.id}: ${problem}`);
   }
   return p;

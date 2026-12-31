@@ -1,4 +1,8 @@
-# An unknown word should wait for the parent, not get 0 (proposal, nothing built)
+# An unknown word should wait for the parent, not get 0 (approved 31 December 2026)
+
+**Built** on the branch `unknown-words-wait` as an interim safeguard (#144), for a later content version; not active
+anywhere yet. In the audit's 121 invented answers, right answers that got 0 went from 18 to 3 (all three are
+language questions). The app gives no mark it did not give before. The proposal as the founder read it:
 
 **Now.** In 57 one-word questions where spelling is not tested, the app gives 0 at once for any single word it does not know, unless it is exactly one letter out. "Fotosinthesis" gets 0. The school memos cited in our Stage 46 spec take no mark off for spelling in content questions.
 

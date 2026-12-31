@@ -43,7 +43,6 @@
         "points": ["Skryf “ruilhandel”"],
         "accept": ["ruilhandel", "ruil"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -365,7 +364,6 @@
         "points": ["Skryf “kapitaal”"],
         "accept": ["kapitaal"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {

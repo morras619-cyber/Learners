@@ -101,7 +101,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “Renaissance”                                                                               | 1. Skryf “Renaissance”                                                                                 |
 | Accepted typed answers | Renaissance                                                                                           | Renaissance                                                                                            |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## SSH-G6-T2-01-03
 
@@ -233,7 +233,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “Parliament”                                | 1. Skryf “Parlement”                                     |
 | Accepted typed answers | Parliament; legislature                               | Parlement; wetgewer                                      |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ### SSH-G6-T3-01-04-W2: Written answer, typed (the parent marks it with the memo), 2 marks
 

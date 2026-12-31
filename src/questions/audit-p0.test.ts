@@ -86,7 +86,6 @@ describe("curriculum audit P0: wrong marking stays fixed", () => {
 
   it("#7 Grade 7 Geography: 'watershed'/'waterskeiding' (a divide) is not accepted for a catchment", () => {
     const q = question("ssg/grade7-written.json", "SSG-G7-T4-01-07-W2");
-    expect(q.closed).toBe(true);
     expect(q.en!.accept).toEqual(["catchment", "catchments"]);
     expect(q.af!.accept).not.toContain("waterskeiding");
     expect(q.af!.accept).toContain("opvanggebied");

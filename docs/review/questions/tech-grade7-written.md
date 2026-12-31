@@ -57,7 +57,7 @@ Note: Stage 48: written answers for practice tests only (Grades 4-7). Drafted by
 | Marking points         | 1. Writes “fulcrum” (or pivot)                                          | 1. Skryf “steunpunt” (of spilpunt)                                       |
 | Accepted typed answers | fulcrum; pivot                                                          | steunpunt; spilpunt                                                      |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## TECH-G7-T1-02-03
 
@@ -78,7 +78,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “hydraulics” (hydraulic systems)                               | 1. Skryf “hidroulika” (hidrouliese stelsels)                                  |
 | Accepted typed answers | hydraulics; hydraulic                                                    | hidroulika; hidroulies; hidrouliese                                           |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ### TECH-G7-T1-02-03-W3: Written answer, typed (the parent marks it with the memo), 2 marks
 
@@ -173,7 +173,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “triangulation”                                                          | 1. Skryf “triangulasie”                                                                           |
 | Accepted typed answers | triangulation                                                                      | triangulasie; triangulering; driehoeksverspanning                                                 |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## TECH-G7-T2-03-02
 
@@ -284,7 +284,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “pulley”                                                             | 1. Skryf “katrol”                                                                            |
 | Accepted typed answers | pulley                                                                         | katrol                                                                                       |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## TECH-G7-T4-01-01
 

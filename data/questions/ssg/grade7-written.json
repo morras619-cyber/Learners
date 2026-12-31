@@ -43,7 +43,6 @@
         "points": ["Skryf “ewenaar”"],
         "accept": ["ewenaar"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -284,7 +283,6 @@
         "points": ["Skryf “lawa”"],
         "accept": ["lawa", "lava"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -350,7 +348,6 @@
         "points": ["Skryf “tsoenami”"],
         "accept": ["tsoenami", "tsunami"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -810,7 +807,6 @@
         "points": ["Skryf “opvanggebied”"],
         "accept": ["opvanggebied", "opvangsgebied"]
       },
-      "closed": true,
       "spellingCounts": false
     }
   ]

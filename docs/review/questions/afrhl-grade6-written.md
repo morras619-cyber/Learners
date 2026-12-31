@@ -535,7 +535,7 @@ Rules: the later marks count only if the first point is right.
 
 Marking points in English for the parent: 1. Writes “drup”
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## AFRHL-G6-T4-04-01
 

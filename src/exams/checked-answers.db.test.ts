@@ -46,7 +46,13 @@ const bank = new Map(
 );
 
 /** A test with exactly these written questions, as startPracticeTest stores it. */
-async function testOf(childId: string, keys: string[], language: "en" | "af" = "en") {
+async function testOf(
+  childId: string,
+  keys: string[],
+  language: "en" | "af" = "en",
+  /** Made before #144: an unknown word got 0 at once. The rule is kept in the test itself. */
+  before144 = false,
+) {
   const items = [];
   for (const key of keys) {
     const { q } = bank.get(key)!;
@@ -54,7 +60,8 @@ async function testOf(childId: string, keys: string[], language: "en" | "af" = "
       where: { authoredKey: key },
       select: { id: true, objective: { select: { id: true, topicId: true } } },
     });
-    const wk = writtenKey(q, language);
+    const rule = writtenKey(q, language);
+    const wk = before144 && q.format === "type_word" ? { ...rule, closed: true } : rule;
     items.push({
       questionId: row.id,
       objectiveId: row.objective.id,
@@ -99,10 +106,10 @@ const answer = async (childId: string, testId: string, answers: string[]) => {
       ok: true,
     });
 };
-/** Two questions of one topic: a closed word and a sentence answer. */
+/** Two questions of one topic: a word and a sentence answer. */
 function pair() {
   for (const [id, { q, subject }] of bank)
-    if (subject === "NST" && q.format === "type_word" && q.closed && !q.spellingCounts)
+    if (subject === "NST" && q.format === "type_word" && !q.spellingCounts)
       for (const [id2, b] of bank)
         if (b.q.format === "written" && b.q.objective.slice(0, 12) === q.objective.slice(0, 12))
           return [id, id2];
@@ -112,7 +119,7 @@ function pair() {
 describe("what waits is not counted", () => {
   it("one wrong word and one waiting sentence give no 'work on next'; checked, they do", async () => {
     const f = await family("a@example.com");
-    const testId = await testOf(f.childId, pair());
+    const testId = await testOf(f.childId, pair(), "en", true);
     await answer(f.childId, testId, ["zebra", "something about it"]);
     // The stored report alone would suggest the topic: this is what the door puts right.
     const raw = (await practiceTestReport(db, f.parentId, f.childId, testId))!;
@@ -136,9 +143,9 @@ describe("what waits is not counted", () => {
 
   it("the child is not told last time's marks while answers of last time wait", async () => {
     const f = await family("a@example.com");
-    const first = await testOf(f.childId, pair());
+    const first = await testOf(f.childId, pair(), "en", true);
     await answer(f.childId, first, ["zebra", "something"]);
-    const second = await testOf(f.childId, pair());
+    const second = await testOf(f.childId, pair(), "en", true);
     await answer(f.childId, second, ["zebra", "something"]);
     expect((await checkedTestResult(db, f.childId, second))!.previous).toBeNull();
     await checkTestAnswer(db, f.parentId, {
@@ -155,7 +162,7 @@ describe("what waits is not counted", () => {
 
 it("a practice exam names what waits in each section, never 0 out of 0 (review C5)", async () => {
   const f = await family("a@example.com");
-  const testId = await testOf(f.childId, pair());
+  const testId = await testOf(f.childId, pair(), "en", true);
   const { plan } = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
   const p = plan as unknown as Plan;
   p.items.forEach((item, i) => (item.section = i === 0 ? "a" : "b"));
@@ -180,6 +187,31 @@ it("a practice exam names what waits in each section, never 0 out of 0 (review C
     { title: "a", marksChecked: 1, waiting: 0 },
     { title: "b", marksChecked: 0, waiting: 1 },
   ]);
+});
+
+describe("an unknown word in a content question (#144)", () => {
+  const word = "NST-G6-T1-01-01-W1"; // the process in which plants make their own food
+
+  it("waits for the parent, who gives the mark; the child is not told it was wrong", async () => {
+    const f = await family("a@example.com");
+    const testId = await testOf(f.childId, [word]);
+    await answer(f.childId, testId, ["fotosinthesis"]);
+    const child = async () => (await checkedTestResult(db, f.childId, testId))!.answers[0];
+    expect(await child()).toMatchObject({ markedBy: "waiting", marksAwarded: null });
+    const report = (await checkedTestReport(db, f.parentId, f.childId, testId))!;
+    expect(report.test).toMatchObject({ marksChecked: 0, waitingCount: 1 });
+    expect(report.workOnNext).toEqual([]);
+    await checkTestAnswer(db, f.parentId, { childId: f.childId, testId, index: 0, ticked: [0] });
+    expect(await child()).toMatchObject({ correct: true, marksAwarded: 1 });
+  });
+
+  it("a test made before the change keeps the rule it was made with", async () => {
+    const f = await family("a@example.com");
+    const testId = await testOf(f.childId, [word], "en", true);
+    await answer(f.childId, testId, ["fotosinthesis"]);
+    const result = (await checkedTestResult(db, f.childId, testId))!;
+    expect(result.answers[0]).toMatchObject({ markedBy: "app", marksAwarded: 0 });
+  });
 });
 
 describe("the slip note", () => {

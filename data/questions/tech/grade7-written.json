@@ -105,7 +105,6 @@
         "points": ["Skryf “steunpunt” (of spilpunt)"],
         "accept": ["steunpunt", "spilpunt"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -147,7 +146,6 @@
         "points": ["Skryf “hidroulika” (hidrouliese stelsels)"],
         "accept": ["hidroulika", "hidroulies", "hidrouliese"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -351,7 +349,6 @@
         "points": ["Skryf “triangulasie”"],
         "accept": ["triangulasie", "triangulering", "driehoeksverspanning"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -605,7 +602,6 @@
         "points": ["Skryf “katrol”"],
         "accept": ["katrol"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {

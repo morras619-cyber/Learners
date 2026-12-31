@@ -29,7 +29,7 @@ Note: Stage 48: written answers for practice tests only (Grades 4-7). Drafted by
 | Marking points         | 1. Writes “hydrosphere”                                           | 1. Skryf “hidrosfeer”                                           |
 | Accepted typed answers | hydrosphere                                                       | hidrosfeer                                                      |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T1-01-04
 
@@ -50,7 +50,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “respiration”                                            | 1. Skryf “respirasie”                                                    |
 | Accepted typed answers | respiration                                                        | respirasie                                                               |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T1-01-06
 
@@ -83,7 +83,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “vertebrates”                       | 1. Skryf “gewerweldes”                           |
 | Accepted typed answers | vertebrates; vertebrate                       | gewerweldes; gewerwelde; werweldiere; werweldier |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T1-02-08
 
@@ -116,7 +116,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “molluscs” (Mollusca)                      | 1. Skryf “weekdiere” (Mollusca)                 |
 | Accepted typed answers | molluscs; mollusc; mollusca; mollusks; mollusk       | weekdiere; weekdier; mollusca                   |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T1-02-14
 
@@ -167,7 +167,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “pollination”                                              | 1. Skryf “bestuiwing”                                                      |
 | Accepted typed answers | pollination                                                          | bestuiwing                                                                 |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T1-03-07
 
@@ -200,7 +200,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “fertilisation”                                             | 1. Skryf “bevrugting”                                                  |
 | Accepted typed answers | fertilisation; fertilization                                          | bevrugting                                                             |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T1-03-12
 
@@ -223,7 +223,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “variation”                                                      | 1. Skryf “variasie”                                                   |
 | Accepted typed answers | variation                                                                  | variasie                                                              |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T1-04-05
 
@@ -269,7 +269,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “Fe” (capital F, small e)   | 1. Skryf “Fe” (hoofletter F, klein e)  |
 | Accepted typed answers | Fe                                    | Fe                                     |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong; capital letters count.
+Rules: spelling slips go to the parent; capital letters count.
 
 ## NS-G7-T2-01-05
 
@@ -322,7 +322,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong;
 | Marking points         | 1. Writes “distillation”                                 | 1. Skryf “distillasie”                                |
 | Accepted typed answers | distillation; distilling                                 | distillasie; distilleer                               |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ### NS-G7-T2-03-04-W2: Written answer, typed (the parent marks it with the memo), 2 marks
 
@@ -408,7 +408,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “kinetic”                                                        | 1. Skryf “kinetiese”                                                                 |
 | Accepted typed answers | kinetic                                                                    | kinetiese; kineties                                                                  |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T3-02-05
 
@@ -536,7 +536,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “gravity”                                       | 1. Skryf “swaartekrag”                                  |
 | Accepted typed answers | gravity                                                   | swaartekrag; gravitasie                                 |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NS-G7-T4-02-08
 
