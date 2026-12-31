@@ -184,9 +184,9 @@ describe("next to the questions children get", () => {
     const of = (l: string) => [...new Set(sides(l).map(({ ask }) => ask!.ask))];
     expect(of("Wat is die meervoud van 'lid'?")).toEqual(["vowel"]);
     expect(of("Wat is die verkleinwoord van 'raam'?")).toEqual(["pie"]);
-    expect(of('Lwazi asked, "Is the shop open?" Which is the reported speech?')).toEqual([
-      "yes-no",
-    ]);
+    expect(of('Lwazi asked, "Is the shop open?" Which is the indirect (reported) speech?')).toEqual(
+      ["yes-no"],
+    );
     expect(of("'Zodwa your shoe is loose.' Where does the comma go?")).toEqual(["call"]);
   });
 });

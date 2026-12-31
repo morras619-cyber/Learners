@@ -310,7 +310,7 @@ const told: WordLesson[] = [
   {
     kind: "told",
     band: "4-7",
-    prompt: 'Lwazi asked, "Where is my hat?" Which is the reported speech?',
+    prompt: 'Lwazi asked, "Where is my hat?" Which is the indirect (reported) speech?',
     when: asks("question-word"),
     steps: [
       tell(
@@ -346,7 +346,7 @@ const told: WordLesson[] = [
   {
     kind: "told",
     band: "4-7",
-    prompt: 'Lwazi asked, "Is the shop open?" Which is the reported speech?',
+    prompt: 'Lwazi asked, "Is the shop open?" Which is the indirect (reported) speech?',
     when: asks("yes-no"),
     steps: [
       tell(
@@ -372,7 +372,7 @@ const told: WordLesson[] = [
   {
     kind: "told",
     band: "4-7",
-    prompt: 'The guard said, "Close the gate." Which is the reported speech?',
+    prompt: 'The guard said, "Close the gate." Which is the indirect (reported) speech?',
     when: asks("order"),
     steps: [
       tell(

@@ -1760,3 +1760,15 @@ they are next relied on.
   15452cb7330e52190f483271322efc356f22c8a5399a3dc8fb93cc415e2a6899. Please proceed through the normal protected integration and
   deployment process … Production remains untouched."
 - Not authorised: steps 5 and 6 on any hosted database, the native parent area, production.
+
+### FD-0120 · Independent development while the founder is away
+
+- Date: 31 December 2026 · Category: way of working; priorities · Status: Approved
+- Source: the founder in the development chat; #67, comment 8262126167.
+- Decision (exact, in part): "I want substantive development to continue independently, with Claude and ChatGPT coordinating
+  directly through GitHub. … Continue the next eligible task when another is blocked. Consolidate founder decisions into clear
+  approval requests."
+- Order of work: 1 exam preparation steps 1 to 6; 2 teaching that fits the exact difficulty; 3 Afrikaans and English; 4 teaching
+  in the other subjects; 5 assessment quality, with ChatGPT's marking work; 6 the complete product, web and phone.
+- Not authorised: "new expenditure, production deployment, hosted database migrations, new content-version activation, changes
+  to frozen educational thresholds, real-child participation or the collection of additional personal information."

@@ -168,7 +168,11 @@ const adverbKind: WordLesson = {
     keep("Lwazi fluister saggies.", "Watter vraag beantwoord 'saggies'?", [
       card("Hoe fluister hy?", true, "Saggies. Dit is die manier waarop hy dit doen: die wyse."),
       card("Waar fluister hy?", false, "'Saggies' is nie 'n plek nie. 'Binne' is een."),
-      card("Wanneer fluister hy?", false, "'Saggies' sê nie die tyd nie. 'Later' sou."),
+      card(
+        "Wanneer fluister hy?",
+        false,
+        "'Saggies' sê nie wanneer dit gebeur nie. 'Later' sê dit wel.",
+      ),
     ]),
     tell(
       "Verander die bywoord, en die vraag verander ook.",
@@ -182,10 +186,10 @@ const adverbKind: WordLesson = {
 const abstractNoun: WordLesson = {
   kind: "abstract-noun",
   band: "4-7",
-  prompt: "Watter een is 'n abstrakte naamwoord: 'woede', 'hamer' of 'woedend'?",
+  prompt: "Watter een is 'n abstrakte selfstandige naamwoord: 'woede', 'hamer' of 'woedend'?",
   steps: [
     tell(
-      "'n Naamwoord noem iets. Dink aan 'n baie groot boks. Kan hierdie ding daarin?",
+      "'n Selfstandige naamwoord noem iets. Dink aan 'n baie groot boks. Kan hierdie ding daarin?",
       "Dit kan daarin → konkreet",
       "Dit kan nooit daarin nie → abstrak",
     ),
@@ -198,7 +202,7 @@ const abstractNoun: WordLesson = {
         "Jy kan dit nie vashou nie, maar dit is nie 'n naam nie. Dit beskryf iemand.",
       ),
     ]),
-    tryOut("Hoe weet jy dat 'woede' 'n naamwoord is?", [
+    tryOut("Hoe weet jy dat 'woede' 'n selfstandige naamwoord is?", [
       card("Ek kan 'sy woede' sê.", true, "Dit werk ná 'sy' of 'die': dit is die naam van iets."),
       card(
         "Dit gaan oor 'n gevoel.",
@@ -220,9 +224,9 @@ const helperVerb: WordLesson[] = [
         "Twee werkwoorde werk hier saam. Een noem die aksie. Die ander een help net.",
         "Lwazi [kan] die bal [skop].",
       ),
-      keep("Lwazi kan die bal skop.", "Speel dit uit. Watter woord doen jy?", [
-        card("skop", true, "Jy kan dit uitspeel. Dit noem die aksie: die hoofwerkwoord."),
-        card("kan", false, "Hoe speel jy 'kan' uit? Dit help net vir 'skop': 'n hulpwerkwoord."),
+      keep("Lwazi kan die bal skop.", "Beeld dit uit. Watter woord doen jy?", [
+        card("skop", true, "Jy kan dit uitbeeld. Dit noem die aksie: die hoofwerkwoord."),
+        card("kan", false, "Hoe beeld jy 'kan' uit? Dit help net vir 'skop': 'n hulpwerkwoord."),
         card("bal", false, "Dit is 'n ding, nie iets wat jy doen nie."),
       ]),
       tell(
@@ -231,7 +235,7 @@ const helperVerb: WordLesson[] = [
         "Hy [het] die bal geskop.",
         "Die bal [word] geskop.",
       ),
-      tell("Nou jy. Watter woord noem die aksie? Die ander werkwoord is die helper."),
+      tell("Nou jy. Watter woord noem die aksie? Die ander werkwoord is die hulpwerkwoord."),
     ],
   },
   {
@@ -244,7 +248,7 @@ const helperVerb: WordLesson[] = [
         "Hier doen niemand iets nie. Een woord koppel net die blom aan hoe dit is.",
         "die blom — [ruik] — soet",
       ),
-      keep("Die blom ruik soet.", "Ruil een woord met 'is'. Waar maak die sin nog sin?", [
+      keep("Die blom ruik soet.", "Vervang een woord met 'is'. Waar maak die sin nog sin?", [
         card(
           "Die blom is soet.",
           true,
@@ -301,7 +305,7 @@ const told: WordLesson[] = [
         "waar sy hoed [is]",
         "'n punt, nie 'n vraagteken nie",
       ),
-      tell("Nou jy. Ná die vraagwoord kom eers wie of wat. Die werkwoord wag tot die einde."),
+      tell("Nou jy. Ná die vraagwoord kom eers wie of wat. Al die werkwoorde wag tot die einde."),
     ],
   },
   {
@@ -331,7 +335,7 @@ const told: WordLesson[] = [
           "'Dat' pas by iets wat iemand sê. By 'n ja-of-nee-vraag kom 'of'.",
         ),
       ]),
-      tell("Nou jy. Begin met 'of'. Wie is 'ek' of 'jy'? Sit dan die werkwoord agter."),
+      tell("Nou jy. Begin met 'of'. Wie is 'ek' of 'jy'? Sit dan al die werkwoorde aan die einde."),
     ],
   },
   {
@@ -414,7 +418,7 @@ const pluralForm: WordLesson[] = [
         card(
           "boe",
           false,
-          "Die g is weg, maar nou lees jy 'boe', soos 'n koei maak. Dit kort 'n teken.",
+          "Die g is weg, maar 'boe' is net een lettergreep, met 'n oe-klank. Dit kort 'n teken.",
         ),
       ]),
       tell(
@@ -459,13 +463,17 @@ const pluralForm: WordLesson[] = [
       ]),
       tryOut("Nou 'n woord op a. Sê hardop: SKE-ma. Watter een is reg?", [
         card("skemas", true, "Jy sê SKE harder as ma. Dan kry die woord net 'n s."),
-        card("skema's", false, "Die teken kom net as jy die a self die hardste sê, soos in ma's."),
+        card(
+          "skema's",
+          false,
+          "Die teken kom net as jy die a self die hardste sê, soos in die kort woord ma's.",
+        ),
       ]),
       tell(
         "So onthou jy dit.",
         "o, i, u → [']s",
         "a, sag gesê → s",
-        "a, hard gesê → [']s, soos ma's",
+        "a, hard gesê → [']s, soos die kort woord ma's",
       ),
     ],
     "Nou jy. Wat is die laaste letter? Is dit 'n a, watter deel sê jy die hardste?",
@@ -474,7 +482,7 @@ const pluralForm: WordLesson[] = [
     "tail",
     "Wat is die meervoud van 'emmer'?",
     tell(
-      "Klap die woord. Is dit een klap? Of eindig dit sag, op el, em, en of er?",
+      "Klap die woord. Is dit een klap? Of eindig dit sag, op -el, -em, -en of -er?",
       "stoel = 1 klap",
       "em-mer = 2 klappe, sagte einde",
     ),
@@ -524,7 +532,7 @@ const small = (
   prompt: `Wat is die verkleinwoord van '${word}'?`,
   when: asks(side),
   steps: [
-    tell("Die laaste klank besluit. Sê die woord stadig en luister na die einde.", ...look),
+    tell("Die einde van die woord besluit. Sê dit stadig. Is die klank kort of lank?", ...look),
     tryOut(`'n Klein ${word} is 'n ...`, cards),
     tell(end),
   ],
@@ -566,13 +574,13 @@ const smallForm: WordLesson[] = [
   small(
     "tjie",
     "lepel",
-    ["lep[el]", "Sagte einde op el, en of er: tjie"],
+    ["lep[el]", "Sagte einde op -el, -en of -er: tjie"],
     [
       card("lepeltjie", true, "Le-pel eindig sag. Dan kom net 'tjie' by."),
       card("lepelletjie", false, "'Etjie' kom ná 'n kort klank wat jy hard sê, soos in 'kam'."),
       card("lepelkie", false, "Sê dit hardop. Ná die l hoor jy 'n t, nie 'n k nie."),
     ],
-    "Nou jy. Eindig jou woord sag? Sê dit met 'tjie' en luister.",
+    "Nou jy. Eindig jou woord sag, of is die klank lank? Dan kom net 'tjie' by.",
   ),
   small(
     "long",
@@ -592,18 +600,22 @@ const smallForm: WordLesson[] = [
     when: asks("all"),
     steps: [
       tell(
-        "Die einde van die woord besluit. Kyk na die laaste klank.",
+        "Kyk na die laaste klank. Luister ook: is die klank net voor dit kort of lank?",
         "per[d] → perdjie",
         "raa[m] → raampie",
         "ka[m] → kammetjie",
-        "le[pel] → lepeltjie",
+        "lep[el] → lepeltjie",
       ),
       tryOut("Nou 'blok'. 'n Klein blok is 'n ...", [
         card("blokkie", true, "Ná k, p, f, g of s kom net 'ie'. Die k verdubbel ná die kort o."),
         card("blokjie", false, "'Jie' kom ná d of t. Hier is die laaste klank 'n k."),
-        card("bloketjie", false, "'Etjie' kom ná l, m, n, r of ng, nie ná k nie."),
+        card(
+          "bloketjie",
+          false,
+          "'Etjie' kom ná 'n kort klank en dan l, m, n, r of ng, nie ná k nie.",
+        ),
       ]),
-      tell("Nou jy. Sê elke woord stadig. Watter klank hoor jy heel laaste?"),
+      tell("Nou jy. Watter klank hoor jy laaste? Is die klank voor dit kort of lank?"),
     ],
   },
 ];
@@ -705,7 +717,7 @@ const wordOrder: WordLesson[] = [
         card("Kook Pa kos.", false, "Die volgorde is reg. Maar 'n vraag eindig met 'n vraagteken."),
       ]),
       tell(
-        "Is daar 'n helper soos 'sal' of 'kan'? Dan spring net die helper voor.",
+        "Is daar 'n helper soos 'het' of 'sal'? Dan spring net die helper voor.",
         "Pa [sal] kos kook.",
         "[Sal] Pa kos kook?",
       ),

@@ -2311,7 +2311,7 @@ The gap is shown as `___`.
 | Option b                             | fotos                                                                                             |
 | Option c                             | foto                                                                                              |
 | Answer                               | foto's                                                                                            |
-| Hint                                 | Hoe skryf ons die meervoud van woorde wat op 'n lang klinker eindig?                              |
+| Hint                                 | Foto eindig op 'n o. Wat kom tussen die o en die s?                                               |
 | Why (after answering)                | Foto's: die meervoud van foto kry 'n afkappingsteken.                                             |
 | Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 | Mix-up if c: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
@@ -2336,17 +2336,17 @@ The gap is shown as `___`.
 
 ### AFRFAL-G4-T2-04-01-Q6v2: Word bank
 
-|                                      | Afrikaans                                                                                         |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question                             | Die twee ___ sit op die stoep en gesels.                                                          |
-| Option a ✔                           | oumas                                                                                             |
-| Option b                             | oumaë                                                                                             |
-| Option c                             | ouma's                                                                                            |
-| Answer                               | oumas                                                                                             |
-| Hint                                 | Sê 'ouma' hardop. Watter deel sê jy die hardste: ou of ma?                                        |
-| Why (after answering)                | Ons sê OU-ma: die laaste a is nie die harde deel nie. Dan kry die woord net 'n s: oumas.          |
-| Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
-| Mix-up if c: APOSTROPHE_MISSED       | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. foto's, 'n).                         |
+|                                      | Afrikaans                                                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Question                             | Die twee ___ sit op die stoep en gesels.                                                                   |
+| Option a ✔                           | oumas                                                                                                      |
+| Option b                             | oumaë                                                                                                      |
+| Option c                             | ouma's                                                                                                     |
+| Answer                               | oumas                                                                                                      |
+| Hint                                 | Sê 'ouma' hardop. Watter deel sê jy die hardste: ou of ma?                                                 |
+| Why (after answering)                | Ons sê OU-ma: die laaste a is nie die harde deel nie. Dan kry die woord net 'n s: oumas.                   |
+| Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie).          |
+| Mix-up if c: APOSTROPHE_MISSED       | Vergeet die afkappingsteken, sit dit op 'n ander plek, of sit dit waar dit nie hoort nie (bv. foto's, 'n). |
 
 The gap is shown as `___`.
 
@@ -2497,8 +2497,8 @@ The gap is shown as `___`.
 | Answer                         | 'n                                                                                                              |
 | Hint                           | Dink aan die woord 'een' wat korter geskryf word. Watter teken wys dat letters weggelaat is, en waar staan dit? |
 | Why (after answering)          | Ons skryf 'n: die afkappingsteken kom voor die n. Dit wys dat letters weggelaat is (van 'een').                 |
-| Mix-up if b: APOSTROPHE_MISSED | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. foto's, 'n).                                       |
-| Mix-up if c: APOSTROPHE_MISSED | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. foto's, 'n).                                       |
+| Mix-up if b: APOSTROPHE_MISSED | Vergeet die afkappingsteken, sit dit op 'n ander plek, of sit dit waar dit nie hoort nie (bv. foto's, 'n).      |
+| Mix-up if c: APOSTROPHE_MISSED | Vergeet die afkappingsteken, sit dit op 'n ander plek, of sit dit waar dit nie hoort nie (bv. foto's, 'n).      |
 
 The gap is shown as `___`.
 

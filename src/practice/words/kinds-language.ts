@@ -9,6 +9,7 @@
  */
 import type { Ask } from "./kinds";
 import { GRAMMAR_KINDS, grammarAsk, grammarGap } from "./kinds-grammar";
+import { READING_KINDS, readingAsk } from "./kinds-reading";
 
 export const LANGUAGE_KINDS = [
   "figure",
@@ -38,6 +39,7 @@ export const LANGUAGE_KINDS = [
   "quotes",
   "negative",
   ...GRAMMAR_KINDS,
+  ...READING_KINDS,
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };
@@ -436,7 +438,10 @@ function byTerm(q: Ask): LanguageAsk | null {
 export function languageAsk(q: Ask): LanguageAsk | null {
   if (q.grade < 4 || q.options.some((x) => x.length > 160)) return null;
   if (q.format === "word_bank") return gapWords(q) ?? grammarGap(q);
-  return byTerm(q) ?? grammarAsk(q, parts(q.prompt).bare);
+  const known = byTerm(q) ?? grammarAsk(q, parts(q.prompt).bare);
+  if (known) return known;
+  const skill = readingAsk(q);
+  return skill && { kind: skill, ask: "text" };
 }
 export const languageKind = (q: Ask): LanguageKind | null => languageAsk(q)?.kind ?? null;
 /** For `when` in a lesson. */

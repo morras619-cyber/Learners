@@ -186,7 +186,7 @@
       "af": "Verwar die skryftekens (deelteken, kappie, akkent) of sit dit op 'n ander letter as waar dit hoort."
     },
     "APOSTROPHE_MISSED": {
-      "af": "Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. foto's, 'n)."
+      "af": "Vergeet die afkappingsteken, sit dit op 'n ander plek, of sit dit waar dit nie hoort nie (bv. foto's, 'n)."
     },
     "CAPITAL_MIXED": {
       "af": "Vergeet 'n hoofletter aan die begin van 'n sin of by 'n naam (mense, plekke, dae, maande), of sit een waar dit nie hoort nie."
@@ -2812,7 +2812,7 @@
           "b": "fotos",
           "c": "foto"
         },
-        "hint": "Hoe skryf ons die meervoud van woorde wat op 'n lang klinker eindig?",
+        "hint": "Foto eindig op 'n o. Wat kom tussen die o en die s?",
         "why": "Foto's: die meervoud van foto kry 'n afkappingsteken."
       },
       "answer": "a",
