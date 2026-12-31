@@ -151,7 +151,7 @@ const WITH_LESSON = ['"Show me first"', "the planner's help", ...ALWAYS];
 const OPEN: Record<string, string[]> = {
   "AFRFAL-G7-T1-02-01-Q6": ALWAYS,
   "AFRFAL-G7-T3-02-01-Q7": WITH_LESSON,
-  "AFRFAL-G7-T3-02-02-Q8": ALWAYS,
+  "AFRFAL-G7-T3-02-02-Q8": WITH_LESSON,
   "AFRHL-G4-T1-04-03-Q3": WITH_LESSON,
   "AFRHL-G7-T2-04-04-Q4": WITH_LESSON,
 };
