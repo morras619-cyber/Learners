@@ -1,5 +1,5 @@
 {
-  "asOf": "751ede5",
+  "asOf": "3d5c1ff",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -15,8 +15,8 @@
       "integration": "changed"
     },
     "e2e/children.spec.ts": {
-      "commit": "7e1a610",
-      "date": "2026-12-26",
+      "commit": "3d5c1ff",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
@@ -51,8 +51,8 @@
       "integration": "changed"
     },
     "e2e/le-parent.spec.ts": {
-      "commit": "7e1a610",
-      "date": "2026-12-26",
+      "commit": "7511222",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
