@@ -1733,3 +1733,14 @@ they are next relied on.
   E4 and E5: parts of a topic, and prescribed books, prepared as a proposal only
   ([exam scope and prescribed works](../proposals/exam-scope-and-prescribed-works.md)).
 - Not authorised: the database changes of E4 and E5, the native parent area, production.
+
+### FD-0119 · Exam preparation steps 1 to 4: approved for the shared preview
+
+- Date: 31 December 2026 · Category: release to the shared preview; content version · Status: Approved
+- Source: the founder in the development chat. Independent review: #176, 31 December 2026, 18:16 UTC (accepted for the protected
+  synthetic preview). FD-0118 (local work on steps 5 and 6) is recorded with that work, on its own branch.
+- Decision (exact, in part): "I approve Intelligent Exam Preparation steps 1–4 for deployment to our shared preview. Approved
+  commit: c47f0b007ef6efb5406ed382d587246dcedb7db4. Approved content version:
+  15452cb7330e52190f483271322efc356f22c8a5399a3dc8fb93cc415e2a6899. Please proceed through the normal protected integration and
+  deployment process … Production remains untouched."
+- Not authorised: steps 5 and 6 on any hosted database, the native parent area, production.
