@@ -165,7 +165,7 @@ export function budgetLesson(lang: Lang, o: BudgetOptions): SubjectLesson {
             reply: c.id === o.bar.extra[0] ? "" : t.blocksNo(c.name),
           })),
         },
-        say: t.blocksYes,
+        say: t.blocksYes(rand(o.bar.income)),
         after: bar(),
         note: { always: t.madeUp },
       },

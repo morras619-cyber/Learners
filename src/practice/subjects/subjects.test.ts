@@ -83,7 +83,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(127);
+    expect(seen.length).toBe(124);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -107,6 +107,48 @@ describe("the list of questions", () => {
         for (const l of lessons)
           for (const t of stepsOf(l).flatMap(said))
             expect(plain(t).includes(plain(r)), `${name}: ${t}`).toBe(false);
+      }
+  });
+});
+
+describe("what the review of 31 December 2026 found", () => {
+  const of = (id: string) => made.filter((x) => x.q.id === id);
+  it("a lesson about halfway or opposite directions never says the asked pair", () => {
+    const asked: [string, string[], RegExp][] = [
+      ["SSG-G5-T1-01-02-Q3", ["north-east", "noordoos"], /halfway|halfpad/],
+      ["SSG-G4-T2-01-05-Q5", ["west", "wes"], /opposite|teenoorgestelde/],
+    ];
+    for (const [id, right, about] of asked) {
+      expect(of(id).length).toBe(2);
+      for (const { name, lessons } of of(id)) {
+        expect(lessons.length, name).toBeGreaterThan(1);
+        for (const t of lessons.flatMap((l) => stepsOf(l).flatMap(said)))
+          if (about.test(t))
+            for (const r of right) expect(plain(t).includes(` ${r} `), `${name}: ${t}`).toBe(false);
+      }
+    }
+  });
+  it("says producer in Grade 6 and not yet in Grade 5", () => {
+    let six = 0;
+    for (const { q, name, lessons } of made)
+      for (const l of lessons.filter((x) => x.kind === "food")) {
+        const says = /producer|produseerder/.test(stepsOf(l).flatMap(said).join(" "));
+        expect(says, name).toBe(q.grade >= 6);
+        if (says) six++;
+      }
+    expect(six).toBeGreaterThan(0);
+  });
+  it("a lever that helps and one that does not are both worked out as load ÷ effort", () => {
+    for (const { name, lessons } of of("TECH-G7-T1-02-01-Q5"))
+      for (const l of lessons) {
+        const sums = [
+          ...l.steps
+            .map((x) => x.say ?? "")
+            .join(" ")
+            .matchAll(/(\d+) ÷ (\d+)/g),
+        ];
+        const sizes = sums.map((x) => Number(x[1]) / Number(x[2]));
+        expect(sizes.some((n) => n > 1) && sizes.some((n) => n < 1), name).toBe(true);
       }
   });
 });
@@ -909,9 +951,9 @@ describe("levers", () => {
       const x = lever(s.after);
       const lifted = endsOf(x).load < endsOf(x).effort;
       if (s.do?.kind !== "guess") throw new Error("guess");
-      const says = lang === "en" ? /: It (lifts|stays down)/ : /: Dit (lig op|bly onder)/;
+      const says = lang === "en" ? /: it (lifts|stays down)/ : /: dit (gaan op|bly onder)/;
       for (const [i, o] of s.do.options.entries()) {
-        expect(says.exec(o.reply)![1]).toMatch(lifted ? /lifts|lig op/ : /stays down|bly onder/);
+        expect(says.exec(o.reply)![1]).toMatch(lifted ? /lifts|gaan op/ : /stays down|bly onder/);
         expect(/^(You guessed it|Jy het reg geraai)/.test(o.reply)).toBe((i === 0) === lifted);
       }
       // "The short side" of the effort is the short one.

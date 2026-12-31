@@ -406,7 +406,7 @@ export function subjectLessons(q: Ask): SubjectLesson[] {
       case "lever":
         return LEVERS.map((x) => leverLesson(lang, x));
       case "food":
-        return FOODS.map((x) => foodLesson(lang, x));
+        return FOODS.map((x) => foodLesson(lang, { ...x, producer: q.grade >= 6 }));
       case "leverClass":
         return [leverClassLesson(lang, use.own)];
     }

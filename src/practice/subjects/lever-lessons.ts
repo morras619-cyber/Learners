@@ -49,6 +49,7 @@ export function leverLesson(lang: Lang, o: LeverOptions): SubjectLesson {
   const first = lever({ pivot: START });
   const rose = tiltOf({ ...first, tried: true }) === "up";
   const why = rose ? w.up : w.down;
+  const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
   const ratio = o.load / effort;
   const big = needed(o.light, FAR, PLANK - FAR);
   const turned = (n: number) => lever({ load: o.light, effort: n, pivot: FAR });
@@ -75,7 +76,7 @@ export function leverLesson(lang: Lang, o: LeverOptions): SubjectLesson {
             { text: w.stays, reply: rose ? w.look(why) : w.guessed(why) },
           ],
         },
-        say: why,
+        say: cap(why),
         after: lever({ pivot: START, tried: true }),
         note: { always: w.model },
       },
@@ -105,7 +106,7 @@ export function leverLesson(lang: Lang, o: LeverOptions): SubjectLesson {
           ],
           o.turns[0],
         ),
-        say: w.divided(`${o.load} ÷ ${effort} = ${ratio}`, ratio),
+        say: w.divided(`${o.load} ÷ ${effort} = ${ratio}`),
         after: lever({ pivot: NEAR, tried: true }),
       },
       {
@@ -119,7 +120,7 @@ export function leverLesson(lang: Lang, o: LeverOptions): SubjectLesson {
           ],
           o.turns[1],
         ),
-        say: w.turnYes,
+        say: w.turnYes(`${o.light} ÷ ${big}`),
         after: { ...turned(big), tried: true },
       },
       {

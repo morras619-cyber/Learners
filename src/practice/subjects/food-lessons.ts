@@ -18,6 +18,8 @@ export type FoodOptions = {
   table: number[];
   ownTable: number[];
   turns: number[];
+  /** The word "producer" comes in Grade 6 (2026 ATP); Grade 5 only says that a plant makes food. */
+  producer?: boolean;
 };
 
 export function foodLesson(lang: Lang, o: FoodOptions): SubjectLesson {
@@ -75,7 +77,11 @@ export function foodLesson(lang: Lang, o: FoodOptions): SubjectLesson {
     steps: [
       {
         ask: w.build,
-        ...build(chain, o.table, (_, i) => [w.first(a), w.next(b, a), w.full(c, b)][i]),
+        ...build(
+          chain,
+          o.table,
+          (_, i) => [w.first(a, !!o.producer), w.next(b, a), w.full(c, b)][i],
+        ),
       },
       {
         ask: w.gets(c, b),

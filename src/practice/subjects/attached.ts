@@ -135,6 +135,7 @@ export const ATTACHED: Record<string, Attached> = {
   "SSG-G4-T2-01-05-Q5": {
     kind: "compass",
     noAnother: true,
+    opposite: true,
     read: { en: "8cb3acd4", af: "bec843af" },
   },
   "SSG-G4-T2-01-05-Q6": { kind: "compass", read: { en: "9421bbf8", af: "d1e9dfd5" } },
@@ -217,6 +218,8 @@ export const ATTACHED: Record<string, Attached> = {
   "TECH-G7-T1-02-01-Q6": { kind: "lever", read: { en: "d583533e", af: "4fec8420" } },
   "TECH-G7-T3-04-01-Q3": { kind: "lever", read: { en: "b5c58c39", af: "d6f6b895" } },
   // Technology: what is in the middle of a tool.
+  // Not on Q3 and Q7 of the second objective: they say what is in the middle, and the lesson says which
+  // class that is. Not on Q2: it asks for mechanical advantage, which this lesson does not work out.
   "TECH-G7-T1-02-01-Q7": {
     kind: "leverClass",
     own: "broom",
@@ -227,16 +230,6 @@ export const ATTACHED: Record<string, Attached> = {
     own: "broom",
     read: { en: "21151fa4", af: "0da3be3b" },
   },
-  "TECH-G7-T1-02-02-Q2": {
-    kind: "leverClass",
-    own: "suitcase",
-    read: { en: "73491996", af: "1b797066" },
-  },
-  "TECH-G7-T1-02-02-Q3": {
-    kind: "leverClass",
-    own: "broom",
-    read: { en: "9253a05b", af: "53757b0f" },
-  },
   "TECH-G7-T1-02-02-Q4": {
     kind: "leverClass",
     own: "broom",
@@ -246,11 +239,6 @@ export const ATTACHED: Record<string, Attached> = {
     kind: "leverClass",
     own: "suitcase",
     read: { en: "a53e5c74", af: "0023cd38" },
-  },
-  "TECH-G7-T1-02-02-Q7": {
-    kind: "leverClass",
-    own: "broom",
-    read: { en: "b202203e", af: "c6d43231" },
   },
 
   // Life and living: who eats whom, and where the energy goes.

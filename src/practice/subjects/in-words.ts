@@ -17,7 +17,9 @@ import { SAY_AF, SAY_EN } from "./scene-words";
 import { AF } from "./words-af";
 import { EN } from "./words-en";
 
-/** What the picture shows, in a few short lines. It never says what the child has to find out. */
+/**
+ * What the picture shows, in a few short lines. It never says what the child has to find out,
+ * but for a gap in a wire: without the picture, reading about it is how the child finds it. */
 export function sceneLines(scene: Scene, lang: Lang): string[] {
   const t = lang === "af" ? SAY_AF : SAY_EN;
   const circuit = (c: CircuitScene): string[] => {

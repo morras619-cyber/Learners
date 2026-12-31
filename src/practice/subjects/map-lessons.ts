@@ -59,6 +59,8 @@ export type TownOptions = {
   town: number;
   /** With the directions halfway (Grade 5 and up). */
   eight?: true;
+  /** The question asks which direction is opposite another one. */
+  opposite?: true;
   /** Without the second way, where that would be the child's question itself. */
   noAnother?: true;
 };
@@ -277,7 +279,14 @@ export function compassLesson(lang: Lang, o: TownOptions): SubjectLesson {
   return {
     kind: "compass",
     prompt: t.prompt,
-    answers: [w.dir[home], w.dir[own], ...(o.eight ? [w.dir[half]] : [])],
+    // What the child finds or is told: also the halfway direction of the church, and for a question
+    // about opposites the way there, because the lesson says it with its opposite.
+    answers: [
+      w.dir[home],
+      w.dir[own],
+      ...(o.eight ? [w.dir[way], w.dir[half]] : []),
+      ...(o.opposite ? [w.dir[there]] : []),
+    ],
     steps: [
       {
         ask: t.walk(the("school"), the("dam")),
