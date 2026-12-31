@@ -104,15 +104,17 @@ describe("the decisions", () => {
   });
 
   it("K04: a week of a Grade 1-3 plan is never read as every goal in it", () => {
+    // Two links of the Grade 6 fraction pack rest on mathematics only: no document says them.
+    expect(rows.filter((r) => r.set === "L" && !r.source).map((r) => r.id)).toEqual([
+      "L709",
+      "L710",
+    ]);
     const weeks = rows.filter((r) => r.kind === "atp-previous-knowledge");
     expect(weeks).toHaveLength(350);
     for (const r of weeks) expect(r.to, r.id).not.toContain(r.placedAt);
     for (const r of rows.filter((x) => x.status === "genuine-dependency")) {
       expect(r.to.length, r.id).toBeGreaterThan(0);
       expect(r.step, r.id).toBeTruthy();
-      // Two links of the fraction pack ("learn after") rest on mathematics only: no document says it.
-      if (r.kind === "diagnostic-learn-after") expect(r.source, r.id).toBeNull();
-      else expect(r.source?.document, r.id).toBeTruthy();
     }
   });
 

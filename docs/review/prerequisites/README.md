@@ -12,6 +12,7 @@ Every check here was made by AI. **No teacher has approved any link, so the app 
   needs the earlier skill, the condition, another right way, and why a decision changed. Built by
   `npx tsx scripts/curriculum/build-prerequisite-review.ts`; do not edit it by hand.
 - `teacher-sheet.md` (30 questions) and `teacher-sheet-2.md` (61 questions): for a maths teacher.
+- L709 and L710 have no curriculum page behind them: they rest on mathematics only.
 - `links-ai-checked.json` and `originals/`: what the checkers handed in, never changed.
 
 ## How the last 229 links were decided (31 December 2026)
