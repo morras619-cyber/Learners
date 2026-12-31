@@ -116,8 +116,25 @@ const JUDGES: Judge[] = [
     },
   ],
   [
-    /^What do we look for|^Wat soek ons/,
-    (_, a) => /whole|geheel/i.test(a.o) === (storyOf(a.prompt).sign === "+"),
+    // "How many altogether, how much now?" asks for the whole; what each one gets, or what is left, is a part.
+    /What do we look for\?$|Wat soek ons\?$/,
+    (_, a) =>
+      /whole|geheel|hele staaf|^All the|^Al die/i.test(a.o) ===
+      ["+", "×"].includes(storyOf(a.prompt).sign),
+  ],
+  [
+    // One bag has 24, so what do two have? From the story, not from the lesson.
+    /^1 (?:bag has|pen costs|sakkie het|pen kos) (\S+)[.,] /,
+    (m, a) => {
+      const x = storyOf(a.prompt);
+      expect(valueOf(m[0])).toBe(x.b);
+      return valueOf(a.o) === 2 * x.b;
+    },
+  ],
+  [
+    // All the equal parts together make everything that was shared.
+    /^Put the .* parts together again|^Sit die .* dele weer bymekaar/,
+    (_, a) => valueOf(a.o) === storyOf(a.prompt).a,
   ],
   [
     /^Which sum fits the rows|^Watter som pas by die rye/,
@@ -299,6 +316,67 @@ const JUDGES: Judge[] = [
   ],
   [/is a bigger unit|groter eenheid/, oneOf(/^(Fewer|Minder)$/)],
 
+  // The working out of bigger × and ÷ sums, also inside a story
+  [
+    /too little, .* is too much\. What do we try now|te min, .* is te veel\. Wat probeer ons nou/,
+    (_, a) => {
+      const [low, by, high] = numbers(a.q);
+      const [k, times] = numbers(a.o);
+      expect(times).toBe(by);
+      return low < k && k < high;
+    },
+  ],
+  [
+    new RegExp(`= ${N}\\. (?:Which digit do we write|Watter syfer skryf ons)`),
+    (m, a) => n(a.o) === n(m[0]) % 10,
+  ],
+  [
+    new RegExp(
+      `^${N} \\S+ (?:for|vir) ${N} (?:parts|dele)\\. (?:How many does each part|Hoeveel kry elke deel)`,
+    ),
+    (m, a) => n(a.o) === Math.floor(n(m[0]) / n(m[1])),
+  ],
+  [
+    new RegExp(`lines together make ${N}|reëls maak saam ${N}`),
+    (m, a) => same(valueOf(a.o), n(m[0])),
+  ],
+  [
+    new RegExp(`\\. (?:How much is|Hoeveel is) (${NUMBER} [×÷] ${NUMBER})\\?$`),
+    (m, a) => same(valueOf(a.o), valueOf(m[0])),
+  ],
+  [
+    new RegExp(`(?:How much is the|Hoeveel is die) (\\d) in ${N} (?:worth|werd)`),
+    (m, a) => {
+      const all = String(n(m[1]));
+      // A digit that stands there twice would have two answers.
+      expect(all.split(m[0])).toHaveLength(2);
+      return n(a.o) === Number(m[0]) * 10 ** (all.length - 1 - all.indexOf(m[0]));
+    },
+  ],
+  [
+    new RegExp(`^${N} (?:tens|tiene)\\. (?:How much is that|Hoeveel is dit)`),
+    (m, a) => n(a.o) === n(m[0]) * 10,
+  ],
+
+  [
+    // After every digit has moved: the answer of the whole sum, of the story, or in the other unit.
+    /^Which number is it now|^Watter getal is dit nou/,
+    (_, a) => {
+      const unit = /([\d ,]+) (\S+) = □ (\S+)/.exec(a.prompt);
+      if (unit) {
+        const [, amount, from, to] = unit;
+        const [up, down] = [UNIT_PER[`${from} ${to}`], UNIT_PER[`${to} ${from}`]];
+        return same(valueOf(a.o), up ? valueOf(amount)! * up : valueOf(amount)! / down);
+      }
+      return (
+        n(a.o) ===
+        (/[×÷]/.test(a.prompt)
+          ? valueOf(a.prompt.split("=")[0].replace(/ ?\?$/, ""))
+          : storyOf(a.prompt).answer)
+      );
+    },
+  ],
+
   // Older kinds, where the question alone gives the answer
   [
     new RegExp(`biggest that still fits into ${N}|grootste wat nog in ${N} pas`),
@@ -433,9 +511,7 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
           ).toEqual([c.right]);
           const right = valueOf(c.options[c.right].text);
           const judge = JUDGES.find(([re]) => re.test(q));
-          // Bigger stories go on with the lesson for × or ÷, which has questions of its own.
-          const long = kind === "word-problem" && Math.max(...numbers(lesson.prompt)) > 20;
-          if (!judge && !long) open.add(q);
+          if (!judge) open.add(q);
           for (const [j, o] of c.options.entries()) {
             const text = plain(o.text);
             const about = `${at} / ${text}: ${plain(o.tip ?? "right")}`;

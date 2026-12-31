@@ -1,7 +1,7 @@
 /** The oldest lessons: the child decides something in both ways, not only "Next". */
 import { describe, expect, it } from "vitest";
 import { actsFor, asksIn, handsOn, maxScreens, screensOf } from "./act";
-import { both, lessons } from "./test-lessons";
+import { both, lessons, plain, seen } from "./test-lessons";
 
 describe.each(["word-problem"])("%s", (kind) => {
   it("almost every way asks something, and no way is too long", () => {
@@ -20,5 +20,49 @@ describe.each(["word-problem"])("%s", (kind) => {
     }
     // Nothing is asked where one of the choices would be the child's own answer.
     expect(bare.length / ways, bare.slice(0, 12).join("\n")).toBeLessThan(0.1);
+  });
+});
+
+describe("bigger stories (× and ÷ beyond the times tables)", () => {
+  it("the second way sees the story in another picture, before anything is worked out", () => {
+    let big = 0;
+    for (const { lesson, row, lang } of lessons("word-problem", 20)) {
+      const story = plain(lesson.prompt);
+      const times = /bags with|sakkies met|pens at|penne teen/.test(story);
+      const share = /shared|gedeel/.test(story);
+      const ns = (story.match(/\d+(?: \d{3})*/g) ?? []).map((x) => Number(x.replace(/ /g, "")));
+      const [a, b] = ns;
+      const beyond = times ? a > 10 || b > 10 : b > 10 || a / b > 10;
+      if (row.grade < 4 || !(times || share) || !beyond) continue;
+      big++;
+      const about = `${lang} Grade ${row.grade}: ${story}`;
+      const [first, second] = both(lesson);
+      // The story's own picture: every number on it is a number of the story, or "?" for what is asked.
+      const picture = second[0].before;
+      expect(picture?.kind, about).toBe("drawn");
+      if (picture?.kind !== "drawn") continue;
+      expect(plain(picture.alt), about).toContain(String(Math.max(...ns)).slice(-3));
+      const written = seen({ ...picture, lit: 2 }).flatMap((p) =>
+        p.is === "text" ? [plain(p.t).replace(/^R/, "")] : [],
+      );
+      expect(written, about).toContain("?");
+      const k = times ? a : b;
+      const boxes = Array.from({ length: k }, (_, i) => String(i + 1));
+      for (const t of written)
+        if (t !== "?" && t !== "…")
+          expect([...boxes, ...ns.map(String)], `${about} / ${t}`).toContain(t.replace(/ /g, ""));
+      // The answer itself is not on it, and the child decides what is known and what is looked for.
+      const answer = plain(lesson.answer).replace(/ /g, "");
+      if (!boxes.includes(answer)) expect(written, about).not.toContain(plain(lesson.answer));
+      expect(second[0].choose, about).toBeDefined();
+      const asked = (steps: typeof first) =>
+        steps.flatMap((x) => (x.choose ? [plain(x.choose.question)] : []));
+      const twice = asked(second).filter((q) => asked(first).includes(q));
+      expect(twice, about).toEqual([]);
+      // Both ways end with the same sum, worked out differently.
+      const works = (steps: typeof first) => steps.map((x) => plain(x.say)).join("\n");
+      expect(works(second), about).not.toBe(works(first));
+    }
+    expect(big).toBeGreaterThan(60);
   });
 });

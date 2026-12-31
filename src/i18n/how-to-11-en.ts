@@ -47,6 +47,40 @@ export const howTo11En = {
     knowTimes: (a: S, b: S) => `We know: ${a} equal groups, and ${b} in each group.`,
     knowShare: (n: S, k: S, many: S) => `We know: ${n} to share equally, and ${k} ${many}.`,
     soSum: (sum: S) => `The sum is ${sum}.`,
+    // The second way of a bigger story: one group, two groups, all the groups.
+    askTwo: (b: S, pens: boolean) =>
+      pens ? `1 pen costs ${b}. What do 2 pens cost?` : `1 bag has ${b}. How many in 2 bags?`,
+    twoOf: (b: S, all: S, pens: boolean) =>
+      pens
+        ? `Start small. 2 pens cost ${b} + ${b} = ${all}.`
+        : `Start small. 2 bags have ${b} + ${b} = ${all}.`,
+    countsTwo: (b: S, pens: boolean) =>
+      pens
+        ? `The 2 counts the pens. Each pen costs ${b}.`
+        : `The 2 counts the bags. Each bag has ${b}.`,
+    onlyOne: (pens: boolean): S => (pens ? "That is only 1 pen." : "That is only 1 bag."),
+    allBags: "All the bags together",
+    oneBag: "One bag",
+    allPens: "All the pens together",
+    onePen: "One pen",
+    oneKnown: (b: S, pens: boolean) => (pens ? `We know one pen: ${b}.` : `We know one bag: ${b}.`),
+    everyOne: (a: S, b: S, sum: S, pens: boolean) =>
+      pens
+        ? `Each pen costs ${b} more. So ${a} pens cost ${a} times ${b}: ${sum}.`
+        : `Each bag brings ${b} more. So ${a} bags have ${a} times ${b}: ${sum}.`,
+    yoursOne: "Your story: how much is in 1? In 2? Then say the sum for all of them.",
+    // The whole, cut into equal parts.
+    wholeBar: "The whole bar",
+    onePart: "One part",
+    askBar: (n: S, k: S) => `The bar is ${n}, cut into ${k} equal parts. What do we look for?`,
+    barKnown: (n: S) => `We know the whole bar: ${n}.`,
+    partFor: (k: S, one: S) => `One part for each ${one}: ${k} equal parts. We look for one part.`,
+    askBack: (k: S) => `Put the ${k} parts together again. What do they make?`,
+    isParts: (k: S) => `${k} is how many parts there are.`,
+    partsBack: (whole: S, sum: S) => `So ${whole}. The part in the box is ${sum}.`,
+    yoursPart: "Your story: what is the whole? How many equal parts? Then say the sum.",
+    altGroups: (a: S, b: S) => `${a} equal boxes in a row, with ${b} in each box.`,
+    altParts: (n: S, k: S) => `One long bar of ${n}, cut into ${k} equal parts.`,
   },
 };
 export type HowTo11Messages = typeof howTo11En;

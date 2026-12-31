@@ -40,5 +40,37 @@ export const howTo11Af: HowTo11Messages = {
     knowTimes: (a, b) => `Ons weet: ${a} gelyke groepe, en ${b} in elke groep.`,
     knowShare: (n, k, many) => `Ons weet: ${n} om gelykop te deel, en ${k} ${many}.`,
     soSum: (sum) => `Die som is ${sum}.`,
+    askTwo: (b, pens) =>
+      pens ? `1 pen kos ${b}. Hoeveel kos 2 penne?` : `1 sakkie het ${b}. Hoeveel is in 2 sakkies?`,
+    twoOf: (b, all, pens) =>
+      pens
+        ? `Begin klein. 2 penne kos ${b} + ${b} = ${all}.`
+        : `Begin klein. 2 sakkies het ${b} + ${b} = ${all}.`,
+    countsTwo: (b, pens) =>
+      pens
+        ? `Die 2 tel die penne. Elke pen kos ${b}.`
+        : `Die 2 tel die sakkies. Elke sakkie het ${b}.`,
+    onlyOne: (pens) => (pens ? "Dit is net 1 pen." : "Dit is net 1 sakkie."),
+    allBags: "Al die sakkies saam",
+    oneBag: "Een sakkie",
+    allPens: "Al die penne saam",
+    onePen: "Een pen",
+    oneKnown: (b, pens) => (pens ? `Ons ken een pen: ${b}.` : `Ons ken een sakkie: ${b}.`),
+    everyOne: (a, b, sum, pens) =>
+      pens
+        ? `Elke pen kos nog ${b}. Dus kos ${a} penne ${a} keer ${b}: ${sum}.`
+        : `Elke sakkie bring nog ${b}. Dus het ${a} sakkies ${a} keer ${b}: ${sum}.`,
+    yoursOne: "Jou storie: hoeveel is in 1? In 2? Sê dan die som vir almal.",
+    wholeBar: "Die hele staaf",
+    onePart: "Een deel",
+    askBar: (n, k) => `Die staaf is ${n}, in ${k} gelyke dele gesny. Wat soek ons?`,
+    barKnown: (n) => `Ons ken die hele staaf: ${n}.`,
+    partFor: (k, one) => `Een deel vir elke ${one}: ${k} gelyke dele. Ons soek een deel.`,
+    askBack: (k) => `Sit die ${k} dele weer bymekaar. Hoeveel is dit saam?`,
+    isParts: (k) => `${k} is hoeveel dele daar is.`,
+    partsBack: (whole, sum) => `Dus: ${whole}. Die deel in die blokkie is ${sum}.`,
+    yoursPart: "Jou storie: wat is die geheel? Hoeveel gelyke dele? Sê dan die som.",
+    altGroups: (a, b) => `${a} gelyke blokke in 'n ry, met ${b} in elke blok.`,
+    altParts: (n, k) => `Een lang staaf van ${n}, in ${k} gelyke dele gesny.`,
   },
 };

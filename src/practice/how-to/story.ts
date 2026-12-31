@@ -10,7 +10,8 @@ import type { DoStep } from "./act";
 import { biggest, f, jumps, line, lines, numbersIn, say, search, tok } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import { bothKnown, point } from "./kit-2";
-import { ask, askEither } from "./kit-3";
+import { W, box, drawn, open, text, upToLit, type Drawn, type Part } from "./draw";
+import { ask, askEither, show } from "./kit-3";
 import { words6 } from "./kit-6";
 import { words11 } from "./kit-11";
 import { howToDivide } from "./divide";
@@ -58,6 +59,106 @@ function jumpAll(h: Setting["h"]["story"], k: number, stops: number[], hide = fa
   ];
 }
 
+/** At most six equal boxes in a row; with more, the first ones, a gap, and the last one. */
+const boxesFor = (k: number) => {
+  const all = k <= 6;
+  const slots = all ? k : 5;
+  const wide = (W - 8) / slots;
+  return Array.from({ length: slots }, (_, i) => i)
+    .filter((i) => all || i !== 3)
+    .map((i) => ({ x: 4 + i * wide, wide, no: !all && i === 4 ? k : i + 1 }));
+};
+const dots = (k: number): Part[] => (k <= 6 ? [] : [text([4 + 3.5 * ((W - 8) / 5), 60], "…", 26)]);
+
+/** A row of equal bags or pens: first one, then two, then all of them. The number is under each. */
+function groupsRow(alt: string, a: number, each: string, total: string): Drawn {
+  const boxes = boxesFor(a);
+  const parts: Part[] = boxes.flatMap(({ x, wide, no }, i): Part[] => {
+    const from = Math.min(i, 2);
+    return [
+      box(i === 0 ? "a" : i === 1 ? "b" : "pale", x + 2, 34, wide - 4, 50, { from }),
+      text([x + wide / 2, 60], each, each.length > 4 ? 15 : 20, { from }),
+      text([x + wide / 2, 98], f(no), 15, { ink: "soft", from }),
+    ];
+  });
+  return drawn(108, alt, [
+    ...parts,
+    ...dots(a).map((p) => ({ ...p, from: 2 })),
+    text([W / 2, 14], total, 21, { ink: "lit", from: 2 }),
+  ]);
+}
+
+/** One long bar for everything, cut into equal parts; what one part holds is not known yet. */
+function partsBar(alt: string, whole: string, k: number): Drawn {
+  const boxes = boxesFor(k);
+  return drawn(108, alt, [
+    text([W / 2, 14], whole, 22),
+    open("thin", [
+      [4, 28],
+      [W - 4, 28],
+    ]),
+    box("pale", 4, 34, W - 8, 50),
+    ...boxes.flatMap(({ x, wide, no }, i): Part[] => [
+      ...(i === 0 ? [box("glow", x, 34, wide, 50, { from: 1 })] : []),
+      box("outline", x, 34, wide, 50),
+      text([x + wide / 2, 60], "?", 22, { ink: i === 0 ? "lit" : "soft", from: i === 0 ? 1 : 2 }),
+      text([x + wide / 2, 98], f(no), 15, { ink: "soft" }),
+    ]),
+    ...dots(k),
+  ]);
+}
+
+/**
+ * The second way to see a bigger story, not only a second way to work it out. ×: what one bag
+ * brings, then two, so every bag brings it again. ÷: the whole is known and cut into equal parts,
+ * and all the parts together must make the whole again.
+ */
+function seenAgain(s: Setting, op: "×" | "÷", p: number, q: number, money: boolean): DoStep[] {
+  const c = words11(s).story;
+  const { rng } = s;
+  if (op === "×") {
+    const one = money ? `R${f(q)}` : f(q);
+    const two = money ? `R${f(2 * q)}` : f(2 * q);
+    const row = groupsRow(c.altGroups(f(p), one), p, one, "?");
+    return [
+      {
+        ...show(c.twoOf(one, two, money), upToLit(row, 1)),
+        before: row,
+        ...ask(rng, c.askTwo(one, money), two, [
+          q === 2
+            ? [one, c.onlyOne(money)]
+            : [money ? `R${f(q + 2)}` : f(q + 2), c.countsTwo(one, money)],
+        ]),
+      },
+      {
+        ...show(c.everyOne(f(p), one, `${f(p)} × ${f(q)}`, money), upToLit(row, 2)),
+        before: upToLit(row, 2),
+        ...askEither(
+          c.askLook,
+          money ? [c.allPens, c.onePen] : [c.allBags, c.oneBag],
+          0,
+          c.oneKnown(one, money),
+        ),
+      },
+    ];
+  }
+  const whole = money ? `R${f(p)}` : f(p);
+  const bar = partsBar(c.altParts(whole, f(q)), whole, q);
+  const who = money ? s.h.story.friends : s.h.story.children;
+  return [
+    {
+      ...show(c.partFor(f(q), who.one), upToLit(bar, 1)),
+      before: bar,
+      ...askEither(c.askBar(whole, f(q)), [c.wholeBar, c.onePart], 1, c.barKnown(whole)),
+    },
+    {
+      ...show(c.partsBack(`${f(q)} × □ = ${f(p)}`, `${f(p)} ÷ ${f(q)}`), upToLit(bar, 2)),
+      before: upToLit(bar, 1),
+      ...ask(rng, c.askBack(f(q)), whole, [[money ? `R${f(q)}` : f(q), c.isParts(f(q))]]),
+    },
+  ];
+}
+
 /** Beyond the times tables: which sum it is, and then the lesson for that sum. */
 function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   const { m, rng } = s;
@@ -99,9 +200,20 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
           [`${f(p)} × ${f(q)}`, c.sharedOut],
           [`${f(q)} ÷ ${f(p)}`, c.startWhole(f(p))],
         ];
+  // The working out follows the new picture. A long division ends one step sooner: what fits, and so.
+  let work = x.another.slice(0, -1);
+  const [fits, so] = work.slice(-2);
+  if (op === "÷" && work.length > 4)
+    work = [...work.slice(0, -2), { ...fits, draw: so.draw, say: `${fits.say} ${so.say}` }];
+  const again = seenAgain(s, op, p, q, money);
   return {
     ...x,
     prompt,
+    another: [
+      ...(work.length > 4 ? again.slice(1) : again),
+      ...work,
+      say(op === "×" ? c.yoursOne : c.yoursPart),
+    ],
     steps: [
       say(know, two(p, q)),
       { ...say(c.soSum(sum), line(sum)), ...ask(rng, c.askSum, sum, wrong) },
