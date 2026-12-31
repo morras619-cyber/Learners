@@ -70,10 +70,10 @@ export const SAY_EN = {
     `The pivot is ${a} marks from the load and ${b} marks from the effort.`,
   noPivot: "There is no pivot yet.",
   up: "The load is up in the air.",
+  level: "The plank hangs level: it balances.",
+  swing: "Both ends turn around the pivot, like a see-saw.",
   down: "The load is still on the ground.",
   wentUp: (cm: S) => `The load went up ${cm}.`,
-  movedLess: "The arrow of the load is 3 times as short as the arrow of the effort.",
-  movedMore: "The arrow of the load is 3 times as long as the arrow of the effort.",
   oneOf: (n: number, a: number, b: number) =>
     `Lever ${n}: the pivot is ${a} marks from the load, ${b} from the effort.`,
   tools: {
@@ -155,10 +155,10 @@ export const SAY_AF: typeof SAY_EN = {
     `Die spil is ${a} merkies van die las en ${b} merkies van die krag.`,
   noPivot: "Daar is nog geen spil nie.",
   up: "Die las is in die lug.",
+  level: "Die plank hang gelyk: dit balanseer.",
+  swing: "Albei kante draai om die spil, soos 'n wipplank.",
   down: "Die las is nog op die grond.",
   wentUp: (cm: S) => `Die las het ${cm} gestyg.`,
-  movedLess: "Die las se pyl is 3 keer so kort soos die krag se pyl.",
-  movedMore: "Die las se pyl is 3 keer so lank soos die krag se pyl.",
   oneOf: (n: number, a: number, b: number) =>
     `Hefboom ${n}: die spil is ${a} merkies van die las, ${b} van die krag.`,
   tools: {

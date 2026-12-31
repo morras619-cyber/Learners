@@ -1,16 +1,16 @@
 /**
  * Technology Grade 7: levers (DRAFT). `leverLesson`: the child tries a small effort, moves the pivot
- * until it is enough, works out load ÷ effort, and meets a pivot that makes it harder; the second way
+ * until the plank balances, works out load ÷ effort, and meets a pivot that makes it harder; the second way
  * looks at how far the two ends move. `leverClassLesson`: the child finds the pivot, the load and the
  * effort in real tools and looks what is in the middle; the second way builds a lever.
  */
 import {
   CLASSES,
-  lifts,
   MIDDLE,
   needed,
   neededOn,
   PLANK,
+  tiltOf,
   type BuildScene,
   type LeverPart,
   type LeverScene,
@@ -47,7 +47,7 @@ export function leverLesson(lang: Lang, o: LeverOptions): SubjectLesson {
     ...more,
   });
   const first = lever({ pivot: START });
-  const rose = lifts(first);
+  const rose = tiltOf({ ...first, tried: true }) === "up";
   const why = rose ? w.up : w.down;
   const ratio = o.load / effort;
   const big = needed(o.light, FAR, PLANK - FAR);

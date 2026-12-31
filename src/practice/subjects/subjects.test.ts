@@ -15,6 +15,7 @@ import { ATTACHED } from "./attached";
 import { ITEMS, works, type CircuitScene } from "./circuit";
 import { asWordSteps, sceneLines } from "./in-words";
 import type { Living } from "./food";
+import type { LeverScene } from "./lever";
 import { PARTS, POT } from "./history";
 import { compassLesson } from "./map-lessons";
 import { MAPS, printOf, subjectLessons } from "./index";
@@ -82,7 +83,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(128);
+    expect(seen.length).toBe(127);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -600,10 +601,11 @@ describe("history", () => {
     for (const { l } of [...of("timeline"), ...of("source"), ...of("compare")])
       for (const way of ways(l)) {
         const made = (s: SubjectStep) =>
-          /made[- ]up|uitgedink/i.test([s.ask, s.note?.always].join(" "));
+          /made[- ]up|uitgedi?nk/i.test([s.ask, s.note?.always].join(" "));
         if (way[0].scene?.kind !== "sign") expect(made(way[0]), way[0].ask).toBe(true);
-        const alone = way.find((s) => s.alone);
-        if (alone) expect(made(alone), alone.ask).toBe(true);
+        // On every screen that shows it, not only on the first; a sign is no source.
+        for (const s of way)
+          if (s.scene && s.scene.kind !== "sign") expect(made(s), s.ask).toBe(true);
       }
   });
   it("the letters say what the lesson says of them", () => {
@@ -832,21 +834,74 @@ describe("levers", () => {
   };
   const numberIn = (t: string) => Number(/\d+/.exec(t)![0]);
 
-  it("the load is up in the picture exactly when the effort is enough", () => {
-    let [up, down] = [0, 0];
+  it("the plank stays down, hangs level or goes up as the two turning effects say", () => {
+    const seen = { down: 0, level: 0, pushed: 0 };
     for (const { l } of levers())
       for (const x of stepsOf(l).flatMap(scenes)) {
         if (x.kind !== "lever" || x.pivot === undefined) continue;
         const e = endsOf(x);
-        const should = !!x.tried && enough(x.load, x.pivot, x.effort, 8 - x.pivot);
-        expect(e.load < e.effort).toBe(should);
-        if (should) up++;
-        else down++;
+        const [ofLoad, ofEffort] = [x.load * x.pivot, x.effort * (8 - x.pivot)];
+        const line = sceneLines(x, "en").join(" ");
+        if (x.moved) {
+          // Somebody pushes: the end of the effort is down, the load is up.
+          expect(e.load).toBeLessThan(e.effort);
+          seen.pushed++;
+        } else if (x.tried && ofLoad === ofEffort) {
+          expect(e.load).toBeCloseTo(e.effort, 9);
+          expect(line).toMatch(/level/);
+          expect(line).not.toMatch(/in the air|on the ground/);
+          seen.level++;
+        } else {
+          // No lesson lets go of an effort that is more than enough.
+          if (x.tried) expect(ofEffort).toBeLessThan(ofLoad);
+          expect(e.load).toBeGreaterThan(e.effort);
+          expect(line).toMatch(/on the ground/);
+          seen.down++;
+        }
         // The plank is straight and lies on the pivot.
         const at = e.load + ((e.effort - e.load) * x.pivot) / 8;
         expect(at).toBeCloseTo(GROUND_AT_PIVOT, 5);
       }
-    expect(Math.min(up, down)).toBeGreaterThan(0);
+    expect(Math.min(...Object.values(seen))).toBeGreaterThan(0);
+  });
+  it.each([
+    // load, its marks from the pivot, effort: too little, balance, more than enough.
+    [6, 2, 1, "down"],
+    [6, 2, 2, "level"],
+    [6, 2, 3, "up"],
+    [12, 2, 3, "down"],
+    [12, 2, 4, "level"],
+    [12, 2, 5, "up"],
+    [2, 6, 5, "down"],
+    [2, 6, 6, "level"],
+    [2, 6, 7, "up"],
+  ] as const)("load %i at %i marks with effort %i: %s", (load, pivot, effort, what) => {
+    const x: LeverScene = {
+      kind: "lever",
+      names: EN.lever.names,
+      load,
+      effort,
+      pivot,
+      tried: true,
+    };
+    const { load: a, effort: b } = endsOf(x);
+    expect(Math.abs(a - b) < 1e-9 ? "level" : a < b ? "up" : "down").toBe(what);
+    // Before the bricks are let go, nothing has moved.
+    const before = endsOf({ ...x, tried: undefined });
+    expect(before.load).toBeGreaterThan(before.effort);
+  });
+  it("in words, the second way says where the pivot is, never which end moves further", () => {
+    for (const { lang, l } of levers())
+      for (const s of l.another!.filter((x) => x.do)) {
+        const lines = sceneLines(lever(s.scene), lang).join(" ");
+        const at = lever(s.scene).pivot!;
+        expect(lines).toContain(String(at));
+        expect(lines).toContain(String(8 - at));
+        expect(lines).not.toMatch(/3 times|3 keer|arrow|pyl|short|long|kort|\blank|went up|gestyg/);
+        // The replies work without the picture too.
+        for (const o of (s.do as { options: { reply: string }[] }).options)
+          expect(o.reply).not.toMatch(/arrow|pyl/);
+      }
   });
   it("the first try and its two replies say what the picture then shows", () => {
     for (const { lang, l } of levers()) {

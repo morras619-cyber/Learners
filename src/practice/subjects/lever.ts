@@ -20,9 +20,9 @@ export type LeverScene = {
   effort: number;
   /** Pieces between the load and the pivot. Without one the plank lies flat on the ground. */
   pivot?: number;
-  /** The bricks have been let go: the plank turns, if the effort is enough. */
+  /** The bricks have been let go: the plank turns, or hangs level, if the effort is enough. */
   tried?: true;
-  /** How far the two ends moved, in cm; "?" is asked about. */
+  /** How far the two ends move, in cm, when somebody pushes; "?" is asked about. */
   moved?: { effort: string; load: string };
 };
 /** Three levers with the same load, drawn flat, to compare. */
@@ -50,11 +50,20 @@ export type BuildScene = {
 };
 export type LeverScenes = LeverScene | LeversScene | ToolScene | BuildScene;
 
-/** The smallest effort that lifts: the load, times its distance, shared over the effort's distance. */
+/**
+ * The smallest effort that holds the load up: the load, times its distance, shared over the effort's
+ * distance. With exactly this effort the plank balances; only a little more makes the load go up.
+ */
 export const needed = (load: number, toLoad: number, toEffort: number) =>
   (load * toLoad) / toEffort;
-export const lifts = (s: LeverScene) =>
-  s.pivot !== undefined && s.effort >= needed(s.load, s.pivot, PLANK - s.pivot);
+/** What the plank does by itself: the load stays down, it hangs level, or the load goes up. */
+export function tiltOf(s: LeverScene): "down" | "level" | "up" {
+  if (s.pivot === undefined || !s.tried) return "down";
+  // Somebody pushes the end of the effort down.
+  if (s.moved) return "up";
+  const more = s.effort - needed(s.load, s.pivot, PLANK - s.pivot);
+  return more < 0 ? "down" : more === 0 ? "level" : "up";
+}
 /** The same for a stick that turns at place 1. */
 export const neededOn = (places: BuildScene["places"], load: number) =>
   needed(load, places.indexOf("load"), places.indexOf("effort"));

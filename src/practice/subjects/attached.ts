@@ -210,8 +210,8 @@ export const ATTACHED: Record<string, Attached> = {
   "EMS-G7-T2-04-02-Q4": { kind: "budget", stall: true, read: { en: "7f11a8fd", af: "f4ed2368" } },
   "EMS-G7-T3-02-06-Q8": { kind: "budget", stall: true, read: { en: "61bb5867", af: "7a6b89b4" } },
 
-  // Technology: where the pivot of a lever must be, and what it gains.
-  "TECH-G7-T1-02-01-Q3": { kind: "lever", read: { en: "278c18a5", af: "5551da8f" } },
+  // Technology: where the pivot of a lever must be, and what it gains. Not on Q3 of this objective:
+  // that question asks for the place of the pivot itself, which the lesson lets the child find.
   "TECH-G7-T1-02-01-Q4": { kind: "lever", read: { en: "4cb08803", af: "fa7d05e9" } },
   "TECH-G7-T1-02-01-Q5": { kind: "lever", read: { en: "895a5cd9", af: "a5965465" } },
   "TECH-G7-T1-02-01-Q6": { kind: "lever", read: { en: "d583533e", af: "4fec8420" } },

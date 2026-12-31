@@ -8,7 +8,7 @@ import { formatNumber } from "../numbers";
 import { breakAt, conducts, works, type CircuitScene } from "./circuit";
 import type { Living } from "./food";
 import { endOf, marksOf } from "./history";
-import { lifts, PLANK } from "./lever";
+import { PLANK, tiltOf } from "./lever";
 import { outOf, rand, sum, type Entry } from "./money";
 import { cmOf } from "./scale";
 import { at, next } from "./town";
@@ -129,15 +129,8 @@ export function sceneLines(scene: Scene, lang: Lang): string[] {
       return [
         effort ? t.lever(bricks(load), bricks(effort)) : t.noEffort(bricks(load)),
         pivot === undefined ? t.noPivot : t.pivotAt(pivot, PLANK - pivot),
-        ...(moved
-          ? [
-              moved.load !== "?"
-                ? t.wentUp(moved.load)
-                : pivot! * 2 < PLANK
-                  ? t.movedLess
-                  : t.movedMore,
-            ]
-          : [lifts(scene) && scene.tried ? t.up : t.down]),
+        // How far the load goes is for the child to work out from the two sides.
+        moved ? (moved.load === "?" ? t.swing : t.wentUp(moved.load)) : t[tiltOf(scene)],
       ];
     }
     case "food": {

@@ -4,8 +4,8 @@
  */
 import type { ReactNode } from "react";
 import {
-  lifts,
   PLANK,
+  tiltOf,
   type BuildScene,
   type LeverPart,
   type LeverScene,
@@ -97,7 +97,9 @@ const Arrow = ({ x, from, to, color }: { x: number; from: number; to: number; co
 export function endsOf(s: LeverScene) {
   const flat = GROUND - HALF;
   if (s.pivot === undefined) return { angle: 0, load: flat, effort: flat };
-  const up = !!s.tried && lifts(s);
+  const tilt = tiltOf(s);
+  if (tilt === "level") return { angle: 0, load: flat - HIGH, effort: flat - HIGH };
+  const up = tilt === "up";
   // The end that is down rests on the ground.
   const arm = (up ? PLANK - s.pivot : s.pivot) * U;
   const angle = Math.asin(HIGH / arm) * (up ? 1 : -1);
@@ -175,7 +177,12 @@ function Lever({ scene }: { scene: LeverScene }) {
           <Arrow x={ex + 41} from={before.effort} to={effort} color={PUSH} />
         </g>
       )}
-      <Name x={before ? lx + 14 : Math.max(lx, 44)} y={top(load, scene.load)} part="load">
+      {/* A load high up leaves no room above it: then its name goes beside it. */}
+      <Name
+        x={before ? lx + (top(load, scene.load) < 20 ? 72 : 14) : Math.max(lx, 44)}
+        y={Math.max(20, top(load, scene.load))}
+        part="load"
+      >
         {named(scene.names.load, scene.moved?.load)}
       </Name>
       <Name

@@ -176,6 +176,7 @@ export function foodLesson(lang: Lang, o: FoodOptions): SubjectLesson {
         ),
         say: w.startYes(x, z),
         after: { ...all, gone: other[0] },
+        note: { always: w.model },
       },
       { ask: w.yours },
     ],
