@@ -1658,3 +1658,29 @@ they are next relied on.
 - Still open: the 28 checks (#170), #166, #167, #168, the two proposed numbers (question 452), a phone, a teacher, a
   first-language reader and every release blocker of #51.
 - Not authorised: production, real children, more spending, or a new default Brain.
+
+### FD-0112 · The joined application on the shared preview, with the new Brain and the website Parent Dashboard
+
+- Date: 31 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request that
+  carries this entry is merged and #67 says so.
+- Source: the founder in the development chat; copied to #67, comment 8250072748. Independent acceptance: #67, comment 8249957633.
+- Decision (exact, in part): "I formally approve the following candidate: Commit: e7f13b20fe0952f93fb76813c191241d62fd2914 ·
+  Content version: c28781bcd345c223fed734cb7542527a8eb2c49cedffe312bc88017c9743cd55 … Please proceed with the protected
+  integration process, required hosted database verification and deployment to our existing preview. I also authorise
+  controlled preview activation of the consolidated Educational Brain, Intelligent Homepage and website Parent Dashboard,
+  subject to ChatGPT's documented safeguards. … Keep the native parent area switched off and production untouched. Do not add
+  further functionality to this candidate."
+- On in the preview: `INTELLIGENT_HOME`, `PARENT_DASHBOARD`, `B51_SLICE1`, `B51_JOINED`. Off: `B51_TRANSFER`,
+  `B51_REPEATED_KIND`, `RETEACH_V44`, `TEACHING_V45`, `MOBILE_PARENT_AREA`.
+- Limits: made-up families only. Going back is by the switches; a journey already begun keeps its rules.
+- Still open: #166, #168, #170, a teacher, a first-language reader, a lawyer, a real phone and every release blocker.
+- Not authorised: production, real children, a commercial launch.
+
+### FD-0113 · Teach again sooner when practice stays unsuccessful (#168)
+
+- Date: 31 December 2026 · Category: educational rule · Status: approved in principle; not built.
+- Source: the founder in the development chat; copied to #168, comment 8250072944.
+- Decision (exact): "I approve the proposed earlier re-teaching rule under #168 in principle, subject to educational testing
+  and teacher validation. Keep this separate from the current integration."
+- The rule proposed: after a missed memory check, fewer than half right of the last six answers alone starts a new lesson.
+- Not authorised: building it into the joined application of FD-0112, or switching it on before the testing and the teacher.
