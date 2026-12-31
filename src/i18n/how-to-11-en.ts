@@ -73,6 +73,7 @@ export const howTo11En = {
     /** One round of sharing takes one for each child: so we ask how many rounds there are. */
     round: (one: S, each: S, k: S, all: S) =>
       `Give each ${one} ${each}: that takes ${k}. How many times ${k} makes ${all}?`,
+    oneRound: (one: S, each: S, k: S) => `Give each ${one} ${each}: that takes ${k}.`,
     yoursOne: (pens: boolean): S =>
       pens
         ? "Your story: what does 1 cost? And 2? Then say the sum for all the pens."

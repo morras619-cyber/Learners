@@ -63,6 +63,7 @@ export const howTo11Af: HowTo11Messages = {
     turned: (sum, other) => `Draai dit om: ${sum} is dieselfde as ${other}.`,
     round: (one, each, k, all) =>
       `Gee elke ${one} ${each}: dit vat ${k}. Hoeveel keer ${k} maak ${all}?`,
+    oneRound: (one, each, k) => `Gee elke ${one} ${each}: dit vat ${k}.`,
     yoursOne: (pens) =>
       pens
         ? "Jou storie: hoeveel kos 1? En 2? Sê dan die som vir al die penne."
