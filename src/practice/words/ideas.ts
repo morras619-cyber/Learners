@@ -58,7 +58,6 @@ const GOALS: Record<IdeaKind, string[]> = {
   "idea-dark-shiny": ["NS-G7-T3-03-12", "NS-G7-T3-03-13"],
   "idea-wasted": ["NS-G7-T3-05-02", "NS-G7-T3-05-03", "NS-G7-T3-05-04", "NS-G7-T3-05-05"],
   "idea-seasons": [
-    "NS-G7-T4-01-06",
     "NS-G7-T4-01-07",
     "NS-G7-T4-01-08",
     "NS-G7-T4-01-09",

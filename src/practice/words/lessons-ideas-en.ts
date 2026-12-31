@@ -94,11 +94,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
         false,
         "Bees only look for food. Carrying pollen happens by accident.",
       ),
-      card(
-        "The nectar blows to the next flower.",
-        false,
-        "Nectar is food for visitors. It is not pollen.",
-      ),
+      card("The nectar blows away.", false, "Nectar is food for visitors. It is not pollen."),
     ]),
     tell("Now you. How does the pollen travel here? Look for clues in the question."),
   ),
@@ -112,7 +108,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ),
     tryOut("What shows that they are one species?", [
       card(
-        "Their puppies can have puppies too.",
+        "Together they have puppies that can have puppies.",
         true,
         "All kinds of dogs can have puppies together, and those puppies grow up to have puppies too.",
       ),
@@ -126,7 +122,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     tell(
       "One species can have many looks. We call that variation.",
       "Other colour, size or shape: can be one species",
-      "Their young can have young too: one species",
+      "Together have young that can have young: one species",
     ),
     tell("Now you. One species, or two? Think of the pug and the sheepdog."),
   ),
@@ -176,6 +172,9 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
       "Looks different: pick it out by hand",
       "Dry pieces of different sizes: a sieve",
       "Solid bits in a liquid: a filter",
+    ),
+    tell(
+      "Other differences need other ways.",
       "Iron or steel in it: a magnet",
       "A solid dissolved in water: evaporate or distil",
       "Colours in ink: chromatography",
@@ -519,8 +518,7 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ]),
     tell(
       "At New Moon and Full Moon, the Sun and the Moon pull in one line: spring tides.",
-      "High water is then extra high",
-      "Low water is then extra low",
+      "High water extra high, low water extra low",
       "In every season of the year",
     ),
     tell("Now you. What pulls the water? Is it an ordinary day, or New or Full Moon?"),

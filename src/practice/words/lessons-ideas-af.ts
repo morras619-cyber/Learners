@@ -87,7 +87,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       "Helder, met geur of nektar: diere kom",
       "Klein en dof, met baie ligte stuifmeel: lug wat beweeg",
     ),
-    tryOut("'n Pampoenblom is groot en geel, met soet nektar. Wat gebeur?", [
+    tryOut("'n Pampoenblom is geel, met soet nektar. Wat gebeur?", [
       card(
         "Bye kom eet, en stuifmeel kleef aan hulle.",
         true,
@@ -98,11 +98,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
         false,
         "Bye soek net kos. Dat hulle stuifmeel dra, gebeur per ongeluk.",
       ),
-      card(
-        "Die nektar waai na die volgende blom.",
-        false,
-        "Nektar is kos vir besoekers. Dit is nie stuifmeel nie.",
-      ),
+      card("Die nektar waai weg.", false, "Nektar is kos vir besoekers. Dit is nie stuifmeel nie."),
     ]),
     tell("Nou jy. Hoe kom die stuifmeel hier by die ander blom? Soek leidrade in die vraag."),
   ),
@@ -116,7 +112,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     ),
     tryOut("Wat wys dat hulle een spesie is?", [
       card(
-        "Hul kleintjies kan ook kleintjies kry.",
+        "Saam kry hulle kleintjies wat ook kleintjies kan kry.",
         true,
         "Alle soorte honde kan saam kleintjies kry, en daardie kleintjies kry later ook kleintjies.",
       ),
@@ -134,7 +130,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     tell(
       "Een spesie kan baie verskillend lyk. Ons noem dit variasie.",
       "Ander kleur, grootte of vorm: kan een spesie wees",
-      "Hul kleintjies kan ook kleintjies kry: een spesie",
+      "Kry saam kleintjies wat ook kleintjies kan kry: een spesie",
     ),
     tell("Nou jy. Een spesie, of twee? Dink aan die mopshond en die skaaphond."),
   ),
@@ -184,6 +180,9 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
       "Lyk anders: haal dit met die hand uit",
       "Droë stukkies van verskillende groottes: 'n sif",
       "Vaste stukkies in 'n vloeistof: 'n filter",
+    ),
+    tell(
+      "Ander verskille vra ander maniere.",
       "Yster of staal daarin: 'n magneet",
       "'n Opgeloste vaste stof: verdamping of distillasie",
       "Kleure in ink: chromatografie",
@@ -540,8 +539,7 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     ]),
     tell(
       "By Nuwemaan en Volmaan trek die Son en die Maan in een lyn: springgety.",
-      "Hoogwater is dan ekstra hoog",
-      "Laagwater is dan ekstra laag",
+      "Hoogwater ekstra hoog, laagwater ekstra laag",
       "In elke seisoen van die jaar",
     ),
     tell("Nou jy. Wat trek die water? Is dit 'n gewone dag, of Nuwemaan of Volmaan?"),
