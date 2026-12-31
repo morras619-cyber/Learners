@@ -179,11 +179,14 @@ export const whyEn = {
       ? "There is just 1 way to fold it so that the halves fit exactly."
       : `There are ${n} ways to fold it so that the halves fit exactly.`,
   foldBoth:
-    "Fold left onto right. Then fold top onto bottom: 2. Fold it from corner to corner: 2 more.",
+    "Fold from the middle of a side to the middle of the opposite side: 2 ways. Fold from corner to corner: 2 more.",
   foldFlat:
-    "Fold left onto right. Then fold top onto bottom. From corner to corner the halves do not fit.",
+    "Fold from the middle of a side to the middle of the opposite side, both ways. From corner to corner the halves do not fit.",
   foldCorners: "Fold it from corner to corner, both ways.",
-  foldTop: "Fold it from the top point straight down, so that left falls on right.",
+  // Said without top, bottom, left or right: the shape can be drawn turned.
+  foldTip: "Fold from the corner between the two equal sides to the middle of the third side.",
+  foldKite:
+    "Fold from the corner between the two short sides to the corner between the two long sides.",
   foldOdd: (n: S) =>
     `Fold from each corner to the middle of the side opposite it. There are ${n} corners.`,
   foldEven: (half: S, sum: S) =>
@@ -508,8 +511,8 @@ export const whyEn = {
   // How a shape moved, a balance
   moved: {
     translation: "It still faces the same way. It only slid along: a translation.",
-    reflection: "Left and right changed places, like in a mirror. It flipped: a reflection.",
-    rotation: "It leans another way, but it is not a mirror picture. It turned: a rotation.",
+    reflection: "It is the other way round, like a picture in a mirror. It flipped: a reflection.",
+    rotation: "It points another way now, but it is not a mirror picture. It turned: a rotation.",
   } as Record<S, S>,
   balance: (k: S, n: S, sum: S) =>
     `Both sides weigh the same: ${k} boxes are as heavy as ${n} marbles. Share the marbles equally between the boxes: ${sum}.`,

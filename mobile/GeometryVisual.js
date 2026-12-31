@@ -1,11 +1,14 @@
 import React from "react";
 import { View, Text } from "react-native";
 const {
+  drawnPoints,
+  rightAngleMark,
   shapes,
   anglePoint,
   edges,
   sideLabels,
   transformPoints,
+  turned,
   pieSectors,
 } = require("./visualGeometry.cjs");
 const ink = "#193C38";
@@ -47,21 +50,37 @@ function Mark({ x, y, color = ink }) {
     />
   );
 }
+/** A mirror line in short pieces. */
+const dashes = ([a, b]) =>
+  Array.from({ length: 13 }, (_, i) =>
+    [i / 13, (i + 0.5) / 13].map((t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]),
+  );
+function Arrow({ a, b }) {
+  const back = Math.atan2(a[1] - b[1], a[0] - b[0]);
+  const tip = (by) => [b[0] + 14 * Math.cos(back + by), b[1] + 14 * Math.sin(back + by)];
+  return (
+    <>
+      <Segment a={a} b={b} color={coral} />
+      <Segment a={b} b={tip(0.5)} color={coral} />
+      <Segment a={b} b={tip(-0.5)} color={coral} />
+    </>
+  );
+}
 function Frame({ children, width = 240, height = 190 }) {
   return (
     <View style={{ width, height, alignSelf: "center", position: "relative" }}>{children}</View>
   );
 }
-function Ring({ color = ink, thickness = 2 }) {
+function Ring({ color = ink, thickness = 2, radius = 65 }) {
   return (
     <View
       style={{
         position: "absolute",
-        left: 35,
-        top: 15,
-        width: 130,
-        height: 130,
-        borderRadius: 65,
+        left: 100 - radius,
+        top: 80 - radius,
+        width: 2 * radius,
+        height: 2 * radius,
+        borderRadius: radius,
         borderWidth: thickness,
         borderColor: color,
       }}
@@ -181,21 +200,19 @@ export default function GeometryVisual({ v }) {
     if (v.shape === "circle")
       return (
         <Frame width={200} height={160}>
-          <Ring color={teal} />
+          <Ring color={teal} radius={v.small ? 39 : 65} />
         </Frame>
       );
-    const points = shapes[v.shape];
-    if (!points) return null;
+    if (!shapes[v.shape]) return null;
+    const points = drawnPoints(v.shape, v);
     return (
       <Frame>
         <View style={{ position: "absolute", left: 20, top: 15, width: 200, height: 160 }}>
           <Outline points={points} color={teal} />
-          {v.shape === "rightTriangle" && (
-            <>
-              <Segment a={[40, 130]} b={[55, 130]} />
-              <Segment a={[55, 130]} b={[55, 145]} />
-            </>
-          )}
+          {v.shape === "rightTriangle" &&
+            edges(rightAngleMark(points))
+              .slice(0, 2)
+              .map(([a, b], i) => <Segment key={"r" + i} a={a} b={b} />)}
           {sideLabels(v.shape, v.sideLabels).map(({ label, x, y }, i) => (
             <Text
               key={i}
@@ -258,40 +275,52 @@ export default function GeometryVisual({ v }) {
                 [156, 112],
               ]
             : null;
+    // The same picture turned (the website: rotate about the centre).
+    const [from, to] = (line ?? []).map((p) => turned(p, v.turn ?? 0, [100, 80]));
     return (
       <Frame width={200} height={160}>
         <Ring
           color={v.part === "circumference" ? coral : ink}
           thickness={v.part === "circumference" ? 5 : 2}
         />
-        {line && <Segment a={line[0]} b={line[1]} color={coral} thickness={4} />}
+        {line && <Segment a={from} b={to} color={coral} thickness={4} />}
         <Mark x={100} y={80} color={v.part === "centre" ? coral : ink} />
       </Frame>
     );
   }
   if (v.kind === "transform") {
     if (!["translation", "rotation", "reflection"].includes(v.move)) return null;
-    const { before, after } = transformPoints(v.move);
+    const { before, after, arrow, mirror, centre } = transformPoints(v.move, v.look);
     return (
       <Frame width={230} height={170}>
         <Outline points={before} color={teal} />
         <Outline points={after} color={coral} />
-        {v.move === "reflection" &&
-          Array.from({ length: 13 }, (_, i) => (
-            <Segment key={i} a={[115, 20 + i * 10]} b={[115, 25 + i * 10]} color={ink} />
-          ))}
-        {v.move === "rotation" && <Mark x={95} y={120} color={coral} />}
-        {v.move === "translation" && (
-          <>
-            <Segment a={[80, 60]} b={[128, 80]} color={coral} />
-            <Segment a={[128, 80]} b={[118, 68]} color={coral} />
-            <Segment a={[128, 80]} b={[113, 82]} color={coral} />
-          </>
-        )}
+        {mirror && dashes(mirror).map(([a, b], i) => <Segment key={i} a={a} b={b} color={ink} />)}
+        {centre && <Mark x={centre[0]} y={centre[1]} color={coral} />}
+        {arrow && <Arrow a={arrow[0]} b={arrow[1]} />}
       </Frame>
     );
   }
   if (v.kind === "lines") {
+    // Turned: the same drawing in a square frame, turned about its own middle (as the website).
+    const middle = { parallel: 62.5, perpendicular: 67.5, segment: 40, ray: 40, line: 40 }[v.lines];
+    if (v.turn && middle)
+      return (
+        <Frame width={200} height={200}>
+          <View
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 100 - middle,
+              width: 200,
+              height: 2 * middle,
+              transform: [{ rotate: v.turn + "deg" }],
+            }}
+          >
+            {GeometryVisual({ v: { ...v, turn: 0 } })}
+          </View>
+        </Frame>
+      );
     const arrow = (x, y, dir) => (
       <>
         <Segment a={[x, y]} b={[x - 12 * dir, y - 7]} />

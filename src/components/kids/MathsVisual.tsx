@@ -6,8 +6,21 @@
 import "@/i18n/kabv-terms";
 import type { Messages } from "@/i18n";
 import { formatNumber as f } from "@/practice/numbers";
-import { POINTS } from "@/practice/shape-points";
-import type { ShapeName, SolidName, Thing, Visual } from "@/practice/visuals";
+import {
+  drawnPoints,
+  lookOfPicture,
+  moveDrawing,
+  rightAngleMark,
+  type ShapeLook,
+} from "@/practice/shape-points";
+import type {
+  CirclePart,
+  LinesName,
+  ShapeName,
+  SolidName,
+  Thing,
+  Visual,
+} from "@/practice/visuals";
 
 const OLD_KINDS = [
   "dots",
@@ -121,15 +134,23 @@ const shapeFill = "fill-sky-200 stroke-sky-800";
 /** Which side each label goes on (when not simply side 0, 1, 2...). */
 const LABEL_SIDES: Partial<Record<ShapeName, number[]>> = { rightTriangle: [0, 2] };
 
-function ShapePicture({ shape, labels }: { shape: ShapeName; labels?: string[] }) {
+function ShapePicture({
+  shape,
+  labels,
+  look,
+}: {
+  shape: ShapeName;
+  labels?: string[];
+  look?: ShapeLook;
+}) {
   if (shape === "circle") {
     return (
       <SVG>
-        <circle cx={100} cy={80} r={65} className={shapeFill} strokeWidth={3} />
+        <circle cx={100} cy={80} r={look?.small ? 39 : 65} className={shapeFill} strokeWidth={3} />
       </SVG>
     );
   }
-  const pts = POINTS[shape];
+  const pts = drawnPoints(shape, look);
   const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
   const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
   let sides = LABEL_SIDES[shape] ?? pts.map((_, i) => i);
@@ -154,7 +175,12 @@ function ShapePicture({ shape, labels }: { shape: ShapeName; labels?: string[] }
           strokeLinejoin="round"
         />
         {shape === "rightTriangle" && (
-          <path d="M40 130 h15 v15" className={line} fill="none" strokeWidth={2} />
+          <polyline
+            points={rightAngleMark(pts).join(" ")}
+            className={line}
+            fill="none"
+            strokeWidth={2}
+          />
         )}
         {labels?.map((label, i) => {
           const s = sides[i];
@@ -312,11 +338,27 @@ function AnglePicture({ degrees }: { degrees: number }) {
   );
 }
 
-function LinesPicture({
-  lines,
-}: {
-  lines: "parallel" | "perpendicular" | "segment" | "ray" | "line";
-}) {
+/** Line pairs and lines, also turned: they are named by how they lie to each other, not by flat. */
+function LinesPicture({ lines, turn }: { lines: LinesName; turn?: number }) {
+  if (turn) {
+    const middle = { parallel: 62.5, perpendicular: 67.5, segment: 40, ray: 40, line: 40 }[lines];
+    return (
+      <SVG h={200}>
+        <g transform={`rotate(${turn} 100 100) translate(0 ${100 - middle})`}>
+          <LinesDrawing lines={lines} />
+        </g>
+      </SVG>
+    );
+  }
+  const height = { parallel: 120, perpendicular: 160, segment: 80, ray: 80, line: 80 }[lines];
+  return (
+    <SVG h={height}>
+      <LinesDrawing lines={lines} />
+    </SVG>
+  );
+}
+
+function LinesDrawing({ lines }: { lines: LinesName }) {
   const arrow = (x: number, y: number, dir: 1 | -1) => (
     <path
       d={`M${x},${y} l${-12 * dir},-7 M${x},${y} l${-12 * dir},7`}
@@ -328,53 +370,49 @@ function LinesPicture({
   switch (lines) {
     case "parallel":
       return (
-        <SVG h={120}>
+        <>
           <path d="M20,35 H180 M20,90 H180" className={line} strokeWidth={3} />
           {arrow(180, 35, 1)}
           {arrow(20, 35, -1)}
           {arrow(180, 90, 1)}
           {arrow(20, 90, -1)}
-        </SVG>
+        </>
       );
     case "perpendicular":
       return (
-        <SVG>
+        <>
           <path d="M20,120 H180 M100,15 V120" className={line} strokeWidth={3} />
           <path d="M100,104 h16 v16" fill="none" className="stroke-rose-600" strokeWidth={2.5} />
-        </SVG>
+        </>
       );
     case "segment":
       return (
-        <SVG h={80}>
+        <>
           <path d="M30,40 H170" className={line} strokeWidth={3} />
           {dot(30, 40)}
           {dot(170, 40)}
-        </SVG>
+        </>
       );
     case "ray":
       return (
-        <SVG h={80}>
+        <>
           <path d="M30,40 H180" className={line} strokeWidth={3} />
           {dot(30, 40)}
           {arrow(180, 40, 1)}
-        </SVG>
+        </>
       );
     case "line":
       return (
-        <SVG h={80}>
+        <>
           <path d="M20,40 H180" className={line} strokeWidth={3} />
           {arrow(180, 40, 1)}
           {arrow(20, 40, -1)}
-        </SVG>
+        </>
       );
   }
 }
 
-function CirclePicture({
-  part,
-}: {
-  part: "centre" | "radius" | "diameter" | "circumference" | "chord";
-}) {
+function CirclePicture({ part, turn = 0 }: { part: CirclePart; turn?: number }) {
   const mark = "stroke-rose-600";
   return (
     <SVG>
@@ -386,9 +424,11 @@ function CirclePicture({
         className={part === "circumference" ? mark : line}
         strokeWidth={part === "circumference" ? 6 : 3}
       />
-      {part === "radius" && <path d="M100,80 L146,34" className={mark} strokeWidth={5} />}
-      {part === "diameter" && <path d="M35,80 H165" className={mark} strokeWidth={5} />}
-      {part === "chord" && <path d="M44,112 L156,112" className={mark} strokeWidth={5} />}
+      <g transform={turn ? `rotate(${turn} 100 80)` : undefined}>
+        {part === "radius" && <path d="M100,80 L146,34" className={mark} strokeWidth={5} />}
+        {part === "diameter" && <path d="M35,80 H165" className={mark} strokeWidth={5} />}
+        {part === "chord" && <path d="M44,112 L156,112" className={mark} strokeWidth={5} />}
+      </g>
       <circle
         cx={100}
         cy={80}
@@ -399,51 +439,20 @@ function CirclePicture({
   );
 }
 
-/** A letter-F shape: it looks different after every kind of move. */
-const F_SHAPE: [number, number][] = [
-  [0, 0],
-  [30, 0],
-  [30, 10],
-  [10, 10],
-  [10, 20],
-  [25, 20],
-  [25, 30],
-  [10, 30],
-  [10, 50],
-  [0, 50],
-];
+type Move = "translation" | "reflection" | "rotation";
 
-function TransformPicture({ move }: { move: "translation" | "reflection" | "rotation" }) {
-  const scale = 1.4;
-  const place = (pts: [number, number][], dx: number, dy: number) =>
-    pts.map(([x, y]) => `${x * scale + dx},${y * scale + dy}`).join(" ");
-  const before = place(F_SHAPE, 30, 45);
-  let after: string;
-  let extra: React.ReactNode = null;
-  if (move === "translation") {
-    after = place(F_SHAPE, 135, 70);
-    extra = (
-      <path
-        d="M80,60 L128,80"
-        className="stroke-rose-600"
-        strokeWidth={2.5}
-        markerEnd="url(#arrow)"
-      />
-    );
-  } else if (move === "reflection") {
-    after = F_SHAPE.map(([x, y]) => `${230 - (x * scale + 30)},${y * scale + 45}`).join(" ");
-    extra = (
-      <path d="M115,20 V150" className="stroke-rose-600" strokeWidth={2} strokeDasharray="6 5" />
-    );
-  } else {
-    // A quarter turn clockwise about the red point.
-    const [px, py] = [95, 120];
-    after = F_SHAPE.map(([x, y]) => {
-      const [ax, ay] = [x * scale + 30, y * scale + 45];
-      return `${px - (ay - py)},${py + (ax - px)}`;
-    }).join(" ");
-    extra = <circle cx={px} cy={py} r={4} className="fill-rose-600" />;
-  }
+function TransformPicture({ move, look }: { move: Move; look?: number }) {
+  const d = moveDrawing(move, look);
+  const text = (pts: [number, number][]) => pts.map((p) => p.join(",")).join(" ");
+  const path = (l: [number, number][]) => `M${l[0].join(",")} L${l[1].join(",")}`;
+  const [before, after] = [text(d.before), text(d.after)];
+  const extra = d.arrow ? (
+    <path d={path(d.arrow)} className="stroke-rose-600" strokeWidth={2.5} markerEnd="url(#arrow)" />
+  ) : d.mirror ? (
+    <path d={path(d.mirror)} className="stroke-rose-600" strokeWidth={2} strokeDasharray="6 5" />
+  ) : (
+    d.centre && <circle cx={d.centre[0]} cy={d.centre[1]} r={4} className="fill-rose-600" />
+  );
   return (
     <SVG w={230} h={170}>
       <defs>
@@ -877,17 +886,17 @@ export function MathsPicture({ v }: { v: MathsVisual; m: Messages }) {
     case "clock":
       return <Clock hour={v.hour} minute={v.minute} />;
     case "shape":
-      return <ShapePicture shape={v.shape} labels={v.sideLabels} />;
+      return <ShapePicture shape={v.shape} labels={v.sideLabels} look={lookOfPicture(v)} />;
     case "solid":
       return <SolidPicture solid={v.solid} />;
     case "angle":
       return <AnglePicture degrees={v.degrees} />;
     case "lines":
-      return <LinesPicture lines={v.lines} />;
+      return <LinesPicture lines={v.lines} turn={lookOfPicture(v).turn} />;
     case "circle":
-      return <CirclePicture part={v.part} />;
+      return <CirclePicture part={v.part} turn={lookOfPicture(v).turn} />;
     case "transform":
-      return <TransformPicture move={v.move} />;
+      return <TransformPicture move={v.move} look={lookOfPicture(v).look} />;
     case "grid": {
       const u = Math.min(28, 260 / Math.max(v.width, v.height));
       const on = new Set(v.cells.map(([x, y]) => `${x},${y}`));
