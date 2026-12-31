@@ -16,6 +16,8 @@ import { studyPlanForParent, todaysSession } from "@/lib/study";
 import { referredJourney } from "./__fixtures__/referred";
 import { eventPracticeHeld } from "./test-holds";
 
+vi.mock("server-only", () => ({}));
+
 const db = testDb();
 /** Monday 1 March 2027, 12:00 in South Africa. */
 const NOW = new Date("2027-03-01T10:00:00Z");
