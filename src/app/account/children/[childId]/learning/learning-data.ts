@@ -19,7 +19,7 @@ import { boxInAfrikaans, type BoxSkill } from "@/learning/engine/parent-box-af";
 import { parentJourneyBoxes } from "@/learning/engine/parent-boxes";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import { aloneByTeaching, taughtSkills } from "@/practice/child-progress";
+import { aloneByTeaching, taughtSkills } from "@/practice/taught-skills";
 import { parentFractionsBrain } from "@/learning/fractions-brain";
 import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import type { JourneyBoxProps } from "./JourneyBox";

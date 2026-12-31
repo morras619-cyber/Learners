@@ -9,6 +9,7 @@ import type { Db } from "@/db/client";
 import { checkupTopicIds } from "@/diagnosis/checkup";
 import type { SkillBrain } from "@/learning/brain";
 import { BRAIN_GRADES, fractionsBrain } from "@/learning/fractions-brain";
+import { aloneByTeaching, taughtSkills } from "./taught-skills";
 
 export type ProgressState = "alone" | "learning" | "unknown";
 
@@ -30,7 +31,8 @@ type Child = Parameters<typeof learnerOptions>[0] & { id: string; language: stri
  * LE5.09: how much study time a topic needs, for the topics the Brain knows, in the study plan's
  * own words (study-plan.ts). No new rule: the same states as My Progress. "difficult" is the
  * cautious flag the parent's page calls "still needs teaching"; "strong" only when EVERY skill of
- * the topic is "on my own". A topic with nothing done on it is not in the map: the plan then
+ * the topic is "on my own". A skill that teaching sittings showed alone counts as it does on that
+ * page (question 580). A topic with nothing done on it is not in the map: the plan then
  * reads it as it reads every other topic.
  */
 export async function brainStudyNeed(
@@ -44,8 +46,12 @@ export async function brainStudyNeed(
     { evidence: "difficult" | "in_progress" | "strong"; lastPractised: Date | null }
   >();
   if (topicIds.length === 0) return out;
-  for (const [topicId, brain] of await brainsOf(db, child, opts, topicIds)) {
-    const states = brain.skills.map(skillState);
+  const brains = await brainsOf(db, child, opts, topicIds);
+  if (brains.size === 0) return out;
+  const taught = await taughtSkills(db, child.id, [...brains.keys()], opts.allowDraftContent);
+  for (const [topicId, brain] of brains) {
+    const known = brain.skills.map((s) => aloneByTeaching(s, taught));
+    const states = brain.skills.map((s, i) => (known[i] ? "alone" : skillState(s)));
     if (states.every((s) => s === null)) continue;
     const last = brain.skills
       .flatMap((s) => (s.activity.lastActive ? [s.activity.lastActive.getTime()] : []))
@@ -53,7 +59,7 @@ export async function brainStudyNeed(
     out.set(topicId, {
       evidence: brain.skills.some((s, i) => needsTeaching(s, states[i]))
         ? "difficult"
-        : states.every((s) => s === "alone")
+        : states.every((x) => x === "alone")
           ? "strong"
           : "in_progress",
       lastPractised: last ? new Date(last) : null,

@@ -33,6 +33,7 @@ import { packFor } from "@/learning/packs";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
 import { seededRng } from "@/practice/numbers";
 import { parentProgress } from "@/dashboard/parent-progress";
+import { brainStudyNeed } from "./brain-states";
 import { learningProgress } from "./child-progress";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -507,12 +508,16 @@ describe("Lerato: one status for one skill, on every page", () => {
       details.includes(`>${words[g]}<`),
     );
     const phone = await parentChildProgress(db, f.parentId, f.childId, o);
+    const topicId = own!.topicId;
+    const plan = (await brainStudyNeed(db, f.learner as never, [topicId], o)).get(topicId);
     const week = await parentWeek(db, f.parentId, f.childId, o);
     const month = await parentMonth(db, f.parentId, f.childId, o);
     return {
       child: own?.state,
       overview: item(web.subjects as never),
       details: said,
+      // "extra time: found hard" beside the topic on the parent's study plan.
+      planSaysHard: plan?.evidence === "difficult",
       later: web.subjects
         .flatMap((s) => s.items)
         .filter((x) => x.id === id && (x.notYetLater || x.slippedSince)).length,
@@ -529,6 +534,7 @@ describe("Lerato: one status for one skill, on every page", () => {
       child: "learning",
       overview: "needs",
       details: ["needs"],
+      planSaysHard: true,
       elsewhere: ["needs", "needs", "needs"],
     });
     await db.skillJourney.deleteMany({ where: { learnerProfileId: f.childId } });
@@ -537,6 +543,7 @@ describe("Lerato: one status for one skill, on every page", () => {
       child: "alone",
       overview: "alone",
       details: ["alone"],
+      planSaysHard: false,
       later: 0,
       elsewhere: ["alone", "alone", "alone"],
     });
@@ -551,6 +558,7 @@ describe("Lerato: one status for one skill, on every page", () => {
       child: "learning",
       overview: "needs",
       details: ["needs"],
+      planSaysHard: true,
       elsewhere: ["needs", "needs", "needs"],
     });
   });
@@ -563,6 +571,7 @@ describe("Lerato: one status for one skill, on every page", () => {
       child: "learning",
       overview: "needs",
       details: ["needs"],
+      planSaysHard: true,
       elsewhere: ["needs", "needs", "needs"],
     });
   });
@@ -575,6 +584,7 @@ describe("Lerato: one status for one skill, on every page", () => {
       child: "learning",
       overview: "needs",
       details: ["needs"],
+      planSaysHard: true,
       elsewhere: ["needs", "needs", "needs"],
     });
   });
