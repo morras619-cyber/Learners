@@ -24,6 +24,7 @@ import {
 } from "./lesson";
 import type { PictureWord } from "@/questions/pictures";
 import { GRAMMAR_LESSONS_EN } from "./lessons-grammar-en";
+import { IDEA_LESSONS_EN } from "./lessons-ideas-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
 import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
 
@@ -1943,4 +1944,5 @@ export const LESSONS_EN: WordLesson[] = [
   ...LANGUAGE_LESSONS_EN,
   ...GRAMMAR_LESSONS_EN,
   ...READING_LESSONS_EN,
+  ...IDEA_LESSONS_EN,
 ];
