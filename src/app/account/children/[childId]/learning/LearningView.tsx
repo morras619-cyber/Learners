@@ -105,9 +105,11 @@ function Skill({
   language,
   oneNextStep,
   practisedBefore,
+  aloneByTeaching,
 }: {
   s: FractionsSkillBrain;
   practisedBefore: boolean;
+  aloneByTeaching: boolean;
   nickname: string;
   journeys: JourneyBoxProps[];
   language: ParentLanguage;
@@ -121,9 +123,13 @@ function Skill({
   const u = s.understanding;
   // Only the word is held back (#106); the Brain's own level is not changed.
   const level = u.level === "remembers_it" && practisedBefore ? "can_do_alone" : u.level;
-  const pattern = w.pattern[u.pattern];
   const name = skillName(s, language);
-  const state = skillState(s);
+  // The teaching sittings, which the Brain does not see, may have shown it alone since. Then its
+  // older flags are not said beside that (question 580); its record of answers stays as it is.
+  const seen = skillState(s);
+  const settled = oneNextStep && aloneByTeaching && seen !== "alone";
+  const state = settled ? "alone" : seen;
+  const pattern = settled ? null : w.pattern[u.pattern];
   const group = needsTeaching(s, state) ? "needs" : (state ?? "unknown");
   const groupWord = progressWords(language).group[group];
   const story = (
@@ -175,15 +181,17 @@ function Skill({
           {oneNextStep && level === "remembers_it" && group === "alone" && (
             <span className="text-sm">{w.level[level]}</span>
           )}
-          <span className="text-sm text-zinc-700">{w.skill.howSure(w.sure[u.sure])}</span>
+          {!settled && (
+            <span className="text-sm text-zinc-700">{w.skill.howSure(w.sure[u.sure])}</span>
+          )}
         </p>
         {pattern && <p className="mt-1">{pattern}</p>}
-        {u.laterCheck && (
+        {u.laterCheck && !settled && (
           <p className="mt-1">
             {w.skill.laterCheck(shortDay(u.laterCheck.day, w), u.laterCheck.right, u.laterCheck.of)}
           </p>
         )}
-        {u.missing.length > 0 && (
+        {u.missing.length > 0 && !settled && (
           <>
             <p className="mt-2 font-semibold">{w.skill.stillNeeded}</p>
             <ul className="list-disc pl-6">
@@ -193,7 +201,7 @@ function Skill({
             </ul>
           </>
         )}
-        {u.history.length > 1 && (
+        {u.history.length > 1 && !settled && (
           <p className="mt-2 text-sm text-zinc-700">
             {w.skill.overTime}{" "}
             {u.history.map((h) => `${shortDay(h.day, w)} ${w.level[h.level]}`).join(" → ")}
@@ -252,6 +260,8 @@ export type LearningViewProps = {
   journeysOf: (skill: FractionsSkillBrain) => JourneyBoxProps[];
   /** Skills practised shortly before their later check: "remembers it" is not said of them. */
   practisedBefore?: ReadonlySet<string>;
+  /** Skills the teaching sittings themselves showed alone, and still (child-progress.ts). */
+  aloneByTeaching?: ReadonlySet<string>;
   showsDraft: boolean;
   /** The intelligent homepage switch: a journey's own next step is the only one for its skill. */
   oneNextStep: boolean;
@@ -266,6 +276,7 @@ export function LearningView({
   others,
   journeysOf,
   practisedBefore,
+  aloneByTeaching,
   showsDraft,
   oneNextStep,
   pretendDay,
@@ -371,6 +382,7 @@ export function LearningView({
                       oneNextStep={oneNextStep}
                       language={language}
                       practisedBefore={practisedBefore?.has(s.skillId) ?? false}
+                      aloneByTeaching={aloneByTeaching?.has(s.skillId) ?? false}
                     />
                   ))}
                 </ul>
