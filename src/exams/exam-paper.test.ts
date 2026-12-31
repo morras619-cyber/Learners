@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { TEMPLATES } from "@/practice/templates";
 import { seededRng } from "@/practice/numbers";
-import { readBlueprints, type Blueprint } from "./blueprints";
+import { isControlledTest, readBlueprints, type Blueprint } from "./blueprints";
 import draft from "./exam-format.draft.json";
 import { examFormat, ExamFormatFile } from "./exam-format";
 import { assemblePaper, termsCovered, withinCapacity, type PaperQuestion } from "./exam-paper";
@@ -259,7 +259,8 @@ describe("the words", () => {
   it("exist in both languages, never predict the school's paper and never push", () => {
     for (const lang of ["en", "af"] as const) {
       const w = practiceExamMessagesFor(lang);
-      const text = every({ ...w, covers: w.covers([1, 2]) }).join(" ");
+      const name = w.name({ term: 3, controlled: true });
+      const text = every({ ...w, name, covers: w.covers([1, 2]) }).join(" ");
       expect(text).not.toMatch(
         /undefined|\bmust\b|hurry|will be in|real exam|moet jy|pass or fail/i,
       );
@@ -267,6 +268,28 @@ describe("the words", () => {
     expect(practiceExamMessagesFor("en").covers([1, 2, 3, 4])).toBe(
       "Questions from the whole year's work",
     );
-    expect(practiceExamMessagesFor("af").name(2)).toBe("Junie-oefeneksamen");
+  });
+
+  it("a paper has the school's own name: a controlled test is never called an exam (#102)", () => {
+    const [en, af] = ["en", "af"].map(practiceExamMessagesFor);
+    expect(en.name({ term: 2, controlled: false })).toBe("June practice exam");
+    expect(af.name({ term: 2, controlled: false })).toBe("Junie-oefeneksamen");
+    expect(en.name({ term: 2, controlled: true })).toBe("Practice for the June controlled test");
+    expect(af.name({ term: 4, controlled: true })).toBe("Oefening vir die jaareinde-kontroletoets");
+    const { blueprints } = readBlueprints();
+    for (const b of blueprints.filter((x) => x.kind !== "test" || isControlledTest(x.title.en))) {
+      const controlled = isControlledTest(b.title.en);
+      // Both languages of the pattern agree, and so does the pattern's own kind where it says so.
+      expect(/kontroletoets/i.test(b.title.af), b.id).toBe(controlled);
+      if (b.kind === "controlled_test") expect(controlled, b.id).toBe(true);
+      for (const m of [en, af])
+        expect(/exam|eksamen/i.test(m.name({ term: 4, controlled })), b.id).toBe(!controlled);
+    }
+    // The other sentences are true of both kinds, so they name neither.
+    for (const m of [en, af]) {
+      const { name, ...rest } = m;
+      void name;
+      expect(every(rest).join(" ")).not.toMatch(/exam|eksamen/i);
+    }
   });
 });

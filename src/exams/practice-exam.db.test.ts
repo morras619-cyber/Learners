@@ -229,7 +229,7 @@ describe("the child's own choice, said calmly", () => {
     expect(start).toContain("End-of-year practice exam");
     expect(start).toContain("Questions from the whole year&#x27;s work.");
     expect(start).toContain("Not every topic is in this paper.");
-    expect(start).toContain("Your school&#x27;s exam can be different.");
+    expect(start).toContain("Your school&#x27;s paper can be different.");
     expect(start).toContain("This one is shorter.");
     expect(start).toContain("Not now");
     expect(start).toContain("not yet teacher-reviewed");
@@ -279,7 +279,7 @@ describe("the child's own choice, said calmly", () => {
 
   it("in Afrikaans for an Afrikaans child", async () => {
     await child(6, "af");
-    expect(await subjectPage("MATH")).toContain("Oefeneksamen");
+    expect(await subjectPage("MATH")).toContain("Oefenvraestelle");
     const start = await startPage("MATH", 2);
     expect(start).toContain("Junie-oefeneksamen");
     expect(start).toContain("Vat jou tyd.");
@@ -468,6 +468,26 @@ describe("after the paper", () => {
     for (const html of [start, result]) expect(html).not.toContain("real test");
   });
 
+  it("a controlled test is called that everywhere, never an exam (#102)", async () => {
+    const { learner, childId } = await child();
+    const name = "Practice for the end-of-year controlled test";
+    expect(await subjectPage("SSH")).toContain(name);
+    expect(await startPage("SSH", 4)).toContain(name);
+    const id = (await startExam(db, learner, "SSH", 4, opts))!;
+    expect(await testPage(id)).toContain(name);
+    await answer(learner, id, 0);
+    const shown = [await renderPage(ExamCentrePage()), await startPage("SSH", 4)];
+    const { items } = await planOf(id);
+    for (let i = 1; i < items.length; i++) await answer(learner, id, i);
+    shown.push(await testPage(id), await reportPage(childId, id));
+    for (const html of shown) {
+      expect(html).toContain(name);
+      expect(html).not.toContain("practice exam");
+    }
+    // Mathematics in the same grade has an examination.
+    expect(await subjectPage("MATH")).toContain("End-of-year practice exam");
+  });
+
   it("says no comparison with another paper, on either side, and concludes nothing", async () => {
     const { learner, childId, parentId } = await child();
     const topics = (await examTopics(db, learner, "MATH", opts))!.terms.flatMap((t) => t.topics);
@@ -491,7 +511,7 @@ describe("after the paper", () => {
     });
     const result = await testPage(exam);
     expect(result).toContain('href="/kids/exams/MATH/4"');
-    expect(result).toContain("Another practice exam");
+    expect(result).toContain("Another practice paper");
     // The parent's side-by-side marks hold ordinary tests only.
     const p = await parentProgress(db, parentId, childId, {
       language: "en",

@@ -24,7 +24,7 @@ import {
 import { examStart, startExam } from "@/exams/practice-exam";
 import { calendarPlanMessagesFor } from "@/i18n/calendar-plan";
 import { messagesFor } from "@/i18n";
-import { practiceExamMessagesFor } from "@/i18n/practice-exam";
+import { practiceExamMessagesFor, type PaperNamed } from "@/i18n/practice-exam";
 import {
   addDays,
   childCalendar,
@@ -259,8 +259,8 @@ export async function mobileExams(request: Request) {
     data.subjects.find((s) => s.code === code)?.name ?? null;
   const x = practiceExamMessagesFor(learner.language);
   /** A practice exam (LE4.02) has no recorded test's title: it goes by its own name. */
-  const titleOf = (t: { title: string | null; examTerm: number | null }) =>
-    t.examTerm !== null ? x.name(t.examTerm) : t.title;
+  const titleOf = (t: { title: string | null; exam: PaperNamed | null }) =>
+    t.exam ? x.name(t.exam) : t.title;
   return mobileJson({
     version: VERSION,
     today: data.today,
@@ -316,7 +316,7 @@ export async function mobileExamSubject(request: Request, ctx: SubjectCtx) {
     // LE4.02: the whole practice exams of this subject ([] where there are none).
     exams: (data.terms.length > 0 ? data.exams : []).map((e) => ({
       term: e.term,
-      title: x.name(e.term),
+      title: x.name(e),
       line: x.covers(e.covers),
     })),
     terms: data.terms.map((t) => ({
@@ -353,7 +353,7 @@ export async function mobileExamStart(request: Request, ctx: ExamCtx) {
     version: VERSION,
     subjectCode: code,
     term: exam.term,
-    title: x.name(exam.term),
+    title: x.name(exam),
     covers: x.covers(exam.covers),
     carryOn: carryOn && { ...carryOn, line: x.carryOn(carryOn.answered, carryOn.total) },
     paper: paper && {
