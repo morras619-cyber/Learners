@@ -7,6 +7,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { STAND } from "@/components/kids/HistoryPics";
+import { barX } from "@/components/kids/MoneyPics";
 import { ScenePic, spotOf, sizeOf } from "@/components/kids/SubjectPics";
 import { askedQuestions } from "../words/bank";
 import { ATTACHED } from "./attached";
@@ -76,7 +77,7 @@ describe("the list of questions", () => {
       return [id, { en: print("en"), af: print("af") }, use.read] as const;
     });
     for (const [id, now, read] of seen) expect(now, id).toEqual(read);
-    expect(seen.length).toBe(77);
+    expect(seen.length).toBe(90);
   });
   it("gives every question on it a lesson, in the question's own language", () => {
     for (const { name, lessons } of made) expect(lessons.length, name).toBeGreaterThan(0);
@@ -101,6 +102,52 @@ describe("the list of questions", () => {
           for (const t of stepsOf(l).flatMap(said))
             expect(plain(t).includes(plain(r)), `${name}: ${t}`).toBe(false);
       }
+  });
+});
+
+describe("a card, a button or a reply", () => {
+  /** The words of a text that carry its meaning. */
+  const LITTLE =
+    /^(the|a|an|of|to|in|on|at|it|its|is|are|and|or|for|from|with|that|this|by|you|they|there|be|has|have|not|no|yes|n|die|dit|sy|is|en|of|vir|van|met|wat|by|te|op|nie|het|wees|ja|nee|om|uit|hulle|daar)$/;
+  const heavy = (s: string) =>
+    plain(s)
+      .split(" ")
+      .filter((w) => w && !LITTLE.test(w));
+  it("is never the right answer of the child's own question", () => {
+    for (const { q, name, lessons } of made) {
+      if (q.format === "true_false") continue;
+      for (const l of lessons)
+        for (const s of stepsOf(l)) {
+          const names = scenes(s).flatMap((x) =>
+            x.kind === "cards"
+              ? x.cards.map((c) => c.name)
+              : x.kind === "sheet"
+                ? [...x.income, ...x.out].map((e) => e.name)
+                : x.kind === "bar"
+                  ? x.blocks.map((e) => e.name)
+                  : [],
+          );
+          // A map lesson always offers all four directions to walk and to choose from:
+          // there a button that is not the right one may name it.
+          const act = MAPS.includes(l.kind) ? s.do : undefined;
+          const wrongButtons =
+            act?.kind === "pick"
+              ? act.options.filter((_, k) => k !== act.right).map((o) => o.text)
+              : act?.kind === "walk"
+                ? act.buttons.map((b) => b.label)
+                : [];
+          const told = said(s).filter((t) => !wrongButtons.includes(t));
+          for (const t of [...told, ...names])
+            for (const r of q.right) expect(plain(t), `${name}: ${r}`).not.toBe(plain(r));
+          // A card to sort may not name what an option of the question names.
+          for (const n of names)
+            for (const o of q.options)
+              expect(
+                heavy(n).filter((w) => heavy(o).includes(w)),
+                `${name}: ${n} / ${o}`,
+              ).toEqual([]);
+        }
+    }
   });
 });
 
@@ -210,7 +257,9 @@ describe("circuits", () => {
         );
         expect(right.length, s.ask).toBe(1);
         for (const o of s.do.options)
-          expect(o.reply).toMatch(/^(You guessed .*(it|Look): |Jy het .*geraai(\. Kyk)?: )/);
+          expect(o.reply).toMatch(
+            /^(You guessed .*(it|Look): |Jy het (reg geraai|geraai .*\. Kyk): )/,
+          );
         // Shown without a guess: nobody is told what they guessed.
         expect(s.say).toMatch(/^(Look|Kyk): /);
       }
@@ -582,6 +631,188 @@ describe("history", () => {
                   [...s.events, ...(s.cards ?? [])].map((e) => e.year),
                   name,
                 ).not.toContain(y);
+  });
+});
+
+describe("a plan that must balance", () => {
+  /** Every amount in a text, in the order it stands there. */
+  const amounts = (s: string) => (s.match(/\bR(\d+)/g) ?? []).map((x) => Number(x.slice(1)));
+  const add = (list: { amount: number }[]) => {
+    let n = 0;
+    for (const e of list) n += e.amount;
+    return n;
+  };
+  /** What a result says, as a number: too little is below nothing. */
+  const worth = (s: string) => {
+    const [n] = amounts(s);
+    if (/too little|te min/.test(s)) return -n;
+    if (/left over|bly oor/.test(s)) return n;
+    expect(s).toMatch(/^(Just enough|Net genoeg)$/);
+    return 0;
+  };
+  const plans = () =>
+    of("budget").map(({ lang, l }) => {
+      const pickOf = (s: SubjectStep) => {
+        if (s.do?.kind !== "pick") throw new Error(s.ask);
+        return s.do;
+      };
+      const sheetOf = (s?: Scene) => {
+        if (s?.kind !== "sheet") throw new Error("sheet");
+        return s;
+      };
+      return { lang, l, pickOf, sheetOf };
+    });
+
+  /** Read by hand: these, and only these, bring money in. */
+  const COMES = ["carWash", "dogs", "eggs", "garden", "gift", "customers", "buyers"];
+
+  it("has a plan of a learner and of a stall, twice, in both languages", () => {
+    expect(of("budget").length).toBe(8);
+  });
+  it("one card comes in; every other card is one of the things that must be paid", () => {
+    for (const { l, sheetOf } of plans()) {
+      const [sort] = l.steps;
+      if (sort.scene?.kind !== "cards" || sort.do?.kind !== "spots") throw new Error("cards");
+      const after = sheetOf(sort.after);
+      expect(after.income.map((e) => e.id)).toEqual([sort.do.right]);
+      expect(sort.scene.cards.map((e) => e.id).sort()).toEqual(
+        [...after.income, ...after.out].map((e) => e.id).sort(),
+      );
+      expect(COMES).toContain(sort.do.right);
+      for (const e of after.out) expect(COMES).not.toContain(e.id);
+      expect(new Set(after.out.map((e) => e.amount)).size).toBe(4);
+    }
+  });
+  it("the total is right and the other two answers are the mistakes their replies name", () => {
+    for (const { l, pickOf, sheetOf } of plans()) {
+      const s = l.steps[1];
+      const [d, plan] = [pickOf(s), sheetOf(s.scene)];
+      const total = add(plan.out);
+      d.options.forEach((o, i) => {
+        const [n] = amounts(o.text);
+        expect(n === total).toBe(i === d.right);
+        if (i === d.right) return;
+        const left = plan.out.find((e) => n + e.amount === total);
+        if (left) expect(o.reply).toContain(left.name);
+        else expect(n).toBe(add(plan.income));
+      });
+      const [parts, end] = s.say!.split(" = ");
+      expect(parts.match(/\d+/g)!.map(Number)).toEqual(plan.out.map((e) => e.amount));
+      expect(amounts(end)).toEqual([total]);
+      // The total that is asked for is not on the picture yet.
+      expect(plan.totals).toBe("in");
+    }
+  });
+  it("too little, left over or just enough: only one is what the two totals say", () => {
+    for (const { l, pickOf, sheetOf } of plans()) {
+      const s = l.steps[2];
+      const [d, plan] = [pickOf(s), sheetOf(s.scene)];
+      const [comes, goes] = [add(plan.income), add(plan.out)];
+      expect(goes).toBeGreaterThan(comes);
+      d.options.forEach((o, i) => {
+        expect(worth(o.text) === comes - goes, o.text).toBe(i === d.right);
+        for (const n of amounts(o.reply)) expect([comes, goes]).toContain(n);
+      });
+      expect(s.say).toContain(`${goes} − ${comes} = ${goes - comes}`);
+    }
+  });
+  it("only one change is enough, and the reply to a smaller one says what is still short", () => {
+    for (const { l, pickOf, sheetOf } of plans()) {
+      const s = l.steps[3];
+      const [d, plan] = [pickOf(s), sheetOf(s.scene)];
+      const short = add(plan.out) - add(plan.income);
+      expect(s.ask).toContain(plan.out[0].name);
+      d.options.forEach((o, i) => {
+        const [n] = amounts(o.text);
+        const item = plan.out.find((e) => o.text.endsWith(`: ${e.name}`));
+        // Without an amount the whole line goes; with one, only that much of it. Money that is only
+        // written down changes nothing.
+        const saved = !item ? 0 : (n ?? item.amount);
+        if (item) expect(saved).toBeLessThanOrEqual(item.amount);
+        expect(saved >= short, o.text).toBe(i === d.right);
+        if (i === d.right) {
+          expect(item!.id).not.toBe(plan.out[0].id);
+          expect(sheetOf(s.after).cut).toBe(item!.id);
+          expect(amounts(s.say!)).toEqual([saved - short]);
+        } else if (item) expect(amounts(o.reply)).toEqual([short - saved]);
+        else expect(n).toBe(short);
+      });
+    }
+  });
+  it("the plan to do alone is new, shows no total, and has one right result", () => {
+    const signs = new Set<number>();
+    for (const { l, pickOf, sheetOf } of plans()) {
+      const s = l.steps[4];
+      const [d, plan] = [pickOf(s), sheetOf(s.scene)];
+      const [comes, goes] = [add(plan.income), add(plan.out)];
+      expect(s.alone).toBe(true);
+      expect(plan.totals).toBe("none");
+      signs.add(Math.sign(comes - goes));
+      d.options.forEach((o, i) => {
+        const n = worth(o.text);
+        expect(n === comes - goes, o.text).toBe(i === d.right);
+        if (i === d.right || n === goes - comes) return;
+        const forgotten = plan.out.find((e) => comes - (goes - e.amount) === n)!;
+        expect(o.reply).toContain(forgotten.name);
+      });
+      expect(amounts(s.say!)).toEqual([comes, goes]);
+    }
+    // Sometimes left over, sometimes too little.
+    expect([...signs].sort()).toEqual([-1, 1]);
+  });
+  it("one block sticks out past the income; the empty piece is what is left", () => {
+    for (const { l } of plans()) {
+      const [mix, out, empty] = l.another!;
+      if (mix.scene?.kind !== "cards" || mix.do?.kind !== "spots") throw new Error("mix");
+      const comes = mix.scene.cards.filter((c) => COMES.includes(c.id));
+      expect(comes.map((c) => c.id)).toEqual([mix.do.right]);
+      if (out.scene?.kind !== "bar" || out.do?.kind !== "spots") throw new Error("bar");
+      if (empty.scene?.kind !== "bar" || empty.do?.kind !== "pick") throw new Error("empty");
+      expect(
+        mix.scene.cards
+          .filter((c) => c !== comes[0])
+          .map((c) => c.id)
+          .sort(),
+      ).toEqual(out.scene.blocks.map((b) => b.id).sort());
+      expect(comes[0].amount).toBeLessThan(out.scene.income);
+      const line = barX(out.scene, out.scene.income);
+      const past = out.scene.blocks.filter((b) => {
+        const box = spotOf(out.scene!, b.id);
+        return box.x + box.w > line + 0.5;
+      });
+      expect(past.map((b) => b.id)).toEqual([out.do.right]);
+      // It starts before the line: "past the income" is a part of it, not all of it.
+      expect(spotOf(out.scene, past[0].id).x).toBeLessThan(line);
+      expect(amounts(out.say!)).toEqual([out.scene.income, add(out.scene.blocks)]);
+      const free = empty.scene.income - add(empty.scene.blocks);
+      expect(free).toBeGreaterThan(0);
+      expect(empty.scene.free).toBe("ask");
+      expect(amounts(empty.say!)).toEqual([free]);
+      expect(empty.ask).toContain(out.scene.blocks[2].name);
+      expect(empty.ask).toContain(empty.scene.blocks[2].name);
+      expect(empty.scene.income).toBe(out.scene.income);
+      expect(empty.do.options[empty.do.right].text).toMatch(/left over|oorbly/);
+    }
+  });
+  it("profit and loss are said of a stall only", () => {
+    for (const { q, lessons } of made)
+      for (const l of lessons)
+        if (l.kind === "budget") {
+          const text = stepsOf(l).flatMap(said).join(" ");
+          const use = ATTACHED[q.id] as { stall?: true };
+          expect(/profit|loss|wins|verlies/.test(text), q.id).toBe(!!use.stall);
+        }
+  });
+  it("names nothing that the child's own question asks about", () => {
+    for (const { q, name, lessons } of made)
+      for (const l of lessons)
+        if (l.kind === "budget")
+          for (const s of stepsOf(l).flatMap(scenes)) {
+            const named =
+              s.kind === "sheet" ? [...s.income, ...s.out] : s.kind === "bar" ? s.blocks : [];
+            for (const o of q.options)
+              for (const e of named) expect(plain(o), name).not.toBe(plain(e.name));
+          }
   });
 });
 

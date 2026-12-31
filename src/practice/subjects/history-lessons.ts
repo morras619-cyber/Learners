@@ -21,22 +21,13 @@ import {
   type StreetScene,
   type TimeScene,
 } from "./history";
-import type { Lang, Option, SubjectLesson, SubjectStep } from "./types";
+import { pick } from "./pick";
+import type { Lang, SubjectLesson, SubjectStep } from "./types";
 import { AF } from "./words-af";
 import { EN } from "./words-en";
 
 const wordsFor = (lang: Lang) => (lang === "af" ? AF : EN);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-/** The right one in a chosen place: never "always the first one". */
-const pick = (right: string, wrong: Option[], turn: number) => {
-  const at = turn % (wrong.length + 1);
-  return {
-    kind: "pick" as const,
-    options: [...wrong.slice(0, at), { text: right, reply: "" }, ...wrong.slice(at)],
-    right: at,
-  };
-};
-
 export type TimeOptions = {
   from: number;
   step: number;

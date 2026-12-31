@@ -22,6 +22,7 @@ import { AF } from "@/practice/subjects/words-af";
 import { EN } from "@/practice/subjects/words-en";
 import type { WordLessonView } from "@/practice/words/open";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
+import { Sheet } from "./MoneyPics";
 import { ScenePic, sizeOf, spotOf } from "./SubjectPics";
 import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
 
@@ -487,12 +488,16 @@ function Board({
         ))}
       </div>
     );
+  const box = `flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`;
+  if (scene.kind === "sheet")
+    return (
+      <div data-testid="tutor-scene" lang={lang} className={`${box} items-center`}>
+        <Sheet scene={scene} />
+      </div>
+    );
   const { w, h } = sizeOf(scene);
   return (
-    <div
-      data-testid="tutor-scene"
-      className={`flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
-    >
+    <div data-testid="tutor-scene" className={box}>
       <div
         className="flex min-h-0 flex-1 items-center justify-center"
         style={{ containerType: "size" }}
