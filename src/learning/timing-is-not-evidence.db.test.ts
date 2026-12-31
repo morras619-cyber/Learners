@@ -6,11 +6,10 @@
  * same day) and everything is read again. Evidence, mastery, the Brain, check-up reports, next
  * steps, readiness cards, study plans, practice-test marks and teaching journeys must be identical.
  *
+ * The day's mission is compared too, its steps included: it no longer looks at answer times at
+ * all (#115, #116).
+ *
  * What timing may change, and the test names each by its exact place (never by key name alone):
- *  - the mission's pace (`mission.secondsPerQuestion`, src/missions/pace.ts). Pace decides how
- *    many steps fit in the day, so it CAN change which mission topics are offered and which comes
- *    first (pinned in src/missions/plan.test.ts; founder decision, open question 318). Its inputs
- *    here (the topics, fixes, tests) must not change;
  *  - parents see time spent (the dashboard's `thisWeek.minutes`, a practice test's `minutesTaken`
  *    and per-answer `timeTakenMs`): display only.
  *
@@ -31,6 +30,7 @@ import { tutorNextStep } from "@/learning/tutor";
 import { childProgress, familyOverview, weeklySummary } from "@/dashboard/dashboard";
 import { studyPlanForParent } from "@/lib/study";
 import { missionFacts } from "@/missions/mission";
+import { makeMission } from "@/missions/plan";
 import { startSkillSitting } from "@/learning/engine/sitting";
 import {
   approveTopicOf,
@@ -54,7 +54,6 @@ const TIME_PATHS = [
   /^week\.children\.\d+\.minutes$/,
   /^reports\.\d+\.test\.minutesTaken$/,
   /^reports\.\d+\.(?:\w+\.\d+\.)*timeTakenMs$/,
-  /^mission\.secondsPerQuestion$/,
 ];
 /**
  * Lists the database returns in no set order (no ORDER BY): the Brain's sessions. Updating a
@@ -124,10 +123,9 @@ async function family(email: string) {
   return { parentId: parent.id, children };
 }
 
-/** Every educational output for every demo child, plus the mission pace on its own. */
+/** Every educational output for every demo child. */
 async function outputs() {
   const perChild: Record<string, unknown> = {};
-  const pace: Record<string, number> = {};
   const { parentId } = await family(DEMO_PARENT_EMAIL);
   for (const email of [DEMO_PARENT_EMAIL, JOURNEY_PARENT]) {
     const { parentId, children } = await family(email);
@@ -143,7 +141,6 @@ async function outputs() {
       const reports = [];
       for (const t of tests) reports.push(await practiceTestReport(db, parentId, c.id, t.id));
       const facts = await missionFacts(db, learner, opts);
-      pace[c.nickname] = facts.secondsPerQuestion;
       perChild[c.nickname] = withoutTime({
         brain: await parentFractionsBrain(db, parentId, c.id, opts),
         diagnosis: await parentDiagnosis(db, parentId, c.id, opts),
@@ -154,6 +151,7 @@ async function outputs() {
         tests,
         reports,
         mission: facts,
+        missionSteps: makeMission(facts).steps,
       });
     }
   }
@@ -165,7 +163,6 @@ async function outputs() {
       overview: await familyOverview(db, parentId, NOW),
       week: await weeklySummary(db, parentId, new Date(NOW.getTime() - 3 * 86_400_000)),
     }),
-    pace,
   };
 }
 
@@ -228,7 +225,6 @@ describe("speed is never evidence (FD-0031, A-SAF-7)", () => {
     // Only the named display places were left out, and each was really there.
     expect([...stripped].sort()).toEqual(
       expect.arrayContaining([
-        "mission.secondsPerQuestion",
         "overview.N.thisWeek.minutes",
         "week.children.N.minutes",
         "reports.N.answers.N.timeTakenMs",
@@ -287,19 +283,6 @@ describe("speed is never evidence (FD-0031, A-SAF-7)", () => {
     // put back, everything must be identical. A shown duration is display only (stripped).
     expect(withoutEcho(after.perChild)).toEqual(withoutEcho(before.perChild));
     expect(withoutEcho(after.family)).toEqual(withoutEcho(before.family));
-  });
-
-  it("only the mission's pace follows the answer times; the mission's inputs do not", async () => {
-    await changeTimes(() => 30_000);
-    const quick = await outputs();
-    await changeTimes(() => 110_000);
-    const slow = await outputs();
-    // The pace differs...
-    const kid = Object.keys(quick.pace).find((k) => quick.pace[k] !== slow.pace[k]);
-    expect(kid, "some demo child's pace should follow the times").toBeDefined();
-    // ...and nothing else in the mission's inputs or any other output does. (The steps that fit
-    // the day can differ: src/missions/plan.test.ts, open question 318.)
-    expect(slow.perChild).toEqual(quick.perChild);
   });
 
   it("the comparison would catch a change (sabotage: a changed practice answer is seen)", async () => {

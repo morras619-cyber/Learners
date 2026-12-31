@@ -34,7 +34,6 @@ import { planFor } from "@/lib/study";
 import { dueForMemory, startMemory } from "@/practice/activities";
 import { startPractice, type RoundSize } from "@/practice/session";
 import { XP_MISSION_BONUS, awardXp } from "@/practice/xp";
-import { PACE_ANSWERS, secondsPerQuestion } from "./pace";
 import {
   RULES,
   dueAfter,
@@ -339,14 +338,6 @@ export async function missionFacts(
     nextNew.push({ id: t.id, subjectCode: topic.subject.code, title: topic.title });
   }
 
-  // The child's own pace, from their last answers (worked out now, never stored).
-  const answers = await db.attempt.findMany({
-    where: { learnerProfileId: learner.id, timeTakenMs: { not: null } },
-    orderBy: { answeredAt: "desc" },
-    take: PACE_ANSWERS,
-    select: { timeTakenMs: true },
-  });
-
   // Topics already finished today. A sitting the app closed because a request for a grown-up
   // ended its journey was not finished by the child (question 351).
   const doneToday = await db.practiceSession.findMany({
@@ -368,7 +359,6 @@ export async function missionFacts(
     testSubjects,
     inClass,
     nextNew,
-    secondsPerQuestion: secondsPerQuestion(answers.map((a) => a.timeTakenMs)),
     practisedToday: [
       ...new Set(doneToday.filter((d) => !closedByApp(d.plan)).map((d) => d.topicId)),
     ],

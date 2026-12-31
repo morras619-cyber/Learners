@@ -9,7 +9,8 @@
  * - Skipped day: no mission. Test day: the study plan's warm-up only. Not a study day: a light
  *   mission of one short revision step, if one is due.
  * - Study day: steps are added in order of importance until the parent's minutes are used,
- *   sized by the child's own pace: Get ready / Book revision (the study plan's work), Fix a
+ *   at about a minute a question for every child, however fast or slowly they answer (#115,
+ *   #116: speed never decides what a child is offered): Get ready / Book revision (the study plan's work), Fix a
  *   mix-up, Remember, Keep it strong, In class now, Something new.
  * - Tests take at most about two-thirds of the time; a subject without a test soon keeps a
  *   place; several tests share Get ready nearest first, at most 2 steps per test.
@@ -27,6 +28,8 @@ export const RULES = {
   maxPerTest: 2,
   /** A day that is not a study day: about 5 minutes. */
   lightMinutes: 5,
+  /** Every question counts as this long, for every child: never from how fast they answer. */
+  secondsPerQuestion: 60,
   /** A check-up step (a lesson or a few questions with hints). */
   fixMinutes: 6,
   /** "Revise this from your school book". */
@@ -79,7 +82,6 @@ export type MissionInput = {
   inClass: TopicRef[];
   /** The next topics not started yet, in the curriculum's order. */
   nextNew: TopicRef[];
-  secondsPerQuestion: number;
   /** Topics finished already today (not suggested again, except the study plan's own). */
   practisedToday: string[];
 };
@@ -98,7 +100,7 @@ export type MissionStep = {
   topic: TopicRef;
   /** Questions in the round; null for a check-up step or school-book revision. */
   size: 5 | 10 | null;
-  /** Estimated minutes, from the child's pace. */
+  /** Estimated minutes, the same for every child. */
   minutes: number;
   reason: Reason;
   /** Chosen to keep a subject without a test going during test time. */
@@ -135,11 +137,11 @@ export function dueAfter(t: Pick<TopicFact, "state" | "keptStrong">) {
   return t.keptStrong ? d.masteredKept : d.mastered;
 }
 
-/** Minutes for a step, from the child's pace (at least 1). */
-export function stepMinutes(kind: StepKind, size: number | null, secondsPerQuestion: number) {
+/** Minutes for a step (at least 1). */
+function stepMinutes(kind: StepKind, size: number | null) {
   if (kind === "fix") return RULES.fixMinutes;
   if (kind === "book" || size === null) return RULES.bookMinutes;
-  return Math.max(1, Math.round((size * secondsPerQuestion) / 60));
+  return Math.max(1, Math.round((size * RULES.secondsPerQuestion) / 60));
 }
 
 type Candidate = Omit<MissionStep, "minutes">;
@@ -218,14 +220,11 @@ export function swapChoice(
     .map((topic) => ({ kind: "fix", topic, size: null, reason: { code: "fix" } }));
   const choices = [...fixes, ...otherChoices(input, skip)];
   const pick = choices.find((c) => c.kind === step.kind) ?? choices[0];
-  return pick
-    ? { ...pick, minutes: stepMinutes(pick.kind, pick.size, input.secondsPerQuestion) }
-    : null;
+  return pick ? { ...pick, minutes: stepMinutes(pick.kind, pick.size) } : null;
 }
 
 export function makeMission(input: MissionInput): Mission {
-  const spq = input.secondsPerQuestion;
-  const est = (c: Candidate) => stepMinutes(c.kind, c.size, spq);
+  const est = (c: Candidate) => stepMinutes(c.kind, c.size);
   const done = new Set(input.practisedToday);
   const withMinutes = (c: Candidate): MissionStep => ({ ...c, minutes: est(c) });
   const result = (steps: MissionStep[], budget: number): Mission => ({
