@@ -117,16 +117,16 @@ export async function startStudyRound(
   const topic = await topicForLearner(db, topicId, learnerOptions(child, opts.allowDraftContent));
   const { size, ...rest } = opts;
   if (!topic || (await testPracticeHeld(db, child, [topicId], rest))) return null;
-  const only = await inside(db, new Map([[topicId, mine]]));
+  const within = await inside(db, new Map([[topicId, mine]]));
   const on = [{ id: topicId, eventId, subjectCode: topic.subject.code, parts: mine }];
   const steps = await studyStepsFor(db, deviceId, child, on, rest);
   const step = steps.get(cardKey(topicId, eventId))?.activity;
   const alone = !!(step?.detail as { alone?: true } | undefined)?.alone;
   const started =
     step?.source === "test_check"
-      ? await startTestCheck(only, child, topicId, rest)
+      ? await startTestCheck(within, child, topicId, rest)
       : step?.source === "difficulty" && !alone
-        ? await startLessonRound(only, deviceId, child, topicId, { ...rest, size })
+        ? await startLessonRound(within, deviceId, child, topicId, { ...rest, size, only: mine })
         : null;
   return started ?? startPartsRound(db, child, { topicId, eventId }, opts);
 }

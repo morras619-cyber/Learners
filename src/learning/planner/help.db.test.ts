@@ -15,6 +15,7 @@ import { parentProgress } from "@/dashboard/parent-progress";
 import { scriptedDxAnswer, startCheckup, submitDx } from "@/diagnosis/checkup";
 import { CORRECTIONS } from "@/evidence/corrections";
 import { homeMessagesFor } from "@/i18n/home";
+import { createEvent, updateEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
@@ -32,6 +33,7 @@ import { plannerFacts } from "./facts";
 import { homeInvitation, subjectStep, topicHelp } from "./home";
 import { plan } from "./plan";
 import { startLessonRound } from "./start-help";
+import { startStudyRound } from "./study-round";
 
 const db = testDb();
 const DAY = 86_400_000;
@@ -954,5 +956,53 @@ describe("what may never make, end or offer help (WP03 negative controls)", () =
       topicId: later.id,
       source: "class_topic",
     });
+  });
+});
+
+describe("a test that asks only some parts of the hard topic (#176)", () => {
+  it("never goes on with an unfinished help round that asks more than its own parts", async () => {
+    const f = await family();
+    const division = await topicBy("G4-T2-02");
+    await round(f, division.id, 0, day(1), 10);
+    const second = await round(f, division.id, 0, day(2), 10);
+    const [one, other] = [...new Set(await partsOf(second))];
+    expect(other).toBeTruthy();
+    const now = day(3);
+    const at = { ...drafts, now };
+    const input = (partIds: string[]) => ({
+      kind: "test" as const,
+      title: "Maths test",
+      date: "2027-03-05",
+      subjectCode: "MATH",
+      scope: "confirmed" as const,
+      topicIds: [division.id],
+      partIds,
+    });
+    const paper = async (partIds: string[]) =>
+      (await createEvent(db, f.parentId, f.child.id, input(partIds), at))[0];
+    const open = async (eventId: string) =>
+      (await startStudyRound(db, f.deviceId, f.child, { topicId: division.id, eventId }, at))!;
+    const asks = async (id: string) => [...new Set(await partsOf(id))];
+
+    // Help on the whole topic, left unfinished; then the card of a test on one part.
+    const whole = (await startLessonRound(db, f.deviceId, f.child, division.id, at))!;
+    expect((await asks(whole)).length).toBeGreaterThan(1);
+    const a = await paper([one]);
+    const forA = await open(a);
+    expect((await planOf(forA)).helpWay).toBeTruthy();
+    expect(await asks(forA)).toEqual([one]);
+    // The other test on the same topic gets its own; each goes on with its own unfinished one.
+    const b = await paper([other]);
+    const forB = await open(b);
+    expect(await asks(forB)).toEqual([other]);
+    expect(await open(a)).toBe(forA);
+    expect(await open(b)).toBe(forB);
+    // The parent ticks other parts: the old round is not this test's any more.
+    await updateEvent(db, f.parentId, a, input([other]), at);
+    expect(await asks(await open(a))).toEqual([other]);
+    // The topic's own page goes on with an unfinished round, as always.
+    const before = await db.practiceSession.count();
+    expect(await startLessonRound(db, f.deviceId, f.child, division.id, at)).toBe(whole);
+    expect(await db.practiceSession.count()).toBe(before);
   });
 });
