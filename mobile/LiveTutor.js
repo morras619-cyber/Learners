@@ -228,6 +228,7 @@ export default function LiveTutor({
     return (
       <LiveLesson
         lesson={open.lesson}
+        audio={api.audio}
         lang={lang}
         buddy={buddy}
         busy={busy}

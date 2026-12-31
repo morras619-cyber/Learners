@@ -55,7 +55,7 @@ export const parentAf: ParentWords = {
     children: "U kinders",
     noChildren: "Nog geen kinders bygevoeg nie.",
     progress: "Vordering",
-    locked: "Gesluit (te veel verkeerde PIN's). Maak Vordering oop om 'n nuwe PIN te stel.",
+    locked: "'n Ruk lank gesluit ná te veel verkeerde PIN's. U kan dit nou oopmaak by Vordering.",
     lastActive: "Laas besig",
     notYet: "Het nog nie geoefen nie",
     sessions: "Sessies hierdie week",
@@ -122,9 +122,6 @@ export const parentAf: ParentWords = {
     and: " en ",
     artsNotChosen: "nog nie gekies nie (al vier word gewys).",
     chooseTwo: "Kies twee",
-    lockedBefore: (n) => `${n} se profiel is gesluit ná te veel verkeerde PIN's.`,
-    newPin: "Stel 'n nuwe PIN",
-    lockedAfter: "om dit nou oop te sluit, of wag 15 minute.",
     checkups: "Toets-jouself",
     checkupsHow:
       "Kort toetse wat kyk watter deel van 'n onderwerp moeilik is, en hoekom. Ons sê eers iets wanneer daar genoeg bewyse is.",

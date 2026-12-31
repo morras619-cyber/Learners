@@ -19,6 +19,8 @@ import { Alert, Page } from "@/components/ui";
 import { getDb } from "@/db/client";
 import { homeworkParentFor } from "@/i18n/homework-parent";
 import { parentWords } from "@/i18n/parent";
+import { pinWords } from "@/i18n/pin-words";
+import { minutesLeft } from "@/lib/family-device";
 import { childProgress } from "@/dashboard/dashboard";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { evidenceReader } from "@/evidence/child";
@@ -86,7 +88,8 @@ async function Progress({ params, searchParams }: Props) {
   const now = new Date();
   const { child } = p;
   const words = progressWords(language);
-  const locked = child.pinLockedUntil && child.pinLockedUntil > now;
+  const closed = minutesLeft(child.pinLockedUntil, now);
+  const pin = pinWords(language);
   const hasCheckups =
     (await checkupTopicIds(getDb(), child, getConfig().allowDraftContent)).length > 0;
   const editHref = `/account/children/${child.id}/edit`;
@@ -132,13 +135,12 @@ async function Progress({ params, searchParams }: Props) {
       )}
     </p>
   );
-  const lockedNote = locked && (
+  const lockedNote = closed && (
     <Alert kind="error">
-      {t.lockedBefore(child.nickname)}{" "}
+      {pin.parent.closed(child.nickname, pin.time(closed))}{" "}
       <Link href={editHref} className="underline">
-        {t.newPin}
-      </Link>{" "}
-      {t.lockedAfter}
+        {pin.parent.openLink}
+      </Link>
     </Alert>
   );
   const childSaid = (child.saysEnjoys.length > 0 || child.saysHard.length > 0) && (

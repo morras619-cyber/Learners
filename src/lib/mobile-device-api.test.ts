@@ -65,9 +65,14 @@ describe("mobile device boundary", () => {
       ok: false,
       reason: "locked",
       until: new Date("2026-12-12T12:00:00Z"),
+      minutes: 60,
     });
     const response = await mobileChildLogin(req({ childId, pin: "1234" }));
     expect(response.status).toBe(429);
-    expect((await response.json()).error).toBe("locked");
+    expect(await response.json()).toEqual({
+      error: "locked",
+      until: "2026-12-12T12:00:00.000Z",
+      waitMinutes: 60,
+    });
   });
 });

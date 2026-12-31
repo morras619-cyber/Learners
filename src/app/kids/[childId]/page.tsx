@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { ErrorOnPreview } from "@/components/PreviewError";
 import { getLearnerDb } from "@/db/learner-db";
 import { getDeviceToken } from "@/lib/child-session";
-import { childForDevice } from "@/lib/family-device";
+import { childForDevice, minutesLeft } from "@/lib/family-device";
 import { pinLoginAction } from "../actions";
 import { KidsPage } from "../KidsPage";
 import { PinPad } from "./PinPad";
@@ -26,6 +26,7 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
   const child = await childForDevice(getLearnerDb(), await getDeviceToken(), childId);
   if (!child) redirect("/kids");
   const t = messagesFor(child.language).kids;
+  const closed = minutesLeft(child.pinLockedUntil);
   // The Sketchbook look with the intelligent homepage switch (SK-5, founder, 24 December 2026).
   // Looks only: the PIN check, wrong-PIN limits and lock-out are unchanged.
   if (getConfig().intelligentHome) {
@@ -40,7 +41,12 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
           </span>
           <h1 className={sk.title}>{t.hi(child.nickname)}</h1>
           <p className="text-xl font-bold">{t.typePin}</p>
-          <PinPad action={pinLoginAction.bind(null, child.id)} language={child.language} sketch />
+          <PinPad
+            action={pinLoginAction.bind(null, child.id)}
+            language={child.language}
+            closedMinutes={closed}
+            sketch
+          />
         </div>
       </SketchPage>
     );
@@ -56,7 +62,11 @@ async function PinScreen({ params }: { params: Promise<{ childId: string }> }) {
       </span>
       <h1 className="text-brand-teal text-4xl font-black">{t.hi(child.nickname)}</h1>
       <p className="text-xl font-bold text-zinc-600">{t.typePin}</p>
-      <PinPad action={pinLoginAction.bind(null, child.id)} language={child.language} />
+      <PinPad
+        action={pinLoginAction.bind(null, child.id)}
+        language={child.language}
+        closedMinutes={closed}
+      />
       <Link
         href="/kids"
         className="text-brand-teal mt-4 inline-flex min-h-12 items-center text-lg font-semibold underline"

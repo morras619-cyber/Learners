@@ -6,6 +6,7 @@ import { Alert, Button, Field } from "@/components/ui";
 import { LANGUAGES, LANGUAGE_NAMES, type Language } from "@/i18n/languages";
 import { parentWords } from "@/i18n/parent";
 import { childFormWords } from "@/i18n/parent/child-form";
+import { pinWords } from "@/i18n/pin-words";
 import { ART_FORMS, ART_FORM_NAMES, ART_FORMS_GRADE } from "@/curriculum/art-forms";
 import type { FormState } from "./actions";
 import { BuddyPicker } from "./BuddyPicker";
@@ -262,6 +263,36 @@ export function PinFields({
         <FieldError message={errors.pinConfirm} language={language} />
       </div>
     </>
+  );
+}
+
+/** After too many wrong PINs: how long it is still closed, and the button that opens it now. */
+export function OpenProfileForm({
+  action,
+  nickname,
+  minutes,
+  language = "en",
+}: {
+  action: () => Promise<FormState>;
+  nickname: string;
+  /** Null when the profile is open. */
+  minutes: number | null;
+  language?: Language;
+}) {
+  const w = pinWords(language);
+  const [state, formAction, pending] = useActionState(action, undefined);
+  if (!minutes) return state?.done ? <Alert kind="info">{w.parent.opened(nickname)}</Alert> : null;
+  return (
+    <form action={formAction} className="flex flex-col gap-3">
+      <Alert kind="error">{w.parent.closed(nickname, w.time(minutes))}</Alert>
+      {state?.tooOften ? (
+        <Alert kind="info">{w.parent.tooOften}</Alert>
+      ) : (
+        <Button type="submit" disabled={pending}>
+          {w.parent.open}
+        </Button>
+      )}
+    </form>
   );
 }
 

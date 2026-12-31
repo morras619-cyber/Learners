@@ -1458,7 +1458,34 @@ they are next relied on.
   of a First Additional Language round. Never where the child must find a written word, never for a passage, the child's own language, a challenge, a test or a check-up.
 - The first set: `docs/review/read-aloud-teaching-clips.md`, 29 lines in each language, about 4 minutes
   together. The words are drafts: a teacher and a language reviewer first.
-- Not built: the button in the phone app.
+- The phone app has the same button, "Ask someone" line and rules, built up to the player. It
+  cannot play sound yet, so a child there sees the line and never the button.
+- Not built: sound in the phone app. It needs a sound package with native code (for example
+  expo-audio) and a new app build, which the founder approves first (open question 564). The
+  app's own fixed lines (such as when the lion rests) have no button on the phone.
+
+### FD-0101 · Waits after wrong PINs that grow, and "Open it now" for the parent (issue #127)
+
+- Status: decided by the founder, 26 December 2026 ("Modified: progressive child PIN protection with
+  recovery"), built on a branch only. FD-0096 lists the decision; this is the design.
+- Source: issue #127, comment of 26 December 2026, 14:48 UTC; open question 465. It says it is "not
+  acceptance of implementation".
+- The times are a draft: five wrong PINs, 15 minutes; five more, 1 hour; then 1 hour after every
+  five. A right PIN, a new PIN, the parent, or 12 quiet hours start again from the first wait. The
+  proposed third step, "until a parent resets it", is not built: no lock may be permanent.
+- One count for each child, for the website, the phone app and all devices together. Only the
+  server's clock counts.
+- The parent: "Open it now" keeps the PIN; "Set a new PIN" works as before. Both also end the
+  15 minutes of "lots of tries" on the family's own devices. From the second lock in 7 days the parent reads
+  how often it happened and what to do.
+- The child: "Closed for now. Ask a grown-up, or try again in 15 minutes." No blame, because the
+  child reading it may not be the one who typed. Before the last try: "One more try, then a break."
+- Nothing new is stored and the database does not change: the count of wrong PINs now goes on after a lock.
+- "Open it now" works 3 times a day for one child (draft, open question 563). A new PIN always works.
+- Tries at a closed profile do not count for the device, so they cannot close it for a brother or
+  sister (security review, 26 December 2026).
+- No off switch: nobody ever gets more guesses than before.
+- Still needed before activation: an independent security review (questions 560 and 563).
 
 ### FD-0102 · Fairer progress reports (WP01) on the existing preview, with conditions
 

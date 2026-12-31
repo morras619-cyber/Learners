@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { getLearnerDb } from "@/db/learner-db";
 import {
@@ -13,11 +14,10 @@ import { getConfig } from "@/lib/config";
 import { PinSchema } from "@/lib/pin";
 import { previewErrorText } from "@/components/PreviewError";
 
-/** `message` names the words to show (in the child's language, see src/i18n). */
+/** `message` names the words to show (in the child's language, see src/i18n and pin-words.ts). */
 export type PinState =
   | {
-      message?: "pinWrong" | "pinLocked" | "pinDeviceBusy";
-      locked?: boolean;
+      message?: "pinWrong" | "pinDeviceBusy" | "lastTry";
       /** Outside production only: a server error's message, for testers (never in production). */
       previewError?: string;
     }
@@ -49,12 +49,14 @@ async function pinLogin(childId: string, form: FormData): Promise<PinState> {
   }
   if (result.reason === "not_found") redirect("/kids");
   if (result.reason === "locked") {
-    return { locked: true, message: "pinLocked" };
+    // The page says for how long, by the server's clock.
+    revalidatePath(`/kids/${childId}`);
+    return {};
   }
   if (result.reason === "device_busy") {
     return { message: "pinDeviceBusy" };
   }
-  return { message: "pinWrong" };
+  return { message: result.triesLeft === 1 ? "lastTry" : "pinWrong" };
 }
 
 export async function switchChildAction() {

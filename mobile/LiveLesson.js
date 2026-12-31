@@ -2,7 +2,9 @@ import { WRAGGIES } from "./brandTheme";
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import PracticeVisual from "./PracticeVisual";
+import ReadToMe from "./ReadToMe";
 import TeacherMascot from "./TeacherMascot";
+const { readOf } = require("./readPlayer.cjs");
 const { lessonPose } = require("./livingMascot/phonePoses.cjs");
 import { PrimaryAction } from "./FractionsUI";
 import FractionExplorer from "./FractionExplorer";
@@ -16,7 +18,7 @@ import FractionExplorer from "./FractionExplorer";
  * Only where the server says the lesson is a fractions lesson (`explore`): D3's rows of dots
  * (3 x 4) and the other skill-gap lessons are not fractions, as on the website.
  */
-export default function LiveLesson({ lesson, lang, buddy, busy, onDone, onClose }) {
+export default function LiveLesson({ lesson, lang, buddy, busy, audio, onDone, onClose }) {
   const t = (en, af) => (lang ? af : en);
   const steps = lesson.steps || [];
   const [index, setIndex] = useState(0);
@@ -60,6 +62,8 @@ export default function LiveLesson({ lesson, lang, buddy, busy, onDone, onClose 
             <Text style={s.step} accessibilityRole="text">
               {step.text}
             </Text>
+            <ReadToMe text={step.text} path={readOf(lesson.reads, step.text)} audio={audio}
+              lang={lesson.english ? 0 : lang} />
             {(step.visual || step.visualText) && (
               <PracticeVisual visual={step.visual} description={step.visualText} lang={lang} />
             )}

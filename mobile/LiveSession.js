@@ -220,6 +220,7 @@ export default function LiveSession({
     return (
       <LiveLesson
         lesson={view.lesson}
+        audio={api.audio}
         lang={lang}
         buddy={buddy}
         busy={busy}

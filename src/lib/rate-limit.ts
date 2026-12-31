@@ -2,7 +2,7 @@
  * A simple fixed-window rate limit, stored in the same `rate_limits` table the login library
  * uses. Our keys start with "app:" so they never clash with the library's own.
  *
- * Keys contain only IDs (a family device or a parent) or a keyed one-way code of an email address
+ * Keys contain only IDs (a family device, a parent or a child) or a keyed one-way code of an email address
  * (sign-in-limit.ts), never names or IP addresses.
  */
 import type { Db } from "@/db/client";
@@ -14,6 +14,11 @@ export const LIMITS = {
   pinPerDevice: { max: 20, windowSeconds: 15 * 60 },
   /** Correct log-ins on one family device: far more than a family needs, but not without end. */
   childLoginPerDevice: { max: 120, windowSeconds: 15 * 60 },
+  /**
+   * "Open it now" by a parent, for one child (#127). DRAFT number, open question 563: without it,
+   * somebody at the parent's signed-in browser could guess five PINs, open, and guess again.
+   */
+  openProfilePerChild: { max: 3, windowSeconds: 24 * 60 * 60 },
   /** Data downloads per parent. */
   exportPerParent: { max: 10, windowSeconds: 60 * 60 },
   /** Phone-link codes a parent can make (Stage 41). */
@@ -52,7 +57,7 @@ export async function hitRateLimit(db: Db, key: string, limit: Limit, now = new 
 
 /**
  * Gives back the one try counted by the `hitRateLimit` of the same moment, for a request that
- * turned out to be allowed work and not a guess (a correct PIN). It takes off exactly one, never
+ * turned out not to be a guess (a correct PIN, or a try at a profile that is closed). It takes off exactly one, never
  * below 0, and only in the window that try was counted in, so it can never reset a count.
  * Not awaited here: put it in the transaction of the work itself.
  */
@@ -70,7 +75,7 @@ export const clearRateLimit = (db: Db, key: string) =>
 
 /**
  * Counters older than this are deleted. The login library's counters contain IP addresses,
- * so we keep them no longer than needed. The longest limit window is 1 hour.
+ * so we keep them no longer than needed. The longest limit window is 24 hours.
  */
 export const RATE_LIMIT_KEEP_HOURS = 24;
 const PRUNE_EVERY_MS = 10 * 60 * 1000;

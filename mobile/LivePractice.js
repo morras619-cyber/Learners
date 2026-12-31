@@ -9,6 +9,7 @@ import * as SecureStore from "expo-secure-store";
 import ReadingComprehension, { HintPill } from "./ReadingComprehension";
 import HandsOnLesson from "./HandsOnLesson";
 import WordLesson from "./WordLesson";
+import { ReadQuestion } from "./ReadToMe";
 import { Words } from "./sceneParts/kit";
 import { newspaperReady } from "./assets/reading/newspaper";
 import { informationReady } from "./assets/reading/information";
@@ -144,6 +145,9 @@ export function Question({
   board,
   onBoard,
   submitLabel,
+  // "Read to me" (#109): only practice gives this. A test, a check-up and a guided adventure use this
+  // same question without it, so nothing is read there and nobody is told to ask.
+  audio,
 }) {
   const t = (en, af) => (lang ? af : en);
   const [keys, setKeys] = useState([]);
@@ -205,6 +209,7 @@ export function Question({
           board={board || undefined} askBoard={onBoard}
         />
       ) : <Text style={reading ? s.readingPrompt : s.heading}>{question.prompt}</Text>}
+      {!!audio && <ReadQuestion {...{ question, audio, lang, noHints }} />}
       {tap?.picture && (
         <Text accessible accessibilityLabel={tap.picture.word} style={s.picture}>
           {tap.picture.emoji}
@@ -890,6 +895,7 @@ export default function LivePractice({
                   return r;
                 })
               }
+              audio={api.audio}
               exampleSeen={exampleSeen}
               firstMove={firstMove}
               onWordLesson={view.wordLesson === true && question.type === "tap" ? showExample : undefined}
@@ -912,9 +918,9 @@ export default function LivePractice({
       {lesson?.hands && (
         <HandsOnLesson lesson={lesson.hands} own={lesson.own || question?.prompt}
           ownPicture={lesson.own ? undefined : question} buddy={buddy} lang={lang}
-          onWay={lesson.own ? undefined : onWay} onClose={closeLesson} />
+          audio={api.audio} onWay={lesson.own ? undefined : onWay} onClose={closeLesson} />
       )}
-      {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} lang={lang} onWay={onWay} onClose={closeLesson} />}
+      {lesson?.words && <WordLesson lesson={lesson.words} buddy={buddy} lang={lang} audio={api.audio} onWay={onWay} onClose={closeLesson} />}
     </View>
   );
 }

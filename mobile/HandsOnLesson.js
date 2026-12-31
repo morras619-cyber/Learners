@@ -10,8 +10,10 @@ import { Ionicons } from "@expo/vector-icons";
 import { useLearningMotion } from "./LearningMotion";
 import LessonFrame, { LessonButton, Say, Steps } from "./sceneParts/LessonFrame";
 import OwnQuestion from "./sceneParts/OwnPicture";
+import ReadToMe from "./ReadToMe";
 import Picture, { saysItself, spotsInPicture } from "./sceneParts/Picture";
 import { INK, LAVENDER, Words } from "./sceneParts/kit";
+const { readOf } = require("./readPlayer.cjs");
 const { START, after, playable, screen } = require("./sceneParts/lessonState.cjs");
 
 /** The rest of a long count goes by itself, slowly enough to follow. */
@@ -72,7 +74,7 @@ function AnswerKeys({ act, tried, over, onPick, room }) {
  * `visual`, `visualText` and `choices`, shown again at "Now you". `onClose` gets the
  * last line ("Start with the ones.") when the child went through the whole lesson, else nothing.
  */
-export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, lang, onWay, onClose }) {
+export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, lang, audio, onWay, onClose }) {
   const lesson = useMemo(() => playable(sent), [sent]);
   const [state, send] = useReducer((old, event) => after(lesson, old, event), START);
   const [top, setTop] = useState(110);
@@ -177,6 +179,7 @@ export default function HandsOnLesson({ lesson: sent, own, ownPicture, buddy, la
               // One character: the lion shows, and at "Now you" the child's own animal takes over.
               buddy={mine ? buddy : undefined}
             />
+            <ReadToMe text={now.say} path={readOf(lesson.reads, now.say)} audio={audio} lang={lang} />
           </View>
           <Animated.View key={`${way}-${i}`} style={[s.scene, band === "older" && { borderRadius: 12 }, { opacity: fade }]}>
             {!withOwn && !!show?.words && !saysItself(show) && (
