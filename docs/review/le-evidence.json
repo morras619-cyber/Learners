@@ -1,5 +1,5 @@
 {
-  "asOf": "81987b5",
+  "asOf": "faa1c6f",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -819,7 +819,7 @@
       "integration": "same"
     },
     "src/notifications/notify.db.test.ts": {
-      "commit": "296e307",
+      "commit": "faa1c6f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
