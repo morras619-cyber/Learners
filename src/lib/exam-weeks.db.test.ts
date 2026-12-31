@@ -77,7 +77,8 @@ async function family(first: string, minutes = 20) {
 }
 type Family = Awaited<ReturnType<typeof family>>;
 
-async function paper(f: Family, code: string, date: string, kind: "test" | "exam", n = 2) {
+async function paper(f: Family, code: string, date: string, kind: "test" | "exam", ends = true) {
+  const n = 2;
   const all = await db.topic.findMany({
     where: { subject: { code }, grade: { number: 6 }, kind: "topic" },
     orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
@@ -91,7 +92,14 @@ async function paper(f: Family, code: string, date: string, kind: "test" | "exam
     db,
     f.parentId,
     f.childId,
-    { kind, title: `${code} ${kind}`, date, subjectCode: code, topicIds },
+    {
+      kind,
+      title: `${code} ${kind}`,
+      date,
+      subjectCode: code,
+      topicIds,
+      ...(ends && { startTime: "09:00", endTime: "11:00" }),
+    },
     { ...opts, now: f.now },
   );
 }
@@ -240,6 +248,18 @@ describe("an exam week of five subjects", () => {
       await doRound(f, sessionTopics(morning.session!)[1].id, at(MON, m));
     const evening = (await todaysSession(db, f.child, { ...opts, now: at(MON, "16:00") })).session!;
     expect(evening).toMatchObject({ kind: "next_paper", done: true, also: null });
+  });
+
+  it("no end time: in the afternoon nothing says the paper was written, and no warm-up is asked", async () => {
+    const f = await family("2027-05-24");
+    for (const [i, code] of week.entries()) await paper(f, code, addDays(MON, i), "exam", false);
+    const at4 = (await todaysSession(db, f.child, { ...opts, now: at(MON, "16:00") })).session!;
+    expect(at4).toMatchObject({
+      kind: "test_day",
+      topics: [],
+      done: false,
+      also: { kind: "next_paper", test: { subject: { code: "AFRFAL" } } },
+    });
   });
 
   it("one missed week: what is left is shared out again, and no day holds more", async () => {

@@ -12,7 +12,7 @@ import { classTopicIds } from "@/lib/class-topics";
 import { activeDayKind, type DayKindOf } from "@/lib/day-kind";
 import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
-import { SCHOOL_DAY_ENDS, todaysSession } from "@/lib/study";
+import { PREPARE_UNTIL, todaysSession } from "@/lib/study";
 import { isOptional, REHEARSAL_DAYS_BEFORE } from "@/lib/study-plan";
 import { RULES as MISSION_RULES } from "@/missions/plan";
 import { termOf } from "@/missions/mission";
@@ -85,13 +85,14 @@ export async function plannerFacts(
     brain.push(...pausedHolds(topic, paused), adviceFromTutor({ ...topic, hasPractice }, step));
   }
 
-  // A paper of today that is behind the child asks for no more preparation (#176).
-  const written = (o: { day: string; endTime: string | null }) =>
-    o.day === today && timeInSA(now) >= (o.endTime ?? SCHOOL_DAY_ENDS);
+  // A paper of today that is over, or without an end time in the afternoon, asks for no more
+  // preparation (#176). Whether it was written is never claimed.
+  const past = (o: { day: string; endTime: string | null }) =>
+    o.day === today && timeInSA(now) >= (o.endTime ?? PREPARE_UNTIL);
   // Recorded tests and exams with recorded topics, in the existing "test soon" window.
   const soon = await childCalendar(db, child.id, today, addDays(today, MISSION_RULES.testSoonDays));
   const tested = soon.filter(
-    (o) => TOPIC_KINDS.includes(o.kind) && o.subject && !o.done && !written(o),
+    (o) => TOPIC_KINDS.includes(o.kind) && o.subject && !o.done && !past(o),
   );
   const testTopicIds = [...new Set(tested.flatMap((o) => o.topics.map((t) => t.id)))];
   const testTopics = new Map(

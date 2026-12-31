@@ -280,6 +280,7 @@ export const parentEn = {
     brief: {
       well: "Going well",
       needs: "Needs attention",
+      learning: "Getting there",
       unknown: "Not checked enough yet",
       parts: (n: number, topic: string) => `${s(n, "part", "parts")} of ${topic}`,
       more: (n: number) => `${n} more`,

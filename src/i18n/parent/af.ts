@@ -298,6 +298,7 @@ export const parentAf: ParentWords = {
     brief: {
       well: "Gaan goed",
       needs: "Het aandag nodig",
+      learning: "Op pad",
       unknown: "Nog nie genoeg nagegaan nie",
       parts: (n, topic) => `${s(n, "deel", "dele")} van ${topic}`,
       more: (n) => `nog ${n}`,

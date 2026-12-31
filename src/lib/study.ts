@@ -414,12 +414,17 @@ export async function todaysSession(db: Db, learner: Learner, opts: PlanOpts) {
   const data = await planFor(db, learner, { ...opts, forParent: false });
   const todays = data.plan.filter((d) => d.day === data.today);
   const papers = todays.filter((d) => d.kind === "test_day");
-  // A paper that is written needs no warm-up any more (#176); until then it is the day's card.
+  // A paper that is over is no longer the day's card (#176). Without an end time its card stays,
+  // with no warm-up in the afternoon.
   const written =
     papers.length > 0 && getConfig().intelligentHome
       ? await papersWritten(db, learner.id, papers, opts.now)
-      : new Set<string>();
-  const planned = todays.filter((d) => d.kind !== "test_day" || !written.has(d.test.eventId));
+      : { over: new Set<string>(), unsure: new Set<string>() };
+  const planned = todays
+    .filter((d) => d.kind !== "test_day" || !written.over.has(d.test.eventId))
+    .map((d) =>
+      d.kind === "test_day" && written.unsure.has(d.test.eventId) ? { ...d, topics: [] } : d,
+    );
   if (planned.length === 0) return { ...data, session: null };
   // Ordinary rounds only: Stage 34 challenges are the child's own extra choice. Where a study card
   // opens the Brain's own step (#176), that sitting is the round, so the work is never doubled.
@@ -523,17 +528,24 @@ async function doneToday(db: Db, learnerId: string, today: string) {
   return sittings + tests;
 }
 
-/** Without an end time on the calendar, a school paper is taken as written by now. */
-export const SCHOOL_DAY_ENDS = "14:00";
+/**
+ * From now on a paper without an end time is no longer prepared for. That is only what we suggest:
+ * whether it was written we do not know, so nothing says it was.
+ */
+export const PREPARE_UNTIL = "14:00";
 
-/** Which of today's papers are behind the child, so the page stops wishing them luck with those. */
+/** Which of today's papers are over by the end time on the calendar, and which may still be on. */
 async function papersWritten(db: Db, learnerId: string, papers: PlanDay[], now?: Date) {
   const rows = await db.calendarEvent.findMany({
     where: { learnerProfileId: learnerId, id: { in: papers.map((p) => p.test.eventId) } },
     select: { id: true, endTime: true },
   });
   const time = timeInSA(now ?? new Date());
-  return new Set(rows.filter((r) => time >= (r.endTime ?? SCHOOL_DAY_ENDS)).map((r) => r.id));
+  const ids = (xs: typeof rows) => new Set(xs.map((r) => r.id));
+  return {
+    over: ids(rows.filter((r) => r.endTime !== null && time >= r.endTime)),
+    unsure: ids(rows.filter((r) => r.endTime === null && time >= PREPARE_UNTIL)),
+  };
 }
 
 /** The child taps "I did it" on a day with only school-book revision. Today only. */

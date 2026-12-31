@@ -2,6 +2,9 @@
  * After a practice test: a short fresh check on exactly the part that was not right there (founder,
  * 31 December 2026, #176 E3; settles question 550). READ-ONLY until the child starts it.
  *
+ * "Part" here is ONE OBJECTIVE of the school plan, the smallest thing a test answer is linked to. It
+ * says nothing narrower: not which step or kind of question inside the objective was hard.
+ *
  * A test mark never says anything about the child. It only asks for a few NEW questions on that
  * part; those are an ordinary short round, so the existing evidence rules alone decide what they
  * show, whether a lesson comes (difficulty.ts) and when the child tries alone again.
