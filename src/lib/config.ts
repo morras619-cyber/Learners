@@ -109,6 +109,13 @@ export type AppConfig = {
    */
   intelligentHome: boolean;
   /**
+   * Parent Dashboard V1.0 (WP10, issue #83; docs/specs/parent-dashboard-v1.md): the approved
+   * design as the parent's first page, fed by the same accounts as the other parent pages. OFF by
+   * default everywhere until it is independently reviewed and the founder switches it on. Needs
+   * INTELLIGENT_HOME; made-up children only, and production refuses to start with it.
+   */
+  parentDashboard: boolean;
+  /**
    * LE8.01: the server doors of the phone's parent area (/api/mobile/v1/parent/). OFF by default
    * everywhere, and production refuses to start with it: how a parent signs in on the phone waits
    * for the founder and a security review (D2, open question 430). Off, every route answers 404.
@@ -197,6 +204,7 @@ const envSchema = z.object({
   RETEACH_V44: booleanString.optional(),
   TEACHING_V45: booleanString.optional(),
   INTELLIGENT_HOME: booleanString.optional(),
+  PARENT_DASHBOARD: booleanString.optional(),
   MOBILE_PARENT_AREA: booleanString.optional(),
   B51_SLICE1: booleanString.optional(),
   B51_TRANSFER: booleanString.optional(),
@@ -309,6 +317,14 @@ export function parseConfig(env: Env): AppConfig {
         "independently verified and the founder approves it (A-PLN-2, issue #38).",
     );
   }
+  if (e.PARENT_DASHBOARD && (isProduction || !e.INTELLIGENT_HOME)) {
+    problems.push(
+      isProduction
+        ? "PARENT_DASHBOARD is true in production. The parent dashboard stays off until it is " +
+            "independently reviewed and the founder approves its release (issue #83)."
+        : "PARENT_DASHBOARD needs INTELLIGENT_HOME=true: it shows the same accounts of learning.",
+    );
+  }
   if (isProduction && e.MOBILE_PARENT_AREA) {
     problems.push(
       "MOBILE_PARENT_AREA is true in production. The phone's parent area stays closed until the " +
@@ -411,6 +427,7 @@ export function parseConfig(env: Env): AppConfig {
     teachingV45: e.TEACHING_V45 ?? false,
     // A-PLN-2 (#38): off until verified and approved.
     intelligentHome: e.INTELLIGENT_HOME ?? false,
+    parentDashboard: e.PARENT_DASHBOARD ?? false,
     // LE8.01: closed until a parent's sign-in on the phone is decided (D2).
     mobileParentArea: e.MOBILE_PARENT_AREA ?? false,
     // A-B51-3: off by default everywhere until A-B51-5.
