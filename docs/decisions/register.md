@@ -1734,7 +1734,7 @@ they are next relied on.
   ([exam scope and prescribed works](../proposals/exam-scope-and-prescribed-works.md)).
 - Not authorised: the database changes of E4 and E5, the native parent area, production.
 
-## FD-0118: What the test really covers, and prescribed works: local build and rehearsal
+### FD-0118 · What the test really covers, and prescribed works: local build and rehearsal
 
 - Date: 31 December 2026 · Category: product direction; implementation; database · Status: Approved for local work only
 - Source: the founder in the development chat. ChatGPT's review of the proposal: #176, 31 December 2026, 16:46 UTC.
@@ -1749,3 +1749,14 @@ they are next relied on.
 - Long-term objective (kept open): real preparation for a named work, only with the legal right to use it and reviewed content.
 - Not authorised: any hosted database change, the content version of this work, text or uploads of a work, real families before
   the lawyer has looked at it, production.
+
+### FD-0119 · Exam preparation steps 1 to 4: approved for the shared preview
+
+- Date: 31 December 2026 · Category: release to the shared preview; content version · Status: Approved
+- Source: the founder in the development chat. Independent review: #176, 31 December 2026, 18:16 UTC (accepted for the protected
+  synthetic preview). FD-0118 (local work on steps 5 and 6) is the entry above.
+- Decision (exact, in part): "I approve Intelligent Exam Preparation steps 1–4 for deployment to our shared preview. Approved
+  commit: c47f0b007ef6efb5406ed382d587246dcedb7db4. Approved content version:
+  15452cb7330e52190f483271322efc356f22c8a5399a3dc8fb93cc415e2a6899. Please proceed through the normal protected integration and
+  deployment process … Production remains untouched."
+- Not authorised: steps 5 and 6 on any hosted database, the native parent area, production.
