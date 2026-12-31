@@ -30,6 +30,7 @@ import {
   verificationEmail,
 } from "./mail-templates";
 import { hashPassword, verifyPassword } from "./password";
+import { loginRefused, signUpRefused } from "./preview-access";
 import {
   PASSWORD_MAX,
   PASSWORD_MIN,
@@ -265,6 +266,20 @@ export function createAuth(db: Db, cfg: AppConfig) {
           ctx.path === "/request-password-reset"
         ) {
           await maybePruneRateLimits(db);
+        }
+        // The hosted preview is for made-up families only (#113): refused before anything is stored
+        // and before any password is looked at.
+        if (ctx.path === "/sign-up/email" && signUpRefused(cfg, ctx.body?.email)) {
+          throw new APIError("FORBIDDEN", {
+            message: "This is a test version: real families cannot sign up here.",
+            code: "MADE_UP_ONLY",
+          });
+        }
+        if (ctx.path === "/sign-in/email" && loginRefused(cfg, ctx.body?.email)) {
+          throw new APIError("FORBIDDEN", {
+            message: "The demo login is not used on this test version.",
+            code: "DEMO_CLOSED",
+          });
         }
         if (ctx.path === "/sign-in/email" && typeof ctx.body?.email === "string") {
           const cookie = await ctx.getSignedCookie(KNOWN_BROWSER_COOKIE, cfg.authSecret);

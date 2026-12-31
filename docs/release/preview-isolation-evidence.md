@@ -5,6 +5,15 @@ records what, according to the repository, stops a real family using the synthet
 integration preview (Vercel preview of branch `integration`, Neon database). Nothing here is a
 claim about Vercel settings: the repository can only show what the documents say.
 
+**Update, 31 December 2026 (#113, on a branch, not yet on the preview).** The app now has its own
+second lock (`src/lib/preview-access.ts`): on the hosted preview a sign-up works only with a made-up
+address (example.com and the like) and a refused one stores nothing; the two demo logins published in
+this repository are refused; sign-up and "add a child" say "Use only made-up names and details"; every
+answer carries `noindex`. The founder's test family is not touched. Tested directly at the app's
+address (`src/lib/preview-access.db.test.ts`) and on a preview-style build. The table below is the
+state before that. **Still open: whether Vercel's own sign-in is on. Only that keeps strangers out;
+nothing here claims it is.** Rows already in the preview database were not looked at.
+
 Classes: **(a)** a control in the app's code; **(b)** a hosting setting with a founder record;
 **(c)** documentation or policy wording only; **(d)** a gap, where nothing stops it.
 

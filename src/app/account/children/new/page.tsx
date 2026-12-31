@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { InLanguage, ParentText, parentTitle } from "@/components/ParentLanguage";
+import { PreviewNotice } from "@/components/PreviewNotice";
 import { Page } from "@/components/ui";
 import { parentWords } from "@/i18n/parent";
 import { WHAT_WE_ASK } from "@/i18n/parent/child-form";
@@ -17,6 +18,7 @@ async function Gate() {
   const { englishOnly } = parentWords(language);
   return (
     <InLanguage language={language}>
+      <PreviewNotice af={language === "af"} />
       {englishOnly && <p className="text-sm text-zinc-700">{englishOnly}</p>}
       <p className="text-base">
         {englishOnly ? <span lang="en-ZA">{WHAT_WE_ASK}</span> : WHAT_WE_ASK}

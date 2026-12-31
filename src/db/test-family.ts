@@ -29,15 +29,14 @@ import { createAuth, PASSWORD_MAX, PASSWORD_MIN } from "@/lib/auth";
 import type { AppConfig } from "@/lib/config";
 import { createChild, listChildren, NicknameSchema } from "@/lib/learners";
 import { memoryOutbox } from "@/lib/mail";
+import { madeUpEmail } from "@/lib/preview-access";
 import { PinSchema } from "@/lib/pin";
 
 export const TEST_FAMILY_GRADE = 6;
 
-const SyntheticEmail = z
-  .email()
-  .refine((e) => /@([a-z0-9-]+\.)*(example\.(com|org|net)|[a-z0-9-]+\.test)$/.test(e), {
-    error: "must use a made-up example domain (example.com, example.org, example.net or .test)",
-  });
+const SyntheticEmail = z.email().refine(madeUpEmail, {
+  error: "must use a made-up example domain (example.com, example.org, example.net or .test)",
+});
 
 const TestFamilySettings = z.object({
   TEST_FAMILY_PARENT_EMAIL: SyntheticEmail,

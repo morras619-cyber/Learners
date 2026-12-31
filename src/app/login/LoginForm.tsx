@@ -61,6 +61,8 @@ export function LoginForm() {
       }
       // Opened at another address (a preview has several): the password was not even looked at.
       if (error.code === "INVALID_ORIGIN") return router.replace("/login?notice=other_address");
+      if (error.code === "DEMO_CLOSED")
+        return setError("The demo login is switched off on this test version.");
       if (error.code === "INVALID_EMAIL") return setError("Please check your email address.");
       // Any other refusal (e.g. the preview's own sign-in has run out) never reached the password.
       if (error.code !== "INVALID_EMAIL_OR_PASSWORD")
