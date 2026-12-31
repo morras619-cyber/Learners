@@ -1,6 +1,6 @@
 # Seven outcomes, kept apart (LE9.35)
 
-**DRAFT for the founder, 26 December 2026.** Written by Claude, who also built the software. Nothing here is decided, and it changes nothing in the app.
+**Approved by the founder on 26 December 2026 (#110), for the app, reports, store page, adverts and emails.** Written by Claude, who also built the software. A lawyer still checks advertising claims before release.
 
 **Why this page.** A child can enjoy Wraggies without learning, learn without enjoying it, or do well here and not at school. So each outcome has its own evidence. **One must never be used to prove another.**
 

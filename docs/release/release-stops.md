@@ -1,6 +1,7 @@
 # What stops a release to families (LE9.38)
 
-**Draft for the founder.** Nothing here is approved yet, and nothing here weakens an existing rule:
+**The three classes were approved by the founder on 26 December 2026 (#111), as the least that must
+hold. That is not approval of a release.** Nothing here weakens an existing rule:
 it puts rules that already exist in different documents on one page. A release to families needs the
 founder's own written decision even when every line below is clear (`AGENTS.md`, `main` is production).
 
