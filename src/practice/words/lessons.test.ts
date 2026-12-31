@@ -97,6 +97,8 @@ describe("each lesson", () => {
       "finite-verb 4-7",
       "gap-many 1-3",
       "gap-who 1-3",
+      // "Stadig" is the same word for how it is done and for what a thing is like.
+      "how-word 4-7",
       "plural-y 1-3",
       "plural-y 4-7",
       "self-word 4-7",
@@ -110,6 +112,7 @@ describe("each lesson", () => {
       "plural-form 4-7",
       "small-form 4-7",
       "word-order 4-7",
+      "time-helper 4-7",
     ]);
   });
 });
@@ -148,7 +151,7 @@ describe("next to every question in the question files", () => {
         }
         const same = q.options.filter((o) => cardsOf(l).some((c) => plain(c.text) === plain(o)));
         // One of a few small words or names: there the answer itself was checked above.
-        const few = ["gap-who", "gap-when", "syllables", "joining", "figure"];
+        const few = ["gap-who", "gap-when", "syllables", "joining", "figure", "point-word"];
         if (!few.includes(l.kind))
           expect(same.length, `${where}: the same choices`).toBeLessThan(
             Math.max(2, q.options.length),

@@ -9,6 +9,8 @@
  */
 import type { Ask } from "./kinds";
 import { GRAMMAR_KINDS, grammarAsk, grammarGap } from "./kinds-grammar";
+import { COMPREHENSION_KINDS, comprehensionAsk } from "./kinds-comprehension";
+import { GAP_KINDS, gapAsk } from "./kinds-gaps";
 import { READING_KINDS, readingAsk } from "./kinds-reading";
 
 export const LANGUAGE_KINDS = [
@@ -40,6 +42,8 @@ export const LANGUAGE_KINDS = [
   "negative",
   ...GRAMMAR_KINDS,
   ...READING_KINDS,
+  ...COMPREHENSION_KINDS,
+  ...GAP_KINDS,
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };
@@ -437,10 +441,10 @@ function byTerm(q: Ask): LanguageAsk | null {
 /** The concept and which side of it is asked, or null when the question does not settle it. */
 export function languageAsk(q: Ask): LanguageAsk | null {
   if (q.grade < 4 || q.options.some((x) => x.length > 160)) return null;
-  if (q.format === "word_bank") return gapWords(q) ?? grammarGap(q);
+  if (q.format === "word_bank") return gapWords(q) ?? grammarGap(q) ?? gapAsk(q);
   const known = byTerm(q) ?? grammarAsk(q, parts(q.prompt).bare);
   if (known) return known;
-  const skill = readingAsk(q);
+  const skill = readingAsk(q) ?? comprehensionAsk(q);
   return skill && { kind: skill, ask: "text" };
 }
 export const languageKind = (q: Ask): LanguageKind | null => languageAsk(q)?.kind ?? null;

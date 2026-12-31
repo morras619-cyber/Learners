@@ -231,6 +231,7 @@ const countNoun: WordLesson = {
   kind: "count-noun",
   band: "4-7",
   prompt: "Which one can you count: 'milk', 'plate' or 'luggage'?",
+  when: not(asks("much")),
   steps: [
     tell(
       "Put 'one' and 'two' in front of the word. Listen: do people say that?",

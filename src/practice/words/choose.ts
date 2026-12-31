@@ -53,6 +53,14 @@ const FEW_ANSWERS: WordKind[] = [
   "self-word",
   "helper-verb",
   "swap-word",
+  "count-noun",
+  "place-word",
+  "own-word",
+  "point-word",
+  "who-which",
+  "sounds-alike",
+  "ask-word",
+  "time-helper",
 ];
 
 /**

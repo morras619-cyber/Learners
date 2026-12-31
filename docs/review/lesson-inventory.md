@@ -7,7 +7,7 @@ teacher and no first-language Afrikaans reader has judged one.
 
 **In one line:** of 7 276 objectives, 3 660 are not measured by the app at all (speaking, listening, drawing,
 making, moving, playing: done with people or real things) and 24 maths objectives have no question yet. Of the
-3 592 the app does ask about, 3 262 have a lesson for all or some of their questions and 330 have none.
+3 592 the app does ask about, 3 265 have a lesson for all or some of their questions and 327 have none.
 In maths a lesson is the rule. In the other subjects it is still the exception.
 
 ## Maths by CAPS content area
@@ -68,15 +68,15 @@ volume. They are the "later" lists in the template files. The app never tells a 
 
 | Subject                         | Objectives | For every question | For some | For none | Not measured | Questions with a lesson |
 | ------------------------------- | ---------- | ------------------ | -------- | -------- | ------------ | ----------------------- |
-| Afrikaans First Additional      | 1297       | 5                  | 425      | 27       | 840          | 1898 of 3741 (51%)      |
-| Afrikaans Home                  | 1139       | 4                  | 400      | 56       | 679          | 1442 of 3682 (39%)      |
+| Afrikaans First Additional      | 1297       | 7                  | 424      | 26       | 840          | 1975 of 3741 (53%)      |
+| Afrikaans Home                  | 1139       | 7                  | 398      | 55       | 679          | 1522 of 3682 (41%)      |
 | Creative Arts: dance            | 25         | 0                  | 9        | 3        | 13           | 24 of 192 (12%)         |
 | Creative Arts: drama            | 34         | 0                  | 7        | 10       | 17           | 18 of 272 (7%)          |
 | Creative Arts: music            | 31         | 0                  | 5        | 7        | 19           | 12 of 192 (6%)          |
 | Creative Arts: visual           | 44         | 0                  | 10       | 3        | 31           | 22 of 208 (11%)         |
 | EMS                             | 35         | 0                  | 27       | 5        | 3            | 115 of 512 (22%)        |
-| English First Additional        | 1290       | 8                  | 462      | 26       | 794          | 2119 of 3968 (53%)      |
-| English Home                    | 833        | 7                  | 287      | 46       | 493          | 1135 of 2721 (42%)      |
+| English First Additional        | 1290       | 11                 | 460      | 25       | 794          | 2217 of 3968 (56%)      |
+| English Home                    | 833        | 8                  | 286      | 46       | 493          | 1210 of 2721 (44%)      |
 | Life Orientation                | 34         | 0                  | 7        | 1        | 26           | 17 of 128 (13%)         |
 | Life Skills                     | 844        | 0                  | 206      | 51       | 587          | 720 of 4112 (18%)       |
 | Natural Sciences                | 140        | 2                  | 117      | 10       | 11           | 877 of 2064 (42%)       |
@@ -89,6 +89,12 @@ A question in two languages counts twice. Most of these are lessons in a **way t
 match, test each option). Only 248 questions have a lesson about the **subject matter itself**: food chains,
 circuits, levers, maps, time lines, adaptations and money (`src/practice/subjects`). Another 556 have a
 lesson in words about one idea of Grade 7 Natural Sciences (279 English, 277 Afrikaans).
+
+In the languages, Grades 4 to 7, about 330 more questions got a lesson on 31 December 2026: eight reading skills
+(what words mean here, what a clue shows, mood, setting, the problem, who tells it, a summary, why a text looks
+as it does) and the small words of grammar gaps (place words, who owns it, this and those, who and whose, words
+that sound the same, question words, how-words, "sal" and "het"). Still without one: true or false about a
+passage, matching, "why" and detail questions on a passage, group words, and formal or informal language.
 
 ## What 07-C would need before more is written
 
