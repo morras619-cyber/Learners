@@ -1,5 +1,5 @@
 {
-  "asOf": "283eef0",
+  "asOf": "1be325c",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -717,9 +717,9 @@
       "integration": "same"
     },
     "src/lib/mobile-calendar.db.test.ts": {
-      "commit": "abc7816",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "1be325c",
+      "date": "2026-12-31",
+      "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-challenges.db.test.ts": {
