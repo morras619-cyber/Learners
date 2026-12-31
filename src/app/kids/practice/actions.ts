@@ -20,7 +20,8 @@ import { startLookAgain } from "@/practice/look-again";
 import { startLessonRound } from "@/learning/planner/start-help";
 import { startTestCheck } from "@/learning/planner/test-check";
 import { restedOpts } from "./rested-opts";
-import { startMastery, startMemory, startQuick } from "@/practice/activities";
+import { startMastery, startQuick } from "@/practice/activities";
+import { startMemoryCheck } from "@/practice/remember-help";
 import { startOwnPractice, startOwnPuzzles, waitsToday } from "@/practice/todays-holds";
 
 export async function startPracticeAction(topicId: string) {
@@ -88,7 +89,7 @@ export async function startMemoryAction(subjectCode: string) {
   const { learner } = await requireChild();
   const code = Code.parse(subjectCode);
   const opts = await restedOpts(learner, { subjects: [code] });
-  const id = await startMemory(getLearnerDb(), learner, { subjectCode: code }, opts);
+  const id = await startMemoryCheck(getLearnerDb(), learner, { subjectCode: code }, opts);
   redirect(id ? `/kids/practice/${id}` : `/kids/subjects/${encodeURIComponent(code)}`);
 }
 

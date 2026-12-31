@@ -49,7 +49,8 @@ import {
 import { ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import type { Step } from "@/practice/tutor";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
-import { quickSubjects, startMastery, startMemory, startQuick } from "@/practice/activities";
+import { quickSubjects, startMastery, startQuick } from "@/practice/activities";
+import { startMemoryCheck } from "@/practice/remember-help";
 import { learnerOptions, subjectsForGrade, topicTitles } from "@/curriculum/browse";
 import { heldObjectives, stillAsksHeld } from "@/learning/planner/held-objectives";
 import { challengeRests } from "@/learning/planner/practice-rests";
@@ -306,7 +307,7 @@ export function mobileStart(kind: Kind) {
       begin = () =>
         kind === "quick"
           ? startQuick(db, learner, code, rested)
-          : startMemory(db, learner, { subjectCode: code }, rested);
+          : startMemoryCheck(db, learner, { subjectCode: code }, rested);
     } else {
       const input = TopicOnly.safeParse(raw);
       if (!input.success) return invalid();
