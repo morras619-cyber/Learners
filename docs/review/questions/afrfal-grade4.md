@@ -2334,19 +2334,19 @@ The gap is shown as `___`.
 | Mix-up if b: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if d: SOUND_DEVICE_MIXED     | Verwar alliterasie (dieselfde beginklank by woorde naby mekaar) en rym (dieselfde eindklank).                                                      |
 
-### AFRFAL-G4-T2-04-01-Q6: Word bank
+### AFRFAL-G4-T2-04-01-Q6v2: Word bank
 
 |                                      | Afrikaans                                                                                         |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Question                             | Die twee ___ sit op die stoep en gesels.                                                          |
-| Option a                             | oumas                                                                                             |
+| Option a ✔                           | oumas                                                                                             |
 | Option b                             | oumaë                                                                                             |
-| Option c ✔                           | ouma's                                                                                            |
-| Answer                               | ouma's                                                                                            |
-| Hint                                 | Hoe skryf ons die meervoud van 'n woord wat op 'n lang klinker eindig?                            |
-| Why (after answering)                | Ouma eindig op 'n lang a. Die meervoud kry 's met 'n afkappingsteken: ouma's.                     |
-| Mix-up if a: APOSTROPHE_MISSED       | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. ouma's, 'n).                         |
+| Option c                             | ouma's                                                                                            |
+| Answer                               | oumas                                                                                             |
+| Hint                                 | Sê 'ouma' hardop. Watter deel sê jy die hardste: ou of ma?                                        |
+| Why (after answering)                | Ons sê OU-ma: die laaste a is nie die harde deel nie. Dan kry die woord net 'n s: oumas.          |
 | Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
+| Mix-up if c: APOSTROPHE_MISSED       | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. foto's, 'n).                         |
 
 The gap is shown as `___`.
 
@@ -2497,8 +2497,8 @@ The gap is shown as `___`.
 | Answer                         | 'n                                                                                                              |
 | Hint                           | Dink aan die woord 'een' wat korter geskryf word. Watter teken wys dat letters weggelaat is, en waar staan dit? |
 | Why (after answering)          | Ons skryf 'n: die afkappingsteken kom voor die n. Dit wys dat letters weggelaat is (van 'een').                 |
-| Mix-up if b: APOSTROPHE_MISSED | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. ouma's, 'n).                                       |
-| Mix-up if c: APOSTROPHE_MISSED | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. ouma's, 'n).                                       |
+| Mix-up if b: APOSTROPHE_MISSED | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. foto's, 'n).                                       |
+| Mix-up if c: APOSTROPHE_MISSED | Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. foto's, 'n).                                       |
 
 The gap is shown as `___`.
 

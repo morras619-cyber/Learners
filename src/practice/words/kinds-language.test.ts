@@ -110,6 +110,22 @@ describe("languageAsk", () => {
     expect(languageAsk(q)).toBeNull();
   });
 
+  it("knows a task whose choices are whole sentences that begin alike", () => {
+    // The guard against "which spelling?" is about single words: im-, un-, dis-.
+    const options = [
+      "Sy het nie die boek gelees nie.",
+      "Sy het nie die boek gelees.",
+      "Sy het die boek gelees nie.",
+    ];
+    const q = ask({
+      language: "af",
+      prompt: "Kies die korrekte ontkennende vorm: Sy het die boek gelees.",
+      options,
+      right: [options[0]],
+    });
+    expect(languageAsk(q)?.kind).toBe("negative");
+  });
+
   it("is only asked in the language subjects, and only where no other rule knows the task", () => {
     const q = gap("en", "We took umbrellas ___ the sky was grey.", ["because", "or", "but"]);
     expect(wordKind(q)).toBe("joining");

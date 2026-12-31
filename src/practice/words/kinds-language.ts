@@ -8,6 +8,7 @@
  * can be chosen that fits it and does not show the child's own answer.
  */
 import type { Ask } from "./kinds";
+import { GRAMMAR_KINDS, grammarAsk, grammarGap } from "./kinds-grammar";
 
 export const LANGUAGE_KINDS = [
   "figure",
@@ -36,6 +37,7 @@ export const LANGUAGE_KINDS = [
   "capitals",
   "quotes",
   "negative",
+  ...GRAMMAR_KINDS,
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };
@@ -238,9 +240,12 @@ function byTerm(q: Ask): LanguageAsk | null {
   if (!/\b(prefix|suffix|voorvoegsel|agtervoegsel|oxymoron|oksimoron)\b/.test(bare)) {
     if (/\b(phrase|frase)\b/.test(bare) || quoted.filter((x) => /\s/.test(x)).length > 1)
       return null;
-    // "possible, impossible, unpossible": the form is the task, not the meaning.
+    // "possible, impossible, unpossible": the form is the task, not the meaning. Whole sentences
+    // often begin alike ("Sipho eet nie vis", "Sipho eet nie vis nie"): that says nothing.
     const like = (x: string) => x.replace(/^(im|un|on|dis|non)/, "").slice(0, 5);
-    if (o.length >= 3 && o.filter((x) => like(x) === like(o[0])).length >= 3) return null;
+    const oneWord = o.every((x) => !/\s/.test(x));
+    if (oneWord && o.length >= 3 && o.filter((x) => like(x) === like(o[0])).length >= 3)
+      return null;
     if (
       /\b(synonyms?|sinonie(m|me)|same meaning|means the same|dieselfde betekenis|amper dieselfde)\b/.test(
         bare,
@@ -430,7 +435,8 @@ function byTerm(q: Ask): LanguageAsk | null {
 /** The concept and which side of it is asked, or null when the question does not settle it. */
 export function languageAsk(q: Ask): LanguageAsk | null {
   if (q.grade < 4 || q.options.some((x) => x.length > 160)) return null;
-  return q.format === "word_bank" ? gapWords(q) : byTerm(q);
+  if (q.format === "word_bank") return gapWords(q) ?? grammarGap(q);
+  return byTerm(q) ?? grammarAsk(q, parts(q.prompt).bare);
 }
 export const languageKind = (q: Ask): LanguageKind | null => languageAsk(q)?.kind ?? null;
 /** For `when` in a lesson. */

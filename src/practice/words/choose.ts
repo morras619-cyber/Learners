@@ -50,6 +50,8 @@ const FEW_ANSWERS: WordKind[] = [
   "split-word",
   "a-an",
   "self-word",
+  "helper-verb",
+  "swap-word",
 ];
 
 /**

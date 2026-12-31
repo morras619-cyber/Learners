@@ -2387,21 +2387,21 @@ The gap is shown as `___`.
 | Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
 | Mix-up if d: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
 
-### AFRHL-G7-T2-04-01-Q4: Choose one
+### AFRHL-G7-T2-04-01-Q4v2: Choose one
 
-|                                      | Afrikaans                                                                                         |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Question                             | Hoe skryf ons die meervoud van 'kamera'?                                                          |
-| Option a ✔                           | kamera's                                                                                          |
-| Option b                             | kameras                                                                                           |
-| Option c                             | kamera-s                                                                                          |
-| Option d                             | kameraë                                                                                           |
-| Answer                               | kamera's                                                                                          |
-| Hint                                 | Dink aan hoe ons die meervoud van 'ouma' en 'sofa' skryf.                                         |
-| Why (after answering)                | Kamera's: die afkappingsteken keer dat ons die a kort uitspreek.                                  |
-| Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
-| Mix-up if c: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
-| Mix-up if d: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
+|                                      | Afrikaans                                                                                                 |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Question                             | Hoe skryf ons die meervoud van 'kamera'?                                                                  |
+| Option a                             | kamera's                                                                                                  |
+| Option b ✔                           | kameras                                                                                                   |
+| Option c                             | kamera-s                                                                                                  |
+| Option d                             | kameraë                                                                                                   |
+| Answer                               | kameras                                                                                                   |
+| Hint                                 | Sê 'kamera' hardop. Val die klem op die laaste a, of vroeër in die woord?                                 |
+| Why (after answering)                | Kameras: die klem val nie op die laaste a nie, dus kry die woord net 'n s. In ma's val die klem op die a. |
+| Mix-up if a: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie).         |
+| Mix-up if c: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie).         |
+| Mix-up if d: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie).         |
 
 ### AFRHL-G7-T2-04-01-Q5: Choose one
 
