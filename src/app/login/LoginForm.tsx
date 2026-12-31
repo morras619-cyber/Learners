@@ -52,7 +52,7 @@ export function LoginForm() {
     const { data, error } = await authClient.signIn.email({
       email: String(form.get("email") ?? "").trim(),
       password: String(form.get("password") ?? ""),
-      callbackURL: "/account",
+      callbackURL: afterLogin(),
     });
     setBusy(false);
     if (error) {

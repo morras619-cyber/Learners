@@ -753,7 +753,8 @@ Codes such as `overall`, `word` and `level` are worded on the phone exactly as t
 On `home` each child's `learning` has `groups` (how many topics stand where), `youCan` and `alsoAsked` (every further request, without how the teaching stands). In `lessons`, `mixUp: true` means that `about` names a mix-up; otherwise it says what is practised.
 
 - `404 not_available` unless `MOBILE_PARENT_AREA` **and** `INTELLIGENT_HOME` are on. Both are off by default and refused in production.
-- Only the website's own parent sign-in counts, with current consent (`403 consent_needed` without it). Any `Authorization` header is refused with 401, so a child's session or a linked phone's token can never open these routes.
+- The parent's own sign-in counts, with current consent (`403 consent_needed` without it): the website's cookie, or `Authorization: Parent <token>` from the sign-in below. Any other `Authorization` header is refused with 401, and never judged by a cookie instead, so a child's session or a linked phone's token can never open these routes.
+- **Sign-in (#83, `src/lib/parent-phone.ts`), all POST and 404 without the switches:** `parent/sign-in/start` → `{request, secret, path}`; open `path` in the phone's browser (never put the secret there), where the parent logs in, types the password and reads a code; `parent/sign-in/finish` `{request, secret, code}` → `{parentToken, seconds}`, or `400 bad_code`, or `404 not_found` (too late, used, or five wrong codes: start again); `parent/sign-in/end` signs out. Keep the token in memory only, and drop it when the app goes to the background.
 - Another family's child, test or event: `404 not_found`.
 - The phone app does not call them. How a parent signs in on the phone (D2) is open question 430; the app shows the screens only in a preview build, with a made-up family (`mobile/parentSample.cjs`).
 

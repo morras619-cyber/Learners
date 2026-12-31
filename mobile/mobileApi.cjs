@@ -43,11 +43,12 @@ const knownErrors = new Set([
   "long_number",
   "not_finished",
 ]);
-function createMobileApi(base, fetcher = fetch) {
+/** One checked call to the website's own mobile address. `token`: a child's, or { parent } (#83). */
+function createCaller(base, fetcher = fetch) {
   if (typeof base !== "string" || !/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(base))
     throw new MobileApiError("backend_not_configured");
   const root = base.replace(/\/$/, "") + "/api/mobile/v1";
-  async function call(path, token, body, method = body === undefined ? "GET" : "POST") {
+  return async function call(path, token, body, method = body === undefined ? "GET" : "POST") {
     const controller = new AbortController();
     let timer;
     const request = async () => {
@@ -58,7 +59,9 @@ function createMobileApi(base, fetcher = fetch) {
         signal: controller.signal,
         headers: {
           Accept: "application/json",
-          ...(token ? { Authorization: "Bearer " + token } : {}),
+          ...(token
+            ? { Authorization: token.parent ? "Parent " + token.parent : "Bearer " + token }
+            : {}),
           ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
         },
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
@@ -98,7 +101,10 @@ function createMobileApi(base, fetcher = fetch) {
     } finally {
       clearTimeout(timer);
     }
-  }
+  };
+}
+function createMobileApi(base, fetcher = fetch) {
+  const call = createCaller(base, fetcher);
   return {
     // "Read to me" (#109): the full address of one of our own recordings, by its clip id only.
     audio: (path) =>
@@ -201,4 +207,4 @@ function createMobileApi(base, fetcher = fetch) {
       call("/journeys/" + encodeURIComponent(id) + "/scene", token, body),
   };
 }
-module.exports = { createMobileApi, MobileApiError };
+module.exports = { createCaller, createMobileApi, MobileApiError };

@@ -60,6 +60,8 @@ export default defineConfig({
         APP_URL: "http://localhost:3103",
         INTELLIGENT_HOME: "true",
         PARENT_DASHBOARD: "true",
+        // #83: the parent's sign-in on the phone (e2e/parent-phone.spec.ts).
+        MOBILE_PARENT_AREA: "true",
       },
     },
   ],

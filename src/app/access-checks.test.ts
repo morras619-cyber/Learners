@@ -129,7 +129,17 @@ const MOBILE_DEVICE_ROUTES: Record<string, RegExp> = {
  * The parent area on the phone (LE8.01): a separate, stricter rule. Every handler starts with
  * mobileParent, which takes only the website's own parent sign-in, and never a child's.
  */
-const PARENT_ROUTE = /^api\/mobile\/v1\/parent\//;
+const PARENT_ROUTE = /^api\/mobile\/v1\/parent\/(?!sign-in\/)/;
+/**
+ * The parent's own sign-in on the phone (#83): exactly these three, before anybody is signed in, so
+ * each starts with the off switch and calls one function of parent-phone.ts, which has its own
+ * tests. None of them may read a child's or a family's data.
+ */
+const PARENT_SIGN_IN: Record<string, RegExp> = {
+  "api/mobile/v1/parent/sign-in/start/route.ts": /\bstartParentPhone\(/,
+  "api/mobile/v1/parent/sign-in/finish/route.ts": /\bfinishParentPhone\(/,
+  "api/mobile/v1/parent/sign-in/end/route.ts": /\bendParentPhone\(/,
+};
 
 describe("every phone route checks who is signed in", () => {
   const mobileRoutes = all.filter((f) => /^api\/mobile\/.*route\.ts$/.test(rel(f)));
@@ -151,6 +161,15 @@ describe("every phone route checks who is signed in", () => {
         }),
       ];
       expect(handlers.length, "a phone route must export a handler").toBeGreaterThan(0);
+      const signIn = PARENT_SIGN_IN[rel(f)];
+      if (signIn) {
+        expect(handlers).toHaveLength(1);
+        const body = handlers[0].split(/^\}$/m)[0];
+        expect(body).toMatch(/^[^{]*\{\s*if \(!parentAreaOn\(\)\) return off\(\);/);
+        expect(body).toMatch(signIn);
+        expect(body.match(/getDb\(\)/g)).toHaveLength(1);
+        return;
+      }
       if (PARENT_ROUTE.test(rel(f))) {
         for (const handler of handlers) {
           expect(handler, "phone parent routes must call mobileParent").toMatch(

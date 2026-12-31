@@ -129,7 +129,7 @@ export async function finishParentPhone(
   cfg: Cfg,
   input: z.infer<typeof FinishSchema>,
   now = new Date(),
-): Promise<{ ok: true; token: string; expiresAt: Date } | { ok: false; reason: "gone" | "code" }> {
+): Promise<{ ok: true; token: string } | { ok: false; reason: "gone" | "code" }> {
   const gone = { ok: false, reason: "gone" } as const;
   const row = await db.session.findFirst({
     where: { token: { startsWith: `${PENDING}${input.request}:` }, expiresAt: { gt: now } },
@@ -148,11 +148,13 @@ export async function finishParentPhone(
   }
   if (!same(codeHash, hash(input.request, input.code))) return { ok: false, reason: "code" };
   const token = randomBytes(32).toString("base64url");
-  const expiresAt = later(now, PARENT_PHONE.signedInMinutes);
   // The same row, changed once: of two finishes at the same moment, one wins.
   const { count } = await db.session.updateMany({
     where: { id: row.id, token: row.token },
-    data: { token: SIGNED_IN + hash(token), expiresAt },
+    data: {
+      token: SIGNED_IN + hash(token),
+      expiresAt: later(now, PARENT_PHONE.signedInMinutes),
+    },
   });
   if (count !== 1) return gone;
   await audit(db, {
@@ -163,7 +165,7 @@ export async function finishParentPhone(
     targetId: row.id,
     metadata: { door: "phone" },
   });
-  return { ok: true, token, expiresAt };
+  return { ok: true, token };
 }
 
 /** Whose parent area this token opens now. Consent is the caller's to check, as on the website. */

@@ -2,10 +2,10 @@
  * The parent area on the phone (LE8.01, LE8.25, LE8.33): the screens a parent reads, one stack of
  * them, in English or Afrikaans.
  *
- * THERE IS NO WAY IN FOR A REAL PARENT YET, on purpose: how a parent signs in on the phone waits
- * for the founder and a security review (D2, open question 430). It takes its replies from
- * `source.load(name, choices)`, and today the only source is the made-up family of a preview build
- * (ParentAreaPreview.js). It holds no token, stores nothing, and never sees a child's session.
+ * NO STORE BUILD CONTAINS IT YET, on purpose (open question 430). It takes its replies from
+ * `source.load(name, choices)`: the made-up family of a preview build (ParentAreaPreview.js), or
+ * the website after a parent's sign-in there (ParentSignIn.js, #83), also in a preview build only.
+ * It holds no token itself, stores nothing, and never sees a child's session.
  */
 import React, { useCallback, useEffect, useState } from "react";
 import {

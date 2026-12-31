@@ -34,6 +34,7 @@ import {
   findParentPhone,
   finishParentPhone,
   FinishSchema,
+  PARENT_PHONE,
   startParentPhone,
 } from "@/lib/parent-phone";
 import { getParentSession } from "@/lib/session";
@@ -52,10 +53,12 @@ function parentToken(request: Request) {
 
 /** The signed-in parent, what they may see, and what they asked for; or the refusal. */
 export async function mobileParent(request: Request) {
+  // A child's or a linked phone's token never opens the parent area, whatever else is sent. Read
+  // before the switches: a GET that answers without looking at the request is answered once, by the
+  // build, for everybody (Next.js prerenders it), and stays "not available" when switched on.
+  const token = parentToken(request);
   const { mobileParentArea, intelligentHome, allowDraftContent, teachingEngine } = getConfig();
   if (!mobileParentArea || !intelligentHome) return refuse("not_available", 404);
-  // A child's or a linked phone's token never opens the parent area, whatever else is sent.
-  const token = parentToken(request);
   const parent =
     token === undefined
       ? await getParentSession()
@@ -95,7 +98,7 @@ export async function mobileParentFinish(request: Request) {
   const input = FinishSchema.safeParse(await mobileBody(request));
   if (!input.success) return mobileJson({ error: "invalid_request" }, 400);
   const r = await finishParentPhone(getDb(), getConfig(), input.data);
-  if (r.ok) return mobileJson({ parentToken: r.token, expiresAt: r.expiresAt.toISOString() });
+  if (r.ok) return mobileJson({ parentToken: r.token, seconds: PARENT_PHONE.signedInMinutes * 60 });
   return r.reason === "code"
     ? mobileJson({ error: "bad_code" }, 400)
     : mobileJson({ error: "not_found" }, 404);
