@@ -125,11 +125,16 @@ const Day = z
 const Time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, { error: "Please choose a time." });
 const blankToUndefined = (v: unknown) => (v === "" || v === null ? undefined : v);
 
+/** Nine or more digits in a row, with or without spaces, dots, dashes or brackets between them. */
+const phoneNumber = (t: string) =>
+  /\d[\d ]{6,}\d/.test(t) ||
+  (t.match(/\d[\d ().\-/]*\d/g) ?? []).some((x) => x.replace(/\D/g, "").length >= 9);
+
 /** One line and no contact details: the only free text is typed by a parent. */
 const plainLine = (s: z.ZodString) =>
   s
     .refine((t) => !/[\r\n\t]/.test(t), { error: "Please keep it to one line." })
-    .refine((t) => !t.includes("@") && !/\d[\d ]{6,}\d/.test(t), {
+    .refine((t) => !t.includes("@") && !phoneNumber(t), {
       error: "Please leave out email addresses and phone numbers.",
     });
 export const TitleSchema = plainLine(
@@ -390,13 +395,34 @@ export async function createEvent(
   return ids;
 }
 
+/**
+ * What a form without those fields must not wipe (the switch is off, or an older page): for the
+ * same subject, the works, the parts of topics that are still ticked, and how sure the parent is.
+ */
+async function coverToKeep(
+  db: Db,
+  parentId: string,
+  eventId: string,
+  input: EventInput,
+): Promise<Partial<EventInput>> {
+  const e = await getEvent(db, parentId, eventId);
+  if (!TOPIC_KINDS.includes(input.kind) || input.subjectCode !== e.subject?.code) return {};
+  const topicIds = input.topicIds ?? [];
+  const parts = e.topics.filter((t) => topicIds.includes(t.id)).flatMap((t) => t.parts);
+  const nothing = topicIds.length + e.works.length === 0;
+  // "Not known yet" ends when topics are ticked; "known" cannot stand without any.
+  const stands = e.scope === "unknown" ? nothing : !nothing;
+  return { partIds: parts, works: e.works, ...(e.scope && stands && { scope: e.scope }) };
+}
+
 /** Change an event (it stays with the same child). */
 export async function updateEvent(
   db: Db,
   parentId: string,
   eventId: string,
   input: EventInput,
-  opts: { allowDraftContent: boolean; now?: Date },
+  /** `keepCover`: the form did not show how sure the parent is, the parts and the works. */
+  opts: { allowDraftContent: boolean; now?: Date; keepCover?: boolean },
 ) {
   if (!z.uuid().safeParse(eventId).success) throw new EventNotFoundError();
   const existing = await db.calendarEvent.findFirst({
@@ -404,7 +430,8 @@ export async function updateEvent(
     select: { learnerProfileId: true, kind: true, doneAt: true },
   });
   if (!existing) throw new EventNotFoundError();
-  const v = parseInput(input, todayInSA(opts.now), false);
+  const kept = opts.keepCover ? await coverToKeep(db, parentId, eventId, input) : {};
+  const v = parseInput({ ...input, ...kept }, todayInSA(opts.now), false);
   const child = await getChild(db, parentId, existing.learnerProfileId);
   await db.$transaction(async (tx) => {
     // One save at a time for this event: what it covers is taken away and written again below.

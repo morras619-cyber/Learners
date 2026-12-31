@@ -314,6 +314,8 @@ async function cardsFromPlan(
       subjectName: t.subject.name,
       child: { id: child.id, nickname: child.nickname },
       topics,
+      /** Nothing is known to be missing from `topics`: not partly known, and no book beside them. */
+      allCounted: t.scope !== "partly" && t.scope !== "unknown" && works.length === 0,
       /** What the parent said of what the test covers, and its books (#176). */
       about: [
         ...(t.scope ? [w.scopes[t.scope]] : []),

@@ -216,6 +216,7 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
         subject: { select: { code: true } },
         calendarEvent: { select: { title: true } },
         blueprintId: true,
+        plan: true,
         minutes: true,
         questionCount: true,
         correctCount: true,
@@ -333,6 +334,12 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     select: { id: true, objective: { select: { code: true } } },
   });
   const testedOn = new Map(tested.map((q) => [q.id, q.objective.code]));
+  // The ticked parts a practice test kept (#176): the calendar event may be gone by then.
+  const onlyParts = (plan: unknown) => (plan as { parts?: string[] } | null)?.parts ?? [];
+  const kept = await db.objective.findMany({
+    where: { id: { in: [...new Set(tests.flatMap((t) => onlyParts(t.plan)))] } },
+    select: { id: true, code: true },
+  });
 
   return {
     about:
@@ -374,9 +381,10 @@ export async function exportChildData(db: Db, parentId: string, childId: string,
     })),
     studyTimes: study,
     studyPlanChanges: studyDays.map((d) => ({ ...d, day: d.day.toISOString().slice(0, 10) })),
-    practiceTests: tests.map(({ subject, calendarEvent, answers, ...t }) => ({
+    practiceTests: tests.map(({ subject, calendarEvent, answers, plan, ...t }) => ({
       ...t,
       subject: subject.code,
+      onlyTheseParts: kept.filter((o) => onlyParts(plan).includes(o.id)).map((o) => o.code),
       forTest: calendarEvent?.title ?? null,
       answers: answers.map(({ topic, questionId, ...a }) => ({
         ...a,

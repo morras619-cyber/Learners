@@ -303,6 +303,7 @@ function Fields({
         </div>
       )}
 
+      {coverFor && <input type="hidden" name="cover" value="shown" />}
       {coverFor && TOPICS.includes(v.kind) && subject && (
         <div className="flex flex-col gap-1">
           <label htmlFor={`${p}-scope`} className={LABEL}>
@@ -330,7 +331,7 @@ function Fields({
         </div>
       )}
 
-      {TOPICS.includes(v.kind) && subject && v.scope !== "unknown" && (
+      {TOPICS.includes(v.kind) && subject && !(coverFor && v.scope === "unknown") && (
         <fieldset className="flex flex-col gap-2">
           <legend className={LABEL}>{t.cover(v.kind as "test" | "exam")}</legend>
           <p className="text-sm text-zinc-600">{t.tick}</p>

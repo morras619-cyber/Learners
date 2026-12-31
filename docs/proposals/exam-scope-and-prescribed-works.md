@@ -128,7 +128,7 @@ There is no field for an author, a school, a teacher, a note or any text from th
 3. The founder's exact approval of the change to the shared preview database, with a recovery point first.
 4. ChatGPT's review. Before real families: the lawyer (step 6) and a language teacher (the general reading help).
 
-Going back: switch the feature off first. The new tables can stay empty, or be dropped without touching anything else.
+Going back: switch the feature off first. Changing a test then keeps what was filled in here. The new tables can stay empty, or be dropped without touching anything else.
 
 ## What the founder decides
 

@@ -91,6 +91,7 @@ export async function updateEventAction(
   try {
     await updateEvent(getDb(), parent.userId, eventId, eventInputFromForm(form), {
       allowDraftContent: getConfig().allowDraftContent,
+      keepCover: form.get("cover") !== "shown",
     });
   } catch (e) {
     return failure(e, form);

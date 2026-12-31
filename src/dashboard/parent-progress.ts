@@ -897,9 +897,10 @@ type PlanOf = (topicId: string, skillId?: string) => ItemPlan;
 
 /**
  * Where the child can meet this topic all the same: among the planner's other choices, or in the
- * study plan for a test. Without this "not planned yet" could be untrue. Call after getChild.
+ * study plan for a test (what the test covers: general revision is not "for the test"). Without
+ * this "not planned yet" could be untrue. Call after getChild.
  */
-async function whereElse(
+export async function whereElse(
   db: Db,
   child: Awaited<ReturnType<typeof getChild>>,
   x: About,
@@ -909,7 +910,9 @@ async function whereElse(
   if (others.some((a) => a.topicId === x.topicId && (!x.skillId || a.skillId === x.skillId)))
     return { where: "choice" };
   const study = await planFor(db, child, { ...o, forParent: true });
-  return study.plan.some((d) => d.day >= study.today && d.topics.some((t) => t.id === x.topicId))
+  return study.plan.some(
+    (d) => d.day >= study.today && d.topics.some((t) => t.id === x.topicId && !t.general),
+  )
     ? { where: "plan" }
     : {};
 }

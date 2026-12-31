@@ -87,6 +87,9 @@ answers below have been decided. Please mark each item "OK", "change" (with what
 19. The family calendar (Stage 31b): parents type short titles ("Project A", "Rugby") and add
     dates and times of tests, homework and sport for a child. Events are deleted 3 months after
     their date. Is that period right, and do children's activity schedules need extra care?
+    Steps 5 and 6 of exam preparation (#176, not on any hosted database yet) add which parts of a
+    topic are in a test and the titles of prescribed books. May parents type those titles under the
+    notice as it is, or must it name them and parents agree again (open question 589)?
 20. Practice tests (Stage 31d): each test keeps the questions, the child's answers, right or
     wrong, the kind of mistake and the time taken. They are kept until the parent deletes the
     test or the child. Should they be deleted automatically after a time (for example at the

@@ -201,6 +201,50 @@ describe("what is sent, and when", () => {
     expect(again.sent).toHaveLength(0);
   });
 
+  it("only partly known, or a book: no count of topics, no title, no questions promised (#176)", async () => {
+    const drafts = { allowDraftContent: true, now: MONDAY };
+    const [t] = await db.topic.findMany({
+      where: { subject: { code: "MATH" }, grade: { number: 5 }, kind: "topic" },
+      orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+      take: 1,
+    });
+    const test = { kind: "test" as const, title: SECRET_TITLE, date: "2027-03-05" };
+    for (const [email, more] of [
+      ["p@example.com", { subjectCode: "MATH", scope: "partly" as const, topicIds: [t.id] }],
+      [
+        "b@example.com",
+        {
+          subjectCode: "ENGHL",
+          works: [{ kind: "novel" as const, title: "A made-up book", range: "all" as const }],
+        },
+      ],
+    ] as const) {
+      const { parentId, childId } = await family(email);
+      await db.learnerProfile.update({ where: { id: childId }, data: { homeLanguage: "en" } });
+      await createEvent(
+        db,
+        parentId,
+        childId,
+        {
+          ...test,
+          ...more,
+          topicIds: [...("topicIds" in more ? more.topicIds : [])],
+          works: [...("works" in more ? more.works : [])],
+        },
+        drafts,
+      );
+      await addParentPhone(db, parentId, sub());
+      const { sent, send } = fakeSender();
+      await runNotifications(db, send, { ...opts, now: at("17:30") });
+      const ready = sent.find((x) => x.payload.title === "Ready for Friday?")!;
+      expect(ready.payload.body).toMatch(/ test on Friday\. See the plan\.$/);
+      expect(JSON.stringify(sent)).not.toContain("A made-up book");
+      if ("works" in more) expect(sent.map((x) => x.payload.title)).not.toContain("Help tonight");
+      await db.user.deleteMany();
+      await db.learnerProfile.deleteMany();
+    }
+  });
+
   it("follows the parent's choices", async () => {
     const { parentId, childId } = await family("a@example.com");
     await friendlyTest(parentId, childId);

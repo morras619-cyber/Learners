@@ -9,6 +9,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 vi.mock("server-only", () => ({}));
 
 import { learnerOptions } from "@/curriculum/browse";
+import { whereElse } from "@/dashboard/parent-progress";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import {
@@ -182,6 +183,9 @@ describe("what the parent writes down", () => {
       english({ works: [{ ...BOOK, from: 9 }] }),
       english({ works: [{ ...BOOK, title: "write to me@example.test" }] }),
       { kind: "sport", title: "Rugby", date: TEST_DAY, scope: "confirmed" } as EventInput,
+      ...["082-123-4567", "082.123.4567", "+27(82)123-4567", "082 123 4567"].map((n) =>
+        english({ works: [{ ...BOOK, title: `Call ${n}` }] }),
+      ),
     ]) {
       await refused(createEvent(db, f.parentId, f.childId, wrong, opts));
       await refused(updateEvent(db, f.parentId, id, wrong, opts));
@@ -190,6 +194,43 @@ describe("what the parent writes down", () => {
     expect((await getEvent(db, f.parentId, id)).topics).toMatchObject([
       { id: t.id, parts: [t.one] },
     ]);
+  });
+
+  it("a date in a title is not a phone number", async () => {
+    const f = await family();
+    const id = await add(f, english({ title: "Test 2027-04-16", works: [BOOK] }));
+    expect((await getEvent(db, f.parentId, id)).title).toBe("Test 2027-04-16");
+  });
+
+  it("a form that does not show these fields never wipes them", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const keep = { ...opts, keepCover: true };
+    const date = addDays(TEST_DAY, 1);
+    const book = await add(f, english({ scope: "partly", works: [BOOK] }));
+    await updateEvent(db, f.parentId, book, english({ date }), keep);
+    expect(await getEvent(db, f.parentId, book)).toMatchObject({
+      date,
+      scope: "partly",
+      works: [BOOK],
+    });
+    const some = await add(f, maths({ scope: "confirmed", topicIds: [t.id], partIds: [t.one] }));
+    await updateEvent(db, f.parentId, some, maths({ date, topicIds: [t.id] }), keep);
+    expect(await getEvent(db, f.parentId, some)).toMatchObject({
+      scope: "confirmed",
+      topics: [{ id: t.id, parts: [t.one] }],
+    });
+    const open = await add(f, maths({ scope: "unknown" }));
+    await updateEvent(db, f.parentId, open, maths({ topicIds: [t.id] }), keep);
+    expect((await getEvent(db, f.parentId, open)).scope).toBeNull();
+    // Another subject, or a form that does show them: what is sent is what stays.
+    await updateEvent(db, f.parentId, book, maths({ topicIds: [t.id] }), keep);
+    expect(await getEvent(db, f.parentId, book)).toMatchObject({ scope: null, works: [] });
+    await updateEvent(db, f.parentId, some, maths({ topicIds: [t.id] }), opts);
+    expect(await getEvent(db, f.parentId, some)).toMatchObject({
+      scope: null,
+      topics: [{ id: t.id, parts: [] }],
+    });
   });
 
   it("two saves at once never add up to more than five works", async () => {
@@ -345,6 +386,9 @@ describe("what is not known, and books", () => {
     const s = (await todaysSession(db, f.child, opts)).session!;
     expect(s.topics.length).toBeGreaterThan(0);
     expect(s.topics.every((x) => x.general)).toBe(true);
+    // The parent's progress page never calls general revision "in the study plan for the test".
+    const elsewhere = () => whereElse(db, f.child, { topicId: s.topics[0].id }, [], opts);
+    expect(await elsewhere()).toEqual({});
     const { card } = await readyForTest(db, f.parentId, eventId, { ...opts, language: "en" });
     expect(card).toMatchObject({ topics: [], ready: 0 });
     expect(card!.about.join(" ")).toContain("not known yet");
@@ -412,7 +456,11 @@ describe("whose it is", () => {
     expect(file).toContain('"scope":"partly"');
     const code = (await db.objective.findUniqueOrThrow({ where: { id: t.one } })).code;
     expect(file).toContain(code);
+    await startPracticeTest(db, f.child, a, { ...opts, rng: seededRng(3) });
     await deleteEvent(db, f.parentId, a);
+    // The practice test keeps which parts it asked, and the download says so.
+    const after = await exportChildData(db, f.parentId, f.childId);
+    expect(after.practiceTests.map((x) => x.onlyTheseParts)).toEqual([[code]]);
     expect(await db.calendarEventPart.count()).toBe(0);
     await db.learnerProfile.delete({ where: { id: f.childId } });
     expect(await db.calendarEventWork.count()).toBe(0);
