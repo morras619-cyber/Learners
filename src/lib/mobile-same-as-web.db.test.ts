@@ -776,7 +776,9 @@ describe("the Homework Helper on the phone", () => {
       said.push(await json(ask(kid, { do: "answer", sum, answer: "6 913", tries })));
     expect(said.at(-1)).toMatchObject({ status: "wrong", finished: true });
     expect(said.at(-2)).toMatchObject({ status: "wrong", finished: false });
-    expect(JSON.stringify(said).replace(/[\s\u00a0\u202f]/g, "")).not.toContain("7023");
+    // A topic's random id may have these digits by chance; everything else is searched.
+    const words = JSON.stringify(said).replace(/"id":"[0-9a-f-]{36}"/g, '"id":""');
+    expect(words.replace(/[\s\u00a0\u202f]/g, "")).not.toContain("7023");
     expect(await json(ask(kid, { do: "answer", sum, answer: "7023", tries: 0 }))).toMatchObject({
       status: "right",
       finished: true,
