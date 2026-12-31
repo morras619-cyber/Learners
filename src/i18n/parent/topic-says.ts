@@ -80,7 +80,8 @@ const EN = {
   tried:
     "Wraggies has used the ways it has to explain this. A few calm minutes together, or a word with the teacher, will help most now.",
   asked: "We asked for your help with this one. See the request on the overview.",
-  none: (n: string) => `No step is planned for this yet. ${n} can choose to practise it.`,
+  // Only what the planner of the home says: the study plan or a safety rule may still hold it.
+  none: "No next activity is being recommended here right now.",
   why: "Several answers on this were not right, in more than one round. Right answers with help, or on easier questions, do not settle that yet.",
   whole: "The answers do not show which part is hard: only that several were not right.",
   counted: (x: string, own: string, helped: string | null) =>
@@ -120,7 +121,7 @@ const AF: Words = {
   tried:
     "Wraggies het die maniere gebruik wat dit het om dit te verduidelik. 'n Paar rustige minute saam, of 'n woordjie met die onderwyser, sal nou die meeste help.",
   asked: "Ons het u hulp hiermee gevra. Sien die versoek op die oorsig.",
-  none: (n) => `Geen stap is nog hiervoor beplan nie. ${n} kan kies om dit te oefen.`,
+  none: "Geen volgende aktiwiteit word op die oomblik hier aanbeveel nie.",
   why: "Verskeie antwoorde hieroor was nie reg nie, in meer as een ronde. Regte antwoorde met hulp, of op makliker vrae, is nog nie genoeg om te sê dit is nou reg nie.",
   whole: "Die antwoorde wys nie watter deel moeilik is nie, net dat verskeie nie reg was nie.",
   counted: (x, own, helped) =>
@@ -171,8 +172,6 @@ function planSays(plan: ItemPlan, title: string, n: string, language: ParentLang
     }
     case "off":
       return progressWords(language).off(n);
-    case "none":
-      return t.none(n);
     case "unavailable":
       return progressWords(language).unavailable;
     default:

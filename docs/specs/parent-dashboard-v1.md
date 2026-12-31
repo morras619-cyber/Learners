@@ -81,8 +81,9 @@ a mix-up that came back, what is too early to say, and what was not tried yet.
 - **Hard on the harder questions only** is said only where the easier ones reach the existing
   "strong" numbers. **Better than before** is said only where the existing rule itself let the
   difficulty go: the child's own answers, on work as hard.
-- **Next step.** From the one planner (`whatNext`, `src/dashboard/parent-progress.ts`). Where nothing
-  is planned the page says so.
+- **Next step.** From the one planner (`whatNext`, `src/dashboard/parent-progress.ts`). Where it
+  has nothing, the page says only that no next activity is recommended here right now: the study plan or a
+  safety rule may still hold the topic.
 - **Names.** Kinds of question have a parent name in English and Afrikaans (DRAFT). Other parts use
   the school plan's own words if they are short enough; else "1 part of this topic".
 - **Same words** on the dashboard, the progress page and the phone (`src/i18n/parent/topic-says.ts`).

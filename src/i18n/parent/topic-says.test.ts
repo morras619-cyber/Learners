@@ -101,7 +101,12 @@ describe("the parts of a topic in words", () => {
     expect(next({ ...LESSON, first: false })).toMatch(/^Also ready to choose: /);
     expect(next({ kind: "later" })).toContain("another day");
     expect(next({ kind: "tried" })).toContain("teacher");
-    expect(next({ kind: "none" })).toMatch(/^No step is planned/);
+    // No activity on the home says nothing about the study plan, nor that practice is allowed now.
+    for (const language of ["en", "af"] as const)
+      expect(
+        topicSays({ ...lindie, plan: { kind: "none" } }, "Neo", language).next!.text,
+      ).not.toMatch(/plan|practise|oefen|can choose|kan kies|Neo/i);
+    expect(next({ kind: "none" })).toBe("No next activity is being recommended here right now.");
   });
 
   it("every state and plan reads well in both languages, without a banned word", () => {
