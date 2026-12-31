@@ -84,6 +84,28 @@ function* lessons(times = 1): Generator<Case> {
 const plain = (t: string) => t.replace(/[ \u00a0]/g, "");
 /** The most screens of one way, per grade: a child in Grade 2 had up to 19 for 3 × 2. */
 describe("how long a lesson is", () => {
+  // The template's own column sums can take 17 screens: so a child gets the lesson, not those.
+  it("a sum with zeros in the way has its own lesson, also with five and six digits", () => {
+    const m = messagesFor("en");
+    for (const [prompt, answer] of [
+      ["96 800 − 18 317 = □", "78483"],
+      ["900 141 − 576 114 = □", "324027"],
+      ["500 000 − 123 456 = □", "376544"],
+    ])
+      for (let seed = 1; seed <= 20; seed++) {
+        const lesson = howToLesson("subtract", {
+          own: { prompt, answer, says: [] },
+          params: { max: 999999 },
+          grade: 6,
+          rng: seededRng(seed),
+          m,
+          h: howToMessagesFor("en"),
+        });
+        expect(lesson, prompt).not.toBeNull();
+        for (const way of [lesson!.steps, lesson!.another])
+          expect(screensOf(actsFor(way, 6, { yours: true })), prompt).toBeLessThanOrEqual(12);
+      }
+  });
   it("no way of any kind has more than 10 screens in Grades 1 to 3, 12 after that", () => {
     const long = new Set<string>();
     let cut = 0;
