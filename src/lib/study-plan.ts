@@ -119,6 +119,9 @@ export const isOptional = (d: Pick<PlanDay, "kind">) =>
 export const ROUND_MINUTES = 10;
 /** Practice rounds (10 questions, about 10 minutes each) in a session of this length. */
 export const roundsFor = (minutes: number) => Math.max(1, Math.floor(minutes / ROUND_MINUTES));
+/** This paper's own part of the day: a shared day is never told as the whole day for each paper. */
+export const minutesOf = (d: { rounds?: number }, minutes: number) =>
+  d.rounds === undefined ? minutes : d.rounds * ROUND_MINUTES;
 
 const shares = (t: PlanTopic) => SHARES[t.evidence] + (t.checkLow ? 1 : 0);
 

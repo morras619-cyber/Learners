@@ -21,7 +21,7 @@ import sk from "@/components/sketch/sketch.module.css";
 import type { Messages } from "@/i18n";
 import type { CalendarPlanMessages } from "@/i18n/calendar-plan";
 import type { todaysSession } from "@/lib/study";
-import { ROUND_MINUTES, type PlanDay, type PlanTopic } from "@/lib/study-plan";
+import { minutesOf, type PlanDay, type PlanTopic } from "@/lib/study-plan";
 import type { TestOffer } from "@/lib/test-offers";
 import { CheckButton, whenWords } from "../calendar/EventCard";
 import { openStudyTopicAction } from "../home/actions";
@@ -162,6 +162,11 @@ export function StudySession({
     </span>
   );
   const also = session?.also;
+  const count = session && !session.bookOnly && (
+    <span className="text-lg font-bold text-zinc-600">
+      {t.rounds(Math.min(session.roundsDone, rounds), rounds)}
+    </span>
+  );
   /** The other paper: half of a shared session, or one round for the next paper, if wanted. */
   const other = also && (
     <section
@@ -174,10 +179,12 @@ export function StudySession({
         </span>
         {paper(also)}
         <span className="text-xl font-extrabold text-[#1b2540]">
-          {also.test.subject.name} · {t.minutes(ROUND_MINUTES)}
+          {also.test.subject.name} · {t.minutes(minutesOf(also, availability.minutes))}
         </span>
       </div>
       {topics(also.topics, also.test.subject.code)}
+      {/* Two papers, one count: it stands after both. */}
+      {also.kind !== "next_paper" && count}
     </section>
   );
 
@@ -216,14 +223,9 @@ export function StudySession({
             )}
             {paper(session)}
             <span className="text-xl font-extrabold text-[#1b2540]">
-              {session.test.subject.name} ·{" "}
-              {t.minutes(session.kind === "next_paper" ? ROUND_MINUTES : availability.minutes)}
+              {session.test.subject.name} · {t.minutes(minutesOf(session, availability.minutes))}
             </span>
-            {!session.bookOnly && session.kind !== "next_paper" && (
-              <span className="text-lg font-bold text-zinc-600">
-                {t.rounds(Math.min(session.roundsDone, rounds), rounds)}
-              </span>
-            )}
+            {!also && session.kind !== "next_paper" && count}
           </div>
           {check && (
             <>

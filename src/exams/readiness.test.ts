@@ -79,6 +79,17 @@ describe("the parent's sentence", () => {
     );
   });
 
+  it("a dress rehearsal tomorrow is 'tomorrow', not 'on tomorrow'", () => {
+    const s = planSentence({
+      today,
+      testDay: "2027-03-12",
+      topics: [topic("Fractions", "needs_work")],
+      sessions: new Map([["Fractions", 2]]),
+      rehearsal: "2027-03-09",
+    });
+    expect(s).toContain("the dress rehearsal is tomorrow.");
+  });
+
   it("says kindly when no days are left", () => {
     const topics = [topic("Fractions", "needs_work")];
     const sessions = new Map<string, number>();

@@ -192,11 +192,10 @@ describe("My Calendar holds the whole study plan (switch on)", () => {
   it("two tests close together: the other one stands beside today's, one round each", async () => {
     const f = await child();
     const [a, b] = await topics();
-    // Two study days are left for two tests, so the days are shared (study-plan.ts).
+    // Too few days before the first test, so today is shared (study-plan.ts).
     for (const [days, t] of [
       [2, a],
-      [3, b],
-      [4, a],
+      [4, b],
     ] as const)
       await createEvent(
         db,
@@ -216,6 +215,10 @@ describe("My Calendar holds the whole study plan (switch on)", () => {
     const html = await calendar();
     expect(html).toContain('data-testid="also-today"');
     expect(text(html)).toContain("And one round for this:");
+    // Ten minutes for each paper, inside the day's twenty, and one count after both.
+    expect(text(html).match(/About 10 minutes/g)).toHaveLength(2);
+    expect(text(html)).not.toContain("About 20 minutes");
+    expect(text(html).match(/of 2 practice rounds done/g)).toHaveLength(1);
   });
 
   it("coming study days are suggestions, apart from recorded dates; nothing is called missed", async () => {

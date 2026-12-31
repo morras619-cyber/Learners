@@ -69,7 +69,7 @@ function Study({ data, w, busy, act }) {
           <Text style={s.label}>
             {study.subjectName} · {w.study.minutes(study.minutes)}
           </Text>
-          {!study.bookOnly && !study.ifWanted && (
+          {!study.bookOnly && !study.ifWanted && !study.also && (
             <Text style={s.body}>{w.study.rounds(study.roundsDone, study.rounds)}</Text>
           )}
           {study.done && <Text style={s.label}>{w.study.done}</Text>}
@@ -129,6 +129,9 @@ function Study({ data, w, busy, act }) {
               act={act}
             />
           ))}
+          {!study.also.ifWanted && !study.bookOnly && (
+            <Text style={s.body}>{w.study.rounds(study.roundsDone, study.rounds)}</Text>
+          )}
         </>
       )}
       {study.bookOnly && !study.done && study.kind !== "test_day" && (

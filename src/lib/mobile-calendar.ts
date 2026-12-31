@@ -48,7 +48,7 @@ import { homeMessagesFor } from "@/i18n/home";
 import { studySteps, type StudyStep } from "@/learning/planner/home";
 import { phoneLaunch } from "@/lib/mobile-tutor";
 import { markBookDayDone, sessionTopics, todaysSession } from "@/lib/study";
-import { isOptional, ROUND_MINUTES, type PlanTopic } from "@/lib/study-plan";
+import { isOptional, minutesOf, type PlanTopic } from "@/lib/study-plan";
 import { studyOffers, testOffer, type TestOffer } from "@/lib/test-offers";
 
 const VERSION = 1;
@@ -186,7 +186,7 @@ export async function mobileCalendar(request: Request) {
       testDay: s.test.day,
       subjectCode: s.test.subject.code,
       subjectName: s.test.subject.name,
-      minutes: s.kind === "next_paper" ? ROUND_MINUTES : study.availability.minutes,
+      minutes: minutesOf(s, study.availability.minutes),
       rounds: study.rounds,
       roundsDone: Math.min(s.roundsDone, study.rounds),
       done: s.done,
@@ -198,7 +198,7 @@ export async function mobileCalendar(request: Request) {
         testDay: s.also.test.day,
         subjectCode: s.also.test.subject.code,
         subjectName: s.also.test.subject.name,
-        minutes: ROUND_MINUTES,
+        minutes: minutesOf(s.also, study.availability.minutes),
         topics: s.also.topics.map(topicOf),
       },
       canPractise: mine.canTest,

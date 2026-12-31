@@ -56,7 +56,7 @@ async function addTest(page: Page, childId: string, name: string, subject: strin
   await page.getByText("Term 1", { exact: true }).filter({ visible: true }).click();
   const boxes = page.locator('input[name="topicIds"]').filter({ visible: true });
   await boxes.nth(0).check();
-  await boxes.nth(1).check();
+  if ((await boxes.count()) > 1) await boxes.nth(1).check();
   await page.getByRole("button", { name: "Add to the calendar" }).click();
   await expect(page.getByText("Added to the calendar.")).toBeVisible();
 }
@@ -64,6 +64,7 @@ async function addTest(page: Page, childId: string, name: string, subject: strin
 async function childCalendar(page: Page) {
   await page.goto("/account");
   await page.getByRole("button", { name: "Set up this device for my children" }).click();
+  await expect(page).toHaveURL(/\/kids$/);
   await page.getByRole("link", { name: /Lindi/ }).click();
   for (const d of "2580") await page.getByRole("button", { name: d, exact: true }).click();
   await expect(page).toHaveURL(/\/kids\/home/);
@@ -112,7 +113,8 @@ for (const afrikaans of [false, true])
 
     // The parent's short answer: with no answers yet it says so, and claims nothing.
     await logIn(page, email);
-    await page.goto("/account/calendar");
+    await expect(page).toHaveURL(/\/account/);
+    await page.goto("/account");
     const ready = page.locator('a[href$="/ready"]').filter({ visible: true }).first();
     await ready.click();
     const brief = page.getByTestId("ready-brief").filter({ visible: true });
