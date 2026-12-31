@@ -1,5 +1,5 @@
 {
-  "asOf": "85fbe8d",
+  "asOf": "ee3a217",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -651,10 +651,10 @@
       "integration": "new"
     },
     "src/learning/timing-is-not-evidence.db.test.ts": {
-      "commit": "4bc6769",
-      "date": "2026-12-24",
-      "green": "same",
-      "integration": "same"
+      "commit": "ee3a217",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/why.test.ts": {
       "commit": "4094825",

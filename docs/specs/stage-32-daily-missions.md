@@ -10,7 +10,7 @@ are marked _Built_ in the text.**
 | --- | ---------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
 | 1   | Test preparation and balance | 2.3      | Tests get at most about two-thirds of a mission; other subjects always keep a place; several tests share fairly     |
 | 2   | Remember vs Keep it strong   | 2.2, 2.4 | "Still learning" topics go to Remember, mastered topics to Keep it strong; a topic is never in both                 |
-| 3   | Time management              | 2.5      | The parent's minutes set the size; no clock, nothing rushes; pause and resume without losing anything             |
+| 3   | Time management              | 2.5      | The parent's minutes set the size; no clock, nothing rushes; pause and resume without losing anything               |
 | 4   | Study plans without a test   | 2.6      | Study days and minutes still shape every mission; the study plan's work is never dropped                            |
 | 5   | End-of-adventure screen      | 2.9, 3   | The animal celebrates; what was done and practised; XP; level-ups and the next unlock. No weaknesses                |
 | 6   | XP and completion safeguards | 2.8, 5.4 | One activity counts once; the bonus is given once (database rule); daily cap always kept; a kind message at the cap |
