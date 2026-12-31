@@ -14,7 +14,7 @@ const MESSAGES: Record<string, string> = {
   PASSWORD_TOO_LONG: "Your password can have at most 128 characters.",
   INVALID_EMAIL: "Please check your email address.",
   MADE_UP_ONLY:
-    "This is a test version, so you cannot sign up with a real email address. Nothing was saved.",
+    "This is a test version, so you cannot sign up with a real email address. No account was made and your email address was not saved.",
 };
 
 export function SignupForm() {

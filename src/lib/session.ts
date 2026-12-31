@@ -7,7 +7,9 @@ import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { getAuth } from "./auth";
+import { getConfig } from "./config";
 import { hasCurrentConsent } from "./consent";
+import { loginRefused } from "./preview-access";
 
 export type ParentSession = {
   userId: string;
@@ -19,6 +21,8 @@ export type ParentSession = {
 export async function getParentSession(): Promise<ParentSession | null> {
   const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session) return null;
+  // Also somebody who was logged in with a published demo login before it was refused (#113).
+  if (loginRefused(getConfig(), session.user.email)) return null;
   const role = (session.user as { role?: string }).role === "admin" ? "admin" : "parent";
   const twoFactorEnabled =
     (session.user as { twoFactorEnabled?: boolean }).twoFactorEnabled === true;

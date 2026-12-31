@@ -111,6 +111,8 @@ it("search engines are asked to stay away from the preview only", () => {
   expect(noIndexHeaders({ VERCEL_ENV: "preview" })).toEqual(told);
   expect(noIndexHeaders({ APP_ENV: "preview" })).toEqual(told);
   expect(noIndexHeaders({ VERCEL_ENV: "production" })).toEqual([]);
-  expect(noIndexHeaders({ APP_ENV: "production", VERCEL_ENV: "preview" })).toEqual([]);
+  expect(noIndexHeaders({ APP_ENV: " ", VERCEL_ENV: "preview" })).toEqual(told);
+  // Told apart by the hosting itself, whatever our own setting says.
+  expect(noIndexHeaders({ APP_ENV: "production", VERCEL_ENV: "preview" })).toEqual(told);
   expect(noIndexHeaders({})).toEqual([]);
 });

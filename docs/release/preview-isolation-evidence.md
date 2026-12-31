@@ -7,7 +7,9 @@ claim about Vercel settings: the repository can only show what the documents say
 
 **Update, 31 December 2026 (#113, on a branch, not yet on the preview).** The app now has its own
 second lock (`src/lib/preview-access.ts`): on the hosted preview a sign-up works only with a made-up
-address (example.com and the like) and a refused one stores nothing; the two demo logins published in
+address (example.com and the like) and a refused one makes no account and
+does not store the address (the visitor counter keeps the internet address for up to a day, as on
+every page of the log-in); the two demo logins published in
 this repository are refused; sign-up and "add a child" say "Use only made-up names and details"; every
 answer carries `noindex`. The founder's test family is not touched. Tested directly at the app's
 address (`src/lib/preview-access.db.test.ts`) and on a preview-style build. The table below is the
