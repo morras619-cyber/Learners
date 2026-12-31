@@ -538,11 +538,14 @@ export async function parentProgress(
       title: x.skill || x.taught ? skillName((x.skill ?? x.taught)!) : topicName(x.topicId),
       ...(!x.skill && !x.taught && { official: official.get(x.topicId) ?? null }),
       group: x.needsTeaching ? ("needs" as const) : x.state,
-      ...(x.skill?.understanding.laterCheck?.passed === false && {
-        notYetLater: x.skill.understanding.laterCheck.day,
-      }),
+      // Shown alone and remembered in the teaching sittings since: the Brain's flags are older.
+      ...(x.skill?.understanding.laterCheck?.passed === false &&
+        !x.fromTeaching && {
+          notYetLater: x.skill.understanding.laterCheck.day,
+        }),
       ...(x.skill && { steps: true as const }),
       ...(x.skill &&
+        !x.fromTeaching &&
         slippedSince(x.skill.understanding) && {
           slippedSince: slippedSince(x.skill.understanding)!,
         }),

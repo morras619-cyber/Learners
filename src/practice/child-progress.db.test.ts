@@ -34,6 +34,15 @@ import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/check
 import { seededRng } from "@/practice/numbers";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { learningProgress } from "./child-progress";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
+import { LearningView } from "@/app/account/children/[childId]/learning/LearningView";
+import { progressWords } from "@/app/account/children/[childId]/progress/progress-words";
+import { checkupAnswers } from "@/learning/engine/__fixtures__/journeys";
+import { todayInSA } from "@/lib/calendar";
+import { parentMonth, parentWeek } from "@/dashboard/parent-week";
+import { parentChildProgress } from "@/lib/mobile-parent";
 import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
@@ -449,5 +458,124 @@ describe("a skill that Wraggies taught step by step (family journey, 25 December
         data: { status: "draft" },
       });
     }
+  });
+});
+
+/**
+ * Question 580 (#167, FD-0110): Lerato's check-ups showed a mix-up, she was taught, did it alone and
+ * still knew it later. The Brain does not see those sittings, so the overview went on saying "needs
+ * more teaching" beside "she knew it alone". One skill has one status on every page.
+ */
+describe("Lerato: one status for one skill, on every page", () => {
+  const SKILL = "FR6-ADDSUB";
+  const MIX = "ADDS_TOPS_AND_BOTTOMS";
+  const hard = (childId: string, daysAgo: number, code = MIX) =>
+    checkupAnswers(db, childId, SKILL, new Date(Date.now() - daysAgo * day), {
+      answers: 9,
+      right: 0,
+      days: 3,
+      code,
+    });
+  type Family = Awaited<ReturnType<typeof child>>;
+
+  /** The skill's status on: her own page, the overview, "What Wraggies knows" and the phone. */
+  async function everywhere(f: Family, language: "en" | "af") {
+    const o = { language, allowDraftContent: true, teachingEngine: true, now: new Date() };
+    const id = (await db.diagnosticSkill.findFirstOrThrow({ where: { code: SKILL } })).id;
+    const item = (subjects: { items: { id: string; group: string }[] }[]) =>
+      subjects.flatMap((s) => s.items).find((x) => x.id === id)?.group;
+    const own = (
+      await learningProgress(db, f.learner as never, { allowDraftContent: true })
+    ).subjects
+      .flatMap((s) => s.items)
+      .find((x) => x.id === id);
+    const web = await parentProgress(db, f.parentId, f.childId, o);
+    const { hasJourneys, ...data } = await learningPageData(db, f.parentId, f.childId, {
+      ...o,
+      today: todayInSA(o.now),
+    });
+    expect(hasJourneys).toBe(true);
+    const only = {
+      ...data,
+      topics: data.topics.map((t) => ({ ...t, skills: t.skills.filter((s) => s.code === SKILL) })),
+    };
+    const details = renderToStaticMarkup(
+      createElement(LearningView, { ...only, oneNextStep: true, pretendDay: null }),
+    );
+    const words = progressWords(language).group;
+    const said = (Object.keys(words) as (keyof typeof words)[]).filter((g) =>
+      details.includes(`>${words[g]}<`),
+    );
+    const phone = await parentChildProgress(db, f.parentId, f.childId, o);
+    const week = await parentWeek(db, f.parentId, f.childId, o);
+    const month = await parentMonth(db, f.parentId, f.childId, o);
+    return {
+      child: own?.state,
+      overview: item(web.subjects as never),
+      details: said,
+      later: web.subjects
+        .flatMap((s) => s.items)
+        .filter((x) => x.id === id && (x.notYetLater || x.slippedSince)).length,
+      elsewhere: [phone!, week.p, month.p].map((x) => item(x.subjects as never)),
+    };
+  }
+
+  it.each(["en", "af"] as const)("taught, alone, still known later (%s)", async (language) => {
+    const f = await child(6, language);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, { right: false, open: true, upTo: 3, skill: SKILL, mixUp: MIX });
+    // Still being taught: her own check-ups are what is known.
+    expect(await everywhere(f, language)).toMatchObject({
+      child: "learning",
+      overview: "needs",
+      details: ["needs"],
+      elsewhere: ["needs", "needs", "needs"],
+    });
+    await db.skillJourney.deleteMany({ where: { learnerProfileId: f.childId } });
+    await taughtJourney(f.childId, { right: true, skill: SKILL, mixUp: MIX });
+    expect(await everywhere(f, language)).toMatchObject({
+      child: "alone",
+      overview: "alone",
+      details: ["alone"],
+      later: 0,
+      elsewhere: ["alone", "alone", "alone"],
+    });
+  });
+
+  it("wrong again at a check-up since: not called alone any more, on any page", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, { right: true, skill: SKILL, mixUp: MIX, daysAgo: 10 });
+    await hard(f.childId, 1);
+    expect(await everywhere(f, "en")).toMatchObject({
+      child: "learning",
+      overview: "needs",
+      details: ["needs"],
+      elsewhere: ["needs", "needs", "needs"],
+    });
+  });
+
+  it("teaching that did not end alone changes nothing", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, { right: false, skill: SKILL, mixUp: MIX });
+    expect(await everywhere(f, "en")).toMatchObject({
+      child: "learning",
+      overview: "needs",
+      details: ["needs"],
+      elsewhere: ["needs", "needs", "needs"],
+    });
+  });
+
+  it("another mix-up that was never taught still stands", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, { right: true, skill: SKILL, mixUp: "ANOTHER_MIX_UP" });
+    expect(await everywhere(f, "en")).toMatchObject({
+      child: "learning",
+      overview: "needs",
+      details: ["needs"],
+      elsewhere: ["needs", "needs", "needs"],
+    });
   });
 });

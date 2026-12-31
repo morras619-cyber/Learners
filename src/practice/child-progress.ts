@@ -7,8 +7,10 @@
  *   back where its answers came straight after teaching it cannot see (src/evidence/as-worded.ts);
  * - every other topic: the approved progress rules (mastery), from the child's own answers to
  *   questions new to them, not straight after teaching (src/evidence/child.ts);
- * - a skill outside those fractions that Wraggies teaches step by step: the teaching journey's own
- *   outcome (sitting.ts finishedWord), so weeks of lessons never read "nothing to show yet".
+ * - a skill that Wraggies teaches step by step: the teaching journey's own outcome (sitting.ts
+ *   finishedWord), so weeks of lessons never read "nothing to show yet". In Grade 6 fractions the
+ *   Brain cannot see those sittings: there the outcome counts only when it is "alone" and still
+ *   stands, so one skill never has two statuses (question 580, FD-0110).
  * "On my own" is said only when EVERY part of the topic that can be practised is there.
  * Read-only, and only this child's records.
  */
@@ -46,6 +48,8 @@ export type LearningItem = ProgressItem & {
   needsTeaching: boolean;
   /** Grade 6 fractions: the Brain's own conclusions on this skill. */
   skill: FractionsSkillBrain | null;
+  /** "Alone" by the teaching sittings, which the Brain does not see: its own flags are older. */
+  fromTeaching?: true;
   /** Elsewhere: the skill a teaching journey is about, when the item is that skill. */
   taught: TaughtSkill["skill"] | null;
 };
@@ -54,6 +58,8 @@ type TaughtSkill = {
   topicId: string;
   state: "alone" | "learning";
   needsTeaching: boolean;
+  /** The mix-ups its teaching was about. */
+  mixUps: string[];
   draft: boolean;
 };
 export type LearningSubject = {
@@ -145,16 +151,19 @@ export async function learningProgress(
           : [];
       });
       if (skills.length > 0) {
-        for (const { name, s, state } of skills)
+        for (const { name, s, state } of skills) {
+          const known = state !== "alone" && aloneByTeaching(s, taught);
           items.push({
             id: s.skillId,
             topicId: topic.id,
             title: name,
-            state,
-            needsTeaching: needsTeaching(s, state),
+            state: known ? "alone" : state,
+            needsTeaching: !known && needsTeaching(s, state),
+            ...(known && { fromTeaching: true as const }),
             skill: s,
             taught: null,
           });
+        }
         continue;
       }
       const lessons = taught.filter((x) => x.topicId === topic.id);
@@ -193,13 +202,29 @@ export async function learningProgress(
 }
 
 /**
+ * True when the teaching sittings, which the Brain does not see, showed this skill alone and that
+ * still stands. Not while the Brain likely sees a mix-up that no teaching was about: that one was
+ * never settled, so the Brain's own flag stays.
+ */
+export function aloneByTeaching(
+  s: Pick<FractionsSkillBrain, "skillId" | "evidence">,
+  taught: readonly TaughtSkill[],
+): boolean {
+  const t = taught.find((x) => x.skill.id === s.skillId);
+  return (
+    t?.state === "alone" &&
+    s.evidence.mixUps.every((m) => m.status !== "likely" || t.mixUps.includes(m.code))
+  );
+}
+
+/**
  * The skills in these topics that Wraggies has taught this child step by step, each with what its
  * journeys themselves say (nothing is worked out again): "alone" only when every one ended with the
  * child still knowing it at the later check, and no check-up answer on it was wrong since (OQ447).
  * A grown-up is asked for until newer teaching began, or ended with a result of its own. Lessons
  * whose questions were changed afterwards still happened: that skill is being learned.
  */
-async function taughtSkills(
+export async function taughtSkills(
   db: Db,
   childId: string,
   topicIds: string[],
@@ -265,6 +290,7 @@ async function taughtSkills(
       topicId,
       state: alone ? "alone" : "learning",
       needsTeaching: asked !== null && !since,
+      mixUps: all.flatMap((r) => (r.mixUp ? [r.mixUp] : [])),
       draft: status !== "approved",
     });
   }
