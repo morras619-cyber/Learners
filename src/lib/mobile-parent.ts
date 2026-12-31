@@ -23,6 +23,7 @@ import {
   tally,
   type Tally,
   type Improved,
+  type ParentItem,
   type ParentProgress,
   type Taught,
 } from "@/dashboard/parent-progress";
@@ -49,6 +50,7 @@ import { helpLessons, lessonLines } from "@/i18n/help-lessons";
 import { correctedLater, countedChange, evidenceLines } from "@/i18n/parent/evidence";
 import { barLabel, barSays, dayText, headingOf, sayText, storyWords } from "@/i18n/parent/story";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
+import { topicSays } from "@/i18n/parent/topic-says";
 import { waitingWords } from "@/i18n/waiting-answers";
 import { inThePlan } from "@/i18n/topic-names-for-parents";
 import { showsNothingToDo } from "@/learning/engine/parent-box-rules";
@@ -66,6 +68,18 @@ export type MobileParentOpts = {
   teachingEngine: boolean;
   now?: Date;
 };
+
+/** One topic in the words the website's progress page shows; the phone adds none of its own. */
+function saysOf(x: ParentItem, nickname: string, language: ParentLanguage) {
+  const { label, means, lines, next, moreTitle, more } = topicSays(x, nickname, language);
+  return {
+    label,
+    means,
+    lines: [...lines.map(({ title, text }) => ({ title, text })), ...(next ? [next] : [])],
+    moreTitle,
+    more,
+  };
+}
 
 /** Not this parent's own: the same answer as something that does not exist. */
 async function ownOrNull<T>(read: () => Promise<T>): Promise<T | null> {
@@ -360,6 +374,8 @@ export const parentChildProgress = (
           slippedSince: x.slippedSince ?? null,
           notYetLater: x.notYetLater ?? null,
           answers: countedFor(tally(x.answers), language),
+          /** The website's own words about it, ready to show (topic-says.ts). */
+          says: saysOf(x, all.child.nickname, language),
         })),
       })),
       answers: countedFor(countedIn(p, filter.period, today), language),

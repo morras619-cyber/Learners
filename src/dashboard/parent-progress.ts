@@ -59,6 +59,8 @@ import {
 } from "./parent-activity";
 import { factsFor, mostlyNotRight, type Facts } from "./parent-facts";
 import { count, tally, workOf, type DayWork } from "./day-work";
+import { itemParts, type ItemParts } from "./parent-parts";
+import type { ItemPlan } from "@/i18n/parent/topic-says";
 
 import { tellApart } from "./tell-apart";
 
@@ -117,7 +119,9 @@ export type ParentItem = {
   official?: string | null;
   /** The topic a single skill belongs to; absent where the item is the topic itself. */
   topicId?: string;
-};
+  /** What the one planner has for it. */
+  plan?: ItemPlan;
+} & Partial<ItemParts>;
 export type ParentSubject = {
   code: string;
   name: string;
@@ -417,24 +421,32 @@ export async function parentProgress(
   const evidence = await (o.evidence?.(child.id) ?? evidenceOf(db, child.id));
   const hows = howsOf(evidence);
   const withdrawn = withdrawnIn(evidence);
-  const [progress, learning, toCheck, { planned, tried }, tested, activity, checkups, helpLessons] =
-    await Promise.all([
-      learningProgress(db, child, { ...drafts, evidence }),
-      learningPageData(db, parentId, childId, {
-        language: o.language,
-        today: todayInSA(now),
-        allowDraftContent: o.allowDraftContent,
-        teachingEngine: o.teachingEngine,
-        now,
-        evidence,
-      }),
-      answersToCheck(db, parentId, childId),
-      whatNext(db, parentId, childId, { ...drafts, now }),
-      checkedTestsForParent(db, parentId, childId, o.language),
-      activityOf(db, child.id, { language: o.language, now }),
-      checkupsDone(db, child.id),
-      lessonsOpened(db, child.id, {}),
-    ]);
+  const [
+    progress,
+    learning,
+    toCheck,
+    { planned, tried, planOf },
+    tested,
+    activity,
+    checkups,
+    helpLessons,
+  ] = await Promise.all([
+    learningProgress(db, child, { ...drafts, evidence }),
+    learningPageData(db, parentId, childId, {
+      language: o.language,
+      today: todayInSA(now),
+      allowDraftContent: o.allowDraftContent,
+      teachingEngine: o.teachingEngine,
+      now,
+      evidence,
+    }),
+    answersToCheck(db, parentId, childId),
+    whatNext(db, parentId, childId, { ...drafts, now }),
+    checkedTestsForParent(db, parentId, childId, o.language),
+    activityOf(db, child.id, { language: o.language, now }),
+    checkupsDone(db, child.id),
+    lessonsOpened(db, child.id, {}),
+  ]);
   const topicIds = progress.subjects.flatMap((s) => s.topicIds);
   const inBrain = new Set(
     progress.subjects.flatMap((s) => s.items.flatMap((x) => (x.skill ? [x.skill.skillId] : []))),
@@ -534,8 +546,21 @@ export async function parentProgress(
   const skillName = (s: { code: string; name: string; childNameAf: string }) =>
     af ? skillNameAf(s.code, s.childNameAf) : s.name;
 
+  const parts = await itemParts(
+    db,
+    child.id,
+    evidence,
+    progress.subjects.flatMap((s) =>
+      s.items.flatMap((x) =>
+        x.whole ? [{ ...x.whole, topicId: x.topicId, alone: x.state === "alone" }] : [],
+      ),
+    ),
+    o.language,
+  );
   const subjects = progress.subjects.flatMap((s): ParentSubject[] => {
     const items = s.items.map((x) => ({
+      ...(x.whole && parts.get(x.topicId)),
+      plan: planOf(x.topicId, x.id === x.topicId ? undefined : x.id),
       id: x.id,
       title: x.skill || x.taught ? skillName((x.skill ?? x.taught)!) : topicName(x.topicId),
       ...(!x.skill && !x.taught && { official: official.get(x.topicId) ?? null }),
@@ -728,6 +753,9 @@ export async function parentProgress(
     xs.map((x) => ({ ...x, title: topicName(x.topicId) })).filter((x) => x.title !== "");
   const notAlone = boxes.filter((b) => !aloneNow.has(b.code));
   const asked = requests(notAlone, toCheck);
+  // A request to the parent about this very skill: no lesson on it is announced beside that.
+  for (const x of subjects.flatMap((s) => s.items))
+    if (asked.some((y) => y.kind === "asked" && y.title === x.title)) x.plan = { kind: "asked" };
   const nextTitle = nextSkill ? skillName(nextSkill) : nextTopic ? topicName(nextTopic) : "";
 
   return {
@@ -865,6 +893,7 @@ type Planned =
   | { kind: "none"; situation: Situation; others: About[] }
   | Exclude<Next, { kind: "offer" | "none" }>;
 type About = { topicId: string; skillId?: string };
+type PlanOf = (topicId: string, skillId?: string) => ItemPlan;
 
 /**
  * Where the child can meet this topic all the same: among the planner's other choices, or in the
@@ -891,14 +920,15 @@ async function whatNext(
   parentId: string,
   childId: string,
   o: { allowDraftContent: boolean; now: Date },
-): Promise<{ planned: Planned; tried: ReadonlySet<string> }> {
+): Promise<{ planned: Planned; tried: ReadonlySet<string>; planOf: PlanOf }> {
   const none: ReadonlySet<string> = new Set();
   try {
     const facts = await plannerFacts(db, parentId, childId, o);
     const p = plan(facts, "home");
     const tried = new Set(p.forAdults.flatMap((a) => (a.reason === WAYS_TRIED ? [a.topicId] : [])));
     // The parent's own switch: the home then offers no topic (planner/home.ts).
-    if (!(await missionsOn(db, childId))) return { planned: { kind: "off" }, tried };
+    if (!(await missionsOn(db, childId)))
+      return { planned: { kind: "off" }, tried, planOf: () => ({ kind: "off" }) };
     // A hard topic that had its help today waits for tomorrow: "not planned yet" would be untrue.
     // Not where nothing is left to offer: that is told to the adults instead.
     const told = new Set(p.forAdults.map((a) => a.topicId));
@@ -909,15 +939,41 @@ async function whatNext(
       ...p.alternatives.map(({ topicId, skillId }) => ({ topicId, skillId })),
       ...waiting.map(({ topicId }) => ({ topicId })),
     ];
-    if (!p.primary) return { planned: { kind: "none", situation: p.situation, others }, tried };
+    // The same answer, asked about one topic or skill.
+    const planOf: PlanOf = (topicId, skillId) => {
+      const about = (c: { topicId: string; skillId?: string }) =>
+        c.topicId === topicId && (!skillId || c.skillId === skillId);
+      const c = [...(p.primary ? [p.primary] : []), ...p.alternatives].find(about);
+      if (!c || (tried.has(topicId) && c !== p.primary))
+        return tried.has(topicId)
+          ? { kind: "tried" }
+          : waiting.some((d) => d.topicId === topicId)
+            ? { kind: "later" }
+            : { kind: "none" };
+      const detail = c.source === "difficulty" ? (c.detail as { alone?: true } | undefined) : null;
+      return {
+        kind: "offer",
+        first: c === p.primary,
+        purpose: c.purpose,
+        ...(detail && { help: detail.alone ? ("alone" as const) : ("lesson" as const) }),
+        ...(c.testDay && { testDay: c.testDay }),
+      };
+    };
+    if (!p.primary)
+      return { planned: { kind: "none", situation: p.situation, others }, tried, planOf };
     const { purpose, topicId, skillId, testDay } = p.primary;
     return {
       planned: { kind: "offer", purpose, topicId, skillId, testDay, chosenBy: p.chosenBy, others },
       tried,
+      planOf,
     };
   } catch (error) {
     logServerError(error, { event: "parent_progress_next" });
-    return { planned: { kind: "unavailable" }, tried: none };
+    return {
+      planned: { kind: "unavailable" },
+      tried: none,
+      planOf: () => ({ kind: "unavailable" }),
+    };
   }
 }
 

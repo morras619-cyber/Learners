@@ -194,8 +194,22 @@ describe("tests", () => {
     };
     // Two topics with the same name are two topics: they are matched by id, not by name.
     expect(view(week({ p }), [test1]).tests![0].scope).toEqual([
-      { id: "s1", title: "Topic s1", group: "alone", part: true },
-      { id: "s2", title: "Topic s2", group: "needs", part: true },
+      {
+        id: "s1",
+        title: "Topic s1",
+        named: "Topic s1",
+        group: "alone",
+        label: "Can do alone",
+        part: true,
+      },
+      {
+        id: "s2",
+        title: "Topic s2",
+        named: "Topic s2",
+        group: "needs",
+        label: "Needs more teaching",
+        part: true,
+      },
       { id: "t2", title: "Fractions", group: "unknown" },
     ]);
   });

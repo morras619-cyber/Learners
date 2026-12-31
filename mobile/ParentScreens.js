@@ -445,13 +445,17 @@ function ShownAlone({ d, none }) {
 function Topic({ x, nickname }) {
   const { w, lang } = useParent();
   const [open, setOpen] = React.useState(false);
+  const [more, setMore] = React.useState(false);
   const p = w.progress;
+  // Ready words from the server; an older one sends none, and the group's own words stand.
+  const says = x.says;
+  const label = says?.label ?? p.group[x.group];
   return (
     <View style={[s.card, { paddingVertical: 2 }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={[x.title, x.official, p.group[x.group]].filter(Boolean).join(". ")}
+        accessibilityLabel={[x.title, x.official, label].filter(Boolean).join(". ")}
         onPress={() => setOpen(!open)}
         style={[row, { minHeight: 52 }]}
       >
@@ -459,16 +463,34 @@ function Topic({ x, nickname }) {
         <View style={{ flex: 1, minWidth: 0 }}>
           <T>{x.title}</T>
           {!!x.official && <T kind="small">{x.official}</T>}
-          <T kind="small">{p.group[x.group]}</T>
+          <T kind="small">{label}</T>
         </View>
         <T style={s.arrow}>{open ? "▴" : "▾"}</T>
       </Pressable>
       {open && (
         <View style={{ gap: 8, paddingBottom: 12 }}>
-          <T>{p.groupMeans[x.group](nickname)}</T>
+          {(!says || says.means) && <T>{says?.means ?? p.groupMeans[x.group](nickname)}</T>}
+          {(says?.lines ?? []).map((l) => (
+            <View key={l.title}>
+              <T style={{ fontWeight: "700" }}>{l.title}</T>
+              <T>{l.text}</T>
+            </View>
+          ))}
           {x.slippedSince && <T>{p.slipped(v.shortDay(x.slippedSince, lang))}</T>}
           {x.notYetLater && <T>{p.notYetLater(v.shortDay(x.notYetLater, lang))}</T>}
           <AnswerBars answers={x.answers} />
+          {says?.more.length > 0 && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ expanded: more }}
+              onPress={() => setMore(!more)}
+              style={[row, { minHeight: 48 }]}
+            >
+              <T style={{ fontWeight: "700", flex: 1 }}>{says.moreTitle}</T>
+              <T style={s.arrow}>{more ? "▴" : "▾"}</T>
+            </Pressable>
+          )}
+          {more && says.more.map((m) => <T key={m}>{m}</T>)}
         </View>
       )}
     </View>

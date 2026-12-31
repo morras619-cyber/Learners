@@ -7,6 +7,7 @@ import { tally } from "@/dashboard/day-work";
 import { mostlyNotRight } from "@/dashboard/parent-facts";
 import type { ParentProgress } from "@/dashboard/parent-progress";
 import { taughtLine } from "@/i18n/parent/evidence";
+import { titleWithPart } from "@/i18n/parent/topic-says";
 import { helpLessons } from "@/i18n/help-lessons";
 import { calmWords, shortDate } from "./calm-words";
 import { overviewWords } from "./overview-words";
@@ -30,7 +31,7 @@ export function plainAnswer(p: ParentProgress, short = false) {
   );
   const needs = items.filter((x) => x.group === "needs");
   const named = short && !needs.some((x) => asked.includes(x.title)) ? needs[0] : undefined;
-  const name = named && capital(displayTitle(named.title));
+  const name = named && capital(titleWithPart(named));
   // A child who does well straight after an explanation is told so first, before "not sure yet".
   const { taught } = tally(stands.flatMap((x) => x.answers)).kinds;
   const well =

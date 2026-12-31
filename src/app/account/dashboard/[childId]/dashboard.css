@@ -774,6 +774,21 @@
   .topics summary svg {
     margin: 0;
   }
+  .topics .part b {
+    display: block;
+    color: var(--ink);
+  }
+  .topics .more {
+    border: 0;
+    padding: 0;
+  }
+  .topics .more summary {
+    font-size: 14px;
+    justify-content: flex-start;
+  }
+  .topics details[open] .more:not([open]) summary svg {
+    transform: none;
+  }
   .stamp {
     color: var(--brand);
     background: #edf5f1;

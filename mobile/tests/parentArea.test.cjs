@@ -726,3 +726,39 @@ test("under the bars at most two lines; the rest and the dated change stand behi
   ])
     assert.throws(() => v.CHECKS.progress(wrong), /invalid_response/);
 });
+
+test("a topic is told by its parts in the server's words; an older server's reply still opens", async () => {
+  const source = sampleParent();
+  const says = {
+    label: "1 part needs more teaching",
+    means: null,
+    lines: [
+      { title: "Doing well", text: "Adding." },
+      { title: "Needs attention", text: "Story sums." },
+    ],
+    moreTitle: "See the evidence",
+    more: ["Story sums, so far: 0 of 2 right alone."],
+  };
+  const load = async (name, p) => {
+    const d = await source.load(name, p);
+    if (name === "progress") Object.assign(d.subjects[0].items[0], { title: "The topic", says });
+    return d;
+  };
+  const w = WORDS[0];
+  const app = await open({ source: { load } });
+  await app.tap(w.progress.open("Neo"));
+  await app.tap(w.overview.detail);
+  const row = app.all().find((n) => n.props?.accessibilityLabel?.startsWith("The topic. "));
+  assert.match(row.props.accessibilityLabel, /1 part needs more teaching/);
+  await app.tap(row.props.accessibilityLabel);
+  for (const l of says.lines) assert.ok(app.text().includes(l.title) && app.text().includes(l.text));
+  assert.ok(!app.text().includes(says.more[0]), "folded");
+  await app.tap(says.moreTitle);
+  assert.ok(app.text().includes(says.more[0]));
+  await app.close();
+
+  const d = await load("progress", { childId: neo.id ?? neo, language: "en" });
+  assert.ok(v.CHECKS.progress(d));
+  d.subjects[0].items[0].says = { ...says, lines: ["Adding."] };
+  assert.throws(() => v.CHECKS.progress(d), /invalid_response/);
+});

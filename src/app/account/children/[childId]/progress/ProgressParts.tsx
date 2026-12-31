@@ -6,6 +6,7 @@
  */
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { topicSays } from "@/i18n/parent/topic-says";
 import { displayTitle } from "@/components/kids/title";
 import { inThePlan } from "@/i18n/topic-names-for-parents";
 import {
@@ -322,7 +323,7 @@ export function Item({
   nickname: string;
   language: ParentLanguage;
 }) {
-  const w = progressWords(language);
+  const says = topicSays(x, nickname, language);
   return (
     <li data-item={x.group}>
       <details className="rounded-lg border border-zinc-300 px-3">
@@ -332,21 +333,40 @@ export function Item({
             {displayTitle(x.title)}
             <InThePlan official={x.official} language={language} />
             {/* Seen once above each group (ProgressDetails); a screen reader hears it here too. */}
-            <span className="sr-only">: {w.group[x.group]}</span>
+            <span className="sr-only">: {says.label}</span>
           </span>
           <span aria-hidden="true" className="ml-auto text-zinc-600">
             ▾
           </span>
         </summary>
         <div className="flex flex-col gap-2 pb-3">
-          <p className="text-base">{w.groupMeans[x.group](nickname)}</p>
-          {x.slippedSince && (
-            <p className="text-base">{w.slipped(shortDay(x.slippedSince, language))}</p>
-          )}
-          {x.notYetLater && (
-            <p className="text-base">{w.notYetLater(shortDay(x.notYetLater, language))}</p>
-          )}
+          {says.means && <p className="text-base">{says.means}</p>}
+          {[...says.lines, ...(says.next ? [{ id: "next", ...says.next }] : [])].map((l) => (
+            <p key={l.id} className="text-base" data-part={l.id}>
+              <strong className="block">{l.title}</strong>
+              {l.text}
+            </p>
+          ))}
+          {says.notes.map((n) => (
+            <p key={n} className="text-base">
+              {n}
+            </p>
+          ))}
           <AnswerBars t={tally(x.answers)} language={language} />
+          {says.more.length > 0 && (
+            <details>
+              <summary className="flex min-h-12 cursor-pointer items-center text-base font-bold">
+                {says.moreTitle}
+              </summary>
+              <div className="flex flex-col gap-2">
+                {says.more.map((m) => (
+                  <p key={m} className="text-base">
+                    {m}
+                  </p>
+                ))}
+              </div>
+            </details>
+          )}
         </div>
       </details>
     </li>

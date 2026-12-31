@@ -212,7 +212,10 @@ const KEYS: Record<string, string | string[]> = {
   "progress.tests[]": "day id marks metBefore of subject subjectName waiting",
   "progress.subjects[]": "code items name practised",
   "progress.subjects[].practised": "done of",
-  "progress.subjects[].items[]": "answers group id notYetLater official slippedSince steps title",
+  "progress.subjects[].items[]":
+    "answers group id notYetLater official says slippedSince steps title",
+  "progress.subjects[].items[].says": "label lines means more moreTitle",
+  "progress.subjects[].items[].says.lines[]": "text title",
   ...countedAt("progress.subjects[].items[].answers"),
   "progress.coming[]": COMING,
   "progress.coming[].topics[]": TOPIC,
