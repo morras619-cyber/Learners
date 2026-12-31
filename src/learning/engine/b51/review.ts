@@ -248,3 +248,7 @@ export function reconsidered(
   const now = most >= clear && top.length === 1 && shows(latest, top[0]) ? top[0] : null;
   return { first: code, now };
 }
+
+/** The joined line: the only recent practice was one the journey's own dates do not show, so the child is
+ * taught again next, and the parent is not promised more practice first. */
+export const PRACTISED_ELSEWHERE = "; practice the journey's own dates do not show";

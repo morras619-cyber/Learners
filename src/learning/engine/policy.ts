@@ -57,6 +57,7 @@ import { sufficient as enoughEvidence } from "./b51/choose";
 import {
   B51_NOT_YET_NOTES,
   B51_WHY_UNKNOWN,
+  PRACTISED_ELSEWHERE,
   improvingOf,
   MORE_KINDS_REQUEST,
   ONE_KIND_REQUEST,
@@ -1810,7 +1811,7 @@ function* wholeJourney(
               ? `still alone at the ${label} check, while practising (${check.practiceSessions} sessions since; last ${check.daysSincePractice} days before)`
               : "remembered alone"
             : notForgetting
-              ? `not shown alone at the ${label} check, while practising (${check.practiceSessions} sessions since; last ${check.daysSincePractice} days before); mix-up ${mixUpShown ? "showed" : "did not show"}; not called forgetting`
+              ? `not shown alone at the ${label} check, while practising (${check.practiceSessions} sessions since; last ${check.daysSincePractice} days before); mix-up ${mixUpShown ? "showed" : "did not show"}; not called forgetting${ownPractice ? "" : PRACTISED_ELSEWHERE}`
               : whyUnknown
                 ? B51_WHY_UNKNOWN
                 : "forgotten",

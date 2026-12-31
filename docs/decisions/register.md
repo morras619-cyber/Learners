@@ -1598,3 +1598,16 @@ they are next relied on.
   without expanding the current scope." Question 579 has its own card, #166. The next aim is controlled preview testing
   and founder testing.
 - Not authorised: production, any changed threshold, or switching the new line on yet.
+
+### FD-0110 · Two corrections before commercial release: one status per skill, and no long wait for teaching (questions 580, 581)
+
+- Date: 31 December 2026 · Category: product direction · Status: approved in principle; not built. Cards #167 and #168.
+- Source: the founder in the development chat.
+- Decision on 580 (exact): "Approved in principle. Parent reporting must accurately reflect the child's confirmed educational
+  evidence and must not present contradictory learning statuses."
+- Decision on 581 (exact): "Approved in principle. Persistent unsuccessful practice must trigger an appropriate educational
+  intervention rather than unnecessarily delaying teaching. Preserve the existing learning safeguards and thresholds."
+- "Track both corrections separately and address them before commercial release. Do not interrupt the current WP05
+  verification."
+- Not authorised: a new number (if no approved rule fits question 581, a proposal goes to the founder and a teacher), and
+  any activation or production release.

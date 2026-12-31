@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import type { JourneyOptions } from "../policy";
 import { drive, replay } from "../replay";
+import { decisionWords } from "../parent-words";
 import { ENGINE_RULES, type EngineRules } from "../rules";
 import type { EngineReply, EngineRequest } from "../types";
 import { newSince, type Exposure } from "./exposure";
@@ -122,6 +123,25 @@ describe("practice in between a memory check (issue #106)", () => {
       expect(next(x)).toEqual(without);
       const again = x.trace.decisions.find((d) => d.kind === "retaught")!;
       expect(again.note).toContain("not called forgetting");
+      // The parent is never promised more practice first: a lesson comes next.
+      const said = (["en", "af"] as const).map((l) =>
+        decisionWords(
+          {
+            kind: "not_shown_while_practising",
+            decidedOn: new Date("2027-03-04T00:00:00Z"),
+            evidence: [],
+            note: checks(x)[0].note,
+            laterCheck: 1,
+            mixUpShown: false,
+            practiceSessions: 1,
+          },
+          "Thabo",
+          [],
+          l,
+        ),
+      );
+      expect(said[0]).toMatch(/has been practising\.$/);
+      expect(said[1]).toMatch(/al het Thabo geoefen\.$/);
     }
   });
 
