@@ -1,6 +1,10 @@
 /** The oldest lessons: the child decides something in both ways, not only "Next". */
 import { describe, expect, it } from "vitest";
+import { messagesFor } from "@/i18n";
+import { howToMessagesFor } from "@/i18n/how-to";
+import { seededRng } from "../numbers";
 import { actsFor, asksIn, handsOn, maxScreens, screensOf } from "./act";
+import { howToLesson } from "./index";
 import { both, lessons, plain, seen } from "./test-lessons";
 
 describe.each(["word-problem"])("%s", (kind) => {
@@ -84,5 +88,58 @@ describe("bigger stories (× and ÷ beyond the times tables)", () => {
       expect(works(second), about).not.toBe(works(first));
     }
     expect(big).toBeGreaterThan(60);
+  });
+
+  it("never turns the sum or the sharing round without saying so, also for 10 and 100", () => {
+    let turned = 0;
+    let shared = 0;
+    for (const lang of ["en", "af"])
+      for (const [prompt, op] of [
+        ["There are 10 bags with 12 beads in each bag.", "×"],
+        ["Sipho buys 100 pens at R14 each.", "×"],
+        ["150 oranges are shared equally between 10 children.", "÷"],
+        ["R4 200 is shared equally between 100 friends.", "÷"],
+        ["462 sweets are shared equally between 21 children.", "÷"],
+      ] as const)
+        for (let seed = 1; seed <= 20; seed++) {
+          const m = messagesFor(lang);
+          const [a, b] = (prompt.match(/\d+(?: \d{3})*/g) ?? []).map((n) =>
+            Number(n.replace(/ /g, "")),
+          );
+          const lesson = howToLesson("word-problem", {
+            own: {
+              prompt,
+              answer: String(op === "×" ? a * b : a / b),
+              says: [m.mq.whatHappens(op)],
+            },
+            params: { max: 9999 },
+            grade: 5,
+            rng: seededRng(seed),
+            m,
+            h: howToMessagesFor(lang),
+          });
+          expect(lesson, prompt).not.toBeNull();
+          const [first, second] = both(lesson!).map((way) => way.map((x) => plain(x.say)));
+          const [p, q] = plain(lesson!.prompt).match(/\d+(?: \d{3})*/g) ?? [];
+          const about = [lesson!.prompt, ...second].join("\n");
+          if (op === "×") {
+            const at = second.findIndex((x) => x.includes(`${q} × ${p}`));
+            if (at < 0) continue;
+            turned++;
+            expect(second[at], about).toMatch(/^(Turn it round|Draai dit om): /);
+          } else {
+            const link = /(?:Give each|Gee elke) \S+ R?1: (?:that takes|dit vat) R?/;
+            for (const way of [first, second]) {
+              const at = way.findIndex((x) =>
+                /groups of|groepe van|How many times|Hoeveel keer/.test(x),
+              );
+              if (at < 0) continue;
+              shared++;
+              expect(way[at], about).toMatch(new RegExp(link.source + q));
+            }
+          }
+        }
+    expect(turned).toBeGreaterThan(20);
+    expect(shared).toBeGreaterThan(60);
   });
 });

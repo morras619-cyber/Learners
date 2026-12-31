@@ -168,19 +168,37 @@ function joined(s: Setting, op: "×" | "÷", p: number, q: number, money: boolea
   const c = words11(s).story;
   const w = words6(s);
   const [first, ...rest] = work;
+  // Short sums are kept on one line with other spaces: compared without looking at those.
+  const plain = (t: string) => t.replace(/\u00a0/g, " ");
+  const said = plain(first.say);
   const own = first.say
     .replace(/^(?:Another way|'n Ander manier): /, "")
     .replace(/^\p{Ll}/u, (x) => x.toUpperCase());
   const turned = `${f(q)} × ${f(p)}`;
   let words = own;
-  if (op === "×" && (first.say === w.multiply.double(f(p)) || first.say.includes(turned)))
+  if (op === "×" && (said === plain(w.multiply.double(f(p))) || said.includes(plain(turned))))
     words = `${c.turned(`${f(p)} × ${f(q)}`, turned)} ${own}`;
-  if (op === "÷" && first.say === w.divide.turn(f(q), f(p))) {
-    const who = money ? s.h.story.friends : s.h.story.children;
-    const rand = money ? "R" : "";
-    words = c.round(who.one, `${rand}1`, `${rand}${f(q)}`, `${rand}${f(p)}`);
+  const opening = [w.divide.turn(f(q), f(p)), w.divide.asks(f(p), f(q))].map(plain);
+  if (op === "÷" && opening.includes(said)) {
+    const { one, each, rand } = sharer(s, q, money);
+    words = c.round(one, `${rand}1`, each, `${rand}${f(p)}`);
   }
   return [{ ...first, say: words }, ...rest];
+}
+
+const sharer = (s: Setting, q: number, money: boolean) => {
+  const rand = money ? "R" : "";
+  return { one: (money ? s.h.story.friends : s.h.story.children).one, each: rand + f(q), rand };
+};
+
+/** The story shares; "how many groups of 14 fit into 210?" follows from one round of sharing. */
+function fromSharing(s: Setting, p: number, q: number, money: boolean, work: Step[]): Step[] {
+  const plain = (t: string) => t.replace(/\u00a0/g, " ");
+  const [first, ...rest] = work;
+  if (!plain(first.say).startsWith(plain(words6(s).divide.asks(f(p), f(q))))) return work;
+  const { one, each, rand } = sharer(s, q, money);
+  const before = words11(s).story.oneRound(one, `${rand}1`, each);
+  return [{ ...first, say: `${before} ${first.say}` }, ...rest];
 }
 
 /** Beyond the times tables: which sum it is, and then the lesson for that sum. */
@@ -192,7 +210,7 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
   const most = Math.max(biggest(s.params, 20), a, b, numbersIn(s.own.answer)[0]);
   const x = search(() => {
     const made = (op === "×" ? howToMultiply : howToDivide)({ ...s, own, params: null });
-    return made && made.steps.length < 6 && numbersIn(made.answer)[0] <= most ? made : null;
+    return made && made.steps.length < 7 && numbersIn(made.answer)[0] <= most ? made : null;
     // Each try is a whole lesson: a few are enough, or the page would have to wait.
   }, 6);
   if (!x) return null;
@@ -239,9 +257,13 @@ function bigStory(s: Setting, op: "×" | "÷"): HowTo | null {
       say(op === "×" ? c.yoursOne(money) : c.yoursPart),
     ],
     steps: [
-      say(know, two(p, q)),
-      { ...say(c.soSum(sum), line(sum)), ...ask(rng, c.askSum, sum, wrong) },
-      ...x.steps.slice(0, -1),
+      ...(x.steps.length < 6 ? [say(know, two(p, q))] : []),
+      {
+        // 43 × 25 takes all the steps a lesson may have: then what we know is said with the sum.
+        ...say(x.steps.length < 6 ? c.soSum(sum) : `${know} ${c.soSum(sum)}`, line(sum)),
+        ...ask(rng, c.askSum, sum, wrong),
+      },
+      ...(op === "÷" ? fromSharing(s, p, q, money, x.steps.slice(0, -1)) : x.steps.slice(0, -1)),
       say(w.yours),
     ],
   };

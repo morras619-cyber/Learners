@@ -213,7 +213,17 @@ function asPractice(sum: Sum, grade: number, m: Messages): Ask | null {
       return {
         key: "word-problem",
         prompt: shown,
-        params: { max: biggest > 99 ? 4 * biggest : Math.min(max, 99), tables, divisors: tables },
+        params: {
+          // 12 × 14: the example is a sum of two digits by two digits as well, 43 × 25.
+          max:
+            op === "×" && Math.min(sum.a, sum.b) > 9
+              ? 9999
+              : biggest > 99
+                ? 4 * biggest
+                : Math.min(max, 99),
+          tables,
+          divisors: tables,
+        },
         says: [words ? q.whatHappensWords(op) : q.whatHappens(op)],
       };
     }
