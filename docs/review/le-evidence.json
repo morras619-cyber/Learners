@@ -1,5 +1,5 @@
 {
-  "asOf": "a87831f",
+  "asOf": "f4cd0c8",
   "asOfDate": "2026-12-31",
   "files": {
     "e2e/activities.spec.ts": {
@@ -693,9 +693,9 @@
       "integration": "changed"
     },
     "src/lib/config.test.ts": {
-      "commit": "fcf8952",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "15085ab",
+      "date": "2026-12-31",
+      "green": "changed",
       "integration": "changed"
     },
     "src/lib/day-kind.test.ts": {
@@ -825,14 +825,14 @@
       "integration": "same"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "836a035",
-      "date": "2026-12-27",
+      "commit": "75b4575",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
     "src/practice/session-end.db.test.ts": {
-      "commit": "629b405",
-      "date": "2026-12-26",
+      "commit": "3cb0f8b",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
