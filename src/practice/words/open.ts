@@ -148,6 +148,12 @@ const askUnasked = ({ authoredKey, ...item }: Unasked, subject: string, grade: n
   return ask && authoredKey ? { ...ask, id: authoredKey } : ask;
 };
 
+/** The drawn lessons of a stored question, maps as well: what the website shows. */
+export function subjectLessonsOf(item: Unasked, subject: string, grade: number): SubjectLesson[] {
+  const ask = askUnasked(item, subject, grade);
+  return ask ? drawnFor(ask, { pictures: true }) : [];
+}
+
 /** Is there a lesson for this question, before it is in a round? */
 export function hasWordLesson(item: Unasked, subject: string, grade: number): boolean {
   const ask = askUnasked(item, subject, grade);

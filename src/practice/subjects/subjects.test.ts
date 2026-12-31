@@ -92,6 +92,23 @@ describe("the list of questions", () => {
     const q = mine[0];
     expect(subjectLessons({ ...q, prompt: `${q.prompt} ` + "Not this one." })).toEqual([]);
     expect(subjectLessons({ ...q, id: undefined })).toEqual([]);
+    // Anything the lesson was read against: a text or a picture that was not there, another grade.
+    for (const change of [
+      { subject: "ENGHL" },
+      { grade: q.grade + 1 },
+      { language: q.language === "en" ? ("af" as const) : ("en" as const) },
+      { format: "spell" as const },
+      { options: [...q.options, "x"] },
+      { right: ["x"] },
+      { targets: ["x"] },
+      { passage: "x" },
+      { picture: "x" },
+      { pictures: ["x"] },
+      { hideWords: true },
+    ])
+      expect(subjectLessons({ ...q, ...change }), Object.keys(change)[0]).toEqual([]);
+    // The order of the answers on the screen is not a change.
+    expect(subjectLessons({ ...q, options: [...q.options].reverse() }).length).toBeGreaterThan(0);
     expect(subjectLessons(bank.find((x) => !ATTACHED[x.id])!)).toEqual([]);
   });
   it("never uses a block, direction or distance that is the child's own answer", () => {

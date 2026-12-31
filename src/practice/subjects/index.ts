@@ -20,20 +20,32 @@ import { budgetLesson, type BudgetOptions } from "./money-lessons";
 import { TOWNS } from "./town";
 import type { Lang, SubjectKind, SubjectLesson } from "./types";
 
-type Read = Pick<Ask, "prompt" | "options" | "right"> & { targets?: string[] };
-/** A short print of a question: its words, whatever order the answers stand in. */
-export const printOf = (q: Read): string =>
+/**
+ * A print of everything about a question that a lesson was read against: which question it is, for which
+ * grade and language, its words, its text and pictures, and its answers, in whatever order those stand.
+ * Another print means that the question changed: then it has no lesson until somebody reads it again.
+ */
+export const printOf = (q: Ask): string =>
   createHash("sha256")
     .update(
       JSON.stringify([
+        q.id,
+        q.subject,
+        q.grade,
+        q.language,
+        q.format,
         q.prompt,
         [...q.options].sort(),
         [...q.right].sort(),
         [...(q.targets ?? [])].sort(),
+        q.passage ?? "",
+        q.picture ?? "",
+        (q.pictures ?? []).filter((x) => !!x).sort(),
+        !!q.hideWords,
       ]),
     )
     .digest("hex")
-    .slice(0, 8);
+    .slice(0, 16);
 
 /** Things named in the question, in either language: the lesson tests other things. */
 const NAMED: Record<string, RegExp> = {
@@ -68,7 +80,7 @@ const PAIRS: [ItemKey, ItemKey][] = [
 ];
 
 /** Things to test that the child's question does not name. */
-export function thingsFor(q: Read): GapThings | null {
+export function thingsFor(q: Pick<Ask, "prompt" | "options">): GapThings | null {
   const text = [q.prompt, ...q.options].join(" ");
   const free = (i: ItemKey) =>
     !(SHAPE[i] && NAMED[SHAPE[i]!].test(text)) && !NAMED[ITEMS[i]]?.test(text);
