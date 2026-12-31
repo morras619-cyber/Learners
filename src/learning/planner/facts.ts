@@ -129,6 +129,7 @@ export async function plannerFacts(
                 topicId: t.id,
                 subjectCode: t.subject.code,
                 day: o.day,
+                eventId: o.id,
                 approved: t.status === "approved",
               },
             ]

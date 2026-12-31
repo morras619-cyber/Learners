@@ -38,24 +38,16 @@ export const inside = async (db: Db, parts: ReadonlyMap<string, readonly string[
   leaveOut(db, { objectiveIds: await outsideParts(db, parts) });
 
 /**
- * The child's own test on this topic and day of which only some parts are asked, if there is one:
- * where an invitation to "get ready for the test" leads, so it stays inside those parts too.
+ * The test an invitation to "get ready for the test" is about, where only some parts of the topic
+ * are asked in it: the round then stays inside those. Always the test the planner named, never one
+ * found again by its day: two papers on one day may share a topic and ask other parts of it.
  */
 export async function testWithParts(
   db: Db,
   learnerId: string,
-  { topicId, testDay }: { topicId: string; testDay?: string },
+  { topicId, eventId }: { topicId: string; eventId?: string },
 ) {
-  if (!testDay) return null;
-  const event = await db.calendarEvent.findFirst({
-    where: {
-      learnerProfileId: learnerId,
-      date: new Date(`${testDay}T00:00:00Z`),
-      topics: { some: { topicId, parts: { some: {} } } },
-    },
-    select: { id: true },
-  });
-  return event?.id ?? null;
+  return eventId && (await tickedParts(db, learnerId, eventId)).has(topicId) ? eventId : null;
 }
 
 /** The names of these parts as the school plan has them, in its order: never shortened or made up. */

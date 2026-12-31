@@ -7,7 +7,7 @@ import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { invitationAtTap } from "@/lib/home-view";
 import { tickedParts } from "@/exams/test-parts";
-import { startStudyRound, studyStepsFor } from "@/learning/planner/study-round";
+import { cardKey, startStudyRound, studyStepsFor } from "@/learning/planner/study-round";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { openActivity } from "./open-activity";
 
@@ -43,10 +43,11 @@ export async function openStudyTopicAction(shownTopicId: string, forTest?: unkno
   if (!topic) redirect("/kids/calendar");
   const eventId = z.uuid().safeParse(forTest).data;
   const parts = eventId && (await tickedParts(db, learner.id, eventId)).get(topic.id);
-  const on = [{ id: topic.id, subjectCode: topic.subject.code, ...(parts && { parts }) }];
+  const on = [{ id: topic.id, eventId, subjectCode: topic.subject.code, ...(parts && { parts }) }];
   const steps = await studyStepsFor(db, deviceId, learner, on, { allowDraftContent });
-  const activity = steps.get(topic.id)?.activity;
-  // Only some parts are in the test: a round on those. The Brain's own step opens as it is.
+  const activity = steps.get(cardKey(topic.id, eventId))?.activity;
+  // Only some parts are in the test: a round on those. The Brain's own step is here only when it is
+  // about nothing else, and opens as it is.
   if (eventId && parts && !activity?.source.startsWith("brain:")) {
     const on = { topicId: topic.id, eventId };
     const id = await startStudyRound(db, deviceId, learner, on, { allowDraftContent });

@@ -25,19 +25,19 @@ type Opts = { allowDraftContent: boolean; now?: Date };
 
 /**
  * Is the planner's step on this topic about the ticked parts? Help is, where what is hard is one of
- * them; a fresh check, where it still asks something in them; the Brain's own step, where its skill
- * belongs to one of them. A check-up of the whole topic is not: that stays on the home board.
+ * them; a fresh check, where it still asks something in them; the Brain's own step, where EVERY part
+ * its skill belongs to is ticked: it opens as it is, so a skill that is only partly in the test
+ * could ask what is not in it. A check-up of the whole topic never is: that stays on the home board.
  */
 async function onTheseParts(
   db: Db,
   deviceId: string,
   child: Child,
   { activity }: StudyStep,
-  parts: ReadonlyMap<string, readonly string[]>,
+  mine: readonly string[],
   opts: Opts,
 ): Promise<boolean> {
   const { topicId, source } = activity;
-  const mine = parts.get(topicId) ?? [];
   const now = opts.now ?? new Date();
   if (source === "difficulty") {
     const parentId = await parentOf(db, deviceId);
@@ -47,32 +47,40 @@ async function onTheseParts(
     return mine.some((id) => hard.has(id));
   }
   if (source === "test_check")
-    return (await testChecks(await inside(db, parts), child, opts)).some(
+    return (await testChecks(await inside(db, new Map([[topicId, mine]])), child, opts)).some(
       (c) => c.topicId === topicId,
     );
-  const skillId = activity.skillId ?? (activity.detail as { skillId?: string } | null)?.skillId;
+  const { skillId } = (activity.detail ?? {}) as { skillId?: string };
   if (!source.startsWith("brain:") || !skillId) return false;
-  return (
-    (await db.diagnosticSkillObjective.count({
-      where: { skillId, objectiveId: { in: [...mine] } },
-    })) > 0
-  );
+  const covers = await db.diagnosticSkillObjective.findMany({
+    where: { skillId },
+    select: { objectiveId: true },
+  });
+  return covers.length > 0 && covers.every((c) => mine.includes(c.objectiveId));
 }
 
-/** The study cards' own steps (home.ts, studySteps), without those outside the parts of the test. */
+/** One study card: this topic, for this paper. Two papers on one day may share a topic. */
+export const cardKey = (topicId: string, eventId?: string) => `${eventId ?? ""}:${topicId}`;
+
+/**
+ * The study cards' own steps (home.ts, studySteps), by `cardKey`, without those outside the parts of
+ * the card's own test.
+ */
 export async function studyStepsFor(
   db: Db,
   deviceId: string,
   child: Child,
-  topics: readonly { id: string; subjectCode: string; parts?: string[] }[],
+  topics: readonly { id: string; subjectCode: string; eventId?: string; parts?: string[] }[],
   opts: Opts,
 ): Promise<Map<string, StudyStep>> {
   const all = await studySteps(db, deviceId, child, topics, homeMessagesFor(child.language), opts);
-  const parts = new Map(topics.flatMap((t) => (t.parts?.length ? [[t.id, t.parts] as const] : [])));
-  for (const [id, step] of [...all])
-    if (parts.has(id) && !(await onTheseParts(db, deviceId, child, step, parts, opts)))
-      all.delete(id);
-  return all;
+  const out = new Map<string, StudyStep>();
+  for (const { id, eventId, parts } of topics) {
+    const step = all.get(id);
+    if (step && (!parts?.length || (await onTheseParts(db, deviceId, child, step, parts, opts))))
+      out.set(cardKey(id, eventId), step);
+  }
+  return out;
 }
 
 /**
@@ -110,8 +118,9 @@ export async function startStudyRound(
   const { size, ...rest } = opts;
   if (!topic || (await testPracticeHeld(db, child, [topicId], rest))) return null;
   const only = await inside(db, new Map([[topicId, mine]]));
-  const on = [{ id: topicId, subjectCode: topic.subject.code, parts: mine }];
-  const step = (await studyStepsFor(db, deviceId, child, on, rest)).get(topicId)?.activity;
+  const on = [{ id: topicId, eventId, subjectCode: topic.subject.code, parts: mine }];
+  const steps = await studyStepsFor(db, deviceId, child, on, rest);
+  const step = steps.get(cardKey(topicId, eventId))?.activity;
   const alone = !!(step?.detail as { alone?: true } | undefined)?.alone;
   const started =
     step?.source === "test_check"

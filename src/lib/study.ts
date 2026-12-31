@@ -625,13 +625,14 @@ export type SessionView = PlanDay & {
   also: PlanDay | null;
 };
 
-/** The topics today's session shows to practise, each with its subject. */
+/** The topics today's session shows to practise, each with its subject and the paper it is for. */
 export const sessionTopics = (s: SessionView) =>
   [{ ...s, topics: s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics }, s.also].flatMap((d) =>
     (d?.topics ?? [])
       .filter((t) => t.practise)
       .map((t) => ({
         id: t.id,
+        eventId: d!.test.eventId,
         subjectCode: d!.test.subject.code,
         ...(t.parts && { parts: t.parts }),
       })),

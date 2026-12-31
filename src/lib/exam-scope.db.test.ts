@@ -4,6 +4,7 @@
  * Every write is checked, edits too; nothing outside the ticked parts is planned, asked or counted;
  * nothing is said of a book the app does not have; and no other family reaches any of it.
  */
+import checkKinds from "../../data/engine/grade6-fractions-check-kinds.json";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
@@ -23,7 +24,10 @@ import { readyForTest } from "@/exams/ready";
 import { testWithParts, tickedParts } from "@/exams/test-parts";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { eventPracticeHeld } from "@/learning/planner/test-holds";
-import { startStudyRound, studyStepsFor } from "@/learning/planner/study-round";
+import { mixUpBlocked, mixUpKinds } from "@/learning/packs/grade6-fractions";
+import { plannerFacts } from "@/learning/planner/facts";
+import { plan } from "@/learning/planner/plan";
+import { cardKey, startStudyRound, studyStepsFor } from "@/learning/planner/study-round";
 import { seededRng } from "@/practice/numbers";
 import { hasPracticeQuestions } from "@/practice/session";
 import {
@@ -42,6 +46,7 @@ import { exportChildData } from "./child-data";
 import { resetConfigForTests } from "./config";
 import { giveAccountConsent } from "./consent";
 import { createChild, getChild } from "./learners";
+import { phoneLaunch } from "./mobile-tutor";
 import { saveAvailability, sessionTopics, studyPlanForParent, todaysSession } from "./study";
 
 const db = testDb();
@@ -123,6 +128,42 @@ async function mathsParts() {
   )!;
   const asked = t.objectives.filter((o) => o._count.questions > 0).map((o) => o.id);
   return { id: t.id, one: asked[0], other: asked[1], all: t.objectives.map((o) => o.id) };
+}
+/** Made-up check-up answers that show one mix-up clearly: the Brain then teaches that skill. */
+async function likelyMixUp(learnerProfileId: string) {
+  const code = Object.keys(checkKinds.mixUps).find((c) => mixUpBlocked(c) === null)!;
+  const skill = await db.diagnosticSkill.findFirstOrThrow({
+    where: { code: mixUpKinds(code).kinds[0].skill },
+  });
+  const items = await db.diagnosticItem.findMany({
+    where: { skillId: skill.id },
+    orderBy: { generatorKey: "asc" },
+  });
+  const ago = (days: number) => new Date(now.getTime() - days * 86_400_000);
+  await db.practiceSession.create({
+    data: {
+      learnerProfileId,
+      topicId: skill.topicId,
+      kind: "checkup",
+      completedAt: ago(2),
+      attempts: {
+        create: [3, 3, 2].map((days, k) => ({
+          learnerProfileId,
+          objectiveId: items[k].objectiveId,
+          questionIndex: k,
+          shown: {},
+          answerGiven: "1",
+          isCorrect: false,
+          diagnosticItemId: items[k].id,
+          skillId: skill.id,
+          category: items[k].category,
+          misconceptionCode: code,
+          answeredAt: ago(days),
+        })),
+      },
+    },
+  });
+  return skill;
 }
 const maths = (more: Partial<EventInput> = {}): EventInput => ({
   kind: "test",
@@ -322,19 +363,100 @@ describe("only some parts of a topic", () => {
     await db.question.updateMany({ where: { objectiveId: t.other }, data: { status: "draft" } });
   });
 
-  it("only the child's own test counts, on its own day", async () => {
+  it("only the child's own test counts", async () => {
     const f = await family();
     const t = await mathsParts();
     const eventId = await add(f, maths({ topicIds: [t.id], partIds: [t.one] }));
-    const on = { topicId: t.id, testDay: TEST_DAY };
+    const on = { topicId: t.id, eventId };
     expect(await testWithParts(db, f.childId, on)).toBe(eventId);
-    expect(await testWithParts(db, f.childId, { ...on, testDay: TODAY })).toBeNull();
+    expect(await testWithParts(db, f.childId, { topicId: t.id })).toBeNull();
     const g = await family();
     expect(await testWithParts(db, g.childId, on)).toBeNull();
     expect((await tickedParts(db, g.childId, eventId)).size).toBe(0);
     expect(
       await startStudyRound(db, g.deviceId, g.child, { topicId: t.id, eventId }, opts),
     ).toBeNull();
+  });
+
+  it("two papers on one day share a topic: each opens its own parts, everywhere", async () => {
+    const f = await family();
+    const t = await mathsParts();
+    const paper = (partIds: string[]) =>
+      add(f, maths({ topicIds: [t.id], ...(partIds.length > 0 && { partIds }) }));
+    const papers = [
+      { eventId: await paper([t.one]), asks: [t.one] },
+      { eventId: await paper([t.other]), asks: [t.other] },
+      { eventId: await paper([]), asks: null },
+    ];
+    // The planner names the paper, so nothing has to look for one by its day.
+    const facts = await plannerFacts(db, f.parentId, f.childId, opts);
+    const mine = facts.assessments.filter((a) => a.topicId === t.id);
+    expect(mine.map((a) => a.eventId).sort()).toEqual(papers.map((p) => p.eventId).sort());
+    for (const a of mine) {
+      const { primary, alternatives } = plan(
+        { ...facts, brain: [], assessments: [a] },
+        "subject",
+        "MATH",
+      );
+      const offer = [primary, ...alternatives].find((c) => c?.source === "calendar")!;
+      expect(offer.eventId).toBe(a.eventId);
+      const { asks, eventId } = papers.find((p) => p.eventId === a.eventId)!;
+      // The home invitation, on the website and on the phone.
+      expect(await testWithParts(db, f.childId, offer)).toBe(asks && eventId);
+      const phone = await phoneLaunch(db, f.child, offer);
+      expect("forTest" in phone ? phone.forTest : null).toBe(asks && eventId);
+      // The study card.
+      const id = await startStudyRound(db, f.deviceId, f.child, { topicId: t.id, eventId }, opts);
+      expect(!!id).toBe(!!asks);
+      if (!id) continue;
+      const round = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+      const asked = (round.plan as unknown as Items).items.map((x) => x.objectiveId);
+      expect([...new Set(asked)]).toEqual(asks);
+      await db.practiceSession.deleteMany({ where: { learnerProfileId: f.childId } });
+    }
+  });
+
+  it("the Brain's own step opens from an exam card only when its whole skill is in the test", async () => {
+    vi.stubEnv("TEACHING_ENGINE", "true");
+    resetConfigForTests();
+    const f = await family();
+    const skill = await likelyMixUp(f.childId);
+    const [{ objectiveId }] = await db.diagnosticSkillObjective.findMany({
+      where: { skillId: skill.id },
+    });
+    const rest = await db.objective.findMany({
+      where: { topicId: skill.topicId, id: { not: objectiveId }, questions: { some: {} } },
+      orderBy: { sortOrder: "asc" },
+      take: 2,
+    });
+    const more = { skillId: skill.id, objectiveId: rest[0].id };
+    const eventId = await add(f, maths({ topicIds: [skill.topicId], partIds: [objectiveId] }));
+    const card = { id: skill.topicId, eventId, subjectCode: "MATH" };
+    const step = async (parts?: string[]) =>
+      (await studyStepsFor(db, f.deviceId, f.child, [{ ...card, parts }], opts)).get(
+        cardKey(card.id, eventId),
+      )?.activity;
+    const brain = { detail: { skillId: skill.id } };
+    // All of the skill is ticked (or the whole topic is in the test): it opens as it is.
+    expect((await step())?.source).toMatch(/^brain:/);
+    expect(await step([objectiveId])).toMatchObject(brain);
+    expect(await step([rest[1].id])).toBeUndefined();
+    await db.diagnosticSkillObjective.create({ data: more });
+    try {
+      // Now the skill is only partly in this test: an ordinary round on the ticked part instead.
+      expect(await step([objectiveId])).toBeUndefined();
+      expect(await step([objectiveId, rest[0].id])).toMatchObject(brain);
+      expect(await step()).toMatchObject(brain);
+      const on = { topicId: card.id, eventId };
+      const id = await startStudyRound(db, f.deviceId, f.child, on, opts);
+      const round = await db.practiceSession.findUniqueOrThrow({ where: { id: id! } });
+      expect(round.kind).toBe("practice");
+      for (const x of (round.plan as unknown as Items).items)
+        expect(x.objectiveId).toBe(objectiveId);
+      expect(await db.practiceSession.count({ where: { kind: "journey" } })).toBe(0);
+    } finally {
+      await db.diagnosticSkillObjective.delete({ where: { skillId_objectiveId: more } });
+    }
   });
 });
 

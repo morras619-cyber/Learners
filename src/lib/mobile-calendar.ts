@@ -45,7 +45,7 @@ import { schoolPeriodLine, shownDayKind, shownSchoolPeriod } from "@/lib/school-
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import type { StudyStep } from "@/learning/planner/home";
-import { studyStepsFor } from "@/learning/planner/study-round";
+import { cardKey, studyStepsFor } from "@/learning/planner/study-round";
 import { phoneLaunch } from "@/lib/mobile-tutor";
 import { markBookDayDone, sessionTopics, todaysSession } from "@/lib/study";
 import { isOptional, minutesOf, type PlanTopic } from "@/lib/study-plan";
@@ -120,8 +120,8 @@ export async function mobileCalendar(request: Request) {
   const opens = new Map(
     await Promise.all(
       [...steps].map(
-        async ([id, x]) =>
-          [id, { title: x.title, open: await phoneLaunch(db, learner, x.activity) }] as const,
+        async ([card, x]) =>
+          [card, { title: x.title, open: await phoneLaunch(db, learner, x.activity) }] as const,
       ),
     ),
   );
@@ -129,7 +129,7 @@ export async function mobileCalendar(request: Request) {
   // Brain's own step opens as it is.
   const cp = calendarPlanMessagesFor(learner.language);
   const partsStep = (t: PlanTopic, test: { eventId: string; subject: { code: string } }) => {
-    const step = opens.get(t.id);
+    const step = opens.get(cardKey(t.id, test.eventId));
     if (!t.practise || !t.parts || (step && step.open.kind !== "topic")) return step;
     const { eventId, subject } = test;
     return {

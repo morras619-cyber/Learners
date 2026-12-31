@@ -20,6 +20,7 @@ import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import type { Messages } from "@/i18n";
 import type { CalendarPlanMessages } from "@/i18n/calendar-plan";
+import { cardKey } from "@/learning/planner/study-round";
 import type { todaysSession } from "@/lib/study";
 import { minutesOf, type PlanDay, type PlanTopic } from "@/lib/study-plan";
 import type { TestOffer } from "@/lib/test-offers";
@@ -129,7 +130,7 @@ export function StudySession({
   offers: TestOffer;
   m: Messages;
   sketch: boolean;
-  /** By topic: what the planner has for it now (home.ts, studySteps). */
+  /** By card (topic and paper): what the planner has for it now (planner/study-round.ts). */
   steps?: ReadonlyMap<string, { title: string }>;
   /** My Calendar's own words, for papers close together. */
   words: Pick<CalendarPlanMessages, "andThis" | "ifYouWant" | "read" | "onlyParts" | "general">;
@@ -149,7 +150,7 @@ export function StudySession({
               bookLabel={t.book}
               sketch
               index={i}
-              step={steps?.get(x.id)}
+              step={steps?.get(cardKey(x.id, eventId))}
               words={words}
               eventId={eventId}
               name={name}

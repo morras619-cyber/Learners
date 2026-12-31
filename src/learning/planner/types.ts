@@ -207,6 +207,8 @@ export type Candidate = {
   inProgress?: boolean;
   /** Recorded test day for test_preparation ("YYYY-MM-DD"). */
   testDay?: string;
+  /** The child's own recorded test it prepares for: two on one day may ask other parts (#176). */
+  eventId?: string;
   /** A later Brain's qualifiers, carried unchanged (see BrainQualifiers). */
   intervention?: InterventionRef;
   evidence?: EvidenceState;
@@ -272,7 +274,13 @@ export type PlannerFacts = {
   /** The Brain's advice, in the Brain's own order. */
   brain: BrainAdvice[];
   /** Recorded upcoming tests and exams with a confirmed topic, soonest first. */
-  assessments: { topicId: string; subjectCode: string; day: string; approved: boolean }[];
+  assessments: {
+    topicId: string;
+    subjectCode: string;
+    day: string;
+    approved: boolean;
+    eventId?: string;
+  }[];
   /** True when the child has answered nothing yet. */
   noEvidenceYet: boolean;
 };

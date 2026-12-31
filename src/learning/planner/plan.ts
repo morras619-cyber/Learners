@@ -680,6 +680,7 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
       source: "calendar",
       approved: a.approved,
       testDay: a.day,
+      ...(a.eventId && { eventId: a.eventId }),
     });
   }
   const filtered = filterCandidates(candidates, facts, held);
