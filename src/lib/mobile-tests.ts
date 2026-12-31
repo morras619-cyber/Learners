@@ -233,7 +233,7 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
     : null;
   // LE4.02: only a practice exam has this: its name, and the part this question stands in.
   const exam = view.exam && {
-    title: practiceExamMessagesFor(auth.session.learner.language).name(view.exam.term),
+    title: practiceExamMessagesFor(auth.session.learner.language).name(view.exam),
     section: view.exam.section,
     marks: view.exam.marks,
   };
@@ -322,7 +322,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
     ...(r.exam && {
       exam: {
         term: r.exam.term,
-        title: practiceExamMessagesFor(auth.session.learner.language).name(r.exam.term),
+        title: practiceExamMessagesFor(auth.session.learner.language).name(r.exam),
       },
     }),
     id: r.id,

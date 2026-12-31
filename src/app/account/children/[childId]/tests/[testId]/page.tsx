@@ -160,7 +160,7 @@ async function Report({
       {notice === "bad" && <Alert kind="error">{t.bad}</Alert>}
       <section className="flex flex-col gap-1" aria-labelledby="mark">
         <h2 id="mark" className="text-xl font-bold">
-          {exam ? x.name(exam.term) : (test.eventTitle ?? test.subjectName)} ·{" "}
+          {exam ? x.name(exam) : (test.eventTitle ?? test.subjectName)} ·{" "}
           {formatDay(test.startedAt, new Date(), language)} {formatTime(test.startedAt)}
         </h2>
         <p className="text-base">

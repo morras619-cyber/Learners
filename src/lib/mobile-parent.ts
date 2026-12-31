@@ -544,10 +544,9 @@ export const parentTests = (db: Db, parentId: string, childId: string, o: Mobile
       tests: tests.map((t) => ({
         id: t.id,
         kind: t.kind,
-        title:
-          t.examTerm !== null
-            ? practiceExamMessagesFor(o.language).name(t.examTerm)
-            : (t.calendarEvent?.title ?? t.subject.name),
+        title: t.exam
+          ? practiceExamMessagesFor(o.language).name(t.exam)
+          : (t.calendarEvent?.title ?? t.subject.name),
         subjectName: t.subject.name,
         day: saDay(t.startedAt),
         time: timeOf(t.startedAt),
@@ -589,7 +588,7 @@ export const parentTestReport = (
       showsDraft: true,
       child: { id: r.child.id, nickname: r.child.nickname },
       id: test.id,
-      title: r.exam ? x.name(r.exam.term) : (test.eventTitle ?? test.subjectName),
+      title: r.exam ? x.name(r.exam) : (test.eventTitle ?? test.subjectName),
       subjectName: test.subjectName,
       shapedLike: test.blueprintTitle,
       day: saDay(test.startedAt),

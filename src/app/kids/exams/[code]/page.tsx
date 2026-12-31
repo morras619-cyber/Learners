@@ -124,7 +124,7 @@ async function Subject({ params, searchParams }: Props) {
                 href={`/kids/exams/${data.subject.code}/${exam.term}`}
                 className={`${sk.other} w-full`}
               >
-                {x.name(exam.term)}
+                {x.name(exam)}
               </Link>
             ))}
           </section>

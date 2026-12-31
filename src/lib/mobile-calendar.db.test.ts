@@ -403,7 +403,7 @@ describe("the practice exam on the phone (LE4.02)", () => {
       sections: web.sections,
     });
     expect(said.paper.lines).toContain(
-      "This is only practice. Your school's exam can be different. Ask your teacher what it is about.",
+      "This is only practice. Your school's paper can be different. Ask your teacher what it is about.",
     );
     expect(said.paper.lines).toContain("Not every topic is in this paper.");
     // How it works, in a list of its own and nowhere else.
@@ -510,7 +510,7 @@ describe("the practice exam on the phone (LE4.02)", () => {
     const said = await json(exam(kid, "MATH", "4"));
     expect(said.title).toBe("Jaareinde-oefeneksamen");
     expect(said.paper.lines).toContain(
-      "Dit is net oefening. Jou skool se eksamen kan anders wees. Vra jou onderwyser waaroor dit gaan.",
+      "Dit is net oefening. Jou skool se vraestel kan anders wees. Vra jou onderwyser waaroor dit gaan.",
     );
   });
 

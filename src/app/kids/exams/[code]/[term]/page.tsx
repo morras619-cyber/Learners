@@ -19,7 +19,7 @@ import { getConfig } from "@/lib/config";
 import { gradeGroup } from "@/lib/grade-group";
 import { startExamAction } from "../../actions";
 
-export const metadata: Metadata = { title: "Practice exam - Wraggies" };
+export const metadata: Metadata = { title: "Practice paper - Wraggies" };
 
 type Props = { params: Promise<{ code: string; term: string }> };
 
@@ -54,7 +54,7 @@ async function Start({ params }: Props) {
           <span className={sk.titleIcon} aria-hidden="true">
             <SubjectIcon code={subject.code} className="h-full w-full" />
           </span>
-          {x.name(Number(term))}
+          {exam ? x.name(exam) : x.heading}
         </h1>
         {!exam && (
           <>

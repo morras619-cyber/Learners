@@ -56,7 +56,8 @@ import {
   type WrittenMemo,
   type WrittenView,
 } from "@/questions/written";
-import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
+import type { PaperNamed } from "@/i18n/practice-exam";
+import { blueprintsFor, isControlledTest, mathsContentArea, type Blueprint } from "./blueprints";
 import { CHECK_LENGTH, MAX_PARENT_CHECKS, TEST_LENGTH } from "./limits";
 import { repeatedInTests } from "./own-work";
 import { shareByWeight } from "./share";
@@ -659,6 +660,15 @@ export async function testScope(db: Db, learnerId: string, testId: string) {
   };
 }
 
+/**
+ * A practice paper by the school's own name for it (#102): the pattern it was built from says
+ * whether that is a controlled test. Read from the stored paper, so an old one keeps its name.
+ */
+const paperNamed = (plan: Plan): PaperNamed | null =>
+  plan.paper
+    ? { term: plan.paper.term, controlled: isControlledTest(plan.blueprint?.title.en) }
+    : null;
+
 /** Prisma filter: only practice exams (LE4.02). */
 export const ONLY_EXAMS = { plan: { path: ["paper", "kind"], equals: "exam" } } as const;
 
@@ -692,6 +702,7 @@ export async function childPracticeTests(db: Db, learnerId: string, now = new Da
     topicIds: topicIdsOf(readPlan(t.plan)),
     /** A practice exam: the term of its paper, and which pattern it follows. */
     examTerm: readPlan(t.plan).paper?.term ?? null,
+    exam: paperNamed(readPlan(t.plan)),
     blueprintId: readPlan(t.plan).blueprint?.id ?? null,
     /** The skills it would still ask. */
     leftObjectiveIds: readPlan(t.plan)
@@ -735,7 +746,7 @@ export async function testView(db: Db, learnerId: string, testId: string) {
     /** A practice exam only: which paper, the section and the marks of this question. */
     ...(plan.paper && {
       exam: {
-        term: plan.paper.term,
+        ...paperNamed(plan)!,
         section: section?.title[plan.language] ?? null,
         marks: planItem ? itemMarks(planItem) : null,
       },
@@ -1043,7 +1054,7 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     waitingCount: t.waitingCount,
     previous,
     eventId: t.calendarEventId,
-    ...(plan.paper && { exam: { term: plan.paper.term } }),
+    ...(plan.paper && { exam: paperNamed(plan)! }),
     topicIds: topicIdsOf(readPlan(t.plan)),
     /** Chosen topics the app had no questions on (LE4.23). */
     missingTopicIds: readPlan(t.plan).missingTopicIds,
@@ -1095,6 +1106,7 @@ export async function practiceTestsForParent(
       total: readPlan(plan).items.length,
       /** A practice exam (LE4.02): the term of its paper. */
       examTerm: readPlan(plan).paper?.term ?? null,
+      exam: paperNamed(readPlan(plan)),
     })),
   };
 }
@@ -1190,7 +1202,7 @@ export async function practiceTestReport(
     /** A practice exam (LE4.02): the paper it followed, its sections with their marks. */
     exam: plan.paper
       ? {
-          term: plan.paper.term,
+          ...paperNamed(plan)!,
           covers: plan.paper.covers,
           schoolMarks: plan.paper.schoolMarks,
           leftOut: plan.paper.leftOut,
