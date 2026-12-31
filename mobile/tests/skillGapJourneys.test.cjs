@@ -69,6 +69,32 @@ test("every D1, D2 and D3 lesson picture, A and B, English and Afrikaans, is dra
   }
 });
 
+test("every picture of every journey file, all grades, is drawn on the phone", () => {
+  // The website's column sums and counting pictures have their own case in PracticeVisual.js.
+  const drawn = /export const nativeKinds = \[([^\]]*)\]/.exec(read("mobile/PracticeVisual.js"))[1];
+  const dir = path.join(root, "data/journeys");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+  let pictures = 0;
+  for (const f of files)
+    for (const l of lessonRows(JSON.parse(read(`data/journeys/${f}`))))
+      for (const step of l.steps) {
+        if (!step.visual) continue;
+        const v = screen(step.visual);
+        pictures++;
+        assert.ok(drawn.includes(`"${v.kind}"`), `${f} ${v.kind}`);
+        if (JOURNEY_KINDS.includes(v.kind))
+          assert.equal(pictureFits(v), true, `${f} ${JSON.stringify(v)}`);
+        else if (v.kind === "columns")
+          assert.equal(
+            String(v.a).length,
+            String(v.b).length,
+            `${f}: digits stand under each other`,
+          );
+        else assert.equal(v.kind, "objects", f);
+      }
+  assert.ok(files.length >= 14 && pictures > 100, `${files.length} files, ${pictures} pictures`);
+});
+
 test("sticks stand in groups of five and every stick is one stick", () => {
   assert.deepEqual(looseGroups(0), []);
   assert.deepEqual(looseGroups(3), [3]);
@@ -167,10 +193,19 @@ test("finish words match the website: on your own, good try, another way", () =>
 });
 
 test("a journey that ends with a grown-up or 'not yet', and extra practice that went badly: good try", () => {
-  const ended = (how) => finished({ finished: how, nextOn: null, memoryCheck: false, howItWent: null });
+  const ended = (how) =>
+    finished({ finished: how, nextOn: null, memoryCheck: false, howItWent: null });
   const lines = [
-    ["grown-up", "Let's do this one with a grown-up next.", "Kom ons doen hierdie een saam met 'n grootmens."],
-    ["not-yet", "We'll come back to this one another time.", "Ons kom later weer na hierdie een terug."],
+    [
+      "grown-up",
+      "Let's do this one with a grown-up next.",
+      "Kom ons doen hierdie een saam met 'n grootmens.",
+    ],
+    [
+      "not-yet",
+      "We'll come back to this one another time.",
+      "Ons kom later weer na hierdie een terug.",
+    ],
   ];
   for (const [how, ...line] of lines)
     for (const lang of [0, 1]) {
@@ -189,8 +224,16 @@ test("a journey that ends with a grown-up or 'not yet', and extra practice that 
 
 test("a planned step ends in the server's words; without them (an older server) as before", () => {
   const step = (end) =>
-    sessionView({ version: 1, sessionId: id, kind: "retest", index: 3, completed: true, end }, id, "step");
-  const said = step({ title: "Good effort!", lines: ["Not yet, and that's OK."], celebrate: false });
+    sessionView(
+      { version: 1, sessionId: id, kind: "retest", index: 3, completed: true, end },
+      id,
+      "step",
+    );
+  const said = step({
+    title: "Good effort!",
+    lines: ["Not yet, and that's OK."],
+    celebrate: false,
+  });
   assert.equal(endTitle(said, 0), "Good effort!");
   assert.deepEqual(endLines(said, 0), ["Not yet, and that's OK."]);
   assert.equal(notYetToday(said), true);
