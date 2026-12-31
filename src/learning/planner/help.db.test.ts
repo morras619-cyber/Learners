@@ -967,8 +967,9 @@ describe("a test that asks only some parts of the hard topic (#176)", () => {
     const second = await round(f, division.id, 0, day(2), 10);
     const [one, other] = [...new Set(await partsOf(second))];
     expect(other).toBeTruthy();
-    const now = day(3);
-    const at = { ...drafts, now };
+    // Every round begins a minute after the one before, as real ones do.
+    let minute = 0;
+    const at = () => ({ ...drafts, now: day(3, minute++) });
     const input = (partIds: string[]) => ({
       kind: "test" as const,
       title: "Maths test",
@@ -979,13 +980,13 @@ describe("a test that asks only some parts of the hard topic (#176)", () => {
       partIds,
     });
     const paper = async (partIds: string[]) =>
-      (await createEvent(db, f.parentId, f.child.id, input(partIds), at))[0];
+      (await createEvent(db, f.parentId, f.child.id, input(partIds), at()))[0];
     const open = async (eventId: string) =>
-      (await startStudyRound(db, f.deviceId, f.child, { topicId: division.id, eventId }, at))!;
+      (await startStudyRound(db, f.deviceId, f.child, { topicId: division.id, eventId }, at()))!;
     const asks = async (id: string) => [...new Set(await partsOf(id))];
 
     // Help on the whole topic, left unfinished; then the card of a test on one part.
-    const whole = (await startLessonRound(db, f.deviceId, f.child, division.id, at))!;
+    const whole = (await startLessonRound(db, f.deviceId, f.child, division.id, at()))!;
     expect((await asks(whole)).length).toBeGreaterThan(1);
     const a = await paper([one]);
     const forA = await open(a);
@@ -998,11 +999,11 @@ describe("a test that asks only some parts of the hard topic (#176)", () => {
     expect(await open(a)).toBe(forA);
     expect(await open(b)).toBe(forB);
     // The parent ticks other parts: the old round is not this test's any more.
-    await updateEvent(db, f.parentId, a, input([other]), at);
+    await updateEvent(db, f.parentId, a, input([other]), at());
     expect(await asks(await open(a))).toEqual([other]);
     // The topic's own page goes on with an unfinished round, as always.
     const before = await db.practiceSession.count();
-    expect(await startLessonRound(db, f.deviceId, f.child, division.id, at)).toBe(whole);
+    expect(await startLessonRound(db, f.deviceId, f.child, division.id, at())).toBe(whole);
     expect(await db.practiceSession.count()).toBe(before);
   });
 });
