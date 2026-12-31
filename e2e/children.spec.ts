@@ -65,23 +65,31 @@ test("add a child, set up the device, child logs in with PIN, lockout and PIN re
   await page.getByRole("button", { name: "Log out" }).click();
   await expect(page).toHaveURL(/\/kids$/);
 
-  // 5 wrong PINs lock the profile, even for the right PIN
+  // 5 wrong PINs close the profile for a while, even for the right PIN (#127, FD-0101)
   await page.getByRole("link", { name: /Ayanda/ }).click();
-  for (const pin of ["0000", "1111", "2222", "3333", "4444"]) {
+  for (const [pin, says] of [
+    ["0000", "Not quite. Try again."],
+    ["1111", "Not quite. Try again."],
+    ["2222", "Not quite. Try again."],
+    ["3333", "Not quite. One more try, then a break."],
+    ["4444", /^Closed for now\. Ask a grown-up, or try again in \d+ minutes\.$/],
+  ] as const) {
     await typePin(page, pin);
-    await expect(page.getByRole("alert").filter({ hasText: /Not quite|Too many/ })).toBeVisible();
+    await expect(page.getByRole("alert").filter({ hasText: says })).toBeVisible();
   }
-  await expect(page.getByText(/Too many tries/)).toBeVisible();
   await expect(page.getByRole("button", { name: "5", exact: true })).toBeDisabled();
 
   // The parent logs in and resets the PIN, which unlocks it
   await logIn(page, email);
   await expect(page).toHaveURL(/\/account$/);
-  await expect(page.getByText(/Locked \(too many wrong PINs\)/)).toBeVisible();
+  await expect(page.getByText(/Closed for a while after too many wrong PINs/)).toBeVisible();
   await page.getByRole("link", { name: /Ayanda/ }).click();
-  await expect(page.getByText(/profile is locked/)).toBeVisible();
-  await page.getByRole("link", { name: "Set a new PIN" }).click();
-  await expect(page.getByText(/profile is locked/).filter({ visible: true })).toBeVisible();
+  await expect(page.getByText(/Ayanda can't log in for another \d+ minutes/)).toBeVisible();
+  await page.getByRole("link", { name: "Open it now, or set a new PIN" }).click();
+  await expect(
+    page.getByText(/Ayanda can't log in for another \d+ minutes/).filter({ visible: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open it now (same PIN)" })).toBeVisible();
   await page.getByLabel("PIN (4 numbers)").fill("1357");
   await page.getByLabel("Type the PIN again").fill("1357");
   await page.getByRole("button", { name: "Save new PIN" }).click();

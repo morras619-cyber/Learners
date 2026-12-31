@@ -7,7 +7,7 @@ import { ofPhones } from "@/lib/parent-phone-end";
 import { closeParentPhonesAction } from "./phone-sign-in/actions";
 
 /** Shown only while this parent's own area is open on a phone (#83). */
-export async function ParentPhones({ userId, language }: { userId: string; language: Language }) {
+export async function parentPhones(userId: string, language: Language) {
   if (!parentAreaOn()) return null;
   const open = await getDb().session.count({
     where: { userId, token: ofPhones, expiresAt: { gt: new Date() } },
