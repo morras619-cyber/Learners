@@ -488,6 +488,21 @@ Accepted exception (reviewed 12 December 2026): these build-only `TEST_FAMILY_*`
 by the build step itself, not through `getConfig()`, like the database addresses the build already
 reads. The app never sees them.
 
+### 11a. The founder's private test parent (#113, 31 December 2026)
+
+The preview refuses the published demo logins, and the founder's own test learners lived under one.
+`src/db/private-parent.ts` gives that same account the address `wraggies.founder@example.com` and a
+password only the founder knows. Learners, answers, marks and reports are not touched.
+
+1. Vercel -> Settings -> Environment Variables: add `PRIVATE_PARENT_PASSWORD`, **Preview only**,
+   marked **Sensitive** (10 to 128 characters, not used anywhere else).
+2. The next `integration` build prints `Private test parent: demo family handed over`.
+3. Delete the setting. To choose another password later (previews send no email), add it again with
+   the new password and redeploy.
+
+A problem stops the build before the new version goes live, and the change is all or nothing.
+Undoing it: Neon's six-hour history, to the time written on #113 before the merge.
+
 Open question (before any real family data): delete the test family with the parent's own
 delete-account flow, or start the live database fresh. Listed in `docs/open-questions.md`.
 
