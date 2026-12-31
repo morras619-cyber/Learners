@@ -5,6 +5,7 @@
 import { pick, type Rng } from "../numbers";
 import { clueLesson } from "./clue";
 import { wordKind, type Ask, type WordKind } from "./kinds";
+import { IDEA_KINDS } from "./ideas";
 import { LANGUAGE_KINDS } from "./kinds-language";
 import { soundOf, type Card, type WordLesson } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
@@ -50,6 +51,8 @@ const FEW_ANSWERS: WordKind[] = [
   "split-word",
   "a-an",
   "self-word",
+  "helper-verb",
+  "swap-word",
 ];
 
 /**
@@ -71,7 +74,10 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   if (l.about && theirs.includes(flat(l.about))) return true;
   const cards = cardsOf(l);
   // "True" is not an answer that a lesson can show: its statement is another one.
-  if (q.format === "true_false" && (LANGUAGE_KINDS as readonly string[]).includes(kind))
+  if (
+    q.format === "true_false" &&
+    ([...LANGUAGE_KINDS, ...IDEA_KINDS] as readonly string[]).includes(kind)
+  )
     return false;
   if (FEW_ANSWERS.includes(kind)) return cards.some((c) => c.fits && right.includes(flat(c.text)));
   // Letters to build with are the same few letters in every word: only the word itself counts.

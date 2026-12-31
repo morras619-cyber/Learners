@@ -7,7 +7,7 @@ teacher and no first-language Afrikaans reader has judged one.
 
 **In one line:** of 7 276 objectives, 3 660 are not measured by the app at all (speaking, listening, drawing,
 making, moving, playing: done with people or real things) and 24 maths objectives have no question yet. Of the
-3 592 the app does ask about, 3 208 have a lesson for all or some of their questions and 384 have none.
+3 592 the app does ask about, 3 252 have a lesson for all or some of their questions and 340 have none.
 In maths a lesson is the rule. In the other subjects it is still the exception.
 
 ## Maths by CAPS content area
@@ -31,10 +31,10 @@ In maths a lesson is the rule. In the other subjects it is still the exception.
 | Numbers, operations, relationships · Grade 1 | 195 | 153                         | 35       | 7        | 0                                             | 0               |
 | Numbers, operations, relationships · Grade 2 | 175 | 141                         | 27       | 7        | 0                                             | 0               |
 | Numbers, operations, relationships · Grade 3 | 189 | 169                         | 20       | 0        | 0                                             | 0               |
-| Numbers, operations, relationships · Grade 4 | 26  | 19                          | 2        | 4        | 0                                             | 1               |
-| Numbers, operations, relationships · Grade 5 | 22  | 15                          | 3        | 2        | 0                                             | 2               |
-| Numbers, operations, relationships · Grade 6 | 41  | 32                          | 4        | 4        | 0                                             | 1               |
-| Numbers, operations, relationships · Grade 7 | 37  | 21                          | 4        | 4        | 1                                             | 7               |
+| Numbers, operations, relationships · Grade 4 | 26  | 22                          | 2        | 1        | 0                                             | 1               |
+| Numbers, operations, relationships · Grade 5 | 22  | 17                          | 3        | 0        | 0                                             | 2               |
+| Numbers, operations, relationships · Grade 6 | 41  | 34                          | 4        | 2        | 0                                             | 1               |
+| Numbers, operations, relationships · Grade 7 | 37  | 23                          | 4        | 2        | 1                                             | 7               |
 | Patterns, functions, algebra · Grade 1       | 15  | 4                           | 0        | 0        | 11                                            | 0               |
 | Patterns, functions, algebra · Grade 2       | 8   | 4                           | 0        | 0        | 4                                             | 0               |
 | Patterns, functions, algebra · Grade 3       | 6   | 4                           | 0        | 0        | 2                                             | 0               |
@@ -57,10 +57,9 @@ belong to Numbers.
 
 - Shape and space: naming shapes, geometric patterns, kinds of triangles, problems on shape properties, enlarging.
 - Measurement: the calendar, units of time, longest and shortest.
-- Numbers: ordinal numbers, repeated addition, factors, multiples, prime numbers, ratio and rate, exponents,
-  mixed powers, simple interest, simplifying a fraction (Grade 7), adding fractions as a tap question (Grade 4),
+- Numbers: ordinal numbers, repeated addition, prime numbers, simplifying a fraction (Grade 7), adding fractions as a tap question (Grade 4),
   a missing addend, decimal place value (one kind).
-- Algebra and data: substitution, pie charts, outcomes. Also three puzzles, which are games and not lessons.
+- Data: pie charts, outcomes. Also three puzzles, which are games and not lessons.
 
 **Objectives with no question yet (24):** G4-T3-02-03, G4-T4-01-05, G5-T2-03-01, G5-T2-03-06, G5-T4-01-05,
 G6-T2-06-01, G6-T3-06-06, G6-T3-06-07, G6-T4-02-05, and 15 in Grade 7, five of them on area, surface area and
@@ -70,18 +69,18 @@ volume. They are the "later" lists in the template files. The app never tells a 
 
 | Subject                         | Objectives | For every question | For some | For none | Not measured | Questions with a lesson |
 | ------------------------------- | ---------- | ------------------ | -------- | -------- | ------------ | ----------------------- |
-| Afrikaans First Additional      | 1297       | 5                  | 419      | 33       | 840          | 1763 of 3741 (47%)      |
-| Afrikaans Home                  | 1139       | 3                  | 394      | 63       | 679          | 1297 of 3682 (35%)      |
+| Afrikaans First Additional      | 1297       | 5                  | 425      | 27       | 840          | 1898 of 3741 (51%)      |
+| Afrikaans Home                  | 1139       | 4                  | 400      | 56       | 679          | 1442 of 3682 (39%)      |
 | Creative Arts: dance            | 25         | 0                  | 9        | 3        | 13           | 24 of 192 (12%)         |
 | Creative Arts: drama            | 34         | 0                  | 7        | 10       | 17           | 18 of 272 (7%)          |
 | Creative Arts: music            | 31         | 0                  | 5        | 7        | 19           | 12 of 192 (6%)          |
 | Creative Arts: visual           | 44         | 0                  | 10       | 3        | 31           | 22 of 208 (11%)         |
 | EMS                             | 35         | 0                  | 27       | 5        | 3            | 115 of 512 (22%)        |
-| English First Additional        | 1290       | 8                  | 455      | 33       | 794          | 2013 of 3968 (51%)      |
-| English Home                    | 833        | 6                  | 284      | 50       | 493          | 1035 of 2721 (38%)      |
+| English First Additional        | 1290       | 8                  | 462      | 26       | 794          | 2119 of 3968 (53%)      |
+| English Home                    | 833        | 7                  | 287      | 46       | 493          | 1135 of 2721 (42%)      |
 | Life Orientation                | 34         | 0                  | 7        | 1        | 26           | 17 of 128 (13%)         |
 | Life Skills                     | 844        | 0                  | 206      | 51       | 587          | 720 of 4112 (18%)       |
-| Natural Sciences                | 140        | 0                  | 108      | 21       | 11           | 380 of 2064 (18%)       |
+| Natural Sciences                | 140        | 2                  | 117      | 10       | 11           | 877 of 2064 (42%)       |
 | Natural Sciences and Technology | 213        | 1                  | 198      | 13       | 1            | 976 of 3392 (29%)       |
 | Geography                       | 126        | 0                  | 101      | 13       | 12           | 382 of 1824 (21%)       |
 | History                         | 117        | 0                  | 96       | 6        | 15           | 376 of 1632 (23%)       |
@@ -89,7 +88,8 @@ volume. They are the "later" lists in the template files. The app never tells a 
 
 A question in two languages counts twice. Most of these are lessons in a **way to work** (read for a clue, sort,
 match, test each option). Only 248 questions have a lesson about the **subject matter itself**: food chains,
-circuits, levers, maps, time lines, adaptations and money (`src/practice/subjects`).
+circuits, levers, maps, time lines, adaptations and money (`src/practice/subjects`). Another 556 have a
+lesson in words about one idea of Grade 7 Natural Sciences (279 English, 277 Afrikaans).
 
 ## What 07-C would need before more is written
 
@@ -101,7 +101,8 @@ started:
    look for, and why a statement that is half true is false.
 2. **Life Skills, Grades 1 to 3**, where 24 objectives have questions and no lesson at all. Little reading, so
    it waits for approved sound (#63).
-3. **Natural Sciences, Grade 7**, 21 objectives without a lesson.
+3. **Natural Sciences, Grade 7**: twenty lessons about its ideas are drafted (`src/practice/words/ideas.ts`, open
+   question 592); 10 objectives are left without one.
 4. **Creative Arts, Grade 7**, 23 objectives without a lesson. Much of the subject is making and performing,
    which the app cannot judge.
 

@@ -1241,7 +1241,7 @@ questions. All questions are tapped.
    all before approval.
 2. **Grammar choices to confirm:** "wie" after a preposition for a person ("die man met wie ek
    gepraat het"); "wie se" as a betreklike voornaamwoord; "dus" followed by the verb ("dus het
-   ek ..."); "kamera's" with an afkappingsteken; "see-eend" with a koppelteken; "vigs" as an
+   ek ..."); "kamera's" with an afkappingsteken (corrected on 31 December 2026: "kameras"); "see-eend" with a koppelteken; "vigs" as an
    akroniem; and days and months with a small letter (maandag, desember).
 3. **Homofone.** lei / ly and vee / fee rely on standard pronunciation (y = ei; v = f).
 4. **Polisemie or homoniem.** "Voet" (a person's foot, the foot of a mountain) is used as

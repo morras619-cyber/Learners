@@ -186,7 +186,7 @@
       "af": "Verwar die skryftekens (deelteken, kappie, akkent) of sit dit op 'n ander letter as waar dit hoort."
     },
     "APOSTROPHE_MISSED": {
-      "af": "Vergeet die afkappingsteken of sit dit op 'n ander plek (bv. ouma's, 'n)."
+      "af": "Vergeet die afkappingsteken, sit dit op 'n ander plek, of sit dit waar dit nie hoort nie (bv. foto's, 'n)."
     },
     "CAPITAL_MIXED": {
       "af": "Vergeet 'n hoofletter aan die begin van 'n sin of by 'n naam (mense, plekke, dae, maande), of sit een waar dit nie hoort nie."
@@ -2812,7 +2812,7 @@
           "b": "fotos",
           "c": "foto"
         },
-        "hint": "Hoe skryf ons die meervoud van woorde wat op 'n lang klinker eindig?",
+        "hint": "Foto eindig op 'n o. Wat kom tussen die o en die s?",
         "why": "Foto's: die meervoud van foto kry 'n afkappingsteken."
       },
       "answer": "a",
@@ -2844,7 +2844,7 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T2-04-01-Q6",
+      "id": "AFRFAL-G4-T2-04-01-Q6v2",
       "objective": "AFRFAL-G4-T2-04-01",
       "format": "word_bank",
       "af": {
@@ -2854,13 +2854,13 @@
           "b": "oumaë",
           "c": "ouma's"
         },
-        "hint": "Hoe skryf ons die meervoud van 'n woord wat op 'n lang klinker eindig?",
-        "why": "Ouma eindig op 'n lang a. Die meervoud kry 's met 'n afkappingsteken: ouma's."
+        "hint": "Sê 'ouma' hardop. Watter deel sê jy die hardste: ou of ma?",
+        "why": "Ons sê OU-ma: die laaste a is nie die harde deel nie. Dan kry die woord net 'n s: oumas."
       },
-      "answer": "c",
+      "answer": "a",
       "mixUps": {
-        "a": "APOSTROPHE_MISSED",
-        "b": "PLURAL_DIMINUTIVE_MIXED"
+        "b": "PLURAL_DIMINUTIVE_MIXED",
+        "c": "APOSTROPHE_MISSED"
       }
     },
     {
@@ -6020,6 +6020,13 @@
     {
       "objective": "AFRFAL-G4-T4-04-04",
       "why": "Revision and the formal assessment of the oral presentation, done in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRFAL-G4-T2-04-01-Q6",
+      "by": "AFRFAL-G4-T2-04-01-Q6v2",
+      "why": "Wrong key: 'ouma's' was marked right and 'oumas' wrong. A word that ends in an unstressed a takes a plain s (oumas, kameras); only a stressed a takes 's (ma's, pa's)."
     }
   ]
 }

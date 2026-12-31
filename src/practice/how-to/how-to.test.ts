@@ -154,6 +154,11 @@ describe.each(HOW_TO_KINDS)("%s", (kind) => {
     const en = [...lessons(kind, "en", 8)];
     const af = [...lessons(kind, "af", 8)];
     en.forEach((e, i) => {
+      // Every example of a factor would say that 1 is one: first steps instead, never a lesson.
+      if (kind === "factor-of" && String(e.own.answer) === "1") {
+        expect([e.lesson, af[i].lesson]).toEqual([null, null]);
+        return;
+      }
       asked++;
       if (e.lesson) made++;
       expect(!!af[i].lesson).toBe(!!e.lesson);

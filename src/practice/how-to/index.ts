@@ -55,6 +55,9 @@ import { howToAddZero, howToLaws } from "./laws";
 import { howToUnitComma } from "./unit-comma";
 import { howToMoreMeasure } from "./measures";
 import { howToFlow } from "./flow";
+import { howToInterest, howToRates } from "./rates";
+import { howToExponents, howToMixedPowers, howToSubstitute } from "./algebra";
+import { howToFactorOf, howToMultipleOf } from "./factors";
 import { asHard, LESSONS } from "../why/like";
 import { deciding } from "./exchange";
 import { howToMultiply } from "./multiply";
@@ -151,6 +154,13 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "data-summary": howToSummary,
   volume: howToVolume,
   "surface-area": howToSurface,
+  "ratio-rate": howToRates,
+  "simple-interest": howToInterest,
+  exponents: howToExponents,
+  "powers-mixed": howToMixedPowers,
+  substitute: howToSubstitute,
+  "multiple-of": howToMultipleOf,
+  "factor-of": howToFactorOf,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 

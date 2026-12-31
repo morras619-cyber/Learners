@@ -2769,7 +2769,7 @@
       }
     },
     {
-      "id": "AFRHL-G7-T2-04-01-Q4",
+      "id": "AFRHL-G7-T2-04-01-Q4v2",
       "objective": "AFRHL-G7-T2-04-01",
       "format": "choose_one",
       "af": {
@@ -2780,12 +2780,12 @@
           "c": "kamera-s",
           "d": "kameraë"
         },
-        "hint": "Dink aan hoe ons die meervoud van 'ouma' en 'sofa' skryf.",
-        "why": "Kamera's: die afkappingsteken keer dat ons die a kort uitspreek."
+        "hint": "Sê 'kamera' hardop. Val die klem op die laaste a, of vroeër in die woord?",
+        "why": "Kameras: die klem val nie op die laaste a nie, dus kry die woord net 'n s. In ma's val die klem op die a."
       },
-      "answer": "a",
+      "answer": "b",
       "mixUps": {
-        "b": "PLURAL_DIMINUTIVE_MIXED",
+        "a": "PLURAL_DIMINUTIVE_MIXED",
         "c": "PLURAL_DIMINUTIVE_MIXED",
         "d": "PLURAL_DIMINUTIVE_MIXED"
       }
@@ -6392,6 +6392,13 @@
     {
       "objective": "AFRHL-G7-T4-03-04",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Taalstrukture en -konvensies."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRHL-G7-T2-04-01-Q4",
+      "by": "AFRHL-G7-T2-04-01-Q4v2",
+      "why": "Wrong key: 'kamera's' was marked right and 'kameras' wrong. A word that ends in an unstressed a takes a plain s (kameras, oumas, sofas); only a stressed a takes 's (ma's, pa's)."
     }
   ]
 }

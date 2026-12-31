@@ -564,6 +564,25 @@ describe("finishing, mastery and XP", () => {
     expect(await db.xpLedger.count({ where: { reason: "weak_topic_improved" } })).toBe(1);
   });
 
+  it("answers to a question that was marked wrongly never make a topic weak (#117)", async () => {
+    const child = await makeChild();
+    const fractions = await db.topic.findFirstOrThrow({ where: { code: "G4-T3-02" } });
+    const { id } = await playSession(child.id, fractions.id, () => false);
+    // As if that whole round had been on a question whose answer key was wrong.
+    await db.attempt.updateMany({
+      where: { practiceSessionId: id },
+      data: { questionId: null, shown: { authoredKey: "AFRHL-G7-T2-04-01-Q4" } },
+    });
+    await playSession(child.id, fractions.id, () => false);
+    let m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });
+    // What the child did stays counted; only one round says anything, so no flag yet.
+    expect(m).toMatchObject({ attemptsCount: 20, sessionsCount: 2, needsPractice: false });
+
+    await playSession(child.id, fractions.id, () => false);
+    m = await db.mastery.findFirstOrThrow({ where: { learnerProfileId: child.id } });
+    expect(m).toMatchObject({ attemptsCount: 30, sessionsCount: 3, needsPractice: true });
+  });
+
   it("XP stops at the daily cap and starts again the next day", async () => {
     const child = await makeChild();
     const day1 = new Date("2026-12-03T08:00:00Z");

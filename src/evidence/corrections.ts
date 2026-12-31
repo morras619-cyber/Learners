@@ -96,6 +96,13 @@ export const CORRECTIONS: readonly Correction[] = [
     "FR6-OF/of-missing-whole",
     "FR5-OF/of-missing-whole",
   ),
+  // The plural that was marked right was wrong, and the right one was marked wrong (ouma, kamera).
+  ...["AFRFAL-G4-T2-04-01-Q6", "AFRHL-G7-T2-04-01-Q4"].map((key): Correction => ({
+    key,
+    kind: "marking",
+    source: "superseded",
+    recorded: "2026-12-31",
+  })),
 ];
 
 const BY_KEY = Map.groupBy(CORRECTIONS, (c) => c.key);

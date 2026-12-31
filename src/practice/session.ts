@@ -22,6 +22,7 @@ import type { Db } from "@/db/client";
 import { topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { Prisma, type ActivityKind } from "@/generated/prisma/client";
+import { usable } from "@/evidence/corrections";
 import { computeMastery, RECENT_WINDOW } from "./mastery";
 import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
 import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } from "./levels";
@@ -1317,19 +1318,18 @@ async function submitAnswerOnce(
       });
 
       // Mastery for this objective, from all of this child's answers on it.
-      const [attempts, sessions, recent, before] = await Promise.all([
-        tx.attempt.count({
-          where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId },
-        }),
-        tx.attempt.groupBy({
-          by: ["practiceSessionId"],
-          where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId },
-        }),
+      const [answers, before] = await Promise.all([
         tx.attempt.findMany({
           where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId },
-          orderBy: [{ answeredAt: "desc" }, { questionIndex: "desc" }],
-          take: RECENT_WINDOW,
-          select: { isCorrect: true },
+          orderBy: [{ answeredAt: "asc" }, { questionIndex: "asc" }],
+          select: {
+            practiceSessionId: true,
+            questionId: true,
+            question: { select: { authoredKey: true } },
+            shown: true,
+            answeredAt: true,
+            isCorrect: true,
+          },
         }),
         tx.mastery.findUnique({
           where: {
@@ -1340,22 +1340,25 @@ async function submitAnswerOnce(
           },
         }),
       ]);
-      const correctTotal = await tx.attempt.count({
-        where: { ...masteryAnswers(learnerId), objectiveId: slot.objectiveId, isCorrect: true },
-      });
+      const roundsIn = (xs: typeof answers) => new Set(xs.map((a) => a.practiceSessionId)).size;
+      // Answers to a question that was marked wrongly stay in the history, but the level does not
+      // rest on them (#117, src/evidence/corrections.ts).
+      const counted = answers.filter((a) => usable(a, a.question).mark);
       const m = computeMastery({
-        attempts,
-        sessions: sessions.length,
-        recent: recent.map((r) => r.isCorrect).reverse(),
+        attempts: counted.length,
+        sessions: roundsIn(counted),
+        recent: counted.slice(-RECENT_WINDOW).map((a) => a.isCorrect),
         // "Strong" only counts at the ATP's own numbers, not on the easier levels.
         atTopLevel: answeredAt === TOP_LEVEL || levelNow === TOP_LEVEL,
       });
       const data = {
-        attemptsCount: attempts,
-        correctCount: correctTotal,
-        sessionsCount: sessions.length,
-        level: m.level,
-        needsPractice: m.needsPractice,
+        attemptsCount: answers.length,
+        correctCount: answers.filter((a) => a.isCorrect).length,
+        sessionsCount: roundsIn(answers),
+        // Practised, so never "not started". With no answer left that counts, nothing can settle a
+        // difficulty stored before.
+        level: answers.length && m.level === "not_started" ? ("getting_started" as const) : m.level,
+        needsPractice: counted.length ? m.needsPractice : (before?.needsPractice ?? false),
         lastPractisedAt: now,
         ...(slot.variants && { difficultyLevel: levelNow }),
       };
@@ -1375,7 +1378,7 @@ async function submitAnswerOnce(
       if (intelligentHome) {
         if (finished)
           plan.improvedObjectiveIds = await difficultiesEndedBy(tx as Db, learnerId, s.id);
-      } else if (independent && before?.needsPractice && !m.needsPractice) {
+      } else if (independent && before?.needsPractice && !data.needsPractice) {
         plan.improvedObjectiveIds = [...new Set([...plan.improvedObjectiveIds, slot.objectiveId])];
       }
 

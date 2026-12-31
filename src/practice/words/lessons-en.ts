@@ -23,6 +23,9 @@ import {
   type WordStep,
 } from "./lesson";
 import type { PictureWord } from "@/questions/pictures";
+import { GRAMMAR_LESSONS_EN } from "./lessons-grammar-en";
+import { IDEA_LESSONS_EN } from "./lessons-ideas-en";
+import { READING_LESSONS_EN } from "./lessons-reading-en";
 import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "en", fits, reply);
@@ -1939,4 +1942,7 @@ export const LESSONS_EN: WordLesson[] = [
   ...stories,
   ...why,
   ...LANGUAGE_LESSONS_EN,
+  ...GRAMMAR_LESSONS_EN,
+  ...READING_LESSONS_EN,
+  ...IDEA_LESSONS_EN,
 ];
