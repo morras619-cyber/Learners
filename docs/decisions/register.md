@@ -1616,8 +1616,7 @@ they are next relied on.
 
 - Date: 31 December 2026 · Category: technical integration · Status: approved; carried out only when the pull request that
   carries this entry is merged and #51 says so.
-- Source: the founder in the development chat; copied to #51, comment 8240492156. Technical acceptance: #51, comment
-  8240352925.
+- Source: the founder in the development chat; copied to #51, comment 8240492156. Technical acceptance: #51, comment 8240352925.
 - Decision (exact, in part): "I formally approve the following: Commit: 80e8c575883b87b3767bbfee1e9468af70e073b7 · Content
   version: 75ce96df7d953c960e2a1d48a59a7479f2f637fc64ad89ec354c8d4bf114a7e3 … Merge through the normal protected integration
   process, with all new Brain switches initially off. … Preserve the 28 outstanding safety verification requirements and
