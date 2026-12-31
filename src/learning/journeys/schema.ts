@@ -34,6 +34,9 @@ const CHANGE_STORY = /^[^{}\d]*\{a\}[^{}\d]*\{b\}[^{}\d]*\{p\}[^{}\d]*$/;
 /** A story with {f} and {n} once each and no number of its own. */
 const STORY = /^(?=[^{]*\{[fn]\}[^{]*\{[fn]\}[^{]*$)(?=.*\{f\})(?=.*\{n\})\D+$/;
 
+/** A story with the two numbers of its sum, {x} op {y}, once each in either order. */
+const SUM_STORY = /^(?=[^{]*\{[xy]\}[^{]*\{[xy]\}[^{]*$)(?=.*\{x\})(?=.*\{y\})\D+$/;
+
 const LessonVisual = LessonStepSchema.shape.visual.unwrap();
 
 export const JourneySkillSchema = z.object({
@@ -62,6 +65,9 @@ export const JourneySkillSchema = z.object({
   /** Question kinds tagged as a genuinely new application (transfer), each with its reason. */
   transfer: z.array(z.object({ form: z.string(), note: z.string().min(20) })).default([]),
 });
+
+/** Templates whose worked step ends in one sum with two numbers. */
+const SUM_TEMPLATES = ["word-problem", "measure-story"];
 
 export const JourneyFormSchema = z
   .object({
@@ -98,7 +104,7 @@ export const JourneyFormSchema = z
      *     more; "two-or-more-groups": a times-table fact that never says "1 groups of 7";
      *     "past-99": at least one number is bigger than 99; "change-prices": change from two
      *     prices of R40 or more each, more than R99 together; "ten-or-more-groups": a division
-     *     with an answer of 10 or more;
+     *     with an answer of 10 or more; "five-digits": both numbers of the sum are 10 000 or more;
      *   - beyondLink: why this kind may go past the question-template file's sample range for
      *     its objective (for teacher review).
      */
@@ -114,15 +120,22 @@ export const JourneyFormSchema = z
         "past-99",
         "change-prices",
         "ten-or-more-groups",
+        "five-digits",
       ])
       .optional(),
     /**
      * A "fraction of a number" question told as a short story: one of these is drawn, and {f}
      * and {n} become the fraction and the whole number. A money question about change is told
      * the same way, with things that can cost these prices: {a} and {b} are the prices, {p} the
-     * amount paid. The template still computes the answer.
+     * amount paid. A word sum or a measuring sum ("sum-story") names its sign, and is told only
+     * for a sum with that sign: {x} and {y} are its numbers, {x} + {y} or {x} − {y}. The
+     * template still computes the answer.
      */
-    story: z.array(Words).min(1).max(6).optional(),
+    story: z
+      .array(Words.extend({ op: z.enum(["+", "−"]).optional() }))
+      .min(1)
+      .max(6)
+      .optional(),
     worked: z
       .enum(["break-second", "steps", "percent-change", "inverse", "percent-of", "add-prices"])
       .optional(),
@@ -135,18 +148,37 @@ export const JourneyFormSchema = z
   .refine((f) => !f.generator || (!f.picture && !f.only && !f.worked), {
     error: "picture, only and worked are for template forms",
   })
-  .refine((f) => !f.story || ["fraction-of", "money"].includes(f.template ?? ""), {
-    error: "story is for fraction-of and money forms",
-  })
+  .refine(
+    (f) => !f.story || ["fraction-of", "money", ...SUM_TEMPLATES].includes(f.template ?? ""),
+    {
+      error: "story is for fraction-of, money, word-problem and measure-story forms",
+    },
+  )
   .refine(
     (f) =>
       (f.story ?? []).every((w) =>
-        [w.en, w.af].every((x) => (f.template === "money" ? CHANGE_STORY : STORY).test(x)),
+        [w.en, w.af].every((x) =>
+          (f.template === "money"
+            ? CHANGE_STORY
+            : SUM_TEMPLATES.includes(f.template ?? "")
+              ? SUM_STORY
+              : STORY
+          ).test(x),
+        ),
       ),
     {
       error:
-        "a story needs {f} and {n} (money: {a}, {b}, {p}) once each, in both languages, and no other number",
+        "a story needs {f} and {n} (money: {a}, {b}, {p}; sums: {x}, {y}) once each, in both languages, and no other number",
     },
+  )
+  .refine(
+    (f) =>
+      !f.story ||
+      !SUM_TEMPLATES.includes(f.template ?? "") ||
+      ((f.params.ops as string[] | undefined) ?? []).every((op) =>
+        f.story!.some((w) => w.op === op),
+      ),
+    { error: "a sum told as a story needs a story for each sign it can have" },
   )
   .refine((f) => !f.generator || f.id === f.generator, {
     error: "a generator form's id is the generator key",

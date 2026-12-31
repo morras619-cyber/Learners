@@ -5,7 +5,7 @@
     "key": "grade7-percentages",
     "label": "Grade 7 percentages of amounts and percentage increase or decrease, skill gaps only (DRAFT, for teacher review)",
     "grades": [7],
-    "poolVersion": "j7-pool-1"
+    "poolVersion": "j7-pool-2"
   },
   "curriculumVersion": "2026 ATP",
   "topicCode": "G7-T1-03",
@@ -195,7 +195,7 @@
     {
       "id": "j-g7-frac-of-check",
       "skill": "FRA7-OF",
-      "category": "procedural",
+      "category": "application",
       "objectiveCode": "G7-T1-03-09",
       "template": "fraction-of",
       "params": {
@@ -206,7 +206,18 @@
         "en": "Divide by the denominator, then multiply by the numerator.",
         "af": "Deel deur die noemer, vermenigvuldig dan met die teller."
       },
-      "use": "recheck"
+      "use": "recheck",
+      "only": "ten-or-more-groups",
+      "story": [
+        {
+          "en": "{f} of the {n} learners at a school walk to school. How many learners walk?",
+          "af": "{f} van die {n} leerders by 'n skool stap skool toe. Hoeveel leerders stap?"
+        },
+        {
+          "en": "A farmer has {n} eggs and sells {f} of them. How many eggs are sold?",
+          "af": "'n Boer het {n} eiers en verkoop {f} daarvan. Hoeveel eiers word verkoop?"
+        }
+      ]
     },
     {
       "id": "j-g7-simplify",
@@ -236,7 +247,7 @@
       },
       "hint": {
         "en": "Multiply or divide the numerator and the denominator by the same number.",
-        "af": "Vermenigvuldig of deel die teller en die noemer met dieselfde getal."
+        "af": "Vermenigvuldig die teller en die noemer met dieselfde getal, of deel albei deur dieselfde getal."
       },
       "use": "recheck",
       "picture": "none"
@@ -254,6 +265,15 @@
     "3 × 6",
     "350 ÷ 5",
     "70 × 2"
+  ],
+  "lessonQuestions": [
+    ["0,25"],
+    ["0,5"],
+    ["0,2"],
+    ["10%", "450"],
+    ["20%", "450"],
+    ["25%", "360"],
+    ["50%", "360"]
   ],
   "lessons": [
     {

@@ -126,6 +126,25 @@ export function answerInPicture(q: ReturnType<typeof sample>): string | null {
   return values.includes(answer) ? `${v.kind} has ${q.answer}` : null;
 }
 
+type AnyForm = Journey["file"]["forms"][number];
+/**
+ * Whether every question of one kind is also a question of the other (re-audit of batch 2, 31
+ * December 2026): the same template, options and stories, and each setting is the same or a part
+ * of the other's (fewer signs, a smaller maximum). Such a check is the practice asked again.
+ */
+export function asksPartOf(f: AnyForm, other: AnyForm): boolean {
+  const how = (x: AnyForm) => JSON.stringify([x.template, x.only, x.story, x.picture]);
+  if (!f.template || how(f) !== how(other)) return false;
+  const [mine, theirs] = [f.params, other.params];
+  return Object.keys({ ...mine, ...theirs }).every((k) => {
+    const [a, b] = [mine[k], theirs[k]];
+    if (Array.isArray(a) && Array.isArray(b)) return a.every((v) => b.includes(v));
+    if (typeof a === "number" && typeof b === "number" && k !== "count")
+      return /^min/.test(k) ? a >= b : /^max/.test(k) ? a <= b : a === b;
+    return JSON.stringify(a) === JSON.stringify(b);
+  });
+}
+
 export function validateJourney(j: Journey, all: readonly Journey[] = [j]): string[] {
   const p: string[] = [];
   const { file } = j;
@@ -158,6 +177,11 @@ export function validateJourney(j: Journey, all: readonly Journey[] = [j]): stri
       if (twin) p.push(`${where}: asks the same questions as ${twin} (same template and settings)`);
       settings.set(same, f.id);
     }
+    const whole = file.forms.find(
+      (o) =>
+        o !== f && o.objectiveCode === f.objectiveCode && f.use === "recheck" && asksPartOf(f, o),
+    );
+    if (whole) p.push(`${where}: asks only questions ${whole.id} already asks`);
     const skill = skills.get(f.skill);
     if (!skill) {
       p.push(`${where}: unknown skill ${f.skill}`);
