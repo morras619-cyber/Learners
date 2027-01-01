@@ -115,7 +115,7 @@ export function WordTutor({
       data-testid="word-tutor"
       className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-[#0b3f3b]/60 backdrop-blur-[2px] sm:p-2"
     >
-      <div className="bg-brand-cream flex h-fit min-h-full w-full max-w-md flex-col gap-2 overflow-clip shadow-2xl sm:rounded-[32px]">
+      <div className="bg-brand-cream flex h-fit min-h-full w-full max-w-md flex-col gap-2 overflow-clip shadow-2xl sm:rounded-[32px] [@media(max-height:600px)]:gap-1">
         <div className="bg-brand-teal flex items-start justify-between gap-2 px-4 py-3 text-white [@media(max-height:600px)]:py-1.5">
           <div className="text-left">
             <h2 id="word-tutor-title" className="flex items-center gap-2 text-2xl font-black">
@@ -138,7 +138,7 @@ export function WordTutor({
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 bg-inherit px-4">
+        <div className="flex flex-1 flex-col gap-2 bg-inherit px-4 [@media(max-height:600px)]:gap-1">
           <div className="flex items-center gap-1">
             <Mascot className="h-14 w-14 shrink-0 self-end" />
             {/* The live region stays; only its words change, so each reply is read out. */}

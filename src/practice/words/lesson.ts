@@ -124,6 +124,12 @@ export const mixed = (lessons: WordLesson[]): WordLesson[] => {
     ...(l.another && { another: mix(l.another) }),
   }));
 };
+/** Second ways kept in a file of their own, found by the question of the example they belong to. */
+export const withSecondWays = (
+  ways: Record<string, WordStep[]>,
+  lessons: WordLesson[],
+): WordLesson[] =>
+  lessons.map((l) => (ways[l.prompt] && !l.another ? { ...l, another: ways[l.prompt] } : l));
 /** The same, with the small text still on the board. */
 export const atText = (text: string, say: string, cards: Card[]): WordStep => ({
   ...inOrder(say, cards),

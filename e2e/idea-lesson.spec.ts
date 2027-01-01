@@ -12,6 +12,8 @@ import { IDEA_KINDS, ideaKind } from "../src/practice/words/ideas";
 import { SCAN_KINDS } from "../src/practice/words/kinds-scan";
 import { TERM_KINDS } from "../src/practice/words/kinds-terms";
 import { TEXT_KINDS } from "../src/practice/words/kinds-texts";
+import { SECOND_WAYS_AF } from "../src/practice/words/lessons-second-af";
+import { SECOND_WAYS_EN } from "../src/practice/words/lessons-second-en";
 import { USAGE_LESSONS_AF } from "../src/practice/words/lessons-usage-af";
 import { USAGE_LESSONS_EN } from "../src/practice/words/lessons-usage-en";
 import { YOUNG_LESSONS_AF } from "../src/practice/words/lessons-young-af";
@@ -78,6 +80,8 @@ const also = new Set(
     (l) => l.prompt,
   ),
 );
+for (const ways of [SECOND_WAYS_EN, SECOND_WAYS_AF])
+  for (const prompt of Object.keys(ways)) also.add(prompt);
 const TEXTS: Case[] = [5, 4, 7, 6, 3, 2, 1]
   .flatMap((grade) =>
     (["af", "en"] as const).map((home) => {
@@ -153,17 +157,28 @@ for (const { title, grade, language, home, lessons } of [...IDEAS, ...TERMS, ...
       const lesson = page.getByTestId("word-tutor");
       await expect(lesson.getByTestId("tutor-says")).toBeVisible();
       const next = lesson.getByRole("button", { name: /^(Next|Volgende)$/ });
-      for (let step = 1; ; step++) {
-        const over = await lesson.evaluate((e) => e.scrollHeight - e.clientHeight);
-        if (over > 2) hidden.push(`${kinds[n]}, step ${step}: ${over} px`);
-        if (process.env.SHOTS)
-          await page.screenshot({
-            path: `${process.env.SHOTS}/${language}-${home}-${grade}-${kinds[n].replace(/[^\w-]+/g, "-").slice(0, 30)}-${step}.png`,
-          });
-        if ((await next.count()) === 0) break;
-        await next.click();
-      }
-      expect(await lesson.getByTestId("tutor-step").innerText()).toMatch(/^\D*(\d) (of|van) \1$/);
+      const walk = async (way: string) => {
+        for (let step = 1; ; step++) {
+          const over = await lesson.evaluate((e) => e.scrollHeight - e.clientHeight);
+          if (over > 2) hidden.push(`${kinds[n]}${way}, step ${step}: ${over} px`);
+          if (process.env.SHOTS)
+            await page.screenshot({
+              path: `${process.env.SHOTS}/${language}-${home}-${grade}-${kinds[n].replace(/[^\w-]+/g, "-").slice(0, 30)}${way}-${step}.png`,
+            });
+          if ((await next.count()) === 0) break;
+          await next.click();
+        }
+        expect(await lesson.getByTestId("tutor-step").innerText()).toMatch(/^\D*(\d) (of|van) \1$/);
+      };
+      await walk("");
+      // The same example in the other way, where there is one.
+      const other = lesson.getByRole("button", {
+        name: /^(Show me another way|Wys my .n ander manier)$/,
+      });
+      if ((await other.count()) === 0) continue;
+      await other.click();
+      await expect(lesson.getByTestId("tutor-step")).toHaveText(/^\D*1 /);
+      await walk(" (other way)");
     }
     expect(hidden).toEqual([]);
   });
