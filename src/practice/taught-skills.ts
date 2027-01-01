@@ -217,6 +217,14 @@ export async function taughtSkills(
     const wrongSince = wrongHere.filter(
       (m) => m.at >= Math.max(...about(m).map((e) => e.waitsSince ?? e.ended)),
     );
+    // A finished journey, earlier times included: wrong since it ended, on its own mix-up, or on
+    // one that was never taught (then only after everything that was).
+    const finishedSince = (r: (typeof all)[number]) =>
+      wrongHere.some((m) =>
+        r.mixUp !== null && m.mixUp === r.mixUp
+          ? m.at > +r.finishedAt!
+          : about(m) === ends && wrongSince.includes(m) && m.at > +r.finishedAt!,
+      );
     const waiting =
       ends.some((e) => e.shownOn !== null) &&
       ends.every((e) => e.shownOn !== null || e.word === "alone") &&
@@ -233,7 +241,8 @@ export async function taughtSkills(
             e.waitsSince !== null &&
             (e.shownOn === null || wrongSince.some((m) => about(m).includes(e))),
         )
-        .map((e) => e.id),
+        .map((e) => e.id)
+        .concat(all.filter((r) => !r.open && r.finishedAt && finishedSince(r)).map((r) => r.id)),
       mixUps: all.flatMap((r) => (r.mixUp ? [r.mixUp] : [])),
       draft: status !== "approved",
     });
@@ -241,6 +250,6 @@ export async function taughtSkills(
   return out;
 }
 
-/** The journeys whose box may not say "shown without help, and now we wait" (see `doubted`). */
+/** The journeys whose box may not say that it was shown without help and leave it there. */
 export const doubtedJourneys = async (db: Db, childId: string, now?: Date) =>
   new Set((await taughtSkills(db, childId, null, true, now)).flatMap((t) => t.doubted));

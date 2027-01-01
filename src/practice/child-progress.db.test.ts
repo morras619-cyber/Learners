@@ -48,6 +48,7 @@ import { checkupAnswers } from "@/learning/engine/__fixtures__/journeys";
 import { todayInSA } from "@/lib/calendar";
 import { parentMonth, parentWeek } from "@/dashboard/parent-week";
 import { parentChildProgress } from "@/lib/mobile-parent";
+import { parentLearningInsights } from "@/lib/mobile-parent-insights";
 import { giveAccountConsent } from "@/lib/consent";
 import { createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
@@ -355,7 +356,7 @@ async function taughtJourney(
     where: { code: how.skill ?? "FUN7-RULE" },
   });
   const finishedAt = new Date(Date.now() - (how.daysAgo ?? 1) * day);
-  await db.skillJourney.create({
+  const journey = await db.skillJourney.create({
     data: {
       learnerProfileId: learnerId,
       skillId: skill.id,
@@ -373,6 +374,23 @@ async function taughtJourney(
       events: events as never,
       eventCount: events.length,
     },
+  });
+  // Its conclusions beside it, as the store keeps them (the parent's box reads these).
+  const { decisions } = replay(how.mixUp ?? null, rules, events).trace;
+  await db.learningDecision.createMany({
+    data: decisions.map((d, seq) => ({
+      journeyId: journey.id,
+      learnerProfileId: learnerId,
+      seq,
+      kind: d.kind.replaceAll("-", "_") as never,
+      day: d.day,
+      decidedOn: new Date(journey.startedOn.getTime() + d.day * day),
+      evidence: d.evidence,
+      independentOnly: true,
+      note: d.note,
+      rulesVersion: rules.version,
+      laterCheck: d.check?.number ?? null,
+    })),
   });
   return skill;
 }
@@ -564,13 +582,26 @@ describe("Lerato: one status for one skill, on every page", () => {
     const said = (Object.keys(words) as (keyof typeof words)[]).filter((g) =>
       details.includes(`>${words[g]}<`),
     );
-    const box = (language === "af" ? PARENT_WORDS_AF : PARENT_WORDS_EN).journey.waiting;
+    const boxSays = (shown: string, l: "en" | "af" = language) => {
+      const said = shown.replaceAll("&#x27;", "'");
+      const { waiting, finished } = (l === "af" ? PARENT_WORDS_AF : PARENT_WORDS_EN).journey;
+      if (said === waiting.status(name)) return "waits";
+      if (said === finished.remembered(name)) return "remembered";
+      return said === waiting.doubted(name) || said === finished.doubted(name)
+        ? "doubted"
+        : "other";
+    };
     const name = f.learner.nickname;
     const phone = await parentChildProgress(db, f.parentId, f.childId, o);
     const topicId = own!.topicId;
     const plan = (await brainStudyNeed(db, f.learner as never, [topicId], o)).get(topicId);
     const week = await parentWeek(db, f.parentId, f.childId, o);
     const month = await parentMonth(db, f.parentId, f.childId, o);
+    // The phone's own journeys (no route uses them yet, and only in English) say the same.
+    const insights = await parentLearningInsights(db, f.parentId, f.childId, o);
+    const phoneBoxes = insights!.journeys.map((j) => boxSays(j.view.status, "en")).sort();
+    const boxes = [...details.matchAll(/data-testid="journey-status">([^<]*)</g)];
+    expect(phoneBoxes).toEqual(boxes.map(([, said]) => boxSays(said)).sort());
     return {
       child: own?.state,
       overview: item(web.subjects as never),
@@ -579,7 +610,7 @@ describe("Lerato: one status for one skill, on every page", () => {
       planSaysHard: plan?.evidence === "difficult",
       // What the boxes of journeys that wait for their later check say, in the same words.
       boxes: [...details.matchAll(/data-testid="journey-status">([^<]*)</g)].map(([, said]) =>
-        said === box.status(name) ? "waits" : said === box.doubted(name) ? "doubted" : "other",
+        boxSays(said),
       ),
       later: web.subjects
         .flatMap((s) => s.items)
@@ -719,8 +750,33 @@ describe("Lerato: one status for one skill, on every page", () => {
     const ended = { right: true, skill: SKILL };
     await taughtJourney(f.childId, { ...ended, mixUp: MIX, daysAgo: 20 });
     await taughtJourney(f.childId, { ...ended, mixUp: OTHER, daysAgo: 3 });
-    expect(await everywhere(f, "en")).toMatchObject({ overview: "needs", details: ["needs"] });
+    expect(await everywhere(f, "en")).toMatchObject({
+      overview: "needs",
+      details: ["needs"],
+      // Only the one that went wrong since may no longer say "still there".
+      boxes: ["doubted", "remembered"],
+    });
   });
+
+  it.each(["en", "af"] as const)(
+    "finished and remembered, then forgotten: page and box both take it back (%s)",
+    async (language) => {
+      const f = await child(6, language);
+      await hard(f.childId, 60);
+      await taughtJourney(f.childId, { right: true, skill: SKILL, mixUp: MIX, daysAgo: 20 });
+      expect(await everywhere(f, language)).toMatchObject({
+        overview: "alone",
+        boxes: ["remembered"],
+      });
+      await hard(f.childId, 2);
+      expect(await everywhere(f, language)).toMatchObject({
+        overview: "needs",
+        details: ["needs"],
+        elsewhere: ["needs", "needs", "needs"],
+        boxes: ["doubted"],
+      });
+    },
+  );
 
   it("both mix-ups shown alone since their own last wrong answer: both wait", async () => {
     const f = await child(6);

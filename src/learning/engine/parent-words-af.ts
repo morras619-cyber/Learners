@@ -148,6 +148,9 @@ export const PARENT_WORDS_AF: ParentWords = {
         `${n} kan dit sonder hulp doen terwyl ${n} dit oefen. Ons weet nog nie of dit sonder oefening bly nie.`,
       lateCheckPassed: (n) =>
         `${n} het dit by 'n laat toets sonder hulp gedoen. Ons weet nog nie of dit bly nie.`,
+      doubted: (n) =>
+        `${n} het dit sonder hulp gedoen, maar 'n latere antwoord was nie reg nie. Dit is dus nie meer seker nie.`,
+      nextDoubted: "As dit moeilik bly, begin ons weer by wat gehelp het.",
       notEnoughRecent: "Ons weet nog nie: daar was nie genoeg onlangse oefening om te kan sê nie.",
       notYetConfirmed: (n) =>
         `${n} verbeter, maar ons weet nog nie of ${n} dit sonder hulp kan doen nie.`,
