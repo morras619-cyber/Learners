@@ -177,9 +177,10 @@ describe("what it says", () => {
    * rule or a child to improve these numbers.
    */
   it("how many of 25 such children it sees at all: the two wrong ways it mostly misses", () => {
-    const seen = (how: How) =>
-      SEEDS.filter((s) => runPilotB(child(how), s).days.some((d) => d.says.says === "still_hard"))
-        .length;
+    const seen = (how: How, usesHelp = "never") =>
+      SEEDS.filter((s) =>
+        runPilotB(child(how, { usesHelp }), s).days.some((d) => d.says.says === "still_hard"),
+      ).length;
     expect(Object.fromEntries(HOWS.map((how) => [how, seen(how)]))).toEqual({
       right: 0,
       "always-doubles": 0,
@@ -189,6 +190,9 @@ describe("what it says", () => {
       "does-not-know-the-word": 25,
       guess: 24,
     });
+    // With help after a wrong answer other questions are left for the later rounds.
+    expect(seen("always-doubles", "when-wrong")).toBe(6);
+    expect(seen("keeps-both-vowels", "when-wrong")).toBe(0);
   });
 });
 

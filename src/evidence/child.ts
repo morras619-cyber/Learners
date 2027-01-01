@@ -129,8 +129,10 @@ async function roundsOf(db: Db, learnerId: string) {
 }
 
 /**
- * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
- * "seen before" and the teaching of the same work are still read whole).
+ * `only`: these topics' answers, where a page needs no others. A practice question belongs to one
+ * topic, so its "seen before" and the teaching of the same work are still read whole. Not so for a
+ * check-up question first met under a skill of ANOTHER topic: then `seenBefore` stays false. Its
+ * `how` is right ("supported"): the Brain reads all check-ups. Ask for every topic where it matters.
  *
  * `until`: only what was finished by then, for looking back at a claim made at that moment. Help or
  * a lesson that was still open then has no time of its own; it was weighed when the claim was made.

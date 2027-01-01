@@ -15,10 +15,16 @@ Closing 1 has one effect besides the reason: a topic that was on the plan **only
 longer offered for that. Where the topic is hard for another reason it stays; the part that only the mix-up had added
 is then no longer among the parts the lesson is chosen from.
 
+**A limit of the reader.** Asked for some topics only, `evidenceOf` does not mark a check-up question as seen before when it
+was first met under a skill of another topic. The contract then says "teaching happened" where the table says "no". The
+answer is still read as "with help", so never as the child's own.
+
 ## Pilot B: what it showed
 
 - A child who never doubles, adds -s, does not know the word or guesses is seen as "still hard" in 24 or 25 of 25 runs. A
-  child who always doubles, or keeps both vowels, in **0 of 25** (no slips). A child who spells well is never called hard.
+  child who always doubles, or keeps both vowels, in **0 of 25**, if the child takes no help. With help after each wrong
+  answer: always doubles **6 of 25**, keeps both vowels still **0 of 25**. (No slips in any of these runs.) A child who
+  spells well is never called hard.
 - **Why the two are missed.** On AFRFAL-G3-T1-07-03 alone they are mostly under half right. But each round draws about two
   questions from each objective, and the existing rule wants the mistakes in several bad rounds of some size. Rounds
   WW, CC, WC, WW are not established; the same eight answers as WWC, WWWCC are. Over the whole skill such a child is right

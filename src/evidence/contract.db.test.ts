@@ -10,7 +10,12 @@ vi.mock("server-only", () => ({}));
 
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
-import { scriptedTestAnswer, startChosenTest, submitTestAnswer } from "@/exams/practice-test";
+import {
+  practiceTestReport,
+  scriptedTestAnswer,
+  startChosenTest,
+  submitTestAnswer,
+} from "@/exams/practice-test";
 import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
 import { itemParts } from "@/dashboard/parent-parts";
 import { helpTonight } from "@/exams/help-tonight";
@@ -266,6 +271,47 @@ it("a doubted question gives nobody a reason; its mark counts as before", async 
   const { counts, marks, progress } = known;
   expect(progress).toHaveLength(1);
   expect(unsure).toMatchObject({ counts, marks, progress });
+});
+
+it("the report of a practice test names no mix-up from a doubted question; its marks stay", async () => {
+  const f = await family();
+  await db.learnerProfile.update({ where: { id: f.childId }, data: { gradeNumber: 7 } });
+  const child = await getChild(db, f.parentId, f.childId);
+  // The same label on a question nobody doubts, and on a doubted one.
+  const ask = (authoredKey: string) =>
+    db.question.findFirstOrThrow({
+      where: { authoredKey },
+      include: { objective: { include: { topic: { include: { subject: true } } } } },
+    });
+  const [sure, unsure] = [await ask("NS-G7-T3-05-02-Q1"), await ask("NS-G7-T3-05-03-Q1")];
+  const { topic } = unsure.objective;
+  const drafts = { allowDraftContent: true };
+  const scope = { subjectCode: topic.subject.code, topicIds: [topic.id] };
+  const testId = (await startChosenTest(db, child, scope, drafts))!;
+  for (let index = 0; index < 60; index++) {
+    const answer = await scriptedTestAnswer(db, testId, index, index % 2 === 0);
+    if (!(await submitTestAnswer(db, f.childId, { testId, index, answer })).ok) break;
+    if ((await db.practiceTest.findUniqueOrThrow({ where: { id: testId } })).completedAt) break;
+  }
+  /** The report, as if every wrong answer had been given to this question. */
+  const report = async (q: typeof sure) => {
+    const { count } = await db.practiceTestAnswer.updateMany({
+      where: { practiceTestId: testId, isCorrect: false },
+      data: {
+        questionId: q.id,
+        shown: { prompt: "?", authoredKey: q.authoredKey },
+        misconceptionCode: LABEL,
+      },
+    });
+    expect(count).toBeGreaterThan(0);
+    const o = { ...drafts, language: "en" as const };
+    return (await practiceTestReport(db, f.parentId, f.childId, testId, o))!;
+  };
+  const [known, doubt] = [await report(sure), await report(unsure)];
+  expect(known.mixUps.length).toBeGreaterThan(0);
+  expect(doubt.mixUps).toEqual([]);
+  expect([doubt.test, doubt.corrected]).toEqual([known.test, []]);
+  expect(doubt.answers.map((a) => a.correct)).toEqual(known.answers.map((a) => a.correct));
 });
 
 it("a check-up question seen before counts for nothing, also not as teaching", async () => {
