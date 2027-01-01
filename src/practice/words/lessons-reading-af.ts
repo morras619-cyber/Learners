@@ -76,11 +76,7 @@ const person: WordLesson = {
   prompt: "Watter woord beskryf Musa die beste?",
   steps: [
     inTheText("Die storie wys hoe Musa is. Tik op wat hy doen.", [
-      card(
-        "Musa se vlieër sit vas in 'n boom.",
-        false,
-        "Dit gebeur met hom. Hy doen nog niks.",
-      ),
+      card("Musa se vlieër sit vas in 'n boom.", false, "Dit gebeur met hom. Hy doen nog niks."),
       card("Hy probeer met 'n stok, 'n tou en 'n leer.", true, "Hy doen dit. Hy hou nie op nie."),
       card("Teen donker sê hy: Môre probeer ek weer.", true, "Sy eie woorde wys dit ook."),
     ]),
