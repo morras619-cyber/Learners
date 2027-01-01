@@ -5,7 +5,7 @@
     "key": "grade6-decimals",
     "label": "Grade 6 decimal fractions, skill gaps only (DRAFT skills, for teacher review)",
     "grades": [6],
-    "poolVersion": "d2-pool-1"
+    "poolVersion": "d2-pool-4"
   },
   "curriculumVersion": "2026 ATP",
   "topicCode": "G6-T2-06",
@@ -66,12 +66,23 @@
   ],
   "forms": [
     {
-      "id": "dec-compare-pair",
+      "id": "dec-sign",
       "skill": "DEC6-COMPARE",
       "category": "conceptual",
       "objectiveCode": "G6-T2-06-02",
       "use": "practice",
-      "generator": "dec-compare-pair",
+      "generator": "dec-sign",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-signs-line",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "practice",
+      "generator": "dec-signs-line",
       "params": {
         "maxWhole": 5
       }
@@ -88,52 +99,78 @@
       }
     },
     {
-      "id": "dec-order",
+      "id": "dec-digit-place",
+      "skill": "DEC6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-06-03",
+      "use": "practice",
+      "generator": "dec-digit-place",
+      "params": {}
+    },
+    {
+      "id": "dec-four-in-order",
       "skill": "DEC6-COMPARE",
       "category": "procedural",
       "objectiveCode": "G6-T2-06-02",
       "use": "practice",
-      "generator": "dec-order",
+      "generator": "dec-four-in-order",
       "params": {
         "maxWhole": 5
       }
     },
     {
-      "id": "dec-compare-story",
+      "id": "dec-pair-story",
       "skill": "DEC6-COMPARE",
       "category": "application",
       "objectiveCode": "G6-T2-06-06",
       "use": "practice",
-      "generator": "dec-compare-story",
+      "generator": "dec-pair-story",
+      "params": {
+        "maxWhole": 5,
+        "sameTenths": 0.3,
+        "zeroAtEnd": 0.2
+      }
+    },
+    {
+      "id": "dec-further-story",
+      "skill": "DEC6-COMPARE",
+      "category": "application",
+      "objectiveCode": "G6-T2-06-06",
+      "use": "practice",
+      "generator": "dec-further-story",
+      "params": {
+        "maxWhole": 3
+      }
+    },
+    {
+      "id": "dec-right-less",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "recheck",
+      "generator": "dec-right-less",
       "params": {
         "maxWhole": 5
       }
     },
     {
-      "id": "dec-grid-decimal",
-      "skill": "DEC6-COMPARE",
-      "category": "conceptual",
-      "objectiveCode": "G6-T2-06-03",
-      "use": "recheck",
-      "generator": "dec-grid-decimal",
-      "params": {}
-    },
-    {
-      "id": "dec-digit-value",
-      "skill": "DEC6-COMPARE",
-      "category": "procedural",
-      "objectiveCode": "G6-T2-06-03",
-      "use": "recheck",
-      "generator": "dec-digit-value",
-      "params": {}
-    },
-    {
-      "id": "dec-between",
+      "id": "dec-right-more",
       "skill": "DEC6-COMPARE",
       "category": "conceptual",
       "objectiveCode": "G6-T2-06-02",
       "use": "recheck",
-      "generator": "dec-between",
+      "generator": "dec-right-more",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-right-two",
+      "skill": "DEC6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "recheck",
+      "generator": "dec-right-two",
       "params": {
         "maxWhole": 5
       }
@@ -486,5 +523,18 @@
       ]
     }
   ],
-  "teacherReview": []
+  "teacherReview": [
+    "What changed on 1 January 2027 (#6), and why. In simulation the check-up called made-up children strong who could not compare decimals, and they passed the check a week later. Six kinds are no longer asked (dec-compare-pair, dec-order, dec-compare-story, dec-grid-decimal, dec-digit-value as a later check, dec-between). Practice has dec-sign ('0,5 □ 0,50: <, = or >?'), dec-signs-line, dec-four-in-order, dec-digit-place (the old digit-value question) and two stories; later checks have dec-right-less, dec-right-more and dec-right-two. Basis: 2023/24 ATP Grade 6 p.2, 'Compare and order decimal fractions to at least two decimal places', 'Place value of digits to at least two decimal places' and 'Solve problems in context involving decimal fractions' (the same words in CAPS IP 2011 p.252). Simulated children only: is this right for real children?",
+    "Slips. 200 made-up children who compare rightly, but let 1 comparison in 20 (1 in 10; 15 in 100) go wrong. 'Show what you learnt' passed: 92% (76%; 57%), with the old questions 97% (87%; 71%). The check a week later: 97% (91%; 81%), old 99% (94%; 89%). Called strong at the end, from answers outside stories: 95% (73%; 43%), old 98% (83%; 64%). The new questions ask for two comparisons where the old later checks asked for one, or for none. Is that price fair?",
+    "How the later check works. There are three sorts of pair that go wrong: 0,5 and 0,50; 0,5 and 0,45; 0,5 and 0,57. Each later question is about two of the three sorts, so a child who is always wrong about one sort is wrong in two questions of three. Is a pair of another sort missing, such as 0,5 and 0,05?",
+    "Two limits of 'Show what you learnt' and the later check. 1. A child who only uses the rule 'it is right when both numbers start the same' (0,5 and 0,57; not 0,5 and 0,45) passes both every time in simulation (100 of 100) without comparing. 2. A child who thinks 0,3 is more than 0,45, but is right about numbers that start the same, also passes both: no question there has such a pair. Only the stories have one. A fourth sort of pair in dec-sign (practice: 0,3 and 0,45, 1 pair in 4) was tried and taken out again, because it did not help: in simulation such a child was still called strong at the end, 33 of 40 with all answers counted and 40 of 40 from answers outside stories. For the maths teacher: should a later-check kind hold such a pair? How often do you see these two?",
+    "Reading load. 'Which is right?' has two short lines and four short choices that are always the same. dec-four-in-order has four lists of the same four numbers; dec-signs-line has four lines with the same three numbers. Too much for Grade 6? Is a line with two different signs (0,50 = 0,5 < 0,57) clear?",
+    "Two of the three later questions look alike on purpose (0,5 = 0,50 beside 0,57 > 0,5 or 0,45 > 0,5), so that the look gives nothing away. In one of them the answer is always 'Both'. Acceptable?",
+    "Fairness. A child who compares 0,5 and 0,45 well but believes 0,50 is more than 0,5 does not pass the later check. Neither the ATP nor CAPS says in words that a zero at the end changes nothing; lesson B teaches 0,5 = 0,50, lesson A does not say it. Fair in Grade 6, or too strict?",
+    "Asked but not taught in this skill's lessons: the signs <, = and > between decimals (the lessons say bigger and smaller; CAPS p.216 has the signs for whole numbers), two signs in one line, putting more than two decimals in order, and the value of one digit as 0,4 or 0,04. 0,5 = 0,50 and pairs with the same tenths (0,7 and 0,72) are in lesson B only. Must the lessons say more first?",
+    "Neither later check nor practice asks 0,5 beside 0,05 any more. Place value is asked in practice only (dec-hundredths and dec-digit-place). Is that enough?",
+    "The parents' sentence 'More digits after the comma does not mean bigger' fits one of the mistakes only. It does not help a child who looks only at the tenths, or who thinks 0,50 is more than 0,5. Not changed here: what should it say?",
+    "dec-pair-story pairs: 30% the same tenths (1,4 and 1,42), 20% a zero at the end (1,50 and 1,6), and over all pairs the longer number is bigger half the time. dec-further-story: jumps of 1 to 3 metres. Sensible?",
+    "First-language Afrikaans reader: 'Watter een is reg?' with 'Net die eerste', 'Net die tweede', 'Albei', 'Nie een nie'; '0,57 is groter as 0,5.'; 'Watter reël is reg?'; '<, = of >?'; 'Verspring', 'Wie spring verder as Thandi?', 'Niemand', 'Net Thandi'; 'Kyk na een reël op 'n slag'. Natural for Grade 6?"
+  ]
 }

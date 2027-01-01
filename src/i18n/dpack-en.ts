@@ -28,11 +28,30 @@ export const dpackEn = {
       `${p}'s bottle holds ${a} litres of water. ${q}'s bottle holds ${b} litres. Whose bottle holds more?`,
     tenthsToHundredths: (t: S) => `How many hundredths are the same as ${t} tenths?`,
     hundredthsToTenths: (h: S) => `How many tenths are the same as ${h} hundredths?`,
+    whichSign: (a: S, b: S) => `${a} □ ${b}\n<, = or >?`,
+    whichLine: "Which line is right?",
+    whichRight: "Which is right?",
+    said: {
+      "<": (a: S, b: S) => `${a} is smaller than ${b}.`,
+      "=": (a: S, b: S) => `${a} is the same as ${b}.`,
+      ">": (a: S, b: S) => `${a} is bigger than ${b}.`,
+    },
+    onlyFirst: "Only the first",
+    onlySecond: "Only the second",
+    both: "Both",
+    neither: "Neither",
+    jumps: (p: S, a: S, q: S, b: S, r: S, c: S) =>
+      `Long jump: ${p} jumps ${a} m, ${q} jumps ${b} m and ${r} jumps ${c} m. Who jumps further than ${p}?`,
+    nobody: "Nobody",
+    only: (p: S) => `Only ${p}`,
+    bothOf: (p: S, q: S) => `${p} and ${q}`,
     fractionShaded: "The whole grid is 1. What fraction of the grid is shaded?",
   },
   hint: {
     compare:
       "If the ones are the same, write both numbers with two decimal places. Then compare the hundredths.",
+    compareAll: "Write all the numbers with two decimal places. Then compare them place by place.",
+    compareEach: "Look at one line at a time. Write both numbers with two decimal places.",
     hundredths: "Each tenth is 10 hundredths.",
     shaded: "Count the shaded columns (tenths), then the single squares (hundredths).",
     digit: "Look at the place of the digit: ones, tenths or hundredths.",
@@ -50,6 +69,11 @@ export const dpackEn = {
     between: (a: S, lo: S, hi: S) => `${a} is more than ${lo} and less than ${hi}.`,
     story: (a2: S, b2: S, who: S) =>
       `Write both with two decimal places: ${a2} and ${b2}. ${who}'s is more.`,
+    sign: (e: S) => `Write both with two decimal places: ${e}.`,
+    whichRight: (both: S, answer: S) => `Write them with two decimal places: ${both}. ${answer}.`,
+    line: (e: S) => `Write them all with two decimal places: ${e}.`,
+    jumps: (p: S, a2: S, q: S, b: S, r: S, c: S, who: S) =>
+      `${p} jumps ${a2} m. Compare ${q}'s ${b} m and ${r}'s ${c} m with that. Further: ${who}.`,
     tenths: (t: S, h: S) => `Each tenth is 10 hundredths, so ${t} tenths are ${h} hundredths.`,
     hundredthsToTenths: (h: S, t: S) =>
       `10 hundredths make 1 tenth, so ${h} hundredths are ${t} tenths.`,
