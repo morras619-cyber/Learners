@@ -15,7 +15,7 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       card("water, sugar, colour and gas", true, "Yes. Different sorts together: mixed."),
       card("only one sort of thing", false, "Look round again. What makes it sweet? What fizzes?"),
     ]),
-    tryOut("Now you dive into a jar with nothing but clean water. And now?", [
+    tryOut("Now you dive into a jar with nothing but pure water. And now?", [
       card("one sort, everywhere", true, "Yes. There is nothing mixed in here."),
       card("lots of sorts", false, "Everything round you is water. What else is there?"),
     ]),
@@ -46,23 +46,27 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       card("a new gas bottle", true, "Yes. It stands still, but you can still cook with it."),
       card("a heap of ash", false, "That is an empty money box. It has already burnt."),
     ]),
-    tryOut("The gas bottle feels light and the flame goes out. What happened?", [
+    tryOut("A grown-up cooks with it every day. Then the flame goes out. What happened?", [
       card("It was all spent", true, "Yes. What was saved up has been used."),
-      card("It went to sleep", false, "Shake it: nothing is left. Where did it go?"),
+      card("It went to sleep", false, "There is nothing left in it. Where did it go?"),
     ]),
     tell("Now find the money box in your question. Is it full, and what can it pay for?"),
   ],
   "Blow up a balloon and let it go without tying it. What does it do?": [
     tell(
-      "Another way: you stand on a skateboard with a heavy bag of sand.",
+      "Another way: imagine that you float in space with a heavy bag in your arms.",
       "Nothing round you to hold on to.",
     ),
     tryOut("You throw the bag away from you, hard. What do you do?", [
-      card("I roll the other way", true, "Yes. You push the bag, and the bag pushes you."),
-      card("I roll after the bag", false, "Feel it: the throw pushes you back, not along."),
+      card("I drift the other way", true, "Yes. You push the bag, and the bag pushes you."),
+      card("I drift after the bag", false, "Feel it: the throw pushes you back, not along."),
     ]),
-    tryOut("You do the same on the Moon, where there is no air. Does it still work?", [
-      card("Yes, the bag is enough", true, "Yes. You need something to throw, and no air."),
+    tryOut("There is no air up there. Does it still work?", [
+      card(
+        "Yes, the bag is enough",
+        true,
+        "Yes. You need something to throw. You do not need air.",
+      ),
       card("No, I need some wind", false, "You did not use wind. What did you push?"),
     ]),
     tell("Now your question. What is thrown out, and which way does the rest go?"),
@@ -89,9 +93,9 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       "under the sink: things like soap → box 2, bases",
       "what is like neither → box 3, neutral",
     ),
-    tryOut("You find a bottle of dishwashing liquid. Which box?", [
-      card("the one with soap", true, "Yes. It is made to take off grease: a base."),
-      card("the one with lemon", false, "A picture of a lemon does not count. What is it for?"),
+    tryOut("Long ago, people scrubbed pots with wood ash. Which box?", [
+      card("the one with soap", true, "Yes. Ash in water is a base, like soap."),
+      card("the one with lemon", false, "Ash is not sour food. What did they use it for?"),
     ]),
     tryOut("You find a naartjie. It is sweet, but a little sharp as well. Which box?", [
       card("the one with lemon", true, "Yes. It is family of the lemon, sweet or not."),
@@ -143,7 +147,11 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
         card("It fell in from above", false, "The lid was on. What was in the kettle each day?"),
       ]),
       tryOut("Could you have caught that white stuff with a net beforehand?", [
-        card("No, it slips through", true, "Yes. Dissolved bits are smaller than any hole."),
+        card(
+          "No, it slips through",
+          true,
+          "Yes. Dissolved bits are smaller than the holes in a net.",
+        ),
         card("Yes, with a clean net", false, "You could not even see it. How big are the holes?"),
       ]),
       tell("Now your question. Who flies away, who stays, and who slips through the holes?"),
@@ -237,9 +245,13 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       card("It goes into the thing", true, "Yes. So the thing itself gets warm."),
       card("It goes back to the Sun", false, "Then it would have jumped back. Did it?"),
     ]),
-    tryOut("You hold your hand near a mirror in the sun. Where does the ball go?", [
-      card("off the mirror, to me", true, "Yes. You feel the heat, and the mirror takes little."),
-      card("deep into the mirror", false, "A mirror is a hard wall. What does a ball do there?"),
+    tryOut("A silver kettle stands in the sun. Where does the ball go?", [
+      card(
+        "off the kettle, away",
+        true,
+        "Yes. The heat goes back, and the kettle takes in little.",
+      ),
+      card("deep into the kettle", false, "Silver is a hard wall. What does a ball do there?"),
     ]),
     tell("Now throw the ball in your question. Does it stick, or does it jump back?"),
   ],
@@ -248,8 +260,9 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       "Another way: be a guard at a door. You let animals in with two questions.",
       "1  Do your legs bend at a joint, like a knee?",
       "2  Is there armour round your body?",
-      "two times yes → arthropods: this way, please",
-      "soft body, no such legs → molluscs: the other door",
+      "two times yes → arthropods",
+      "soft body, no jointed legs, often a shell → molluscs",
+      "worms → yet another door",
     ),
     tryOut("A cricket hops up. What does it say to your two questions?", [
       card("yes and yes", true, "Yes. Its knees bend, and it crunches: armour."),

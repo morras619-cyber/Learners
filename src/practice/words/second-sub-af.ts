@@ -15,7 +15,7 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       card("water, suiker, kleur en gas", true, "Ja. Verskillende soorte saam: gemeng."),
       card("net een soort ding", false, "Kyk weer rond. Wat maak dit soet? Wat bruis?"),
     ]),
-    tryOut("Nou duik jy in 'n fles met niks anders as skoon water nie. En nou?", [
+    tryOut("Nou duik jy in 'n fles met niks anders as suiwer water nie. En nou?", [
       card("een soort, oral", true, "Ja. Hier is niks gemeng nie."),
       card("baie soorte", false, "Alles om jou is water. Wat is daar nog?"),
     ]),
@@ -54,23 +54,31 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       card("'n nuwe gasbottel", true, "Ja. Dit staan stil, maar jy kan nog daarmee kook."),
       card("'n hopie as", false, "Dit is 'n leë spaarbussie. Dit het klaar gebrand."),
     ]),
-    tryOut("Die gasbottel voel lig en die vlam gaan dood. Wat het gebeur?", [
+    tryOut("'n Grootmens kook elke dag daarmee. Dan gaan die vlam dood. Wat het gebeur?", [
       card("Alles is uitgegee", true, "Ja. Wat gespaar was, is gebruik."),
-      card("Dit het gaan slaap", false, "Skud dit: daar is niks oor nie. Waarheen is dit?"),
+      card("Dit het gaan slaap", false, "Daar is niks meer in nie. Waarheen is dit?"),
     ]),
     tell("Nou soek jy die spaarbussie in jou vraag. Is dit vol, en waarvoor kan dit betaal?"),
   ],
   "Blaas 'n ballon op en los dit sonder om dit toe te knoop. Wat doen dit?": [
     tell(
-      "Nog 'n manier: jy staan op 'n skaatsplank met 'n swaar sak sand.",
+      "Nog 'n manier: verbeel jou jy sweef in die ruimte met 'n swaar sak in jou arms.",
       "Niks om jou om aan vas te hou nie.",
     ),
     tryOut("Jy gooi die sak hard van jou af weg. Wat doen jy?", [
-      card("Ek rol die ander kant toe", true, "Ja. Jy stoot die sak, en die sak stoot jou."),
-      card("Ek rol agter die sak aan", false, "Voel dit: die gooi stoot jou terug, nie saam nie."),
+      card("Ek sweef die ander kant toe", true, "Ja. Jy stoot die sak, en die sak stoot jou."),
+      card(
+        "Ek sweef agter die sak aan",
+        false,
+        "Voel dit: die gooi stoot jou terug, nie saam nie.",
+      ),
     ]),
-    tryOut("Jy doen dit op die Maan, waar daar geen lug is nie. Werk dit nog?", [
-      card("Ja, die sak is genoeg", true, "Ja. Jy het iets nodig om te gooi, en geen lug nie."),
+    tryOut("Daar bo is geen lug nie. Werk dit nog?", [
+      card(
+        "Ja, die sak is genoeg",
+        true,
+        "Ja. Jy het iets nodig om te gooi. Jy het nie lug nodig nie.",
+      ),
       card("Nee, daar moet wind wees", false, "Jy het nie wind gebruik nie. Wat het jy gestoot?"),
     ]),
     tell("Nou jou vraag. Wat word uitgegooi, en watter kant toe gaan die res?"),
@@ -97,9 +105,13 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       "onder die wasbak: goed soos seep → boks 2, basisse",
       "wat soos geen van die twee is nie → boks 3, neutraal",
     ),
-    tryOut("Jy kry 'n bottel skottelgoedwasmiddel. Watter boks?", [
-      card("die een met seep", true, "Ja. Dit is gemaak om vet af te haal: 'n basis."),
-      card("die een met suurlemoen", false, "'n Prentjie van 'n vrug tel nie. Waarvoor is dit?"),
+    tryOut("Lank gelede het mense potte met houtas geskrop. Watter boks?", [
+      card("die een met seep", true, "Ja. As in water is 'n basis, soos seep."),
+      card(
+        "die een met suurlemoen",
+        false,
+        "As is nie suur kos nie. Waarvoor het hulle dit gebruik?",
+      ),
     ]),
     tryOut("Jy kry 'n nartjie. Dit is soet, maar ook so 'n bietjie skerp. Watter boks?", [
       card("die een met suurlemoen", true, "Ja. Dit is familie van die suurlemoen, soet of nie."),
@@ -154,7 +166,11 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       card("Dit het van bo ingeval", false, "Die deksel was op. Wat was elke dag in die ketel?"),
     ]),
     tryOut("Kon jy daardie wit goed vooraf met 'n net vang?", [
-      card("Nee, dit glip deur", true, "Ja. Opgeloste stukkies is kleiner as enige gaatjie."),
+      card(
+        "Nee, dit glip deur",
+        true,
+        "Ja. Opgeloste stukkies is kleiner as die gaatjies in 'n net.",
+      ),
       card(
         "Ja, met 'n skoon net",
         false,
@@ -256,9 +272,13 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       card("Dit gaan in die ding in", true, "Ja. Die ding self word dus warm."),
       card("Dit gaan terug na die Son", false, "Dan sou dit teruggespring het. Het dit?"),
     ]),
-    tryOut("Jy hou jou hand naby 'n spieël in die son. Waarheen gaan die bal?", [
-      card("van die spieël na my toe", true, "Ja. Jy voel die hitte. Die spieël vat min daarvan."),
-      card("diep in die spieël in", false, "'n Spieël is 'n harde muur. Wat doen 'n bal daar?"),
+    tryOut("'n Silwer ketel staan in die son. Waarheen gaan die bal?", [
+      card(
+        "van die ketel af weg",
+        true,
+        "Ja. Die hitte gaan terug, en die ketel neem min daarvan in.",
+      ),
+      card("diep in die ketel in", false, "Silwer is 'n harde muur. Wat doen 'n bal daar?"),
     ]),
     tell("Nou gooi jy die bal in jou vraag. Sit dit vas, of spring dit terug?"),
   ],
@@ -267,8 +287,9 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       "Nog 'n manier: wees 'n wag by 'n deur. Jy laat diere in met twee vrae.",
       "1  Buig jou pote by 'n gewrig, soos 'n knie?",
       "2  Het jou lyf 'n harnas om?",
-      "twee keer ja → Arthropoda: hierdie kant toe",
-      "sagte lyf, nie sulke pote nie → Mollusca: ander deur",
+      "twee keer ja → Arthropoda",
+      "sagte lyf, nie gewrigpote nie, dikwels 'n skulp → Mollusca",
+      "wurms → nog 'n ander deur",
     ),
     tryOut("'n Kriek kom aangespring. Wat antwoord hy op jou twee vrae?", [
       card("ja en ja", true, "Ja. Sy knieë buig, en hy kraak: 'n harnas."),

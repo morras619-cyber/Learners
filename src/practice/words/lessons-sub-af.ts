@@ -39,19 +39,19 @@ const geld: WordLesson[] = [
     ],
     another: [
       tell(
-        "Nog 'n manier: die rivier kom af. Julle het een klein bootjie.",
-        "eerste in die boot → behoeftes",
+        "Nog 'n manier: jy pak vir 'n winterkamp. Jy het een klein sakkie.",
+        "eerste in die sak → behoeftes",
         "bly agter → begeertes",
       ),
       tryOut("Daar is plek vir nog een ding. Wat gaan saam?", [
-        card("die baba se melk", true, "Ja. Die baba kan nie daarvoor wag nie."),
+        card("'n warm trui", true, "Ja. Die nag is koud. Jy kan nie daarsonder nie."),
         card("die luidspreker", false, "Niemand kry swaar sonder musiek vir 'n rukkie nie."),
       ]),
-      tryOut("Die boot is te swaar. Wat moet eerste uit?", [
-        card("die boks speelgoed", true, "Ja. Jy sal daarna verlang, maar jy is veilig."),
-        card("die komberse", false, "Die nag is koud. Waarsonder kan almal klaarkom?"),
+      tryOut("Die sak is te swaar. Wat moet eerste uit?", [
+        card("die boks speelgoed", true, "Ja. Jy sal daarna verlang, maar jy kom klaar."),
+        card("die kos", false, "Jy sal honger word. Waarsonder kan jy klaarkom?"),
       ]),
-      tell("Nou pak jy die dinge in jou vraag in die boot. Wat gaan eerste in?"),
+      tell("Nou pak jy die dinge in jou vraag in. Wat gaan eerste in?"),
     ],
   },
   {
@@ -61,11 +61,11 @@ const geld: WordLesson[] = [
     steps: [
       tell(
         "Volg 'n ding terug tot waar dit begin het. Het iemand dit langs die pad verander?",
-        "net so uit die aarde, 'n plaas of die see → rou (primêr)",
+        "uit die aarde, 'n plaas of die see → grondstof (primêr)",
         "in iets nuuts verwerk → vervaardig (sekondêr)",
       ),
       tryOut("'n Pottebakker grawe klei uit die rivierwal. Is daar al iets verander?", [
-        card("Nee, dis nog net so", true, "Ja. Dit is net uitgegrawe. Dit is nog rou."),
+        card("Nee, dis nog net so", true, "Ja. Dit is net uitgegrawe. Dit is nog 'n grondstof."),
         card("Ja, dis iets nuuts", false, "As jy grawe, maak jy nog niks nuuts nie. Kyk weer."),
       ]),
       inOrder("Sit die pot se reis in volgorde.", [
@@ -124,8 +124,9 @@ const geld: WordLesson[] = [
         card("die pomp", false, "Die pomp behoort aan die winkel. Dit is 'n bate."),
       ]),
       tell(
-        "Sit die twee saam: besit, min skuld. Meer skuld laat minder oor.",
-        "besit R3 000, skuld R500 → R2 500 bly oor",
+        "Sit nou twee saam. Wat jy skuld, gaan af van wat jy besit.",
+        "besit R3 000, skuld R500 → netto verdienste R2 500",
+        "meer gaan uit as wat inkom → 'n verlies",
       ),
       tell("Nou jou vraag. Beweeg geld in of uit, of word iets besit of geskuld?"),
     ],
@@ -158,20 +159,20 @@ const plekke: WordLesson[] = [
   {
     kind: "sub-farm-kind",
     band: "4-7",
-    prompt: "Gogo het twee bokke en mnr. Botha het 'n melkery. Waarvoor is elke plaas?",
+    prompt: "Plaas A het twee bokke en Plaas B het 'n melkery. Waarvoor is elke plaas?",
     steps: [
       tell(
         "Moenie na die dier of die plant kyk nie. Vra wie die meeste kos kry.",
         "meestal die gesin → bestaansboerdery",
         "meestal mense wat koop → kommersiële boerdery",
       ),
-      tryOut("Gogo melk haar bokke. Haar kleinkinders drink die melk. Wie kry die kos?", [
+      tryOut("Plaas A: die gesin drink die melk van hul eie bokke. Wie kry die kos?", [
         card("die gesin", true, "Ja. Dit is dus bestaansboerdery."),
         card("mense wat koop", false, "Niemand betaal vir hierdie melk nie. Wie drink dit?"),
       ]),
-      tryOut("'n Vragmotor kom haal elke oggend mnr. Botha se melk. Wie kry dit?", [
+      tryOut("Plaas B: 'n vragmotor kom haal elke oggend die melk. Wie kry dit?", [
         card("mense wat koop", true, "Ja. Dit is dus kommersiële boerdery."),
-        card("net sy gesin", false, "Een gesin kan nie 'n vragmotor vol melk drink nie."),
+        card("net een gesin", false, "Een gesin kan nie 'n vragmotor vol melk drink nie."),
       ]),
       tell(
         "Grootte is ook 'n leidraad. Wie baie verkoop, het groot lande en masjiene nodig.",
@@ -199,26 +200,26 @@ const plekke: WordLesson[] = [
   {
     kind: "sub-before-after",
     band: "4-7",
-    prompt: "'n Heuwel se hang gly af: wat was voor dit, en wat het daarna gekom?",
+    prompt: "'n Heuwel se hang gly af: wat was vooraf, en wat het daarna gekom?",
     steps: [
       tell(
-        "Teken die ramp in die middel van 'n lyn. Vra dan: voor dit, of daarna?",
+        "Teken die ramp in die middel van 'n lyn. Vra dan: vooraf, of daarna?",
         "oorsaak → die hang gly af → gevolg",
       ),
       tryOut("Die grond was nat en swaar ná tien dae se reën. Waar op die lyn?", [
-        card("voor dit", true, "Ja. Dit het gehelp dat die hang afgly: 'n oorsaak."),
+        card("vooraf", true, "Ja. Dit het gehelp dat die hang afgly: 'n oorsaak."),
         card("daarna", false, "Eers was die grond nat. Wat het toe gebeur?"),
       ]),
       tryOut("Niemand kan meer by die kliniek uitkom nie. Waar op die lyn?", [
         card("daarna", true, "Ja. Dit het daaruit gekom: 'n gevolg."),
-        card("voor dit", false, "Het die hang oor die kliniek afgegly? Draai dit om."),
+        card("vooraf", false, "Het die hang oor die kliniek afgegly? Draai dit om."),
       ]),
       tryOut("In 'n droë jaar plant mense bome teen die hang. Wat doen hulle?", [
         card("hulle maak gereed", true, "Ja. Voorbereiding kom vooraf. Dan is die skade kleiner."),
         card("hulle help agterna", false, "Niks het nog gegly nie. Kyk wanneer hulle plant."),
       ]),
       tell("Ná 'n ramp reageer mense: hulle help dadelik, en dan bou hulle weer op."),
-      tell("Nou jou vraag. Sit elke antwoord op die lyn: voor dit, of daarna?"),
+      tell("Nou jou vraag. Sit elke antwoord op die lyn: vooraf, of daarna?"),
     ],
     another: [
       tell(
@@ -245,8 +246,8 @@ const plekke: WordLesson[] = [
     steps: [
       tell(
         "Twee lyne het die getal 0. Jy tel van hulle af weg.",
-        "ewenaar: tel op (N) of af (S)",
-        "Greenwich: tel regs (O) of links (W)",
+        "van die ewenaar: op (N) of af (S) → breedtegraad",
+        "van Greenwich: regs (O) of links (W) → lengtegraad",
       ),
       tryOut("Kyk na die eerste deel: 20° N. Watter kant toe van die ewenaar af?", [
         card("boontoe", true, "Ja. N is noord, na die bokant van die kaart."),
@@ -269,9 +270,9 @@ const plekke: WordLesson[] = [
         "Nog 'n manier: staan waar die twee lyne kruis, in die see langs Afrika.",
         "hier staan jy: 0°, 0°",
       ),
-      tryOut("Jy vaar na Brasilië, by 10° S, 40° W. Hoe gaan jy?", [
+      tryOut("Jy vaar na Brasilië, by 10° S, 36° W. Hoe gaan jy?", [
         card("af en na links", true, "Ja. Suid is af, wes is links."),
-        card("op en na regs", false, "So kom jy in Asië uit. Lees weer die letters."),
+        card("op en na regs", false, "So kom jy in Afrika uit. Lees weer die letters."),
       ]),
       tryOut("Een skip is by 15° O, 'n ander by 60° O. Watter een het verder gevaar?", [
         card("die een by 60°", true, "Ja. 'n Groter getal is verder van die lyn af."),
@@ -337,8 +338,8 @@ const plekke: WordLesson[] = [
       tell(
         "Lees eers die naam en die kante. Wat is getel?",
         "naam: besoekers aan die museum",
-        "onder: die maande",
-        "aan die kant: hoeveel",
+        "aan die kant: die maande",
+        "lengte van die staaf: hoeveel",
       ),
       see(
         ["Maart  ■■  20", "April  ■■■■■■  60", "Mei    ■■■  30"],
@@ -360,7 +361,7 @@ const plekke: WordLesson[] = [
         "Ander grafieke werk ook so.",
         "'n lyn wat vinnig styg → baie kom by in 'n kort tyd",
         "'n sny van 'n sirkel → 'n deel van alles",
-        "klimaatgrafiek: stawe vir reën, 'n lyn vir hitte",
+        "klimaatgrafiek: stawe vir reën, 'n lyn vir temperatuur",
       ),
       tell("Nou jou vraag. Wat is getel, en wat sien jy?"),
     ],
@@ -368,16 +369,24 @@ const plekke: WordLesson[] = [
       tell(
         "Nog 'n manier: vertel die grafiek as 'n storie, van links na regs.",
         "water in die tenk",
-        "Ma 50 l    Di 45 l    Wo 10 l",
+        "Ma 50 liter   Di 45 liter   Wo 10 liter",
       ),
-      see(["Ma 50 l    Di 45 l    Wo 10 l"], "Wat is die storie van Dinsdag tot Woensdag?", [
-        card("Baie water is gebruik", true, "Ja. Dit het in een dag met 35 liter gesak."),
-        card("Dit het hard gereën", false, "Dan sou daar meer in die tenk wees. Is daar?"),
-      ]),
-      see(["Ma 50 l    Di 45 l    Wo 10 l"], "Kea sê: 'Woensdag was dit leeg.' Is dit so?", [
-        card("Nee, daar was nog 10 liter", true, "Ja. Sê net wat die grafiek wys."),
-        card("Ja, dit is die minste", false, "Die minste is nie niks nie. Lees die getal."),
-      ]),
+      see(
+        ["Ma 50 liter   Di 45 liter   Wo 10 liter"],
+        "Wat is die storie van Dinsdag tot Woensdag?",
+        [
+          card("Baie water is uit die tenk", true, "Ja. Dit het in een dag met 35 liter gesak."),
+          card("Dit het hard gereën", false, "Dan sou daar meer in die tenk wees. Is daar?"),
+        ],
+      ),
+      see(
+        ["Ma 50 liter   Di 45 liter   Wo 10 liter"],
+        "Kea sê: 'Woensdag was dit leeg.' Is dit so?",
+        [
+          card("Nee, daar was nog 10 liter", true, "Ja. Sê net wat die grafiek wys."),
+          card("Ja, dit is die minste", false, "Die minste is nie niks nie. Lees die getal."),
+        ],
+      ),
       tell("Nou vertel jy die storie van jou grafiek. Watter antwoord pas daarby?"),
     ],
   },
@@ -408,7 +417,7 @@ const plekke: WordLesson[] = [
     ],
     another: [
       tell(
-        "Nog 'n manier: teken 'n blok vir elke hektaar en 'n kol vir elke skaap.",
+        "Nog 'n manier: twee plasies met ses skape elk. 'n Blok is 'n hektaar, 'n kol is 'n skaap.",
         "A   |..|..|..|",
         "B   |......|",
       ),
@@ -455,8 +464,10 @@ const plekke: WordLesson[] = [
     another: [
       tell(
         "Nog 'n manier: frommel 'n vel papier op en maak dit half oop. Dit is jou berge.",
-        "die punte → hoë grond",
-        "die voue → riviere",
+        "waar 'n vou hoog bo begin → bron",
+        "'n klein vou wat by 'n grote aansluit → sytak",
+        "waar die groot vou eindig → monding",
+        "al die papier wat daarin drup → opvanggebied",
       ),
       tryOut("Jy drup water daarop. Waar kom die water bymekaar?", [
         card("in die voue", true, "Ja. Elke vou vang die water van sy eie kante op."),
@@ -481,11 +492,11 @@ const verlede: WordLesson[] = [
         "Werk soos 'n speurder. Sê eers wat jy sien, en dan eers wat dit beteken.",
         "Ek sien ... → dus weet ek ... → maar ek weet nie ...",
       ),
-      see(["BIOSKOOP   1962   Sitplek 14   20 sent"], "Wat sien jy op die kaartjie self?", [
+      see(["BIOSKOOP BOKDORP   1962   Sitplek 14   20 sent"], "Wat sien jy op die kaartjie self?", [
         card("wat 'n sitplek gekos het", true, "Ja. 20 sent. Dit staan daar gedruk."),
         card("of die film goed was", false, "Kyk op die kaartjie. Staan dit daar?"),
       ]),
-      see(["BIOSKOOP   1962   Sitplek 14   20 sent"], "Wat weet jy dus van die dorp?", [
+      see(["BIOSKOOP BOKDORP   1962   Sitplek 14   20 sent"], "Wat weet jy dus van Bokdorp?", [
         card("Daar was 'n bioskoop in 1962", true, "Ja. Jy kry dit uit wat jy sien."),
         card("Almal het elke week gegaan", false, "Een kaartjie kan jou nie van almal vertel nie."),
       ]),
@@ -501,7 +512,11 @@ const verlede: WordLesson[] = [
         "'n kosblik, 'n pen, 'n buskaartjie",
       ),
       tryOut("Wat kan daardie mens van ons sê?", [
-        card("Party kinders het bus gery", true, "Ja. Die buskaartjie wys dit."),
+        card(
+          "Dié kind het seker bus gery",
+          true,
+          "Ja. Die buskaartjie wys daarop, vir hierdie een kind.",
+        ),
         card("Alle kinders was lief vir pap", false, "Niks in die tas wys dit nie."),
       ]),
       tryOut("Daardie mens wil meer van ons weet. Wat help die beste?", [
@@ -522,7 +537,7 @@ const tegnologie: WordLesson[] = [
       tell(
         "Bind vier stokkies vas en druk teen 'n hoek. Doen dit dan met drie.",
         "vier kante → leun skuins",
-        "drie kante → hou sy vorm",
+        "drie kante → hou sy vorm: triangulering",
       ),
       tryOut("'n Rak teen die muur hang voor af. Wat kan jy daaronder sit?", [
         card("'n skuins stok", true, "Ja. Muur, rak en stok maak nou 'n driehoek."),
@@ -532,7 +547,6 @@ const tegnologie: WordLesson[] = [
         "Dun velle buig maklik. Gee vir hulle 'n ander vorm.",
         "opgerol → buise",
         "in riwwe of hoeke gebuig → vou",
-        "stokke dwarsoor, in drieë → triangulering",
       ),
       tryOut("'n Lamp op 'n dun paal val om. Wat help die meeste?", [
         card("'n breë, swaar voet", true, "Ja. Breed en swaar onder: dit bly staan."),
@@ -581,7 +595,7 @@ const kuns: WordLesson[] = [
       tell(
         "Daar is nog woorde vir wat jy sien.",
         "twee dinge verskil baie → kontras",
-        "die groottes pas by mekaar → proporsie",
+        "die groottes pas by mekaar → proporsie (verhouding)",
         "al die dele hoort bymekaar → eenheid, harmonie",
       ),
       tell("Nou jou vraag. Wat doen jou oë? Soek dan die woord."),
@@ -597,7 +611,7 @@ const kuns: WordLesson[] = [
         ),
       ]),
       tryOut("Vou 'n tekening van 'n gesig in die middel af. Wat doen die helftes?", [
-        card("hulle pas op mekaar", true, "Ja. Dit is simmetrie: albei kante dieselfde."),
+        card("hulle pas bymekaar", true, "Ja. Dit is simmetrie: albei kante dieselfde."),
         card("hulle baklei", false, "Kyk na die oë: een aan hierdie kant, een aan daardie kant."),
       ]),
       tell("Nou verander jy een ding in jou vraag. Wat verloor die prent?"),
@@ -614,6 +628,7 @@ const kuns: WordLesson[] = [
         "Hoe voel dit as jy daaraan raak? → tekstuur",
         "Hoe lig of donker is dit? → toonwaarde",
         "Hoe lyk sy buiterand? → vorm",
+        "Watter rooi, blou of groen is dit? → kleur",
       ),
       tryOut("Die tou lyk harig. Watter vraag het jy beantwoord?", [
         card("Hoe voel dit?", true, "Ja. Dit is die tekstuur."),
@@ -631,7 +646,7 @@ const kuns: WordLesson[] = [
       tell("Nou jou vraag. Watter een van hierdie vrae beantwoord dit?"),
     ],
     another: [
-      tell("Nog 'n manier: maak jou oë toe. 'n Maat vertel jou van 'n tekening."),
+      tell("Nog 'n manier: maak jou oë toe. 'n Maat vertel jou van kunswerke."),
       tryOut("'Dit word al hoe donkerder na een kant toe.' Wat vertel jou maat vir jou?", [
         card("lig en donker: toonwaarde", true, "Ja. Jy sien die skadu in jou gedagtes."),
         card("grof of glad: tekstuur", false, "Jou maat het nie aan iets geraak nie."),
@@ -656,7 +671,7 @@ const kuns: WordLesson[] = [
         "Die name help jou. Hulle sê watter deel van die heelnoot dit is.",
         "heel → half → kwart → agste → sestiende",
       ),
-      tryOut("'n Heelnoot duur vier slae. Hoe lank duur 'n halfnoot?", [
+      tryOut("'n Heelnoot duur vier kwartnootslae. Hoe lank duur 'n halfnoot?", [
         card("twee slae", true, "Ja. Die helfte van vier. Halveer weer vir die volgende een."),
         card("agt slae", false, "Dit is dubbel. Half beteken minder."),
       ]),
@@ -666,7 +681,7 @@ const kuns: WordLesson[] = [
       ]),
       tell(
         "'n Punt tel die helfte van die noot self by.",
-        "'n noot van 8 slae met 'n punt: 8 + 4 = 12",
+        "net om te oefen, 10 slae met 'n punt: 10 + 5 = 15",
       ),
       tell("Nou skryf jy die slae bo elke noot in jou vraag. Tel bymekaar of vergelyk."),
     ],
@@ -704,20 +719,20 @@ const gedeel = (band: WordLesson["band"]): WordLesson[] => [
         "Dit kan dus op drie plekke begin.",
         "dit het gegroei → 'n plant",
         "'n lewende lyf het dit gegee → 'n dier",
-        "dit is uitgegrawe → die aarde",
+        "dit het nooit geleef nie en is uitgegrawe → die aarde",
       ),
       tell("Nou jou vraag. Gaan stap vir stap terug. Waar begin dit?"),
     ],
     another: [
       tell(
         "Nog 'n manier: speel ja of nee.",
-        "Het dit aan 'n stingel of wortel gegroei?",
-        "Het dit oë en 'n bek gehad?",
-        "Het 'n masjien dit uitgegrawe?",
+        "Het dit aan 'n plant gegroei, of as deel daarvan?",
+        "Kom dit van iets met oë en 'n bek?",
+        "Het dit nooit geleef nie, en is dit uitgegrawe?",
       ),
       tryOut("'n Visvinger. Watter vraag kry 'n ja?", [
-        card("Dit het oë en 'n bek gehad", true, "Ja. Dit was eers 'n vis in die see."),
-        card("Dit het aan 'n stingel gegroei", false, "Kyk onder die krummels. Wat is binne?"),
+        card("Dit kom van iets met oë", true, "Ja. Dit was eers 'n vis in die see."),
+        card("Dit het aan 'n plant gegroei", false, "Kyk onder die krummels. Wat is binne?"),
       ]),
       tryOut("'n Houtlepel. Watter vraag kry 'n ja?", [
         card("Dit het gegroei", true, "Ja. Die hout was eers 'n boom."),
@@ -729,7 +744,7 @@ const gedeel = (band: WordLesson["band"]): WordLesson[] => [
   {
     kind: "sub-dirty-what",
     band,
-    prompt: "'n Masjien dreun heelnag langs die huise. Wat bederf dit?",
+    prompt: "'n Masjien dreun heelnag langs die huise. Wat word bederf?",
     steps: [
       tell(
         "Vra: wat is nou bederf?",
@@ -781,39 +796,43 @@ const ouer: WordLesson[] = [
       ),
       tryOut("Bongani hoes in sy hand en leen vir sy suster 'n pen. Wat is die pad?", [
         card("hand, pen, hand", true, "Ja. En dan gaan haar hand na haar mond toe."),
-        card("die pen se ink", false, "Ink dra niks oor nie. Waaraan het hy voor die pen geraak?"),
+        card(
+          "die pen se ink",
+          false,
+          "Die ink bly in die pen. Waaraan het hy voor die pen geraak?",
+        ),
       ]),
       tell(
-        "Dit is die paaie wat kieme die meeste gebruik.",
+        "Kieme gebruik hierdie paaie. Elke siekte het sy eie pad. Dit gebruik nie almal nie.",
         "lug wat iemand uitgeasem het",
         "hande, en alles waaraan hande raak",
         "vuil water, en kos",
         "insekte",
       ),
-      tryOut("Vlieë sit op vleis in die son. Hoe maak jy daardie pad toe?", [
+      tryOut("Ma sit vars kos op die tafel. Daar is vlieë naby. Hoe maak jy daardie pad toe?", [
         card(
-          "sit 'n deksel op die vleis",
+          "maak dit toe voor hulle sit",
           true,
           "Ja. Nou bring die vlieë geen kieme daarheen nie.",
         ),
-        card("sit nog vleis uit", false, "Dan kom daar nog vlieë. Wat hou hulle weg?"),
+        card("wag tot hulle sit", false, "Dan is die kieme klaar daarop. Wat kom eerste?"),
       ]),
       tell("Nou jou vraag. Watter pad is dit, en wat maak daardie pad toe?"),
     ],
     another: [
       tell(
-        "Nog 'n manier: speel dat kieme meelblom is. Sit meelblom op een hand.",
+        "Nog 'n manier: speel dat kieme stof is. Sit 'n knippie meelblom of krytstof op een hand.",
         "speel vyf minute lank en kyk dan rond",
       ),
-      tryOut("Waar kry jy nou meelblom?", [
+      tryOut("Waar kry jy nou die stof?", [
         card("op alles wat ek gevat het", true, "Ja. Met kieme is dit ook so, maar jy sien niks."),
         card("net op my hand", false, "Jy het 'n deur oopgemaak en 'n koppie gevat. Kyk ook daar."),
       ]),
-      tryOut("Jy nies met meelblom op jou hand, naby 'n maat. Wie kry daarvan?", [
+      tryOut("Jy nies met daardie stof op jou hand, naby 'n maat. Wie kry daarvan?", [
         card("my maat ook", true, "Ja. Dit trek in klein stukkies deur die lug."),
         card("niemand nie", false, "Sien dit in jou gedagtes: 'n wit wolk. Waar val dit?"),
       ]),
-      tell("Nou dink jy aan meelblom in jou vraag. Waarheen gaan dit, en wat keer dit?"),
+      tell("Nou dink jy aan die stof in jou vraag. Waarheen gaan dit, en wat keer dit?"),
     ],
   },
   {
@@ -823,7 +842,7 @@ const ouer: WordLesson[] = [
     steps: [
       tell(
         "Vergelyk twee dinge: hoe vinnig dit terugkom, en hoe vinnig mense dit vat.",
-        "ons vat minder as wat terugkom → dit hou aan",
+        "ons vat minder as wat terugkom → dit hou (volhoubaar)",
         "ons vat meer as wat terugkom → dit raak op",
       ),
       tryOut("Elke jaar word tien bome groot. Mense kap dertig. Wat gebeur met die bos?", [
@@ -837,14 +856,17 @@ const ouer: WordLesson[] = [
       tell(
         "Party dinge raak nie op nie, maar word bederf. Dit tref die volgende mens ook.",
         "vuil, kaal of stukkend → misbruik",
-        "min, skoon en opgepas → versigtige gebruik",
+        "min, skoon en versorg → versigtige gebruik",
       ),
       tell("Nou jou vraag. Sal daar later nog genoeg wees, en sal dit skoon wees?"),
     ],
     another: [
-      tell("Nog 'n manier: dink aan 'n fles lekkers. Elke aand sit Ma twee by.", "+ 2 elke aand"),
+      tell(
+        "Nog 'n manier: dink aan 'n fles met 20 lekkers. Elke aand sit Ma twee by.",
+        "+ 2 elke aand",
+      ),
       tryOut("Jy eet vyf per dag. Wat sien jy ná 'n week?", [
-        card("die fles se boom", true, "Ja. Jy vat vinniger as wat Ma kan volmaak."),
+        card("die bodem van die fles", true, "Ja. Jy vat vinniger as wat Ma kan volmaak."),
         card("'n vol fles", false, "Twee kom in en vyf gaan uit. Probeer dit met boontjies."),
       ]),
       tryOut("Hoeveel kan jy elke dag eet, die hele jaar lank?", [
@@ -864,6 +886,7 @@ const ouer: WordLesson[] = [
         "dieselfde ding, weer gebruik → hergebruik",
         "dieselfde ding, heelgemaak → herstel",
         "opgebreek en iets nuuts daarvan gemaak → herwin",
+        "van die begin af minder gebruik → verminder",
       ),
       tryOut("'n Blom groei in 'n ou stewel. Wat het met die stewel gebeur?", [
         card("Dit is nog 'n stewel", true, "Ja. Dit het net 'n ander werk. Dit is hergebruik."),
@@ -901,26 +924,30 @@ const jonk: WordLesson[] = [
     band: "1-3",
     prompt: "Mia het verkoue. Hoe kom die kieme by jou?",
     steps: [
-      tell("Kieme is baie klein. Hulle ry saam op hande en goed.", "hand → beker → mond"),
-      tryOut("Mia vee haar neus af. Dan gee sy vir jou haar beker. Waar is die kieme?", [
-        card("saam na my toe", true, "Ja. Van haar hand na die beker, en dan na jou."),
+      tell(
+        "Kieme is baie klein. Hulle ry saam op hande en goed.",
+        "hand → potlood → hand → mond",
+        "Daarom drink elkeen uit sy eie beker.",
+      ),
+      tryOut("Mia vee haar neus af. Dan leen sy vir jou haar potlood. Waar is die kieme?", [
+        card("saam na my toe", true, "Ja. Van haar hand na die potlood, en dan na jou."),
         card("op die Maan", false, "Hulle bly op wat sy gevat het. Wie het dit nou?"),
       ]),
-      tryOut("Wat kan Mia doen voor sy vir jou die beker gee?", [
-        card("haar vingers skoonmaak", true, "Ja. Dan ry daar geen kieme saam nie."),
-        card("haar vingers wegsteek", false, "Die kieme is nog daar. Wat haal hulle af?"),
+      tryOut("Wat kan Mia doen voor sy die potlood leen?", [
+        card("haar hande met seep was", true, "Ja. Seep haal die meeste kieme af."),
+        card("haar hande wegsteek", false, "Die kieme is nog daar. Wat haal hulle af?"),
       ]),
       tell("Nou jou vraag. Waar is die kieme, en wat keer hulle?"),
     ],
     another: [
       tell("Nog 'n manier: speel dat kieme rooi verf is. Een vinger is vol verf."),
-      tryOut("Jy vat aan jou beker, jou neus en jou brood. Waar is die verf?", [
+      tryOut("Jy vat aan die deur, jou neus en jou brood. Waar is die verf?", [
         card("op al drie", true, "Ja. Kieme maak ook so, maar jy sien dit nie."),
-        card("net op die beker", false, "Waaraan het jou vinger nog gevat?"),
+        card("net op die deur", false, "Waaraan het jou vinger nog gevat?"),
       ]),
       tryOut("Jy wil nie verf op jou brood hê nie. Wat kom eerste?", [
-        card("die kraan, dan die brood", true, "Ja. Eers skoon, en dan vat jy dit."),
-        card("die brood, dan die kraan", false, "Dan is die verf klaar op die brood."),
+        card("seep en water, dan brood", true, "Ja. Eers skoon, en dan vat jy dit."),
+        card("brood, dan seep en water", false, "Dan is die verf klaar op die brood."),
       ]),
       tell("Nou jou vraag. Waar sou jy die verf sien?"),
     ],
@@ -942,10 +969,10 @@ const jonk: WordLesson[] = [
       tell("Nou jou vraag. Doen die water 'n werk, of loop dit weg?"),
     ],
     another: [
-      tell("Nog 'n manier: jy dra al jou water van die rivier af. Die emmer is swaar."),
+      tell("Nog 'n manier: party kinders dra hul water huis toe. Speel dat jy ook."),
       tryOut("Hoeveel vat jy elke keer uit?", [
         card("net wat ek nodig het", true, "Ja. Dan hoef jy nie gou weer te loop nie."),
-        card("baie, vir die pret", false, "O, dan moet jy weer rivier toe loop!"),
+        card("baie, vir die pret", false, "O, dan moet jy weer water aandra!"),
       ]),
       tryOut("Daar is 'n gat in jou emmer. Wat doen jy?", [
         card("maak dit vandag reg", true, "Ja. 'n Klein gaatjie verloor baie water."),
@@ -961,8 +988,10 @@ const jonk: WordLesson[] = [
     steps: [
       tell(
         "Moenie net na die water kyk nie. Vra: waar was dit?",
-        "skoon en toe gehou → veilig",
+        "deur 'n grootmens gekook, en toe gehou → veilig",
+        "uit 'n rivier, al is dit toe → nie veilig nie",
         "enigiets kan inkom → nie veilig nie",
+        "nie seker nie? → vra 'n grootmens",
       ),
       tryOut("Die ou bad staan buite. Wat kan daar inkom?", [
         card("stof en insekte", true, "Ja. Daarom drink ons nie daaruit nie."),
@@ -996,7 +1025,7 @@ const jonk: WordLesson[] = [
       {
         ...tryOut("Een blik staan in 'n donker kas. Wat kort daar?", [
           card("die Son", true, "Ja. In die donker word dit swak en bleek."),
-          card("'n maat", false, "'n Plant soek nie geselskap nie. Wat kan dit nie sien nie?"),
+          card("'n maat", false, "'n Plant soek nie geselskap nie. Wat kan dit nie kry nie?"),
         ]),
         show: ["blik 1: by die venster", "blik 2: in die kas"],
       },
@@ -1062,20 +1091,20 @@ const jonk: WordLesson[] = [
     prompt: "'n Pampoenskil en 'n verjaarsdagkaartjie: waarheen moet elkeen gaan?",
     steps: [
       tell(
-        "Vra twee dinge. Het dit gegroei? Is dit skoon?",
-        "dit het gegroei → komposhoop",
-        "skoon papier, glas of blik → herwin",
-        "vuil of gemeng → gewone asblik",
+        "Vra twee dinge. Is dit afval wat vrot? Is dit skoon?",
+        "kombuis- en tuinafval wat vrot → komposhoop",
+        "skoon papier, glas, blik of plastiek → herwin",
+        "gebruikte of vuil papier, en al die res → gewone asblik",
       ),
-      tryOut("'n Pampoenskil. Het dit gegroei?", [
+      tryOut("'n Pampoenskil. Is dit afval wat vrot?", [
         card("ja", true, "Ja. Dit kan dus vrot en die grond voed."),
-        card("nee", false, "Dink aan die tuin. Waar was die pampoen?"),
+        card("nee", false, "Dink aan 'n ou pampoen. Hoe lyk dit ná 'n maand?"),
       ]),
       tryOut("'n Skoon verjaarsdagkaartjie. Waarvan is dit gemaak?", [
         card("papier", true, "Ja. 'n Fabriek kan skoon papier weer gebruik."),
         card("glas", false, "Kan jy glas vou? Voel die kaartjie in jou gedagtes."),
       ]),
-      tell("Nou jou vraag. Het dit gegroei? Is dit skoon? Waarvan is dit gemaak?"),
+      tell("Nou jou vraag. Vrot dit? Is dit skoon? Waarvan is dit gemaak?"),
     ],
     another: [
       tell("Nog 'n manier: los dit 'n jaar lank in die grond. Grawe dit dan uit."),
@@ -1087,26 +1116,26 @@ const jonk: WordLesson[] = [
         card("dieselfde albaster", true, "Ja. Dit vrot nie."),
         card("donker grond", false, "Geen wurm kan 'n albaster eet nie."),
       ]),
-      tell("Nou jou vraag. Sal dit vrot? Indien nie, is dit skoon genoeg vir herwinning?"),
+      tell("Nou jou vraag. Is dit afval wat vrot, iets skoons, of gebruik en vuil?"),
     ],
   },
   {
     kind: "sub-food-job",
     band: "1-3",
-    prompt: "Lebo eet elke dag pasta, en niks anders nie. Is dit genoeg?",
+    prompt: "Daar is net pasta op 'n bord. Watter werk word nie gedoen nie?",
     steps: [
       tell(
         "Elke kos het 'n werk in jou lyf.",
-        "pasta → om te hol en speel (koolhidrate)",
+        "pasta → om te hardloop en speel (koolhidrate)",
         "lensies → om te groei (proteïene)",
         "pampoen → om gesond te bly (vitamiene)",
-        "maas → sterk bene (suiwel)",
+        "maas → om te groei, en sterk bene (suiwel)",
       ),
-      tryOut("Lebo eet net pasta. Watter werk doen niemand nie?", [
-        card("die groeiwerk", true, "Ja. Sy kan hol, maar wat bou haar lyf?"),
-        card("die holwerk", false, "Pasta doen daardie een. Kyk na die ander werke."),
+      tryOut("Daar is net pasta op die bord. Watter werk doen niemand nie?", [
+        card("die groeiwerk", true, "Ja. Pasta help jou hardloop. Wat bou jou lyf?"),
+        card("die hardloopwerk", false, "Pasta doen daardie een. Kyk na die ander werke."),
       ]),
-      tryOut("Wat kan Lebo bysit sodat sy groei?", [
+      tryOut("Wat kan langs die pasta kom, vir die groeiwerk?", [
         card("lensies", true, "Ja. Nou word twee werke gedoen."),
         card("nog pasta", false, "Dit is weer dieselfde werk. Soek 'n nuwe een."),
       ]),
@@ -1115,19 +1144,20 @@ const jonk: WordLesson[] = [
     another: [
       tell(
         "Nog 'n manier: jou lyf is soos 'n taxi.",
-        "petrol → om te ry",
-        "nuwe dele → om te groei en heel te word",
-        "was en nagaan → om gesond te bly",
+        "petrol → om te ry (koolhidrate)",
+        "nuwe dele → om te groei en heel te word (proteïene)",
+        "sterk raam → sterk bene (suiwel)",
+        "goed nagaan → om gesond te bly (vitamiene)",
       ),
       tryOut("Die taxi het petrol, maar sy dele is oud. Wat het dit nodig?", [
         card("nuwe dele", true, "Ja. In jou lyf doen lensies en vleis dit."),
         card("nog petrol", false, "Die tenk is vol. Wat is oud?"),
       ]),
-      tryOut("Die taxi kry al drie. Hoe ry hy?", [
+      tryOut("Die taxi kry al vier. Hoe ry hy?", [
         card("hy ry goed", true, "Ja. 'n Goeie bord kos het dus iets van elkeen."),
         card("hy gaan staan", false, "Niks kort nou nie. Wat doen 'n goeie taxi?"),
       ]),
-      tell("Nou jou vraag. Is dit petrol, 'n nuwe deel, of 'n goeie was?"),
+      tell("Nou jou vraag. Watter deel van die taxi is elke kos?"),
     ],
   },
 ];

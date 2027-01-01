@@ -45,7 +45,7 @@ export type SubKind = (typeof SUB_KINDS)[number];
 type Named = Record<string, string>;
 
 const SKILLS: Record<SubKind, Named> = {
-  "sub-need-want": { "EMS-G7-T1-03-01": "1 3 4 5 6 7", "EMS-G7-T1-03-02": "1 4 5 7 8" },
+  "sub-need-want": { "EMS-G7-T1-03-01": "1 3 4 5 6 7", "EMS-G7-T1-03-02": "1 4 7 8" },
   "sub-made-stage": {
     "SSG-G6-T2-01-03": "1 4 6 7",
     "SSG-G6-T2-01-04": "2 3 4 6 8",
@@ -80,29 +80,28 @@ const SKILLS: Record<SubKind, Named> = {
     "SSG-G4-T2-01-02": "4 5 6 7 8",
     "SSG-G4-T2-01-03": "1 3 4 5 7 8",
     "SSG-G4-T3-01-08": "1 3 5 7 8",
-    "SSG-G5-T1-01-04": "1 3 6",
+    "SSG-G5-T1-01-04": "3",
     "SSG-G6-T3-01-02": "6",
     "SSG-G6-T3-01-03": "2 6",
     "SSG-G6-T4-01-05": "3 5",
   },
   "sub-read-graph": {
     "SSG-G5-T3-01-06": "5",
-    "SSG-G6-T3-01-04": "2 5 7",
-    "SSG-G6-T3-01-06": "1 4",
-    "SSG-G6-T3-01-08": "2 7 8",
+    "SSG-G6-T3-01-04": "5 7",
+    "SSG-G6-T3-01-08": "8",
     "SSG-G6-T4-01-06": "1 4 7 8",
     "SSG-G7-T3-01-03": "1 4 5 6 8",
-    "SSG-G7-T4-01-05": "1 2 4 5 6",
+    "SSG-G7-T4-01-05": "2 4 5 6",
   },
   "sub-per-share": {
     "SSG-G6-T4-01-05": "1 2 6 8",
-    "SSG-G6-T4-01-06": "2 3 5",
+    "SSG-G6-T4-01-06": "2 5",
     "SSG-G7-T3-01-01": "7",
     "SSG-G7-T3-01-02": "5",
   },
   "sub-water-down": {
     "SSG-G5-T2-01-05": "1 3 4 6 7 8",
-    "SSG-G5-T2-01-06": "2 4 8",
+    "SSG-G5-T2-01-06": "8",
     "SSG-G7-T4-01-07": "4 5",
   },
   "sub-source-tells": {
@@ -120,7 +119,7 @@ const SKILLS: Record<SubKind, Named> = {
   },
   "sub-stiff-shape": {
     "TECH-G7-T2-02-01": "2 4 5 7 8",
-    "TECH-G7-T2-03-02": "1 4 7 8",
+    "TECH-G7-T2-03-02": "4 7 8",
     "TECH-G7-T2-04-01": "1",
     "TECH-G7-T2-08-01": "1 6 8",
     "TECH-G7-T3-04-01": "8",
@@ -128,7 +127,7 @@ const SKILLS: Record<SubKind, Named> = {
   },
   "sub-germ-road": {
     "LS-G1-T1-03-03": "3 6",
-    "LS-G1-T1-03-04": "1 2 3 5 6 8",
+    "LS-G1-T1-03-04": "1 3 5 6 8",
     "LS-G1-T2-04-04": "1 2 4 6 7 8",
     "LS-G2-T1-04-01": "1 6",
     "LS-G2-T1-04-04": "8",
@@ -168,7 +167,7 @@ const SKILLS: Record<SubKind, Named> = {
     "CAVISUAL-G7-T1-04-01": "1 2 3 4 6 7 8",
     "CAVISUAL-G7-T1-09-01": "2 3 6",
     "CAVISUAL-G7-T2-02-03": "2 8",
-    "CAVISUAL-G7-T2-02-07": "5 8",
+    "CAVISUAL-G7-T2-02-07": "8",
     "CAVISUAL-G7-T4-01-01": "2 5 8",
     "LS-G4-T1-07-02": "3 4 5 7",
     "LS-G4-T4-05-01": "7",
@@ -190,12 +189,11 @@ const SKILLS: Record<SubKind, Named> = {
     "LS-G6-T1-08-01": "3 5 7 8",
   },
   "sub-note-beats": {
-    "CAMUSIC-G7-T1-01-01": "1 2 6",
+    "CAMUSIC-G7-T1-01-01": "6",
     "CAMUSIC-G7-T2-01-01": "2 3 4 5 6 7 8",
     "CAMUSIC-G7-T3-01-03": "4 6",
-    "CAMUSIC-G7-T4-01-02": "1 2 3 8",
+    "CAMUSIC-G7-T4-01-02": "1 2 3",
     "CAMUSIC-G7-T4-01-03": "1 2 5 7",
-    "LS-G4-T4-11-01": "2",
   },
   "sub-where-from": {
     "LS-G1-T3-04-01": "3 5",
@@ -204,7 +202,7 @@ const SKILLS: Record<SubKind, Named> = {
     "LS-G3-T4-01-01": "2 3 4 5 6 8",
     "LS-G3-T4-01-02": "2 3 4 6 7",
     "LS-G3-T4-03-01": "1 2 3 4 5 6",
-    "SSG-G4-T3-01-01": "1 2 3 4 5 6 7 8",
+    "SSG-G4-T3-01-01": "1 2 3 4 6 7 8",
   },
   "sub-water-care": {
     "LS-G1-T4-03-02": "1 2 3 4 5 6 7 8",
@@ -375,7 +373,6 @@ const MORE_FORMATS: Named = {
   "NST-G5-T4-03-03": "1",
   "NST-G5-T4-04-02": "3",
   "NST-G5-T4-04-03": "1 7",
-  "NST-G5-T4-04-04": "1",
   "NST-G5-T4-04-05": "3 5 8",
   "NST-G6-T1-01-01": "6 8",
   "NST-G6-T1-01-02": "4 6",
@@ -397,7 +394,6 @@ const MORE_FORMATS: Named = {
   "NST-G6-T2-03-09": "1",
   "NST-G6-T2-04-01": "1 7",
   "NST-G6-T2-04-02": "3 5 8",
-  "NST-G6-T3-04-05": "6",
   "NST-G6-T3-04-08": "6",
   "NST-G6-T4-01-05": "4",
   "NST-G6-T4-01-06": "7 8",
@@ -486,3 +482,150 @@ export function subjectKind(q: Ask): WordKind | null {
   if (!SAME_GOAL.has(q.id)) return NAMED.get(q.id) ?? null;
   return ideaKind({ ...q, id: q.id.replace(/-Q\w+$/, "-Q0"), format: "choose_one" });
 }
+
+/**
+ * A kind can have clearly different sides: a child who was shown one should not be checked on the
+ * other. Only the questions named here have a side.
+ */
+export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
+  "sub-need-want": {
+    "need or want": { "EMS-G7-T1-03-01": "1 3 4 5 6 7", "EMS-G7-T1-03-02": "8" },
+    "first or second need": { "EMS-G7-T1-03-02": "1 4 7" },
+  },
+  "sub-made-stage": {
+    "raw or made": {
+      "SSG-G6-T2-01-03": "1 4 6 7",
+      "SSG-G6-T2-01-06": "6",
+      "EMS-G7-T3-01-04": "1 4 5",
+      "EMS-G7-T4-01-01": "7",
+    },
+    "value added": {
+      "SSG-G6-T2-01-04": "2 3 4 6 8",
+      "SSG-G6-T2-01-05": "5",
+      "SSG-G6-T2-01-06": "2 8",
+    },
+  },
+  "sub-money-way": {
+    "in or out": {
+      "EMS-G7-T2-02-01": "7",
+      "EMS-G7-T2-02-02": "2 6",
+      "EMS-G7-T2-03-02": "3 4 5 6 7",
+      "EMS-G7-T2-04-01": "4 6",
+      "EMS-G7-T2-04-02": "2 4 8",
+    },
+    "own or owe": { "EMS-G7-T2-02-01": "5", "EMS-G7-T2-03-01": "2 3 4 6 7" },
+  },
+  "sub-before-after": {
+    "cause or effect": {
+      "SSG-G7-T2-01-04": "1 6",
+      "SSG-G7-T2-01-06": "1 3 7",
+      "SSG-G7-T2-01-07": "1 5 6 7",
+    },
+    "prepare or respond": { "SSG-G7-T2-01-05": "1 3 6", "SSG-G7-T2-01-08": "1 4 5 8" },
+  },
+  "sub-place-numbers": {
+    "which half": { "SSG-G6-T1-01-03": "2", "SSG-G6-T1-01-04": "1 3 4 5 6 8" },
+    degrees: { "SSG-G6-T1-01-05": "1 2 4 5 6", "SSG-G7-T1-01-02": "1 4 5" },
+  },
+  "sub-read-key": {
+    "about symbols": { "SSG-G4-T2-01-02": "4 5 6 7", "SSG-G4-T2-01-03": "3 7" },
+    "reading the map": {
+      "SSG-G4-T2-01-02": "8",
+      "SSG-G4-T2-01-03": "1 4 5 8",
+      "SSG-G4-T3-01-08": "1 3 5 7 8",
+      "SSG-G5-T1-01-04": "3",
+      "SSG-G6-T3-01-02": "6",
+      "SSG-G6-T3-01-03": "2 6",
+      "SSG-G6-T4-01-05": "3 5",
+    },
+  },
+  "sub-read-graph": {
+    bars: { "SSG-G5-T3-01-06": "5", "SSG-G6-T4-01-06": "1 4 7 8" },
+    climate: { "SSG-G6-T3-01-04": "5 7", "SSG-G6-T3-01-08": "8" },
+    line: { "SSG-G7-T3-01-03": "1 4 5 6 8" },
+    circle: { "SSG-G7-T4-01-05": "2 4 5 6" },
+  },
+  "sub-water-down": {
+    "names of the parts": { "SSG-G5-T2-01-05": "1 3 4", "SSG-G7-T4-01-07": "4" },
+    "which way it flows": {
+      "SSG-G5-T2-01-05": "6 7 8",
+      "SSG-G5-T2-01-06": "8",
+      "SSG-G7-T4-01-07": "5",
+    },
+  },
+  "sub-stiff-shape": {
+    "does it fall over": { "TECH-G7-T2-02-01": "2 5", "TECH-G7-T3-06-01": "6" },
+    "does it bend": {
+      "TECH-G7-T2-02-01": "4",
+      "TECH-G7-T2-03-02": "4 7 8",
+      "TECH-G7-T2-04-01": "1",
+      "TECH-G7-T2-08-01": "1 6 8",
+      "TECH-G7-T3-04-01": "8",
+    },
+  },
+  "sub-which-bin": {
+    "recycle or bin": { "LS-G3-T2-04-05": "1 2 3 4 5 6", "LS-G3-T2-04-06": "1 2 4 5 8" },
+    "does it rot": { "LS-G3-T2-04-07": "1 3 5 7" },
+  },
+  "sub-eye-art": {
+    balance: {
+      "CAVISUAL-G7-T1-04-01": "1 2 7",
+      "CAVISUAL-G7-T4-01-01": "8",
+      "LS-G6-T1-08-02": "2 3 7",
+      "LS-G6-T4-04-02": "2 6",
+    },
+    "what stands out": {
+      "CAVISUAL-G7-T1-01-02": "2 3 6",
+      "CAVISUAL-G7-T1-04-01": "3 4 6 8",
+      "CAVISUAL-G7-T2-02-03": "2 8",
+      "CAVISUAL-G7-T4-01-01": "5",
+      "LS-G4-T1-07-02": "3 7",
+      "LS-G4-T4-05-01": "7",
+      "LS-G5-T2-04-01": "2 5",
+      "LS-G5-T4-04-01": "2 6 7",
+      "LS-G6-T4-04-02": "3 4",
+    },
+    "sizes that fit": {
+      "CAVISUAL-G7-T1-09-01": "2",
+      "LS-G4-T1-07-02": "4 5",
+      "LS-G5-T4-04-01": "3",
+      "LS-G6-T4-04-02": "7",
+    },
+    "what comes back": {
+      "CAVISUAL-G7-T1-09-01": "3 6",
+      "CAVISUAL-G7-T2-02-07": "8",
+      "LS-G6-T4-04-02": "1",
+    },
+  },
+  "sub-note-beats": {
+    "with a dot": { "CAMUSIC-G7-T2-01-01": "2 3 4 5 6 7 8", "CAMUSIC-G7-T4-01-02": "2" },
+    "without a dot": {
+      "CAMUSIC-G7-T1-01-01": "6",
+      "CAMUSIC-G7-T3-01-03": "4",
+      "CAMUSIC-G7-T4-01-02": "1",
+      "CAMUSIC-G7-T4-01-03": "1 2 5",
+    },
+  },
+  "sub-safe-water": {
+    "may we drink it": {
+      "LS-G1-T4-03-04": "1 4 6 7",
+      "LS-G2-T1-01-02": "5",
+      "LS-G2-T1-04-02": "5",
+    },
+    "how we keep it": { "LS-G1-T4-03-05": "1 2 3 5 6 7", "LS-G2-T1-04-02": "6" },
+  },
+  "sub-food-job": {
+    "one food": { "LS-G2-T1-01-01": "1 2 4 5 6 8", "LS-G3-T2-01-01": "1 2 3 4 5 6 7 8" },
+    "a whole plate": { "LS-G2-T1-01-01": "7", "LS-G3-T2-01-02": "1 2 4 5 6 8" },
+  },
+};
+const SIDE_OF = new Map(
+  Object.values(SUB_SIDES).flatMap((sides) =>
+    Object.entries(sides).flatMap(([side, named]) =>
+      numbered(named).map((id): [string, string] => [id, side]),
+    ),
+  ),
+);
+
+/** The side of its kind a question is about, or null: then any question of the kind is fair. */
+export const subjectSide = (q: Ask): string | null => (q.id && SIDE_OF.get(q.id)) || null;
