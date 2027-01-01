@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade5.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-276 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+282 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28c: English Home Language Grade 5, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2521,6 +2521,22 @@ The gap is shown as `___`.
 | Why (after answering)                 | False. It says the classroom WAS a zoo, without 'like' or 'as', so it is a metaphor.          |
 | Mix-up if true: SIMILE_METAPHOR_MIXED | Mixes up a simile (compares using 'like' or 'as') and a metaphor (says one thing IS another). |
 
+### ENGHL-G5-T2-04-01-Q9: Word bank
+
+|                                | English                                                                         |
+| ------------------------------ | ------------------------------------------------------------------------------- |
+| Question                       | Wow, what a huge whale ___                                                      |
+| Option a ✔                     | !                                                                               |
+| Option b                       | ?                                                                               |
+| Option c                       | ,                                                                               |
+| Answer                         | !                                                                               |
+| Hint                           | Is the speaker asking you something, or bursting out?                           |
+| Why (after answering)          | 'Wow' shows surprise. Nobody has to answer, so this is an exclamation.          |
+| Mix-up if b: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence. |
+| Mix-up if c: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence. |
+
+The gap is shown as `___`.
+
 ## ENGHL-G5-T2-04-02
 
 ### ENGHL-G5-T2-04-02-Q1: Choose one
@@ -2768,6 +2784,48 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### ENGHL-G5-T2-04-03-Q9: Choose one
+
+|                                  | English                                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Question                         | The end marks are gone. Which one is a command?                                                       |
+| Option a                         | Will you hold the ladder for me                                                                       |
+| Option b                         | Dad held the ladder for me                                                                            |
+| Option c ✔                       | Please hold the ladder for me                                                                         |
+| Answer                           | Please hold the ladder for me                                                                         |
+| Hint                             | 'Please' and 'will you' are both polite. Which one tells you to act and needs no answer?              |
+| Why (after answering)            | 'Hold' tells the listener what to do, and 'please' only makes it polite. The first one is a question. |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).          |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).          |
+
+### ENGHL-G5-T2-04-03-Q10: Choose one
+
+|                                  | English                                                                                                   |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Question                         | The end marks are gone. Which one is a statement?                                                         |
+| Option a                         | How did the cat get in                                                                                    |
+| Option b ✔                       | I know how the cat got in                                                                                 |
+| Option c                         | Let the cat in before supper                                                                              |
+| Answer                           | I know how the cat got in                                                                                 |
+| Hint                             | Which one only gives you news? Do not go by the word 'how'.                                               |
+| Why (after answering)            | The second one tells you something. The first one wants an answer, and the last one tells you what to do. |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).              |
+| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).              |
+
+### ENGHL-G5-T2-04-03-Q11: Choose all that apply
+
+|                       | English                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Question              | Choose ALL the commands.                                                                                         |
+| Option a ✔            | Turn left at the robot.                                                                                          |
+| Option b              | We turned left at the robot.                                                                                     |
+| Option c              | Where must we turn?                                                                                              |
+| Option d ✔            | Please wait for me at the corner.                                                                                |
+| Option e              | Somebody is waiting at the corner.                                                                               |
+| Answer                | Turn left at the robot., Please wait for me at the corner.                                                       |
+| Hint                  | Pretend that each one is said to you. When would you have to do something?                                       |
+| Why (after answering) | 'Turn' and 'wait' tell the listener what to do. 'Please' does not change that. The others tell or ask something. |
+
 ## ENGHL-G5-T2-04-04
 
 ### ENGHL-G5-T2-04-04-Q1: Choose one
@@ -2896,6 +2954,33 @@ The gap is shown as `___`.
 | Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                             |
 | Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                             |
 | Mix-up if d: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                             |
+
+### ENGHL-G5-T2-04-04-Q9: Word bank
+
+|                                | English                                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| Question                       | Could anybody hear the bell from here ___                                                               |
+| Option a                       | .                                                                                                       |
+| Option b                       | !                                                                                                       |
+| Option c                       | ,                                                                                                       |
+| Option d ✔                     | ?                                                                                                       |
+| Answer                         | ?                                                                                                       |
+| Hint                           | Look at the order of the first two words. What does the speaker want back?                              |
+| Why (after answering)          | The sentence starts with the helping verb 'could' and wants an answer. So it ends with a question mark. |
+| Mix-up if a: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                         |
+| Mix-up if b: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                         |
+| Mix-up if c: PUNCTUATION_MIXED | Uses a punctuation mark, or puts it in a place, that does not fit the sentence.                         |
+
+The gap is shown as `___`.
+
+### ENGHL-G5-T2-04-04-Q10: True or false
+
+|                       | English                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| Question              | True or false: 'She wanted to know who had won' needs a question mark at the end.    |
+| Answer                | False                                                                                |
+| Hint                  | Does anybody have to answer this sentence?                                           |
+| Why (after answering) | It tells us what she wanted to know. It is a statement, so it ends with a full stop. |
 
 ## ENGHL-G5-T3-02-01
 

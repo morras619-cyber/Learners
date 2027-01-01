@@ -3079,6 +3079,26 @@
       }
     },
     {
+      "id": "ENGHL-G5-T2-04-01-Q9",
+      "objective": "ENGHL-G5-T2-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Wow, what a huge whale ___",
+        "options": {
+          "a": "!",
+          "b": "?",
+          "c": ","
+        },
+        "hint": "Is the speaker asking you something, or bursting out?",
+        "why": "'Wow' shows surprise. Nobody has to answer, so this is an exclamation."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PUNCTUATION_MIXED",
+        "c": "PUNCTUATION_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G5-T2-04-02-Q1",
       "objective": "ENGHL-G5-T2-04-02",
       "format": "choose_one",
@@ -3408,6 +3428,64 @@
       }
     },
     {
+      "id": "ENGHL-G5-T2-04-03-Q9",
+      "objective": "ENGHL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The end marks are gone. Which one is a command?",
+        "options": {
+          "a": "Will you hold the ladder for me",
+          "b": "Dad held the ladder for me",
+          "c": "Please hold the ladder for me"
+        },
+        "hint": "'Please' and 'will you' are both polite. Which one tells you to act and needs no answer?",
+        "why": "'Hold' tells the listener what to do, and 'please' only makes it polite. The first one is a question."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED",
+        "b": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-03-Q10",
+      "objective": "ENGHL-G5-T2-04-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "The end marks are gone. Which one is a statement?",
+        "options": {
+          "a": "How did the cat get in",
+          "b": "I know how the cat got in",
+          "c": "Let the cat in before supper"
+        },
+        "hint": "Which one only gives you news? Do not go by the word 'how'.",
+        "why": "The second one tells you something. The first one wants an answer, and the last one tells you what to do."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED",
+        "c": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-03-Q11",
+      "objective": "ENGHL-G5-T2-04-03",
+      "format": "choose_all",
+      "en": {
+        "prompt": "Choose ALL the commands.",
+        "options": {
+          "a": "Turn left at the robot.",
+          "b": "We turned left at the robot.",
+          "c": "Where must we turn?",
+          "d": "Please wait for me at the corner.",
+          "e": "Somebody is waiting at the corner."
+        },
+        "hint": "Pretend that each one is said to you. When would you have to do something?",
+        "why": "'Turn' and 'wait' tell the listener what to do. 'Please' does not change that. The others tell or ask something."
+      },
+      "answer": ["a", "d"]
+    },
+    {
       "id": "ENGHL-G5-T2-04-04-Q1",
       "objective": "ENGHL-G5-T2-04-04",
       "format": "choose_one",
@@ -3573,6 +3651,39 @@
         "c": "TENSE_MIXED",
         "d": "TENSE_MIXED"
       }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-04-Q9",
+      "objective": "ENGHL-G5-T2-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Could anybody hear the bell from here ___",
+        "options": {
+          "a": ".",
+          "b": "!",
+          "c": ",",
+          "d": "?"
+        },
+        "hint": "Look at the order of the first two words. What does the speaker want back?",
+        "why": "The sentence starts with the helping verb 'could' and wants an answer. So it ends with a question mark."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "PUNCTUATION_MIXED",
+        "b": "PUNCTUATION_MIXED",
+        "c": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T2-04-04-Q10",
+      "objective": "ENGHL-G5-T2-04-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'She wanted to know who had won' needs a question mark at the end.",
+        "hint": "Does anybody have to answer this sentence?",
+        "why": "It tells us what she wanted to know. It is a statement, so it ends with a full stop."
+      },
+      "answer": "false"
     },
     {
       "id": "ENGHL-G5-T3-02-01-Q1",

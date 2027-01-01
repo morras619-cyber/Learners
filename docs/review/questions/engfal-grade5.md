@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade5.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-278 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+291 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28f: English First Additional Language Grade 5, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c), in simpler English than Home Language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1415,6 +1415,54 @@ The gap is shown as `___`.
 | Mix-up if c: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word. |
 | Mix-up if d: WORD_MEANING_MIXED | Picks a meaning that does not fit the word in this sentence, for example another meaning of the word. |
 
+### ENGFAL-G5-T1-04-02-Q9: Word bank
+
+|                          | English                                                                  |
+| ------------------------ | ------------------------------------------------------------------------ |
+| Question                 | Yesterday my brother ___ his lunch at home.                              |
+| Option a                 | forgets                                                                  |
+| Option b ✔               | forgot                                                                   |
+| Option c                 | will forget                                                              |
+| Answer                   | forgot                                                                   |
+| Hint                     | Which word tells you when? Is that day over?                             |
+| Why (after answering)    | 'Yesterday' is over. 'Forget' changes inside: its past form is 'forgot'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.              |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.              |
+
+The gap is shown as `___`.
+
+### ENGFAL-G5-T1-04-02-Q10: Word bank
+
+|                          | English                                                     |
+| ------------------------ | ----------------------------------------------------------- |
+| Question                 | Last Tuesday the taxi ___ ten minutes late.                 |
+| Option a ✔               | came                                                        |
+| Option b                 | comes                                                       |
+| Option c                 | will come                                                   |
+| Answer                   | came                                                        |
+| Hint                     | Find the time words. Did it happen already?                 |
+| Why (after answering)    | Last Tuesday is over. The past form of 'come' is 'came'.    |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G5-T1-04-02-Q11: Word bank
+
+|                          | English                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| Question                 | Last night the dogs ___ for a long time.                                           |
+| Option a                 | bark                                                                               |
+| Option b                 | will bark                                                                          |
+| Option c ✔               | barked                                                                             |
+| Answer                   | barked                                                                             |
+| Hint                     | Is last night behind us or still to come?                                          |
+| Why (after answering)    | Last night is over. 'Bark' is a regular verb, so the past form gets -ed: 'barked'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                        |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                        |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G5-T1-04-03
 
 ### ENGFAL-G5-T1-04-03-Q1: Match
@@ -1528,6 +1576,42 @@ The gap is shown as `___`.
 | Hint                                  | Synonyms have the same meaning. Do these two words mean the same?                                               |
 | Why (after answering)                 | False. To shout is to speak very loudly, and to whisper is to speak very softly. They are antonyms (opposites). |
 | Mix-up if true: SYNONYM_ANTONYM_MIXED | Mixes up synonyms (words with the same meaning) and antonyms (words with opposite meanings).                    |
+
+### ENGFAL-G5-T1-04-03-Q9: Word bank
+
+|                              | English                                                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                     | Last week our teacher ___ us a new game.                                                                                                                            |
+| Option a ✔                   | taught                                                                                                                                                              |
+| Option b                     | teached                                                                                                                                                             |
+| Option c                     | teaches                                                                                                                                                             |
+| Option d                     | will teach                                                                                                                                                          |
+| Answer                       | taught                                                                                                                                                              |
+| Hint                         | The time is over. Does every verb take -ed?                                                                                                                         |
+| Why (after answering)        | Last week is over. 'Teach' has its own past form: 'taught'.                                                                                                         |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit, for example 'writed' for 'wrote', or mixes up a finite verb, an infinitive (to + verb) and a gerund (-ing word used as a noun). |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+| Mix-up if d: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+
+The gap is shown as `___`.
+
+### ENGFAL-G5-T1-04-03-Q10: Word bank
+
+|                              | English                                                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                     | Yesterday Grandpa ___ asleep in his chair.                                                                                                                          |
+| Option a                     | falls                                                                                                                                                               |
+| Option b                     | falled                                                                                                                                                              |
+| Option c                     | will fall                                                                                                                                                           |
+| Option d ✔                   | fell                                                                                                                                                                |
+| Answer                       | fell                                                                                                                                                                |
+| Hint                         | The day before today is over. Think of the special past form.                                                                                                       |
+| Why (after answering)        | 'Yesterday' needs the past. 'Fall' does not take -ed: we say 'fell'.                                                                                                |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit, for example 'writed' for 'wrote', or mixes up a finite verb, an infinitive (to + verb) and a gerund (-ing word used as a noun). |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G5-T1-04-04
 
@@ -1643,6 +1727,40 @@ The gap is shown as `___`.
 | Hint                        | Look at the ending of the verb.                                                             |
 | Why (after answering)       | False. 'Played' ends in -ed, so the sentence is in the past tense. It has already happened. |
 | Mix-up if true: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                 |
+
+### ENGFAL-G5-T1-04-04-Q9: Word bank
+
+|                          | English                                                             |
+| ------------------------ | ------------------------------------------------------------------- |
+| Question                 | Last month the workers ___ the road near our school.                |
+| Option a                 | close                                                               |
+| Option b ✔               | closed                                                              |
+| Option c                 | will close                                                          |
+| Answer                   | closed                                                              |
+| Hint                     | Look at the first two words. Are they about the past or the future? |
+| Why (after answering)    | Last month is over, and 'closed' is the past form of 'close'.       |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.         |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.         |
+
+The gap is shown as `___`.
+
+### ENGFAL-G5-T1-04-04-Q10: Word bank
+
+|                              | English                                                                                                                                                             |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                     | Yesterday our neighbours ___ us some lemons.                                                                                                                        |
+| Option a                     | gived                                                                                                                                                               |
+| Option b                     | will give                                                                                                                                                           |
+| Option c ✔                   | gave                                                                                                                                                                |
+| Option d                     | give                                                                                                                                                                |
+| Answer                       | gave                                                                                                                                                                |
+| Hint                         | When did we get the lemons? This verb has its own past form.                                                                                                        |
+| Why (after answering)        | 'Yesterday' is over. The past form of 'give' is 'gave'.                                                                                                             |
+| Mix-up if a: VERB_FORM_MIXED | Uses a verb form that does not fit, for example 'writed' for 'wrote', or mixes up a finite verb, an infinitive (to + verb) and a gerund (-ing word used as a noun). |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+| Mix-up if d: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                                                                         |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G5-T1-04-05
 
@@ -2358,6 +2476,22 @@ The gap is shown as `___`.
 | Mix-up if c: WORD_DIVISION | Splits a word between letters that are not a syllable break.                              |
 | Mix-up if d: WORD_DIVISION | Splits a word between letters that are not a syllable break.                              |
 
+### ENGFAL-G5-T2-04-01-Q9: Word bank
+
+|                                | English                                                                                      |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| Question                       | Hooray, our team won the cup ___                                                             |
+| Option a                       | ?                                                                                            |
+| Option b ✔                     | !                                                                                            |
+| Option c                       | ,                                                                                            |
+| Answer                         | !                                                                                            |
+| Hint                           | Say it as you would on the sports field. What do people hear in your voice?                  |
+| Why (after answering)          | Somebody is very happy here. A strong feeling gets an exclamation mark.                      |
+| Mix-up if a: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs. |
+| Mix-up if c: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs. |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G5-T2-04-02
 
 ### ENGFAL-G5-T2-04-02-Q1: Word bank
@@ -2654,6 +2788,48 @@ The gap is shown as `___`.
 | Why (after answering)                | Both parts can stand alone: Themba kicked the ball. The goalkeeper caught it. The word 'but' joins them.    |
 | Mix-up if false: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
 
+### ENGFAL-G5-T2-04-03-Q11: Choose one
+
+|                                  | English                                                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                         | Which sentence gives a command?                                                                             |
+| Option a ✔                       | Bring your pencils to the front.                                                                            |
+| Option b                         | The new pencils are at the front.                                                                           |
+| Option c                         | We all need a pencil for this work.                                                                         |
+| Answer                           | Bring your pencils to the front.                                                                            |
+| Hint                             | After which one would you stand up and do something?                                                        |
+| Why (after answering)            | 'Bring' tells you what you must do. The others only tell you something.                                     |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+
+### ENGFAL-G5-T2-04-03-Q12: Choose one
+
+|                                  | English                                                                                                            |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question                         | The marks at the end are gone. Which one is a statement?                                                           |
+| Option a                         | Can the librarian help us                                                                                          |
+| Option b                         | Ask the librarian to help you                                                                                      |
+| Option c ✔                       | The librarian can help us                                                                                          |
+| Answer                           | The librarian can help us                                                                                          |
+| Hint                             | After which one do you only say: 'Oh, I see'?                                                                      |
+| Why (after answering)            | 'The librarian can help us' just tells you something. The first one asks, and the second one tells you what to do. |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex.        |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex.        |
+
+### ENGFAL-G5-T2-04-03-Q13: Choose one
+
+|                                  | English                                                                                                     |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                         | The marks at the end are gone. Which one is a question?                                                     |
+| Option a                         | I know where she put the map                                                                                |
+| Option b ✔                       | Where did she put the map                                                                                   |
+| Option c                         | Put the map where she can see it                                                                            |
+| Answer                           | Where did she put the map                                                                                   |
+| Hint                             | The word 'where' is in all of them. Which one waits for an answer?                                          |
+| Why (after answering)            | You must name a place to answer the second one. The first one tells, and the last one gives a command.      |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation, or simple, compound and complex. |
+
 ## ENGFAL-G5-T2-04-04
 
 ### ENGFAL-G5-T2-04-04-Q1: Choose one
@@ -2770,6 +2946,31 @@ The gap is shown as `___`.
 | Hint                         | The past continuous uses was or were + a verb ending in -ing.                 |
 | Why (after answering)        | True. 'Were flying' shows an action that was going on in the past.            |
 | Mix-up if false: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                   |
+
+### ENGFAL-G5-T2-04-04-Q9: Word bank
+
+|                                | English                                                                                      |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| Question                       | Why are the lights still on ___                                                              |
+| Option a                       | !                                                                                            |
+| Option b                       | ,                                                                                            |
+| Option c ✔                     | ?                                                                                            |
+| Answer                         | ?                                                                                            |
+| Hint                           | Must the listener do something, feel something, or tell you something?                       |
+| Why (after answering)          | Somebody must give a reason, so this is a question. It ends with a question mark.            |
+| Mix-up if a: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs. |
+| Mix-up if b: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G5-T2-04-04-Q10: True or false
+
+|                       | English                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| Question              | True or false: 'I asked her when the shop opens' needs a question mark at the end.           |
+| Answer                | False                                                                                        |
+| Hint                  | Does the speaker want an answer from you now, or tell you what happened?                     |
+| Why (after answering) | The speaker only tells you what happened. Nobody has to answer, so it ends with a full stop. |
 
 ## ENGFAL-G5-T3-02-01
 

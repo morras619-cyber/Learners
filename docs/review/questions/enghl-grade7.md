@@ -4,7 +4,7 @@ Made from `data/questions/enghl/grade7.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-292 questions on 36 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+298 questions on 36 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28d: English Home Language Grade 7, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1552,6 +1552,60 @@ The gap is shown as `___`.
 | Mix-up if c: LITERAL_READING | Reads a figure of speech or idiom word for word instead of for its meaning.                       |
 | Mix-up if d: MOOD_MISREAD    | Picks a mood or feeling that the words of the text do not show.                                   |
 
+### ENGHL-G7-T1-04-01-Q9: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Yesterday the rehearsal ___ an hour late.                                                        |
+| Option a                     | begun                                                                                            |
+| Option b                     | begins                                                                                           |
+| Option c ✔                   | began                                                                                            |
+| Option d                     | beginned                                                                                         |
+| Answer                       | began                                                                                            |
+| Hint                         | The time word asks for the simple past. Which form can stand without a helping verb?             |
+| Why (after answering)        | The simple past of 'begin' is 'began'. 'Begun' needs a helper, as in 'has begun'.                |
+| Mix-up if a: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                      |
+| Mix-up if d: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+
+The gap is shown as `___`.
+
+### ENGHL-G7-T1-04-01-Q10: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Last month an artist ___ a map on our school wall.                                               |
+| Option a ✔                   | drew                                                                                             |
+| Option b                     | drawn                                                                                            |
+| Option c                     | draws                                                                                            |
+| Option d                     | drawed                                                                                           |
+| Answer                       | drew                                                                                             |
+| Hint                         | The month is over. Which form needs no 'has' or 'had'?                                           |
+| Why (after answering)        | The simple past of 'draw' is 'drew'. 'Drawn' needs a helper, as in 'has drawn'.                  |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                      |
+| Mix-up if d: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+
+The gap is shown as `___`.
+
+### ENGHL-G7-T1-04-01-Q11: Word bank
+
+|                              | English                                                                                           |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| Question                     | Last Friday the scouts ___ their tents up the hill.                                               |
+| Option a                     | carry                                                                                             |
+| Option b                     | carryed                                                                                           |
+| Option c                     | will carry                                                                                        |
+| Option d ✔                   | carried                                                                                           |
+| Answer                       | carried                                                                                           |
+| Hint                         | The day is over. What happens to the y before the ending?                                         |
+| Why (after answering)        | Last Friday is over. 'Carry' ends in a consonant and y, so the y becomes i before -ed: 'carried'. |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                       |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have').  |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                       |
+
+The gap is shown as `___`.
+
 ## ENGHL-G7-T1-04-02
 
 ### ENGHL-G7-T1-04-02-Q1: Choose one
@@ -1904,6 +1958,60 @@ The gap is shown as `___`.
 | Mix-up if a: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                                                                                |
 | Mix-up if b: SENTENCE_KIND_MIXED | Mixes up kinds of sentences and clauses (simple, compound, complex; statement, question, command; noun, adjectival and adverbial clauses). |
 | Mix-up if d: TENSE_MIXED         | Uses the wrong tense for the time the sentence talks about.                                                                                |
+
+### ENGHL-G7-T1-04-04-Q9: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Yesterday the committee ___ a new chairperson.                                                   |
+| Option a                     | chosen                                                                                           |
+| Option b ✔                   | chose                                                                                            |
+| Option c                     | chooses                                                                                          |
+| Option d                     | choosed                                                                                          |
+| Answer                       | chose                                                                                            |
+| Hint                         | Look for the time word. Which form stands on its own in the past?                                |
+| Why (after answering)        | The simple past of 'choose' is 'chose'. 'Chosen' needs a helper, as in 'has chosen'.             |
+| Mix-up if a: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                      |
+| Mix-up if d: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+
+The gap is shown as `___`.
+
+### ENGHL-G7-T1-04-04-Q10: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Last week the engineers ___ a crack in the dam wall.                                             |
+| Option a                     | seen                                                                                             |
+| Option b                     | see                                                                                              |
+| Option c                     | will see                                                                                         |
+| Option d ✔                   | saw                                                                                              |
+| Answer                       | saw                                                                                              |
+| Hint                         | The week is over. Try each form without adding any other word.                                   |
+| Why (after answering)        | The simple past of 'see' is 'saw'. 'Seen' needs a helper, as in 'have seen'.                     |
+| Mix-up if a: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                      |
+| Mix-up if c: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                      |
+
+The gap is shown as `___`.
+
+### ENGHL-G7-T1-04-04-Q11: Word bank
+
+|                              | English                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                     | Last Saturday the train ___ Bloemfontein before sunrise.                                         |
+| Option a                     | reaches                                                                                          |
+| Option b                     | reaching                                                                                         |
+| Option c ✔                   | reached                                                                                          |
+| Option d                     | will reach                                                                                       |
+| Answer                       | reached                                                                                          |
+| Hint                         | Is the journey over? The verb must also be complete.                                             |
+| Why (after answering)        | Last Saturday is over. 'Reach' is regular, so the simple past is 'reached'.                      |
+| Mix-up if a: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                      |
+| Mix-up if b: VERB_FORM_MIXED | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have'). |
+| Mix-up if d: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                      |
+
+The gap is shown as `___`.
 
 ## ENGHL-G7-T1-04-05
 
