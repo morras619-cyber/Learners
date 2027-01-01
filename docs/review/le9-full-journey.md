@@ -37,6 +37,15 @@ e2e/full-journey.spec.ts --workers=1` with the same database settings. Pictures 
 Every run makes a new family (a run changes Bongi's day, so one family does not fit twice).
 GitHub's checks skip it, because it needs its own server with switches that are off by default.
 
+## Result, 1 January 2027 (`language-terms`, `B51_JOINED=true`)
+
+9 of 9 passed on commit 3b67254 after the test learned two lines of the shorter parent page (WP10): "Went well" names at
+most two skills, so the same fact may stand under "Now shown alone" or on the details page. What the parent may never
+read did not change.
+
+Seen and not changed: between "shown alone" and the last later check, Lerato's overview still says "needs more
+teaching" while the details say "Now we wait, to see whether it stays". The rest of open question 580, on card #167.
+
 ## Result, 31 December 2026 (the consolidated Brain, `B51_JOINED=true` for the server and the test)
 
 9 of 9 passed, and 9 of 9 with the switch off, each with its own new family. The switch changes one child's words: Zinzi

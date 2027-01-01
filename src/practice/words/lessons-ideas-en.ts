@@ -4,7 +4,9 @@
  */
 import { card, inOrder, mixed, tell, tryOut, type WordLesson } from "./lesson";
 import type { IdeaKind } from "./ideas";
+import { G4_IDEAS_EN } from "./lessons-ideas-g4-en";
 import { G5_IDEAS_EN } from "./lessons-ideas-g5-en";
+import { G5_LATER_IDEAS_EN } from "./lessons-ideas-g5b-en";
 import { NST_IDEAS_EN } from "./lessons-ideas-nst-en";
 
 const idea = (kind: IdeaKind, prompt: string, ...steps: WordLesson["steps"]): WordLesson => ({
@@ -527,4 +529,6 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
   ),
   ...NST_IDEAS_EN,
   ...G5_IDEAS_EN,
+  ...G5_LATER_IDEAS_EN,
+  ...G4_IDEAS_EN,
 ]);

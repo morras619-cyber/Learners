@@ -29,7 +29,7 @@ type Case = {
 };
 const asked = askedQuestions(process.cwd());
 
-const IDEAS: Case[] = [5, 6, 7].flatMap((grade) =>
+const IDEAS: Case[] = [4, 5, 6, 7].flatMap((grade) =>
   ["en", "af"].map((language) => {
     const lessons = new Map<string, string>();
     for (const kind of IDEA_KINDS) {

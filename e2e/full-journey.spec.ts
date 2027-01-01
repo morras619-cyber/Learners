@@ -89,7 +89,12 @@ const PARENT: Record<string, { say: (string | RegExp)[]; never: (string | RegExp
   // may only say "alone while practising", never "remembered" (#106).
   Zinzi: JOINED
     ? {
-        say: ["We don't know yet whether it stays without practice", `${SUM} can do this alone`],
+        // "Went well" names at most two skills of the week (WP10), so the same fact may stand under
+        // "Now shown alone" instead.
+        say: [
+          "We don't know yet whether it stays without practice",
+          new RegExp(`${SUM}( can do this alone|: Zinzi has now shown this alone)`),
+        ],
         never: [ASKED, HELP, "still there at the later checks", `${SUM}: X still remembered it`],
       }
     : {
@@ -103,7 +108,7 @@ const PARENT: Record<string, { say: (string | RegExp)[]; never: (string | RegExp
   Marike: { say: [ASKED], never: [ALONE_NOW] },
   // An earlier idea was missing; taught first, then the later skill. No request needed.
   Lerato: {
-    say: [/Equivalent fractions: Lerato (still remembered|has now shown)/],
+    say: [/Equivalent fractions: (Lerato (still remembered|has now shown)|remembers it, )/],
     never: [ASKED, HELP],
   },
   // Forgot it after days without practice, was taught again: waiting to see whether it stays.
