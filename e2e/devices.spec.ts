@@ -549,6 +549,36 @@ test("a cheap phone on slow data: screens work, and a slow answer is sent once (
   await page.context().close();
 });
 
+test("tapping Next again and again on a slow phone still brings the next question (LE9.26)", async ({
+  browser,
+}) => {
+  test.setTimeout(120_000);
+  const page = await openAs(browser, child);
+  await startPractice(page);
+  await closeExample(page);
+  const right = stored(page).next!.right;
+  await sendAnswer(page, right);
+  await expect(visible(page.locator("[data-result]"))).toBeVisible();
+  // The next question takes two seconds to come. Each tap once asked for it anew and threw away
+  // what was on its way, so an impatient child stayed on "One moment...".
+  let asked = 0;
+  await page.route("**/kids/practice/**", async (route) => {
+    const r = route.request();
+    if (r.method() !== "GET" || !r.headers()["rsc"]) return route.fallback();
+    asked++;
+    await new Promise((done) => setTimeout(done, 2_000));
+    await route.continue().catch(() => undefined);
+  });
+  const next = button(page, /^Next/);
+  for (let tap = 0; tap < 20 && (await next.isVisible()); tap++) {
+    await next.click({ timeout: 1_000 }).catch(() => undefined);
+    await page.waitForTimeout(250);
+  }
+  await expect(page.getByText(/^Question 2 of \d+$/).filter({ visible: true })).toBeVisible();
+  expect(asked, "the next question was asked for once").toBe(1);
+  await page.context().close();
+});
+
 /** The server gets the next answer, but its reply never reaches the phone. */
 async function loseNextReply(page: Page) {
   let lost = false;
