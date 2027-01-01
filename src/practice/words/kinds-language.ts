@@ -17,6 +17,7 @@ import { TEXT_KINDS } from "./kinds-texts";
 import { USAGE_KINDS, usageAsk, usageGap } from "./kinds-usage";
 import { YOUNG_KINDS } from "./kinds-young";
 import { ENG_KINDS } from "./kinds-eng";
+import { AFR_KINDS } from "./kinds-afr";
 import { READING_KINDS, readingAsk } from "./kinds-reading";
 
 export const LANGUAGE_KINDS = [
@@ -56,6 +57,7 @@ export const LANGUAGE_KINDS = [
   ...YOUNG_KINDS,
   ...USAGE_KINDS,
   ...ENG_KINDS,
+  ...AFR_KINDS,
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };

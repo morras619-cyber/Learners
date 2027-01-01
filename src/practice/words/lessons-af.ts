@@ -32,6 +32,7 @@ import { TERM_LESSONS_AF } from "./lessons-terms-af";
 import { USAGE_LESSONS_AF } from "./lessons-usage-af";
 import { TEXT_LESSONS_AF } from "./lessons-texts-af";
 import { asksYoung } from "./kinds-young";
+import { AFR_LESSONS_AF, oldRule } from "./lessons-afr-af";
 import { YOUNG_LESSONS_AF } from "./lessons-young-af";
 import { READING_LESSONS_AF } from "./lessons-reading-af";
 import { SECOND_WAYS_AF } from "./lessons-second-af";
@@ -691,7 +692,7 @@ const opposite: WordLesson[] = [
     ],
     line: "[dik] ———————— ?",
     ends: [
-      card("nuut", false, "Nuut is op 'n ander lyn: nuut en oud."),
+      card("nuut", false, "Nuut sê nie hoe dik iets is nie."),
       card("dun", true, "Ja. Dik, 'n bietjie dik, dun."),
     ],
   }),
@@ -1840,4 +1841,5 @@ export const LESSONS_AF: WordLesson[] = withSecondWays(SECOND_WAYS_AF, [
   ...TEXT_LESSONS_AF,
   ...YOUNG_LESSONS_AF,
   ...IDEA_LESSONS_AF,
-]);
+  ...AFR_LESSONS_AF,
+]).map(oldRule);

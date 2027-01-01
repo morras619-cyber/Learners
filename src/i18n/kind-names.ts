@@ -347,6 +347,16 @@ const en: Record<string, string> = {
   "belong-s": "who owns it",
   "short-not": "short words like don't",
   "who-word": "he, she, it, we and they",
+  "letter-find": "sounds at the start, end or middle",
+  "sound-box": "each sound in its place",
+  "sound-swap": "swapping or leaving out a sound",
+  "word-inside": "the small word inside",
+  "spell-end": "d or t at the end",
+  "spell-length": "one letter or two",
+  "two-dots": "two dots on a letter",
+  "stand-in": "he, she, it, we or they",
+  "more-less": "more or fewer",
+  "built-word": "joined words and added parts",
 };
 const af: Record<string, string> = {
   "compare-measures": "mates vergelyk",
@@ -690,6 +700,16 @@ const af: Record<string, string> = {
   "belong-s": "aan wie iets behoort",
   "short-not": "kort woorde soos don't",
   "who-word": "he, she, it, we en they",
+  "letter-find": "klanke voor, agter of binne-in",
+  "sound-box": "elke klank op sy plek",
+  "sound-swap": "'n klank ruil of weglaat",
+  "word-inside": "die klein woord binne-in",
+  "spell-end": "d of t aan die einde",
+  "spell-length": "een letter of twee",
+  "two-dots": "die deelteken",
+  "stand-in": "hy, sy, dit, ons of hulle",
+  "more-less": "meer of minder",
+  "built-word": "samestellings en afleidings",
 };
 export const kindNameFor = (kind: string, language: string): string | null =>
   (language.startsWith("af") ? af : en)[kind] ?? null;
