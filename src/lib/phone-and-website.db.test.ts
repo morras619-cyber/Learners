@@ -53,7 +53,12 @@ import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
-import { scriptedAnswer, scriptedHelpAnswer } from "@/practice/session";
+import {
+  createSession,
+  questionsForTopics,
+  scriptedAnswer,
+  scriptedHelpAnswer,
+} from "@/practice/session";
 
 const db = testDb();
 state.db = db;
@@ -150,6 +155,30 @@ const answers = (sessionId: string) =>
     orderBy: { questionIndex: "asc" },
   });
 
+/**
+ * The website shows the question the phone has, at the same help step. A second try: the answer is
+ * not told. Where a second try would only be a guess: this question explained first, and the new
+ * one comes only after that.
+ */
+async function sameHelp(
+  sessionId: string,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  seen: any,
+) {
+  const html = await page(sessionId);
+  expect(seen.current.prompt).toBeTruthy();
+  expect(html).toContain(inHtml(seen.current.prompt));
+  if (seen.help.step === "again") {
+    expect(html).not.toContain('data-testid="right-answer"');
+  } else {
+    expect(seen.help.step).toBe("twin");
+    expect(html).toContain('data-testid="help-explained"');
+    expect(html).toContain(inHtml(seen.help.first.correctAnswer));
+    expect(seen.help.twin.prompt).not.toBe(seen.current.prompt);
+    expect(html).not.toContain(inHtml(seen.help.twin.prompt));
+  }
+}
+
 describe.each(["en", "af"] as const)("a practice round (%s)", (language) => {
   it("wrong on the phone, helped on the website, and finished in turns: one round, counted once", async () => {
     const kid = await child(language);
@@ -166,9 +195,7 @@ describe.each(["en", "af"] as const)("a practice round (%s)", (language) => {
     // The website opens the same question, with the same help, and does not give the answer away.
     const seen = await ok(phoneRound(get(kid.token), s()));
     expect(seen).toMatchObject({ index: 0 });
-    const html = await page(sessionId);
-    const prompt = (seen.help.twin ?? seen.help).prompt ?? first.help.prompt;
-    if (prompt) expect(html).toContain(inHtml(prompt));
+    await sameHelp(sessionId, seen);
 
     // The child finishes the help on the website.
     let step = seen.help.step as "again" | "twin";
@@ -211,6 +238,41 @@ describe.each(["en", "af"] as const)("a practice round (%s)", (language) => {
     expect(rows[0].isCorrect).toBe(false);
     expect(await db.practiceSession.count({ where: { learnerProfileId: kid.id } })).toBe(1);
   }, 120_000);
+
+  // Chosen, not left to chance: a question with two answers, and one with a typed number.
+  it.each([
+    ["twin", "prime-composite"],
+    ["again", "multiply"],
+  ])(
+    "help step '%s' looks the same on both screens",
+    async (step, template) => {
+      const kid = await child(language);
+      const topics = await db.topic.findMany({
+        where: { subject: { code: "MATH" }, grade: { number: 6 } },
+        select: { id: true },
+      });
+      const bank = await questionsForTopics(
+        db,
+        kid.learner!,
+        topics.map((x) => x.id),
+        true,
+      );
+      const q = bank.find((x) => x.templateKey === template)!;
+      expect(q, template).toBeTruthy();
+      const sessionId = (await createSession(db, kid.learner!, q.objective.topicId, [q, q], {
+        size: 2,
+        activity: "round",
+        inOrder: true,
+        allowDraftContent: true,
+      }))!;
+      const wrong = await scriptedAnswer(db, sessionId, 0, false);
+      await ok(phoneAnswer(post(kid.token, { index: 0, answer: wrong }), at({ sessionId })));
+      const seen = await ok(phoneRound(get(kid.token), at({ sessionId })));
+      expect(seen.help.step).toBe(step);
+      await sameHelp(sessionId, seen);
+    },
+    120_000,
+  );
 
   it("an example on the phone, the answer on the website: that answer is not 'alone'", async () => {
     const kid = await child(language);
