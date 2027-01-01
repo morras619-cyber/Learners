@@ -29,6 +29,32 @@ is a safeguard.) Practice answers still never count, for or against (question 57
 | `v4.3-b51-kind`     | the same with `B51_REPEATED_KIND` | off everywhere; refused in production and with `B51_TRANSFER`     |
 | `v4.3-b51-joined`   | the same with `B51_JOINED`        | off everywhere; refused in production and with either single step |
 
+## Prepared, and nobody can meet it: `v4.3-b51-sooner` (issue #168)
+
+The joined line plus one change, approved in principle on 31 December 2026 "subject to educational testing and teacher
+validation". No subject lists it and no setting chooses it; `b51/sooner.test.ts` holds that.
+
+- **When:** a memory check is missed by a child who practised in the week before, and the known mix-up did not show. As
+  now, practice comes first. If under half of the last 6 answers alone are right, the next sitting teaches.
+- **What:** the explanation that helped before, once more. After its own 6 answers alone, if that did not work either,
+  the explanation not given yet. If none is left, nothing changes.
+- **Numbers:** none new. They are v4.3's own review measure.
+- **Unchanged:** one practice a day, every review before a request to a grown-up, the memory checks, every older journey.
+- **Made-up children, days after the missed check** (what the software does, never that children learn):
+
+| The child                     | The joined line                     | With this change                                                    |
+| ----------------------------- | ----------------------------------- | ------------------------------------------------------------------- |
+| Every answer wrong            | first lesson day 13; request day 21 | lessons on days 4 and 8; request day 21                             |
+| Needs the same lesson again   | able on day 20                      | able on day 8                                                       |
+| Needs a different explanation | able on day 20                      | able on day 13                                                      |
+| One bad day; better quickly   | no lesson                           | exactly the same                                                    |
+| Half right                    | first lesson day 22                 | exactly the same                                                    |
+| Better slowly                 | no lesson, able on day 6            | one lesson that may not have been needed, able on day 7 (weak spot) |
+
+- **Not solved:** a child for whom both explanations were already used gets no new teaching. Help with an earlier idea
+  still comes only where a check-up showed that gap. A child who is able sooner and then forgets again and again also
+  reaches question 107's request sooner. Other subjects, on `v4.3`, keep the long wait.
+
 ## Held, and not counted as passed
 
 The joined line does not have these. Each needs its own review and approval first.

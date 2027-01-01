@@ -46,6 +46,9 @@ export type EngineRulesB51 = EngineRules & {
    * do it alone" looks at every check answer since the current block began, and only right
    * answers show a second day or a second kind of question. No number. */
   wholeDay?: true;
+  /** "v4.3-b51-sooner" only (issue #168): practice that stays unsuccessful after a missed memory
+   * check is followed by teaching, not by more of the same practice. No number. */
+  soonerHelp?: true;
 };
 
 /** The numbers of the repeated-kind rule (b51/repeated-kind.ts). */
@@ -127,6 +130,10 @@ export const b51Of = (R: EngineRules): B51Rules | null =>
 /** Whether "can do it alone" reads the whole decision day (questions 334, 339). */
 export const wholeDayOf = (R: EngineRules): boolean =>
   (R as Partial<EngineRulesB51>).wholeDay === true;
+
+/** Whether practice that stays unsuccessful after a missed memory check leads to teaching (#168). */
+export const soonerHelpOf = (R: EngineRules): boolean =>
+  (R as Partial<EngineRulesB51>).soonerHelp === true;
 
 /** The repeated-kind rule of a rules version, or null if it has none. */
 export const repeatedKindOf = (R: EngineRules): RepeatedKindRules | null =>

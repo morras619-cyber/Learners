@@ -83,9 +83,13 @@ describe("what each version can do", () => {
     );
     expect(files.length).toBeGreaterThan(500);
     const importers = files.filter((f) => /b51\/joined"|\.\/joined"/.test(readFileSync(f, "utf8")));
-    expect(importers.filter((f) => !f.endsWith(".test.ts"))).toEqual([
+    expect(importers.filter((f) => !f.endsWith(".test.ts")).sort()).toEqual([
+      // Issue #168's prepared version, built on this line. Nothing but its own test reads it.
+      "src/learning/engine/b51/sooner.ts",
       "src/learning/packs/grade6-fractions.ts",
     ]);
+    const sooner = files.filter((f) => /\/sooner"/.test(readFileSync(f, "utf8")));
+    expect(sooner).toEqual(["src/learning/engine/b51/sooner.test.ts"]);
   });
 });
 

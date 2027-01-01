@@ -51,7 +51,7 @@
 import type { EngineRules } from "./rules";
 import { afterTeachingVerdict, sameDayOf, type Band } from "./same-day-rules";
 import { SHOWN_ALONE } from "./b51/came-back";
-import { b51Of, repeatedKindOf, transferOf, wholeDayOf } from "./b51/rules";
+import { b51Of, repeatedKindOf, soonerHelpOf, transferOf, wholeDayOf } from "./b51/rules";
 import { missesOf, repeatedKinds } from "./b51/repeated-kind";
 import { sufficient as enoughEvidence } from "./b51/choose";
 import {
@@ -222,6 +222,8 @@ function* wholeJourney(
   const K = repeatedKindOf(R);
   /** Questions 334 and 339 ("v4.3-b51-joined" only). */
   const whole = wholeDayOf(R);
+  /** Issue #168 ("v4.3-b51-sooner" only; no journey can choose it yet). */
+  const soonerHelp = soonerHelpOf(R);
   /** K: the kinds already taught once with a worked example of that kind (never a loop). */
   const kindsTaught = new Set<string>();
   const band: Band = opts.band ?? "intermediate";
@@ -1034,6 +1036,8 @@ function* wholeJourney(
     until: number,
     /** B: a lesson was just given again, in this same sitting (teachAgain). */
     retaughtNow = false,
+    /** #168 ("v4.3-b51-sooner" only): practice without a lesson, after a missed memory check. */
+    practiceOnly = false,
   ): Gen<"verified" | "referred" | "not yet"> {
     let rung = startRung;
     let stuck = 0;
@@ -1079,6 +1083,7 @@ function* wholeJourney(
      * switched early (question 348).
      */
     let reteachToCheck = !!B && retaughtNow;
+    let teachSooner = soonerHelp && practiceOnly;
     let windowReview: B51Review | null = null;
     const latest = () => checks.slice(-R.progress.recent);
     const cannotManage = () => rung < R.practice.lowestRung && stuck >= 4;
@@ -1515,6 +1520,42 @@ function* wholeJourney(
         }
       }
 
+      // #168: practice alone is not working (v4.3's own measure), so teaching comes now, not at
+      // the day-12 review. Never on one bad day: these answers take three days. An explanation
+      // given here has the same fair try before the next one.
+      if (
+        teachSooner &&
+        checks.length - lessonMark >= R.progress.recent &&
+        oneShare(latest()) < R.progress.lowShare &&
+        !improvingOf(
+          R,
+          checks.map((c) => ({ correct: c.a.correct })),
+        )
+      ) {
+        const left = remainingLessons();
+        const helped = worked === "A" || worked === "B" ? worked : null;
+        const m = helped && lessons[helped] < 2 ? helped : (left[0] ?? null);
+        teachSooner = left.some((x) => x !== m);
+        if (m) {
+          const missed = latest()
+            .filter((c) => !c.a.correct)
+            .map((c) => c.i);
+          const again = lessons[m] > 0;
+          if (!(yield* giveChosen(m))) {
+            capped = true;
+            break;
+          }
+          // The new way the day-12 review would have given came now: a request is not sooner.
+          if (!again) day12Reviewed = true;
+          decide(
+            again ? "retaught" : "switched-method",
+            missed,
+            `practice alone did not work after the missed check: explanation ${m}${again ? ", once more" : ", a different way"}`,
+          );
+          continue;
+        }
+      }
+
       if (learn - startLearn >= R.progress.earliestDay && !(B && day12Reviewed)) {
         const cannotWithHints = rung < R.practice.lowestRung && stuck >= 4;
         let recent = checks.slice(-R.progress.recent);
@@ -1910,7 +1951,9 @@ function* wholeJourney(
           "practising with less help, then checking alone again; no new lesson (the mix-up did not show)",
         );
       verifiedDay = null;
-      return verified(yield* teachDaily(R.practice.lowestRung, learn + R.window));
+      return verified(
+        yield* teachDaily(R.practice.lowestRung, learn + R.window, false, soonerHelp),
+      );
     }
     if (why === "retaught") retaught = true;
     // v4.3: "forgetting" is said only after an on-time check without recent practice; a failed
