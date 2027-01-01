@@ -1878,3 +1878,14 @@ they are next relied on.
 - **Coverage:** "Flag any reduction in the educational coverage of a subject, grade or objective. Do not conceal reductions behind improvements in overall question totals."
 - **Carry on** with teaching across all subjects through the shared Brain. "Do not start another extensive audit or research programme." The approved preview is not delayed.
 - **Unchanged:** all existing approval requirements. New or replaced questions need the founder's approval of the exact content version.
+
+### FD-0130 · WhatsApp, if it is ever built, only receives
+
+- **Date:** 1 January 2027 (23:37 UTC; 2 January in South Africa)
+- **Decision:** the WhatsApp idea (#184) is approved as inbound only. Wraggies sends no WhatsApp
+  messages of any kind, not even within a free allowance. Confirming, clarifying, reminding and
+  linking an account happen inside Wraggies, and the manual and share or paste routes stay.
+- **Not authorised:** the idea stays deferred. No building, assignment, spending, account
+  registration or activation.
+- **Source:** #184, comment 8293737635, posted there as a founder decision; not given to Claude
+  in chat.
