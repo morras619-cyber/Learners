@@ -8,6 +8,8 @@
  * options, right answer and passage. The kind never goes to the child's screen.
  * `scripts/review/word-lesson-coverage.ts` counts the kinds and draws samples to read by hand.
  */
+import { scanAsk } from "./kinds-scan";
+import { textAsk } from "./kinds-texts";
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
 import { IDEA_KINDS, ideaKind } from "./ideas";
 import { LANGUAGE_KINDS, languageKind } from "./kinds-language";
@@ -206,6 +208,9 @@ const TOUCH =
   /^(hot|cold|wet|dry|soft|hard|rough|smooth|warm|cool|sticky|koud|nat|droog|sag|glad|grof|koel|taai)$/i;
 
 function reading(q: Ask & { passage: string }): WordKind | null {
+  // Two numbers held against each other: no single sentence says it.
+  const scan = q.format === "true_false" ? (textAsk(q) ?? scanAsk(q)) : null;
+  if (scan && scan !== "read-true") return scan;
   if (ABOUT_THE_TEXT.test(q.prompt) || WHOLE_TEXT.test(q.prompt)) return null;
   if (q.format === "true_false")
     return /\b(times|half|keer|helfte|fact|feit|opinion|mening)\b/i.test(q.prompt)
@@ -324,7 +329,7 @@ export function wordKind(q: Ask): WordKind | null {
   // An idea of the subject comes before a way to work: it is about what the child got wrong.
   const known = ideaKind(q) ?? taskKind(q);
   if (known || q.grade < 4 || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
-  return languageKind(q);
+  return languageKind(q) ?? textAsk(q) ?? scanAsk(q);
 }
 
 function taskKind(q: Ask): WordKind | null {

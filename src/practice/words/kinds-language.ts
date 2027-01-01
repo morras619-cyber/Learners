@@ -12,6 +12,8 @@ import { GRAMMAR_KINDS, grammarAsk, grammarGap } from "./kinds-grammar";
 import { COMPREHENSION_KINDS, comprehensionAsk } from "./kinds-comprehension";
 import { GAP_KINDS, gapAsk } from "./kinds-gaps";
 import { TERM_KINDS, termAsk } from "./kinds-terms";
+import { SCAN_KINDS } from "./kinds-scan";
+import { TEXT_KINDS } from "./kinds-texts";
 import { READING_KINDS, readingAsk } from "./kinds-reading";
 
 export const LANGUAGE_KINDS = [
@@ -46,6 +48,8 @@ export const LANGUAGE_KINDS = [
   ...COMPREHENSION_KINDS,
   ...GAP_KINDS,
   ...TERM_KINDS,
+  ...SCAN_KINDS,
+  ...TEXT_KINDS,
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };

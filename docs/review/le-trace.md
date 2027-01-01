@@ -278,7 +278,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 - **Settings in that run:** made-up families, a throwaway database, drafts allowed. "Settings" below names a switch that the row needs, as the register marks it; section 3 lists rows where that mark is missing. All switches named are off by default and refused in production.
 - **Not in that run:** phone tests (`mobile/tests`; they have their own check, whose result is not recorded here), the engine tests run by hand, and the long family journey.
 
-**Read each date with care.** It is the last commit that changed the test file, read from git at `de0e3ed` (2027-01-01, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
+**Read each date with care.** It is the last commit that changed the test file, read from git at `c307bd8` (2027-01-01, UTC). It is **not** proof that the test passed there. "Yes, all" means that every named test file was in the full run in exactly this form. The app's own code may have changed since, so only a new full run can say that it still passes.
 
 **In short:** 194 rows name a test file. Of the 136 verified rows among them, 37 have every named file in that run, unchanged. The other 99 have at least one file that is newer, new or not part of it, so they still need a finished run. On `integration` the named test files are the same for 30 rows, older for 143, and not there for 21.
 
@@ -523,7 +523,7 @@ Made by `scripts/review/le-trace.ts` from the records; do not edit by hand. The 
 | LE9.24 | `game.db.test.ts` c6161e1, 2026-12-22 | Yes, all | Same | Default | Rests: LE7.27 |
 | LE9.25 | `after-test.db.test.ts` c47f0b0, 2026-12-31; `centre.db.test.ts` 8ca76bf, 2026-12-26; `practice-exam.db.test.ts` bf054d6, 2026-12-31 | Changed since: `after-test.db.test.ts`, `centre.db.test.ts`, `practice-exam.db.test.ts` | Newer here | Default | Teacher: patterns (412). Whether test answers may count: question 361 |
 | LE9.26 | `devices.spec.ts` be768b2, 2027-01-01; `le-parent.spec.ts` 7511222, 2026-12-31 | Changed since: `le-parent.spec.ts`. New since: `devices.spec.ts` | Not there yet | Default | (real phones). Real phones have not been used (#35). Waiting times are measured, not judged: no limit is approved (395). On slow data a practice test question can be read about 6 seconds before a tap on it works (it says "One moment..."). With text twice as large a long home invitation ends in "..." |
-| LE9.27 | `api-contract.test.cjs` f3abf1f, 2026-12-31; `mobile-practice.db.test.ts` c8b0f40, 2026-12-26 | Changed since: `mobile-practice.db.test.ts`. Not part of it: `api-contract.test.cjs` | Newer here | Default | Switch off: the website's home and the phone still choose with different planners |
+| LE9.27 | `api-contract.test.cjs` f3abf1f, 2026-12-31; `mobile-practice.db.test.ts` c307bd8, 2027-01-01 | Changed since: `mobile-practice.db.test.ts`. Not part of it: `api-contract.test.cjs` | Newer here | Default | Switch off: the website's home and the phone still choose with different planners |
 | LE9.28 | Names no test file | - | - | Default | (founder, listeners; #63) |
 | LE9.29 | `authorization.db.test.ts` 6bd83b0, 2026-12-08 | Yes, all | Same | Default | Software and invented children only |
 | LE9.30 | Names no test file | - | - | Default | (lawyer) |

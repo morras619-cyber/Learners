@@ -114,6 +114,13 @@ alliteration, assonance and sound words, words not meant literally, which drawin
 interjections, determiners and "lidwoorde", and "telwoorde" (`src/practice/words/kinds-terms.ts`). Left out on
 purpose: what a term means, group words and abbreviations. Drafts, read by two AI reviewers (open question 599).
 
+On 1 January 2027 144 more language questions, Grades 4 to 7, got a lesson: finding one detail and checking a
+statement against the text (76, mostly with the lessons that were there), comparing numbers in a table or graph, the
+words in brackets of a play, how to know a kind of text, how adverts persuade, stereotypes, and what could really
+happen (`src/practice/words/kinds-scan.ts` and `kinds-texts.ts`). Left out on purpose: what one person in a story
+feels or means, map directions, and questions that compare two texts. Drafts, read by AI reviewers only (open question
+602).
+
 ## What 07-C would need before more is written
 
 One subject lesson takes an idea many questions share, and each attached question is read by hand first. The next

@@ -1,7 +1,6 @@
 /**
  * Every step of the lessons about an idea of the subject (src/practice/words/ideas.ts) and about the
- * language terms (kinds-terms.ts) fits a very
- * short phone, in English and Afrikaans: nothing of a step is hidden behind the buttons.
+ * language terms and texts (kinds-terms.ts, kinds-scan.ts, kinds-texts.ts) fits a very short phone, in English and Afrikaans: nothing of a step is hidden behind the buttons.
  */
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
@@ -9,7 +8,9 @@ import { askedQuestions } from "../src/practice/words/bank";
 import { lessonsFor } from "../src/practice/words/choose";
 import { subjectLessons } from "../src/practice/subjects";
 import { IDEA_KINDS, ideaKind } from "../src/practice/words/ideas";
+import { SCAN_KINDS } from "../src/practice/words/kinds-scan";
 import { TERM_KINDS } from "../src/practice/words/kinds-terms";
+import { TEXT_KINDS } from "../src/practice/words/kinds-texts";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 import type { Round } from "./seed-question-rounds";
 
@@ -64,10 +65,35 @@ const TERMS: Case[] = [5, 6].map((grade) => {
   };
 });
 
-for (const { title, grade, language, home, lessons } of [...IDEAS, ...TERMS])
+/** Finding, comparing, plays, kinds of text and adverts: each lesson once, in the fewest children. */
+const shown = new Set<string>();
+const TEXTS: Case[] = [5, 4, 7, 6]
+  .flatMap((grade) =>
+    (["af", "en"] as const).map((home) => {
+      const own = home === "af" ? ["AFRHL", "ENGFAL"] : ["ENGHL", "AFRFAL"];
+      const kinds: readonly string[] = [...SCAN_KINDS, ...TEXT_KINDS];
+      const lessons = new Map<string, string>();
+      for (const q of asked) {
+        const found = q.grade === grade && own.includes(q.subject) ? lessonsFor(q) : [];
+        // Only where the child surely gets this one, and not another lesson of the same kind.
+        if (found.length === 1 && kinds.includes(found[0].kind) && !shown.has(found[0].prompt)) {
+          shown.add(found[0].prompt);
+          lessons.set(found[0].prompt, q.id!);
+        }
+      }
+      const title = `the lessons about texts of Grade ${grade}, ${home}`;
+      return { title, grade, language: home, home, lessons };
+    }),
+  )
+  .filter((c) => c.lessons.size > 0);
+test("every lesson about texts that a real question gets is opened here", () => {
+  expect(shown.size).toBeGreaterThanOrEqual(19);
+});
+
+for (const { title, grade, language, home, lessons } of [...IDEAS, ...TERMS, ...TEXTS])
   test(`${title} fit a short phone (${language})`, async ({ page }) => {
     test.setTimeout(300_000);
-    expect(lessons.size).toBeGreaterThan(5);
+    expect(lessons.size).toBeGreaterThan(title.includes("about texts") ? 0 : 5);
     const kinds = [...lessons.keys()];
     const ids = [...lessons.values()];
 
