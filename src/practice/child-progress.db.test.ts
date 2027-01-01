@@ -27,7 +27,7 @@ import { parentTopicName } from "@/i18n/topic-names-for-parents";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { resetConfigForTests } from "@/lib/config";
-import { drive } from "@/learning/engine/replay";
+import { drive, replay } from "@/learning/engine/replay";
 import type { EngineEvent, EngineRequest } from "@/learning/engine/types";
 import { packFor } from "@/learning/packs";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
@@ -39,6 +39,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { learningPageData } from "@/app/account/children/[childId]/learning/learning-data";
 import { LearningView } from "@/app/account/children/[childId]/learning/LearningView";
+import { topicSays } from "@/i18n/parent/topic-says";
 import { progressWords } from "@/app/account/children/[childId]/progress/progress-words";
 import { checkupAnswers } from "@/learning/engine/__fixtures__/journeys";
 import { todayInSA } from "@/lib/calendar";
@@ -269,6 +270,8 @@ async function taughtJourney(
     right: boolean;
     open?: boolean;
     upTo?: number;
+    /** Stop where the child has shown it without help and the later check is still to come. */
+    waiting?: boolean;
     changed?: boolean;
     daysAgo?: number;
     episode?: number;
@@ -297,7 +300,14 @@ async function taughtJourney(
       },
     };
   };
-  const events = drive(how.mixUp ?? null, pack.rules, respond).events.slice(0, how.upTo);
+  const all = drive(how.mixUp ?? null, pack.rules, respond).events;
+  const shownAt = all.findIndex(
+    (_, i) =>
+      replay(how.mixUp ?? null, pack.rules, all.slice(0, i)).trace.phase ===
+      "waiting-for-later-check",
+  );
+  const events = all.slice(0, how.waiting ? shownAt : how.upTo);
+  if (how.waiting) today = Math.max(...events.map((e) => (e.type === "visit" ? e.day : 0)));
   const skill = await db.diagnosticSkill.findFirstOrThrow({
     where: { code: how.skill ?? "FUN7-RULE" },
   });
@@ -315,7 +325,7 @@ async function taughtJourney(
       startedOn: new Date(finishedAt.getTime() - (today + 1) * day),
       open: how.open ? true : null,
       finishedAt: how.open ? null : finishedAt,
-      phase: how.open ? "starting" : "finished",
+      phase: how.waiting ? "waiting_for_later_check" : how.open ? "starting" : "finished",
       events: events as never,
       eventCount: events.length,
     },
@@ -547,6 +557,58 @@ describe("Lerato: one status for one skill, on every page", () => {
       later: 0,
       elsewhere: ["alone", "alone", "alone"],
     });
+  });
+
+  it.each(["en", "af"] as const)(
+    "shown alone, waiting for the later check: one thing is said, and it is not 'alone' yet (%s)",
+    async (language) => {
+      const f = await child(6, language);
+      await hard(f.childId, 60);
+      const waits = { right: true, open: true, waiting: true, skill: SKILL, daysAgo: 3 };
+      await taughtJourney(f.childId, { ...waits, mixUp: MIX });
+      const waiting = {
+        child: "learning",
+        overview: "learning",
+        details: ["learning"],
+        planSaysHard: false,
+        later: 0,
+        elsewhere: ["learning", "learning", "learning"],
+      };
+      expect(await everywhere(f, language)).toMatchObject(waiting);
+      const o = { language, allowDraftContent: true, teachingEngine: true, now: new Date() };
+      const p = await parentProgress(db, f.parentId, f.childId, o);
+      const item = p.subjects.flatMap((s) => s.items).find((x) => x.waiting)!;
+      const words = progressWords(language);
+      const name = p.child.nickname;
+      expect(topicSays(item, name, language)).toMatchObject({
+        label: words.group.learning,
+        means: words.waiting(name),
+        notes: [],
+      });
+      expect(JSON.stringify([p.next, p.youCan])).not.toContain('"needs"');
+      // A wrong check-up answer since: nothing is waited for, it needs teaching again.
+      await hard(f.childId, 0);
+      expect(await everywhere(f, language)).toMatchObject({
+        child: "learning",
+        overview: "needs",
+        details: ["needs"],
+        planSaysHard: true,
+        elsewhere: ["needs", "needs", "needs"],
+      });
+    },
+  );
+
+  it("waiting, but another mix-up was never taught: that one still stands", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, {
+      right: true,
+      open: true,
+      waiting: true,
+      skill: SKILL,
+      mixUp: "ANOTHER_MIX_UP",
+    });
+    expect(await everywhere(f, "en")).toMatchObject({ overview: "needs", details: ["needs"] });
   });
 
   it("wrong again at a check-up since: not called alone any more, on any page", async () => {

@@ -5,7 +5,7 @@
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
 import { finishedWord } from "@/learning/engine/sitting";
-import { historyOf, QUESTIONS_CHANGED } from "@/learning/engine/store";
+import { dateOfDay, historyOf, QUESTIONS_CHANGED } from "@/learning/engine/store";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
 import { getConfig } from "@/lib/config";
 
@@ -14,6 +14,11 @@ export type TaughtSkill = {
   topicId: string;
   state: "alone" | "learning";
   needsTeaching: boolean;
+  /**
+   * Shown without help, and waiting for the later check: nothing left to teach now, and not yet
+   * "alone" (#167). One reading of the journeys' own position, never a new rule.
+   */
+  waiting: boolean;
   /** The mix-ups its teaching was about. */
   mixUps: string[];
   draft: boolean;
@@ -29,11 +34,20 @@ export function aloneByTeaching(
   taught: readonly TaughtSkill[],
 ): boolean {
   const t = taught.find((x) => x.skill.id === s.skillId);
-  return (
-    t?.state === "alone" &&
-    s.evidence.mixUps.every((m) => m.status !== "likely" || t.mixUps.includes(m.code))
-  );
+  return t?.state === "alone" && mixUpsTaught(s, t);
 }
+
+/** The same for a skill shown without help that now waits for its later check (#167). */
+export function waitingByTeaching(
+  s: Pick<FractionsSkillBrain, "skillId" | "evidence">,
+  taught: readonly TaughtSkill[],
+): boolean {
+  const t = taught.find((x) => x.skill.id === s.skillId);
+  return !!t?.waiting && mixUpsTaught(s, t);
+}
+
+const mixUpsTaught = (s: Pick<FractionsSkillBrain, "evidence">, t: TaughtSkill) =>
+  s.evidence.mixUps.every((m) => m.status !== "likely" || t.mixUps.includes(m.code));
 
 /**
  * The skills in these topics that Wraggies has taught this child step by step, each with what its
@@ -86,9 +100,24 @@ export async function taughtSkills(
     const ends = all
       .filter((r, i) => all.findIndex((x) => x.focus === r.focus) === i)
       .map((r) => {
-        const outcome = r.closedReason === QUESTIONS_CHANGED ? null : historyOf(r)?.outcome;
+        const at = r.closedReason === QUESTIONS_CHANGED ? null : historyOf(r);
+        const outcome = at?.outcome;
         const word = !outcome ? null : !r.open || outcome.referred ? finishedWord(outcome) : null;
-        return { open: !!r.open, started: +r.startedOn, ended: +(r.finishedAt ?? 0), word };
+        // Waiting for the later check: shown without help on the day of its last answer.
+        const shown =
+          r.open && !outcome && at?.trace.phase === "waiting-for-later-check"
+            ? at.trace.answers.at(-1)?.day
+            : undefined;
+        return {
+          open: !!r.open,
+          started: +r.startedOn,
+          ended: +(r.finishedAt ?? 0),
+          word,
+          shownOn:
+            shown === undefined
+              ? null
+              : Date.parse(`${dateOfDay(r.startedOn, shown)}T00:00:00+02:00`),
+        };
       });
     const last = Math.max(...ends.map((e) => e.ended));
     const askedAt = ends.flatMap((e) =>
@@ -103,11 +132,18 @@ export async function taughtSkills(
     const alone =
       ends.every((e) => e.word === "alone") &&
       !missed.some((m) => m.skillId === id && +m.answeredAt > last);
+    // Since the last of them was shown or ended; the same day counts as since (the careful way).
+    const settled = Math.max(...ends.map((e) => e.shownOn ?? e.ended));
+    const waiting =
+      ends.some((e) => e.shownOn !== null) &&
+      ends.every((e) => e.shownOn !== null || e.word === "alone") &&
+      !missed.some((m) => m.skillId === id && +m.answeredAt >= settled);
     out.push({
       skill,
       topicId,
       state: alone ? "alone" : "learning",
       needsTeaching: asked !== null && !since,
+      waiting,
       mixUps: all.flatMap((r) => (r.mixUp ? [r.mixUp] : [])),
       draft: status !== "approved",
     });

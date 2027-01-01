@@ -109,6 +109,20 @@ describe("the parts of a topic in words", () => {
     expect(next({ kind: "none" })).toBe("No next activity is being recommended here right now.");
   });
 
+  it("shown alone and waiting for the later check: said beside the parts too, in both languages (#167)", () => {
+    for (const language of ["en", "af"] as const) {
+      const x = item({ group: "learning", waiting: true, parts: [part("add", "well")] });
+      const s = topicSays(x, "Neo", language);
+      expect(s.means).toBe(
+        language === "en"
+          ? "Neo has shown this without help. A later check will show whether it stays."
+          : "Neo het dit sonder hulp gewys. 'n Latere kontrole sal wys of dit bly.",
+      );
+      expect(s.means).not.toMatch(FORBIDDEN);
+      expect(s.lines.length).toBeGreaterThan(0);
+    }
+  });
+
   it("every state and plan reads well in both languages, without a banned word", () => {
     const plans: ItemPlan[] = [
       LESSON,

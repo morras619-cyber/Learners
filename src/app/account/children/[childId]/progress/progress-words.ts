@@ -35,6 +35,9 @@ const EN = {
       "Several answers on this were not right yet, so it needs more teaching. That is normal.",
     unknown: () => "We cannot say yet. We need more answers alone, on more than one day.",
   } as Record<Group, (n: string) => string>,
+  /** "Getting there", when it was shown alone and the later check is still to come (#167). */
+  waiting: (n: string) =>
+    `${n} has shown this without help. A later check will show whether it stays.`,
   nothingYet: (n: string) =>
     `There is nothing to show yet. When ${n} has done a few activities, we can start to tell you more.`,
   noItems: "Too early to say anything about a topic here.",
@@ -165,6 +168,7 @@ const AF: ProgressWords = {
     unknown: () =>
       "Ons kan nog nie sê nie. Ons het nog antwoorde sonder hulp nodig, op meer as een dag.",
   },
+  waiting: (n) => `${n} het dit sonder hulp gewys. 'n Latere kontrole sal wys of dit bly.`,
   nothingYet: (n) =>
     `Daar is nog niks om te wys nie. Wanneer ${n} 'n paar aktiwiteite gedoen het, kan ons u meer begin vertel.`,
   noItems: "Nog te vroeg om iets oor 'n onderwerp hier te sê.",

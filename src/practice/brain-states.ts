@@ -9,7 +9,7 @@ import type { Db } from "@/db/client";
 import { checkupTopicIds } from "@/diagnosis/checkup";
 import type { SkillBrain } from "@/learning/brain";
 import { BRAIN_GRADES, fractionsBrain } from "@/learning/fractions-brain";
-import { aloneByTeaching, taughtSkills } from "./taught-skills";
+import { aloneByTeaching, taughtSkills, waitingByTeaching } from "./taught-skills";
 
 export type ProgressState = "alone" | "learning" | "unknown";
 
@@ -52,12 +52,14 @@ export async function brainStudyNeed(
   for (const [topicId, brain] of brains) {
     const known = brain.skills.map((s) => aloneByTeaching(s, taught));
     const states = brain.skills.map((s, i) => (known[i] ? "alone" : skillState(s)));
+    // Shown without help and waiting for the later check: not "found hard" meanwhile (#167).
+    const waits = brain.skills.map((s) => waitingByTeaching(s, taught));
     if (states.every((s) => s === null)) continue;
     const last = brain.skills
       .flatMap((s) => (s.activity.lastActive ? [s.activity.lastActive.getTime()] : []))
       .sort((a, b) => b - a)[0];
     out.set(topicId, {
-      evidence: brain.skills.some((s, i) => needsTeaching(s, states[i]))
+      evidence: brain.skills.some((s, i) => !waits[i] && needsTeaching(s, states[i]))
         ? "difficult"
         : states.every((x) => x === "alone")
           ? "strong"

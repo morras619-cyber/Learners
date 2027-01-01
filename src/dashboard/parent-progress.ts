@@ -113,6 +113,8 @@ export type ParentItem = {
   notYetLater?: string;
   /** Shown alone on this day, but the Brain's level has since gone back to "getting it". */
   slippedSince?: string;
+  /** Shown without help; a later check will show whether it stays (#167). Group "learning". */
+  waiting?: true;
   /** Followed step by step by the Brain (Grade 6 fractions so far): it has a history. */
   steps?: true;
   /** The name in the school plan, where `title` is a friendlier one (small print). */
@@ -568,12 +570,15 @@ export async function parentProgress(
       group: x.needsTeaching ? ("needs" as const) : x.state,
       // Shown alone and remembered in the teaching sittings since: the Brain's flags are older.
       ...(x.skill?.understanding.laterCheck?.passed === false &&
-        !x.fromTeaching && {
+        !x.fromTeaching &&
+        !x.waiting && {
           notYetLater: x.skill.understanding.laterCheck.day,
         }),
       ...(x.skill && { steps: true as const }),
+      ...(x.waiting && { waiting: true as const }),
       ...(x.skill &&
         !x.fromTeaching &&
+        !x.waiting &&
         slippedSince(x.skill.understanding) && {
           slippedSince: slippedSince(x.skill.understanding)!,
         }),

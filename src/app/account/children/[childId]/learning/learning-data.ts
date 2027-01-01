@@ -19,7 +19,7 @@ import { boxInAfrikaans, type BoxSkill } from "@/learning/engine/parent-box-af";
 import { parentJourneyBoxes } from "@/learning/engine/parent-boxes";
 import { skillNameAf } from "@/learning/engine/parent-content-af";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import { aloneByTeaching, taughtSkills } from "@/practice/taught-skills";
+import { aloneByTeaching, taughtSkills, waitingByTeaching } from "@/practice/taught-skills";
 import { parentFractionsBrain } from "@/learning/fractions-brain";
 import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import type { JourneyBoxProps } from "./JourneyBox";
@@ -144,6 +144,9 @@ export async function learningPageData(
     })),
     journeysOf,
     aloneByTeaching: new Set(all.flatMap((s) => (aloneByTeaching(s, taught) ? [s.skillId] : []))),
+    waitingByTeaching: new Set(
+      all.flatMap((s) => (waitingByTeaching(s, taught) ? [s.skillId] : [])),
+    ),
     practisedBefore: new Set(
       all.flatMap((s) =>
         s.understanding.laterCheck && workedBefore(s.skillId, s.understanding.laterCheck.day)
