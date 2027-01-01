@@ -2387,6 +2387,129 @@
       }
     },
     {
+      "id": "AFRFAL-G4-T1-04-05-Q9",
+      "objective": "AFRFAL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die koek is gaar.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Die koek is nie gaar.",
+          "b": "Die koek is gaar nie.",
+          "c": "Die koek is nie gaar nie.",
+          "d": "Die koek is nog in die oond."
+        },
+        "hint": "Die sin gaan nog oor 'gaar'. Tel die 'nie's.",
+        "why": "Een 'nie' staan voor 'gaar', en een 'nie' sluit die sin."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-04-05-Q10",
+      "objective": "AFRFAL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Vusi wil buite sit.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Vusi wil nie buite sit nie.",
+          "b": "Vusi wil nie buite sit.",
+          "c": "Vusi wil buite sit nie.",
+          "d": "Vusi wil graag in die son sit."
+        },
+        "hint": "Wil Vusi dit doen of nie? Is die sin klaar?",
+        "why": "Een 'nie' ontken 'wil'. Die ander 'nie' staan ná 'sit'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-04-05-Q11",
+      "objective": "AFRFAL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Mia dra altyd sokkies.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Mia dra altyd sokkies nie.",
+          "b": "Mia dra nooit sokkies.",
+          "c": "Mia dra baie dik sokkies.",
+          "d": "Mia dra nooit sokkies nie."
+        },
+        "hint": "'Altyd' het sy eie nee-woord. Kyk dan na die einde.",
+        "why": "'Altyd' word 'nooit', en 'nie' sluit die sin."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "a": "NEGATION_WORD"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-04-05-Q12",
+      "objective": "AFRFAL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter ontkennende sin is volledig?",
+        "options": {
+          "a": "Die pad is nie lank.",
+          "b": "Die hond is nie vuil nie.",
+          "c": "Niemand is vandag by die hek.",
+          "d": "Die kas is nooit toe."
+        },
+        "hint": "Kyk na die laaste woord van elke sin.",
+        "why": "Net die sin oor die hond het ook die 'nie' aan die einde."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-04-05-Q13",
+      "objective": "AFRFAL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Daar is iets onder die mat.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Daar is niks onder die mat.",
+          "b": "Daar is iets onder die mat nie.",
+          "c": "Daar is niks onder die mat nie.",
+          "d": "Daar is iets bo-op die mat."
+        },
+        "hint": "Die plek bly dieselfde. Watter woord moet verander, en wat kom by?",
+        "why": "'Iets' word 'niks', en 'nie' sluit die sin."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_WORD"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-04-05-Q14",
+      "objective": "AFRFAL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter ontkennende sin het nog 'n 'nie' nodig?",
+        "options": {
+          "a": "Ek het niks gekoop.",
+          "b": "Die sop is nie koud nie.",
+          "c": "Niemand het gewen nie.",
+          "d": "Ons loop nooit ver nie."
+        },
+        "hint": "Lees die vier sinne hardop. Hoe eindig elkeen?",
+        "why": "Dit moet wees: Ek het niks gekoop nie."
+      },
+      "answer": "a"
+    },
+    {
       "id": "AFRFAL-G4-T2-02-01-Q1",
       "objective": "AFRFAL-G4-T2-02-01",
       "format": "choose_one",
@@ -6217,6 +6340,86 @@
       "answer": ["c", "a", "d", "b"]
     },
     {
+      "id": "AFRFAL-G4-T4-04-01-Q9",
+      "objective": "AFRFAL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die tee is soet.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Die tee is nie soet nie.",
+          "b": "Die tee is nie soet.",
+          "c": "Die tee is soet nie.",
+          "d": "Die tee is nou baie bitter."
+        },
+        "hint": "Die sin gaan nog oor 'soet'. Tel dan die 'nie's.",
+        "why": "Hier is twee 'nie's nodig: een voor 'soet' en een aan die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-01-Q10",
+      "objective": "AFRFAL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Sam kan die tas dra.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Sam kan nie die tas dra.",
+          "b": "Sam kan die tas dra nie.",
+          "c": "Sam wil liewer die boks dra.",
+          "d": "Sam kan nie die tas dra nie."
+        },
+        "hint": "Sê ons dat Sam dit nié kan doen nie? Is die sin klaar?",
+        "why": "Een 'nie' ontken 'kan'. Die ander 'nie' sluit die sin."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-01-Q11",
+      "objective": "AFRFAL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Iemand klop aan die deur.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Iemand klop aan die deur nie.",
+          "b": "Niemand klop aan die deur nie.",
+          "c": "Niemand klop aan die deur.",
+          "d": "Almal klop hard aan die deur."
+        },
+        "hint": "Daar is geen mens by die deur nie. Watter woord sê dit? Kyk ook na die einde.",
+        "why": "'Iemand' word 'niemand', en 'nie' sluit die sin."
+      },
+      "answer": "b",
+      "mixUps": {
+        "c": "NEGATION_ONE_NIE",
+        "a": "NEGATION_WORD"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-01-Q12",
+      "objective": "AFRFAL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Een ontkennende sin kort nog 'n 'nie'. Watter een?",
+        "options": {
+          "a": "Die boom is nie groot nie.",
+          "b": "Die melk is nie warm nie.",
+          "c": "Die trap is nie hoog.",
+          "d": "Niemand eet nou nie."
+        },
+        "hint": "Kyk na die laaste woord van elke sin.",
+        "why": "Dit moet wees: Die trap is nie hoog nie."
+      },
+      "answer": "c"
+    },
+    {
       "id": "AFRFAL-G4-T4-04-02-Q1",
       "objective": "AFRFAL-G4-T4-04-02",
       "format": "choose_one",
@@ -6382,6 +6585,89 @@
         "b": "SENTENCE_KIND_MIXED",
         "c": "SENTENCE_KIND_MIXED",
         "d": "SENTENCE_KIND_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-02-Q9",
+      "objective": "AFRFAL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Ons sien iets in die water.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Ons sien iets in die water nie.",
+          "b": "Ons sien niks in die water.",
+          "c": "Ons sien niks in die water nie.",
+          "d": "Ons sien 'n vis in die water."
+        },
+        "hint": "'Iets' het sy eie nee-woord. Kyk dan hoe die sin eindig.",
+        "why": "'Iets' word 'niks', en 'nie' sluit die sin."
+      },
+      "answer": "c",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "a": "NEGATION_WORD"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-02-Q10",
+      "objective": "AFRFAL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Is die winkel ver?' Watter ontkennende antwoord is volledig?",
+        "options": {
+          "a": "Nee, die winkel is nie ver.",
+          "b": "Nee, die winkel is nie ver nie.",
+          "c": "Nee, die winkel is ver nie.",
+          "d": "Ja, die winkel is baie ver."
+        },
+        "hint": "Kyk na die deel ná die komma. Is dit 'n volledige sin met nee?",
+        "why": "Ná 'nee' het die sin nog steeds twee 'nie's nodig."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-02-Q11",
+      "objective": "AFRFAL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die trein is altyd vol.' Watter sin is die ontkenning?",
+        "options": {
+          "a": "Die trein is nooit vol.",
+          "b": "Die trein is altyd vol nie.",
+          "c": "Die trein is soms nog vol.",
+          "d": "Die trein is nooit vol nie."
+        },
+        "hint": "Watter nee-woord pas by 'altyd'? Is die sin dan klaar?",
+        "why": "'Altyd' word 'nooit', en 'nie' sluit die sin."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_WORD"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-04-02-Q12",
+      "objective": "AFRFAL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die glas is leeg.' Watter ontkennende sin sê dieselfde?",
+        "options": {
+          "a": "Daar is niks in die glas nie.",
+          "b": "Daar is niemand in die glas nie.",
+          "c": "Daar is nog melk in die glas.",
+          "d": "Daar is niks langs die glas nie."
+        },
+        "hint": "Dink aan goed, nie aan mense nie. Waar kyk ons?",
+        "why": "Leeg beteken daar is geen goed binne-in nie: niks ... nie. 'Niemand' is vir mense."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEGATION_WORD"
       }
     },
     {

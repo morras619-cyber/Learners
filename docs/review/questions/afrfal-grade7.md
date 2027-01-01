@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade7.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-297 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+311 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33f: Afrikaans Eerste Addisionele Taal Grade 7, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -3865,6 +3865,69 @@ The gap is shown as `___`.
 | Mix-up if b: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen).             |
 | Mix-up if d: PUNCTUATION_MIXED      | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aandagstreep, ellips) en waar elkeen kom.                                            |
 
+### AFRFAL-G7-T3-04-04-Q9: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | 'Dit is my beurt,' sê Ruan. 'Hierdie beurt is ___.'                                                                                           |
+| Option a                   | ek                                                                                                                                            |
+| Option b ✔                 | myne                                                                                                                                          |
+| Option c                   | my                                                                                                                                            |
+| Answer                     | myne                                                                                                                                          |
+| Hint                       | Kom daar nog 'n woord ná die gaping?                                                                                                          |
+| Why (after answering)      | 'Myne' kan alleen staan. Dit beteken: my beurt.                                                                                               |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T3-04-04-Q10: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Tannie Rosa soek ___ leesbril in die kombuis.                                                                                                 |
+| Option a                   | hare                                                                                                                                          |
+| Option b                   | dit                                                                                                                                           |
+| Option c ✔                 | haar                                                                                                                                          |
+| Answer                     | haar                                                                                                                                          |
+| Hint                       | Kyk na die woord ná die gaping. Watter vorm staan voor 'n ding?                                                                               |
+| Why (after answering)      | 'Haar' staan voor die ding: haar leesbril. 'Hare' staan alleen.                                                                               |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T3-04-04-Q11: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Hierdie handskoene pas my nie. Is dit ___, Pieter?                                                                                            |
+| Option a ✔                 | joune                                                                                                                                         |
+| Option b                   | jou                                                                                                                                           |
+| Option c                   | jy                                                                                                                                            |
+| Answer                     | joune                                                                                                                                         |
+| Hint                       | Die vraag is of die handskoene aan Pieter behoort. Staan daar 'n ding ná die gaping?                                                          |
+| Why (after answering)      | 'Joune' staan alleen. Dit beteken: jou handskoene.                                                                                            |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T3-04-04-Q12: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Meneer Adams blaas ___ fluitjie.                                                                                                              |
+| Option a                   | hy                                                                                                                                            |
+| Option b                   | hom                                                                                                                                           |
+| Option c ✔                 | sy                                                                                                                                            |
+| Answer                     | sy                                                                                                                                            |
+| Hint                       | Wie se fluitjie is dit? Watter woord kan voor 'fluitjie' staan?                                                                               |
+| Why (after answering)      | 'Sy' wys hier dat die fluitjie aan meneer Adams behoort.                                                                                      |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
 ## AFRFAL-G7-T3-04-05
 
 ### AFRFAL-G7-T3-04-05-Q1: Word bank
@@ -3977,6 +4040,54 @@ The gap is shown as `___`.
 | Hint                                   | 'n Antoniem beteken die teenoorgestelde. Dink aan water by die vlak kant en die ander kant van 'n swembad. |
 | Why (after answering)                  | Waar: vlak water is nie ver na onder nie, en diep water is ver na onder. Diep is die teenoorgestelde.      |
 | Mix-up if false: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).   |
+
+### AFRFAL-G7-T3-04-05-Q9: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Die rooi sambreel is Zanele s'n. Die blou een is ook ___.                                                                                     |
+| Option a                   | haar                                                                                                                                          |
+| Option b ✔                 | hare                                                                                                                                          |
+| Option c                   | hy                                                                                                                                            |
+| Answer                     | hare                                                                                                                                          |
+| Hint                       | Die tweede sin eindig by die gaping. Watter vorm kan alleen staan?                                                                            |
+| Why (after answering)      | 'Hare' beteken hier: Zanele se sambreel. 'Haar' het nog 'n ding nodig.                                                                        |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T3-04-05-Q10: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Thandeka roep: 'Chris, ___ skoenveter is los!'                                                                                                |
+| Option a ✔                 | jou                                                                                                                                           |
+| Option b                   | joune                                                                                                                                         |
+| Option c                   | jy                                                                                                                                            |
+| Answer                     | jou                                                                                                                                           |
+| Hint                       | Thandeka praat met Chris. Wat staan ná die gaping?                                                                                            |
+| Why (after answering)      | 'Jou' staan voor die ding: jou skoenveter.                                                                                                    |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
+
+### AFRFAL-G7-T3-04-05-Q11: Word bank
+
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | Meneer Botha het die boot self gebou. Nou is die boot ___.                                                                                    |
+| Option a                   | hy                                                                                                                                            |
+| Option b                   | hom                                                                                                                                           |
+| Option c ✔                 | syne                                                                                                                                          |
+| Answer                     | syne                                                                                                                                          |
+| Hint                       | Aan wie behoort die boot? Kom daar nog 'n ding ná die gaping?                                                                                 |
+| Why (after answering)      | 'Syne' kan alleen staan. Dit beteken: sy boot.                                                                                                |
+| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+
+The gap is shown as `___`.
 
 ## AFRFAL-G7-T4-02-01
 
@@ -4990,6 +5101,49 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRFAL-G7-T4-04-03-Q12: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | 'Die skip sal Kaapstad toe vaar.' Watter sin is in die vraagvorm?                                                                      |
+| Option a ✔                     | Sal die skip Kaapstad toe vaar?                                                                                                        |
+| Option b                       | Sal vaar die skip Kaapstad toe?                                                                                                        |
+| Option c                       | Die skip Kaapstad toe sal vaar?                                                                                                        |
+| Option d                       | Sal die skip Kaapstad toe vaar.                                                                                                        |
+| Answer                         | Sal die skip Kaapstad toe vaar?                                                                                                        |
+| Hint                           | Daar is twee werkwoorde. Watter een skuif? Kyk ook na die teken.                                                                       |
+| Why (after answering)          | 'Sal' kom na voor en 'vaar' bly aan die einde. Dan kom die vraagteken.                                                                 |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aandagstreep, ellips) en waar elkeen kom.                    |
+
+### AFRFAL-G7-T4-04-03-Q13: Put in order
+
+|                       | Afrikaans                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| Question              | Rangskik die woorde om 'n vraag te maak.                           |
+| Option a (place 3)    | jy                                                                 |
+| Option b (place 4)    | hierdie sous?                                                      |
+| Option c (place 1)    | Hoe                                                                |
+| Option d (place 2)    | maak                                                               |
+| Answer                | Hoe → maak → jy → hierdie sous?                                    |
+| Hint                  | Die vraagwoord kom eerste. Watter woord volg dan?                  |
+| Why (after answering) | Ná 'hoe' kom die werkwoord, en dan 'jy': Hoe maak jy hierdie sous? |
+
+### AFRFAL-G7-T4-04-03-Q14: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Die antwoord is: 'In Julie.' Watter vraagsin pas daarby?                                                                               |
+| Option a                | Waar is die skoolfees?                                                                                                                 |
+| Option b                | Wanneer die skoolfees is?                                                                                                              |
+| Option c ✔              | Wanneer is die skoolfees?                                                                                                              |
+| Option d                | Hoekom is die skoolfees laat?                                                                                                          |
+| Answer                  | Wanneer is die skoolfees?                                                                                                              |
+| Hint                    | Is 'In Julie' 'n plek, 'n rede of 'n tyd?                                                                                              |
+| Why (after answering)   | Julie is 'n tyd. Ná die vraagwoord kom die werkwoord 'is'.                                                                             |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRFAL-G7-T4-04-04
 
 ### AFRFAL-G7-T4-04-04-Q1: Choose one
@@ -5108,6 +5262,64 @@ The gap is shown as `___`.
 | Mix-up if a: QUESTION_WORD_MIXED | Kies 'n vraagwoord wat na iets anders vra (wie = persoon, waar = plek, wanneer = tyd, hoekom = rede).                 |
 | Mix-up if c: QUESTION_WORD_MIXED | Kies 'n vraagwoord wat na iets anders vra (wie = persoon, waar = plek, wanneer = tyd, hoekom = rede).                 |
 | Mix-up if d: QUESTION_WORD_MIXED | Kies 'n vraagwoord wat na iets anders vra (wie = persoon, waar = plek, wanneer = tyd, hoekom = rede).                 |
+
+### AFRFAL-G7-T4-04-04-Q9: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | 'Die bure het die alarm gehoor.' Watter sin is in die vraagvorm?                                                                       |
+| Option a                | Die bure die alarm gehoor het?                                                                                                         |
+| Option b ✔              | Het die bure die alarm gehoor?                                                                                                         |
+| Option c                | Het gehoor die bure die alarm?                                                                                                         |
+| Option d                | Die bure het die alarm gehoor.                                                                                                         |
+| Answer                  | Het die bure die alarm gehoor?                                                                                                         |
+| Hint                    | Die werkwoord het twee dele. Watter deel bly agter?                                                                                    |
+| Why (after answering)   | 'Het' kom na voor, en 'gehoor' bly aan die einde.                                                                                      |
+| Mix-up if a: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G7-T4-04-04-Q10: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Watter een is self 'n vraagsin, met die woorde in die regte volgorde?                                                                  |
+| Option a                | Almal weet wat Dineo teken.                                                                                                            |
+| Option b                | Wat Dineo teken op die muur?                                                                                                           |
+| Option c                | Vra vir Dineo wat sy teken.                                                                                                            |
+| Option d ✔              | Wat teken Dineo op die muur?                                                                                                           |
+| Answer                  | Wat teken Dineo op die muur?                                                                                                           |
+| Hint                    | Soek eers die sinne met 'n vraagteken. Vergelyk dan hul tweede woord.                                                                  |
+| Why (after answering)   | Ná die vraagwoord kom die werkwoord, en dan die naam.                                                                                  |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G7-T4-04-04-Q11: Put in order
+
+|                       | Afrikaans                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                             |
+| Option a (place 3)    | die resep                                                                            |
+| Option b (place 1)    | Wil                                                                                  |
+| Option c (place 4)    | afskryf?                                                                             |
+| Option d (place 2)    | julle                                                                                |
+| Answer                | Wil → julle → die resep → afskryf?                                                   |
+| Hint                  | Die vraag begin met 'n werkwoord. Wie kom daarna?                                    |
+| Why (after answering) | 'Wil' kom eerste, dan 'julle', en 'afskryf' kom laaste: Wil julle die resep afskryf? |
+
+### AFRFAL-G7-T4-04-04-Q12: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Bongi skryf: 'Hoekom die yskas raas?' Watter vraagsin is reg?                                                                          |
+| Option a ✔                     | Hoekom raas die yskas?                                                                                                                 |
+| Option b                       | Die yskas hoekom raas?                                                                                                                 |
+| Option c                       | Raas hoekom die yskas?                                                                                                                 |
+| Option d                       | Hoekom raas die yskas.                                                                                                                 |
+| Answer                         | Hoekom raas die yskas?                                                                                                                 |
+| Hint                           | Die vraagwoord is reg. Kyk wat dadelik daarna moet kom.                                                                                |
+| Why (after answering)          | Ná 'hoekom' kom die werkwoord 'raas', en dan 'die yskas'.                                                                              |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aandagstreep, ellips) en waar elkeen kom.                    |
 
 ## Classroom only (no questions)
 

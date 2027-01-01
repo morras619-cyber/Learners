@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade4.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-295 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+309 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 30a: Afrikaans Huistaal Grade 4, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1969,6 +1969,93 @@ The gap is shown as `___`.
 | Mix-up if b: FIXED_EXPRESSION | Ken nog nie die vaste woorde van 'n vergelyking, idioom of spreekwoord nie.        |
 
 The gap is shown as `___`.
+
+### AFRHL-G4-T1-04-05-Q9: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die meisies wil vandag verf.                                          |
+| Option a                      | Die meisies wil vandag verf nie.                                                               |
+| Option b                      | Die meisies wil vandag liewer teken.                                                           |
+| Option c ✔                    | Die meisies wil nie vandag verf nie.                                                           |
+| Option d                      | Die meisies wil nie vandag verf.                                                               |
+| Answer                        | Die meisies wil nie vandag verf nie.                                                           |
+| Hint                          | Die nuwe sin gaan nog oor verf. Is 'wil' ontken, en is die sin gesluit?                        |
+| Why (after answering)         | Die een 'nie' ontken 'wil', en die ander een sluit die sin ná 'verf'.                          |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRHL-G4-T1-04-05-Q10: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Net een ontkennende sin is hier volledig. Watter een?                                          |
+| Option a                      | Die tou is nie lank genoeg.                                                                    |
+| Option b ✔                    | Niemand het die emmer volgemaak nie.                                                           |
+| Option c                      | Die tuinhek is nooit gesluit.                                                                  |
+| Option d                      | Ons het niks in die mandjie gesit.                                                             |
+| Answer                        | Niemand het die emmer volgemaak nie.                                                           |
+| Hint                          | Elke sin het 'n nee-woord. Kyk nou na die laaste woord.                                        |
+| Why (after answering)         | 'Niemand' ontken, en 'nie' sluit die sin. By die ander drie ontbreek die laaste 'nie'.         |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRHL-G4-T1-04-05-Q11: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Iemand vra: 'Is die vrugte duur?' Watter ontkennende antwoord is volledig?                     |
+| Option a                      | Nee, die vrugte is nie duur.                                                                   |
+| Option b                      | Nee, die vrugte is duur nie.                                                                   |
+| Option c                      | Ja, die vrugte is baie duur.                                                                   |
+| Option d ✔                    | Nee, die vrugte is nie duur nie.                                                               |
+| Answer                        | Nee, die vrugte is nie duur nie.                                                               |
+| Hint                          | 'Nee' staan los voor die komma. Die sin daarna moet self volledig ontken.                      |
+| Why (after answering)         | Ná die komma staan 'n volledige ontkenning: nie duur nie.                                      |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRHL-G4-T1-04-05-Q12: Choose one
+
+|                       | Afrikaans                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Watter ontkennende sin is nog nie klaar nie?                                            |
+| Option a              | Die stoele is nie swaar nie.                                                            |
+| Option b              | Ek het niks gehoor nie.                                                                 |
+| Option c ✔            | Daar is niemand by die kraan.                                                           |
+| Option d              | Hulle speel nooit binne nie.                                                            |
+| Answer                | Daar is niemand by die kraan.                                                           |
+| Hint                  | Vergelyk die einde van die vier sinne.                                                  |
+| Why (after answering) | 'Niemand' het nog 'n 'nie' nodig om die sin te sluit: Daar is niemand by die kraan nie. |
+
+### AFRHL-G4-T1-04-05-Q13: Choose one
+
+|                       | Afrikaans                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| Question              | 'Elke stoel in die saal is leeg.' Watter ontkennende sin sê dieselfde?       |
+| Option a ✔            | Niemand sit op die stoele nie.                                               |
+| Option b              | Iemand sit nie op sy stoel nie.                                              |
+| Option c              | Niemand sit langs die stoele nie.                                            |
+| Option d              | Almal sit klaar op die stoele.                                               |
+| Answer                | Niemand sit op die stoele nie.                                               |
+| Hint                  | Tel in jou gedagtes hoeveel mense sit. Waar kyk ons: op of langs die stoele? |
+| Why (after answering) | Op geen stoel sit daar 'n mens nie. Dit is 'niemand ... nie'.                |
+
+### AFRHL-G4-T1-04-05-Q14: Choose one
+
+|                               | Afrikaans                                                                                             |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die posbus is altyd vol.                                                     |
+| Option a                      | Die posbus is altyd vol nie.                                                                          |
+| Option b ✔                    | Die posbus is nooit vol nie.                                                                          |
+| Option c                      | Die posbus is nooit vol.                                                                              |
+| Option d                      | Die posbus is altyd heeltemal leeg.                                                                   |
+| Answer                        | Die posbus is nooit vol nie.                                                                          |
+| Hint                          | Soek die woord wat sê hoe dikwels. Die res van die sin gaan nog oor 'vol'.                            |
+| Why (after answering)         | 'Altyd' word 'nooit', en 'nie' sluit die sin. 'Leeg' is 'n ander woord, nie die ontkennende vorm nie. |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.        |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.        |
 
 ## AFRHL-G4-T2-02-01
 
@@ -4858,6 +4945,62 @@ The gap is shown as `___`.
 | Why (after answering)                    | Waar: 'reis' (op 'n toer gaan) en 'rys' (die graan) klink dieselfde, maar word anders gespel en beteken iets anders. |
 | Mix-up if false: HOMONYM_HOMOPHONE_MIXED | Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel).               |
 
+### AFRHL-G4-T4-04-01-Q9: Choose one
+
+|                               | Afrikaans                                                                                                                   |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die mielies is ryp.                                                                                |
+| Option a                      | Die mielies is nie ryp.                                                                                                     |
+| Option b                      | Die mielies is nog groen en hard.                                                                                           |
+| Option c ✔                    | Die mielies is nie ryp nie.                                                                                                 |
+| Option d                      | Die mielies is ryp nie.                                                                                                     |
+| Answer                        | Die mielies is nie ryp nie.                                                                                                 |
+| Hint                          | Die nuwe sin moet nog oor 'ryp' gaan. Kyk dan of hy volledig ontken.                                                        |
+| Why (after answering)         | Die een 'nie' ontken 'ryp' en die ander een sluit die sin. 'Groen en hard' is nuwe inligting, nie die ontkennende vorm nie. |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                              |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                              |
+
+### AFRHL-G4-T4-04-01-Q10: Choose one
+
+|                       | Afrikaans                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Question              | In een ontkennende sin kort daar nog 'n 'nie'. Watter een?                                     |
+| Option a ✔            | Ons ry nie vandag stad toe.                                                                    |
+| Option b              | Die hek is nie toe nie.                                                                        |
+| Option c              | Niemand het geslaap nie.                                                                       |
+| Option d              | Pa drink nooit koffie nie.                                                                     |
+| Answer                | Ons ry nie vandag stad toe.                                                                    |
+| Hint                  | Lees elke sin tot by die punt. Watter een klink nog oop?                                       |
+| Why (after answering) | Die sin oor die stad begin ontken, maar niks sluit dit af nie: Ons ry nie vandag stad toe nie. |
+
+### AFRHL-G4-T4-04-01-Q11: Choose one
+
+|                       | Afrikaans                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| Question              | Watter ontkennende sin sê dat al die kinders stil was?                                              |
+| Option a              | Een kind het nie gelag of gepraat nie.                                                              |
+| Option b ✔            | Niemand het gelag of gepraat nie.                                                                   |
+| Option c              | Iemand het nie gelag of gepraat nie.                                                                |
+| Option d              | Almal het saggies gelag en gepraat.                                                                 |
+| Answer                | Niemand het gelag of gepraat nie.                                                                   |
+| Hint                  | Hoeveel kinders was stil: een, of die hele klomp?                                                   |
+| Why (after answering) | As al die kinders stil was, was daar nie een wat gelag of gepraat het nie. Dit is wat 'niemand' sê. |
+
+### AFRHL-G4-T4-04-01-Q12: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Ouma vra: 'Het julle iets vergeet?' Watter ontkennende antwoord is volledig?                   |
+| Option a                      | Nee, ons het niks vergeet.                                                                     |
+| Option b                      | Nee, ons het iets vergeet nie.                                                                 |
+| Option c                      | Ja, ons het weer iets vergeet.                                                                 |
+| Option d ✔                    | Nee, ons het niks vergeet nie.                                                                 |
+| Answer                        | Nee, ons het niks vergeet nie.                                                                 |
+| Hint                          | Die antwoord begin met 'nee'. Kyk na die vorm van 'iets' en na die einde van die sin.          |
+| Why (after answering)         | 'Iets' word 'niks', en 'nie' sluit die sin.                                                    |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
 ## AFRHL-G4-T4-04-02
 
 ### AFRHL-G4-T4-04-02-Q1: Choose one
@@ -4980,6 +5123,65 @@ Letter keyboard: Afrikaans.
 | Mix-up if a: HOMONYM_HOMOPHONE_MIXED | Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel).  |
 
 The gap is shown as `___`.
+
+### AFRHL-G4-T4-04-02-Q9: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die kameelperd kan in die stal slaap.                                 |
+| Option a                      | Die kameelperd kan in die stal slaap nie.                                                      |
+| Option b ✔                    | Die kameelperd kan nie in die stal slaap nie.                                                  |
+| Option c                      | Die kameelperd kan nie in die stal slaap.                                                      |
+| Option d                      | Die kameelperd kan net buite onder die bome slaap.                                             |
+| Answer                        | Die kameelperd kan nie in die stal slaap nie.                                                  |
+| Hint                          | Sê die sin hardop. Word 'kan' ontken, en is die sin ook afgesluit?                             |
+| Why (after answering)         | Die een 'nie' ontken 'kan', en die ander een staan ná 'slaap' om die sin te sluit.             |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRHL-G4-T4-04-02-Q10: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Watter ontkennende sin is volledig?                                                            |
+| Option a ✔                    | Die brug is nie breed nie.                                                                     |
+| Option b                      | Niemand ken die ou grondpad.                                                                   |
+| Option c                      | Die kaart is nooit in die laai.                                                                |
+| Option d                      | Die kampplek is nie naby.                                                                      |
+| Answer                        | Die brug is nie breed nie.                                                                     |
+| Hint                          | Die nee-woord alleen maak nie die sin klaar nie. Toets hoe elke sin eindig.                    |
+| Why (after answering)         | Net die sin oor die brug het 'n nee-woord én 'n 'nie' wat afsluit.                             |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRHL-G4-T4-04-02-Q11: Choose one
+
+|                               | Afrikaans                                                                                      |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die bakker bak altyd ronde brode.                                     |
+| Option a                      | Die bakker bak nooit ronde brode.                                                              |
+| Option b                      | Die bakker bak altyd ronde brode nie.                                                          |
+| Option c ✔                    | Die bakker bak nooit ronde brode nie.                                                          |
+| Option d                      | Die bakker bak soms klein ronde brode.                                                         |
+| Answer                        | Die bakker bak nooit ronde brode nie.                                                          |
+| Hint                          | Watter woord sê hoe dikwels hy dit doen? Daardie woord moet verander, maar nie net dit nie.    |
+| Why (after answering)         | 'Altyd' word 'nooit', en 'nie' sluit die sin.                                                  |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
+
+### AFRHL-G4-T4-04-02-Q12: Choose one
+
+|                       | Afrikaans                                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question              | 'Die boks is leeg.' Watter ontkennende sin sê dieselfde?                                                           |
+| Option a              | Daar is nog iets in die boks.                                                                                      |
+| Option b              | Daar is niemand in die boks nie.                                                                                   |
+| Option c              | Daar is niks op die boks nie.                                                                                      |
+| Option d ✔            | Daar is niks in die boks nie.                                                                                      |
+| Answer                | Daar is niks in die boks nie.                                                                                      |
+| Hint                  | Dink aan goed, nie aan mense nie. Kyk ook na die plek.                                                             |
+| Why (after answering) | 'n Leë boks het geen goed binne-in nie: niks ... nie. 'Niemand' gaan oor mense, en 'op die boks' is 'n ander plek. |
 
 ## AFRHL-G4-T4-04-03
 

@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade5.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-288 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+302 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33d: Afrikaans Eerste Addisionele Taal Grade 5, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2690,6 +2690,49 @@ The gap is shown as `___`.
 | Mix-up if b: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.               |
 | Mix-up if c: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.               |
 
+### AFRFAL-G5-T2-04-02-Q9: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | 'Die baba lag.' Watter sin is in die vraagvorm?                                                                                        |
+| Option a ✔                     | Lag die baba?                                                                                                                          |
+| Option b                       | Die baba lag.                                                                                                                          |
+| Option c                       | Die lag baba?                                                                                                                          |
+| Option d                       | Lag die baba.                                                                                                                          |
+| Answer                         | Lag die baba?                                                                                                                          |
+| Hint                           | Wat kom eerste in so 'n vraag? Watter teken kom laaste?                                                                                |
+| Why (after answering)          | Die werkwoord kom eerste, en die vraagteken kom laaste.                                                                                |
+| Mix-up if c: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.                        |
+
+### AFRFAL-G5-T2-04-02-Q10: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | 'Ma het melk gekoop.' Watter sin is in die vraagvorm?                                                                                  |
+| Option a                | Ma het melk gekoop.                                                                                                                    |
+| Option b                | Het gekoop Ma melk?                                                                                                                    |
+| Option c ✔              | Het Ma melk gekoop?                                                                                                                    |
+| Option d                | Ma melk gekoop het?                                                                                                                    |
+| Answer                  | Het Ma melk gekoop?                                                                                                                    |
+| Hint                    | Die werkwoord het twee dele. Skuif albei dele na voor?                                                                                 |
+| Why (after answering)   | Net 'het' kom na voor. 'Gekoop' bly aan die einde.                                                                                     |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G5-T2-04-02-Q11: Put in order
+
+|                       | Afrikaans                                                               |
+| --------------------- | ----------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                |
+| Option a (place 3)    | die ster                                                                |
+| Option b (place 1)    | Kan                                                                     |
+| Option c (place 4)    | sien?                                                                   |
+| Option d (place 2)    | jy                                                                      |
+| Answer                | Kan → jy → die ster → sien?                                             |
+| Hint                  | Begin met die hoofletter. Wie kom dan?                                  |
+| Why (after answering) | 'Kan' kom eerste, dan 'jy', en 'sien' kom laaste: Kan jy die ster sien? |
+
 ## AFRFAL-G5-T2-04-03
 
 ### AFRFAL-G5-T2-04-03-Q1: Match
@@ -2933,6 +2976,64 @@ The gap is shown as `___`.
 | Mix-up if b: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                                            |
 
 The gap is shown as `___`.
+
+### AFRFAL-G5-T2-04-04-Q9: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Die antwoord is: 'Môre.' Watter vraagsin pas daarby?                                                                                   |
+| Option a                | Waar ry Oupa?                                                                                                                          |
+| Option b ✔              | Wanneer ry Oupa?                                                                                                                       |
+| Option c                | Wanneer Oupa ry?                                                                                                                       |
+| Option d                | Hoekom ry Oupa?                                                                                                                        |
+| Answer                  | Wanneer ry Oupa?                                                                                                                       |
+| Hint                    | Is die antwoord 'n plek, 'n tyd of 'n rede?                                                                                            |
+| Why (after answering)   | 'Môre' is 'n tyd. Ná die vraagwoord kom die werkwoord.                                                                                 |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G5-T2-04-04-Q10: Put in order
+
+|                       | Afrikaans                                                          |
+| --------------------- | ------------------------------------------------------------------ |
+| Question              | Rangskik die woorde om 'n vraag te maak.                           |
+| Option a (place 3)    | hulle                                                              |
+| Option b (place 2)    | eet                                                                |
+| Option c (place 4)    | vanaand?                                                           |
+| Option d (place 1)    | Wat                                                                |
+| Answer                | Wat → eet → hulle → vanaand?                                       |
+| Hint                  | Die vraagwoord is eerste. Wat kom dadelik daarna?                  |
+| Why (after answering) | Ná 'wat' kom die werkwoord, en dan 'hulle': Wat eet hulle vanaand? |
+
+### AFRFAL-G5-T2-04-04-Q11: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Maak 'n vraagsin van: Die bus sal nou stop.                                                                                            |
+| Option a                       | Sal die bus nou stop.                                                                                                                  |
+| Option b                       | Sal stop die bus nou?                                                                                                                  |
+| Option c                       | Die bus sal nou stop.                                                                                                                  |
+| Option d ✔                     | Sal die bus nou stop?                                                                                                                  |
+| Answer                         | Sal die bus nou stop?                                                                                                                  |
+| Hint                           | Net een werkwoord skuif. Kyk ook na die teken aan die einde.                                                                           |
+| Why (after answering)          | 'Sal' kom na voor, 'stop' bly agter, en die vraag kry 'n vraagteken.                                                                   |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if a: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.                        |
+
+### AFRFAL-G5-T2-04-04-Q12: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Leah skryf: 'Waar die skêr is?' Watter vraagsin is reg?                                                                                |
+| Option a ✔                     | Waar is die skêr?                                                                                                                      |
+| Option b                       | Waar is die skêr.                                                                                                                      |
+| Option c                       | Die skêr waar is?                                                                                                                      |
+| Option d                       | Is waar die skêr?                                                                                                                      |
+| Answer                         | Waar is die skêr?                                                                                                                      |
+| Hint                           | 'Waar' is op die regte plek. Watter woord moet skuif?                                                                                  |
+| Why (after answering)          | Ná 'waar' kom 'is', en dan 'die skêr'.                                                                                                 |
+| Mix-up if c: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.                        |
 
 ## AFRFAL-G5-T3-02-01
 
@@ -3555,6 +3656,62 @@ The gap is shown as `___`.
 | Mix-up if c: CAPITAL_MIXED     | Vergeet 'n hoofletter aan die begin van 'n sin of by 'n naam (mense, plekke, dae), of sit een waar dit nie hoort nie. |
 | Mix-up if d: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.       |
 
+### AFRFAL-G5-T3-04-01-Q9: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Maak 'n vraagsin van: Die perd drink water.                                                                                            |
+| Option a                       | Die perd water drink?                                                                                                                  |
+| Option b                       | Drink die perd water.                                                                                                                  |
+| Option c ✔                     | Drink die perd water?                                                                                                                  |
+| Option d                       | Die perd drink water.                                                                                                                  |
+| Answer                         | Drink die perd water?                                                                                                                  |
+| Hint                           | Kyk na die eerste woord. Kyk dan na die laaste teken.                                                                                  |
+| Why (after answering)          | Die werkwoord staan eerste, en 'n vraagteken staan laaste.                                                                             |
+| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.                        |
+
+### AFRFAL-G5-T3-04-01-Q10: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Die antwoord is: 'Omdat dit gereën het.' Watter vraagsin pas daarby?                                                                   |
+| Option a ✔              | Hoekom is die straat nat?                                                                                                              |
+| Option b                | Waar is die straat nat?                                                                                                                |
+| Option c                | Hoekom die straat is nat?                                                                                                              |
+| Option d                | Wanneer is die straat nat?                                                                                                             |
+| Answer                  | Hoekom is die straat nat?                                                                                                              |
+| Hint                    | Die antwoord gee 'n rede. Watter vraagwoord vra daarvoor? Kyk ook na die volgorde.                                                     |
+| Why (after answering)   | Die vraag vra vir 'n rede, en ná die vraagwoord kom 'is'.                                                                              |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G5-T3-04-01-Q11: Put in order
+
+|                       | Afrikaans                                                                           |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                            |
+| Option a (place 4)    | gesluit?                                                                            |
+| Option b (place 2)    | julle                                                                               |
+| Option c (place 1)    | Het                                                                                 |
+| Option d (place 3)    | die deur                                                                            |
+| Answer                | Het → julle → die deur → gesluit?                                                   |
+| Hint                  | Die vraag begin met die helper. Waar kom die ander werkwoord?                       |
+| Why (after answering) | 'Het' kom eerste, dan 'julle', en 'gesluit' kom laaste: Het julle die deur gesluit? |
+
+### AFRFAL-G5-T3-04-01-Q12: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Watter een is self in die vraagvorm?                                                                                                   |
+| Option a                | Ek weet waar Noah speel.                                                                                                               |
+| Option b ✔              | Waar speel Noah vandag?                                                                                                                |
+| Option c                | Waar Noah speel vandag?                                                                                                                |
+| Option d                | Noah vra waar ons speel.                                                                                                               |
+| Answer                  | Waar speel Noah vandag?                                                                                                                |
+| Hint                    | Twee sinne praat net oor 'n vraag. Soek die een wat self vra, met die regte volgorde.                                                  |
+| Why (after answering)   | Dit begin met 'waar', dan kom die werkwoord, en dit eindig met 'n vraagteken.                                                          |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRFAL-G5-T3-04-02
 
 ### AFRFAL-G5-T3-04-02-Q1: Choose one
@@ -3788,6 +3945,52 @@ Letter keyboard: Afrikaans.
 | Mix-up if a: SPELLING_PATTERN | Vergeet om die medeklinker te verdubbel ná 'n kort klinker, of skryf 'n klank met 'n letter wat dit nie kry nie. |
 | Mix-up if c: SPELLING_PATTERN | Vergeet om die medeklinker te verdubbel ná 'n kort klinker, of skryf 'n klank met 'n letter wat dit nie kry nie. |
 | Mix-up if d: SPELLING_PATTERN | Vergeet om die medeklinker te verdubbel ná 'n kort klinker, of skryf 'n klank met 'n letter wat dit nie kry nie. |
+
+### AFRFAL-G5-T3-04-03-Q9: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Watter sin oor die blare het die korrekte woordorde?                                                                                   |
+| Option a                | Vandag ek hark die blare.                                                                                                              |
+| Option b ✔              | Vandag hark ek die blare.                                                                                                              |
+| Option c                | Vandag die blare ek hark.                                                                                                              |
+| Option d                | Ek vandag hark die blare.                                                                                                              |
+| Answer                  | Vandag hark ek die blare.                                                                                                              |
+| Hint                    | Watter deel kom eerste? Kom die werkwoord dadelik daarna?                                                                              |
+| Why (after answering)   | 'Vandag' is die eerste deel, en die werkwoord 'hark' staan tweede.                                                                     |
+| Mix-up if a: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G5-T3-04-03-Q10: Put in order
+
+|                       | Afrikaans                                                                     |
+| --------------------- | ----------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                        |
+| Option a (place 3)    | ons                                                                           |
+| Option b (place 5)    | bou.                                                                          |
+| Option c (place 1)    | Vanmiddag                                                                     |
+| Option d (place 4)    | 'n vlieër                                                                     |
+| Option e (place 2)    | wil                                                                           |
+| Answer                | Vanmiddag → wil → ons → 'n vlieër → bou.                                      |
+| Hint                  | Begin met die tyd. Die werkwoord het twee dele: waar kom elkeen?              |
+| Why (after answering) | 'Wil' staan tweede, en 'bou' wag tot laaste: Vanmiddag wil ons 'n vlieër bou. |
+
+### AFRFAL-G5-T3-04-03-Q11: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Watter sin oor die span het die korrekte woordorde?                                                                                    |
+| Option a                | Môre die span oefen vroeg.                                                                                                             |
+| Option b                | Môre vroeg die span oefen.                                                                                                             |
+| Option c ✔              | Môre oefen die span vroeg.                                                                                                             |
+| Option d                | Môre die span vroeg oefen.                                                                                                             |
+| Answer                  | Môre oefen die span vroeg.                                                                                                             |
+| Hint                    | Die sin begin met 'n tyd. Op watter plek moet die werkwoord staan?                                                                     |
+| Why (after answering)   | Ná 'môre' kom die werkwoord, en dan 'die span'.                                                                                        |
+| Mix-up if a: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 
 ## AFRFAL-G5-T3-04-04
 

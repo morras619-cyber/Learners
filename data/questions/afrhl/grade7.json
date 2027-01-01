@@ -4889,6 +4889,65 @@
       "answer": ["b", "c"]
     },
     {
+      "id": "AFRHL-G7-T3-04-04-Q9",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Megan se kwas is breed en Farouk s'n is smal. Die breë kwas is ___.",
+        "options": {
+          "a": "haar",
+          "b": "syne",
+          "c": "hare"
+        },
+        "hint": "Wie se kwas is breed? Kyk dan of daar nog 'n woord ná die gaping staan.",
+        "why": "Die breë kwas behoort aan Megan. Omdat daar geen selfstandige naamwoord volg nie, staan 'hare' alleen."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-Q10",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Kyle sê vir Ayesha: 'Jou naam staan op hierdie sitplek. Dit is ___.'",
+        "options": {
+          "a": "joune",
+          "b": "jou",
+          "c": "jy"
+        },
+        "hint": "Aan wie behoort die sitplek? Volg daar 'n selfstandige naamwoord?",
+        "why": "Die sitplek behoort aan Ayesha, met wie Kyle praat. Die woord staan alleen: 'joune'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-04-Q11",
+      "objective": "AFRHL-G7-T3-04-04",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Meneer Naidoo poets ___ beeld tot dit blink.",
+        "options": {
+          "a": "hom",
+          "b": "sy",
+          "c": "hy"
+        },
+        "hint": "Die gaping staan voor 'n ding. Watter woord kan voor 'n ding staan en wys wie die eienaar is?",
+        "why": "'Beeld' volg op die gaping, en 'sy beeld' wys dat dit aan meneer Naidoo behoort."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G7-T3-04-05-Q1",
       "objective": "AFRHL-G7-T3-04-05",
       "format": "choose_one",
@@ -5048,6 +5107,86 @@
         "a": "SYNONYM_ANTONYM_MIXED",
         "c": "SYNONYM_ANTONYM_MIXED",
         "d": "SYNONYM_ANTONYM_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q9",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Nomvula het ___ verkyker op die rots laat lê.",
+        "options": {
+          "a": "hare",
+          "b": "haar",
+          "c": "hy"
+        },
+        "hint": "Kyk wat ná die gaping staan. Kan die woord saam met 'n ding gebruik word?",
+        "why": "'Haar' staan voor die ding: haar verkyker. 'Hare' sou alleen staan."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q10",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "My naam staan op die blou fles, so almal weet dit is ___.",
+        "options": {
+          "a": "my",
+          "b": "ek",
+          "c": "myne"
+        },
+        "hint": "Staan daar 'n ding ná die gaping, of eindig die sin?",
+        "why": "Die sin eindig dadelik, daarom het jy die vorm nodig wat alleen kan staan: 'myne'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "b": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q11",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Jy mag ___ toespraak môre eerste lewer.",
+        "options": {
+          "a": "jou",
+          "b": "jy",
+          "c": "joune"
+        },
+        "hint": "Vervang die gaping met 'die'. Watter soort woord volg dan?",
+        "why": "'Jou' staan voor die ding, 'toespraak'. 'Joune' sou alleen staan."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T3-04-05-Q12",
+      "objective": "AFRHL-G7-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Oupa wys na die perd op die ou foto. 'As seun het ek hom self geleer galop,' sê hy. Die perd was ___.",
+        "options": {
+          "a": "hom",
+          "b": "hy",
+          "c": "syne"
+        },
+        "hint": "Die laaste sin sê aan wie die perd behoort het. Kan jou woord alleen staan?",
+        "why": "Die perd het aan Oupa behoort. Ná die gaping kom niks meer nie, daarom pas 'syne'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PRONOUN_MIXED",
+        "b": "PRONOUN_MIXED"
       }
     },
     {
@@ -6456,6 +6595,86 @@
       }
     },
     {
+      "id": "AFRHL-G7-T4-04-03-Q12",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Verander na die vraagvorm: Die raad gaan die ou stasie herstel.",
+        "options": {
+          "a": "Gaan die raad die ou stasie herstel.",
+          "b": "Gaan herstel die raad die ou stasie?",
+          "c": "Die raad die ou stasie gaan herstel?",
+          "d": "Gaan die raad die ou stasie herstel?"
+        },
+        "hint": "Hier is twee werkwoorde. Skuif net een, en kyk dan na die leesteken.",
+        "why": "'Gaan' skuif na voor, 'herstel' bly agter, en die vraag eindig met 'n vraagteken."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER",
+        "a": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q13",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is self in die vraagvorm en rapporteer nie net 'n vraag nie?",
+        "options": {
+          "a": "Die joernalis vra hoe laat dit begin.",
+          "b": "Hoe laat begin die toespraak?",
+          "c": "Niemand weet hoe laat dit begin nie.",
+          "d": "Hoe laat die toespraak begin?"
+        },
+        "hint": "'n Stelsin kan ook 'n vraagwoord bevat. Kyk waar die werkwoord staan en hoe die sin eindig.",
+        "why": "Die werkwoord volg dadelik op 'hoe laat', en die sin eindig met 'n vraagteken."
+      },
+      "answer": "b",
+      "mixUps": {
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q14",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Die antwoord is: 'Met die veerboot.' Watter vraagsin pas daarby?",
+        "options": {
+          "a": "Hoe kom die toeriste op die eiland?",
+          "b": "Hoe die toeriste kom op die eiland?",
+          "c": "Wanneer kom die toeriste op die eiland?",
+          "d": "Wie kom saam met die toeriste?"
+        },
+        "hint": "Gee die antwoord 'n tyd, 'n persoon of 'n manier? Toets daarna die volgorde.",
+        "why": "'Met die veerboot' sê op watter manier, en die werkwoord volg dadelik op die vraagwoord."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q15",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "weer invul?",
+          "b": "ons",
+          "c": "Hoekom",
+          "d": "die vorm",
+          "e": "moet"
+        },
+        "hint": "Die vraagwoord open die vraag. Een werkwoord volg dadelik; waar wag die ander een?",
+        "why": "'Moet' staan tweede en 'invul' staan laaste: Hoekom moet ons die vorm weer invul?"
+      },
+      "answer": ["c", "e", "b", "d", "a"]
+    },
+    {
       "id": "AFRHL-G7-T4-04-04-Q1",
       "objective": "AFRHL-G7-T4-04-04",
       "format": "choose_one",
@@ -6624,6 +6843,67 @@
         "c": "NOUN_KIND_MIXED_GROUP",
         "d": "NOUN_KIND_MIXED_GROUP"
       }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q9",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Verander na die vraagvorm: Die komponis het die lied self geskryf.",
+        "options": {
+          "a": "Het geskryf die komponis die lied self?",
+          "b": "Die komponis die lied self geskryf het?",
+          "c": "Het die komponis die lied self geskryf?",
+          "d": "Het die komponis die lied self geskryf."
+        },
+        "hint": "Soek al die dele van die gesegde. Watter deel bly waar dit is?",
+        "why": "Net die helper skuif na voor; die deelwoord bly aan die einde, voor die vraagteken."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "WORD_ORDER",
+        "d": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q10",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Imraan berei 'n onderhoud voor: 'Wanneer jy het begin skilder?' Watter vraagsin is reg?",
+        "options": {
+          "a": "Wanneer begin het jy skilder?",
+          "b": "Het wanneer jy begin skilder?",
+          "c": "Wanneer jy begin skilder het?",
+          "d": "Wanneer het jy begin skilder?"
+        },
+        "hint": "Imraan het die regte vraagwoord gekies. Watter twee woorde moet plekke ruil?",
+        "why": "Ná die vraagwoord kom 'het', en eers dan 'jy'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-04-Q11",
+      "objective": "AFRHL-G7-T4-04-04",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "die kamera",
+          "b": "hulle",
+          "c": "gebruik?",
+          "d": "Mag"
+        },
+        "hint": "Die woord met die hoofletter vra toestemming. Wie vra dit?",
+        "why": "'Mag' begin, 'hulle' volg, en 'gebruik' sluit die vraag: Mag hulle die kamera gebruik?"
+      },
+      "answer": ["d", "b", "a", "c"]
     }
   ],
   "classroomOnly": [

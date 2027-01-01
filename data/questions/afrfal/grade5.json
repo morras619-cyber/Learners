@@ -3423,6 +3423,65 @@
       }
     },
     {
+      "id": "AFRFAL-G5-T2-04-02-Q9",
+      "objective": "AFRFAL-G5-T2-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die baba lag.' Watter sin is in die vraagvorm?",
+        "options": {
+          "a": "Lag die baba?",
+          "b": "Die baba lag.",
+          "c": "Die lag baba?",
+          "d": "Lag die baba."
+        },
+        "hint": "Wat kom eerste in so 'n vraag? Watter teken kom laaste?",
+        "why": "Die werkwoord kom eerste, en die vraagteken kom laaste."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "WORD_ORDER",
+        "d": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-02-Q10",
+      "objective": "AFRFAL-G5-T2-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Ma het melk gekoop.' Watter sin is in die vraagvorm?",
+        "options": {
+          "a": "Ma het melk gekoop.",
+          "b": "Het gekoop Ma melk?",
+          "c": "Het Ma melk gekoop?",
+          "d": "Ma melk gekoop het?"
+        },
+        "hint": "Die werkwoord het twee dele. Skuif albei dele na voor?",
+        "why": "Net 'het' kom na voor. 'Gekoop' bly aan die einde."
+      },
+      "answer": "c",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-02-Q11",
+      "objective": "AFRFAL-G5-T2-04-02",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "die ster",
+          "b": "Kan",
+          "c": "sien?",
+          "d": "jy"
+        },
+        "hint": "Begin met die hoofletter. Wie kom dan?",
+        "why": "'Kan' kom eerste, dan 'jy', en 'sien' kom laaste: Kan jy die ster sien?"
+      },
+      "answer": ["b", "d", "a", "c"]
+    },
+    {
       "id": "AFRFAL-G5-T2-04-03-Q1",
       "objective": "AFRFAL-G5-T2-04-03",
       "format": "match",
@@ -3748,6 +3807,86 @@
       "mixUps": {
         "a": "ADJ_FORM_MIXED",
         "b": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-04-Q9",
+      "objective": "AFRFAL-G5-T2-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Die antwoord is: 'Môre.' Watter vraagsin pas daarby?",
+        "options": {
+          "a": "Waar ry Oupa?",
+          "b": "Wanneer ry Oupa?",
+          "c": "Wanneer Oupa ry?",
+          "d": "Hoekom ry Oupa?"
+        },
+        "hint": "Is die antwoord 'n plek, 'n tyd of 'n rede?",
+        "why": "'Môre' is 'n tyd. Ná die vraagwoord kom die werkwoord."
+      },
+      "answer": "b",
+      "mixUps": {
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-04-Q10",
+      "objective": "AFRFAL-G5-T2-04-04",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "hulle",
+          "b": "eet",
+          "c": "vanaand?",
+          "d": "Wat"
+        },
+        "hint": "Die vraagwoord is eerste. Wat kom dadelik daarna?",
+        "why": "Ná 'wat' kom die werkwoord, en dan 'hulle': Wat eet hulle vanaand?"
+      },
+      "answer": ["d", "b", "a", "c"]
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-04-Q11",
+      "objective": "AFRFAL-G5-T2-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak 'n vraagsin van: Die bus sal nou stop.",
+        "options": {
+          "a": "Sal die bus nou stop.",
+          "b": "Sal stop die bus nou?",
+          "c": "Die bus sal nou stop.",
+          "d": "Sal die bus nou stop?"
+        },
+        "hint": "Net een werkwoord skuif. Kyk ook na die teken aan die einde.",
+        "why": "'Sal' kom na voor, 'stop' bly agter, en die vraag kry 'n vraagteken."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "a": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-04-04-Q12",
+      "objective": "AFRFAL-G5-T2-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Leah skryf: 'Waar die skêr is?' Watter vraagsin is reg?",
+        "options": {
+          "a": "Waar is die skêr?",
+          "b": "Waar is die skêr.",
+          "c": "Die skêr waar is?",
+          "d": "Is waar die skêr?"
+        },
+        "hint": "'Waar' is op die regte plek. Watter woord moet skuif?",
+        "why": "Ná 'waar' kom 'is', en dan 'die skêr'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "WORD_ORDER",
+        "d": "WORD_ORDER",
+        "b": "PUNCTUATION_MIXED"
       }
     },
     {
@@ -4582,6 +4721,84 @@
       }
     },
     {
+      "id": "AFRFAL-G5-T3-04-01-Q9",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak 'n vraagsin van: Die perd drink water.",
+        "options": {
+          "a": "Die perd water drink?",
+          "b": "Drink die perd water.",
+          "c": "Drink die perd water?",
+          "d": "Die perd drink water."
+        },
+        "hint": "Kyk na die eerste woord. Kyk dan na die laaste teken.",
+        "why": "Die werkwoord staan eerste, en 'n vraagteken staan laaste."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q10",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Die antwoord is: 'Omdat dit gereën het.' Watter vraagsin pas daarby?",
+        "options": {
+          "a": "Hoekom is die straat nat?",
+          "b": "Waar is die straat nat?",
+          "c": "Hoekom die straat is nat?",
+          "d": "Wanneer is die straat nat?"
+        },
+        "hint": "Die antwoord gee 'n rede. Watter vraagwoord vra daarvoor? Kyk ook na die volgorde.",
+        "why": "Die vraag vra vir 'n rede, en ná die vraagwoord kom 'is'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q11",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "gesluit?",
+          "b": "julle",
+          "c": "Het",
+          "d": "die deur"
+        },
+        "hint": "Die vraag begin met die helper. Waar kom die ander werkwoord?",
+        "why": "'Het' kom eerste, dan 'julle', en 'gesluit' kom laaste: Het julle die deur gesluit?"
+      },
+      "answer": ["c", "b", "d", "a"]
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q12",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter een is self in die vraagvorm?",
+        "options": {
+          "a": "Ek weet waar Noah speel.",
+          "b": "Waar speel Noah vandag?",
+          "c": "Waar Noah speel vandag?",
+          "d": "Noah vra waar ons speel."
+        },
+        "hint": "Twee sinne praat net oor 'n vraag. Soek die een wat self vra, met die regte volgorde.",
+        "why": "Dit begin met 'waar', dan kom die werkwoord, en dit eindig met 'n vraagteken."
+      },
+      "answer": "b",
+      "mixUps": {
+        "c": "WORD_ORDER"
+      }
+    },
+    {
       "id": "AFRFAL-G5-T3-04-02-Q1",
       "objective": "AFRFAL-G5-T3-04-02",
       "format": "choose_one",
@@ -4886,6 +5103,68 @@
         "a": "SPELLING_PATTERN",
         "c": "SPELLING_PATTERN",
         "d": "SPELLING_PATTERN"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-03-Q9",
+      "objective": "AFRFAL-G5-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die blare het die korrekte woordorde?",
+        "options": {
+          "a": "Vandag ek hark die blare.",
+          "b": "Vandag hark ek die blare.",
+          "c": "Vandag die blare ek hark.",
+          "d": "Ek vandag hark die blare."
+        },
+        "hint": "Watter deel kom eerste? Kom die werkwoord dadelik daarna?",
+        "why": "'Vandag' is die eerste deel, en die werkwoord 'hark' staan tweede."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "c": "WORD_ORDER",
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-03-Q10",
+      "objective": "AFRFAL-G5-T3-04-03",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n sin te maak.",
+        "options": {
+          "a": "ons",
+          "b": "bou.",
+          "c": "Vanmiddag",
+          "d": "'n vlieër",
+          "e": "wil"
+        },
+        "hint": "Begin met die tyd. Die werkwoord het twee dele: waar kom elkeen?",
+        "why": "'Wil' staan tweede, en 'bou' wag tot laaste: Vanmiddag wil ons 'n vlieër bou."
+      },
+      "answer": ["c", "e", "a", "d", "b"]
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-03-Q11",
+      "objective": "AFRFAL-G5-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die span het die korrekte woordorde?",
+        "options": {
+          "a": "Môre die span oefen vroeg.",
+          "b": "Môre vroeg die span oefen.",
+          "c": "Môre oefen die span vroeg.",
+          "d": "Môre die span vroeg oefen."
+        },
+        "hint": "Die sin begin met 'n tyd. Op watter plek moet die werkwoord staan?",
+        "why": "Ná 'môre' kom die werkwoord, en dan 'die span'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "WORD_ORDER",
+        "d": "WORD_ORDER"
       }
     },
     {

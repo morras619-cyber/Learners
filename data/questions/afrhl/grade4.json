@@ -2308,6 +2308,125 @@
       }
     },
     {
+      "id": "AFRHL-G4-T1-04-05-Q9",
+      "objective": "AFRHL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die meisies wil vandag verf.",
+        "options": {
+          "a": "Die meisies wil vandag verf nie.",
+          "b": "Die meisies wil vandag liewer teken.",
+          "c": "Die meisies wil nie vandag verf nie.",
+          "d": "Die meisies wil nie vandag verf."
+        },
+        "hint": "Die nuwe sin gaan nog oor verf. Is 'wil' ontken, en is die sin gesluit?",
+        "why": "Die een 'nie' ontken 'wil', en die ander een sluit die sin ná 'verf'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-05-Q10",
+      "objective": "AFRHL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Net een ontkennende sin is hier volledig. Watter een?",
+        "options": {
+          "a": "Die tou is nie lank genoeg.",
+          "b": "Niemand het die emmer volgemaak nie.",
+          "c": "Die tuinhek is nooit gesluit.",
+          "d": "Ons het niks in die mandjie gesit."
+        },
+        "hint": "Elke sin het 'n nee-woord. Kyk nou na die laaste woord.",
+        "why": "'Niemand' ontken, en 'nie' sluit die sin. By die ander drie ontbreek die laaste 'nie'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-05-Q11",
+      "objective": "AFRHL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Iemand vra: 'Is die vrugte duur?' Watter ontkennende antwoord is volledig?",
+        "options": {
+          "a": "Nee, die vrugte is nie duur.",
+          "b": "Nee, die vrugte is duur nie.",
+          "c": "Ja, die vrugte is baie duur.",
+          "d": "Nee, die vrugte is nie duur nie."
+        },
+        "hint": "'Nee' staan los voor die komma. Die sin daarna moet self volledig ontken.",
+        "why": "Ná die komma staan 'n volledige ontkenning: nie duur nie."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-05-Q12",
+      "objective": "AFRHL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter ontkennende sin is nog nie klaar nie?",
+        "options": {
+          "a": "Die stoele is nie swaar nie.",
+          "b": "Ek het niks gehoor nie.",
+          "c": "Daar is niemand by die kraan.",
+          "d": "Hulle speel nooit binne nie."
+        },
+        "hint": "Vergelyk die einde van die vier sinne.",
+        "why": "'Niemand' het nog 'n 'nie' nodig om die sin te sluit: Daar is niemand by die kraan nie."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "AFRHL-G4-T1-04-05-Q13",
+      "objective": "AFRHL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Elke stoel in die saal is leeg.' Watter ontkennende sin sê dieselfde?",
+        "options": {
+          "a": "Niemand sit op die stoele nie.",
+          "b": "Iemand sit nie op sy stoel nie.",
+          "c": "Niemand sit langs die stoele nie.",
+          "d": "Almal sit klaar op die stoele."
+        },
+        "hint": "Tel in jou gedagtes hoeveel mense sit. Waar kyk ons: op of langs die stoele?",
+        "why": "Op geen stoel sit daar 'n mens nie. Dit is 'niemand ... nie'."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G4-T1-04-05-Q14",
+      "objective": "AFRHL-G4-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die posbus is altyd vol.",
+        "options": {
+          "a": "Die posbus is altyd vol nie.",
+          "b": "Die posbus is nooit vol nie.",
+          "c": "Die posbus is nooit vol.",
+          "d": "Die posbus is altyd heeltemal leeg."
+        },
+        "hint": "Soek die woord wat sê hoe dikwels. Die res van die sin gaan nog oor 'vol'.",
+        "why": "'Altyd' word 'nooit', en 'nie' sluit die sin. 'Leeg' is 'n ander woord, nie die ontkennende vorm nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE"
+      }
+    },
+    {
       "id": "AFRHL-G4-T2-02-01-Q1",
       "objective": "AFRHL-G4-T2-02-01",
       "format": "choose_one",
@@ -6185,6 +6304,82 @@
       }
     },
     {
+      "id": "AFRHL-G4-T4-04-01-Q9",
+      "objective": "AFRHL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die mielies is ryp.",
+        "options": {
+          "a": "Die mielies is nie ryp.",
+          "b": "Die mielies is nog groen en hard.",
+          "c": "Die mielies is nie ryp nie.",
+          "d": "Die mielies is ryp nie."
+        },
+        "hint": "Die nuwe sin moet nog oor 'ryp' gaan. Kyk dan of hy volledig ontken.",
+        "why": "Die een 'nie' ontken 'ryp' en die ander een sluit die sin. 'Groen en hard' is nuwe inligting, nie die ontkennende vorm nie."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T4-04-01-Q10",
+      "objective": "AFRHL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "In een ontkennende sin kort daar nog 'n 'nie'. Watter een?",
+        "options": {
+          "a": "Ons ry nie vandag stad toe.",
+          "b": "Die hek is nie toe nie.",
+          "c": "Niemand het geslaap nie.",
+          "d": "Pa drink nooit koffie nie."
+        },
+        "hint": "Lees elke sin tot by die punt. Watter een klink nog oop?",
+        "why": "Die sin oor die stad begin ontken, maar niks sluit dit af nie: Ons ry nie vandag stad toe nie."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G4-T4-04-01-Q11",
+      "objective": "AFRHL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter ontkennende sin sê dat al die kinders stil was?",
+        "options": {
+          "a": "Een kind het nie gelag of gepraat nie.",
+          "b": "Niemand het gelag of gepraat nie.",
+          "c": "Iemand het nie gelag of gepraat nie.",
+          "d": "Almal het saggies gelag en gepraat."
+        },
+        "hint": "Hoeveel kinders was stil: een, of die hele klomp?",
+        "why": "As al die kinders stil was, was daar nie een wat gelag of gepraat het nie. Dit is wat 'niemand' sê."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "AFRHL-G4-T4-04-01-Q12",
+      "objective": "AFRHL-G4-T4-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Ouma vra: 'Het julle iets vergeet?' Watter ontkennende antwoord is volledig?",
+        "options": {
+          "a": "Nee, ons het niks vergeet.",
+          "b": "Nee, ons het iets vergeet nie.",
+          "c": "Ja, ons het weer iets vergeet.",
+          "d": "Nee, ons het niks vergeet nie."
+        },
+        "hint": "Die antwoord begin met 'nee'. Kyk na die vorm van 'iets' en na die einde van die sin.",
+        "why": "'Iets' word 'niks', en 'nie' sluit die sin."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_ONE_NIE"
+      }
+    },
+    {
       "id": "AFRHL-G4-T4-04-02-Q1",
       "objective": "AFRHL-G4-T4-04-02",
       "format": "choose_one",
@@ -6345,6 +6540,87 @@
       "mixUps": {
         "a": "HOMONYM_HOMOPHONE_MIXED"
       }
+    },
+    {
+      "id": "AFRHL-G4-T4-04-02-Q9",
+      "objective": "AFRHL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die kameelperd kan in die stal slaap.",
+        "options": {
+          "a": "Die kameelperd kan in die stal slaap nie.",
+          "b": "Die kameelperd kan nie in die stal slaap nie.",
+          "c": "Die kameelperd kan nie in die stal slaap.",
+          "d": "Die kameelperd kan net buite onder die bome slaap."
+        },
+        "hint": "Sê die sin hardop. Word 'kan' ontken, en is die sin ook afgesluit?",
+        "why": "Die een 'nie' ontken 'kan', en die ander een staan ná 'slaap' om die sin te sluit."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T4-04-02-Q10",
+      "objective": "AFRHL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter ontkennende sin is volledig?",
+        "options": {
+          "a": "Die brug is nie breed nie.",
+          "b": "Niemand ken die ou grondpad.",
+          "c": "Die kaart is nooit in die laai.",
+          "d": "Die kampplek is nie naby."
+        },
+        "hint": "Die nee-woord alleen maak nie die sin klaar nie. Toets hoe elke sin eindig.",
+        "why": "Net die sin oor die brug het 'n nee-woord én 'n 'nie' wat afsluit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "c": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T4-04-02-Q11",
+      "objective": "AFRHL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die bakker bak altyd ronde brode.",
+        "options": {
+          "a": "Die bakker bak nooit ronde brode.",
+          "b": "Die bakker bak altyd ronde brode nie.",
+          "c": "Die bakker bak nooit ronde brode nie.",
+          "d": "Die bakker bak soms klein ronde brode."
+        },
+        "hint": "Watter woord sê hoe dikwels hy dit doen? Daardie woord moet verander, maar nie net dit nie.",
+        "why": "'Altyd' word 'nooit', en 'nie' sluit die sin."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T4-04-02-Q12",
+      "objective": "AFRHL-G4-T4-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die boks is leeg.' Watter ontkennende sin sê dieselfde?",
+        "options": {
+          "a": "Daar is nog iets in die boks.",
+          "b": "Daar is niemand in die boks nie.",
+          "c": "Daar is niks op die boks nie.",
+          "d": "Daar is niks in die boks nie."
+        },
+        "hint": "Dink aan goed, nie aan mense nie. Kyk ook na die plek.",
+        "why": "'n Leë boks het geen goed binne-in nie: niks ... nie. 'Niemand' gaan oor mense, en 'op die boks' is 'n ander plek."
+      },
+      "answer": "d"
     },
     {
       "id": "AFRHL-G4-T4-04-03-Q1",
