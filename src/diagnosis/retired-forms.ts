@@ -30,11 +30,15 @@ export const RETIRED_FORMS: Readonly<Record<string, string>> = {
  */
 export const RETIRED_DECIMALS: Readonly<Record<string, string>> = {
   "dec-compare-pair":
-    'With two numbers and no "the same", it cannot show a child who thinks 0,50 is more than 0,5. The check-up draws one form per category at random, so one such form leaves the whole category blind. Replaced by dec-compare-signs; pairs stay in dec-compare-story.',
+    "It cannot show a child who thinks 0,50 is more than 0,5. The check-up draws one form per category at random, so one such form leaves the whole category blind. Pairs are still asked in dec-pair-story.",
   "dec-grid-decimal":
-    "Place value only (a second one beside dec-digit-value): nothing is compared, and two of them were enough to pass the 2 of 3 of the check a week later.",
+    "Place value only: nothing is compared, and two such forms were enough to pass the 2 of 3 of the check a week later.",
+  "dec-digit-value":
+    "Place value only: with it, one lucky answer was enough to pass the check a week later. Place value is asked in dec-hundredths and dec-same-as.",
   "dec-between":
-    "Does not show a child who always picks the smaller number, or who thinks 0,50 is more than 0,5. Replaced by dec-who-is-right.",
+    "It does not show a child who always picks the smaller number, or who thinks 0,50 is more than 0,5. Replaced by dec-count-between.",
+  "dec-compare-story":
+    "Only 1 pair in 11 shared its tenths, and none had a zero at the end. Replaced by dec-pair-story; a stored form's settings are never changed.",
 };
 
 export function isRetiredForm(form: string): boolean {

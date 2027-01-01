@@ -5,7 +5,7 @@
     "key": "grade6-decimals",
     "label": "Grade 6 decimal fractions, skill gaps only (DRAFT skills, for teacher review)",
     "grades": [6],
-    "poolVersion": "d2-pool-2"
+    "poolVersion": "d2-pool-3"
   },
   "curriculumVersion": "2026 ATP",
   "topicCode": "G6-T2-06",
@@ -66,12 +66,23 @@
   ],
   "forms": [
     {
-      "id": "dec-compare-signs",
+      "id": "dec-count-right",
       "skill": "DEC6-COMPARE",
       "category": "conceptual",
       "objectiveCode": "G6-T2-06-02",
       "use": "practice",
-      "generator": "dec-compare-signs",
+      "generator": "dec-count-right",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-count-between",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "practice",
+      "generator": "dec-count-between",
       "params": {
         "maxWhole": 5
       }
@@ -99,59 +110,67 @@
       }
     },
     {
-      "id": "dec-compare-story",
+      "id": "dec-pair-story",
       "skill": "DEC6-COMPARE",
       "category": "application",
       "objectiveCode": "G6-T2-06-06",
       "use": "practice",
-      "generator": "dec-compare-story",
+      "generator": "dec-pair-story",
       "params": {
         "maxWhole": 5,
-        "pairs": {
-          "sameTenths": 0.3,
-          "zeroAtEnd": 0.2,
-          "longerSmaller": 0.7
-        }
+        "sameTenths": 0.3,
+        "zeroAtEnd": 0.2
       }
     },
     {
-      "id": "dec-same-story",
+      "id": "dec-further-story",
       "skill": "DEC6-COMPARE",
       "category": "application",
       "objectiveCode": "G6-T2-06-06",
       "use": "practice",
-      "generator": "dec-same-story",
+      "generator": "dec-further-story",
       "params": {
         "maxWhole": 3
       }
     },
     {
-      "id": "dec-digit-value",
+      "id": "dec-count-bigger",
       "skill": "DEC6-COMPARE",
       "category": "procedural",
-      "objectiveCode": "G6-T2-06-03",
-      "use": "recheck",
-      "generator": "dec-digit-value",
-      "params": {}
-    },
-    {
-      "id": "dec-who-is-right",
-      "skill": "DEC6-COMPARE",
-      "category": "conceptual",
       "objectiveCode": "G6-T2-06-02",
       "use": "recheck",
-      "generator": "dec-who-is-right",
+      "generator": "dec-count-bigger",
       "params": {
         "maxWhole": 5
       }
     },
     {
-      "id": "dec-exact-story",
+      "id": "dec-digit-fits",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-02",
+      "use": "recheck",
+      "generator": "dec-digit-fits",
+      "params": {
+        "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-same-as",
+      "skill": "DEC6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-06-03",
+      "use": "recheck",
+      "generator": "dec-same-as",
+      "params": {}
+    },
+    {
+      "id": "dec-parcel-story",
       "skill": "DEC6-COMPARE",
       "category": "application",
       "objectiveCode": "G6-T2-06-06",
       "use": "recheck",
-      "generator": "dec-exact-story",
+      "generator": "dec-parcel-story",
       "params": {
         "maxWhole": 3
       }
@@ -505,15 +524,17 @@
     }
   ],
   "teacherReview": [
-    "What changed on 1 January 2027 (#6), and why. In simulation the check-up called made-up children strong who could not compare decimals, and they passed the check a week later. So 'Which is bigger?' with two numbers, the shaded grid and 'Which number is between?' are no longer asked, and four kinds were added: dec-compare-signs, dec-same-story (check-ups and practice), dec-who-is-right, dec-exact-story (later checks only). Basis: 2023/24 ATP Grade 6 p.2, 'Compare and order decimal fractions to at least two decimal places' and 'Solve problems in context involving decimal fractions' (the same words in CAPS IP 2011 p.252). Simulated children only: is this right for real children?",
-    "All four new kinds put 0,5, 0,50 and a number like 0,52 side by side. Neither the ATP nor CAPS says in words that a zero at the end changes nothing; they ask for comparing, ordering and place value to two places, and lesson B teaches 0,5 = 0,50. Is it fair to ask this every time in Grade 6?",
-    "dec-compare-signs: '0,5 = 0,50 < 0,52' has two signs in one row. CAPS p.216 uses 'Fill in <, = or >' between two whole numbers, not three numbers in a row. Clear to a Grade 6 child, or should each pair stand alone?",
-    "Wrong choices are meant to be ones a child may find likely: digits after the comma read as a whole number (or a zero at the end adds something); only the tenths looked at; the comparison the wrong way round. Are these the mistakes you see? The app draws no conclusion from which one is tapped.",
-    "In the later check two of the three questions need the same two ideas (a zero at the end, and the same tenths). A child with one of them missing gets 1 of 3 and is taught again, even if it compares 0,5 and 0,25 well. Is that fair, or too strict?",
-    "'Which is bigger: 0,5 or 0,25?' is a gentle first question and is now only asked inside a story (dec-compare-story). Is practice too steep without it?",
-    "dec-compare-story pairs: 30% the same tenths (1,4 and 1,42), 20% a zero at the end (1,50 and 1,6), and the longer number is bigger about half the time. Sensible shares?",
-    "dec-who-is-right: names and two claims must be read and both judged. Too much reading for a check on decimals? Right labels: 'Both of them', 'Only Thandi', 'Neither of them'.",
-    "dec-same-story: long jumps of 1 to 3 metres. dec-exact-story: a plank of exactly 1,5 m and two to choose from; 1,52 m is called 'too long' although a carpenter could cut it, and 1,52 kg of flour 'too much'. Clear enough?",
-    "First-language Afrikaans reader: 'verspring', 'net so ver soos', 'Net so ver: Sipho. Verder: niemand.', 'net reg' and 'net genoeg' (just right, exactly enough), 'te lank', 'te veel', 'Albei van hulle', 'Net Thandi' (only Thandi) beside 'net so ver' (just as far), 'Nie een van hulle nie', 'Watter een is reg?', 'Wat is reg?', ''n Rak het 'n plank van presies 1,5 m nodig.' Natural for Grade 6?"
+    "What changed on 1 January 2027 (#6), and why. In simulation the check-up called made-up children strong who could not compare decimals, and they passed the check a week later; a first set of new questions could then be answered by learning their pattern. Five kinds are no longer asked (which of two is bigger, the same in a story, the shaded grid, the value of a digit, which number is between). Eight were added: dec-count-right, dec-count-between, dec-pair-story, dec-further-story (check-ups and practice), and dec-count-bigger, dec-digit-fits, dec-same-as, dec-parcel-story (later checks only). Basis: 2023/24 ATP Grade 6 p.2, 'Compare and order decimal fractions to at least two decimal places', 'Place value of digits to at least two decimal places' and 'Solve problems in context involving decimal fractions' (the same words in CAPS IP 2011 p.252). Simulated children only: is this right for real children?",
+    "Counting answers. Four kinds ask 'how many of these ...' and the child types a number: with no choices there is no pattern of choices to learn. But one slip in six numbers makes the whole answer wrong, and the answer does not show where it went wrong (the worked step does). Acceptable, or fewer numbers in a list?",
+    "Reading load. A list question has one short sentence and six numbers; dec-parcel-story has three sentences and six numbers; dec-count-right has one sentence and four short lines. Too much for Grade 6 in a check of five questions?",
+    "Steepness. 'Which is bigger: 0,5 or 0,25?' is a gentle first question and is now asked only inside a story (dec-pair-story). Does practice start too steeply?",
+    "Fairness. Every counting question has 0,5 beside 0,50 (or the other way round). A child who compares 0,5 and 0,25 well but believes 0,50 is more than 0,5 is never called strong and does not pass the later check. Neither the ATP nor CAPS says in words that a zero at the end changes nothing; lesson B teaches 0,5 = 0,50. Fair in Grade 6, or too strict?",
+    "Place value in the later check is now asked in dec-same-as ('How many of these are the same as 0,50? 0,05; 0,5; 5 tenths; 50 tenths'). 'What is the value of the digit 4 in 3,47?' is no longer asked: with it, one lucky answer was enough to pass the later check. Is that question missed? It can come back in practice.",
+    "dec-digit-fits: 'What is the biggest digit that makes this right? 0,□5 < 0,62'. Is the box clear, and is it Grade 6 work? CAPS p.216 uses 'Fill in <, = or >' between whole numbers; the box for a digit is ours.",
+    "dec-parcel-story: 'A parcel may be 1,5 kg or less.' A parcel of 1,50 kg may be sent. Clear? In dec-further-story, jumps of 1 to 3 metres: sensible?",
+    "The numbers are chosen so that six wrong ways to compare never give the right count: only the tenths; the smaller for the bigger; the digits after the comma read as a whole number, with or without the zero at the end; fewer digits means bigger; a zero at the end adds something. Are these the mistakes you see? The app draws no conclusion from a wrong answer.",
+    "The parents' sentence 'More digits after the comma does not mean bigger' fits one of these mistakes only. It does not help a child who looks only at the tenths, or who thinks 0,50 is more than 0,5. Not changed here: what should it say?",
+    "dec-pair-story pairs: 30% the same tenths (1,4 and 1,42), 20% a zero at the end (1,50 and 1,6), and over all pairs the longer number is bigger half the time. Sensible shares?",
+    "First-language Afrikaans reader: 'Hoeveel hiervan is reg?', 'Hoeveel hiervan is dieselfde as 0,50?', 'Wat is die grootste syfer wat dit reg maak?', ''n Pakkie mag 1,5 kg of minder wees', 'Hoeveel pakkies mag gestuur word?', 'Hoeveel pakkies is te swaar?', 'Verspring', 'Wie spring verder as Thandi?', 'Niemand', 'Net Thandi' (only Thandi), 'Kyk na een reël op 'n slag', '5 pas nie'. Natural for Grade 6?"
   ]
 }
