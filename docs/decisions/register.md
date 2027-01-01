@@ -1831,3 +1831,13 @@ they are next relied on.
 - **After acceptance:** "Once ChatGPT accepts UEI1, proceed immediately with UEI2 and UEI3, including both approved pilots." "Following acceptance of the shared architecture and evidence contracts, proceed with the eligible subject-specific UEI milestones without waiting for routine founder instructions."
 - **Interrupt the founder only for:** "material educational decisions, serious blockers or explicit approval requirements."
 - **Unchanged:** "All existing deployment, production, spending, content activation and real-child testing restrictions remain in place."
+
+### FD-0126 · Decimals: no predictable patterns, and word problems judged apart; one consolidated preview
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **Questions:** "Correct the predictable decimal question patterns and rerun the simulations to preserve the improvements achieved."
+- **Two conclusions, not one:** "Treat decimal understanding and application in word problems separately. Do not change assessment thresholds without approval."
+- **Finish and review:** "Complete UEI2, UEI3, the comparator and the remaining defect corrections. Coordinate independent acceptance directly with ChatGPT through GitHub."
+- **Preview:** "Once the compatible improvements are independently accepted, prepare one consolidated preview approval for me so I can experience everything together." This is not yet an approval of any version.
+- **Unchanged:** "Keep all existing educational validation and deployment restrictions in place."
