@@ -35,14 +35,14 @@ import {
 } from "@/evidence/child";
 import { isOwn } from "@/evidence/classes";
 import { RULES as EVIDENCE } from "@/diagnosis/evidence";
-import { MIX_UP_MIN } from "@/exams/help-tonight";
+import { mixUpsThatCameBack } from "@/evidence/mix-up-came-back";
 import { addDays, dayToDate, daysBetween, todayInSA } from "@/lib/calendar";
 import type { getChild } from "@/lib/learners";
 import { RULES as ACTIVITY, subjectOffers } from "@/practice/activities";
 import { brainsOf, needsTeaching, skillState } from "@/practice/brain-states";
 import { aloneByTeaching, taughtSkills, waitingByTeaching } from "@/practice/taught-skills";
 import { helpWaysHere, topicRounds } from "@/practice/help-round";
-import { RECENT_WINDOW, WEAK } from "@/practice/mastery";
+import { RECENT_WINDOW } from "@/practice/mastery";
 import { startOfSaDay } from "@/practice/xp";
 import { EARLY_HELP } from "../early-help";
 import { ENGINE_RULES } from "../engine/rules";
@@ -130,14 +130,8 @@ async function hardTopics(
       xs.slice(-RECENT_WINDOW).filter((a) => !a.correct);
     if (difficultyIn(all, false) === "established") add(topicId, true, partsOf(lately(all)), at);
     // The child's own work only: the same mix-up again without help or a lesson just before.
-    const wrong = lately(all.filter((a) => isOwn(a.how))).filter((a) => !a.mixUpOut);
-    for (const [code, same] of Map.groupBy(wrong, (a) => mixUp.get(a.id)))
-      if (
-        code &&
-        same.length >= MIX_UP_MIN &&
-        new Set(same.map((a) => a.session)).size >= WEAK.minSessions
-      )
-        add(topicId, false, partsOf(same), at);
+    for (const { answers } of mixUpsThatCameBack(all, (a) => mixUp.get(a.id)))
+      add(topicId, false, partsOf(answers), at);
   }
 
   // Newest first, so the first round met on a topic is the last one the child chose.

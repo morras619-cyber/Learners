@@ -136,6 +136,7 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
     return {
       skillId: r.skill!.id,
       kind: r.practiceSession.kind,
+      session: r.practiceSessionId,
       laterRecheck: r.laterRecheck,
       id: r.id,
       // An answer the Brain did not classify (no category) is never counted as her own work.
@@ -205,32 +206,21 @@ export async function checkupSkillGap(
   const own = rows.filter((r) => r.use === "independent");
   const mine = own.filter((r) => r.attempt.skillCode === skillCode).map((r) => r.attempt);
   const evidence = skillEvidence(mine);
-  // "The gap may start earlier" (evidence.ts rule 6), judged for EACH linked earlier skill on
-  // its own, only when this skill needs help. The step back goes to the weakest one that is
+  // Only when this skill needs help. The step back goes to the weakest earlier skill that is
   // actually below the threshold (`earlierSkill`); none when no earlier skill is.
-  const earlierSkills =
+  const gap = earlierGap(
     evidence.state === "needs_help"
-      ? (skill?.earlier ?? []).map(({ earlierSkill: e }) => {
-          const answers = own.filter((r) => r.skillId === e.id).map((r) => r.attempt);
-          const right = answers.filter((a) => a.correct).length;
-          return {
-            skill: e.code,
-            verdict: earlierVerdict(answers),
-            answers: answers.length,
-            right,
-          };
-        })
-      : [];
+      ? (skill?.earlier ?? []).map(({ earlierSkill: e }) => ({
+          skill: e.code,
+          attempts: own.filter((r) => r.skillId === e.id).map((r) => r.attempt),
+        }))
+      : [],
+  );
+  const earlierSkills = gap.skills;
   const weakest = earlierSkills
     .filter((e) => e.verdict === "starts_earlier")
     .sort((a, b) => a.right / a.answers - b.right / b.answers || a.skill.localeCompare(b.skill))[0];
-  const earlier: EarlierVerdict | null = !earlierSkills.length
-    ? null
-    : weakest
-      ? "starts_earlier"
-      : earlierSkills.every((e) => e.verdict === "earlier_fine")
-        ? "earlier_fine"
-        : "unknown";
+  const earlier = earlierSkills.length ? gap.verdict : null;
   const likely = misconceptionFindings(rows.filter(forMixUps).map((r) => r.attempt))
     .filter((f) => f.status === "likely" && f.skills.includes(skillCode))
     .map((f) => f.code);
@@ -248,6 +238,26 @@ export async function checkupSkillGap(
   };
 }
 export type CheckupSkillGap = Awaited<ReturnType<typeof checkupSkillGap>>;
+
+/**
+ * "The gap may start earlier" (evidence.ts rule 6), judged for EACH linked earlier skill on its own:
+ * answers on one never speak for another. One rule for the report and for a journey start.
+ */
+function earlierGap(earlier: readonly { skill: string; attempts: readonly EvidenceAttempt[] }[]) {
+  const skills = earlier.map(({ skill, attempts }) => ({
+    skill,
+    verdict: earlierVerdict(attempts),
+    answers: attempts.length,
+    right: attempts.filter((a) => a.correct).length,
+  }));
+  const weak = skills.filter((e) => e.verdict === "starts_earlier").map((e) => e.skill);
+  const verdict: EarlierVerdict = weak.length
+    ? "starts_earlier"
+    : skills.length > 0 && skills.every((e) => e.verdict === "earlier_fine")
+      ? "earlier_fine"
+      : "unknown";
+  return { verdict, skills, weak };
+}
 
 /** Mix-up evidence: the child's own answers, and wrong answers straight after teaching. */
 function forMixUps(r: { use: AnswerUse; attempt: EvidenceAttempt }) {
@@ -323,13 +333,16 @@ export async function topicDiagnosis(
 
   const skills = skillRows.map((s) => {
     const evidence = skillEvidence(bySkill(s.id));
-    let earlier: { verdict: EarlierVerdict; names: string[] } | null = null;
+    let earlier: { verdict: EarlierVerdict; weak: string[]; names: string[] } | null = null;
     if (s.kind === "target" && evidence.state === "needs_help" && s.earlier.length > 0) {
       const ids = s.earlier.map((e) => e.earlierSkillId);
-      const verdict = earlierVerdict(ids.flatMap(bySkill));
+      const { verdict, weak } = earlierGap(ids.map((id) => ({ skill: id, attempts: bySkill(id) })));
+      // Where the gap starts earlier, only the weak skills are named; else the ones looked at.
+      const told = weak.length ? weak : ids;
       earlier = {
         verdict,
-        names: skillRows.filter((r) => ids.includes(r.id)).map((r) => r.name),
+        weak,
+        names: skillRows.filter((r) => told.includes(r.id)).map((r) => r.name),
       };
     }
     // Before and after practising (spec 6.5): counted answers before the first "practise with
@@ -354,7 +367,14 @@ export async function topicDiagnosis(
           x.correctCount >= RULES.recheck.passRight,
       )
       .map((x) => x.completedAt!);
-    const history = wordHistory(mine, passes);
+    // A later re-check that cannot be judged (laterRecheckStatus) decides no word in the past either.
+    const unjudged = new Set(
+      rows.filter((r) => r.laterRecheck && r.use !== "independent").map((r) => r.session),
+    );
+    const history = wordHistory(
+      mine.map((r) => ({ ...r, laterRecheck: r.laterRecheck && !unjudged.has(r.session) })),
+      passes,
+    );
     return {
       id: s.id,
       code: s.code,
@@ -396,9 +416,6 @@ export async function topicDiagnosis(
     learner.id,
     skills.filter((s) => s.kind === "target").map((s) => s.id),
     now,
-    // The re-check a week later counts only answers that were her own work (founder, 20
-    // December 2026): one given straight after teaching shows recall, not memory.
-    new Set(own.map((r) => r.id)),
   );
   const fellBack = new Map(
     later.filter((l) => l.outcome === "fell_back").map((l) => [l.skillId, l.lastAnsweredAt!]),
@@ -483,7 +500,8 @@ type SkillSummary = {
   /** Skills to learn before this one (codes). */
   learnAfter: string[];
   evidence: SkillEvidence;
-  earlier: { verdict: EarlierVerdict } | null;
+  /** `weak`: the earlier skills the gap may start in, each on its own answers. */
+  earlier: { verdict: EarlierVerdict; weak: readonly string[] } | null;
 };
 
 type PlanSession = {
@@ -566,8 +584,7 @@ export function skillPlans(
       childName: s.childName,
       childNameAf: s.childNameAf,
       steps,
-      earlierSkillIds:
-        !stepBackFor && s.earlier?.verdict === "starts_earlier" ? s.earlierSkillIds : [],
+      earlierSkillIds: stepBackFor ? [] : [...(s.earlier?.weak ?? [])],
       explanation: loop.explanation,
       why: stepBackFor ? "go_back" : loop.why,
       stepBackFor: stepBackFor
@@ -603,8 +620,8 @@ export function skillPlans(
       taken.add(t.id);
     } else if (loop.phase === "go_back") {
       taken.add(t.id);
-      // The earlier skill first, until it has been learnt since the step back.
-      const earlier = t.earlierSkillIds
+      // The weak earlier skill first, until it has been learnt since the step back.
+      const earlier = (t.earlier?.weak ?? [])
         .map((id) => byId.get(id))
         .filter((e): e is SkillSummary => !!e);
       const todo = earlier.find((e) => {

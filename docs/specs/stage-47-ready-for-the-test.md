@@ -156,9 +156,10 @@ works on any South African host.
   come first. The dress rehearsal is the last free day at least 2 days before the test, when an
   earlier study day exists.
 - **Help tonight** (`src/exams/help-tonight.ts`): two questions from our own question bank
-  (wrong recently first, then unseen), the answers, and the child's own mix-up (only after at
-  least 2) or a national pattern from the ANA 2014 report (`data/exams/national-mistakes.json`,
-  language subjects Grades 4-6 only).
+  (wrong recently first, then unseen), the answers, and the child's own mix-up (only when it came
+  back, by the same rule as the parent's topic page: `src/evidence/mix-up-came-back.ts`) or a
+  national pattern from the ANA 2014 report (`data/exams/national-mistakes.json`, language
+  subjects Grades 4-6 only).
 - **Notifications** (`src/lib/push.ts`, `src/notifications/notify.ts`, `public/sw.js`,
   `/account/notifications`): standard web push with our own keys (`npm run push:keys`),
   `npm run notify` every 15 minutes on the host. Quiet 20:00-07:00, children's phones never

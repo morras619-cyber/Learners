@@ -5,13 +5,11 @@
  */
 import type { Db } from "@/db/client";
 import type { EvidenceAnswer, EvidenceProgress } from "@/evidence/child";
-import { isOwn } from "@/evidence/classes";
+import { mixUpsSaid } from "@/evidence/mix-up-came-back";
 import { partsOf, type Part, type PartState } from "@/evidence/parts";
-import { MIX_UP_MIN } from "@/exams/help-tonight";
 import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import { kindName, objectiveName } from "@/i18n/parent/part-names";
 import type { ParentLanguage } from "@/learning/engine/parent-words";
-import { RECENT_WINDOW, WEAK } from "@/practice/mastery";
 
 export type NamedPart = {
   /** Null: the school plan gives it no short name. Never invented. */
@@ -83,8 +81,6 @@ export async function itemParts(
     },
     select: {
       id: true,
-      misconceptionCode: true,
-      questionId: true,
       question: { select: { templateKey: true } },
       objective: {
         select: {
@@ -106,35 +102,12 @@ export async function itemParts(
     return (said && objectiveName({ ...said, code: o.code })) ?? objectiveName(o);
   };
 
-  const repeated = new Map<string, { code: string; questionId: string | null }[]>();
-  for (const { topicId } of topics) {
-    const lately = evidence
-      .filter((a) => a.kind === "practice" && a.topicId === topicId && a.correct !== null)
-      .filter((a) => isOwn(a.how))
-      .slice(-RECENT_WINDOW)
-      .filter((a) => !a.correct && !a.mixUpOut && about.get(a.id)?.misconceptionCode);
-    // The planner's own rule for "the same mix-up came back" (learning/planner/difficulty.ts).
-    const codes = [...Map.groupBy(lately, (a) => about.get(a.id)!.misconceptionCode!)].filter(
-      ([, same]) =>
-        same.length >= MIX_UP_MIN && new Set(same.map((a) => a.session)).size >= WEAK.minSessions,
-    );
-    repeated.set(
-      topicId,
-      codes.map(([code, same]) => ({ code, questionId: about.get(same[0].id)!.questionId })),
-    );
-  }
-  const asked = [...repeated.values()].flatMap((xs) =>
-    xs.flatMap((x) => (x.questionId ? [x.questionId] : [])),
-  );
-  const contents = new Map(
-    asked.length === 0
-      ? []
-      : (
-          await db.question.findMany({
-            where: { id: { in: asked } },
-            select: { id: true, content: true },
-          })
-        ).map((q) => [q.id, q.content as { mixUpText?: Record<string, Said> } | null]),
+  const repeated = await mixUpsSaid(
+    db,
+    childId,
+    evidence,
+    topics.map((t) => t.topicId),
+    language,
   );
 
   return new Map(
@@ -156,13 +129,9 @@ export async function itemParts(
             }),
           ),
           untried: Math.max(0, t.practisable - tried),
-          mixUps: repeated.get(t.topicId)!.flatMap(({ code, questionId }) => {
-            const said = questionId && contents.get(questionId)?.mixUpText?.[code]?.[language];
-            return said ? [mixUpForParent(said)] : [];
-          }),
+          mixUps: repeated.get(t.topicId)!.map((m) => mixUpForParent(m.text)),
         },
       ];
     }),
   );
 }
-type Said = { en: string; af: string };

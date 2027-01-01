@@ -396,12 +396,15 @@ export type LaterRecheck = {
   skillId: string;
   /** When the skill was last counted as learnt (a passed "show what you learnt"). */
   learntAt: Date;
-  /** The re-check about a week later can be mixed in now. */
+  /** The re-check about a week later can be mixed in now (never twice on one day: askNow). */
   due: boolean;
+  /** The child's own work only. */
   answered: number;
   right: number;
   /** When the last of its questions was answered (null if none yet). */
   lastAnsweredAt: Date | null;
+  /** The last time it was asked at all, also where that sitting cannot be judged. */
+  lastAskedAt: Date | null;
   /** Once all its questions are answered. */
   outcome: RetentionOutcome | null;
 };
@@ -409,14 +412,16 @@ export type LaterRecheck = {
 /**
  * The re-check about a week later (spec 6.4), per skill of a topic that has been learnt for
  * now. Worked out from the stored sessions and answers every time.
+ *
+ * It counts only answers that were the child's own work (founder, 20 December 2026): one given
+ * straight after teaching shows recall, not memory. The Brain's own classification says which, and it
+ * is asked here, so that the report and the choice of questions can never count differently.
  */
 export async function laterRecheckStatus(
   db: Db,
   learnerId: string,
   skillIds: string[],
   now = new Date(),
-  /** When given, only these answers count (the report passes the child's own work). */
-  ownWork?: ReadonlySet<string>,
 ): Promise<LaterRecheck[]> {
   const passed = await db.practiceSession.findMany({
     where: {
@@ -427,8 +432,10 @@ export async function laterRecheckStatus(
       correctCount: { gte: RULES.recheck.passRight },
     },
     orderBy: { completedAt: "desc" },
-    select: { skillId: true, completedAt: true },
+    select: { skillId: true, completedAt: true, topicId: true },
   });
+  // Loaded here: fractions-brain.ts itself reads this file.
+  const { answerUsesOf } = await import("@/learning/fractions-brain");
   const out: LaterRecheck[] = [];
   for (const id of skillIds) {
     const last = passed.find((p) => p.skillId === id);
@@ -455,24 +462,29 @@ export async function laterRecheckStatus(
         skill: { select: { code: true } },
       },
     });
-    // A re-check that held a faulty question (#117, corrections.ts) cannot be finished or judged:
-    // it is asked again, by the same rule for the report and for choosing the questions.
-    const spoilt = new Set(
-      found
-        .filter((a) => !usable(a, a.question, a.skill?.code).mark)
-        .map((a) => a.practiceSessionId),
+    const uses = found.length
+      ? await answerUsesOf(db, learnerId, new Map([[id, last.topicId]]))
+      : null;
+    const own = (a: { id: string }) => uses?.get(a.id) === "independent";
+    // A re-check that held a faulty question (#117, corrections.ts), or an answer that was not the
+    // child's own work, cannot be finished or judged: it is asked again, by the same rule for the
+    // report and for choosing the questions.
+    const sittings = [...Map.groupBy(found, (a) => a.practiceSessionId).values()].filter((s) =>
+      s.every((a) => usable(a, a.question, a.skill?.code).mark),
     );
-    const whole = found.filter((a) => !spoilt.has(a.practiceSessionId));
-    const later = ownWork ? whole.filter((a) => ownWork.has(a.id)) : whole;
+    const whole = sittings.filter((s) => s.every(own)).flat();
+    // Nothing to judge yet: what the child did show alone is still told.
+    const later = whole.length > 0 ? whole : sittings.flat().filter(own);
     const right = later.filter((a) => a.isCorrect).length;
-    const complete = later.length >= RULES.retention.questions;
+    const complete = whole.length >= RULES.retention.questions;
     out.push({
       skillId: id,
       learntAt,
-      due: later.length === 0 && retentionDue(learntAt, now),
+      due: whole.length === 0 && retentionDue(learntAt, now),
       answered: later.length,
       right,
       lastAnsweredAt: later.length ? later[later.length - 1].answeredAt : null,
+      lastAskedAt: found.at(-1)?.answeredAt ?? null,
       outcome: complete ? retentionOutcome(right) : null,
     });
   }
@@ -480,8 +492,19 @@ export async function laterRecheckStatus(
 }
 
 /**
+ * The re-checks that may be mixed in now: due, and none of it asked today, so one that could not be
+ * judged waits for another day. Those not asked yet come first, then the one asked longest ago, so
+ * that one that keeps coming back never holds up another; else the longest-learnt first.
+ */
+export function askNow(status: readonly LaterRecheck[], now: Date): LaterRecheck[] {
+  return status
+    .filter((x) => x.due && !(x.lastAskedAt && saDay(x.lastAskedAt) === saDay(now)))
+    .sort((a, b) => +(a.lastAskedAt ?? 0) - +(b.lastAskedAt ?? 0) || +a.learntAt - +b.learntAt);
+}
+
+/**
  * Mix the re-check about a week later into a new check-up or "practise on my own": a few
- * questions on ONE learnt skill that is due (the longest-learnt first), at random places but
+ * questions on ONE learnt skill that is due (askNow: the longest-learnt first), at random places but
  * never first. The child sees nothing special. Skipped if those questions already wait in an
  * unfinished session.
  */
@@ -502,7 +525,7 @@ async function mixInLaterRecheck(
     targets.map((s) => s.id),
     now,
   );
-  const due = status.filter((x) => x.due).sort((a, b) => +a.learntAt - +b.learntAt);
+  const due = askNow(status, now);
   if (due.length === 0) return;
   const open = await db.practiceSession.findMany({
     where: { learnerProfileId: learnerId, topicId: content.topicId, completedAt: null },
