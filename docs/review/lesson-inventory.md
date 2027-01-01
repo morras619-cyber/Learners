@@ -90,6 +90,10 @@ match, test each option). Only 248 questions have a lesson about the **subject m
 circuits, levers, maps, time lines, adaptations and money (`src/practice/subjects`). Another 556 have a
 lesson in words about one idea of Grade 7 Natural Sciences (279 English, 277 Afrikaans).
 
+On 1 January 2027 fifteen ideas of Grade 6 Natural Sciences and Technology (85 questions in each language) and
+seven ideas of Grade 5, Term 1 (36 English, 37 Afrikaans questions) got such a lesson too. Drafts: two AI
+reviewers read each against its questions; no teacher and no first-language Afrikaans reader has.
+
 In the languages, Grades 4 to 7, about 330 more questions got a lesson on 31 December 2026: eight reading skills
 (what words mean here, what a clue shows, mood, setting, the problem, who tells it, a summary, why a text looks
 as it does) and the small words of grammar gaps (place words, who owns it, this and those, who and whose, words
@@ -106,7 +110,7 @@ started:
    look for, and why a statement that is half true is false.
 2. **Life Skills, Grades 1 to 3**, where 24 objectives have questions and no lesson at all. Little reading, so
    it waits for approved sound (#63).
-3. **Natural Sciences, Grade 7**: twenty lessons about its ideas are drafted (`src/practice/words/ideas.ts`, open
+3. **Natural Sciences**: Grade 5, Terms 2 to 4, and Grade 4 have no idea lessons yet. In Grade 7 twenty lessons about its ideas are drafted (`src/practice/words/ideas.ts`, open
    question 592); 10 objectives are left without one.
 4. **Creative Arts, Grade 7**, 23 objectives without a lesson. Much of the subject is making and performing,
    which the app cannot judge.

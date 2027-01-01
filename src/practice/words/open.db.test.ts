@@ -42,6 +42,7 @@ async function wordRound(subject = "ENGHL", grade = 2, language = "en", format =
       grade: { number: grade },
       objectives: { some: { questions: { some: { source: "authored" } } } },
     },
+    orderBy: { code: "asc" },
     select: { id: true },
   });
   for (let seed = 1; seed < 60; seed++) {

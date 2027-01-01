@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
 import { askedQuestions } from "../src/practice/words/bank";
 import { lessonsFor } from "../src/practice/words/choose";
+import { subjectLessons } from "../src/practice/subjects";
 import { IDEA_KINDS, ideaKind } from "../src/practice/words/ideas";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 import type { Round } from "./seed-question-rounds";
@@ -16,20 +17,32 @@ test.use({
   reducedMotion: "reduce",
 });
 
-for (const language of ["en", "af"])
-  test(`the idea lessons fit a short phone (${language})`, async ({ page }) => {
+const TESTS = [5, 6, 7].flatMap((grade) => ["en", "af"].map((language) => ({ grade, language })));
+
+for (const { grade, language } of TESTS)
+  test(`the idea lessons of Grade ${grade} fit a short phone (${language})`, async ({ page }) => {
     test.setTimeout(300_000);
     const helped = askedQuestions(process.cwd()).filter(
-      (q) => q.language === language && ideaKind(q) && lessonsFor(q).length > 0,
+      (q) =>
+        q.grade === grade &&
+        q.language === language &&
+        ideaKind(q) &&
+        lessonsFor(q).length > 0 &&
+        // A drawn lesson comes first where there is one.
+        subjectLessons(q).length === 0,
     );
-    const ids = IDEA_KINDS.map((k) => helped.find((q) => ideaKind(q) === k)!.id!);
+    const kinds = IDEA_KINDS.filter((k) => helped.some((q) => ideaKind(q) === k));
+    expect(kinds.length).toBeGreaterThan(5);
+    const ids = kinds.map((k) => helped.find((q) => ideaKind(q) === k)!.id!);
 
     await freshVisitor(page);
     await signUpConfirmedParent(page, uniqueEmail("ideas"));
     await page.goto("/account/children/new");
     await page.getByLabel("Nickname", { exact: true }).fill("Lindi");
-    await page.getByLabel("Grade", { exact: true }).selectOption("7");
-    for (const form of ["Dance", "Music"]) await page.getByRole("checkbox", { name: form }).check();
+    await page.getByLabel("Grade", { exact: true }).selectOption(String(grade));
+    if (grade === 7)
+      for (const form of ["Dance", "Music"])
+        await page.getByRole("checkbox", { name: form }).check();
     if (language === "af")
       await page.getByRole("radio", { name: "Afrikaans", exact: true }).check();
     await page.locator("label", { hasText: "Elephant" }).click();
@@ -55,7 +68,7 @@ for (const language of ["en", "af"])
       { encoding: "utf8" },
     );
     const rounds = JSON.parse(out.trim().split("\n").pop()!) as Round[];
-    expect(rounds).toHaveLength(IDEA_KINDS.length);
+    expect(rounds).toHaveLength(kinds.length);
 
     const hidden: string[] = [];
     for (const [n, round] of rounds.entries()) {
@@ -67,10 +80,10 @@ for (const language of ["en", "af"])
       const next = lesson.getByRole("button", { name: /^(Next|Volgende)$/ });
       for (let step = 1; ; step++) {
         const over = await lesson.evaluate((e) => e.scrollHeight - e.clientHeight);
-        if (over > 2) hidden.push(`${IDEA_KINDS[n]}, step ${step}: ${over} px`);
-        if (process.env.SHOTS && [5, 12, 16].includes(n))
+        if (over > 2) hidden.push(`${kinds[n]}, step ${step}: ${over} px`);
+        if (process.env.SHOTS)
           await page.screenshot({
-            path: `${process.env.SHOTS}/${language}-${IDEA_KINDS[n]}-${step}.png`,
+            path: `${process.env.SHOTS}/${language}-${kinds[n]}-${step}.png`,
           });
         if ((await next.count()) === 0) break;
         await next.click();

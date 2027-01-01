@@ -4,6 +4,8 @@
  */
 import { card, inOrder, mixed, tell, tryOut, type WordLesson } from "./lesson";
 import type { IdeaKind } from "./ideas";
+import { G5_IDEAS_AF } from "./lessons-ideas-g5-af";
+import { NST_IDEAS_AF } from "./lessons-ideas-nst-af";
 
 const idea = (kind: IdeaKind, prompt: string, ...steps: WordLesson["steps"]): WordLesson => ({
   kind,
@@ -544,4 +546,6 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
     ),
     tell("Nou jy. Wat trek die water? Is dit 'n gewone dag, of Nuwemaan of Volmaan?"),
   ),
+  ...NST_IDEAS_AF,
+  ...G5_IDEAS_AF,
 ]);

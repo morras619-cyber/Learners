@@ -4,6 +4,8 @@
  */
 import { card, inOrder, mixed, tell, tryOut, type WordLesson } from "./lesson";
 import type { IdeaKind } from "./ideas";
+import { G5_IDEAS_EN } from "./lessons-ideas-g5-en";
+import { NST_IDEAS_EN } from "./lessons-ideas-nst-en";
 
 const idea = (kind: IdeaKind, prompt: string, ...steps: WordLesson["steps"]): WordLesson => ({
   kind,
@@ -523,4 +525,6 @@ export const IDEA_LESSONS_EN: WordLesson[] = mixed([
     ),
     tell("Now you. What pulls the water? Is it an ordinary day, or New or Full Moon?"),
   ),
+  ...NST_IDEAS_EN,
+  ...G5_IDEAS_EN,
 ]);
