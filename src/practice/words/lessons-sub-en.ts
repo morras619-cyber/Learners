@@ -3,6 +3,8 @@
  * the arts, English, 1 January 2027. One lesson is one way of thinking (see kinds-sub.ts). The examples
  * are our own. A teacher must check each one.
  */
+import { usualLesson } from "./kinds-sub";
+import { SUB_MORE_EN } from "./lessons-sub-more-en";
 import { card, inOrder, mixed, tell, tryOut, type Card, type WordLesson } from "./lesson";
 
 const see = (show: string[], say: string, cards: Card[]) => ({ ...tryOut(say, cards), show });
@@ -11,6 +13,7 @@ const money: WordLesson[] = [
   {
     kind: "sub-need-want",
     band: "4-7",
+    when: usualLesson,
     prompt: "Heart pills for Ouma, or a gold watch for Themba?",
     steps: [
       tell(
@@ -455,7 +458,7 @@ const places: WordLesson[] = [
         "where a fold begins, high up → source",
         "a small fold that joins a big one → tributary",
         "where the big fold ends → mouth",
-        "all the paper that drips into it → catchment area",
+        "all paper whose water reaches the big fold → catchment area",
       ),
       tryOut("You drip water on it. Where does the water come together?", [
         card("in the folds", true, "Yes. Each fold collects the water from its own sides."),
@@ -520,6 +523,7 @@ const technology: WordLesson[] = [
   {
     kind: "sub-stiff-shape",
     band: "4-7",
+    when: usualLesson,
     prompt: "A shelf hangs down and a lamp falls over. What makes them stand firm?",
     steps: [
       tell(
@@ -645,6 +649,7 @@ const art: WordLesson[] = [
   {
     kind: "sub-note-beats",
     band: "4-7",
+    when: usualLesson,
     prompt: "A minim and two quavers: how many beats is that?",
     steps: [
       tell(
@@ -708,7 +713,7 @@ const shared = (band: WordLesson["band"]): WordLesson[] => [
         "Another way: play yes or no.",
         "Did it grow on a plant, or as part of one?",
         "Did it come from something with eyes and a mouth?",
-        "Did it never live, and was it dug up?",
+        "Is it like stone, dug out of the ground?",
       ),
       tryOut("A fish finger. Which question gets a yes?", [
         card("It came from something with eyes", true, "Yes. It was once a fish in the sea."),
@@ -894,6 +899,7 @@ const young: WordLesson[] = [
   {
     kind: "sub-germ-road",
     band: "1-3",
+    when: usualLesson,
     prompt: "Mia has a cold. How do the germs get to you?",
     steps: [
       tell(
@@ -1140,4 +1146,5 @@ export const SUB_LESSONS_EN: WordLesson[] = mixed([
   ...shared("4-7"),
   ...older,
   ...young,
+  ...SUB_MORE_EN,
 ]);

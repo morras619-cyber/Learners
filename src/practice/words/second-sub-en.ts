@@ -46,10 +46,13 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       card("a new gas bottle", true, "Yes. It stands still, but you can still cook with it."),
       card("a heap of ash", false, "That is an empty money box. It has already burnt."),
     ]),
-    tryOut("A grown-up cooks with it every day. Then the flame goes out. What happened?", [
-      card("It was all spent", true, "Yes. What was saved up has been used."),
-      card("It went to sleep", false, "There is nothing left in it. Where did it go?"),
-    ]),
+    tryOut(
+      "A grown-up cooks with the gas bottle every day. Then the flame goes out. What happened?",
+      [
+        card("It was all spent", true, "Yes. What was saved up has been used."),
+        card("It went to sleep", false, "There is nothing left in it. Where did it go?"),
+      ],
+    ),
     tell("Now find the money box in your question. Is it full, and what can it pay for?"),
   ],
   "Blow up a balloon and let it go without tying it. What does it do?": [
@@ -93,9 +96,13 @@ export const SECOND_SUB_EN: Record<string, WordStep[]> = {
       "under the sink: things like soap → box 2, bases",
       "what is like neither → box 3, neutral",
     ),
-    tryOut("Long ago, people scrubbed pots with wood ash. Which box?", [
-      card("the one with soap", true, "Yes. Ash in water is a base, like soap."),
-      card("the one with lemon", false, "Ash is not sour food. What did they use it for?"),
+    tryOut("Some people scrub pots with wood ash. Which box?", [
+      card(
+        "the one with soap",
+        true,
+        "Yes. Ash in water is a base, like soap. It can burn skin: leave it to grown-ups.",
+      ),
+      card("the one with lemon", false, "Ash is not sour food. What do they use it for?"),
     ]),
     tryOut("You find a naartjie. It is sweet, but a little sharp as well. Which box?", [
       card("the one with lemon", true, "Yes. It is family of the lemon, sweet or not."),

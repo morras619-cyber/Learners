@@ -54,7 +54,6 @@ describe("questions of the other subjects that share a way of thinking", () => {
   // Read next to the lessons: these stand beside questions that are helped, and are not.
   it.each([
     ["EMS-G7-T1-03-01-Q2", "whose need it is, not whether it is a need"],
-    ["EMS-G7-T1-03-02-Q3", "wants without end: not the test of the lesson"],
     ["EMS-G7-T2-02-01-Q3", "in doubt: see the content findings"],
     ["EMS-G7-T2-03-02-Q2", "in doubt: see the content findings"],
     ["SSG-G6-T1-01-04-Q2", "in doubt: see the content findings"],
@@ -72,35 +71,52 @@ describe("questions of the other subjects that share a way of thinking", () => {
     ["LS-G3-T2-04-04-Q6", "less food: not water"],
     ["LS-G1-T3-05-01-Q1", "what is food at all"],
     // Taken out after the audit of 1 January 2027.
-    ["EMS-G7-T1-03-02-Q5", "wants keep changing: not taught"],
     ["SSG-G4-T3-01-01-Q5", "which crop, not plant or animal"],
-    ["SSG-G5-T1-01-04-Q1", "what the colours of a physical map mean, without a key"],
-    ["SSG-G5-T1-01-04-Q6", "the same colours, without a key"],
     ["SSG-G5-T2-01-06-Q2", "which ocean is a fact to know"],
     ["SSG-G5-T2-01-06-Q4", "which ocean is a fact to know"],
-    ["SSG-G6-T3-01-04-Q2", "which region has that climate is a fact to know"],
-    ["SSG-G6-T3-01-06-Q1", "which region has that climate is a fact to know"],
-    ["SSG-G6-T3-01-06-Q4", "when it is hot in the Sahara is a fact to know"],
-    ["SSG-G6-T3-01-08-Q2", "which region has that climate is a fact to know"],
-    ["SSG-G6-T3-01-08-Q7", "which region has that climate is a fact to know"],
     ["SSG-G6-T4-01-06-Q3", "which province comes first is a fact to know"],
     ["SSG-G7-T4-01-05-Q1", "who uses the most water is a fact to know"],
-    ["CAVISUAL-G7-T2-02-07-Q5", "mixing a darker blue: not taught"],
-    ["CAMUSIC-G7-T1-01-01-Q1", "the board is the answer"],
-    ["CAMUSIC-G7-T1-01-01-Q2", "the cards are the answer"],
-    ["CAMUSIC-G7-T4-01-02-Q8", "the board is nearly the whole answer"],
-    ["LS-G4-T4-11-01-Q2", "the board is the answer"],
-    ["TECH-G7-T2-03-02-Q1", "the board is the answer"],
-    ["LS-G1-T1-03-04-Q2", "what we wash with: the lesson says soap"],
   ])("leaves %s alone: %s", (id) => {
     expect(at(id).length).toBe(2);
     for (const q of at(id)) expect(isSkill(wordKind(q))).toBe(false);
   });
 
-  it("no longer names two questions of the sciences that an older lesson did not fit", () => {
-    // Eggs as a trace fossil go against its rule; the other has half its pairs on the board.
-    for (const id of ["NST-G5-T4-04-04-Q1", "NST-G6-T3-04-05-Q6"])
-      for (const q of at(id)) expect(subjectKind(q), id).toBeNull();
+  it("gives sound questions that the usual lesson did not fit a lesson that does", () => {
+    const first = (id: string) => at(id).map((q) => lessonsFor(q)[0]?.prompt);
+    // [served again, a question of the same kind with the usual lesson]
+    for (const [own, usual] of [
+      ["CAMUSIC-G7-T1-01-01-Q1", "CAMUSIC-G7-T1-01-01-Q6"],
+      ["CAMUSIC-G7-T1-01-01-Q2", "CAMUSIC-G7-T1-01-01-Q6"],
+      ["CAMUSIC-G7-T4-01-02-Q8", "CAMUSIC-G7-T1-01-01-Q6"],
+      ["LS-G4-T4-11-01-Q2", "CAMUSIC-G7-T1-01-01-Q6"],
+      ["TECH-G7-T2-03-02-Q1", "TECH-G7-T2-03-02-Q7"],
+      ["EMS-G7-T1-03-02-Q3", "EMS-G7-T1-03-02-Q1"],
+      ["EMS-G7-T1-03-02-Q5", "EMS-G7-T1-03-02-Q1"],
+      ["LS-G1-T1-03-04-Q2", "LS-G1-T1-03-04-Q1"],
+    ]) {
+      expect(at(own).map(wordKind)).toEqual(at(usual).map(wordKind));
+      for (const i of [0, 1]) {
+        expect(first(own)[i], own).toBeTruthy();
+        expect(first(own)[i], own).not.toBe(first(usual)[i]);
+      }
+    }
+    for (const [id, kind] of [
+      ["SSG-G6-T3-01-04-Q2", "sub-climate-place"],
+      ["SSG-G6-T3-01-06-Q1", "sub-climate-place"],
+      ["SSG-G6-T3-01-06-Q4", "sub-climate-place"],
+      ["SSG-G6-T3-01-08-Q2", "sub-climate-place"],
+      ["SSG-G6-T3-01-08-Q7", "sub-climate-place"],
+      ["SSG-G6-T3-01-08-Q8", "sub-climate-place"],
+      ["SSG-G5-T1-01-04-Q1", "sub-map-height"],
+      ["SSG-G5-T1-01-04-Q6", "sub-map-height"],
+      ["CAVISUAL-G7-T2-02-07-Q5", "sub-colour-mix"],
+      ["NST-G6-T3-04-05-Q6", "sub-part-job"],
+      ["NST-G5-T4-04-04-Q1", "idea-fossil-type"],
+    ])
+      for (const q of at(id)) {
+        expect(wordKind(q), id).toBe(kind);
+        expect(lessonsFor(q)[0]?.another, id).toBeTruthy();
+      }
   });
 
   it("knows which side of a kind a question is about, and only where the sides differ", () => {

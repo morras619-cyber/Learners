@@ -54,10 +54,13 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       card("'n nuwe gasbottel", true, "Ja. Dit staan stil, maar jy kan nog daarmee kook."),
       card("'n hopie as", false, "Dit is 'n leë spaarbussie. Dit het klaar gebrand."),
     ]),
-    tryOut("'n Grootmens kook elke dag daarmee. Dan gaan die vlam dood. Wat het gebeur?", [
-      card("Alles is uitgegee", true, "Ja. Wat gespaar was, is gebruik."),
-      card("Dit het gaan slaap", false, "Daar is niks meer in nie. Waarheen is dit?"),
-    ]),
+    tryOut(
+      "'n Grootmens kook elke dag met die gasbottel. Dan gaan die vlam dood. Wat het gebeur?",
+      [
+        card("Alles is uitgegee", true, "Ja. Wat gespaar was, is gebruik."),
+        card("Dit het gaan slaap", false, "Daar is niks meer in nie. Waarheen is dit?"),
+      ],
+    ),
     tell("Nou soek jy die spaarbussie in jou vraag. Is dit vol, en waarvoor kan dit betaal?"),
   ],
   "Blaas 'n ballon op en los dit sonder om dit toe te knoop. Wat doen dit?": [
@@ -105,13 +108,13 @@ export const SECOND_SUB_AF: Record<string, WordStep[]> = {
       "onder die wasbak: goed soos seep → boks 2, basisse",
       "wat soos geen van die twee is nie → boks 3, neutraal",
     ),
-    tryOut("Lank gelede het mense potte met houtas geskrop. Watter boks?", [
-      card("die een met seep", true, "Ja. As in water is 'n basis, soos seep."),
+    tryOut("Party mense skrop potte met houtas. Watter boks?", [
       card(
-        "die een met suurlemoen",
-        false,
-        "As is nie suur kos nie. Waarvoor het hulle dit gebruik?",
+        "die een met seep",
+        true,
+        "Ja. As in water is 'n basis, soos seep. Dit kan jou vel brand: los dit vir grootmense.",
       ),
+      card("die een met suurlemoen", false, "As is nie suur kos nie. Waarvoor gebruik hulle dit?"),
     ]),
     tryOut("Jy kry 'n nartjie. Dit is soet, maar ook so 'n bietjie skerp. Watter boks?", [
       card("die een met suurlemoen", true, "Ja. Dit is familie van die suurlemoen, soet of nie."),

@@ -83,6 +83,7 @@ const FEW_ANSWERS: WordKind[] = [
   "sub-where-from",
   "sub-dirty-what",
   "sub-food-job",
+  "sub-colour-mix",
 ];
 
 /**

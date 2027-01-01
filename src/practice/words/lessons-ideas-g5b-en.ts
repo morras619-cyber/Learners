@@ -289,7 +289,7 @@ export const G5_LATER_IDEAS_EN: WordLesson[] = [
       "Hard things last longest. Soft things rot or are eaten.",
       "a [trace] is another word for a sign",
     ),
-    tell("Now you. Was it once a piece of the living thing, or only a sign that it was there?"),
+    tell("Now you. Was it once a piece of the body, or something the animal made or left behind?"),
   ),
   idea(
     "idea-fossil-tells",

@@ -359,6 +359,10 @@ const en: Record<string, string> = {
   "sub-plant-doctor": "what plants need to grow",
   "sub-dirty-what": "kinds of pollution",
   "sub-food-job": "what food does for the body",
+  "sub-climate-place": "climate and what grows there",
+  "sub-map-height": "high and low land on a map",
+  "sub-colour-mix": "lighter and darker colours",
+  "sub-part-job": "what each part of a machine does",
 };
 const af: Record<string, string> = {
   "compare-measures": "mates vergelyk",
@@ -714,6 +718,10 @@ const af: Record<string, string> = {
   "sub-plant-doctor": "wat plante nodig het om te groei",
   "sub-dirty-what": "soorte besoedeling",
   "sub-food-job": "wat kos vir die liggaam doen",
+  "sub-climate-place": "klimaat en wat daar groei",
+  "sub-map-height": "hoë en lae land op 'n kaart",
+  "sub-colour-mix": "ligter en donkerder kleure",
+  "sub-part-job": "wat elke deel van 'n masjien doen",
 };
 export const kindNameFor = (kind: string, language: string): string | null =>
   (language.startsWith("af") ? af : en)[kind] ?? null;

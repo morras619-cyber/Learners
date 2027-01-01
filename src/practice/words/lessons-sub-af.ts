@@ -3,6 +3,8 @@
  * the arts, Afrikaans, 1 January 2027. One lesson is one way of thinking (see kinds-sub.ts). The
  * examples are our own. A teacher and a first-language reader must check each one.
  */
+import { usualLesson } from "./kinds-sub";
+import { SUB_MORE_AF } from "./lessons-sub-more-af";
 import { card, inOrder, mixed, tell, tryOut, type Card, type WordLesson } from "./lesson";
 
 const see = (show: string[], say: string, cards: Card[]) => ({ ...tryOut(say, cards), show });
@@ -11,6 +13,7 @@ const geld: WordLesson[] = [
   {
     kind: "sub-need-want",
     band: "4-7",
+    when: usualLesson,
     prompt: "Hartpille vir Ouma, of 'n goue horlosie vir Themba?",
     steps: [
       tell(
@@ -200,7 +203,7 @@ const plekke: WordLesson[] = [
   {
     kind: "sub-before-after",
     band: "4-7",
-    prompt: "'n Heuwel se hang gly af: wat was vooraf, en wat het daarna gekom?",
+    prompt: "'n Heuwel se hang gly af: wat het vooraf gebeur, en wat daarna?",
     steps: [
       tell(
         "Teken die ramp in die middel van 'n lyn. Vra dan: vooraf, of daarna?",
@@ -467,7 +470,7 @@ const plekke: WordLesson[] = [
         "waar 'n vou hoog bo begin → bron",
         "'n klein vou wat by 'n grote aansluit → sytak",
         "waar die groot vou eindig → monding",
-        "al die papier wat daarin drup → opvanggebied",
+        "alle papier wat water na die groot vou stuur → opvanggebied",
       ),
       tryOut("Jy drup water daarop. Waar kom die water bymekaar?", [
         card("in die voue", true, "Ja. Elke vou vang die water van sy eie kante op."),
@@ -513,7 +516,7 @@ const verlede: WordLesson[] = [
       ),
       tryOut("Wat kan daardie mens van ons sê?", [
         card(
-          "Dié kind het seker bus gery",
+          "Dié kind het waarskynlik bus gery",
           true,
           "Ja. Die buskaartjie wys daarop, vir hierdie een kind.",
         ),
@@ -532,6 +535,7 @@ const tegnologie: WordLesson[] = [
   {
     kind: "sub-stiff-shape",
     band: "4-7",
+    when: usualLesson,
     prompt: "'n Rak hang af en 'n lamp val om. Wat laat hulle stewig staan?",
     steps: [
       tell(
@@ -665,6 +669,7 @@ const kuns: WordLesson[] = [
   {
     kind: "sub-note-beats",
     band: "4-7",
+    when: usualLesson,
     prompt: "'n Halfnoot en twee agstenote: hoeveel slae is dit?",
     steps: [
       tell(
@@ -728,7 +733,7 @@ const gedeel = (band: WordLesson["band"]): WordLesson[] => [
         "Nog 'n manier: speel ja of nee.",
         "Het dit aan 'n plant gegroei, of as deel daarvan?",
         "Kom dit van iets met oë en 'n bek?",
-        "Het dit nooit geleef nie, en is dit uitgegrawe?",
+        "Is dit soos klip, uit die grond gegrawe?",
       ),
       tryOut("'n Visvinger. Watter vraag kry 'n ja?", [
         card("Dit kom van iets met oë", true, "Ja. Dit was eers 'n vis in die see."),
@@ -922,6 +927,7 @@ const jonk: WordLesson[] = [
   {
     kind: "sub-germ-road",
     band: "1-3",
+    when: usualLesson,
     prompt: "Mia het verkoue. Hoe kom die kieme by jou?",
     steps: [
       tell(
@@ -1172,4 +1178,5 @@ export const SUB_LESSONS_AF: WordLesson[] = mixed([
   ...gedeel("4-7"),
   ...ouer,
   ...jonk,
+  ...SUB_MORE_AF,
 ]);
