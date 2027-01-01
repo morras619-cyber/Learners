@@ -10,6 +10,7 @@ import { inside, tickedParts } from "@/exams/test-parts";
 import { homeMessagesFor } from "@/i18n/home";
 import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
+import { FOR_THE_CHILD } from "@/practice/brain-states";
 import type { RoundSize } from "@/practice/session";
 import { startOwnPractice } from "@/practice/todays-holds";
 import { hardObjectives } from "./difficulty";
@@ -43,7 +44,7 @@ async function onTheseParts(
     const parentId = await parentOf(db, deviceId);
     if (!parentId) return false;
     const own = await getChild(db, parentId, child.id);
-    const hard = await hardObjectives(db, own, topicId, { ...opts, now });
+    const hard = await hardObjectives(db, own, topicId, { ...opts, ...FOR_THE_CHILD, now });
     return mine.some((id) => hard.has(id));
   }
   if (source === "test_check")

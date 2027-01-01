@@ -33,6 +33,8 @@ export type FactsOpts = {
   now?: Date;
   /** The kind of day; not switched on yet (src/lib/day-kind.ts), so "unknown" unless a test says. */
   dayKindOf?: DayKindOf;
+  /** Asked for the child's own screens (brain-states.ts FOR_THE_CHILD); never for a parent's. */
+  parts?: boolean;
 };
 
 export async function plannerFacts(
@@ -208,7 +210,11 @@ export async function plannerFacts(
     brain,
     assessments,
     ...(answered > 0 &&
-      (await helpFacts(db, child, { allowDraftContent: opts.allowDraftContent, now }))),
+      (await helpFacts(db, child, {
+        allowDraftContent: opts.allowDraftContent,
+        now,
+        parts: opts.parts,
+      }))),
     ...(answered > 0 && (await firstCheckFacts(db, child, asked, { ...opts, now }))),
     testChecks: await testChecks(db, child, { ...opts, now }),
     testedSoon: [...new Set(testedSoon)],

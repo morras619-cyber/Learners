@@ -31,7 +31,7 @@ import {
   topicContent,
   type Learner,
 } from "./checkup";
-import { GENERATORS, isGeneratorKey } from "./generators";
+import { questionTraits } from "./question-traits";
 import { questionCouldShow } from "./could-show";
 import type { AnswerUse } from "@/learning/brain";
 import { answerUses } from "@/learning/fractions-brain";
@@ -132,7 +132,6 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
     const may = usable(r, r.question, r.skill!.code);
     if (!may.mark) return [];
     const key = r.diagnosticItem?.generatorKey ?? "";
-    const g = isGeneratorKey(key) ? GENERATORS[key] : null;
     return {
       skillId: r.skill!.id,
       kind: r.practiceSession.kind,
@@ -155,7 +154,7 @@ async function evidenceAttempts(db: Db, learnerId: string, topicId: string, sinc
               (r.shown as { correctAnswer?: unknown } | null)?.correctAnswer,
             )
           : [],
-        multipleChoice: g?.type === "multiple_choice",
+        multipleChoice: questionTraits(key).multipleChoice,
         at: r.answeredAt,
       } satisfies EvidenceAttempt,
     };

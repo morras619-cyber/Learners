@@ -7,6 +7,7 @@
 import type { Db } from "@/db/client";
 import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
+import { FOR_THE_CHILD } from "@/practice/brain-states";
 import { startHelpRound } from "@/practice/help-round";
 import { startWithLesson } from "@/practice/lesson-first";
 import type { RoundSize } from "@/practice/session";
@@ -40,7 +41,11 @@ export async function startLessonRound(
   const parentId = help?.way && (await parentOf(db, deviceId));
   if (help?.way && parentId) {
     const own = await getChild(db, parentId, child.id);
-    const { objectives, missed } = await hardParts(db, own, topicId, { ...rest, now });
+    const { objectives, missed } = await hardParts(db, own, topicId, {
+      ...rest,
+      ...FOR_THE_CHILD,
+      now,
+    });
     const id = await startHelpRound(db, child, topicId, help.way, objectives, {
       ...rest,
       ...rests,

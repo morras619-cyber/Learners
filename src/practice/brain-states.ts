@@ -8,7 +8,8 @@ import type { learnerOptions } from "@/curriculum/browse";
 import type { Db } from "@/db/client";
 import { checkupTopicIds } from "@/diagnosis/checkup";
 import type { SkillBrain } from "@/learning/brain";
-import { BRAIN_GRADES, fractionsBrain } from "@/learning/fractions-brain";
+import { openAreas } from "@/learning/brain-scope";
+import { topicBrain, type TopicBrain } from "@/learning/topic-brain";
 import { aloneByTeaching, taughtSkills, waitingByTeaching } from "./taught-skills";
 
 export type ProgressState = "alone" | "learning" | "unknown";
@@ -33,7 +34,8 @@ type Child = Parameters<typeof learnerOptions>[0] & { id: string; language: stri
  * cautious flag the parent's page calls "still needs teaching"; "strong" only when EVERY skill of
  * the topic is "on my own". A skill that teaching sittings showed alone counts as it does on that
  * page (question 580). A topic with nothing done on it is not in the map: the plan then
- * reads it as it reads every other topic.
+ * reads it as it reads every other topic. A topic the Brain covers only in part is not in it either:
+ * the parent sees this plan, and it is the child's day too, so both stay as practice says.
  */
 export async function brainStudyNeed(
   db: Db,
@@ -51,7 +53,7 @@ export async function brainStudyNeed(
     }
   >();
   if (topicIds.length === 0) return out;
-  const brains = await brainsOf(db, child, opts, topicIds);
+  const brains = await brainsOf(db, child, { ...opts, parts: false }, topicIds);
   if (brains.size === 0) return out;
   const taught = await taughtSkills(
     db,
@@ -87,25 +89,44 @@ export async function brainStudyNeed(
 export const needsTeaching = (s: Pick<SkillBrain, "understanding">, state: ProgressState | null) =>
   state === "learning" && s.understanding.pattern === "pattern";
 
-/** The Learning Brain where it is connected: Grade 6 fractions only (founder scope). */
+/**
+ * Who asks (P5). Only the child's own screens also hear of a topic the Brain covers in part: My
+ * Progress, and the help the child's next step offers. They say so with this. Everything else,
+ * everything a parent can see first of all, leaves it out and gets whole topics only.
+ */
+export const FOR_THE_CHILD = { parts: true } as const;
+
+/**
+ * The Learning Brain where it is connected (src/learning/brain-areas.ts), by topic. Whole topics
+ * only, unless it is asked for the child (FOR_THE_CHILD): the caller then keeps to what a Brain
+ * that covers only some objectives may do (`scope.coverage`): add a skill or a difficulty, and never
+ * take anything away.
+ */
 export async function brainsOf(
   db: Db,
   child: Child,
-  opts: { allowDraftContent: boolean; now?: Date },
+  opts: { allowDraftContent: boolean; now?: Date; parts?: boolean },
   only?: readonly string[],
 ) {
-  const out = new Map<string, NonNullable<Awaited<ReturnType<typeof fractionsBrain>>>>();
-  if (!BRAIN_GRADES.includes(child.gradeNumber)) return out;
+  const out = new Map<string, TopicBrain>();
+  const areas = openAreas(child.gradeNumber).filter(
+    (a) => opts.parts || a.coverage === "whole_topic",
+  );
+  if (areas.length === 0) return out;
   const topics = await db.topic.findMany({
     where: {
       id: { in: await checkupTopicIds(db, child, opts.allowDraftContent) },
-      code: "G6-T2-05",
+      code: { in: areas.map((a) => a.topicCode) },
     },
+    orderBy: { sortOrder: "asc" },
     select: { id: true },
   });
   for (const { id } of topics) {
     if (only && !only.includes(id)) continue;
-    const b = await fractionsBrain(db, child, id, opts);
+    const b = await topicBrain(db, child, id, {
+      allowDraftContent: opts.allowDraftContent,
+      now: opts.now,
+    });
     if (b) out.set(id, b);
   }
   return out;
