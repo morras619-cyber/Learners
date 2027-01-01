@@ -6596,7 +6596,7 @@
           "c": "Die bakker bak nooit ronde brode nie.",
           "d": "Die bakker bak soms klein ronde brode."
         },
-        "hint": "Watter woord sê hoe dikwels hy dit doen? Daardie woord moet verander, maar nie net dit nie.",
+        "hint": "Watter woord sê hoe dikwels dit gebeur? Daardie woord moet verander, maar nie net dit nie.",
         "why": "'Altyd' word 'nooit', en 'nie' sluit die sin."
       },
       "answer": "c",

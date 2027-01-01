@@ -1750,6 +1750,25 @@ const negative: WordLesson[] = [
       tell("Nou jy. Watter woord in jou sin kry 'n n voor? Sluit dan die sin met 'nie'."),
     ],
   },
+  {
+    kind: "negative",
+    band: "4-7",
+    prompt: "Almal is uit die huis. Watter ontkennende sin sê dieselfde?",
+    when: asks("same"),
+    steps: [
+      tell(
+        "Party nee-woorde gaan oor mense, ander oor goed.",
+        "niemand → geen mens nie",
+        "niks → geen ding nie, ook nie 'n druppel nie",
+      ),
+      keep("Almal is uit die huis.", "Watter sin sê dieselfde?", [
+        card("Niemand is in die huis nie.", true, "Geen mens is daar nie."),
+        card("Niks is in die huis nie.", false, "Dit gaan oor goed. Die meubels is dalk nog daar."),
+        card("Iemand is nie in die huis nie.", false, "Dan is net een mens uit."),
+      ]),
+      tell("Nou jy. Gaan jou sin oor mense of oor goed? Hoeveel: geen, een of meer?"),
+    ],
+  },
 ];
 
 export const LANGUAGE_LESSONS_AF: WordLesson[] = mixed([

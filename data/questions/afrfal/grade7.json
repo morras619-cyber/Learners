@@ -4954,7 +4954,7 @@
       "objective": "AFRFAL-G7-T3-04-04",
       "format": "word_bank",
       "af": {
-        "prompt": "Hierdie handskoene pas my nie. Is dit ___, Pieter?",
+        "prompt": "Hierdie handskoene pas my nie. Is die handskoene ___, Pieter?",
         "options": {
           "a": "joune",
           "b": "jou",
@@ -6592,7 +6592,7 @@
         "prompt": "Die antwoord is: 'In Julie.' Watter vraagsin pas daarby?",
         "options": {
           "a": "Waar is die skoolfees?",
-          "b": "Wanneer die skoolfees is?",
+          "b": "Is wanneer die skoolfees?",
           "c": "Wanneer is die skoolfees?",
           "d": "Hoekom is die skoolfees laat?"
         },
@@ -6786,7 +6786,7 @@
         "prompt": "Watter een is self 'n vraagsin, met die woorde in die regte volgorde?",
         "options": {
           "a": "Almal weet wat Dineo teken.",
-          "b": "Wat Dineo teken op die muur?",
+          "b": "Wat op die muur Dineo teken?",
           "c": "Vra vir Dineo wat sy teken.",
           "d": "Wat teken Dineo op die muur?"
         },

@@ -3818,7 +3818,7 @@
         "options": {
           "a": "Waar ry Oupa?",
           "b": "Wanneer ry Oupa?",
-          "c": "Wanneer Oupa ry?",
+          "c": "Ry wanneer Oupa?",
           "d": "Hoekom ry Oupa?"
         },
         "hint": "Is die antwoord 'n plek, 'n tyd of 'n rede?",
@@ -4797,6 +4797,82 @@
       "mixUps": {
         "c": "WORD_ORDER"
       }
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q13",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak 'n vraagsin van: Die hond kan die bal vang.",
+        "options": {
+          "a": "Kan vang die hond die bal?",
+          "b": "Die hond die bal kan vang?",
+          "c": "Kan die hond die bal vang.",
+          "d": "Kan die hond die bal vang?"
+        },
+        "hint": "Net een werkwoord kom na voor. Watter teken kom aan die einde?",
+        "why": "'Kan' staan voor, 'vang' bly agter, en die vraag kry 'n vraagteken."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "WORD_ORDER",
+        "c": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q14",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Die antwoord is: 'In die yskas.' Watter vraagsin pas daarby?",
+        "options": {
+          "a": "Wanneer is die melk koud?",
+          "b": "Waar is die melk?",
+          "c": "Is waar die melk?",
+          "d": "Wie drink die melk?"
+        },
+        "hint": "Is die antwoord 'n tyd, 'n plek of 'n mens?",
+        "why": "'In die yskas' is 'n plek. Ná die vraagwoord kom 'is'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q15",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "die trein",
+          "b": "Sal",
+          "c": "haal?",
+          "d": "ons"
+        },
+        "hint": "Die helper het 'n hoofletter. Wie kom daarna?",
+        "why": "'Sal' kom eerste, dan 'ons', en 'haal' kom laaste: Sal ons die trein haal?"
+      },
+      "answer": ["b", "d", "a", "c"]
+    },
+    {
+      "id": "AFRFAL-G5-T3-04-01-Q16",
+      "objective": "AFRFAL-G5-T3-04-01",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "so hard?",
+          "b": "lag",
+          "c": "Hoekom",
+          "d": "julle"
+        },
+        "hint": "Begin met die vraagwoord. Watter woord sê wat hulle doen?",
+        "why": "Ná 'hoekom' kom die werkwoord, en dan 'julle': Hoekom lag julle so hard?"
+      },
+      "answer": ["c", "b", "d", "a"]
     },
     {
       "id": "AFRFAL-G5-T3-04-02-Q1",

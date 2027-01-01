@@ -3980,13 +3980,13 @@ The gap is shown as `___`.
 
 |                            | Afrikaans                                                                                                                                     |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Megan se kwas is breed en Farouk s'n is smal. Die breë kwas is ___.                                                                           |
+| Question                   | Tannie Megan se kwas is breed en oom Farouk s'n is smal. Die breë kwas is ___.                                                                |
 | Option a                   | haar                                                                                                                                          |
 | Option b                   | syne                                                                                                                                          |
 | Option c ✔                 | hare                                                                                                                                          |
 | Answer                     | hare                                                                                                                                          |
 | Hint                       | Wie se kwas is breed? Kyk dan of daar nog 'n woord ná die gaping staan.                                                                       |
-| Why (after answering)      | Die breë kwas behoort aan Megan. Omdat daar geen selfstandige naamwoord volg nie, staan 'hare' alleen.                                        |
+| Why (after answering)      | Die breë kwas behoort aan tannie Megan. Omdat daar geen selfstandige naamwoord volg nie, staan 'hare' alleen.                                 |
 | Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
 
 The gap is shown as `___`.
@@ -3995,7 +3995,7 @@ The gap is shown as `___`.
 
 |                            | Afrikaans                                                                                                                                     |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Kyle sê vir Ayesha: 'Jou naam staan op hierdie sitplek. Dit is ___.'                                                                          |
+| Question                   | Kyle sê vir Ayesha: 'Jou naam staan hier. Hierdie sitplek is ___.'                                                                            |
 | Option a ✔                 | joune                                                                                                                                         |
 | Option b                   | jou                                                                                                                                           |
 | Option c                   | jy                                                                                                                                            |
@@ -4167,7 +4167,7 @@ The gap is shown as `___`.
 
 |                            | Afrikaans                                                                                                                                     |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | My naam staan op die blou fles, so almal weet dit is ___.                                                                                     |
+| Question                   | My naam staan op die blou fles, so almal weet die fles is ___.                                                                                |
 | Option a                   | my                                                                                                                                            |
 | Option b                   | ek                                                                                                                                            |
 | Option c ✔                 | myne                                                                                                                                          |
@@ -5290,7 +5290,7 @@ The gap is shown as `___`.
 | Option a                | Die joernalis vra hoe laat dit begin.                                                                                                  |
 | Option b ✔              | Hoe laat begin die toespraak?                                                                                                          |
 | Option c                | Niemand weet hoe laat dit begin nie.                                                                                                   |
-| Option d                | Hoe laat die toespraak begin?                                                                                                          |
+| Option d                | Begin hoe laat die toespraak?                                                                                                          |
 | Answer                  | Hoe laat begin die toespraak?                                                                                                          |
 | Hint                    | 'n Stelsin kan ook 'n vraagwoord bevat. Kyk waar die werkwoord staan en hoe die sin eindig.                                            |
 | Why (after answering)   | Die werkwoord volg dadelik op 'hoe laat', en die sin eindig met 'n vraagteken.                                                         |
@@ -5477,7 +5477,7 @@ The gap is shown as `___`.
 | Question                | Imraan berei 'n onderhoud voor: 'Wanneer jy het begin skilder?' Watter vraagsin is reg?                                                |
 | Option a                | Wanneer begin het jy skilder?                                                                                                          |
 | Option b                | Het wanneer jy begin skilder?                                                                                                          |
-| Option c                | Wanneer jy begin skilder het?                                                                                                          |
+| Option c                | Jy wanneer het begin skilder?                                                                                                          |
 | Option d ✔              | Wanneer het jy begin skilder?                                                                                                          |
 | Answer                  | Wanneer het jy begin skilder?                                                                                                          |
 | Hint                    | Imraan het die regte vraagwoord gekies. Watter twee woorde moet plekke ruil?                                                           |

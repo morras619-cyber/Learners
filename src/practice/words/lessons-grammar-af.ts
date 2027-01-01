@@ -694,7 +694,7 @@ const wordOrder: WordLesson[] = [
     ],
   },
   {
-    kind: "word-order",
+    kind: "make-question",
     band: "4-7",
     prompt: "Maak 'n vraagsin van: 'Pa kook kos.'",
     when: asks("question"),

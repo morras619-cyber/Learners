@@ -3419,7 +3419,7 @@
         "options": {
           "a": "Wanneer slaap die kat?",
           "b": "Wie slaap bo-op die trap?",
-          "c": "Waar die kat slaap?",
+          "c": "Slaap waar die kat?",
           "d": "Waar slaap die kat?"
         },
         "hint": "Gaan die antwoord oor 'n tyd, 'n mens of 'n plek? Kyk dan na die volgorde.",
@@ -4756,6 +4756,103 @@
       "answer": ["b", "d", "a", "c"]
     },
     {
+      "id": "AFRHL-G5-T3-04-01-Q11",
+      "objective": "AFRHL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak 'n vraagsin van: Die winkelier het die ruit reggemaak.",
+        "options": {
+          "a": "Het reggemaak die winkelier die ruit?",
+          "b": "Die winkelier die ruit reggemaak het?",
+          "c": "Het die winkelier die ruit reggemaak.",
+          "d": "Het die winkelier die ruit reggemaak?"
+        },
+        "hint": "Die werkwoord het hier twee dele. Skuif net een, en kyk na die laaste teken.",
+        "why": "Die helper staan voor, 'reggemaak' bly agter, en 'n vraagteken sluit die vraag."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "WORD_ORDER",
+        "c": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T3-04-01-Q12",
+      "objective": "AFRHL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Die antwoord is: 'Twee keer per week.' Watter vraagsin pas daarby?",
+        "options": {
+          "a": "Hoe laat oefen die koor?",
+          "b": "Hoe dikwels oefen die koor?",
+          "c": "Oefen hoe dikwels die koor?",
+          "d": "Hoe lank oefen die koor?"
+        },
+        "hint": "Gee die antwoord 'n uur, 'n lengte of 'n aantal kere? Kyk dan waar die werkwoord staan.",
+        "why": "'Twee keer per week' sê hoeveel keer dit gebeur, en die werkwoord volg op die vraagwoorde."
+      },
+      "answer": "b",
+      "mixUps": {
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T3-04-01-Q13",
+      "objective": "AFRHL-G5-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak 'n vraagsin van: Die apteek is Sondae oop.",
+        "options": {
+          "a": "Die apteek Sondae oop is?",
+          "b": "Die apteek is Sondae oop.",
+          "c": "Is die apteek Sondae oop?",
+          "d": "Is die apteek Sondae oop."
+        },
+        "hint": "'Is' is ook 'n werkwoord. Waar hoort dit in 'n ja-of-nee-vraag?",
+        "why": "'Is' skuif na voor, en die sin eindig met 'n vraagteken."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "d": "PUNCTUATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T3-04-01-Q14",
+      "objective": "AFRHL-G5-T3-04-01",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "uitpak?",
+          "b": "ons",
+          "c": "Moet",
+          "d": "die bokse"
+        },
+        "hint": "Twee van die kaarte is werkwoorde. Een staan heel voor. En die ander een?",
+        "why": "'Moet' begin, 'ons' volg, en 'uitpak' sluit die vraag: Moet ons die bokse uitpak?"
+      },
+      "answer": ["c", "b", "d", "a"]
+    },
+    {
+      "id": "AFRHL-G5-T3-04-01-Q15",
+      "objective": "AFRHL-G5-T3-04-01",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n vraag te maak.",
+        "options": {
+          "a": "julle",
+          "b": "in Desember?",
+          "c": "vlieg",
+          "d": "Waarheen"
+        },
+        "hint": "Die vraagwoord is eerste. Die werkwoord kom voor die mense.",
+        "why": "Ná 'waarheen' kom die werkwoord, en dan 'julle': Waarheen vlieg julle in Desember?"
+      },
+      "answer": ["d", "c", "a", "b"]
+    },
+    {
       "id": "AFRHL-G5-T3-04-02-Q1",
       "objective": "AFRHL-G5-T3-04-02",
       "format": "choose_one",
@@ -5121,6 +5218,64 @@
         "a": "WORD_ORDER",
         "b": "WORD_ORDER",
         "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T3-04-03-Q11",
+      "objective": "AFRHL-G5-T3-04-03",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n sin te maak.",
+        "options": {
+          "a": "die hoenders",
+          "b": "het",
+          "c": "gevoer.",
+          "d": "Vanoggend",
+          "e": "ons"
+        },
+        "hint": "Die tyd staan eerste. Net een deel van die werkwoord kom dadelik daarna.",
+        "why": "'Het' staan tweede, en 'gevoer' wag tot laaste: Vanoggend het ons die hoenders gevoer."
+      },
+      "answer": ["d", "b", "e", "a", "c"]
+    },
+    {
+      "id": "AFRHL-G5-T3-04-03-Q12",
+      "objective": "AFRHL-G5-T3-04-03",
+      "format": "order",
+      "af": {
+        "prompt": "Rangskik die woorde om 'n sin te maak.",
+        "options": {
+          "a": "vra",
+          "b": "die kaartjies",
+          "c": "Lara",
+          "d": "gekoop het.",
+          "e": "of ons"
+        },
+        "hint": "Begin met wie iets doen. Die klein woord 'of' verbind dan die tweede deel.",
+        "why": "Ná 'of' staan die werkwoorde aan die einde: Lara vra of ons die kaartjies gekoop het."
+      },
+      "answer": ["c", "a", "e", "b", "d"]
+    },
+    {
+      "id": "AFRHL-G5-T3-04-03-Q13",
+      "objective": "AFRHL-G5-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die biblioteek het die korrekte woordorde?",
+        "options": {
+          "a": "Gister het ek twee boeke geleen.",
+          "b": "Gister ek het twee boeke geleen.",
+          "c": "Gister het geleen ek twee boeke.",
+          "d": "Ek gister het twee boeke geleen."
+        },
+        "hint": "Soek albei dele van die werkwoord. Een staan tweede; waar staan die ander een?",
+        "why": "'Het' staan tweede, direk ná 'gister', en 'geleen' staan aan die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "WORD_ORDER",
+        "d": "WORD_ORDER"
       }
     },
     {

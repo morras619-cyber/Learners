@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade5.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-302 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+306 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33d: Afrikaans Eerste Addisionele Taal Grade 5, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2984,7 +2984,7 @@ The gap is shown as `___`.
 | Question                | Die antwoord is: 'Môre.' Watter vraagsin pas daarby?                                                                                   |
 | Option a                | Waar ry Oupa?                                                                                                                          |
 | Option b ✔              | Wanneer ry Oupa?                                                                                                                       |
-| Option c                | Wanneer Oupa ry?                                                                                                                       |
+| Option c                | Ry wanneer Oupa?                                                                                                                       |
 | Option d                | Hoekom ry Oupa?                                                                                                                        |
 | Answer                  | Wanneer ry Oupa?                                                                                                                       |
 | Hint                    | Is die antwoord 'n plek, 'n tyd of 'n rede?                                                                                            |
@@ -3711,6 +3711,62 @@ The gap is shown as `___`.
 | Hint                    | Twee sinne praat net oor 'n vraag. Soek die een wat self vra, met die regte volgorde.                                                  |
 | Why (after answering)   | Dit begin met 'waar', dan kom die werkwoord, en dit eindig met 'n vraagteken.                                                          |
 | Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G5-T3-04-01-Q13: Choose one
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Maak 'n vraagsin van: Die hond kan die bal vang.                                                                                       |
+| Option a                       | Kan vang die hond die bal?                                                                                                             |
+| Option b                       | Die hond die bal kan vang?                                                                                                             |
+| Option c                       | Kan die hond die bal vang.                                                                                                             |
+| Option d ✔                     | Kan die hond die bal vang?                                                                                                             |
+| Answer                         | Kan die hond die bal vang?                                                                                                             |
+| Hint                           | Net een werkwoord kom na voor. Watter teken kom aan die einde?                                                                         |
+| Why (after answering)          | 'Kan' staan voor, 'vang' bly agter, en die vraag kry 'n vraagteken.                                                                    |
+| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, aanhalingstekens) en waar elkeen kom.                        |
+
+### AFRFAL-G5-T3-04-01-Q14: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Die antwoord is: 'In die yskas.' Watter vraagsin pas daarby?                                                                           |
+| Option a                | Wanneer is die melk koud?                                                                                                              |
+| Option b ✔              | Waar is die melk?                                                                                                                      |
+| Option c                | Is waar die melk?                                                                                                                      |
+| Option d                | Wie drink die melk?                                                                                                                    |
+| Answer                  | Waar is die melk?                                                                                                                      |
+| Hint                    | Is die antwoord 'n tyd, 'n plek of 'n mens?                                                                                            |
+| Why (after answering)   | 'In die yskas' is 'n plek. Ná die vraagwoord kom 'is'.                                                                                 |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G5-T3-04-01-Q15: Put in order
+
+|                       | Afrikaans                                                                  |
+| --------------------- | -------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                   |
+| Option a (place 3)    | die trein                                                                  |
+| Option b (place 1)    | Sal                                                                        |
+| Option c (place 4)    | haal?                                                                      |
+| Option d (place 2)    | ons                                                                        |
+| Answer                | Sal → ons → die trein → haal?                                              |
+| Hint                  | Die helper het 'n hoofletter. Wie kom daarna?                              |
+| Why (after answering) | 'Sal' kom eerste, dan 'ons', en 'haal' kom laaste: Sal ons die trein haal? |
+
+### AFRFAL-G5-T3-04-01-Q16: Put in order
+
+|                       | Afrikaans                                                                |
+| --------------------- | ------------------------------------------------------------------------ |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                 |
+| Option a (place 4)    | so hard?                                                                 |
+| Option b (place 2)    | lag                                                                      |
+| Option c (place 1)    | Hoekom                                                                   |
+| Option d (place 3)    | julle                                                                    |
+| Answer                | Hoekom → lag → julle → so hard?                                          |
+| Hint                  | Begin met die vraagwoord. Watter woord sê wat hulle doen?                |
+| Why (after answering) | Ná 'hoekom' kom die werkwoord, en dan 'julle': Hoekom lag julle so hard? |
 
 ## AFRFAL-G5-T3-04-02
 

@@ -3900,7 +3900,7 @@ The gap is shown as `___`.
 
 |                            | Afrikaans                                                                                                                                     |
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Hierdie handskoene pas my nie. Is dit ___, Pieter?                                                                                            |
+| Question                   | Hierdie handskoene pas my nie. Is die handskoene ___, Pieter?                                                                                 |
 | Option a ✔                 | joune                                                                                                                                         |
 | Option b                   | jou                                                                                                                                           |
 | Option c                   | jy                                                                                                                                            |
@@ -5136,7 +5136,7 @@ The gap is shown as `___`.
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Question                | Die antwoord is: 'In Julie.' Watter vraagsin pas daarby?                                                                               |
 | Option a                | Waar is die skoolfees?                                                                                                                 |
-| Option b                | Wanneer die skoolfees is?                                                                                                              |
+| Option b                | Is wanneer die skoolfees?                                                                                                              |
 | Option c ✔              | Wanneer is die skoolfees?                                                                                                              |
 | Option d                | Hoekom is die skoolfees laat?                                                                                                          |
 | Answer                  | Wanneer is die skoolfees?                                                                                                              |
@@ -5284,7 +5284,7 @@ The gap is shown as `___`.
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | Question                | Watter een is self 'n vraagsin, met die woorde in die regte volgorde?                                                                  |
 | Option a                | Almal weet wat Dineo teken.                                                                                                            |
-| Option b                | Wat Dineo teken op die muur?                                                                                                           |
+| Option b                | Wat op die muur Dineo teken?                                                                                                           |
 | Option c                | Vra vir Dineo wat sy teken.                                                                                                            |
 | Option d ✔              | Wat teken Dineo op die muur?                                                                                                           |
 | Answer                  | Wat teken Dineo op die muur?                                                                                                           |

@@ -5165,7 +5165,7 @@ The gap is shown as `___`.
 | Option c ✔                    | Die bakker bak nooit ronde brode nie.                                                          |
 | Option d                      | Die bakker bak soms klein ronde brode.                                                         |
 | Answer                        | Die bakker bak nooit ronde brode nie.                                                          |
-| Hint                          | Watter woord sê hoe dikwels hy dit doen? Daardie woord moet verander, maar nie net dit nie.    |
+| Hint                          | Watter woord sê hoe dikwels dit gebeur? Daardie woord moet verander, maar nie net dit nie.     |
 | Why (after answering)         | 'Altyd' word 'nooit', en 'nie' sluit die sin.                                                  |
 | Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |
 | Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie. |

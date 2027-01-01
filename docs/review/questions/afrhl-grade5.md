@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade5.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-291 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+299 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 30b: Afrikaans Huistaal Grade 5, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2768,7 +2768,7 @@ The gap is shown as `___`.
 | Question                | Die antwoord is: 'Onder die trap.' Watter vraagsin pas daarby?                                                                |
 | Option a                | Wanneer slaap die kat?                                                                                                        |
 | Option b                | Wie slaap bo-op die trap?                                                                                                     |
-| Option c                | Waar die kat slaap?                                                                                                           |
+| Option c                | Slaap waar die kat?                                                                                                           |
 | Option d ✔              | Waar slaap die kat?                                                                                                           |
 | Answer                  | Waar slaap die kat?                                                                                                           |
 | Hint                    | Gaan die antwoord oor 'n tyd, 'n mens of 'n plek? Kyk dan na die volgorde.                                                    |
@@ -3757,6 +3757,77 @@ The gap is shown as `___`.
 | Hint                  | Begin met die woord met 'n hoofletter. Watter soort woord volg in 'n vraag?                      |
 | Why (after answering) | Ná die vraagwoord kom die werkwoord en dan die onderwerp: Wanneer begin hulle met die repetisie? |
 
+### AFRHL-G5-T3-04-01-Q11: Choose one
+
+|                                | Afrikaans                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Maak 'n vraagsin van: Die winkelier het die ruit reggemaak.                                                                   |
+| Option a                       | Het reggemaak die winkelier die ruit?                                                                                         |
+| Option b                       | Die winkelier die ruit reggemaak het?                                                                                         |
+| Option c                       | Het die winkelier die ruit reggemaak.                                                                                         |
+| Option d ✔                     | Het die winkelier die ruit reggemaak?                                                                                         |
+| Answer                         | Het die winkelier die ruit reggemaak?                                                                                         |
+| Hint                           | Die werkwoord het hier twee dele. Skuif net een, en kyk na die laaste teken.                                                  |
+| Why (after answering)          | Die helper staan voor, 'reggemaak' bly agter, en 'n vraagteken sluit die vraag.                                               |
+| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom.    |
+
+### AFRHL-G5-T3-04-01-Q12: Choose one
+
+|                         | Afrikaans                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Die antwoord is: 'Twee keer per week.' Watter vraagsin pas daarby?                                                            |
+| Option a                | Hoe laat oefen die koor?                                                                                                      |
+| Option b ✔              | Hoe dikwels oefen die koor?                                                                                                   |
+| Option c                | Oefen hoe dikwels die koor?                                                                                                   |
+| Option d                | Hoe lank oefen die koor?                                                                                                      |
+| Answer                  | Hoe dikwels oefen die koor?                                                                                                   |
+| Hint                    | Gee die antwoord 'n uur, 'n lengte of 'n aantal kere? Kyk dan waar die werkwoord staan.                                       |
+| Why (after answering)   | 'Twee keer per week' sê hoeveel keer dit gebeur, en die werkwoord volg op die vraagwoorde.                                    |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G5-T3-04-01-Q13: Choose one
+
+|                                | Afrikaans                                                                                                                     |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Maak 'n vraagsin van: Die apteek is Sondae oop.                                                                               |
+| Option a                       | Die apteek Sondae oop is?                                                                                                     |
+| Option b                       | Die apteek is Sondae oop.                                                                                                     |
+| Option c ✔                     | Is die apteek Sondae oop?                                                                                                     |
+| Option d                       | Is die apteek Sondae oop.                                                                                                     |
+| Answer                         | Is die apteek Sondae oop?                                                                                                     |
+| Hint                           | 'Is' is ook 'n werkwoord. Waar hoort dit in 'n ja-of-nee-vraag?                                                               |
+| Why (after answering)          | 'Is' skuif na voor, en die sin eindig met 'n vraagteken.                                                                      |
+| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: PUNCTUATION_MIXED | Verwar die leestekens (punt, komma, vraagteken, uitroepteken, dubbelpunt, kommapunt, aanhalingstekens) en waar elkeen kom.    |
+
+### AFRHL-G5-T3-04-01-Q14: Put in order
+
+|                       | Afrikaans                                                                         |
+| --------------------- | --------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                          |
+| Option a (place 4)    | uitpak?                                                                           |
+| Option b (place 2)    | ons                                                                               |
+| Option c (place 1)    | Moet                                                                              |
+| Option d (place 3)    | die bokse                                                                         |
+| Answer                | Moet → ons → die bokse → uitpak?                                                  |
+| Hint                  | Twee van die kaarte is werkwoorde. Een staan heel voor. En die ander een?         |
+| Why (after answering) | 'Moet' begin, 'ons' volg, en 'uitpak' sluit die vraag: Moet ons die bokse uitpak? |
+
+### AFRHL-G5-T3-04-01-Q15: Put in order
+
+|                       | Afrikaans                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n vraag te maak.                                           |
+| Option a (place 3)    | julle                                                                              |
+| Option b (place 4)    | in Desember?                                                                       |
+| Option c (place 2)    | vlieg                                                                              |
+| Option d (place 1)    | Waarheen                                                                           |
+| Answer                | Waarheen → vlieg → julle → in Desember?                                            |
+| Hint                  | Die vraagwoord is eerste. Die werkwoord kom voor die mense.                        |
+| Why (after answering) | Ná 'waarheen' kom die werkwoord, en dan 'julle': Waarheen vlieg julle in Desember? |
+
 ## AFRHL-G5-T3-04-02
 
 ### AFRHL-G5-T3-04-02-Q1: Choose one
@@ -4032,6 +4103,50 @@ The gap is shown as `___`.
 | Mix-up if a: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G5-T3-04-03-Q11: Put in order
+
+|                       | Afrikaans                                                                              |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                 |
+| Option a (place 4)    | die hoenders                                                                           |
+| Option b (place 2)    | het                                                                                    |
+| Option c (place 5)    | gevoer.                                                                                |
+| Option d (place 1)    | Vanoggend                                                                              |
+| Option e (place 3)    | ons                                                                                    |
+| Answer                | Vanoggend → het → ons → die hoenders → gevoer.                                         |
+| Hint                  | Die tyd staan eerste. Net een deel van die werkwoord kom dadelik daarna.               |
+| Why (after answering) | 'Het' staan tweede, en 'gevoer' wag tot laaste: Vanoggend het ons die hoenders gevoer. |
+
+### AFRHL-G5-T3-04-03-Q12: Put in order
+
+|                       | Afrikaans                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                |
+| Option a (place 2)    | vra                                                                                   |
+| Option b (place 4)    | die kaartjies                                                                         |
+| Option c (place 1)    | Lara                                                                                  |
+| Option d (place 5)    | gekoop het.                                                                           |
+| Option e (place 3)    | of ons                                                                                |
+| Answer                | Lara → vra → of ons → die kaartjies → gekoop het.                                     |
+| Hint                  | Begin met wie iets doen. Die klein woord 'of' verbind dan die tweede deel.            |
+| Why (after answering) | Ná 'of' staan die werkwoorde aan die einde: Lara vra of ons die kaartjies gekoop het. |
+
+### AFRHL-G5-T3-04-03-Q13: Choose one
+
+|                         | Afrikaans                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Watter sin oor die biblioteek het die korrekte woordorde?                                                                     |
+| Option a ✔              | Gister het ek twee boeke geleen.                                                                                              |
+| Option b                | Gister ek het twee boeke geleen.                                                                                              |
+| Option c                | Gister het geleen ek twee boeke.                                                                                              |
+| Option d                | Ek gister het twee boeke geleen.                                                                                              |
+| Answer                  | Gister het ek twee boeke geleen.                                                                                              |
+| Hint                    | Soek albei dele van die werkwoord. Een staan tweede; waar staan die ander een?                                                |
+| Why (after answering)   | 'Het' staan tweede, direk ná 'gister', en 'geleen' staan aan die einde.                                                       |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 
 ## AFRHL-G5-T3-04-04
 
