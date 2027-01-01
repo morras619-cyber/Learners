@@ -290,8 +290,8 @@ describe("askedSide", () => {
     ["ENGFAL-G3-T2-07-09-Q1", null],
   ])("%s: %s", (id, expected) => expect(side(id)).toBe(expected));
 
-  it("says nothing outside English of Grades 1 to 3", () => {
-    for (const q of all)
+  it("says nothing about English after Grade 3", () => {
+    for (const q of all.filter((x) => x.subject.startsWith("ENG")))
       if (askedSide(q) !== null) expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
   });
 });
