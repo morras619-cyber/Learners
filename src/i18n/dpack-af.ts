@@ -26,24 +26,23 @@ export const dpackAf: DpackMessages = {
       `${p} se bottel hou ${a} liter water. ${q} se bottel hou ${b} liter. Wie se bottel hou meer?`,
     tenthsToHundredths: (t: S) => `Hoeveel honderdstes is dieselfde as ${t} tiendes?`,
     hundredthsToTenths: (h: S) => `Hoeveel tiendes is dieselfde as ${h} honderdstes?`,
-    howManyRight: (lines: S) => `Hoeveel hiervan is reg?\n${lines}`,
-    howManyBetween: (lo: S, hi: S, list: S) =>
-      `Hoeveel van hierdie getalle is groter as ${lo} en kleiner as ${hi}?\n${list}`,
-    howManyBigger: (a: S, list: S) => `Hoeveel van hierdie getalle is groter as ${a}?\n${list}`,
-    howManySame: (a: S, list: S) => `Hoeveel hiervan is dieselfde as ${a}?\n${list}`,
-    tenths: (t: S) => `${t} tiendes`,
-    hundredths: (h: S) => `${h} honderdstes`,
-    biggestDigit: (e: S) => `Wat is die grootste syfer wat dit reg maak?\n${e}`,
-    smallestDigit: (e: S) => `Wat is die kleinste syfer wat dit reg maak?\n${e}`,
+    whichSign: (a: S, b: S) => `${a} □ ${b}\n<, = of >?`,
+    whichLine: "Watter reël is reg?",
+    whichRight: "Watter een is reg?",
+    said: {
+      "<": (a: S, b: S) => `${a} is kleiner as ${b}.`,
+      "=": (a: S, b: S) => `${a} is dieselfde as ${b}.`,
+      ">": (a: S, b: S) => `${a} is groter as ${b}.`,
+    },
+    onlyFirst: "Net die eerste",
+    onlySecond: "Net die tweede",
+    both: "Albei",
+    neither: "Nie een nie",
     jumps: (p: S, a: S, q: S, b: S, r: S, c: S) =>
       `Verspring: ${p} spring ${a} m, ${q} spring ${b} m en ${r} spring ${c} m. Wie spring verder as ${p}?`,
     nobody: "Niemand",
     only: (p: S) => `Net ${p}`,
     bothOf: (p: S, q: S) => `${p} en ${q}`,
-    parcelsAllowed: (limit: S, list: S) =>
-      `'n Pakkie mag ${limit} kg of minder wees. Hier is die massas van ses pakkies in kg:\n${list}\nHoeveel pakkies mag gestuur word?`,
-    parcelsTooHeavy: (limit: S, list: S) =>
-      `'n Pakkie mag ${limit} kg of minder wees. Hier is die massas van ses pakkies in kg:\n${list}\nHoeveel pakkies is te swaar?`,
     fractionShaded: "Die hele rooster is 1. Watter breuk van die rooster is ingekleur?",
   },
   hint: {
@@ -51,8 +50,6 @@ export const dpackAf: DpackMessages = {
       "As die ene dieselfde is, skryf albei getalle met twee desimale plekke. Vergelyk dan die honderdstes.",
     compareAll: "Skryf al die getalle met twee desimale plekke. Vergelyk hulle dan plek vir plek.",
     compareEach: "Kyk na een reël op 'n slag. Skryf albei getalle met twee desimale plekke.",
-    digitFits: "Skryf albei getalle met twee desimale plekke. Probeer dan die syfers een vir een.",
-    sameAs: "Een tiende is 10 honderdstes. Skryf elke getal in honderdstes.",
     hundredths: "Elke tiende is 10 honderdstes.",
     shaded: "Tel die ingekleurde kolomme (tiendes), dan die enkele blokkies (honderdstes).",
     digit: "Kyk na die plek van die syfer: ene, tiendes of honderdstes.",
@@ -70,22 +67,11 @@ export const dpackAf: DpackMessages = {
     between: (a: S, lo: S, hi: S) => `${a} is meer as ${lo} en minder as ${hi}.`,
     story: (a2: S, b2: S, who: S) =>
       `Skryf albei met twee desimale plekke: ${a2} en ${b2}. ${who} s'n is meer.`,
-    howManyRight: (right: S, n: S) =>
-      `Skryf albei getalle in elke reël met twee desimale plekke. Reg: ${right}. Dit is ${n}.`,
-    howManyBetween: (lo: S, hi: S, list: S, n: S) =>
-      `Skryf almal met twee desimale plekke. Groter as ${lo} en kleiner as ${hi}: ${list}. Dit is ${n}.`,
-    howManyBigger: (a: S, a2: S, list: S, n: S) =>
-      `Skryf almal met twee desimale plekke: ${a} is ${a2}. Groter: ${list}. Dit is ${n}.`,
-    howManySame: (a: S, t: S, h: S, list: S, n: S) =>
-      `${a} is ${t} tiendes, en dit is ${h} honderdstes. Dieselfde: ${list}. Dit is ${n}.`,
-    digitFits: (x: S, fits: S, next: S, n2: S, other: S, less: boolean) =>
-      `${x} pas: ${fits}. ${next} pas nie: ${n2} is nie ${less ? "kleiner" : "groter"} as ${other} nie.`,
+    sign: (e: S) => `Skryf albei met twee desimale plekke: ${e}.`,
+    whichRight: (both: S, answer: S) => `Skryf hulle met twee desimale plekke: ${both}. ${answer}.`,
+    line: (e: S) => `Skryf almal met twee desimale plekke: ${e}.`,
     jumps: (p: S, a2: S, q: S, b: S, r: S, c: S, who: S) =>
       `${p} spring ${a2} m. Vergelyk ${q} se ${b} m en ${r} se ${c} m daarmee. Verder: ${who}.`,
-    parcelsAllowed: (a: S, a2: S, list: S, n: S) =>
-      `Skryf almal met twee desimale plekke: ${a} is ${a2}. Mag gestuur word: ${list}. Dit is ${n}.`,
-    parcelsTooHeavy: (a: S, a2: S, list: S, n: S) =>
-      `Skryf almal met twee desimale plekke: ${a} is ${a2}. Te swaar: ${list}. Dit is ${n}.`,
     tenths: (t: S, h: S) => `Elke tiende is 10 honderdstes, dus is ${t} tiendes ${h} honderdstes.`,
     hundredthsToTenths: (h: S, t: S) =>
       `10 honderdstes maak 1 tiende, dus is ${h} honderdstes ${t} tiendes.`,

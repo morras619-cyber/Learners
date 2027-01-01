@@ -131,7 +131,7 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
     const j = await startJourney(db, learner.id, SKILL, null, NOW);
     expect(j).toMatchObject({
       packKey: "grade6-decimals",
-      poolVersion: "d2-pool-3",
+      poolVersion: "d2-pool-4",
       basis: "skill_gap",
       mixUp: null,
       rulesVersion: "v4.4",

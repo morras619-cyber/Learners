@@ -21,7 +21,7 @@ import type { Messages } from "@/i18n";
 import { dpackOf } from "@/i18n/dpack";
 import { pick, randomInt, shuffle, type Rng } from "@/practice/numbers";
 import type { DxChoice, DxQuestion, Misconception } from "./generators";
-import { dec, parseDecimal } from "./decimals";
+import { dec } from "./decimals";
 
 type Generator<P extends z.ZodType> = {
   type: DxQuestion["type"];
@@ -64,27 +64,6 @@ type Written = { h: number; text: string };
 const short = (h: number): Written => ({ h, text: dec(h, 1) });
 const long = (h: number): Written => ({ h, text: dec(h, 2) });
 
-/**
- * Ways to order written decimals that do not work. They only decide which NUMBERS a question
- * uses: a draw is kept when none of these ways gives the right answer. No conclusion is drawn from
- * an answer, and no wrong answer is linked to one of them.
- */
-const after = (x: Written) => x.text.split(",")[1];
-const ones = (x: Written) => Math.floor(x.h / 100) * 1000;
-const NOT_SO = {
-  tenthsOnly: (x: Written) => Math.floor(x.h / 10),
-  wrongWayRound: (x: Written) => -x.h,
-  /** 0,50 as 50 and 0,5 as 5: the longer one is bigger. */
-  digits: (x: Written) => ones(x) + Number(after(x)),
-  /** The same, but 0,50 is known to be 0,5. */
-  digitsNoEndZero: (x: Written) => ones(x) + Number(after(x).replace(/0$/, "")),
-  zeroAddsSomething: (x: Written) => x.h + (/0$/.test(after(x)) && after(x).length === 2 ? 0.5 : 0),
-  shorterIsBigger: (x: Written) => ones(x) + (after(x).length === 1 ? 100 : 0) + Number(after(x)),
-} satisfies Record<string, (x: Written) => number>;
-type Way = (x: Written) => number;
-const WAYS: Way[] = Object.values(NOT_SO);
-const truly: Way = (x) => x.h;
-
 /** Draws again until `make` gives something (a few draws are usually enough). */
 function until<T>(make: () => T | null): T {
   for (let i = 0; i < 200_000; i++) {
@@ -94,49 +73,11 @@ function until<T>(make: () => T | null): T {
   throw new Error("no question of this kind found");
 }
 const different = (xs: Written[]) => new Set(xs.map((x) => x.h)).size === xs.length;
-const how = (xs: Written[]) => xs.map((x) => x.text).join("; ");
-/** The same numbers with two decimal places, smallest first, for a worked step. */
-const inOrder = (xs: Written[]) =>
-  [...xs]
-    .sort((a, b) => a.h - b.h)
-    .map((x) => dec(x.h, 2))
-    .join("; ");
-
 /** A decimal with this tenths digit: 0,7 or 0,70 or 0,73 (never 0 or 0,0). */
 function otherDecimal(rng: Rng, w: number, tenth: number): Written {
   const how = tenth > 0 ? rng() : 1;
   if (how < 0.35) return short(w + tenth * 10);
   return long(w + tenth * 10 + (how < 0.6 ? 0 : randomInt(rng, 1, 9)));
-}
-
-/**
- * Six decimals to hold against one, such as 0,5: its other writing (0,50), at least one with the
- * same tenths (0,52) and one longer but smaller (0,45), and three more, short or long. How many
- * are bigger, 1 to 4, is drawn first, so every answer is equally likely.
- */
-function sixAround(rng: Rng, lowWhole: number, highWhole: number) {
-  const w = randomInt(rng, lowWhole, highWhole) * 100;
-  const bigger = randomInt(rng, 1, 4);
-  return until(() => {
-    const t = randomInt(rng, 2, 8);
-    const ref = short(w + t * 10);
-    const hundredths = () => randomInt(rng, 1, 9);
-    const sameTenths = () => long(ref.h + hundredths());
-    const other = (tenth: number) => otherDecimal(rng, w, tenth);
-    const more = () => (rng() < 0.5 ? sameTenths() : other(randomInt(rng, t + 1, 9)));
-    const less = () => other(randomInt(rng, 0, t - 1));
-    const items = [
-      long(ref.h),
-      sameTenths(),
-      long(w + randomInt(rng, 1, t - 1) * 10 + hundredths()),
-      ...Array.from({ length: bigger - 1 }, more),
-      ...Array.from({ length: 4 - bigger }, less),
-    ];
-    if (!different(items)) return null;
-    const count = (way: Way) => items.filter((x) => way(x) > way(ref)).length;
-    if (WAYS.some((way) => count(way) === bigger)) return null;
-    return { ref, items: shuffle(rng, items), bigger };
-  });
 }
 
 /** Two decimals with the same whole part, one written with one place and one with two. */
@@ -158,10 +99,123 @@ function unlikePair(rng: Rng, whole: number, s: { sameTenths: number; zeroAtEnd:
   return shuffle(rng, [short(w + (longerSmaller ? high : low) * 10), long(w + two)]);
 }
 
+/**
+ * Three sorts of pair, each with one decimal place and two: only these can go wrong.
+ *  - twins: 0,5 and 0,50 (the same);
+ *  - less: 0,5 and 0,45 (the longer one is smaller);
+ *  - more: 0,5 and 0,57 (the same tenths, the longer one is bigger).
+ * Reading decimals wrongly means being wrong about one sort or more. Each later-check kind is made
+ * of two sorts, and each sort is in two of the three kinds, so a child who is always wrong about a
+ * sort is wrong on two kinds of three, whatever the reason. Nothing here knows the reasons.
+ */
+type Sort = "twins" | "less" | "more";
+type Sign = "<" | "=" | ">";
+const SORTS: Sort[] = ["twins", "less", "more"];
+const signOf = (a: Written, b: Written): Sign => (a.h === b.h ? "=" : a.h < b.h ? "<" : ">");
+
+/** The longer number that makes this sort of pair with a short one, whose tenths are 2 to 9. */
+function longerFor(rng: Rng, sort: Sort, a: Written): Written {
+  if (sort === "twins") return long(a.h);
+  if (sort === "more") return long(a.h + randomInt(rng, 1, 9));
+  // Often the tenths just below: 0,5 and 0,45. Never 0,05: read as 5, it would seem the same.
+  const t = (a.h % 100) / 10;
+  const low = rng() < 0.5 ? t - 1 : randomInt(rng, 1, t - 1);
+  return long(a.h - (a.h % 100) + low * 10 + randomInt(rng, 1, 9));
+}
+const shortOne = (rng: Rng, maxWhole: number) =>
+  short(randomInt(rng, 0, maxWhole) * 100 + randomInt(rng, 2, 9) * 10);
+
+/**
+ * Something said about a pair, such that a child who judges the pair wrongly is wrong about it:
+ * twins are said to be the same (true); of another pair the longer number is said to be bigger
+ * (true of "more", false of "less"). So how it looks does not tell if it is true.
+ */
+type Said = { a: Written; sign: Sign; b: Written };
+function saying(rng: Rng, sort: Sort, maxWhole: number): Said {
+  const a = shortOne(rng, maxWhole);
+  const b = longerFor(rng, sort, a);
+  if (sort === "twins") return rng() < 0.5 ? { a, sign: "=", b } : { a: b, sign: "=", b: a };
+  return rng() < 0.5 ? { a, sign: "<", b } : { a: b, sign: ">", b: a };
+}
+const isTrue = (x: Said) => signOf(x.a, x.b) === x.sign;
+
+/** "Which is right?" about two things said: only one, only the other, both or neither. */
+function whichRight(
+  sorts: [Sort, Sort],
+  look: "lines" | "choices",
+  { maxWhole }: { maxWhole: number },
+  rng: Rng,
+  m: Messages,
+): DxQuestion {
+  const d = dpackOf(m);
+  const two = until(() => {
+    const two = shuffle(rng, sorts).map((sort) => saying(rng, sort, maxWhole));
+    return different([...two.map((x) => (x.a.text.length < x.b.text.length ? x.a : x.b))])
+      ? two
+      : null;
+  });
+  const inWords = look === "lines" && rng() < 0.5;
+  const text = (x: Said) =>
+    inWords ? d.q.said[x.sign](x.a.text, x.b.text) : `${x.a.text} ${x.sign} ${x.b.text}`;
+  const only =
+    look === "lines" ? [d.q.onlyFirst, d.q.onlySecond] : two.map((x) => d.q.only(text(x)));
+  const options: DxChoice[] = [
+    { key: "first", label: only[0] },
+    { key: "second", label: only[1] },
+    { key: "both", label: d.q.both },
+    { key: "neither", label: d.q.neither },
+  ];
+  const [p, q] = two.map(isTrue);
+  const key = p ? (q ? "both" : "first") : q ? "second" : "neither";
+  return {
+    type: "multiple_choice",
+    prompt: look === "lines" ? `${d.q.whichRight}\n${two.map(text).join("\n")}` : d.q.whichRight,
+    // Always in the same order, so that there is less to read the second time.
+    choices: options,
+    answer: key,
+    wrong: {},
+    hint: d.hint.compareEach,
+    workedStep: d.step.whichRight(
+      two.map((x) => `${dec(x.a.h, 2)} ${signOf(x.a, x.b)} ${dec(x.b.h, 2)}`).join("; "),
+      options.find((o) => o.key === key)!.label,
+    ),
+  };
+}
+
 /** The digit string after the comma read as a whole number (only to make lists that differ). */
 const afterComma = (h: number) => Number(dec(h).split(",")[1] ?? "0");
 
 const maxWhole = z.number().int().min(0).max(9);
+
+const digitValue = define({
+  type: "multiple_choice",
+  description:
+    "The value of one digit (tenths or hundredths) in a decimal with two places, such as the 4 in 3,47.",
+  params: z.object({}),
+  reveals: NONE,
+  generate: (_p, rng, m) => {
+    const d = dpackOf(m);
+    const [w, t, u] = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
+    const h = w * 100 + t * 10 + u;
+    const tenths = rng() < 0.5;
+    const digit = tenths ? t : u;
+    const value = tenths ? digit * 10 : digit;
+    const other = tenths ? digit : digit * 10;
+    const plain = { key: String(digit), label: String(digit) };
+    const tens = { key: String(digit * 10), label: String(digit * 10) };
+    return {
+      type: "multiple_choice",
+      prompt: d.q.digitValue(String(digit), dec(h)),
+      ...choices(rng, dc(value), [dc(other), plain, tens]),
+      hint: d.hint.digit,
+      workedStep: d.step.digit(
+        String(digit),
+        tenths ? d.places.tenthsPlace : d.places.hundredthsPlace,
+        dec(value),
+      ),
+    };
+  },
+});
 
 export const D_GENERATORS = {
   "dec-compare-pair": define({
@@ -285,34 +339,138 @@ export const D_GENERATORS = {
     },
   }),
 
-  "dec-digit-value": define({
+  "dec-digit-value": digitValue,
+
+  /** The same question for practice: a stored row never changes its use (import.ts). */
+  "dec-digit-place": digitValue,
+
+  "dec-sign": define({
     type: "multiple_choice",
     description:
-      "The value of one digit (tenths or hundredths) in a decimal with two places, such as the 4 in 3,47.",
-    params: z.object({}),
+      "0,5 □ 0,50: <, = or >? Equal shares of the same number with a zero at the end, a longer number that is smaller, and one with the same tenths.",
+    params: z.object({ maxWhole }),
     reveals: NONE,
-    generate: (_p, rng, m) => {
+    generate: ({ maxWhole }, rng, m) => {
       const d = dpackOf(m);
-      const [w, t, u] = shuffle(rng, [1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 3);
-      const h = w * 100 + t * 10 + u;
-      const tenths = rng() < 0.5;
-      const digit = tenths ? t : u;
-      const value = tenths ? digit * 10 : digit;
-      const other = tenths ? digit : digit * 10;
-      const plain = { key: String(digit), label: String(digit) };
-      const tens = { key: String(digit * 10), label: String(digit * 10) };
+      const one = shortOne(rng, maxWhole);
+      const [a, b] = shuffle(rng, [one, longerFor(rng, pick(rng, SORTS), one)]);
+      const sign = signOf(a, b);
       return {
         type: "multiple_choice",
-        prompt: d.q.digitValue(String(digit), dec(h)),
-        ...choices(rng, dc(value), [dc(other), plain, tens]),
-        hint: d.hint.digit,
-        workedStep: d.step.digit(
-          String(digit),
-          tenths ? d.places.tenthsPlace : d.places.hundredthsPlace,
-          dec(value),
+        prompt: d.q.whichSign(a.text, b.text),
+        choices: ["<", "=", ">"].map((s) => ({ key: s, label: s })),
+        answer: sign,
+        wrong: {},
+        hint: d.hint.compare,
+        workedStep: d.step.sign(`${dec(a.h, 2)} ${sign} ${dec(b.h, 2)}`),
+      };
+    },
+  }),
+
+  "dec-signs-line": define({
+    type: "multiple_choice",
+    description:
+      "Which line is right: 0,50 = 0,5 < 0,57? The three numbers stay the same in every choice; only the signs differ. Two of the three sorts of pair at a time.",
+    params: z.object({ maxWhole }),
+    reveals: NONE,
+    generate: ({ maxWhole }, rng, m) => {
+      const d = dpackOf(m);
+      const a = shortOne(rng, maxWhole);
+      const out = pick(rng, SORTS);
+      const [x, y] = shuffle(
+        rng,
+        SORTS.filter((s) => s !== out),
+      ).map((s) => longerFor(rng, s, a));
+      const right: [Sign, Sign] = [signOf(x, a), signOf(a, y)];
+      const wrong = right.map((r) =>
+        pick(
+          rng,
+          (["<", "=", ">"] as const).filter((s) => s !== r),
+        ),
+      );
+      const line = (p: Sign, q: Sign): DxChoice => {
+        const text = `${x.text} ${p} ${a.text} ${q} ${y.text}`;
+        return { key: text, label: text };
+      };
+      return {
+        type: "multiple_choice",
+        prompt: d.q.whichLine,
+        // Each sign is right in two of the four lines, so no line stands out.
+        ...choices(rng, line(...right), [
+          line(wrong[0], right[1]),
+          line(right[0], wrong[1]),
+          line(wrong[0], wrong[1]),
+        ]),
+        hint: d.hint.compareAll,
+        workedStep: d.step.line(
+          `${dec(x.h, 2)} ${right[0]} ${dec(a.h, 2)} ${right[1]} ${dec(y.h, 2)}`,
         ),
       };
     },
+  }),
+
+  "dec-four-in-order": define({
+    type: "multiple_choice",
+    description:
+      "Four decimals from smallest to biggest, such as 0,45 < 0,5 = 0,50 < 0,57: which line is right? All three sorts of pair.",
+    params: z.object({ maxWhole }),
+    reveals: NONE,
+    generate: ({ maxWhole }, rng, m) => {
+      const d = dpackOf(m);
+      const a = shortOne(rng, maxWhole);
+      const [twin, less, more] = SORTS.map((s) => longerFor(rng, s, a));
+      // Where each longer number stands beside the short one (0), rightly and wrongly.
+      const right = [0, -1, 1];
+      const wrong = [pick(rng, [-0.2, 0.2, 0.2]), pick(rng, [0.5, 2]), pick(rng, [0, -0.5, -2])];
+      const line = (off: boolean[]): DxChoice => {
+        const at = [twin, less, more]
+          .map((w, i) => ({ w, p: off[i] ? wrong[i] : right[i] }))
+          .concat({ w: a, p: 0 })
+          .sort((p, q) => p.p - q.p || p.w.text.length - q.w.text.length || p.w.h - q.w.h);
+        const text = at
+          .map((z, i) => (i ? (at[i - 1].p === z.p ? " = " : " < ") : "") + z.w.text)
+          .join("");
+        return { key: text, label: text };
+      };
+      // One number in the wrong place, another one, and that one with the third.
+      const [i, j, k] = shuffle(rng, [0, 1, 2]);
+      const off = (...n: number[]) => line([0, 1, 2].map((x) => n.includes(x)));
+      const answer = off();
+      return {
+        type: "multiple_choice",
+        prompt: d.q.whichOrder,
+        ...choices(rng, answer, [off(i), off(j), off(j, k)]),
+        hint: d.hint.compareAll,
+        workedStep: d.step.order([less, a, twin, more].map((x) => dec(x.h, 2)).join("; ")),
+      };
+    },
+  }),
+
+  "dec-right-less": define({
+    type: "multiple_choice",
+    description:
+      "Two things said, which is right? About 0,5 and 0,50, and about a longer number that is smaller (0,45 > 0,5).",
+    params: z.object({ maxWhole }),
+    reveals: NONE,
+    generate: (p, rng, m) => whichRight(["twins", "less"], "lines", p, rng, m),
+  }),
+
+  "dec-right-more": define({
+    type: "multiple_choice",
+    description:
+      "Two things said, which is right? About 0,5 and 0,50, and about a longer number with the same tenths (0,57 > 0,5). Looks like dec-right-less on purpose: only comparing tells them apart.",
+    params: z.object({ maxWhole }),
+    reveals: NONE,
+    generate: (p, rng, m) => whichRight(["twins", "more"], "lines", p, rng, m),
+  }),
+
+  "dec-right-two": define({
+    type: "multiple_choice",
+    description:
+      "Which is right: 0,57 > 0,5 or 0,45 > 0,5 (other numbers each time), both or neither? One longer number is bigger and one is smaller.",
+    params: z.object({ maxWhole }),
+    reveals: NONE,
+    generate: (p, rng, m) => whichRight(["less", "more"], "choices", p, rng, m),
   }),
 
   "dec-compare-story": define({
@@ -377,235 +535,6 @@ export const D_GENERATORS = {
 
   // ---- 1 January 2027 (#6): kinds that can only be answered by comparing, or by knowing that
   // 0,5 and 0,50 are one number. Most are typed: no choice, and so no shape of a choice, to go by.
-
-  "dec-count-right": define({
-    type: "numeric",
-    description:
-      "Four short statements with <, = or > between two decimals: how many are right? At least one is about a decimal and the same decimal with a zero at the end.",
-    params: z.object({ maxWhole }),
-    reveals: NONE,
-    generate: ({ maxWhole }, rng, m) => {
-      const d = dpackOf(m);
-      type Says = { a: Written; sign: "<" | "=" | ">"; b: Written };
-      const right = randomInt(rng, 1, 4);
-      const holds = (x: Says, way: Way) => {
-        const [a, b] = [way(x.a), way(x.b)];
-        return x.sign === "=" ? a === b : x.sign === "<" ? a < b : a > b;
-      };
-      // How many say "=" is drawn apart from how many are right, so the signs say nothing.
-      const equals = randomInt(rng, 1, 2);
-      const flags = (n: number) =>
-        shuffle(
-          rng,
-          [0, 1, 2, 3].map((i) => i < n),
-        );
-      const all = until(() => {
-        const [isRight, saysSame] = [flags(right), flags(equals)];
-        const says = isRight.map((ok, i): Says => {
-          const w = randomInt(rng, 0, maxWhole) * 100;
-          const t = randomInt(rng, 1, 8);
-          const a = rng() < 0.8 ? short(w + t * 10) : long(w + t * 10);
-          const twin = a.text === dec(a.h, 1) ? long(a.h) : short(a.h);
-          const same = ok ? saysSame[i] : !saysSame[i] && rng() < 0.6;
-          const b = same
-            ? twin
-            : pick(rng, [
-                () => long(a.h + randomInt(rng, 1, 9)),
-                () => otherDecimal(rng, w, randomInt(rng, 0, t - 1)),
-                () => otherDecimal(rng, w, randomInt(rng, t + 1, 9)),
-              ])();
-          const [x, y] = rng() < 0.5 ? [a, b] : [b, a];
-          const less = x.h === y.h ? rng() < 0.5 : x.h < y.h === ok;
-          return { a: x, sign: saysSame[i] ? "=" : less ? "<" : ">", b: y };
-        });
-        const count = (way: Way) => says.filter((x) => holds(x, way)).length;
-        // The wrong way round would almost never fit with the rest; dec-order and the stories show it.
-        const ways = WAYS.filter((way) => way !== NOT_SO.wrongWayRound);
-        if (count(truly) !== right || ways.some((way) => count(way) === right)) return null;
-        if (!different(says.flatMap((x, i) => (i ? [x.a.h > x.b.h ? x.a : x.b] : [])))) return null;
-        return shuffle(rng, says);
-      });
-      const text = (x: Says) => `${x.a.text} ${x.sign} ${x.b.text}`;
-      return {
-        type: "numeric",
-        prompt: d.q.howManyRight(all.map(text).join("\n")),
-        answer: String(right),
-        wrong: {},
-        hint: d.hint.compareEach,
-        workedStep: d.step.howManyRight(
-          all
-            .filter((x) => holds(x, truly))
-            .map(text)
-            .join("; "),
-          String(right),
-        ),
-      };
-    },
-  }),
-
-  "dec-count-between": define({
-    type: "numeric",
-    description:
-      "Six decimals: how many are bigger than one and smaller than another (such as 0,4 and 0,6)? One is the smaller number again with a zero at the end.",
-    params: z.object({ maxWhole }),
-    reveals: NONE,
-    generate: ({ maxWhole }, rng, m) => {
-      const d = dpackOf(m);
-      const w = randomInt(rng, 0, maxWhole) * 100;
-      const inside = randomInt(rng, 1, 4);
-      const { lo, hi, items } = until(() => {
-        const t = randomInt(rng, 1, 6);
-        const wide = randomInt(rng, 1, 3);
-        const [lo, hi] = [short(w + t * 10), short(w + (t + wide) * 10)];
-        const write = (h: number) => (h % 10 || rng() < 0.4 ? long(h) : short(h));
-        const within = () =>
-          rng() < 0.4
-            ? long(lo.h + randomInt(rng, 1, 9))
-            : write(randomInt(rng, lo.h + 1, hi.h - 1));
-        const outside = () =>
-          write(rng() < 0.5 ? randomInt(rng, w + 1, lo.h - 1) : randomInt(rng, hi.h, w + 99));
-        const items = [
-          long(lo.h),
-          ...Array.from({ length: inside }, within),
-          ...Array.from({ length: 5 - inside }, outside),
-        ];
-        if (!different(items) || items.some((x) => x.text === hi.text)) return null;
-        const count = (way: Way) =>
-          items.filter((x) => way(x) > way(lo) && way(x) < way(hi)).length;
-        return WAYS.some((way) => count(way) === inside)
-          ? null
-          : { lo, hi, items: shuffle(rng, items) };
-      });
-      return {
-        type: "numeric",
-        prompt: d.q.howManyBetween(lo.text, hi.text, how(items)),
-        answer: String(inside),
-        wrong: {},
-        hint: d.hint.compareAll,
-        workedStep: d.step.howManyBetween(
-          dec(lo.h, 2),
-          dec(hi.h, 2),
-          inOrder(items.filter((x) => x.h > lo.h && x.h < hi.h)),
-          String(inside),
-        ),
-      };
-    },
-  }),
-
-  "dec-count-bigger": define({
-    type: "numeric",
-    description: "Six decimals: how many are bigger than one decimal (such as 0,5)?",
-    params: z.object({ maxWhole }),
-    reveals: NONE,
-    generate: ({ maxWhole }, rng, m) => {
-      const d = dpackOf(m);
-      const { ref, items, bigger } = sixAround(rng, 0, maxWhole);
-      return {
-        type: "numeric",
-        prompt: d.q.howManyBigger(ref.text, how(items)),
-        answer: String(bigger),
-        wrong: {},
-        hint: d.hint.compareAll,
-        workedStep: d.step.howManyBigger(
-          ref.text,
-          dec(ref.h, 2),
-          inOrder(items.filter((x) => x.h > ref.h)),
-          String(bigger),
-        ),
-      };
-    },
-  }),
-
-  "dec-digit-fits": define({
-    type: "numeric",
-    description:
-      "A tenths digit is left out: the biggest digit that makes 0,□ < 0,62 true, or the smallest that makes 0,□5 > 0,6 true.",
-    params: z.object({ maxWhole }),
-    reveals: NONE,
-    generate: ({ maxWhole }, rng, m) => {
-      const d = dpackOf(m);
-      const w = randomInt(rng, 0, maxWhole);
-      const t = randomInt(rng, 2, 8);
-      const u = randomInt(rng, 1, 9);
-      const less = rng() < 0.5;
-      // The digit beside the box ("": the box is the last digit), and the number on the other side.
-      const [end, other] = pick(rng, [
-        ["", dec(w * 100 + t * 10 + (rng() < 0.3 ? 0 : u), 2)],
-        [String(u), dec(w * 100 + t * 10, 1)],
-        [String(u), dec(w * 100 + t * 10 + randomInt(rng, 0, 9), 2)],
-        [String(u), dec(w * 100 + t * 10 + randomInt(rng, 0, 9), 2)],
-        [String(u), dec(w * 100 + t * 10 + randomInt(rng, 0, 9), 2)],
-      ]);
-      const value = (x: string) => parseDecimal(x)! / 10;
-      const box = (digit: string | number) => `${w},${digit}${end}`;
-      const fits = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((x) =>
-        less ? value(box(x)) < value(other) : value(box(x)) > value(other),
-      );
-      const best = less ? Math.max(...fits) : Math.min(...fits);
-      const next = less ? best + 1 : best - 1;
-      const sign = less ? "<" : ">";
-      const two = (x: string) => dec(value(x), 2);
-      return {
-        type: "numeric",
-        prompt: (less ? d.q.biggestDigit : d.q.smallestDigit)(`${box("□")} ${sign} ${other}`),
-        answer: String(best),
-        wrong: {},
-        hint: d.hint.digitFits,
-        workedStep: d.step.digitFits(
-          String(best),
-          `${two(box(best))} ${sign} ${two(other)}`,
-          String(next),
-          two(box(next)),
-          two(other),
-          less,
-        ),
-      };
-    },
-  }),
-
-  "dec-same-as": define({
-    type: "numeric",
-    description:
-      "Five numbers, some as decimals and some in tenths or hundredths: how many are the same as one decimal (such as 0,50)?",
-    params: z.object({}),
-    reveals: NONE,
-    generate: (_p, rng, m) => {
-      const d = dpackOf(m);
-      const t = randomInt(rng, 2, 9);
-      const same = randomInt(rng, 1, 3);
-      const ref = long(t * 10);
-      const near = t < 9 ? t + 1 : t - 1;
-      const { tenths, hundredths } = d.q;
-      // Always one number in tenths and one in hundredths, each the same as 0,50 or not.
-      const which = same === 2 ? shuffle(rng, [true, false]) : [same === 3, same === 3];
-      const inTenths = which[0] ? tenths(String(t)) : tenths(String(pick(rng, [t * 10, near])));
-      const inHundredths = which[1]
-        ? hundredths(String(t * 10))
-        : hundredths(String(pick(rng, [t, near * 10])));
-      const wordsSame = [inTenths, inHundredths].filter((_, i) => which[i]);
-      const items = [
-        dec(t * 10, 1),
-        dec(t * 10 + randomInt(rng, 1, 9), 2),
-        dec(t, 2),
-        inTenths,
-        inHundredths,
-      ];
-      return {
-        type: "numeric",
-        prompt: d.q.howManySame(ref.text, shuffle(rng, items).join("; ")),
-        answer: String(same),
-        wrong: {},
-        hint: d.hint.sameAs,
-        workedStep: d.step.howManySame(
-          ref.text,
-          String(t),
-          String(t * 10),
-          [dec(t * 10, 1), ...wordsSame].join("; "),
-          String(same),
-        ),
-      };
-    },
-  }),
 
   "dec-pair-story": define({
     type: "multiple_choice",
@@ -680,34 +609,6 @@ export const D_GENERATORS = {
         ...choices(rng, answer, options),
         hint: d.hint.compareAll,
         workedStep: d.step.jumps(p, dec(ref.h, 2), q, x.text, r, y.text, answer.label),
-      };
-    },
-  }),
-
-  "dec-parcel-story": define({
-    type: "numeric",
-    description:
-      "A parcel may be 1,5 kg or less. Six masses: how many parcels may be sent, or how many are too heavy? One has exactly the limit, written with a zero at the end.",
-    params: z.object({ maxWhole: z.number().int().min(1).max(5) }),
-    reveals: NONE,
-    generate: ({ maxWhole }, rng, m) => {
-      const d = dpackOf(m);
-      const { ref, items, bigger } = sixAround(rng, 1, maxWhole);
-      const heavy = rng() < 0.5;
-      const answer = String(heavy ? bigger : items.length - bigger);
-      const list = inOrder(items.filter((x) => x.h > ref.h === heavy));
-      return {
-        type: "numeric",
-        prompt: (heavy ? d.q.parcelsTooHeavy : d.q.parcelsAllowed)(ref.text, how(items)),
-        answer,
-        wrong: {},
-        hint: d.hint.compareAll,
-        workedStep: (heavy ? d.step.parcelsTooHeavy : d.step.parcelsAllowed)(
-          ref.text,
-          dec(ref.h, 2),
-          list,
-          answer,
-        ),
       };
     },
   }),

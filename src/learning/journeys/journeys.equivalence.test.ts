@@ -6,10 +6,10 @@
  * run of journey requests, and the same 120 whole engine journeys per pack (decisions, steps,
  * outcome and every question asked). Fingerprints: fingerprint.ts.
  *
- * D2 asks other questions since 1 January 2027 (d2-pool-3: five kinds retired, eight added, #6).
+ * D2 asks other questions since 1 January 2027 (d2-pool-4: six kinds retired, nine added, #6).
  * Its record from the hand-written pack ("D2") is kept and still checked: with the old list of
  * kinds the content file, the lessons and every question are exactly the same, so nothing about a
- * published kind has changed. "D2-pool-3" is the record of the new list.
+ * published kind has changed. "D2-pool-4" is the record of the new list.
  */
 import { describe, expect, it } from "vitest";
 import fixture from "./d-equivalence.fixture.json";
@@ -18,7 +18,7 @@ import { journeyByKey } from "./load";
 
 const CASES = [
   ["D1", "grade2-place-value"],
-  ["D2-pool-3", "grade6-decimals"],
+  ["D2-pool-4", "grade6-decimals"],
   ["D3", "grade7-operations"],
 ] as const;
 

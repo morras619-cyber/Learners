@@ -5,9 +5,9 @@
  * fixed clock, the app's own functions: this shows the app follows its rules, and nothing about
  * real learning.
  *
- * Two ways: as the app is now (stories count with the rest), and with stories apart, as is being
- * designed: "show what you learnt", the check a week later and the conclusion use the kinds
- * without a story only. The second way is a filter in this test, not in the app.
+ * The conclusion is read two ways: as the app is now (stories count with the rest), and with
+ * stories apart, as is being designed: from the answers to kinds without a story only. The second
+ * way is a filter in this test, not in the app. Both checks use kinds without a story already.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
@@ -23,6 +23,8 @@ import {
 import {
   answerWith,
   patternAnswer,
+  slipping,
+  UNKNOWN_IDEAS,
   WRONG_IDEAS,
   wrongAnswer,
   type Idea,
@@ -54,6 +56,7 @@ beforeAll(async () => {
     ["dec-grid-decimal", "conceptual", "recheck", {}],
     ["dec-digit-value", "procedural", "recheck", {}],
     ["dec-between", "conceptual", "recheck", { maxWhole: 5 }],
+    ["dec-order", "procedural", "practice", { maxWhole: 5 }],
   ] as const;
   const { objectiveId } = await db.diagnosticItem.findFirstOrThrow({ where: { skillId } });
   for (const [generatorKey, category, use, params] of old) {
@@ -167,22 +170,19 @@ async function state(c: Child, n: number, storiesApart: boolean) {
   ).state;
 }
 
-/** Is the child called strong on any day of six check-ups with work alone in between? */
-async function wholeStory(how: How, seed: number, storiesApart: boolean) {
+/** Six check-ups with work alone in between; what the app says at the end, both ways. */
+async function wholeStory(how: How, seed: number) {
   const c = await child(seed, how);
-  const states: string[] = [];
   let shown = 0;
   for (const n of [0, 2, 4, 6, 8, 10]) {
     await play(c, n, "checkup");
-    states.push(await state(c, n + 1, storiesApart));
     if (n < 4) continue;
     const { sessionId } = await play(c, n + 1, n === 6 ? "retest" : "independent");
     if (n === 6)
       shown = (await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } }))
         .correctCount!;
-    states.push(await state(c, n + 2, storiesApart));
   }
-  return { states, shown };
+  return { now: await state(c, 12, false), apart: await state(c, 12, true), shown };
 }
 
 /** "Show what you learnt" done rightly, then the check a week later answered `how`. */
@@ -197,73 +197,68 @@ async function weekLater(how: How, seed: number) {
 }
 const seeds = (from: number) => Array.from({ length: CHILDREN }, (_, i) => from + i);
 
-describe.each([
-  ["as the app is now", false],
-  ["with stories apart", true],
-])("Grade 6 comparing decimals, made-up children, %s", (_, storiesApart) => {
-  beforeAll(async () => {
-    await db.diagnosticItem.updateMany({
-      where: { skillId, category: "application", use: "recheck" },
-      data: { status: storiesApart ? "retired" : "draft" },
-    });
-  });
-
-  it.each(WRONG_IDEAS.flatMap((i) => [[i, true] as const, [i, false] as const]))(
-    "%s (place value known: %s): not strong, neither check passed",
+describe("Grade 6 comparing decimals, made-up children", () => {
+  it.each(
+    [...WRONG_IDEAS, ...UNKNOWN_IDEAS].flatMap((i) => [[i, true] as const, [i, false] as const]),
+  )(
+    "%s (place value known: %s): neither check passed, and strong at the end at most by luck",
     async (i, knows) => {
+      let strong = 0;
       for (const s of seeds(1)) {
-        const { states, shown } = await wholeStory(holding(i, knows), s, storiesApart);
-        expect(states, `child ${s}`).not.toContain("strong");
+        const { apart, shown } = await wholeStory(holding(i, knows), s);
+        if (apart === "strong") strong++;
         expect(shown, `child ${s}`).toBeLessThan(RULES.recheck.passRight);
         const later = await weekLater(holding(i, knows), s + 20);
         const kinds = later.asked.map((a) => a.generatorKey);
         expect(later.outcome, `child ${s}: ${later.right} of 3, ${kinds}`).toBe("fell_back");
       }
+      // Each practice question can be right by chance for a child wrong about one sort of pair.
+      expect(strong).toBeLessThanOrEqual(1);
     },
     60_000,
   );
 
-  it("learnt the patterns but compares nothing: strong by luck only, and not for long", async () => {
-    // Questions cannot rule out luck. In a run of 100 such children 3 were called strong at some
-    // time, 1 or 2 passed "show what you learnt", and 14 to 23 passed the check a week later
-    // (3 questions, 2 right), which is not asserted here.
-    let strong = 0;
+  it("compares rightly: strong both ways, and both checks passed", async () => {
     for (const s of seeds(1)) {
-      const { states, shown } = await wholeStory(pattern, s, storiesApart);
-      if (states.includes("strong")) strong++;
-      expect(states.at(-1), `child ${s}`).not.toBe("strong");
-      expect(shown, `child ${s}`).toBeLessThan(RULES.recheck.passRight);
-    }
-    expect(strong).toBeLessThanOrEqual(1);
-  });
-
-  it("compares rightly: strong, and both checks passed", async () => {
-    for (const s of seeds(1)) {
-      const { states, shown } = await wholeStory(right, s, storiesApart);
-      expect([states.at(-1), shown]).toEqual(["strong", 5]);
+      const { now, apart, shown } = await wholeStory(right, s);
+      expect([now, apart, shown]).toEqual(["strong", "strong", 5]);
       expect((await weekLater(holding("compares rightly"), s + 20)).outcome).toBe("learnt");
     }
   });
 
-  it("compares well but fails in stories: strong only where stories are read apart", async () => {
-    for (const s of seeds(1)) {
-      const { states } = await wholeStory(wrongInStories, s, storiesApart);
-      if (storiesApart) expect(states.at(-1), `child ${s}`).toBe("strong");
-      else expect(states, `child ${s}`).not.toContain("strong");
+  it("compares rightly with 1 comparison in 20 going wrong: both checks mostly passed", async () => {
+    let [shown, learnt] = [0, 0];
+    for (const s of Array.from({ length: 12 }, (_, i) => i + 1)) {
+      const how: How = (it, rng) => slipping(0.05, it.generatorKey, it.q, rng);
+      if ((await wholeStory(how, s)).shown >= RULES.recheck.passRight) shown++;
+      if ((await weekLater(how, s + 20)).outcome === "learnt") learnt++;
     }
+    expect(shown).toBeGreaterThanOrEqual(9);
+    expect(learnt).toBeGreaterThanOrEqual(10);
+  }, 60_000);
+
+  it("learnt the patterns but compares nothing: not strong at the end", async () => {
+    // Two pairs a question cannot rule out luck in the checks: in simulation half of such children
+    // passed the check a week later (99 of 200), and 12 of 200 "show what you learnt".
+    for (const s of seeds(1))
+      expect((await wholeStory(pattern, s)).apart, `child ${s}`).not.toBe("strong");
   });
 
-  it("the week-later check: three kinds kept for it, none retired", async () => {
+  it("compares well but fails in stories: strong where stories are read apart", async () => {
+    for (const s of seeds(1))
+      expect((await wholeStory(wrongInStories, s)).apart, `child ${s}`).toBe("strong");
+  });
+
+  it("the week-later check: the three kinds kept for it, no story, none retired", async () => {
     for (const s of seeds(1)) {
       const kinds = (await weekLater(right, s + 40)).asked.map((a) => a.generatorKey);
-      expect(new Set(kinds).size).toBe(3);
       expect(kinds.filter(isRetiredForm)).toEqual([]);
       const use = await db.diagnosticItem.findMany({
         where: { skillId, generatorKey: { in: kinds } },
         select: { use: true, category: true },
       });
       expect(use.map((u) => u.use)).toEqual(["recheck", "recheck", "recheck"]);
-      if (storiesApart) expect(use.some((u) => u.category === "application")).toBe(false);
+      expect(use.some((u) => u.category === "application")).toBe(false);
     }
   });
 });

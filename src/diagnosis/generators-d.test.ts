@@ -13,9 +13,11 @@ import { D_GENERATORS } from "./generators-d";
 import {
   answerWith,
   patternAnswer,
+  COMPARISONS,
   PLACE_VALUE_KINDS,
+  said,
+  UNKNOWN_IDEAS,
   WRONG_IDEAS,
-  type Idea,
 } from "./decimals-test-kit";
 import { journeyByKey } from "@/learning/journeys/load";
 import { dec, decFromThousandths, parseDecimal } from "./decimals";
@@ -31,14 +33,15 @@ const PARAMS: Record<string, object> = {
   "dec-digit-value": {},
   "dec-compare-story": { maxWhole: 5 },
   "dec-between": { maxWhole: 5 },
-  "dec-count-right": { maxWhole: 5 },
-  "dec-count-between": { maxWhole: 5 },
-  "dec-count-bigger": { maxWhole: 5 },
-  "dec-digit-fits": { maxWhole: 5 },
-  "dec-same-as": {},
+  "dec-sign": { maxWhole: 5 },
+  "dec-signs-line": { maxWhole: 5 },
+  "dec-four-in-order": { maxWhole: 5 },
+  "dec-right-less": { maxWhole: 5 },
+  "dec-right-more": { maxWhole: 5 },
+  "dec-right-two": { maxWhole: 5 },
+  "dec-digit-place": {},
   "dec-pair-story": { maxWhole: 5, sameTenths: 0.3, zeroAtEnd: 0.2 },
   "dec-further-story": { maxWhole: 3 },
-  "dec-parcel-story": { maxWhole: 3 },
   "tenths-to-hundredths": {},
   "hundredths-to-tenths": {},
   "tenths-compare": {},
@@ -57,46 +60,35 @@ const label = (q: Extract<DxQuestion, { type: "multiple_choice" }>) =>
 
 /** The right answer of a kind that compares written decimals, from the words in either language. */
 function comparing(key: string, q: DxQuestion): string {
-  const lines = q.prompt.split("\n");
-  const list = decimalsIn(lines[1] ?? "");
-  const [a, b] = decimalsIn(lines[0]);
-  const count = (xs: unknown[]) => String(xs.length);
+  if (q.type !== "multiple_choice") throw new Error("a tap question expected");
+  const only = (ok: (c: { key: string; label: string }) => boolean) => {
+    const right = q.choices.filter(ok);
+    expect(right, q.prompt).toHaveLength(1);
+    return right[0].label;
+  };
+  const isSo = (line: string) => {
+    const n = decimalsIn(line);
+    const signs = line.match(/[<=>]/g)!;
+    expect(signs).toHaveLength(n.length - 1);
+    return signs.every((x, i) =>
+      x === "=" ? n[i] === n[i + 1] : x === "<" ? n[i] < n[i + 1] : n[i] > n[i + 1],
+    );
+  };
   switch (key) {
-    case "dec-count-right":
-      expect(lines).toHaveLength(5);
-      return count(
-        lines.slice(1).filter((l) => {
-          const [x, y] = decimalsIn(l);
-          return l.includes("=") ? x === y : l.includes("<") ? x < y : x > y;
-        }),
-      );
-    case "dec-count-between":
-      expect(list).toHaveLength(6);
-      return count(list.filter((x) => a < x && x < b));
-    case "dec-count-bigger":
-      expect(list).toHaveLength(6);
-      return count(list.filter((x) => x > a));
-    case "dec-parcel-story":
-      expect(list).toHaveLength(6);
-      return count(list.filter((x) => (/too heavy|te swaar/.test(lines[2]) ? x > a : x <= a)));
-    case "dec-same-as":
-      return count(
-        lines[1].split("; ").filter((t) => {
-          const words = /^(\d+) (tenths|tiendes|hundredths|honderdstes)$/.exec(t);
-          const h = words ? Number(words[1]) * (/^t/.test(words[2]) ? 10 : 1) : decimalsIn(t)[0];
-          return h === a;
-        }),
-      );
-    case "dec-digit-fits": {
-      const fits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].filter((d) => {
-        const [x, y] = decimalsIn(lines[1].replace("□", String(d)));
-        return lines[1].includes("<") ? x < y : x > y;
-      });
-      return String(/biggest|grootste/.test(lines[0]) ? Math.max(...fits) : Math.min(...fits));
+    case "dec-sign":
+      return only((c) => isSo(q.prompt.split("\n")[0].replace("□", c.label)));
+    case "dec-signs-line":
+    case "dec-four-in-order":
+      return only((c) => isSo(c.label));
+    case "dec-right-less":
+    case "dec-right-more":
+    case "dec-right-two": {
+      const two = said(q).map((x) => isSo(`${x.a} ${x.sign} ${x.b}`));
+      const place = two[0] ? (two[1] ? 2 : 0) : two[1] ? 1 : 3;
+      return q.choices[place].label;
     }
     case "dec-pair-story":
     case "dec-further-story": {
-      if (q.type !== "multiple_choice") throw new Error("a tap question expected");
       const names = [...new Set(q.prompt.match(NAME))];
       const n = decimalsIn(q.prompt);
       expect([names.length, n.length], q.prompt).toEqual(
@@ -114,14 +106,14 @@ function comparing(key: string, q: DxQuestion): string {
 }
 const NAME = /Thandi|Sipho|Lerato|Pieter|Ayesha|Bongani|Nomsa|Ruan/g;
 const COMPARING = [
-  "dec-count-right",
-  "dec-count-between",
-  "dec-count-bigger",
-  "dec-digit-fits",
-  "dec-same-as",
+  "dec-sign",
+  "dec-signs-line",
+  "dec-four-in-order",
+  "dec-right-less",
+  "dec-right-more",
+  "dec-right-two",
   "dec-pair-story",
   "dec-further-story",
-  "dec-parcel-story",
 ];
 
 /** The right answer, worked out again from what the child sees. */
@@ -153,7 +145,8 @@ function recompute(key: string, q: DxQuestion): string {
       v.cells.forEach(([x, y], i) => expect([x, y]).toEqual([Math.floor(i / 10), i % 10]));
       return key === "dec-grid-decimal" ? dec(n) : `${n}/100`;
     }
-    case "dec-digit-value": {
+    case "dec-digit-value":
+    case "dec-digit-place": {
       const [, digit, num] = /digit (\d) in (\d,\d\d)/.exec(q.prompt)!;
       const [, tens] = num.split(",");
       const place = tens[0] === digit ? 10 : 1;
@@ -252,10 +245,10 @@ describe("Grade 6 decimals question kinds (D2)", () => {
         const q = generateAny(key, PARAMS[key], seededRng(1), en);
         expect(q.workedStep).not.toMatch(/decimal place/);
       }
-      // Enough different questions to be worth asking.
-      expect(answers.size).toBeGreaterThan(
-        /compare-story|dec-count|dec-same-as|dec-parcel/.test(key) ? 1 : 5,
-      );
+      // Enough different questions to be worth asking. dec-right-more is always "both": it looks
+      // the same as dec-right-less, which never is, and only comparing tells them apart.
+      const least = /compare-story|dec-sign$|dec-right/.test(key) ? 1 : 5;
+      expect(key === "dec-right-more" ? 2 : answers.size).toBeGreaterThan(least);
     });
   }
 });
@@ -279,32 +272,30 @@ function* draws(key: string, lang: typeof en, n = DRAWS) {
   for (let s = 1; s <= n; s++) yield [generateAny(key, params, seededRng(s), lang), s] as const;
 }
 
+type Tap = Extract<DxQuestion, { type: "multiple_choice" }>;
+const texts = (s: string): string[] => s.match(/\d+,\d+/g) ?? [];
+const zero = (x: string) => /,\d0$/.test(x);
+const long = (x: string) => x.split(",")[1].length === 2;
+const tenth = (x: string) => Number(x.split(",")[1][0]);
+
 /** What can be seen without comparing: signs, words, lengths, zeros at the end, places. */
-function cues(key: string, q: DxQuestion): Record<string, unknown> {
-  const lines = q.prompt.split("\n");
-  const texts = (s: string): string[] => s.match(/\d+,\d+/g) ?? [];
-  const zero = (x: string) => /,\d0$/.test(x);
-  const long = (x: string) => x.split(",")[1].length === 2;
-  const many = (xs: string[], ok: (x: string) => boolean) => xs.filter(ok).length;
-  const list = texts(lines[1] ?? "");
+function cues(key: string, q: Tap): Record<string, unknown> {
   switch (key) {
-    case "dec-count-right": {
-      const says = lines.slice(1);
+    case "dec-right-less":
+    case "dec-right-more":
+    case "dec-right-two": {
+      const two = said(q);
       return {
-        equals: many(says, (l) => l.includes("=")),
-        less: many(says, (l) => l.includes("<")),
-        zeros: many(says, (l) => texts(l).some(zero)),
-        longFirst: many(says, (l) => long(texts(l)[0])),
+        words: /\./.test(q.prompt),
+        signs: two.map((x) => x.sign),
+        zeroFirst: zero(two[0].a),
+        sameWhole: two[0].a[0] === two[1].a[0],
+        wholes: two.map((x) => x.a[0]),
+        lastDigits: two.map((x) => [x.a, x.b].find((t) => !zero(t) && long(t))?.at(-1)),
       };
     }
-    case "dec-digit-fits":
-      return { box: /□\d/.test(lines[1]), other: long(texts(lines[1])[0] ?? "0,0") };
-    case "dec-same-as":
-      return {
-        first: /^\d+,/.test(lines[1]),
-        tenths: many(lines[1].split("; "), (x) => /tenths|tiendes/.test(x)),
-        zeros: many(list, zero),
-      };
+    case "dec-sign":
+      return { longFirst: long(texts(q.prompt)[0]), whole: q.prompt[0] };
     case "dec-pair-story":
       return {
         longFirst: long(texts(q.prompt)[0]),
@@ -312,165 +303,180 @@ function cues(key: string, q: DxQuestion): Record<string, unknown> {
         story: /kg|litres|liter| m /.exec(q.prompt)![0],
       };
     case "dec-further-story":
-      return { zeros: many(texts(q.prompt), zero) };
+      return { zeros: texts(q.prompt).filter(zero).length };
     default:
-      return {
-        words: lines[2],
-        long: many(list, long),
-        zeros: many(list, zero),
-        zeroAt: list.findIndex(zero),
-        firstLong: long(list[0]),
-        whole: lines[0].match(/\d+(?=,)/)![0],
-        tenths: texts(lines[0])[0].split(",")[1],
-      };
+      return {};
   }
 }
-/**
- * Part of the comparing done and the rest not: these do better than one fixed answer, as they
- * should, and still fail the 4 of 5 and the 2 of 3. Measured, with a bound a little above.
- */
-const PART_WAY: Record<string, { cue: (q: DxQuestion) => unknown; atMost: number }[]> = (() => {
-  const tenth = (x: string) => x.split(",")[1][0];
-  const lists = (ok: (a: string, b: string) => boolean) => (q: DxQuestion) => {
-    const [first, list, last] = q.prompt.split("\n");
-    const ref = first.match(/\d+,\d+/)![0];
-    return [(list.match(/\d+,\d+/g) ?? []).filter((x) => ok(tenth(x), tenth(ref))).length, last];
-  };
-  const both = [lists((a, b) => a > b), lists((a, b) => a === b)];
-  return {
-    // "=" beside a number with a zero at the end is right.
-    "dec-count-right": [
-      {
-        cue: (q) =>
-          q.prompt.split("\n").filter((l) => l.includes("=") && /,\d0(?!\d)/.test(l)).length,
-        atMost: 0.5,
-      },
-    ],
-    "dec-count-between": both.map((cue) => ({ cue, atMost: 0.66 })),
-    "dec-count-bigger": both.map((cue) => ({ cue, atMost: 0.57 })),
-    "dec-parcel-story": both.map((cue) => ({ cue, atMost: 0.57 })),
-    // The sign and where the box stands: what is left is comparing two digits.
-    "dec-digit-fits": [
-      {
-        cue: (q) => {
-          const [box, sign, other] = q.prompt.split("\n")[1].split(" ");
-          return [/□\d/.test(box), sign, other.length];
-        },
-        atMost: 0.8,
-      },
-    ],
-  };
-})();
+/** What is answered, without the names of a story. */
+const answerShape = (key: string, q: Tap) =>
+  key === "dec-pair-story" ? (q.prompt.startsWith(q.answer) ? "first" : "second") : q.answer;
 
-/** What is answered, without the names of a story or the tenths digit a question is about. */
-function answerShape(key: string, q: DxQuestion): string {
-  if (key === "dec-pair-story") return q.prompt.startsWith(q.answer) ? "first" : "second";
-  if (key !== "dec-digit-fits") return q.answer;
-  const other = q.prompt.split(" ").at(-1)!;
-  return String(Number(q.answer) - Number(other.split(",")[1][0]));
-}
 /** The best a child can do with a cue: always the answer that goes with it most often. */
 function best(seen: Map<string, Map<string, number>>): number {
-  const top = [...seen.values()].map((m) => Math.max(...m.values()));
-  return top.reduce((a, b) => a + b, 0) / DRAWS;
+  const all = [...seen.values()].map((m) => [...m.values()]);
+  const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+  return sum(all.map((xs) => Math.max(...xs))) / sum(all.map(sum));
 }
-/** The best a child can do with no cue at all, by kind: always the same answer. */
-const SAME_ANSWER: Record<string, number> = {
-  "dec-count-right": 0.25,
-  "dec-count-between": 0.25,
-  "dec-count-bigger": 0.25,
-  // The digit on the other side, one less or one more.
-  "dec-digit-fits": 0.45,
-  "dec-same-as": 1 / 3,
-  "dec-pair-story": 0.5,
-  "dec-further-story": 0.25,
-  "dec-parcel-story": 0.25,
-};
+/** How often the best use of each cue gives the right answer, over draws of these kinds. */
+function measure(keys: string[], lang: typeof en) {
+  const seen = new Map<string, Map<string, Map<string, number>>>();
+  const note = (cue: string, v: unknown, a: string) => {
+    const c = seen.get(cue) ?? seen.set(cue, new Map()).get(cue)!;
+    const m = c.get(String(v)) ?? c.set(String(v), new Map()).get(String(v))!;
+    m.set(a, (m.get(a) ?? 0) + 1);
+  };
+  for (const key of keys)
+    for (const [q] of draws(key, lang)) {
+      if (q.type !== "multiple_choice") throw new Error("a tap question expected");
+      expect(label(q), q.prompt).toBe(comparing(key, q));
+      const a = answerShape(key, q);
+      note("none", "", a);
+      for (const [cue, v] of Object.entries(cues(key, q))) note(cue, v, a);
+      note("place", "", String(q.choices.findIndex((c) => c.key === q.answer)));
+    }
+  return new Map([...seen].map(([cue, m]) => [cue, best(m)]));
+}
+const LANGS = [
+  ["en", en],
+  ["af", af],
+] as const;
 
 describe("what the decimals check-up can notice (1 January 2027)", () => {
-  describe.each(COMPARING)("%s", (key) => {
-    it.each([
-      ["en", en],
-      ["af", af],
-    ] as const)(
-      "%s: answers worked out again, and no cue does clearly better than one fixed answer",
-      (_, lang) => {
-        const seen = new Map<string, Map<string, Map<string, number>>>();
-        const note = (cue: string, v: unknown, a: string) => {
-          const c = seen.get(cue) ?? seen.set(cue, new Map()).get(cue)!;
-          const m = c.get(String(v)) ?? c.set(String(v), new Map()).get(String(v))!;
-          m.set(a, (m.get(a) ?? 0) + 1);
-        };
-        for (const [q] of draws(key, lang)) {
-          const right = comparing(key, q);
-          expect(q.type === "multiple_choice" ? label(q) : q.answer, q.prompt).toBe(right);
-          const a = answerShape(key, q);
-          note("none", "", a);
-          for (const [cue, v] of Object.entries(cues(key, q))) note(cue, v, a);
-          (PART_WAY[key] ?? []).forEach((p, i) => note(`part ${i}`, p.cue(q), a));
-          if (q.type === "multiple_choice")
-            note("place", "", String(q.choices.findIndex((c) => c.key === q.answer)));
-        }
-        for (const [cue, m] of seen) {
-          const part = /^part (\d)$/.exec(cue);
-          const bound = part
-            ? PART_WAY[key][Number(part[1])].atMost
-            : SAME_ANSWER[key] + (key === "dec-further-story" && cue === "zeros" ? 0.15 : 0.08);
-          expect(best(m), `${key}: ${cue}`).toBeLessThan(bound);
-        }
-      },
-      60_000,
-    );
+  // Half is the floor: of a pair that is not the same, one number is bigger.
+  it.each(LANGS)("%s: later kinds: no cue does clearly better than one guess in two", (_, lang) => {
+    // The two kinds with 0,5 and 0,50 look the same, so a child cannot know which one it has.
+    for (const [cue, p] of measure(["dec-right-less", "dec-right-more"], lang))
+      expect(p, cue).toBeLessThan(0.55);
+    for (const [cue, p] of measure(["dec-right-two"], lang)) expect(p, cue).toBeLessThan(0.55);
   });
 
-  // What each kind is for. A wrong idea never gives the right answer here, whatever the numbers.
-  const ALWAYS = new Map<string, readonly Idea[]>([
-    ["dec-count-right", WRONG_IDEAS.filter((i) => i !== "always picks the smaller")],
-    ["dec-count-between", WRONG_IDEAS],
-    ["dec-count-bigger", WRONG_IDEAS],
-    ["dec-parcel-story", WRONG_IDEAS],
-    ["dec-same-as", WRONG_IDEAS.filter((i) => i !== "always picks the smaller")],
-    ["dec-digit-fits", ["always picks the smaller"]],
-  ]);
-  it.each([...ALWAYS])("%s: these wrong ideas are wrong every time", (key, ideas) => {
-    for (const lang of [en, af])
-      for (const [q, s] of draws(key, lang, 3000)) {
-        for (const i of ideas)
-          expect(answerWith(i, key, q, seededRng(s)), `${i}: ${q.prompt}`).not.toBe(q.answer);
-        expect(answerWith("compares rightly", key, q, seededRng(s)), q.prompt).toBe(q.answer);
+  it.each(LANGS)("%s: practice and stories: what a cue alone gives", (_, lang) => {
+    const atMost: Record<string, number> = {
+      "dec-sign": 0.4,
+      "dec-pair-story": 0.55,
+      "dec-further-story": 0.3,
+    };
+    for (const [key, bound] of Object.entries(atMost))
+      for (const [cue, p] of measure([key], lang))
+        expect(p, `${key}: ${cue}`).toBeLessThan(
+          key === "dec-further-story" && cue === "zeros" ? 0.42 : bound,
+        );
+    for (const key of ["dec-signs-line", "dec-four-in-order"])
+      expect(measure([key], lang).get("place"), key).toBeLessThan(0.3);
+  });
+
+  it("practice lines: no line stands out among the four", () => {
+    // Strategies that hold the lines against each other, and the rule "a zero at the end is the
+    // same number" with a guess for the rest.
+    const parts = (l: string) => {
+      const t = texts(l);
+      const signs = l.match(/[<=>]/g)!;
+      return signs.map((x, i) => `${t[i]} ${x} ${t[i + 1]}`);
+    };
+    for (const key of ["dec-signs-line", "dec-four-in-order"]) {
+      let [shared, pattern] = [0, 0];
+      for (const [q, s] of draws(key, en)) {
+        if (q.type !== "multiple_choice") throw new Error("a tap question expected");
+        const like = (l: string) =>
+          q.choices.reduce(
+            (n, c) => n + parts(c.label).filter((x) => parts(l).includes(x)).length,
+            0,
+          );
+        const score = q.choices.map((c) => like(c.label));
+        const top = q.choices.filter((_, i) => score[i] === Math.max(...score));
+        if (top.some((c) => c.key === q.answer)) shared += 1 / top.length;
+        if (patternAnswer(key, q, seededRng(s)) === q.answer) pattern++;
+      }
+      expect(shared / DRAWS, `${key}: most like the others`).toBeLessThan(0.55);
+      expect(pattern / DRAWS, `${key}: twins known, then a guess`).toBeLessThan(0.55);
+    }
+  });
+
+  /**
+   * The three sorts of pair, and the two in each later kind. It is this, not a list of wrong ideas,
+   * that makes the check hold: whoever is always wrong about one sort is wrong on two kinds of
+   * three, so 2 of 3 and 4 of 5 (RULES.retention, RULES.recheck) are out of reach.
+   */
+  const LATER: Record<string, string[]> = {
+    "dec-right-less": ["twins", "less"],
+    "dec-right-more": ["twins", "more"],
+    "dec-right-two": ["less", "more"],
+  };
+  const sortOf = (a: string, b: string) => {
+    const [s, l] = long(a) ? [b, a] : [a, b];
+    expect([long(s), long(l), s.split(",")[0] === l.split(",")[0]]).toEqual([false, true, true]);
+    if (zero(l)) return tenth(l) === tenth(s) ? "twins" : "another";
+    return tenth(l) === tenth(s) ? "more" : tenth(l) < tenth(s) ? "less" : "another";
+  };
+
+  it("the later kinds: no stories, two comparisons each, every sort of pair in two of three", () => {
+    const later = FILE.filter((f) => f.use === "recheck");
+    expect(later.map((f) => f.id).sort()).toEqual(Object.keys(LATER).sort());
+    expect(later.some((f) => f.category === "application")).toBe(false);
+    for (const [key, sorts] of Object.entries(LATER)) {
+      expect(COMPARISONS[key]).toBe(2);
+      for (const lang of [en, af])
+        for (const [q] of draws(key, lang, 5000)) {
+          const two = said(q as Tap);
+          expect(two.map((x) => sortOf(x.a, x.b)).sort(), q.prompt).toEqual([...sorts].sort());
+        }
+    }
+  });
+
+  it("a wrong judgement of either pair, whichever way, makes the answer wrong", () => {
+    // Every wrong judgement (less, same, more) of one pair, with the other judged rightly or
+    // wrongly. Left out: "0,45 is the same as 0,5". It is not caught on its own.
+    for (const key of Object.keys(LATER))
+      for (const [q] of draws(key, en, 3000)) {
+        const two = said(q as Tap).map((x) => {
+          const [a, b] = [parseDecimal(x.a)!, parseDecimal(x.b)!];
+          const so = a === b ? "=" : a < b ? "<" : ">";
+          const wrong = ["<", "=", ">"].filter(
+            (j) => j !== so && !(j === "=" && sortOf(x.a, x.b) === "less"),
+          );
+          // What the child would say of the sentence, for each way of being wrong about the pair.
+          return { right: so === x.sign, wrong: wrong.map((j) => j === x.sign) };
+        });
+        for (const x of two)
+          expect(
+            x.wrong.every((w) => w !== x.right),
+            `${key}: ${q.prompt}`,
+          ).toBe(true);
       }
   });
 
-  it("of the later kinds without a story, two or more show every wrong idea", () => {
-    // 3 later kinds are asked and 2 of 3 is a pass (RULES.retention); "show what you learnt" asks
-    // 5 from them and wants 4 (RULES.recheck).
-    const later = FILE.filter((f) => f.use === "recheck" && f.category !== "application");
-    expect(later.map((f) => f.id).sort()).toEqual([
-      "dec-count-bigger",
-      "dec-digit-fits",
-      "dec-same-as",
-    ]);
-    for (const i of WRONG_IDEAS)
-      expect(later.filter((f) => ALWAYS.get(f.id)?.includes(i)).length, i).toBeGreaterThanOrEqual(
-        2,
-      );
-    expect(later.some((f) => PLACE_VALUE_KINDS.includes(f.id))).toBe(false);
+  const ideas = [...WRONG_IDEAS, ...UNKNOWN_IDEAS];
+  it.each(ideas)("%s: wrong every time on at least two of the three later kinds", (idea) => {
+    const always = Object.keys(LATER).filter((key) => {
+      for (const lang of [en, af])
+        for (const [q, s] of draws(key, lang, 2000)) {
+          expect(answerWith("compares rightly", key, q, seededRng(s)), q.prompt).toBe(q.answer);
+          if (answerWith(idea, key, q, seededRng(s)) === q.answer) return false;
+        }
+      return true;
+    });
+    expect(always.length).toBeGreaterThanOrEqual(2);
   });
 
-  it("practice has kinds without a story in two categories, and the conceptual ones compare", () => {
+  it("practice has kinds without a story in two categories; each category also compares", () => {
     const practice = FILE.filter((f) => f.use === "practice" && f.category !== "application");
-    expect(new Set(practice.map((f) => f.category))).toEqual(new Set(["conceptual", "procedural"]));
-    for (const f of practice.filter((x) => x.category === "conceptual"))
-      expect(ALWAYS.has(f.id), f.id).toBe(true);
+    for (const c of ["conceptual", "procedural"])
+      expect(
+        practice.some((f) => f.category === c && !PLACE_VALUE_KINDS.includes(f.id)),
+        c,
+      ).toBe(true);
   });
 
-  it("learnt patterns are right about as often as guessing among the likely answers", () => {
-    for (const key of COMPARING) {
-      let right = 0;
-      for (const [q, s] of draws(key, en, 5000))
-        if (patternAnswer(key, q, seededRng(s)) === q.answer) right++;
-      expect(right / 5000, key).toBeLessThan(SAME_ANSWER[key] + 0.06);
+  it("dec-sign: the three sorts of pair in equal shares", () => {
+    const n: Record<string, number> = {};
+    for (const [q] of draws("dec-sign", en)) {
+      const [a, b] = texts(q.prompt);
+      const sort = sortOf(a, b);
+      n[sort] = (n[sort] ?? 0) + 1;
     }
+    expect(Object.keys(n).sort()).toEqual(["less", "more", "twins"]);
+    for (const x of Object.values(n)) expect(Math.abs(x / DRAWS - 1 / 3)).toBeLessThan(0.02);
   });
 
   it("story pairs: the sorts of pair in the shares asked", () => {
