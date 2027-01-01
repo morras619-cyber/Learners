@@ -1398,7 +1398,7 @@ const order: WordLesson[] = [
         ),
       ]),
       tell("Lees dit van die begin af: eers, dan, laaste. Kan dit so gebeur?"),
-      tell("Nou jy. Wat moet heel eerste kom? Wat kan eers daarna gebeur?"),
+      tell("Nou jy. Wat moet heel eerste kom? Wat kan eers daarna kom?"),
     ],
     another: [
       tryOut("Nog 'n manier: begin by die einde. Wat gebeur heel laaste?", [

@@ -244,7 +244,7 @@ describe("next to the questions in the question files", () => {
     ["AFRHL-G2-T3-03-08-Q7v2", "Hoor jy twee klanke"],
     ["AFRHL-G2-T3-03-09-Q7v2", "Hoor jy twee klanke"],
     ["AFRHL-G2-T4-05-03-Q1v2", "Wat moet heel eerste kom?"],
-    ["AFRFAL-G4-T1-04-05-Q3v2", "Is die werkwoord in blokkie 2?"],
+    ["AFRFAL-G4-T1-04-05-Q3v2", "Is een werkwoord in blokkie 2?"],
     ["AFRHL-G4-T1-04-05-Q3v2", "Wat wag tot laaste?"],
     ["AFRHL-G5-T3-04-03-Q4v2", "Wat wag tot laaste?"],
     ["AFRHL-G5-T3-04-03-Q1v2", "Watter werkwoord kom net daarna?"],

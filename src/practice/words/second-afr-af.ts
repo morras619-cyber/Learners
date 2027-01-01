@@ -240,7 +240,9 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
         card("kook", true, "Vanaand kook Pa. Pa skuif om, want die werkwoord bly waar dit is."),
       ],
     ),
-    tell("Nou jy. Nommer die dele. Is die werkwoord in blokkie 2?"),
+    tell(
+      "Nou jy. Nommer die dele. Is een werkwoord in blokkie 2? Wag 'n tweede een tot heel laaste?",
+    ),
   ],
   "Watter woordorde is reg: 'vandag met die trein' of 'met die trein vandag'?": [
     see(

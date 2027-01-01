@@ -942,7 +942,7 @@ const people: WordLesson[] = [
         card("sy", false, "Sy jasse: dan is dit van net een man."),
       ]),
       tell(
-        "Nou jy. Van wie is dit? Soos wie op die bord is dit?",
+        "Nou jy. Van wie is dit? Watter reël op die bord pas daarby?",
         "van 'n oom: sy jas",
         "van 'n tannie: haar jas",
         "van twee ooms: hulle jasse",
@@ -1049,7 +1049,7 @@ const twoParts: WordLesson[] = [
           ),
         ],
       ),
-      tell("Nou jy. Bou tot by die komma. Sê dan net 'toe' in die plek daarvan. Wat volg?"),
+      tell("Nou jy. Bou tot by die komma. Sê dan net 'daarom' in die plek daarvan. Wat volg?"),
     ],
   },
 ];
