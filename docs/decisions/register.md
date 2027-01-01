@@ -1772,3 +1772,16 @@ they are next relied on.
   in the other subjects; 5 assessment quality, with ChatGPT's marking work; 6 the complete product, web and phone.
 - Not authorised: "new expenditure, production deployment, hosted database migrations, new content-version activation, changes
   to frozen educational thresholds, real-child participation or the collection of additional personal information."
+
+### FD-0121 · The consolidated preview: approved for the shared preview and its database
+
+- Date: 1 January 2027 · Category: release to the shared preview; content version; database change · Status: Approved
+- Source: the founder in the development chat, on the packet in #176. Independent reviews: #176, 1 January 2027, 05:34 UTC
+  (`53d857f`, `2b4714e`) and 05:46 UTC (`eef678c`); #179; #180.
+- Decision (exact, in part): "I approve the consolidated preview: App version: 89b652d419b2a1892351858a6543d878e9019603. Content
+  version: c8bbe5222129aa77502f35e34b7996f49d397528ecfadc6b54982b13ff41341e. Database migration:
+  20270601090000_exam_scope_and_works. This approval applies exclusively to the shared preview and its database. … Production
+  remains untouched. No additional spending or real-child participation is authorised. All outstanding teacher, Afrikaans
+  language, legal and educational validation requirements remain in place."
+- Recovery: the earlier app version and its content version go back through a pull request; the new tables can stay.
+- Not authorised: production, more spending, real children, the native parent area.
