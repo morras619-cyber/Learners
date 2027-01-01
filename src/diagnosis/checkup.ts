@@ -4,6 +4,8 @@
  *  - CHECK-UP: 2 questions per skill of the topic, kinds of question chosen so that, over
  *    several check-ups, every skill is seen from every side. No right/wrong is shown, and
  *    "I'm not sure yet" is always allowed (an honest "not sure" beats a guess).
+ *    Where a skill's word problems are read apart (stories.ts), they come only once the skill
+ *    itself goes well.
  *    FOLLOW-UPS (at most 4): after a wrong answer that MAY show a known misunderstanding, the
  *    check-up adds a different kind of question that could show the same one; after any
  *    other wrong or "not sure" answer, it adds a question on the earlier-grade skill, to see
@@ -18,10 +20,8 @@
  * checks that the session belongs to the signed-in child.
  */
 import { stableText } from "@/lib/stable-text";
-import { isServed } from "./retired-forms";
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor, type Messages } from "@/i18n";
@@ -47,7 +47,18 @@ import { lessonScreen, type LessonStep } from "./import";
 import { twinStrictness, type HelpStep } from "@/practice/help";
 import { shouldAskCheckupReason } from "@/learning/why";
 import { questionTraits } from "./question-traits";
-import { generateAny, isAnyGeneratorKey } from "./registry";
+import { READ_APART, RIGHT_STORIES, storyApart, storiesWait } from "./stories";
+import { answersOnTopic, independentOn } from "./topic-answers";
+import {
+  checkupTopicIds,
+  EVIDENCE_KINDS,
+  topicContent,
+  type Content,
+  type ItemRow,
+  type Learner,
+  type SkillRow,
+} from "./topic-content";
+import { generateAny } from "./registry";
 import {
   checkupReasonChoices,
   planReasons,
@@ -57,22 +68,15 @@ import {
 } from "@/learning/checkup-reasons";
 import type { ReasonCode } from "@/learning/fractions-ideas";
 
+export { checkupTopicIds, EVIDENCE_KINDS, topicContent, type Learner };
+
 export const QUESTIONS_PER_SKILL = 2;
 export const MAX_FOLLOW_UPS = 4;
 export const SKILL_PRACTICE_LENGTH = 6;
 export const RETEST_LENGTH = 5;
-/** Answers from these sessions count as evidence (see evidence.ts). */
-export const EVIDENCE_KINDS = ["checkup", "independent", "retest"] as const;
 export const DX_KINDS = ["checkup", "guided", "independent", "retest"] as const;
 export type DxKind = (typeof DX_KINDS)[number];
 
-export type Learner = {
-  id: string;
-  gradeNumber: number;
-  language?: string;
-  homeLanguage?: string;
-  artForms?: string[];
-};
 type Opts = { allowDraftContent: boolean; rng?: Rng; now?: Date };
 
 type PlanItem = {
@@ -137,74 +141,6 @@ const HELP_KINDS: readonly DxKind[] = ["guided", "independent"];
 
 const readPlan = (json: Prisma.JsonValue) => json as unknown as DxPlan;
 const asJson = (plan: DxPlan) => plan as unknown as Prisma.InputJsonValue;
-
-/** The check-up content of a topic this child may see; null if there is none. */
-export async function topicContent(db: Db, learner: Learner, topicId: string, allowDraft: boolean) {
-  if (!z.uuid().safeParse(topicId).success) return null;
-  const statuses = visibleStatuses(allowDraft);
-  const topic = await db.topic.findFirst({
-    where: {
-      id: topicId,
-      ...topicFilter({
-        gradeNumber: learner.gradeNumber,
-        allowDraftContent: allowDraft,
-        homeLanguage: learner.homeLanguage ? toLanguage(learner.homeLanguage) : undefined,
-        artForms: learner.artForms,
-      }),
-    },
-    select: { id: true, status: true },
-  });
-  if (!topic) return null;
-  const skills = await db.diagnosticSkill.findMany({
-    where: { topicId, status: { in: statuses } },
-    orderBy: { sortOrder: "asc" },
-    select: {
-      id: true,
-      code: true,
-      kind: true,
-      status: true,
-      name: true,
-      childName: true,
-      childNameAf: true,
-      earlier: { select: { earlierSkillId: true } },
-      items: {
-        where: { status: { in: statuses }, objective: { status: { in: statuses } } },
-        // A fixed order, so the same seed always picks the same questions (an unordered list
-        // follows where rows happen to sit in the database, which changes when one is updated).
-        orderBy: [{ category: "asc" }, { generatorKey: "asc" }],
-        select: {
-          id: true,
-          category: true,
-          generatorKey: true,
-          params: true,
-          use: true,
-          objectiveId: true,
-          status: true,
-          objective: { select: { status: true } },
-        },
-      },
-    },
-  });
-  const usable = skills
-    // Retired and moved forms (see retired-forms.ts) are never served.
-    .map((s) => ({
-      ...s,
-      items: s.items.filter((i) => isAnyGeneratorKey(i.generatorKey) && isServed(i)),
-    }))
-    .filter((s) => s.items.length > 0);
-  if (!usable.some((s) => s.kind === "target")) return null;
-  const showsDraft =
-    topic.status !== "approved" ||
-    usable.some(
-      (s) =>
-        s.status !== "approved" ||
-        s.items.some((i) => i.status !== "approved" || i.objective.status !== "approved"),
-    );
-  return { topicId: topic.id, skills: usable, showsDraft };
-}
-type Content = NonNullable<Awaited<ReturnType<typeof topicContent>>>;
-type SkillRow = Content["skills"][number];
-type ItemRow = SkillRow["items"][number];
 
 /** Question forms for check-ups and practice. */
 const practiceItems = (skill: SkillRow) => skill.items.filter((i) => i.use === "practice");
@@ -300,16 +236,26 @@ export async function startCheckup(
     learner.id,
     targets.map((s) => s.id),
   );
+  const answers = targets.some((s) => READ_APART.includes(s.code))
+    ? await answersOnTopic(db, learner.id, topicId)
+    : null;
   const rounds: PlanItem[][] = Array.from({ length: perSkill }, () => []);
   for (const skill of targets) {
     const ranked = rankItems(skill, practiceItems(skill), count, rng);
+    // Where the word problems are read apart, they wait until the skill itself goes well (stories.ts):
+    // they say nothing about the skill, and would only put off the teaching a child needs.
+    const first =
+      answers && storiesWait(independentOn(answers, skill.code))
+        ? aboutTheSkill(skill, ranked)
+        : ranked;
     // Different kinds of question for the same skill where possible.
     const chosen: ItemRow[] = [];
-    for (const item of ranked) {
+    for (const item of first) {
       if (chosen.length === perSkill) break;
       if (!chosen.some((c) => c.category === item.category)) chosen.push(item);
     }
-    for (const item of ranked) {
+    // A story after all, rather than no question, where too few others are left.
+    for (const item of [...first, ...ranked]) {
       if (chosen.length === perSkill) break;
       if (!chosen.includes(item)) chosen.push(item);
     }
@@ -343,6 +289,9 @@ export async function startCheckup(
   return { ok: true, sessionId: session.id };
 }
 
+const aboutTheSkill = (skill: SkillRow, items: ItemRow[]) =>
+  items.filter((i) => !storyApart({ skillCode: skill.code, category: i.category }));
+
 /** Practice attempts that make a question form "not fresh" for a re-check (spec 6.7). */
 async function recentPractice(db: Db, learnerId: string, skill: SkillRow, now: Date) {
   const since = new Date(now.getTime() - (RULES.fresh.avoidDays + 1) * 24 * 3600_000);
@@ -372,8 +321,14 @@ async function freshRecheckForms(
   now: Date,
   wanted: number,
 ): Promise<{ items: ItemRow[]; reused: boolean }> {
-  const own = recheckItems(skill);
-  const candidates = rankItems(skill, own.length > 0 ? own : practiceItems(skill), count, rng);
+  // Never a story where the word problems are read apart: the check is about the skill (stories.ts).
+  const own = aboutTheSkill(skill, recheckItems(skill));
+  const candidates = rankItems(
+    skill,
+    own.length > 0 ? own : aboutTheSkill(skill, practiceItems(skill)),
+    count,
+    rng,
+  );
   const practised = await recentPractice(db, learnerId, skill, now);
   const recent = recentForms(practised, now);
   const fresh = candidates.filter((i) => !recent.has(i.id));
@@ -454,7 +409,13 @@ export async function laterRecheckStatus(
       correctCount: { gte: RULES.recheck.passRight },
     },
     orderBy: { completedAt: "desc" },
-    select: { skillId: true, completedAt: true, topicId: true },
+    select: {
+      skillId: true,
+      completedAt: true,
+      topicId: true,
+      correctCount: true,
+      _count: { select: { attempts: { where: RIGHT_STORIES } } },
+    },
   });
   if (passed.length === 0) return [];
   // Loaded here: fractions-brain.ts itself reads this file.
@@ -463,7 +424,10 @@ export async function laterRecheckStatus(
   const histories = new Map<string, ReturnType<typeof brain.loadTopicHistory>>();
   const out: LaterRecheck[] = [];
   for (const id of skillIds) {
-    const last = passed.find((p) => p.skillId === id);
+    // Passed without a right story, where those say nothing about the skill (stories.ts).
+    const last = passed.find(
+      (p) => p.skillId === id && p.correctCount - p._count.attempts >= RULES.recheck.passRight,
+    );
     if (!last) continue;
     const learntAt = last.completedAt!;
     const found = await db.attempt.findMany({
@@ -477,6 +441,7 @@ export async function laterRecheckStatus(
       select: {
         id: true,
         isCorrect: true,
+        category: true,
         answeredAt: true,
         practiceSessionId: true,
         practiceSession: { select: { kind: true, completedAt: true } },
@@ -492,7 +457,10 @@ export async function laterRecheckStatus(
       histories.set(last.topicId, brain.loadTopicHistory(db, learnerId, last.topicId));
     const history = await histories.get(last.topicId)!;
     const uses = brain.usesIn(history);
-    const own = (a: { id: string }) => uses.get(a.id) === "independent";
+    // The child's own work on the skill itself: a story never counts where those are read apart (stories.ts).
+    const own = (a: (typeof found)[number]) =>
+      uses.get(a.id) === "independent" &&
+      !storyApart({ skillCode: a.skill?.code, category: a.category });
     // Teaching or help on the skill starts the wait again, as in the Brain ("no teaching in between").
     const taught = brain.lastTaught(history, id, now);
     // A re-check that held a faulty question (#117, corrections.ts), or an answer that was not the
@@ -715,6 +683,7 @@ export async function startSkillSession(
   } else {
     forms = rankItems(skill, practiceItems(skill), count, rng);
   }
+  if (forms.length === 0) return { ok: false, reason: "not_available" };
   // A spread of kinds of question, in turn; the same form again gets new numbers.
   let ranked = [...forms];
   while (items.length < length + (kind === "guided" ? (opts.earlierSkillIds?.length ?? 0) : 0)) {
@@ -1824,23 +1793,4 @@ function scriptedFor(
     if (r.ok && !r.correct && !r.misconception) return t;
   }
   return "1/13";
-}
-
-/** Topics of the child's grade that have check-ups (visible content only). */
-export async function checkupTopicIds(db: Db, learner: Learner, allowDraftContent: boolean) {
-  const statuses = visibleStatuses(allowDraftContent);
-  const topics = await db.topic.findMany({
-    where: {
-      ...topicFilter({
-        gradeNumber: learner.gradeNumber,
-        allowDraftContent,
-        homeLanguage: learner.homeLanguage ? toLanguage(learner.homeLanguage) : undefined,
-        artForms: learner.artForms,
-      }),
-      diagnosticSkills: { some: { kind: "target", status: { in: statuses } } },
-    },
-    orderBy: { sortOrder: "asc" },
-    select: { id: true },
-  });
-  return topics.map((t) => t.id);
 }

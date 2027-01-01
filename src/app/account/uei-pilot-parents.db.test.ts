@@ -171,7 +171,8 @@ async function familyWith(story: (childId: string) => Promise<unknown>, n: numbe
   await setClassTopic(db, f.childId, topicId, learnerOptions(child, true));
   const testId = await writtenTest(f.childId, child);
   await story(f.childId);
-  await checkupAnswers(db, f.childId, "FR6-ADDSUB", ago(2), { answers: 8, right: 3, days: 3 });
+  // Not at the very same moment as the check-ups above: a list by time has no fixed order then.
+  await checkupAnswers(db, f.childId, "FR6-ADDSUB", ago(2, 5), { answers: 8, right: 3, days: 3 });
   const [eventId] = await createEvent(
     db,
     f.parentId,

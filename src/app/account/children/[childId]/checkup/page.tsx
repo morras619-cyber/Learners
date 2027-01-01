@@ -108,6 +108,10 @@ function Topic({
   const practice = targets
     .filter((s) => s.word === "needs_help" || s.word === "still_developing")
     .map((s) => s.name.toLowerCase());
+  const named = (codes?: string[]) =>
+    targets.filter((s) => codes?.includes(s.code)).map((s) => s.name);
+  const apart = named(d.wordProblems.apart);
+  const notYet = named(d.wordProblems.notYet);
   // Only skills whose word changed: one word since the start is already in the list above.
   const overTime = targets.filter((s) => s.history.length > 1);
   return (
@@ -229,6 +233,16 @@ function Topic({
         <p className="rounded-lg bg-sky-50 p-3 text-base">
           <strong>{t.wordProblems}</strong>{" "}
           {t.wordProblemsText(nickname, d.wordProblems.calculation, d.wordProblems.application)}
+        </p>
+      )}
+      {apart.length > 0 && (
+        <p className="rounded-lg bg-sky-50 p-3 text-base" data-testid="stories-apart">
+          <strong>{t.wordProblems}</strong> {t.wordProblemsApart(nickname, apart)}
+        </p>
+      )}
+      {notYet.length > 0 && (
+        <p className="rounded-lg bg-sky-50 p-3 text-base" data-testid="stories-not-yet">
+          <strong>{t.wordProblems}</strong> {t.wordProblemsNotYet(nickname, notYet)}
         </p>
       )}
 

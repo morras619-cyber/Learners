@@ -85,6 +85,18 @@ beforeAll(async () => {
   skillId = skill.id;
   topicId = skill.topicId;
   covered = skill.objectives.map((o) => o.objectiveId);
+  // Without its stories (src/diagnosis/stories.ts) the skill has two kinds of question, and the Brain
+  // asks for three before "on their own" (the last test of this file). A third kind, for these tests.
+  const { objectiveId, params, generatorKey } = await db.diagnosticItem.findFirstOrThrow({
+    where: { skillId, category: "conceptual" },
+    orderBy: { generatorKey: "asc" },
+  });
+  await db.diagnosticItem.create({
+    data: {
+      ...{ skillId, objectiveId, params: params!, generatorKey },
+      category: "misconception_check",
+    },
+  });
 }, 600_000);
 beforeEach(async () => {
   await db.learnerProfile.deleteMany();
@@ -184,6 +196,11 @@ async function sitting(
   return asked;
 }
 const all = () => true;
+/** The answers that say something of the skill itself: all but its stories (stories.ts). */
+const noStories = (f: Family) =>
+  db.attempt.count({
+    where: { learnerProfileId: f.child.id, category: { not: "application" } },
+  });
 const brainOf = async (f: Family) => (await topicBrain(db, f.child, topicId, drafts))!.skills[0];
 const progressOf = async (f: Family) =>
   (await childProgress(db, f.child, drafts)).subjects.flatMap((s) => s.items);
@@ -254,15 +271,15 @@ describe("Pilot A: what a family sees", () => {
       const elsewhere = (id: string) => !covered.includes(id);
       // Practice: comparing goes well, the other parts of the topic (rounding, sums) never do.
       const asked = [];
-      for (const ago of [16, 15, 14, 13, 12])
+      for (const ago of [19, 18, 17, 16, 15])
         asked.push(...(await round(f, ago, (id) => !elsewhere(id))));
       expect(asked.some(elsewhere)).toBe(true);
       const practised = await progressOf(f);
       expect(practised.map((x) => x.state)).toEqual(["learning"]);
 
-      // Three check-ups: comparing goes wrong, the earlier step is fine.
+      // Five check-ups: comparing goes wrong, the earlier step is fine.
       const probes = [];
-      for (const ago of [11, 10, 9])
+      for (const ago of [13, 12, 11, 10, 9])
         probes.push(...(await sitting(f, "checkup", ago, (c) => c !== SKILL)));
       expect(new Set(probes)).toEqual(new Set([SKILL, "DEC6-TENTHS"]));
       let b = await brainOf(f);
@@ -536,7 +553,7 @@ describe("which answers count, and how often", () => {
     expect(brain.evidence.independent.answers + brain.evidence.supported.answers).toBe(mine);
     const g = await family();
     await checkupAnswers(db, g.child.id, SKILL, new Date(), hard);
-    expect((await brainOf(g)).evidence.independent.answers).toBe(12);
+    expect((await brainOf(g)).evidence.independent.answers).toBe(await noStories(g));
     expect((await progressOf(g)).map((x) => x.id)).toEqual([skillId]);
   });
 
@@ -551,13 +568,13 @@ describe("which answers count, and how often", () => {
     await add(8, 3, 1, 3);
     const beside = await brainOf(f);
     expect(beside.activity.questionsAnswered).toBe(15);
-    expect(beside.evidence.independent.answers).toBe(15);
+    expect(beside.evidence.independent.answers).toBe(await noStories(f));
     expect(beside.understanding.pattern).toBe("pattern");
     expect((await progressOf(f)).map((x) => x.state)).toEqual(["learning"]);
     // Enough good days since: it is settled by that, with every old answer still there.
     await add(1, 20, 5, 20);
     const later = await brainOf(f);
-    expect(later.evidence.independent.answers).toBe(35);
+    expect(later.evidence.independent.answers).toBe(await noStories(f));
     expect(later.understanding.level).toBe("can_do_alone");
     expect((await progressOf(f)).map((x) => x.state)).toEqual(["alone"]);
   });
@@ -761,5 +778,17 @@ describe("the switch and the areas around it", () => {
     await checkupAnswers(db, f.child.id, SKILL, new Date(), { answers: 12, right: 0, days: 4 });
     expect(await topicBrain(db, f.child, topicId, { allowDraftContent: false })).toBeNull();
     expect((await childProgress(db, f.child, drafts)).showsDraft).toBe(true);
+  });
+
+  it("with today's two kinds of question beside the stories, 'on their own' cannot be reached", async () => {
+    // Known, and not solved here (open question 619): the Brain asks for three kinds.
+    const f = await family();
+    await checkupAnswers(db, f.child.id, SKILL, new Date(), { answers: 40, right: 40, days: 5 });
+    expect((await brainOf(f)).understanding.level).toBe("can_do_alone");
+    await db.attempt.updateMany({
+      where: { learnerProfileId: f.child.id, category: "misconception_check" },
+      data: { category: "conceptual" },
+    });
+    expect((await brainOf(f)).understanding.level).toBe("getting_it");
   });
 });
