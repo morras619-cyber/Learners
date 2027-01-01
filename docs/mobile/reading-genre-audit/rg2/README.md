@@ -32,3 +32,10 @@ Seven personal diaries and one weather observation log. Confirmed personal vs ob
 ## Reproduction contract
 
 `node docs/mobile/reading-genre-audit/rg2/verify.cjs` verifies the source snapshot, coverage, identity uniqueness, exact question linkage and fingerprints using Node's standard crypto module. It is an independent reproducibility helper, not a semantic classifier. It was added after the connector-side audit and has not been executed in the repository runtime; the recorded counts come from the executed connector-side checks. No npm/Expo/CI success is claimed.
+
+## Question sets refreshed on 1 January 2027 (#181)
+
+Two `questionSetSha256` values follow accepted question changes; no passage, genre, subtype or question link changed, and the RG2C classification freeze is the same.
+
+- `ENGFAL-G7-CORE-T4-GRAPH-EN`: question W2 lost its `closed` mark (#144).
+- `AFRHL-G6-CORE-T3-FABEL-AF`: one wrong option now reads "Oumas" instead of "Ouma's".

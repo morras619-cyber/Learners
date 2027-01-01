@@ -226,7 +226,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const centre = sketch && !view.onCalendar;
   // LE4.02: a practice exam says so, and which part of the paper this question stands in.
   const x = practiceExamMessagesFor(learner.language);
-  const name = view.exam ? x.name(view.exam.term) : (view.title ?? m.test.title);
+  const name = view.exam ? x.name(view.exam) : (view.title ?? m.test.title);
   const backHref = centre ? "/kids/exams" : "/kids/calendar";
   const primary = sketch ? sk.go : BTN_PRIMARY;
   const quiet = sketch ? `${sk.other} w-full` : BTN_QUIET;
@@ -389,7 +389,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
   const names = (ids: string[]) =>
     ids.flatMap((id) => childTopicName(learner)(titles.get(id) ?? "") || []);
   const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
-  const notAsked = names(r.missingTopicIds);
+  const notAsked = [...names(r.missingTopicIds), ...r.partsNotAsked];
   const nextOn = went.notYet.find((id) => next?.target === `/kids/topics/${id}`);
   // #105: a Grade 1 to 3 child is not offered another marked test, also after an older one.
   const again = !canChooseTest(learner)

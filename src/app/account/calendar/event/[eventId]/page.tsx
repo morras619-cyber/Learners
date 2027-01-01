@@ -58,9 +58,19 @@ async function EditEvent({ params }: { params: Promise<{ eventId: string }> }) {
           repeatsWeeklyUntil: event.repeatsWeeklyUntil ?? "",
           subjectCode: event.subject?.code ?? "",
           topicIds: event.topics.map((t) => t.id),
+          scope: event.scope ?? "",
+          parts: event.topics.flatMap((t) => t.parts.map((id) => ({ topicId: t.id, id }))),
+          works: event.works.map((w) => ({
+            kind: w.kind,
+            title: w.title,
+            range: w.range,
+            from: w.from === null ? "" : String(w.from),
+            to: w.to === null ? "" : String(w.to),
+          })),
           reminderDaysBefore: event.reminderDaysBefore ? String(event.reminderDaysBefore) : "",
         }}
         subjects={data.subjects}
+        coverFor={getConfig().intelligentHome ? event.childId : undefined}
         suggested={getConfig().intelligentHome ? await suggestedScopes(getDb(), data) : undefined}
         submitLabel={t.save}
       />

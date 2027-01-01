@@ -10,7 +10,7 @@
  * the answer is safe by then, and opening the app again carries on from there.
  */
 import { unstable_isUnrecognizedActionError } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { answerWaitFor } from "@/i18n/answer-wait";
 
 /** How the browsers (and React, for a reply cut off halfway) say that the network failed. */
@@ -27,8 +27,13 @@ export function connectionLost(e: unknown) {
   return !("digest" in e) && NETWORK.test(e.message);
 }
 
+/** After this long, a tap asks for the next page again. */
+const RETRY_MS = 10_000;
+
 export function useSend() {
-  const [pending, startTransition] = useTransition();
+  const [sending, startTransition] = useTransition();
+  const [moving, startMoving] = useTransition();
+  const movedAt = useRef(0);
   const [lost, setLost] = useState(false);
   const send = (run: () => Promise<void> | void) =>
     startTransition(async () => {
@@ -41,11 +46,19 @@ export function useSend() {
         setLost(true);
       }
     });
-  /** Still busy until the page has moved on (router.refresh). */
-  const moveOn = (go: () => void) => startTransition(go);
+  /**
+   * Still busy until the page has moved on (router.refresh). Every refresh throws the one before it
+   * away, so a child tapping "Next" again and again on a slow phone would never get there: a tap
+   * while the page is on its way counts only when that took long enough to have gone wrong.
+   */
+  const moveOn = (go: () => void) => {
+    if (moving && performance.now() - movedAt.current < RETRY_MS) return;
+    movedAt.current = performance.now();
+    startMoving(go);
+  };
   /** Forget an earlier "try again": the child went on to something else. */
   const clear = () => setLost(false);
-  return { pending, lost, send, moveOn, clear };
+  return { pending: sending || moving, lost, send, moveOn, clear };
 }
 
 /** Nothing on a quick connection: the line only appears after a second of waiting. */

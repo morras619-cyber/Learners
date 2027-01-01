@@ -5,12 +5,15 @@ import { Alert, Button, SecondaryButton } from "@/components/ui";
 import type { Language } from "@/i18n/languages";
 import { inWords, parentWords } from "@/i18n/parent";
 import type { EventFormState } from "./actions";
+import { PartsOf, Works, type WorkValues } from "./CoverFields";
 
 type Kind = "test" | "exam" | "project" | "homework" | "sport" | "school_event" | "other";
 const KINDS: Kind[] = ["test", "exam", "project", "homework", "sport", "school_event", "other"];
 const SCHOOL: Kind[] = ["test", "exam", "project", "homework"];
 const TOPICS: Kind[] = ["test", "exam"];
 const REPEAT: Kind[] = ["sport", "school_event", "other"];
+const SCOPES = ["confirmed", "partly", "unknown"] as const;
+const isLanguage = (code: string) => /^(ENG|AFR)(HL|FAL)$/.test(code);
 
 type Subject = {
   code: string;
@@ -26,6 +29,10 @@ export type EventFormValues = {
   repeatsWeeklyUntil: string;
   subjectCode: string;
   topicIds: string[];
+  /** Not answered: "". */
+  scope?: string;
+  parts?: { topicId: string; id: string }[];
+  works?: WorkValues[];
   reminderDaysBefore: string;
   alsoFor?: string[];
 };
@@ -33,6 +40,9 @@ export type EventFormValues = {
 const INPUT =
   "min-h-12 w-full rounded-lg border-2 border-zinc-400 bg-white px-3 text-base focus:border-blue-700 focus:outline-none";
 const LABEL = "text-base font-semibold";
+
+/** Another subject or kind of event: nothing that was ticked before still holds. */
+const NO_COVER = { topicIds: [], scope: "", parts: [], works: [] };
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -49,6 +59,7 @@ export function EventForm({
   subjects,
   others = [],
   suggested,
+  coverFor,
   submitLabel,
   idPrefix,
   language = "en",
@@ -62,6 +73,8 @@ export function EventForm({
   others?: { id: string; nickname: string }[];
   /** LE5.08: per subject, topics the school plan suggests (test-scope.ts). Not given: not shown. */
   suggested?: Record<string, string[]>;
+  /** #176: ask what the test covers more exactly, for this child. Not given: as before. */
+  coverFor?: string;
   submitLabel: string;
   /** The parent's language (LE8.25). */
   language?: Language;
@@ -78,6 +91,7 @@ export function EventForm({
       subjects={subjects}
       others={others}
       suggested={suggested}
+      coverFor={coverFor}
       submitLabel={submitLabel}
       p={idPrefix}
       language={language}
@@ -93,6 +107,7 @@ function Fields({
   subjects,
   others,
   suggested,
+  coverFor,
   submitLabel,
   p,
   language,
@@ -106,6 +121,7 @@ function Fields({
   subjects: Subject[];
   others: { id: string; nickname: string }[];
   suggested?: Record<string, string[]>;
+  coverFor?: string;
   submitLabel: string;
 }) {
   const [v, setV] = useState(initial);
@@ -122,6 +138,8 @@ function Fields({
     errors[k] ? { "aria-invalid": true, "aria-describedby": `${p}-${k}-error` } : {};
   const subject = subjects.find((s) => s.code === v.subjectCode);
   const isSchool = SCHOOL.includes(v.kind);
+  const partsOf = (topicId: string) =>
+    (v.parts ?? []).filter((x) => x.topicId === topicId).map((x) => x.id);
 
   return (
     <form action={formAction} className="flex flex-col gap-5" noValidate>
@@ -144,7 +162,7 @@ function Fields({
               ...v,
               kind,
               subjectCode: SCHOOL.includes(kind) ? v.subjectCode : "",
-              topicIds: TOPICS.includes(kind) ? v.topicIds : [],
+              ...(!TOPICS.includes(kind) && NO_COVER),
             });
             if (!REPEAT.includes(kind)) setRepeats(false);
           }}
@@ -270,7 +288,7 @@ function Fields({
             id={`${p}-subjectCode`}
             name="subjectCode"
             value={v.subjectCode}
-            onChange={(e) => setV({ ...v, subjectCode: e.target.value, topicIds: [] })}
+            onChange={(e) => setV({ ...v, subjectCode: e.target.value, ...NO_COVER })}
             className={INPUT}
             {...err("subjectCode")}
           >
@@ -285,11 +303,40 @@ function Fields({
         </div>
       )}
 
-      {TOPICS.includes(v.kind) && subject && (
+      {coverFor && <input type="hidden" name="cover" value="shown" />}
+      {coverFor && TOPICS.includes(v.kind) && subject && (
+        <div className="flex flex-col gap-1">
+          <label htmlFor={`${p}-scope`} className={LABEL}>
+            {t.sure(v.kind as "test" | "exam")}
+          </label>
+          <select
+            id={`${p}-scope`}
+            name="scope"
+            value={v.scope ?? ""}
+            onChange={(e) =>
+              setV({ ...v, ...(e.target.value === "unknown" && NO_COVER), scope: e.target.value })
+            }
+            className={INPUT}
+            {...err("scope")}
+          >
+            <option value="">{t.notAnswered}</option>
+            {SCOPES.map((x) => (
+              <option key={x} value={x}>
+                {t.scopes[x]}
+              </option>
+            ))}
+          </select>
+          {v.scope === "unknown" && <p className="text-base">{t.unknownPlan}</p>}
+          <FieldError id={`${p}-scope`} message={errors.scope} />
+        </div>
+      )}
+
+      {TOPICS.includes(v.kind) && subject && !(coverFor && v.scope === "unknown") && (
         <fieldset className="flex flex-col gap-2">
           <legend className={LABEL}>{t.cover(v.kind as "test" | "exam")}</legend>
           <p className="text-sm text-zinc-600">{t.tick}</p>
-          {suggested && (
+          {/* With a book filled in, something is planned already. */}
+          {suggested && (v.topicIds.length > 0 || !v.works?.length) && (
             <TestScope
               kind={v.kind as "test" | "exam"}
               language={language}
@@ -329,19 +376,54 @@ function Fields({
                             topicIds: e.target.checked
                               ? [...v.topicIds, t.id]
                               : v.topicIds.filter((x) => x !== t.id),
+                            // Taking a topic away takes its parts away too.
+                            parts: v.parts?.filter((x) => x.topicId !== t.id),
                           })
                         }
                       />
                       {t.title}
                     </label>
+                    {coverFor && v.topicIds.includes(t.id) && (
+                      <PartsOf
+                        childId={coverFor}
+                        topic={t}
+                        chosen={partsOf(t.id)}
+                        onChange={(ids) =>
+                          setV({
+                            ...v,
+                            parts: [
+                              ...(v.parts ?? []).filter((x) => x.topicId !== t.id),
+                              ...ids.map((id) => ({ topicId: t.id, id })),
+                            ],
+                          })
+                        }
+                        language={language}
+                      />
+                    )}
                   </li>
                 ))}
               </ul>
             </details>
           ))}
+          {v.parts?.map((x) => (
+            <input key={x.id} type="hidden" name="parts" value={`${x.topicId}:${x.id}`} />
+          ))}
           <FieldError id={`${p}-topicIds`} message={errors.topicIds} />
         </fieldset>
       )}
+
+      {coverFor &&
+        TOPICS.includes(v.kind) &&
+        isLanguage(v.subjectCode) &&
+        v.scope !== "unknown" && (
+          <Works
+            works={v.works ?? []}
+            onChange={(works) => setV({ ...v, works })}
+            error={errors.works}
+            p={p}
+            language={language}
+          />
+        )}
 
       <div className="flex flex-col gap-1">
         <label htmlFor={`${p}-reminderDaysBefore`} className={LABEL}>

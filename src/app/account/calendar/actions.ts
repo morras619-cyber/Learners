@@ -10,10 +10,13 @@ import {
   deleteEvent,
   eventInputFromForm,
   setDoneByParent,
+  topicParts,
   updateEvent,
+  type TopicPart,
 } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
 import { ChildNotFoundError } from "@/lib/learners";
+import { parentLanguage } from "@/lib/parent-language";
 import { requireParent } from "@/lib/session";
 import type { EventFormValues } from "./EventForm";
 
@@ -33,6 +36,21 @@ function typed(form: FormData): EventFormValues {
     repeatsWeeklyUntil: text("repeatsWeeklyUntil"),
     subjectCode: text("subjectCode"),
     topicIds: (input.topicIds ?? []).slice(0, 60),
+    scope: text("scope"),
+    parts: form
+      .getAll("parts")
+      .slice(0, 400)
+      .map((x) => {
+        const [topicId, id] = String(x).split(":");
+        return { topicId, id };
+      }),
+    works: (input.works ?? []).slice(0, 5).map((w) => ({
+      kind: w.kind,
+      title: w.title.slice(0, 80),
+      range: w.range,
+      from: String(w.from ?? "").slice(0, 5),
+      to: String(w.to ?? "").slice(0, 5),
+    })),
     reminderDaysBefore: text("reminderDaysBefore"),
     alsoFor: form.getAll("alsoFor").map(String).slice(0, 10),
   };
@@ -73,11 +91,34 @@ export async function updateEventAction(
   try {
     await updateEvent(getDb(), parent.userId, eventId, eventInputFromForm(form), {
       allowDraftContent: getConfig().allowDraftContent,
+      keepCover: form.get("cover") !== "shown",
     });
   } catch (e) {
     return failure(e, form);
   }
   redirect("/account/calendar?notice=saved");
+}
+
+/** The parts of one topic, when the parent opens them (EventForm). Only for their own child. */
+export async function topicPartsAction(
+  childId: string,
+  topicId: string,
+): Promise<TopicPart[] | null> {
+  const parent = await requireParent();
+  const { intelligentHome, allowDraftContent } = getConfig();
+  if (!intelligentHome) return null;
+  const language = await parentLanguage();
+  return topicParts(
+    getDb(),
+    parent.userId,
+    String(childId),
+    String(topicId),
+    allowDraftContent,
+    language,
+  ).catch((e) => {
+    if (e instanceof ChildNotFoundError) return null;
+    throw e;
+  });
 }
 
 export async function deleteEventAction(eventId: string) {

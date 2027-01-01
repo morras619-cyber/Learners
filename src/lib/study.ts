@@ -9,8 +9,16 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { learnerOptions, topicForLearner } from "@/curriculum/browse";
+import {
+  learnerOptions,
+  topicForLearner,
+  topicsForSubject,
+  type Options,
+} from "@/curriculum/browse";
 import { notCountedInTests, progressForReady } from "@/exams/ready-evidence";
+import { inside } from "@/exams/test-parts";
+import { workName } from "@/i18n/works";
+import { toLanguage } from "@/i18n/languages";
 import { heldTopics } from "@/learning/planner/test-holds";
 import { tutorStepInTopic } from "@/learning/tutor";
 import { brainStudyNeed } from "@/practice/brain-states";
@@ -25,6 +33,7 @@ import {
   timeInSA,
   todayInSA,
 } from "./calendar";
+import { classTopicIds } from "./class-topics";
 import { getConfig } from "./config";
 import { activeDayKind, isHoliday, type DayKindOf } from "./day-kind";
 import { getChild } from "./learners";
@@ -34,6 +43,7 @@ import {
   SESSION_MINUTES,
   isOptional,
   makePlan,
+  readsToo,
   roundsFor,
   type Availability,
   type Evidence,
@@ -41,6 +51,7 @@ import {
   type PlanTest,
   type PlanTopic,
 } from "./study-plan";
+import { suggestedTopics } from "./test-scope";
 
 type Learner = {
   id: string;
@@ -123,6 +134,49 @@ export async function setStudyDay(
 
 // ─── The plan ───
 
+/** The reading topics of a language, by their name in the school plan ("LEES EN KYK"). */
+const READING = /^(reading|lees)\b/i;
+
+/**
+ * General revision for papers whose own scope does not say what to practise here (#176):
+ * - not known yet what the test covers: the class's work of the term up to the topic marked "in
+ *   class now", as test-scope.ts suggests it. No class topic marked: nothing, the parent is asked;
+ * - a prescribed work: reading and understanding, of the term the class is busy with (or of the
+ *   topics ticked), where no reading topic is ticked. Never questions about the work itself.
+ */
+async function generalRevision(
+  db: Db,
+  learnerId: string,
+  events: readonly {
+    id: string;
+    scope: string | null;
+    subject: { code: string } | null;
+    topics: readonly { topicId: string }[];
+    works: readonly unknown[];
+  }[],
+  options: Options,
+) {
+  const out = new Map<string, string[]>();
+  const asked = events.filter((e) => e.subject && (e.scope === "unknown" || e.works.length > 0));
+  if (asked.length === 0) return out;
+  const marked = await classTopicIds(db, learnerId);
+  for (const e of asked) {
+    const code = e.subject!.code;
+    const terms = (await topicsForSubject(db, code, options))?.terms ?? [];
+    if (e.scope === "unknown") {
+      out.set(e.id, suggestedTopics(terms, marked.get(code)));
+      continue;
+    }
+    const ticked = e.topics.map((t) => t.topicId);
+    const has = (ids: (string | undefined)[]) =>
+      terms.find((t) => t.topics.some((x) => ids.includes(x.id)));
+    const term = has([marked.get(code)]) ?? has(ticked);
+    const reading = (term?.topics ?? []).filter((x) => READING.test(x.title)).map((x) => x.id);
+    if (!reading.some((id) => ticked.includes(id))) out.set(e.id, reading);
+  }
+  return out;
+}
+
 /** `dayKindOf`: holidays are not switched on yet (day-kind.ts); tests pass the verified dates. */
 export type PlanOpts = {
   allowDraftContent: boolean;
@@ -145,39 +199,41 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
       learnerProfileId: learner.id,
       kind: { in: ["test", "exam"] },
       date: { gte: dayToDate(today) },
-      topics: { some: {} },
+      OR: [{ topics: { some: {} } }, { works: { some: {} } }, { scope: "unknown" }],
     },
     select: {
       id: true,
       kind: true,
       title: true,
       date: true,
+      scope: true,
       subject: { select: { code: true } },
-      topics: { select: { topicId: true } },
+      topics: { select: { topicId: true, parts: { select: { objectiveId: true } } } },
+      works: {
+        orderBy: { sortOrder: "asc" },
+        select: { id: true, kind: true, title: true, range: true, from: true, to: true },
+      },
     },
     orderBy: { date: "asc" },
     take: 20,
   });
   let showsDraft = false;
   const tests: PlanTest[] = [];
-  const evidence = await evidenceFor(
-    db,
-    learner.id,
-    events.flatMap((e) => e.topics.map((t) => t.topicId)),
-  );
+  const general = await generalRevision(db, learner.id, events, options);
+  const generalIds = [...general.values()].flat();
+  const allIds = [
+    ...new Set([...events.flatMap((e) => e.topics.map((t) => t.topicId)), ...generalIds]),
+  ];
+  const progress = await progressForReady(db, learner.id, allIds);
+  const brainSays = new Map<string, Known>();
   // LE5.09: where the Brain knows the topic (Grade 6 fractions), it says how much time the topic
   // needs, so the plan and My Progress never disagree. Other topics stay as they are.
   const brainKnows = new Set<string>();
   if (getConfig().intelligentHome) {
-    const need = await brainStudyNeed(
-      db,
-      learner,
-      [...new Set(events.flatMap((e) => e.topics.map((t) => t.topicId)))],
-      opts,
-    );
+    const need = await brainStudyNeed(db, learner, allIds, opts);
     for (const [topicId, n] of need) {
       brainKnows.add(topicId);
-      evidence.set(topicId, {
+      brainSays.set(topicId, {
         evidence: n.evidence,
         lastPractised: n.lastPractised ? todayInSA(n.lastPractised) : null,
       });
@@ -193,26 +249,48 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
   const practiseable = await topicsWithPracticeQuestions(
     db,
     learner,
-    events.flatMap((e) => e.topics.map((t) => t.topicId)),
+    allIds,
     opts.allowDraftContent,
   );
+  // Where only some parts are in the test, only questions on those count (#176, step 5).
+  const canPractise = async (topicId: string, parts: string[]) => {
+    if (parts.length === 0 || !practiseable.has(topicId)) return practiseable.has(topicId);
+    const only = await inside(db, new Map([[topicId, parts]]));
+    return (
+      await topicsWithPracticeQuestions(only, learner, [topicId], opts.allowDraftContent)
+    ).has(topicId);
+  };
   // One Brain for every surface (#38, LE5.25): with the intelligent homepage switch on, the plan
   // leaves out a topic the Brain holds, exactly as the board and the practice tests do.
   const held = getConfig().intelligentHome
-    ? await heldTopics(
-        events.flatMap((e) => e.topics.map((t) => t.topicId)),
-        (topicId, pausedOut) =>
-          tutorStepInTopic(db, learner, topicId, {
-            allowDraftContent: opts.allowDraftContent,
-            now: opts.now,
-            pausedOut,
-          }),
+    ? await heldTopics(allIds, (topicId, pausedOut) =>
+        tutorStepInTopic(db, learner, topicId, {
+          allowDraftContent: opts.allowDraftContent,
+          now: opts.now,
+          pausedOut,
+        }),
       )
     : new Set<string>();
   for (const e of events) {
     const topics: PlanTopic[] = [];
     let subjectName = e.subject?.code ?? "";
-    for (const { topicId } of e.topics) {
+    // Beside a book one reading topic is enough, and only where there is something to practise.
+    const more = (general.get(e.id) ?? []).filter(
+      (id) => e.works.length === 0 || practiseable.has(id),
+    );
+    const wanted = [
+      ...e.topics.map((t) => ({
+        topicId: t.topicId,
+        parts: t.parts.map((p) => p.objectiveId),
+        general: false,
+      })),
+      ...(e.works.length === 0 ? more : more.slice(0, 1)).map((topicId) => ({
+        topicId,
+        parts: [],
+        general: true,
+      })),
+    ];
+    for (const { topicId, parts, general } of wanted) {
       // Only topics the child can still see (a retired or hidden topic drops out).
       const topic = await topicForLearner(db, topicId, options);
       if (!topic) continue;
@@ -221,20 +299,38 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
       topics.push({
         id: topicId,
         title: topic.title,
-        practise: practiseable.has(topicId),
-        ...(evidence.get(topicId) ?? { evidence: "new", lastPractised: null }),
+        practise: await canPractise(topicId, parts),
+        // What the Brain says is about the whole topic: never told of some parts of it.
+        ...((parts.length === 0 ? brainSays.get(topicId) : undefined) ??
+          evidenceIn(progress, topicId, parts) ?? { evidence: "new", lastPractised: null }),
         ...(checks.get(e.id)?.has(topicId) && { checkLow: true }),
         ...(held.has(topicId) && { held: true }),
-        ...(brainKnows.has(topicId) && { brain: true }),
+        ...(brainKnows.has(topicId) && parts.length === 0 && { brain: true }),
+        ...(parts.length > 0 && { parts }),
+        ...(general && { general: true }),
       });
     }
+    // The name of the subject comes with a topic; a paper of which none is known still has one.
+    if (topics.length === 0 && e.subject)
+      subjectName =
+        (await topicsForSubject(db, e.subject.code, options))?.subject.name ?? e.subject.code;
+    const works = e.works.map(({ id, ...work }): PlanTopic => ({
+      id,
+      title: workName(work, toLanguage(options.language)),
+      practise: false,
+      evidence: "new",
+      lastPractised: null,
+      work,
+    }));
     tests.push({
       eventId: e.id,
       title: e.title,
       kind: e.kind as "test" | "exam",
       day: dateToDay(e.date),
       subject: { code: e.subject?.code ?? "", name: subjectName },
+      scope: e.scope,
       topics,
+      ...(works.length > 0 && { works }),
     });
   }
   const last = tests.length > 0 ? tests[tests.length - 1].day : today;
@@ -298,7 +394,17 @@ async function withWorkDone(db: Db, learnerId: string, tests: PlanTest[], today:
     lt: saDayStart(today),
   };
   const topicId = { in: tests.flatMap((t) => t.topics.map((x) => x.id)) };
-  const [sittings, answers] = await Promise.all([
+  const [read, sittings, answers] = await Promise.all([
+    // "I did it": the only work a paper with nothing to practise here can show. Which paper a day
+    // was for is not stored, so it counts for each such paper alike.
+    db.studyDay.findMany({
+      where: {
+        learnerProfileId: learnerId,
+        change: "done",
+        day: { gte: dayToDate(addDays(tests[0].day, -PLAN_DAYS)), lt: dayToDate(today) },
+      },
+      select: { day: true },
+    }),
     db.practiceSession.findMany({
       where: { learnerProfileId: learnerId, ...rounds(true), completedAt, topicId },
       select: { topicId: true, completedAt: true },
@@ -315,9 +421,11 @@ async function withWorkDone(db: Db, learnerId: string, tests: PlanTest[], today:
   return tests.map((t) => {
     const from = addDays(t.day, -PLAN_DAYS);
     const days = new Set(
-      work.flatMap((w) =>
-        w.day >= from && t.topics.some((x) => x.id === w.topicId) ? [w.day] : [],
-      ),
+      t.topics.some((x) => x.practise)
+        ? work.flatMap((w) =>
+            w.day >= from && t.topics.some((x) => x.id === w.topicId) ? [w.day] : [],
+          )
+        : read.map((d) => dateToDay(d.day)).filter((d) => d >= from),
     );
     return { ...t, had: { days: days.size, last: [...days].sort().at(-1) ?? "" } };
   });
@@ -382,31 +490,36 @@ async function checkResults(db: Db, learnerId: string, eventIds: string[]) {
   return out;
 }
 
-/** How sure we are about each topic, from the existing cautious progress rules (mastery). */
-async function evidenceFor(db: Db, learnerId: string, topicIds: string[]) {
-  // Which answers count: question 361, src/exams/ready-evidence.ts.
-  const rows = await progressForReady(db, learnerId, topicIds);
-  const out = new Map<string, { evidence: Evidence; lastPractised: string | null }>();
-  for (const id of new Set(topicIds)) {
-    const mine = rows.filter(
-      (r) => r.topicId === id && (r.level !== "not_started" || r.needsPractice),
-    );
-    if (mine.length === 0) continue;
-    const last = mine
-      .map((r) => r.lastPractisedAt)
-      .filter((d): d is Date => d !== null)
-      .sort((a, b) => b.getTime() - a.getTime())[0];
-    out.set(id, {
-      // needsPractice needs several answers, with wrong ones in at least two sessions.
-      evidence: mine.some((r) => r.needsPractice)
-        ? "difficult"
-        : mine.every((r) => r.level === "strong")
-          ? "strong"
-          : "in_progress",
-      lastPractised: last ? todayInSA(last) : null,
-    });
-  }
-  return out;
+type Known = { evidence: Evidence; lastPractised: string | null };
+
+/**
+ * How sure we are about a topic, from the existing cautious progress rules (mastery): of the parts
+ * in the test, where only some are. Which answers count: question 361, src/exams/ready-evidence.ts.
+ */
+function evidenceIn(
+  rows: Awaited<ReturnType<typeof progressForReady>>,
+  topicId: string,
+  parts: readonly string[],
+): Known | null {
+  const inTest = rows.filter(
+    (r) => r.topicId === topicId && (parts.length === 0 || parts.includes(r.objectiveId)),
+  );
+  const mine = inTest.filter((r) => r.level !== "not_started" || r.needsPractice);
+  if (mine.length === 0) return null;
+  const last = mine
+    .map((r) => r.lastPractisedAt)
+    .filter((d): d is Date => d !== null)
+    .sort((a, b) => b.getTime() - a.getTime())[0];
+  return {
+    // needsPractice needs several answers, with wrong ones in at least two sessions.
+    evidence: mine.some((r) => r.needsPractice)
+      ? "difficult"
+      : mine.every((r) => r.level === "strong") &&
+          parts.every((p) => mine.some((r) => r.objectiveId === p))
+        ? "strong"
+        : "in_progress",
+    lastPractised: last ? todayInSA(last) : null,
+  };
 }
 
 /** Today's session for a child: what to do, and how much is done. */
@@ -489,15 +602,18 @@ export async function todaysSession(db: Db, learner: Learner, opts: PlanOpts) {
     }
   }
   const roundsDone = doneFor(day);
+  // Reading in the book takes one round's time of the same minutes.
+  const ofRounds = readsToo(day) && !isOptional(day) ? Math.max(1, data.rounds - 1) : data.rounds;
   const bookOnly = isBook(day) && (!second || isBook(second));
   const bookDone =
     bookOnly &&
     (await db.studyDay.count({
       where: { learnerProfileId: learner.id, day: dayToDate(data.today), change: "done" },
     })) > 0;
-  const done = day.kind === "test_day" ? false : bookOnly ? bookDone : roundsDone >= data.rounds;
+  const done = day.kind === "test_day" ? false : bookOnly ? bookDone : roundsDone >= ofRounds;
   return {
     ...data,
+    rounds: ofRounds,
     session: { ...day, roundsDone, bookOnly, done, also: second ?? null } satisfies SessionView,
   };
 }
@@ -509,12 +625,17 @@ export type SessionView = PlanDay & {
   also: PlanDay | null;
 };
 
-/** The topics today's session shows to practise, each with its subject. */
+/** The topics today's session shows to practise, each with its subject and the paper it is for. */
 export const sessionTopics = (s: SessionView) =>
   [{ ...s, topics: s.kind === "test_day" ? s.topics.slice(0, 1) : s.topics }, s.also].flatMap((d) =>
     (d?.topics ?? [])
       .filter((t) => t.practise)
-      .map((t) => ({ id: t.id, subjectCode: d!.test.subject.code })),
+      .map((t) => ({
+        id: t.id,
+        eventId: d!.test.eventId,
+        subjectCode: d!.test.subject.code,
+        ...(t.parts && { parts: t.parts }),
+      })),
   );
 
 /** Every sitting finished today, of any kind: practice, a check, a lesson step, a practice test. */

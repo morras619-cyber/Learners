@@ -15,6 +15,7 @@ import { getChild } from "@/lib/learners";
 import { PREPARE_UNTIL, todaysSession } from "@/lib/study";
 import { isOptional, REHEARSAL_DAYS_BEFORE } from "@/lib/study-plan";
 import { RULES as MISSION_RULES } from "@/missions/plan";
+import { inside } from "@/exams/test-parts";
 import { termOf } from "@/missions/mission";
 import { hasPracticeQuestions, topicsWithPracticeQuestions } from "@/practice/session";
 import { topicsWithWork } from "@/practice/topics-with-work";
@@ -22,6 +23,7 @@ import { checkupRests } from "@/diagnosis/checkup-today";
 import { tutorStepInTopic, tutorTopicOrder, type TutorStep } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import { helpFacts } from "./difficulty";
+import { firstCheckFacts } from "./first-check";
 import type { HelpFacts, SequenceFacts, SequenceTopic } from "./plan";
 import { testChecks } from "./test-check";
 import type { BrainAdvice, PlannerFacts } from "./types";
@@ -66,6 +68,7 @@ export async function plannerFacts(
   // The Brain's own order: the tutor's topics (started topic first, then class topics, then what
   // the child says feels hard), then marked class topics the Brain does not lead yet.
   const brain: BrainAdvice[] = [];
+  const asked: Parameters<typeof firstCheckFacts>[2][number][] = [];
   for (const id of ids) {
     const t = byId.get(id);
     if (!t) continue;
@@ -81,6 +84,7 @@ export async function plannerFacts(
         ? await hasPracticeQuestions(db, child, id, opts.allowDraftContent)
         : false;
     const topic = { topicId: id, subjectCode: t.subject.code, approved: t.status === "approved" };
+    asked.push({ ...topic, step });
     // Skills resting after grown-up help stay held even when the tutor offers another skill here.
     brain.push(...pausedHolds(topic, paused), adviceFromTutor({ ...topic, hasPractice }, step));
   }
@@ -106,17 +110,29 @@ export async function plannerFacts(
   // A test may cover work the app has no question for: that topic is never an invitation, because
   // its button would open a page with nothing to do. Its holds are still asked for below.
   const startable = await topicsWithWork(db, child, [...testTopics.keys()], opts.allowDraftContent);
+  // Only some parts of it in the test (#176): then there must be work on those.
+  const partsOpen = async (o: (typeof tested)[number]) => {
+    const some = o.topics.filter((t) => t.parts.length > 0 && startable.has(t.id));
+    const only = await inside(db, new Map(some.map((t) => [t.id, t.parts])));
+    const ids = some.map((t) => t.id);
+    const open = await topicsWithPracticeQuestions(only, child, ids, opts.allowDraftContent);
+    return ids.filter((id) => !open.has(id));
+  };
+  const nothingIn = new Map(
+    await Promise.all(tested.map(async (o) => [o.id, await partsOpen(o)] as const)),
+  );
   const assessments = tested
     .sort((a, b) => a.day.localeCompare(b.day))
     .flatMap((o) =>
       o.topics.flatMap((tp) => {
         const t = testTopics.get(tp.id);
-        return t && startable.has(t.id)
+        return t && startable.has(t.id) && !nothingIn.get(o.id)!.includes(t.id)
           ? [
               {
                 topicId: t.id,
                 subjectCode: t.subject.code,
                 day: o.day,
+                eventId: o.id,
                 approved: t.status === "approved",
               },
             ]
@@ -193,6 +209,7 @@ export async function plannerFacts(
     assessments,
     ...(answered > 0 &&
       (await helpFacts(db, child, { allowDraftContent: opts.allowDraftContent, now }))),
+    ...(answered > 0 && (await firstCheckFacts(db, child, asked, { ...opts, now }))),
     testChecks: await testChecks(db, child, { ...opts, now }),
     testedSoon: [...new Set(testedSoon)],
     sequences,

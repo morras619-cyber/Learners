@@ -37,7 +37,7 @@ Note: Stage 48: written answers for practice tests only (Grades 4-7). Drafted by
 | Marking points         | 1. Writes “caravan”                                                                  | 1. Skryf “karavaan”                                                        |
 | Accepted typed answers | caravan; caravans                                                                    | karavaan; karavane; kameelkaravaan                                         |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## SSH-G7-T1-01-03
 
@@ -306,7 +306,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “Huguenots”                                                 | 1. Skryf “Hugenote”                                                     |
 | Accepted typed answers | Huguenots; Huguenot                                                   | Hugenote; Hugenoot                                                      |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## SSH-G7-T3-01-07
 
@@ -345,7 +345,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “Genadendal” (or Baviaanskloof)                                           | 1. Skryf “Genadendal” (of Baviaanskloof)                                              |
 | Accepted typed answers | Genadendal; Baviaanskloof                                                           | Genadendal; Baviaanskloof                                                             |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## SSH-G7-T4-01-02
 

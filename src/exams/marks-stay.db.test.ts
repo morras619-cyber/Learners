@@ -242,7 +242,7 @@ describe("a mark once given", () => {
     // Control: the changed question really would mark the same answer differently.
     const stored = await db.question.findUniqueOrThrow({ where: { authoredKey: word } });
     const now = { id: word, objective, ...(stored.content as object) } as WrittenQuestion;
-    expect(markWritten(writtenKey(now, "en"), right)).toMatchObject({ status: "wrong" });
+    expect(markWritten(writtenKey(now, "en"), right)).toMatchObject({ status: "check" });
 
     const after = await everyReader(f, testId);
     for (const reader of Object.keys(before)) expect(after[reader], reader).toEqual(before[reader]);

@@ -1734,13 +1734,54 @@ they are next relied on.
   ([exam scope and prescribed works](../proposals/exam-scope-and-prescribed-works.md)).
 - Not authorised: the database changes of E4 and E5, the native parent area, production.
 
+### FD-0118 · What the test really covers, and prescribed works: local build and rehearsal
+
+- Date: 31 December 2026 · Category: product direction; implementation; database · Status: Approved for local work only
+- Source: the founder in the development chat. ChatGPT's review of the proposal: #176, 31 December 2026, 16:46 UTC.
+- Decision (exact): "I approve the local development and database rehearsal of steps 5 and 6, subject to ChatGPT's review and
+  safeguards. Please proceed with: Precise selection of examinable curriculum concepts. Confirmed, partly known and unknown
+  assessment scopes. Recording prescribed books, stories, plays and poems, including relevant chapters and page ranges.
+  Integrating these requirements into personalised study planning. Appropriate privacy, security, data export and deletion
+  safeguards. The shared preview database and production must remain untouched until I separately approve the exact changes.
+  Regarding prescribed literature, I accept the proposed general reading and comprehension support as the initial
+  implementation. However, our longer-term objective should include meaningful preparation for specific prescribed works
+  wherever legally permitted and educationally reviewed content is available."
+- Long-term objective (kept open): real preparation for a named work, only with the legal right to use it and reviewed content.
+- Not authorised: any hosted database change, the content version of this work, text or uploads of a work, real families before
+  the lawyer has looked at it, production.
+
 ### FD-0119 · Exam preparation steps 1 to 4: approved for the shared preview
 
 - Date: 31 December 2026 · Category: release to the shared preview; content version · Status: Approved
 - Source: the founder in the development chat. Independent review: #176, 31 December 2026, 18:16 UTC (accepted for the protected
-  synthetic preview). FD-0118 (local work on steps 5 and 6) is recorded with that work, on its own branch.
+  synthetic preview). FD-0118 (local work on steps 5 and 6) is the entry above.
 - Decision (exact, in part): "I approve Intelligent Exam Preparation steps 1–4 for deployment to our shared preview. Approved
   commit: c47f0b007ef6efb5406ed382d587246dcedb7db4. Approved content version:
   15452cb7330e52190f483271322efc356f22c8a5399a3dc8fb93cc415e2a6899. Please proceed through the normal protected integration and
   deployment process … Production remains untouched."
 - Not authorised: steps 5 and 6 on any hosted database, the native parent area, production.
+
+### FD-0120 · Independent development while the founder is away
+
+- Date: 31 December 2026 · Category: way of working; priorities · Status: Approved
+- Source: the founder in the development chat; #67, comment 8262126167.
+- Decision (exact, in part): "I want substantive development to continue independently, with Claude and ChatGPT coordinating
+  directly through GitHub. … Continue the next eligible task when another is blocked. Consolidate founder decisions into clear
+  approval requests."
+- Order of work: 1 exam preparation steps 1 to 6; 2 teaching that fits the exact difficulty; 3 Afrikaans and English; 4 teaching
+  in the other subjects; 5 assessment quality, with ChatGPT's marking work; 6 the complete product, web and phone.
+- Not authorised: "new expenditure, production deployment, hosted database migrations, new content-version activation, changes
+  to frozen educational thresholds, real-child participation or the collection of additional personal information."
+
+### FD-0121 · The consolidated preview: approved for the shared preview and its database
+
+- Date: 1 January 2027 · Category: release to the shared preview; content version; database change · Status: Approved
+- Source: the founder in the development chat, on the packet in #176. Independent reviews: #176, 1 January 2027, 05:34 UTC
+  (`53d857f`, `2b4714e`) and 05:46 UTC (`eef678c`); #179; #180.
+- Decision (exact, in part): "I approve the consolidated preview: App version: 89b652d419b2a1892351858a6543d878e9019603. Content
+  version: c8bbe5222129aa77502f35e34b7996f49d397528ecfadc6b54982b13ff41341e. Database migration:
+  20270601090000_exam_scope_and_works. This approval applies exclusively to the shared preview and its database. … Production
+  remains untouched. No additional spending or real-child participation is authorised. All outstanding teacher, Afrikaans
+  language, legal and educational validation requirements remain in place."
+- Recovery: the earlier app version and its content version go back through a pull request; the new tables can stay.
+- Not authorised: production, more spending, real children, the native parent area.

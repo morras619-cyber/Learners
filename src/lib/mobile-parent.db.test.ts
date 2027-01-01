@@ -129,9 +129,9 @@ const NEXT = [
 const YOU_CAN = ["count kind", "kind title", "kind needs title", "kind"];
 /** On the child's own page a request also says how the teaching stands. */
 const ASKED = [...YOU_CAN, "kind status title", "kind status teacher title", "kind teacher title"];
-const EVENT = "child day done endTime id kind startTime subjectName title topics weekly";
-const COMING = "childId day eventId kind ready subjectName title topics";
-const TOPIC = "id practise readiness title";
+const EVENT = "child day done endTime hasWorks id kind startTime subjectName title topics weekly";
+const COMING = "about childId day eventId kind ready sentence subjectName title topics";
+const TOPIC = "id onlyParts practise readiness title";
 const KID = "avatarKey id nickname";
 const LINES = "lines title";
 const tallyAt = (at: string) => ({
@@ -195,7 +195,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.child": "id nickname",
   "ready.event": "day id title",
   "ready.card":
-    "brief check childId day eventId kind metBefore notAlone ready rehearsal sentence shortOfDays subjectName title topics",
+    "about brief check childId day eventId kind metBefore notAlone ready rehearsal sentence shortOfDays subjectName title topics",
   "ready.card.topics[]": TOPIC,
   "ready.card.brief": "lines scope",
   "ready.card.brief.lines[]": "text title",
@@ -240,7 +240,7 @@ const KEYS: Record<string, string | string[]> = {
   tests: "child tests today version",
   "tests.child": "id nickname",
   "tests.tests[]": "answered completed day id kind marks of subjectName time title total waiting",
-  test: "answers child completed corrected day exam id language marks metBefore minutes minutesTaken missingTopics mixUps notKnownYet of onPaper perTopic restsOn shapedLike showsDraft subjectName time title today total version workOnNext",
+  test: "answers child completed corrected day exam id language marks metBefore minutes minutesTaken missingTopics mixUps notKnownYet of onPaper partsNotAsked perTopic restsOn shapedLike showsDraft subjectName time title today total version workOnNext",
   "test.child": "id nickname",
   "test.exam": "about lines onPaper",
   "test.perTopic[]": "id marks notAnswered of title waiting waitingText",

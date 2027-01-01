@@ -822,6 +822,7 @@ export function TestReport({ d }) {
       )}
       {list(`${r.notIn}. ${d.exam?.onPaper ?? r.onPaper}`, d.onPaper)}
       {list(r.noQuestions, d.missingTopics)}
+      {list(r.partsNotAsked, d.partsNotAsked ?? [])}
       <T kind="h2">{r.every}</T>
       {d.answers.map((a) => (
         <Card key={a.index}>
@@ -875,13 +876,17 @@ export function Ready({ d }) {
               <T kind="strong">{x.title}:</T> {x.text}
             </T>
           ))}
-          {c.topics.length === 0 && <T>{t.noTopics}</T>}
+          {(c.about ?? []).map((x) => (
+            <T key={x}>{x}</T>
+          ))}
+          {c.topics.length === 0 && !c.about?.length && <T>{t.noTopics}</T>}
           {c.topics.map((x) => (
             <View key={x.id} accessible style={{ gap: 2 }}>
               <T>
                 {x.title}: <T kind="strong">{t.words[x.readiness]}</T>
               </T>
               {!x.practise && <T kind="small">{t.book}</T>}
+              {x.onlyParts && <T kind="small">{t.onlyParts}</T>}
             </View>
           ))}
           <T>{c.sentence}</T>

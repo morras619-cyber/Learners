@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { getLearnerDb } from "@/db/learner-db";
 import { learnerOptions, subjectsForGrade } from "@/curriculum/browse";
-import { childTopicName } from "@/lib/topic-name";
+import { planTopicName } from "@/lib/topic-name";
 import { PushButton } from "@/components/PushButton";
 import { BackButton, BTN_QUIET, TopBar } from "@/components/kids/ui";
 import { SketchPage, SketchTop } from "@/components/sketch/SketchPage";
@@ -28,7 +28,7 @@ import { requireChild } from "@/lib/child-session";
 import { deviceMayNotify } from "@/lib/push";
 import { sessionTopics, todaysSession } from "@/lib/study";
 import { isOptional } from "@/lib/study-plan";
-import { studySteps } from "@/learning/planner/home";
+import { studyStepsFor } from "@/learning/planner/study-round";
 import { studyOffers, testOffer } from "@/lib/test-offers";
 import { gradeGroup } from "@/lib/grade-group";
 import { getConfig } from "@/lib/config";
@@ -43,7 +43,6 @@ export const metadata: Metadata = { title: "My calendar - Wraggies" };
 
 async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: string }> }) {
   const { learner, deviceId } = await requireChild();
-  const topicName = childTopicName(learner);
   const m = messagesFor(learner.language);
   const c = m.calendar;
   const db = getLearnerDb();
@@ -101,14 +100,9 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
   // step), not always the same round again.
   const steps =
     session && sessionOffers
-      ? await studySteps(
-          db,
-          deviceId,
-          learner,
-          sessionTopics(session),
-          homeMessagesFor(learner.language),
-          { allowDraftContent: allowDraft },
-        )
+      ? await studyStepsFor(db, deviceId, learner, sessionTopics(session), {
+          allowDraftContent: allowDraft,
+        })
       : undefined;
   // Later study days only: a day that has gone by is never shown as missed or still to do.
   const suggested = (study?.plan ?? []).filter((d) => d.day > today && !isOptional(d));
@@ -223,9 +217,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
                 <span>
                   {cp.suggested} · {d.test.subject.name}
                 </span>
-                {d.kind === "review"
-                  ? cp.goOver
-                  : d.topics.map((x) => topicName(x.title)).join(" · ")}
+                {d.kind === "review" ? cp.goOver : d.topics.map(planTopicName(learner)).join(" · ")}
               </p>
             ))}
             {onDay.length === 0 && planned.length === 0 && !holiday && (
@@ -309,7 +301,7 @@ async function ChildCalendar({ searchParams }: { searchParams: Promise<{ week?: 
             sketch
             steps={steps}
             words={cp}
-            name={topicName}
+            name={planTopicName(learner)}
           />
           <p className={sk.free}>{cp.missedDay}</p>
         </section>

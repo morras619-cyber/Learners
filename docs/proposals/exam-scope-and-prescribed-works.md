@@ -1,6 +1,8 @@
 # Exam preparation, steps 5 and 6: what the school's paper really covers
 
-**Status: proposal for the founder (31 December 2026, #176, E4 and E5). Nothing here is built. No database was changed.**
+**Status: built and rehearsed on local copies only (31 December 2026, #176, E4 and E5; decision FD-0118).** The shared preview
+database and production are untouched: each needs the founder's separate approval of the exact change. What was rehearsed:
+[exam-scope-2026-12-31](../release/exam-scope-2026-12-31/README.md).
 
 ## In short
 
@@ -126,7 +128,7 @@ There is no field for an author, a school, a teacher, a note or any text from th
 3. The founder's exact approval of the change to the shared preview database, with a recovery point first.
 4. ChatGPT's review. Before real families: the lawyer (step 6) and a language teacher (the general reading help).
 
-Going back: switch the feature off first. The new tables can stay empty, or be dropped without touching anything else.
+Going back: switch the feature off first. Changing a test then keeps what was filled in here. The new tables can stay empty, or be dropped without touching anything else.
 
 ## What the founder decides
 

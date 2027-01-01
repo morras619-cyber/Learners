@@ -40,7 +40,10 @@ import {
 } from "./ProgressParts";
 import { progressWords } from "./progress-words";
 
-type Test = Pick<ReadyCard, "eventId" | "title" | "kind" | "day" | "subjectName"> & {
+type Test = Pick<
+  ReadyCard,
+  "eventId" | "title" | "kind" | "day" | "subjectName" | "about" | "sentence"
+> & {
   topics: readonly { title: string; readiness: Readiness }[];
 };
 
@@ -76,7 +79,7 @@ function ComingUp({
               </span>
               <span className="text-zinc-700">
                 {(t.kind === "exam" ? o.exam : o.test)(date(t.day))}
-                {stillToDo(t.topics, p.language) && ` · ${stillToDo(t.topics, p.language)}`}
+                {stillToDo(t.topics, p.language, t) && ` · ${stillToDo(t.topics, p.language, t)}`}
               </span>
             </Link>
           </li>

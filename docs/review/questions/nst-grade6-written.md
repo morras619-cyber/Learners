@@ -21,7 +21,7 @@ Note: Stage 46: written answers for practice tests only (Grades 4-7). Drafted by
 | Marking points         | 1. Writes “photosynthesis”                                      | 1. Skryf “fotosintese”                                         |
 | Accepted typed answers | photosynthesis                                                  | fotosintese                                                    |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T1-01-02
 
@@ -45,7 +45,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “leaves”                                            | 1. Skryf “blare”                                               |
 | Accepted typed answers | leaves; leaf                                                  | blare; blaar                                                   |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T1-01-03
 
@@ -58,7 +58,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “starch”                                                                                 | 1. Skryf “stysel”                                                                                     |
 | Accepted typed answers | starch                                                                                             | stysel                                                                                                |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T1-01-05
 
@@ -125,7 +125,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “decomposers”                                                     | 1. Skryf “ontbinders”                                                |
 | Accepted typed answers | decomposers; decomposer                                                     | ontbinders; ontbinder                                                |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T1-04-05
 
@@ -158,7 +158,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “particles”                                      | 1. Skryf “deeltjies”                                              |
 | Accepted typed answers | particles; particle                                        | deeltjies; deeltjie                                               |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T2-01-02
 
@@ -202,7 +202,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “solvent”                                               | 1. Skryf “oplosmiddel”                                                  |
 | Accepted typed answers | solvent                                                           | oplosmiddel                                                             |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T2-03-06
 
@@ -301,7 +301,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “conductor”                                             | 1. Skryf “geleier”                                    |
 | Accepted typed answers | conductor; conductors                                             | geleier; geleiers                                     |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T3-02-03
 
@@ -337,7 +337,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “coal”                                                  | 1. Skryf “steenkool”                                                         |
 | Accepted typed answers | coal                                                              | steenkool; kool                                                              |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T3-04-05
 
@@ -383,7 +383,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “Sun”                                  | 1. Skryf “Son”                                     |
 | Accepted typed answers | Sun                                              | Son                                                |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## NST-G6-T4-01-02
 

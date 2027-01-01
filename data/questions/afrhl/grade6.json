@@ -2973,7 +2973,7 @@
       "objective": "AFRHL-G6-T2-04-03",
       "format": "word_bank",
       "af": {
-        "prompt": "Die Dlaminis het 'n ___ huis gekoop.",
+        "prompt": "Die Dlamini's het 'n ___ huis gekoop.",
         "options": {
           "a": "nuwe",
           "b": "nuut"
@@ -3295,7 +3295,7 @@
           "a": "'n Klein plig kan 'n groot verskil maak",
           "b": "Kewers is lekker",
           "c": "Arende is gevaarlik",
-          "d": "Ouma's is altyd reg"
+          "d": "Oumas is altyd reg"
         },
         "hint": "Lees die laaste reël.",
         "why": "Die sedeles is: 'n klein plig kan 'n groot verskil maak. Mosa se wag hou almal veilig."

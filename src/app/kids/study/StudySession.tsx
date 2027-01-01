@@ -20,6 +20,7 @@ import { StickyNote } from "@/components/sketch/StickyNote";
 import sk from "@/components/sketch/sketch.module.css";
 import type { Messages } from "@/i18n";
 import type { CalendarPlanMessages } from "@/i18n/calendar-plan";
+import { cardKey } from "@/learning/planner/study-round";
 import type { todaysSession } from "@/lib/study";
 import { minutesOf, type PlanDay, type PlanTopic } from "@/lib/study-plan";
 import type { TestOffer } from "@/lib/test-offers";
@@ -37,6 +38,8 @@ function TopicCard({
   sketch = false,
   index = 0,
   step,
+  words,
+  eventId,
   name,
 }: {
   topic: PlanTopic;
@@ -46,27 +49,37 @@ function TopicCard({
   index?: number;
   /** What the planner has for this topic now, when that is more than an ordinary round (#176). */
   step?: { title: string };
-  name: (title: string) => string;
+  /** My Calendar's own words for a book, ticked parts and general revision (#176). */
+  words?: Pick<CalendarPlanMessages, "read" | "onlyParts" | "general">;
+  /** The paper it is for: a topic of which only some parts are asked opens those. */
+  eventId?: string;
+  name: (topic: PlanTopic) => string;
 }) {
+  const parts = topic.practise && topic.parts ? eventId : undefined;
+  const note = topic.parts ? words?.onlyParts : topic.general ? words?.general : undefined;
   if (sketch) {
     // A topic to practise is a pinned sticky note; school-book revision is a plain card.
-    return topic.practise && step ? (
-      <form action={openStudyTopicAction.bind(null, topic.id)}>
+    return topic.practise && (step || parts) ? (
+      <form action={openStudyTopicAction.bind(null, topic.id, parts)}>
         <StickyNote index={index} submit data={{ step: "" }}>
-          <strong>{name(topic.title)}</strong>
-          <span className="block text-base font-bold">{step.title}</span>
+          <strong>{name(topic)}</strong>
+          {step && <span className="block text-base font-bold">{step.title}</span>}
+          {note && <span className="block text-base">{note}</span>}
         </StickyNote>
       </form>
     ) : topic.practise ? (
       <StickyNote index={index} href={`/kids/topics/${topic.id}`}>
-        <strong>{name(topic.title)}</strong>
+        <strong>{name(topic)}</strong>
+        {note && <span className="block text-base">{note}</span>}
       </StickyNote>
     ) : (
       <div className={`${sk.card} flex items-center gap-3 text-left`}>
         <BookIcon className="h-8 w-8 shrink-0" />
         <span>
-          <span className="block text-sm font-bold opacity-70">{bookLabel}</span>
-          <strong>{name(topic.title)}</strong>
+          <span className="block text-sm font-bold">
+            {(topic.work && words?.read) ?? bookLabel}
+          </span>
+          <strong>{name(topic)}</strong>
         </span>
       </div>
     );
@@ -79,7 +92,7 @@ function TopicCard({
         </IconTile>
         <span className="flex-1">
           <span className="block text-base font-semibold text-zinc-500">{bookLabel}</span>
-          {name(topic.title)}
+          {name(topic)}
         </span>
       </div>
     );
@@ -89,7 +102,7 @@ function TopicCard({
       <IconTile>
         <SubjectIcon code={subjectCode} className="h-9 w-9" />
       </IconTile>
-      <span className="flex-1">{name(topic.title)}</span>
+      <span className="flex-1">{name(topic)}</span>
       <Chevron className="h-6 w-6 text-zinc-400" />
     </Link>
   );
@@ -117,16 +130,16 @@ export function StudySession({
   offers: TestOffer;
   m: Messages;
   sketch: boolean;
-  /** By topic: what the planner has for it now (home.ts, studySteps). */
+  /** By card (topic and paper): what the planner has for it now (planner/study-round.ts). */
   steps?: ReadonlyMap<string, { title: string }>;
   /** My Calendar's own words, for papers close together. */
-  words: Pick<CalendarPlanMessages, "andThis" | "ifYouWant">;
+  words: Pick<CalendarPlanMessages, "andThis" | "ifYouWant" | "read" | "onlyParts" | "general">;
   /** A topic's name as this child reads it. */
-  name: (title: string) => string;
+  name: (topic: PlanTopic) => string;
 }) {
   const t = m.study;
   const primary = sketch ? sk.go : BTN_PRIMARY;
-  const topics = (list: PlanTopic[], code: string) =>
+  const topics = (list: PlanTopic[], { eventId, subject: { code } }: PlanDay["test"]) =>
     sketch ? (
       <ul className={`${sk.grid} ${sk.short} w-full`}>
         {list.map((x, i) => (
@@ -137,7 +150,9 @@ export function StudySession({
               bookLabel={t.book}
               sketch
               index={i}
-              step={steps?.get(x.id)}
+              step={steps?.get(cardKey(x.id, eventId))}
+              words={words}
+              eventId={eventId}
               name={name}
             />
           </li>
@@ -182,7 +197,7 @@ export function StudySession({
           {also.test.subject.name} · {t.minutes(minutesOf(also, availability.minutes))}
         </span>
       </div>
-      {topics(also.topics, also.test.subject.code)}
+      {topics(also.topics, also.test)}
       {/* Two papers, one count: it stands after both. */}
       {also.kind !== "next_paper" && count}
     </section>
@@ -207,7 +222,7 @@ export function StudySession({
               <h2 className={sketch ? sk.heading : "text-xl font-extrabold text-[#1b2540]"}>
                 {sketch ? <mark>{t.warmUp}</mark> : t.warmUp}
               </h2>
-              {topics([session.topics[0]], session.test.subject.code)}
+              {topics([session.topics[0]], session.test)}
             </section>
           )}
           {other}
@@ -251,8 +266,7 @@ export function StudySession({
             </form>
           )}
           {/* A finished look at the next paper is finished: nothing more is asked today. */}
-          {!(session.kind === "next_paper" && session.done) &&
-            topics(session.topics, session.test.subject.code)}
+          {!(session.kind === "next_paper" && session.done) && topics(session.topics, session.test)}
           {other}
           {session.bookOnly && !session.done && (
             <form action={bookDayDoneAction} className="w-full">

@@ -16,7 +16,7 @@ export async function progressForReady(
   db: Db,
   learnerId: string,
   topicIds: string[],
-): Promise<OwnProgress[]> {
+): Promise<(OwnProgress & { objectiveId: string })[]> {
   // The one reader of evidence (#117, WP01): the study plan says "difficult" where the pages do.
   if (getConfig().intelligentHome)
     return (await progressFromOwnWork(db, learnerId, topicIds)).map((r) => ({
@@ -26,6 +26,7 @@ export async function progressForReady(
   const rows = await db.mastery.findMany({
     where: { learnerProfileId: learnerId, objective: { topicId: { in: topicIds } } },
     select: {
+      objectiveId: true,
       level: true,
       needsPractice: true,
       sessionsCount: true,
@@ -34,6 +35,7 @@ export async function progressForReady(
     },
   });
   return rows.map((r) => ({
+    objectiveId: r.objectiveId,
     topicId: r.objective.topicId,
     level: r.level,
     needsPractice: r.needsPractice,

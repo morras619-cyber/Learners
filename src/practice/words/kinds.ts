@@ -8,7 +8,11 @@
  * options, right answer and passage. The kind never goes to the child's screen.
  * `scripts/review/word-lesson-coverage.ts` counts the kinds and draws samples to read by hand.
  */
+import { scanAsk } from "./kinds-scan";
+import { youngAsk } from "./kinds-young";
+import { textAsk } from "./kinds-texts";
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
+import { IDEA_KINDS, ideaKind } from "./ideas";
 import { LANGUAGE_KINDS, languageKind } from "./kinds-language";
 
 export const WORD_KINDS = [
@@ -42,6 +46,7 @@ export const WORD_KINDS = [
   "plural-af",
   "why",
   ...LANGUAGE_KINDS,
+  ...IDEA_KINDS,
 ] as const;
 export type WordKind = (typeof WORD_KINDS)[number];
 
@@ -204,6 +209,9 @@ const TOUCH =
   /^(hot|cold|wet|dry|soft|hard|rough|smooth|warm|cool|sticky|koud|nat|droog|sag|glad|grof|koel|taai)$/i;
 
 function reading(q: Ask & { passage: string }): WordKind | null {
+  // Two numbers held against each other: no single sentence says it.
+  const scan = q.format === "true_false" ? (textAsk(q) ?? scanAsk(q)) : null;
+  if (scan && scan !== "read-true") return scan;
   if (ABOUT_THE_TEXT.test(q.prompt) || WHOLE_TEXT.test(q.prompt)) return null;
   if (q.format === "true_false")
     return /\b(times|half|keer|helfte|fact|feit|opinion|mening)\b/i.test(q.prompt)
@@ -299,7 +307,7 @@ function grammar(q: Ask): WordKind | null {
 }
 
 /** "What is the plural of baby?": the word, or null. */
-const PLURAL_OF = /^(?:which|what) is the plural of ['"‘“]?(\p{L}+)['"’”]?\?$/iu;
+const PLURAL_OF = /^(?:which|what) is the (?:correct )?plural of ['"‘“]?(\p{L}+)['"’”]?\?$/iu;
 const PLURAL_AF = /^(watter meervoude is reg gespel\?|die meervoud van \p{L}+ is \p{L}+\.)$/iu;
 
 const RHYME_ALL = /^(which words rhyme with \S+\?|watter woorde rym met \S+\?)$/i;
@@ -319,9 +327,11 @@ const TWO_PARTS =
 
 /** The kind of task, or null when no rule is sure. */
 export function wordKind(q: Ask): WordKind | null {
-  const known = taskKind(q);
-  if (known || q.grade < 4 || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
-  return languageKind(q);
+  // An idea of the subject comes before a way to work: it is about what the child got wrong.
+  const known = ideaKind(q) ?? taskKind(q);
+  if (known || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
+  if (q.grade < 4) return youngAsk(q)?.kind ?? null;
+  return languageKind(q) ?? textAsk(q) ?? scanAsk(q);
 }
 
 function taskKind(q: Ask): WordKind | null {

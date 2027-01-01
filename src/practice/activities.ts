@@ -353,7 +353,10 @@ export async function startMemory(
   db: Db,
   learner: Learner,
   on: { subjectCode: string } | { topicId: string; size: number },
-  opts: Opts,
+  opts: Opts & {
+    /** Of these, one leads the questions on its objective (remember-help.ts). */
+    first?: (questions: readonly PracticeQuestion[]) => Promise<ReadonlySet<string>>;
+  },
 ) {
   const now = opts.now ?? new Date();
   const rng = opts.rng ?? Math.random;
@@ -372,10 +375,15 @@ export async function startMemory(
     await questionsForTopics(db, learner, topics, opts.allowDraftContent),
   );
   const byObjective = byKey(questions, (q) => q.objectiveId);
+  const first = await opts.first?.(questions);
   // One question per objective, oldest first; round again if there are fewer objectives.
   const chosen: PracticeQuestion[] = [];
   const pools = old
     .map((o) => shuffle(rng, byObjective.get(o.objectiveId) ?? []))
+    .map((p) => {
+      const lead = first && p.find((q) => first.has(q.id));
+      return lead ? [lead, ...p.filter((q) => q !== lead)] : p;
+    })
     .filter((p) => p.length > 0);
   while (chosen.length < size && pools.some((p) => p.length > 0)) {
     for (const p of pools) {

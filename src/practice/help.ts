@@ -14,6 +14,7 @@
  *
  * These are pure rules; src/practice/session.ts applies them.
  */
+import { stableText } from "@/lib/stable-text";
 import type { Variant } from "./session";
 
 export type HelpStep = "again" | "twin";
@@ -89,8 +90,7 @@ export function helpBefore(item: Variant, pending: PendingHelp): HelpKind {
  */
 export function isFairTwin(original: Variant, twin: Variant, strictness: 0 | 1 | 2): boolean {
   const sameQuestion =
-    twin.prompt === original.prompt &&
-    JSON.stringify(twin.visual ?? null) === JSON.stringify(original.visual ?? null);
+    twin.prompt === original.prompt && stableText(twin.visual) === stableText(original.visual);
   if (sameQuestion) return false;
   if (strictness >= 1 && twin.answer === original.answer) return false;
   if (strictness >= 2 && original.choices?.includes(twin.answer)) return false;

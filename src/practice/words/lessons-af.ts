@@ -19,9 +19,22 @@ import {
   tryOut,
   type Card,
   type WordLesson,
+  withSecondWays,
   type WordStep,
 } from "./lesson";
 import type { PictureWord } from "@/questions/pictures";
+import { GRAMMAR_LESSONS_AF } from "./lessons-grammar-af";
+import { IDEA_LESSONS_AF } from "./lessons-ideas-af";
+import { COMPREHENSION_LESSONS_AF } from "./lessons-comprehension-af";
+import { GAP_LESSONS_AF } from "./lessons-gaps-af";
+import { SCAN_LESSONS_AF } from "./lessons-scan-af";
+import { TERM_LESSONS_AF } from "./lessons-terms-af";
+import { USAGE_LESSONS_AF } from "./lessons-usage-af";
+import { TEXT_LESSONS_AF } from "./lessons-texts-af";
+import { asksYoung } from "./kinds-young";
+import { YOUNG_LESSONS_AF } from "./lessons-young-af";
+import { READING_LESSONS_AF } from "./lessons-reading-af";
+import { SECOND_WAYS_AF } from "./lessons-second-af";
 import { LANGUAGE_LESSONS_AF } from "./lessons-language-af";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "af", fits, reply);
@@ -1264,7 +1277,7 @@ const stories: WordLesson[] = [
       ),
       atText(
         "Palesa laat val haar kos. 'n Seun sien dit. Hy gee vir haar van sy brood.",
-        "Soek elke kaart in die storie. Tik op die een wat eerste kom.",
+        "Watter kaart kom eerste?",
         [
           card("Palesa het nie kos nie.", true, "Ja. Die storie begin met haar kos."),
           card(
@@ -1297,7 +1310,7 @@ const stories: WordLesson[] = [
       ),
       atText(
         "Sam het die hek gesluit. [Vroeër] het hy die hond kos gegee. [Toe] hardloop hy na die bus.",
-        "Wat het eerste gebeur? Kyk na 'vroeër' en 'toe'.",
+        "Wat het eerste gebeur?",
         [
           card(
             "Sam gee die hond kos.",
@@ -1773,6 +1786,7 @@ const pluralAf: WordLesson[] = [
   {
     kind: "plural-af",
     band: "1-3",
+    when: (q) => !asksYoung("s-or-e")(q),
     prompt: "Watter meervoud is reg gespel?",
     steps: [
       tell("Sê die woord stadig. Is die klank lank of kort?", "b[oo]t: lank", "p[o]t: kort"),
@@ -1792,7 +1806,7 @@ const pluralAf: WordLesson[] = [
   },
 ];
 
-export const LESSONS_AF: WordLesson[] = [
+export const LESSONS_AF: WordLesson[] = withSecondWays(SECOND_WAYS_AF, [
   ...gaps,
   ...when,
   ...same,
@@ -1816,4 +1830,14 @@ export const LESSONS_AF: WordLesson[] = [
   ...stories,
   ...why,
   ...LANGUAGE_LESSONS_AF,
-];
+  ...GRAMMAR_LESSONS_AF,
+  ...READING_LESSONS_AF,
+  ...COMPREHENSION_LESSONS_AF,
+  ...GAP_LESSONS_AF,
+  ...TERM_LESSONS_AF,
+  ...USAGE_LESSONS_AF,
+  ...SCAN_LESSONS_AF,
+  ...TEXT_LESSONS_AF,
+  ...YOUNG_LESSONS_AF,
+  ...IDEA_LESSONS_AF,
+]);

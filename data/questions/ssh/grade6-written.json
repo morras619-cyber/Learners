@@ -206,7 +206,6 @@
         "points": ["Skryf “Renaissance”"],
         "accept": ["Renaissance"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -497,7 +496,6 @@
         "points": ["Skryf “Parlement”"],
         "accept": ["Parlement", "wetgewer"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {

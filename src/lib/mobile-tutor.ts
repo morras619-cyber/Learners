@@ -20,6 +20,7 @@ import type { Candidate } from "@/learning/planner/types";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { getConfig } from "@/lib/config";
 import { childInvitation, homeView, invitationAtTap } from "@/lib/home-view";
+import { testWithParts } from "@/exams/test-parts";
 import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import type { MobileLearner } from "@/lib/mobile-curriculum";
 import { mobileBody } from "@/lib/mobile-device-api";
@@ -34,6 +35,8 @@ type Launch =
        *  a few new questions after a practice test. A phone
        *  that does not know these yet opens an ordinary round on the topic. */
       begin?: "lesson" | "memory" | "fresh";
+      /** The child's own test of which only some parts of this topic are asked (#176). */
+      forTest?: string;
     };
 type Session = { deviceId: string; learner: MobileLearner };
 
@@ -52,8 +55,15 @@ export async function phoneNext(
 }
 
 /** What the phone opens for the planner's activity. */
-export const phoneLaunch = async (db: Db, learner: MobileLearner, activity: Candidate | null) =>
-  withoutReason(await openable(db, learner, launchOf(activity)));
+export const phoneLaunch = async (db: Db, learner: MobileLearner, activity: Candidate | null) => {
+  const step = withoutReason(await openable(db, learner, launchOf(activity)));
+  // A coming test of which only some parts of the topic are asked: a round on those (#176).
+  const forTest =
+    activity && step.kind === "topic" && !activity.source.startsWith("brain:")
+      ? await testWithParts(db, learner.id, activity)
+      : null;
+  return forTest ? { ...step, forTest } : step;
+};
 
 /**
  * GET home (LE2.14): the website's own home page for this child, with what the one invitation

@@ -169,6 +169,13 @@ export function readBlueprints(path = BLUEPRINT_FILE) {
   return cached;
 }
 
+/**
+ * Does the school call this paper a controlled test? The official documents' own name decides, not
+ * our `kind`: the Grade 7 languages write a "June controlled test" that we build as an exam (#102).
+ */
+export const isControlledTest = (title: string | undefined) =>
+  /\bcontrolled test\b/i.test(title ?? "");
+
 /** Blueprints for a subject and grade that a school writes in this term. */
 export function blueprintsFor(subject: string, grade: number, term?: number) {
   return readBlueprints().blueprints.filter(

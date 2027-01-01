@@ -233,7 +233,7 @@ export async function mobileTestView(request: Request, ctx: Ctx) {
     : null;
   // LE4.02: only a practice exam has this: its name, and the part this question stands in.
   const exam = view.exam && {
-    title: practiceExamMessagesFor(auth.session.learner.language).name(view.exam.term),
+    title: practiceExamMessagesFor(auth.session.learner.language).name(view.exam),
     section: view.exam.section,
     marks: view.exam.marks,
   };
@@ -322,7 +322,7 @@ export async function mobileTestResult(request: Request, ctx: Ctx) {
     ...(r.exam && {
       exam: {
         term: r.exam.term,
-        title: practiceExamMessagesFor(auth.session.learner.language).name(r.exam.term),
+        title: practiceExamMessagesFor(auth.session.learner.language).name(r.exam),
       },
     }),
     id: r.id,
@@ -380,7 +380,7 @@ async function afterTest(
   const names = (ids: string[]) =>
     ids.flatMap((id) => childTopicName(learner)(titles.get(id) ?? "") || []);
   const good = names(went.allRight.length > 0 ? went.allRight : went.someRight);
-  const notAsked = names(r.missingTopicIds);
+  const notAsked = [...names(r.missingTopicIds), ...r.partsNotAsked];
   // Marks still waiting for a grown-up are said apart, never counted as wrong.
   const waiting = r.answers.reduce((s, a) => s + (a.markedBy === "waiting" ? a.marks : 0), 0);
   const before = r.previous;

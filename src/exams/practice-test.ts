@@ -56,7 +56,9 @@ import {
   type WrittenMemo,
   type WrittenView,
 } from "@/questions/written";
-import { blueprintsFor, mathsContentArea, type Blueprint } from "./blueprints";
+import type { PaperNamed } from "@/i18n/practice-exam";
+import { blueprintsFor, isControlledTest, mathsContentArea, type Blueprint } from "./blueprints";
+import { inside, partNames, tickedParts } from "./test-parts";
 import { CHECK_LENGTH, MAX_PARENT_CHECKS, TEST_LENGTH } from "./limits";
 import { repeatedInTests } from "./own-work";
 import { shareByWeight } from "./share";
@@ -126,6 +128,8 @@ export type Plan = {
   onPaper: Text[];
   /** Ticked topics with no questions in the app yet. */
   missingTopicIds: string[];
+  /** Only these parts (objectives) of its topics are asked, as the parent ticked (#176). */
+  parts?: string[];
   /** Only for a practice exam. */
   paper?: ExamPaper;
 };
@@ -278,6 +282,8 @@ type Scope = {
   kind: "test" | "exam";
   subject: { id: string; code: string };
   topicIds: string[];
+  /** Ticked parts by topic; a topic without any is the whole topic. */
+  parts?: ReadonlyMap<string, readonly string[]>;
 };
 
 /**
@@ -310,6 +316,7 @@ export async function startPracticeTest(
       kind: event.kind as "test" | "exam",
       subject: event.subject,
       topicIds: event.topics.map((t) => t.topicId),
+      parts: await tickedParts(db, learner.id, event.id),
     },
     opts,
   );
@@ -331,6 +338,8 @@ export async function startChosenTest(
   learner: Learner,
   input: { subjectCode: string; topicIds: string[] },
   opts: Omit<StartOpts, "kind">,
+  /** Another one after a test on ticked parts (testScope): the same parts, never more. */
+  parts?: Scope["parts"],
 ) {
   const v = ChosenTest.safeParse(input);
   if (!v.success || learner.gradeNumber < WRITTEN_MIN_GRADE) return null;
@@ -348,7 +357,7 @@ export async function startChosenTest(
     },
   });
   if (visible !== topicIds.length) return null;
-  return buildTest(db, learner, { eventId: null, kind: "test", subject, topicIds }, opts);
+  return buildTest(db, learner, { eventId: null, kind: "test", subject, topicIds, parts }, opts);
 }
 
 /**
@@ -417,6 +426,9 @@ export const writtenTestItem = (q: StoredQuestion, topicId: string, language: La
 async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts) {
   const rng = opts.rng ?? Math.random;
   const isCheck = opts.kind === "check";
+  const ticked = [...(scope.parts ?? new Map<string, string[]>()).values()].flat();
+  // Every question below is looked for among the ticked parts only.
+  const from = await inside(db, scope.parts ?? new Map());
   const options = learnerOptions(learner, opts.allowDraftContent);
   const topics = await db.topic.findMany({
     where: { id: { in: scope.topicIds }, ...topicFilter(options) },
@@ -424,7 +436,7 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
     orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
   });
   const tapQuestions = await questionsForTopics(
-    db,
+    from,
     learner,
     topics.map((t) => t.id),
     opts.allowDraftContent,
@@ -433,7 +445,7 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
   const written = isCheck
     ? []
     : await writtenForTopics(
-        db,
+        from,
         learner,
         topics.map((t) => t.id),
         opts.allowDraftContent,
@@ -614,6 +626,7 @@ async function buildTest(db: Db, learner: Learner, scope: Scope, opts: StartOpts
     missingTopicIds: topics
       .filter((t) => !all.some((q) => q.objective.topicId === t.id))
       .map((t) => t.id),
+    ...(ticked.length > 0 && { parts: ticked }),
   };
   const test = await db.practiceTest.create({
     data: {
@@ -646,6 +659,29 @@ async function ownTest(db: Db, learnerId: string, testId: string) {
   });
 }
 
+const partsByTopic = async (db: Db, plan: Plan) => {
+  if (!plan.parts?.length) return undefined;
+  const rows = await db.objective.findMany({
+    where: { id: { in: plan.parts } },
+    select: { id: true, topicId: true },
+  });
+  return new Map(
+    [...Map.groupBy(rows, (r) => r.topicId)].map(([t, xs]) => [t, xs.map((x) => x.id)]),
+  );
+};
+
+/**
+ * The ticked parts this test did not ask, named: its questions ran out, or the app has none on
+ * them. A topic with no questions at all is named by itself (missingTopicIds).
+ */
+async function partsNotAsked(db: Db, plan: Plan, language: string) {
+  const asked = new Set(plan.items.map((i) => i.objectiveId));
+  const left = (plan.parts ?? []).filter((id) => !asked.has(id));
+  return (await partNames(db, left, language))
+    .filter((p) => !plan.missingTopicIds.includes(p.topicId))
+    .map((p) => p.name);
+}
+
 /** The subject and topics of the child's own test, to try another one (null: not their own). */
 export async function testScope(db: Db, learnerId: string, testId: string) {
   const t = await ownTest(db, learnerId, testId);
@@ -654,10 +690,21 @@ export async function testScope(db: Db, learnerId: string, testId: string) {
   return {
     subjectCode: t.subject.code,
     topicIds: topicIdsOf(plan),
+    /** Only these parts of their topics, by topic (#176). */
+    parts: await partsByTopic(db, plan),
     /** A practice exam: which paper (the term it is written in). */
     examTerm: plan.paper?.term ?? null,
   };
 }
+
+/**
+ * A practice paper by the school's own name for it (#102): the pattern it was built from says
+ * whether that is a controlled test. Read from the stored paper, so an old one keeps its name.
+ */
+const paperNamed = (plan: Plan): PaperNamed | null =>
+  plan.paper
+    ? { term: plan.paper.term, controlled: isControlledTest(plan.blueprint?.title.en) }
+    : null;
 
 /** Prisma filter: only practice exams (LE4.02). */
 export const ONLY_EXAMS = { plan: { path: ["paper", "kind"], equals: "exam" } } as const;
@@ -692,6 +739,7 @@ export async function childPracticeTests(db: Db, learnerId: string, now = new Da
     topicIds: topicIdsOf(readPlan(t.plan)),
     /** A practice exam: the term of its paper, and which pattern it follows. */
     examTerm: readPlan(t.plan).paper?.term ?? null,
+    exam: paperNamed(readPlan(t.plan)),
     blueprintId: readPlan(t.plan).blueprint?.id ?? null,
     /** The skills it would still ask. */
     leftObjectiveIds: readPlan(t.plan)
@@ -735,7 +783,7 @@ export async function testView(db: Db, learnerId: string, testId: string) {
     /** A practice exam only: which paper, the section and the marks of this question. */
     ...(plan.paper && {
       exam: {
-        term: plan.paper.term,
+        ...paperNamed(plan)!,
         section: section?.title[plan.language] ?? null,
         marks: planItem ? itemMarks(planItem) : null,
       },
@@ -1043,10 +1091,12 @@ export async function testResult(db: Db, learnerId: string, testId: string) {
     waitingCount: t.waitingCount,
     previous,
     eventId: t.calendarEventId,
-    ...(plan.paper && { exam: { term: plan.paper.term } }),
+    ...(plan.paper && { exam: paperNamed(plan)! }),
     topicIds: topicIdsOf(readPlan(t.plan)),
     /** Chosen topics the app had no questions on (LE4.23). */
     missingTopicIds: readPlan(t.plan).missingTopicIds,
+    /** Ticked parts it did not ask (#176). */
+    partsNotAsked: await partsNotAsked(db, plan, plan.language),
     xpEarned: t.xpEntries.reduce((s, x) => s + x.amount, 0),
     showsDraft: readPlan(t.plan).showsDraft,
     onPaper: readPlan(t.plan).onPaper.map((x) => x[readPlan(t.plan).language]),
@@ -1095,6 +1145,7 @@ export async function practiceTestsForParent(
       total: readPlan(plan).items.length,
       /** A practice exam (LE4.02): the term of its paper. */
       examTerm: readPlan(plan).paper?.term ?? null,
+      exam: paperNamed(readPlan(plan)),
     })),
   };
 }
@@ -1190,7 +1241,7 @@ export async function practiceTestReport(
     /** A practice exam (LE4.02): the paper it followed, its sections with their marks. */
     exam: plan.paper
       ? {
-          term: plan.paper.term,
+          ...paperNamed(plan)!,
           covers: plan.paper.covers,
           schoolMarks: plan.paper.schoolMarks,
           leftOut: plan.paper.leftOut,
@@ -1232,6 +1283,8 @@ export async function practiceTestReport(
     mixUps: plan.paper ? [] : [...mixUps.entries()].map(([text, count]) => ({ text, count })),
     onPaper: plan.onPaper.map((x) => x[language]),
     missingTopics: plan.missingTopicIds.map((id) => titles.get(id) ?? ""),
+    /** Only some parts of the topics were ticked: those this test did not ask. */
+    partsNotAsked: await partsNotAsked(db, plan, language),
     /** Answers to questions the child had met before (own-work.ts): the marks stay as they are. */
     metBefore: (await repeatedInTests(db, child.id, [t.id])).get(t.id)!.size,
     answers,
@@ -1358,7 +1411,8 @@ export async function canPracticeTest(
   const topicIds = event.topics.map((t) => t.topicId);
   const held =
     kind === "check" ? new Set<string>() : await heldObjectives(db, learner, topicIds, now);
-  const qs = await questionsForTopics(db, learner, topicIds, allowDraftContent);
+  const from = await inside(db, await tickedParts(db, learner.id, eventId));
+  const qs = await questionsForTopics(from, learner, topicIds, allowDraftContent);
   return qs.some((q) => !held.has(q.objectiveId));
 }
 

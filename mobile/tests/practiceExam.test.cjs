@@ -23,7 +23,7 @@ const SAID = [
     lines: [
       "Not every topic is in this paper.",
       "We have no questions yet for: Part C.",
-      "This is only practice. Your school's exam can be different. Ask your teacher what it is about.",
+      "This is only practice. Your school's paper can be different. Ask your teacher what it is about.",
     ],
     tips: ["Take your time. The clock never stops you.", "Every answer is saved."],
     day: "Monday 1 March",
@@ -38,7 +38,7 @@ const SAID = [
     lines: [
       "Nie elke onderwerp is in hierdie vraestel nie.",
       "Ons het nog geen vrae vir: Deel C.",
-      "Dit is net oefening. Jou skool se eksamen kan anders wees. Vra jou onderwyser waaroor dit gaan.",
+      "Dit is net oefening. Jou skool se vraestel kan anders wees. Vra jou onderwyser waaroor dit gaan.",
     ],
     tips: ["Vat jou tyd. Die horlosie keer jou nooit nie.", "Elke antwoord word gestoor."],
     day: "Maandag 1 Maart",

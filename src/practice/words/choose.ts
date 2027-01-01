@@ -5,6 +5,7 @@
 import { pick, type Rng } from "../numbers";
 import { clueLesson } from "./clue";
 import { wordKind, type Ask, type WordKind } from "./kinds";
+import { IDEA_KINDS } from "./ideas";
 import { LANGUAGE_KINDS } from "./kinds-language";
 import { soundOf, type Card, type WordLesson } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
@@ -50,6 +51,23 @@ const FEW_ANSWERS: WordKind[] = [
   "split-word",
   "a-an",
   "self-word",
+  "helper-verb",
+  "swap-word",
+  "count-noun",
+  "place-word",
+  "own-word",
+  "point-word",
+  "who-which",
+  "sounds-alike",
+  "ask-word",
+  "time-helper",
+  "picture-plan",
+  "before-noun",
+  // The name of the group follows from the clue in the question, not from the lesson alone.
+  "idea-seed-leaves",
+  "idea-seed-place",
+  "idea-alkali",
+  "idea-adapted",
 ];
 
 /**
@@ -71,7 +89,10 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   if (l.about && theirs.includes(flat(l.about))) return true;
   const cards = cardsOf(l);
   // "True" is not an answer that a lesson can show: its statement is another one.
-  if (q.format === "true_false" && (LANGUAGE_KINDS as readonly string[]).includes(kind))
+  if (
+    q.format === "true_false" &&
+    ([...LANGUAGE_KINDS, ...IDEA_KINDS] as readonly string[]).includes(kind)
+  )
     return false;
   if (FEW_ANSWERS.includes(kind)) return cards.some((c) => c.fits && right.includes(flat(c.text)));
   // Letters to build with are the same few letters in every word: only the word itself counts.
@@ -81,9 +102,15 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
     const own = q.options.map(flat);
     return cards.filter((c) => own.includes(flat(c.text))).length >= 2;
   }
-  const text = ` ${flat(textOf(l))} `;
-  return right.some((r) => r.length >= 4 && text.includes(` ${r} `));
+  // "What is 'flu'?": the marks around a word are not part of it.
+  const unquoted = (s: string) => s.replace(/(^| )'+|'+(?= |$)/g, "$1");
+  const text = ` ${unquoted(flat(textOf(l)))} `;
+  return right.map(unquoted).some((r) => r.length >= 4 && text.includes(` ${r} `));
 }
+
+/** The second way of the seasons lesson is the experiment that this question asks about. */
+const ownExperiment = (q: Ask, kind: WordKind) =>
+  kind === "idea-seasons" && /\btorch|\bflits/i.test(q.prompt);
 
 /** Every lesson that may be shown with this question. */
 export function lessonsFor(q: Ask): WordLesson[] {
@@ -92,9 +119,14 @@ export function lessonsFor(q: Ask): WordLesson[] {
   // Made from the question itself: it only has to be there, not to be different from it.
   if (kind === "clue") return [clueLesson(q)].filter((l) => l !== null);
   const band = q.grade <= 3 ? "1-3" : "4-7";
-  return (q.language === "af" ? LESSONS_AF : LESSONS_EN).filter(
-    (l) => l.kind === kind && l.band === band && (l.when?.(q) ?? true) && !givesAway(l, q, kind),
-  );
+  return (q.language === "af" ? LESSONS_AF : LESSONS_EN)
+    .filter((l) => l.kind === kind && l.band === band && (l.when?.(q) ?? true))
+    .flatMap((l) => {
+      if (!givesAway(l, q, kind) && !(l.another && ownExperiment(q, kind))) return [l];
+      // Only the second way shows this child's answer: the first is still good help.
+      const first = { ...l, another: undefined };
+      return l.another && !givesAway(first, q, kind) ? [first] : [];
+    });
 }
 
 export function wordLesson(q: Ask, rng: Rng): WordLesson | null {

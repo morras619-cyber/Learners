@@ -2374,7 +2374,7 @@ The gap is shown as `___`.
 
 |                             | Afrikaans                                                                                                                           |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Question                    | Die Dlaminis het 'n ___ huis gekoop.                                                                                                |
+| Question                    | Die Dlamini's het 'n ___ huis gekoop.                                                                                               |
 | Option a ✔                  | nuwe                                                                                                                                |
 | Option b                    | nuut                                                                                                                                |
 | Answer                      | nuwe                                                                                                                                |
@@ -2611,7 +2611,7 @@ The gap is shown as `___`.
 | Option a ✔                        | 'n Klein plig kan 'n groot verskil maak                                                |
 | Option b                          | Kewers is lekker                                                                       |
 | Option c                          | Arende is gevaarlik                                                                    |
-| Option d                          | Ouma's is altyd reg                                                                    |
+| Option d                          | Oumas is altyd reg                                                                     |
 | Answer                            | 'n Klein plig kan 'n groot verskil maak                                                |
 | Hint                              | Lees die laaste reël.                                                                  |
 | Why (after answering)             | Die sedeles is: 'n klein plig kan 'n groot verskil maak. Mosa se wag hou almal veilig. |

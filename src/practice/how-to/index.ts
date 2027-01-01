@@ -11,6 +11,11 @@
  *
  * CAPS pages in the lesson files are pages of the PDF file (the printed number is 4 or 5 lower).
  */
+import { howToGrowing } from "./growing-patterns";
+import { howToPieChart } from "./pie-charts";
+import { howToScale } from "./scale-factor";
+import { howToCalendar } from "./days-months";
+import { howToShapeName } from "./shape-names";
 import { withSums } from "./under";
 import type { DoStep } from "./act";
 import { showsAnswer } from "./own-answer";
@@ -32,7 +37,7 @@ import { howToCount, howToPosition, howToShapePattern } from "./counting";
 import { howToCirclePart, howToCountSides, howToSymmetry } from "./flat-shapes";
 import { howToNameFraction, howToShareEqually } from "./parts-of-a-whole";
 import { howToNameSolid, howToSolidParts } from "./solids";
-import type { HowTo, Setting } from "./kit";
+import { numbersIn, type HowTo, type Setting } from "./kit";
 import { howToHundredths } from "./hundredths";
 import { howToMoves } from "./moves";
 import { howToPowers } from "./powers";
@@ -55,6 +60,14 @@ import { howToAddZero, howToLaws } from "./laws";
 import { howToUnitComma } from "./unit-comma";
 import { howToMoreMeasure } from "./measures";
 import { howToFlow } from "./flow";
+import { howToInterest, howToRates } from "./rates";
+import { howToExponents, howToMixedPowers, howToSubstitute } from "./algebra";
+import { howToFactorOf, howToMultipleOf } from "./factors";
+import { howToAfterComma } from "./after-comma";
+import { howToPrimeComposite } from "./primes";
+import { howToSimplest } from "./simplest";
+import { howToTimeUnits } from "./time-units";
+import { howToTriangleType } from "./triangles";
 import { asHard, LESSONS } from "../why/like";
 import { deciding } from "./exchange";
 import { howToMultiply } from "./multiply";
@@ -77,6 +90,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "number-neighbours": howToNeighbours,
   "add-subtract-within": howToAddSubtract,
   "add-subtract-fractions": howToFractions,
+  "add-fractions": howToFractions,
   "word-problem": howToStory,
   "compare-symbol": howToCompare,
   "missing-number": howToMissing,
@@ -151,6 +165,26 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "data-summary": howToSummary,
   volume: howToVolume,
   "surface-area": howToSurface,
+  "ratio-rate": howToRates,
+  "simple-interest": howToInterest,
+  exponents: howToExponents,
+  "powers-mixed": howToMixedPowers,
+  substitute: howToSubstitute,
+  "multiple-of": howToMultipleOf,
+  "factor-of": howToFactorOf,
+  // The thirteenth set: what Grades 3 to 7 still had only a worked example for.
+  "time-units": howToTimeUnits,
+  "missing-addend": howToMissing,
+  "prime-composite": howToPrimeComposite,
+  "triangle-type": howToTriangleType,
+  "simplify-fraction": howToSimplest,
+  "decimal-place-value": howToAfterComma,
+  // The fourteenth set: shapes, patterns that grow, pie charts, scale factors, days and months.
+  "name-shape": howToShapeName,
+  "geometric-pattern": howToGrowing,
+  "pie-chart": howToPieChart,
+  enlargement: howToScale,
+  calendar: howToCalendar,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
@@ -158,7 +192,15 @@ export const HOW_TO_KINDS = Object.keys(DRAFTS);
  * The answer is one of three signs or words that every child sees. These lessons always say it both
  * ways ("7 is more than 4. 4 is less than 7."), so the example does not point at the child's answer.
  */
-export const SAYS_BOTH_WAYS = ["compare-symbol", "odd-even", "angle-type", "name-lines"];
+export const SAYS_BOTH_WAYS = [
+  "compare-symbol",
+  "odd-even",
+  "angle-type",
+  "name-lines",
+  "prime-composite",
+  "triangle-type",
+  "name-shape",
+];
 
 const calm = (steps: DoStep[]): DoStep[] =>
   steps.map((s, i) => ({ ...s, mood: i === steps.length - 1 ? "happy" : "thinking" }));
@@ -185,6 +227,8 @@ const COUNTS_PAST = ["count-on", "place-value", "tally", "convert-units", "round
  */
 export const mayPass = (templateKey: string, own: Pick<Setting["own"], "prompt" | "answer">) =>
   COUNTS_PAST.includes(templateKey) ||
+  // "How many days are in 1 week?" asks for the fact itself.
+  (templateKey === "time-units" && numbersIn(own.prompt)[0] === 1) ||
   (Number(own.answer) <= 10 &&
     (own.prompt.includes("∛") ||
       (templateKey === "word-problem" &&

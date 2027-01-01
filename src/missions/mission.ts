@@ -31,7 +31,8 @@ import { getConfig } from "@/lib/config";
 import { getChild } from "@/lib/learners";
 import { activeDayKind, isHoliday, type DayKindOf } from "@/lib/day-kind";
 import { planFor } from "@/lib/study";
-import { dueForMemory, startMemory } from "@/practice/activities";
+import { dueForMemory } from "@/practice/activities";
+import { startMemoryCheck } from "@/practice/remember-help";
 import { startPractice, type RoundSize } from "@/practice/session";
 import { XP_MISSION_BONUS, awardXp } from "@/practice/xp";
 import {
@@ -185,12 +186,15 @@ export async function missionFacts(
       title: d.test.title,
       testDay: d.test.day,
       kind: d.kind,
-      topics: d.topics.map((t) => ({
-        id: t.id,
-        subjectCode: d.test.subject.code,
-        title: t.title,
-        practise: t.practise,
-      })),
+      // A book to read is no topic of the app: My Calendar has it.
+      topics: d.topics
+        .filter((t) => !t.work)
+        .map((t) => ({
+          id: t.id,
+          subjectCode: d.test.subject.code,
+          title: t.title,
+          practise: t.practise,
+        })),
     }));
   const testSubjects = [
     ...new Set(
@@ -732,7 +736,7 @@ export async function startStep(
   // Stage 34: Remember on a topic last practised a week or more ago is a memory challenge.
   const memory =
     step.kind === "remember" && (await dueForMemory(db, learner.id, step.topic.id, now))
-      ? await startMemory(
+      ? await startMemoryCheck(
           db,
           learner,
           { topicId: step.topic.id, size },

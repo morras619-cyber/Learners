@@ -37,7 +37,6 @@
         "points": ["Skryf “hidrosfeer”"],
         "accept": ["hidrosfeer"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -81,7 +80,6 @@
         "points": ["Skryf “respirasie”"],
         "accept": ["respirasie"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -139,7 +137,6 @@
         "points": ["Skryf “gewerweldes”"],
         "accept": ["gewerweldes", "gewerwelde", "werweldiere", "werweldier"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -197,7 +194,6 @@
         "points": ["Skryf “weekdiere” (Mollusca)"],
         "accept": ["weekdiere", "weekdier", "mollusca"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -297,7 +293,6 @@
         "points": ["Skryf “bestuiwing”"],
         "accept": ["bestuiwing"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -358,7 +353,6 @@
         "points": ["Skryf “bevrugting”"],
         "accept": ["bevrugting"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -394,7 +388,6 @@
         "points": ["Skryf “variasie”"],
         "accept": ["variasie"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -471,7 +464,6 @@
         "points": ["Skryf “Fe” (hoofletter F, klein e)"],
         "accept": ["Fe"]
       },
-      "closed": true,
       "caseMatters": true,
       "spellingCounts": false
     },
@@ -582,7 +574,6 @@
         "points": ["Skryf “distillasie”"],
         "accept": ["distillasie", "distilleer"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -754,7 +745,6 @@
         "points": ["Skryf “kinetiese”"],
         "accept": ["kinetiese", "kineties"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -1010,7 +1000,6 @@
         "points": ["Skryf “swaartekrag”"],
         "accept": ["swaartekrag", "gravitasie"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {

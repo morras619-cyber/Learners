@@ -119,7 +119,7 @@ type Kid = {
   id: string;
   topicId: string;
   skillId: string;
-  met: Met & { last: number };
+  met: Met;
   /** The explanations of the skill, in the order the phone gave them. */
   taught: { day: number; explanation: 1 | 2 }[];
   /** Every answer, as the child gave it: the truth the parent's pages are held against. */
@@ -140,7 +140,7 @@ const kid = (k: Pick<Kid, "name" | "grade" | "language" | "pin" | "skill" | "kno
   id: "",
   topicId: "",
   skillId: "",
-  met: { read: new Set(), helped: false, lost: false, last: 0 },
+  met: { read: new Set(), helped: false, lost: false },
   taught: [],
   answered: [],
   offered: [],
@@ -167,14 +167,12 @@ const Pieter = kid({
   ...{ name: "Pieter", grade: 6, language: "af", pin: "9753", skill: "DEC6-COMPARE" },
   knows: (m) => m.helped,
 });
-/** Understands at once, forgets it after days without it, and learns it again. */
+/** Understands at once, has forgotten it at the first memory check, and learns it again. */
 const Naledi = kid({
   ...{ name: "Naledi", grade: 7, language: "en", pin: "7531", skill: "FUN7-RULE" },
   knows: (m) => m.read.size > 0 && !m.lost,
 });
 const KIDS = [Thabo, Anika, Lwazi, Pieter, Naledi];
-/** Naledi forgets once, after this many days without the skill. */
-const FORGETS_AFTER = 4;
 
 // ─── The phone ───
 
@@ -279,10 +277,7 @@ const skillCodes = new Map<string, string>();
 function decides(k: Kid, skill: string, helped: boolean, where: string) {
   let right = true;
   if (skill === k.skill) {
-    const away = k.met.last ? today - k.met.last : 0;
-    if (k === Naledi && k.met.read.size > 0 && k.taught.length === 1 && away >= FORGETS_AFTER)
-      k.met.lost = true;
-    k.met.last = today;
+    if (k === Naledi && where === "memory" && k.taught.length === 1) k.met.lost = true;
     right = k.knows({ ...k.met, helped });
   }
   k.answered.push({ day: today, where, skill, helped, right });
@@ -310,7 +305,6 @@ async function sitting(k: Kid, sessionId: string, door: typeof CHECKUP | typeof 
         k.taught.push({ day: today, explanation: v.lessonExplanation });
         k.met.read.add(v.lessonExplanation);
         k.met.lost = false;
-        k.met.last = today;
       }
       // Questions wait until it is read.
       const early = { index: v.index, answer: "1" };
@@ -446,8 +440,9 @@ async function afternoon(k: Kid) {
 
 const FORBIDDEN =
   /\d ?%|per ?cent|persent|master|bemeester|diagnos|struggl|sukkel|lazy|\blui\b|behind|agter|fail|undefined|\bNaN\b/i;
-/** Two Grade 6 topics have the word in their own name. */
-const TOPIC_NAMES = /Fractions and percentages|Breuke en persentasies/g;
+/** Two Grade 6 topics, and two parts of a topic (part-names.ts), have the word in their own name. */
+const TOPIC_NAMES =
+  /Fractions(, decimals)? and percentages|Breuke(, desimale)? en persentasies|Percentages of an amount|Persentasies van 'n bedrag/g;
 /** "Can do it without help", in the parent area's own words. The "not yet" sentences differ. */
 const CLAIMS_ALONE =
   /can do this without help|did (this|it) without help|used this without help|still do it without help|questions right alone|kan dit sonder hulp doen|(het|kon) .{0,40}(dit|steeds) (ook )?sonder hulp (gedoen|gebruik|doen)/;
@@ -717,9 +712,12 @@ beforeAll(async () => {
     if (day % 7 === 6 || day % 7 === 0) continue;
     at15(day);
     vi.spyOn(Math, "random").mockImplementation(seededRng(1000 + day));
-    await afternoon(Lwazi);
+    for (const [i, k] of [Lwazi, Pieter].entries()) {
+      at15(day, i * 30);
+      await afternoon(k);
+    }
   }
-  await parentReads(Lwazi);
+  for (const k of [Lwazi, Pieter]) await parentReads(k);
 }, 600_000);
 afterAll(async () => {
   vi.useRealTimers();
@@ -737,9 +735,9 @@ const askedOn = (k: Kid) => k.ends.filter((e) => e.finished === "grown-up").map(
 /** Every answer on the child's own hard skill. */
 const onSkill = (k: Kid, where?: string) =>
   k.answered.filter((a) => a.skill === k.skill && (!where || a.where === where));
-/** Lwazi's lessons are read once the grown-up was asked the second time. */
+/** These two children's lessons are read once the grown-up was asked the second time. */
 const lessonsOf = (k: Kid, language: "en" | "af") =>
-  readOn(k, k === Lwazi ? RESTED_UNTIL : LAST_DAY)[language].lessons.lessons;
+  readOn(k, k === Lwazi || k === Pieter ? RESTED_UNTIL : LAST_DAY)[language].lessons.lessons;
 const told = (k: Kid, language: "en" | "af" = "en"): string[] =>
   lessonsOf(k, language).flatMap((l: Reply) => l.timeline.map((t: Reply) => t.text));
 
@@ -812,7 +810,9 @@ describe("Anika, Grade 4, in Afrikaans: needs the second explanation", () => {
     for (const d of planned) expect(d.day < dateOf(24)).toBe(true);
     // And her home then invites her to practise for it, up to the day itself.
     const practised = Anika.offered.filter((o) => o.kind === "topic");
-    const before = practised.filter((o) => o.day <= 24);
+    // (Recorded on day 15. In her first days she also practises other topics, just after their
+    // first check-up: #143.)
+    const before = practised.filter((o) => o.day > 15 && o.day <= 24);
     expect(before.length).toBeGreaterThan(0);
     for (const o of before) expect(o.topicId, `day ${o.day}`).toBe(Anika.topicId);
     // After the test she is not sent back to a topic she has finished: her home goes on. Only a

@@ -6,8 +6,8 @@ import { getLearnerDb } from "@/db/learner-db";
 import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { invitationAtTap } from "@/lib/home-view";
-import { homeMessagesFor } from "@/i18n/home";
-import { studySteps } from "@/learning/planner/home";
+import { tickedParts } from "@/exams/test-parts";
+import { cardKey, startStudyRound, studyStepsFor } from "@/learning/planner/study-round";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { openActivity } from "./open-activity";
 
@@ -30,9 +30,10 @@ export async function openInvitationAction(shownTopicId: string) {
 
 /**
  * A topic of today's study session (#176): opens what the planner has for that topic NOW, asked
- * again at the tap, or else the topic's own page.
+ * again at the tap, or else the topic's own page. `forTest`: the child's own test of which only some
+ * parts of this topic are asked; then the round stays inside those.
  */
-export async function openStudyTopicAction(shownTopicId: string) {
+export async function openStudyTopicAction(shownTopicId: string, forTest?: unknown) {
   const { learner, deviceId } = await requireChild();
   const { intelligentHome, allowDraftContent } = getConfig();
   const shown = z.uuid().safeParse(shownTopicId);
@@ -40,15 +41,18 @@ export async function openStudyTopicAction(shownTopicId: string) {
   const db = getLearnerDb();
   const topic = await topicForLearner(db, shown.data, learnerOptions(learner, allowDraftContent));
   if (!topic) redirect("/kids/calendar");
-  const steps = await studySteps(
-    db,
-    deviceId,
-    learner,
-    [{ id: topic.id, subjectCode: topic.subject.code }],
-    homeMessagesFor(learner.language),
-    { allowDraftContent },
-  );
-  const activity = steps.get(topic.id)?.activity;
+  const eventId = z.uuid().safeParse(forTest).data;
+  const parts = eventId && (await tickedParts(db, learner.id, eventId)).get(topic.id);
+  const on = [{ id: topic.id, eventId, subjectCode: topic.subject.code, ...(parts && { parts }) }];
+  const steps = await studyStepsFor(db, deviceId, learner, on, { allowDraftContent });
+  const activity = steps.get(cardKey(topic.id, eventId))?.activity;
+  // Only some parts are in the test: a round on those. The Brain's own step is here only when it is
+  // about nothing else, and opens as it is.
+  if (eventId && parts && !activity?.source.startsWith("brain:")) {
+    const on = { topicId: topic.id, eventId };
+    const id = await startStudyRound(db, deviceId, learner, on, { allowDraftContent });
+    redirect(id ? `/kids/practice/${id}` : "/kids/calendar#study");
+  }
   if (!activity) redirect(`/kids/topics/${topic.id}`);
   return openActivity(learner, activity);
 }

@@ -252,6 +252,40 @@ export const parentEn = {
     suggestionHow:
       'From the school plan: the topics of the term the class is busy with, up to the topic marked "in class now". The school decides what is in the test, so check the class notice first.',
     tickThese: "Tick these, then check them",
+    /** #176, steps 5 and 6: what is really in the test. */
+    sure: (kind: "test" | "exam") => `Do you know what is in the ${kind}?`,
+    scopes: {
+      confirmed: "Yes, from the school's notice",
+      partly: "Only partly",
+      unknown: "Not yet",
+    },
+    notAnswered: "Choose",
+    unknownPlan:
+      "Until you know, the plan has general revision of the class work, as soon as you mark what the class is busy with. It may not be what the school asks.",
+    parts: "Only some parts of this topic?",
+    partsHint: "Tick only what is in the test. Nothing ticked means the whole topic.",
+    partsTicked: (n: number) => `${s(n, "part", "parts")} chosen`,
+    partsFailed: "The parts could not be opened. Please try again.",
+    works: "Is there a book, story, play or poem in it?",
+    worksHint:
+      "Only its name, and which part. Leave out names of people and schools. Wraggies does not have the book: your child reads on in their own copy, and practises reading and understanding in general.",
+    work: (n: number) => `Book, story, play or poem ${n}`,
+    workKinds: {
+      novel: "Book (novel)",
+      short_story: "Short story",
+      drama: "Play",
+      folktale: "Folktale",
+      poem: "Poem",
+      other: "Something else to read",
+    },
+    workKind: "What kind?",
+    workTitle: "Name",
+    workRange: "Which part?",
+    workRanges: { all: "All of it", chapters: "Chapters", pages: "Pages" },
+    workFrom: "From",
+    workTo: "To",
+    addWork: "Add a book, story, play or poem",
+    removeWork: "Take this one away",
   },
   /** Messages the server sends back in English, by their English words (none in English). */
   /** The titles of pages whose other words are in their own files next to this one. */
@@ -275,6 +309,20 @@ export const parentEn = {
     } satisfies Record<Readiness, string> as Record<Readiness, string>,
     isToday: (n: string, kind: "test" | "exam") => `${n}: the ${kind} is today`,
     readyFor: (n: string, when: string) => `${n}: ready for ${when}?`,
+    /** How sure the parent is of what the test covers (#176). Not answered: nothing extra. */
+    scopes: {
+      confirmed: "You said this is what the school asks.",
+      partly: "You know only part of what is in this test. Nothing here is about the rest.",
+      unknown:
+        "It is not known yet what is in this test, so we cannot say how ready your child is. Tick the topics as soon as you know them.",
+    },
+    /** A prescribed work: what we do, what we cannot see, and one thing to ask. */
+    works: (names: string) =>
+      `${names}: your child reads this in their own copy. Wraggies does not have it and cannot check it. Ask tonight: what is this part about, and how do you know?`,
+    planned: (n: number, when: string) =>
+      n === 0
+        ? "No study session is planned for it yet."
+        : `${s(n, "study session is", "study sessions are")} planned before ${when}.`,
     noTopics: "No topics ticked for this test yet.",
     /** The short answer (exams/ready-brief.ts). */
     brief: {
@@ -288,6 +336,7 @@ export const parentEn = {
         "This is only about the topics ticked for this test, and what was practised here. The school's paper may ask other things too.",
     },
     book: "Revise from the school book",
+    onlyParts: "Only the parts you ticked",
     count: (ready: number, of: number) =>
       `${ready} of ${of} ${of === 1 ? "topic" : "topics"} ready`,
     check: "Where are we? check",
@@ -342,10 +391,12 @@ export const parentEn = {
     kind: {
       study: "Study",
       review: "Go over all the topics, or try a practice test",
+      /** Only something to read: there is no practice test about it. */
+      read_again: "Read it through once more",
       test_day: "Test day: a short warm-up at most",
       next_paper: "Only if wanted: 10 minutes at most for this paper, after the one written today",
     },
-    shared: "Two papers share this day: one short round each.",
+    shared: "Two papers share this day: something short for each.",
     noRoom: (x: string) =>
       `No session fits before this test for: ${x}. Add a study day below, or go over it together.`,
     intro: (n: string) =>
@@ -358,6 +409,11 @@ export const parentEn = {
       "The topics chosen for this test are no longer in the app. Open the test in the calendar to choose its topics again.",
     noDays: "No study days are left before this test. Add an extra day below if you like.",
     book: " (revise from the school book: no practice in the app yet)",
+    reads: " (read in their own copy)",
+    onlyParts: " (only the parts you ticked)",
+    general: " (general revision, not from the test)",
+    unknown: (planned: boolean) =>
+      `It is not known yet what is in this test. ${planned ? "Until you tick the topics, this is general revision of the class work." : "Mark what the class is busy with now, and general revision of it is planned here."}`,
     hard: " · extra time: found hard",
     skip: "Skip this day",
     change: "Change the days",
@@ -426,6 +482,7 @@ export const parentEn = {
     onPaper: "The school test also has parts done on paper:",
     noQuestions:
       "These ticked topics have no questions in the app yet (revise from the school book):",
+    partsNotAsked: "Ticked parts that this practice test did not ask:",
     every: "Every answer",
     answer: (n: string) => `${n}'s answer:`,
     right: "right",

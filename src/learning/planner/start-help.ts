@@ -10,7 +10,7 @@ import { getChild } from "@/lib/learners";
 import { startHelpRound } from "@/practice/help-round";
 import { startWithLesson } from "@/practice/lesson-first";
 import type { RoundSize } from "@/practice/session";
-import { hardObjectives } from "./difficulty";
+import { hardParts } from "./difficulty";
 import { parentOf, topicHelp } from "./home";
 import { challengeRests } from "./practice-rests";
 
@@ -21,9 +21,15 @@ export async function startLessonRound(
   deviceId: string,
   child: Child,
   topicId: string,
-  opts: { allowDraftContent: boolean; now?: Date; size?: RoundSize },
+  opts: {
+    allowDraftContent: boolean;
+    now?: Date;
+    size?: RoundSize;
+    /** The parts a test asks (study-round.ts): never goes on with a round that asks others. */
+    only?: readonly string[];
+  },
 ): Promise<string | null> {
-  const { size, ...rest } = opts;
+  const { size, only, ...rest } = opts;
   const now = opts.now ?? new Date();
   // As on the page (rested-opts.ts): rests count where the intelligent homepage is on.
   const rests: { resting?: ReadonlySet<string>; heldObjectives?: ReadonlySet<string> } = getConfig()
@@ -34,8 +40,14 @@ export async function startLessonRound(
   const parentId = help?.way && (await parentOf(db, deviceId));
   if (help?.way && parentId) {
     const own = await getChild(db, parentId, child.id);
-    const hard = await hardObjectives(db, own, topicId, { ...rest, now });
-    const id = await startHelpRound(db, child, topicId, help.way, hard, { ...rest, ...rests, now });
+    const { objectives, missed } = await hardParts(db, own, topicId, { ...rest, now });
+    const id = await startHelpRound(db, child, topicId, help.way, objectives, {
+      ...rest,
+      ...rests,
+      missed,
+      only,
+      now,
+    });
     if (id) return id;
   }
   if (rests.resting?.has(topicId)) return null;

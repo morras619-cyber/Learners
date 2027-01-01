@@ -8,6 +8,15 @@
  * can be chosen that fits it and does not show the child's own answer.
  */
 import type { Ask } from "./kinds";
+import { GRAMMAR_KINDS, grammarAsk, grammarGap } from "./kinds-grammar";
+import { COMPREHENSION_KINDS, comprehensionAsk } from "./kinds-comprehension";
+import { GAP_KINDS, gapAsk } from "./kinds-gaps";
+import { TERM_KINDS, termAsk } from "./kinds-terms";
+import { SCAN_KINDS } from "./kinds-scan";
+import { TEXT_KINDS } from "./kinds-texts";
+import { USAGE_KINDS, usageAsk, usageGap } from "./kinds-usage";
+import { YOUNG_KINDS } from "./kinds-young";
+import { READING_KINDS, readingAsk } from "./kinds-reading";
 
 export const LANGUAGE_KINDS = [
   "figure",
@@ -36,6 +45,15 @@ export const LANGUAGE_KINDS = [
   "capitals",
   "quotes",
   "negative",
+  ...GRAMMAR_KINDS,
+  ...READING_KINDS,
+  ...COMPREHENSION_KINDS,
+  ...GAP_KINDS,
+  ...TERM_KINDS,
+  ...SCAN_KINDS,
+  ...TEXT_KINDS,
+  ...YOUNG_KINDS,
+  ...USAGE_KINDS,
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };
@@ -192,7 +210,7 @@ function byTerm(q: Ask): LanguageAsk | null {
     return { kind: "image", ask: "finish" };
 
   // ---- figures of speech
-  if (one(q) && FIGURES.test(right) && o.filter((x) => FIGURES.test(x)).length >= 2)
+  if (one(q) && FIGURES.test(right) && o.length >= 3)
     return { kind: "figure", ask: `name ${figureName(FIGURES.exec(right)![1])}` };
   if (q.format === "match" && all(targets, FIGURES)) return { kind: "figure", ask: "name" };
   const fig = FIGURE_IN.exec(bare.replace(/trappe? van vergelyking/g, ""))?.[1];
@@ -238,9 +256,12 @@ function byTerm(q: Ask): LanguageAsk | null {
   if (!/\b(prefix|suffix|voorvoegsel|agtervoegsel|oxymoron|oksimoron)\b/.test(bare)) {
     if (/\b(phrase|frase)\b/.test(bare) || quoted.filter((x) => /\s/.test(x)).length > 1)
       return null;
-    // "possible, impossible, unpossible": the form is the task, not the meaning.
+    // "possible, impossible, unpossible": the form is the task, not the meaning. Whole sentences
+    // often begin alike ("Sipho eet nie vis", "Sipho eet nie vis nie"): that says nothing.
     const like = (x: string) => x.replace(/^(im|un|on|dis|non)/, "").slice(0, 5);
-    if (o.length >= 3 && o.filter((x) => like(x) === like(o[0])).length >= 3) return null;
+    const oneWord = o.every((x) => !/\s/.test(x));
+    if (oneWord && o.length >= 3 && o.filter((x) => like(x) === like(o[0])).length >= 3)
+      return null;
     if (
       /\b(synonyms?|sinonie(m|me)|same meaning|means the same|dieselfde betekenis|amper dieselfde)\b/.test(
         bare,
@@ -430,7 +451,13 @@ function byTerm(q: Ask): LanguageAsk | null {
 /** The concept and which side of it is asked, or null when the question does not settle it. */
 export function languageAsk(q: Ask): LanguageAsk | null {
   if (q.grade < 4 || q.options.some((x) => x.length > 160)) return null;
-  return q.format === "word_bank" ? gapWords(q) : byTerm(q);
+  if (q.format === "word_bank") return gapWords(q) ?? grammarGap(q) ?? gapAsk(q) ?? usageGap(q);
+  const known = byTerm(q) ?? grammarAsk(q, parts(q.prompt).bare);
+  if (known) return known;
+  const skill = readingAsk(q) ?? comprehensionAsk(q);
+  if (skill) return { kind: skill, ask: "text" };
+  const { bare } = parts(q.prompt);
+  return termAsk(q, bare) ?? usageAsk(q, bare);
 }
 export const languageKind = (q: Ask): LanguageKind | null => languageAsk(q)?.kind ?? null;
 /** For `when` in a lesson. */

@@ -72,8 +72,8 @@ async function Tests({
               >
                 <span className="font-bold">
                   {test.kind === "check" ? t.quick : ""}
-                  {test.examTerm !== null
-                    ? practiceExamMessagesFor(language).name(test.examTerm)
+                  {test.exam
+                    ? practiceExamMessagesFor(language).name(test.exam)
                     : (test.calendarEvent?.title ?? test.subject.name)}{" "}
                   · {formatDay(test.startedAt, new Date(), language)} {formatTime(test.startedAt)}
                 </span>

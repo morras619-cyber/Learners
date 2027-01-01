@@ -1030,9 +1030,10 @@ const agree: WordLesson[] = [
         "My brothers ___ the goats.",
       ),
       tell(
-        "Often there is only one s: on the word for the people, or on the verb.",
+        "Often there is only one s: on the people or on the verb. 'Children' means 'they' too, without an s.",
         "My brother feed[s].",
         "My brother[s] feed.",
+        "The children feed.",
       ),
       tell("Now you. Is it he, she, it or they? Say your sentence with that little word."),
     ],
@@ -1380,7 +1381,7 @@ const joiningBut: WordLesson = {
       card("a surprise", false, "No tap, so other water. That is just what you expect."),
     ]),
     tryOut(
-      "Which word shows that? Try them all.",
+      "Which word shows that?",
       [
         card("so", true, "'So' brings the result: this happened, and then that had to follow."),
         card("because", false, "Now the river broke the tap! 'Because' brings the reason."),
@@ -1409,27 +1410,23 @@ const passive: WordLesson[] = [
         card("the mealies", true, "They get eaten. In the passive voice you start with them."),
         card("the goat", false, "The goat does the eating. In the active voice it comes first."),
       ]),
-      keep(
-        "The goat [ate] the mealies.",
-        "Start with the mealies. Which one tells the same story?",
-        [
-          card(
-            "The mealies were eaten by the goat.",
-            true,
-            "The goat still eats, and it is still over. 'By' shows who did it.",
-          ),
-          card(
-            "The mealies ate the goat.",
-            false,
-            "The words changed places. Now the mealies do the eating!",
-          ),
-          card(
-            "The mealies are eaten by the goat.",
-            false,
-            "Nearly. But 'ate' is over, and 'are eaten' is now. The time must stay.",
-          ),
-        ],
-      ),
+      tryOut("Start with the mealies. Which one tells the same story?", [
+        card(
+          "The mealies were eaten by the goat.",
+          true,
+          "The goat still eats, and it is still over. 'By' shows who did it.",
+        ),
+        card(
+          "The mealies ate the goat.",
+          false,
+          "The words changed places. Now the mealies do the eating!",
+        ),
+        card(
+          "The mealies are eaten by the goat.",
+          false,
+          "Nearly. But 'ate' is over, and 'are eaten' is now. The time must stay.",
+        ),
+      ]),
       tell(
         "So three things must be right.",
         "What it happens to [comes first]",
@@ -1454,23 +1451,19 @@ const passive: WordLesson[] = [
         ),
         card("the mealies", false, "They stand first here, but they only get eaten."),
       ]),
-      keep(
-        "The mealies were eaten [by the goat].",
-        "Start with the goat. Which one tells the same story?",
-        [
-          card(
-            "The goat ate the mealies.",
-            true,
-            "The goat still eats, and it is still over. No 'by' any more.",
-          ),
-          card("The goat was eaten.", false, "Now somebody eats the goat! Check who does it."),
-          card(
-            "The goat eats the mealies.",
-            false,
-            "Nearly. But 'were eaten' is over, and 'eats' is now.",
-          ),
-        ],
-      ),
+      tryOut("Start with the goat. Which one tells the same story?", [
+        card(
+          "The goat ate the mealies.",
+          true,
+          "The goat still eats, and it is still over. No 'by' any more.",
+        ),
+        card("The goat was eaten.", false, "Now somebody eats the goat! Check who does it."),
+        card(
+          "The goat eats the mealies.",
+          false,
+          "Nearly. But 'were eaten' is over, and 'eats' is now.",
+        ),
+      ]),
       tell("Now you. Look after 'by'. Put that first, and keep the time the same."),
     ],
   },

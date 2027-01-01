@@ -34,7 +34,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “equator”                                                                            | 1. Skryf “ewenaar”                                                                    |
 | Accepted typed answers | equator                                                                                        | ewenaar                                                                               |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ### SSG-G6-T1-01-03-W2: Typed short answer (app marks accepted answers, the rest goes to the parent), 1 mark
 
@@ -234,7 +234,7 @@ Rules: spelling slips go to the parent.
 | Marking points         | 1. Writes “deforestation”                                    | 1. Skryf “ontbossing”                             |
 | Accepted typed answers | deforestation                                                | ontbossing                                        |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ### SSG-G6-T3-01-05-W2: Written answer, typed (the parent marks it with the memo), 3 marks
 

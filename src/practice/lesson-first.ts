@@ -31,6 +31,12 @@ type Opts = {
   like?: string;
   /** A question explained before (help-round.ts): its kind goes first, where it may be asked. */
   explained?: string;
+  /**
+   * Questions this child had wrong lately, newest first (planner/difficulty.ts, `hardParts`). Their
+   * kinds go first, the kind that went wrong most often before the others. It only chooses between
+   * lessons on work that is hard already; it says nothing about the child.
+   */
+  missed?: readonly string[];
   rng?: Rng;
   now?: Date;
   /** The planner's help round (help-round.ts): only questions that suit its way may come first. */
@@ -39,6 +45,32 @@ type Opts = {
   examples?: boolean;
 };
 
+/** The kind of question this is: what its lesson is about. Null: no lesson knows it. */
+export function kindOf(q: PracticeQuestion, subject: string, learner: Learner) {
+  if (q.templateKey) return q.templateKey;
+  const { authoredKey } = q;
+  const item = tapVariant(authoredKey!, q.content, toLanguage(learner.language), () => 0.5);
+  return lessonKindOf({ authoredKey, ...item }, subject, learner.gradeNumber);
+}
+
+/** The kinds of these questions (newest first), the one missed most often first. */
+export function kindsMissed(
+  missed: readonly string[],
+  among: readonly PracticeQuestion[],
+  subject: string,
+  learner: Learner,
+): string[] {
+  const byId = new Map(among.map((q) => [q.id, q]));
+  const times = new Map<string, number>();
+  for (const id of missed) {
+    const q = byId.get(id);
+    const kind = q && kindOf(q, subject, learner);
+    if (kind) times.set(kind, (times.get(kind) ?? 0) + 1);
+  }
+  // A stable sort: as often wrong, then the one that went wrong last.
+  return [...times].sort(([, a], [, b]) => b - a).map(([kind]) => kind);
+}
+
 /** Does a lesson exist for this question? The lessons are drafts: none where drafts are off. */
 function teaches(q: PracticeQuestion, subject: string, learner: Learner, rng: Rng) {
   if (q.templateKey) return HOW_TO_KINDS.includes(q.templateKey);
@@ -46,7 +78,7 @@ function teaches(q: PracticeQuestion, subject: string, learner: Learner, rng: Rn
   return hasWordLesson({ authoredKey: q.authoredKey, tap, mark }, subject, learner.gradeNumber);
 }
 
-/** The questions a round may ask today, and the first of them (in this order) with a lesson. */
+/** The questions a round may ask today, and the first of them has a lesson. */
 async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts: Opts) {
   const rng = opts.rng ?? Math.random;
   if (!opts.allowDraftContent) return null;
@@ -73,15 +105,7 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
     ...questions.filter((q) => needs.has(q.objectiveId)),
     ...questions.filter((q) => !needs.has(q.objectiveId)),
   ];
-  const kind = (q: PracticeQuestion) => {
-    if (q.templateKey) return q.templateKey;
-    const item = tapVariant(q.authoredKey!, q.content, toLanguage(learner.language), rng);
-    return lessonKindOf(
-      { authoredKey: q.authoredKey, ...item },
-      topic.subject.code,
-      learner.gradeNumber,
-    );
-  };
+  const kind = (q: PracticeQuestion) => kindOf(q, topic.subject.code, learner);
   // The same setting of a sum gets new numbers; a hand-written one can only be asked again.
   const ofTheKind = (one: PracticeQuestion) => {
     const about = kind(one);
@@ -96,17 +120,30 @@ async function questionsAndFirst(db: Db, learner: Learner, topicId: string, opts
   if (opts.like && !like) return null;
   // It may rest today, or be no longer hard, while another question of its kind may be asked.
   const explained = opts.explained && found.find((q) => q.id === opts.explained);
+  const wrong = kindsMissed(opts.missed ?? [], found, topic.subject.code, learner);
   const candidates = like
     ? ofTheKind(like)
-    : explained
-      ? [...ofTheKind(explained), ...inTurn]
-      : inTurn;
+    : [
+        ...(explained ? ofTheKind(explained) : []),
+        ...wrong.flatMap((k) => inTurn.filter((q) => kind(q) === k)),
+        ...inTurn,
+      ];
   const first = candidates.find(
     (q) =>
       ((opts.examples && !!q.templateKey) || teaches(q, topic.subject.code, learner, rng)) &&
       (opts.suits?.(q) ?? true),
   );
-  return first ? { questions, first } : null;
+  if (!first) return null;
+  const others = questions.filter((q) => q !== first);
+  if (!opts.missed) return { questions: [first, ...others] };
+  // Straight after the lesson the child tries that kind alone, then another part, turn by turn. So
+  // whether the lesson helped is read from what it was about. A sum made by code gets new numbers
+  // every time, so one kind can come twice; a hand-written question is asked once.
+  const alike = ofTheKind(first).filter((q) => q !== first);
+  const same = !first.templateKey ? alike : alike.length > 0 ? [...alike, first] : [first, first];
+  const rest = others.filter((q) => !same.includes(q));
+  const turns = same.flatMap((q, i) => (rest[i] ? [q, rest[i]] : [q]));
+  return { questions: [first, ...turns, ...rest.slice(same.length)] };
 }
 
 const isId = (id: string) => /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
@@ -142,14 +179,12 @@ export async function startWithLesson(
 ): Promise<string | null> {
   const found = isId(topicId) ? await questionsAndFirst(db, learner, topicId, opts) : null;
   if (!found) return null;
-  const { questions, first } = found;
-  const id = await createSession(
-    db,
-    learner,
-    topicId,
-    [first, ...questions.filter((q) => q !== first)],
-    { ...opts, size: opts.size ?? SESSION_LENGTH, activity: "round", inOrder: true },
-  );
+  const id = await createSession(db, learner, topicId, found.questions, {
+    ...opts,
+    size: opts.size ?? SESSION_LENGTH,
+    activity: "round",
+    inOrder: true,
+  });
   if (!id) return null;
   const { plan } = await db.practiceSession.findFirstOrThrow({
     where: { id, learnerProfileId: learner.id },

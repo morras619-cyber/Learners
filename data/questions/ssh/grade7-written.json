@@ -62,7 +62,6 @@
         "points": ["Skryf “karavaan”"],
         "accept": ["karavaan", "karavane", "kameelkaravaan"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -642,7 +641,6 @@
         "points": ["Skryf “Hugenote”"],
         "accept": ["Hugenote", "Hugenoot"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {
@@ -728,7 +726,6 @@
         "points": ["Skryf “Genadendal” (of Baviaanskloof)"],
         "accept": ["Genadendal", "Baviaanskloof"]
       },
-      "closed": true,
       "spellingCounts": false
     },
     {

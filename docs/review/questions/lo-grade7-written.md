@@ -133,7 +133,7 @@ Note: Stage 48: written answers for practice tests only (Grades 4-7). Drafted by
 | Marking points         | 1. Writes “Constitution”                        | 1. Skryf “Grondwet”                              |
 | Accepted typed answers | Constitution                                    | Grondwet                                         |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## LO-G7-T2-02-01
 

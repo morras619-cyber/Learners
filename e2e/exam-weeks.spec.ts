@@ -147,3 +147,110 @@ test("Exam week: five subjects on five days are all in the plan, within the day'
   await check(page, "the child's calendar before an exam week");
   await shot(page, "Exam week-calendar");
 });
+
+test("What a test really covers: parts of a topic, a book, and not known yet", async ({ page }) => {
+  test.setTimeout(180_000);
+  const { childId } = await family(page, "examscope", false);
+  const field = (label: string) =>
+    page.getByLabel(label, { exact: true }).filter({ visible: true });
+  const sure = () => field("Do you know what is in the test?");
+  const save = async () => {
+    await page.getByRole("button", { name: "Add to the calendar" }).click();
+    await expect(page.getByText("Added to the calendar.")).toBeVisible();
+  };
+
+  // Mathematics: one topic, and of it only one part.
+  await page.goto(`/account/calendar/add/${childId}`);
+  await field("Short name").fill("Maths test");
+  await field("Date").fill(saDay(3));
+  await field("Subject").selectOption({ label: "Mathematics" });
+  await expect(page.getByTestId("works").filter({ visible: true })).toHaveCount(0);
+  await sure().selectOption({ label: "Only partly" });
+  await page.getByText("Term 1", { exact: true }).filter({ visible: true }).click();
+  await page.locator('input[name="topicIds"]').filter({ visible: true }).first().check();
+  await page.getByText("Only some parts of this topic?").filter({ visible: true }).first().click();
+  const parts = page.locator("details ul input:not([name])").filter({ visible: true });
+  await parts.first().check();
+  await expect(page.getByText("1 part chosen")).toBeVisible();
+  await check(page, "the form with parts of a topic");
+  await shot(page, "scope-form-parts");
+  await save();
+
+  // English: a book, by its name and chapters only.
+  await page.goto(`/account/calendar/add/${childId}`);
+  await field("Short name").fill("English test");
+  await field("Date").fill(saDay(4));
+  await field("Subject").selectOption({ label: "English Home Language" });
+  await page.getByRole("button", { name: "Add a book, story, play or poem" }).click();
+  await field("Name").fill("A made-up book");
+  await field("Which part?").selectOption({ label: "Chapters" });
+  await field("From").fill("5");
+  await field("To").fill("3");
+  await sure().selectOption({ label: "Yes, from the school's notice" });
+  await page.getByRole("button", { name: "Add to the calendar" }).click();
+  await expect(
+    page.getByText("The last chapter or page must not be before the first."),
+  ).toBeVisible();
+  // Nothing typed is lost.
+  await expect(field("Name")).toHaveValue("A made-up book");
+  await field("From").fill("3");
+  await field("To").fill("5");
+  await check(page, "the form with a book");
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    const wide = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(wide, `fits ${width}px`).toBe(false);
+  }
+  await shot(page, "scope-form-book");
+  await save();
+
+  // Not known yet: no topic can be ticked beside it.
+  await page.goto(`/account/calendar/add/${childId}`);
+  await field("Short name").fill("Science test");
+  await field("Date").fill(saDay(6));
+  await field("Subject").selectOption({ label: "Natural Sciences and Technology" });
+  await sure().selectOption({ label: "Not yet" });
+  await expect(page.getByText("general revision of the class work")).toBeVisible();
+  await save();
+
+  // A change keeps what was ticked.
+  await page.goto("/account/calendar");
+  await page
+    .getByRole("link", { name: /Maths test/ })
+    .filter({ visible: true })
+    .first()
+    .click();
+  await expect(sure()).toHaveValue("partly");
+  await expect(page.getByText("1 part chosen")).toBeVisible();
+
+  await page.goto(`/account/calendar/plan/${childId}`);
+  await expect(page.getByText(/“A made-up book”, chapters 3 to 5/).first()).toBeVisible();
+  await expect(page.getByText(/only the parts you ticked/).first()).toBeVisible();
+  await check(page, "the plan with parts and a book");
+  await shot(page, "scope-plan");
+
+  // The parent's page of each test says what it is about, and claims nothing of the book.
+  for (const [name, says] of [
+    ["Maths test", "You know only part of what is in this test."],
+    ["English test", "Wraggies does not have it and cannot check it."],
+    ["Science test", "It is not known yet what is in this test"],
+  ]) {
+    await page.goto("/account/calendar");
+    const line = page.getByRole("listitem").filter({ hasText: name }).filter({ visible: true });
+    const href = await line.locator('a[href*="/calendar/event/"]').first().getAttribute("href");
+    await page.goto(`${href!.replace(/\/ready$/, "")}/ready`);
+    const main = page.getByRole("main").filter({ visible: true });
+    await expect(main).toContainText(says);
+    await expect(main).not.toContainText("0 of 0");
+    await expect(main).not.toContainText("%");
+    await check(page, `the page of the ${name}`);
+    await shot(page, `scope-ready-${name.split(" ")[0]}`);
+  }
+
+  const study = await childCalendar(page);
+  await expect(study).toBeVisible();
+  await check(page, "the child's calendar with a book");
+  await shot(page, "scope-child-calendar");
+});

@@ -975,27 +975,23 @@ const passive: WordLesson[] = [
         card("die mielies", true, "Hulle word gevreet. In die lydende vorm begin jy met hulle."),
         card("die bok", false, "Die bok doen dit. In die bedrywende vorm staan hy eerste."),
       ]),
-      keep(
-        "Die bok [vreet] die mielies.",
-        "Begin met die mielies. Watter sin vertel dieselfde storie?",
-        [
-          card(
-            "Die mielies word deur die bok gevreet.",
-            true,
-            "Die bok vreet nog steeds. 'Deur' wys wie dit doen, en dit gebeur nou.",
-          ),
-          card(
-            "Die mielies vreet die bok.",
-            false,
-            "Die woorde het plek geruil. Nou vreet die mielies!",
-          ),
-          card(
-            "Die mielies is deur die bok gevreet.",
-            false,
-            "Amper. Maar 'is gevreet' is verby, en 'vreet' is nou. Die tyd moet bly.",
-          ),
-        ],
-      ),
+      tryOut("Begin met die mielies. Watter sin vertel dieselfde storie?", [
+        card(
+          "Die mielies word deur die bok gevreet.",
+          true,
+          "Die bok vreet nog steeds. 'Deur' wys wie dit doen, en dit gebeur nou.",
+        ),
+        card(
+          "Die mielies vreet die bok.",
+          false,
+          "Die woorde het plek geruil. Nou vreet die mielies!",
+        ),
+        card(
+          "Die mielies is deur die bok gevreet.",
+          false,
+          "Amper. Maar 'is gevreet' is verby, en 'vreet' is nou. Die tyd moet bly.",
+        ),
+      ]),
       tell(
         "So lyk die lydende vorm. Kyk na die tyd.",
         "Waarmee dit gebeur, staan [eerste]",
@@ -1020,23 +1016,19 @@ const passive: WordLesson[] = [
         ),
         card("die mielies", false, "Hulle staan eerste, maar hulle word gevreet."),
       ]),
-      keep(
-        "Die mielies word [deur die bok] gevreet.",
-        "Begin met die bok. Watter sin vertel dieselfde storie?",
-        [
-          card(
-            "Die bok vreet die mielies.",
-            true,
-            "Die bok vreet, en dit gebeur nou. 'Word' en 'deur' is weg.",
-          ),
-          card("Die bok word gevreet.", false, "Nou vreet iemand die bok! Kyk weer wie dit doen."),
-          card(
-            "Die bok het die mielies gevreet.",
-            false,
-            "Dit is verby. 'Word gevreet' gebeur nou. Die tyd moet bly.",
-          ),
-        ],
-      ),
+      tryOut("Begin met die bok. Watter sin vertel dieselfde storie?", [
+        card(
+          "Die bok vreet die mielies.",
+          true,
+          "Die bok vreet, en dit gebeur nou. 'Word' en 'deur' is weg.",
+        ),
+        card("Die bok word gevreet.", false, "Nou vreet iemand die bok! Kyk weer wie dit doen."),
+        card(
+          "Die bok het die mielies gevreet.",
+          false,
+          "Dit is verby. 'Word gevreet' gebeur nou. Die tyd moet bly.",
+        ),
+      ]),
       tell(
         "Kyk na die hulpwoord. Dit wys die tyd.",
         "[word] gevreet → nou: vreet",
@@ -1364,7 +1356,7 @@ const joining: WordLesson[] = [
         card("'n verrassing", false, "Geen kraan nie, dus ander water. Dit is net wat jy verwag."),
       ]),
       tryOut(
-        "Watter woord wys dit? Probeer almal.",
+        "Watter woord wys dit?",
         [
           card(
             "daarom",
@@ -1741,7 +1733,7 @@ const negative: WordLesson[] = [
         "ooit → [n]ooit",
         "êrens → [n]êrens",
       ),
-      keep("Zodwa het iets gesien.", "Ruil 'iets'. Watter sin is heeltemal reg?", [
+      tryOut("Ruil 'iets'. Watter sin is heeltemal reg?", [
         card(
           "Zodwa het niks gesien nie.",
           true,

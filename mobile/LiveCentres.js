@@ -39,7 +39,9 @@ const StudyTopic = ({ topic, subjectCode, w, busy, act }) =>
   topic.practise ? (
     <Action
       // What the planner has for this topic now (a lesson, a fresh check), as on the website.
-      label={topic.step ? `${topic.title} · ${topic.step.title}` : topic.title}
+      label={[topic.title, topic.step?.title, topic.general && w.plan.general]
+        .filter(Boolean)
+        .join(" · ")}
       disabled={busy}
       onPress={() =>
         topic.step ? act.step(topic.step.open) : act.practise(topic.id, subjectCode)
@@ -47,7 +49,7 @@ const StudyTopic = ({ topic, subjectCode, w, busy, act }) =>
     />
   ) : (
     <Text style={s.body}>
-      {w.study.book}: {topic.title}
+      {topic.reads ? w.plan.read : w.study.book}: {topic.title}
     </Text>
   );
 

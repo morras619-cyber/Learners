@@ -16,6 +16,7 @@
  */
 import type { Db } from "@/db/client";
 import { Prisma } from "@/generated/prisma/client";
+import { helpTopic } from "@/exams/help-tonight";
 import { upcomingReady } from "@/exams/ready";
 import { dayName } from "@/exams/readiness";
 import { reminderWords } from "@/i18n/reminder";
@@ -131,13 +132,17 @@ async function dueForParents(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]
     if (s.readyCard) {
       for (const c of cards.filter((x) => x.day === addDays(today, READY_DAYS_BEFORE))) {
         const n = c.topics.length;
+        // Nothing to count, or not the whole test (a book, or only partly known what is in it):
+        // only that there is a plan. The page behind it says what is not known.
+        const counts = n > 0 && c.allCounted;
+        const count = counts ? ` ${c.ready} of ${n} ${n === 1 ? "topic" : "topics"} ready.` : "";
         out.push({
           owner,
           kind: "ready_card",
           ref: c.eventId,
           payload: {
             title: `Ready for ${dayName(c.day, today)}?`,
-            body: `${c.subjectName} ${c.kind} on ${dayName(c.day, today)}: ${c.ready} of ${n} ${n === 1 ? "topic" : "topics"} ready. See the plan.`,
+            body: `${c.subjectName} ${c.kind} on ${dayName(c.day, today)}${counts ? ":" : "."}${count} See the plan.`,
             url: `/account/calendar/event/${c.eventId}/ready`,
           },
         });
@@ -146,7 +151,8 @@ async function dueForParents(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]
     if (s.helpTonight) {
       // A study day for any child: a session for a test is planned today.
       const studying = await studyToday(db, p.id, today, opts, now);
-      const card = cards.find((c) => studying.has(c.eventId));
+      // Only where the page has something to ask: not for a book, or before the topics are known.
+      const card = cards.find((c) => studying.has(c.eventId) && helpTopic(c, null) !== null);
       if (card) {
         out.push({
           owner,

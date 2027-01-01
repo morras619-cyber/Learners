@@ -1,11 +1,11 @@
 {
   "note": "Database approval gate (docs/deployment-safety.md, section 4). A Vercel build changes the database only when 'approved' holds the content version it would import, after the read-only preflight passed against the hosted database. Change only with the founder's approval.",
   "approved": {
-    "preview": "15452cb7330e52190f483271322efc356f22c8a5399a3dc8fb93cc415e2a6899",
+    "preview": "c8bbe5222129aa77502f35e34b7996f49d397528ecfadc6b54982b13ff41341e",
     "production": null
   },
   "verified": {
-    "preview": "15452cb7 approved by the founder on 31 December 2026 for c47f0b0 (#176). It differs from c28781bc in planner and calendar code only: no question, lesson, curriculum or migration change. The build's own read-only preflight must pass before anything is imported.",
+    "preview": "c8bbe522 and migration 20270601090000_exam_scope_and_works approved by the founder on 1 January 2027 for 89b652d (#176). Rehearsed on a local copy with made-up families: 2 new questions, 2 retired, 44 draft updates, no learner record changed. The build's own read-only preflight must pass before any question is imported.",
     "production": null
   }
 }

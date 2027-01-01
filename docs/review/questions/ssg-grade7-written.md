@@ -29,7 +29,7 @@ Note: Stage 48: written answers for practice tests only (Grades 4-7). Drafted by
 | Marking points         | 1. Writes “equator”              | 1. Skryf “ewenaar”          |
 | Accepted typed answers | equator                          | ewenaar                     |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## SSG-G7-T1-01-03
 
@@ -144,7 +144,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “lava”                                                            | 1. Skryf “lawa”                                                                |
 | Accepted typed answers | lava                                                                        | lawa; lava                                                                     |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## SSG-G7-T2-01-03
 
@@ -175,7 +175,7 @@ Rules: spelling slips go to the parent; a different single word is marked wrong.
 | Marking points         | 1. Writes “tsunami”                                                    | 1. Skryf “tsoenami”                                                                      |
 | Accepted typed answers | tsunami; tsunamis                                                      | tsoenami; tsunami                                                                        |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.
 
 ## SSG-G7-T2-01-05
 
@@ -386,4 +386,4 @@ Rules: the later marks count only if the first point is right.
 | Marking points         | 1. Writes “catchment” (area)                                                | 1. Skryf “opvanggebied”                                            |
 | Accepted typed answers | catchment; catchments                                                       | opvanggebied; opvangsgebied                                        |
 
-Rules: spelling slips go to the parent; a different single word is marked wrong.
+Rules: spelling slips go to the parent.

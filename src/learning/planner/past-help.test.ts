@@ -16,6 +16,7 @@ const round = (day: number, way: HelpWay | null, right: number) => {
     way,
     used: null,
     first: "question",
+    asks: [],
     offered: way !== null,
     finished: true,
     opened: way !== null,

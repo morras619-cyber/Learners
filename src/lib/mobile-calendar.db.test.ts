@@ -40,7 +40,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { inviterFor } from "@/lib/inviter";
 import { createChild, getChild } from "@/lib/learners";
-import { todaysSession } from "@/lib/study";
+import { saveAvailability, todaysSession } from "@/lib/study";
 
 const db = testDb();
 state.db = db;
@@ -358,6 +358,79 @@ describe("the phone's Start learning button (GET next)", () => {
   });
 });
 
+describe("what a test really covers, on the phone (#176, steps 5 and 6)", () => {
+  it("opens a round on the ticked parts only; a book is read, never practised", async () => {
+    const kid = await phoneChild();
+    const topics = await db.topic.findMany({
+      where: { subject: { code: "MATH" }, grade: { number: 6 }, kind: "topic" },
+      orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+      include: { objectives: { select: { id: true, _count: { select: { questions: true } } } } },
+    });
+    const t = topics.find((x) => x.objectives.filter((o) => o._count.questions > 0).length > 1)!;
+    const part = t.objectives.find((o) => o._count.questions > 0)!.id;
+    await saveAvailability(db, kid.parentId, kid.id, {
+      weekdays: [1, 2, 3, 4, 5, 6, 7],
+      minutes: 20,
+      busyDaysOff: false,
+    });
+    const test = { kind: "test" as const, date: addDays(todayInSA(), 3) };
+    await createEvent(
+      db,
+      kid.parentId,
+      kid.id,
+      {
+        ...test,
+        title: "Maths test",
+        subjectCode: "MATH",
+        scope: "partly",
+        topicIds: [t.id],
+        partIds: [part],
+      },
+      opts,
+    );
+    await createEvent(
+      db,
+      kid.parentId,
+      kid.id,
+      {
+        ...test,
+        date: addDays(test.date, 1),
+        title: "English test",
+        subjectCode: "ENGHL",
+        works: [{ kind: "novel", title: "A made-up book", range: "chapters", from: 3, to: 5 }],
+      },
+      opts,
+    );
+    const { study } = await json(calendarRoute(get(kid.token)));
+    const shown = [...study.topics, ...(study.also?.topics ?? [])];
+    const maths = shown.find((x: { id: string }) => x.id === t.id);
+    expect(maths.step.open).toMatchObject({ kind: "topic", topicId: t.id });
+    const book = shown.find((x: { reads?: boolean }) => x.reads);
+    expect(book).toMatchObject({ practise: false });
+    expect(book.title).toContain("A made-up book");
+    expect(book.step).toBeUndefined();
+
+    const { forTest } = maths.step.open;
+    const start = (token: string) => practiceRoute(post(token, { topicId: t.id, forTest }));
+    const made = await start(kid.token);
+    expect(made.status).toBeLessThan(300);
+    const round = await db.practiceSession.findUniqueOrThrow({
+      where: { id: (await made.json()).sessionId },
+    });
+    const { items } = round.plan as unknown as { items: { objectiveId: string }[] };
+    expect(new Set(items.map((i) => i.objectiveId))).toEqual(new Set([part]));
+    // Another child's test says nothing about this one: their round is an ordinary one, their own.
+    const other = await phoneChild();
+    const theirs = await start(other.token);
+    if (theirs.ok) {
+      const own = await db.practiceSession.findUniqueOrThrow({
+        where: { id: (await theirs.json()).sessionId },
+      });
+      expect(own.learnerProfileId).toBe(other.id);
+    }
+  });
+});
+
 it("switch off: every route says not_available; signed out: unauthorized", async () => {
   const kid = await phoneChild();
   const all = (token: string) => [
@@ -403,7 +476,7 @@ describe("the practice exam on the phone (LE4.02)", () => {
       sections: web.sections,
     });
     expect(said.paper.lines).toContain(
-      "This is only practice. Your school's exam can be different. Ask your teacher what it is about.",
+      "This is only practice. Your school's paper can be different. Ask your teacher what it is about.",
     );
     expect(said.paper.lines).toContain("Not every topic is in this paper.");
     // How it works, in a list of its own and nowhere else.
@@ -510,7 +583,7 @@ describe("the practice exam on the phone (LE4.02)", () => {
     const said = await json(exam(kid, "MATH", "4"));
     expect(said.title).toBe("Jaareinde-oefeneksamen");
     expect(said.paper.lines).toContain(
-      "Dit is net oefening. Jou skool se eksamen kan anders wees. Vra jou onderwyser waaroor dit gaan.",
+      "Dit is net oefening. Jou skool se vraestel kan anders wees. Vra jou onderwyser waaroor dit gaan.",
     );
   });
 

@@ -197,3 +197,21 @@ describe("whole numbers, Grades 4 to 7", () => {
     expect(asked).toBeGreaterThan(50);
   });
 });
+
+describe("adding fractions in Grade 4", () => {
+  it("always has a lesson with the grade's own pieces, under one whole, never the child's answer", () => {
+    let made = 0;
+    for (const { own, lesson } of lessons("add-fractions", 60)) {
+      made++;
+      const all = [...`${lesson.prompt} ${lesson.answer}`.matchAll(/(\d+)\/(\d+)/g)];
+      const [a, b, sum] = all.map((x) => [Number(x[1]), Number(x[2])]);
+      expect([a[1], b[1]], lesson.prompt).toEqual([sum[1], sum[1]]);
+      expect(a[0] + b[0], lesson.prompt).toBe(sum[0]);
+      expect(sum[0]).toBeLessThan(sum[1]);
+      expect([3, 4, 5, 6, 8]).toContain(sum[1]);
+      expect(lesson.answer).not.toBe(String(own.answer));
+      expect(lesson.another.length).toBeGreaterThan(0);
+    }
+    expect(made).toBe(60 * 3 * 2);
+  });
+});

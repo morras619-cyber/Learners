@@ -24,7 +24,7 @@ import { getConfig } from "@/lib/config";
 import { seededRng } from "@/practice/numbers";
 import { freshItems } from "@/practice/no-repeats";
 import { questionsForTopics } from "@/practice/session";
-import { blueprintsFor, type Blueprint } from "./blueprints";
+import { blueprintsFor, isControlledTest, type Blueprint } from "./blueprints";
 import { examFormat } from "./exam-format";
 import { assemblePaper, isWritten, questionFits, termsCovered, topicFits } from "./exam-paper";
 import {
@@ -76,7 +76,7 @@ export function examChoices(learner: { gradeNumber: number }, subject: string, o
   return [1, 2, 3, 4].flatMap((term) => {
     const b = examBlueprint(subject, learner.gradeNumber, term);
     const covers = b && termsCovered(b, term);
-    return covers ? [{ term, covers }] : [];
+    return covers ? [{ term, covers, controlled: isControlledTest(b.title.en) }] : [];
   });
 }
 
@@ -317,9 +317,18 @@ export async function examStart(
   if (!valid(learner, term, opts)) return null;
   const { carryOn, untouched, fresh } = await nextPaper(db, learner, subjectCode, term, opts);
   const plan = untouched?.stored ?? fresh?.plan;
+  const controlled = isControlledTest(
+    examBlueprint(subjectCode, learner.gradeNumber, term)?.title.en,
+  );
   if (!plan?.paper) {
     return carryOn
-      ? { term, covers: carryOn.stored.paper!.covers, paper: null, carryOn: carryOnView(carryOn) }
+      ? {
+          term,
+          controlled,
+          covers: carryOn.stored.paper!.covers,
+          paper: null,
+          carryOn: carryOnView(carryOn),
+        }
       : null;
   }
   const { paper, language } = plan;
@@ -336,6 +345,7 @@ export async function examStart(
   );
   return {
     term,
+    controlled,
     covers: paper.covers,
     carryOn: carryOn && carryOnView(carryOn),
     paper: {

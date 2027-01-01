@@ -134,7 +134,9 @@ children type no sentences. This stage **changes that decision for practice test
   - the marks add up to the question's marks;
   - every accepted answer fits the length limits;
   - no accepted answer appears twice;
-  - "closed" is used only on kind A.
+  - "closed" is used only on kind A, and only for language structure or where spelling counts. In a
+    content or reading question an unknown word waits for the grown-up (#144, founder, 31 December
+    2026: an interim safeguard until automatic marking is reliable, #130).
 - **Accepted answers are compared** after tidying: capital letters, spaces, curly and straight
   quotes, a final full stop, and "isn't" matched with "is not".
   - Never tidied: anything the question is testing (for example punctuation in a punctuation

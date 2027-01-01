@@ -1,6 +1,6 @@
 {
-  "asOf": "c0f7e75",
-  "asOfDate": "2026-12-31",
+  "asOf": "4ba0204",
+  "asOfDate": "2027-01-01",
   "files": {
     "e2e/activities.spec.ts": {
       "commit": "7e1a610",
@@ -33,14 +33,14 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "7e1a610",
-      "date": "2026-12-26",
+      "commit": "be768b2",
+      "date": "2027-01-01",
       "green": "new",
       "integration": "new"
     },
     "e2e/full-journey.spec.ts": {
-      "commit": "575d3eb",
-      "date": "2026-12-31",
+      "commit": "de0e3ed",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "changed"
     },
@@ -117,13 +117,13 @@
       "integration": "changed"
     },
     "mobile/tests/api-contract.test.cjs": {
-      "commit": "50fc74a",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
     "mobile/tests/childScreens.test.cjs": {
-      "commit": "50fc74a",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
@@ -153,8 +153,8 @@
       "integration": "changed"
     },
     "mobile/tests/practiceExam.test.cjs": {
-      "commit": "3d89b8c",
-      "date": "2026-12-26",
+      "commit": "bf054d6",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
@@ -213,7 +213,7 @@
       "integration": "changed"
     },
     "src/app/kids/calendar/calendar-study.db.test.ts": {
-      "commit": "283eef0",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
@@ -273,10 +273,10 @@
       "integration": "changed"
     },
     "src/exams/after-test.db.test.ts": {
-      "commit": "5509e6c",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "c47f0b0",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/exams/blueprints.test.ts": {
       "commit": "5ba0695",
@@ -291,9 +291,9 @@
       "integration": "changed"
     },
     "src/exams/exam-paper.test.ts": {
-      "commit": "daaded0",
-      "date": "2026-12-25",
-      "green": "same",
+      "commit": "bf054d6",
+      "date": "2026-12-31",
+      "green": "changed",
       "integration": "new"
     },
     "src/exams/own-work.db.test.ts": {
@@ -303,8 +303,8 @@
       "integration": "changed"
     },
     "src/exams/practice-exam.db.test.ts": {
-      "commit": "609e963",
-      "date": "2026-12-26",
+      "commit": "bf054d6",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
@@ -717,7 +717,7 @@
       "integration": "same"
     },
     "src/lib/mobile-calendar.db.test.ts": {
-      "commit": "1be325c",
+      "commit": "b53d168",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
@@ -735,8 +735,8 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "b0c25b9",
-      "date": "2026-12-29",
+      "commit": "3d119b1",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "new"
     },
@@ -747,8 +747,8 @@
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "0cfd053",
-      "date": "2026-12-27",
+      "commit": "3d119b1",
+      "date": "2027-01-01",
       "green": "new",
       "integration": "new"
     },
@@ -765,20 +765,20 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "c0f7e75",
+      "commit": "f3abf1f",
       "date": "2026-12-31",
       "green": "changed",
       "integration": "new"
     },
     "src/lib/mobile-practice.db.test.ts": {
-      "commit": "c8b0f40",
-      "date": "2026-12-26",
+      "commit": "c307bd8",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "changed"
     },
     "src/lib/mobile-same-as-web.db.test.ts": {
-      "commit": "cb32ece",
-      "date": "2026-12-28",
+      "commit": "82cdcf1",
+      "date": "2026-12-31",
       "green": "changed",
       "integration": "changed"
     },
@@ -819,10 +819,10 @@
       "integration": "same"
     },
     "src/notifications/notify.db.test.ts": {
-      "commit": "52e9e94",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "faa1c6f",
+      "date": "2026-12-31",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/practice/child-progress.db.test.ts": {
       "commit": "15e5019",

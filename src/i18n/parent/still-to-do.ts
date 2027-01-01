@@ -12,9 +12,11 @@ import { parentWords } from ".";
 export function stillToDo(
   topics: readonly { title: string; readiness: Readiness }[],
   language: Language,
+  /** Said of a test without a topic: it has a book, or it is not known yet what is in it (#176). */
+  { about = [], sentence = "" }: { about?: readonly string[]; sentence?: string } = {},
 ): string | null {
   const w = parentWords(language).ready;
-  if (topics.length === 0) return w.noTopics;
+  if (topics.length === 0) return (about.length > 0 && sentence) || w.noTopics;
   const first = topics.find((t) => t.readiness !== "ready");
   return first ? `${displayTitle(first.title)}: ${w.words[first.readiness]}` : null;
 }
