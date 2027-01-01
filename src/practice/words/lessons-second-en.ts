@@ -131,6 +131,7 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
       "Stay in bed until ... → when the staying ends",
       "Phone me when ... → the moment to do it",
       "I save money so that ... → what I hope to reach",
+      "He went swimming although ... → what could have stopped him",
     ),
     tell("Now you. Read up to the gap with each word. What must come next?"),
   ],
@@ -181,7 +182,7 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
       card("I like that!", false, "That is praise. It belongs with 'brave', the positive word."),
       card("nothing at all", false, "Then it would only tell the fact. But this word blames."),
     ]),
-    tell("Now you. Which fact do the words share? After which word do you add 'I like that'?"),
+    tell("Now you. After each word, say 'I like that!' or 'I don't like that!' Which one fits?"),
   ],
   "Which word is jargon: 'The chef will julienne the carrots'?": [
     tell(
@@ -190,14 +191,16 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
     ),
     tryOut("Where do you hear 'julienne'?", [
       card("mostly in the kitchen", true, "Yes. It stays with the people who do that work."),
-      card("in all three places", false, "In a taxi nobody would know what you mean."),
+      card("in all three places", false, "In a taxi most people would ask what you mean."),
     ]),
     tell(
       "Careful: a word about a job is not always jargon.",
       "chef → everybody says it, so no jargon",
       "julienne → cooks say it, so jargon",
     ),
-    tell("Now you. Listen in three places. Which word stays with one job, sport or hobby?"),
+    tell(
+      "Now you. Choose three places, one of them where people do that job or sport. Which word stays mostly there?",
+    ),
   ],
   "'Eish, I'm finished, hey!' Who would you say this to?": [
     tell(
@@ -210,17 +213,15 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
       card(
         "Ja, no, I'm coming now-now!",
         true,
-        "'Ja, no', 'I'm' and 'now-now': it sounds like a chat.",
+        "'Ja, no', 'I'm' and 'now-now': just right for a chat with a friend.",
       ),
       card(
         "I shall arrive at ten o'clock.",
         false,
-        "Careful, full words. This is formal language.",
+        "Full words and no chat sounds. This is formal language.",
       ),
     ]),
-    tell(
-      "Now you. Look for chat sounds, short forms and friends' words. Many? Then it is relaxed language.",
-    ),
+    tell("Now you. Look for chat sounds, short forms and words that friends use. Do you find any?"),
   ],
   "Change to the passive voice: 'The goat ate the mealies.'": [
     inOrder("Another way: build it, with the mealies in front. Tap in order.", [
