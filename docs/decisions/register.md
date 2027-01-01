@@ -1809,3 +1809,15 @@ they are next relied on.
 - **Then:** "Once deployment has been successfully verified, begin UEI1 with the six parallel agents, following the formally documented UEI master programme on GitHub #6." In UEI1 agents only investigate and document. Subject batches wait until the shared architecture and evidence contracts are accepted.
 - **Priority:** "Universal Educational Intelligence is now our primary educational development priority, alongside Wraggies Marking Intelligence."
 - **Not included:** #168, any new threshold, activation, content status or release. Draft lessons stay drafts.
+
+### FD-0124 · Beliefs and behaviour labels, parent-marked answers, and the UEI pilot
+
+**Date:** 1 January 2027. **Issues:** #6. Answers questions 610 and 612.
+
+- **Labels:** "Wraggies must assess curriculum understanding, not a child’s character, morality, personality or personal beliefs. These labels must never appear in parental feedback, influence learner profiling or be used to judge a child. Continue teaching the relevant curriculum concepts in a supportive, age-appropriate manner."
+- **Parent-marked answers:** "I approve retaining parent-marked answers as assessment evidence, provided the readiness card clearly discloses when parents have marked answers. Parent marking must not automatically establish independent mastery unless the existing independence requirements have been satisfied. Preserve the approved assessment thresholds and evidence rules."
+- **Pilot direction approved:** "Grade 6 Mathematics — comparing decimals. Grade 3 Afrikaans FAL — plurals. Proceed with UEI2 and UEI3 in bounded increments once ChatGPT has independently accepted UEI1."
+- **Objective:** "to establish a scalable educational intelligence framework across all CAPS subjects and grades, rather than developing separate intelligence engines for individual topics." Priorities: "genuine misunderstanding identification, targeted teaching, alternative explanations, independent reassessment, retention and knowledge transfer."
+- **Research:** "Use our existing scientific research and approved educational requirements. Do not initiate another extensive research programme."
+- **Way of working:** "Resolve material findings directly with ChatGPT without requiring me to relay messages. Keep other authorised work moving when a dependency is blocked."
+- **Not authorised:** "hosted deployment, production changes, additional spending or real-child testing. Bring those back to me separately when required."
