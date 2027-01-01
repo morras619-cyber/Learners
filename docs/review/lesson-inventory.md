@@ -67,7 +67,8 @@ volume. They are the "later" lists in the template files. The app never tells a 
 On 1 January 2027, after the count above, five more kinds got a drafted lesson: names of shapes, growing patterns,
 pie charts, scale factors, and days and months (open question 601). Left without any:
 longest and shortest, first to tenth in a row, how many outcomes, repeated addition, sides and angles worked out from
-a shape's properties, adding fractions in Grade 4, and the three puzzles. They keep the ordinary help.
+a shape's properties, and the three puzzles. They keep the ordinary help. Adding fractions in Grade 4 now uses the
+lesson of Grades 5 to 7, with thirds to eighths only.
 
 ## Other subjects
 

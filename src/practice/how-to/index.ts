@@ -90,6 +90,7 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "number-neighbours": howToNeighbours,
   "add-subtract-within": howToAddSubtract,
   "add-subtract-fractions": howToFractions,
+  "add-fractions": howToFractions,
   "word-problem": howToStory,
   "compare-symbol": howToCompare,
   "missing-number": howToMissing,

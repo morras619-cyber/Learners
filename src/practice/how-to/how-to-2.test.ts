@@ -463,6 +463,8 @@ describe("corrections after the maths review", () => {
         "number-neighbours",
         "add-subtract-within",
         "add-subtract-fractions",
+        // The same lesson as the one above (first set).
+        "add-fractions",
         "word-problem",
       ].includes(k),
   );

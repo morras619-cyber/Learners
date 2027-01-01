@@ -38,10 +38,13 @@ export function howToFractions(s: Setting): HowTo | null {
   const same = d1 === d2;
   const related = d1 % d2 === 0 || d2 % d1 === 0;
   const op = add ? "+" : "−";
+  // Grade 4 adds thirds to eighths only: no tenths in the example.
+  const known = (s.params as { denominators?: number[] } | null)?.denominators;
+  const sizes = s.grade === 4 && known ? NAMED.filter((d) => known.includes(d)) : NAMED;
   const picked = search(() => {
     let a: Fr, b: Fr;
     if (same) {
-      const d = pick(rng, NAMED);
+      const d = pick(rng, sizes);
       a = { n: randomInt(rng, 1, d - 1), d };
       b = { n: randomInt(rng, 1, d - 1), d };
     } else {
