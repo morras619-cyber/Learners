@@ -360,7 +360,11 @@ export const SECOND_SCIENCE_EN: Record<string, WordStep[]> = {
   ],
   "Press a ruler onto the table and flick the end. Why does it buzz?": [
     tryOut("Another way: put your fingers on your throat and hum. What do you feel?", [
-      card("nothing", false, "Hum a deep note, and press a little. Can you feel it now?"),
+      card(
+        "nothing",
+        false,
+        "Rest your fingers there lightly and hum a deep note. Can you feel it now?",
+      ),
       card("It trembles.", true, "Yes. And when you are quiet, the trembling is gone too."),
     ]),
     tryOut(

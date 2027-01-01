@@ -24,7 +24,7 @@ const ruil = (word: PictureWord, sound: string, line: string): WordStep => ({
   emoji: emoji(word),
 });
 const RUIL = tell(
-  "Nou jy. Sit jou klank in elke stukkie van elke woord. Watter een bly dieselfde?",
+  "Nou jy. Vat elke woord stukkie vir stukkie. Sit jou klank in. Watter stukkie bly dieselfde?",
 );
 
 const HENNE = ["Tumi het twee henne.", "Die henne slaap in 'n hok."];
@@ -291,7 +291,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
       card("jonk", false, "Die teenoorgestelde daarvan is 'oud'. Dit pas dus nie by 'gesond' nie."),
     ]),
     tell(
-      "Nou jy. Watter antwoord het dieselfde teenoorgestelde? Geen teenoorgestelde nie? Sê wat jou woord beteken.",
+      "Nou jy. Wat is jou woord se teenoorgestelde? Watter antwoord deel dit? Geen? Sê wat jou woord beteken.",
     ),
   ],
   "Watter woord is die teenoorgestelde van 'nat'?": [
@@ -304,9 +304,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
       card("skoon", false, "Nie altyd nie. Dit kan vol stof wees en tog nie nat nie."),
       card("droog", true, "Ja. Albei toetse pas, dus is dit die teenoorgestelde."),
     ]),
-    tell(
-      "Nou jy. Albei tegelyk? Dan pas dit nie. Nog twee oor? Vat die een heel aan die ander kant.",
-    ),
+    tell("Nou jy. Kan iets albei tegelyk wees? Dan pas dit nie. Twee oor? Vat die verste een."),
   ],
   "Hierdie tou is ___ as daardie een.": [
     see(TOUE, "Nog 'n manier: sit drie toue in 'n ry. Watter woord kan net een van hulle kry?", [

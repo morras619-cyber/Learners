@@ -388,7 +388,7 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
       "die boom: sade, en klein nuwe boompies",
       "die speelgoedhond: nooit 'n hondjie nie",
     ),
-    tell("Nou jy. Dink 'n paar jaar vorentoe. Sal dit voed, groei en kleintjies kry?"),
+    tell("Nou jy. Dink 'n paar jaar vorentoe. Sal dit voedsel kry, groei en kleintjies kry?"),
   ],
   "Jy wen 'n speelgoedmuis op en sit hom neer. Hoekom hardloop hy sonder 'n battery?": [
     tryOut(
@@ -415,7 +415,11 @@ export const SECOND_SCIENCE_AF: Record<string, WordStep[]> = {
   ],
   "Hou 'n liniaal op die tafelrand vas, buig die punt af en los dit. Hoekom zoem dit?": [
     tryOut("Nog 'n manier: sit jou vingers op jou keel en neurie. Wat voel jy?", [
-      card("niks nie", false, "Neurie 'n diep noot, en druk 'n bietjie. Voel jy dit nou?"),
+      card(
+        "niks nie",
+        false,
+        "Laat rus jou vingers liggies daar en neurie 'n diep noot. Voel jy dit nou?",
+      ),
       card("Dit bewe.", true, "Ja. En as jy stilbly, is die bewing ook weg."),
     ]),
     tryOut(

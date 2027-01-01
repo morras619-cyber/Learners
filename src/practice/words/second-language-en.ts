@@ -292,7 +292,7 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
       card("quiet", true, "Yes. The same opposite, and both say there is no sound."),
     ]),
     tell(
-      "Now you. What is the opposite? Which answer shares it? No opposite? Say what your word means.",
+      "Now you. What is your word's opposite? Which answer shares it? None? Say what your word means.",
     ),
   ],
   "Which word is the opposite of 'wet'?": [
@@ -306,7 +306,7 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
       card("clean", false, "Not always. It can be full of dust and still not wet."),
     ]),
     tell(
-      "Now you. Both at once? Then not opposites. Two left? Take the one on the far other side.",
+      "Now you. Can something be both at once? Then they are not opposites. Two left? Take the furthest.",
     ),
   ],
   "This pot is ___ than that one.": [
