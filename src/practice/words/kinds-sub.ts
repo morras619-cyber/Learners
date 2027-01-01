@@ -437,7 +437,7 @@ const OTHER_GOALS: Partial<Record<IdeaKind, Named>> = {
   "idea-heat-way": { "NS-G7-T3-04-02": "4 5 7 8", "NS-G7-T3-04-05": "4" },
   "idea-insulate": { "NS-G7-T3-04-05": "1 2 8", "NS-G7-T3-04-06": "4 6 7" },
   "idea-dark-shiny": { "NS-G7-T3-04-05": "6" },
-  "idea-spin-orbit": { "NS-G7-T4-01-03": "1 2 4 6 8" },
+  "idea-spin-orbit": { "NS-G7-T4-01-03": "1 2 4 6 8 9 10 11 12 13 14" },
   "idea-moon-orbit": { "NS-G7-T4-02-01": "1 2 7 8" },
   "idea-habitat": {
     "NST-G4-T4-01-06": "1 3 4",
