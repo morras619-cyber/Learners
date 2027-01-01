@@ -107,9 +107,12 @@ function Topic({
     skillNames.length > 0 &&
     skillNames.every((name) => d.skills.some((s) => s.name === name && waiting.has(s.id)));
   // "Goes well, but harder in a story", only where this page does not say something more careful.
-  const apart = known
-    .filter(({ s, group }) => group !== "needs" && d.wordProblems.apart?.includes(s.code))
-    .map(({ s }) => s.name);
+  const named = (codes?: string[]) =>
+    known
+      .filter(({ s, group }) => group !== "needs" && codes?.includes(s.code))
+      .map(({ s }) => s.name);
+  const apart = named(d.wordProblems.apart);
+  const notYet = named(d.wordProblems.notYet);
   const answered = skills.filter(({ s }) => s.evidence.answers > 0);
   const story = storyWords(p.language);
   // What went back is shown first: it is never left behind the fold.
@@ -194,7 +197,7 @@ function Topic({
           <p>{t.list(unknown.map(({ s }) => displayTitle(s.name)))}</p>
         </Fold>
       )}
-      {(workOnNext || d.wordProblems.flagged || apart.length > 0) && (
+      {(workOnNext || d.wordProblems.flagged || apart.length + notYet.length > 0) && (
         <Fold title={c.tryAtHome} testId="work-on-next">
           {workOnNext && (
             <>
@@ -214,6 +217,11 @@ function Topic({
           {apart.length > 0 && (
             <p data-testid="stories-apart">
               <strong>{t.wordProblems}</strong> {t.wordProblemsApart(n, apart)}
+            </p>
+          )}
+          {notYet.length > 0 && (
+            <p data-testid="stories-not-yet">
+              <strong>{t.wordProblems}</strong> {t.wordProblemsNotYet(n, notYet)}
             </p>
           )}
         </Fold>

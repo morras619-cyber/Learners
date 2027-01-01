@@ -474,15 +474,15 @@ export async function topicDiagnosis(
     };
   });
   const targets = withLoop.filter((s) => s.kind === "target");
-  // "Goes well, but harder in a story" is never said beside a word that says it does not go well
-  // (a slip at the re-check a week later).
-  const { apart = [], ...together } = storyReading(ownAttempts);
-  const goesWell = apart.filter((code) =>
-    targets.some((s) => s.code === code && (s.word === "strong" || s.word === "learnt")),
-  );
+  // Nothing is said of the stories apart beside a word that says the skill does not go well (a slip
+  // at the re-check a week later).
+  const { apart = [], notYet = [], ...together } = storyReading(ownAttempts);
+  const goesWell = (code: string) =>
+    targets.some((s) => s.code === code && (s.word === "strong" || s.word === "learnt"));
   const wordProblems: StoryReading = {
     ...together,
-    ...(goesWell.length > 0 && { apart: goesWell }),
+    ...(apart.some(goesWell) && { apart: apart.filter(goesWell) }),
+    ...(notYet.some(goesWell) && { notYet: notYet.filter(goesWell) }),
   };
   // "What to work on next": ONE thing, the first skill of the child's next steps. A likely
   // mix-up on that skill explains it better than the general words.

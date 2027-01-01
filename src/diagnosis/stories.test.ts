@@ -40,6 +40,22 @@ describe("the skill, and its word problems", () => {
     expect(storyReading(given).flagged).toBe(false);
   });
 
+  it.each([
+    ["too few calculations for the rule", [3, 2, 0], [3, 2, 4], true],
+    ["stories on too few days", [3, 4, 0], [3, 4, 3], true],
+    ["too few stories, all right", [3, 4, 3], [3, 4, 3], false],
+    ["enough stories, half right", [3, 2, 2], [3, 2, 4], false],
+    ["the hurdle itself", [3, 4, 0], [3, 4, 4], false],
+    ["the skill is not strong", [1, 2, 0], [3, 2, 3], false],
+  ] as const)("not known yet: %s", (_, right, asked, notYet) => {
+    const seen = { conceptual: 0, procedural: 0, application: 0, misconception_check: 0 };
+    const given = answers(right).filter(
+      (a) => seen[a.category]++ < asked[KINDS.indexOf(a.category)],
+    );
+    expect(storyReading(given).notYet ?? []).toEqual(notYet ? [SKILL] : []);
+    expect(storyReading(given).flagged).toBe(false);
+  });
+
   it("all on one day is not enough, for either", () => {
     const given = answers([4, 4, 0], { days: [1, 1, 1, 1] });
     expect(skillEvidence(withoutStories(given)).state).toBe("not_enough_evidence");

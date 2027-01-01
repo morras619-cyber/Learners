@@ -94,11 +94,14 @@ export async function parentLearningInsights(
         doTogether: f.doTogether,
         skillNames: f.skillNames,
       })),
-      // `apart`: the skills that go well, but are harder in a story (by id, as in `skills`).
+      // By id, as in `skills`. `apart`: goes well, but harder in a story; `notYet`: not known yet.
       wordProblems: {
         ...d.wordProblems,
         ...(d.wordProblems.apart && {
           apart: d.skills.filter((s) => d.wordProblems.apart!.includes(s.code)).map((s) => s.id),
+        }),
+        ...(d.wordProblems.notYet && {
+          notYet: d.skills.filter((s) => d.wordProblems.notYet!.includes(s.code)).map((s) => s.id),
         }),
       },
       /** How many times the child said "not sure yet" (kept apart from wrong answers). */

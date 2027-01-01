@@ -7,6 +7,7 @@
  * No rule or number of its own: both are evidence.ts, asked about different answers. Pure.
  */
 import {
+  RULES,
   skillEvidence,
   wordProblemFinding,
   type EvidenceAttempt,
@@ -32,18 +33,30 @@ export const RIGHT_STORIES = {
 };
 
 /** `apart`: the skills on the list that go well, but are harder in a story. Absent: not known. */
-export type StoryReading = WordProblemFinding & { apart?: string[] };
+export type StoryReading = WordProblemFinding & {
+  apart?: string[];
+  /** Skills that go well, with a story that went wrong, where the rule cannot say yet. */
+  notYet?: string[];
+};
 
 /** The word problems of one topic, from the child's own answers. */
 export function storyReading(attempts: readonly EvidenceAttempt[]): StoryReading {
-  const apart = READ_APART.filter((code) => {
+  const r = RULES.wordProblems;
+  const apart: string[] = [];
+  const notYet: string[] = [];
+  for (const code of READ_APART) {
     const mine = attempts.filter((a) => a.skillCode === code);
-    return (
-      wordProblemFinding(mine).flagged && skillEvidence(withoutStories(mine)).state === "strong"
-    );
-  });
+    if (skillEvidence(withoutStories(mine)).state !== "strong") continue;
+    const { flagged, application: app } = wordProblemFinding(mine);
+    // Enough stories, and not under the rule's own line: then it does say that they are no hurdle.
+    const noHurdle =
+      app.answers >= r.answers && app.days >= r.days && app.right / app.answers >= r.below;
+    if (flagged) apart.push(code);
+    else if (app.right < app.answers && !noHurdle) notYet.push(code);
+  }
   return {
     ...wordProblemFinding(attempts.filter((a) => !READ_APART.includes(a.skillCode))),
     ...(apart.length > 0 && { apart }),
+    ...(notYet.length > 0 && { notYet }),
   };
 }

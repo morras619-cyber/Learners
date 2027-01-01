@@ -140,8 +140,12 @@ const wordOf = async (f: Family, now = new Date()) =>
   (await reportOf(f, now)).skills.find((s) => s.id === skillId)!;
 
 const SAYS = {
-  en: "Lindi does well with comparing decimals and their place value, but finds it harder in a story. We can't tell why yet; it may be the reading.",
-  af: "Lindi vaar goed met vergelyking van desimale breuke en hul plekwaarde, maar vind dit moeiliker in 'n storie. Ons kan nog nie sê hoekom nie; dit kan dalk aan die lees lê.",
+  en: "Lindi does well with comparing decimals and their place value, but finds it harder in a story. We can't tell why yet.",
+  af: "Lindi vaar goed met vergelyking van desimale breuke en hul plekwaarde, maar vind dit moeiliker in 'n storie. Ons kan nog nie sê hoekom nie.",
+};
+const NOT_YET = {
+  en: "We don't know yet how Lindi does with comparing decimals and their place value in a story.",
+  af: "Ons weet nog nie hoe Lindi met vergelyking van desimale breuke en hul plekwaarde in 'n storie vaar nie.",
 };
 const pageText = async (f: Family) =>
   (
@@ -196,15 +200,42 @@ describe.each(["en", "af"] as const)("what is said (%s)", (language) => {
         resetConfigForTests();
         const text = await pageText(f);
         expect(text.includes(SAYS[language])).toBe(hurdle);
+        expect(text).not.toContain(NOT_YET[language]);
         expect(text).not.toMatch(/extra sums|ekstra somme/);
       }
     },
     120_000,
   );
 
-  it("the sentence blames nobody and holds no number", () => {
-    expect(SAYS[language]).not.toMatch(
-      /%|\d|master|proven|diagnos|struggl|\bweak|\bfail|behind|\blazy|\bswak|sukkel|bemeester/i,
+  it("stories that went wrong are never passed over, where the rule cannot say yet", async () => {
+    const f = await family();
+    const wrong = { kind: "application" as const, right: false };
+    const right = (kind: Kind) => ({ kind, right: true });
+    await answered(f, "checkup", at(3), [right("conceptual"), right("procedural"), wrong, wrong]);
+    await answered(f, "checkup", at(1), [
+      ...[right("conceptual"), right("conceptual"), right("procedural")],
+      ...[wrong, wrong],
+    ]);
+    const d = await reportOf(f);
+    expect(d.skills.find((s) => s.id === skillId)!.word).toBe("strong");
+    expect(d.wordProblems).toMatchObject({ flagged: false, notYet: [SKILL] });
+    const phone = (await parentLearningInsights(db, f.parentId, f.childId, {
+      ...drafts,
+      teachingEngine: false,
+    }))!.checkups.find((c) => c.topicId === topicId)!;
+    expect(phone.wordProblems.notYet).toEqual([skillId]);
+    for (const calm of ["true", "false"]) {
+      vi.stubEnv("INTELLIGENT_HOME", calm);
+      resetConfigForTests();
+      const text = await pageText(f);
+      expect(text).toContain(NOT_YET[language]);
+      expect(text).not.toContain(SAYS[language]);
+    }
+  }, 120_000);
+
+  it("the sentences blame nobody, give no cause and hold no number", () => {
+    expect(SAYS[language] + NOT_YET[language]).not.toMatch(
+      /%|\d|reading|\blees|master|proven|diagnos|struggl|\bweak|\bfail|behind|\blazy|\bswak|sukkel|bemeester/i,
     );
   });
 });
@@ -375,6 +406,21 @@ describe("both checks", () => {
     expect(await laterRecheckStatus(db, f.childId, [skillId])).toMatchObject([
       { due: true, outcome: null },
     ]);
+  });
+
+  it("a later check that held a story says nothing in the history either", async () => {
+    const f = await family();
+    const right = (kind: Kind) => ({ kind, right: true });
+    const kinds: Kind[] = ["conceptual", "procedural", "conceptual"];
+    await answered(f, "retest", at(9), [...kinds, "procedural" as const, kinds[0]].map(right));
+    await answered(
+      f,
+      "checkup",
+      at(1),
+      [...kinds, "application" as const].map((kind) => ({ ...right(kind), later: true })),
+    );
+    const { word, history } = await wordOf(f);
+    expect([word, history.map((h) => h.word)]).toEqual(["strong", ["strong"]]);
   });
 
   it("with only stories left there is no check, and nothing is called learnt", async () => {
