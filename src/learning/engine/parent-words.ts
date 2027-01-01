@@ -45,6 +45,8 @@ export type ParentJourneyInput = {
   /** Why the journey started; absent means "misconception" (journeys before 22 Dec 2026). */
   basis?: "misconception" | "skill_gap";
   episode: number;
+  /** Shown alone, but something since was wrong (taught-skills.ts, `doubted`; #167). */
+  doubted?: boolean;
   phase:
     | "starting"
     | "explaining"
@@ -331,6 +333,8 @@ export const PARENT_WORDS_EN = {
     waiting: {
       status: (n: string) =>
         `${n} has shown this without help. Now we wait, to see whether it stays.`,
+      doubted: (n: string) =>
+        `${n} has shown this without help, but not every answer was right. So it is not settled yet.`,
       nextFrom: (due: string) => `A short check from ${due}, done without hints.`,
       nextNow: "A short check is due now, done without hints.",
     },
@@ -589,7 +593,7 @@ export function journeyForParent(
       break;
     case "waiting_for_later_check":
       label = "Waiting";
-      status = say.waiting.status(name);
+      status = j.doubted ? say.waiting.doubted(name) : say.waiting.status(name);
       next = dueLater ? say.waiting.nextFrom(due!) : say.waiting.nextNow;
       break;
     case "revising":

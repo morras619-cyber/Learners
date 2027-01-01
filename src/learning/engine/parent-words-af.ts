@@ -126,6 +126,8 @@ export const PARENT_WORDS_AF: ParentWords = {
     },
     waiting: {
       status: (n) => `${n} het dit sonder hulp gewys. Nou wag ons om te sien of dit bly.`,
+      doubted: (n) =>
+        `${n} het dit sonder hulp gewys, maar nie elke antwoord was reg nie. Dit is dus nog nie seker nie.`,
       nextFrom: (due) => `'n Kort toets vanaf ${due}, sonder wenke.`,
       nextNow: "Dit is nou tyd vir 'n kort toets, sonder wenke.",
     },

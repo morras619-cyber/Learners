@@ -70,6 +70,7 @@ export async function learningPageData(
     child.id,
     topics.map((t) => t.topic.id),
     o.allowDraftContent,
+    o.now,
   );
   const workedBefore = await workedBeforeCheck(
     db,

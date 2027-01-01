@@ -4,6 +4,7 @@
  */
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
+import { usable } from "@/evidence/corrections";
 import { SHOWN_ALONE } from "@/learning/engine/b51/came-back";
 import type { Trace } from "@/learning/engine/policy";
 import { finishedWord } from "@/learning/engine/sitting";
@@ -26,6 +27,11 @@ export type TaughtSkill = {
    * "alone" (#167). "due": that check can be done now. The journeys' own conclusions, no new rule.
    */
   waiting: Waiting | null;
+  /**
+   * Its journeys (ids) that wait for their later check although something since the child showed it
+   * alone was wrong: their own box may not say "shown, and now we wait" either (#167).
+   */
+  doubted: string[];
   /** The mix-ups its teaching was about. */
   mixUps: string[];
   draft: boolean;
@@ -65,10 +71,13 @@ const NOT_ALONE: readonly DecisionKind[] = [
 
 /**
  * The day an open journey last showed the skill without help, or null when its newest result says
- * otherwise. A later check that can no longer be passed is not waited for either, although the
+ * otherwise; and whether its later check is already lost. A later check that can no longer be passed is not waited for either, although the
  * engine only says so once its last question is answered.
  */
-function shownAloneOn(r: Parameters<typeof historyOf>[0], trace: Trace): string | null {
+function shownAloneOn(
+  r: Parameters<typeof historyOf>[0],
+  trace: Trace,
+): { day: string; lost: boolean } | null {
   const last = trace.decisions.findLast(
     (d) => SHOWN_ALONE.includes(d.kind) || NOT_ALONE.includes(d.kind),
   );
@@ -90,7 +99,7 @@ function shownAloneOn(r: Parameters<typeof historyOf>[0], trace: Trace): string 
     before === 0
       ? wrong >= L.questions - L.failAtMost || mixUps >= L.clearMixUp
       : mixUps > 0 || wrong > L.moreQuestions - L.morePassRight;
-  return lost ? null : dateOfDay(r.startedOn, last.day);
+  return { day: dateOfDay(r.startedOn, last.day), lost };
 }
 
 /**
@@ -103,7 +112,8 @@ function shownAloneOn(r: Parameters<typeof historyOf>[0], trace: Trace): string 
 export async function taughtSkills(
   db: Db,
   childId: string,
-  topicIds: string[],
+  /** Null: every topic. */
+  topicIds: string[] | null,
   allowDraftContent: boolean,
   now = new Date(),
 ): Promise<TaughtSkill[]> {
@@ -111,7 +121,10 @@ export async function taughtSkills(
   const rows = await db.skillJourney.findMany({
     where: {
       learnerProfileId: childId,
-      skill: { topicId: { in: topicIds }, status: { in: visibleStatuses(allowDraftContent) } },
+      skill: {
+        ...(topicIds && { topicId: { in: topicIds } }),
+        status: { in: visibleStatuses(allowDraftContent) },
+      },
     },
     orderBy: [{ skill: { sortOrder: "asc" } }, { episode: "desc" }],
     include: {
@@ -128,14 +141,31 @@ export async function taughtSkills(
       },
     },
   });
-  const missed = await db.attempt.findMany({
+  const wrong = await db.attempt.findMany({
     where: {
       learnerProfileId: childId,
       skillId: { in: [...new Set(rows.map((r) => r.skillId))] },
       isCorrect: false,
       practiceSession: { kind: { not: "journey" } },
     },
-    select: { skillId: true, answeredAt: true },
+    select: {
+      skillId: true,
+      answeredAt: true,
+      misconceptionCode: true,
+      questionId: true,
+      question: { select: { authoredKey: true } },
+      shown: true,
+      diagnosticItemId: true,
+      diagnosticItem: { select: { generatorKey: true } },
+      skill: { select: { code: true } },
+    },
+  });
+  // Never from a question that had a mistake, or a mix-up that was wrongly named (#117).
+  const missed = wrong.flatMap((a) => {
+    const ok = usable(a, a.question, a.skill?.code);
+    return ok.mark
+      ? [{ skillId: a.skillId, at: +a.answeredAt, mixUp: ok.mixUp ? a.misconceptionCode : null }]
+      : [];
   });
   const out: TaughtSkill[] = [];
   for (const id of new Set(rows.map((r) => r.skillId))) {
@@ -149,16 +179,28 @@ export async function taughtSkills(
         const outcome = at?.outcome;
         const word = !outcome ? null : !r.open || outcome.referred ? finishedWord(outcome) : null;
         const shown = r.open && !outcome && at ? shownAloneOn(r, at.trace) : null;
+        const on = shown && +saDayStart(shown.day);
         return {
+          id: r.id,
+          mixUp: r.mixUp,
           open: !!r.open,
           started: +r.startedOn,
           ended: +(r.finishedAt ?? 0),
           word,
-          shownOn: shown === null ? null : +saDayStart(shown),
-          due: shown !== null && r.nextDueOn !== null && dateToDay(r.nextDueOn) <= todayInSA(now),
+          /** The day it was last shown alone, in a journey that waits for its later check. */
+          waitsSince: on,
+          shownOn: shown?.lost ? null : on,
+          // No date: the check is already under way, or can be done at any time.
+          due: shown !== null && (!r.nextDueOn || dateToDay(r.nextDueOn) <= todayInSA(now)),
         };
       });
-    const last = Math.max(...ends.map((e) => e.ended));
+    // A wrong answer is held against the teaching it is about: the newest teaching on the same
+    // mix-up, and else the newest of all. So a later success on another mix-up never hides it.
+    const about = (m: (typeof missed)[number]) => {
+      const same = ends.filter((e) => e.mixUp !== null && e.mixUp === m.mixUp);
+      return same.length > 0 ? same : ends;
+    };
+    const wrongHere = missed.filter((m) => m.skillId === id);
     const askedAt = ends.flatMap((e) =>
       e.word === "grown-up" ? [e.open ? Infinity : e.ended] : [],
     );
@@ -170,22 +212,35 @@ export async function taughtSkills(
     const { topicId, status, ...skill } = all[0].skill;
     const alone =
       ends.every((e) => e.word === "alone") &&
-      !missed.some((m) => m.skillId === id && +m.answeredAt > last);
-    // Since the last of them was shown or ended; the same day counts as since (the careful way).
-    const settled = Math.max(...ends.map((e) => e.shownOn ?? e.ended));
+      !wrongHere.some((m) => m.at > Math.max(...about(m).map((e) => e.ended)));
+    // Since it was shown or ended; the same day counts as since (the careful way).
+    const wrongSince = wrongHere.filter(
+      (m) => m.at >= Math.max(...about(m).map((e) => e.waitsSince ?? e.ended)),
+    );
     const waiting =
       ends.some((e) => e.shownOn !== null) &&
       ends.every((e) => e.shownOn !== null || e.word === "alone") &&
-      !missed.some((m) => m.skillId === id && +m.answeredAt >= settled);
+      wrongSince.length === 0;
     out.push({
       skill,
       topicId,
       state: alone ? "alone" : "learning",
       needsTeaching: asked !== null && !since,
       waiting: !waiting ? null : ends.some((e) => e.due) ? "due" : "later",
+      doubted: ends
+        .filter(
+          (e) =>
+            e.waitsSince !== null &&
+            (e.shownOn === null || wrongSince.some((m) => about(m).includes(e))),
+        )
+        .map((e) => e.id),
       mixUps: all.flatMap((r) => (r.mixUp ? [r.mixUp] : [])),
       draft: status !== "approved",
     });
   }
   return out;
 }
+
+/** The journeys whose box may not say "shown without help, and now we wait" (see `doubted`). */
+export const doubtedJourneys = async (db: Db, childId: string, now?: Date) =>
+  new Set((await taughtSkills(db, childId, null, true, now)).flatMap((t) => t.doubted));

@@ -112,7 +112,7 @@ export async function learningProgress(
   db: Db,
   child: Child,
   /** `evidence`: this child's own, where the page has read it already. */
-  opts: { allowDraftContent: boolean; evidence?: readonly EvidenceAnswer[] },
+  opts: { allowDraftContent: boolean; evidence?: readonly EvidenceAnswer[]; now?: Date },
 ) {
   const options = learnerOptions(child, opts.allowDraftContent);
   const { subjects } = await subjectsForGrade(db, options);
@@ -130,7 +130,7 @@ export async function learningProgress(
       distinct: ["objectiveId"],
     }),
     brainsOf(db, child, opts),
-    taughtSkills(db, child.id, ids, opts.allowDraftContent),
+    taughtSkills(db, child.id, ids, opts.allowDraftContent, opts.now),
   ]);
   const practisable = new Map<string, number>();
   for (const q of questions)

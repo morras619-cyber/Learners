@@ -48,7 +48,13 @@ export async function brainStudyNeed(
   if (topicIds.length === 0) return out;
   const brains = await brainsOf(db, child, opts, topicIds);
   if (brains.size === 0) return out;
-  const taught = await taughtSkills(db, child.id, [...brains.keys()], opts.allowDraftContent);
+  const taught = await taughtSkills(
+    db,
+    child.id,
+    [...brains.keys()],
+    opts.allowDraftContent,
+    opts.now,
+  );
   for (const [topicId, brain] of brains) {
     const known = brain.skills.map((s) => aloneByTeaching(s, taught));
     const states = brain.skills.map((s, i) => (known[i] ? "alone" : skillState(s)));

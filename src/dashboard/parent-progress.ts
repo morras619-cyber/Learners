@@ -433,7 +433,7 @@ export async function parentProgress(
     checkups,
     helpLessons,
   ] = await Promise.all([
-    learningProgress(db, child, { ...drafts, evidence }),
+    learningProgress(db, child, { ...drafts, evidence, now }),
     learningPageData(db, parentId, childId, {
       language: o.language,
       today: todayInSA(now),
