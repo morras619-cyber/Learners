@@ -320,6 +320,8 @@ describe("D5: early warnings need standing consent (founder, 25 December 2026)",
     const words = headsUpWords(k.nickname, k.skill.name, note.anotherWay, note.note);
     const page = decode(html(before));
     for (const w of Object.values(words)) if (w !== null) expect(page).toContain(w);
+    // Beside a heads-up there is something to know, so this is never said (#170).
+    expect(page).not.toContain(NOTHING);
     await withdrawAccountConsent(db, k.parentId);
     const [after] = await boxes(k);
     expect(after.headsUp).toBeNull();
