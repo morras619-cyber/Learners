@@ -7,6 +7,7 @@ import type { IdeaKind } from "./ideas";
 import { G4_IDEAS_AF } from "./lessons-ideas-g4-af";
 import { G5_IDEAS_AF } from "./lessons-ideas-g5-af";
 import { G5_LATER_IDEAS_AF } from "./lessons-ideas-g5b-af";
+import { G7_LATER_IDEAS_AF } from "./lessons-ideas-g7b-af";
 import { NST_IDEAS_AF } from "./lessons-ideas-nst-af";
 
 const idea = (kind: IdeaKind, prompt: string, ...steps: WordLesson["steps"]): WordLesson => ({
@@ -552,4 +553,5 @@ export const IDEA_LESSONS_AF: WordLesson[] = mixed([
   ...G5_IDEAS_AF,
   ...G5_LATER_IDEAS_AF,
   ...G4_IDEAS_AF,
+  ...G7_LATER_IDEAS_AF,
 ]);

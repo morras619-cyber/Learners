@@ -63,6 +63,11 @@ const FEW_ANSWERS: WordKind[] = [
   "time-helper",
   "picture-plan",
   "before-noun",
+  // The name of the group follows from the clue in the question, not from the lesson alone.
+  "idea-seed-leaves",
+  "idea-seed-place",
+  "idea-alkali",
+  "idea-adapted",
 ];
 
 /**

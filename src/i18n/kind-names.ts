@@ -288,6 +288,18 @@ const en: Record<string, string> = {
   "idea-just-right": "light and heat for life",
   "idea-visit-moon": "what the Moon is like",
   "idea-rocket": "how a rocket flies",
+  "idea-adapted": "bodies that suit a place",
+  "idea-biosphere": "what belongs to the biosphere",
+  "idea-microbe": "living things too small to see",
+  "idea-biodiversity": "biodiversity",
+  "idea-invertebrate-group": "groups of animals without a backbone",
+  "idea-seed-place": "seeds in cones or in flowers",
+  "idea-seed-leaves": "one or two seed leaves",
+  "idea-acid-base": "acids, bases and neutrals",
+  "idea-alkali": "bases and alkalis",
+  "idea-system": "parts that work as a system",
+  "idea-useful-output": "useful energy output",
+  "idea-shore": "life between the tides",
 };
 const af: Record<string, string> = {
   "compare-measures": "mates vergelyk",
@@ -572,6 +584,18 @@ const af: Record<string, string> = {
   "idea-just-right": "lig en hitte vir lewe",
   "idea-visit-moon": "hoe dit op die Maan is",
   "idea-rocket": "hoe 'n vuurpyl vlieg",
+  "idea-adapted": "lywe wat by ’n plek pas",
+  "idea-biosphere": "wat by die biosfeer hoort",
+  "idea-microbe": "lewende dinge te klein om te sien",
+  "idea-biodiversity": "biodiversiteit",
+  "idea-invertebrate-group": "groepe diere sonder ’n ruggraat",
+  "idea-seed-place": "sade in keëls of in blomme",
+  "idea-seed-leaves": "een of twee saadlobbe",
+  "idea-acid-base": "sure, basisse en neutrale stowwe",
+  "idea-alkali": "basisse en alkalieë",
+  "idea-system": "dele wat as stelsel saamwerk",
+  "idea-useful-output": "nuttige energie-uitset",
+  "idea-shore": "lewe tussen die getye",
 };
 export const kindNameFor = (kind: string, language: string): string | null =>
   (language.startsWith("af") ? af : en)[kind] ?? null;

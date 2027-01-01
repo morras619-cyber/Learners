@@ -125,6 +125,9 @@ On 1 January 2027 about 450 questions about writing and spelling in Grades 1 to 
 Afrikaans: marks and capital letters, ABC order, naming, doing and describing words, silent letters and sounds; in
 Afrikaans also joining parts, small forms and more than one (`src/practice/words/kinds-young.ts`, open question 603).
 
+On the same day twelve more ideas of Natural Sciences Grade 7 got a lesson (`src/practice/words/lessons-ideas-g7b-en.ts`, open
+question 604): about 55 questions in each language, among them nine objectives that had none.
+
 ## What 07-C would need before more is written
 
 One subject lesson takes an idea many questions share, and each attached question is read by hand first. The next

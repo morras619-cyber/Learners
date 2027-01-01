@@ -31,7 +31,7 @@ describe("which idea of the subject is asked", () => {
   });
 
   it("is not sure of another goal, another subject, or a question without an id", () => {
-    expect(ideaKind(ask("NS-G7-T1-01-01-Q1"))).toBeNull();
+    expect(ideaKind(ask("NS-G7-T1-01-05-Q3"))).toBeNull();
     expect(ideaKind(ask("NST-G6-T3-03-01-Q1"))).toBeNull();
     expect(ideaKind({ ...ask("x"), id: undefined })).toBeNull();
   });
