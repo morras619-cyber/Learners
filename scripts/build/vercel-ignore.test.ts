@@ -1,6 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { isBuildIrrelevant, isNeverBuiltBranch, shouldBuild } from "./vercel-ignore.mjs";
+import { DATABASE_WRITE_BRANCHES } from "./database-branches";
+import {
+  BUILD_BRANCHES,
+  isBuildIrrelevant,
+  isNeverBuiltBranch,
+  shouldBuild,
+} from "./vercel-ignore.mjs";
 
 describe("Vercel ignored build step", () => {
   it("skips builds for documentation and phone-app changes only", () => {
@@ -31,11 +37,32 @@ describe("Vercel ignored build step", () => {
     expect(shouldBuild([])).toBe(true);
   });
 
-  it("never builds the website from the phone app's branch, whatever changed", () => {
-    expect(isNeverBuiltBranch("learners-mobile-development")).toBe(true);
-    for (const b of ["integration", "main", "claude/hopeful-planck-40qwru", "", undefined]) {
+  it("builds the website only from integration and main (founder, FD-0132)", () => {
+    for (const b of [
+      "learners-mobile-development",
+      "claude/hopeful-planck-40qwru",
+      "feature/uei-next",
+      "integration-2",
+      "feature/main",
+    ])
+      expect(isNeverBuiltBranch(b)).toBe(true);
+    for (const b of ["integration", "main", "", undefined])
       expect(isNeverBuiltBranch(b)).toBe(false);
-    }
+  });
+
+  // Vercel: a branch not named is deployed, and one "true" wins over every "false". So both
+  // catch-all patterns must be off, and the list of "true" must be exactly these two. A special
+  // testing branch needs the founder's explicit approval before this list may change.
+  it("vercel.json creates deployments for integration and main and no other branch", () => {
+    const config = JSON.parse(readFileSync("vercel.json", "utf8"));
+    const rules = config.git.deploymentEnabled as Record<string, boolean>;
+    expect(rules["*"]).toBe(false);
+    expect(rules["**"]).toBe(false);
+    const on = Object.keys(rules).filter((b) => rules[b] !== false);
+    expect(on).toEqual(["integration", "main"]);
+    expect(on.map((b) => rules[b])).toEqual([true, true]);
+    expect(BUILD_BRANCHES).toEqual(on);
+    expect(DATABASE_WRITE_BRANCHES).toEqual(on);
   });
 
   it("vercel.json switches off deployments from the phone branch, and keeps this skip rule", () => {
