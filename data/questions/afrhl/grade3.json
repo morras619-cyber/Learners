@@ -3420,7 +3420,7 @@
       "af": {
         "prompt": "Watter woord eindig op -lm?",
         "options": {
-          "a": "arm",
+          "a": "kam",
           "b": "palm",
           "c": "pal"
         },
@@ -3439,10 +3439,10 @@
           "a": "film",
           "b": "kam",
           "c": "skelm",
-          "d": "arm"
+          "d": "pal"
         },
         "hint": "Kyk na die laaste twee letters van elke woord.",
-        "why": "Film en skelm eindig op -lm. Kam eindig op -am en arm eindig op -rm."
+        "why": "Film en skelm eindig op -lm. Kam eindig op -am en pal eindig op -al."
       },
       "answer": ["a", "c"]
     },
@@ -3451,9 +3451,9 @@
       "objective": "AFRHL-G3-T2-02-03",
       "format": "true_false",
       "af": {
-        "prompt": "Arm eindig op -lm.",
-        "hint": "Watter letter staan net voor die m?",
-        "why": "Onwaar: a-r-m. Arm eindig op -rm, nie op -lm nie."
+        "prompt": "Wolk eindig op -lm.",
+        "hint": "Watter letter staan heel laaste?",
+        "why": "Onwaar: w-o-l-k. Wolk eindig op -lk, nie op -lm nie."
       },
       "answer": "false"
     },

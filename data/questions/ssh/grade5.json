@@ -3407,7 +3407,7 @@
         "options": {
           "a": "The low fields were dry sand where nothing grew",
           "b": "The flood covered the low fields every year",
-          "c": "The high ground was closer to the railway line"
+          "c": "The high ground got rain every week"
         },
         "hint": "Think about what happened to the low fields once a year.",
         "why": "The yearly flood covered the low fields with water. On higher ground the houses stayed dry, and people still lived close to their fields and the river."
@@ -3417,7 +3417,7 @@
         "options": {
           "a": "Die lae lande was droë sand waar niks gegroei het nie",
           "b": "Die oorstroming het die lae lande elke jaar bedek",
-          "c": "Die hoë grond was nader aan die treinspoor"
+          "c": "Die hoë grond het elke week reën gekry"
         },
         "hint": "Dink aan wat een keer per jaar met die lae lande gebeur het.",
         "why": "Die jaarlikse oorstroming het die lae lande met water bedek. Op hoër grond het die huise droog gebly, en mense het steeds naby hul lande en die rivier gewoon."
@@ -3425,7 +3425,7 @@
       "answer": "b",
       "mixUps": {
         "a": "NILE_FACT_MIXED",
-        "c": "ANACHRONISM"
+        "c": "NILE_FACT_MIXED"
       }
     },
     {
@@ -3437,19 +3437,19 @@
         "options": {
           "a": "A low flood washed away their houses",
           "b": "A low flood meant that heavy rain would fall all year",
-          "c": "A low flood watered fewer fields, so less food could grow"
+          "c": "Fewer fields got water, so there was less food"
         },
-        "hint": "Think about what the flood left on the fields.",
+        "hint": "Egypt gets very little rain. Where did the fields get their water?",
         "why": "A low flood reached fewer fields and left less rich mud there. Then farmers could grow less grain, and there was not always enough food."
       },
       "af": {
         "prompt": "Hoekom was mense in antieke Egipte bekommerd wanneer die Nyl se oorstroming baie laag was?",
         "options": {
           "a": "'n Lae oorstroming het hul huise weggespoel",
-          "b": "'n Lae oorstroming het beteken dat dit heeljaar swaar sou reën",
-          "c": "'n Lae oorstroming het minder lande natgemaak, dus kon minder voedsel groei"
+          "b": "'n Lae oorstroming het beteken dat dit heeljaar hard sou reën",
+          "c": "Minder lande het water gekry, dus was daar minder voedsel"
         },
-        "hint": "Dink aan wat die oorstroming op die lande agtergelaat het.",
+        "hint": "Egipte kry baie min reën. Waar het die lande hul water gekry?",
         "why": "'n Lae oorstroming het minder lande bereik en minder ryk modder daar gelaat. Dan kon boere minder graan verbou, en daar was nie altyd genoeg voedsel nie."
       },
       "answer": "c",
@@ -3694,13 +3694,13 @@
     {
       "id": "SSH-G5-T3-01-03-Q9",
       "objective": "SSH-G5-T3-01-03",
-      "format": "best_explanation",
+      "format": "choose_one",
       "en": {
         "prompt": "Why did farmers in ancient Egypt have to give part of their harvest to the pharaoh's officials?",
         "options": {
-          "a": "It was a tax that helped to feed people who did other work",
+          "a": "It was tax that helped to feed other workers",
           "b": "Farmers ruled the country and gave food away as gifts",
-          "c": "The officials sold the grain in supermarkets"
+          "c": "It was a gift to farmers in other countries"
         },
         "hint": "Priests, scribes and builders did not grow their own food. Who fed them?",
         "why": "Farmers paid tax in grain. It was kept in large stores and helped to feed people such as officials, priests and builders."
@@ -3708,17 +3708,16 @@
       "af": {
         "prompt": "Hoekom moes boere in antieke Egipte 'n deel van hul oes aan die farao se amptenare gee?",
         "options": {
-          "a": "Dit was belasting wat gehelp het om mense met ander werk te voed",
+          "a": "Dit was belasting wat gehelp het om ander werkers te voed",
           "b": "Boere het die land regeer en voedsel as geskenke weggegee",
-          "c": "Die amptenare het die graan in supermarkte verkoop"
+          "c": "Dit was 'n geskenk aan boere in ander lande"
         },
         "hint": "Priesters, skrywers en bouers het nie hul eie voedsel verbou nie. Wie het hulle gevoed?",
         "why": "Boere het belasting in graan betaal. Dit is in groot pakhuise gebêre en het gehelp om mense soos amptenare, priesters en bouers te voed."
       },
       "answer": "a",
       "mixUps": {
-        "b": "SOCIAL_LEVELS_MIXED",
-        "c": "ANACHRONISM"
+        "b": "SOCIAL_LEVELS_MIXED"
       }
     },
     {
@@ -4150,8 +4149,8 @@
         "prompt": "Why did scribes use a simpler kind of writing, and not hieroglyphs, for everyday letters and lists?",
         "options": {
           "a": "Hieroglyphs were only for numbers, not for words",
-          "b": "Drawing hieroglyphs took long; the simpler signs were quicker",
-          "c": "Their printing machines could not print hieroglyphs"
+          "b": "The simpler signs were quicker to write",
+          "c": "Only the pharaoh could read hieroglyphs"
         },
         "hint": "Look at how much detail there is in the little pictures of hieroglyphs.",
         "why": "Hieroglyphs are detailed pictures and signs, and they take long to draw. For everyday writing on papyrus, scribes used simpler signs that they could write quickly."
@@ -4160,8 +4159,8 @@
         "prompt": "Hoekom het skrywers 'n eenvoudiger soort skrif, en nie hiërogliewe nie, vir alledaagse briewe en lyste gebruik?",
         "options": {
           "a": "Hiërogliewe was net vir getalle, nie vir woorde nie",
-          "b": "Hiërogliewe teken vat lank; die eenvoudiger tekens was vinniger",
-          "c": "Hul drukmasjiene kon nie hiërogliewe druk nie"
+          "b": "Die eenvoudiger tekens was vinniger om te skryf",
+          "c": "Net die farao kon hiërogliewe lees"
         },
         "hint": "Kyk hoeveel fyn besonderhede daar in die prentjies van hiërogliewe is.",
         "why": "Hiërogliewe is fyn prente en tekens, en dit vat lank om hulle te teken. Vir alledaagse skryfwerk op papirus het skrywers eenvoudiger tekens gebruik wat hulle vinnig kon skryf."
@@ -4169,7 +4168,7 @@
       "answer": "b",
       "mixUps": {
         "a": "EGYPT_KNOWLEDGE_MIXED",
-        "c": "ANACHRONISM"
+        "c": "EGYPT_KNOWLEDGE_MIXED"
       }
     },
     {
@@ -4386,13 +4385,13 @@
     {
       "id": "SSH-G5-T3-01-06-Q9",
       "objective": "SSH-G5-T3-01-06",
-      "format": "best_explanation",
+      "format": "choose_one",
       "en": {
         "prompt": "Why did doctors in ancient Egypt tie splints (straight pieces of wood or reed) to a broken arm or leg?",
         "options": {
-          "a": "They wanted to show that the patient was a priest",
-          "b": "They believed that a broken bone could never heal",
-          "c": "They wanted to keep the bone still and straight while it healed"
+          "a": "To show that the patient was a priest",
+          "b": "To make the arm or leg grow longer",
+          "c": "To keep the bone straight while it healed"
         },
         "hint": "Think about why a broken arm is put in plaster today.",
         "why": "A splint keeps a broken bone straight and still, so that it can heal well. Doctors today still use this idea."
@@ -4400,17 +4399,16 @@
       "af": {
         "prompt": "Hoekom het dokters in antieke Egipte spalke (reguit stukke hout of riet) aan 'n gebreekte arm of been vasgebind?",
         "options": {
-          "a": "Hulle wou wys dat die pasiënt 'n priester was",
-          "b": "Hulle het geglo dat so 'n breuk nooit kon genees nie",
-          "c": "Hulle wou die breuk stil en reguit hou terwyl dit genees"
+          "a": "Om te wys dat die pasiënt 'n priester was",
+          "b": "Om die arm of been langer te laat groei",
+          "c": "Om die breuk reguit te hou terwyl dit genees"
         },
         "hint": "Dink hoekom 'n gebreekte arm vandag in gips gesit word.",
         "why": "'n Spalk hou die breuk stil en die arm of been reguit, sodat dit goed kan genees. Dokters gebruik hierdie idee vandag nog."
       },
       "answer": "c",
       "mixUps": {
-        "a": "EGYPT_ROLE_MIXED",
-        "b": "EGYPT_KNOWLEDGE_MIXED"
+        "a": "EGYPT_ROLE_MIXED"
       }
     },
     {
@@ -4647,13 +4645,13 @@
     {
       "id": "SSH-G5-T3-01-07-Q9",
       "objective": "SSH-G5-T3-01-07",
-      "format": "best_explanation",
+      "format": "choose_one",
       "en": {
         "prompt": "Why did Howard Carter think that Tutankhamun's tomb was still somewhere in the Valley of the Kings?",
         "options": {
           "a": "Objects with the king's name were found there, but not his tomb",
           "b": "The Great Pyramid stood there, with the king buried inside it",
-          "c": "He had seen a photograph of the king's funeral there"
+          "c": "The king's priests had left him a map of the tomb"
         },
         "hint": "Carter worked like a detective. Which clue could lie in the ground?",
         "why": "Earlier diggers had found a few small objects with Tutankhamun's name in the valley, but nobody had found his tomb. Carter used this evidence and kept on searching."
@@ -4663,15 +4661,14 @@
         "options": {
           "a": "Voorwerpe met die koning se naam is daar gevind, maar nie sy graf nie",
           "b": "Die Groot Piramide het daar gestaan, met die koning daarin begrawe",
-          "c": "Hy het 'n foto van die koning se begrafnis daar gesien"
+          "c": "Die koning se priesters het vir hom 'n kaart van die graf nagelaat"
         },
         "hint": "Carter het soos 'n speurder gewerk. Watter leidraad kon in die grond lê?",
         "why": "Vroeër het ander mense 'n paar klein voorwerpe met Tutankhamen se naam in die vallei opgegrawe, maar niemand het sy graf gevind nie. Carter het hierdie bewyse gebruik en aanhou soek."
       },
       "answer": "a",
       "mixUps": {
-        "b": "TOMB_FACT_MIXED",
-        "c": "ANACHRONISM"
+        "b": "TOMB_FACT_MIXED"
       }
     },
     {

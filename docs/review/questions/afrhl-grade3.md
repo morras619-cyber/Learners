@@ -2887,7 +2887,7 @@ The gap is shown as `___`.
 |                       | Afrikaans                                                   |
 | --------------------- | ----------------------------------------------------------- |
 | Question              | Watter woord eindig op -lm?                                 |
-| Option a              | arm                                                         |
+| Option a              | kam                                                         |
 | Option b ✔            | palm                                                        |
 | Option c              | pal                                                         |
 | Answer                | palm                                                        |
@@ -2902,19 +2902,19 @@ The gap is shown as `___`.
 | Option a ✔            | film                                                                 |
 | Option b              | kam                                                                  |
 | Option c ✔            | skelm                                                                |
-| Option d              | arm                                                                  |
+| Option d              | pal                                                                  |
 | Answer                | film, skelm                                                          |
 | Hint                  | Kyk na die laaste twee letters van elke woord.                       |
-| Why (after answering) | Film en skelm eindig op -lm. Kam eindig op -am en arm eindig op -rm. |
+| Why (after answering) | Film en skelm eindig op -lm. Kam eindig op -am en pal eindig op -al. |
 
 ### AFRHL-G3-T2-02-03-Q11: True or false
 
-|                       | Afrikaans                                         |
-| --------------------- | ------------------------------------------------- |
-| Question              | Arm eindig op -lm.                                |
-| Answer                | Onwaar                                            |
-| Hint                  | Watter letter staan net voor die m?               |
-| Why (after answering) | Onwaar: a-r-m. Arm eindig op -rm, nie op -lm nie. |
+|                       | Afrikaans                                            |
+| --------------------- | ---------------------------------------------------- |
+| Question              | Wolk eindig op -lm.                                  |
+| Answer                | Onwaar                                               |
+| Hint                  | Watter letter staan heel laaste?                     |
+| Why (after answering) | Onwaar: w-o-l-k. Wolk eindig op -lk, nie op -lm nie. |
 
 ## AFRHL-G3-T2-02-04
 

@@ -19421,14 +19421,14 @@
       "objective": "ENGFAL-G3-T4-07-03",
       "format": "word_bank",
       "en": {
-        "prompt": "I can make ___ own bed.",
+        "prompt": "I shut ___ eyes and went to sleep.",
         "options": {
           "a": "your",
           "b": "my",
           "c": "their"
         },
-        "hint": "Who does the sentence tell about? Whose thing is it?",
-        "why": "I can make my own bed. I talk about me, so I say my."
+        "hint": "Who does the sentence tell about? Whose eyes are they?",
+        "why": "I shut my eyes. I talk about me, so I say my."
       },
       "answer": "b"
     },
@@ -19437,14 +19437,14 @@
       "objective": "ENGFAL-G3-T4-07-03",
       "format": "word_bank",
       "en": {
-        "prompt": "Neo, you must pack ___ own bag.",
+        "prompt": "Neo, put up ___ hand if you need help.",
         "options": {
           "a": "their",
           "b": "our",
           "c": "your"
         },
-        "hint": "Who does the sentence tell about? Whose thing is it?",
-        "why": "You must pack your own bag. I talk to Neo, so I say your."
+        "hint": "Who do I talk to? Whose hand is it?",
+        "why": "Put up your hand. I talk to Neo, so I say your."
       },
       "answer": "c"
     },

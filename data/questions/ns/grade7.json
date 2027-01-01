@@ -21244,7 +21244,7 @@
         "options": {
           "a": "It was destroyed inside the mixer.",
           "b": "It also became useful movement.",
-          "c": "It escaped to the surroundings as heat and sound."
+          "c": "It escaped as heat and sound."
         },
         "hint": "What else do you notice when a mixer runs, besides the turning?",
         "why": "The other 80 J escaped to the surroundings as heat and sound. That is why the useful output (120 J) is less than the input (200 J)."
@@ -21254,7 +21254,7 @@
         "options": {
           "a": "Dit is binne die menger vernietig.",
           "b": "Dit het ook nuttige beweging geword.",
-          "c": "Dit het as hitte en klank na die omgewing ontsnap."
+          "c": "Dit het as hitte en klank ontsnap."
         },
         "hint": "Wat merk jy nog wanneer 'n menger werk, behalwe die draai?",
         "why": "Die ander 80 J het as hitte en klank na die omgewing ontsnap. Daarom is die nuttige uitset (120 J) minder as die inset (200 J)."
@@ -22405,29 +22405,29 @@
       "objective": "NS-G7-T4-01-03",
       "format": "choose_one",
       "en": {
-        "prompt": "In a class play, a lamp is the Sun and Ayanda is the Earth. What must she do to show one day on Earth?",
+        "prompt": "Lwazi says, \"The Sun went around the Earth today. I saw it cross the sky.\" What is the best answer?",
         "options": {
-          "a": "walk once around the lamp",
-          "b": "stand still while a friend carries the lamp around her",
-          "c": "turn around once on the spot"
+          "a": "You are right: the Sun goes around us once a day.",
+          "b": "The Earth turned, so the Sun only seemed to move.",
+          "c": "The Earth went once around the Sun today."
         },
-        "hint": "Her face must turn away from the lamp and then back to it. What really moves, the Sun or the Earth?",
-        "why": "One day is one spin of the Earth on its axis. So Ayanda turns once on the spot: towards the lamp is day, away from it is night."
+        "hint": "From a moving taxi, the trees seem to slide past. What really moves?",
+        "why": "The Earth spins on its axis once per day. We turn with it, so the Sun seems to cross the sky."
       },
       "af": {
-        "prompt": "In 'n klastoneel is 'n lamp die Son en Ayanda is die Aarde. Wat moet sy doen om een dag op Aarde te wys?",
+        "prompt": "Lwazi sê: \"Die Son het vandag om die Aarde beweeg. Ek het gesien hoe dit oor die lug skuif.\" Wat is die beste antwoord?",
         "options": {
-          "a": "een keer om die lamp stap",
-          "b": "stilstaan terwyl 'n maat die lamp om haar dra",
-          "c": "een keer op een plek omdraai"
+          "a": "Jy is reg: die Son gaan een keer per dag om ons.",
+          "b": "Die Aarde het gedraai, dus lyk dit of die Son beweeg.",
+          "c": "Die Aarde het vandag een keer om die Son gegaan."
         },
-        "hint": "Haar gesig moet van die lamp af wegdraai en dan weer terug. Wat beweeg regtig, die Son of die Aarde?",
-        "why": "Een dag is een draai van die Aarde om sy as. Dus draai Ayanda een keer op een plek in die rondte: na die lamp toe is dag, weg daarvan is nag."
+        "hint": "Uit 'n taxi wat ry, lyk dit of die bome verbyskuif. Wat beweeg regtig?",
+        "why": "Die Aarde draai een keer per dag om sy as. Ons draai saam, dus lyk dit of die Son oor die lug beweeg."
       },
-      "answer": "c",
+      "answer": "b",
       "mixUps": {
-        "a": "MIXES_UP_SPIN_AND_ORBIT",
-        "b": "SUN_MOVES_AROUND_EARTH"
+        "a": "SUN_MOVES_AROUND_EARTH",
+        "c": "MIXES_UP_SPIN_AND_ORBIT"
       }
     },
     {
@@ -24897,9 +24897,9 @@
       "en": {
         "prompt": "Mushrooms can grow in a dark room on old wheat straw. Do they still depend on the Sun's energy?",
         "options": {
-          "a": "Yes, the wheat plants stored the Sun's energy in the straw.",
-          "b": "No, mushrooms make their food from darkness.",
-          "c": "No, they get all their energy from the walls of the room."
+          "a": "Yes, wheat stored the Sun's energy in the straw.",
+          "b": "No, living things in the dark do not need the Sun.",
+          "c": "No, dead straw holds no energy from the Sun."
         },
         "hint": "Where did the straw come from, and how did that plant grow?",
         "why": "Mushrooms feed on the straw. Straw is the stems of wheat plants, which absorbed light from the Sun. So mushrooms also depend on the Sun's energy."
@@ -24907,9 +24907,9 @@
       "af": {
         "prompt": "Sampioene kan in 'n donker kamer op ou koringstrooi groei. Is hulle nog van die Son se energie afhanklik?",
         "options": {
-          "a": "Ja, die koringplante het die Son se energie in die strooi gestoor.",
-          "b": "Nee, sampioene maak hul voedsel uit donkerte.",
-          "c": "Nee, hulle kry al hul energie uit die mure van die kamer."
+          "a": "Ja, koring het die Son se energie in die strooi gestoor.",
+          "b": "Nee, lewende dinge in die donker het nie die Son nodig nie.",
+          "c": "Nee, dooie strooi bevat geen energie van die Son nie."
         },
         "hint": "Waar kom die strooi vandaan, en hoe het daardie plant gegroei?",
         "why": "Sampioene leef van die strooi. Strooi is die stingels van koringplante, wat lig van die Son geabsorbeer het. Dus is sampioene ook van die Son se energie afhanklik."

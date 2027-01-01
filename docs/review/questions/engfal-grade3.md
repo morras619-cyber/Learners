@@ -16240,29 +16240,29 @@ The gap is shown as `___`.
 
 ### ENGFAL-G3-T4-07-03-Q12: Word bank
 
-|                       | English                                              |
-| --------------------- | ---------------------------------------------------- |
-| Question              | I can make ___ own bed.                              |
-| Option a              | your                                                 |
-| Option b ✔            | my                                                   |
-| Option c              | their                                                |
-| Answer                | my                                                   |
-| Hint                  | Who does the sentence tell about? Whose thing is it? |
-| Why (after answering) | I can make my own bed. I talk about me, so I say my. |
+|                       | English                                                |
+| --------------------- | ------------------------------------------------------ |
+| Question              | I shut ___ eyes and went to sleep.                     |
+| Option a              | your                                                   |
+| Option b ✔            | my                                                     |
+| Option c              | their                                                  |
+| Answer                | my                                                     |
+| Hint                  | Who does the sentence tell about? Whose eyes are they? |
+| Why (after answering) | I shut my eyes. I talk about me, so I say my.          |
 
 The gap is shown as `___`.
 
 ### ENGFAL-G3-T4-07-03-Q13: Word bank
 
-|                       | English                                                   |
-| --------------------- | --------------------------------------------------------- |
-| Question              | Neo, you must pack ___ own bag.                           |
-| Option a              | their                                                     |
-| Option b              | our                                                       |
-| Option c ✔            | your                                                      |
-| Answer                | your                                                      |
-| Hint                  | Who does the sentence tell about? Whose thing is it?      |
-| Why (after answering) | You must pack your own bag. I talk to Neo, so I say your. |
+|                       | English                                         |
+| --------------------- | ----------------------------------------------- |
+| Question              | Neo, put up ___ hand if you need help.          |
+| Option a              | their                                           |
+| Option b              | our                                             |
+| Option c ✔            | your                                            |
+| Answer                | your                                            |
+| Hint                  | Who do I talk to? Whose hand is it?             |
+| Why (after answering) | Put up your hand. I talk to Neo, so I say your. |
 
 The gap is shown as `___`.
 
