@@ -69,6 +69,11 @@ export function plainAnswer(p: ParentProgress, short = false) {
     p.activity && !f && (early || alone === 0 || p.activity.today) ? c.activity(p.activity) : null;
   const say = <T extends { title: string }>(xs: T[]) =>
     xs.map((x) => ({ ...x, title: displayTitle(x.title) }));
+  /** With "A parent marked some of these answers", where one did (FD-0124). */
+  const marked = (xs: { byParent?: true }[], text: string) =>
+    xs.some((x) => x.byParent) ? `${text} ${overviewWords(p.language).byParent}` : text;
+  const stuck = (xs: NonNullable<typeof f>["stuck"]) => marked(xs, c.stuck(say(xs)));
+  const right = (xs: NonNullable<typeof f>["right"]) => marked(xs, c.rightFirst(say(xs)));
   // Lessons and "Show me how" are counted apart, as on the week's page.
   const opened = [
     f && f.lessons.length > 0 ? c.opened(say(f.lessons)) : null,
@@ -78,8 +83,8 @@ export function plainAnswer(p: ParentProgress, short = false) {
   const all = f
     ? [
         { id: "worked", text: c.worked({ ...f.worked, topics: say(f.worked.topics) }) },
-        ...(f.stuck.length > 0 ? [{ id: "stuck", text: c.stuck(say(f.stuck)) }] : []),
-        ...(f.right.length > 0 ? [{ id: "right", text: c.rightFirst(say(f.right)) }] : []),
+        ...(f.stuck.length > 0 ? [{ id: "stuck", text: stuck(f.stuck) }] : []),
+        ...(f.right.length > 0 ? [{ id: "right", text: right(f.right) }] : []),
         ...(opened.length > 0 ? [{ id: "opened", text: opened.join(" ") }] : []),
       ]
     : [];
@@ -87,9 +92,9 @@ export function plainAnswer(p: ParentProgress, short = false) {
   const one = !f
     ? []
     : f.stuck.length > 0
-      ? [{ id: "stuck", text: c.stuck(say(f.stuck.slice(0, 1).map((x) => ({ ...x, helped: 0 })))) }]
+      ? [{ id: "stuck", text: stuck(f.stuck.slice(0, 1).map((x) => ({ ...x, helped: 0 }))) }]
       : f.right.length > 0
-        ? [{ id: "right", text: c.rightFirst(say(f.right.slice(0, 1))) }]
+        ? [{ id: "right", text: right(f.right.slice(0, 1)) }]
         : all.slice(0, 1);
   const facts = !short
     ? all

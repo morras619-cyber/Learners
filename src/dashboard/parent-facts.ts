@@ -27,12 +27,13 @@ export type Facts = {
     more: number;
   };
   /** The topics with most questions not right at first; `helped`: of those, then right with help. */
-  stuck: { topicId: string; notRight: number; of: number; helped: number }[];
+  stuck: { topicId: string; notRight: number; of: number; helped: number; byParent?: true }[];
   /**
    * Every checked question right at first, each one the child's own work (src/evidence): right after
    * a hint, an example or teaching is not told as this, and is never told as "not right" either.
+   * `byParent`, here and above: a parent marked some of these answers, and that is said (FD-0124).
    */
-  right: { topicId: string; of: number }[];
+  right: { topicId: string; of: number; byParent?: true }[];
   /** Lessons opened, so far. Opened, never "learnt". */
   lessons: { topicId: string; times: number }[];
 };
@@ -52,7 +53,11 @@ type Row = {
   /** The child's own new work: no hint or example before it, not straight after teaching. */
   own: boolean;
   checkup: boolean;
+  byParent?: boolean;
 };
+
+const someByParent = (xs: readonly Row[]) =>
+  xs.some((x) => x.byParent) && { byParent: true as const };
 
 const group = <T extends { topicId: string }>(rows: readonly T[]) => {
   const by = new Map<string, T[]>();
@@ -81,7 +86,7 @@ export function factsOf(rows: readonly Row[], opened: readonly string[], now: Da
   const checked = group(rows.filter((r) => r.right !== null));
   const right = checked
     .filter(({ xs }) => xs.every((x) => x.right && x.own))
-    .map(({ topicId, xs }) => ({ topicId, of: xs.length }))
+    .map(({ topicId, xs }) => ({ topicId, of: xs.length, ...someByParent(xs) }))
     .sort((a, b) => b.of - a.of);
   const stuck = checked
     .map(({ topicId, xs }) => ({
@@ -89,6 +94,7 @@ export function factsOf(rows: readonly Row[], opened: readonly string[], now: Da
       notRight: xs.filter((x) => !x.right).length,
       of: xs.length,
       helped: xs.filter((x) => !x.right && x.helped).length,
+      ...someByParent(xs),
     }))
     .filter((x) => x.notRight > 0)
     // With the same number, the topic with fewer questions: more of it was not right.
@@ -157,6 +163,7 @@ export async function factsFor(
               helped: false,
               own: own(testAnswerId(id, a.index)),
               checkup: false,
+              byParent: a.markedBy === "parent",
             }))
           : [];
       }),
