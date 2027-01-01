@@ -1,5 +1,5 @@
 {
-  "asOf": "4ba0204",
+  "asOf": "ae695ca",
   "asOfDate": "2027-01-01",
   "files": {
     "e2e/activities.spec.ts": {
@@ -135,8 +135,8 @@
       "integration": "new"
     },
     "mobile/tests/parentArea.test.cjs": {
-      "commit": "170a04e",
-      "date": "2026-12-31",
+      "commit": "eb37d44",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "new"
     },
@@ -297,8 +297,8 @@
       "integration": "new"
     },
     "src/exams/own-work.db.test.ts": {
-      "commit": "1535188",
-      "date": "2026-12-27",
+      "commit": "fa778db",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "changed"
     },
@@ -315,16 +315,16 @@
       "integration": "changed"
     },
     "src/exams/readiness.test.ts": {
-      "commit": "283eef0",
-      "date": "2026-12-31",
+      "commit": "eb37d44",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "changed"
     },
     "src/exams/ready.db.test.ts": {
-      "commit": "bdb1d70",
-      "date": "2026-12-08",
-      "green": "same",
-      "integration": "same"
+      "commit": "ee6c676",
+      "date": "2027-01-01",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/exams/written-answers.db.test.ts": {
       "commit": "b5170d4",
@@ -537,10 +537,10 @@
       "integration": "same"
     },
     "src/learning/engine/b51/parent-update.db.test.ts": {
-      "commit": "21da423",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "84cd870",
+      "date": "2027-01-01",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/learning/engine/b51/parent-update.test.ts": {
       "commit": "623a091",
@@ -765,8 +765,8 @@
       "integration": "same"
     },
     "src/lib/mobile-parent.db.test.ts": {
-      "commit": "f3abf1f",
-      "date": "2026-12-31",
+      "commit": "eb37d44",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "new"
     },
@@ -801,10 +801,10 @@
       "integration": "same"
     },
     "src/lib/study-plan.test.ts": {
-      "commit": "e901763",
-      "date": "2026-12-25",
-      "green": "same",
-      "integration": "same"
+      "commit": "7c3c811",
+      "date": "2027-01-01",
+      "green": "changed",
+      "integration": "changed"
     },
     "src/lib/study.db.test.ts": {
       "commit": "3900d6f",
@@ -819,14 +819,14 @@
       "integration": "same"
     },
     "src/notifications/notify.db.test.ts": {
-      "commit": "faa1c6f",
-      "date": "2026-12-31",
+      "commit": "eb37d44",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "changed"
     },
     "src/practice/child-progress.db.test.ts": {
-      "commit": "15e5019",
-      "date": "2026-12-31",
+      "commit": "7c3c811",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "changed"
     },
