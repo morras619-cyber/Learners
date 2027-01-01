@@ -45,7 +45,8 @@ import { progressWords } from "@/app/account/children/[childId]/progress/progres
 import { PARENT_WORDS_EN } from "@/learning/engine/parent-words";
 import { PARENT_WORDS_AF } from "@/learning/engine/parent-words-af";
 import { checkupAnswers } from "@/learning/engine/__fixtures__/journeys";
-import { todayInSA } from "@/lib/calendar";
+import { addDays, createEvent, todayInSA } from "@/lib/calendar";
+import { studyPlanForParent } from "@/lib/study";
 import { parentMonth, parentWeek } from "@/dashboard/parent-week";
 import { parentChildProgress } from "@/lib/mobile-parent";
 import { parentLearningInsights } from "@/lib/mobile-parent-insights";
@@ -777,6 +778,61 @@ describe("Lerato: one status for one skill, on every page", () => {
       });
     },
   );
+
+  it("a waiting skill and a test soon: practice that goes wrong keeps its preparation time (#167)", async () => {
+    vi.stubEnv("INTELLIGENT_HOME", "true");
+    resetConfigForTests();
+    const f = await child(6);
+    const { topicId } = await db.diagnosticSkill.findFirstOrThrow({ where: { code: SKILL } });
+    const other = (await aTopic(6)).id;
+    expect(other).not.toBe(topicId);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, { ...WAITS, daysAgo: 6 });
+    const o = { allowDraftContent: true, now: new Date() };
+    const part = await db.objective.findFirstOrThrow({
+      where: { topicId, questions: { some: {} } },
+    });
+    const exam = async (title: string, ahead: number, parts: string[]) =>
+      createEvent(
+        db,
+        f.parentId,
+        f.childId,
+        {
+          kind: "test",
+          title,
+          date: addDays(todayInSA(), ahead),
+          subjectCode: "MATH",
+          topicIds: [topicId, other],
+          ...(parts.length > 0 && { partIds: parts }),
+        },
+        o,
+      );
+    await exam("Whole", 12, []);
+    await exam("Parts", 13, [part.id]);
+    const look = async () => {
+      const p = await studyPlanForParent(db, f.parentId, f.childId, o);
+      const here = (title: string) => p.tests.find((t) => t.title === title)!;
+      // Whether each study day, in order, is for this topic (the two papers share the calendar).
+      const days = p.plan
+        .filter((d) => d.kind === "study")
+        .map((d) => d.topics.some((x) => x.id === topicId));
+      const of = (title: string) => here(title).topics.find((t) => t.id === topicId)!;
+      return { whole: of("Whole"), parts: of("Parts"), days };
+    };
+    const before = await look();
+    expect(before.whole).toMatchObject({ evidence: "in_progress" });
+    expect(before.whole.practiceHard).toBeUndefined();
+    await practise(f.childId, topicId, [4, 2, 1], { right: 1 });
+    const after = await look();
+    // The parent's words stay those of the page; the days are those of a hard topic.
+    expect(after.whole).toMatchObject({ evidence: "in_progress", practiceHard: true });
+    expect(after.parts.evidence).toBe("difficult");
+    const many = (days: boolean[]) => days.filter(Boolean).length;
+    expect(before.days[0]).toBe(false);
+    expect(after.days[0]).toBe(true);
+    expect(many(after.days)).toBeGreaterThanOrEqual(many(before.days));
+    expect(await everywhere(f, "en")).toMatchObject({ overview: "learning", planSaysHard: false });
+  });
 
   it("both mix-ups shown alone since their own last wrong answer: both wait", async () => {
     const f = await child(6);

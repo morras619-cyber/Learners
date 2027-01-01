@@ -43,7 +43,12 @@ export async function brainStudyNeed(
 ) {
   const out = new Map<
     string,
-    { evidence: "difficult" | "in_progress" | "strong"; lastPractised: Date | null }
+    {
+      evidence: "difficult" | "in_progress" | "strong";
+      lastPractised: Date | null;
+      /** Found hard before; not called so now, only because a later check is waited for. */
+      waited: boolean;
+    }
   >();
   if (topicIds.length === 0) return out;
   const brains = await brainsOf(db, child, opts, topicIds);
@@ -64,8 +69,10 @@ export async function brainStudyNeed(
     const last = brain.skills
       .flatMap((s) => (s.activity.lastActive ? [s.activity.lastActive.getTime()] : []))
       .sort((a, b) => b - a)[0];
+    const hard = brain.skills.flatMap((s, i) => (needsTeaching(s, states[i]) ? [waits[i]] : []));
     out.set(topicId, {
-      evidence: brain.skills.some((s, i) => !waits[i] && needsTeaching(s, states[i]))
+      waited: hard.length > 0 && hard.every((w) => w),
+      evidence: hard.some((w) => !w)
         ? "difficult"
         : states.every((x) => x === "alone")
           ? "strong"
