@@ -154,6 +154,13 @@ export type AppConfig = {
    */
   b51Joined: boolean;
   /**
+   * UEI2 (issue #6, FD-0124): the areas of the Brain's register that are still a pilot
+   * (src/learning/brain-areas.ts), now Grade 6 comparing decimals. OFF by default in every
+   * environment, and production refuses to start with it. Made-up children only. Off, every page,
+   * plan and recommendation is exactly as without the pilot. The parent progress pages have none of them.
+   */
+  ueiPilot: boolean;
+  /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
    * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
@@ -210,6 +217,8 @@ const envSchema = z.object({
   B51_TRANSFER: booleanString.optional(),
   B51_REPEATED_KIND: booleanString.optional(),
   B51_JOINED: booleanString.optional(),
+  // FD-0124 (#6): the Brain's pilot areas (src/learning/brain-areas.ts).
+  UEI_PILOT: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -374,6 +383,12 @@ export function parseConfig(env: Env): AppConfig {
         "off: it already has both steps.",
     );
   }
+  if (isProduction && e.UEI_PILOT) {
+    problems.push(
+      "UEI_PILOT is true in production. The Brain's pilot areas are for made-up children only " +
+        "until they are independently reviewed and the founder approves them (issue #6, FD-0124).",
+    );
+  }
   if (e.B51_SLICE1 && e.RETEACH_V44) {
     problems.push(
       "B51_SLICE1 and RETEACH_V44 are both true. The first slice of issue #51 builds on engine " +
@@ -435,6 +450,8 @@ export function parseConfig(env: Env): AppConfig {
     b51Transfer: e.B51_TRANSFER ?? false,
     b51RepeatedKind: e.B51_REPEATED_KIND ?? false,
     b51Joined: e.B51_JOINED ?? false,
+    // FD-0124 (#6): made-up children only, until reviewed and approved.
+    ueiPilot: e.UEI_PILOT ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
     previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),

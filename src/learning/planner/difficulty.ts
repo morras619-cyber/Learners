@@ -160,9 +160,13 @@ async function hardTopics(
   const unusable = unusableIn(evidence);
   if (out.size > 0) {
     const taught = await taughtSkills(db, child.id, [...out.keys()], allowDraftContent, now);
-    for (const [topicId, brain] of await brainsOf(db, child, { allowDraftContent, now }, [
+    const brains = await brainsOf(db, child, { allowDraftContent, now, parts: true }, [
       ...out.keys(),
-    ])) {
+    ]);
+    for (const [topicId, brain] of brains) {
+      // Where the Brain covers only some objectives it can add a difficulty on those, and nothing it
+      // says ends what practice showed on the topic.
+      const inPart = brain.scope.coverage !== "whole_topic";
       const known = brain.skills.map((k) => {
         const s = asWorded(k, hows, unusable);
         return { s, state: skillState(s) };
@@ -171,9 +175,13 @@ async function hardTopics(
       // A flag older than teaching that has since shown the skill alone is no new difficulty, as on
       // the pages (#167); what practice itself showed is left as it is.
       const flagged = known.filter((x) => needsTeaching(x.s, x.state));
-      if (flagged.some(({ s }) => !aloneByTeaching(s, taught) && !waitingByTeaching(s, taught)))
-        add(topicId, true, [], null);
-      else if (flagged.length > 0) continue;
+      const hard = flagged.filter(
+        ({ s }) => !aloneByTeaching(s, taught) && !waitingByTeaching(s, taught),
+      );
+      if (hard.length > 0) {
+        const about = ({ s }: (typeof hard)[number]) => brain.scope.objectives.get(s.code) ?? [];
+        add(topicId, true, inPart ? hard.flatMap(about) : [], null);
+      } else if (inPart || flagged.length > 0) continue;
       // "Not enough to say yet" is no recovery: only a view on every skill tried ends what practice
       // showed. So one bad check-up never makes a difficulty disappear.
       else if (!known.some((x) => x.state === "unknown")) out.delete(topicId);

@@ -42,16 +42,11 @@ import {
   retentionOutcome,
   type RetentionOutcome,
 } from "./progression";
-import {
-  GENERATORS,
-  isGeneratorKey,
-  markDx,
-  type DxQuestion,
-  type Misconception,
-} from "./generators";
+import { markDx, type DxQuestion, type Misconception } from "./generators";
 import { lessonScreen, type LessonStep } from "./import";
 import { twinStrictness, type HelpStep } from "@/practice/help";
 import { shouldAskCheckupReason } from "@/learning/why";
+import { questionTraits } from "./question-traits";
 import { generateAny, isAnyGeneratorKey } from "./registry";
 import {
   checkupReasonChoices,
@@ -1036,11 +1031,7 @@ export async function submitDx(
       const fresh = practiceItems(skill).filter((i) => !asked.has(i.id));
       // A mix-up was seen: first a same-skill question that can show it again.
       const reveals = misconception
-        ? fresh.filter(
-            (i) =>
-              isGeneratorKey(i.generatorKey) &&
-              (GENERATORS[i.generatorKey].reveals as readonly string[]).includes(misconception),
-          )
+        ? fresh.filter((i) => questionTraits(i.generatorKey).reveals.includes(misconception))
         : [];
       // Otherwise another kind of question first (another representation of the same skill).
       const other = fresh.filter((i) => i.category !== item.category);
@@ -1611,9 +1602,7 @@ function followUpFor(
       practiceItems(s)
         .filter(
           (i) =>
-            i.id !== item.itemId &&
-            isGeneratorKey(i.generatorKey) &&
-            (GENERATORS[i.generatorKey].reveals as readonly string[]).includes(misconception),
+            i.id !== item.itemId && questionTraits(i.generatorKey).reveals.includes(misconception),
         )
         .map((i) => ({ s, i })),
     );

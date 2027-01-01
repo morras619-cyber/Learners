@@ -11,6 +11,9 @@
  *   finishedWord), so weeks of lessons never read "nothing to show yet". In Grade 6 fractions the
  *   Brain cannot see those sittings: there the outcome counts only when it is "alone" and still
  *   stands, so one skill never has two statuses (question 580, FD-0110).
+ * Where the Brain covers only some objectives of a topic (src/learning/brain-areas.ts), its skills
+ * stand BESIDE what practice says of the topic, never in its place. The child's own page only: the
+ * parent's page has no words for those skills yet.
  * "On my own" is said only when EVERY part of the topic that can be practised is there.
  * Read-only, and only this child's records.
  */
@@ -94,7 +97,7 @@ const ORDER: ProgressState[] = ["alone", "learning", "unknown"];
 
 /** What the child's own page may have: subjects with something to say, and no reasons. */
 export async function childProgress(db: Db, child: Child, opts: { allowDraftContent: boolean }) {
-  const { subjects, showsDraft } = await learningProgress(db, child, opts);
+  const { subjects, showsDraft } = await learningProgress(db, child, { ...opts, parts: true });
   return {
     subjects: subjects
       .filter((s) => s.items.length > 0)
@@ -112,7 +115,13 @@ export async function learningProgress(
   db: Db,
   child: Child,
   /** `evidence`: this child's own, where the page has read it already. */
-  opts: { allowDraftContent: boolean; evidence?: readonly EvidenceAnswer[]; now?: Date },
+  opts: {
+    allowDraftContent: boolean;
+    evidence?: readonly EvidenceAnswer[];
+    now?: Date;
+    /** Also the skills of a topic the Brain covers only in part (brainsOf). */
+    parts?: boolean;
+  },
 ) {
   const options = learnerOptions(child, opts.allowDraftContent);
   const { subjects } = await subjectsForGrade(db, options);
@@ -142,7 +151,12 @@ export async function learningProgress(
     const items: LearningItem[] = [];
     const topicIds = l.terms.flatMap((t) => t.topics.map((x) => x.id));
     for (const topic of l.terms.flatMap((t) => t.topics)) {
-      const skills = (brains.get(topic.id)?.skills ?? []).flatMap((brain) => {
+      const brainHere = brains.get(topic.id);
+      const inPart = !!brainHere && brainHere.scope.coverage !== "whole_topic";
+      const lessons = taught.filter((x) => x.topicId === topic.id);
+      const skills = (brainHere?.skills ?? []).flatMap((brain) => {
+        // One skill never has two statuses: beside a topic, its own teaching has told of it already.
+        if (inPart && lessons.some((x) => x.skill.id === brain.skillId)) return [];
         const s = asWorded(brain, hows, unusableIn(evidence));
         const state = skillState(s);
         return state
@@ -165,14 +179,15 @@ export async function learningProgress(
             taught: null,
           });
         }
-        continue;
+        if (!inPart) continue;
+        showsDraft ||= brainHere!.showsDraft;
       }
-      const lessons = taught.filter((x) => x.topicId === topic.id);
       const mine = rows.filter((r) => r.topicId === topic.id);
       const practised = topicState(mine, practisable.get(topic.id) ?? 0);
-      // "On my own" is never said of a topic while one of its skills is still being taught.
-      const state =
-        practised === "alone" && lessons.some((x) => x.state !== "alone") ? "learning" : practised;
+      // "On my own" is never said of a topic while one of its skills is still being taught or learned.
+      const learning =
+        lessons.some((x) => x.state !== "alone") || skills.some((x) => x.state === "learning");
+      const state = practised === "alone" && learning ? "learning" : practised;
       if (state)
         items.push({
           id: topic.id,
