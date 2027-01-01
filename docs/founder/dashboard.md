@@ -1,6 +1,6 @@
 # Founder dashboard
 
-Your one page. Last updated 26 December 2026. Details sit behind the links.
+Your one page. Last updated 1 January 2027. Details sit behind the links.
 
 ## What Wraggies is right now
 
@@ -8,9 +8,12 @@ Your one page. Last updated 26 December 2026. Details sit behind the links.
 - It runs with **made-up families only**. No real family has an account.
 - `integration` is the one development branch and your permanent preview.
 - Nothing is public: nothing goes to `main` or the stores without your release decision.
-- **You tried it on 25 December and did not accept the experience.** Too much text, a crowded
-  question screen, and help that does not teach. This is the first work now
-  ([your feedback](https://github.com/morras619-cyber/Learners/issues/67)).
+- **Your preview was updated on 1 January 2027** (your approval FD-0128): the shared Educational Brain
+  safeguards, one clear record of evidence, and two draft Grade 5 multiplication question kinds.
+  Both pilots are off.
+- **Being built next, not on the preview yet:** lessons in two ways for English, Afrikaans and the
+  other subjects, 54 replaced questions, better Grade 6 decimals questions, and a shared "on your
+  own, and again later" check. All are drafts, checked by AI reviewers only.
 
 ## How to open it
 
@@ -42,15 +45,14 @@ ChatGPT gives independent oversight.
 
 The full list, each with a recommendation, is
 [one comment on issue #70](https://github.com/morras619-cyber/Learners/issues/70#issuecomment-8071943105).
-The two that matter most:
+One that matters most now: **one kind of question always wrong.** A child can still be called able
+while getting one kind of question wrong every time (question 452). This is a rule of the Brain, so
+you decide. The correction is built and switched off.
 
-1. **The next version of your preview (#77).** It adds 107 rows of draft teaching to the preview
-   database and changes or removes nothing
-   ([request](../release/preview-content-approval-2026-12-26.md)).
-2. **One kind of question always wrong.** A child can still be called able while getting one kind
-   of question wrong every time (question 452). This is a rule of the Brain, so you decide.
+The next version of your preview will come to you as one approval, with a before-and-after report of
+questions and coverage.
 
-Your judgement of the experience is separate from both. It waits for a working preview.
+Your judgement of the experience is separate.
 
 ## Not finished
 

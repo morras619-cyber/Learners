@@ -2,7 +2,8 @@
 
 **Read this first** at the start of any session, after `AGENTS.md`, `CLAUDE.md` and
 `docs/learners-philosophy.md`. It says what is authoritative, what is experimental or inactive,
-what is protected, and what comes next. Last updated: 22 December 2026.
+what is protected, and what comes next. Last updated: 1 January 2027
+(preview baseline `integration` at `b736139`, content `263e9fef…`, FD-0128).
 
 - The full milestone history (MIF1-MIF3, K4, D1-D3, G3-G5, A1, the pilot, the simulations and
   the decisions of 10-22 December 2026) is kept unchanged in

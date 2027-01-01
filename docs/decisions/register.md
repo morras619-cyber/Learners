@@ -1864,6 +1864,7 @@ they are next relied on.
 - **Limits:** "Keep production untouched, both pilots and the shared learning step disabled, and all existing safety and validation restrictions in place."
 - **Next:** "Continue the parallel teaching expansion across mathematics, Afrikaans, English and the remaining CAPS subjects without interruption." Deployment verification is coordinated with ChatGPT on GitHub.
 - **Not included:** the decimals questions, word problems read apart, and the new lesson batches. They need their own approval.
+- **Done, 1 January 2027, 20:08 UTC:** merged as `b736139` (#183). The hosted database reads back `263e9fef…`, 40 migrations, 23,425 questions, no conflicts (runs 53192475217 before, 53193078156 after). Learner records on the hosted database were not read; the founder's own look confirms them. Evidence: #6, comment 8290006683.
 
 ### FD-0129 · Expanding teaching never shrinks the question bank or coverage
 
