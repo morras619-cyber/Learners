@@ -36,10 +36,28 @@ export async function firstCheckFacts(
   const today = startOfSaDay(opts.now);
   const firstLookToday = [...times.values()].some(([first]) => first.completedAt! >= today);
 
+  // The Brain's own next look in a topic it has begun, once the child has practised there since the
+  // last one: a round comes between two looks, never one check-up after the other.
+  const wanted = asked.filter((a) => a.step.kind === "checkup" && a.step.why === "more_evidence");
+  const rounds = await db.practiceSession.groupBy({
+    by: ["topicId"],
+    where: {
+      ...{ learnerProfileId: child.id, kind: "practice", completedAt: { not: null } },
+      topicId: { in: wanted.map((a) => a.topicId) },
+    },
+    _max: { startedAt: true },
+  });
+  const closerLooks = rounds
+    .filter((r) => {
+      const looked = times.get(r.topicId)?.at(-1)?.completedAt;
+      return looked && r._max.startedAt && r._max.startedAt >= looked;
+    })
+    .map((r) => r.topicId);
+
   const last = checkups.at(-1);
   const topic = last && asked.find((a) => a.topicId === last.topicId);
   if (!topic || times.get(last.topicId)!.length > 1 || !practiceFits(topic.step))
-    return { firstLooks, firstLookToday };
+    return { firstLooks, closerLooks, firstLookToday };
   // One finished round, or any teaching begun there since: then the usual order goes on.
   const since = await db.practiceSession.findFirst({
     where: {
@@ -54,7 +72,12 @@ export async function firstCheckFacts(
     select: { id: true },
   });
   if (since || !(await canPractiseNow(db, child, topic.topicId, opts)))
-    return { firstLooks, firstLookToday };
+    return { firstLooks, closerLooks, firstLookToday };
   const { topicId, subjectCode, approved } = topic;
-  return { firstLooks, firstLookToday, justChecked: { topicId, subjectCode, approved } };
+  return {
+    firstLooks,
+    closerLooks,
+    firstLookToday,
+    justChecked: { topicId, subjectCode, approved },
+  };
 }

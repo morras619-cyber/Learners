@@ -6,12 +6,19 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, it, vi } from "vitest";
 import { loopKit } from "@/diagnosis/loop-test-kit";
 import { giveAccountConsent } from "@/lib/consent";
+import { addDays, dayToDate, todayInSA } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { createChild, getChild } from "@/lib/learners";
 import { launchOf } from "@/lib/mobile-tutor";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
-import { startPractice } from "@/practice/session";
+import {
+  practiceView,
+  scriptedAnswer,
+  startPractice,
+  submitAnswer,
+  submitHelp,
+} from "@/practice/session";
 import { tutorStepInTopic } from "../tutor";
 import { plannerFacts } from "./facts";
 import { plan } from "./plan";
@@ -66,6 +73,26 @@ async function round(kid: Kid, topicId: string, at: number) {
   return id;
 }
 
+/** A whole round, through the app's own code, with every answer wrong and the help not used. */
+async function wrongRound(kid: Kid, topicId: string, at: number) {
+  const id = (await startPractice(db, kid.learner, topicId, { ...opts(at), size: 5 }))!;
+  for (let guard = 0; guard < 40; guard++) {
+    const v = (await practiceView(db, kid.id, id))!;
+    if (v.completed) return;
+    const now = new Date(at + guard * 30_000);
+    const at0 = { sessionId: id, index: v.index };
+    if (v.help) await submitHelp(db, kid.id, { ...at0, step: v.help.step, gaveUp: true }, now);
+    else
+      await submitAnswer(
+        db,
+        kid.id,
+        { ...at0, answer: await scriptedAnswer(db, id, v.index, false) },
+        now,
+      );
+  }
+  throw new Error("the round did not end");
+}
+
 it("a first check-up, then practice in that topic, then no other first check-up that day", async () => {
   const kid = await child();
   const first = (await home(kid, START)).primary!;
@@ -102,6 +129,61 @@ it("teaching found in the check-up comes before practice, and a second check-up 
     await kit.checkup(kid.learner, topicId, new Date(START + day * DAY), () => "wrong");
   for (const at of [START + DAY + 3_600_000, START + 2 * DAY])
     expect((await home(kid, at)).primary?.source).not.toBe("just_checked");
+}, 240_000);
+
+it("a child who cannot do it yet: looks and rounds with teaching take turns", async () => {
+  const kid = await child();
+  const { topicId } = (await home(kid, START)).primary!;
+  await kit.checkup(kid.learner, topicId, new Date(START), () => "wrong");
+  expect((await home(kid, START + 3_600_000)).primary).toMatchObject({
+    ...{ topicId, source: "just_checked" },
+  });
+  await wrongRound(kid, topicId, START + 2 * 3_600_000);
+  // Day 2: the Brain's own look at what was hard leads, not another general round.
+  expect((await home(kid, START + DAY)).primary).toMatchObject({ kind: "checkup", topicId });
+  await kit.checkup(kid.learner, topicId, new Date(START + DAY), () => "wrong");
+  // Day 3: never a third check-up straight after the second: the round with a lesson first.
+  expect((await home(kid, START + 2 * DAY)).primary).toMatchObject({
+    ...{ topicId, detail: { way: "lesson" } },
+  });
+  await wrongRound(kid, topicId, START + 2 * DAY);
+  // Day 4: the next look leads again…
+  expect((await home(kid, START + 3 * DAY)).primary).toMatchObject({ kind: "checkup", topicId });
+  await kit.checkup(kid.learner, topicId, new Date(START + 3 * DAY), () => "wrong");
+  // …and the day after it teaching does. (On which skill: mobile-family-journey.db.test.ts.)
+  expect((await home(kid, START + 4 * DAY)).primary).toMatchObject({ topicId, purpose: "teach" });
+}, 240_000);
+
+it("the seven days before a memory check are quiet in that topic, and only there", async () => {
+  const kid = await child();
+  const { topicId } = (await home(kid, START)).primary!;
+  const skill = await db.diagnosticSkill.findFirstOrThrow({ where: { topicId } });
+  await wrongRound(kid, topicId, START);
+  const at = START + DAY;
+  const hard = async () => (await plannerFacts(db, kid.parentId, kid.id, opts(at))).difficulties!;
+  expect(await hard()).toMatchObject([{ topicId }]);
+  expect((await hard())[0].quiet).toBeUndefined();
+  const day = (n: number) => dayToDate(addDays(todayInSA(new Date(at)), n));
+  const { id } = await db.skillJourney.create({
+    data: {
+      ...{ learnerProfileId: kid.id, skillId: skill.id, packKey: "grade6-fractions", startedOn: day(-1) },
+      ...{ rulesVersion: "v4.3", poolVersion: "g6-pool-3", basis: "skill_gap" },
+      nextDueOn: day(1),
+    },
+  });
+  const quiet = [];
+  for (const n of [0, 1, 7, 8]) {
+    await db.skillJourney.update({ where: { id }, data: { nextDueOn: day(n) } });
+    quiet.push(!!(await hard())[0].quiet);
+  }
+  expect(quiet).toEqual([false, true, true, false]);
+  // Another topic's check, or a journey that is over, keeps nothing waiting.
+  const other = await db.diagnosticSkill.findFirstOrThrow({ where: { topicId: { not: topicId } } });
+  await db.skillJourney.update({ where: { id }, data: { nextDueOn: day(3), skillId: other.id } });
+  expect((await hard())[0].quiet).toBeUndefined();
+  const over = { skillId: skill.id, open: null, finishedAt: new Date(at) };
+  await db.skillJourney.update({ where: { id }, data: over });
+  expect((await hard())[0].quiet).toBeUndefined();
 }, 240_000);
 
 it("another child's check-up changes nothing here", async () => {

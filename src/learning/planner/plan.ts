@@ -79,6 +79,8 @@ export type Difficulty = {
   open?: boolean;
   /** Since that help a check-up here did not go well either: another one never leads as help. */
   checked?: boolean;
+  /** A memory check comes here within a week and needs a break first: no general round leads. */
+  quiet?: boolean;
 };
 
 /** A topic with a part that was not right in a practice test and not looked at since (test-check.ts). */
@@ -88,6 +90,8 @@ export type TestCheck = { topicId: string; subjectCode: string; approved: boolea
 export type FirstCheckFacts = {
   /** Topics whose first check-up is the Brain's step now. */
   firstLooks?: string[];
+  /** Topics where the Brain needs another look, and the child practised since the last one. */
+  closerLooks?: string[];
   /** The child finished a topic's first check-up today: no other one leads today. */
   firstLookToday?: boolean;
   /** The topic checked last, for the first time, and not practised since. */
@@ -413,7 +417,13 @@ const ordinaryRound = (c: Candidate) =>
  * today, gets nothing. When every way was tried, adults are told and the child gets no other round
  * on it here. Its own choice of topic is never touched.
  */
-function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candidate[]) {
+function helpFor(
+  facts: Facts,
+  inScope: (code: string) => boolean,
+  input: Candidate[],
+  /** First check-ups kept for another day (#143): the next help there may still be one of them. */
+  later: Candidate[],
+) {
   const helped = new Set(facts.helpedToday ?? []);
   let eligible = input;
   const persistent: Candidate[] = [];
@@ -437,10 +447,29 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
     const mine = eligible.filter((c) => c.topicId === d.topicId && c.source.startsWith("brain:"));
     const step = mine.find((c) => c.purpose !== "diagnose");
     const checkup = mine.find((c) => c.purpose === "diagnose");
-    const way = step ? null : nextHelp(d, !!checkup);
-    if (d.checked && checkup && !checkup.inProgress) again.push(checkup);
+    // The Brain's next look leads to teaching on what is really hard. Practice now comes before it
+    // (#143), so a round that was hard must not put it off again: it goes before another general
+    // explanation. Once those are used up, the order of `nextHelp` holds.
+    const usual = nextHelp(d, !!checkup);
+    const look =
+      !!checkup &&
+      !d.open &&
+      (usual === "lesson" || usual === "second_way") &&
+      !!facts.closerLooks?.includes(d.topicId);
+    const next = step ? null : look ? "checkup" : usual;
+    // The week before a memory check (#106): only the general round waits. The Brain's own step or
+    // look, what adults are told, a round already begun, and work for a test very soon do not.
+    const waits =
+      !!d.quiet &&
+      !d.open &&
+      !!next &&
+      next !== "checkup" &&
+      !facts.testedSoon?.includes(d.topicId);
+    const way = waits ? null : next;
+    if (d.checked && !look && checkup && !checkup.inProgress) again.push(checkup);
+    const comes = !d.checked && later.some((c) => c.topicId === d.topicId);
     // Said also on the day of the last way itself, so the end of that round can say it.
-    if (sure && !step && !way && !d.open)
+    if (sure && !step && !next && !d.open && !comes)
       forAdults.push({
         kind: "qualified_support",
         who: "parent_or_teacher",
@@ -472,7 +501,7 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
     if (offer) {
       drop(d.topicId, "duplicate");
       (sure ? persistent : gentle).push(offer);
-    } else if (sure) drop(d.topicId, "unavailable");
+    } else if (waits || (sure && !comes)) drop(d.topicId, "unavailable");
   }
   return { eligible, persistent, gentle, again, excluded, forAdults };
 }
@@ -566,7 +595,10 @@ function choose(
   const isLookBack = (c: Candidate) => c.source === "look_back";
   const isAfterCheck = (c: Candidate) => c.source === "just_checked";
   const toPractise = !byPriority && input.some(isAfterCheck);
-  const waitsForIt = (c: Candidate) => toPractise && isFirstLook(c, facts);
+  const waitsForIt = (c: Candidate) =>
+    toPractise &&
+    (isFirstLook(c, facts) ||
+      (c.purpose === "diagnose" && !c.inProgress && c.topicId === facts.justChecked?.topicId));
 
   // 5 and 6: the Brain's order, with what is due and what was hard before a first check-up.
   const plain = ordered.filter((c) => !isLookBack(c) && !isGentle(c) && !isAfterCheck(c));
@@ -598,7 +630,11 @@ function choose(
           help.gentle.includes(c)),
     ),
   );
-  const classOnes = usable.filter((c) => c.classTopic && !tired(c));
+  // The round after a first check-up keeps its own place, below: a due memory check or teaching
+  // goes before it, also when it is on the class topic.
+  const classOnes = usable.filter(
+    (c) => c.classTopic && !tired(c) && !isAfterCheck(c) && !waitsForIt(c),
+  );
   if (new Set(classOnes.map((c) => c.subjectCode)).size > 1)
     pending.push("between_class_topics_order");
   const tests = usable.filter((c) => c.purpose === "test_preparation");
@@ -613,8 +649,7 @@ function choose(
     (c.purpose === "diagnose" && !c.inProgress && !!facts.checkedToday);
   const worked = (c: Candidate) => !!facts.workedToday?.includes(c.topicId);
   const classNow =
-    classOnes.find((c) => !again(c) && !worked(c) && !waitsForIt(c)) ??
-    classOnes.find((c) => !again(c) && !waitsForIt(c));
+    classOnes.find((c) => !again(c) && !worked(c)) ?? classOnes.find((c) => !again(c));
   const step5 = usable.find((c) => !tired(c) && (dueFirst(c) || isGentle(c) || isAfterCheck(c)));
   const first =
     open ??
@@ -782,7 +817,11 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   }
 
   // FD-0098: help on what is hard, and older work to look back at.
-  const help = helpFor(facts, inScope, eligible);
+  // One first check-up a day (#143): another one is for another day (its page stays open).
+  const another = eligible.filter((c) => !!facts.firstLookToday && isFirstLook(c, facts));
+  excluded.push(...another.map((candidate) => ({ candidate, why: "unavailable" as const })));
+  const now = eligible.filter((c) => !another.includes(c));
+  const help = helpFor(facts, inScope, now, another);
   excluded.push(...help.excluded);
   forAdults.push(...help.forAdults);
   const looking = (facts.lookBack ?? [])
@@ -815,13 +854,7 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   const others = help.eligible.filter((c) => !own(c));
   const replaced = others.filter((c) => checked.has(c.topicId) && ordinaryRound(c));
   excluded.push(...replaced.map((candidate) => ({ candidate, why: "duplicate" as const })));
-  // One first check-up a day: the next one is for another day (its own page stays open to the child).
-  const another = others.filter((c) => !!facts.firstLookToday && isFirstLook(c, facts));
-  excluded.push(...another.map((candidate) => ({ candidate, why: "unavailable" as const })));
-  const all = [
-    ...others.filter((c) => !replaced.includes(c) && !another.includes(c)),
-    ...safe.eligible,
-  ];
+  const all = [...others.filter((c) => !replaced.includes(c)), ...safe.eligible];
   const kept = (cs: Candidate[]) => cs.filter((c) => all.includes(c));
   const chosen = choose(all, facts, {
     persistent: kept(help.persistent),

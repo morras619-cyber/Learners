@@ -5,6 +5,7 @@ import { adviceFromTutor } from "./brain-v43";
 import {
   NO_WAY_LEFT,
   plan,
+  type Difficulty,
   type FirstCheckFacts,
   type HelpFacts,
   type SequenceFacts,
@@ -76,6 +77,9 @@ describe("after a topic's first check-up", () => {
   it("the next day it still comes before another check-up, in this topic or another", () => {
     expect(brief(nextDay)).toBe("addition practice just_checked");
     expect(brief({ ...nextDay, justChecked: undefined })).toBe("addition diagnose brain_order");
+    expect(brief({ ...nextDay, classTopics: { MATH: ADD } })).toBe(
+      "addition practice just_checked",
+    );
     // The class topic's own first check-up waits for the round too, and is still a choice.
     const inClass = { ...nextDay, classTopics: { MATH: FRAC } };
     expect(brief(inClass)).toBe("addition practice just_checked");
@@ -109,6 +113,15 @@ describe("after a topic's first check-up", () => {
       expect(brief({ ...after, brain: [journey("x", why), ...after.brain!] })).toBe(
         `x ${purpose} brain_order`,
       );
+    // Also when the topic just checked is the class topic.
+    const own = { ...after, classTopics: { MATH: ADD } };
+    expect(brief(own)).toBe("addition practice just_checked");
+    expect(brief({ ...own, brain: [rest(ADD), journey(FRAC, "memory_check")] })).toBe(
+      "fractions retention_check brain_order",
+    );
+    expect(brief({ ...own, brain: [rest(ADD), journey("x", "teach")] })).toBe(
+      "x teach brain_order",
+    );
     const work = {
       ...after,
       classTopics: { ENG_HL: ENG },
@@ -137,5 +150,89 @@ describe("after a topic's first check-up", () => {
     const p = plans(stuck);
     expect(p.primary).toMatchObject({ topicId: ADD, source: "just_checked" });
     expect(p.forAdults.filter((a) => a.reason === NO_WAY_LEFT)).toEqual([]);
+  });
+
+  it("the Brain's next look comes before another general explanation, once practice was done", () => {
+    const d = (over: Partial<Difficulty> = {}): Difficulty => ({
+      ...{ topicId: ADD, subjectCode: "MATH", approved: true, persistent: false },
+      ...{ ways: ["lesson", "second_way", "smaller"], failed: [], ...over },
+    });
+    const day = (over: Partial<Difficulty> = {}, closerLooks = [ADD]) =>
+      plans({ ...nextDay, justChecked: undefined, closerLooks, difficulties: [d(over)] }).primary;
+    const look = { topicId: ADD, kind: "checkup" };
+    expect(day()).toMatchObject(look);
+    expect(day({ persistent: true })).toMatchObject(look);
+    // Also after a check-up that went badly: a round with its lesson came since.
+    expect(day({ checked: true, failed: ["lesson"] })).toMatchObject(look);
+    // No practice since the last look: never one check-up straight after the other.
+    expect(day({}, [])).toMatchObject({ topicId: ADD, detail: { way: "lesson" } });
+    // Help that went well is followed by an ordinary round, and a help round begun is carried on.
+    expect(day({ alone: true })).not.toMatchObject(look);
+    expect(day({ open: true })).not.toMatchObject(look);
+    // The smaller step, kept for when both explanations were used, is not pushed aside.
+    expect(day({ failed: ["lesson", "second_way"], checked: true })).toMatchObject({
+      ...{ topicId: ADD, detail: { way: "smaller" } },
+    });
+  });
+
+  it("the week before a memory check: only the general round waits", () => {
+    const d = (over: Partial<Difficulty> = {}): Difficulty => ({
+      ...{ topicId: ADD, subjectCode: "MATH", approved: true, persistent: true, quiet: true },
+      ...{ ways: ["lesson", "second_way"], failed: [], ...over },
+    });
+    const calm = { brain: [check(ADD, "more_evidence")], classTopics: { MATH: ADD, ENG_HL: ENG } };
+    const ways = { failed: ["lesson", "second_way"] as const, checked: true };
+    const day = (over: Partial<All>, hard = d()) =>
+      plans({ ...calm, difficulties: [hard], ...over });
+    const general = (p: ReturnType<typeof plans>) =>
+      [p.primary, ...p.alternatives].some((c) => c?.topicId === ADD && c.purpose !== "diagnose");
+    expect(general(day({}, d({ quiet: false })))).toBe(true);
+    for (const over of [{}, { persistent: false }, { alone: true }]) {
+      const p = day({}, d(over));
+      expect(general(p), JSON.stringify(over)).toBe(false);
+      expect(p.forAdults).toEqual([]);
+    }
+    // Teaching on another skill of the topic still leads, also over the class work of today.
+    expect(day({ brain: [journey(ADD, "teach")] }).primary).toMatchObject({
+      ...{ topicId: ADD, kind: "journey" },
+    });
+    // So does the Brain's own look, and a round already begun is carried on.
+    expect(day({ brain: [check(ADD, "more_evidence")], closerLooks: [ADD] }).primary).toMatchObject(
+      {
+        ...{ topicId: ADD, kind: "checkup" },
+      },
+    );
+    expect(day({}, d({ open: true })).primary).toMatchObject({ topicId: ADD, inProgress: true });
+    // A test very soon needs the lesson more than the memory check needs the break.
+    const test = {
+      assessments: [{ topicId: ADD, subjectCode: "MATH", day: "2027-03-11", approved: true }],
+      testedSoon: [ADD],
+    };
+    expect(day(test).primary).toMatchObject({ topicId: ADD, detail: { way: "lesson" } });
+    // Every way used: adults are still told.
+    expect(day({}, d(ways)).forAdults).toMatchObject([{ topicId: ADD, reason: NO_WAY_LEFT }]);
+  });
+
+  it("a first check-up kept for tomorrow never takes the topic's help or test practice with it", () => {
+    const done = { ...after, justChecked: undefined };
+    const hard = (over: Partial<Difficulty>): Difficulty => ({
+      ...{ topicId: FRAC, subjectCode: "MATH", approved: true, persistent: true },
+      ...{ ways: [], failed: [], ...over },
+    });
+    const test = {
+      assessments: [{ topicId: FRAC, subjectCode: "MATH", day: "2027-03-11", approved: true }],
+      testedSoon: [FRAC],
+    };
+    for (const d of [hard({ persistent: false }), hard({})])
+      expect(brief({ ...done, ...test, difficulties: [d] })).toBe(
+        "fractions test_preparation test_very_soon",
+      );
+    const tried = ["lesson", "second_way"] as const;
+    const smaller = hard({ ways: [...tried, "smaller"], failed: tried });
+    expect(plans({ ...done, difficulties: [smaller] }).primary).toMatchObject({
+      ...{ topicId: FRAC, source: "difficulty", detail: { way: "smaller" } },
+    });
+    const p = plans({ ...done, difficulties: [hard({ ways: tried, failed: tried })] });
+    expect([p.primary, p.forAdults]).toEqual([null, []]);
   });
 });
