@@ -24,7 +24,16 @@ import { missionsOn } from "@/missions/mission";
 import { FOR_THE_CHILD } from "@/practice/brain-states";
 import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
-import { NO_WAY_LEFT, plan, skillOf, WAYS_TRIED, type HelpWay, type Reason } from "./plan";
+import {
+  isQuiet,
+  NO_WAY_LEFT,
+  plan,
+  quietOn,
+  skillOf,
+  WAYS_TRIED,
+  type HelpWay,
+  type Reason,
+} from "./plan";
 import { skillStepOn } from "./skill-check";
 import { testChecks } from "./test-check";
 import { isHoliday, type Candidate, type Situation } from "./types";
@@ -39,9 +48,15 @@ export type Board = {
   /** Only with the draft mascot library (`inviter`): `title` is then its curiosity hook. Its
    *  greeting by nickname (not for Grades 1-3), and its words for the equal other choice. */
   mascot?: { greeting?: string; other: { short: string; name: string } };
+  /** An ordinary round that leaves parts out: the link then says that the app invited to it. */
+  invited?: true;
   /** The activity's subject, for Grades 1-3: they see its picture and name, not `mission`. */
   subject?: { code: string; name: string };
 };
+
+/** The page a board's button opens. */
+export const linkOf = (b: Pick<Board, "target" | "invited">) =>
+  b.invited ? `${b.target}?invited=1` : b.target;
 
 /** Where "Choose" and "I'd like to do something else" lead: the six destinations. */
 export const DESTINATIONS_ANCHOR = "#destinations";
@@ -173,6 +188,24 @@ async function withCount(db: Db, child: Child, a: Candidate, topic: string, b: B
 const childFacts = (db: Db, parentId: string, childId: string, opts: FactsOpts) =>
   plannerFacts(db, parentId, childId, { ...opts, ...FOR_THE_CHILD });
 
+/**
+ * At the tap on an ordinary invitation: the parts of this topic such a round leaves out now (plan.ts,
+ * `quietParts`), worked out again. Only for what the app invites to; empty with SKILL_STEP off.
+ */
+export async function quietHere(
+  db: Db,
+  deviceId: string,
+  child: { id: string },
+  topicId: string,
+  opts: FactsOpts,
+): Promise<ReadonlySet<string>> {
+  const parentId = skillStepOn(opts) ? await parentOf(db, deviceId) : null;
+  if (!parentId) return new Set();
+  return new Set(
+    quietOn(await childFacts(db, parentId, child.id, opts), topicId)?.objectives ?? [],
+  );
+}
+
 /** The parent who set up the child's phone or browser, or null (defence in depth). */
 export async function parentOf(db: Db, deviceId: string) {
   const device = await db.familyDevice.findFirst({
@@ -257,13 +290,14 @@ export async function subjectStep(
       opts.inviter,
     );
     const names = { title: displayTitle(title), subjectName: topic.subject.name };
+    const shown = ownWords(child, step, names, board);
     return {
       board: await withCount(
         db,
         child,
         step,
         names.title,
-        ownWords(child, step, names, board),
+        isQuiet(step) ? { ...shown, invited: true } : shown,
         opts,
       ),
       activity: step,

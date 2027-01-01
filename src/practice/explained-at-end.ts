@@ -6,6 +6,7 @@
  */
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import { formatNumber } from "@/practice/numbers";
 
 /** The mark, inside the plan's `skillCheck`. */
 export const AT_END = "at_end";
@@ -36,6 +37,9 @@ export async function saysNothingYet(db: Db, learnerId: string, sessionId: strin
 const Shown = z.object({
   prompt: z.string(),
   correctAnswer: z.string(),
+  /** Both are kept only for a question with choices, or one that is tapped. */
+  choices: z.array(z.string()).nullish(),
+  format: z.string().nullish(),
   workedStep: z.string().default(""),
 });
 
@@ -55,8 +59,20 @@ export async function explainedNow(db: Db, learnerId: string, sessionId: string)
   if (!explainsAtEnd(s?.plan)) return [];
   return s!.attempts.flatMap((a) => {
     const x = Shown.safeParse(a.shown);
-    return x.success
-      ? [{ index: a.questionIndex, given: a.answerGiven, correct: a.isCorrect, ...x.data }]
-      : [];
+    if (!x.success) return [];
+    const { prompt, correctAnswer, workedStep, choices, format } = x.data;
+    // A typed number as the child sees it everywhere else ("87 000", as in session.ts).
+    const say = (v: string) =>
+      choices || format || !/^\d+$/.test(v) ? v : formatNumber(Number(v));
+    return [
+      {
+        index: a.questionIndex,
+        prompt,
+        given: say(a.answerGiven),
+        correct: a.isCorrect,
+        correctAnswer: say(correctAnswer),
+        workedStep,
+      },
+    ];
   });
 }

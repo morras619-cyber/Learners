@@ -33,7 +33,7 @@ import { afterTestMessagesFor } from "@/i18n/after-test";
 import { examCentreMessagesFor } from "@/i18n/exam-centre";
 import { practiceExamMessagesFor } from "@/i18n/practice-exam";
 import { homeMessagesFor } from "@/i18n/home";
-import { subjectInvitation } from "@/learning/planner/home";
+import { linkOf, subjectInvitation } from "@/learning/planner/home";
 import { underHalf } from "@/learning/went";
 import { htmlLang, toLanguage } from "@/i18n/languages";
 import { testLengthLine } from "@/i18n/test-length";
@@ -470,7 +470,7 @@ async function Test({ params }: { params: Promise<{ testId: string }> }) {
           </h2>
           <p className={sk.tapedLine}>{next.mission}</p>
           <p className={sk.choices}>
-            <Link href={next.target} className={sk.go}>
+            <Link href={linkOf(next)} className={sk.go}>
               {next.action}
             </Link>
             <Link href="/kids/home" className={sk.other}>

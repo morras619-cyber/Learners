@@ -41,7 +41,7 @@ import { gradeGroup } from "@/lib/grade-group";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
-import { subjectInvitation, topicHelp } from "@/learning/planner/home";
+import { linkOf, subjectInvitation, topicHelp } from "@/learning/planner/home";
 import { skillCheckEnd } from "@/learning/planner/skill-check";
 import { atTheEnd, onYourOwnLine } from "@/i18n/skill-step";
 import { explainedNow, saysNothingYet } from "@/practice/explained-at-end";
@@ -324,7 +324,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           )}
           <div data-testid="carry-on-or-stop" className="grid grid-cols-2 gap-3">
             {next ? (
-              <Link href={next.target} className={quiet}>
+              <Link href={linkOf(next)} className={quiet}>
                 {end.carryOn}
               </Link>
             ) : again ? (
@@ -354,7 +354,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
           <p className="text-lg font-semibold text-zinc-700">
             {end.ifMore} {next.mission}
           </p>
-          <Link href={next.target} className={quiet}>
+          <Link href={linkOf(next)} className={quiet}>
             {next.action}
           </Link>
         </div>

@@ -95,7 +95,7 @@ export async function startPartsRound(
   db: Db,
   child: Child,
   { topicId, eventId }: { topicId: string; eventId: string },
-  opts: Opts & { size?: RoundSize },
+  opts: Opts & { size?: RoundSize; heldObjectives?: ReadonlySet<string> },
 ): Promise<string | null> {
   const mine = (await tickedParts(db, child.id, eventId)).get(topicId);
   if (!mine || (await testPracticeHeld(db, child, [topicId], opts))) return null;
@@ -112,14 +112,14 @@ export async function startStudyRound(
   deviceId: string,
   child: Child,
   { topicId, eventId }: { topicId: string; eventId: string },
-  opts: Opts & { size?: RoundSize },
+  opts: Opts & { size?: RoundSize; heldObjectives?: ReadonlySet<string> },
 ): Promise<string | null> {
   if (!getConfig().intelligentHome) return null;
   const parts = await tickedParts(db, child.id, eventId);
   const mine = parts.get(topicId);
   if (!mine) return null;
   const topic = await topicForLearner(db, topicId, learnerOptions(child, opts.allowDraftContent));
-  const { size, ...rest } = opts;
+  const { size, heldObjectives, ...rest } = opts;
   if (!topic || (await testPracticeHeld(db, child, [topicId], rest))) return null;
   const within = await inside(db, new Map([[topicId, mine]]));
   const on = [{ id: topicId, eventId, subjectCode: topic.subject.code, parts: mine }];
@@ -132,5 +132,7 @@ export async function startStudyRound(
       : step?.source === "difficulty" && !alone
         ? await startLessonRound(within, deviceId, child, topicId, { ...rest, size, only: mine })
         : null;
-  return started ?? startPartsRound(db, child, { topicId, eventId }, opts);
+  return (
+    started ?? startPartsRound(db, child, { topicId, eventId }, { ...rest, size, heldObjectives })
+  );
 }

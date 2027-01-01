@@ -7,17 +7,20 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 
 vi.mock("server-only", () => ({}));
 
+import { learnerOptions } from "@/curriculum/browse";
 import { leaveOut } from "@/db/leave-out";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { evidenceOf } from "@/evidence/child";
 import { kindNameFor } from "@/i18n/kind-names";
 import { resetConfigForTests } from "@/lib/config";
+import { setClassTopic } from "@/lib/class-topics";
 import { startMemory } from "@/practice/activities";
 import { kindOf, startWithLesson } from "@/practice/lesson-first";
 import { seededRng } from "@/practice/numbers";
 import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
+import { startOwnPractice } from "@/practice/todays-holds";
 import {
   askable,
   check,
@@ -32,7 +35,7 @@ import {
   type Family,
 } from "./__fixtures__/skill-step";
 import { plannerFacts } from "./facts";
-import { freshCheckHere, topicHelp } from "./home";
+import { freshCheckHere, linkOf, quietHere, topicHelp } from "./home";
 import { plan, skillOf } from "./plan";
 import {
   BROAD_KINDS,
@@ -124,6 +127,64 @@ const skillOffered = async (f: Family, now: Date) =>
   skillOf((await inMaths(db, f, now))?.activity ?? null);
 
 describe("alone, on another day", () => {
+  it("all five at one level, whatever the answers: the next question tells nothing", async () => {
+    for (const right of [all, first(0)]) {
+      const { f, topicId } = await taught();
+      // A start in the middle can go up and down.
+      for (const objectiveId of await askable(db, f, topicId))
+        await db.mastery.upsert({
+          where: { learnerProfileId_objectiveId: { learnerProfileId: f.child.id, objectiveId } },
+          create: { learnerProfileId: f.child.id, objectiveId, difficultyLevel: 2 },
+          update: { difficultyLevel: 2 },
+        });
+      const { id } = (await check(db, f, topicId, day(3)))!;
+      const levels = async () =>
+        (await planOf(db, id)).items.map((i) => (i as { level?: number }).level);
+      const before = await levels();
+      expect(before).toEqual([2, 2, 2, 2, 2]);
+      await play(db, f, id, right, day(3));
+      expect(await levels()).toEqual(before);
+    }
+  });
+
+  it("one good ordinary round after the lesson does not lose the first check", async () => {
+    const { f, topicId, part, kind } = await taught();
+    await round(db, f, topicId, [part], all, day(3));
+    expect(await skillOffered(f, day(3, 600))).toBeNull();
+    for (const n of [4, 20, 25])
+      expect(await skillOffered(f, day(n))).toMatchObject({ kind, step: "alone" });
+    const c = (await check(db, f, topicId, day(20)))!;
+    await play(db, f, c.id, all, day(20));
+    expect(await skillCheckEnd(db, f.child, c.id)).toEqual({ step: "alone", right: 5 });
+  });
+
+  it("help on an older question during the check is teaching: nobody can tell", async () => {
+    const { f, topicId, part } = await taught();
+    const old = await db.attempt.findFirstOrThrow({
+      where: { learnerProfileId: f.child.id, objectiveId: part, isCorrect: false },
+      orderBy: { answeredAt: "asc" },
+    });
+    const { id } = (await check(db, f, topicId, day(3)))!;
+    await play(db, f, id, all, day(3));
+    const end = { step: "alone", right: 5 };
+    expect(await skillCheckEnd(db, f.child, id)).toEqual(end);
+    await db.helpTry.create({
+      data: {
+        attemptId: old.id,
+        learnerProfileId: f.child.id,
+        step: "again",
+        help: "hint",
+        answerGiven: "",
+        isCorrect: false,
+        gaveUp: true,
+        answeredAt: day(3, 1),
+      },
+    });
+    const asked = (await planOf(db, id)).items.some((i) => i.objectiveId === part);
+    expect(asked).toBe(true);
+    expect(await skillCheckEnd(db, f.child, id)).toEqual({ ...end, right: null });
+  });
+
   it.each(["en", "af"] as const)(
     "five new questions of the taught kind, no help of any sort (%s)",
     async (language) => {
@@ -469,6 +530,67 @@ describe("later, after a real break", () => {
     const p = await planOf(db, other);
     expect(p).toMatchObject({ helpWay: "second_way", secondWay: true });
     expect(await kindAsked(f, topicId, p.items[0].questionId)).toBe(kind);
+  });
+});
+
+describe("the app does not start the wait again by itself", () => {
+  const at = (n: number) => ({ ...drafts, now: day(n) });
+  const markTopic = (f: Family, topicId: string) =>
+    setClassTopic(db, f.child.id, topicId, learnerOptions(f.child, true));
+  const quiet = (f: Family, topicId: string, n: number) =>
+    quietHere(db, f.deviceId, f.child, topicId, at(n));
+
+  it("an invited round leaves out what waits; the child's own choice does not", async () => {
+    const { f, topicId, alone } = await aloneSeen();
+    await markTopic(f, topicId);
+    const waiting = new Set((await planOf(db, alone)).items.map((i) => i.objectiveId));
+    const others = (await askable(db, f, topicId)).filter((id) => !waiting.has(id));
+    expect(others.length).toBeGreaterThan(0);
+    for (const n of [4, 5, 8]) {
+      const a = (await inMaths(db, f, day(n)))!;
+      expect(a.activity.topicId).toBe(topicId);
+      expect(linkOf(a.board)).toBe(`/kids/topics/${topicId}?invited=1`);
+      const held = await quiet(f, topicId, n);
+      expect(held).toEqual(waiting);
+      const id = (await startOwnPractice(db, f.child, topicId, {
+        ...at(n),
+        heldObjectives: held,
+      }))!;
+      for (const i of (await planOf(db, id)).items) expect(waiting).not.toContain(i.objectiveId);
+      await play(db, f, id, all, day(n));
+    }
+    expect(await skillOffered(f, day(9))).toMatchObject({ step: "later" });
+    expect(await quiet(f, topicId, 9)).toEqual(new Set());
+    switchTo(false);
+    expect(await quiet(f, topicId, 5)).toEqual(new Set());
+    expect(linkOf((await inMaths(db, f, day(5)))!.board)).toBe(`/kids/topics/${topicId}`);
+  });
+
+  it("nothing else left on the topic: no plain invitation there, until the later questions", async () => {
+    const { f, topicId, alone } = await aloneSeen();
+    await markTopic(f, topicId);
+    const waiting = new Set((await planOf(db, alone)).items.map((i) => i.objectiveId));
+    const others = (await askable(db, f, topicId)).filter((id) => !waiting.has(id));
+    const only = leaveOut(db, { objectiveIds: others });
+    const invited = async (n: number) => (await inMaths(only, f, day(n)))?.activity.topicId;
+    for (const n of [4, 8]) expect(await invited(n)).not.toBe(topicId);
+    expect(await invited(9)).toBe(topicId);
+    // The child's own "Start" on that topic is there all the time.
+    expect(await startOwnPractice(only, f.child, topicId, at(5))).not.toBeNull();
+    switchTo(false);
+    expect(await invited(4)).toBe(topicId);
+  });
+
+  it("a lesson on it opens it again", async () => {
+    const { f, topicId, kind } = await aloneSeen();
+    await markTopic(f, topicId);
+    expect((await quiet(f, topicId, 5)).size).toBeGreaterThan(0);
+    const shown = (await startWithLesson(db, f.child, topicId, at(5)))!;
+    const { items } = await planOf(db, shown);
+    const same = (await kindAsked(f, topicId, items[0].questionId)) === kind;
+    await showMeHow(db, f.child.id, shown, { drafts: true, rng: seededRng(3) });
+    await play(db, f, shown, all, day(5));
+    expect((await quiet(f, topicId, 6)).size > 0).toBe(!same);
   });
 });
 

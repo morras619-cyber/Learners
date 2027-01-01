@@ -30,7 +30,7 @@ import { lessonLines, readsFor, withReading, wordLessonLines } from "@/lib/mobil
 import { opensWithLesson } from "@/practice/lesson-first";
 import { roundWords, startLookAgain } from "@/practice/look-again";
 import { openRound } from "@/practice/open-round";
-import { topicHelp } from "@/learning/planner/home";
+import { quietHere, topicHelp } from "@/learning/planner/home";
 import { startLessonRound } from "@/learning/planner/start-help";
 import { startStudyRound } from "@/learning/planner/study-round";
 import { isSkillCheck, skillCheckEnd } from "@/learning/planner/skill-check";
@@ -234,6 +234,11 @@ const onlyOn = (plan: unknown, parts: readonly string[]) =>
     (i) => !!i.objectiveId && parts.includes(i.objectiveId),
   );
 
+/** The same rests, with what an invitation leaves out as well. */
+const withQuiet = <T extends object>(rests: T & Rests, quiet: ReadonlySet<string>) =>
+  quiet.size === 0
+    ? rests
+    : { ...rests, heldObjectives: new Set([...(rests.heldObjectives ?? []), ...quiet]) };
 type Rests = { resting?: ReadonlySet<string>; heldObjectives?: ReadonlySet<string> };
 /** Would this unfinished challenge still ask what the Brain rests or holds now (question 373)? */
 function asksRested(s: { topicId: string; plan: unknown }, answered: number, r: Rests) {
@@ -267,6 +272,11 @@ export function mobileStart(kind: Kind) {
       if (!input.success) return invalid();
       const { topicId, after, lesson, lookAgain, fresh, forTest } = input.data;
       const parts = forTest && (await tickedParts(db, learner.id, forTest)).get(topicId);
+      // Only an invitation asks for these two; the child's own "Start" sends neither.
+      const quiet =
+        fresh || forTest
+          ? await quietHere(db, auth.session.deviceId, learner, topicId, opts)
+          : new Set<string>();
       const size = fresh ? SHORT_SESSION_LENGTH : input.data.size;
       match = lookAgain
         ? { lookAgainOf: lookAgain }
@@ -274,9 +284,13 @@ export function mobileStart(kind: Kind) {
           ? { topicId, within: parts }
           : { topicId, size, lesson };
       if (forTest && parts) {
-        rested = await awake({ topicId });
+        rested = withQuiet(await awake({ topicId }), quiet);
         const on = { topicId, eventId: forTest };
-        begin = () => startStudyRound(db, auth.session.deviceId, learner, on, opts);
+        begin = () =>
+          startStudyRound(db, auth.session.deviceId, learner, on, {
+            ...opts,
+            heldObjectives: quiet,
+          });
       } else if (after) {
         rested = { ...opts, ...(await challengeRests(db, learner, { topicId }, opts)) };
         begin = async () => {
@@ -286,10 +300,10 @@ export function mobileStart(kind: Kind) {
       } else if (lookAgain) {
         begin = () => startLookAgain(db, learner, lookAgain, opts);
       } else if (fresh && intelligentHome) {
-        rested = await awake({ topicId });
+        rested = withQuiet(await awake({ topicId }), quiet);
         begin = async () =>
           (await startTestCheck(db, learner, topicId, opts)) ??
-          (await startOwnPractice(db, learner, topicId, opts));
+          (await startOwnPractice(db, learner, topicId, { ...opts, heldObjectives: quiet }));
       } else if (lesson) {
         rested = await awake({ topicId });
         begin = async () =>

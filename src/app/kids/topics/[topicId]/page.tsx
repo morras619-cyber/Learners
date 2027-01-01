@@ -13,7 +13,11 @@ import { ownPracticeToday } from "@/practice/todays-holds";
 import { topicContent } from "@/diagnosis/checkup";
 import { CheckupPanel } from "../../checkup/CheckupPanel";
 import { KidsPage } from "../../KidsPage";
-import { startPracticeAction, startWithLessonAction } from "../../practice/actions";
+import {
+  startInvitedAction,
+  startPracticeAction,
+  startWithLessonAction,
+} from "../../practice/actions";
 import { markInClassAction, unmarkInClassAction } from "../actions";
 import { classTopicIds } from "@/lib/class-topics";
 import { htmlLang, toLanguage } from "@/i18n/languages";
@@ -73,6 +77,8 @@ async function Topic({
       ? childProgressMessagesFor(learner.language).resting
       : null;
   const hasCheckup = !!(await topicContent(getLearnerDb(), learner, topic.id, allowDraftContent));
+  // Here by the app's own invitation: the round leaves out what waits for its later questions.
+  const start = (await searchParams).invited === "1" ? startInvitedAction : startPracticeAction;
   const inClass =
     (await classTopicIds(getLearnerDb(), learner.id)).get(topic.subject.code) === topic.id;
   const rested = await restedOpts(learner, topic.id);
@@ -174,7 +180,7 @@ async function Topic({
                   </button>
                 </form>
               )}
-              <form action={startPracticeAction.bind(null, topic.id)}>
+              <form action={start.bind(null, topic.id)}>
                 <button type="submit" className={help?.way || fresh ? sk.other : sk.go}>
                   {t.startPractice} <span aria-hidden="true">→</span>
                 </button>

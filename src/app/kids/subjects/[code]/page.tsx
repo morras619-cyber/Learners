@@ -17,7 +17,7 @@ import { htmlLang, toLanguage } from "@/i18n/languages";
 import { messagesFor } from "@/i18n";
 import { childPageWordsFor } from "@/i18n/child-pages";
 import { homeMessagesFor } from "@/i18n/home";
-import { subjectInvitation } from "@/learning/planner/home";
+import { linkOf, subjectInvitation } from "@/learning/planner/home";
 import { BackButton, cardClass, IconTile, TopBar } from "@/components/kids/ui";
 import { Chevron, PinIcon, SubjectIcon } from "@/components/kids/icons";
 import { distinctTitles } from "@/components/kids/title";
@@ -140,7 +140,7 @@ async function Topics({ params, searchParams }: Props) {
                 </div>
               </div>
               <p className={sk.choices}>
-                <Link href={invitation.target} className={sk.go}>
+                <Link href={linkOf(invitation)} className={sk.go}>
                   {invitation.action} <span aria-hidden="true">→</span>
                 </Link>
                 {/* The equal other choice (LE2 section 4): the topics just below. */}

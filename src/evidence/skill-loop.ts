@@ -44,6 +44,8 @@ export type LoopAnswer = Pick<
   about: string | null;
   /** Somebody doubts the question (doubted-questions.ts). */
   doubted: boolean;
+  /** When the child tried again after help on this question, or was shown the answer: teaching. */
+  helped?: readonly Date[];
 };
 
 export type LoopRound = {
@@ -92,6 +94,8 @@ export type SkillPlace = {
   more?: true;
   /** A check did not go well enough (once more was nearly enough again): another way may help. */
   otherWay?: true;
+  /** The planner offered the lesson it follows; not a lesson the child chose. */
+  offered?: true;
   /** Then: every way whose check ended like that, since the last long pause (RULES.rounds). */
   tried?: string[];
   /** The questions alone were begun on an earlier day and left: still to ask, never a mark. */
@@ -126,7 +130,12 @@ export function readCheck(
   const during = (at: Date) => at >= check.at && at <= end;
   const parts = new Set(mine.map((a) => a.objectiveId));
   const elsewhere =
-    answers.some((a) => a.session !== check.id && during(a.at) && parts.has(a.objectiveId)) ||
+    answers.some(
+      (a) =>
+        a.session !== check.id &&
+        parts.has(a.objectiveId) &&
+        [a.at, ...(a.helped ?? [])].some(during),
+    ) ||
     rounds.some(
       (r) => r.step === "help" && r.opened && r.topicId === check.topicId && during(r.at),
     );
@@ -199,7 +208,11 @@ export function skillPlaces(input: {
       const shownBefore =
         before && ["alone_seen", "later_seen", "not_known"].includes(before.state);
       if (shownBefore && !r.offered) continue;
-      put({ state: r.wentWell ? "alone_due" : "taught", since: lastAnswer(r.id, r.at) });
+      put({
+        state: r.wentWell ? "alone_due" : "taught",
+        since: lastAnswer(r.id, r.at),
+        ...(r.offered && { offered: true as const }),
+      });
     } else if (!before) continue;
     else if (!r.finished) {
       const begun = past.some((a) => a.session === r.id);

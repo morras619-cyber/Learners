@@ -24,10 +24,16 @@ const heldOn = async (db: Db, learner: Learner, topicId: string, now?: Date) =>
     ? heldObjectives(db, learner, [topicId], now)
     : new Set<string>();
 
-/** An ordinary round without what is held today. Null: nothing to practise here now. */
+/**
+ * An ordinary round without what is held today. `heldObjectives`: more to leave out, for a round the
+ * app invites to (planner/home.ts, `quietHere`). Null: nothing to practise here now.
+ */
 export async function startOwnPractice(db: Db, learner: Learner, topicId: string, opts: Opts) {
   const held = await heldOn(db, learner, topicId, opts.now);
-  return startPractice(db, learner, topicId, { ...opts, heldObjectives: held });
+  return startPractice(db, learner, topicId, {
+    ...opts,
+    heldObjectives: new Set([...held, ...(opts.heldObjectives ?? [])]),
+  });
 }
 
 /** The puzzles without what is held today. */

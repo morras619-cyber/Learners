@@ -104,12 +104,28 @@ const forLoop = (
   evidence: readonly EvidenceAnswer[],
   marked: ReadonlySet<string>,
   about: (a: EvidenceAnswer) => string | null,
+  helped: ReadonlyMap<string, Date[]>,
 ): LoopAnswer[] =>
   asNothingExplained(evidence, marked).map((a) => ({
     ...a,
     about: about(a),
     doubted: doubted(a.question),
+    helped: helped.get(a.id),
   }));
+
+/** Per answer: when there was help after it, also where the child only asked for the answer. */
+async function helpTimes(db: Db, learnerId: string, topicIds: string[]) {
+  const rows = await db.helpTry.findMany({
+    where: {
+      learnerProfileId: learnerId,
+      attempt: { objective: { topicId: { in: topicIds } } },
+    },
+    select: { attemptId: true, answeredAt: true },
+  });
+  const out = new Map<string, Date[]>();
+  for (const r of rows) out.set(r.attemptId, [...(out.get(r.attemptId) ?? []), r.answeredAt]);
+  return out;
+}
 
 /** Every round on these topics that gave a lesson. */
 const lessonsOf = async (db: Db, learnerId: string, evidence: readonly EvidenceAnswer[]) =>
@@ -179,7 +195,12 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
   );
   const asked = new Map(attempts.map((a) => [a.id, a.questionId]));
   const marked = new Set(checks.flatMap((c) => (explainsAtEnd(c.plan) ? [c.id] : [])));
-  const answers = forLoop(evidence, marked, (a) => about.get(asked.get(a.id) ?? "") ?? null);
+  const answers = forLoop(
+    evidence,
+    marked,
+    (a) => about.get(asked.get(a.id) ?? "") ?? null,
+    await helpTimes(db, child.id, ids),
+  );
   const helps = await lessonsOf(db, child.id, evidence);
   const rounds: LoopRound[] = [
     ...helps.map((r) => asHelp(r, about.get(r.first ?? "") ?? null)),
@@ -192,7 +213,9 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
     }),
   ];
   const askable = questions.filter((q) => mayBeAsked(q, now) && !held.has(q.objectiveId));
-  return { now, topics, about, answers, rounds, askable };
+  /** What an ordinary round on these topics can ask now. */
+  const ordinary = questions.filter((q) => !isPuzzle(q) && !held.has(q.objectiveId));
+  return { now, topics, about, answers, rounds, askable, ordinary };
 }
 type Found = NonNullable<Awaited<ReturnType<typeof read>>>;
 
@@ -263,6 +286,37 @@ async function ready(db: Db, child: Child, found: Found, rng?: Rng) {
 }
 
 /**
+ * The parts that were just seen alone and wait for their later questions, per topic (plan.ts,
+ * `quietParts`). Over when those questions are offered, and when a lesson on the kind was opened
+ * since. `due`: what can be started now.
+ */
+function quietParts(
+  found: Found,
+  due: Awaited<ReturnType<typeof ready>>,
+): NonNullable<HelpFacts["quietParts"]> {
+  const out = new Map<string, Set<string>>();
+  for (const p of skillPlaces(found)) {
+    if (p.state !== "alone_seen" && p.state !== "later_due") continue;
+    // Due, and not offered: there was a look back today already, so it waits one day more.
+    if (due.some((d) => d.step === "later" && same(d.place, p))) continue;
+    const lesson = found.rounds.some(
+      (r) => r.step === "help" && r.opened && r.at > p.since && same(r, p),
+    );
+    if (lesson) continue;
+    out.set(p.topicId, new Set([...(out.get(p.topicId) ?? []), ...p.objectives]));
+  }
+  return [...out].map(([topicId, parts]) => ({
+    topicId,
+    objectives: [...parts],
+    left: found.ordinary.some((q) => q.objective.topicId === topicId && !parts.has(q.objectiveId)),
+  }));
+}
+const same = (
+  a: { topicId: string; kind: string | null },
+  b: { topicId: string; kind: string | null },
+) => a.topicId === b.topicId && a.kind === b.kind;
+
+/**
  * Where a check asked for another way: what the planner may still offer there. A way whose check
  * ended like that is not offered again before the long pause (RULES.rounds, as in pastHelp). Every
  * way used: the topic rests for that pause, and the planner's own "a grown-up can help" says so.
@@ -301,7 +355,9 @@ export async function withSkillSteps(
 ): Promise<HelpFacts> {
   const found = skillStepOn(opts) ? await read(db, child, opts) : null;
   if (!found) return help;
-  const checks = opts.noChecks ? [] : await ready(db, child, found, opts.rng);
+  const due = await ready(db, child, found, opts.rng);
+  const quiet = quietParts(found, due);
+  const checks = opts.noChecks ? [] : due;
   const other = await otherWays(db, child, found, opts);
   const topicOf = new Map(found.topics.map((t) => [t.id, t]));
   const asCheck = ({ place, step }: (typeof checks)[number]): SkillCheck => {
@@ -333,10 +389,15 @@ export async function withSkillSteps(
     const { kind, step, open } = asCheck(c);
     return { ...d, skill: { kind, step, ...(open && { open }) } };
   });
-  // Nearly alone after help: the planner itself leads to the first time; only "once more", and the
-  // later questions, are offered from here.
+  // While the topic is still hard the planner itself leads to the first time (above). One ordinary
+  // round that went well ends that, so after a lesson the planner gave it is offered from here.
   const own = checks.filter(
-    (c) => c.step === "later" || c.place.more || c.place.left || c.place.open,
+    (c) =>
+      c.step === "later" ||
+      c.place.more ||
+      c.place.left ||
+      c.place.open ||
+      (c.place.offered && !difficulties.some((d) => d.topicId === c.place.topicId)),
   );
   const again: Difficulty[] = [];
   for (const { place, ways, failed, rests } of other) {
@@ -358,6 +419,7 @@ export async function withSkillSteps(
     ...help,
     ...(help.difficulties && { difficulties: [...difficulties, ...again] }),
     ...(own.length > 0 && { skillChecks: own.map(asCheck) }),
+    ...(quiet.length > 0 && { quietParts: quiet }),
   };
 }
 
@@ -445,17 +507,29 @@ async function makeCheck(
   if (!id) return null;
   const where = { id, learnerProfileId: child.id };
   const { plan } = await db.practiceSession.findFirstOrThrow({ where, select: { plan: true } });
-  const { items, ...rest } = plan as Prisma.JsonObject & { items: Prisma.JsonObject[] };
+  const { items, ...rest } = plan as Prisma.JsonObject & {
+    items: Prisma.JsonObject[];
+    level: { level: number };
+  };
   const extra: SkillCheckPlan = {
     skillCheck: { kind: place.kind, step, explained: AT_END },
   };
+  // All at the level it starts at: a harder or an easier next question would say how it went.
+  const { level } = rest.level;
   const fresh = items.map((item, i) => ({
     ...item,
-    ...(questions![i].variants && { variants: questions![i].variants }),
+    ...(questions![i].variants && { variants: questions![i].variants, level }),
   }));
   await db.practiceSession.updateMany({
     where,
-    data: { plan: { ...rest, items: fresh, ...extra } as unknown as Prisma.InputJsonValue },
+    data: {
+      plan: {
+        ...rest,
+        fixedLevel: level,
+        items: fresh,
+        ...extra,
+      } as unknown as Prisma.InputJsonValue,
+    },
   });
   return id;
 }
@@ -504,7 +578,12 @@ export async function skillCheckEnd(
   const evidence = await evidenceOf(db, child.id, [s.topicId]);
   const marked = new Set(explainsAtEnd(s.plan) ? [sessionId] : []);
   // The round asked this one kind only.
-  const answers = forLoop(evidence, marked, (a) => (here.has(a.id) ? kind : null));
+  const answers = forLoop(
+    evidence,
+    marked,
+    (a) => (here.has(a.id) ? kind : null),
+    await helpTimes(db, child.id, [s.topicId]),
+  );
   const rounds = (await lessonsOf(db, child.id, evidence)).map((r) => asHelp(r, null));
   const check = { id: sessionId, kind, topicId: s.topicId, at: s.startedAt };
   return { step, right: readCheck(check, { answers, rounds }, CHECK_SIZE[step])?.right ?? null };

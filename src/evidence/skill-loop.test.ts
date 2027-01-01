@@ -168,6 +168,13 @@ describe("the shared skill step: where one taught kind stands", () => {
     const elsewhere = plain();
     elsewhere.asked("r2", during, "1");
     expect(elsewhere.state(2)).toBe("not_known");
+    // Help on a question of another round, first answered before the check began, is teaching too.
+    const helped = plain();
+    helped.asked("r0", on(1, -60), "0", { helped: [during] });
+    expect(helped.state(2)).toBe("not_known");
+    const earlier = plain();
+    earlier.asked("r0", on(1, -60), "0", { helped: [on(1, -59)] });
+    expect(earlier.state(2)).toBe("alone_seen");
     // Afterwards, or on another part, it changes nothing.
     const after = plain();
     after.asked("r2", on(2, 30), "1");

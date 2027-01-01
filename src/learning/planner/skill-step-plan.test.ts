@@ -2,7 +2,14 @@
 import { describe, expect, it } from "vitest";
 import type { TutorStep } from "../tutor";
 import { adviceFromTutor } from "./brain-v43";
-import { plan, skillOf, type HelpFacts, type SequenceFacts, type SkillCheck } from "./plan";
+import {
+  isQuiet,
+  plan,
+  skillOf,
+  type HelpFacts,
+  type SequenceFacts,
+  type SkillCheck,
+} from "./plan";
 import type { BrainAdvice, PlannerFacts, Surface } from "./types";
 
 type All = PlannerFacts & SequenceFacts & HelpFacts;
@@ -86,6 +93,30 @@ describe("the shared skill step in the planner", () => {
     expect(offered({ brain: [said("rounding", { kind: "checkup", why: "discover" })] })).toBe(
       false,
     );
+  });
+
+  it("what waits is not practised by invitation: without it, or no ordinary round at all", () => {
+    const wait = (left: boolean, over: Partial<All> = {}) => ({
+      skillChecks: [],
+      classTopics: { MATH: "rounding" },
+      quietParts: [{ topicId: "rounding", objectives: ["o1"], left }],
+      ...over,
+    });
+    // (The class topic is invited to when the Brain does not lead it.)
+    const notLed = { brain: [said("rounding", { kind: "none" })] };
+    expect(made({ ...wait(true, notLed), quietParts: [] }).primary?.detail).toBeUndefined();
+    expect(made(wait(true, notLed)).primary).toMatchObject({ source: "class_topic" });
+    expect(isQuiet(made(wait(true, notLed)).primary)).toBe(true);
+    expect(first(wait(false, notLed))).toBe("nothing");
+    // A test very soon, help and the Brain's own step never look at it.
+    const soon = made(wait(false, { ...notLed, testedSoon: ["rounding"] })).primary;
+    expect(soon?.topicId).toBe("rounding");
+    expect(isQuiet(soon)).toBe(false);
+    expect(first(wait(false, { difficulties: [hard("rounding")] }))).toMatch(
+      /^rounding difficulty/,
+    );
+    const checkup = { brain: [said("rounding", { kind: "checkup", why: "discover" })] };
+    expect(first(wait(false, checkup))).toMatch(/^rounding brain:/);
   });
 
   it("a school holiday has no invitation, and drafts off offers no draft", () => {

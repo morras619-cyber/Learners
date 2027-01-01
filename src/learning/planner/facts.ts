@@ -15,7 +15,7 @@ import { getChild } from "@/lib/learners";
 import { PREPARE_UNTIL, todaysSession } from "@/lib/study";
 import { isOptional, REHEARSAL_DAYS_BEFORE } from "@/lib/study-plan";
 import { RULES as MISSION_RULES } from "@/missions/plan";
-import { inside } from "@/exams/test-parts";
+import { inside, tickedParts } from "@/exams/test-parts";
 import { termOf } from "@/missions/mission";
 import { hasPracticeQuestions, topicsWithPracticeQuestions } from "@/practice/session";
 import { topicsWithWork } from "@/practice/topics-with-work";
@@ -216,6 +216,14 @@ export async function plannerFacts(
       ? withSkillSteps(db, child, facts, { ...own, noChecks: opts.noChecks })
       : facts;
   };
+  const helpNow = answered > 0 ? await help() : {};
+  // Only some parts of a topic in a test, and all of those wait: nothing left for that invitation.
+  for (const q of helpNow.quietParts ?? [])
+    for (const a of assessments) {
+      if (a.topicId !== q.topicId || !a.eventId) continue;
+      const parts = (await tickedParts(db, child.id, a.eventId)).get(a.topicId);
+      if (parts?.every((id) => q.objectives.includes(id))) (q.noneFor ??= []).push(a.eventId);
+    }
   return {
     today,
     dayKind: (opts.dayKindOf ?? activeDayKind)(today),
@@ -224,7 +232,7 @@ export async function plannerFacts(
     classTopics,
     brain,
     assessments,
-    ...(answered > 0 && (await help())),
+    ...helpNow,
     ...(answered > 0 && (await firstCheckFacts(db, child, asked, { ...opts, now }))),
     testChecks: await testChecks(db, child, { ...opts, now }),
     testedSoon: [...new Set(testedSoon)],

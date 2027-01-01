@@ -128,6 +128,14 @@ export type HelpFacts = FirstCheckFacts & {
   testChecks?: TestCheck[];
   /** The one that waited longest first. Never said to be late, and no trace when not taken. */
   skillChecks?: SkillCheck[];
+  /**
+   * What was just seen alone and waits for its later questions (skill-check.ts): an ordinary round
+   * that the APP invites to leaves these parts out, so the app does not itself start the wait again.
+   * `left`: there is something else to practise on the topic; `noneFor`: not for these tests, which
+   * ask only parts that wait. The child's own choice, help, the
+   * Brain's steps and a test very soon never look at it.
+   */
+  quietParts?: { topicId: string; objectives: string[]; left: boolean; noneFor?: string[] }[];
   /** Longest without help first, so several hard topics take turns. */
   difficulties?: Difficulty[];
   /** Topics where the child had a help or teaching sitting today: enough of them for one day. */
@@ -436,6 +444,16 @@ export function nextHelp(d: Difficulty, hasCheckup: boolean): HelpWay | "alone" 
   if (hasCheckup && !d.checked) return "checkup";
   return left("smaller") ? "smaller" : null;
 }
+
+/** The parts an ordinary round the app invites to leaves out now; none before a test very soon. */
+export const quietOn = (facts: Facts, topicId: string) =>
+  facts.testedSoon?.includes(topicId)
+    ? undefined
+    : facts.quietParts?.find((q) => q.topicId === topicId);
+
+/** An ordinary invitation that leaves parts out (home.ts, `quietHere`, asks which at the tap). */
+export const isQuiet = (c: Pick<Candidate, "detail"> | null | undefined) =>
+  !!(c?.detail as { quiet?: true } | undefined)?.quiet;
 
 /** A topic's first check-up, as a new start. */
 const isFirstLook = (c: Candidate, facts: Facts) =>
@@ -845,7 +863,7 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   const holiday = isHoliday(facts.dayKind) && surface !== "subject";
 
   // FD-0064 behaviour 4: one next topic for each subject with a finished topic.
-  const eligible = [...filtered.eligible];
+  let eligible = [...filtered.eligible];
   for (const code of facts.subjects.filter(inScope)) {
     const found = nextTopic(facts, code, filtered.eligible);
     if (!found) continue;
@@ -876,6 +894,18 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
     eligible.push(...safe.eligible);
     excluded.push(...safe.excluded);
   }
+
+  // The shared skill step: what waits for its later questions is not practised by invitation.
+  const waiting = (c: Candidate) =>
+    ordinaryRound(c) && !c.detail ? quietOn(facts, c.topicId) : undefined;
+  const nothingElse = eligible.filter((c) => {
+    const q = waiting(c);
+    return !!q && (!q.left || (!!c.eventId && !!q.noneFor?.includes(c.eventId)));
+  });
+  excluded.push(...nothingElse.map((candidate) => ({ candidate, why: "unavailable" as const })));
+  eligible = eligible
+    .filter((c) => !nothingElse.includes(c))
+    .map((c) => (waiting(c) ? { ...c, detail: { quiet: true } } : c));
 
   // FD-0098: help on what is hard, and older work to look back at.
   // One first check-up a day (#143): another one is for another day (its page stays open).

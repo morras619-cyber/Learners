@@ -16,6 +16,7 @@ import { openTutorStep } from "@/diagnosis/held-steps";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Inviter } from "@/i18n/invitations";
 import { subjectStep, type Board } from "@/learning/planner/home";
+import { isQuiet } from "@/learning/planner/plan";
 import type { Candidate } from "@/learning/planner/types";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { getConfig } from "@/lib/config";
@@ -32,7 +33,8 @@ type Launch =
       topicId: string;
       subjectCode: string;
       /** The round begins with its lesson ("Show me first"), is the memory challenge, or asks
-       *  a few new questions after a practice test. A phone
+       *  a few new questions after a practice test, or ("fresh" too) is an ordinary round that
+       *  the app invites to and that leaves parts out (planner/home.ts, `quietHere`). A phone
        *  that does not know these yet opens an ordinary round on the topic. */
       begin?: "lesson" | "memory" | "fresh";
       /** The child's own test of which only some parts of this topic are asked (#176). */
@@ -214,7 +216,7 @@ export function launchOf(a: Candidate | null): Launch {
       ? "lesson"
       : a.source === "look_back"
         ? "memory"
-        : a.source === "test_check"
+        : a.source === "test_check" || isQuiet(a)
           ? "fresh"
           : undefined;
   return {

@@ -2,16 +2,18 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { getLearnerDb } from "@/db/learner-db";
 import { testWithParts } from "@/exams/test-parts";
+import { quietHere } from "@/learning/planner/home";
 import { startPartsRound } from "@/learning/planner/study-round";
-import { skillOf } from "@/learning/planner/plan";
+import { isQuiet, skillOf } from "@/learning/planner/plan";
 import type { Candidate } from "@/learning/planner/types";
 import type { TutorStep } from "@/learning/tutor";
-import type { requireChild } from "@/lib/child-session";
+import { requireChild } from "@/lib/child-session";
 import { getConfig } from "@/lib/config";
 import { hasPracticeQuestions } from "@/practice/session";
 import { startCheckupAction, startStepAction } from "../checkup/actions";
 import { startExtraPracticeAction, startJourneyAction } from "../journey/actions";
 import {
+  startInvitedAction,
   startMemoryAction,
   startPracticeAction,
   startTestCheckAction,
@@ -58,10 +60,22 @@ export async function openActivity(learner: Learner, activity: Candidate) {
       getLearnerDb(),
       learner,
       { topicId: activity.topicId, eventId },
-      { allowDraftContent: getConfig().allowDraftContent },
+      {
+        allowDraftContent: getConfig().allowDraftContent,
+        ...(isQuiet(activity) && {
+          heldObjectives: await quietHere(
+            getLearnerDb(),
+            (await requireChild()).deviceId,
+            learner,
+            activity.topicId,
+            { allowDraftContent: getConfig().allowDraftContent },
+          ),
+        }),
+      },
     );
     redirect(id ? `/kids/practice/${id}` : topicPage);
   }
+  if (isQuiet(activity)) return startInvitedAction(activity.topicId);
   // A class topic or a coming test: one ordinary practice round on the topic.
   if (
     await hasPracticeQuestions(

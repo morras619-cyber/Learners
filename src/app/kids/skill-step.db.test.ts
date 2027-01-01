@@ -31,21 +31,28 @@ import { renderPage } from "@/app/kids/__fixtures__/render-page";
 import { openInvitationAction, openStudyTopicAction } from "@/app/kids/home/actions";
 import {
   answerAction,
+  startInvitedAction,
   startMemoryAction,
+  startPracticeAction,
   startTestCheckAction,
   startWithLessonAction,
 } from "@/app/kids/practice/actions";
 import PracticePage from "@/app/kids/practice/[sessionId]/page";
 import TopicPage from "@/app/kids/topics/[topicId]/page";
+import { learnerOptions } from "@/curriculum/browse";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { kindNameFor } from "@/i18n/kind-names";
 import { resetConfigForTests } from "@/lib/config";
+import { setClassTopic } from "@/lib/class-topics";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { phoneNext } from "@/lib/mobile-tutor";
 import { planOf, round, family } from "@/learning/planner/__fixtures__/skill-step";
+import { AT_END, explainedNow } from "@/practice/explained-at-end";
+import { formatNumber } from "@/practice/numbers";
 import { scriptedAnswer } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
+import * as todaysHolds from "@/practice/todays-holds";
 import { finishTitle, isChallenge } from "../../../mobile/challengeWords.cjs";
 
 const db = testDb();
@@ -194,6 +201,111 @@ describe("on the website", () => {
     expect(end).not.toMatch(/You remembered|onthou!|mastered|bemeester/i);
     // No second look back that day.
     expect(await goesTo(startMemoryAction("MATH"))).not.toContain("/kids/practice/");
+  });
+});
+
+describe("the end list", () => {
+  it("shows a typed number as the question does: 87 000, not 87000", async () => {
+    const kid = await child(5, "en");
+    const topicId = await hard(kid, "G5-T1-01", "round-off");
+    const objective = await db.objective.findFirstOrThrow({ where: { topicId } });
+    const session = await db.practiceSession.create({
+      data: {
+        learnerProfileId: kid.child.id,
+        topicId,
+        completedAt: new Date(),
+        plan: { items: [], skillCheck: { kind: "round-off", step: "alone", explained: AT_END } },
+      },
+    });
+    const question = await db.question.findFirstOrThrow({ where: { objectiveId: objective.id } });
+    const shown = { prompt: "Round off", correctAnswer: "87000", workedStep: "So" };
+    for (const [questionIndex, extra] of [{}, { choices: ["86000", "87000"] }].entries())
+      await db.attempt.create({
+        data: {
+          practiceSessionId: session.id,
+          learnerProfileId: kid.child.id,
+          objectiveId: objective.id,
+          questionId: question.id,
+          questionIndex,
+          shown: { ...shown, ...extra },
+          answerGiven: "86000",
+          isCorrect: false,
+        },
+      });
+    const list = await explainedNow(db, kid.child.id, session.id);
+    expect(list?.map((x) => [x.given, x.correctAnswer])).toEqual([
+      [formatNumber(86000), formatNumber(87000)],
+      ["86000", "87000"],
+    ]);
+  });
+});
+
+describe("the app's own invitation while the later questions wait", () => {
+  it("leaves those parts out, on the website and on the phone; the child's own start does not", async () => {
+    const kid = await child(4, "en");
+    const topicId = await hard(kid, "G4-T1-05", "multiply");
+    await setClassTopic(db, kid.child.id, topicId, learnerOptions(kid.child, true));
+    const all = async (sessionId: string) => {
+      for (let i = 0; i < (await count(sessionId)); i++) {
+        const answer = await scriptedAnswer(db, sessionId, i, true);
+        expect((await answerAction({ sessionId, index: i, answer })).ok).toBe(true);
+      }
+    };
+    const lesson = roundOf(await goesTo(startWithLessonAction(topicId)));
+    await showMeHow(db, kid.child.id, lesson, { drafts: true });
+    await all(lesson);
+    await wait(kid, 1);
+    const alone = roundOf(await goesTo(openStudyTopicAction(topicId)));
+    await all(alone);
+    await wait(kid, 1);
+    const parts = async (id: string) => (await planOf(db, id)).items.map((i) => i.objectiveId);
+    const waiting = await parts(alone);
+    const clean = async (id: string) => (await parts(id)).every((part) => !waiting.includes(part));
+    const start = vi.spyOn(todaysHolds, "startOwnPractice");
+    const heldNow = () => [...(start.mock.lastCall?.[3].heldObjectives ?? [])].sort();
+    const all4 = [...new Set(waiting)].sort();
+
+    // The home's button.
+    expect(await clean(roundOf(await goesTo(openInvitationAction(topicId))))).toBe(true);
+    expect(heldNow()).toEqual(all4);
+    // The topic page, opened from the subject page's invitation, and opened by the child.
+    const page = (query: object) =>
+      renderPage(
+        TopicPage({
+          params: Promise.resolve({ topicId }),
+          searchParams: Promise.resolve(query) as never,
+        }),
+      );
+    expect(await page({ invited: "1" })).toContain("<form");
+    await goesTo(startInvitedAction(topicId));
+    expect(heldNow()).toEqual(all4);
+    await goesTo(startPracticeAction(topicId));
+    expect(heldNow()).toEqual([]);
+
+    // The phone is told how to begin, and never gets an untouched round back that asks them.
+    const headers = { "content-type": "application/json", authorization: `Bearer ${kid.token}` };
+    const post = (body: unknown) =>
+      phoneStart(
+        new Request("https://example.test/api", {
+          method: "POST",
+          headers,
+          body: JSON.stringify(body),
+        }),
+      );
+    const next = () => phoneNext(db, { deviceId: kid.deviceId, learner: kid.child });
+    expect((await next()).next).toMatchObject({ topicId, begin: "fresh" });
+    const { sessionId } = await (await post({ topicId, fresh: true })).json();
+    expect(await clean(sessionId)).toBe(true);
+    start.mockClear();
+    await post({ topicId, size: 10 });
+    expect(heldNow()).toEqual([]);
+
+    vi.stubEnv("SKILL_STEP", "false");
+    resetConfigForTests();
+    expect((await next()).next).not.toHaveProperty("begin");
+    await goesTo(openInvitationAction(topicId));
+    expect(heldNow()).toEqual([]);
+    start.mockRestore();
   });
 });
 

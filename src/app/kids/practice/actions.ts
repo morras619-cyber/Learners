@@ -17,6 +17,7 @@ import { answerFairly, helpFairly } from "@/practice/fair-twin";
 import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-how";
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { startLookAgain } from "@/practice/look-again";
+import { quietHere } from "@/learning/planner/home";
 import { startLessonRound } from "@/learning/planner/start-help";
 import { startFreshQuestions } from "@/learning/planner/skill-check";
 import { restedOpts } from "./rested-opts";
@@ -31,6 +32,23 @@ export async function startPracticeAction(topicId: string) {
   // #98: never a skill the child stopped for today. Nothing left: the topic's page says so kindly.
   const id = await startOwnPractice(getLearnerDb(), learner, topic, {
     allowDraftContent: getConfig().allowDraftContent,
+  });
+  redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
+}
+
+/**
+ * The app's own invitation to an ordinary round (shared skill step): without the parts that wait for
+ * their later questions. The child's own "Start" is the action above, with the whole topic.
+ */
+export async function startInvitedAction(topicId: string) {
+  const { learner, deviceId } = await requireChild();
+  const { allowDraftContent } = getConfig();
+  const topic = Id.parse(topicId);
+  const id = await startOwnPractice(getLearnerDb(), learner, topic, {
+    allowDraftContent,
+    heldObjectives: await quietHere(getLearnerDb(), deviceId, learner, topic, {
+      allowDraftContent,
+    }),
   });
   redirect(id ? `/kids/practice/${id}` : `/kids/topics/${encodeURIComponent(topic)}`);
 }
