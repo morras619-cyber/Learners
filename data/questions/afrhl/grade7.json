@@ -1760,7 +1760,7 @@
         "options": {
           "a": "Lindani glimlag terwyl hy die brief gelees het.",
           "b": "Lindani het geglimlag terwyl hy het die brief gelees.",
-          "c": "Lindani het geglimlag terwyl hy die brief lees.",
+          "c": "Lindani sal glimlag terwyl hy die brief lees.",
           "d": "Lindani het geglimlag terwyl hy die brief gelees het."
         },
         "hint": "Toets die hoofsin en die bysin apart. Waar staan 'het' in die bysin?",
@@ -5992,14 +5992,14 @@
       "objective": "AFRHL-G7-T4-04-01",
       "format": "word_bank",
       "af": {
-        "prompt": "Die dam is amper leeg; ___ mag die boere minder water gebruik.",
+        "prompt": "Die dam is amper leeg; ___ moet die boere minder water gebruik.",
         "options": {
           "a": "want",
           "b": "daarom",
           "c": "omdat"
         },
         "hint": "Wat is die tweede deel: 'n rede of 'n gevolg? Kyk ook wat dadelik ná die gaping kom.",
-        "why": "Minder water is die gevolg van die leë dam. Ná 'daarom' kom die werkwoord, 'mag', dadelik."
+        "why": "Minder water is die gevolg van die leë dam. Ná 'daarom' kom die werkwoord, 'moet', dadelik."
       },
       "answer": "b",
       "mixUps": {
@@ -6447,7 +6447,7 @@
           "c": "maar"
         },
         "hint": "Wat kom eerste: geen kaartjies nie, of tuisbly? Wat is dan die gevolg?",
-        "why": "Die tweede deel is die gevolg. Ná 'dus' kom die werkwoord, 'moes', voor 'ons'."
+        "why": "Die tweede deel is die gevolg, en dit is wat 'dus' wys. Ná 'want' of 'maar' sou hier staan: ons moes tuisbly."
       },
       "answer": "b",
       "mixUps": {

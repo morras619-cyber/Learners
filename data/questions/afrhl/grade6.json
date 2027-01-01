@@ -4465,7 +4465,7 @@
         "prompt": "'Amina lag omdat die aap 'n piesang steel.' Watter sin is heeltemal in die verlede tyd?",
         "options": {
           "a": "Amina lag omdat die aap 'n piesang gesteel het.",
-          "b": "Amina het gelag omdat die aap 'n piesang steel.",
+          "b": "Amina sal lag omdat die aap 'n piesang steel.",
           "c": "Amina het gelag omdat die aap 'n piesang gesteel het.",
           "d": "Amina het gelag omdat die aap het 'n piesang gesteel."
         },
@@ -4683,7 +4683,7 @@
         "prompt": "Themba se sin meng twee tye: 'Ek het die deksel gelig en ruik die kerrie.' Hoe lyk dit heeltemal in die verlede tyd?",
         "options": {
           "a": "Ek het die deksel gelig en die kerrie geruik.",
-          "b": "Ek lig die swaar deksel en ruik die lekker kerrie.",
+          "b": "Ek lig die deksel en ruik die kerrie.",
           "c": "Ek sal die deksel lig en die kerrie ruik.",
           "d": "Ek het die deksel gelig en die kerrie ruik."
         },

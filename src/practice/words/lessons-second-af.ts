@@ -99,6 +99,13 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     ]),
     tell("Nou jy. Lees met elke woord tot by die gaping. Wat moet dan kom?"),
   ],
+  "Die bus ry stadig. Die pad is nat. Maak een sin.": [
+    tryOut("Nog 'n manier: lees net die deel ná die gaping. Is dit 'n goeie sin op sy eie?", [
+      card("die pad is nat", true, "Ja, dit staan op sy eie. Dan pas 'want'."),
+      card("die pad nat is", false, "Nee, die werkwoord staan agter. Dan pas 'omdat'."),
+    ]),
+    tell("Nou jy. Lees jou deel alleen. Klink dit soos 'n gewone sin?"),
+  ],
   "Die kraan is stukkend, ___ haal ons water by die rivier.": [
     tell(
       "Nog 'n manier: lees tot by elke voegwoord en stop. Wat moet dan kom?",

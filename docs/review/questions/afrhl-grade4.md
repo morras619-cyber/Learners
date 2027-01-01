@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade4.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-282 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+295 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 30a: Afrikaans Huistaal Grade 4, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1364,6 +1364,53 @@ The gap is shown as `___`.
 | Mix-up if b: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 | Mix-up if c: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 
+### AFRHL-G4-T1-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Die klas beplan Vrydag se markdag. Watter sin is in die toekomende tyd?                                                       |
+| Option a ✔               | Ons sal pannekoek verkoop.                                                                                                    |
+| Option b                 | Ons het pannekoek verkoop.                                                                                                    |
+| Option c                 | Ons verkoop gereeld pannekoek.                                                                                                |
+| Option d                 | Ons sal verkoop pannekoek.                                                                                                    |
+| Answer                   | Ons sal pannekoek verkoop.                                                                                                    |
+| Hint                     | Die markdag moet nog kom. Soek 'sal' en kyk waar die ander werkwoord staan.                                                   |
+| Why (after answering)    | 'Sal' wys dat dit nog moet gebeur, en 'verkoop' staan aan die einde.                                                          |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T1-04-01-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die skilpad byt aan 'n blaar.' Watter sin is in die verlede tyd?                                           |
+| Option a                 | Die skilpad sal aan 'n blaar byt.                                                                           |
+| Option b                 | Die skilpad byt nou weer aan 'n blaar.                                                                      |
+| Option c ✔               | Die skilpad het aan 'n blaar gebyt.                                                                         |
+| Option d                 | Die skilpad het aan 'n blaar byt.                                                                           |
+| Answer                   | Die skilpad het aan 'n blaar gebyt.                                                                         |
+| Hint                     | Die verlede tyd het hier twee dele nodig. Is albei daar?                                                    |
+| Why (after answering)    | 'Het' en 'gebyt' wys saam dat dit verby is.                                                                 |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G4-T1-04-01-Q11: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin in Zinhle se storie is in die verlede tyd?                                                       |
+| Option a                 | Die maan skyn oor die dam.                                                                                  |
+| Option b ✔               | Die paddas het hard gekwaak.                                                                                |
+| Option c                 | 'n Uil sal vannag in die boom roep.                                                                         |
+| Option d                 | Iets roer tussen die riete.                                                                                 |
+| Answer                   | Die paddas het hard gekwaak.                                                                                |
+| Hint                     | Vra by elke sin: gebeur dit nou, later, of is dit verby?                                                    |
+| Why (after answering)    | 'Het' en 'gekwaak' wys dat dit verby is. Die ander sinne vertel van nou of van later.                       |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
 ## AFRHL-G4-T1-04-02
 
 ### AFRHL-G4-T1-04-02-Q1: Word bank
@@ -1492,6 +1539,37 @@ The gap is shown as `___`.
 | Mix-up if a: GENDER_FORM_MIXED       | Verwar die manlike en vroulike vorm van 'n woord, of maak 'n vroulike vorm wat nie bestaan nie.   |
 | Mix-up if b: PLURAL_DIMINUTIVE_MIXED | Verwar die uitgange vir meervoud (-e, -s, -ens) of verkleining (-tjie, -pie, -etjie, -jie, -kie). |
 | Mix-up if c: GENDER_FORM_MIXED       | Verwar die manlike en vroulike vorm van 'n woord, of maak 'n vroulike vorm wat nie bestaan nie.   |
+
+### AFRHL-G4-T1-04-02-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die tuinier snoei die rose.' Watter sin is in die verlede tyd?                                                               |
+| Option a                 | Die tuinier gesnoei die rose.                                                                                                 |
+| Option b                 | Die tuinier het gesnoei die rose.                                                                                             |
+| Option c                 | Die tuinier sal die rose snoei.                                                                                               |
+| Option d ✔               | Die tuinier het die rose gesnoei.                                                                                             |
+| Answer                   | Die tuinier het die rose gesnoei.                                                                                             |
+| Hint                     | Soek die helper 'het'. Kyk dan waar die ander werkwoord staan.                                                                |
+| Why (after answering)    | 'Het' staan tweede en 'gesnoei' staan aan die einde.                                                                          |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
+### AFRHL-G4-T1-04-02-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Eers het Riaan die deeg geknie.' Watter sin vertel in die verlede tyd verder?                                                |
+| Option a ✔               | Daarna het hy koekies gevorm.                                                                                                 |
+| Option b                 | Nou vorm hy klein koekies.                                                                                                    |
+| Option c                 | Netnou sal hy koekies vorm.                                                                                                   |
+| Option d                 | Daarna hy het koekies gevorm.                                                                                                 |
+| Answer                   | Daarna het hy koekies gevorm.                                                                                                 |
+| Hint                     | Die eerste sin is verby. Watter sin is ook verby, met die woorde in die regte volgorde?                                       |
+| Why (after answering)    | 'Het' en 'gevorm' wys dat dit verby is. Ná 'daarna' kom eers 'het' en dan 'hy'.                                               |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 
 ## AFRHL-G4-T1-04-03
 
@@ -1739,6 +1817,37 @@ The gap is shown as `___`.
 | Mix-up if b: INFLECTION_MIXED       | Gebruik die onverboë vorm van die byvoeglike naamwoord voor 'n selfstandige naamwoord (bv. 'n goed dag), of verbuig dit op 'n manier wat nie bestaan nie. |
 | Mix-up if c: INFLECTION_MIXED       | Gebruik die onverboë vorm van die byvoeglike naamwoord voor 'n selfstandige naamwoord (bv. 'n goed dag), of verbuig dit op 'n manier wat nie bestaan nie. |
 | Mix-up if d: DEGREE_INTENSIVE_MIXED | Verwar die trappe van vergelyking (groot, groter, grootste) met mekaar of met intensiewe vorme (yskoud, pikdonker).                                       |
+
+### AFRHL-G4-T1-04-04-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die uitstappie is in die verlede tyd?                                                        |
+| Option a                 | Die gids het 'n groot sambreel.                                                                             |
+| Option b                 | Almal sal na die diere kyk.                                                                                 |
+| Option c                 | Die gids wag vir ons by die groot hek.                                                                      |
+| Option d ✔               | Ons bus het langs die pad gestop.                                                                           |
+| Answer                   | Ons bus het langs die pad gestop.                                                                           |
+| Hint                     | 'Het' alleen is nie genoeg nie. Soek ook die tweede deel.                                                   |
+| Why (after answering)    | 'Het' en 'gestop' hoort saam: dit is verby. In 'het 'n groot sambreel' sê 'het' net wat die gids nou besit. |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G4-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Oupa sal die hemp stryk.' Watter sin is in die verlede tyd?                                                |
+| Option a                 | Oupa stryk die hemp.                                                                                        |
+| Option b ✔               | Oupa het die hemp gestryk.                                                                                  |
+| Option c                 | Oupa het die hemp stryk.                                                                                    |
+| Option d                 | Oupa sal die hemp gestryk.                                                                                  |
+| Answer                   | Oupa het die hemp gestryk.                                                                                  |
+| Hint                     | Verander die helper. Verander dan ook die werkwoord aan die einde.                                          |
+| Why (after answering)    | 'Sal' word 'het', en 'stryk' word 'gestryk'.                                                                |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 
 ## AFRHL-G4-T1-04-05
 
@@ -3453,6 +3562,54 @@ The gap is shown as `___`.
 | Mix-up if b: LITERAL_FIGURATIVE_MIXED | Verwar letterlike taal (die woorde beteken presies wat hulle sê) met figuurlike taal (die woorde beteken iets anders). |
 | Mix-up if d: LITERAL_FIGURATIVE_MIXED | Verwar letterlike taal (die woorde beteken presies wat hulle sê) met figuurlike taal (die woorde beteken iets anders). |
 
+### AFRHL-G4-T3-04-01-Q9: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die rivier vloei vinnig.                                                                             |
+| Option a                      | Die rivier vloei nie vinnig.                                                                                                  |
+| Option b                      | Die rivier nie vloei vinnig nie.                                                                                              |
+| Option c ✔                    | Die rivier vloei nie vinnig nie.                                                                                              |
+| Option d                      | Die rivier vloei vinnig nie.                                                                                                  |
+| Answer                        | Die rivier vloei nie vinnig nie.                                                                                              |
+| Hint                          | Tel die 'nie's. Kyk dan of die eerste een ná die werkwoord staan.                                                             |
+| Why (after answering)         | Die eerste 'nie' staan ná 'vloei'. Die tweede 'nie' sluit die sin.                                                            |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if b: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T3-04-01-Q10: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die vragmotor kan oor die brug ry.                                                                   |
+| Option a ✔                    | Die vragmotor kan nie oor die brug ry nie.                                                                                    |
+| Option b                      | Die vragmotor kan oor die brug ry nie.                                                                                        |
+| Option c                      | Die vragmotor nie kan oor die brug ry nie.                                                                                    |
+| Option d                      | Die vragmotor kan nie oor die brug ry.                                                                                        |
+| Answer                        | Die vragmotor kan nie oor die brug ry nie.                                                                                    |
+| Hint                          | Hier is twee werkwoorde: 'kan' en 'ry'. Ná watter een kom die eerste 'nie'?                                                   |
+| Why (after answering)         | Die eerste 'nie' kom ná 'kan'. Die tweede 'nie' kom heel laaste, ná 'ry'.                                                     |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T3-04-01-Q11: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Tannie Wilma dra altyd 'n hoed.                                                                      |
+| Option a                      | Tannie Wilma dra nooit 'n hoed.                                                                                               |
+| Option b                      | Tannie Wilma dra altyd 'n hoed nie.                                                                                           |
+| Option c                      | Tannie Wilma nooit dra 'n hoed nie.                                                                                           |
+| Option d ✔                    | Tannie Wilma dra nooit 'n hoed nie.                                                                                           |
+| Answer                        | Tannie Wilma dra nooit 'n hoed nie.                                                                                           |
+| Hint                          | 'Altyd' het 'n eie nee-woord. Wat moet nog aan die einde kom?                                                                 |
+| Why (after answering)         | 'Altyd' word 'nooit', en een 'nie' sluit die sin.                                                                             |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
 ## AFRHL-G4-T3-04-02
 
 ### AFRHL-G4-T3-04-02-Q1: Choose one
@@ -3580,6 +3737,53 @@ The gap is shown as `___`.
 | Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
 | Mix-up if b: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+
+### AFRHL-G4-T3-04-02-Q9: Choose one
+
+|                         | Afrikaans                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                | Maak die sin ontkennend: Die baba slaap.                                                                                      |
+| Option a                | Die baba nie slaap nie.                                                                                                       |
+| Option b ✔              | Die baba slaap nie.                                                                                                           |
+| Option c                | Die baba slaap nie nie.                                                                                                       |
+| Option d                | Die baba nie slaap.                                                                                                           |
+| Answer                  | Die baba slaap nie.                                                                                                           |
+| Hint                    | Kom daar nog iets ná die eerste 'nie'? Dink of jy dan 'n tweede een nodig het.                                                |
+| Why (after answering)   | Ná 'slaap nie' kom niks meer nie. Dan is een 'nie' genoeg.                                                                    |
+| Mix-up if a: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+
+### AFRHL-G4-T3-04-02-Q10: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Iemand woon in die ou huis.                                                                          |
+| Option a ✔                    | Niemand woon in die ou huis nie.                                                                                              |
+| Option b                      | Niemand woon in die ou huis.                                                                                                  |
+| Option c                      | Niemand in die ou huis woon nie.                                                                                              |
+| Option d                      | Iemand woon in die ou huis nie.                                                                                               |
+| Answer                        | Niemand woon in die ou huis nie.                                                                                              |
+| Hint                          | Die nee-woord van 'iemand' begin met die letter n. Sluit dan die sin.                                                         |
+| Why (after answering)         | 'Iemand' word 'niemand', 'woon' bly tweede, en 'nie' sluit die sin.                                                           |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+
+### AFRHL-G4-T3-04-02-Q11: Choose one
+
+|                               | Afrikaans                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | Maak die sin ontkennend: Die koerier het die pakkie gebring.                                                                  |
+| Option a                      | Die koerier nie het die pakkie gebring nie.                                                                                   |
+| Option b                      | Die koerier het nie die pakkie gebring.                                                                                       |
+| Option c ✔                    | Die koerier het nie die pakkie gebring nie.                                                                                   |
+| Option d                      | Die koerier het die pakkie gebring nie.                                                                                       |
+| Answer                        | Die koerier het nie die pakkie gebring nie.                                                                                   |
+| Hint                          | Die eerste 'nie' kom iewers ná 'het'. Wat staan dan heel laaste?                                                              |
+| Why (after answering)         | Die eerste 'nie' staan ná 'het', en die tweede staan ná 'gebring'.                                                            |
+| Mix-up if a: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                |
 
 ## AFRHL-G4-T3-04-03
 

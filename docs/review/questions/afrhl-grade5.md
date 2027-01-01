@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade5.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-272 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+279 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 30b: Afrikaans Huistaal Grade 5, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1571,6 +1571,69 @@ The gap is shown as `___`.
 | Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).  |
 | Mix-up if c: MEANING_RELATED       | Kies 'n woord wat by die onderwerp pas, maar nie die betekenis het waarna die vraag vra nie.              |
 
+### AFRHL-G5-T1-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die veldwagter tel die aasvoëls.' Watter sin is in die verlede tyd?                                                          |
+| Option a                 | Die veldwagter sal die aasvoëls tel.                                                                                          |
+| Option b                 | Die veldwagter het getel die aasvoëls.                                                                                        |
+| Option c ✔               | Die veldwagter het die aasvoëls getel.                                                                                        |
+| Option d                 | Die veldwagter tel al die aasvoëls.                                                                                           |
+| Answer                   | Die veldwagter het die aasvoëls getel.                                                                                        |
+| Hint                     | Soek twee dele wat sê dat die werk klaar is. Kyk ook waar elke deel staan.                                                    |
+| Why (after answering)    | 'Het' staan tweede en 'getel' staan aan die einde.                                                                            |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
+### AFRHL-G5-T1-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die skip is in die verlede tyd?                                                              |
+| Option a ✔               | Die matroos het 'n tou geknoop.                                                                             |
+| Option b                 | Die skip het twee hoë maste.                                                                                |
+| Option c                 | Die skip sal môre anker gooi.                                                                               |
+| Option d                 | Die matroos loop vinnig oor die dek.                                                                        |
+| Answer                   | Die matroos het 'n tou geknoop.                                                                             |
+| Hint                     | Twee sinne het 'het'. In watter een werk 'het' saam met 'n ander werkwoord?                                 |
+| Why (after answering)    | 'Het' en 'geknoop' sê wat gebeur het. In 'het twee hoë maste' sê 'het' net wat die skip nou besit.          |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G5-T1-04-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die span het die tent opgeslaan.' Watter sin is in die toekomende tyd?                                                       |
+| Option a                 | Die span slaan die tent op.                                                                                                   |
+| Option b                 | Die span sal opslaan die tent.                                                                                                |
+| Option c                 | Die span sal die tent opgeslaan.                                                                                              |
+| Option d ✔               | Die span sal die tent opslaan.                                                                                                |
+| Answer                   | Die span sal die tent opslaan.                                                                                                |
+| Hint                     | Ruil 'het' vir 'sal'. Het die ander werkwoord dan nog 'n '-ge-' nodig?                                                        |
+| Why (after answering)    | Saam met 'sal' staan 'opslaan' sonder '-ge-', heel aan die einde.                                                             |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
+### AFRHL-G5-T1-04-03-Q12: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Busi skryf: 'Gister bou ons 'n sandkasteel.' Hoe lyk haar sin in die verlede tyd?                                             |
+| Option a                 | Gister ons het 'n sandkasteel gebou.                                                                                          |
+| Option b ✔               | Gister het ons 'n sandkasteel gebou.                                                                                          |
+| Option c                 | Gister sal ons 'n sandkasteel bou.                                                                                            |
+| Option d                 | Gister het ons 'n sandkasteel bou.                                                                                            |
+| Answer                   | Gister het ons 'n sandkasteel gebou.                                                                                          |
+| Hint                     | Die woord 'gister' verander nie die werkwoord vanself nie. Wat moet nog bykom?                                                |
+| Why (after answering)    | 'Het' kom dadelik ná 'gister', en 'gebou' staan aan die einde.                                                                |
+| Mix-up if a: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+
 ## AFRHL-G5-T1-04-04
 
 ### AFRHL-G5-T1-04-04-Q1: Choose one
@@ -1689,6 +1752,53 @@ The gap is shown as `___`.
 | Answer                | Waar → het → Thandi → haar tas → gelos?                                                                 |
 | Hint                  | Die vraagwoord kom eerste, en die tweede werkwoord staan aan die einde.                                 |
 | Why (after answering) | Waar het Thandi haar tas gelos? Die vraagwoord, dan 'het', dan die onderwerp, en 'gelos' aan die einde. |
+
+### AFRHL-G5-T1-04-04-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Skil jy die aartappels?' Watter vraag is in die verlede tyd?                                               |
+| Option a ✔               | Het jy die aartappels geskil?                                                                               |
+| Option b                 | Sal jy die aartappels skil?                                                                                 |
+| Option c                 | Het jy die aartappels skil?                                                                                 |
+| Option d                 | Skil jy nou al die aartappels?                                                                              |
+| Answer                   | Het jy die aartappels geskil?                                                                               |
+| Hint                     | 'n Vraag in die verlede tyd het ook twee dele nodig. Waar staan die eerste deel?                            |
+| Why (after answering)    | 'Het' begin die vraag en 'geskil' sluit dit af.                                                             |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G5-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin uit die weerberig is in die toekomende tyd?                                                      |
+| Option a                 | Die mis het vroeg gelig.                                                                                    |
+| Option b                 | Die wind waai nou sterk.                                                                                    |
+| Option c ✔               | Die son sal ná middagete skyn.                                                                              |
+| Option d                 | Dit het in die nag gereën.                                                                                  |
+| Answer                   | Die son sal ná middagete skyn.                                                                              |
+| Hint                     | Watter sin vertel van iets wat nog moet kom?                                                                |
+| Why (after answering)    | 'Sal ... skyn' wys vooruit. Die ander sinne is verby of gebeur nou.                                         |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G5-T1-04-04-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die pottebakker draai 'n beker.' Watter sin is in die toekomende tyd?                                                        |
+| Option a                 | Die pottebakker sal draai 'n beker.                                                                                           |
+| Option b                 | Die pottebakker het 'n beker gedraai.                                                                                         |
+| Option c                 | Die pottebakker sal 'n beker gedraai.                                                                                         |
+| Option d ✔               | Die pottebakker sal 'n beker draai.                                                                                           |
+| Answer                   | Die pottebakker sal 'n beker draai.                                                                                           |
+| Hint                     | Drie sinne het 'sal' of 'het'. Toets ook die vorm en die plek van 'draai'.                                                    |
+| Why (after answering)    | 'Sal' staan tweede en 'draai' staan sonder 'ge-' aan die einde.                                                               |
+| Mix-up if a: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                   |
 
 ## AFRHL-G5-T1-04-05
 

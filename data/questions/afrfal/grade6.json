@@ -4638,7 +4638,7 @@
       },
       "answer": "c",
       "mixUps": {
-        "a": "PAST_FORM_MIXED",
+        "a": "WORD_ORDER",
         "b": "PAST_FORM_MIXED",
         "d": "TENSE_MIXED"
       }
