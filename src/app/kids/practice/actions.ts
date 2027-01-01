@@ -18,7 +18,7 @@ import { firstMoveFor, ownQuestionSteps, showMeHow } from "@/practice/show-me-ho
 import { openWordLesson, wordLessonOffered } from "@/practice/words/open";
 import { startLookAgain } from "@/practice/look-again";
 import { startLessonRound } from "@/learning/planner/start-help";
-import { startTestCheck } from "@/learning/planner/test-check";
+import { startFreshQuestions } from "@/learning/planner/skill-check";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startQuick } from "@/practice/activities";
 import { startMemoryCheck } from "@/practice/remember-help";
@@ -46,13 +46,13 @@ export async function startWithLessonAction(topicId: string) {
   redirect(`/kids/practice/${id}`);
 }
 
-/** After a practice test: a few new questions on what was not right there (#176, E3). */
+/** A few new questions: of a kind that was taught, or on what was not right in a practice test. */
 export async function startTestCheckAction(topicId: string) {
   const { learner } = await requireChild();
   const { allowDraftContent, intelligentHome } = getConfig();
   const topic = Id.parse(topicId);
   const id = intelligentHome
-    ? await startTestCheck(getLearnerDb(), learner, topic, { allowDraftContent })
+    ? await startFreshQuestions(getLearnerDb(), learner, topic, { allowDraftContent })
     : null;
   if (!id) return startPracticeAction(topic);
   redirect(`/kids/practice/${id}`);

@@ -41,6 +41,8 @@ import { journeyMessagesFor } from "@/i18n/journey";
 import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation, topicHelp } from "@/learning/planner/home";
+import { skillCheckEnd } from "@/learning/planner/skill-check";
+import { onYourOwnLine } from "@/i18n/skill-step";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { opensWithLesson } from "@/practice/lesson-first";
@@ -138,11 +140,16 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
   // Fewer than half right: "Good try!", how many were answered, and no celebration.
   const short = underHalf(view.correctCount, view.total);
   const j = journeyMessagesFor(learner.language);
+  // The shared skill step: how many were done alone; never that something is remembered.
+  const skillEnd = view.completed
+    ? await skillCheckEnd(getLearnerDb(), learner, view.sessionId)
+    : null;
+  const alone = onYourOwnLine(learner.language, skillEnd?.right);
   const finishTitle = wholeMastery
     ? passed
       ? a.masteryPassed
       : a.masteryNotYet
-    : activity === "memory"
+    : activity === "memory" && !skillEnd
       ? a.memoryDone(view.correctCount)
       : activity === "puzzle"
         ? a.puzzlesDone
@@ -248,7 +255,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     ...(view.rightWithHelp > 0
       ? [(sketch && short ? end.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
       : []),
-    ...(words?.managed ? [end.managed(words.managed)] : []),
+    ...(alone ? [alone] : words?.managed ? [end.managed(words.managed)] : []),
     // LE1.09: the new experience has no XP line at all, so no line about its limit either.
     ...(view.xpEarned > 0 || sketch ? [] : [t.dailyCapReached(XP_DAILY_CAP)]),
   ];

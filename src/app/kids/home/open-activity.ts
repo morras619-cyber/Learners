@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getLearnerDb } from "@/db/learner-db";
 import { testWithParts } from "@/exams/test-parts";
 import { startPartsRound } from "@/learning/planner/study-round";
+import { skillOf } from "@/learning/planner/plan";
 import type { Candidate } from "@/learning/planner/types";
 import type { TutorStep } from "@/learning/tutor";
 import type { requireChild } from "@/lib/child-session";
@@ -46,7 +47,9 @@ export async function openActivity(learner: Learner, activity: Candidate) {
   // After help that went well comes an ordinary round, to see it alone (below).
   const alone = !!(activity.detail as { alone?: true } | undefined)?.alone;
   if (activity.source === "difficulty" && !alone) return startWithLessonAction(activity.topicId);
-  if (activity.source === "test_check") return startTestCheckAction(activity.topicId);
+  // A few new questions: the shared skill step, or what was not right in a practice test.
+  if (activity.source === "test_check" || skillOf(activity))
+    return startTestCheckAction(activity.topicId);
   if (activity.source === "look_back") return startMemoryAction(activity.subjectCode);
   // A coming test of which only some parts of this topic are asked: a round on those (#176).
   const eventId = await testWithParts(getLearnerDb(), learner.id, activity);

@@ -3,6 +3,7 @@
  * that is the one evidence reader (src/evidence/child.ts), for the planner as for every page.
  */
 import { wayKey, type Way } from "@/practice/way-that-failed";
+import { EARLY_HELP } from "../early-help";
 import type { HelpWay } from "./plan";
 
 type Plan = {
@@ -31,3 +32,8 @@ export function wayShownIn(plan: unknown): HelpWay | null {
   // Small steps are the same lesson on easier work: the ways on its screen do not rename it.
   return planned === "smaller" ? planned : shown;
 }
+
+/** Did the child's own answers in this round go well? The two existing lines of a sitting. */
+export const wentWellAlone = (r: { unaided: number; unaidedRight: number }): boolean =>
+  r.unaided >= EARLY_HELP.meaningfulAnswers &&
+  r.unaidedRight / r.unaided >= EARLY_HELP.rightShareBelow;

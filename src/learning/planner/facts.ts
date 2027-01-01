@@ -25,6 +25,7 @@ import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import { helpFacts } from "./difficulty";
 import { firstCheckFacts } from "./first-check";
 import type { HelpFacts, SequenceFacts, SequenceTopic } from "./plan";
+import { withSkillSteps } from "./skill-check";
 import { testChecks } from "./test-check";
 import type { BrainAdvice, PlannerFacts } from "./types";
 
@@ -201,6 +202,12 @@ export async function plannerFacts(
   ];
 
   const answered = await db.attempt.count({ where: { learnerProfileId: child.id }, take: 1 });
+  const help = async () => {
+    const own = { allowDraftContent: opts.allowDraftContent, now, parts: opts.parts };
+    const facts = await helpFacts(db, child, own);
+    // Only on the child's own screens: what a parent reads is as it was.
+    return opts.parts ? withSkillSteps(db, child, facts, own) : facts;
+  };
   return {
     today,
     dayKind: (opts.dayKindOf ?? activeDayKind)(today),
@@ -209,12 +216,7 @@ export async function plannerFacts(
     classTopics,
     brain,
     assessments,
-    ...(answered > 0 &&
-      (await helpFacts(db, child, {
-        allowDraftContent: opts.allowDraftContent,
-        now,
-        parts: opts.parts,
-      }))),
+    ...(answered > 0 && (await help())),
     ...(answered > 0 && (await firstCheckFacts(db, child, asked, { ...opts, now }))),
     testChecks: await testChecks(db, child, { ...opts, now }),
     testedSoon: [...new Set(testedSoon)],

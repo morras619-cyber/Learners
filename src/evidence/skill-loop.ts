@@ -1,0 +1,224 @@
+/**
+ * THE SHARED SKILL STEP (UEI4 to UEI10, issue #6, FD-0127): where one kind of question stands after
+ * the app taught it. Pure: it reads answers the one evidence reader (child.ts) already classified and
+ * the rounds that are already stored. It adds no evidence, no threshold and nothing that is kept.
+ *
+ *   taught -> asked again alone, on another day -> asked once more after a real break
+ *
+ * A "skill" is the kind of question the lesson was about, inside one topic (practice/lesson-first.ts,
+ * `kindOf`), so the same steps hold for every subject. They choose only the NEXT STEP. Whether a
+ * difficulty is over stays with `difficultyIn` and the planner's `pastHelp`; nothing here enters the
+ * Brain, and no word for a child or parent ("can do it", "remembers it") may be taken from it.
+ *
+ * The numbers are the learning loop's own (diagnosis/evidence.ts RULES, diagnosis/progression.ts):
+ * `recheckOutcome` after the questions alone, `retentionDue` and `afterABreak` before the later ones,
+ * `retentionOutcome` after them. A check that cannot be read says so ("not_known").
+ */
+import { RULES, saDay } from "@/diagnosis/evidence";
+import { recheckOutcome, retentionDue, retentionOutcome } from "@/diagnosis/progression";
+import { BRAIN_RULES } from "@/learning/brain";
+import type { EvidenceAnswer } from "./child";
+import { afterABreak, isOwn } from "./classes";
+
+/** How many questions each check asks. */
+export const CHECK_SIZE = {
+  alone: RULES.recheck.questions,
+  later: RULES.retention.questions,
+} as const;
+export type CheckStep = keyof typeof CHECK_SIZE;
+
+export type LoopAnswer = Pick<
+  EvidenceAnswer,
+  | "session"
+  | "topicId"
+  | "index"
+  | "at"
+  | "objectiveId"
+  | "correct"
+  | "how"
+  | "unaided"
+  | "seenBefore"
+> & {
+  /** The kind of question it was; null: not known. */
+  about: string | null;
+  /** Somebody doubts the question (doubted-questions.ts). */
+  doubted: boolean;
+};
+
+export type LoopRound = {
+  id: string;
+  topicId: string;
+  at: Date;
+  finished: boolean;
+  /** What its lesson, or the check, was about. */
+  kind: string | null;
+} & (
+  | {
+      step: "help";
+      /** The lesson was really opened. */
+      opened: boolean;
+      /** The child's answers after it went well (planner/own-work.ts, `helpWentWell`). */
+      wentWell: boolean;
+      /** The planner offered it: the topic was hard. Else the child chose a lesson by themselves. */
+      offered: boolean;
+    }
+  | { step: CheckStep }
+);
+
+export type SkillState =
+  /** A lesson was about it. Nothing to ask alone yet: not today, or the help did not go well yet. */
+  | "taught"
+  | "alone_due"
+  /** Enough right alone; the later questions wait for their day. */
+  | "alone_seen"
+  | "later_due"
+  | "later_seen"
+  | "later_not_seen"
+  /** A check whose answers cannot be read. Never told as good or bad, and not asked again. */
+  | "not_known";
+
+export type SkillPlace = {
+  topicId: string;
+  kind: string;
+  state: SkillState;
+  /** When this step was reached: the one that waited longest goes first. */
+  since: Date;
+  /** The parts of the topic the questions alone were about: the later ones ask the same. */
+  objectives: string[];
+  /** The questions alone were nearly enough: asked once more. */
+  more?: true;
+  /** A check did not go well enough (once more was nearly enough again): another way may help. */
+  otherWay?: true;
+  /** The questions alone were begun on an earlier day and left: still to ask, never a mark. */
+  left?: true;
+  /** A check begun today and not finished. */
+  open?: string;
+};
+
+const HOUR = 3_600_000;
+
+/** What a finished check's answers say. Null: too few of them may count, so nobody can tell. */
+export function readCheck(
+  check: Pick<LoopRound, "id" | "kind">,
+  answers: readonly LoopAnswer[],
+  size: number,
+): { right: number; objectives: string[]; from: Date; to: Date } | null {
+  const counted: LoopAnswer[] = [];
+  for (const a of answers.filter((x) => x.session === check.id).sort((x, y) => x.index - y.index)) {
+    if (a.about !== check.kind || a.correct === null) continue;
+    if (!a.unaided || a.seenBefore || a.doubted) continue;
+    // Straight after teaching it does not count. The one exception is the check itself: after a
+    // wrong answer the right one is shown, and the next question is then still part of this check,
+    // as it is in "show what you learnt" (recheckOutcome counts that whole round).
+    const inThisCheck =
+      a.how === "after_teaching" &&
+      counted.some((b) => b.objectiveId === a.objectiveId && b.correct === false);
+    if (isOwn(a.how) || inThisCheck) counted.push(a);
+  }
+  if (counted.length < size) return null;
+  return {
+    right: counted.filter((a) => a.correct).length,
+    objectives: [...new Set(counted.flatMap((a) => (a.objectiveId ? [a.objectiveId] : [])))],
+    from: counted[0].at,
+    to: counted.at(-1)!.at,
+  };
+}
+
+/** Every kind that was taught, one place for each topic and kind. */
+export function skillPlaces(input: {
+  answers: readonly LoopAnswer[];
+  rounds: readonly LoopRound[];
+  now: Date;
+}): SkillPlace[] {
+  const { answers, now } = input;
+  const today = saDay(now);
+  const rounds = [...input.rounds].sort((a, b) => +a.at - +b.at);
+  const open = new Map(
+    rounds.flatMap((r) =>
+      r.step !== "help" && !r.finished && saDay(r.at) === today ? [[r.id, r] as const] : [],
+    ),
+  );
+  const keyOf = (r: LoopRound) => `${r.topicId}|${r.kind}`;
+  // A check that was begun today and can still go on is no work "in between".
+  const past = answers.filter((a) => !open.has(a.session));
+  const lastAnswer = (session: string, otherwise: Date) =>
+    new Date(Math.max(+otherwise, ...past.flatMap((a) => (a.session === session ? [+a.at] : []))));
+
+  /** Was there a real break before this moment: no work on these parts, and no lesson on the kind? */
+  const rested = (place: SkillPlace, at: Date, but?: string) => {
+    const work = [
+      ...past.filter((a) => !!a.objectiveId && place.objectives.includes(a.objectiveId)),
+      ...rounds.filter((r) => r.step === "help" && r.opened && keyOf(r) === keyFor(place)),
+    ].flatMap((x) => (x.at < at && ("session" in x ? x.session : x.id) !== but ? [x.at] : []));
+    const days = work.map(saDay);
+    return !days.includes(saDay(at)) && afterABreak(saDay(at), days);
+  };
+  const keyFor = (p: SkillPlace) => `${p.topicId}|${p.kind}`;
+
+  const places = new Map<string, SkillPlace>();
+  for (const r of rounds) {
+    if (!r.kind) continue;
+    const { topicId, kind } = r;
+    const before = places.get(keyOf(r));
+    const put = (
+      p: Omit<SkillPlace, "topicId" | "kind" | "objectives"> & { objectives?: string[] },
+    ) => places.set(keyOf(r), { topicId, kind, objectives: [], ...p });
+    if (r.step === "help") {
+      if (!r.opened) continue;
+      // A lesson the child chose by themselves later on takes nothing back; it only moves the break.
+      const shownBefore =
+        before && ["alone_seen", "later_seen", "not_known"].includes(before.state);
+      if (shownBefore && !r.offered) continue;
+      put({ state: r.wentWell ? "alone_due" : "taught", since: lastAnswer(r.id, r.at) });
+    } else if (!before) continue;
+    else if (!r.finished) {
+      const begun = past.some((a) => a.session === r.id);
+      if (begun && before.state === "alone_due") places.set(keyOf(r), { ...before, left: true });
+    } else if (r.step === "alone") {
+      const seen = readCheck(r, past, CHECK_SIZE.alone);
+      const outcome = seen && recheckOutcome(seen.right);
+      if (!seen) put({ state: "not_known", since: lastAnswer(r.id, r.at) });
+      else if (outcome === "learnt_for_now")
+        put({ state: "alone_seen", since: seen.to, objectives: seen.objectives });
+      else if (outcome === "practise_once_more" && !before.more)
+        put({ state: "alone_due", since: seen.to, more: true });
+      else put({ state: "taught", since: seen.to, otherWay: true });
+    } else {
+      const seen = readCheck(r, past, CHECK_SIZE.later);
+      if (!seen) put({ state: "not_known", since: lastAnswer(r.id, r.at) });
+      // There was work in between after all: these answers are work too, so the wait starts again.
+      else if (!rested(before, seen.from, r.id)) continue;
+      else if (retentionOutcome(seen.right) === "learnt")
+        put({ state: "later_seen", since: seen.to, objectives: seen.objectives });
+      else
+        put({
+          state: "later_not_seen",
+          since: seen.to,
+          objectives: seen.objectives,
+          otherWay: true,
+        });
+    }
+  }
+
+  return [...places.values()].map((p) => {
+    const mine = [...open.values()].find((r) => keyOf(r) === keyFor(p));
+    const going = (step: CheckStep) => (mine?.step === step ? { open: mine.id } : {});
+    if (p.state === "alone_due") {
+      // Never on the day of the lesson, or of other work of the same kind.
+      const latest = Math.max(
+        +p.since,
+        ...past.flatMap((a) => (a.topicId === p.topicId && a.about === p.kind ? [+a.at] : [])),
+        ...rounds.flatMap((r) =>
+          r.step === "help" && r.opened && keyOf(r) === keyFor(p) ? [+r.at] : [],
+        ),
+      );
+      const fits =
+        saDay(new Date(latest)) < today &&
+        +now - latest >= BRAIN_RULES.afterTeaching.withinHours * HOUR;
+      return fits ? { ...p, ...going("alone") } : { ...p, state: "taught" };
+    }
+    if (p.state === "alone_seen" && retentionDue(p.since, now) && rested(p, now))
+      return { ...p, state: "later_due", ...going("later") };
+    return p;
+  });
+}

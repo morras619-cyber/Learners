@@ -1,0 +1,496 @@
+/**
+ * The shared skill step (issue #6, FD-0127; switch SKILL_STEP) on a real database: a kind of
+ * question that was taught is asked again alone on another day, and once more after a real break.
+ * Made-up children only; every answer goes through the app's own marking.
+ */
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("server-only", () => ({}));
+
+import { leaveOut } from "@/db/leave-out";
+import { seedCurriculum } from "@/db/seed";
+import { resetDb, testDb } from "@/db/test-helpers";
+import { evidenceOf } from "@/evidence/child";
+import { kindNameFor } from "@/i18n/kind-names";
+import { resetConfigForTests } from "@/lib/config";
+import { launchOf } from "@/lib/mobile-tutor";
+import { startMemory } from "@/practice/activities";
+import { kindOf } from "@/practice/lesson-first";
+import { seededRng } from "@/practice/numbers";
+import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
+import { showMeHow } from "@/practice/show-me-how";
+import {
+  askable,
+  check,
+  day,
+  family,
+  home,
+  inMaths,
+  lesson,
+  planOf,
+  play,
+  round,
+  type Family,
+} from "./__fixtures__/skill-step";
+import { plannerFacts } from "./facts";
+import { freshCheckHere, topicHelp } from "./home";
+import { plan, skillOf } from "./plan";
+import { skillCheckEnd, startFreshQuestions, startSkillCheck } from "./skill-check";
+
+const db = testDb();
+const drafts = { allowDraftContent: true };
+const switchTo = (on: boolean) => {
+  vi.stubEnv("SKILL_STEP", String(on));
+  resetConfigForTests();
+};
+
+/** Maths topics without a check-up, and the kind of question that is hard there. */
+type Place = { topicId: string; part: string };
+const KINDS: Record<number, [topic: string, kind: string]> = {
+  2: ["G2-T1-02", "add-subtract-within"],
+  4: ["G4-T1-05", "multiply"],
+  5: ["G5-T1-01", "round-off"],
+  // A second one for the same child (Grade 4).
+  14: ["G4-T1-01", "round-off"],
+  7: ["G7-T2-03", "integers"],
+};
+const PLACES: Record<number, Place> = {};
+
+beforeAll(async () => {
+  await resetDb(db);
+  await seedCurriculum(db);
+  for (const [grade, [code, templateKey]] of Object.entries(KINDS)) {
+    const q = await db.question.findFirstOrThrow({
+      where: { templateKey, objective: { topic: { code, diagnosticSkills: { none: {} } } } },
+      orderBy: [{ objective: { sortOrder: "asc" } }, { id: "asc" }],
+      select: { objective: { select: { id: true, topicId: true } } },
+    });
+    PLACES[Number(grade)] = { topicId: q.objective.topicId, part: q.objective.id };
+  }
+}, 600_000);
+beforeEach(async () => {
+  vi.stubEnv("INTELLIGENT_HOME", "true");
+  vi.stubEnv("TEACHING_ENGINE", "true");
+  vi.stubEnv("ALLOW_DRAFT_CONTENT", "true");
+  switchTo(true);
+  await db.learnerProfile.deleteMany();
+  await db.user.deleteMany();
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetConfigForTests();
+});
+afterAll(() => db.$disconnect());
+
+const all = () => true;
+const first = (n: number) => (i: number) => i < n;
+/** Hard on day 1, the lesson on day 2; then the questions alone are for day 3. */
+async function taught(gradeNumber = 4, language: "en" | "af" = "en") {
+  const p = PLACES[gradeNumber];
+  const f = await family(db, gradeNumber, language);
+  await round(db, f, p.topicId, [p.part], first(0), day(1));
+  const id = (await lesson(db, f, p.topicId, all, day(2)))!;
+  const { items } = await planOf(db, id);
+  return { f, ...p, kind: await kindAsked(f, p.topicId, items[0].questionId) };
+}
+const kindAsked = async (f: Family, topicId: string, questionId: string) => {
+  const q = (await questionsForTopics(db, f.child, [topicId], true)).find(
+    (x) => x.id === questionId,
+  )!;
+  return kindOf(q, "MATH", f.child)!;
+};
+/** And alone on day 3, all right. */
+async function aloneSeen(gradeNumber = 4, language: "en" | "af" = "en") {
+  const t = await taught(gradeNumber, language);
+  const c = (await check(db, t.f, t.topicId, day(3)))!;
+  await play(db, t.f, c.id, all, day(3));
+  return { ...t, alone: c.id };
+}
+const skillOffered = async (f: Family, now: Date) =>
+  skillOf((await inMaths(db, f, now))?.activity ?? null);
+
+describe("alone, on another day", () => {
+  it.each(["en", "af"] as const)(
+    "five new questions of the taught kind, no help of any sort (%s)",
+    async (language) => {
+      const { f, topicId, kind } = await taught(4, language);
+      // The same day: nothing to ask.
+      expect(await skillOffered(f, day(2, 600))).toBeNull();
+      expect(
+        await startSkillCheck(db, f.child, topicId, { ...drafts, now: day(2, 600) }),
+      ).toBeNull();
+
+      const step = (await inMaths(db, f, day(3)))!;
+      expect(step.activity).toMatchObject({
+        source: "difficulty",
+        purpose: "independent_check",
+        detail: { alone: true, skill: { kind, step: "alone" } },
+      });
+      const name = kindNameFor(kind, language)!;
+      expect(step.board.title).toBe(language === "af" ? "Jou beurt" : "Your turn");
+      expect(step.board.mission).toBe(
+        `${language === "af" ? "Op jou eie" : "On your own"}: ${name}`,
+      );
+      expect(launchOf(step.activity)).toMatchObject({ kind: "topic", topicId, begin: "fresh" });
+      // The topic's own page says it too.
+      const topic = { id: topicId, subject: { code: "MATH" } };
+      const here = await freshCheckHere(db, f.deviceId, f.child, topic, { ...drafts, now: day(3) });
+      expect(here?.title).toBe(step.board.mission);
+
+      const { id } = (await check(db, f, topicId, day(3)))!;
+      const p = await planOf(db, id);
+      expect(p).toMatchObject({ noHints: true, skillCheck: { kind, step: "alone" } });
+      expect(p.items).toHaveLength(5);
+      for (const i of p.items) expect(await kindAsked(f, topicId, i.questionId)).toBe(kind);
+      const row = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+      expect(row.activity).toBe("round");
+
+      // No hint, no lesson, no board, and no second try after a wrong answer.
+      expect(await showMeHow(db, f.child.id, id, { drafts: true })).toBeNull();
+      const before = (await practiceView(db, f.child.id, id))!;
+      expect(before.noHints).toBe(true);
+      expect(before.current?.board ?? null).toBeNull();
+      // Tapped again, or a lost reply: the same round.
+      expect(await startSkillCheck(db, f.child, topicId, { ...drafts, now: day(3, 5) })).toBe(id);
+      await play(db, f, id, (i) => i !== 0, day(3, 10));
+      expect((await practiceView(db, f.child.id, id))!.help).toBeNull();
+      const help = { sessionId: id, index: 4, step: "again", answer: "1" } as const;
+      expect((await submitHelp(db, f.child.id, help)).ok).toBe(false);
+
+      // Every question was new to this child, as the one evidence reader says.
+      const mine = (await evidenceOf(db, f.child.id)).filter((a) => a.session === id);
+      expect(mine.map((a) => a.seenBefore)).toEqual([false, false, false, false, false]);
+      expect(await skillCheckEnd(db, f.child, id)).toEqual({ step: "alone", right: 4 });
+      // 4 of 5: nothing more now.
+      expect(await skillOffered(f, day(4))).toBeNull();
+    },
+  );
+
+  it("2 of 5: another way of teaching comes next, and then the questions alone again", async () => {
+    const { f, topicId, kind } = await taught();
+    const { id } = (await check(db, f, topicId, day(3)))!;
+    await play(db, f, id, first(2), day(3));
+    const help = await topicHelp(db, f.deviceId, f.child, topicId, { ...drafts, now: day(4) });
+    expect(help?.way).toBe("second_way");
+    const second = (await lesson(db, f, topicId, all, day(4)))!;
+    expect(await kindAsked(f, topicId, (await planOf(db, second)).items[0].questionId)).toBe(kind);
+    expect((await check(db, f, topicId, day(5)))?.skill).toEqual({ kind, step: "alone" });
+  });
+
+  it("3 of 5: once more on another day; nearly enough again: the other way", async () => {
+    const { f, topicId, kind } = await taught();
+    const one = (await check(db, f, topicId, day(3)))!;
+    await play(db, f, one.id, first(3), day(3));
+    expect(await skillOffered(f, day(3, 600))).toBeNull();
+    const two = (await check(db, f, topicId, day(4)))!;
+    expect(two.skill).toEqual({ kind, step: "alone" });
+    expect(two.id).not.toBe(one.id);
+    await play(db, f, two.id, first(3), day(4));
+    expect(await skillOffered(f, day(5))).toBeNull();
+    const help = await topicHelp(db, f.deviceId, f.child, topicId, { ...drafts, now: day(5) });
+    expect(help?.way).toBe("second_way");
+  });
+
+  it("too few new questions: today's ordinary round, and nothing says otherwise", async () => {
+    const { f, topicId, kind } = await taught();
+    // Every question of the kind asks one and the same thing now.
+    const qs = (await questionsForTopics(db, f.child, [topicId], true)).filter(
+      (q) => kindOf(q, "MATH", f.child) === kind,
+    );
+    const where = { id: { in: qs.map((q) => q.id) } };
+    await db.question.updateMany({
+      where,
+      data: { status: "retired" },
+    });
+    try {
+      const step = await inMaths(db, f, day(3));
+      expect(skillOf(step?.activity ?? null)).toBeNull();
+      expect(await startSkillCheck(db, f.child, topicId, { ...drafts, now: day(3) })).toBeNull();
+    } finally {
+      await db.question.updateMany({
+        where,
+        data: { status: "draft" },
+      });
+    }
+  });
+});
+
+describe("later, after a real break", () => {
+  it("not before the allowed day; then three new questions, and no other look back that day", async () => {
+    const { f, topicId, kind, alone } = await aloneSeen();
+    for (const n of [4, 5, 6, 7, 8]) expect(await skillOffered(f, day(n))).toBeNull();
+    const step = (await inMaths(db, f, day(9)))!;
+    expect(step.activity).toMatchObject({
+      source: "skill_check",
+      purpose: "retention_check",
+      detail: { skill: { kind, step: "later" } },
+    });
+    expect(step.board).toMatchObject({
+      title: "Remember this?",
+      mission: `See if you still remember: ${kindNameFor(kind, "en")}`,
+    });
+    const topic = { id: topicId, subject: { code: "MATH" } };
+    const here = await freshCheckHere(db, f.deviceId, f.child, topic, { ...drafts, now: day(9) });
+    expect(here?.title).toBe(`Remember this? ${kindNameFor(kind, "en")}`);
+
+    const { id } = (await check(db, f, topicId, day(9)))!;
+    const p = await planOf(db, id);
+    expect(p).toMatchObject({ noHints: true, skillCheck: { kind, step: "later" } });
+    // Only the parts that were seen alone: there the break is known.
+    const seen = (await planOf(db, alone)).items.map((i) => i.objectiveId);
+    expect(p.items).toHaveLength(3);
+    for (const i of p.items) expect(seen).toContain(i.objectiveId);
+    expect((await db.practiceSession.findUniqueOrThrow({ where: { id } })).activity).toBe("memory");
+    expect(await startSkillCheck(db, f.child, topicId, { ...drafts, now: day(9, 5) })).toBe(id);
+    const facts = await plannerFacts(db, f.parentId, f.child.id, {
+      ...drafts,
+      now: day(9, 5),
+      parts: true,
+    });
+    expect(facts.lookBack ?? []).toEqual([]);
+    await play(db, f, id, (i) => i !== 1, day(9, 10));
+    const own = (await evidenceOf(db, f.child.id)).filter((a) => a.session === id);
+    expect(own[0].how).toBe("after_break");
+    expect(await skillCheckEnd(db, f.child, id)).toEqual({ step: "later", right: 2 });
+    for (const n of [9, 10, 20, 40]) expect(await skillOffered(f, day(n, 600))).toBeNull();
+  });
+
+  it("practice on that part in between moves it; not taking it changes nothing", async () => {
+    const { f, topicId, part } = await aloneSeen();
+    await round(db, f, topicId, [part], all, day(8));
+    for (const n of [9, 12, 13]) expect(await skillOffered(f, day(n))).toBeNull();
+    const offered = async (n: number) =>
+      (await inMaths(db, f, day(n)))!.activity.detail as { skill?: unknown };
+    const then = await offered(15);
+    expect(then.skill).toMatchObject({ step: "later" });
+    const count = () => db.practiceSession.count({ where: { learnerProfileId: f.child.id } });
+    const before = await count();
+    // Looked at, and left: the same offer, no trace, and no word about waiting.
+    expect(await offered(25)).toEqual(then);
+    expect(await count()).toBe(before);
+    expect(JSON.stringify(await inMaths(db, f, day(25)))).not.toMatch(/late\b|overdue|missed/i);
+  });
+
+  it("none on a day that already had a look back", async () => {
+    const { f, topicId } = await aloneSeen();
+    const other = await askable(db, f, PLACES[4].topicId);
+    expect(other.length).toBeGreaterThan(0);
+    const { id } = (await check(db, f, topicId, day(9)))!;
+    // The same day with a memory challenge of another sort in its place.
+    await db.practiceSession.update({
+      where: { id },
+      data: { plan: { items: [] }, completedAt: day(9) },
+    });
+    expect(await skillOffered(f, day(9, 30))).toBeNull();
+    expect(
+      await startMemory(db, f.child, { subjectCode: "MATH" }, { ...drafts, now: day(9, 30) }),
+    ).toBeNull();
+    expect(await skillOffered(f, day(10))).toMatchObject({ step: "later" });
+  });
+
+  it("two kinds wait: one a day, the one that waited longest first", async () => {
+    const one = await aloneSeen();
+    const { f } = one;
+    const two = PLACES[14];
+    await round(db, f, two.topicId, [two.part], first(0), day(4));
+    await lesson(db, f, two.topicId, all, day(5));
+    await play(db, f, (await check(db, f, two.topicId, day(6)))!.id, all, day(6));
+    const facts = (n: number) =>
+      plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(n, 30), parts: true });
+    expect((await facts(20)).skillChecks?.map((c) => c.topicId)).toEqual([one.topicId]);
+    await play(db, f, (await check(db, f, one.topicId, day(20)))!.id, all, day(20));
+    expect((await facts(20)).skillChecks ?? []).toEqual([]);
+    const at = { ...drafts, now: day(20, 40) };
+    expect(await startSkillCheck(db, f.child, two.topicId, at)).toBeNull();
+    expect((await facts(21)).skillChecks?.map((c) => c.topicId)).toEqual([two.topicId]);
+  });
+
+  it("0 or 1 right: the other way is offered kindly, about the same kind, with no flag", async () => {
+    const { f, topicId, kind } = await aloneSeen();
+    const flags = () =>
+      db.mastery.count({ where: { learnerProfileId: f.child.id, needsPractice: true } });
+    const { id } = (await check(db, f, topicId, day(9)))!;
+    const before = await flags();
+    await play(db, f, id, first(1), day(9));
+    expect(await flags()).toBe(before);
+    const at = { ...drafts, now: day(10) };
+    const facts = await plannerFacts(db, f.parentId, f.child.id, { ...at, parts: true });
+    const offer = plan(facts, "subject", "MATH");
+    expect(offer.forAdults).toEqual([]);
+    expect((await topicHelp(db, f.deviceId, f.child, topicId, at))?.way).toBe("second_way");
+    const { board } = (await inMaths(db, f, day(10)))!;
+    expect(`${board.title} ${board.mission}`).not.toMatch(/forgot|wrong|hard|again/i);
+    const other = (await lesson(db, f, topicId, all, day(10)))!;
+    const p = await planOf(db, other);
+    expect(p).toMatchObject({ helpWay: "second_way", secondWay: true });
+    expect(await kindAsked(f, topicId, p.items[0].questionId)).toBe(kind);
+  });
+});
+
+describe("what never counts, and what always wins", () => {
+  it("an answer with help makes the check unreadable: nothing is offered from it", async () => {
+    const { f, topicId } = await taught();
+    const { id } = (await check(db, f, topicId, day(3)))!;
+    await play(db, f, id, all, day(3));
+    expect(await skillCheckEnd(db, f.child, id)).toEqual({ step: "alone", right: 5 });
+    await db.attempt.updateMany({
+      where: { practiceSessionId: id, questionIndex: 2 },
+      data: { exampleShown: true },
+    });
+    expect(await skillCheckEnd(db, f.child, id)).toEqual({ step: "alone", right: null });
+    for (const n of [4, 9, 12]) expect(await skillOffered(f, day(n))).toBeNull();
+  });
+
+  it("a held part is never asked: the other parts of the kind, or no step at all", async () => {
+    const { f, topicId, part, kind } = await taught();
+    const alone = await startSkillCheck(leaveOut(db, { objectiveIds: [part] }), f.child, topicId, {
+      ...drafts,
+      now: day(3),
+    });
+    for (const i of alone ? (await planOf(db, alone)).items : [])
+      expect(i.objectiveId).not.toBe(part);
+    const parts = (await questionsForTopics(db, f.child, [topicId], true))
+      .filter((q) => kindOf(q, "MATH", f.child) === kind)
+      .map((q) => q.objectiveId);
+    const held = leaveOut(db, { objectiveIds: parts });
+    if (alone) await db.practiceSession.delete({ where: { id: alone } });
+    expect(skillOf((await inMaths(held, f, day(3)))?.activity ?? null)).toBeNull();
+    expect(await startSkillCheck(held, f.child, topicId, { ...drafts, now: day(3) })).toBeNull();
+  });
+
+  it("another family's child gets nothing of it, and no round can be opened for them", async () => {
+    const { f, topicId, alone } = await aloneSeen();
+    const other = await family(db, 4, "en");
+    expect(await startSkillCheck(db, other.child, topicId, { ...drafts, now: day(9) })).toBeNull();
+    expect(await skillCheckEnd(db, other.child, alone)).toBeNull();
+    await expect(
+      plannerFacts(db, other.parentId, f.child.id, { ...drafts, now: day(9), parts: true }),
+    ).rejects.toThrow();
+    // Another family's phone with this child: no invitation at all.
+    const wrong = { ...f, deviceId: other.deviceId };
+    expect((await home(db, wrong, day(9))).activity).toBeNull();
+  });
+
+  it("the parent's own facts are as they were, and drafts off means no step", async () => {
+    const { f, topicId } = await aloneSeen();
+    const facts = () => plannerFacts(db, f.parentId, f.child.id, { ...drafts, now: day(9) });
+    const on = await facts();
+    switchTo(false);
+    expect(await facts()).toEqual(on);
+    switchTo(true);
+    const noDrafts = { allowDraftContent: false, now: day(9) };
+    expect(await startSkillCheck(db, f.child, topicId, noDrafts)).toBeNull();
+  });
+});
+
+describe("switch off: identical; switch on: identical where the step does not belong", () => {
+  /** All a child is offered: facts, both plans, and the rounds a tap starts. */
+  async function everything(f: Family, topicId: string, n: number) {
+    const now = day(n);
+    const facts = await plannerFacts(db, f.parentId, f.child.id, { ...drafts, now, parts: true });
+    const started = await startFreshQuestions(db, f.child, topicId, {
+      ...drafts,
+      now,
+      rng: seededRng(5),
+    });
+    const made = started && (await planOf(db, started));
+    if (started) await db.practiceSession.delete({ where: { id: started } });
+    return {
+      facts,
+      home: plan(facts, "home"),
+      board: (await home(db, f, now)).board,
+      subject: await inMaths(db, f, now),
+      made,
+    };
+  }
+  const topicOf = (subject: string, checkup: boolean) =>
+    db.topic.findFirstOrThrow({
+      where: {
+        grade: { number: 4 },
+        kind: "topic",
+        subject: { code: subject },
+        diagnosticSkills: checkup ? { some: {} } : { none: {} },
+        objectives: { some: { questions: { some: {} } } },
+      },
+      orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
+    });
+
+  it("topics with a check-up, English and Natural Sciences: the same with the switch on", async () => {
+    const places = [
+      await topicOf("MATH", true),
+      await topicOf("ENGHL", false),
+      await topicOf("NST", false),
+    ];
+    let compared = 0;
+    for (const t of places) {
+      const f = await family(db, 4, "en");
+      await round(db, f, t.id, null, first(0), day(1));
+      await round(db, f, t.id, null, first(0), day(1, 60));
+      await lesson(db, f, t.id, all, day(2));
+      for (const n of [2, 3, 9]) {
+        switchTo(true);
+        const on = await everything(f, t.id, n);
+        switchTo(false);
+        expect(on).toEqual(await everything(f, t.id, n));
+        compared++;
+      }
+      switchTo(true);
+    }
+    expect(compared).toBe(9);
+  });
+
+  it("maths without a check-up, switch off: no trace of the step in any of four histories", async () => {
+    const { topicId, part } = PLACES[4];
+    const histories: ((f: Family) => Promise<unknown>)[] = [
+      async () => {},
+      (f) => round(db, f, topicId, [part], all, day(1)),
+      (f) => round(db, f, topicId, [part], first(0), day(1)),
+      async (f) => {
+        await round(db, f, topicId, [part], first(0), day(1));
+        await lesson(db, f, topicId, all, day(2));
+      },
+    ];
+    for (const [k, history] of histories.entries()) {
+      const f = await family(db, 4, "en");
+      switchTo(false);
+      await history(f);
+      for (const n of [2, 3, 9]) {
+        switchTo(false);
+        const off = await everything(f, topicId, n);
+        expect(JSON.stringify(off)).not.toMatch(/skill_?check|"skill":/i);
+        expect(off.made).toBeNull();
+        // Until a lesson went well there is no step, so the switch changes nothing at all.
+        switchTo(true);
+        if (k < 3 || n === 2) expect(await everything(f, topicId, n)).toEqual(off);
+      }
+    }
+  });
+});
+
+describe("the whole way, as one made-up child", () => {
+  it.each([
+    [2, "en"],
+    [2, "af"],
+    [5, "en"],
+    [5, "af"],
+    [7, "en"],
+    [7, "af"],
+  ] as const)("Grade %i in %s: hard, lesson, other way, alone, later", async (grade, language) => {
+    const { topicId, part } = PLACES[grade];
+    const f = await family(db, grade, language);
+    await round(db, f, topicId, [part], first(0), day(1));
+    // The lesson does not help yet, so the other way comes the next day.
+    const one = (await lesson(db, f, topicId, (i) => i === 0, day(2)))!;
+    const two = (await lesson(db, f, topicId, all, day(3)))!;
+    expect((await planOf(db, one)).helpWay).toBe("lesson");
+    expect((await planOf(db, two)).helpWay).toBe("second_way");
+    const alone = (await check(db, f, topicId, day(4)))!;
+    expect(alone.skill.step).toBe("alone");
+    await play(db, f, alone.id, all, day(4));
+    const later = (await check(db, f, topicId, day(10)))!;
+    expect(later.skill).toEqual({ kind: alone.skill.kind, step: "later" });
+    await play(db, f, later.id, all, day(10));
+    expect(await skillCheckEnd(db, f.child, later.id)).toEqual({ step: "later", right: 3 });
+    expect(await skillOffered(f, day(11))).toBeNull();
+  });
+});

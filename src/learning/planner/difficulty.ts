@@ -49,7 +49,7 @@ import { ENGINE_RULES } from "../engine/rules";
 import { underHalf } from "../went";
 import { heldObjectives } from "./held-objectives";
 import type { Difficulty, HelpFacts, HelpWay } from "./plan";
-import { helpWayOf } from "./own-work";
+import { helpWayOf, wentWellAlone } from "./own-work";
 import { challengeRests } from "./practice-rests";
 
 type Child = Awaited<ReturnType<typeof getChild>>;
@@ -223,7 +223,7 @@ export function pastHelp(rounds: readonly Round[], now: Date) {
     const open = !r.finished && day === today;
     if (open || r.answered < EARLY_HELP.meaningfulAnswers) continue;
     const enough = r.unaided >= EARLY_HELP.meaningfulAnswers;
-    const good = enough && r.unaidedRight / r.unaided >= EARLY_HELP.rightShareBelow;
+    const good = wentWellAlone(r);
     if (r.way) {
       well = good ? r : null;
       unseen = good;

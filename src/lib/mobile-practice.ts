@@ -33,7 +33,8 @@ import { openRound } from "@/practice/open-round";
 import { topicHelp } from "@/learning/planner/home";
 import { startLessonRound } from "@/learning/planner/start-help";
 import { startStudyRound } from "@/learning/planner/study-round";
-import { startTestCheck } from "@/learning/planner/test-check";
+import { skillCheckEnd, startFreshQuestions } from "@/learning/planner/skill-check";
+import { onYourOwnLine } from "@/i18n/skill-step";
 import { tickedParts } from "@/exams/test-parts";
 import {
   answeredResult,
@@ -284,7 +285,7 @@ export function mobileStart(kind: Kind) {
       } else if (fresh && intelligentHome) {
         rested = await awake({ topicId });
         begin = async () =>
-          (await startTestCheck(db, learner, topicId, opts)) ??
+          (await startFreshQuestions(db, learner, topicId, opts)) ??
           (await startOwnPractice(db, learner, topicId, opts));
       } else if (lesson) {
         rested = await awake({ topicId });
@@ -587,6 +588,10 @@ async function roundEnd(
       ? { label: m.kids.practiseAgain, topicId: view.topic.id }
       : null;
   const own = await roundWords(db, learner, view.sessionId, { allowDraftContent });
+  const alone = onYourOwnLine(
+    learner.language,
+    (await skillCheckEnd(db, learner, view.sessionId))?.right,
+  );
   return {
     lines: [
       // Fewer than half right: how many were answered, never "0 out of 10" (as on the website).
@@ -601,7 +606,8 @@ async function roundEnd(
       ...(view.rightWithHelp > 0
         ? [(short ? w.withHelp : m.help.rightWithHelp)(view.rightWithHelp)]
         : []),
-      ...(own.managed ? [w.managed(own.managed)] : []),
+      // The shared skill step asks one kind: its own count says it, once.
+      ...(alone ? [alone] : own.managed ? [w.managed(own.managed)] : []),
     ],
     ...(own.again && {
       lookAgain: {

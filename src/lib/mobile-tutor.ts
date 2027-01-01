@@ -16,6 +16,7 @@ import { openTutorStep } from "@/diagnosis/held-steps";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Inviter } from "@/i18n/invitations";
 import { subjectStep, type Board } from "@/learning/planner/home";
+import { skillOf } from "@/learning/planner/plan";
 import type { Candidate } from "@/learning/planner/types";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { getConfig } from "@/lib/config";
@@ -209,7 +210,7 @@ export function launchOf(a: Candidate | null): Launch {
       ? "lesson"
       : a.source === "look_back"
         ? "memory"
-        : a.source === "test_check"
+        : a.source === "test_check" || skillOf(a)
           ? "fresh"
           : undefined;
   return {

@@ -1,0 +1,186 @@
+import { describe, expect, it } from "vitest";
+import { skillPlaces, type LoopAnswer, type LoopRound } from "./skill-loop";
+
+const DAY = 86_400_000;
+const on = (n: number, minutes = 0) =>
+  new Date(Date.parse("2027-03-01T08:00:00Z") + (n - 1) * DAY + minutes * 60_000);
+
+/** A made-up child's work: rounds of one kind ("add") on one part ("o1") of one topic ("t"). */
+function work() {
+  const answers: LoopAnswer[] = [];
+  const rounds: LoopRound[] = [];
+  const asked = (session: string, at: Date, marks: string, change: Partial<LoopAnswer> = {}) => {
+    let missed = false;
+    [...marks].forEach((mark, index) => {
+      const correct = mark === "1";
+      answers.push({
+        session,
+        index,
+        topicId: "t",
+        at: new Date(+at + index * 20_000),
+        objectiveId: "o1",
+        correct,
+        how: missed ? "after_teaching" : "own",
+        unaided: true,
+        seenBefore: false,
+        about: "add",
+        doubted: false,
+        ...change,
+      } as LoopAnswer);
+      missed ||= !correct;
+    });
+  };
+  const base = { topicId: "t", kind: "add", finished: true };
+  return {
+    answers,
+    rounds,
+    asked,
+    help: (n: number, wentWell = true, offered = true) => {
+      const r = { ...base, id: `help${n}`, at: on(n), step: "help" as const };
+      rounds.push({ ...r, opened: true, wentWell, offered });
+      asked(r.id, on(n), "11111", { how: "after_teaching" });
+    },
+    check: (
+      n: number,
+      step: "alone" | "later",
+      marks: string,
+      change: Partial<LoopAnswer> = {},
+      finished = true,
+    ) => {
+      rounds.push({ ...base, id: `${step}${n}`, at: on(n), step, finished });
+      asked(`${step}${n}`, on(n), marks, change);
+    },
+    state: (n: number, minutes = 60) =>
+      skillPlaces({ answers, rounds, now: on(n, minutes) })[0]?.state,
+    place: (n: number, minutes = 60) => skillPlaces({ answers, rounds, now: on(n, minutes) })[0],
+  };
+}
+
+describe("the shared skill step: where one taught kind stands", () => {
+  it("nothing taught, nothing to ask", () => {
+    const w = work();
+    w.asked("r1", on(1), "00000");
+    expect(skillPlaces({ answers: w.answers, rounds: [], now: on(2) })).toEqual([]);
+  });
+
+  it("alone only on another day, and only after help that went well", () => {
+    const w = work();
+    w.help(1);
+    expect(w.state(1, 600)).toBe("taught");
+    expect(w.state(2)).toBe("alone_due");
+    const not = work();
+    not.help(1, false);
+    expect(not.state(2)).toBe("taught");
+  });
+
+  it("just after midnight is not another day yet", () => {
+    const w = work();
+    w.help(1);
+    // 23:50 and 00:10 in South Africa.
+    w.rounds[0].at = new Date("2027-03-01T21:50:00Z");
+    w.answers.forEach((a) => (a.at = new Date("2027-03-01T21:50:00Z")));
+    const at = (now: string) =>
+      skillPlaces({ answers: w.answers, rounds: w.rounds, now: new Date(now) })[0].state;
+    expect(at("2027-03-01T22:10:00Z")).toBe("taught");
+    expect(at("2027-03-02T05:00:00Z")).toBe("alone_due");
+  });
+
+  it("4 or 5 of 5: seen alone. 3: once more, once. Fewer: taught again", () => {
+    for (const marks of ["11111", "01111", "11011"]) {
+      const w = work();
+      w.help(1);
+      w.check(2, "alone", marks);
+      expect(w.state(2)).toBe("alone_seen");
+    }
+    const w = work();
+    w.help(1);
+    w.check(2, "alone", "10101");
+    expect(w.state(2)).toBe("taught");
+    expect(w.place(3)).toMatchObject({ state: "alone_due", more: true });
+    w.check(3, "alone", "10101");
+    expect(w.place(4)).toMatchObject({ state: "taught", otherWay: true });
+    const low = work();
+    low.help(1);
+    low.check(2, "alone", "10100");
+    expect(low.place(3)).toMatchObject({ state: "taught", otherWay: true });
+  });
+
+  it("help, a question met before, a corrected and a doubted one never count", () => {
+    for (const change of [
+      { unaided: false },
+      { seenBefore: true },
+      { correct: null },
+      { doubted: true },
+      { how: "after_teaching" },
+      { about: "take-away" },
+    ] as Partial<LoopAnswer>[]) {
+      const w = work();
+      w.help(1);
+      w.check(2, "alone", "11111", change);
+      expect(w.state(3)).toBe("not_known");
+    }
+  });
+
+  it("later: from the sixth day, and only without work on that part in between", () => {
+    const w = work();
+    w.help(1);
+    w.check(2, "alone", "11111");
+    expect(w.state(7)).toBe("alone_seen");
+    expect(w.state(8)).toBe("later_due");
+    w.asked("between", on(5), "11");
+    expect(w.state(8)).toBe("alone_seen");
+    expect([9, 10, 11, 12, 13].map((n) => w.state(n)).at(-1)).toBe("later_due");
+    // Other parts of the topic do not spoil it.
+    const o = work();
+    o.help(1);
+    o.check(2, "alone", "11111");
+    o.asked("elsewhere", on(5), "11", { objectiveId: "o2" });
+    expect(o.state(8)).toBe("later_due");
+  });
+
+  it("2 or 3 of 3: seen later. Fewer: another way may help, and no more than that", () => {
+    for (const [marks, state] of [
+      ["111", "later_seen"],
+      ["011", "later_seen"],
+      ["010", "later_not_seen"],
+      ["000", "later_not_seen"],
+    ]) {
+      const w = work();
+      w.help(1);
+      w.check(2, "alone", "11111");
+      w.check(8, "later", marks);
+      expect(w.state(9)).toBe(state);
+      expect(w.place(9).otherWay).toBe(state === "later_not_seen" ? true : undefined);
+    }
+  });
+
+  it("a later check after work in between says nothing, and the wait starts again", () => {
+    const w = work();
+    w.help(1);
+    w.check(2, "alone", "11111");
+    w.asked("between", on(7), "1");
+    w.check(8, "later", "111");
+    expect(w.state(9)).toBe("alone_seen");
+  });
+
+  it("goes on with a check of today; one that was left on another day is asked anew", () => {
+    const w = work();
+    w.help(1);
+    w.check(2, "alone", "11", {}, false);
+    expect(w.place(2)).toMatchObject({ state: "alone_due", open: "alone2" });
+    expect(w.place(3)).toMatchObject({ state: "alone_due", left: true });
+    expect(w.place(3).open).toBeUndefined();
+  });
+
+  it("a lesson the child chose takes nothing back; help the planner gave starts again", () => {
+    const w = work();
+    w.help(1);
+    w.check(2, "alone", "11111");
+    w.help(4, true, false);
+    expect(w.state(5)).toBe("alone_seen");
+    // The lesson is work too: the break starts there.
+    expect(w.state(8)).toBe("alone_seen");
+    w.help(9);
+    expect(w.state(10)).toBe("alone_due");
+  });
+});

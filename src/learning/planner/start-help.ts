@@ -14,6 +14,7 @@ import type { RoundSize } from "@/practice/session";
 import { hardParts } from "./difficulty";
 import { parentOf, topicHelp } from "./home";
 import { challengeRests } from "./practice-rests";
+import { otherWayAbout } from "./skill-check";
 
 type Child = Parameters<typeof topicHelp>[2] & Parameters<typeof startWithLesson>[1];
 
@@ -41,11 +42,11 @@ export async function startLessonRound(
   const parentId = help?.way && (await parentOf(db, deviceId));
   if (help?.way && parentId) {
     const own = await getChild(db, parentId, child.id);
-    const { objectives, missed } = await hardParts(db, own, topicId, {
-      ...rest,
-      ...FOR_THE_CHILD,
-      now,
-    });
+    const hard = await hardParts(db, own, topicId, { ...rest, ...FOR_THE_CHILD, now });
+    // Nothing hard by itself: the other way comes from a check alone (skill-check.ts).
+    const { objectives, missed } =
+      (hard.objectives.size === 0 && (await otherWayAbout(db, own, topicId, { ...rest, now }))) ||
+      hard;
     const id = await startHelpRound(db, child, topicId, help.way, objectives, {
       ...rest,
       ...rests,

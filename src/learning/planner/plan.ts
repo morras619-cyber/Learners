@@ -75,6 +75,8 @@ export type Difficulty = {
   shown?: readonly HelpWay[];
   /** The last help went well: now an ordinary round, without the lesson first, to see it alone. */
   alone?: boolean;
+  /** Then that round asks this kind of question, which the help was about (skill-check.ts). */
+  skill?: SkillStep;
   /** A help round begun today and not finished. */
   open?: boolean;
   /** Since that help a check-up here did not go well either: another one never leads as help. */
@@ -85,6 +87,29 @@ export type Difficulty = {
 
 /** A topic with a part that was not right in a practice test and not looked at since (test-check.ts). */
 export type TestCheck = { topicId: string; subjectCode: string; approved: boolean };
+
+/**
+ * The shared skill step (skill-check.ts): a few new questions of one kind that a lesson was about,
+ * alone or, later, after a real break. It only names what to ask; it says nothing about the child.
+ */
+export type SkillStep = {
+  /** The kind of question (practice/lesson-first.ts, `kindOf`). */
+  kind: string;
+  step: "alone" | "later";
+  /** Begun today and not finished. */
+  open?: true;
+};
+export type SkillCheck = { topicId: string; subjectCode: string; approved: boolean } & SkillStep;
+
+/** The kind of question an offer asks about, where it is the shared skill step. */
+export const skillOf = (c: Pick<Candidate, "detail"> | null | undefined): SkillStep | null =>
+  (c?.detail as { skill?: SkillStep } | undefined)?.skill ?? null;
+
+const skillOffer = ({ kind, step, open }: SkillStep) => ({
+  purpose: step === "later" ? ("retention_check" as const) : ("independent_check" as const),
+  ...(open && { inProgress: true }),
+  detail: { skill: { kind, step } },
+});
 
 /** Practice after a topic's first check-up, before the next one (#143, first-check.ts). */
 export type FirstCheckFacts = {
@@ -101,6 +126,8 @@ export type FirstCheckFacts = {
 export type HelpFacts = FirstCheckFacts & {
   /** A few new questions may be offered here (#176, E3). Never a statement about the child. */
   testChecks?: TestCheck[];
+  /** The one that waited longest first. Never said to be late, and no trace when not taken. */
+  skillChecks?: SkillCheck[];
   /** Longest without help first, so several hard topics take turns. */
   difficulties?: Difficulty[];
   /** Topics where the child had a help or teaching sitting today: enough of them for one day. */
@@ -123,6 +150,7 @@ export type Reason =
   | "difficulty"
   | "hard_round"
   | "test_check"
+  | "skill_check"
   | "just_checked"
   | "look_back";
 export type PlanResult = Omit<Plan, "chosenBy"> & { chosenBy: Reason | null };
@@ -136,7 +164,14 @@ export const WAYS_TRIED = "help_ways_tried";
 export const NO_WAY_LEFT = "help_no_way_left";
 
 /** Offers this planner adds itself. Every hold on their topic stops them. */
-const OWN_SOURCES = ["calendar", "difficulty", "test_check", "just_checked", "look_back"];
+const OWN_SOURCES = [
+  "calendar",
+  "difficulty",
+  "test_check",
+  "skill_check",
+  "just_checked",
+  "look_back",
+];
 
 /** What the Brain holds: a topic, a skill, or one teaching method on a skill. */
 export type Held = {
@@ -495,7 +530,9 @@ function helpFor(
         approved: d.approved,
         detail: way === "alone" ? { alone: true } : { way },
         ...(d.open ? { inProgress: true } : {}),
+        ...(way === "alone" && d.skill && skillOffer(d.skill)),
       };
+      if (skillOf(offer)) offer.detail = { alone: true, skill: skillOf(offer) };
       eligible = [...eligible, offer];
     }
     if (offer) {
@@ -507,31 +544,54 @@ function helpFor(
 }
 
 /**
+ * The shared skill step on a topic that gets no help now: in place of an ordinary round there. Help,
+ * the Brain's own step, or a topic that had its help for today comes instead of it.
+ */
+function skillChecksFor(facts: Facts, inScope: (code: string) => boolean): Candidate[] {
+  return notHelped(facts, facts.skillChecks ?? [], inScope).map((t) => ({
+    kind: "practice",
+    subjectCode: t.subjectCode,
+    topicId: t.topicId,
+    classTopic: facts.classTopics[t.subjectCode] === t.topicId,
+    source: "skill_check",
+    approved: t.approved,
+    ...skillOffer(t),
+  }));
+}
+
+/** Of these topics, the ones where neither the Brain nor help on what is hard has a step. */
+function notHelped<T extends TestCheck>(
+  facts: Facts,
+  topics: readonly T[],
+  inScope: (code: string) => boolean,
+): T[] {
+  const leads = new Set(
+    facts.brain.filter((a) => !["not_led", "done"].includes(a.advice)).map((a) => a.topicId),
+  );
+  return topics.filter(
+    (t) =>
+      inScope(t.subjectCode) &&
+      !leads.has(t.topicId) &&
+      !facts.difficulties?.some((d) => d.topicId === t.topicId) &&
+      !facts.helpedToday?.includes(t.topicId),
+  );
+}
+
+/**
  * After a practice test (#176, E3): a few new questions on the part that was not right, in place of
  * an ordinary round on the topic. The Brain's own step, or help the topic already gets, comes
  * instead of it; where the Brain has nothing more for today, or a part is held, there is none.
  */
 function testChecksFor(facts: Facts, inScope: (code: string) => boolean): Candidate[] {
-  const leads = new Set(
-    facts.brain.filter((a) => !["not_led", "done"].includes(a.advice)).map((a) => a.topicId),
-  );
-  return (facts.testChecks ?? [])
-    .filter(
-      (t) =>
-        inScope(t.subjectCode) &&
-        !leads.has(t.topicId) &&
-        !facts.difficulties?.some((d) => d.topicId === t.topicId) &&
-        !facts.helpedToday?.includes(t.topicId),
-    )
-    .map((t) => ({
-      kind: "practice",
-      purpose: "independent_check",
-      subjectCode: t.subjectCode,
-      topicId: t.topicId,
-      classTopic: facts.classTopics[t.subjectCode] === t.topicId,
-      source: "test_check",
-      approved: t.approved,
-    }));
+  return notHelped(facts, facts.testChecks ?? [], inScope).map((t) => ({
+    kind: "practice",
+    purpose: "independent_check",
+    subjectCode: t.subjectCode,
+    topicId: t.topicId,
+    classTopic: facts.classTopics[t.subjectCode] === t.topicId,
+    source: "test_check",
+    approved: t.approved,
+  }));
 }
 
 /**
@@ -561,8 +621,9 @@ function afterFirstCheck(facts: Facts, inScope: (code: string) => boolean): Cand
  *  2. a recorded test today or tomorrow (the study plan's own last days, REHEARSAL_DAYS_BEFORE);
  *  3. a persistent difficulty, unless the child had a help or teaching sitting today;
  *  4. the class topic, even from another term (FD-0064: several memory checks never block it);
- *  5. a memory check the Brain says is due, then a topic whose last round was hard, then a few new
- *     questions on what was not right in a practice test;
+ *  5. a memory check the Brain says is due, then a few questions of a kind that was taught
+ *     (skill-check.ts), then a topic whose last round was hard, then a few new questions on what was
+ *     not right in a practice test;
  *  6. the Brain's own order for the rest, first check-ups included. A round in the topic just
  *     checked for the first time goes before the next check-up, also before a first check-up in
  *     the class topic, and one first check-up a day is enough (#143);
@@ -591,7 +652,7 @@ function choose(
   const waits = (c: Candidate) =>
     helped.size > 0 && c.source === "difficulty" && !c.inProgress && !c.classTopic;
   const isGentle = (c: Candidate) =>
-    help.gentle.includes(c) && ["difficulty", "test_check"].includes(c.source);
+    help.gentle.includes(c) && ["difficulty", "test_check", "skill_check"].includes(c.source);
   const isLookBack = (c: Candidate) => c.source === "look_back";
   const isAfterCheck = (c: Candidate) => c.source === "just_checked";
   const toPractise = !byPriority && input.some(isAfterCheck);
@@ -678,8 +739,8 @@ function choose(
             : classOnes.includes(primary)
               ? "class_topic"
               : isGentle(primary)
-                ? primary.source === "test_check"
-                  ? "test_check"
+                ? primary.source === "test_check" || primary.source === "skill_check"
+                  ? primary.source
                   : "hard_round"
                 : isAfterCheck(primary)
                   ? "just_checked"
@@ -837,7 +898,11 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
     }));
   // The offers made here pass the same safety filter as everything else.
   const own = (c: Candidate) => c.source === "difficulty";
-  const checks = testChecksFor(facts, inScope);
+  const skills = skillChecksFor(facts, inScope);
+  const checks = [
+    ...skills,
+    ...testChecksFor(facts, inScope).filter((c) => !skills.some((k) => k.topicId === c.topicId)),
+  ];
   const after = checks.some((c) => c.topicId === facts.justChecked?.topicId)
     ? []
     : afterFirstCheck(facts, inScope);
@@ -849,7 +914,9 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   excluded.push(...safe.excluded);
   // The fresh check stands in the place of the same topic's ordinary round.
   const checked = new Set(
-    safe.eligible.flatMap((c) => (c.source === "test_check" ? [c.topicId] : [])),
+    safe.eligible.flatMap((c) =>
+      ["test_check", "skill_check"].includes(c.source) ? [c.topicId] : [],
+    ),
   );
   const others = help.eligible.filter((c) => !own(c));
   const replaced = others.filter((c) => checked.has(c.topicId) && ordinaryRound(c));
@@ -858,7 +925,7 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   const kept = (cs: Candidate[]) => cs.filter((c) => all.includes(c));
   const chosen = choose(all, facts, {
     persistent: kept(help.persistent),
-    gentle: kept([...help.gentle, ...checks]),
+    gentle: kept([...skills, ...help.gentle, ...checks.filter((c) => !skills.includes(c))]),
     again: kept(help.again),
   });
   pending.push(...chosen.pending);

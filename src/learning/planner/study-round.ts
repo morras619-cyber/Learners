@@ -15,6 +15,7 @@ import type { RoundSize } from "@/practice/session";
 import { startOwnPractice } from "@/practice/todays-holds";
 import { hardObjectives } from "./difficulty";
 import { parentOf, studySteps, type StudyStep } from "./home";
+import { skillOf } from "./plan";
 import { startLessonRound } from "./start-help";
 import { startTestCheck, testChecks } from "./test-check";
 import { testPracticeHeld } from "./test-holds";
@@ -39,6 +40,8 @@ async function onTheseParts(
   opts: Opts,
 ): Promise<boolean> {
   const { topicId, source } = activity;
+  // The shared skill step asks one kind of question, whatever is ticked: an ordinary round then.
+  if (skillOf(activity)) return false;
   const now = opts.now ?? new Date();
   if (source === "difficulty") {
     const parentId = await parentOf(db, deviceId);

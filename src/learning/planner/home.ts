@@ -18,12 +18,14 @@ import { homeMessagesFor } from "@/i18n/home";
 import type { HomeMessages } from "@/i18n/home-en";
 import { logServerError } from "@/lib/server-log";
 import { howManyFirst } from "@/i18n/how-many-questions";
+import { kindNameFor } from "@/i18n/kind-names";
 import { invitationFor, type Inviter } from "@/i18n/invitations";
 import { missionsOn } from "@/missions/mission";
 import { FOR_THE_CHILD } from "@/practice/brain-states";
 import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
-import { NO_WAY_LEFT, plan, WAYS_TRIED, type HelpWay, type Reason } from "./plan";
+import { NO_WAY_LEFT, plan, skillOf, WAYS_TRIED, type HelpWay, type Reason } from "./plan";
+import { skillStepOn } from "./skill-check";
 import { testChecks } from "./test-check";
 import { isHoliday, type Candidate, type Situation } from "./types";
 import { childView, type ChildView } from "./view";
@@ -109,6 +111,20 @@ const wayOf = (a: Candidate): HelpWay | null =>
   a.source === "difficulty" ? ((a.detail as { way?: HelpWay } | undefined)?.way ?? null) : null;
 
 /**
+ * The shared skill step in the words its purpose already has, with the name of the kind of question
+ * in place of the topic's. Null: another step, one begun already, or a kind without a name.
+ */
+function skillWords(language: string | undefined, a: Candidate) {
+  const skill = a.inProgress ? null : skillOf(a);
+  const kind = skill && kindNameFor(skill.kind, language ?? "en");
+  if (!skill || !kind) return null;
+  const { title, line, action } = homeMessagesFor(language).invitation[a.purpose];
+  const mission = line(kind, "");
+  // One line for a page that is about the topic already.
+  return { title, mission, action, short: skill.step === "later" ? `${title} ${kind}` : mission };
+}
+
+/**
  * The planner's own two offers in their own words (help-offer.ts); everything else keeps the words
  * of its purpose. A help round already begun today is simply carried on with. Looking back leads to
  * the subject's page, where the memory challenge itself is.
@@ -128,6 +144,8 @@ function ownWords(
       action: w.lookBack.action,
       target: `/kids/subjects/${a.subjectCode}`,
     };
+  const skill = skillWords(child.language, a);
+  if (skill) return { ...b, title: skill.title, mission: skill.mission, action: skill.action };
   const way = wayOf(a);
   if (!way || a.inProgress) return b;
   // The youngest read a short note: a long topic name stands on the topic's own page.
@@ -293,7 +311,8 @@ export async function studySteps(
         const { title, action } = way
           ? w[way]
           : m.invitation[activity.inProgress ? "resume" : activity.purpose];
-        out.set(id, { title, action, activity });
+        const named = skillWords(child.language, activity)?.short;
+        out.set(id, { title: named ?? title, action, activity });
       }
     }
     return out;
@@ -303,7 +322,7 @@ export async function studySteps(
   }
 }
 
-/** The topic's own page: the fresh check after a practice test, when the planner has one here. */
+/** The topic's own page: the shared skill step, or the fresh check after a practice test, when the planner has one here. */
 export async function freshCheckHere(
   db: Db,
   deviceId: string,
@@ -313,11 +332,11 @@ export async function freshCheckHere(
 ): Promise<StudyStep | null> {
   // Asked first by itself: on most days there is none, and the planner need not be read.
   const any = await testChecks(db, child, opts).catch(() => []);
-  if (!any.some((t) => t.topicId === topic.id)) return null;
+  if (!skillStepOn(opts) && !any.some((t) => t.topicId === topic.id)) return null;
   const m = homeMessagesFor(child.language);
   const on = [{ id: topic.id, subjectCode: topic.subject.code }];
   const step = (await studySteps(db, deviceId, child, on, m, opts)).get(topic.id);
-  return step?.activity.source === "test_check" ? step : null;
+  return step && (step.activity.source === "test_check" || skillOf(step.activity)) ? step : null;
 }
 const ORDINARY = ["class_topic", "calendar", "next_topic", "just_checked", "look_back"];
 
