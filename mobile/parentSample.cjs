@@ -383,6 +383,7 @@ function sampleParent() {
         readiness: "needs_work",
         practise: true,
         onlyParts: false,
+        markedByParent: false,
       },
       {
         id: "m2",
@@ -390,6 +391,7 @@ function sampleParent() {
         readiness: "ready",
         practise: true,
         onlyParts: false,
+        markedByParent: false,
       },
       {
         id: "m3",
@@ -397,6 +399,7 @@ function sampleParent() {
         readiness: "ready",
         practise: true,
         onlyParts: false,
+        markedByParent: false,
       },
     ],
   });
@@ -470,6 +473,7 @@ function sampleParent() {
     marks,
     of,
     waiting,
+    byParent: 0,
   });
 
   const pages = {
@@ -532,6 +536,7 @@ function sampleParent() {
             of,
             waiting,
             metBefore,
+            byParent: 0,
           }))
           .sort((a, b) => a.day.localeCompare(b.day)),
         improved: improved(c, w, from, null, subject),
@@ -771,7 +776,7 @@ function sampleParent() {
             ]),
           },
           shortOfDays: false,
-          check: { got: 6, of: 10, waiting: 0 },
+          check: { got: 6, of: 10, waiting: 0, byParent: 2 },
           rehearsal: null,
           metBefore: 0,
           notAlone: 0,

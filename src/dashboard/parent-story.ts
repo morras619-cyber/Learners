@@ -40,6 +40,7 @@ const barOf = (work: readonly DayWork[], from: string, to: string, today: string
     taughtRight: sum("taughtRight"),
     later: sum("later"),
     leftOut: sum("leftOut"),
+    byParent: sum("byParent"),
     laterRight: sum("laterRight"),
     unsure: sum("unsure"),
     ahead: from > today,

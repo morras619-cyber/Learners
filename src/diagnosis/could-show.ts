@@ -14,7 +14,7 @@
  * able to show nothing: a right answer is never counted without proof that it could have shown
  * the mix-up.
  */
-import { GENERATORS, isGeneratorKey } from "./generators";
+import { questionTraits } from "./question-traits";
 
 type StoredItem = { generatorKey?: unknown; q?: { wrong?: unknown; answer?: unknown } };
 
@@ -24,7 +24,8 @@ export function questionCouldShow(
   generatorKey: string,
   shownAnswer?: unknown,
 ): string[] {
-  if (!isGeneratorKey(generatorKey)) return [];
+  const { reveals } = questionTraits(generatorKey);
+  if (reveals.length === 0) return [];
   const items = (plan as { items?: unknown } | null)?.items;
   if (!Array.isArray(items)) return [];
   const item = items[questionIndex] as StoredItem | undefined;
@@ -33,7 +34,6 @@ export function questionCouldShow(
   if (!q || typeof q.wrong !== "object" || q.wrong === null) return [];
   // The record of what was shown must name the same right answer as the stored question.
   if (shownAnswer !== undefined && shownAnswer !== q.answer) return [];
-  const reveals = GENERATORS[generatorKey].reveals as readonly string[];
   const codes = Object.values(q.wrong as Record<string, unknown>).filter(
     (c): c is string => typeof c === "string" && reveals.includes(c),
   );

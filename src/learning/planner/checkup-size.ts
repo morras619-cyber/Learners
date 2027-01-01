@@ -6,6 +6,7 @@
  */
 import type { Db } from "@/db/client";
 import {
+  askNow,
   laterRecheckStatus,
   LOOK_BACK_QUESTIONS,
   QUESTIONS_PER_SKILL,
@@ -25,7 +26,7 @@ export async function checkupSize(
   const now = opts.now ?? new Date();
   const ids = content.skills.map((s) => s.id);
   // A re-check a week after learning is mixed in: then it is not counted out here.
-  if ((await laterRecheckStatus(db, learner.id, ids, now)).some((r) => r.due)) return null;
+  if (askNow(await laterRecheckStatus(db, learner.id, ids, now), now).length > 0) return null;
   const usable = content.skills.map((s) => ({
     id: s.id,
     kind: s.kind,

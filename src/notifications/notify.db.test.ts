@@ -170,6 +170,60 @@ describe("what is sent, and when", () => {
     expect(sent).toHaveLength(0);
   });
 
+  it("the Ready card says when a parent marked what makes a topic ready (FD-0124)", async () => {
+    const { parentId, childId } = await family("a@example.com");
+    await friendlyTest(parentId, childId);
+    await addParentPhone(db, parentId, sub());
+    const event = await db.calendarEvent.findFirstOrThrow({
+      where: { learnerProfileId: childId },
+      include: { topics: true },
+    });
+    const question = await db.question.findFirstOrThrow();
+    const subject = await db.subject.findFirstOrThrow({ where: { code: "MATH" } });
+    const test = await db.practiceTest.create({
+      data: {
+        learnerProfileId: childId,
+        subjectId: subject.id,
+        calendarEventId: event.id,
+        kind: "full",
+        plan: { items: [], missingTopicIds: [], onPaper: [] },
+        questionCount: 3,
+        marksTotal: 3,
+        marksAwarded: 3,
+        minutes: 30,
+        startedAt: at("09:00"),
+        completedAt: at("09:20"),
+        answers: {
+          create: [0, 1, 2].map((questionIndex) => ({
+            questionIndex,
+            topicId: event.topics[0].topicId,
+            questionId: question.id,
+            shown: { prompt: `Question ${questionIndex}` },
+            answerGiven: "3",
+            isCorrect: true,
+            marks: 1,
+            marksAwarded: 1,
+            answeredAt: at("09:10"),
+          })),
+        },
+      },
+    });
+    const body = async () => {
+      await db.notificationSent.deleteMany();
+      const { sent, send } = fakeSender();
+      await runNotifications(db, send, { ...opts, now: at("17:30") });
+      return sent.find((s) => s.payload.title === "Ready for Friday?")!.payload.body;
+    };
+    expect(await body()).toMatch(/: 1 of 2 topics ready\. See the plan\.$/);
+    await db.practiceTestAnswer.updateMany({
+      where: { practiceTestId: test.id, questionIndex: 1 },
+      data: { markedBy: "parent" },
+    });
+    expect(await body()).toMatch(
+      /: 1 of 2 topics ready\. A parent marked some of the answers\. See the plan\.$/,
+    );
+  });
+
   it("at the parent's time: reminder and Ready card, once only, with nothing personal", async () => {
     const { parentId, childId } = await family("a@example.com");
     await friendlyTest(parentId, childId);

@@ -16,6 +16,8 @@
  */
 import type { Db } from "@/db/client";
 import { HELD_QUESTIONS } from "@/curriculum/held-content";
+import { aboutThePerson } from "./about-the-person";
+import { doubted } from "./doubted-questions";
 
 export type CorrectionKind = "marking" | "grade" | "label" | "wording";
 /**
@@ -129,6 +131,14 @@ const keyOf = (
   const kind = typeof x.generatorKey === "string" ? x.generatorKey : form;
   return skillCode && kind ? `${skillCode}/${kind}` : (authoredKey ?? null);
 };
+/** The authored id of a hand-written question: as kept with the answer, else as in the bank. */
+export const questionOf = (
+  shown: unknown,
+  question: { authoredKey: string | null } | null | undefined,
+) => {
+  const { authoredKey } = (shown ?? {}) as { authoredKey?: unknown };
+  return typeof authoredKey === "string" ? authoredKey : (question?.authoredKey ?? null);
+};
 /** Can we tell which question it was? The names kept with the answer and in the bank must agree. */
 const identified = (
   a: { questionId: string | null; shown: unknown; diagnosticItemId?: string | null },
@@ -162,6 +172,8 @@ export function usable(
     answeredAt: Date;
     diagnosticItemId?: string | null;
     diagnosticItem?: { generatorKey: string } | null;
+    /** The mix-up it named: one about the person is never used (about-the-person.ts). */
+    misconceptionCode?: string | null;
   },
   question: { authoredKey: string | null } | null | undefined,
   skillCode?: string | null,
@@ -170,7 +182,12 @@ export function usable(
   const known = identified(a, question);
   return {
     mark: known && markCounts(key, a.answeredAt),
-    mixUp: known && mixUpCounts(key, a.answeredAt),
+    mixUp:
+      known &&
+      mixUpCounts(key, a.answeredAt) &&
+      !aboutThePerson(key, a.misconceptionCode) &&
+      // Somebody doubts the question: marked as before, never a reason (doubted-questions.ts).
+      !doubted(key),
   };
 }
 
@@ -184,6 +201,7 @@ export async function correctedInTests(db: Db, learnerId: string, testIds: reado
       questionId: true,
       shown: true,
       answeredAt: true,
+      misconceptionCode: true,
     },
   });
   const rows = await db.question.findMany({

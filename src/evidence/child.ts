@@ -15,22 +15,27 @@ import { saDay } from "@/diagnosis/evidence";
 import { sameQuestionKey, type OwnProgress } from "@/exams/own-work";
 import { familiarFlags } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
-import { answerUsesOf, journeyTaught } from "@/learning/fractions-brain";
+import { answerUsesOf, journeyTaught, questionKey } from "@/learning/fractions-brain";
 import { LEVELS as LEVELS_OF_WORK, TOP_LEVEL } from "@/practice/levels";
 import { computeMastery, RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import {
   afterABreak,
   classifyEvidence,
   isOwn,
+  mayCountFor,
   type AnswerFact,
   type EvidenceClass,
   type Teaching,
 } from "./classes";
-import { usable } from "./corrections";
+import { questionOf, usable } from "./corrections";
 
 export type EvidenceAnswer = AnswerFact & {
   kind: "practice" | "skill" | "journey" | "test";
   topicId: string;
+  /** The subject it was asked in. A home language and the same language as a second one are two. */
+  subject: string;
+  /** The question's authored id, where it has one. */
+  question: string | null;
   skillCode: string | null;
   how: EvidenceClass;
   /** No hint and no example before this first answer (a question met before may still be). */
@@ -47,12 +52,19 @@ export type EvidenceAnswer = AnswerFact & {
    * (Not knowing if there was help is something else: then the mark stands, and `traced` is false.)
    */
   withdrawn: boolean;
-  /** The mix-up it was taken to show may not be used: as `withdrawn`, or only that name was wrong. */
+  /**
+   * The mix-up it was taken to show may not be used (corrections.ts usable): as `withdrawn`, or only
+   * that name was wrong, it is about the person, or the question is doubted.
+   */
   mixUpOut: boolean;
   /** The difficulty level the question was asked at, where it was kept. */
   level: number | null;
   /** Later tries at the same question, after help: answers, but not one more question. */
   tries: { at: Date; correct: boolean }[];
+  /** A question the child was shown before (a journey keeps its own record of that). */
+  seenBefore: boolean;
+  /** For the contract (classes.ts, mayCountFor). */
+  laterCheck: boolean;
 };
 export const testAnswerId = (testId: string, index: number) => `${testId}:${index}`;
 
@@ -117,8 +129,10 @@ async function roundsOf(db: Db, learnerId: string) {
 }
 
 /**
- * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
- * "seen before" and the teaching of the same work are still read whole).
+ * `only`: these topics' answers, where a page needs no others. A practice question belongs to one
+ * topic, so its "seen before" and the teaching of the same work are still read whole. Not so for a
+ * check-up question first met under a skill of ANOTHER topic: then `seenBefore` stays false. Its
+ * `how` is right ("supported"): the Brain reads all check-ups. Ask for every topic where it matters.
  *
  * `until`: only what was finished by then, for looking back at a claim made at that moment. Help or
  * a lesson that was still open then has no time of its own; it was weighed when the claim was made.
@@ -132,6 +146,7 @@ export async function evidenceOf(
   const mine = { learnerProfileId: learnerId };
   const inTopics = only && { topicId: { in: [...only] } };
   const answeredAt = until && { lte: until };
+  const inSubject = { select: { subject: { select: { code: true } } } } as const;
   const [attempts, tests, rounds, sessions] = await Promise.all([
     db.attempt.findMany({
       where: {
@@ -148,15 +163,17 @@ export async function evidenceOf(
         question: { select: { authoredKey: true } },
         shown: true,
         isCorrect: true,
+        misconceptionCode: true,
         hintShown: true,
         exampleShown: true,
         answeredAt: true,
         objectiveId: true,
         skillId: true,
+        laterRecheck: true,
         category: true,
         diagnosticItemId: true,
         diagnosticItem: { select: { generatorKey: true } },
-        objective: { select: { topicId: true } },
+        objective: { select: { topicId: true, topic: inSubject } },
         skill: { select: { topicId: true, code: true } },
         practiceSession: { select: { kind: true, startedAt: true } },
         helpTries: {
@@ -180,8 +197,10 @@ export async function evidenceOf(
         questionIndex: true,
         questionId: true,
         topicId: true,
+        topic: inSubject,
         shown: true,
         isCorrect: true,
+        misconceptionCode: true,
         marksAwarded: true,
         answeredAt: true,
       },
@@ -262,6 +281,24 @@ export async function evidenceOf(
     })),
   ]);
 
+  // Check-up questions have names of their own: the Brain's own rule and key, over the same answers.
+  const checkUps = attempts.filter(
+    (a) => a.diagnosticItemId && !["practice", "journey"].includes(a.practiceSession.kind),
+  );
+  const asBrain = (a: (typeof attempts)[number]) => ({
+    at: a.answeredAt,
+    questionKey: questionKey(a.shown, a.id),
+  });
+  familiarFlags(
+    checkUps.map(asBrain),
+    checkUps.flatMap((a) =>
+      a.helpTries.map((t) => ({
+        at: t.answeredAt,
+        questionKey: t.step === "twin" ? questionKey(t.shown) : asBrain(a).questionKey,
+      })),
+    ),
+  ).forEach((met, i) => met && familiar.add(checkUps[i].id));
+
   const levelOf = (shown: unknown) => {
     const { level } = (shown ?? {}) as { level?: unknown };
     return typeof level === "number" ? level : null;
@@ -310,6 +347,10 @@ export async function evidenceOf(
         a.practiceSession.kind === "practice"
           ? a.objective.topicId
           : (a.skill?.topicId ?? a.objective.topicId),
+      subject: a.objective.topic.subject.code,
+      question: questionOf(a.shown, a.question),
+      seenBefore: familiar.has(a.id),
+      laterCheck: a.laterRecheck,
       skillCode: a.skill?.code ?? null,
       tries: a.helpTries
         .filter(
@@ -355,6 +396,10 @@ export async function evidenceOf(
               ? ("own" as const)
               : ("not_known" as const),
         topicId: t.topicId,
+        subject: t.topic.subject.code,
+        question: questionOf(t.shown, question),
+        seenBefore: familiar.has(id),
+        laterCheck: false,
         skillCode: null,
         tries: [],
         kind: "test" as const,
@@ -686,7 +731,7 @@ export async function progressFromOwnWork(
   return rows.map((r) => {
     const done = all.filter((a) => a.kind === "practice" && a.objectiveId === r.objectiveId);
     const mine = done.filter((a) => !a.withdrawn);
-    const own = mine.filter((a) => isOwn(a.how));
+    const own = mine.filter((a) => mayCountFor(a).alone === "yes");
     // What was stored counted the marks of questions with a mistake. The same rule, asked again
     // without them: a wrong key must not leave a child "weak", nor "strong".
     const again = mine.length < done.length ? masteryOf(mine.filter((a) => a.unaided)) : null;

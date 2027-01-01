@@ -80,12 +80,13 @@ describe("before the batch: who may approve", () => {
     await expect(founderApproveTestEnvironment(db, { DATABASE_URL: local })).rejects.toThrow(
       /TEST_ENVIRONMENT/,
     );
-    await expect(
-      founderApproveTestEnvironment(db, {
-        TEST_ENVIRONMENT: "temporary",
-        DATABASE_URL: "postgresql://u:p@ep-x.eu-central-1.aws.neon.tech/neondb",
-      }),
-    ).rejects.toThrow(/not on this machine/);
+    for (const DATABASE_URL of [
+      "postgresql://u:p@ep-x.eu-central-1.aws.neon.tech/neondb",
+      `${local}?host=db.example.com`,
+    ])
+      await expect(
+        founderApproveTestEnvironment(db, { TEST_ENVIRONMENT: "temporary", DATABASE_URL }),
+      ).rejects.toThrow(/not on this machine/);
     await expect(
       founderApproveTestEnvironment(db, {
         TEST_ENVIRONMENT: "temporary",

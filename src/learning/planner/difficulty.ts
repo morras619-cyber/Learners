@@ -35,14 +35,14 @@ import {
 } from "@/evidence/child";
 import { isOwn } from "@/evidence/classes";
 import { RULES as EVIDENCE } from "@/diagnosis/evidence";
-import { MIX_UP_MIN } from "@/exams/help-tonight";
+import { mixUpsThatCameBack } from "@/evidence/mix-up-came-back";
 import { addDays, dayToDate, daysBetween, todayInSA } from "@/lib/calendar";
 import type { getChild } from "@/lib/learners";
 import { RULES as ACTIVITY, subjectOffers } from "@/practice/activities";
 import { brainsOf, needsTeaching, skillState } from "@/practice/brain-states";
 import { aloneByTeaching, taughtSkills, waitingByTeaching } from "@/practice/taught-skills";
 import { helpWaysHere, topicRounds } from "@/practice/help-round";
-import { RECENT_WINDOW, WEAK } from "@/practice/mastery";
+import { RECENT_WINDOW } from "@/practice/mastery";
 import { startOfSaDay } from "@/practice/xp";
 import { EARLY_HELP } from "../early-help";
 import { ENGINE_RULES } from "../engine/rules";
@@ -53,15 +53,22 @@ import { helpWayOf } from "./own-work";
 import { challengeRests } from "./practice-rests";
 
 type Child = Awaited<ReturnType<typeof getChild>>;
-type Opts = { allowDraftContent: boolean; now: Date };
+/** `parts`: asked for the child (brain-states.ts FOR_THE_CHILD). */
+type Opts = { allowDraftContent: boolean; now: Date; parts?: boolean };
 type Round = Awaited<ReturnType<typeof topicRounds>>[number];
-type HardTopic = { persistent: boolean; objectives: Set<string>; last: number };
+type HardTopic = {
+  persistent: boolean;
+  /** Lasting only because a Brain that covers part of the topic says so: no parent is told that. */
+  onlyInPart?: boolean;
+  objectives: Set<string>;
+  last: number;
+};
 
 /** The topics this child finds hard, each with the objectives it is about. */
 async function hardTopics(
   db: Db,
   child: Child,
-  { now, allowDraftContent }: Opts,
+  { now, allowDraftContent, parts }: Opts,
   evidence: readonly EvidenceAnswer[],
   helped: readonly Round[],
 ) {
@@ -130,14 +137,8 @@ async function hardTopics(
       xs.slice(-RECENT_WINDOW).filter((a) => !a.correct);
     if (difficultyIn(all, false) === "established") add(topicId, true, partsOf(lately(all)), at);
     // The child's own work only: the same mix-up again without help or a lesson just before.
-    const wrong = lately(all.filter((a) => isOwn(a.how))).filter((a) => !a.mixUpOut);
-    for (const [code, same] of Map.groupBy(wrong, (a) => mixUp.get(a.id)))
-      if (
-        code &&
-        same.length >= MIX_UP_MIN &&
-        new Set(same.map((a) => a.session)).size >= WEAK.minSessions
-      )
-        add(topicId, false, partsOf(same), at);
+    for (const { answers } of mixUpsThatCameBack(all, (a) => mixUp.get(a.id)))
+      add(topicId, false, partsOf(answers), at);
   }
 
   // Newest first, so the first round met on a topic is the last one the child chose.
@@ -160,9 +161,11 @@ async function hardTopics(
   const unusable = unusableIn(evidence);
   if (out.size > 0) {
     const taught = await taughtSkills(db, child.id, [...out.keys()], allowDraftContent, now);
-    for (const [topicId, brain] of await brainsOf(db, child, { allowDraftContent, now }, [
-      ...out.keys(),
-    ])) {
+    const brains = await brainsOf(db, child, { allowDraftContent, now, parts }, [...out.keys()]);
+    for (const [topicId, brain] of brains) {
+      // Where the Brain covers only some objectives it can add a difficulty on those, and nothing it
+      // says ends what practice showed on the topic.
+      const inPart = brain.scope.coverage !== "whole_topic";
       const known = brain.skills.map((k) => {
         const s = asWorded(k, hows, unusable);
         return { s, state: skillState(s) };
@@ -171,9 +174,15 @@ async function hardTopics(
       // A flag older than teaching that has since shown the skill alone is no new difficulty, as on
       // the pages (#167); what practice itself showed is left as it is.
       const flagged = known.filter((x) => needsTeaching(x.s, x.state));
-      if (flagged.some(({ s }) => !aloneByTeaching(s, taught) && !waitingByTeaching(s, taught)))
-        add(topicId, true, [], null);
-      else if (flagged.length > 0) continue;
+      const hard = flagged.filter(
+        ({ s }) => !aloneByTeaching(s, taught) && !waitingByTeaching(s, taught),
+      );
+      if (hard.length > 0) {
+        const about = ({ s }: (typeof hard)[number]) => brain.scope.objectives.get(s.code) ?? [];
+        const before = out.get(topicId)?.persistent;
+        add(topicId, true, inPart ? hard.flatMap(about) : [], null);
+        if (inPart && !before) out.get(topicId)!.onlyInPart = true;
+      } else if (inPart || flagged.length > 0) continue;
       // "Not enough to say yet" is no recovery: only a view on every skill tried ends what practice
       // showed. So one bad check-up never makes a difficulty disappear.
       else if (!known.some((x) => x.state === "unknown")) out.delete(topicId);
@@ -445,11 +454,14 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       rounds.filter((r) => r.topicId === t.id),
       now,
     );
+    // With every way used, a lasting difficulty is for a grown-up. Where only the Brain's part says it
+    // lasts, no parent hears of it, so the child is not sent to one: the ordinary next step instead.
+    const quietly = !!h.onlyInPart && !past.alone && ways.every((w) => past.failed.includes(w));
     found.push({
       topicId: t.id,
       subjectCode: t.subject.code,
       approved: t.status === "approved",
-      persistent: h.persistent,
+      persistent: h.persistent && !quietly,
       ways,
       failed: past.failed,
       shown: past.shown,

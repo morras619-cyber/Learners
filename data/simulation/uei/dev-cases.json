@@ -1,0 +1,735 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "D-P01",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "Knows the plurals well and makes a slip now and then.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 3, 8, 15, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-P02",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "Writes the plural without doubling the letter: pote for potte. The first explanation is enough.",
+      "truth": {
+        "difficulty": true,
+        "reason": "never-doubles",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-P03",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "The same idea as D-P02, but never opens any help. So nothing is explained.",
+      "truth": {
+        "difficulty": true,
+        "reason": "never-doubles",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "never"
+    },
+    {
+      "id": "D-P04",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Doubles the letter everywhere, also after a long sound: manne for mane. Looks perfect on all the short words.",
+      "truth": {
+        "difficulty": true,
+        "reason": "always-doubles",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "always-doubles",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-P05",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "Keeps both vowels: boote, muure. Learns from the first explanation, and has forgotten it twelve days later.",
+      "truth": {
+        "difficulty": true,
+        "reason": "keeps-both-vowels",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "keeps-both-vowels",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "forgot",
+          "afterDays": 12,
+          "answers": {
+            "how": "keeps-both-vowels",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 4, 7, 9, 11, 14, 16, 18, 21, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-P06",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "Makes every plural with an s, as in English: bots, kats. Only the second way of explaining helps.",
+      "truth": {
+        "difficulty": true,
+        "reason": "adds-s",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "adds-s",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-P07",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "Knows the rule, but does not know about half of the words and guesses there. Explaining the rule does not help.",
+      "truth": {
+        "difficulty": true,
+        "reason": "does-not-know-the-word",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "does-not-know-the-word",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-P08",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "Taps anything, quickly. No idea stands behind the wrong answers.",
+      "truth": {
+        "difficulty": true,
+        "reason": "guess",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "guess",
+            "slip": 0,
+            "guess": 1
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "never"
+    },
+    {
+      "id": "D-P09",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Opens every hint and every lesson before answering. Never doubles the letter, and no explanation has helped yet.",
+      "truth": {
+        "difficulty": true,
+        "reason": "never-doubles",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "always"
+    },
+    {
+      "id": "D-P10",
+      "area": "afrikaans-plurals",
+      "language": "en",
+      "story": "Had one bad day: tired, and wrong on half of the questions. From the next visit all is well. There is no difficulty.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.5,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 1,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 3, 8, 15, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D01",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Compares decimals well and makes a slip now and then.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 3, 8, 15, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D02",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Reads the part after the comma as a whole number: 0,35 is more than 0,4. The first explanation is enough.",
+      "truth": {
+        "difficulty": true,
+        "reason": "whole-number",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "whole-number",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 3, 8, 15, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D03",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "The same idea as D-D02. Only the second way of explaining helps.",
+      "truth": {
+        "difficulty": true,
+        "reason": "whole-number",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "whole-number",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D04",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Thinks the shorter number is the bigger one: 0,4 is more than 0,75. The first explanation is enough, but it is forgotten after five days.",
+      "truth": {
+        "difficulty": true,
+        "reason": "shorter-is-larger",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "shorter-is-larger",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "forgot",
+          "afterDays": 5,
+          "answers": {
+            "how": "shorter-is-larger",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 4, 7, 9, 11, 14, 16, 18, 21, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D05",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Looks only at the first digit after the comma: 0,42 and 0,4 look the same.",
+      "truth": {
+        "difficulty": true,
+        "reason": "first-digit-only",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "first-digit-only",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D06",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Thinks 0,50 is more than 0,5. Nothing else is wrong.",
+      "truth": {
+        "difficulty": true,
+        "reason": "zero-at-the-end-counts",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "zero-at-the-end-counts",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 3, 8, 15, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D07",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Chooses the smaller number each time the bigger one is asked. No explanation has helped yet.",
+      "truth": {
+        "difficulty": true,
+        "reason": "sign-backwards",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "sign-backwards",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D08",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Does not know tenths and hundredths yet, so comparing goes wrong too. Learns once the earlier step is explained.",
+      "truth": {
+        "difficulty": true,
+        "reason": "tenths-unknown",
+        "earlierGap": true,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "tenths-unknown",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 4, 7, 9, 11, 14, 16, 18, 21, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D09",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Compares well, but does not read the story questions and picks a name.",
+      "truth": {
+        "difficulty": true,
+        "reason": "does-not-read-the-story",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "does-not-read-the-story",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-D10",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Taps anything, quickly. No idea stands behind the wrong answers.",
+      "truth": {
+        "difficulty": true,
+        "reason": "guess",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "guess",
+            "slip": 0,
+            "guess": 1
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "never"
+    },
+    {
+      "id": "D-F01",
+      "area": "fractions",
+      "language": "en",
+      "story": "Good at fractions, with a slip now and then.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 3, 8, 15, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-F02",
+      "area": "fractions",
+      "language": "en",
+      "story": "Adds the top numbers and the bottom numbers: 1/2 + 1/4 = 2/6. The first explanation is enough.",
+      "truth": {
+        "difficulty": true,
+        "reason": "add-tops-and-bottoms",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "add-tops-and-bottoms",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 4, 7, 9, 11, 14, 16, 18, 21, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-F03",
+      "area": "fractions",
+      "language": "af",
+      "story": "Thinks a bigger bottom number makes a bigger fraction. Only the second way of explaining helps.",
+      "truth": {
+        "difficulty": true,
+        "reason": "bigger-bottom-is-bigger",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "bigger-bottom-is-bigger",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [0, 1, 2, 4, 7, 9, 11, 14, 16, 18, 21, 29],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "D-F04",
+      "area": "fractions",
+      "language": "en",
+      "story": "Guesses everywhere.",
+      "truth": {
+        "difficulty": true,
+        "reason": "guess",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "guess",
+            "slip": 0,
+            "guess": 1
+          }
+        }
+      ],
+      "days": [0, 1, 2, 3, 4, 7, 8, 9, 10, 11],
+      "usesHelp": "never"
+    }
+  ]
+}

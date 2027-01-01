@@ -712,6 +712,7 @@ export function Tests({ d }) {
             {x.subjectName} ·{" "}
             {x.completed ? v.checkedMarks(t.marks, x, w) : t.notFinished(x.answered, x.total)}
           </T>
+          {x.completed && x.byParent > 0 && <T>{w.overview.byParent}</T>}
           {x.completed && x.waiting > 0 && <T kind="strong">{t.toCheck(x.waiting)}</T>}
         </Pressable>
       ))}
@@ -887,6 +888,7 @@ export function Ready({ d }) {
               </T>
               {!x.practise && <T kind="small">{t.book}</T>}
               {x.onlyParts && <T kind="small">{t.onlyParts}</T>}
+              {x.markedByParent && <T kind="small">{t.topicByParent}</T>}
             </View>
           ))}
           <T>{c.sentence}</T>
@@ -894,6 +896,17 @@ export function Ready({ d }) {
           {[marks(t.check, c.check), marks(t.rehearsal, c.rehearsal)].filter(Boolean).map((x) => (
             <T key={x}>{x}</T>
           ))}
+          {[
+            [t.check, c.check],
+            [t.rehearsal, c.rehearsal],
+          ].map(
+            ([test, m]) =>
+              m?.byParent > 0 && (
+                <T key={test} kind="small">
+                  {t.byParent(test, m.byParent, m.of)}
+                </T>
+              ),
+          )}
           {c.metBefore > 0 && <T kind="small">{t.metBefore(c.metBefore, d.child.nickname)}</T>}
           {c.notAlone > 0 && <T kind="small">{t.notAlone(c.notAlone)}</T>}
           {c.shortOfDays && <T>{t.short}</T>}

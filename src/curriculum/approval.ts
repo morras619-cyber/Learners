@@ -22,6 +22,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import type { ApprovableContent, ContentStatus, Prisma } from "@/generated/prisma/client";
 import { audit } from "@/lib/audit";
+import { isLocalDatabase } from "@/lib/local-database";
 import holdFile from "../../data/approval/hold-list.json";
 import { assertContentAdmin } from "./status";
 
@@ -443,17 +444,6 @@ export async function applyFounderApproval(
   await assertContentAdmin(db, actorUserId);
   if (input.confirm.trim() !== FOUNDER_PHRASE) throw new ConfirmationError();
   return runFounderApproval(db, { actorType: "admin", actorUserId });
-}
-
-const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "::1", "[::1]"]);
-
-/** Whether a database address is on this machine. */
-export function isLocalDatabase(url: string | undefined): boolean {
-  try {
-    return LOCAL_HOSTS.has(new URL(url ?? "").hostname);
-  } catch {
-    return false;
-  }
 }
 
 /**

@@ -6,7 +6,7 @@ import type { Group, ParentProgress } from "@/dashboard/parent-progress";
 vi.mock("server-only", () => ({}));
 
 import { NextLine } from "../progress/ProgressParts";
-import { skillGroup } from "./CalmCheckup";
+import { practiceStartsEarlier, skillGroup } from "./CalmCheckup";
 
 const p = (over: object, language = "en") =>
   ({
@@ -38,6 +38,28 @@ describe("the word for a skill on the check-up page (M4)", () => {
   });
   it("without either, the check-up's own word", () => {
     expect(skillGroup({ id: "s", word: "learnt" }, "t", p({}))).toBe("alone");
+  });
+});
+
+describe("'the practice starts there', at an earlier skill", () => {
+  const skill = { id: "s", childName: "Equal fractions" };
+  const plan = (guided: string, over: object = {}) =>
+    ({
+      ...{ skillId: "s", earlierSkillIds: ["e"], stepBackFor: null },
+      steps: [
+        { kind: "guided", status: guided },
+        { kind: "independent", status: "later" },
+      ],
+      ...over,
+    }) as unknown as Parameters<typeof practiceStartsEarlier>[1][number];
+  it("only while the practice that opens with it is still to come, or on a step back", () => {
+    expect(practiceStartsEarlier(skill, [plan("later")])).toBe(true);
+    expect(practiceStartsEarlier(skill, [plan("done")])).toBe(false);
+    expect(practiceStartsEarlier(skill, [plan("next", { earlierSkillIds: [] })])).toBe(false);
+    expect(practiceStartsEarlier(skill, [plan("next", { skillId: "other" })])).toBe(false);
+    expect(practiceStartsEarlier(skill, [])).toBe(false);
+    const back = { skillId: "e", earlierSkillIds: [], stepBackFor: { childName: skill.childName } };
+    expect(practiceStartsEarlier(skill, [plan("done", back)])).toBe(true);
   });
 });
 

@@ -1809,3 +1809,58 @@ they are next relied on.
 - **Then:** "Once deployment has been successfully verified, begin UEI1 with the six parallel agents, following the formally documented UEI master programme on GitHub #6." In UEI1 agents only investigate and document. Subject batches wait until the shared architecture and evidence contracts are accepted.
 - **Priority:** "Universal Educational Intelligence is now our primary educational development priority, alongside Wraggies Marking Intelligence."
 - **Not included:** #168, any new threshold, activation, content status or release. Draft lessons stay drafts.
+
+### FD-0124 · Beliefs and behaviour labels, parent-marked answers, and the UEI pilot
+
+**Date:** 1 January 2027. **Issues:** #6. Answers questions 610 and 612.
+
+- **Labels:** "Wraggies must assess curriculum understanding, not a child’s character, morality, personality or personal beliefs. These labels must never appear in parental feedback, influence learner profiling or be used to judge a child. Continue teaching the relevant curriculum concepts in a supportive, age-appropriate manner."
+- **Parent-marked answers:** "I approve retaining parent-marked answers as assessment evidence, provided the readiness card clearly discloses when parents have marked answers. Parent marking must not automatically establish independent mastery unless the existing independence requirements have been satisfied. Preserve the approved assessment thresholds and evidence rules."
+- **Pilot direction approved:** "Grade 6 Mathematics — comparing decimals. Grade 3 Afrikaans FAL — plurals. Proceed with UEI2 and UEI3 in bounded increments once ChatGPT has independently accepted UEI1."
+- **Objective:** "to establish a scalable educational intelligence framework across all CAPS subjects and grades, rather than developing separate intelligence engines for individual topics." Priorities: "genuine misunderstanding identification, targeted teaching, alternative explanations, independent reassessment, retention and knowledge transfer."
+- **Research:** "Use our existing scientific research and approved educational requirements. Do not initiate another extensive research programme."
+- **Way of working:** "Resolve material findings directly with ChatGPT without requiring me to relay messages. Keep other authorised work moving when a dependency is blocked."
+- **Not authorised:** "hosted deployment, production changes, additional spending or real-child testing. Bring those back to me separately when required."
+
+### FD-0125 · UEI carries on without routine instructions; the Grade 5 multiplication gap
+
+**Date:** 1 January 2027. **Issue:** #6. Answers the founder's part of question 616.
+
+- **Grade 5 multiplication:** "Record the Grade 5 multiplication question coverage gap for targeted correction. Do not lower the educational threshold."
+- **Holdout:** "Keep the 48 holdout cases sealed until the appropriate verification stage."
+- **After acceptance:** "Once ChatGPT accepts UEI1, proceed immediately with UEI2 and UEI3, including both approved pilots." "Following acceptance of the shared architecture and evidence contracts, proceed with the eligible subject-specific UEI milestones without waiting for routine founder instructions."
+- **Interrupt the founder only for:** "material educational decisions, serious blockers or explicit approval requirements."
+- **Unchanged:** "All existing deployment, production, spending, content activation and real-child testing restrictions remain in place."
+
+### FD-0126 · Decimals: no predictable patterns, and word problems judged apart; one consolidated preview
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **Questions:** "Correct the predictable decimal question patterns and rerun the simulations to preserve the improvements achieved."
+- **Two conclusions, not one:** "Treat decimal understanding and application in word problems separately. Do not change assessment thresholds without approval."
+- **Finish and review:** "Complete UEI2, UEI3, the comparator and the remaining defect corrections. Coordinate independent acceptance directly with ChatGPT through GitHub."
+- **Preview:** "Once the compatible improvements are independently accepted, prepare one consolidated preview approval for me so I can experience everything together." This is not yet an approval of any version.
+- **Unchanged:** "Keep all existing educational validation and deployment restrictions in place."
+
+### FD-0127 · Educational intelligence across the whole app, not one concept at a time
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **First:** "Complete the consolidated preview as the immediate priority. Do not allow the decimals trial to unnecessarily delay otherwise accepted improvements."
+- **Decimals:** finish "in a bounded manner and extract all reusable educational, diagnostic, assessment, teaching and retention components."
+- **Streams:** parallel development for mathematics, Afrikaans, English and the remaining CAPS subjects, "using the same Universal Educational Brain. Begin with already-authorised work and the approved language pilot."
+- **Frameworks:** "Group curriculum objectives into reusable educational frameworks. Avoid developing bespoke intelligence separately for thousands of objectives."
+- **Levels:** "Not every objective requires misconception-specific diagnosis. Use the appropriate level of educational intelligence for each objective."
+- **Measure:** "actual curriculum coverage, teaching availability, independent assessment, retention and complete learner experiences, rather than primarily through completed engineering tasks."
+- **Unchanged:** "Preserve all existing safety, educational validation, curriculum approval, content approval and deployment requirements." No new broad research. ChatGPT is coordinated with directly.
+- **Plan:** [docs/specs/uei-scale-plan.md](../specs/uei-scale-plan.md).
+
+### FD-0128 · The consolidated UEI preview: approved
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **Founder:** "You may merge app version 64eebb0fa8a92426c18596e8e0df737d4b788a80 into integration and update the shared preview database to content version 263e9fef70dd87583475fd08c08326cb02c1fcbb8773e69ede141a93568280cf."
+- **Before and after:** "Record the recovery point, complete the preflight checks, verify deployment and confirm that existing learner answers, marks and progress are preserved."
+- **Limits:** "Keep production untouched, both pilots and the shared learning step disabled, and all existing safety and validation restrictions in place."
+- **Next:** "Continue the parallel teaching expansion across mathematics, Afrikaans, English and the remaining CAPS subjects without interruption." Deployment verification is coordinated with ChatGPT on GitHub.
+- **Not included:** the decimals questions, word problems read apart, and the new lesson batches. They need their own approval.

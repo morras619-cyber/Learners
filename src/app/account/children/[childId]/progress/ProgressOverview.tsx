@@ -126,6 +126,7 @@ export function TestResults({ p }: { p: ParentProgress }) {
           </span>
         </Link>
       )}
+      {!!t?.byParent && <p className="text-base">{o.byParent}</p>}
       {/* Only the parent can check these, so it is never folded away. */}
       {waiting > 0 && (
         <Link href={base} className="flex min-h-12 items-center text-base text-blue-700 underline">

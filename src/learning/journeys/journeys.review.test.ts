@@ -407,6 +407,35 @@ describe("batch 2 re-audit (31 December 2026)", () => {
     });
   });
 
+  it("Grade 5: the story and the breaking up are really 3-digit by 2-digit, and worked out right", () => {
+    each("j-g5-big-story", 1500, (q) => {
+      const [x, y] = nums(q.prompt).sort((a, b) => b - a);
+      expect([x >= 100 && x <= 999, y >= 11 && y <= 99], q.prompt).toEqual([true, true]);
+      expect(Number(q.answer), q.prompt).toBe(x * y);
+      expect(q.prompt).not.toMatch(/[{}×]/);
+      expect(joined(q.workedStep)).toMatch(new RegExp(`^${x} × ${y} = .*${x * y}$`));
+    });
+    each("j-g5-break-up", 1500, (q) => {
+      if (q.type !== "multiple_choice") throw new Error("not a choice");
+      const [x, y] = nums(q.prompt);
+      const [tens, ones] = [y - (y % 10), y % 10];
+      expect([x >= 100 && x <= 999, y >= 11, ones > 0], q.prompt).toEqual([true, true, true]);
+      expect(q.answer).toBe(`${x} × ${tens} + ${x} × ${ones}`);
+      // One right choice only, and always the same three mistakes beside it.
+      const value = (c: string) =>
+        c.split(" + ").reduce((t, p) => t + nums(p).reduce((a, b) => a * b, 1), 0);
+      expect(q.choices.filter((c) => value(c.label) === x * y)).toHaveLength(1);
+      expect(q.choices.map((c) => c.label).sort()).toEqual(
+        [
+          q.answer,
+          `${x} × ${tens} + ${ones}`,
+          `${x} × ${tens / 10} + ${x} × ${ones}`,
+          `${x} × ${tens} × ${ones}`,
+        ].sort(),
+      );
+    });
+  });
+
   it("a check that only repeats part of another kind is refused", () => {
     const j = journeyByKey("grade6-add-subtract-6-digit");
     for (const only of [undefined, "five-digits"] as const) {

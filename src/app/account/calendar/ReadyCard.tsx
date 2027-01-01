@@ -41,6 +41,13 @@ export function ReadyCard({
     card.day === today
       ? t.isToday(card.child.nickname, card.kind)
       : t.readyFor(card.child.nickname, dayName(card.day, today, language));
+  // Said wherever the marks are (FD-0124): a parent's own marking counts, and is never hidden.
+  const byParent = (
+    [
+      [t.check, card.check],
+      [t.rehearsal, card.dressRehearsal],
+    ] as const
+  ).flatMap(([test, m]) => (m?.byParent ? [t.byParent(test, m.byParent, m.of)] : []));
   const left = stillToDo(card.topics, language, card);
   if (short)
     return (
@@ -89,6 +96,9 @@ export function ReadyCard({
                 {topic.title}
                 {!topic.practise && <span className="block text-sm text-zinc-600">{t.book}</span>}
                 {topic.parts && <span className="block text-sm text-zinc-600">{t.onlyParts}</span>}
+                {topic.markedByParent && (
+                  <span className="block text-sm text-zinc-600">{t.topicByParent}</span>
+                )}
               </span>
               <span
                 className={`shrink-0 rounded px-2 py-0.5 text-sm font-semibold ${TONE[topic.readiness]}`}
@@ -119,6 +129,11 @@ export function ReadyCard({
           )}
         </dl>
       )}
+      {byParent.map((x) => (
+        <p key={x} className="text-base text-zinc-700" data-testid="marked-by-parent">
+          {x}
+        </p>
+      ))}
       {full && !!card.dressRehearsal?.metBefore && (
         <p className="text-base text-zinc-700">
           {t.metBefore(card.dressRehearsal.metBefore, card.child.nickname)}

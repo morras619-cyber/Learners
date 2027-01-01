@@ -35,6 +35,8 @@ const EN = {
     n === 1
       ? "1 question in these tests was not new to your child."
       : `${n} questions in these tests were not new to your child.`,
+  /** FD-0124: a parent's own marking counts, and is never hidden. */
+  byParent: "A parent marked some of these answers.",
   waiting: (n: number) =>
     n === 1
       ? "1 test has written answers for you to check."
@@ -86,6 +88,7 @@ const AF: OverviewWords = {
     n === 1
       ? "1 vraag in hierdie toetse was nie vir u kind nuut nie."
       : `${n} vrae in hierdie toetse was nie vir u kind nuut nie.`,
+  byParent: "'n Ouer het sommige van hierdie antwoorde self nagesien.",
   waiting: (n) =>
     n === 1
       ? "1 toets het geskrewe antwoorde wat u moet nagaan."

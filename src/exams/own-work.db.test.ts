@@ -4,12 +4,19 @@
  * mark but never makes a topic "Ready", supported practice never did, and a topic the Brain rests
  * is never "Ready". Made-up children only.
  */
+import { plainAnswer } from "@/app/account/children/[childId]/progress/plain-answer";
 import { randomUUID } from "node:crypto";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@/generated/prisma/client";
+import { ReadyCard } from "@/app/account/calendar/ReadyCard";
+import { TestResults } from "@/app/account/children/[childId]/progress/ProgressOverview";
+import { parentChildProgress } from "@/lib/mobile-parent";
 import { countedOf } from "@/dashboard/day-work";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { evidenceOf } from "@/evidence/child";
+import { evidenceLines, markedByParent } from "@/i18n/parent/evidence";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { testAnswersBesideBrain } from "@/learning/planner/test-answers-shadow";
@@ -20,7 +27,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { planFor } from "@/lib/study";
 import { learningProgress } from "@/practice/child-progress";
-import { checkedTestReport } from "./checked-answers";
+import { checkedTestReport, checkedTestsForParent } from "./checked-answers";
 import { helpTonight } from "./help-tonight";
 import { ownProgress, sameQuestionKey } from "./own-work";
 import {
@@ -151,6 +158,82 @@ it("knows the same question again: not other numbers under the same words, not a
 });
 
 describe("a dress rehearsal", () => {
+  it("answers a parent marked count as before, and the card says so (FD-0124)", async () => {
+    const f = await family();
+    const { eventId, topicId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+    await take(f, testId, () => true);
+    const mine = { practiceTestId: testId };
+    const own = await card(f, eventId);
+    expect(own.dressRehearsal!.byParent).toBe(0);
+    expect(own.topics[0].markedByParent).toBeUndefined();
+
+    const first = await db.practiceTestAnswer.findFirstOrThrow({ where: mine });
+    await db.practiceTestAnswer.updateMany({
+      where: { ...mine, questionIndex: first.questionIndex },
+      data: { markedBy: "parent" },
+    });
+    const some = await card(f, eventId);
+    expect(some.topics[0]).toEqual({ ...own.topics[0], markedByParent: true });
+    expect(some.dressRehearsal).toEqual({ ...own.dressRehearsal, byParent: first.marks });
+    // Everywhere else these answers are counted, too: the test's own line and the work of the day.
+    const p = await parentProgress(db, f.parentId, f.child.id, {
+      ...opts,
+      language: "en",
+      teachingEngine: false,
+    });
+    expect(p.tests[0].byParent).toBe(first.marks);
+    const counted = countedOf(p.work);
+    expect(counted.byParent).toBe(1);
+    expect(evidenceLines(counted, "en").shown).toContain("A parent marked 1 of these answers.");
+    const phone = (await parentChildProgress(db, f.parentId, f.child.id, {
+      ...opts,
+      language: "en",
+      teachingEngine: false,
+    }))!;
+    expect(phone.answers.kinds.shown).toContain("A parent marked 1 of these answers.");
+    const said = "A parent marked some of these answers.";
+    // "Right at first" on the home page, the progress page and the phone.
+    for (const short of [true, false]) {
+      const line = (x: typeof p) => plainAnswer(x, short).facts.find((y) => y.id === "right")?.text;
+      expect(line(p)).toContain(said);
+      const appOnly = {
+        ...p.facts!,
+        right: p.facts!.right.map((r) => ({ ...r, byParent: undefined })),
+      };
+      expect(line({ ...p, facts: appOnly })).not.toContain(said);
+    }
+    expect(renderToStaticMarkup(createElement(TestResults, { p }))).toContain(said);
+    expect(
+      renderToStaticMarkup(
+        createElement(TestResults, { p: { ...p, tests: [{ ...p.tests[0], byParent: 0 }] } }),
+      ),
+    ).not.toContain(said);
+    const { tests } = await checkedTestsForParent(db, f.parentId, f.child.id);
+    expect(tests[0].byParent).toBe(first.marks);
+    // All of it marked by a parent reads as a sentence, not "10 of these 10 marks".
+    expect(markedByParent(10, 10, "en")).toBe("A parent marked everything counted here.");
+    for (const [language, words] of [
+      ["en", "a parent marked answers worth"],
+      ["af", "&#x27;n ouer het antwoorde wat"],
+    ] as const) {
+      const page = (full: boolean) =>
+        renderToStaticMarkup(
+          createElement(ReadyCard, { card: some, today: some.day, full, language }),
+        );
+      expect(page(true)).toContain(words);
+      expect(page(false)).toContain(words);
+    }
+
+    // It proves nothing by itself: no mastery from it, and a question met before still does not count.
+    expect(await db.mastery.count({ where: { learnerProfileId: f.child.id } })).toBe(0);
+    await db.practiceTestAnswer.updateMany({ where: mine, data: { markedBy: "parent" } });
+    await metBefore(f.child.id, topicId, testId);
+    const repeated = (await card(f, eventId)).topics[0];
+    expect(repeated.readiness).toBe("too_early");
+    expect(repeated.markedByParent).toBeUndefined();
+  });
+
   it("on new questions can show a topic is ready; the same questions met before cannot", async () => {
     const f = await family();
     const { eventId, topicId } = await mathsTest(f);
@@ -325,23 +408,29 @@ describe("a question of the test had a mistake, found later (#117, WP01, E05)", 
       })
     ).find((x) => Object.keys((x.content as { mixUpText?: object }).mixUpText ?? {}).length > 0)!;
     const code = Object.keys((q.content as { mixUpText: object }).mixUpText)[0];
-    const session = await db.practiceSession.create({
-      data: { learnerProfileId: f.child.id, topicId: q.objective.topicId, plan: {} },
-    });
-    await db.attempt.createMany({
-      data: [0, 1, 2].map((i) => ({
-        practiceSessionId: session.id,
-        learnerProfileId: f.child.id,
-        objectiveId: q.objectiveId,
-        questionId: q.id,
-        questionIndex: i,
-        shown: { prompt: `P${i}` },
-        answerGiven: "b",
-        isCorrect: false,
-        misconceptionCode: code,
-        answeredAt: ago(1, i),
-      })),
-    });
+    // Once in each of two rounds, with the help on record: only then did it really come back.
+    for (const day of [3, 1]) {
+      const session = await db.practiceSession.create({
+        data: {
+          ...{ learnerProfileId: f.child.id, topicId: q.objective.topicId },
+          ...{ startedAt: ago(day), completedAt: ago(day), plan: { allowDraft: true } },
+        },
+      });
+      await db.attempt.create({
+        data: {
+          practiceSessionId: session.id,
+          learnerProfileId: f.child.id,
+          objectiveId: q.objectiveId,
+          questionId: q.id,
+          questionIndex: 0,
+          shown: { prompt: `P${day}` },
+          answerGiven: "b",
+          isCorrect: false,
+          misconceptionCode: code,
+          answeredAt: ago(day),
+        },
+      });
+    }
     const { id, title } = q.objective.topic;
     const warns = async () =>
       (await helpTonight(db, f.child, { id, title }, "NST", opts)).watchOut?.kind === "own";
@@ -349,7 +438,7 @@ describe("a question of the test had a mistake, found later (#117, WP01, E05)", 
     for (const key of [LABEL, MARKING]) {
       const questionId = await questionAs(key, q.objectiveId);
       await db.attempt.updateMany({
-        where: { practiceSessionId: session.id },
+        where: { learnerProfileId: f.child.id },
         data: { questionId },
       });
       expect(await warns()).toBe(false);

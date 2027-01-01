@@ -1,0 +1,13 @@
+{
+  "file": "uei-holdout-1.json",
+  "sha256": "b1dc9c1bf6b6ccbb9951c14b654b823f6cfda3876519221e4e993520043179b2",
+  "cases": 48,
+  "byArea": {
+    "afrikaans-plurals": 20,
+    "decimals-compare": 20,
+    "fractions": 8
+  },
+  "author": "independent agent, no sight of rules or development cases",
+  "sealedOn": "2027-01-01",
+  "openedBy": []
+}

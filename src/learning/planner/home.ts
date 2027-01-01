@@ -20,6 +20,7 @@ import { logServerError } from "@/lib/server-log";
 import { howManyFirst } from "@/i18n/how-many-questions";
 import { invitationFor, type Inviter } from "@/i18n/invitations";
 import { missionsOn } from "@/missions/mission";
+import { FOR_THE_CHILD } from "@/practice/brain-states";
 import { checkupSize } from "./checkup-size";
 import { plannerFacts, type FactsOpts } from "./facts";
 import { NO_WAY_LEFT, plan, WAYS_TRIED, type HelpWay, type Reason } from "./plan";
@@ -150,6 +151,10 @@ async function withCount(db: Db, child: Child, a: Candidate, topic: string, b: B
   return line ? { ...b, mission: line } : b;
 }
 
+/** What the planner knows, for the child's own screens: with the topics the Brain covers in part. */
+const childFacts = (db: Db, parentId: string, childId: string, opts: FactsOpts) =>
+  plannerFacts(db, parentId, childId, { ...opts, ...FOR_THE_CHILD });
+
 /** The parent who set up the child's phone or browser, or null (defence in depth). */
 export async function parentOf(db: Db, deviceId: string) {
   const device = await db.familyDevice.findFirst({
@@ -206,7 +211,7 @@ export async function subjectStep(
       missionsOn(db, child.id),
     ]);
     if (!parentId || !allowed) return null;
-    const facts = await plannerFacts(db, parentId, child.id, opts);
+    const facts = await childFacts(db, parentId, child.id, opts);
     if (isHoliday(facts.dayKind)) return null;
     const p = plan(facts, "subject", subjectCode);
     const steps = p.primary ? [p.primary, ...p.alternatives] : [];
@@ -275,7 +280,7 @@ export async function studySteps(
       missionsOn(db, child.id),
     ]);
     if (!parentId || !allowed) return out;
-    const facts = await plannerFacts(db, parentId, child.id, opts);
+    const facts = await childFacts(db, parentId, child.id, opts);
     if (isHoliday(facts.dayKind)) return out;
     const w = helpOfferFor(child.language ?? "en");
     for (const [code, mine] of Map.groupBy(topics, (t) => t.subjectCode)) {
@@ -337,7 +342,7 @@ export async function topicHelp(
       missionsOn(db, child.id),
     ]);
     if (!parentId || !allowed) return null;
-    const facts = await plannerFacts(db, parentId, child.id, opts);
+    const facts = await childFacts(db, parentId, child.id, opts);
     const d = facts.difficulties?.find((x) => x.topicId === topicId);
     if (!d || isHoliday(facts.dayKind)) return null;
     const p = plan(facts, "subject", d.subjectCode);
@@ -390,7 +395,7 @@ export async function homeInvitation(
     // Defence in depth: requireChild already turns away an unlinked phone.
     const parentId = await parentOf(db, deviceId);
     if (!parentId) return none;
-    const p = plan(await plannerFacts(db, parentId, child.id, opts), "home");
+    const p = plan(await childFacts(db, parentId, child.id, opts), "home");
     const view = childView(p);
     const id = view.invitation?.topicId;
     const topic = id

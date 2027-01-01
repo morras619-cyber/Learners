@@ -131,7 +131,7 @@ const YOU_CAN = ["count kind", "kind title", "kind needs title", "kind"];
 const ASKED = [...YOU_CAN, "kind status title", "kind status teacher title", "kind teacher title"];
 const EVENT = "child day done endTime hasWorks id kind startTime subjectName title topics weekly";
 const COMING = "about childId day eventId kind ready sentence subjectName title topics";
-const TOPIC = "id onlyParts practise readiness title";
+const TOPIC = "id markedByParent onlyParts practise readiness title";
 const KID = "avatarKey id nickname";
 const LINES = "lines title";
 const tallyAt = (at: string) => ({
@@ -199,7 +199,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.card.topics[]": TOPIC,
   "ready.card.brief": "lines scope",
   "ready.card.brief.lines[]": "text title",
-  "ready.card.check": "got of waiting",
+  "ready.card.check": "byParent got of waiting",
   "ready.card.rehearsal": "got of waiting",
   "ready.help": "questions topic watchOut",
   "ready.help.questions[]": "answer choices question",
@@ -211,7 +211,7 @@ const KEYS: Record<string, string | string[]> = {
   "progress.family[]": KID,
   "progress.filter": "period subject",
   "progress.choices[]": "code name",
-  "progress.tests[]": "day id marks metBefore of subject subjectName waiting",
+  "progress.tests[]": "byParent day id marks metBefore of subject subjectName waiting",
   "progress.subjects[]": "code items name practised",
   "progress.subjects[].practised": "done of",
   "progress.subjects[].items[]":
@@ -239,7 +239,8 @@ const KEYS: Record<string, string | string[]> = {
   "lessons.lessons[].update.request": LINES,
   tests: "child tests today version",
   "tests.child": "id nickname",
-  "tests.tests[]": "answered completed day id kind marks of subjectName time title total waiting",
+  "tests.tests[]":
+    "answered byParent completed day id kind marks of subjectName time title total waiting",
   test: "answers child completed corrected day exam id language marks metBefore minutes minutesTaken missingTopics mixUps notKnownYet of onPaper partsNotAsked perTopic restsOn shapedLike showsDraft subjectName time title today total version workOnNext",
   "test.child": "id nickname",
   "test.exam": "about lines onPaper",

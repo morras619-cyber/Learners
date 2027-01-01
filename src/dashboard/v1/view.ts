@@ -90,6 +90,8 @@ export type TestView = {
     of: number;
     waiting: number;
     metBefore: number;
+    /** Of `of`: marks on answers a parent marked (FD-0124). */
+    byParent: number;
   } | null;
 };
 export type DashboardView = {
@@ -282,6 +284,7 @@ export function dashboardView(
                 of: done.of,
                 waiting: done.waiting,
                 metBefore: done.metBefore,
+                byParent: done.byParent,
               }
             : null,
         };

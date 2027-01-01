@@ -22,6 +22,7 @@ import type { Db } from "@/db/client";
 import { topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
 import { Prisma, type ActivityKind } from "@/generated/prisma/client";
+import { mixUpToKeep } from "@/evidence/about-the-person";
 import { usable } from "@/evidence/corrections";
 import { computeMastery, RECENT_WINDOW } from "./mastery";
 import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
@@ -1064,7 +1065,10 @@ async function submitHelpOnce(
           answerGiven,
           isCorrect: correct,
           gaveUp: !!input.gaveUp,
-          misconceptionCode: mixUp,
+          misconceptionCode: mixUpToKeep(
+            mixUp,
+            p.step === "twin" ? p.twin!.authoredKey : slot.authoredKey,
+          ),
           answeredAt: now,
         },
       });
@@ -1309,7 +1313,7 @@ async function submitAnswerOnce(
           answerGiven,
           isCorrect: correct,
           // The mix-up this wrong tap MAY show; one answer is never enough to tell a parent.
-          misconceptionCode: mixUp,
+          misconceptionCode: mixUpToKeep(mixUp, slot.authoredKey),
           hintShown: hintBefore,
           exampleShown: exampleBefore,
           timeTakenMs,

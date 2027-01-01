@@ -17,6 +17,7 @@
  * draft content, the research shadow engine, test-only utilities and in-memory email.
  */
 import { z } from "zod";
+import { isLocalDatabase } from "./local-database";
 
 export const PLACEHOLDER_AUTH_SECRET = "replace-me-with-a-long-random-string-at-least-32-chars";
 export const DRAFT_OVERRIDE_VAR = "ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND";
@@ -154,6 +155,21 @@ export type AppConfig = {
    */
   b51Joined: boolean;
   /**
+   * UEI2 (issue #6, FD-0124): the areas of the Brain's register that are still a pilot
+   * (src/learning/brain-areas.ts), now Grade 6 comparing decimals. OFF by default in every
+   * environment. Made-up children only: the app refuses to start with it in production, or with a
+   * database that is not on this machine. Off, everything is exactly as without the pilot. On, only
+   * the child's own progress and next step know of it: every page, plan and message for a parent,
+   * and the study plan they share with the child, stays as with it off.
+   */
+  ueiPilot: boolean;
+  /**
+   * SKILL_STEP=true: one shared step for every subject (UEI4 to UEI10, issue #6, FD-0127): after help,
+   * the same kind of question again, alone, and once more after a real break. Off by default. For
+   * made-up children, locally and on the preview; production refuses to start with it.
+   */
+  skillStep: boolean;
+  /**
    * "Pretend a day has passed" (preview only, 22 December 2026): a control that moves ONE made-up
    * child's learning dates back a day, so the founder can walk a teaching journey's days in one
    * sitting. True only in the temporary test environment (TEST_ENVIRONMENT=temporary); the app
@@ -210,6 +226,9 @@ const envSchema = z.object({
   B51_TRANSFER: booleanString.optional(),
   B51_REPEATED_KIND: booleanString.optional(),
   B51_JOINED: booleanString.optional(),
+  // FD-0124 (#6): the Brain's pilot areas (src/learning/brain-areas.ts).
+  UEI_PILOT: booleanString.optional(),
+  SKILL_STEP: booleanString.optional(),
   TEST_ENVIRONMENT: z.enum(["temporary"], { error: 'must be "temporary" or unset' }).optional(),
   VERCEL: z.string().optional(),
   VERCEL_ENV: z.string().optional(),
@@ -228,15 +247,6 @@ const envSchema = z.object({
 type Env = Record<string, string | undefined>;
 
 /** Pure function: turns an environment object into a checked config, or throws ConfigError. */
-/** Whether a database address is on this machine (localhost, 127.0.0.1 or ::1). */
-function localDb(url: string): boolean {
-  try {
-    return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname);
-  } catch {
-    return false;
-  }
-}
-
 export function parseConfig(env: Env): AppConfig {
   // Treat empty strings as "not set", so `FOO=` in a .env file behaves like a missing value.
   const cleaned: Env = Object.fromEntries(
@@ -374,6 +384,19 @@ export function parseConfig(env: Env): AppConfig {
         "off: it already has both steps.",
     );
   }
+  if (e.UEI_PILOT && (isProduction || !isLocalDatabase(e.DATABASE_URL))) {
+    problems.push(
+      "UEI_PILOT is true in production or with a hosted database. The Brain's pilot areas are for " +
+        "made-up children only, in a database on this machine, until they are independently " +
+        "reviewed and the founder approves them (issue #6, FD-0124).",
+    );
+  }
+  if (isProduction && e.SKILL_STEP) {
+    problems.push(
+      "SKILL_STEP is true in production. The shared skill step is for controlled testing with " +
+        "made-up children until it is reviewed and the founder approves it (issue #6, FD-0127).",
+    );
+  }
   if (e.B51_SLICE1 && e.RETEACH_V44) {
     problems.push(
       "B51_SLICE1 and RETEACH_V44 are both true. The first slice of issue #51 builds on engine " +
@@ -435,9 +458,13 @@ export function parseConfig(env: Env): AppConfig {
     b51Transfer: e.B51_TRANSFER ?? false,
     b51RepeatedKind: e.B51_REPEATED_KIND ?? false,
     b51Joined: e.B51_JOINED ?? false,
+    // FD-0124 (#6): made-up children only, until reviewed and approved.
+    ueiPilot: e.UEI_PILOT ?? false,
+    skillStep: e.SKILL_STEP ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
-    previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),
+    previewDayShift:
+      e.TEST_ENVIRONMENT === "temporary" && !isProduction && isLocalDatabase(e.DATABASE_URL),
   };
 }
 
