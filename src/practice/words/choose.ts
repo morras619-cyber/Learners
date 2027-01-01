@@ -108,6 +108,10 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   return right.map(unquoted).some((r) => r.length >= 4 && text.includes(` ${r} `));
 }
 
+/** The second way of the seasons lesson is the experiment that this question asks about. */
+const ownExperiment = (q: Ask, kind: WordKind) =>
+  kind === "idea-seasons" && /\btorch|\bflits/i.test(q.prompt);
+
 /** Every lesson that may be shown with this question. */
 export function lessonsFor(q: Ask): WordLesson[] {
   const kind = wordKind(q);
@@ -115,9 +119,14 @@ export function lessonsFor(q: Ask): WordLesson[] {
   // Made from the question itself: it only has to be there, not to be different from it.
   if (kind === "clue") return [clueLesson(q)].filter((l) => l !== null);
   const band = q.grade <= 3 ? "1-3" : "4-7";
-  return (q.language === "af" ? LESSONS_AF : LESSONS_EN).filter(
-    (l) => l.kind === kind && l.band === band && (l.when?.(q) ?? true) && !givesAway(l, q, kind),
-  );
+  return (q.language === "af" ? LESSONS_AF : LESSONS_EN)
+    .filter((l) => l.kind === kind && l.band === band && (l.when?.(q) ?? true))
+    .flatMap((l) => {
+      if (!givesAway(l, q, kind) && !(l.another && ownExperiment(q, kind))) return [l];
+      // Only the second way shows this child's answer: the first is still good help.
+      const first = { ...l, another: undefined };
+      return l.another && !givesAway(first, q, kind) ? [first] : [];
+    });
 }
 
 export function wordLesson(q: Ask, rng: Rng): WordLesson | null {

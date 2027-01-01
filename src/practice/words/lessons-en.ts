@@ -20,6 +20,7 @@ import {
   tryOut,
   type Card,
   type WordLesson,
+  withSecondWays,
   type WordStep,
 } from "./lesson";
 import type { PictureWord } from "@/questions/pictures";
@@ -33,6 +34,7 @@ import { USAGE_LESSONS_EN } from "./lessons-usage-en";
 import { TEXT_LESSONS_EN } from "./lessons-texts-en";
 import { YOUNG_LESSONS_EN } from "./lessons-young-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
+import { SECOND_WAYS_EN } from "./lessons-second-en";
 import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
 
 const p = (word: PictureWord, fits: boolean, reply: string) => pic(word, "en", fits, reply);
@@ -1395,7 +1397,7 @@ const stories: WordLesson[] = [
       ),
       atText(
         "Palesa drops her lunch. A boy sees it. He gives her half of his bread.",
-        "Find each card in the story. Tap the one that comes first.",
+        "Which card comes first?",
         [
           card("Palesa has no lunch.", true, "Yes. The story starts with her lunch."),
           card(
@@ -1428,7 +1430,7 @@ const stories: WordLesson[] = [
       ),
       atText(
         "Sam locked the gate. [Before that] he had fed the dog. [Then] he ran for the bus.",
-        "Which one happened first? Watch the words 'before' and 'then'.",
+        "Which one happened first?",
         [
           card("Sam feeds the dog.", true, "Yes. The words 'before that' put this first."),
           card(
@@ -1924,7 +1926,7 @@ const storyPlural = (band: "1-3" | "4-7"): WordLesson => ({
 });
 const pluralY = [storyPlural("1-3"), storyPlural("4-7")];
 
-export const LESSONS_EN: WordLesson[] = [
+export const LESSONS_EN: WordLesson[] = withSecondWays(SECOND_WAYS_EN, [
   ...gaps,
   ...who,
   ...when,
@@ -1959,4 +1961,4 @@ export const LESSONS_EN: WordLesson[] = [
   ...TEXT_LESSONS_EN,
   ...YOUNG_LESSONS_EN,
   ...IDEA_LESSONS_EN,
-];
+]);
