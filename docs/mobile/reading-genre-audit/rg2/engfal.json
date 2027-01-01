@@ -8288,7 +8288,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "2890008ca844b813a9aa9f6f051846d41cf0671a341c437cf6e1ab4c75b993fa",
-      "questionSetSha256": "57870f70184e0ccc109bb5036d36c9a49b273134d799134995ee16d104b89485",
+      "questionSetSha256": "b08fed79a4ceabc4e64275e3573efe21f1b6341742a44377277e9cbdab1af2e8",
       "questionSources": [
         {
           "source": "data/questions/engfal/grade7.json",

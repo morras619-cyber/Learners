@@ -10838,7 +10838,7 @@
       "existingReviewedTemplate": null,
       "illustration": null,
       "passageSha256": "e51cf48972d90e04a88a83e80f2756c3c5d15b981efa0ee3ad292427240c807b",
-      "questionSetSha256": "b49a15d2222a83448e51cfb39bf5e0a7f7bfc72208a7733e77351becef4cc6d8",
+      "questionSetSha256": "a516f13f709d293ee6efc9c6b6eb5df88d188e929bbfaa20cba0a3aed60396de",
       "questionSources": [
         {
           "source": "data/questions/afrhl/grade6.json",
