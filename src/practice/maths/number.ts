@@ -601,9 +601,11 @@ export const NUMBER_TEMPLATES = {
     params: z.object({
       laws: z.array(z.enum(["commutative", "associative", "distributive", "zero", "one"])).min(1),
       max,
+      /** Distributive only: the number that is not broken up (default 2 to 9). 234 × 12 from Grade 5. */
+      factor: range.optional(),
     }),
     easier: (p, level) => ({ ...p, max: smaller(p.max, level, 10) }),
-    generate: ({ laws, max }, rng, m) => {
+    generate: ({ laws, max, factor }, rng, m) => {
       const law = pick(rng, laws);
       const n = () => randomInt(rng, 2, Math.max(3, max));
       let given: string, right: string, wrong: string[];
@@ -630,17 +632,23 @@ export const NUMBER_TEMPLATES = {
           `${f(a)} ${op} ${f(b)}`,
         ];
       } else if (law === "distributive") {
-        const a = randomInt(rng, 2, 9);
+        const a = factor ? randomInt(rng, factor.min, factor.max) : randomInt(rng, 2, 9);
         const tens = randomInt(rng, 1, Math.max(1, Math.floor(Math.min(max, 99) / 10))) * 10;
         const u = randomInt(rng, 1, 9);
         given = `${f(a)} × ${f(tens + u)}`;
         right = `${f(a)} × ${f(tens)} + ${f(a)} × ${f(u)}`;
-        wrong = [
-          `${f(a)} × ${f(tens)} + ${f(u)}`,
-          `${f(a)} + ${f(tens)} × ${f(u)}`,
-          `${f(a)} × ${f(tens)} × ${f(u)}`,
-          `${f(a)} × ${f(tens)} + ${f(a)} + ${f(u)}`,
-        ];
+        wrong = factor
+          ? [
+              `${f(a)} × ${f(tens)} + ${f(u)}`, // the ones were never multiplied
+              `${f(a)} × ${f(tens / 10)} + ${f(a)} × ${f(u)}`, // the tens digit read as ones
+              `${f(a)} × ${f(tens)} × ${f(u)}`, // the parts multiplied, not added
+            ]
+          : [
+              `${f(a)} × ${f(tens)} + ${f(u)}`,
+              `${f(a)} + ${f(tens)} × ${f(u)}`,
+              `${f(a)} × ${f(tens)} × ${f(u)}`,
+              `${f(a)} × ${f(tens)} + ${f(a)} + ${f(u)}`,
+            ];
       } else if (law === "zero") {
         const a = n();
         given = pick(rng, [`${f(a)} + 0`, `0 + ${f(a)}`]);

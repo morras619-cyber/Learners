@@ -68,6 +68,8 @@ export const JourneySkillSchema = z.object({
 
 /** Templates whose worked step ends in one sum with two numbers. */
 const SUM_TEMPLATES = ["word-problem", "measure-story"];
+/** Templates told as a story with two numbers, {x} and {y}. */
+const XY_TEMPLATES = [...SUM_TEMPLATES, "multiply"];
 
 export const JourneyFormSchema = z
   .object({
@@ -128,8 +130,9 @@ export const JourneyFormSchema = z
      * and {n} become the fraction and the whole number. A money question about change is told
      * the same way, with things that can cost these prices: {a} and {b} are the prices, {p} the
      * amount paid. A word sum or a measuring sum ("sum-story") names its sign, and is told only
-     * for a sum with that sign: {x} and {y} are its numbers, {x} + {y} or {x} − {y}. The
-     * template still computes the answer.
+     * for a sum with that sign: {x} and {y} are its numbers, {x} + {y} or {x} − {y}. A plain
+     * multiplication ("multiply") is told as {y} equal groups of {x}, for numbers past the word
+     * sum template's limit of 100. The template still computes the answer.
      */
     story: z
       .array(Words.extend({ op: z.enum(["+", "−"]).optional() }))
@@ -148,19 +151,16 @@ export const JourneyFormSchema = z
   .refine((f) => !f.generator || (!f.picture && !f.only && !f.worked), {
     error: "picture, only and worked are for template forms",
   })
-  .refine(
-    (f) => !f.story || ["fraction-of", "money", ...SUM_TEMPLATES].includes(f.template ?? ""),
-    {
-      error: "story is for fraction-of, money, word-problem and measure-story forms",
-    },
-  )
+  .refine((f) => !f.story || ["fraction-of", "money", ...XY_TEMPLATES].includes(f.template ?? ""), {
+    error: "story is for fraction-of, money, word-problem, measure-story and multiply forms",
+  })
   .refine(
     (f) =>
       (f.story ?? []).every((w) =>
         [w.en, w.af].every((x) =>
           (f.template === "money"
             ? CHANGE_STORY
-            : SUM_TEMPLATES.includes(f.template ?? "")
+            : XY_TEMPLATES.includes(f.template ?? "")
               ? SUM_STORY
               : STORY
           ).test(x),

@@ -270,13 +270,15 @@ function stepsOf(q: Generated): string | null {
   return facts.steps.map((t) => (t.show ? `${t.say} ${t.show}` : t.say)).join(" ");
 }
 
-/** "What is 3/4 of 20?", a change question or a sum, as a story of the file: only the numbers
- * are filled in. */
+/** "What is 3/4 of 20?", a change question, a sum or a multiplication, as a story of the file: only
+ * the numbers are filled in. */
 function told({ prompt, workedStep }: Generated, rng: Rng, stories: Story[], af: boolean): string {
   const sum = stories[0].op ? sumOf(workedStep) : null;
   const story = pick(rng, sum ? stories.filter((s) => s.op === sum.op) : stories);
   const words = af ? story.af : story.en;
   if (sum) return words.replace("{x}", f(sum.x)).replace("{y}", f(sum.y));
+  const times = calcOf(prompt);
+  if (times) return words.replace("{x}", f(times.a)).replace("{y}", f(times.b));
   if (words.includes("{a}")) {
     const [a, b, p] = numbersIn(prompt);
     return words.replace("{a}", f(a)).replace("{b}", f(b)).replace("{p}", f(p));
