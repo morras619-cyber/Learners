@@ -10,17 +10,20 @@
  *   ... --audits <folder>    first build: take the judged columns from the audits' own CSV files
  *   ... --totals             print the tables of docs/review/uei1/README.md
  *
- * It only reads the database. Use a local one, seeded from the same commit.
+ * The levels come from what made-up children reached when the app was played (uei1-reach.ts), never from a
+ * link alone. Use a local database, seeded from the same commit: the children are made there and removed.
  */
 import { readdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createDb } from "@/db/client";
+import { HELD_LESSONS } from "@/curriculum/held-content";
 import { questionFiles } from "@/db/seed";
 import { PACKS } from "@/learning/packs";
 import { parseConfig } from "@/lib/config";
 import { askedQuestions } from "@/practice/words/bank";
 import { lessonsFor } from "@/practice/words/choose";
 import { readQuestionFile } from "@/questions/import";
+import { LANGUAGES, playReach, type SkillSeen } from "./uei1-reach";
 
 const FILE = "docs/review/uei1/register.csv";
 /** Written by the audits; everything else is computed. */
@@ -48,9 +51,15 @@ const COMPUTED = [
   "contentStatus",
   "held",
   "tier",
-  "difficultySignal",
-  "reasonSignal",
-  "taughtChain",
+  "reach",
+  "reachPractice",
+  "reachGap",
+  "reachReason",
+  "reachLesson1",
+  "reachLesson2",
+  "reachAlone",
+  "reachLater",
+  "journey",
   "templates",
   "tapQuestions",
   "typedQuestions",
@@ -135,7 +144,9 @@ function fromAudits(folder: string): Map<string, Row> {
   return out;
 }
 
-async function computed(): Promise<Row[]> {
+const both = (seen: ReadonlySet<string> | undefined) => LANGUAGES.filter((l) => seen?.has(l));
+
+async function computed(judged: ReadonlyMap<string, Row>): Promise<Row[]> {
   const db = createDb(parseConfig(process.env).databaseUrl);
   const classroom = new Set(
     questionFiles().flatMap((p) => readQuestionFile(p).classroomOnly.map((c) => c.objective)),
@@ -160,6 +171,7 @@ async function computed(): Promise<Row[]> {
       topic: { include: { subject: true, grade: true, term: true } },
     },
   });
+  const reach = await playReach(db);
   await db.$disconnect();
   const order = (r: (typeof found)[number]) => [
     r.topic.subject.code,
@@ -182,24 +194,60 @@ async function computed(): Promise<Row[]> {
     );
     const tap = authored.length - typed.length - written.length;
     const templates = o.questions.filter((q) => q.source === "template");
-    const taught = authored.flatMap((q) => lessons.get(q.authoredKey ?? "") ?? []);
+    const lessonsOf = authored.flatMap((q) => lessons.get(q.authoredKey ?? "") ?? []);
     const skills = new Map(
       [...o.skillLinks, ...o.diagnosticItems].map((l) => [l.skill.code, l.skill.kind]),
     );
     const target = [...skills].filter(([, kind]) => kind === "target").map(([code]) => code);
-    const asked = templates.length + tap + typed.length;
-    const fractions = target.some((code) => code.startsWith("FR6-"));
-    // One rule for every subject (README, "The levels"). A level is never given for what is only drafted
-    // or switched off, and never for the same generic signal in one subject and not in another.
-    const tier =
-      asked === 0 || classroom.has(o.code) ? "C0" : fractions ? "C4" : target.length ? "C2" : "C1";
-    const signal = target.length
-      ? "check-up skill"
-      : tier === "C0"
-        ? "none"
-        : skills.size
-          ? "ordinary practice; also an earlier step in a check-up"
-          : "ordinary practice";
+    // What play showed (README, "The levels"). One rule for every subject.
+    const practised = both(reach.practice.get(o.id));
+    const inCheckup = reach.checkup.get(o.id);
+    /** One line per target skill, in the words "en+af", "held" or "not seen"; the same for all: once. */
+    const perSkill = (say: (s: SkillSeen) => string | false, held?: (code: string) => boolean) => {
+      const each = target.map((code) => {
+        if (held?.(code)) return [code, "held"];
+        const said = LANGUAGES.map((l) => say(reach.skills.get(code)!.get(l)!));
+        const words = [...new Set(said.filter((x): x is string => !!x && x !== "yes"))];
+        const ok = LANGUAGES.filter((_, i) => said[i] === "yes");
+        return [code, [ok.join("+"), ...words].filter(Boolean).join("; ") || "not seen"];
+      });
+      const values = new Set(each.map(([, v]) => v));
+      return values.size < 2
+        ? ([...values][0] ?? "")
+        : each.map(([c, v]) => `${c}: ${v}`).join(", ");
+    };
+    const gap = LANGUAGES.filter(
+      (l) =>
+        inCheckup?.has(l) && target.some((code) => reach.skills.get(code)?.get(l)?.gap === true),
+    );
+    const reasons = LANGUAGES.map((l) => [...(reach.reasonBy.get(o.id)?.get(l) ?? [])].sort());
+    const all = LANGUAGES.length;
+    const taught = target.some((code) =>
+      LANGUAGES.every((l) => {
+        const s = reach.skills.get(code)?.get(l);
+        return s?.lesson1 === "shown" && s.alone;
+      }),
+    );
+    const tier = !practised.length
+      ? "C0"
+      : gap.length < all
+        ? "C1"
+        : taught && reasons.every((x) => x.length)
+          ? "C4"
+          : "C2";
+    const held = judged.get(o.code)?.assessable === "held";
+    const reached = practised.length
+      ? "reachable"
+      : held
+        ? "held (sensitive topic)"
+        : classroom.has(o.code)
+          ? "classroom only"
+          : tap + typed.length + templates.length > 0
+            ? "questions exist, never offered"
+            : written.length > 0
+              ? "written only (practice tests)"
+              : "no question";
+    const lessonOf = (word: string) => (word === "shown" ? "yes" : word === "none" ? false : word);
     return {
       objective: o.code,
       subject: o.topic.subject.code,
@@ -212,15 +260,27 @@ async function computed(): Promise<Row[]> {
       contentStatus: o.status,
       held: holds.includes(`"${o.code}"`) ? "hold list" : "",
       tier,
-      difficultySignal: signal,
-      reasonSignal: fractions ? "likely mix-up (check-up rule)" : "none",
-      taughtChain: fractions
-        ? "check-up loop and journey"
-        : target.length
-          ? "check-up loop; journey refused under v4.3"
-          : tier === "C0"
-            ? "none"
-            : "help in ordinary practice only",
+      reach: reached,
+      reachPractice: practised.join("+"),
+      reachGap: target.length ? gap.join("+") || "not seen" : "",
+      reachReason: target.length
+        ? String(reasons[0]) === String(reasons[1])
+          ? reasons[0].join(" ") || "not seen"
+          : LANGUAGES.map((l, i) => `${l}: ${reasons[i].join(" ") || "not seen"}`).join(", ")
+        : "",
+      reachLesson1: perSkill((s) => lessonOf(s.lesson1)),
+      reachLesson2: perSkill(
+        (s) => lessonOf(s.lesson2),
+        (code) => HELD_LESSONS.some((h) => h.skill === code && h.explanation === 2),
+      ),
+      reachAlone: perSkill((s) => (s.alone ? "yes" : false)),
+      reachLater: perSkill((s) => (s.later === "counted" ? "yes" : s.later)),
+      // The step-by-step journey was not played here.
+      journey: !target.length
+        ? ""
+        : target.some((code) => code.startsWith("FR6-"))
+          ? "unknown (not played here)"
+          : "refused under v4.3",
       templates: templates.map((q) => q.templateKey).join(" "),
       tapQuestions: String(tap),
       typedQuestions: String(typed.length),
@@ -232,11 +292,11 @@ async function computed(): Promise<Row[]> {
       mixUpCodes: [...new Set(authored.flatMap((q) => Object.values(content(q)?.mixUps ?? {})))]
         .sort()
         .join(" "),
-      lessonKinds: [...new Set(taught.flatMap((t) => [...t.kinds]))].sort().join(" "),
-      questionsWithLesson: templates.length ? "see note" : String(taught.length),
+      lessonKinds: [...new Set(lessonsOf.flatMap((t) => [...t.kinds]))].sort().join(" "),
+      questionsWithLesson: templates.length ? "see note" : String(lessonsOf.length),
       questionsWithSecondWay: templates.length
         ? "see note"
-        : String(taught.filter((t) => t.second).length),
+        : String(lessonsOf.filter((t) => t.second).length),
       checkupSkills: [...skills]
         .map(([code, kind]) => `${code}(${kind})`)
         .sort()
@@ -260,10 +320,16 @@ function totals(rows: Row[]) {
       );
   };
   table("Subject", (r) => r.subject);
+  console.log("\nA check-up skill, and what play reached");
+  for (const r of rows.filter((x) => x.reachGap))
+    console.log(
+      `- ${[r.objective, r.tier, r.reachGap, r.reachReason, r.reachLesson1, r.reachLesson2, r.reachAlone, r.reachLater].join(" | ")}`,
+    );
   table("Subject and grade", (r) => `${r.subject} ${r.grade}`);
   for (const k of [
     "assessable",
-    "difficultySignal",
+    "reach",
+    "reachPractice",
     "contentStatus",
     "sourceDocument",
     "auditBasis",
@@ -290,7 +356,7 @@ async function main() {
   const before = existsSync(FILE) ? parse(readFileSync(FILE, "utf8")) : [];
   const judged =
     at > 0 ? fromAudits(process.argv[at + 1]) : new Map(before.map((r) => [r.objective, r]));
-  const rows = (await computed()).map((r): Row => {
+  const rows = (await computed(judged)).map((r): Row => {
     const j = judged.get(r.objective);
     if (!j) throw new Error(`${r.objective}: no audit has looked at it`);
     return { ...r, ...Object.fromEntries(JUDGED.map((k) => [k, j[k]])) };
