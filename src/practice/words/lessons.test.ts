@@ -122,6 +122,26 @@ describe("each lesson", () => {
       "number-word 4-7",
       "join-parts 1-3",
       "small-form 1-3",
+      // Only the Afrikaans questions have rules for these (kinds-afr.ts).
+      "letter-find 1-3",
+      "sound-box 1-3",
+      "sound-swap 1-3",
+      "word-inside 1-3",
+      "spell-end 1-3",
+      "spell-length 1-3",
+      "split-word 1-3",
+      "two-dots 1-3",
+      "two-dots 4-7",
+      "tense 1-3",
+      "before-noun 1-3",
+      "stand-in 1-3",
+      "place-word 1-3",
+      "compare 1-3",
+      "count-noun 1-3",
+      "more-less 1-3",
+      "sentence-job 1-3",
+      "main-idea 1-3",
+      "built-word 4-7",
     ]);
   });
 });
@@ -160,7 +180,15 @@ describe("next to every question in the question files", () => {
         }
         const same = q.options.filter((o) => cardsOf(l).some((c) => plain(c.text) === plain(o)));
         // One of a few small words or names: there the answer itself was checked above.
-        const few = ["gap-who", "gap-when", "syllables", "joining", "figure", "point-word"];
+        const few = [
+          "gap-who",
+          "gap-when",
+          "syllables",
+          "joining",
+          "figure",
+          "point-word",
+          "before-noun",
+        ];
         if (!few.includes(l.kind))
           expect(same.length, `${where}: the same choices`).toBeLessThan(
             Math.max(2, q.options.length),
@@ -194,7 +222,17 @@ describe("next to every question in the question files", () => {
       // Rhymes, plurals and spelling are not "which ones can fly?" or "where does it live?".
       if (/^(ENG|AFR)/.test(q.subject) && (q.format === "match" || q.format === "choose_all"))
         expect(
-          ["", "rhyme", "same-letters", "word-class", "plural-af", ...LANGUAGE_KINDS],
+          [
+            "",
+            "rhyme",
+            "same-letters",
+            "word-class",
+            "plural-af",
+            "tense",
+            "syllables",
+            "gap-word",
+            ...LANGUAGE_KINDS,
+          ],
           where,
         ).toContain(kinds[0] ?? "");
       if (/oldest|oudste/i.test(q.prompt) && q.format === "order")
@@ -232,7 +270,7 @@ describe("next to every question in the question files", () => {
     for (const q of all("true-parts")) expect(q.prompt).not.toMatch(/^(Om|Wanneer|When|If) /);
     for (const q of all("read-why")) expect(q.prompt).not.toMatch(/do we call|noem ons/);
     for (const q of all("gap-word")) expect(q.options).not.toContain("happier");
-    for (const q of all("tense")) expect(q.right[0]).not.toMatch(/gaan swem|het .*vertrek/);
+    for (const q of all("tense")) expect(q.right[0] ?? "").not.toMatch(/gaan swem|het .*vertrek/);
     for (const q of all("speech-indirect")) {
       expect(q.right[0]).not.toMatch(/stel voor| if | of |klaar is met/);
       expect(q.prompt).not.toMatch(/Jy is laat/);

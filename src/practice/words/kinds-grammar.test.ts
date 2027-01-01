@@ -175,8 +175,8 @@ describe("next to the questions children get", () => {
   });
 
   it("has a question for every lesson: none is written for nobody", () => {
-    const used = new Set(found.flatMap(({ q }) => lessonsFor(q)));
-    expect(lessons.filter((l) => !used.has(l)).map((l) => l.prompt)).toEqual([]);
+    const used = new Set(found.flatMap(({ q }) => lessonsFor(q)).map((l) => l.prompt));
+    expect(lessons.map((l) => l.prompt).filter((p) => !used.has(p))).toEqual([]);
   });
 
   it("never opens a lesson about another side of the concept", () => {
