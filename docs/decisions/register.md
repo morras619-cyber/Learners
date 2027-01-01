@@ -1841,3 +1841,16 @@ they are next relied on.
 - **Finish and review:** "Complete UEI2, UEI3, the comparator and the remaining defect corrections. Coordinate independent acceptance directly with ChatGPT through GitHub."
 - **Preview:** "Once the compatible improvements are independently accepted, prepare one consolidated preview approval for me so I can experience everything together." This is not yet an approval of any version.
 - **Unchanged:** "Keep all existing educational validation and deployment restrictions in place."
+
+### FD-0127 · Educational intelligence across the whole app, not one concept at a time
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **First:** "Complete the consolidated preview as the immediate priority. Do not allow the decimals trial to unnecessarily delay otherwise accepted improvements."
+- **Decimals:** finish "in a bounded manner and extract all reusable educational, diagnostic, assessment, teaching and retention components."
+- **Streams:** parallel development for mathematics, Afrikaans, English and the remaining CAPS subjects, "using the same Universal Educational Brain. Begin with already-authorised work and the approved language pilot."
+- **Frameworks:** "Group curriculum objectives into reusable educational frameworks. Avoid developing bespoke intelligence separately for thousands of objectives."
+- **Levels:** "Not every objective requires misconception-specific diagnosis. Use the appropriate level of educational intelligence for each objective."
+- **Measure:** "actual curriculum coverage, teaching availability, independent assessment, retention and complete learner experiences, rather than primarily through completed engineering tasks."
+- **Unchanged:** "Preserve all existing safety, educational validation, curriculum approval, content approval and deployment requirements." No new broad research. ChatGPT is coordinated with directly.
+- **Plan:** [docs/specs/uei-scale-plan.md](../specs/uei-scale-plan.md).
