@@ -33,6 +33,8 @@ import { TERM_LESSONS_EN } from "./lessons-terms-en";
 import { USAGE_LESSONS_EN } from "./lessons-usage-en";
 import { TEXT_LESSONS_EN } from "./lessons-texts-en";
 import { YOUNG_LESSONS_EN } from "./lessons-young-en";
+import { ENG_SOUND_LESSONS } from "./lessons-eng-sounds-en";
+import { ENG_WORD_LESSONS, STORY_AGAIN } from "./lessons-eng-words-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
 import { SECOND_WAYS_EN } from "./lessons-second-en";
 import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
@@ -1926,6 +1928,7 @@ const storyPlural = (band: "1-3" | "4-7"): WordLesson => ({
     tell("After a, e, o or u the y stays.", "boy → boy[s]", "story → stor[ies]"),
     tell("Now you. Which letter comes before the y?"),
   ],
+  another: STORY_AGAIN,
 });
 const pluralY = [storyPlural("1-3"), storyPlural("4-7")];
 
@@ -1964,4 +1967,6 @@ export const LESSONS_EN: WordLesson[] = withSecondWays(SECOND_WAYS_EN, [
   ...TEXT_LESSONS_EN,
   ...YOUNG_LESSONS_EN,
   ...IDEA_LESSONS_EN,
+  ...ENG_SOUND_LESSONS,
+  ...ENG_WORD_LESSONS,
 ]);

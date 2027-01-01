@@ -7,6 +7,7 @@
 import { card, inOrder, inTheText, tell, tryOut, type Card, type WordStep } from "./lesson";
 import { SECOND_LANGUAGE_EN } from "./second-language-en";
 import { SECOND_SCIENCE_EN } from "./second-science-en";
+import { SECOND_ENG_EN } from "./second-eng-en";
 
 const see = (show: string[], say: string, cards: Card[], frame?: string): WordStep => ({
   ...tryOut(say, cards, frame),
@@ -29,6 +30,7 @@ const KETTLE = [
 export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
   ...SECOND_LANGUAGE_EN,
   ...SECOND_SCIENCE_EN,
+  ...SECOND_ENG_EN,
   "Put the story in order.": [
     see(LUNCH, "Another way: how does the story end?", [
       card("They share the bread.", true, "Yes. That is the last thing that happens."),
