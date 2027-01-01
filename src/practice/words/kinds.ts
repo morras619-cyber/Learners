@@ -307,7 +307,7 @@ function grammar(q: Ask): WordKind | null {
 }
 
 /** "What is the plural of baby?": the word, or null. */
-const PLURAL_OF = /^(?:which|what) is the plural of ['"‘“]?(\p{L}+)['"’”]?\?$/iu;
+const PLURAL_OF = /^(?:which|what) is the (?:correct )?plural of ['"‘“]?(\p{L}+)['"’”]?\?$/iu;
 const PLURAL_AF = /^(watter meervoude is reg gespel\?|die meervoud van \p{L}+ is \p{L}+\.)$/iu;
 
 const RHYME_ALL = /^(which words rhyme with \S+\?|watter woorde rym met \S+\?)$/i;

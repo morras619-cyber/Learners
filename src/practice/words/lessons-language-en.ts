@@ -1030,9 +1030,10 @@ const agree: WordLesson[] = [
         "My brothers ___ the goats.",
       ),
       tell(
-        "Often there is only one s: on the word for the people, or on the verb.",
+        "Often there is only one s: on the people or on the verb. 'Children' means 'they' too, without an s.",
         "My brother feed[s].",
         "My brother[s] feed.",
+        "The children feed.",
       ),
       tell("Now you. Is it he, she, it or they? Say your sentence with that little word."),
     ],

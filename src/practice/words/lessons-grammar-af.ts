@@ -721,7 +721,9 @@ const wordOrder: WordLesson[] = [
         "Pa [sal] kos kook.",
         "[Sal] Pa kos kook?",
       ),
-      tell("Nou jy. Watter werkwoord spring voor? Kyk dan na die teken aan die einde."),
+      tell(
+        "Nou jy. Is daar 'n vraagwoord? Dit kom eerste, en dan die werkwoord. Anders kom die werkwoord eerste.",
+      ),
     ],
   },
 ];

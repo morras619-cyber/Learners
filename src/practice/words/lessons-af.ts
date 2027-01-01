@@ -28,6 +28,7 @@ import { COMPREHENSION_LESSONS_AF } from "./lessons-comprehension-af";
 import { GAP_LESSONS_AF } from "./lessons-gaps-af";
 import { SCAN_LESSONS_AF } from "./lessons-scan-af";
 import { TERM_LESSONS_AF } from "./lessons-terms-af";
+import { USAGE_LESSONS_AF } from "./lessons-usage-af";
 import { TEXT_LESSONS_AF } from "./lessons-texts-af";
 import { asksYoung } from "./kinds-young";
 import { YOUNG_LESSONS_AF } from "./lessons-young-af";
@@ -1832,6 +1833,7 @@ export const LESSONS_AF: WordLesson[] = [
   ...COMPREHENSION_LESSONS_AF,
   ...GAP_LESSONS_AF,
   ...TERM_LESSONS_AF,
+  ...USAGE_LESSONS_AF,
   ...SCAN_LESSONS_AF,
   ...TEXT_LESSONS_AF,
   ...YOUNG_LESSONS_AF,

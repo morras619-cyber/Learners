@@ -29,6 +29,7 @@ import { COMPREHENSION_LESSONS_EN } from "./lessons-comprehension-en";
 import { GAP_LESSONS_EN } from "./lessons-gaps-en";
 import { SCAN_LESSONS_EN } from "./lessons-scan-en";
 import { TERM_LESSONS_EN } from "./lessons-terms-en";
+import { USAGE_LESSONS_EN } from "./lessons-usage-en";
 import { TEXT_LESSONS_EN } from "./lessons-texts-en";
 import { YOUNG_LESSONS_EN } from "./lessons-young-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
@@ -1953,6 +1954,7 @@ export const LESSONS_EN: WordLesson[] = [
   ...COMPREHENSION_LESSONS_EN,
   ...GAP_LESSONS_EN,
   ...TERM_LESSONS_EN,
+  ...USAGE_LESSONS_EN,
   ...SCAN_LESSONS_EN,
   ...TEXT_LESSONS_EN,
   ...YOUNG_LESSONS_EN,

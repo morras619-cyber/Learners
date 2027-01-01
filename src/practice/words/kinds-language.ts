@@ -14,6 +14,7 @@ import { GAP_KINDS, gapAsk } from "./kinds-gaps";
 import { TERM_KINDS, termAsk } from "./kinds-terms";
 import { SCAN_KINDS } from "./kinds-scan";
 import { TEXT_KINDS } from "./kinds-texts";
+import { USAGE_KINDS, usageAsk, usageGap } from "./kinds-usage";
 import { YOUNG_KINDS } from "./kinds-young";
 import { READING_KINDS, readingAsk } from "./kinds-reading";
 
@@ -52,6 +53,7 @@ export const LANGUAGE_KINDS = [
   ...SCAN_KINDS,
   ...TEXT_KINDS,
   ...YOUNG_KINDS,
+  ...USAGE_KINDS,
 ] as const;
 export type LanguageKind = (typeof LANGUAGE_KINDS)[number];
 export type LanguageAsk = { kind: LanguageKind; ask: string };
@@ -208,7 +210,7 @@ function byTerm(q: Ask): LanguageAsk | null {
     return { kind: "image", ask: "finish" };
 
   // ---- figures of speech
-  if (one(q) && FIGURES.test(right) && o.filter((x) => FIGURES.test(x)).length >= 2)
+  if (one(q) && FIGURES.test(right) && o.length >= 3)
     return { kind: "figure", ask: `name ${figureName(FIGURES.exec(right)![1])}` };
   if (q.format === "match" && all(targets, FIGURES)) return { kind: "figure", ask: "name" };
   const fig = FIGURE_IN.exec(bare.replace(/trappe? van vergelyking/g, ""))?.[1];
@@ -449,11 +451,13 @@ function byTerm(q: Ask): LanguageAsk | null {
 /** The concept and which side of it is asked, or null when the question does not settle it. */
 export function languageAsk(q: Ask): LanguageAsk | null {
   if (q.grade < 4 || q.options.some((x) => x.length > 160)) return null;
-  if (q.format === "word_bank") return gapWords(q) ?? grammarGap(q) ?? gapAsk(q);
+  if (q.format === "word_bank") return gapWords(q) ?? grammarGap(q) ?? gapAsk(q) ?? usageGap(q);
   const known = byTerm(q) ?? grammarAsk(q, parts(q.prompt).bare);
   if (known) return known;
   const skill = readingAsk(q) ?? comprehensionAsk(q);
-  return skill ? { kind: skill, ask: "text" } : termAsk(q, parts(q.prompt).bare);
+  if (skill) return { kind: skill, ask: "text" };
+  const { bare } = parts(q.prompt);
+  return termAsk(q, bare) ?? usageAsk(q, bare);
 }
 export const languageKind = (q: Ask): LanguageKind | null => languageAsk(q)?.kind ?? null;
 /** For `when` in a lesson. */

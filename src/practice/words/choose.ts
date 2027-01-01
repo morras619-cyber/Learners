@@ -102,8 +102,10 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
     const own = q.options.map(flat);
     return cards.filter((c) => own.includes(flat(c.text))).length >= 2;
   }
-  const text = ` ${flat(textOf(l))} `;
-  return right.some((r) => r.length >= 4 && text.includes(` ${r} `));
+  // "What is 'flu'?": the marks around a word are not part of it.
+  const unquoted = (s: string) => s.replace(/(^| )'+|'+(?= |$)/g, "$1");
+  const text = ` ${unquoted(flat(textOf(l)))} `;
+  return right.map(unquoted).some((r) => r.length >= 4 && text.includes(` ${r} `));
 }
 
 /** Every lesson that may be shown with this question. */
