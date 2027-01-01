@@ -53,7 +53,10 @@ answer is marked and what a wrong answer is taken to show:
 - tap questions: objective, format, answer, accepted answers, word language, which wrong option
   shows which misconception, the misconception labels used, and the option and target keys
   (exactly the importer's own `markingPlan`);
-- written questions: objective, format and marks (what the importer compares).
+- written questions: objective, format and marks (what the importer compares). Their memos
+  (accepted answers, memo points, model answer, how strictly they are read) have their own lock,
+  `src/questions/memo-lock.json` (#142): a memo may be corrected, because every answer keeps the
+  memo it was marked with, but only with a listed reason and decision.
 
 If any of these changes under an existing id, or an id disappears without a `superseded` entry,
 or a replaced id is reused, the test fails and says which question and what to do. It also
@@ -385,8 +388,7 @@ Recommendation: option 1 after a timing test; option 2 only if 1 is too slow.
 
 - Option text counts as "wording" for drafts (S1). Should changing a draft option's text be
   treated like a marking change once the question has answers?
-- Written questions: accepted answers and memo points are not locked (the importer treats
-  them as wording for drafts). Same question.
+- Written questions: accepted answers and memo points are locked since 1 January 2027 (#142).
 - The repository is public, so GitHub job logs are public. Today the preflight job prints
   question ids and "has answers: yes/no"; before real families exist, decide (with the lawyer
   question on children's data) whether it should print less or the repository be private.

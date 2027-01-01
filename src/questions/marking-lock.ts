@@ -6,7 +6,8 @@
  *  - tap questions: objective, format, answer, accepted answers, word language, which wrong
  *    option shows which misconception (mixUps), the misconception labels used, and the option
  *    and target keys in English and Afrikaans (the importer's own markingPlan);
- *  - written questions: objective, format and marks (what the importer compares).
+ *  - written questions: objective, format and marks (what the importer compares); their memos
+ *    have their own lock (memo-lock.ts).
  * Answers already given are stored against the id, so changing any of these under the same id
  * would silently change what old evidence means. A correction gets a NEW id and the old id is
  * listed as "superseded" in its file (docs/deployment-safety.md).
@@ -49,7 +50,7 @@ const NOTE =
   "fields may never change under the same id. Never edit by hand; see docs/deployment-safety.md.";
 
 /** JSON with object keys sorted, so reordering keys in a file never changes a fingerprint. */
-function canonical(value: unknown): string {
+export function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
   if (value && typeof value === "object")
     return `{${Object.keys(value)

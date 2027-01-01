@@ -3,18 +3,12 @@
  * are, and what the real marking does with 121 invented answers. Nothing here is a teacher's
  * judgement and nothing here changes a mark: the test says so when the marking or the questions
  * move, so that no change to a child's marks can slip in unseen.
- *
- * The last part shows, without building it, what the marking lock does not yet refuse
- * (docs/specs/marking-integrity.md, SM1, SM5; open question 461, founder card #142).
+ * The lock on the written memos is tested in memo-lock.test.ts (#142).
  */
-import { createHash } from "node:crypto";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { isRealSlip } from "@/exams/slip-note";
-import { readWrittenFile, storedWritten, writtenFiles } from "./import-written";
-import { currentQuestions, lockViolations } from "./marking-lock";
+import { readWrittenFile, writtenFiles } from "./import-written";
 import { contactIn, inWords } from "./typed-signs";
 import { markWritten, writtenKey, type WrittenQuestion } from "./written";
 
@@ -122,94 +116,5 @@ describe("121 invented answers", () => {
     const opposite = [24, 25, 84, 91, 104, 118];
     for (const n of opposite)
       expect(now(cases.find((c) => c.n === n)!).verdict, String(n)).toBe("parent");
-  });
-});
-
-// ─────────────────────── What the lock does not yet refuse (nothing is built) ───────────────────────
-
-const dir = mkdtempSync(join(tmpdir(), "written-lock-"));
-const FILE = "data/questions/nst/grade6-written.json";
-type RawFile = {
-  questions: WrittenQuestion[];
-  passages?: Record<string, { en: { text: string } }>;
-};
-
-/** The same file with one change, beside a copy of its passages. */
-function changed(name: string, edit: (f: RawFile) => void) {
-  const f = JSON.parse(readFileSync(FILE, "utf8")) as RawFile;
-  edit(f);
-  const folder = mkdtempSync(join(dir, name));
-  writeFileSync(
-    join(folder, "grade6.json"),
-    readFileSync(join(dirname(FILE), "grade6.json"), "utf8"),
-  );
-  const path = join(folder, basename(FILE));
-  writeFileSync(path, JSON.stringify(f));
-  return path;
-}
-/** Today's lock: the lines it prints for this change. */
-const refused = (path: string) =>
-  lockViolations(
-    { note: "", questions: Object.fromEntries(currentQuestions([], [FILE]).fingerprints) },
-    currentQuestions([], [path]),
-  );
-/** SM1 as proposed: everything that decides or explains a mark, in both languages. */
-function proposed(path: string) {
-  const parsed = readWrittenFile(path);
-  return new Map(
-    parsed.file.questions.map((q) => {
-      const s = storedWritten(q, parsed);
-      const side = (l: "en" | "af") => [s[l].accept, s[l].points, s.passageText?.[l]];
-      const what = [
-        q.objective,
-        s.format,
-        s.marks,
-        side("en"),
-        side("af"),
-        s.pointsEn,
-        s.closed,
-        s.spellingCounts,
-        s.caseMatters,
-        s.punctuationMatters,
-        s.reasonNeedsFirst,
-      ];
-      return [q.id, createHash("sha256").update(JSON.stringify(what)).digest("hex")] as const;
-    }),
-  );
-}
-const caught = (path: string) => {
-  const was = proposed(FILE);
-  return [...proposed(path)].filter(([id, x]) => was.get(id) !== x).map(([id]) => id);
-};
-
-describe("a changed memo under the same id (SM1 and SM5, proposed and not built)", () => {
-  const typed = (f: RawFile) => f.questions.find((q) => q.format === "type_word")!;
-
-  it("controls: changed marks are refused today, changed wording is allowed by both", () => {
-    const marks = changed("marks-", (f) => {
-      const q = f.questions.find((x) => x.format === "written" && x.marks === 2)!;
-      q.marks = 3;
-      for (const l of ["en", "af"] as const) q[l].points = [...q[l].points, "One more point"];
-    });
-    expect(refused(marks)).toHaveLength(1);
-    const wording = changed("wording-", (f) => void (typed(f).en.prompt += " "));
-    expect(refused(wording)).toEqual([]);
-    expect(caught(wording)).toEqual([]);
-  });
-
-  it.each<[string, (f: RawFile) => void]>([
-    ["another accepted answer", (f) => void typed(f).en.accept!.push("sunlight")],
-    ["an accepted answer in Afrikaans only", (f) => void typed(f).af.accept!.push("sonlig")],
-    [
-      "another memo point",
-      (f) =>
-        void (f.questions.find((q) => q.format === "written")!.en.points[0] = "Something else"),
-    ],
-    ["spelling now counts", (f) => void (typed(f).spellingCounts = !typed(f).spellingCounts)],
-  ])("%s: today's lock says nothing, the proposed one would", (_, edit) => {
-    const path = changed("memo-", edit);
-    // When #142 is approved and built, the first line turns round.
-    expect(refused(path)).toEqual([]);
-    expect(caught(path)).toHaveLength(1);
   });
 });
