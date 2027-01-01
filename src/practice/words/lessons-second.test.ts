@@ -39,6 +39,12 @@ describe("second ways kept apart", () => {
       expect(at.filter((x) => x === place).length).toBeGreaterThan(at.length / 5);
   });
 
+  it("a word that ends with x gets no lesson about one last sound: k and s are heard there", () => {
+    const x = askedQuestions(process.cwd()).filter((q) => /ends with x\?$/i.test(q.prompt));
+    expect(x.length).toBeGreaterThan(0);
+    for (const q of x) expect(lessonsFor(q)).toEqual([]);
+  });
+
   it("the torch experiment is no help for the question about that experiment", () => {
     const torches = askedQuestions(process.cwd()).filter(
       (q) => /torch|flits/i.test(q.prompt) && lessonsFor(q).some((l) => l.kind === "idea-seasons"),
