@@ -438,7 +438,7 @@ export const D_GENERATORS = {
       const answer = off();
       return {
         type: "multiple_choice",
-        prompt: d.q.whichOrder,
+        prompt: d.q.whichLine,
         ...choices(rng, answer, [off(i), off(j), off(j, k)]),
         hint: d.hint.compareAll,
         workedStep: d.step.order([less, a, twin, more].map((x) => dec(x.h, 2)).join("; ")),
@@ -458,7 +458,7 @@ export const D_GENERATORS = {
   "dec-right-more": define({
     type: "multiple_choice",
     description:
-      "Two things said, which is right? About 0,5 and 0,50, and about a longer number with the same tenths (0,57 > 0,5). Looks like dec-right-less on purpose: only comparing tells them apart.",
+      "Two things said, which is right? About 0,5 and 0,50, and about a longer number with the same tenths (0,57 > 0,5). Looks like dec-right-less on purpose.",
     params: z.object({ maxWhole }),
     reveals: NONE,
     generate: (p, rng, m) => whichRight(["twins", "more"], "lines", p, rng, m),

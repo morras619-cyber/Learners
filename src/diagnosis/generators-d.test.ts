@@ -246,7 +246,7 @@ describe("Grade 6 decimals question kinds (D2)", () => {
         expect(q.workedStep).not.toMatch(/decimal place/);
       }
       // Enough different questions to be worth asking. dec-right-more is always "both": it looks
-      // the same as dec-right-less, which never is, and only comparing tells them apart.
+      // the same as dec-right-less, which never is.
       const least = /compare-story|dec-sign$|dec-right/.test(key) ? 1 : 5;
       expect(key === "dec-right-more" ? 2 : answers.size).toBeGreaterThan(least);
     });
@@ -477,6 +477,29 @@ describe("what the decimals check-up can notice (1 January 2027)", () => {
     }
     expect(Object.keys(n).sort()).toEqual(["less", "more", "twins"]);
     for (const x of Object.values(n)) expect(Math.abs(x / DRAWS - 1 / 3)).toBeLessThan(0.02);
+  });
+
+  it("dec-four-in-order asks which line is right, not which goes from smallest to biggest", () => {
+    // "3,38 < 3,60 < 3,6 < 3,65" also goes from smallest to biggest; only its sign is wrong.
+    for (const [lang, words] of [
+      [en, "Which line is right?"],
+      [af, "Watter reël is reg?"],
+    ] as const)
+      for (const [q] of draws("dec-four-in-order", lang, 200)) expect(q.prompt).toBe(words);
+    const old = generateAny("dec-order", PARAMS["dec-order"], seededRng(1), en);
+    expect(old.prompt).toBe("Which list goes from smallest to biggest?");
+  });
+
+  it("KNOWN LIMIT: two ways to pass the later kinds without comparing rightly", () => {
+    // 1. "It is right when both numbers start the same": nothing is compared.
+    for (const key of Object.keys(LATER))
+      for (const [q] of draws(key, en, 2000)) {
+        const two = said(q as Tap);
+        const [p, r] = two.map((x) => tenth(x.a) === tenth(x.b));
+        expect(p ? (r ? "both" : "first") : r ? "second" : "neither").toBe(q.answer);
+        // 2. "Other tenths: the shorter is bigger" (0,3 > 0,45): no later pair has that.
+        for (const x of two) expect(sortOf(x.a, x.b), q.prompt).not.toBe("another");
+      }
   });
 
   it("story pairs: the sorts of pair in the shares asked", () => {
