@@ -88,8 +88,8 @@ describe("what each version can do", () => {
       "src/learning/engine/b51/sooner.ts",
       "src/learning/packs/grade6-fractions.ts",
     ]);
-    const sooner = files.filter((f) => /\/sooner"/.test(readFileSync(f, "utf8")));
-    expect(sooner).toEqual(["src/learning/engine/b51/sooner.test.ts"]);
+    const readsIt = (f: string) => /\/sooner"/.test(readFileSync(f, "utf8"));
+    expect(files.filter((f) => !f.endsWith(".test.ts") && readsIt(f))).toEqual([]);
   });
 });
 
