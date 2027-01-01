@@ -11,6 +11,11 @@
  *
  * CAPS pages in the lesson files are pages of the PDF file (the printed number is 4 or 5 lower).
  */
+import { howToGrowing } from "./growing-patterns";
+import { howToPieChart } from "./pie-charts";
+import { howToScale } from "./scale-factor";
+import { howToCalendar } from "./days-months";
+import { howToShapeName } from "./shape-names";
 import { withSums } from "./under";
 import type { DoStep } from "./act";
 import { showsAnswer } from "./own-answer";
@@ -173,6 +178,12 @@ const DRAFTS: Record<string, (s: Setting) => HowTo | null> = {
   "triangle-type": howToTriangleType,
   "simplify-fraction": howToSimplest,
   "decimal-place-value": howToAfterComma,
+  // The fourteenth set: shapes, patterns that grow, pie charts, scale factors, days and months.
+  "name-shape": howToShapeName,
+  "geometric-pattern": howToGrowing,
+  "pie-chart": howToPieChart,
+  enlargement: howToScale,
+  calendar: howToCalendar,
 };
 export const HOW_TO_KINDS = Object.keys(DRAFTS);
 
@@ -187,6 +198,7 @@ export const SAYS_BOTH_WAYS = [
   "name-lines",
   "prime-composite",
   "triangle-type",
+  "name-shape",
 ];
 
 const calm = (steps: DoStep[]): DoStep[] =>

@@ -331,7 +331,7 @@ describe("second review of 26 December 2026", () => {
   it("an example shows the picture or the choices its words are about, and asks for the same (N1, N3)", () => {
     let seen = 0;
     // More rounds than before: every new lesson takes its kind out of this list.
-    for (const x of asked(6)) {
+    for (const x of asked(7)) {
       if (howToLesson(x.row.templateKey, settingOf(x))) continue;
       const ex = example(x);
       if (!ex) continue;

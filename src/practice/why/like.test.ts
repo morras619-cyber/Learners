@@ -141,8 +141,8 @@ describe("an example for the child's own question", () => {
     const none: number[][] = [];
     let taught = 0;
     let seen = 0;
-    // Every new drafted lesson takes questions out of `seen`: so eight of each row, not six.
-    for (const x of helped(8)) {
+    // Every new drafted lesson takes questions out of `seen`: so sixteen of each row, not six.
+    for (const x of helped(16)) {
       if (x.lesson) {
         taught++;
         if (!asHard(x.key, x.setting.own, x.lesson))
@@ -176,7 +176,9 @@ describe("an example for the child's own question", () => {
       ).toBeLessThanOrEqual(10);
     expect(new Set(none.map((sum) => sum.join(" + "))).size).toBeLessThanOrEqual(8);
     expect(none.length).toBeGreaterThan(0);
-    expect(none.length / seen).toBeLessThan(0.025);
+    // Of all questions, as `seen` shrinks with every new lesson. Before, 0.025 of `seen` was about
+    // 0.0019 of all questions: the limit is not wider now.
+    expect(none.length / (seen + taught)).toBeLessThan(0.0019);
     expect(easierLessons.length / taught, easierLessons.join("\n")).toBeLessThan(0.03);
   }, 240_000);
 

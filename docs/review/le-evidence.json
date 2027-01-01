@@ -1,6 +1,6 @@
 {
-  "asOf": "adfbaeb",
-  "asOfDate": "2026-12-31",
+  "asOf": "de0e3ed",
+  "asOfDate": "2027-01-01",
   "files": {
     "e2e/activities.spec.ts": {
       "commit": "7e1a610",
@@ -33,14 +33,14 @@
       "integration": "same"
     },
     "e2e/devices.spec.ts": {
-      "commit": "7e1a610",
-      "date": "2026-12-26",
+      "commit": "be768b2",
+      "date": "2027-01-01",
       "green": "new",
       "integration": "new"
     },
     "e2e/full-journey.spec.ts": {
-      "commit": "575d3eb",
-      "date": "2026-12-31",
+      "commit": "de0e3ed",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "changed"
     },
@@ -735,8 +735,8 @@
       "integration": "same"
     },
     "src/lib/mobile-family-journey.db.test.ts": {
-      "commit": "b0c25b9",
-      "date": "2026-12-29",
+      "commit": "3d119b1",
+      "date": "2027-01-01",
       "green": "changed",
       "integration": "new"
     },
@@ -747,8 +747,8 @@
       "integration": "new"
     },
     "src/lib/mobile-family-screens.db.test.ts": {
-      "commit": "0cfd053",
-      "date": "2026-12-27",
+      "commit": "3d119b1",
+      "date": "2027-01-01",
       "green": "new",
       "integration": "new"
     },

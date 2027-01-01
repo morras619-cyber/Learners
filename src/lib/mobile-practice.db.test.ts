@@ -359,11 +359,33 @@ describe("phone practice: the website's engine, no answers before answering", ()
     // The first in a row: every example would count from the 1st. A shape to name: the words need its picture.
     const pic = (shape: string) => ({ kind: "shape", shape });
     const row = { kind: "row", things: Array(7).fill("flower"), marked: 1 };
-    const cases = [
-      { grade: 1, key: "ordinal", answer: "1st", visual: row, own: true },
-      { grade: 4, key: "name-shape", answer: "square", visual: pic("square"), own: false },
+    const lengths = [
+      { label: "A", length: 8 },
+      { label: "B", length: 3 },
     ];
-    for (const { grade, key, answer: right, visual, own: isOwn } of cases) {
+    const bars = { kind: "bars", bars: lengths };
+    // `never`: what would give the child's own question away. A shape's name has a drawn lesson now.
+    const cases = [
+      { grade: 1, key: "ordinal", answer: "1st", visual: row, own: true, never: /\b1st\b/ },
+      {
+        grade: 1,
+        key: "longest-shortest",
+        answer: "A",
+        visual: bars,
+        own: false,
+        never: /"length":8\b[^\]]*"length":3\b/,
+      },
+      {
+        grade: 4,
+        key: "name-shape",
+        answer: "square",
+        visual: pic("square"),
+        own: false,
+        drawn: true,
+        never: /"[^"]*\bsquare\b[^"]*"(?!:)/,
+      },
+    ];
+    for (const { grade, key, answer: right, visual, own: isOwn, drawn, never } of cases) {
       const { token } = await phoneChild(grade);
       const { id } = await roundOf(token, grade, key);
       const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
@@ -377,20 +399,27 @@ describe("phone practice: the website's engine, no answers before answering", ()
       expect(res.status, key).toBe(200);
       const example = await res.json();
       const first = example.lesson.ways[0][0];
-      expect(first.show.picture, key).toMatchObject({
-        kind: "visual",
-        visual: { kind: visual.kind },
-      });
+      expect(first.show.picture, key).toMatchObject(
+        drawn ? { kind: "drawn" } : { kind: "visual", visual: { kind: visual.kind } },
+      );
       expect(example.lesson.heading).toBe(isOwn ? "Your question" : "An example");
-      expect(example.steps.length).toBe(example.lesson.ways[0].length);
+      // An older app has its own plain steps where a lesson is drawn.
+      if (drawn) expect(example.steps.length).toBeGreaterThan(0);
+      else expect(example.steps.length).toBe(example.lesson.ways[0].length);
       // An example ends with the child's own question: that step has nothing of the example in it.
       expect(example.lesson.yours, key).toBe(!isOwn);
-      const said = JSON.stringify([example.prompt, example.steps, example.lesson.ways]);
+      const ways = JSON.stringify(example.lesson.ways);
+      // The lesson about names shows every shape with its name, so the child's own is not pointed at.
+      if (drawn)
+        for (const name of ["square", "rectangle"]) expect(ways).toMatch(new RegExp(`"${name}"`));
+      const said = JSON.stringify([
+        example.prompt,
+        example.steps,
+        drawn ? [] : example.lesson.ways,
+      ]);
       // The words of the child's own picture ("the 1st one is circled") come from the question itself.
       const ownPicture = isOwn ? first.show.words : "-";
-      expect(said.replaceAll(ownPicture, ""), key).not.toMatch(
-        isOwn ? /\b1st\b/ : /"[^"]*\bsquare\b[^"]*"(?!:)/,
-      );
+      expect(said.replaceAll(ownPicture, ""), key).not.toMatch(never);
     }
   });
 

@@ -64,6 +64,11 @@ belong to Numbers.
 G6-T2-06-01, G6-T3-06-06, G6-T3-06-07, G6-T4-02-05, and 15 in Grade 7, five of them on area, surface area and
 volume. They are the "later" lists in the template files. The app never tells a parent anything about them.
 
+On 1 January 2027, after the count above, five more kinds got a drafted lesson: names of shapes, growing patterns,
+pie charts, scale factors, and days and months (open question 601). Left without any:
+longest and shortest, first to tenth in a row, how many outcomes, repeated addition, sides and angles worked out from
+a shape's properties, adding fractions in Grade 4, and the three puzzles. They keep the ordinary help.
+
 ## Other subjects
 
 | Subject                         | Objectives | For every question | For some | For none | Not measured | Questions with a lesson |
