@@ -105,7 +105,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
         ),
       ],
     ),
-    tell("Nou jy. Eindig dit op o, i of u? Dan kom die teken. Ná 'n sagte a net s."),
+    tell("Nou jy. Eindig dit op o, i of u? Dan kom die teken. Ná 'n sagte a net 'n s."),
   ],
   "Wat is die meervoud van 'emmer'?": [
     see(

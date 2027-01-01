@@ -190,21 +190,30 @@ describe("next to the questions in the question files", () => {
 
   /** The questions that an audit walked through and found a misleading or empty lesson (1 January 2027). */
   it.each<[string, string]>([
-    ["AFRFAL-G2-T2-04-03-Q3", "Bly die woord dieselfde?"],
-    ["AFRHL-G3-T1-02-01-Q5", "Bly die woord dieselfde?"],
+    ["AFRFAL-G2-T2-04-03-Q3", "Dan was die klank al daar."],
+    ["AFRHL-G3-T1-02-01-Q5", "Dan was die klank al daar."],
     ["AFRFAL-G3-T1-02-45-Q8", "'n Groot letter voor tel ook"],
-    ["AFRHL-G2-T1-05-06-Q7", "Geen sal nie? Dis nou."],
-    ["AFRFAL-G3-T3-06-01-Q3", "Geen sal nie? Dis nou."],
+    ["AFRHL-G2-T1-05-06-Q7", "Anders is dit nou."],
+    ["AFRFAL-G3-T3-06-01-Q3", "Anders is dit nou."],
     ["AFRFAL-G3-T2-06-07-Q1", "Geen tydwoord nie? Kyk na die laaste woord."],
     ["AFRHL-G3-T4-02-03-Q8", "maar lyk dit soos een klank"],
     ["AFRFAL-G7-T2-04-01-Q6", "Die eerste lettergreep hou net een e."],
     ["AFRHL-G3-T3-02-12-Q1", "Skryf dan een klinker."],
     ["AFRHL-G3-T2-02-05-Q6", "klap vir klap"],
     ["AFRHL-G2-T3-03-11-Q2", "twee eenderse klinkers"],
-    ["AFRHL-G1-T4-05-07-Q7", "een medeklinker aan die einde"],
+    ["AFRHL-G1-T4-05-07-Q7", "Skryf net een medeklinker."],
+    ["AFRHL-G2-T1-03-03-Q7", "Kyk ook na die laaste klank: maak die woord langer."],
+    ["AFRHL-G3-T3-02-12-Q6", "Is die laaste klank d of t? Maak die woord langer."],
+    ["AFRHL-G3-T4-02-01-Q6", "Kyk ook na die ander letters."],
+    ["AFRHL-G3-T1-02-11-Q3", "Kyk ook na die ander letters."],
+    ["AFRHL-G3-T2-02-08-Q4", "Kyk ook na die ander letters."],
+    ["AFRHL-G3-T4-04-09-Q6", "Is al die letters van die lang woord daar?"],
+    ["AFRHL-G3-T3-02-10-Q2", "Aa, oe en eeu is elk net een klank."],
+    ["AFRHL-G1-T3-05-07-Q3", "Watter woord op die bord pas?"],
+    ["AFRFAL-G7-T3-04-05-Q2", "Beteken dit nog dieselfde? Dan pas 'n."],
     ["AFRHL-G1-T2-03-04-Q1", "Klink elke klap dieselfde?"],
     ["AFRHL-G3-T1-02-07-Q1", "Twee eenderse medeklinkers? Een na elke kant."],
-    ["AFRHL-G3-T4-04-09-Q7", "Is elke stuk 'n regte woord?"],
+    ["AFRHL-G3-T4-04-09-Q7", "Is elke stuk 'n woord?"],
     ["AFRFAL-G3-T3-06-06-Q4", "Verander die woord?"],
     ["AFRFAL-G3-T3-06-05-Q4", "Of is dit nuut?"],
     ["AFRFAL-G3-T4-06-02-Q8", "Watter woordjie sê enige een?"],
@@ -215,7 +224,7 @@ describe("next to the questions in the question files", () => {
     ["AFRHL-G1-T2-04-29-Q4", "Vertel of vra dit?"],
     ["AFRFAL-G3-T4-06-04-Q3", "Kyk na trap 2."],
     ["AFRFAL-G2-T4-06-07-Q6", "wat jy moet doen"],
-    ["AFRFAL-G4-T2-04-01-Q6v2", "Ná 'n sagte a net s."],
+    ["AFRFAL-G4-T2-04-01-Q6v2", "Ná 'n sagte a net 'n s."],
     ["AFRHL-G3-T2-02-04-Q1", "Bedek die begin."],
     ["AFRHL-G3-T2-04-10-Q2", "Haal het weg. Haal ge- weg."],
     ["AFRHL-G1-T3-03-10-Q6", "Staan daar net een?"],
@@ -236,6 +245,12 @@ describe("next to the questions in the question files", () => {
     const q = bank.find((x) => x.id === "AFRHL-G2-T3-04-09-Q3")!;
     expect(wordKind(q)).toBe("opposite");
     expect(lessonsFor(q).length).toBeGreaterThan(0);
+  });
+  it("the lesson about dik does not tell what the opposite of nuut is", () => {
+    const q = bank.find((x) => x.id === "AFRHL-G2-T3-04-09-Q6")!;
+    expect(q.right).toEqual(["Oud"]);
+    expect(lessonsFor(q).length).toBeGreaterThan(0);
+    for (const l of lessonsFor(q)) expect(textOf(l)).not.toMatch(/\boud\b/i);
   });
   it("bank, gans: the ear cannot tell, so no lesson asks it to", () => {
     for (const q of mine.filter((x) => /-n[ks]\b/.test(x.prompt)))

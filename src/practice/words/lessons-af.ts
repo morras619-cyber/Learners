@@ -692,7 +692,7 @@ const opposite: WordLesson[] = [
     ],
     line: "[dik] ———————— ?",
     ends: [
-      card("nuut", false, "Nuut is op 'n ander lyn: nuut en oud."),
+      card("nuut", false, "Nuut sê nie hoe dik iets is nie."),
       card("dun", true, "Ja. Dik, 'n bietjie dik, dun."),
     ],
   }),

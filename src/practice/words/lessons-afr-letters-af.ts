@@ -105,7 +105,7 @@ const ends: WordLesson[] = [
     prompt: "Hoe lyk die einde van stamp?",
     when: (q) => find("end-2")(q) && SEEN_NOT_HEARD(q),
     steps: [
-      tell("Jou oor kan hier mis hoor. Bedek die begin en kyk na twee letters.", "···[mp]"),
+      tell("Jou oor kan jou hier mislei. Bedek die begin en kyk na twee letters.", "···[mp]"),
       tryOut("Watter woord eindig ook op -mp?", [
         card("lamp", true, "M en dan p. Albei is daar."),
         card("stam", false, "Hier is net die m."),
@@ -291,7 +291,7 @@ const inside: WordLesson[] = [
         card(`weer ${a}`, false, `Sê dit hardop met ${letters}. Die woord verander.`),
         card(`nou ${fits}`, true, `Dit is 'n ander woord. Daar was nie 'n ${letters} in ${a} nie.`),
       ]),
-      tell("Nou jy. Sit die klank in die woord. Bly die woord dieselfde? Dan hoort dit."),
+      tell("Nou jy. Sit die klank in. Bly die woord dieselfde? Dan was die klank al daar."),
     ],
   })),
   {
@@ -476,7 +476,7 @@ const boxes: WordLesson[] = [
         card(wrong, false, "Sê dit weer stadig. Een klank kort nog."),
         card("5", false, "Dit is te veel. Gee elke klank net een vinger."),
       ]),
-      tell("Nou jy. Een vinger vir elke klank. Oe is een klank, en eeu ook."),
+      tell("Nou jy. Een vinger vir elke klank. Aa, oe en eeu is elk net een klank."),
     ],
     another: [
       tell(`Nog 'n manier: haal elke keer die eerste klank af.`, peel.join(" → ")),
@@ -660,7 +660,7 @@ const twoParts: WordLesson = {
       card("skoo + ltas", false, "Ltas is nie 'n woord nie."),
       card("skoolt + as", false, "As is 'n woord, maar skoolt nie."),
     ]),
-    tell("Nou jy. Lees albei stukke van elke keuse. Is elke stuk 'n regte woord?"),
+    tell("Nou jy. Is elke stuk 'n woord? Is al die letters van die lang woord daar?"),
   ],
   another: [
     tell("Nog 'n manier: sê wat die lang woord beteken.", "'n skooltas is 'n tas vir skool"),
@@ -862,13 +862,19 @@ const spelling: WordLesson[] = [
     prompt: "Is dit bus, buss of buus?",
     when: asksAfr("spell-length", "one-end"),
     steps: [
-      tell("Een klap met 'n kort klank: een klinker, en dan net een medeklinker.", "b[u][s]"),
+      tell(
+        "Kort klank: een klinker. Hoor jy een klank aan die einde? Skryf net een medeklinker.",
+        "b[u][s]",
+      ),
       tryOut("Watter een is reg geskryf?", [
         card("bus", true, "Kort u, en een s aan die einde."),
         card("buss", false, "Ons skryf nie twee s'e heel agter nie."),
         card("buus", false, "Twee u's maak die klank lank."),
       ]),
-      tell("Nou jy. Is die klank kort? Skryf een klinker, en een medeklinker aan die einde."),
+      tell(
+        "Nou jy. Kort klank? Een klinker. Een klank aan die einde? Net een medeklinker.",
+        "Kyk ook na die laaste klank: maak die woord langer.",
+      ),
     ],
     another: [
       tell("Nog 'n manier: kyk waar twee eenderse letters kan staan.", "een bus", "twee bu[ss]e"),
@@ -876,7 +882,10 @@ const spelling: WordLesson[] = [
         card("heel agter", false, "Heel agter staan die e."),
         card("in die middel", true, "Ja, tussen twee klinkers. In bus is daar net een."),
       ]),
-      tell("Nou jy. Twee medeklinkers heel agter? Nee. Twee klinkers? Net as die klank lank is."),
+      tell(
+        "Nou jy. Twee eenderse medeklinkers heel agter? Nee. Twee klinkers? Net as die klank lank is.",
+        "Kyk ook na die laaste klank: maak die woord langer.",
+      ),
     ],
   },
   {
@@ -917,7 +926,11 @@ const spelling: WordLesson[] = [
         card("beene", false, "Een e te veel. Be eindig al op die e."),
         card("benne", false, "Twee n'e maak die e kort."),
       ]),
-      tell("Nou jy. Klap jou woord. Eindig die stukkie op die klinker?"),
+      tell(
+        "Nou jy. Klap jou woord. Eindig die stukkie op die klinker?",
+        "Is die laaste klank d of t? Maak die woord langer.",
+        "Kyk ook na die ander letters.",
+      ),
     ],
     another: [
       tell("Nog 'n manier: sê dit op twee maniere en luister.", "be · ne: lank", "ben · ne: kort"),
@@ -925,7 +938,11 @@ const spelling: WordLesson[] = [
         card("benne", false, "Hier is die e kort. So sê ons dit nie."),
         card("bene", true, "Die e is lank. Net een n kom daarna."),
       ]),
-      tell("Nou jy. Is die klank lank, en eindig die klap daarop? Skryf dan een klinker."),
+      tell(
+        "Nou jy. Is die klank lank, en eindig die klap daarop? Skryf dan een klinker.",
+        "Is die laaste klank d of t? Maak die woord langer.",
+        "Kyk ook na die ander letters.",
+      ),
     ],
   },
   {
@@ -940,7 +957,10 @@ const spelling: WordLesson[] = [
         card("moder", false, "Dit lees mo-der. Nou is die o lank."),
         card("mooder", false, "Twee o's maak die klank ook lank."),
       ]),
-      tell("Nou jy. Is die klank kort? Dan kom daar dikwels twee eenderse letters."),
+      tell(
+        "Nou jy. Is die klank kort? Dan kom daar dikwels twee eenderse letters.",
+        "Kyk ook na die ander letters.",
+      ),
     ],
     another: [
       inOrder("Nog 'n manier: bou dit met stukkies. Sê mod en dan der.", [
@@ -948,7 +968,10 @@ const spelling: WordLesson[] = [
         card("der", true, "Nou staan daar twee d's.", "Dit is die tweede klap."),
         card("mo", false, "Hier bly die o oop en lank."),
       ]),
-      tell("Nou jy. Bou jou woord klap vir klap. Watter letter staan twee keer?"),
+      tell(
+        "Nou jy. Bou jou woord klap vir klap. Watter letter staan twee keer?",
+        "Kyk ook na die ander letters.",
+      ),
     ],
   },
   {

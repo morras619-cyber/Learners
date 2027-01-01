@@ -49,7 +49,7 @@ const times: WordLesson[] = [
         card("by gister", false, "Ons sê nie 'Gister sal Ma' nie."),
         card("by môre", true, "'Môre sal Ma die brood sny.' Dit klink reg."),
       ]),
-      tell("Nou jy. Pas gister? Nee? Sien jy sal? Dis môre. Geen sal nie? Dis nou."),
+      tell("Nou jy. Pas gister? Of sien jy sal? Dan is dit môre. Anders is dit nou."),
     ],
   },
   {
@@ -77,7 +77,7 @@ const times: WordLesson[] = [
         card("Gister", false, "Gister is verby. Sal is vir later."),
         card("Môre", true, "Môre kom nog. Dit pas by sal."),
       ]),
-      tell("Nou jy. Pas gister? Nee? Sien jy sal? Dis môre. Geen sal nie? Dis nou."),
+      tell("Nou jy. Pas gister? Of sien jy sal? Dan is dit môre. Anders is dit nou."),
     ],
   },
   {
@@ -289,13 +289,13 @@ const littleWords: WordLesson[] = [
       right === "die"
         ? [
             {
-              ...tryOut("Nog 'n manier: sit die woord een in die gaping. Klink dit reg?", [
-                card("Ja", false, "Daar is net een. 'Een' klink of daar nog is."),
+              ...tryOut("Nog 'n manier: sit een in die gaping. Beteken dit nog dieselfde?", [
+                card("Ja", false, "Een kan enige een wees. Ons bedoel die een by ons huis."),
                 card("Nee", true, "Dan pas 'n ook nie. Hier pas die."),
               ]),
               show: [prompt],
             },
-            tell("Nou jy. Lees jou sin met een. Klink dit reg? Dan pas 'n ook."),
+            tell("Nou jy. Sit een in jou sin. Beteken dit nog dieselfde? Dan pas 'n."),
           ]
         : [
             {
@@ -305,7 +305,7 @@ const littleWords: WordLesson[] = [
                   false,
                   "Dit sê juis dat ons nie weet nie.",
                 ),
-                card("Daar is nie een nie.", true, "Dan is dit enige een: 'n."),
+                card("Geen woord sê watter een nie.", true, "Dan is dit enige een: 'n."),
               ]),
               show: [prompt],
             },
@@ -359,7 +359,7 @@ const littleWords: WordLesson[] = [
         "Twee mense: hulle.",
         "Ek praat van myself. Hier is twee ander mense.",
         "na twee ander mense",
-        "Ek is nie self by nie. Dit is Anna en Ben.",
+        "Ek is nie by nie. Dit is Anna en Ben.",
         "na myself",
       ],
     ] as const
@@ -390,7 +390,12 @@ const littleWords: WordLesson[] = [
         card(elsewhere, false, notSo),
         card(points, true, `Ja. Daarvoor sê ons ${right.toLowerCase()}.`),
       ]),
-      tell("Nou jy. Wys. Een of meer? Jy ook? 'n Vrou: sy. 'n Man: hy."),
+      tell(
+        "Nou jy. Wys na wie of wat dit is. Watter woord op die bord pas?",
+        "hy: seun of man   sy: meisie of vrou   dit: 'n ding",
+        "hulle: meer as een   ons: ek en nog iemand",
+        "Soek ook 'n leidraad, soos haar.",
+      ),
     ],
   })),
   ...(
@@ -801,8 +806,8 @@ const built: WordLesson[] = [
         "'n Ander manier: begin by 'n raaisel. Die antwoord is die nuwe woord.",
         "Waaruit drink ek koffie?",
       ),
-      tryOut("Waarmee borsel jy jou tande? Dit begin met 'tande'.", [
-        card("tandekoffie", false, "Daarmee borsel niemand nie."),
+      tryOut("Wat druk jy op jou tandeborsel? Dit begin met 'tande'.", [
+        card("tandekoffie", false, "So iets ken ons nie."),
         card("tandepasta", true, "Nou ken jy albei dele: tande en pasta."),
       ]),
       tell("Nou jy. Maak 'n raaisel vir elke paar. Watter paar gee 'n regte antwoord?"),
