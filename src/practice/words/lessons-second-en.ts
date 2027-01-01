@@ -125,6 +125,13 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
       card("what the cold made him do", false, "A cold makes singing harder, not beautiful."),
       card("something I do not expect", true, "Yes. So 'but' is the word that leads to it."),
     ]),
+    tell(
+      "Other joining words lead to other things.",
+      "Take the red one or ... → another thing to choose",
+      "Stay in bed until ... → when the staying ends",
+      "Phone me when ... → the moment to do it",
+      "I save money so that ... → what I hope to reach",
+    ),
     tell("Now you. Read up to the gap with each word. What must come next?"),
   ],
   "The tap was broken, ___ we fetched water from the river.": [
@@ -140,6 +147,80 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
       card("what we had to do", true, "Yes. So 'so' is the word that leads to it."),
     ]),
     tell("Now you. Read up to the gap with each word. What must come next?"),
+  ],
+  "By the time the rain came, we ___ the washing.": [
+    tell(
+      "Another way: take a photo in your mind, at the moment the rain came.",
+      "click! [the first drops fall]",
+    ),
+    tryOut("The washing was safe by then. What is in the photo?", [
+      card("an empty washing line", true, "Yes. The fetching was done before the click."),
+      card("us with our arms full of washing", false, "Then we were still busy, not finished."),
+      card("wet washing on the line", false, "Then the rain was first. But the washing was safe."),
+    ]),
+    tell(
+      "Now ask: when is the photo taken? That chooses the helper.",
+      "a photo from the past → had fetched",
+      "a photo of today → have fetched, has fetched",
+      "a photo still to be taken → will have fetched",
+    ),
+    tell("Now you. Take the photo at your moment. Is it from the past, or still to be taken?"),
+  ],
+  "'Brave' or 'reckless': which one is an insult?": [
+    tell(
+      "Another way: split each word in two, a fact and a feeling. The fact is almost the same.",
+      "brave = takes risks + [I like that!]",
+      "reckless = takes risks + [...]",
+    ),
+    tryOut("What belongs on the dots after 'reckless'?", [
+      card(
+        "I don't like that!",
+        true,
+        "Yes. The word complains about the risk. Its feeling is negative.",
+      ),
+      card("I like that!", false, "That is praise. It belongs with 'brave', the positive word."),
+      card("nothing at all", false, "Then it would only tell the fact. But this word blames."),
+    ]),
+    tell("Now you. Which fact do the words share? After which word do you add 'I like that'?"),
+  ],
+  "Which word is jargon: 'The chef will julienne the carrots'?": [
+    tell(
+      "Another way: listen in three places. Where do you hear each word?",
+      "a restaurant kitchen   a taxi   a playground",
+    ),
+    tryOut("Where do you hear 'julienne'?", [
+      card("mostly in the kitchen", true, "Yes. It stays with the people who do that work."),
+      card("in all three places", false, "In a taxi nobody would know what you mean."),
+    ]),
+    tell(
+      "Careful: a word about a job is not always jargon.",
+      "chef → everybody says it, so no jargon",
+      "julienne → cooks say it, so jargon",
+    ),
+    tell("Now you. Listen in three places. Which word stays with one job, sport or hobby?"),
+  ],
+  "'Eish, I'm finished, hey!' Who would you say this to?": [
+    tell(
+      "Another way: be a detective. Look for clues in the words themselves.",
+      "[Eish], [hey] → little sounds from a chat",
+      "[I'm] → two words made short",
+      "[finished] → friends say it for 'very tired'",
+    ),
+    tryOut("Which of these has the same kind of clues?", [
+      card(
+        "Ja, no, I'm coming now-now!",
+        true,
+        "'Ja, no', 'I'm' and 'now-now': it sounds like a chat.",
+      ),
+      card(
+        "I shall arrive at ten o'clock.",
+        false,
+        "Careful, full words. This is formal language.",
+      ),
+    ]),
+    tell(
+      "Now you. Look for chat sounds, short forms and friends' words. Many? Then it is relaxed language.",
+    ),
   ],
   "Change to the passive voice: 'The goat ate the mealies.'": [
     inOrder("Another way: build it, with the mealies in front. Tap in order.", [
