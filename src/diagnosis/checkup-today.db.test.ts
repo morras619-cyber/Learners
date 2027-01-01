@@ -68,7 +68,8 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { submitTestAnswer } from "@/exams/practice-test";
 import { restingMessagesFor } from "@/i18n/resting";
-import { DAY, makeFamily } from "@/learning/engine/__fixtures__/journeys";
+import { checkupAnswers, DAY, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
+import { startSkillSitting, stopJourneySitting } from "@/learning/engine/sitting";
 import { referredJourney } from "@/learning/planner/__fixtures__/referred";
 import { childOnSkill, phoneOf, stopSwitches } from "@/learning/planner/__fixtures__/stopped";
 import { takeOut } from "@/practice/open-work";
@@ -76,6 +77,7 @@ import { restingSkills } from "@/learning/planner/resting-skills";
 import { createEvent } from "@/lib/calendar";
 import { resetConfigForTests } from "@/lib/config";
 import { getChild } from "@/lib/learners";
+import { laterRecheckStatus } from "./checkup";
 import { startCheckupToday } from "./checkup-today";
 
 const db = testDb();
@@ -245,6 +247,50 @@ describe("a topic check-up (#95)", () => {
     expect(await items(c.id)).toHaveLength(2);
     expect(await db.attempt.count({ where: { practiceSessionId: c.id } })).toBe(2);
     expect(await page(c.id)).not.toContain("Question 3");
+  });
+
+  it("the later check of the skill, half asked when the child stops it: not stuck, asked again", async () => {
+    const f = await makeFamily(db, "later@example.test");
+    const now = new Date();
+    await checkupAnswers(db, f.childId, "FR6-ADDSUB", new Date(now.getTime() - DAY), {
+      ...{ answers: 6, right: 0, days: 3, code: "ADDS_TOPS_AND_BOTTOMS" },
+    });
+    const { id: skillId, topicId } = await skillRow(db, "FR6-ADDSUB");
+    const learnt = new Date(now.getTime() - 8 * DAY);
+    await db.practiceSession.create({
+      data: {
+        ...{ learnerProfileId: f.childId, topicId, skillId, kind: "retest", plan: {} },
+        ...{ questionCount: 5, correctCount: 5, startedAt: learnt, completedAt: learnt },
+      },
+    });
+    const learner = await getChild(db, f.parentId, f.childId);
+    state.learner = learner;
+    // The check-up is begun and has the later check in it; one of its questions is answered.
+    const r = await startCheckupToday(db, learner, topicId, opts);
+    if (!r.ok) throw new Error(r.reason);
+    const all = (await items(r.sessionId)) as (Item & { laterRecheck?: true })[];
+    const mine = all.filter((i) => i.laterRecheck);
+    expect(mine.map((i) => i.skillId)).toEqual([skillId, skillId, skillId]);
+    const s = await db.practiceSession.findUniqueOrThrow({ where: { id: r.sessionId } });
+    const order = [...mine, ...all.filter((i) => !i.laterRecheck && i.skillId !== skillId)];
+    await db.practiceSession.update({
+      where: { id: s.id },
+      data: { plan: { ...(s.plan as object), items: order } as never },
+    });
+    const first = { sessionId: s.id, index: 0, answer: "", notSure: true };
+    expect(await dxAnswerAction(first)).toMatchObject({ ok: true });
+    // Then a sitting on the same skill, which the child stops.
+    const sitting = await startSkillSitting(db, learner, skillId);
+    if (!sitting.ok) throw new Error(sitting.reason);
+    expect(await stopJourneySitting(db, f.childId, sitting.sessionId)).toMatchObject({ ok: true });
+    await page(s.id);
+    const closed = await db.practiceSession.findUniqueOrThrow({ where: { id: s.id } });
+    expect(closed.completedAt).not.toBeNull();
+    const week = new Date(now.getTime() + 8 * DAY);
+    expect((await laterRecheckStatus(db, f.childId, [skillId], week))[0]).toMatchObject({
+      due: true,
+      outcome: null,
+    });
   });
 
   it("phone: the same, by the start, the topic and the check-up's own address", async () => {

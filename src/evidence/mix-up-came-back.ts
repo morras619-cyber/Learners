@@ -3,6 +3,10 @@
  * evening help note (exams/help-tonight.ts) and the planner (learning/planner/difficulty.ts). The
  * child's own work on new questions, among the latest answers (RECENT_WINDOW), at least MIX_UP_MIN
  * times, in WEAK.minSessions different rounds. Every number is an existing one; nothing is stored.
+ *
+ * The planner first relabels some right answers as "after teaching" (on a part where nothing went
+ * wrong, or in a round that opened with a lesson), so its latest ten can be other answers than the
+ * page's and the note's: open question 617.
  */
 import type { Db } from "@/db/client";
 import { RECENT_WINDOW, WEAK } from "@/practice/mastery";

@@ -434,8 +434,11 @@ export async function laterRecheckStatus(
     orderBy: { completedAt: "desc" },
     select: { skillId: true, completedAt: true, topicId: true },
   });
+  if (passed.length === 0) return [];
   // Loaded here: fractions-brain.ts itself reads this file.
-  const { answerUsesOf } = await import("@/learning/fractions-brain");
+  const brain = await import("@/learning/fractions-brain");
+  // One topic's skills, nearly always: its history is read once.
+  const histories = new Map<string, ReturnType<typeof brain.loadTopicHistory>>();
   const out: LaterRecheck[] = [];
   for (const id of skillIds) {
     const last = passed.find((p) => p.skillId === id);
@@ -454,6 +457,7 @@ export async function laterRecheckStatus(
         isCorrect: true,
         answeredAt: true,
         practiceSessionId: true,
+        practiceSession: { select: { completedAt: true } },
         questionId: true,
         question: { select: { authoredKey: true } },
         shown: true,
@@ -462,17 +466,26 @@ export async function laterRecheckStatus(
         skill: { select: { code: true } },
       },
     });
-    const uses = found.length
-      ? await answerUsesOf(db, learnerId, new Map([[id, last.topicId]]))
-      : null;
-    const own = (a: { id: string }) => uses?.get(a.id) === "independent";
+    if (!histories.has(last.topicId))
+      histories.set(last.topicId, brain.loadTopicHistory(db, learnerId, last.topicId));
+    const history = await histories.get(last.topicId)!;
+    const uses = brain.usesIn(history);
+    const own = (a: { id: string }) => uses.get(a.id) === "independent";
+    // Teaching or help on the skill starts the wait again, as in the Brain ("no teaching in between").
+    const taught = brain.lastTaught(history, id, now);
     // A re-check that held a faulty question (#117, corrections.ts), or an answer that was not the
     // child's own work, cannot be finished or judged: it is asked again, by the same rule for the
     // report and for choosing the questions.
     const sittings = [...Map.groupBy(found, (a) => a.practiceSessionId).values()].filter((s) =>
       s.every((a) => usable(a, a.question, a.skill?.code).mark),
     );
-    const whole = sittings.filter((s) => s.every(own)).flat();
+    // So is one that ended with fewer answers (a part was taken out). One still going on is waited for.
+    const whole = sittings
+      .filter((s) => s.every(own))
+      .filter(
+        (s) => s.length >= RULES.retention.questions || s[0].practiceSession.completedAt === null,
+      )
+      .flat();
     // Nothing to judge yet: what the child did show alone is still told.
     const later = whole.length > 0 ? whole : sittings.flat().filter(own);
     const right = later.filter((a) => a.isCorrect).length;
@@ -480,7 +493,7 @@ export async function laterRecheckStatus(
     out.push({
       skillId: id,
       learntAt,
-      due: whole.length === 0 && retentionDue(learntAt, now),
+      due: whole.length === 0 && retentionDue(taught && taught > learntAt ? taught : learntAt, now),
       answered: later.length,
       right,
       lastAnsweredAt: later.length ? later[later.length - 1].answeredAt : null,
@@ -536,23 +549,59 @@ async function mixInLaterRecheck(
       (readPlan(o.plan).items ?? []).filter((i) => i.laterRecheck).map((i) => i.skillId),
     ),
   );
-  const pickSkill = due.find((d) => !waiting.has(d.skillId));
-  if (!pickSkill) return;
-  const skill = targets.find((s) => s.id === pickSkill.skillId)!;
-  const count = await answeredCounts(db, learnerId, [skill.id]);
-  const { items: forms } = await freshRecheckForms(
-    db,
-    learnerId,
-    skill,
-    count,
-    rng,
-    now,
-    RULES.retention.questions,
-  );
-  for (let i = 0; i < RULES.retention.questions; i++) {
-    const item = makeItem(skill, forms[i % forms.length], rng, m, false, true);
-    items.splice(randomInt(rng, 1, items.length), 0, item);
+  // Only questions that are new to this child (the Brain's own "seen before"): one met before says
+  // nothing about remembering. Those waiting in open work, and in this one, count as met.
+  const brain = await import("@/learning/fractions-brain");
+  const keyOf = ({ generatorKey, q }: PlanItem) =>
+    brain.questionKey({
+      ...{ generatorKey, prompt: q.prompt, correctAnswer: q.answer },
+      choices: q.type === "multiple_choice" ? q.choices : null,
+    });
+  const met = brain.questionsSeen(await brain.loadTopicHistory(db, learnerId, content.topicId));
+  for (const i of [...open.flatMap((o) => readPlan(o.plan).items ?? []), ...items])
+    if (i.q) met.add(keyOf(i));
+  for (const { skillId } of due.filter((d) => !waiting.has(d.skillId))) {
+    const skill = targets.find((s) => s.id === skillId)!;
+    const count = await answeredCounts(db, learnerId, [skill.id]);
+    const { items: forms } = await freshRecheckForms(
+      db,
+      learnerId,
+      skill,
+      count,
+      rng,
+      now,
+      RULES.retention.questions,
+    );
+    const mixed = [...items];
+    const seen = new Set(met);
+    for (let i = 0; i < RULES.retention.questions; i++) {
+      const item = newQuestion(skill, forms, i, rng, m, (x) => !seen.has(keyOf(x)));
+      if (!item) break;
+      seen.add(keyOf(item));
+      mixed.splice(randomInt(rng, 1, mixed.length), 0, item);
+    }
+    // Too few new ones left: none is asked, and the later check stays open. Never called learnt.
+    if (mixed.length - items.length < RULES.retention.questions) continue;
+    items.splice(0, items.length, ...mixed);
+    return;
   }
+}
+
+/** A new question in the `turn`th form, else in another one; null: none was found. */
+function newQuestion(
+  skill: SkillRow,
+  forms: ItemRow[],
+  turn: number,
+  rng: Rng,
+  m: Messages,
+  isNew: (made: PlanItem) => boolean,
+): PlanItem | null {
+  for (let f = 0; f < forms.length; f++)
+    for (let tries = 0; tries < 30; tries++) {
+      const made = makeItem(skill, forms[(turn + f) % forms.length], rng, m, false, true);
+      if (isNew(made)) return made;
+    }
+  return null;
 }
 
 /** Is there a check-up to carry on, or was one finished today (South African time)? */

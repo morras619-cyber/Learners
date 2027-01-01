@@ -221,7 +221,7 @@ describe("S2: other histories where the three disagree", () => {
   });
 
   // OPEN QUESTION for a teacher, not decided here: the planner's ten leave out right answers on parts
-  // where nothing went wrong (its approved behaviour, related to open question 572); the page's and
+  // where nothing went wrong (its approved behaviour, open question 617, beside 572); the page's and
   // the note's ten do not. So the two that a parent reads agree, and say nothing any more, while the
   // planner still offers help. Whoever answers the question changes the last line.
   it("after ten later right answers on ANOTHER part: what a parent reads is one answer", async () => {

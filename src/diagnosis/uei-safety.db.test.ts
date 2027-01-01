@@ -11,22 +11,32 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 vi.mock("server-only", () => ({}));
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { messagesFor } from "@/i18n";
+import { questionKey } from "@/learning/fractions-brain";
 import { seededRng } from "@/practice/numbers";
+import { takeOut } from "@/practice/open-work";
 import {
   askNow,
   completeLesson,
+  laterRecheckStatus,
   openLesson,
   scriptedDxAnswer,
   scriptedDxHelp,
+  startCheckup,
+  startSkillSession,
   submitDx,
   submitDxHelp,
 } from "./checkup";
 import { startCheckupToday } from "./checkup-today";
 import { startOpenStep } from "./held-steps";
-import { checkupSkillGap, topicDiagnosis } from "./report";
+import type { EvidenceAttempt } from "./evidence";
+import type { DxQuestion } from "./generators";
+import { generateAny } from "./registry";
+import { checkupSkillGap, earlierGap, topicDiagnosis } from "./report";
 
 const db = testDb();
 const DRAFTS = { allowDraftContent: true };
+const en = messagesFor("en");
 const DAY = 86_400_000;
 const LONG = 120_000;
 /** A Monday afternoon in South Africa. */
@@ -179,17 +189,99 @@ describe("S3: the later check ends in an answer", () => {
     LONG,
   );
 
+  // Help teaches: the wait of RULES.retention.earliestDays starts again, as for "Remembers it" in the
+  // Brain. Three right on the day after the help show what was just explained, not memory.
   it(
-    "one that could not be judged is never asked again on the same day",
+    "after help it is asked again only when the wait is over, and never on the same day",
     async () => {
       const child = await learntEquiv();
       await laterCheckInPractice(child, () => false);
-      expect(await laterIn(await checkup(child, day(12, 240), () => true))).toBe(0);
-      expect(await laterIn(await checkup(child, day(13), () => true))).toBe(3);
-      expect((await inReport(child, day(13, 60), EQUIV)).laterRecheck).toMatchObject({
+      const asked: number[] = [];
+      for (const n of [12, 13, 14, 15, 16, 17]) {
+        const id = await checkup(child, day(n, 240), () => true);
+        if ((await laterIn(id)) > 0) asked.push(n);
+      }
+      expect(asked).toEqual([]);
+      const waiting = (await inReport(child, day(17, 300), EQUIV)).laterRecheck;
+      expect(waiting).toMatchObject({ due: false, outcome: null });
+      expect(await laterIn(await checkup(child, day(18), () => true))).toBe(3);
+      expect((await inReport(child, day(18, 60), EQUIV)).laterRecheck).toMatchObject({
         right: 3,
         outcome: "learnt",
       });
+    },
+    LONG,
+  );
+
+  /** What can teach a skill between "show what you learnt" and the later check, on day 10. */
+  const TEACHING: [string, (child: Child) => Promise<unknown>][] = [
+    ["a lesson opened", (c) => openLesson(db, c, skillIds[EQUIV], at(day(10)))],
+    [
+      "practice with hints",
+      async (c) => {
+        const r = await startSkillSession(db, c, skillIds[EQUIV], "guided", at(day(10)));
+        await play(c, started(r), day(10), () => true);
+      },
+    ],
+    [
+      "help after one wrong answer",
+      async (c) => {
+        const r = await startSkillSession(db, c, skillIds[EQUIV], "independent", at(day(10)));
+        await play(c, started(r), day(10), (_, i) => i > 0);
+      },
+    ],
+    [
+      "a journey sitting with a worked example",
+      (c) =>
+        db.practiceSession.create({
+          data: {
+            ...{ learnerProfileId: c.id, topicId, skillId: skillIds[EQUIV], kind: "journey" },
+            ...{ startedAt: day(10), completedAt: day(10, 9), plan: { example: {} } },
+          },
+        }),
+    ],
+  ];
+  for (const [what, teach] of TEACHING)
+    it(
+      `${what} starts the wait again`,
+      async () => {
+        const child = await learntEquiv();
+        await teach(child);
+        const dueOn = async (n: number) =>
+          (await laterRecheckStatus(db, child.id, [skillIds[EQUIV]], day(n)))[0].due;
+        expect([await dueOn(15), await dueOn(16)]).toEqual([false, true]);
+      },
+      LONG,
+    );
+
+  it(
+    "a finished one with fewer than three answers is no result: it is asked again",
+    async () => {
+      const child = await learntEquiv();
+      const id = started(await startCheckupToday(db, child, topicId, at(day(12))));
+      const list = await itemsOf(id);
+      const [mine, rest] = [
+        list.filter((i) => i.laterRecheck),
+        list.filter((i) => !i.laterRecheck),
+      ];
+      const reorder = async (items: Item[]) => {
+        const { plan } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+        const data = { plan: { ...(plan as object), items } as never };
+        await db.practiceSession.update({ where: { id }, data });
+      };
+      const due = async () =>
+        (await laterRecheckStatus(db, child.id, [skillIds[EQUIV]], day(13)))[0].due;
+      await reorder([mine[0], rest[0], ...mine.slice(1)]);
+      for (const index of [0, 1]) {
+        const answer = await scriptedDxAnswer(db, id, index, "right");
+        await submitDx(db, child.id, { sessionId: id, index, answer }, at(day(12, index + 1)));
+      }
+      // Still going on: its other questions wait there.
+      expect(await due()).toBe(false);
+      await takeOut(db, child.id, "session", id, (i) => i.skillId === skillIds[EQUIV], day(12, 5));
+      expect(await due()).toBe(true);
+      expect(await laterIn(await checkup(child, day(13), () => true))).toBe(3);
+      expect((await inReport(child, day(13, 60), EQUIV)).laterRecheck!.outcome).toBe("learnt");
     },
     LONG,
   );
@@ -224,17 +316,111 @@ describe("S3: the later check ends in an answer", () => {
     LONG,
   );
 
-  // GAP S3: the lesson was looked at again that day, so none of the three is the child's own. The
-  // report says "due" for ever; no check-up asks.
+  // GAP S3: a lesson looked at again on the day of the check made none of the three the child's own.
+  // The report then said "due" for ever and no check-up asked. Teaching now starts the wait again, so
+  // it is not wasted on that day, and it does come.
   it(
-    "asked on the day the lesson was opened again: asked again on another day",
+    "the lesson was opened again on the day it was due: asked when the wait is over",
     async () => {
       const child = await learntEquiv();
       expect(await openLesson(db, child, skillIds[EQUIV], at(day(12)))).toBe(true);
-      expect(await laterIn(await checkup(child, day(12, 30), () => true))).toBe(3);
+      expect(await laterIn(await checkup(child, day(12, 30), () => true))).toBe(0);
       const after = (await inReport(child, day(12, 90), EQUIV)).laterRecheck;
-      expect(after).toMatchObject({ answered: 0, due: true, outcome: null });
-      expect(await twoWeeksOfCheckups(child, () => true)).toBeGreaterThan(0);
+      expect(after).toMatchObject({ answered: 0, due: false, outcome: null });
+      expect(await laterIn(await checkup(child, day(17), () => true))).toBe(0);
+      expect(await laterIn(await checkup(child, day(18), () => true))).toBe(3);
+      expect((await inReport(child, day(18, 60), EQUIV)).laterRecheck!.outcome).toBe("learnt");
+    },
+    LONG,
+  );
+});
+
+describe("S3: a later check asks only questions that are new to the child", () => {
+  const SMALL = "ADD1-TO5";
+  /** Grade 1, adding to 5: the smallest pool (48 questions), learnt on day 0. `seen`: met before. */
+  async function small(seen: (key: string, all: number) => boolean) {
+    const skill = await db.diagnosticSkill.findFirstOrThrow({
+      where: { code: SMALL },
+      include: { items: { where: { use: "recheck" }, orderBy: { generatorKey: "asc" } } },
+    });
+    const c = await db.learnerProfile.create({
+      data: { nickname: "Ana", gradeNumber: 1, avatarKey: "rhino", pinHash: "x" },
+    });
+    const child = { id: c.id, gradeNumber: 1, language: "en", homeLanguage: "en", artForms: [] };
+    const mine = { learnerProfileId: c.id, topicId: skill.topicId };
+    const old = await db.practiceSession.create({
+      data: { ...mine, kind: "checkup", startedAt: day(-9), completedAt: day(-9), plan: {} },
+    });
+    const met = new Map<string, { item: (typeof skill.items)[number]; shown: object }>();
+    const rng = seededRng(11);
+    for (const item of skill.items)
+      for (let i = 0; i < 1500; i++) {
+        const shown = shownOf(item.generatorKey, generateAny(item.generatorKey, {}, rng, en));
+        met.set(questionKey(shown), { item, shown });
+      }
+    expect(met.size).toBe(48);
+    const keys = [...met.keys()];
+    const before = keys.filter((_, i) => seen(keys[i], i));
+    await db.attempt.createMany({
+      data: before.map((k, questionIndex) => {
+        const { item, shown } = met.get(k)!;
+        return {
+          ...{ learnerProfileId: c.id, practiceSessionId: old.id, questionIndex, shown },
+          ...{ skillId: skill.id, diagnosticItemId: item.id, objectiveId: item.objectiveId },
+          ...{ category: item.category, answerGiven: "1", isCorrect: true, answeredAt: day(-9) },
+        };
+      }),
+    });
+    await db.practiceSession.create({
+      data: {
+        ...{ ...mine, skillId: skill.id, kind: "retest", plan: {}, questionCount: 5 },
+        ...{ correctCount: 5, startedAt: day(0), completedAt: day(0, 5) },
+      },
+    });
+    return { child, skill, before: new Set(before) };
+  }
+  const shownOf = (generatorKey: string, q: DxQuestion) => ({
+    ...{ generatorKey, prompt: q.prompt, correctAnswer: q.answer },
+    choices: q.type === "multiple_choice" ? q.choices : null,
+  });
+  type Drawn = Item & { generatorKey: string; q: DxQuestion };
+  const later = async (x: Awaited<ReturnType<typeof small>>, when: Date, seed: number) => {
+    const opts = { ...DRAFTS, now: when, rng: seededRng(seed) };
+    const id = started(await startCheckup(db, x.child, x.skill.topicId, opts));
+    const drawn = ((await itemsOf(id)) as Drawn[]).filter((i) => i.laterRecheck);
+    return { id, keys: drawn.map((i) => questionKey(shownOf(i.generatorKey, i.q))) };
+  };
+
+  it(
+    "half of them met before: three new ones, all different, and one sitting settles it",
+    async () => {
+      const x = await small((_, i) => i % 2 === 0);
+      for (let seed = 1; seed <= 12; seed++) {
+        const { id, keys } = await later(x, day(7), seed);
+        expect(new Set(keys).size).toBe(3);
+        expect(keys.filter((k) => x.before.has(k))).toEqual([]);
+        if (seed < 12) await db.practiceSession.delete({ where: { id } });
+        else await play(x.child, id, day(7), () => true);
+      }
+      const [r] = await laterRecheckStatus(db, x.child.id, [x.skill.id], day(7, 60));
+      expect(r).toMatchObject({ answered: 3, outcome: "learnt" });
+    },
+    LONG,
+  );
+
+  it(
+    "too few new ones left: none is asked, and it is never called learnt",
+    async () => {
+      const x = await small((_, i) => i > 1);
+      for (const n of [7, 8, 20]) {
+        const { id, keys } = await later(x, day(n), n);
+        expect(keys).toEqual([]);
+        await play(x.child, id, day(n), () => true);
+      }
+      const d = (await topicDiagnosis(db, x.child, x.skill.topicId, at(day(20, 60))))!;
+      const s = d.skills.find((k) => k.code === SMALL)!;
+      expect(s.laterRecheck).toMatchObject({ answered: 0, outcome: null });
+      expect(s.word).not.toBe("learnt");
     },
     LONG,
   );
@@ -340,4 +526,45 @@ describe("S4: the report and the journey check say the same about an earlier gap
     },
     LONG,
   );
+
+  // Both are weak, unequally: the report and the journey go to the weakest one first.
+  for (const weakest of [PLUS5, EQUIV5])
+    it(
+      `both earlier skills weak, ${weakest} the most: both start there`,
+      async () => {
+        const child = await makeChild();
+        let once = false;
+        const right = (it: Item) => {
+          if (it.skillCode === ADDSUB || it.skillCode === weakest) return false;
+          if (it.skillCode !== PLUS5 && it.skillCode !== EQUIV5) return true;
+          const first = !once;
+          once = true;
+          return first;
+        };
+        for (let n = 0; n < 7; n++) await checkup(child, day(n), right);
+        const journey = await checkupSkillGap(db, child.id, topicId, ADDSUB);
+        const verdicts = journey.earlierSkills.map((e) => e.verdict);
+        expect(verdicts).toEqual(["starts_earlier", "starts_earlier"]);
+        const plan = (await report(child, day(6, 60))).plans.find((p) => p.code === ADDSUB)!;
+        expect([journey.earlierSkill, plan.earlierSkillIds[0]]).toEqual([
+          weakest,
+          skillIds[weakest],
+        ]);
+      },
+      LONG,
+    );
+
+  it("the order of the links does not matter", () => {
+    const answers = (right: number, of: number) =>
+      Array.from({ length: of }, (_, i) => ({ correct: i < right }) as EvidenceAttempt);
+    const [a, b] = [
+      { id: "a", skill: "A", attempts: answers(1, 3) },
+      { id: "b", skill: "B", attempts: answers(0, 5) },
+    ];
+    for (const links of [
+      [a, b],
+      [b, a],
+    ])
+      expect(earlierGap(links).weak.map((e) => e.skill)).toEqual(["B", "A"]);
+  });
 });

@@ -211,15 +211,13 @@ export async function checkupSkillGap(
   const gap = earlierGap(
     evidence.state === "needs_help"
       ? (skill?.earlier ?? []).map(({ earlierSkill: e }) => ({
-          skill: e.code,
+          ...{ id: e.id, skill: e.code },
           attempts: own.filter((r) => r.skillId === e.id).map((r) => r.attempt),
         }))
       : [],
   );
   const earlierSkills = gap.skills;
-  const weakest = earlierSkills
-    .filter((e) => e.verdict === "starts_earlier")
-    .sort((a, b) => a.right / a.answers - b.right / b.answers || a.skill.localeCompare(b.skill))[0];
+  const [weakest] = gap.weak;
   const earlier = earlierSkills.length ? gap.verdict : null;
   const likely = misconceptionFindings(rows.filter(forMixUps).map((r) => r.attempt))
     .filter((f) => f.status === "likely" && f.skills.includes(skillCode))
@@ -241,16 +239,22 @@ export type CheckupSkillGap = Awaited<ReturnType<typeof checkupSkillGap>>;
 
 /**
  * "The gap may start earlier" (evidence.ts rule 6), judged for EACH linked earlier skill on its own:
- * answers on one never speak for another. One rule for the report and for a journey start.
+ * answers on one never speak for another. One rule for the report and for a journey start. `weak`:
+ * the ones the gap may start in, the weakest first, in whatever order the links were read.
  */
-function earlierGap(earlier: readonly { skill: string; attempts: readonly EvidenceAttempt[] }[]) {
+export function earlierGap(
+  earlier: readonly { id: string; skill: string; attempts: readonly EvidenceAttempt[] }[],
+) {
   const skills = earlier.map(({ skill, attempts }) => ({
     skill,
     verdict: earlierVerdict(attempts),
     answers: attempts.length,
     right: attempts.filter((a) => a.correct).length,
   }));
-  const weak = skills.filter((e) => e.verdict === "starts_earlier").map((e) => e.skill);
+  const weak = skills
+    .map((e, i) => ({ ...e, id: earlier[i].id }))
+    .filter((e) => e.verdict === "starts_earlier")
+    .sort((a, b) => a.right / a.answers - b.right / b.answers || a.skill.localeCompare(b.skill));
   const verdict: EarlierVerdict = weak.length
     ? "starts_earlier"
     : skills.length > 0 && skills.every((e) => e.verdict === "earlier_fine")
@@ -331,16 +335,20 @@ export async function topicDiagnosis(
   const bySkill = (id: string) => own.filter((r) => r.skillId === id).map((r) => r.attempt);
   const language = toLanguage(learner.language);
 
+  const codeOf = new Map(skillRows.map((s) => [s.id, s.code]));
   const skills = skillRows.map((s) => {
     const evidence = skillEvidence(bySkill(s.id));
     let earlier: { verdict: EarlierVerdict; weak: string[]; names: string[] } | null = null;
     if (s.kind === "target" && evidence.state === "needs_help" && s.earlier.length > 0) {
       const ids = s.earlier.map((e) => e.earlierSkillId);
-      const { verdict, weak } = earlierGap(ids.map((id) => ({ skill: id, attempts: bySkill(id) })));
+      const gap = earlierGap(
+        ids.map((id) => ({ id, skill: codeOf.get(id) ?? "", attempts: bySkill(id) })),
+      );
+      const weak = gap.weak.map((e) => e.id);
       // Where the gap starts earlier, only the weak skills are named; else the ones looked at.
       const told = weak.length ? weak : ids;
       earlier = {
-        verdict,
+        verdict: gap.verdict,
         weak,
         names: skillRows.filter((r) => told.includes(r.id)).map((r) => r.name),
       };
@@ -369,7 +377,17 @@ export async function topicDiagnosis(
       .map((x) => x.completedAt!);
     // A later re-check that cannot be judged (laterRecheckStatus) decides no word in the past either.
     const unjudged = new Set(
-      rows.filter((r) => r.laterRecheck && r.use !== "independent").map((r) => r.session),
+      [
+        ...Map.groupBy(
+          rows.filter((r) => r.laterRecheck),
+          (r) => r.session,
+        ),
+      ]
+        .filter(
+          ([, asked]) =>
+            asked.length < RULES.retention.questions || asked.some((r) => r.use !== "independent"),
+        )
+        .map(([session]) => session),
     );
     const history = wordHistory(
       mine.map((r) => ({ ...r, laterRecheck: r.laterRecheck && !unjudged.has(r.session) })),
