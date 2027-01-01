@@ -16,11 +16,9 @@ import {
   misconceptionFindings,
   saDay,
   skillEvidence,
-  wordProblemFinding,
   type EarlierVerdict,
   type EvidenceAttempt,
   type SkillEvidence,
-  type WordProblemFinding,
 } from "./evidence";
 import {
   checkupStatus,
@@ -34,6 +32,7 @@ import {
 } from "./checkup";
 import { questionTraits } from "./question-traits";
 import { questionCouldShow } from "./could-show";
+import { RIGHT_STORIES, storyApart, storyReading, type StoryReading } from "./stories";
 import type { AnswerUse } from "@/learning/brain";
 import { answerUses, lastTaught, loadTopicHistory } from "@/learning/fractions-brain";
 import {
@@ -203,7 +202,7 @@ export async function checkupSkillGap(
       earlier: { select: { earlierSkill: { select: { id: true, code: true } } } },
     },
   });
-  const own = rows.filter((r) => r.use === "independent");
+  const own = rows.filter((r) => r.use === "independent" && !storyApart(r.attempt));
   const mine = own.filter((r) => r.attempt.skillCode === skillCode).map((r) => r.attempt);
   const evidence = skillEvidence(mine);
   // Only when this skill needs help. The step back goes to the weakest earlier skill that is
@@ -279,7 +278,7 @@ export async function topicDiagnosis(
   const content = await topicContent(db, learner, topicId, opts.allowDraftContent);
   if (!content) return null;
   const statuses = visibleStatuses(opts.allowDraftContent);
-  const [topic, skillRows, rows, sessions, checkups, misconceptions] = await Promise.all([
+  const [topic, skillRows, rows, found, checkups, misconceptions] = await Promise.all([
     db.topic.findUniqueOrThrow({
       where: { id: topicId },
       select: { id: true, code: true, title: true, subject: { select: { name: true } } },
@@ -317,11 +316,17 @@ export async function topicDiagnosis(
         startedAt: true,
         completedAt: true,
         correctCount: true,
+        _count: { select: { attempts: { where: RIGHT_STORIES } } },
       },
     }),
     checkupStatus(db, learner.id, topicId, now),
     db.misconception.findMany({ where: { status: { in: statuses } } }),
   ]);
+  // The score of "show what you learnt", without a story that says nothing about the skill.
+  const sessions = found.map(({ _count, ...x }) => ({
+    ...x,
+    correctCount: x.correctCount - _count.attempts,
+  }));
   const checkupDays = await db.practiceSession.findMany({
     where: { learnerProfileId: learner.id, topicId, kind: "checkup", completedAt: { not: null } },
     select: { completedAt: true },
@@ -330,8 +335,9 @@ export async function topicDiagnosis(
   // Mix-ups read `rows` (own answers and wrong ones straight after teaching); everything else
   // reads the child's own answers only.
   const all = rows.filter(forMixUps).map((r) => r.attempt);
-  const own = rows.filter((r) => r.use === "independent");
-  const ownAttempts = own.map((r) => r.attempt);
+  const ownAttempts = rows.filter((r) => r.use === "independent").map((r) => r.attempt);
+  // What is said of a skill. Where its word problems are read apart (stories.ts), without those.
+  const own = rows.filter((r) => r.use === "independent" && !storyApart(r.attempt));
   const bySkill = (id: string) => own.filter((r) => r.skillId === id).map((r) => r.attempt);
   const language = toLanguage(learner.language);
 
@@ -389,7 +395,11 @@ export async function topicDiagnosis(
             (r) => r.session,
           ).values(),
         ].map((asked) =>
-          asked.map((r) => ({ ...r, at: r.attempt.at, own: r.use === "independent" })),
+          asked.map((r) => ({
+            ...r,
+            at: r.attempt.at,
+            own: r.use === "independent" && !storyApart(r.attempt),
+          })),
         ),
         passes,
         (at) => taught && lastTaught(taught, s.id, at),
@@ -464,15 +474,25 @@ export async function topicDiagnosis(
     };
   });
   const targets = withLoop.filter((s) => s.kind === "target");
+  // "Goes well, but harder in a story" is never said beside a word that says it does not go well
+  // (a slip at the re-check a week later).
+  const { apart = [], ...together } = storyReading(ownAttempts);
+  const goesWell = apart.filter((code) =>
+    targets.some((s) => s.code === code && (s.word === "strong" || s.word === "learnt")),
+  );
+  const wordProblems: StoryReading = {
+    ...together,
+    ...(goesWell.length > 0 && { apart: goesWell }),
+  };
   // "What to work on next": ONE thing, the first skill of the child's next steps. A likely
   // mix-up on that skill explains it better than the general words.
   const nextPlan = plans[0];
   const nextSkill = nextPlan && withLoop.find((s) => s.id === nextPlan.skillId)!;
   const mixUp =
     nextSkill && findings.find((f) => f.status === "likely" && f.skills.includes(nextSkill.code));
-  // How sure, word problems and the counts read her own answers only, like the learning page.
-  const counted = ownAttempts.length;
-  const countedDays = new Set(ownAttempts.map((a) => saDay(a.at))).size;
+  // How sure reads the answers the words above were read from, like the learning page.
+  const counted = own.length;
+  const countedDays = new Set(own.map((r) => saDay(r.attempt.at))).size;
   return {
     topic,
     showsDraft: content.showsDraft,
@@ -498,7 +518,7 @@ export async function topicDiagnosis(
     /** Skills resting after 3 rounds without progress: "a teacher could help". */
     resting: targets.filter((s) => s.loop.phase === "paused").map((s) => s.name),
     findings,
-    wordProblems: wordProblemFinding(ownAttempts) satisfies WordProblemFinding,
+    wordProblems,
     notSure: ownAttempts.filter((a) => a.notSure).length,
     answers: ownAttempts.length,
     plans,

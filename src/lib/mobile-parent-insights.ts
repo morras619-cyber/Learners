@@ -94,7 +94,13 @@ export async function parentLearningInsights(
         doTogether: f.doTogether,
         skillNames: f.skillNames,
       })),
-      wordProblems: d.wordProblems,
+      // `apart`: the skills that go well, but are harder in a story (by id, as in `skills`).
+      wordProblems: {
+        ...d.wordProblems,
+        ...(d.wordProblems.apart && {
+          apart: d.skills.filter((s) => d.wordProblems.apart!.includes(s.code)).map((s) => s.id),
+        }),
+      },
       /** How many times the child said "not sure yet" (kept apart from wrong answers). */
       notSure: d.notSure,
       /** The child's next steps, in order, with each step's status. */

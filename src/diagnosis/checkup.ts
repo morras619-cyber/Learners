@@ -47,6 +47,7 @@ import { lessonScreen, type LessonStep } from "./import";
 import { twinStrictness, type HelpStep } from "@/practice/help";
 import { shouldAskCheckupReason } from "@/learning/why";
 import { questionTraits } from "./question-traits";
+import { RIGHT_STORIES, storyApart } from "./stories";
 import { generateAny, isAnyGeneratorKey } from "./registry";
 import {
   checkupReasonChoices,
@@ -343,6 +344,9 @@ export async function startCheckup(
   return { ok: true, sessionId: session.id };
 }
 
+const aboutTheSkill = (skill: SkillRow, items: ItemRow[]) =>
+  items.filter((i) => !storyApart({ skillCode: skill.code, category: i.category }));
+
 /** Practice attempts that make a question form "not fresh" for a re-check (spec 6.7). */
 async function recentPractice(db: Db, learnerId: string, skill: SkillRow, now: Date) {
   const since = new Date(now.getTime() - (RULES.fresh.avoidDays + 1) * 24 * 3600_000);
@@ -372,8 +376,14 @@ async function freshRecheckForms(
   now: Date,
   wanted: number,
 ): Promise<{ items: ItemRow[]; reused: boolean }> {
-  const own = recheckItems(skill);
-  const candidates = rankItems(skill, own.length > 0 ? own : practiceItems(skill), count, rng);
+  // Never a story where the word problems are read apart: the check is about the skill (stories.ts).
+  const own = aboutTheSkill(skill, recheckItems(skill));
+  const candidates = rankItems(
+    skill,
+    own.length > 0 ? own : aboutTheSkill(skill, practiceItems(skill)),
+    count,
+    rng,
+  );
   const practised = await recentPractice(db, learnerId, skill, now);
   const recent = recentForms(practised, now);
   const fresh = candidates.filter((i) => !recent.has(i.id));
@@ -454,7 +464,13 @@ export async function laterRecheckStatus(
       correctCount: { gte: RULES.recheck.passRight },
     },
     orderBy: { completedAt: "desc" },
-    select: { skillId: true, completedAt: true, topicId: true },
+    select: {
+      skillId: true,
+      completedAt: true,
+      topicId: true,
+      correctCount: true,
+      _count: { select: { attempts: { where: RIGHT_STORIES } } },
+    },
   });
   if (passed.length === 0) return [];
   // Loaded here: fractions-brain.ts itself reads this file.
@@ -463,7 +479,10 @@ export async function laterRecheckStatus(
   const histories = new Map<string, ReturnType<typeof brain.loadTopicHistory>>();
   const out: LaterRecheck[] = [];
   for (const id of skillIds) {
-    const last = passed.find((p) => p.skillId === id);
+    // Passed without a right story, where those say nothing about the skill (stories.ts).
+    const last = passed.find(
+      (p) => p.skillId === id && p.correctCount - p._count.attempts >= RULES.recheck.passRight,
+    );
     if (!last) continue;
     const learntAt = last.completedAt!;
     const found = await db.attempt.findMany({
@@ -477,6 +496,7 @@ export async function laterRecheckStatus(
       select: {
         id: true,
         isCorrect: true,
+        category: true,
         answeredAt: true,
         practiceSessionId: true,
         practiceSession: { select: { kind: true, completedAt: true } },
@@ -492,7 +512,10 @@ export async function laterRecheckStatus(
       histories.set(last.topicId, brain.loadTopicHistory(db, learnerId, last.topicId));
     const history = await histories.get(last.topicId)!;
     const uses = brain.usesIn(history);
-    const own = (a: { id: string }) => uses.get(a.id) === "independent";
+    // The child's own work on the skill itself: a story never counts where those are read apart (stories.ts).
+    const own = (a: (typeof found)[number]) =>
+      uses.get(a.id) === "independent" &&
+      !storyApart({ skillCode: a.skill?.code, category: a.category });
     // Teaching or help on the skill starts the wait again, as in the Brain ("no teaching in between").
     const taught = brain.lastTaught(history, id, now);
     // A re-check that held a faulty question (#117, corrections.ts), or an answer that was not the
@@ -715,6 +738,7 @@ export async function startSkillSession(
   } else {
     forms = rankItems(skill, practiceItems(skill), count, rng);
   }
+  if (forms.length === 0) return { ok: false, reason: "not_available" };
   // A spread of kinds of question, in turn; the same form again gets new numbers.
   let ranked = [...forms];
   while (items.length < length + (kind === "guided" ? (opts.earlierSkillIds?.length ?? 0) : 0)) {

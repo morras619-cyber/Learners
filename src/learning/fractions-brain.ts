@@ -13,6 +13,7 @@ import { checkupTopicIds, topicContent, type Learner } from "@/diagnosis/checkup
 import { getChild } from "@/lib/learners";
 import { questionCouldShow } from "@/diagnosis/could-show";
 import { questionTraits } from "@/diagnosis/question-traits";
+import { storyApart } from "@/diagnosis/stories";
 import {
   afterTeachingFlags,
   classifyAnswers,
@@ -90,7 +91,7 @@ type LoadedAnswer = HistoryAnswer & {
 export type TopicHistory = {
   answers: LoadedAnswer[];
   familiar: boolean[];
-  tries: (HistoryHelpTry & { skillId: string | null; counts: boolean })[];
+  tries: (HistoryHelpTry & { skillId: string | null; attemptId: string; counts: boolean })[];
   sessions: {
     id: string;
     topicId: string;
@@ -222,6 +223,7 @@ export async function loadTopicHistory(
     for (const t of a.helpTries) {
       tries.push({
         skillId: a.skillId,
+        attemptId: a.id,
         at: t.answeredAt,
         step: t.step,
         questionKey: t.step === "twin" ? questionKey(t.shown) : qKey,
@@ -408,6 +410,22 @@ function withoutNames(h: SkillHistory): SkillHistory {
   return { ...h, answers };
 }
 
+/**
+ * Where a skill and its word problems are read apart (stories.ts), a story's mark says nothing about
+ * the skill. That it was asked, and the help and the teaching around it, stay (skillHistory).
+ */
+function storiesApart(t: TopicHistory, skill: { id: string; code: string }): TopicHistory {
+  const story = (a: LoadedAnswer) =>
+    a.skillId === skill.id && storyApart({ skillCode: skill.code, category: a.category });
+  if (!t.answers.some(story)) return t;
+  const ids = new Set(t.answers.filter(story).map((a) => a.attemptId));
+  return {
+    ...t,
+    answers: t.answers.map((a) => (ids.has(a.attemptId) ? { ...a, counts: false } : a)),
+    tries: t.tries.map((x) => (ids.has(x.attemptId) ? { ...x, counts: false } : x)),
+  };
+}
+
 /** Everything the Brain concludes about one child's work on a topic, per target skill. */
 export async function fractionsBrain(
   db: Db,
@@ -444,7 +462,12 @@ export async function fractionsBrain(
     topic,
     showsDraft: content.showsDraft,
     skills: skills.map((s) => {
-      const { history: read, childEnded, did, familiar: familiarOwn } = skillHistory(loaded, s.id);
+      const {
+        history: read,
+        childEnded,
+        did,
+        familiar: familiarOwn,
+      } = skillHistory(storiesApart(loaded, s), s.id);
       const history = scope?.mixUps === false ? withoutNames(read) : read;
       const brain = understandSkill(history, familiarOwn, now);
       return {

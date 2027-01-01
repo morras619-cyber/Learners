@@ -137,7 +137,8 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
       rulesVersion: "v4.4",
       stepBackSkill: null,
     });
-    expect(j.observed).toMatchObject({ skill: SKILL, state: "needs_help", right: 1, answers: 6 });
+    // Six answers, one of them on a story: that one is read apart (stories.ts).
+    expect(j.observed).toMatchObject({ skill: SKILL, state: "needs_help", right: 1, answers: 5 });
     // No mix-up journey, whatever the code.
     const mix = await journeyStartCheck(db, learner.id, SKILL, "WHOLE_NUMBER_THINKING");
     expect(mix.error).toBeInstanceOf(EngineOffError);

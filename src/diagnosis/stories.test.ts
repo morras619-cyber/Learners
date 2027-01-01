@@ -1,0 +1,95 @@
+/** Reading a skill and its word problems apart (FD-0126). Pure, with made-up answers. */
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { skillEvidence, wordProblemFinding, type Category, type EvidenceAttempt } from "./evidence";
+import { READ_APART, storyApart, storyReading, withoutStories } from "./stories";
+
+const SKILL = "DEC6-COMPARE";
+const KINDS: Category[] = ["conceptual", "procedural", "application"];
+const DAYS = [1, 2, 3, 5];
+/** One question of each kind a day; of each kind the first so many are right. */
+function answers(right: readonly number[], o: { days?: number[]; skill?: string } = {}) {
+  return (o.days ?? DAYS).flatMap((day, n) =>
+    KINDS.map((category, k): EvidenceAttempt => ({
+      skillCode: o.skill ?? SKILL,
+      itemId: category,
+      category,
+      correct: n < right[k],
+      notSure: false,
+      misconception: null,
+      couldShow: [],
+      multipleChoice: true,
+      at: new Date(Date.UTC(2027, 0, day, 10, k)),
+    })),
+  );
+}
+
+describe("the skill, and its word problems", () => {
+  it.each([
+    ["A: only the stories go wrong", [4, 4, 0], "strong", true],
+    ["B: cannot compare, calculates by rule", [0, 4, 0], "still_learning", false],
+    ["C: everything is hard", [0, 1, 0], "needs_help", false],
+    ["D: everything goes well", [4, 4, 4], "strong", false],
+    ["E: half of the stories", [4, 4, 2], "strong", false],
+    ["F: only the stories go well", [0, 0, 4], "needs_help", false],
+  ] as const)("%s", (_, right, state, hurdle) => {
+    const given = answers(right);
+    expect(skillEvidence(withoutStories(given)).state).toBe(state);
+    expect(storyReading(given).apart ?? []).toEqual(hurdle ? [SKILL] : []);
+    // The old sentence, with its cause, is never said of such a skill.
+    expect(storyReading(given).flagged).toBe(false);
+  });
+
+  it("all on one day is not enough, for either", () => {
+    const given = answers([4, 4, 0], { days: [1, 1, 1, 1] });
+    expect(skillEvidence(withoutStories(given)).state).toBe("not_enough_evidence");
+    expect(storyReading(given)).not.toHaveProperty("apart");
+  });
+
+  it("stories alone say nothing of the skill", () => {
+    const given = answers([0, 0, 4]).filter((a) => a.category === "application");
+    expect(skillEvidence(withoutStories(given)).state).toBe("not_enough_evidence");
+    expect(storyReading(given)).not.toHaveProperty("apart");
+  });
+});
+
+describe("only the skills on the list", () => {
+  it("any other skill is read as before", () => {
+    for (const right of [
+      [4, 4, 0],
+      [0, 4, 0],
+      [4, 4, 4],
+    ]) {
+      const given = answers(right, { skill: "FR6-ADDSUB" });
+      expect(withoutStories(given)).toEqual(given);
+      expect(storyReading(given)).toEqual(wordProblemFinding(given));
+    }
+  });
+
+  it("two skills in one topic do not speak for each other", () => {
+    const other = answers([4, 4, 0], { skill: "FR6-ADDSUB" });
+    const read = storyReading([...other, ...answers([0, 1, 0])]);
+    expect(read).toEqual(wordProblemFinding(other));
+    expect(read.flagged).toBe(true);
+  });
+
+  it("each code is a real skill, and never one of a fractions topic or the earlier step", () => {
+    type File = { topicCode?: string; skills?: { code: string; kind?: string }[] };
+    const files = ["data/diagnostics", "data/journeys"].flatMap((dir) =>
+      readdirSync(dir)
+        .filter((f) => f.endsWith(".json"))
+        .map((f) => [f, JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as File] as const),
+    );
+    const codes = (of: typeof files) => of.flatMap(([, f]) => (f.skills ?? []).map((s) => s.code));
+    const fractions = [
+      ...codes(files.filter(([name]) => name.includes("fraction"))),
+      ...codes(files).filter((c) => c.startsWith("FR")),
+    ];
+    expect(fractions.length).toBeGreaterThan(5);
+    for (const code of fractions) {
+      expect(READ_APART).not.toContain(code);
+      expect(storyApart({ skillCode: code, category: "application" })).toBe(false);
+    }
+    for (const code of READ_APART) expect(codes(files)).toContain(code);
+  });
+});
