@@ -645,7 +645,7 @@ const kuns: WordLesson[] = [
       tell(
         "Nog twee dinge om voor te kyk.",
         "die oop deel om die tou → ruimte",
-        "jy kan om dit loop → driedimensionele vorm (3D)",
+        "dik, met sykante → driedimensionele vorm (3D)",
       ),
       tell("Nou jou vraag. Watter een van hierdie vrae beantwoord dit?"),
     ],
@@ -655,13 +655,13 @@ const kuns: WordLesson[] = [
         card("lig en donker: toonwaarde", true, "Ja. Jy sien die skadu in jou gedagtes."),
         card("grof of glad: tekstuur", false, "Jou maat het nie aan iets geraak nie."),
       ]),
-      tryOut("'Jy kan dit optel en omdraai.' Wat is dit?", [
-        card("vol, nie plat nie: 3D", true, "Ja. 'n Vorm op papier kan jy nie so omdraai nie."),
+      tryOut("'Dit het 'n voorkant, 'n sykant en 'n bokant, soos 'n boks.' Wat is dit?", [
         card(
-          "plat, met 'n rand: 2D",
-          false,
-          "Iets wat plat is, het nie 'n agterkant nie. Dié een het.",
+          "vol, nie plat nie: 3D",
+          true,
+          "Ja. 'n Vorm wat uit papier geknip is, is dun: dit het geen sykant nie.",
         ),
+        card("plat, met 'n rand: 2D", false, "Iets plats het nie 'n sykant nie. Dié een het."),
       ]),
       tell("Nou lees jy jou vraag en maak jou oë toe. Wat sien of voel jy?"),
     ],
@@ -933,6 +933,7 @@ const jonk: WordLesson[] = [
       tell(
         "Kieme is baie klein. Hulle ry saam op hande en goed.",
         "hand → potlood → hand → mond",
+        "'n hoes of nies → die lug → jou neus",
         "Daarom drink elkeen uit sy eie beker.",
       ),
       tryOut("Mia vee haar neus af. Dan leen sy vir jou haar potlood. Waar is die kieme?", [

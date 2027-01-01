@@ -82,10 +82,14 @@ export const SUB_MORE_AF: WordLesson[] = [
       ),
       kyk(
         ["strand | ligblou | blou | donkerblou"],
-        "Jy stap van die strand af die see in. Wat verander by elke kleur?",
+        "'n Boot vaar van die strand af weg. Wat verander onder die boot by elke kleur?",
         [
           card("hoe diep die water is", true, "Ja. Die kleure gaan in stappe, soos 'n trap."),
-          card("hoeveel visse daar is", false, "Niemand het hulle getel nie. Wat voel jou bene?"),
+          card(
+            "hoeveel visse daar is",
+            false,
+            "Niemand het hulle getel nie. Hoe diep lê die bodem?",
+          ),
         ],
       ),
       tell(
@@ -120,30 +124,31 @@ export const SUB_MORE_AF: WordLesson[] = [
   {
     kind: "sub-colour-mix",
     band: "4-7",
-    prompt: "Kea het oranje verf. Sy soek perskekleur vir 'n wang. Wat gebeur in die potjie?",
+    prompt: "Kea het pers verf. Sy soek lila vir 'n blom. Wat gebeur in die potjie?",
     steps: [
-      tryOut("Sy roer 'n bietjie wit by die oranje in. Hoe lyk dit nou?", [
-        card("soos ligter oranje", true, "Ja. Dit is perskekleur: nog oranje, net ligter."),
-        card("soos 'n nuwe kleur", false, "Daar is net oranje en wit in. Is dit nog oranje?"),
+      tryOut("Sy roer 'n bietjie wit by die pers in. Hoe lyk dit nou?", [
+        card("soos ligter pers", true, "Ja. Dit is lila: nog pers, net ligter."),
+        card("soos 'n nuwe kleur", false, "Daar is net pers en wit in. Is dit nog pers?"),
       ]),
       tell(
         "Lig en donker van een kleur het name. 'n Ander kleur doen iets anders.",
         "ligter as wat dit was → 'n tint",
         "donkerder as wat dit was → 'n skakering",
-        "rooi met blou by → pers, 'n ander kleur",
+        "rooi met geel by → oranje, 'n ander kleur",
+        "een kleur, net ligter of donkerder → monochromaties",
       ),
-      tryOut("Nou soek sy donker oranje vir 'n grot. Wat moet by?", [
-        card("die donkerste verf", true, "Ja. Dit trek die oranje af, en dit bly oranje."),
+      tryOut("Nou soek sy donker pers vir 'n grot. Wat moet by?", [
+        card("die donkerste verf", true, "Ja. Dit word donkerder, en dit bly pers."),
         card("nog wit", false, "Dan word dit nog ligter. Sy wil die ander kant toe."),
       ]),
       tell("Nou jou vraag. Word dit ligter of donkerder, of is dit 'n ander kleur?"),
     ],
     another: [
       tell(
-        "Nog 'n manier: 'n oranje bal lê op die gras, half in die son.",
+        "Nog 'n manier: 'n pers bal lê op die gras, half in die son.",
         "sonkant | kant weg van die son",
       ),
-      tryOut("Hoe lyk die oranje aan die kant weg van die son?", [
+      tryOut("Hoe lyk die pers aan die kant weg van die son?", [
         card(
           "donkerder",
           true,
@@ -151,9 +156,9 @@ export const SUB_MORE_AF: WordLesson[] = [
         ),
         card("ligter", false, "Geen son val aan daardie kant nie. Kyk na 'n bal buite."),
       ]),
-      tryOut("Jy verf die sonkant. Wat roer jy by die oranje in?", [
-        card("iets ligs", true, "Ja. Dit is dieselfde bal, dus bly dit oranje."),
-        card("iets groens", false, "Dan word dit bruin. Is daar bruin aan die sonkant?"),
+      tryOut("Jy verf die sonkant. Wat roer jy by die pers in?", [
+        card("iets ligs", true, "Ja. Dit is dieselfde bal, dus bly dit pers."),
+        card("iets groens", false, "Dan word dit modderig. Is die sonkant modderig?"),
       ]),
       tell("Nou hou jy die kleur in jou vraag in die son. Watter kant van die bal is dit?"),
     ],
@@ -194,7 +199,7 @@ export const SUB_MORE_AF: WordLesson[] = [
       tell("Nou jou vraag. Sit die dele in 'n ry. Wat doen elkeen aan die volgende?"),
     ],
     another: [
-      tell("Nog 'n manier: staan met drie maats in 'n ry. Elkeen is 'n deel van die meul."),
+      tell("Nog 'n manier: staan met twee maats in 'n ry. Elkeen is 'n deel van die meul."),
       tryOut("Jy is die wiel. Wie se skouer tik jy?", [
         card("die maat wat die stene is", true, "Ja. Dan weet die stene: nou moet ek beweeg."),
         card(
@@ -218,7 +223,7 @@ export const SUB_MORE_AF: WordLesson[] = [
     steps: [
       tell(
         "Teken die noot en kyk daarna. Elke ding wat bykom, maak dit half so lank.",
-        "oop ring → met 'n stok → ingekleur → een vlag → twee vlae",
+        "oop ring → stok → ingekleur → een vlaggie → twee vlaggies",
       ),
       tryOut("Twee note: een het twee vlaggies en een het drie. Watter een is korter?", [
         card("die een met drie", true, "Ja. Die derde vlaggie halveer dit nog 'n keer."),
@@ -232,7 +237,9 @@ export const SUB_MORE_AF: WordLesson[] = [
         "'n Punt langs 'n noot halveer dit nie. Dit tel die helfte van die noot by.",
         "net om te oefen, 10 slae met 'n punt: 10 + 5 = 15",
       ),
-      tell("Nou teken jy elke noot in jou vraag. By watter een het die minste bygekom?"),
+      tell(
+        "Nou teken jy elke noot in jou vraag. Halveer vir elke ding wat bykom. Soek dan 'n punt.",
+      ),
     ],
     another: [
       tell("Nog 'n manier: 'n maat klap egalig hande. Jou voete stap die note."),
@@ -281,7 +288,7 @@ export const SUB_MORE_AF: WordLesson[] = [
         card("die deur buig nie", true, "Ja. Dit is wat styf beteken: dit hou sy vorm."),
         card("die koppie is ligter", false, "Dit is dieselfde koppie. Wat lê nou daaronder?"),
       ]),
-      tell("Nou doen jy elke antwoord in jou vraag aan die gordyn. Wanneer sak dit minder?"),
+      tell("Nou toets jy elke antwoord op 'n vel karton of 'n raam van stokkies. Wat word stywer?"),
     ],
   },
   {
@@ -350,15 +357,15 @@ export const SUB_MORE_AF: WordLesson[] = [
         "geen nuwe gemors nie",
       ),
       tryOut("Sam vryf konfyt aan sy modderhande. Wat het hy nou?", [
-        card("modder en konfyt", true, "Ja. Konfyt kleef. Jy kan dus nie daarmee was nie."),
-        card("skoon hande", false, "Konfyt kleef! Kyk weer na sy hande."),
+        card("modder en konfyt", true, "Ja. Konfyt is taai. Jy kan dus nie daarmee was nie."),
+        card("skoon hande", false, "Konfyt is taai! Kyk weer na sy hande."),
       ]),
       tell("Nou jou vraag. Vryf elkeen aan jou hande. Wanneer is hulle skoon?"),
     ],
     another: [
       tell("Nog 'n manier: bad 'n pop."),
-      tryOut("Jy vryf die pop met swart verf. Is sy nou skoon?", [
-        card("nee, sy is swart", true, "Ja. Verf laat merke op haar."),
+      tryOut("Jy vryf die pop met groen verf. Is sy nou skoon?", [
+        card("nee, sy is vol verf", true, "Ja. Verf laat merke op haar."),
         card("ja, sy is skoon", false, "Kyk na haar gesig. Wat het die verf gedoen?"),
       ]),
       tell("Nou bad jy die pop met elke ding in jou vraag. Watter een help haar?"),

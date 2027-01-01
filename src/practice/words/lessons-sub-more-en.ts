@@ -83,10 +83,14 @@ export const SUB_MORE_EN: WordLesson[] = [
       ),
       see(
         ["beach | light blue | blue | dark blue"],
-        "You walk from the beach into the sea. What changes with each colour?",
+        "A boat leaves the beach. What changes under it with each colour?",
         [
           card("how deep the water is", true, "Yes. The colours go in steps, like a staircase."),
-          card("how many fish there are", false, "Nobody counted them. What do your legs feel?"),
+          card(
+            "how many fish there are",
+            false,
+            "Nobody counted them. How far down is the bottom?",
+          ),
         ],
       ),
       tell(
@@ -115,40 +119,41 @@ export const SUB_MORE_EN: WordLesson[] = [
   {
     kind: "sub-colour-mix",
     band: "4-7",
-    prompt: "Kea has orange paint. She wants peach for a cheek. What happens in the pot?",
+    prompt: "Kea has purple paint. She wants lilac for a flower. What happens in the pot?",
     steps: [
-      tryOut("She stirs a little white into the orange. How does it look now?", [
-        card("like a lighter orange", true, "Yes. That is peach: still orange, only lighter."),
+      tryOut("She stirs a little white into the purple. How does it look now?", [
+        card("like a lighter purple", true, "Yes. That is lilac: still purple, only lighter."),
         card(
           "like a new colour",
           false,
-          "There is only orange and white in it. Is it still orange?",
+          "There is only purple and white in it. Is it still purple?",
         ),
       ]),
       tell(
         "Light and dark of one colour have names. Another colour does something else.",
         "lighter than it was → a tint",
         "darker than it was → a shade",
-        "red with blue in it → purple, another colour",
+        "red with yellow in it → orange, another colour",
+        "one colour, only lighter or darker → monochromatic",
       ),
-      tryOut("Now she wants dark orange for a cave. What must go in?", [
-        card("the darkest paint", true, "Yes. It pulls the orange down, and it stays orange."),
+      tryOut("Now she wants dark purple for a cave. What must go in?", [
+        card("the darkest paint", true, "Yes. It gets darker, and it stays purple."),
         card("more white", false, "Then it gets even lighter. She wants the other way."),
       ]),
       tell("Now your question. Does it get lighter or darker, or is it another colour?"),
     ],
     another: [
       tell(
-        "Another way: an orange ball lies on the grass, half in the sun.",
+        "Another way: a purple ball lies on the grass, half in the sun.",
         "sunny side | side away from the sun",
       ),
-      tryOut("How does the orange look on the side away from the sun?", [
+      tryOut("How does the purple look on the side away from the sun?", [
         card("darker", true, "Yes. That side lies in the shade. So think of the word shade."),
         card("lighter", false, "No sun falls on that side. Look at a ball outside."),
       ]),
-      tryOut("You paint the sunny side. What do you stir into the orange?", [
-        card("something light", true, "Yes. It is the same ball, so it stays orange."),
-        card("something green", false, "Then it turns brown. Is there brown on the sunny side?"),
+      tryOut("You paint the sunny side. What do you stir into the purple?", [
+        card("something light", true, "Yes. It is the same ball, so it stays purple."),
+        card("something green", false, "Then it turns muddy. Is the sunny side muddy?"),
       ]),
       tell("Now hold the colour in your question in the sun. Which side of the ball is it?"),
     ],
@@ -181,7 +186,7 @@ export const SUB_MORE_EN: WordLesson[] = [
       tell("Now your question. Put the parts in a row. What does each do to the next?"),
     ],
     another: [
-      tell("Another way: stand in a row with three friends. Each one is a part of the mill."),
+      tell("Another way: stand in a row with two friends. Each one is a part of the mill."),
       tryOut("You are the wheel. Whom do you tap on the shoulder?", [
         card("the friend who is the stones", true, "Yes. Then the stones know: now I must move."),
         card("the friend who is the river", false, "The river tapped you first. Who is next?"),
@@ -218,7 +223,7 @@ export const SUB_MORE_EN: WordLesson[] = [
         "A dot next to a note does not halve it. It adds half of the note.",
         "just to practise, 10 beats with a dot: 10 + 5 = 15",
       ),
-      tell("Now draw each note in your question. Which has the least added to it?"),
+      tell("Now draw each note in your question. Halve for each thing added. Then look for a dot."),
     ],
     another: [
       tell("Another way: a friend claps steadily. Your feet walk the notes."),
@@ -267,7 +272,7 @@ export const SUB_MORE_EN: WordLesson[] = [
         card("the door does not bend", true, "Yes. That is what stiff means: it keeps its shape."),
         card("the cup is lighter", false, "It is the same cup. What lies under it now?"),
       ]),
-      tell("Now do each answer in your question to the curtain. After which would it sag less?"),
+      tell("Now test each answer on a sheet of card or a frame of sticks. What gets stiffer?"),
     ],
   },
   {
@@ -323,8 +328,8 @@ export const SUB_MORE_EN: WordLesson[] = [
     ],
     another: [
       tell("Another way: wash a doll in a bath."),
-      tryOut("You rub the doll with black paint. Is she clean now?", [
-        card("no, she is black", true, "Yes. Paint leaves marks on her."),
+      tryOut("You rub the doll with green paint. Is she clean now?", [
+        card("no, she is full of paint", true, "Yes. Paint leaves marks on her."),
         card("yes, she is clean", false, "Look at her face. What did the paint do?"),
       ]),
       tell("Now wash the doll with each thing in your question. Which one helps her?"),

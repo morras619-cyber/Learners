@@ -286,7 +286,7 @@ export const G5_LATER_IDEAS_AF: WordLesson[] = [
     ]),
     tell("Harde dinge hou die langste. Sagte dinge vrot of word opgeëet."),
     tell(
-      "Nou jy. Was dit eens 'n stukkie van die liggaam, of iets wat die dier gemaak of agtergelaat het?",
+      "Nou jy. Was dit 'n stukkie van die lewende ding self, of iets wat dit gemaak of gelê het?",
     ),
   ),
   idea(

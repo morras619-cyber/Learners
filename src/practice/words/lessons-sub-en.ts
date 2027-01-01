@@ -629,7 +629,7 @@ const art: WordLesson[] = [
       tell(
         "Two more things to look for.",
         "the open part around the rope → space",
-        "you could walk round it → form",
+        "thick, with sides → form",
       ),
       tell("Now your question. Which of these questions does it answer?"),
     ],
@@ -639,9 +639,13 @@ const art: WordLesson[] = [
         card("light and dark: value", true, "Yes. You can see the shadow in your mind."),
         card("rough or smooth: texture", false, "Your friend did not touch anything."),
       ]),
-      tryOut("'You can pick it up and turn it round.' What is that?", [
-        card("full, not flat: form", true, "Yes. A shape on paper cannot be turned round."),
-        card("flat, with an edge: shape", false, "Something flat has no back. This one has."),
+      tryOut("'It has a front, a side and a top, like a box.' What is that?", [
+        card("full, not flat: form", true, "Yes. A shape cut from paper is thin: it has no side."),
+        card(
+          "flat, with an edge: shape",
+          false,
+          "Something flat has no side to look at. This one has.",
+        ),
       ]),
       tell("Now read your question with your eyes closed. What do you see or feel?"),
     ],
@@ -905,6 +909,7 @@ const young: WordLesson[] = [
       tell(
         "Germs are tiny. They ride along on hands and things.",
         "hand → pencil → hand → mouth",
+        "a cough or sneeze → the air → your nose",
         "So each one drinks from a cup of their own.",
       ),
       tryOut("Mia wipes her nose. Then she lends you her pencil. Where do the germs go?", [

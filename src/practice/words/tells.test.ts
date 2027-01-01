@@ -12,6 +12,10 @@ import { wordKind } from "./kinds";
 import type { WordLesson, WordStep } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
 import { LESSONS_EN } from "./lessons-en";
+import { SUB_LESSONS_AF } from "./lessons-sub-af";
+import { SUB_LESSONS_EN } from "./lessons-sub-en";
+import { SECOND_SUB_AF } from "./second-sub-af";
+import { SECOND_SUB_EN } from "./second-sub-en";
 
 type Block = { options: Record<string, string>; targets?: Record<string, string> };
 type Q = { id: string; answer: unknown; en?: Block | null; af?: Block | null };
@@ -175,5 +179,36 @@ describe("what a lesson lets a child do", () => {
       "Gooi die sak van 'n skaatsplank",
     ])
       expect(WHEELS.test(s) && THROW.test(s), s).toBe(true);
+  });
+});
+
+describe("what the lessons of the other subjects say about colour", () => {
+  /** One board, one sentence or one card with its reply: what is read together. */
+  const steps = [
+    ...[...SUB_LESSONS_EN, ...SUB_LESSONS_AF].flatMap((l) => [...l.steps, ...(l.another ?? [])]),
+    ...Object.values(SECOND_SUB_EN).flat(),
+    ...Object.values(SECOND_SUB_AF).flat(),
+  ].map((s) =>
+    [s.say, ...(s.show ?? []), ...cards(s).map((c) => `${c.text}. ${c.reply}`)].join(" "),
+  );
+  const COLOUR = /\b(black|white|brown|pale(?! wat)|dark|swart|wit|bruin|bleek|donker)\b/i;
+  const CLEAN = /\b(clean|dirty|filthy|wash\w*|skoon|vuil|smerig|was (die|jou|haar|sy))\b/i;
+  const SKIN = /\b(skin|cheek|face|vel|wang|gesig)\b/i;
+  const bad = (s: string) => COLOUR.test(s) && (CLEAN.test(s) || SKIN.test(s));
+
+  it("never sets black, white or a colour of skin beside clean or dirty", () => {
+    expect(steps.length).toBeGreaterThan(300);
+    // The white crust in a kettle, and a clean net to catch it: no person in it.
+    expect(steps.filter((s) => bad(s) && !/kettle|white stuff|ketel|wit goed/i.test(s))).toEqual(
+      [],
+    );
+  });
+  it("sees the sentences that were taken out", () => {
+    for (const s of [
+      "You rub the doll with black paint. Is she clean now? no, she is black.",
+      "Jy vryf die pop met swart verf. Is sy nou skoon?",
+      "She wants a pale paint for a cheek.",
+    ])
+      expect(bad(s), s).toBe(true);
   });
 });
