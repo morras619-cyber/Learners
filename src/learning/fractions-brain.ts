@@ -300,6 +300,29 @@ export function skillHistory(
 }
 
 /**
+ * When the skill was last taught, or its child last helped: what starts the wait for a later check
+ * again in the Brain (brain.ts teachingTimes), and each answer given with a hint, an example or in
+ * practice with hints (afterTeachingFlags). Null: never.
+ */
+export function lastTaught(t: TopicHistory, skillId: string, now: Date): Date | null {
+  const { history, did } = skillHistory(t, skillId);
+  const times = [
+    ...history.sessions
+      .filter((s) => s.kind === "lesson" || s.kind === "guided" || s.kind === "journey")
+      .flatMap((s) => [s.startedAt, ...(s.completedAt ? [s.completedAt] : [])]),
+    ...did.helpTries.map((x) => x.at),
+    ...did.answers
+      .filter((a) => a.activity === "guided" || a.hintBefore || a.exampleBefore)
+      .map((a) => a.at),
+  ].filter((at) => at <= now);
+  return times.length ? new Date(Math.max(...times.map(Number))) : null;
+}
+
+/** Every question this child was ever shown in a check-up or skill practice (familiarFlags). */
+export const questionsSeen = (t: TopicHistory): Set<string> =>
+  new Set([...t.answers, ...t.tries].map((x) => x.questionKey));
+
+/**
  * How each answer of the topic may be used as evidence, by attempt id: the Brain's own
  * classification (brain.ts classifyAnswers), never a second rule.
  */
@@ -308,7 +331,11 @@ export async function answerUses(
   learnerId: string,
   topicId: string,
 ): Promise<Map<string, AnswerUse>> {
-  const t = await loadTopicHistory(db, learnerId, topicId);
+  return usesIn(await loadTopicHistory(db, learnerId, topicId));
+}
+
+/** The same, from one topic's history that was read already. */
+export function usesIn(t: TopicHistory): Map<string, AnswerUse> {
   const uses = new Map<string, AnswerUse>();
   for (const skillId of new Set(t.answers.map((a) => a.skillId))) {
     if (!skillId) continue;

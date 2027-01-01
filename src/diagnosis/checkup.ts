@@ -316,7 +316,7 @@ export async function startCheckup(
     chosen.forEach((item, i) => rounds[i].push(makeItem(skill, item, rng, m)));
   }
   const checkupItems = rounds.flatMap((r) => shuffle(rng, r));
-  await mixInLaterRecheck(db, learner.id, content, checkupItems, rng, m, now);
+  await mixInLaterRecheck(db, learner, content, opts.allowDraftContent, checkupItems, rng, m, now);
   // v4.5: the child's daily question limit counts check-up questions too (same-day-rules.ts).
   const left = await questionsLeftToday(db, learner.id, now);
   if (left !== null) {
@@ -391,27 +391,59 @@ export type LaterRecheck = {
   skillId: string;
   /** When the skill was last counted as learnt (a passed "show what you learnt"). */
   learntAt: Date;
-  /** The re-check about a week later can be mixed in now. */
+  /** The re-check about a week later can be mixed in now (never twice on one day: askNow). */
   due: boolean;
+  /** The child's own work only. */
   answered: number;
   right: number;
   /** When the last of its questions was answered (null if none yet). */
   lastAnsweredAt: Date | null;
+  /** The last time it was asked at all, also where that sitting cannot be judged. */
+  lastAskedAt: Date | null;
   /** Once all its questions are answered. */
   outcome: RetentionOutcome | null;
 };
 
 /**
+ * The sittings of the later check that decide, at most one for each time the skill was learnt
+ * (`passes`): the first one finished, so that an old one the child comes back to is never judged as
+ * well. One rule for the report's history and for what is due. Judged only when it is complete, all
+ * the child's own work, and every answer came after the wait (retentionDue, as when the questions
+ * were mixed in) since the skill was learnt and since it was last taught: questions made in time may
+ * be answered much later. Any other is asked again when due.
+ */
+export function decidingRechecks<A extends { at: Date; own: boolean }>(
+  sittings: readonly (readonly A[])[],
+  passes: readonly Date[],
+  lastTaught: (at: Date) => Date | null,
+): (readonly A[])[] {
+  const learntBefore = (at: Date) => Math.max(...passes.filter((p) => p < at).map(Number));
+  const out = new Map<number, readonly A[]>();
+  const whole = sittings.filter((s) => s.length >= RULES.retention.questions);
+  for (const s of whole.toSorted((a, b) => +a.at(-1)!.at - +b.at(-1)!.at)) {
+    const learnt = learntBefore(s[0].at);
+    const inTime = ({ at, own }: A) =>
+      own &&
+      learntBefore(at) === learnt &&
+      retentionDue(new Date(Math.max(learnt, +(lastTaught(at) ?? learnt))), at);
+    if (Number.isFinite(learnt) && !out.has(learnt) && s.every(inTime)) out.set(learnt, s);
+  }
+  return [...out.values()];
+}
+
+/**
  * The re-check about a week later (spec 6.4), per skill of a topic that has been learnt for
  * now. Worked out from the stored sessions and answers every time.
+ *
+ * It counts only answers that were the child's own work (founder, 20 December 2026): one given
+ * straight after teaching shows recall, not memory. The Brain's own classification says which, and it
+ * is asked here, so that the report and the choice of questions can never count differently.
  */
 export async function laterRecheckStatus(
   db: Db,
   learnerId: string,
   skillIds: string[],
   now = new Date(),
-  /** When given, only these answers count (the report passes the child's own work). */
-  ownWork?: ReadonlySet<string>,
 ): Promise<LaterRecheck[]> {
   const passed = await db.practiceSession.findMany({
     where: {
@@ -422,8 +454,13 @@ export async function laterRecheckStatus(
       correctCount: { gte: RULES.recheck.passRight },
     },
     orderBy: { completedAt: "desc" },
-    select: { skillId: true, completedAt: true },
+    select: { skillId: true, completedAt: true, topicId: true },
   });
+  if (passed.length === 0) return [];
+  // Loaded here: fractions-brain.ts itself reads this file.
+  const brain = await import("@/learning/fractions-brain");
+  // One topic's skills, nearly always: its history is read once.
+  const histories = new Map<string, ReturnType<typeof brain.loadTopicHistory>>();
   const out: LaterRecheck[] = [];
   for (const id of skillIds) {
     const last = passed.find((p) => p.skillId === id);
@@ -442,6 +479,7 @@ export async function laterRecheckStatus(
         isCorrect: true,
         answeredAt: true,
         practiceSessionId: true,
+        practiceSession: { select: { kind: true, completedAt: true } },
         questionId: true,
         question: { select: { authoredKey: true } },
         shown: true,
@@ -450,46 +488,75 @@ export async function laterRecheckStatus(
         skill: { select: { code: true } },
       },
     });
-    // A re-check that held a faulty question (#117, corrections.ts) cannot be finished or judged:
-    // it is asked again, by the same rule for the report and for choosing the questions.
-    const spoilt = new Set(
-      found
-        .filter((a) => !usable(a, a.question, a.skill?.code).mark)
-        .map((a) => a.practiceSessionId),
+    if (!histories.has(last.topicId))
+      histories.set(last.topicId, brain.loadTopicHistory(db, learnerId, last.topicId));
+    const history = await histories.get(last.topicId)!;
+    const uses = brain.usesIn(history);
+    const own = (a: { id: string }) => uses.get(a.id) === "independent";
+    // Teaching or help on the skill starts the wait again, as in the Brain ("no teaching in between").
+    const taught = brain.lastTaught(history, id, now);
+    // A re-check that held a faulty question (#117, corrections.ts), or an answer that was not the
+    // child's own work, cannot be finished or judged: it is asked again, by the same rule for the
+    // report and for choosing the questions.
+    const sittings = [...Map.groupBy(found, (a) => a.practiceSessionId).values()].filter((s) =>
+      s.every((a) => usable(a, a.question, a.skill?.code).mark),
     );
-    const whole = found.filter((a) => !spoilt.has(a.practiceSessionId));
-    const later = ownWork ? whole.filter((a) => ownWork.has(a.id)) : whole;
+    // So is one that ended with fewer answers (a part was taken out). An unfinished check-up is always
+    // carried on, so it is waited for; an unfinished practice only while it is offered (mixInLaterRecheck).
+    const [decides] = decidingRechecks(
+      sittings.map((s) => s.map((a) => ({ ...a, at: a.answeredAt, own: own(a) }))),
+      [learntAt],
+      (at) => brain.lastTaught(history, id, at),
+    );
+    const goesOn = ([{ practiceSession: s }]: typeof found) =>
+      s.kind === "checkup" && s.completedAt === null;
+    const whole = decides ?? sittings.find((s) => goesOn(s) && s.every(own)) ?? [];
+    // Nothing to judge yet: what the child did show alone is still told.
+    const later = whole.length > 0 ? whole : sittings.flat().filter(own);
     const right = later.filter((a) => a.isCorrect).length;
-    const complete = later.length >= RULES.retention.questions;
     out.push({
       skillId: id,
       learntAt,
-      due: later.length === 0 && retentionDue(learntAt, now),
+      due: whole.length === 0 && retentionDue(taught && taught > learntAt ? taught : learntAt, now),
       answered: later.length,
       right,
       lastAnsweredAt: later.length ? later[later.length - 1].answeredAt : null,
-      outcome: complete ? retentionOutcome(right) : null,
+      lastAskedAt: found.at(-1)?.answeredAt ?? null,
+      outcome: decides ? retentionOutcome(right) : null,
     });
   }
   return out;
 }
 
 /**
+ * The re-checks that may be mixed in now: due, and none of it asked today, so one that could not be
+ * judged waits for another day. Those not asked yet come first, then the one asked longest ago, so
+ * that one that keeps coming back never holds up another; else the longest-learnt first.
+ */
+export function askNow(status: readonly LaterRecheck[], now: Date): LaterRecheck[] {
+  return status
+    .filter((x) => x.due && !(x.lastAskedAt && saDay(x.lastAskedAt) === saDay(now)))
+    .sort((a, b) => +(a.lastAskedAt ?? 0) - +(b.lastAskedAt ?? 0) || +a.learntAt - +b.learntAt);
+}
+
+/**
  * Mix the re-check about a week later into a new check-up or "practise on my own": a few
- * questions on ONE learnt skill that is due (the longest-learnt first), at random places but
+ * questions on ONE learnt skill that is due (askNow: the longest-learnt first), at random places but
  * never first. The child sees nothing special. Skipped if those questions already wait in an
- * unfinished session.
+ * unfinished session that the child can still go on with.
  */
 async function mixInLaterRecheck(
   db: Db,
-  learnerId: string,
+  learner: Learner,
   content: Content,
+  allowDraftContent: boolean,
   items: PlanItem[],
   rng: Rng,
   m: Messages,
   now: Date,
   exceptSkillId?: string,
 ) {
+  const learnerId = learner.id;
   const targets = content.skills.filter((s) => s.kind === "target" && s.id !== exceptSkillId);
   const status = await laterRecheckStatus(
     db,
@@ -497,34 +564,87 @@ async function mixInLaterRecheck(
     targets.map((s) => s.id),
     now,
   );
-  const due = status.filter((x) => x.due).sort((a, b) => +a.learntAt - +b.learntAt);
+  const due = askNow(status, now);
   if (due.length === 0) return;
   const open = await db.practiceSession.findMany({
     where: { learnerProfileId: learnerId, topicId: content.topicId, completedAt: null },
-    select: { plan: true },
+    select: { kind: true, skillId: true, plan: true },
   });
-  const waiting = new Set(
-    open.flatMap((o) =>
-      (readPlan(o.plan).items ?? []).filter((i) => i.laterRecheck).map((i) => i.skillId),
+  const later = open.flatMap((o) =>
+    (readPlan(o.plan).items ?? []).flatMap((i) =>
+      i.laterRecheck ? [{ ...o, asks: i.skillId }] : [],
     ),
   );
-  const pickSkill = due.find((d) => !waiting.has(d.skillId));
-  if (!pickSkill) return;
-  const skill = targets.find((s) => s.id === pickSkill.skillId)!;
-  const count = await answeredCounts(db, learnerId, [skill.id]);
-  const { items: forms } = await freshRecheckForms(
-    db,
-    learnerId,
-    skill,
-    count,
-    rng,
-    now,
-    RULES.retention.questions,
+  // "Practise on my own" is carried on only through the child's plan. Once the plan has no such step
+  // left for that skill, its later check is asked elsewhere. (Loaded here: report.ts reads this file.)
+  const practice = later.some((o) => o.kind === "independent")
+    ? await import("./report").then((r) =>
+        r.topicDiagnosis(db, learner, content.topicId, { allowDraftContent, now }),
+      )
+    : null;
+  const offered = new Set(
+    practice?.plans
+      .filter((p) => p.steps.some((s) => s.kind === "independent" && s.status !== "done"))
+      .map((p) => p.skillId),
   );
-  for (let i = 0; i < RULES.retention.questions; i++) {
-    const item = makeItem(skill, forms[i % forms.length], rng, m, false, true);
-    items.splice(randomInt(rng, 1, items.length), 0, item);
+  const waiting = new Set(
+    later
+      .filter((o) => o.kind !== "independent" || offered.has(o.skillId ?? ""))
+      .map((o) => o.asks),
+  );
+  // Only questions that are new to this child (the Brain's own "seen before"): one met before says
+  // nothing about remembering. Those waiting in open work, and in this one, count as met.
+  const brain = await import("@/learning/fractions-brain");
+  const keyOf = ({ generatorKey, q }: PlanItem) =>
+    brain.questionKey({
+      ...{ generatorKey, prompt: q.prompt, correctAnswer: q.answer },
+      choices: q.type === "multiple_choice" ? q.choices : null,
+    });
+  const met = brain.questionsSeen(await brain.loadTopicHistory(db, learnerId, content.topicId));
+  for (const i of [...open.flatMap((o) => readPlan(o.plan).items ?? []), ...items])
+    if (i.q) met.add(keyOf(i));
+  for (const { skillId } of due.filter((d) => !waiting.has(d.skillId))) {
+    const skill = targets.find((s) => s.id === skillId)!;
+    const count = await answeredCounts(db, learnerId, [skill.id]);
+    const { items: forms } = await freshRecheckForms(
+      db,
+      learnerId,
+      skill,
+      count,
+      rng,
+      now,
+      RULES.retention.questions,
+    );
+    const mixed = [...items];
+    const seen = new Set(met);
+    for (let i = 0; i < RULES.retention.questions; i++) {
+      const item = newQuestion(skill, forms, i, rng, m, (x) => !seen.has(keyOf(x)));
+      if (!item) break;
+      seen.add(keyOf(item));
+      mixed.splice(randomInt(rng, 1, mixed.length), 0, item);
+    }
+    // Too few new ones left: none is asked, and the later check stays open. Never called learnt.
+    if (mixed.length - items.length < RULES.retention.questions) continue;
+    items.splice(0, items.length, ...mixed);
+    return;
   }
+}
+
+/** A new question in the `turn`th form, else in another one; null: none was found. */
+function newQuestion(
+  skill: SkillRow,
+  forms: ItemRow[],
+  turn: number,
+  rng: Rng,
+  m: Messages,
+  isNew: (made: PlanItem) => boolean,
+): PlanItem | null {
+  for (let f = 0; f < forms.length; f++)
+    for (let tries = 0; tries < 30; tries++) {
+      const made = makeItem(skill, forms[(turn + f) % forms.length], rng, m, false, true);
+      if (isNew(made)) return made;
+    }
+  return null;
 }
 
 /** Is there a check-up to carry on, or was one finished today (South African time)? */
@@ -603,7 +723,17 @@ export async function startSkillSession(
   }
   // The re-check about a week later rides along with practising on my own.
   if (kind === "independent") {
-    await mixInLaterRecheck(db, learner.id, content, items, rng, m, now, skill.id);
+    await mixInLaterRecheck(
+      db,
+      learner,
+      content,
+      opts.allowDraftContent,
+      items,
+      rng,
+      m,
+      now,
+      skill.id,
+    );
   }
   const plan: DxPlan = {
     items,

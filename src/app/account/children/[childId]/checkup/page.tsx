@@ -24,7 +24,7 @@ import { requireParent } from "@/lib/session";
 
 import { Rows, RowLink } from "../progress/ProgressParts";
 import { progressWords } from "../progress/progress-words";
-import { CalmCheckup } from "./CalmCheckup";
+import { CalmCheckup, practiceStartsEarlier } from "./CalmCheckup";
 
 export const generateMetadata = () => parentTitle((w) => w.titles.checkup);
 
@@ -41,11 +41,13 @@ type ReportSkill = TopicDiagnosis["skills"][number];
 /** One skill of the check-up report. */
 function SkillItem({
   s,
+  plans,
   nickname,
   grade,
   t,
 }: {
   s: ReportSkill;
+  plans: TopicDiagnosis["plans"];
   nickname: string;
   grade: number;
   t: CheckupWords;
@@ -67,7 +69,7 @@ function SkillItem({
           {t.change(t.changeWord[s.change.word], s.change.before, s.change.after)}
         </p>
       )}
-      {s.earlier?.verdict === "starts_earlier" && (
+      {s.earlier?.verdict === "starts_earlier" && practiceStartsEarlier(s, plans) && (
         <p className="mt-1 text-sm">{t.startsEarlier(nickname, s.earlier.names)}</p>
       )}
       {s.earlier?.verdict === "earlier_fine" && (
@@ -145,7 +147,7 @@ function Topic({
       {checked.length > 0 && (
         <ul className="flex flex-col gap-2" data-testid="skills">
           {checked.map((s) => (
-            <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} t={t} />
+            <SkillItem key={s.id} s={s} plans={plans} nickname={nickname} grade={grade} t={t} />
           ))}
         </ul>
       )}
@@ -157,7 +159,7 @@ function Topic({
           </summary>
           <ul className="flex flex-col gap-2" data-testid="skills-unchecked">
             {unchecked.map((s) => (
-              <SkillItem key={s.id} s={s} nickname={nickname} grade={grade} t={t} />
+              <SkillItem key={s.id} s={s} plans={plans} nickname={nickname} grade={grade} t={t} />
             ))}
           </ul>
         </details>

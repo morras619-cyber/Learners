@@ -408,23 +408,29 @@ describe("a question of the test had a mistake, found later (#117, WP01, E05)", 
       })
     ).find((x) => Object.keys((x.content as { mixUpText?: object }).mixUpText ?? {}).length > 0)!;
     const code = Object.keys((q.content as { mixUpText: object }).mixUpText)[0];
-    const session = await db.practiceSession.create({
-      data: { learnerProfileId: f.child.id, topicId: q.objective.topicId, plan: {} },
-    });
-    await db.attempt.createMany({
-      data: [0, 1, 2].map((i) => ({
-        practiceSessionId: session.id,
-        learnerProfileId: f.child.id,
-        objectiveId: q.objectiveId,
-        questionId: q.id,
-        questionIndex: i,
-        shown: { prompt: `P${i}` },
-        answerGiven: "b",
-        isCorrect: false,
-        misconceptionCode: code,
-        answeredAt: ago(1, i),
-      })),
-    });
+    // Once in each of two rounds, with the help on record: only then did it really come back.
+    for (const day of [3, 1]) {
+      const session = await db.practiceSession.create({
+        data: {
+          ...{ learnerProfileId: f.child.id, topicId: q.objective.topicId },
+          ...{ startedAt: ago(day), completedAt: ago(day), plan: { allowDraft: true } },
+        },
+      });
+      await db.attempt.create({
+        data: {
+          practiceSessionId: session.id,
+          learnerProfileId: f.child.id,
+          objectiveId: q.objectiveId,
+          questionId: q.id,
+          questionIndex: 0,
+          shown: { prompt: `P${day}` },
+          answerGiven: "b",
+          isCorrect: false,
+          misconceptionCode: code,
+          answeredAt: ago(day),
+        },
+      });
+    }
     const { id, title } = q.objective.topic;
     const warns = async () =>
       (await helpTonight(db, f.child, { id, title }, "NST", opts)).watchOut?.kind === "own";
@@ -432,7 +438,7 @@ describe("a question of the test had a mistake, found later (#117, WP01, E05)", 
     for (const key of [LABEL, MARKING]) {
       const questionId = await questionAs(key, q.objectiveId);
       await db.attempt.updateMany({
-        where: { practiceSessionId: session.id },
+        where: { learnerProfileId: f.child.id },
         data: { questionId },
       });
       expect(await warns()).toBe(false);
