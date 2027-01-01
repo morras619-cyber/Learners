@@ -286,8 +286,7 @@ export function Question({
                   selected={keys.includes(option.key)}
                   disabled={
                     busy ||
-                    (help?.step === "again" &&
-                      (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
+                    (help?.step === "again" && !!help.ruledOut?.includes(option.key))
                   }
                   onPress={() => select(option.key)}
                 />
@@ -301,8 +300,7 @@ export function Question({
                   selected={keys.includes(option.key)}
                   disabled={
                     busy ||
-                    (help?.step === "again" &&
-                      (help.ruledOut?.includes(option.key) || help.ruledOut?.includes(option.text)))
+                    (help?.step === "again" && !!help.ruledOut?.includes(option.key))
                   }
                   onPress={() => select(option.key)}
                 />
