@@ -22,8 +22,23 @@ export const RETIRED_FORMS: Readonly<Record<string, string>> = {
     'Finding the whole from a fraction of it ("3/4 of a number is 15"): not in any Grade 4-6 document (CAPS pp.226-227, 292; 2023-24 ATP Grade 6, p.2; 2026 ATP Grade 5, p.3).',
 };
 
+/**
+ * Grade 6 decimals forms no longer asked (DRAFT, 1 January 2027, #6), for another reason: they ask
+ * nothing wrong, but where the check-up drew them, a child who cannot compare decimals could be
+ * called strong or pass the check a week later. Their marking is unchanged and every answer given
+ * to them stays as it is. The generators stay too (generators-d.ts).
+ */
+export const RETIRED_DECIMALS: Readonly<Record<string, string>> = {
+  "dec-compare-pair":
+    'With two numbers and no "the same", it cannot show a child who thinks 0,50 is more than 0,5. The check-up draws one form per category at random, so one such form leaves the whole category blind. Replaced by dec-compare-signs; pairs stay in dec-compare-story.',
+  "dec-grid-decimal":
+    "Place value only (a second one beside dec-digit-value): nothing is compared, and two of them were enough to pass the 2 of 3 of the check a week later.",
+  "dec-between":
+    "Does not show a child who always picks the smaller number, or who thinks 0,50 is more than 0,5. Replaced by dec-who-is-right.",
+};
+
 export function isRetiredForm(form: string): boolean {
-  return form in RETIRED_FORMS;
+  return form in RETIRED_FORMS || form in RETIRED_DECIMALS;
 }
 
 /**

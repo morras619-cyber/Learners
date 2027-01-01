@@ -108,7 +108,7 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
       include: { items: true, lessons: true, objectives: { include: { objective: true } } },
     });
     expect(skill.status).toBe("draft");
-    expect(skill.items.length).toBe(7);
+    expect(skill.items.length).toBe(8);
     expect(skill.items.every((i) => i.status === "draft")).toBe(true);
     expect(skill.lessons.map((l) => `${l.language}${l.explanation}`).sort()).toEqual([
       "af1",
@@ -131,7 +131,7 @@ describe("D2: Grade 6 decimals skill-gap journeys", () => {
     const j = await startJourney(db, learner.id, SKILL, null, NOW);
     expect(j).toMatchObject({
       packKey: "grade6-decimals",
-      poolVersion: "d2-pool-1",
+      poolVersion: "d2-pool-2",
       basis: "skill_gap",
       mixUp: null,
       rulesVersion: "v4.4",

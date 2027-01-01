@@ -5,7 +5,7 @@
     "key": "grade6-decimals",
     "label": "Grade 6 decimal fractions, skill gaps only (DRAFT skills, for teacher review)",
     "grades": [6],
-    "poolVersion": "d2-pool-1"
+    "poolVersion": "d2-pool-2"
   },
   "curriculumVersion": "2026 ATP",
   "topicCode": "G6-T2-06",
@@ -66,12 +66,12 @@
   ],
   "forms": [
     {
-      "id": "dec-compare-pair",
+      "id": "dec-compare-signs",
       "skill": "DEC6-COMPARE",
       "category": "conceptual",
       "objectiveCode": "G6-T2-06-02",
       "use": "practice",
-      "generator": "dec-compare-pair",
+      "generator": "dec-compare-signs",
       "params": {
         "maxWhole": 5
       }
@@ -106,17 +106,24 @@
       "use": "practice",
       "generator": "dec-compare-story",
       "params": {
-        "maxWhole": 5
+        "maxWhole": 5,
+        "pairs": {
+          "sameTenths": 0.3,
+          "zeroAtEnd": 0.2,
+          "longerSmaller": 0.7
+        }
       }
     },
     {
-      "id": "dec-grid-decimal",
+      "id": "dec-same-story",
       "skill": "DEC6-COMPARE",
-      "category": "conceptual",
-      "objectiveCode": "G6-T2-06-03",
-      "use": "recheck",
-      "generator": "dec-grid-decimal",
-      "params": {}
+      "category": "application",
+      "objectiveCode": "G6-T2-06-06",
+      "use": "practice",
+      "generator": "dec-same-story",
+      "params": {
+        "maxWhole": 3
+      }
     },
     {
       "id": "dec-digit-value",
@@ -128,14 +135,25 @@
       "params": {}
     },
     {
-      "id": "dec-between",
+      "id": "dec-who-is-right",
       "skill": "DEC6-COMPARE",
       "category": "conceptual",
       "objectiveCode": "G6-T2-06-02",
       "use": "recheck",
-      "generator": "dec-between",
+      "generator": "dec-who-is-right",
       "params": {
         "maxWhole": 5
+      }
+    },
+    {
+      "id": "dec-exact-story",
+      "skill": "DEC6-COMPARE",
+      "category": "application",
+      "objectiveCode": "G6-T2-06-06",
+      "use": "recheck",
+      "generator": "dec-exact-story",
+      "params": {
+        "maxWhole": 3
       }
     },
     {
@@ -486,5 +504,16 @@
       ]
     }
   ],
-  "teacherReview": []
+  "teacherReview": [
+    "What changed on 1 January 2027 (#6), and why. In simulation the check-up called made-up children strong who could not compare decimals, and they passed the check a week later. So 'Which is bigger?' with two numbers, the shaded grid and 'Which number is between?' are no longer asked, and four kinds were added: dec-compare-signs, dec-same-story (check-ups and practice), dec-who-is-right, dec-exact-story (later checks only). Basis: 2023/24 ATP Grade 6 p.2, 'Compare and order decimal fractions to at least two decimal places' and 'Solve problems in context involving decimal fractions' (the same words in CAPS IP 2011 p.252). Simulated children only: is this right for real children?",
+    "All four new kinds put 0,5, 0,50 and a number like 0,52 side by side. Neither the ATP nor CAPS says in words that a zero at the end changes nothing; they ask for comparing, ordering and place value to two places, and lesson B teaches 0,5 = 0,50. Is it fair to ask this every time in Grade 6?",
+    "dec-compare-signs: '0,5 = 0,50 < 0,52' has two signs in one row. CAPS p.216 uses 'Fill in <, = or >' between two whole numbers, not three numbers in a row. Clear to a Grade 6 child, or should each pair stand alone?",
+    "Wrong choices are meant to be ones a child may find likely: digits after the comma read as a whole number (or a zero at the end adds something); only the tenths looked at; the comparison the wrong way round. Are these the mistakes you see? The app draws no conclusion from which one is tapped.",
+    "In the later check two of the three questions need the same two ideas (a zero at the end, and the same tenths). A child with one of them missing gets 1 of 3 and is taught again, even if it compares 0,5 and 0,25 well. Is that fair, or too strict?",
+    "'Which is bigger: 0,5 or 0,25?' is a gentle first question and is now only asked inside a story (dec-compare-story). Is practice too steep without it?",
+    "dec-compare-story pairs: 30% the same tenths (1,4 and 1,42), 20% a zero at the end (1,50 and 1,6), and the longer number is bigger about half the time. Sensible shares?",
+    "dec-who-is-right: names and two claims must be read and both judged. Too much reading for a check on decimals? Right labels: 'Both of them', 'Only Thandi', 'Neither of them'.",
+    "dec-same-story: long jumps of 1 to 3 metres. dec-exact-story: a plank of exactly 1,5 m and two to choose from; 1,52 m is called 'too long' although a carpenter could cut it, and 1,52 kg of flour 'too much'. Clear enough?",
+    "First-language Afrikaans reader: 'verspring', 'net so ver soos', 'Net so ver: Sipho. Verder: niemand.', 'net reg' and 'net genoeg' (just right, exactly enough), 'te lank', 'te veel', 'Albei van hulle', 'Net Thandi' (only Thandi) beside 'net so ver' (just as far), 'Nie een van hulle nie', 'Watter een is reg?', 'Wat is reg?', ''n Rak het 'n plank van presies 1,5 m nodig.' Natural for Grade 6?"
+  ]
 }

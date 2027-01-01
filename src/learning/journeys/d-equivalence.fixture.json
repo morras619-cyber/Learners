@@ -44,5 +44,20 @@
       "journeys": 120,
       "decisions": 424
     }
+  },
+  "D2-pool-2": {
+    "file": "f7e4f1cf7c0bb2cd78a7e139a2bab14510c3d9ca4565ea643c02ca0773e4aa7b",
+    "lessons": "c5a02979805af52148090c6c3ec3ad2a18b39744fc0c42d5a6bb20e311bac236",
+    "questions": "4c061c83b751e9f74d01c5680113babed9f6cd6a7ba3e9bfe09ebbaab6b007f2",
+    "pack": "dd57575f40a5e7ef02d6d18eaf7248dba1aff8bd69807d8a21eaacc3da21a3c8",
+    "chosen": "b36e19497063912d28619758f8860fb6c7f614bd9a06911b4c58f5d7617e1b90",
+    "journeys": "acc73c4ba8d76d99e1d1ac5ba7c37c7ec74f630522e31998a8f375ee39677486",
+    "counts": {
+      "skills": 2,
+      "items": 13,
+      "lessonRows": 6,
+      "journeys": 120,
+      "decisions": 424
+    }
   }
 }

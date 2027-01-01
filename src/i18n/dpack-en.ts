@@ -8,6 +8,10 @@
  * "3/10". The wording is ours, short and plain for 11 to 12 year olds; a teacher should review it.
  */
 type S = string;
+/** One decimal against another: less, the same or more. */
+export type Sign = "<" | "=" | ">";
+const LENGTH = { "<": "too short", "=": "just right", ">": "too long" };
+const AMOUNT = { "<": "too little", "=": "exactly enough", ">": "too much" };
 /** "1 ten", "2 tens"; "1 one", "3 ones" (review N1: never "1 tens"). */
 const tens = (t: S) => `${t} ${t === "1" ? "ten" : "tens"}`;
 const ones = (o: S) => `${o} ${o === "1" ? "one" : "ones"}`;
@@ -28,11 +32,35 @@ export const dpackEn = {
       `${p}'s bottle holds ${a} litres of water. ${q}'s bottle holds ${b} litres. Whose bottle holds more?`,
     tenthsToHundredths: (t: S) => `How many hundredths are the same as ${t} tenths?`,
     hundredthsToTenths: (h: S) => `How many tenths are the same as ${h} hundredths?`,
+    whichSigns: "Which one is right?",
+    saysSame: (a: S, b: S) => `${a} is the same as ${b}.`,
+    saysBigger: (a: S, b: S) => `${a} is bigger than ${b}.`,
+    whoIsRight: (p: S, a: S, q: S, b: S) => `${p} says: "${a}"\n${q} says: "${b}"\nWho is right?`,
+    both: "Both of them",
+    only: (p: S) => `Only ${p}`,
+    neither: "Neither of them",
+    jumps: (p: S, a: S, q: S, b: S, r: S, c: S) =>
+      `Long jump: ${p} jumps ${a} m, ${q} jumps ${b} m and ${r} jumps ${c} m. Who jumps the same distance as ${p}, and who jumps further?`,
+    sameAndFurther: (same: S, further: S) => `The same: ${same}. Further: ${further}.`,
+    and: " and ",
+    nobody: "nobody",
+    /** An exact amount: "<" is too little, "=" just right, ">" too much. */
+    plank: {
+      ask: (need: S, a: S, b: S) =>
+        `A shelf needs a plank of exactly ${need} m. Plank A is ${a} m long. Plank B is ${b} m long. Which is right?`,
+      choice: (a: Sign, b: Sign) => `Plank A is ${LENGTH[a]}. Plank B is ${LENGTH[b]}.`,
+    },
+    flour: {
+      ask: (need: S, a: S, b: S) =>
+        `A baker needs exactly ${need} kg of flour. Bag A has ${a} kg. Bag B has ${b} kg. Which is right?`,
+      choice: (a: Sign, b: Sign) => `Bag A has ${AMOUNT[a]}. Bag B has ${AMOUNT[b]}.`,
+    },
     fractionShaded: "The whole grid is 1. What fraction of the grid is shaded?",
   },
   hint: {
     compare:
       "If the ones are the same, write both numbers with two decimal places. Then compare the hundredths.",
+    compareAll: "Write all the numbers with two decimal places. Then compare the hundredths.",
     hundredths: "Each tenth is 10 hundredths.",
     shaded: "Count the shaded columns (tenths), then the single squares (hundredths).",
     digit: "Look at the place of the digit: ones, tenths or hundredths.",
@@ -50,6 +78,12 @@ export const dpackEn = {
     between: (a: S, lo: S, hi: S) => `${a} is more than ${lo} and less than ${hi}.`,
     story: (a2: S, b2: S, who: S) =>
       `Write both with two decimal places: ${a2} and ${b2}. ${who}'s is more.`,
+    signs: (list2: S, right: S) =>
+      `Write them all with two decimal places: ${list2}. So ${right} is right.`,
+    whoIsRight: (a: S, a0: S, more: S, less: S, who: S) =>
+      `Write them with two decimal places. ${a} is ${a0}, so ${a} and ${a0} are the same. ${more} is more than ${less}. Right: ${who}.`,
+    threeStory: (list2: S, right: S) =>
+      `Write them all with two decimal places: ${list2}. ${right}`,
     tenths: (t: S, h: S) => `Each tenth is 10 hundredths, so ${t} tenths are ${h} hundredths.`,
     hundredthsToTenths: (h: S, t: S) =>
       `10 hundredths make 1 tenth, so ${h} hundredths are ${t} tenths.`,

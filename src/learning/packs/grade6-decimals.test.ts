@@ -121,7 +121,11 @@ describe("the D2 skill-gap pack", () => {
     const k = p.gapKinds(SKILL);
     const forms = new Set([...k.kinds, ...k.application].map((x) => x.form));
     expect(forms.size).toBeGreaterThanOrEqual(ENGINE_RULES.verify.minForms);
-    expect(k.application.map((x) => x.form)).toEqual(["dec-compare-story"]);
+    expect(k.application.map((x) => x.form)).toEqual([
+      "dec-compare-story",
+      "dec-same-story",
+      "dec-exact-story",
+    ]);
     expect(k.kinds.length).toBeGreaterThanOrEqual(2);
   });
 
@@ -132,10 +136,10 @@ describe("the D2 skill-gap pack", () => {
   });
 
   it('tags no transfer kind yet, so the transfer check is "not available yet"', () => {
-    // "Which number is between" is not unfamiliar: the MIF3 number-line lesson teaches it.
+    // Two amounts beside an exact one is still comparing two decimals: nothing new enough to tag.
     expect(DECIMALS_TRANSFER_TAGS).toEqual({});
     expect(p.transferKinds(SKILL, null).kinds).toEqual([]);
-    expect(p.gapKinds(SKILL).kinds.map((k) => k.form)).toContain("dec-between");
+    expect(p.gapKinds(SKILL).kinds.map((k) => k.form)).toContain("dec-who-is-right");
     // The engine gets no transfer forms: it records "transfer_not_available", never "shown".
     const row = {
       packKey: p.key,
