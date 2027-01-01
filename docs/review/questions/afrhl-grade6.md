@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade6.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-256 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+264 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33a: Afrikaans Huistaal Grade 6, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -2230,6 +2230,33 @@ The gap is shown as `___`.
 | Mix-up if b: AFFIX_MIXED               | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self.                                                      |
 | Mix-up if c: COMPOUND_DERIVATIVE_MIXED | Verwar 'n samestelling (twee woorde saam, bv. voetbal) en 'n afleiding ('n woord met 'n voor- of agtervoegsel, bv. vriendskap).                            |
 
+### AFRHL-G6-T2-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Question                 | Wat is die stamwoord van 'werkloosheid'?                                                              |
+| Option a                 | werkloos                                                                                              |
+| Option b ✔               | werk                                                                                                  |
+| Option c                 | loosheid                                                                                              |
+| Option d                 | heid                                                                                                  |
+| Answer                   | werk                                                                                                  |
+| Hint                     | Haal die stukkies agter een vir een af.                                                               |
+| Why (after answering)    | Haal '-heid' af: werkloos. Haal '-loos' af: werk. 'Werk' kan nie verder gesny word nie.               |
+| Mix-up if a: AFFIX_MIXED | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self. |
+
+### AFRHL-G6-T2-04-01-Q10: Choose one
+
+|                       | Afrikaans                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| Question              | Watter agtervoegsel maak van 'eet' 'n woord wat 'kan geëet word' beteken?            |
+| Option a              | -loos                                                                                |
+| Option b              | -skap                                                                                |
+| Option c ✔            | -baar                                                                                |
+| Option d              | -heid                                                                                |
+| Answer                | -baar                                                                                |
+| Hint                  | Dink aan 'n ander woord wat 'kan gedoen word' beteken.                               |
+| Why (after answering) | 'Eetbaar' beteken dit kan geëet word, net soos 'wasbaar' beteken dit kan gewas word. |
+
 ## AFRHL-G6-T2-04-02
 
 ### AFRHL-G6-T2-04-02-Q1: Choose one
@@ -2476,6 +2503,46 @@ The gap is shown as `___`.
 | Answer                | skoonheid – skoon; herskilder – skilder; onveilig – veilig; bakker – bak                                                               |
 | Hint                  | Haal die voorvoegsels en agtervoegsels af. Wat bly oor?                                                                                |
 | Why (after answering) | Skoon + -heid, her- + skilder, on- + veilig en bak + -er (die k verdubbel om die a kort te hou): die stamwoord is die deel wat oorbly. |
+
+### AFRHL-G6-T2-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Question                 | Wat is die stamwoord van 'onleesbaar'?                                                                |
+| Option a                 | leesbaar                                                                                              |
+| Option b                 | onlees                                                                                                |
+| Option c                 | baar                                                                                                  |
+| Option d ✔               | lees                                                                                                  |
+| Answer                   | lees                                                                                                  |
+| Hint                     | Haal eers af wat voor aangelas is, en dan wat agter aangelas is.                                      |
+| Why (after answering)    | Sonder 'on-' bly 'leesbaar' oor, en sonder '-baar' bly 'lees' oor. 'Lees' is die stamwoord.           |
+| Mix-up if a: AFFIX_MIXED | Verwar 'n voorvoegsel (voor die stamwoord), 'n agtervoegsel (ná die stamwoord) en die stamwoord self. |
+
+### AFRHL-G6-T2-04-03-Q10: Choose one
+
+|                       | Afrikaans                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Watter voorvoegsel maak van 'orde' 'n woord wat 'geen orde' beteken?                    |
+| Option a ✔            | wan-                                                                                    |
+| Option b              | her-                                                                                    |
+| Option c              | mede-                                                                                   |
+| Option d              | ge-                                                                                     |
+| Answer                | wan-                                                                                    |
+| Hint                  | Sê elke voorvoegsel saam met 'orde'. Watter woord ken jy vir 'n deurmekaar plek?        |
+| Why (after answering) | 'Wanorde' beteken dat daar geen orde is nie, soos in 'n kamer waar alles deurmekaar lê. |
+
+### AFRHL-G6-T2-04-03-Q11: Choose one
+
+|                       | Afrikaans                                                                      |
+| --------------------- | ------------------------------------------------------------------------------ |
+| Question              | Watter agtervoegsel maak van 'draad' 'n woord wat 'sonder draad' beteken?      |
+| Option a              | -baar                                                                          |
+| Option b ✔            | -loos                                                                          |
+| Option c              | -agtig                                                                         |
+| Option d              | -heid                                                                          |
+| Answer                | -loos                                                                          |
+| Hint                  | Hoe noem ons 'n muis of 'n foon wat sonder 'n draad werk?                      |
+| Why (after answering) | 'Draadloos' beteken sonder draad. '-loos' beteken sonder, soos in 'kosteloos'. |
 
 ## AFRHL-G6-T2-04-04
 
@@ -3222,6 +3289,22 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRHL-G6-T3-04-01-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                          | 'Die wind het die tent omgewaai.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?    |
+| Option a                          | Die tent word deur die wind omgewaai.                                                                       |
+| Option b                          | Die wind is deur die tent omgewaai.                                                                         |
+| Option c ✔                        | Die tent is deur die wind omgewaai.                                                                         |
+| Option d                          | Die tent het die wind omgewaai.                                                                             |
+| Answer                            | Die tent is deur die wind omgewaai.                                                                         |
+| Hint                              | Wat is omgewaai? Begin daarmee, en hou die tyd verby.                                                       |
+| Why (after answering)             | Die tent is omgewaai, dus staan dit eerste. 'Het omgewaai' is verby, daarom kom 'is' en nie 'word' nie.     |
+| Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+
 ## AFRHL-G6-T3-04-02
 
 ### AFRHL-G6-T3-04-02-Q1: Choose one
@@ -3581,6 +3664,22 @@ The gap is shown as `___`.
 | Why (after answering)                 | Waar: in albei sinne bak Ouma die koek. Die lydende vorm verander net die woordorde en die klem, nie die betekenis nie. |
 | Mix-up if false: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                  |
 
+### AFRHL-G6-T3-04-04-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Question                          | 'Die bus word elke Vrydag deur meneer Jacobs skoongemaak.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
+| Option a ✔                        | Meneer Jacobs maak die bus elke Vrydag skoon.                                                                                        |
+| Option b                          | Meneer Jacobs het die bus elke Vrydag skoongemaak.                                                                                   |
+| Option c                          | Die bus maak meneer Jacobs elke Vrydag skoon.                                                                                        |
+| Option d                          | Meneer Jacobs word elke Vrydag deur die bus skoongemaak.                                                                             |
+| Answer                            | Meneer Jacobs maak die bus elke Vrydag skoon.                                                                                        |
+| Hint                              | Wie staan ná 'deur'? Begin met hom. Is dit nou of verby?                                                                             |
+| Why (after answering)             | Meneer Jacobs doen die werk, dus staan hy eerste. 'Word skoongemaak' is teenwoordige tyd: hy maak die bus skoon.                     |
+| Mix-up if b: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                          |
+| Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                               |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                               |
+
 ## AFRHL-G6-T3-04-05
 
 ### AFRHL-G6-T3-04-05-Q1: Word bank
@@ -3708,6 +3807,22 @@ The gap is shown as `___`.
 | Answer                | Gister, hard                                                                                                                |
 | Hint                  | Watter woorde sê wanneer en hoe die span geoefen het?                                                                       |
 | Why (after answering) | Gister (wanneer: tyd) en hard (hoe: wyse) is bywoorde. Span en veld is selfstandige naamwoorde, en geoefen is 'n werkwoord. |
+
+### AFRHL-G6-T3-04-05-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                          |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Question                          | 'Die bal is deur die doelwagter gekeer.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd? |
+| Option a                          | Die bal het die doelwagter gekeer.                                                                                 |
+| Option b                          | Die doelwagter keer die bal.                                                                                       |
+| Option c ✔                        | Die doelwagter het die bal gekeer.                                                                                 |
+| Option d                          | Die doelwagter is deur die bal gekeer.                                                                             |
+| Answer                            | Die doelwagter het die bal gekeer.                                                                                 |
+| Hint                              | Wie staan ná 'deur'? Begin daar. Is dit nou of verby?                                                              |
+| Why (after answering)             | Die doelwagter het gekeer en staan dus eerste. 'Is gekeer' is verby: 'het' ... 'gekeer'.                           |
+| Mix-up if a: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').             |
+| Mix-up if b: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).        |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').             |
 
 ## AFRHL-G6-T4-02-01
 

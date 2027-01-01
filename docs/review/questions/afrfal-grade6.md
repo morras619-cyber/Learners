@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade6.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+280 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33e: Afrikaans Eerste Addisionele Taal Grade 6, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -540,6 +540,33 @@ Written for this app, not copied from a book.
 > hy fluit vir die koeie: toe-toet!\
 > Dan sug hy en staan by die stasie stil:\
 > die reis was lank, maar goed.
+
+### Passage t2-viool
+
+**Betyds**
+
+> Lwandle speel al twee jaar viool. Toe sy van die musiekkompetisie in die stadsaal hoor, het sy elke middag in die motorhuis geoefen.
+>
+> Op die groot dag het sy en haar oom vroeg by die bushalte gestaan. Hulle het gewag en gewag. Om nege-uur het 'n man op 'n fiets verbygery. "Die bus staan stukkend by die brug!" het hy geroep.
+>
+> Lwandle het op haar horlosie gekyk. Die kompetisie sou om tienuur begin. Haar hande het begin bewe.
+>
+> "Ons loop," het haar oom gesê. Hy het die vioolkas oor sy skouer gehang. Hulle het so vinnig gestap dat hulle nie eers kon praat nie.
+>
+> Vyf minute voor tien het hulle by die stadsaal ingestorm.
+
+### Passage t2-mis
+
+**Die weer: Vrydag 21 Junie**
+
+> Harrismith: dik mis tot 10:00, -1 tot 13 °C\
+> Pietermaritzburg: dik mis in die oggend, 6 tot 19 °C\
+> Durban: sonnig, 14 tot 24 °C\
+> Kimberley: sonnig en droog, -3 tot 17 °C
+>
+> Die lughawe by Pietermaritzburg maak Vrydag eers om 11:00 oop. Vlieëniers moet die aanloopbaan goed kan sien.
+>
+> In Kimberley word dit snags so koud dat daar ys in die pype kan kom. Baie mense draai ou komberse om hul krane.
 
 ## AFRFAL-G6-T1-02-01
 
@@ -1423,6 +1450,38 @@ The gap is shown as `___`.
 | Hint                  | Watter woorde sê hoe iets is?                                                                                                                        |
 | Why (after answering) | Moeë beskryf die perd, koel die water en ou die dam: dit is byvoeglike naamwoorde. Perd en dam is selfstandige naamwoorde, en drink is 'n werkwoord. |
 
+### AFRFAL-G6-T1-04-02-Q9: Choose one
+
+|                                   | Afrikaans                                                                                 |
+| --------------------------------- | ----------------------------------------------------------------------------------------- |
+| Question                          | 'Ons eet nou warm sop.' Watter woord is die selfstandige naamwoord?                       |
+| Option a                          | eet                                                                                       |
+| Option b ✔                        | sop                                                                                       |
+| Option c                          | nou                                                                                       |
+| Option d                          | warm                                                                                      |
+| Answer                            | sop                                                                                       |
+| Hint                              | Watter woord noem 'n ding?                                                                |
+| Why (after answering)             | 'Sop' noem 'n ding. 'Eet' sê wat ons doen, 'nou' sê wanneer, en 'warm' sê hoe die sop is. |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).  |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).  |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).  |
+
+### AFRFAL-G6-T1-04-02-Q10: Choose one
+
+|                                   | Afrikaans                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| Question                          | 'Die nat hond blaf hard.' Watter woord is die byvoeglike naamwoord?                      |
+| Option a                          | hard                                                                                     |
+| Option b                          | blaf                                                                                     |
+| Option c                          | hond                                                                                     |
+| Option d ✔                        | nat                                                                                      |
+| Answer                            | nat                                                                                      |
+| Hint                              | Soek die hond. Watter woord sê watter soort hond dit is?                                 |
+| Why (after answering)             | Watter soort hond? 'n Nat hond. 'Hard' sê hoe die hond blaf, dus is dit 'n bywoord.      |
+| Mix-up if a: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if b: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+
 ## AFRFAL-G6-T1-04-03
 
 ### AFRFAL-G6-T1-04-03-Q1: Match
@@ -1655,6 +1714,22 @@ The gap is shown as `___`.
 | Answer                | slim – skrander; kwaad – boos; geskenk – present                                                   |
 | Hint                  | Watter twee woorde kan in 'n sin met mekaar omgeruil word sonder dat die betekenis verander?       |
 | Why (after answering) | Slim en skrander, kwaad en boos, geskenk en present beteken omtrent dieselfde: hulle is sinonieme. |
+
+### AFRFAL-G6-T1-04-04-Q9: Choose one
+
+|                                   | Afrikaans                                                                                |
+| --------------------------------- | ---------------------------------------------------------------------------------------- |
+| Question                          | 'Ouma sit rustig binne.' Watter woord is 'n bywoord van plek?                            |
+| Option a ✔                        | binne                                                                                    |
+| Option b                          | rustig                                                                                   |
+| Option c                          | sit                                                                                      |
+| Option d                          | Ouma                                                                                     |
+| Answer                            | binne                                                                                    |
+| Hint                              | Vra: waar sit Ouma?                                                                      |
+| Why (after answering)             | Waar sit Ouma? Binne. 'Rustig' sê hoe sy sit, dus is dit 'n bywoord van wyse.            |
+| Mix-up if b: ADVERB_KIND_MIXED    | Verwar die soorte bywoorde: tyd (wanneer?), plek (waar?) en wyse (hoe?).                 |
+| Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
+| Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord). |
 
 ## AFRFAL-G6-T1-04-05
 
@@ -2023,6 +2098,73 @@ The gap is shown as `___`.
 | Why (after answering)         | Onwaar: haar ma het gesê hulle het nie nou geld nie, 'Miskien in Desember.' |
 | Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.   |
 
+### AFRFAL-G6-T2-02-02-Q9: Choose one
+
+|                           | Afrikaans                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t2-viool                                                                                                            |
+| Question                  | Waar het Lwandle elke middag geoefen?                                                                               |
+| Option a                  | in die stadsaal                                                                                                     |
+| Option b                  | by die bushalte                                                                                                     |
+| Option c                  | in die musiekklas                                                                                                   |
+| Option d ✔                | in die motorhuis                                                                                                    |
+| Answer                    | in die motorhuis                                                                                                    |
+| Hint                      | Soek die woord 'geoefen'. Lees daardie hele sin.                                                                    |
+| Why (after answering)     | Die eerste paragraaf sê sy het elke middag in die motorhuis geoefen. Die kompetisie was in die stadsaal.            |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal, plek of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal, plek of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                           |
+
+### AFRFAL-G6-T2-02-02-Q10: Choose one
+
+|                           | Afrikaans                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t2-viool                                                                                                            |
+| Question                  | Wie het geroep dat die bus stukkend is?                                                                             |
+| Option a                  | die busbestuurder                                                                                                   |
+| Option b ✔                | 'n man op 'n fiets                                                                                                  |
+| Option c                  | Lwandle se oom                                                                                                      |
+| Option d                  | iemand in die stadsaal                                                                                              |
+| Answer                    | 'n man op 'n fiets                                                                                                  |
+| Hint                      | Soek die woorde 'bus' en 'stukkend' naby mekaar.                                                                    |
+| Why (after answering)     | 'n Man op 'n fiets het verbygery en geroep dat die bus stukkend by die brug staan.                                  |
+| Mix-up if a: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                           |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal, plek of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if d: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                           |
+
+### AFRFAL-G6-T2-02-02-Q11: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Passage                  | t2-viool                                                                                                    |
+| Question                 | Hoekom het Lwandle se hande begin bewe?                                                                     |
+| Option a ✔               | Sy was bang dat sy laat sou wees.                                                                           |
+| Option b                 | Dit was baie koud by die bushalte.                                                                          |
+| Option c                 | Die vioolkas was te swaar vir haar.                                                                         |
+| Option d                 | Sy het haar viool by die huis vergeet.                                                                      |
+| Answer                   | Sy was bang dat sy laat sou wees.                                                                           |
+| Hint                     | Waarna het sy gekyk net voor haar hande begin bewe het?                                                     |
+| Why (after answering)    | Die bus was stukkend en sy het op haar horlosie gekyk. Sy was bang dat sy nie om tienuur daar sou wees nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                   |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                   |
+
+### AFRFAL-G6-T2-02-02-Q12: Choose one
+
+|                          | Afrikaans                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Passage                  | t2-viool                                                                                             |
+| Question                 | Hoekom het Lwandle en haar oom nie langs die pad gepraat nie?                                        |
+| Option a                 | Hulle was kwaad vir mekaar.                                                                          |
+| Option b                 | Hulle het na musiek geluister.                                                                       |
+| Option c ✔               | Hulle was te kort van asem.                                                                          |
+| Option d                 | Hulle het nie die pad geken nie.                                                                     |
+| Answer                   | Hulle was te kort van asem.                                                                          |
+| Hint                     | Hoe het hulle gestap?                                                                                |
+| Why (after answering)    | Hulle het so vinnig gestap dat hulle nie kon praat nie. As jy baie vinnig loop, is jy kort van asem. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                            |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                            |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                            |
+
 ## AFRFAL-G6-T2-02-03
 
 ### AFRFAL-G6-T2-02-03-Q1: Match
@@ -2266,6 +2408,53 @@ The gap is shown as `___`.
 | Mix-up if c: TEXT_FEATURE_MIXED | Verwar die kenmerke van 'n teks (bv. opskrif, groot letters, kleinskrif, denkborrel, spraakborrel, genommerde stappe) en wat elkeen doen. |
 | Mix-up if d: TEXT_FEATURE_MIXED | Verwar die kenmerke van 'n teks (bv. opskrif, groot letters, kleinskrif, denkborrel, spraakborrel, genommerde stappe) en wat elkeen doen. |
 
+### AFRFAL-G6-T2-02-04-Q9: Choose one
+
+|                           | Afrikaans                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t2-mis                                                                                                              |
+| Question                  | Hoe laat maak die lughawe Vrydag oop?                                                                               |
+| Option a                  | om 10:00                                                                                                            |
+| Option b                  | om 06:00                                                                                                            |
+| Option c ✔                | om 11:00                                                                                                            |
+| Option d                  | om 13:00                                                                                                            |
+| Answer                    | om 11:00                                                                                                            |
+| Hint                      | Soek die woord 'lughawe'. Daar is ook ander tye en getalle in die berig.                                            |
+| Why (after answering)     | Die berig sê die lughawe maak Vrydag eers om 11:00 oop. 10:00 is wanneer die mis by Harrismith verdwyn.             |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal, plek of ding), nie die een waarna die vraag vra nie. |
+
+### AFRFAL-G6-T2-02-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Passage                  | t2-mis                                                                                                |
+| Question                 | Hoekom maak die lughawe Vrydag so laat oop?                                                           |
+| Option a                 | Daar is ys op die aanloopbaan.                                                                        |
+| Option b ✔               | Die mis is te dik om goed te sien.                                                                    |
+| Option c                 | Die vlieëniers is nog almal in Durban.                                                                |
+| Option d                 | Te min mense wil Vrydag vlieg.                                                                        |
+| Answer                   | Die mis is te dik om goed te sien.                                                                    |
+| Hint                     | Hoe is die weer Vrydagoggend in Pietermaritzburg?                                                     |
+| Why (after answering)    | Daar is dik mis in die oggend. Vlieëniers moet die aanloopbaan kan sien, en in dik mis kan hulle nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                             |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                             |
+
+### AFRFAL-G6-T2-02-04-Q11: Choose one
+
+|                          | Afrikaans                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Passage                  | t2-mis                                                                                          |
+| Question                 | Hoekom draai mense in Kimberley komberse om hul krane?                                          |
+| Option a                 | Om die krane mooi te laat lyk                                                                   |
+| Option b                 | Om die krane teen die son te beskerm                                                            |
+| Option c                 | Om te keer dat kinders water in die tuin mors                                                   |
+| Option d ✔               | Om te keer dat die water in die pype vries                                                      |
+| Answer                   | Om te keer dat die water in die pype vries                                                      |
+| Hint                     | Hoe koud word dit snags in Kimberley? Wat gebeur dan met water?                                 |
+| Why (after answering)    | Dit word so koud dat daar ys in die pype kan kom. Die komberse hou die krane 'n bietjie warmer. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+
 ## AFRFAL-G6-T2-04-01
 
 ### AFRFAL-G6-T2-04-01-Q1: Word bank
@@ -2391,6 +2580,36 @@ The gap is shown as `___`.
 | Mix-up if b: FIRST_WORD_SUBJECT  | Neem aan dat die eerste woord van die sin altyd die onderwerp is, ook as die sin met 'n bywoord soos 'gister' begin.        |
 | Mix-up if c: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
 | Mix-up if d: SENTENCE_PART_MIXED | Verwar die onderwerp (wie die handeling doen), die gesegde (die werkwoord) en die voorwerp (waarop die handeling gerig is). |
+
+### AFRFAL-G6-T2-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                 | Wat is die stamwoord van 'ondrinkbaar'?                                                                                  |
+| Option a                 | drinkbaar                                                                                                                |
+| Option b                 | on                                                                                                                       |
+| Option c ✔               | drink                                                                                                                    |
+| Option d                 | baar                                                                                                                     |
+| Answer                   | drink                                                                                                                    |
+| Hint                     | Haal 'on-' voor af. Wat kan jy dan agter afhaal?                                                                         |
+| Why (after answering)    | Sonder 'on-' bly 'drinkbaar' oor. Sonder '-baar' bly 'drink' oor. 'Drink' is die stamwoord.                              |
+| Mix-up if a: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
+
+### AFRFAL-G6-T2-04-01-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                 | Watter agtervoegsel maak van 'naam' 'n woord wat 'sonder naam' beteken?                                                  |
+| Option a ✔               | -loos                                                                                                                    |
+| Option b                 | -heid                                                                                                                    |
+| Option c                 | -baar                                                                                                                    |
+| Option d                 | -er                                                                                                                      |
+| Answer                   | -loos                                                                                                                    |
+| Hint                     | Sê 'naam' saam met elke agtervoegsel. Watter woord is 'n regte woord?                                                    |
+| Why (after answering)    | 'Naamloos' beteken sonder naam. '-loos' beteken 'sonder'.                                                                |
+| Mix-up if b: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
+| Mix-up if c: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
+| Mix-up if d: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
 
 ## AFRFAL-G6-T2-04-02
 
@@ -2626,6 +2845,22 @@ The gap is shown as `___`.
 | Hint                         | Wat is die stamwoord, en wat beteken die woord?                                                                          |
 | Why (after answering)        | Waar: tuin + -ier = tuinier, iemand wat in 'n tuin werk. Die agtervoegsel -ier wys 'n persoon.                           |
 | Mix-up if false: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
+
+### AFRFAL-G6-T2-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                 | Watter agtervoegsel maak van 'help' 'n woord vir iemand wat help?                                                        |
+| Option a                 | -loos                                                                                                                    |
+| Option b ✔               | -er                                                                                                                      |
+| Option c                 | -baar                                                                                                                    |
+| Option d                 | -heid                                                                                                                    |
+| Answer                   | -er                                                                                                                      |
+| Hint                     | Dink aan 'bak' en 'bakker'. Wat het bygekom?                                                                             |
+| Why (after answering)    | 'n Helper is iemand wat help. Die '-er' wys dat dit 'n persoon is.                                                       |
+| Mix-up if a: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
+| Mix-up if c: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
+| Mix-up if d: AFFIX_MIXED | Verwar die stamwoord met die voorvoegsel of agtervoegsel, of kies 'n affiks met 'n ander betekenis as waarna gevra word. |
 
 ## AFRFAL-G6-T2-04-04
 
@@ -3373,6 +3608,22 @@ The gap is shown as `___`.
 | Why (after answering)                | Onwaar: die doener (die boer) kom eerste, en daar is geen 'is ... deur' nie. Lydend: Die skape is deur die boer getel. |
 | Mix-up if true: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').                 |
 
+### AFRFAL-G6-T3-04-01-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                          | 'Pa het die hek toegemaak.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?          |
+| Option a ✔                        | Die hek is deur Pa toegemaak.                                                                               |
+| Option b                          | Die hek word deur Pa toegemaak.                                                                             |
+| Option c                          | Pa is deur die hek toegemaak.                                                                               |
+| Option d                          | Die hek het Pa toegemaak.                                                                                   |
+| Answer                            | Die hek is deur Pa toegemaak.                                                                               |
+| Hint                              | Wat is toegemaak? Begin daarmee. Is dit verby? Dan kom 'is'.                                                |
+| Why (after answering)             | Die hek is toegemaak, dus staan dit eerste. 'Het toegemaak' is verby, daarom kom 'is'.                      |
+| Mix-up if b: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+
 ## AFRFAL-G6-T3-04-02
 
 ### AFRFAL-G6-T3-04-02-Q1: Spell it
@@ -3724,6 +3975,22 @@ The gap is shown as `___`.
 | Why (after answering)                 | Waar: die gras kom eerste, met 'word ... deur', en die tyd bly die teenwoordige tyd. Dit is die lydende vorm. |
 | Mix-up if false: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').        |
 
+### AFRFAL-G6-T3-04-04-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                          | 'Die kinders eet die piesangs.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?      |
+| Option a                          | Die piesangs is deur die kinders geëet.                                                                     |
+| Option b                          | Die piesangs eet die kinders.                                                                               |
+| Option c                          | Die kinders word deur die piesangs geëet.                                                                   |
+| Option d ✔                        | Die piesangs word deur die kinders geëet.                                                                   |
+| Answer                            | Die piesangs word deur die kinders geëet.                                                                   |
+| Hint                              | Wat word geëet? Begin daarmee. Gebeur dit nou? Dan kom 'word'.                                              |
+| Why (after answering)             | Die piesangs word geëet, dus staan hulle eerste. Dit gebeur nou: 'word' ... 'geëet'.                        |
+| Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+| Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+
 ## AFRFAL-G6-T3-04-05
 
 ### AFRFAL-G6-T3-04-05-Q1: Choose one
@@ -3845,6 +4112,22 @@ The gap is shown as `___`.
 | Mix-up if a: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                                                            |
 | Mix-up if c: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                                                            |
 | Mix-up if d: PART_OF_SPEECH_MIXED | Verwar watter werk 'n woord in die sin doen (bv. 'n byvoeglike naamwoord en 'n bywoord).                                                            |
+
+### AFRFAL-G6-T3-04-05-Q9: Choose one
+
+|                                   | Afrikaans                                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Question                          | 'Die bal is deur Themba geskop.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?  |
+| Option a                          | Themba skop die bal.                                                                                        |
+| Option b ✔                        | Themba het die bal geskop.                                                                                  |
+| Option c                          | Die bal het Themba geskop.                                                                                  |
+| Option d                          | Themba is deur die bal geskop.                                                                              |
+| Answer                            | Themba het die bal geskop.                                                                                  |
+| Hint                              | Wie staan ná 'deur'? Begin met hom. Is dit verby?                                                           |
+| Why (after answering)             | Themba het geskop, dus staan hy eerste. 'Is geskop' is verby: 'het' ... 'geskop'.                           |
+| Mix-up if a: TENSE_MIXED          | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
+| Mix-up if d: ACTIVE_PASSIVE_MIXED | Verwar die bedrywende vorm (die doener kom eerste) en die lydende vorm (met 'word' of 'is' en 'deur').      |
 
 ## AFRFAL-G6-T4-02-01
 

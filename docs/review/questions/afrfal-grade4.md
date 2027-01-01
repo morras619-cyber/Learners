@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade4.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+278 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33c: Afrikaans Eerste Addisionele Taal Grade 4, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -505,6 +505,85 @@ Written for this app, not copied from a book.
 >
 > [Foto: Zanele gee haar spinasie water tussen die emmers op die dak.]
 
+### Passage t1-reenjas
+
+**Die groot reënjas**
+
+> Dit is Maandag en dit reën hard. Faizel se reënjas is te klein. Sy ma gee vir hom Oupa se groot, groen reënjas.
+>
+> Faizel trek dit aan. Die moue hang oor sy hande. Hy staan voor die spieël en sug. "Almal gaan vir my lag," sê hy.
+>
+> By die bushalte staan Nomsa. Sy het geen jas nie, en haar hare is nat. Faizel maak die groot jas oop.
+>
+> "Kom in," sê hy. "Hier is plek vir twee!"
+
+### Passage t1-voerbak
+
+**Die voëls by ons voerbak**
+
+> Graad 4A het 'n voerbak met saad by die skool opgehang. Op Vrydag het hulle die voëls getel.
+>
+> Tyd \| Voëls\
+> 08:00 \| 9\
+> 10:00 \| 5\
+> 12:00 \| 0
+>
+> Om 12:00 het 'n groot kat onder die voerbak gelê. Daar was nog baie saad in die bak.
+>
+> Nou hang die klas die voerbak hoër. Die kat kan nie daar bykom nie.
+
+### Passage t2-trein
+
+**Die trein**
+
+> Tjoef-tjaf, tjoef-tjaf, daar kom die trein,\
+> hy ry verby die ou fontein.\
+> Hy fluit vir koeie op die land,\
+> en Sipho waai so met sy hand.
+>
+> Nou word die trein se fluit so dof,\
+> daar bly net wolkies rook en stof.\
+> Maar môre staan Sipho weer hier\
+> en wag vir die trein met plesier.
+
+### Passage t2-fiets
+
+**Die pap band**
+
+> (Anja stoot haar fiets by die fietswinkel in.)
+>
+> ANJA: Middag, oom Vusi. My fiets se band is pap.\
+> OOM VUSI: Laat ek kyk. Ja, hier sit 'n doring in!\
+> ANJA: Kan Oom dit vandag regmaak? Ek wil môre saam met my maat ry.\
+> OOM VUSI: Kom haal die fiets om vieruur. Dit kos R30.\
+> ANJA: (kyk af) Ek het net R20.\
+> OOM VUSI: Dan help jy my om die winkel uit te vee. Is dit reg?\
+> ANJA: (gryp die besem) Waar begin ek, Oom?
+
+### Passage t2-boekmerk
+
+**Maak 'n boekmerk**
+
+> Jy het nodig: dik papier, 'n skêr, kryte en 'n lint.
+>
+> 1. Sny 'n lang stuk papier.\
+> 2. Teken 'n prent daarop en kleur dit in.\
+> 3. Vra 'n grootmens om bo 'n gaatjie te maak.\
+> 4. Trek die lint deur die gaatjie.\
+> 5. Is die papier krom? Sit die boekmerk een nag tussen twee swaar boeke.
+
+### Passage t4-flits
+
+**Diere op die muur**
+
+> Die krag is af. Dit is donker in die huis, en Lebo se klein sussie, Naledi, huil.
+>
+> Lebo kry 'n flits in die laai. Sy skyn die lig teen die muur. Toe hou sy haar hande voor die flits. Op die muur sit 'n groot hond! Sy bek gaan oop en toe. "Woef!" sê Lebo.
+>
+> Naledi vee haar trane af. "Nog een!" roep sy. Lebo maak 'n voël, en toe 'n haas met lang ore.
+>
+> Skielik gaan al die ligte aan. "Ag nee," sê Naledi. "Sit hulle weer af!"
+
 ## AFRFAL-G4-T1-02-01
 
 ### AFRFAL-G4-T1-02-01-Q1: Choose one
@@ -627,6 +706,39 @@ Written for this app, not copied from a book.
 | Hint                          | Lees die laaste sin van die teks.                                                          |
 | Why (after answering)         | Waar: die klas plant in Februarie, en in Mei gaan hulle die groente pluk.                  |
 | Mix-up if false: SEQUENCE_MIX | Kies iets wat op 'n ander tyd in die teks gebeur, vroeër of later as waarna die vraag vra. |
+
+### AFRFAL-G4-T1-02-01-Q9: Choose one
+
+|                         | Afrikaans                                                               |
+| ----------------------- | ----------------------------------------------------------------------- |
+| Passage                 | t1-voerbak                                                              |
+| Question                | Hoeveel voëls was daar om 10:00?                                        |
+| Option a                | 9                                                                       |
+| Option b                | 0                                                                       |
+| Option c                | 10                                                                      |
+| Option d ✔              | 5                                                                       |
+| Answer                  | 5                                                                       |
+| Hint                    | Soek 10:00 in die tabel. Kyk langs dit.                                 |
+| Why (after answering)   | Langs 10:00 in die tabel staan 5.                                       |
+| Mix-up if a: TABLE_READ | Lees 'n ander ry of kolom in die tabel as die een waarna die vraag vra. |
+| Mix-up if b: TABLE_READ | Lees 'n ander ry of kolom in die tabel as die een waarna die vraag vra. |
+
+### AFRFAL-G4-T1-02-01-Q10: Choose one
+
+|                            | Afrikaans                                                                                  |
+| -------------------------- | ------------------------------------------------------------------------------------------ |
+| Passage                    | t1-voerbak                                                                                 |
+| Question                   | Hoekom was daar om 12:00 geen voëls nie?                                                   |
+| Option a                   | Die saad was op.                                                                           |
+| Option b ✔                 | Die voëls was bang vir die kat.                                                            |
+| Option c                   | Die voerbak het geval.                                                                     |
+| Option d                   | Die kinders het te hard gepraat.                                                           |
+| Answer                     | Die voëls was bang vir die kat.                                                            |
+| Hint                       | Wat het om 12:00 onder die voerbak gelê?                                                   |
+| Why (after answering)      | 'n Groot kat het onder die voerbak gelê. Voëls bly weg van 'n kat, want hy kan hulle vang. |
+| Mix-up if a: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.                  |
+| Mix-up if c: NOT_IN_TEXT   | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                  |
+| Mix-up if d: NOT_IN_TEXT   | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                  |
 
 ## AFRFAL-G4-T1-02-02
 
@@ -886,6 +998,40 @@ Written for this app, not copied from a book.
 | Hint                          | Lees wat juffrou Naidoo doen en sê.                                                  |
 | Why (after answering)         | Onwaar: die teks sê sy is nie kwaad nie. Sy glimlag, want Kagiso het 'n dier gehelp. |
 | Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.            |
+
+### AFRFAL-G4-T1-02-03-Q9: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t1-reenjas                                                                                                    |
+| Question                  | Waar sien Faizel vir Nomsa?                                                                                   |
+| Option a ✔                | by die bushalte                                                                                               |
+| Option b                  | in die klas                                                                                                   |
+| Option c                  | voor die spieël                                                                                               |
+| Option d                  | by Oupa se huis                                                                                               |
+| Answer                    | by die bushalte                                                                                               |
+| Hint                      | Soek Nomsa se naam in die storie.                                                                             |
+| Why (after answering)     | Die storie sê: 'By die bushalte staan Nomsa.'                                                                 |
+| Mix-up if b: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                     |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if d: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                     |
+
+### AFRFAL-G4-T1-02-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                 |
+| ------------------------ | ----------------------------------------------------------------------------------------- |
+| Passage                  | t1-reenjas                                                                                |
+| Question                 | Hoekom sug Faizel voor die spieël?                                                        |
+| Option a                 | Hy is laat vir die bus.                                                                   |
+| Option b                 | Hy is moeg en wil nog slaap.                                                              |
+| Option c ✔               | Hy dink die jas lyk snaaks.                                                               |
+| Option d                 | Hy wil nie vir Nomsa sien nie.                                                            |
+| Answer                   | Hy dink die jas lyk snaaks.                                                               |
+| Hint                     | Hoe pas die jas? Wat sê Faizel?                                                           |
+| Why (after answering)    | Die jas is te groot, en Faizel sê almal gaan vir hom lag. Hy dink dus die jas lyk snaaks. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                 |
 
 ## AFRFAL-G4-T1-02-04
 
@@ -1882,6 +2028,39 @@ The gap is shown as `___`.
 | Mix-up if b: FEELING_MIX  | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                                    |
 | Mix-up if c: FEELING_MIX  | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                                    |
 
+### AFRFAL-G4-T2-02-01-Q9: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t2-trein                                                                                                      |
+| Question                  | Waar staan die koeie?                                                                                         |
+| Option a                  | by die fontein                                                                                                |
+| Option b                  | in die trein                                                                                                  |
+| Option c ✔                | op die land                                                                                                   |
+| Option d                  | in die straat                                                                                                 |
+| Answer                    | op die land                                                                                                   |
+| Hint                      | Soek die woord 'koeie'. Lees daardie hele reël.                                                               |
+| Why (after answering)     | Die gedig sê: 'Hy fluit vir koeie op die land.'                                                               |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if d: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                     |
+
+### AFRFAL-G4-T2-02-01-Q10: Choose one
+
+|                          | Afrikaans                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------- |
+| Passage                  | t2-trein                                                                          |
+| Question                 | Hoe voel Sipho as die trein kom?                                                  |
+| Option a ✔               | bly                                                                               |
+| Option b                 | bang                                                                              |
+| Option c                 | kwaad                                                                             |
+| Option d                 | hartseer                                                                          |
+| Answer                   | bly                                                                               |
+| Hint                     | Wat doen Sipho met sy hand? Wat doen hy môre?                                     |
+| Why (after answering)    | Sipho waai met sy hand, en môre wag hy weer met plesier vir die trein. Hy is bly. |
+| Mix-up if b: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.            |
+| Mix-up if c: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.            |
+| Mix-up if d: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.            |
+
 ## AFRFAL-G4-T2-02-02
 
 ### AFRFAL-G4-T2-02-02-Q1: Choose one
@@ -2134,6 +2313,54 @@ The gap is shown as `___`.
 | Hint                  | Lees die dialoog van bo na onder.                                                                                                                          |
 | Why (after answering) | Jamie sien die beursie, Lindiwe kyk daarin, hulle gee dit vir die kassier, en dan bedank mev. Adams hulle.                                                 |
 
+### AFRFAL-G4-T2-02-03-Q9: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t2-fiets                                                                  |
+| Question                 | Hoe laat moet Anja die fiets kom haal?                                    |
+| Option a                 | môre vroeg                                                                |
+| Option b                 | om twaalfuur                                                              |
+| Option c                 | om drie-uur                                                               |
+| Option d ✔               | om vieruur                                                                |
+| Answer                   | om vieruur                                                                |
+| Hint                     | Soek wat oom Vusi oor die tyd sê.                                         |
+| Why (after answering)    | Oom Vusi sê: 'Kom haal die fiets om vieruur.'                             |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G4-T2-02-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Passage                  | t2-fiets                                                                                        |
+| Question                 | Hoekom is die fiets se band pap?                                                                |
+| Option a                 | Die fiets is baie oud.                                                                          |
+| Option b ✔               | Daar sit 'n doring in die band.                                                                 |
+| Option c                 | Anja het te vinnig gery.                                                                        |
+| Option d                 | Oom Vusi het die wiel afgehaal.                                                                 |
+| Answer                   | Daar sit 'n doring in die band.                                                                 |
+| Hint                     | Wat kry oom Vusi toe hy kyk?                                                                    |
+| Why (after answering)    | Oom Vusi kyk en sien 'n doring in die band. 'n Doring maak 'n gaatjie, en dan gaan die lug uit. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+
+### AFRFAL-G4-T2-02-03-Q11: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t2-fiets                                                                  |
+| Question                 | Hoekom kyk Anja af toe sy die prys hoor?                                  |
+| Option a ✔               | Sy het nie genoeg geld nie.                                               |
+| Option b                 | Sy soek die doring op die vloer.                                          |
+| Option c                 | Sy wil eers die winkel uitvee.                                            |
+| Option d                 | Sy is kwaad vir haar maat.                                                |
+| Answer                   | Sy het nie genoeg geld nie.                                               |
+| Hint                     | Hoeveel kos dit? Hoeveel geld het Anja?                                   |
+| Why (after answering)    | Dit kos R30, maar Anja het net R20. Sy het dus nie genoeg geld nie.       |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
 ## AFRFAL-G4-T2-02-04
 
 ### AFRFAL-G4-T2-02-04-Q1: Put in order
@@ -2254,6 +2481,39 @@ The gap is shown as `___`.
 | Hint                         | Lees stap 2 baie noukeurig.                                                                |
 | Why (after answering)        | Onwaar: stap 2 sê kyk regs, kyk links en kyk weer regs.                                    |
 | Mix-up if true: SEQUENCE_MIX | Kies iets wat op 'n ander tyd in die teks gebeur, vroeër of later as waarna die vraag vra. |
+
+### AFRFAL-G4-T2-02-04-Q9: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t2-boekmerk                                                                                                   |
+| Question                  | Wat moet jy deur die gaatjie trek?                                                                            |
+| Option a                  | die papier                                                                                                    |
+| Option b                  | die kryte                                                                                                     |
+| Option c ✔                | die lint                                                                                                      |
+| Option d                  | die skêr                                                                                                      |
+| Answer                    | die lint                                                                                                      |
+| Hint                      | Soek die woord 'gaatjie'. Lees ook die stap daarna.                                                           |
+| Why (after answering)     | Stap 4 sê: 'Trek die lint deur die gaatjie.'                                                                  |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if d: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+
+### AFRFAL-G4-T2-02-04-Q10: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t2-boekmerk                                                               |
+| Question                 | Hoekom sit jy die boekmerk tussen swaar boeke?                            |
+| Option a                 | Om die kleure donker te maak                                              |
+| Option b ✔               | Om die papier plat te druk                                                |
+| Option c                 | Om die verf droog te kry                                                  |
+| Option d                 | Om die lint langer te maak                                                |
+| Answer                   | Om die papier plat te druk                                                |
+| Hint                     | Hoe lyk die papier voor stap 5?                                           |
+| Why (after answering)    | Die papier is krom. Die swaar boeke druk daarop, en dan word dit plat.    |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 
 ## AFRFAL-G4-T2-04-01
 
@@ -3981,6 +4241,56 @@ The gap is shown as `___`.
 | Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse). |
 | Mix-up if c: SEQUENCE_MIX          | Kies iets wat op 'n ander tyd in die teks gebeur, vroeër of later as waarna die vraag vra.               |
 | Mix-up if d: NOT_IN_TEXT           | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                |
+
+### AFRFAL-G4-T4-02-01-Q9: Choose one
+
+|                           | Afrikaans                                                                                  |
+| ------------------------- | ------------------------------------------------------------------------------------------ |
+| Passage                   | t4-flits                                                                                   |
+| Question                  | Hoekom huil Naledi aan die begin?                                                          |
+| Option a                  | Sy is bang vir die groot hond.                                                             |
+| Option b                  | Sy kan nie die flits kry nie.                                                              |
+| Option c                  | Lebo wil nie met haar speel nie.                                                           |
+| Option d ✔                | Sy is bang, want dit is donker.                                                            |
+| Answer                    | Sy is bang, want dit is donker.                                                            |
+| Hint                      | Lees wat in die huis gebeur net voor sy huil.                                              |
+| Why (after answering)     | Die krag is af en dit is donker in die huis. 'n Klein kind kan dan bang word en huil.      |
+| Mix-up if a: SEQUENCE_MIX | Kies iets wat op 'n ander tyd in die teks gebeur, vroeër of later as waarna die vraag vra. |
+| Mix-up if c: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                  |
+
+### AFRFAL-G4-T4-02-01-Q10: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t4-flits                                                                  |
+| Question                 | Hoekom hou Lebo haar hande voor die flits?                                |
+| Option a ✔               | Sy wil diere op die muur maak.                                            |
+| Option b                 | Sy wil haar hande warm maak.                                              |
+| Option c                 | Die lig is te skerp vir haar oë.                                          |
+| Option d                 | Sy wil die flits wegsteek.                                                |
+| Answer                   | Sy wil diere op die muur maak.                                            |
+| Hint                     | Wat sien Naledi dan op die muur?                                          |
+| Why (after answering)    | Lebo se hande maak skaduwees op die muur: 'n hond, 'n voël en 'n haas.    |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G4-T4-02-01-Q11: Choose one
+
+|                          | Afrikaans                                                                               |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| Passage                  | t4-flits                                                                                |
+| Question                 | Hoe voel Naledi toe die ligte weer aangaan?                                             |
+| Option a                 | Sy is bly dat sy weer kan sien.                                                         |
+| Option b                 | Sy is bang vir die skerp lig.                                                           |
+| Option c ✔               | Sy is jammer dat die speletjie verby is.                                                |
+| Option d                 | Sy is kwaad omdat die flits stukkend is.                                                |
+| Answer                   | Sy is jammer dat die speletjie verby is.                                                |
+| Hint                     | Lees wat Naledi heel aan die einde sê.                                                  |
+| Why (after answering)    | Naledi sê 'Ag nee' en vra dat die ligte weer afgaan. Sy wil nog diere op die muur sien. |
+| Mix-up if a: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                  |
+| Mix-up if b: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                  |
+| Mix-up if d: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                  |
 
 ## AFRFAL-G4-T4-02-02
 

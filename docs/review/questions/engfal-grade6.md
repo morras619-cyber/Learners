@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade6.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+284 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 28g: English First Additional Language Grade 6, Terms 1-4, written by Claude from the objectives' own words, in English only (Stage 27c), in simpler English than Home Language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -727,6 +727,20 @@ Written for this app, not copied from a book.
 | Mix-up if b: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                     |
 | Mix-up if d: DETAIL_FOR_MAIN_IDEA | Picks one small detail instead of what the whole text is mostly about.                                                     |
 
+### ENGFAL-G6-T1-02-02-Q9: Choose one
+
+|                       | English                                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-novel                                                                                                         |
+| Question              | Why did Emily's mother tell her to stay on the road?                                                             |
+| Option a              | The bush path was much longer.                                                                                   |
+| Option b              | The path was closed after school.                                                                                |
+| Option c ✔            | Emily could get lost on the bush path.                                                                           |
+| Option d              | Emily had to fetch something at a shop.                                                                          |
+| Answer                | Emily could get lost on the bush path.                                                                           |
+| Hint                  | Look for the word 'because' in the first part of the text.                                                       |
+| Why (after answering) | The text says the bush path was full of thorns and easy to get lost on. On the road she would be safe from that. |
+
 ## ENGFAL-G6-T1-02-03
 
 ### ENGFAL-G6-T1-02-03-Q1: Choose one
@@ -846,6 +860,16 @@ Written for this app, not copied from a book.
 | Answer                | a picture of a laughing family, big, bright orange letters, a yellow star that says NEW!                              |
 | Hint                  | Which parts are bright, big or exciting to look at?                                                                   |
 | Why (after answering) | Big orange letters, a happy picture and a yellow star catch the eye. The small grey rules are not meant to stand out. |
+
+### ENGFAL-G6-T1-02-03-Q9: True or false
+
+|                       | English                                                                                                     |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-persuade                                                                                                 |
+| Question              | True or false: Many Grade 6 learners cannot finish their lunch in 15 minutes.                               |
+| Answer                | True                                                                                                        |
+| Hint                  | Find the part of the letter that starts with 'Firstly'.                                                     |
+| Why (after answering) | The letter says: With only 15 minutes, many of us cannot finish our lunch. 'Us' means the Grade 6 learners. |
 
 ## ENGFAL-G6-T1-02-04
 
@@ -973,6 +997,30 @@ Written for this app, not copied from a book.
 | Mix-up if c: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                          |
 | Mix-up if d: WORD_MEANING_CONTEXT | Picks a meaning or a word that does not fit how the word is used in the sentence.                                          |
 
+### ENGFAL-G6-T1-02-04-Q9: True or false
+
+|                       | English                                                                        |
+| --------------------- | ------------------------------------------------------------------------------ |
+| Passage               | t1-story                                                                       |
+| Question              | True or false: Lwazi took the R100 from the girl's mother.                     |
+| Answer                | False                                                                          |
+| Hint                  | She tried to give it to him. What did he do with his head?                     |
+| Why (after answering) | The story says he shook his head. That means no, so he did not take the money. |
+
+### ENGFAL-G6-T1-02-04-Q10: Choose one
+
+|                       | English                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| Passage               | t1-story-drawing                                                                                     |
+| Question              | Why did Kagiso sit alone at break?                                                                   |
+| Option a ✔            | He was new and had no friends there yet.                                                             |
+| Option b              | He had forgotten his lunch at home.                                                                  |
+| Option c              | He had to finish his homework.                                                                       |
+| Option d              | He was waiting for his drawing lesson.                                                               |
+| Answer                | He was new and had no friends there yet.                                                             |
+| Hint                  | When did he come to the school? How much English could he speak?                                     |
+| Why (after answering) | He came in the middle of the year and spoke only a little English. Nobody in the class knew him yet. |
+
 ## ENGFAL-G6-T1-02-05
 
 ### ENGFAL-G6-T1-02-05-Q1: Choose one
@@ -1093,6 +1141,20 @@ Written for this app, not copied from a book.
 | Why (after answering)       | False. The lunchbox was on the shelf by the window, behind the curtain. Nobody took it. |
 | Mix-up if true: NOT_IN_TEXT | Chooses an answer that sounds likely but that the text does not say or show.            |
 
+### ENGFAL-G6-T1-02-05-Q9: Choose one
+
+|                       | English                                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------------------------- |
+| Passage               | t1-play                                                                                                   |
+| Question              | Why is Lebo worried at the start of the play?                                                             |
+| Option a              | They have no paper left on the table.                                                                     |
+| Option b              | Mr Moyo is angry with them.                                                                               |
+| Option c              | Kim does not want to help.                                                                                |
+| Option d ✔            | Their volcano is not working yet.                                                                         |
+| Answer                | Their volcano is not working yet.                                                                         |
+| Hint                  | Read Lebo's first line. What is due, and when?                                                            |
+| Why (after answering) | The project is due tomorrow and the volcano is not working. So there is little time left to make it work. |
+
 ## ENGFAL-G6-T1-04-01
 
 ### ENGFAL-G6-T1-04-01-Q1: Word bank
@@ -1208,6 +1270,37 @@ The gap is shown as `___`.
 | Hint                         | When will the visit happen? Which helping word shows this?                                         |
 | Why (after answering)        | True. 'Will visit' shows something that is going to happen later. This is the simple future tense. |
 | Mix-up if false: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                        |
+
+### ENGFAL-G6-T1-04-01-Q9: Word bank
+
+|                          | English                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| Question                 | Last night the moon ___ over the dam.                                                |
+| Option a ✔               | shone                                                                                |
+| Option b                 | shines                                                                               |
+| Option c                 | will shine                                                                           |
+| Answer                   | shone                                                                                |
+| Hint                     | Look at the first two words. Is that time over?                                      |
+| Why (after answering)    | Last night is over, so the verb is in the past. The past form of 'shine' is 'shone'. |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                          |
+| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                          |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T1-04-01-Q10: Word bank
+
+|                          | English                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| Question                 | Next month the workers ___ the old bridge.                                       |
+| Option a                 | repaired                                                                         |
+| Option b                 | repairing                                                                        |
+| Option c ✔               | will repair                                                                      |
+| Answer                   | will repair                                                                      |
+| Hint                     | Must next month still come, or is it over?                                       |
+| Why (after answering)    | Next month is in the future, so we use 'will' and the plain verb: 'will repair'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                      |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G6-T1-04-02
 
@@ -1326,6 +1419,22 @@ The gap is shown as `___`.
 | Hint                                | Does 'those' point to things?                                                                                        |
 | Why (after answering)               | True. 'Those' points to things that are further away and stands in for their name, so it is a demonstrative pronoun. |
 | Mix-up if false: PRONOUN_TYPE_MIXED | Mixes up kinds of pronouns (personal, possessive, reflexive, demonstrative, interrogative, indefinite).              |
+
+### ENGFAL-G6-T1-04-02-Q9: Word bank
+
+|                                     | English                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Question                            | Nowadays my uncle ___ to work by train.                                                          |
+| Option a                            | travel                                                                                           |
+| Option b ✔                          | travels                                                                                          |
+| Option c                            | travelled                                                                                        |
+| Answer                              | travels                                                                                          |
+| Hint                                | 'Nowadays' tells what is usual in our time. How many people is it about?                         |
+| Why (after answering)               | 'Nowadays' needs the present tense. 'My uncle' is one person, so the verb takes an s: 'travels'. |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.            |
+| Mix-up if c: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                      |
+
+The gap is shown as `___`.
 
 ## ENGFAL-G6-T1-04-03
 
@@ -1569,6 +1678,22 @@ The gap is shown as `___`.
 | Mix-up if b: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result).                                   |
 | Mix-up if c: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result).                                   |
 | Mix-up if d: CONJUNCTION_MEANING | Picks a joining word that does not fit how the two ideas are linked (for example 'but' where the second part is a result).                                   |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T1-04-04-Q9: Word bank
+
+|                          | English                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------- |
+| Question                 | By the time the bell rang, Anele ___ her bag.                                             |
+| Option a                 | will pack                                                                                 |
+| Option b                 | packs                                                                                     |
+| Option c ✔               | had packed                                                                                |
+| Answer                   | had packed                                                                                |
+| Hint                     | Two things happened. Which one was finished first?                                        |
+| Why (after answering)    | The bag was ready before the bell rang, and both are in the past. So we say 'had packed'. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                               |
+| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                               |
 
 The gap is shown as `___`.
 
@@ -2662,6 +2787,67 @@ The gap is shown as `___`.
 | Why (after answering)            | True. They sound the same but are spelt differently and mean different things: flour is for baking, and a flower grows on a plant. |
 | Mix-up if false: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                                            |
 
+### ENGFAL-G6-T2-04-04-Q9: Word bank
+
+|                              | English                                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------------------ |
+| Question                     | Anita ___ up ten balloons for the school concert.                                          |
+| Option a                     | blue                                                                                       |
+| Option b ✔                   | blew                                                                                       |
+| Answer                       | blew                                                                                       |
+| Hint                         | One word is a colour. The other is something you do with your mouth and air.               |
+| Why (after answering)        | 'Blew' is the past form of 'blow'. Anita filled the balloons with air. 'Blue' is a colour. |
+| Mix-up if a: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.    |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T2-04-04-Q10: Word bank
+
+|                              | English                                                                                 |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| Question                     | These shoes are on ___ this week. They cost half the price.                             |
+| Option a ✔                   | sale                                                                                    |
+| Option b                     | sail                                                                                    |
+| Option c                     | sell                                                                                    |
+| Answer                       | sale                                                                                    |
+| Hint                         | One word belongs to a shop and one belongs to a boat.                                   |
+| Why (after answering)        | 'On sale' means that a shop asks a lower price. A 'sail' is the big cloth on a boat.    |
+| Mix-up if b: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T2-04-04-Q11: Word bank
+
+|                              | English                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Question                     | This bag is ___ heavy for me. Please help me carry it.                                                 |
+| Option a                     | two                                                                                                    |
+| Option b                     | to                                                                                                     |
+| Option c ✔                   | too                                                                                                    |
+| Answer                       | too                                                                                                    |
+| Hint                         | Which word means 'more than is good'?                                                                  |
+| Why (after answering)        | 'Too heavy' means heavier than I can carry. 'Two' is the number 2, and 'to' is used in 'go to school'. |
+| Mix-up if a: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                |
+| Mix-up if b: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                |
+
+The gap is shown as `___`.
+
+### ENGFAL-G6-T2-04-04-Q12: Word bank
+
+|                              | English                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Question                     | The players left ___ muddy boots outside the door.                                                              |
+| Option a                     | there                                                                                                           |
+| Option b ✔                   | their                                                                                                           |
+| Option c                     | they're                                                                                                         |
+| Answer                       | their                                                                                                           |
+| Hint                         | Whose boots are they? Which word shows that they belong to the players?                                         |
+| Why (after answering)        | The boots belong to the players, so they are 'their' boots. 'There' is a place, and 'they're' means 'they are'. |
+| Mix-up if a: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                         |
+| Mix-up if c: HOMOPHONE_MIXED | Mixes up words that sound the same but are spelt differently and mean different things.                         |
+
+The gap is shown as `___`.
+
 ## ENGFAL-G6-T3-02-01
 
 ### ENGFAL-G6-T3-02-01-Q1: Choose one
@@ -3276,6 +3462,20 @@ The gap is shown as `___`.
 | Why (after answering)                 | True. 'Delicious' and 'hot' both describe the pie, so there are two adjectives.         |
 | Mix-up if false: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
 
+### ENGFAL-G6-T3-04-01-Q9: Choose one
+
+|                            | English                                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------------------- |
+| Question                   | Change to the passive voice: 'A farmer found the lost sheep.'                                      |
+| Option a                   | The lost sheep found a farmer.                                                                     |
+| Option b                   | The lost sheep is found by a farmer.                                                               |
+| Option c ✔                 | The lost sheep was found by a farmer.                                                              |
+| Option d                   | A farmer was found by the lost sheep.                                                              |
+| Answer                     | The lost sheep was found by a farmer.                                                              |
+| Hint                       | Ask what was found. Begin with that, and keep the time.                                            |
+| Why (after answering)      | The sheep was found, so it comes first. 'Found' is in the past, so we say 'was found by a farmer'. |
+| Mix-up if b: PASSIVE_TENSE | Changes the tense when turning a sentence from active to passive voice, or back.                   |
+
 ## ENGFAL-G6-T3-04-02
 
 ### ENGFAL-G6-T3-04-02-Q1: Choose one
@@ -3507,6 +3707,34 @@ The gap is shown as `___`.
 | Why (after answering)                    | False. It does not make sense on its own. It needs another part, for example: We walked home because the road was closed. |
 | Mix-up if true: SENTENCE_STRUCTURE_MIXED | Mixes up simple, compound and complex sentences, or takes a part of a sentence for a whole sentence.                      |
 
+### ENGFAL-G6-T3-04-03-Q9: Choose one
+
+|                         | English                                                                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
+| Question                | Take off every prefix and suffix. What is the stem of 'disagreement'?                               |
+| Option a                | dis                                                                                                 |
+| Option b                | disagree                                                                                            |
+| Option c ✔              | agree                                                                                               |
+| Option d                | ment                                                                                                |
+| Answer                  | agree                                                                                               |
+| Hint                    | Take one piece off the front and one off the end. Is a real word left?                              |
+| Why (after answering)   | Take off 'dis-' and '-ment'. 'Agree' is left, and every part of the family has to do with agreeing. |
+| Mix-up if b: STEM_MIXED | Takes a prefix, a suffix or the whole word for the stem.                                            |
+
+### ENGFAL-G6-T3-04-03-Q10: Choose one
+
+|                         | English                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------- |
+| Question                | Take off every prefix and suffix. What is the stem of 'uncomfortable'?                  |
+| Option a ✔              | comfort                                                                                 |
+| Option b                | comfortable                                                                             |
+| Option c                | un                                                                                      |
+| Option d                | table                                                                                   |
+| Answer                  | comfort                                                                                 |
+| Hint                    | Peel off the front, then the end. Stop when a word with the same idea is left.          |
+| Why (after answering)   | Take off 'un-' and '-able'. 'Comfort' is left. The word has nothing to do with a table. |
+| Mix-up if b: STEM_MIXED | Takes a prefix, a suffix or the whole word for the stem.                                |
+
 ## ENGFAL-G6-T3-04-04
 
 ### ENGFAL-G6-T3-04-04-Q1: Choose one
@@ -3625,6 +3853,52 @@ The gap is shown as `___`.
 | Why (after answering)                 | False. It is indirect (reported) speech. Direct speech would be: Sipho asked, "Where is the library?" |
 | Mix-up if true: DIRECT_INDIRECT_MIXED | Mixes up direct speech (the speaker's own words in quotation marks) and indirect (reported) speech.   |
 
+### ENGFAL-G6-T3-04-04-Q9: Choose one
+
+|                            | English                                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Question                   | Change to the active voice: 'The posters were painted by the Grade 6 class.'                                   |
+| Option a ✔                 | The Grade 6 class painted the posters.                                                                         |
+| Option b                   | The Grade 6 class was painted by the posters.                                                                  |
+| Option c                   | The posters painted the Grade 6 class.                                                                         |
+| Option d                   | The Grade 6 class paints the posters.                                                                          |
+| Answer                     | The Grade 6 class painted the posters.                                                                         |
+| Hint                       | Look after the word 'by'. Who held the paint brushes?                                                          |
+| Why (after answering)      | The class did the painting, so the class comes first. 'Were painted' is in the past, so the verb is 'painted'. |
+| Mix-up if d: PASSIVE_TENSE | Changes the tense when turning a sentence from active to passive voice, or back.                               |
+
+### ENGFAL-G6-T3-04-04-Q10: Choose one
+
+|                            | English                                                                                           |
+| -------------------------- | ------------------------------------------------------------------------------------------------- |
+| Question                   | What does the prefix 'mis-' mean in 'misspell'?                                                   |
+| Option a                   | again                                                                                             |
+| Option b                   | before                                                                                            |
+| Option c                   | without                                                                                           |
+| Option d ✔                 | with a mistake                                                                                    |
+| Answer                     | with a mistake                                                                                    |
+| Hint                       | Think of 'misunderstand' and 'mishear'.                                                           |
+| Why (after answering)      | If you misspell a word, you spell it with a mistake. 'Mis-' does the same job in 'misunderstand'. |
+| Mix-up if a: AFFIX_MEANING | Mixes up what a prefix or a suffix means.                                                         |
+| Mix-up if b: AFFIX_MEANING | Mixes up what a prefix or a suffix means.                                                         |
+| Mix-up if c: AFFIX_MEANING | Mixes up what a prefix or a suffix means.                                                         |
+
+### ENGFAL-G6-T3-04-04-Q11: Choose one
+
+|                            | English                                                                                                    |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Question                   | What does the suffix '-er' mean in 'singer'?                                                               |
+| Option a                   | more than before                                                                                           |
+| Option b ✔                 | a person who does it                                                                                       |
+| Option c                   | in the past                                                                                                |
+| Option d                   | not able to                                                                                                |
+| Answer                     | a person who does it                                                                                       |
+| Hint                       | Think of 'teacher' and 'farmer'. What does '-er' tell you about them?                                      |
+| Why (after answering)      | A singer is a person who sings. In 'bigger' the same letters mean 'more', but a singer is not 'more sing'. |
+| Mix-up if a: AFFIX_MEANING | Mixes up what a prefix or a suffix means.                                                                  |
+| Mix-up if c: AFFIX_MEANING | Mixes up what a prefix or a suffix means.                                                                  |
+| Mix-up if d: AFFIX_MEANING | Mixes up what a prefix or a suffix means.                                                                  |
+
 ## ENGFAL-G6-T3-04-05
 
 ### ENGFAL-G6-T3-04-05-Q1: Choose one
@@ -3739,6 +4013,20 @@ The gap is shown as `___`.
 | Hint                                 | Does the word describe a person or thing, or how she did the action?                    |
 | Why (after answering)                | False. 'Beautifully' tells how she sang, so it is an adverb of manner.                  |
 | Mix-up if true: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+
+### ENGFAL-G6-T3-04-05-Q9: Choose one
+
+|                            | English                                                                                                 |
+| -------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Question                   | Change to the passive voice: 'The rangers count the elephants every year.'                              |
+| Option a                   | The elephants were counted by the rangers every year.                                                   |
+| Option b ✔                 | The elephants are counted by the rangers every year.                                                    |
+| Option c                   | The rangers are counted by the elephants every year.                                                    |
+| Option d                   | The elephants count the rangers every year.                                                             |
+| Answer                     | The elephants are counted by the rangers every year.                                                    |
+| Hint                       | Ask who does the counting, and when it happens.                                                         |
+| Why (after answering)      | The elephants are the ones counted, so they come first. It happens every year, so we say 'are counted'. |
+| Mix-up if a: PASSIVE_TENSE | Changes the tense when turning a sentence from active to passive voice, or back.                        |
 
 ## ENGFAL-G6-T4-02-01
 

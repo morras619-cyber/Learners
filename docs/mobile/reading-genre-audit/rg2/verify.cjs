@@ -21,7 +21,20 @@ for (const r of additions) {
   assert.equal(r.visualReview, "not_started", r.passageId);
   assert.equal(r.illustration, null, r.passageId);
 }
-const records = [...frozenRecords, ...additions];
+// FD-0127, FD-0129 (1 January 2027): content added later. New passages are sealed the same way and
+// stay outside every rollout until an independent genre review accepts them. New questions on
+// registered passages have their own seal, so the records above stay exactly as they were.
+const later = read(auditDir + "/later-additions.json");
+for (const r of later.passages) {
+  assert.equal(r.verification, "later_addition_pending_review", r.passageId);
+  assert.equal(r.review, "genre_classified_pending_independent_review", r.passageId);
+  assert.equal(r.runtimeEligible, false, r.passageId);
+  assert.equal(r.visualReview, "not_started", r.passageId);
+  assert.equal(r.illustration, null, r.passageId);
+}
+const laterQuestions = new Map(later.questions.map((r) => [r.passageId, r]));
+assert.equal(laterQuestions.size, later.questions.length);
+const records = [...frozenRecords, ...additions, ...later.passages];
 const sourcePaths = subjects.flatMap((s) =>
   fs
     .readdirSync(path.join(root, "data/questions", s))
@@ -57,19 +70,27 @@ for (const r of records) {
   assert.ok(p && p.title === r.title, r.passageId);
   assert.equal(hash([p.title, p.text]), r.passageSha256, r.passageId);
   const m = questionsByTarget.get(JSON.stringify([r.source, r.key]));
-  assert.ok(m && m.size === r.questionSources.length, r.passageId);
+  const extra = laterQuestions.get(r.passageId);
+  laterQuestions.delete(r.passageId);
+  assert.ok(
+    m && m.size === r.questionSources.length + (extra?.questionSources.length ?? 0),
+    r.passageId,
+  );
   const seen = new Set();
-  const qs = r.questionSources.map((q) => {
-    const k = JSON.stringify([q.source, q.id]);
-    assert.ok(m.has(k) && !seen.has(k), r.passageId + " " + q.id);
-    seen.add(k);
-    assert.ok(!qids.has(q.id), "Duplicate question ID " + q.id);
-    qids.add(q.id);
-    return m.get(k);
-  });
-  assert.equal(hash(qs), r.questionSetSha256, r.passageId);
+  for (const sealed of extra ? [r, extra] : [r]) {
+    const qs = sealed.questionSources.map((q) => {
+      const k = JSON.stringify([q.source, q.id]);
+      assert.ok(m.has(k) && !seen.has(k), r.passageId + " " + q.id);
+      seen.add(k);
+      assert.ok(!qids.has(q.id), "Duplicate question ID " + q.id);
+      qids.add(q.id);
+      return m.get(k);
+    });
+    assert.equal(hash(qs), sealed.questionSetSha256, r.passageId);
+  }
   assert.equal(r.runtimeEligible, false);
 }
+assert.equal(laterQuestions.size, 0, "Later questions on an unknown passage");
 let sourceCount = 0;
 for (const [source, bank] of banks)
   for (const [key, langs] of Object.entries(bank.passages || {}))
@@ -83,7 +104,9 @@ assert.equal(sourceCount, records.length);
 // and 25 questions linked to existing passages.
 assert.equal(frozenRecords.length, 847);
 assert.equal(additions.length, 11);
-assert.equal(qids.size, 3867 + 27 + 25);
+// 1 January 2027: 21 later passages (56 questions) and 40 later questions on registered passages.
+assert.equal(later.passages.length, 21);
+assert.equal(qids.size, 3867 + 27 + 25 + 56 + 40);
 const art = read("mobile/storyIllustrationRegistry.json");
 for (const a of art) {
   const r = records.find(
@@ -98,6 +121,7 @@ assert.equal(art.length, 31);
 console.log("RG2A integrity verified:", {
   passages: records.length,
   genreReviewedNotRuntimeApproved: additions.length,
+  laterPassagesPendingGenreReview: later.passages.length,
   questionIds: qids.size,
   artwork: art.length,
 });

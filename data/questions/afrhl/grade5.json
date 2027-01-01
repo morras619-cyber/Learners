@@ -352,13 +352,13 @@
     "t1-trekker": {
       "af": {
         "title": "Die trekker in die skuur",
-        "text": "Ons ou trekker staan in die skuur,\nmet stof op sy neus en 'n pap agterband.\nEens het hy gebrom van die vroegste uur\nen vore getrek oor die hele land.\n\nNou slaap daar 'n hen op sy sitplek se strooi,\nen swaeltjies vlieg in en weer uit.\nMaar Oupa vryf saans nog sy ligte mooi\nen staan dan 'n rukkie en fluit."
+        "text": "Die ou, rooi trekker staan stil in die skuur,\nmet stof op sy neus en 'n pap agterband.\nEens het hy gebrom van die vroegste uur\nen vore getrek oor die hele land.\n\nNou slaap daar 'n hen op sy sitplek se strooi,\nen swaeltjies vlieg in en weer uit.\nMaar Oupa vryf saans nog sy ligte mooi\nen staan dan 'n rukkie en fluit."
       }
     },
     "t2-sneeu": {
       "af": {
         "title": "Die weer vir die naweek",
-        "text": "Vrydag bereik 'n koue front Kaapstad teen middernag. Swaar reën word verwag.\n\nSaterdag trek die front oor die Karoo. Op Sutherland daal die temperatuur tot -4 °C, en dit kan op die hoë berge sneeu.\n\nSondag bereik dit die Vrystaat. Bloemfontein kry sterk wind, maar geen reën nie.\n\nGastehuise op Sutherland is reeds vol. Baie mense ry daarheen om die wit berge te sien."
+        "text": "Vrydag bereik 'n koue front Kaapstad teen middernag. Swaar reën word verwag.\n\nSaterdag trek die front oor die Karoo. Op Sutherland daal die temperatuur tot -4 °C, en dit kan op die hoë berge sneeu.\n\nSondag bereik die front die Vrystaat. Bloemfontein kry sterk wind, maar geen reën nie.\n\nGastehuise op Sutherland is reeds vol. Baie mense ry daarheen om die wit berge te sien."
       }
     }
   },
@@ -1249,7 +1249,7 @@
           "d": "Omdat niemand meer met die trekker werk nie"
         },
         "hint": "Hoe lyk die trekker in die eerste twee reëls?",
-        "why": "Die trekker staan vol stof en het 'n pap band. Hy trek nie meer vore nie, daarom pla niemand die hen nie."
+        "why": "Die trekker staan vol stof en het 'n pap band. Hy trek nie meer vore nie, daarom kan die hen rustig daar slaap."
       },
       "answer": "d",
       "mixUps": {

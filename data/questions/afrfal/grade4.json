@@ -418,7 +418,7 @@
     "t2-trein": {
       "af": {
         "title": "Die trein",
-        "text": "Tjoef-tjaf, tjoef-tjaf, daar kom die trein,\nhy ry verby die ou fontein.\nHy fluit vir koeie op die land,\nen Sipho waai met elke hand.\n\nNou word die trein se fluit so dof,\ndaar bly net wolkies rook en stof.\nMaar môre staan Sipho weer hier\nen wag vir die trein met plesier."
+        "text": "Tjoef-tjaf, tjoef-tjaf, daar kom die trein,\nhy ry verby die ou fontein.\nHy fluit vir koeie op die land,\nen Sipho waai so met sy hand.\n\nNou word die trein se fluit so dof,\ndaar bly net wolkies rook en stof.\nMaar môre staan Sipho weer hier\nen wag vir die trein met plesier."
       }
     },
     "t2-fiets": {
@@ -2413,8 +2413,8 @@
           "c": "kwaad",
           "d": "hartseer"
         },
-        "hint": "Wat doen Sipho met sy hande? Wat doen hy môre?",
-        "why": "Sipho waai met elke hand, en môre wag hy weer met plesier vir die trein. Hy is bly."
+        "hint": "Wat doen Sipho met sy hand? Wat doen hy môre?",
+        "why": "Sipho waai met sy hand, en môre wag hy weer met plesier vir die trein. Hy is bly."
       },
       "answer": "a",
       "mixUps": {
@@ -5359,7 +5359,7 @@
       "af": {
         "prompt": "Hoekom hou Lebo haar hande voor die flits?",
         "options": {
-          "a": "Sy wil met skaduwees diere maak.",
+          "a": "Sy wil diere op die muur maak.",
           "b": "Sy wil haar hande warm maak.",
           "c": "Die lig is te skerp vir haar oë.",
           "d": "Sy wil die flits wegsteek."

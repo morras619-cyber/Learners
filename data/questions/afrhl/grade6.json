@@ -2809,12 +2809,7 @@
         "hint": "Dink aan 'n ander woord wat 'kan gedoen word' beteken.",
         "why": "'Eetbaar' beteken dit kan geëet word, net soos 'wasbaar' beteken dit kan gewas word."
       },
-      "answer": "c",
-      "mixUps": {
-        "a": "AFFIX_MIXED",
-        "b": "AFFIX_MIXED",
-        "d": "AFFIX_MIXED"
-      }
+      "answer": "c"
     },
     {
       "id": "AFRHL-G6-T2-04-02-Q1",
@@ -3197,12 +3192,7 @@
         "hint": "Sê elke voorvoegsel saam met 'orde'. Watter woord ken jy vir 'n deurmekaar plek?",
         "why": "'Wanorde' beteken dat daar geen orde is nie, soos in 'n kamer waar alles deurmekaar lê."
       },
-      "answer": "a",
-      "mixUps": {
-        "b": "AFFIX_MIXED",
-        "c": "AFFIX_MIXED",
-        "d": "AFFIX_MIXED"
-      }
+      "answer": "a"
     },
     {
       "id": "AFRHL-G6-T2-04-03-Q11",
@@ -3219,12 +3209,7 @@
         "hint": "Hoe noem ons 'n muis of 'n foon wat sonder 'n draad werk?",
         "why": "'Draadloos' beteken sonder draad. '-loos' beteken sonder, soos in 'kosteloos'."
       },
-      "answer": "b",
-      "mixUps": {
-        "a": "AFFIX_MIXED",
-        "c": "AFFIX_MIXED",
-        "d": "AFFIX_MIXED"
-      }
+      "answer": "b"
     },
     {
       "id": "AFRHL-G6-T2-04-04-Q1",
@@ -4907,15 +4892,23 @@
     {
       "id": "AFRHL-G6-T3-04-05-Q9",
       "objective": "AFRHL-G6-T3-04-05",
-      "format": "true_false",
+      "format": "choose_one",
       "af": {
-        "prompt": "'Die doelwagter het die bal gekeer.' is in die bedrywende vorm.",
-        "hint": "Wie het iets gedoen? Staan daardie een eerste in die sin?",
-        "why": "Die doelwagter doen die handeling en staan eerste. Daar is ook geen 'deur' nie. Dit is die bedrywende vorm."
+        "prompt": "'Die bal is deur die doelwagter gekeer.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?",
+        "options": {
+          "a": "Die bal het die doelwagter gekeer.",
+          "b": "Die doelwagter keer die bal.",
+          "c": "Die doelwagter het die bal gekeer.",
+          "d": "Die doelwagter is deur die bal gekeer."
+        },
+        "hint": "Wie staan ná 'deur'? Begin daar. Is dit nou of verby?",
+        "why": "Die doelwagter het gekeer en staan dus eerste. 'Is gekeer' is verby: 'het' ... 'gekeer'."
       },
-      "answer": "true",
+      "answer": "c",
       "mixUps": {
-        "false": "ACTIVE_PASSIVE_MIXED"
+        "a": "ACTIVE_PASSIVE_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "ACTIVE_PASSIVE_MIXED"
       }
     },
     {

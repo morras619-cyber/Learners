@@ -752,7 +752,7 @@
           "a": "Hy wou van haar brood hê.",
           "b": "Hy het geskrik vir die geluid.",
           "c": "Die rook het in sy oë gewaai.",
-          "d": "Meneer Pillay het hom gevra."
+          "d": "Meneer Pillay het hom nader geroep."
         },
         "hint": "Wat het net voor dit gebeur? Hoe praat Ruan?",
         "why": "Iets het in die donker geritsel, en Ruan sê 'W-wat'. So praat iemand wat geskrik het."
@@ -2507,14 +2507,14 @@
       "format": "choose_one",
       "passage": "t2-golwe",
       "af": {
-        "prompt": "Hoekom is die fees nie op 3 Augustus nie?",
+        "prompt": "Hoekom hou hulle die fees nou later?",
         "options": {
           "a": "Dit gaan reën en hard waai.",
           "b": "Die strand is vol bote.",
           "c": "Die fees skuif na Durban toe.",
           "d": "Daar is nie genoeg sand nie."
         },
-        "hint": "Kyk hoe die weer op 3 Augustus in Kaapstad is.",
+        "hint": "Kyk hoe die weer Saterdag in Kaapstad is.",
         "why": "Op 3 Augustus is daar reën en sterk wind in Kaapstad. In sulke weer kan mense nie sandkastele bou nie."
       },
       "answer": "a",
@@ -2737,7 +2737,7 @@
         "prompt": "Hoekom hou Themba 'n kussing voor hom vas?",
         "options": {
           "a": "Hy is bang vir wat hulle gaan kry.",
-          "b": "Hy wil in die kombuis gaan slaap.",
+          "b": "Hy wil in die kombuis op die vloer slaap.",
           "c": "Hy wil die water daarmee opvee.",
           "d": "Hy wil die kussing vir Pa gee."
         },
@@ -2762,7 +2762,7 @@
           "a": "Om tee vir Pa te maak",
           "b": "Om op die emmer te staan",
           "c": "Om die druppels op te vang",
-          "d": "Om die kraan toe te draai"
+          "d": "Om die kraan stywer toe te draai"
         },
         "hint": "Wat doen die kraan nog?",
         "why": "Die kraan drup nog. Die water val nou in die emmer en nie op die vloer nie."

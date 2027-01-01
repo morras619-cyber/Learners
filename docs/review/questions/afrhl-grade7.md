@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade7.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-280 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+284 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33b: Afrikaans Huistaal Grade 7, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -573,6 +573,20 @@ Written for this app, not copied from a book.
 >
 > Vriendelike groete\
 > Mia Jacobs
+
+### Passage t4-skoenmaker
+
+**Die laaste paar**
+
+> Mnr. Xaba het al een-en-dertig jaar 'n skoenmakery in Kerkstraat. Almal ken die koperklokkie bo sy deur.
+>
+> Op die laaste Vrydag van November het hy sy rakke leeggemaak. Net een paar bruin stewels het oorgebly. Aan die linkerstewel was 'n geel kaartjie vas: A. Smit, 2009.
+>
+> Hy het die stewels opgevryf en in die venster gesit. Teen vieruur het 'n man met grys hare ingekom. "My pa het sy stewels hier gelos," het hy gesê. "Toe trek ons weg, en hy het altyd gesê hy sal hulle nog kom haal."
+>
+> Mnr. Xaba het die stewels oor die toonbank geskuif. "Sê vir hom dis klaar betaal."
+>
+> Die man het lank na die kaartjie gekyk. Toe het hy die koperklokkie saggies met sy vinger laat lui.
 
 ## AFRHL-G7-T1-02-01
 
@@ -4487,6 +4501,68 @@ The gap is shown as `___`.
 | Mix-up if a: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.                                                    |
 | Mix-up if b: INFERENCE_NO_CLUE | Maak 'n afleiding wat moontlik klink, maar waarvoor daar geen leidraad in die teks is nie.                                                    |
 | Mix-up if d: NOT_IN_TEXT       | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                                                     |
+
+### AFRHL-G7-T4-02-04-Q9: Choose one
+
+|                       | Afrikaans                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Passage               | t4-skoenmaker                                                                                          |
+| Question              | Waar het mnr. Xaba die stewels neergesit nadat hy hulle opgevryf het?                                  |
+| Option a              | op die toonbank                                                                                        |
+| Option b              | op 'n leë rak                                                                                          |
+| Option c ✔            | in die venster                                                                                         |
+| Option d              | langs die deur                                                                                         |
+| Answer                | in die venster                                                                                         |
+| Hint                  | Soek die woord 'opgevryf'.                                                                             |
+| Why (after answering) | Hy het die stewels opgevryf en in die venster gesit. Eers later het hy hulle oor die toonbank geskuif. |
+
+### AFRHL-G7-T4-02-04-Q10: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t4-skoenmaker                                                             |
+| Question                 | Watter kleur was die kaartjie aan die stewel?                             |
+| Option a ✔               | geel                                                                      |
+| Option b                 | bruin                                                                     |
+| Option c                 | grys                                                                      |
+| Option d                 | wit                                                                       |
+| Answer                   | geel                                                                      |
+| Hint                     | Die teks noem verskillende kleure. Waarby hoort elkeen?                   |
+| Why (after answering)    | Die kaartjie was geel. Die stewels was bruin en die man se hare grys.     |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRHL-G7-T4-02-04-Q11: Choose one
+
+|                          | Afrikaans                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Passage                  | t4-skoenmaker                                                                         |
+| Question                 | Wanneer het mnr. Xaba sy rakke leeggemaak?                                            |
+| Option a                 | in 2009                                                                               |
+| Option b                 | op die eerste Vrydag van Desember                                                     |
+| Option c                 | twintig jaar gelede                                                                   |
+| Option d ✔               | op die laaste Vrydag van November                                                     |
+| Answer                   | op die laaste Vrydag van November                                                     |
+| Hint                     | Daar is meer as een tyd in die teks. Soek die een by die rakke.                       |
+| Why (after answering)    | Die tweede paragraaf sê hy het sy rakke op die laaste Vrydag van November leeggemaak. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.             |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.             |
+
+### AFRHL-G7-T4-02-04-Q12: Choose one
+
+|                          | Afrikaans                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------- |
+| Passage                  | t4-skoenmaker                                                                |
+| Question                 | Hoe lank het mnr. Xaba al sy skoenmakery?                                    |
+| Option a                 | elf jaar                                                                     |
+| Option b ✔               | een-en-dertig jaar                                                           |
+| Option c                 | dertien jaar                                                                 |
+| Option d                 | een-en-twintig jaar                                                          |
+| Answer                   | een-en-dertig jaar                                                           |
+| Hint                     | Lees die heel eerste sin noukeurig.                                          |
+| Why (after answering)    | Die eerste sin sê hy het al een-en-dertig jaar 'n skoenmakery in Kerkstraat. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.    |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.    |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.    |
 
 ## AFRHL-G7-T4-04-01
 

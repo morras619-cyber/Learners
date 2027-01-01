@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade7.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-280 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+283 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33f: Afrikaans Eerste Addisionele Taal Grade 7, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -504,6 +504,26 @@ Written for this app, not copied from a book.
 >
 > Al die geld gaan na die Graad 7's se uitstappie na die dieretuin.\
 > Kom ondersteun ons, en bring jou maats saam!
+
+### Passage t4-tweedekans
+
+**Advertensie: Tweede Kans Fietse**
+
+> TWEEDE KANS FIETSE\
+> Moenie jou ou fiets weggooi nie. Bring dit na ons toe!
+>
+> Waar: Markstraat 12, agter die bakkery\
+> Oop: Dinsdag tot Saterdag, 09:00 tot 16:00
+>
+> Ons pryse:\
+>
+> - pap band regmaak: R40\
+> - remme stel: R60\
+> - hele fiets nasien: R180
+>
+> GRATIS: Op die eerste Saterdag van elke maand hou ons 'n klas vir kinders. Kom kyk hoe om 'n fiets reg te maak!
+>
+> Ruil jou ou fiets in en kry R100 af op 'n ander een.
 
 ## AFRFAL-G7-T1-02-01
 
@@ -4331,6 +4351,53 @@ The gap is shown as `___`.
 | Hint                          | Lees die tweede strofe van die gedig.                                                            |
 | Why (after answering)         | Onwaar: die gedig sê 'Die deur staan oop'. Daar is altyd plek vir buurvrou, maat of vreemde gas. |
 | Mix-up if true: DETAIL_MISSED | Het 'n besonderheid in die teks gemis of anders gelees as wat daar staan.                        |
+
+### AFRFAL-G7-T4-02-04-Q9: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t4-tweedekans                                                             |
+| Question                 | Waar is die fietswinkel?                                                  |
+| Option a                 | voor die bakkery                                                          |
+| Option b ✔               | agter die bakkery                                                         |
+| Option c                 | in die mark                                                               |
+| Option d                 | langs die poskantoor                                                      |
+| Answer                   | agter die bakkery                                                         |
+| Hint                     | Soek die reël wat met 'Waar' begin.                                       |
+| Why (after answering)    | Die advertensie sê: 'Markstraat 12, agter die bakkery'.                   |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G7-T4-02-04-Q10: Choose one
+
+|                           | Afrikaans                                                                                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t4-tweedekans                                                                                                       |
+| Question                  | Hoeveel kos dit om die remme te laat stel?                                                                          |
+| Option a ✔                | R60                                                                                                                 |
+| Option b                  | R40                                                                                                                 |
+| Option c                  | R100                                                                                                                |
+| Option d                  | R180                                                                                                                |
+| Answer                    | R60                                                                                                                 |
+| Hint                      | Soek die woord 'remme' onder 'Ons pryse'.                                                                           |
+| Why (after answering)     | Langs 'remme stel' staan R60.                                                                                       |
+| Mix-up if b: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander getal, naam, plek of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander getal, naam, plek of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if d: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander getal, naam, plek of ding), nie die een waarna die vraag vra nie. |
+
+### AFRFAL-G7-T4-02-04-Q11: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t4-tweedekans                                                             |
+| Question                 | Wanneer is die gratis klas vir kinders?                                   |
+| Option a                 | elke Saterdag om 09:00                                                    |
+| Option b                 | elke Dinsdag ná skool                                                     |
+| Option c ✔               | op die eerste Saterdag van die maand                                      |
+| Option d                 | op die laaste Saterdag van die maand                                      |
+| Answer                   | op die eerste Saterdag van die maand                                      |
+| Hint                     | Soek die woord 'GRATIS' en lees die sin daarna.                           |
+| Why (after answering)    | Die klas is op die eerste Saterdag van elke maand.                        |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
 
 ## AFRFAL-G7-T4-04-01
 

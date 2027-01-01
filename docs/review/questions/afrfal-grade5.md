@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade5.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+280 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33d: Afrikaans Eerste Addisionele Taal Grade 5, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -320,6 +320,73 @@ Written for this app, not copied from a book.
 >
 > In week 3 was die biblioteek twee dae toe, want die mat is skoongemaak. In week 4 het die bibliotekaris nuwe boeke oor diere uitgepak.
 
+### Passage t1-bankie
+
+**Leerders bou 'n bankie van bottels**
+
+> Deur Sam Fortuin
+>
+> UPINGTON - Graad 5-leerders van Laerskool Oranje het 'n bankie van ou plastiekbottels gebou. Die bankie staan nou onder die groot boom by die skoolhek.
+>
+> Die leerders het drie maande lank bottels bymekaargemaak. Hulle het elke bottel styf vol sand gepak. Mnr. Arendse, 'n bouer, het hulle met die sement gehelp.
+>
+> "Ons oumas moes altyd in die warm son staan en wag as hulle ons kom haal," het Lindani (11) gesê. "Nou hoef hulle nie meer te staan nie."
+
+### Passage t1-kamp
+
+**Uit 'Die eerste kamp' - Hoofstuk 3**
+
+> Dit was die eerste aand van die kamp. Zanele en Ruan het saam met meneer Pillay om die vuur gesit. Meneer Pillay het 'n storie oor 'n ou seekaptein vertel.
+>
+> Skielik het iets agter die tent geritsel. Almal het stil geword.
+>
+> "W-wat was dit?" het Ruan gevra. Hy het nader aan Zanele geskuif.
+>
+> Meneer Pillay het sy flits aangesit. In die lig het 'n ystervark met 'n stuk brood in sy bek gestaan. Hy het hulle rustig aangekyk en toe weggestap.
+>
+> Zanele het begin lag. "Hy wou ook na die storie luister!"
+
+### Passage t2-drup
+
+**Drup, drup, drup (toneel)**
+
+> KARAKTERS: Emma, Themba, Pa
+>
+> (Dit is nag. Emma en Themba sit regop in hul beddens.)\
+> EMMA: (fluister) Hoor jy dit? Drup ... drup ... drup.\
+> THEMBA: Dit kom uit die kombuis. Ek gaan nie alleen nie!\
+> (Hulle loop op hul tone. Themba hou 'n kussing voor hom vas.)\
+> EMMA: (sit die lig aan) Kyk, Themba! Dit is net die kraan.\
+> PA: (kom in) Hoekom slaap julle nie?\
+> THEMBA: (draai die kraan toe) Ons het 'n monster gevang, Pa!\
+> (Die kraan drup nog. Emma sit 'n emmer daaronder.)\
+> PA: (lag) Môre maak ek julle monster reg.
+
+### Passage t2-golwe
+
+**Die weer: Saterdag 3 Augustus**
+
+> Kaapstad: reën en sterk wind, 12 °C\
+> Gqeberha: bewolk, 15 °C\
+> Durban: sonnig, 23 °C\
+> Kimberley: sonnig en koud, 9 °C
+>
+> In die see by Kaapstad is die golwe tot 6 meter hoog. Die vissers los hul bote Saterdag in die hawe.
+>
+> Die sandkasteelfees op Kaapstad se strand is nou eers op 17 Augustus.
+
+### Passage t4-dorpsfees
+
+**Dorpsfees: program**
+
+> Tyd \| Wat \| Waar\
+> 09:00 \| perde ry \| sportveld\
+> 10:30 \| koor sing \| stadsaal\
+> 12:00 \| poppekas \| biblioteek\
+> 14:00 \| toutrek \| sportveld
+>
+> Kaartjies kos R15. Koop dit by die rooi tent langs die hek. Motors kan agter die poskantoor staan.
+
 ## AFRFAL-G5-T1-02-01
 
 ### AFRFAL-G5-T1-02-01-Q1: Choose one
@@ -578,6 +645,57 @@ Written for this app, not copied from a book.
 | Mix-up if b: TEXT_FEATURE_MIXED | Verwar die kenmerke van 'n teks (bv. opskrif, by-reël, datum, onderwerpreël) en wat elkeen doen.                                        |
 | Mix-up if c: TEXT_TYPE_MIXED    | Verwar die soorte tekste en hul kenmerke (bv. dagboek, biografie, storie, e-pos, koerantberig).                                         |
 
+### AFRFAL-G5-T1-02-02-Q9: Choose one
+
+|                              | Afrikaans                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| Passage                      | t1-kamp                                                                          |
+| Question                     | Wie het van die seekaptein vertel?                                               |
+| Option a ✔                   | meneer Pillay                                                                    |
+| Option b                     | Zanele                                                                           |
+| Option c                     | Ruan                                                                             |
+| Option d                     | 'n ou visser                                                                     |
+| Answer                       | meneer Pillay                                                                    |
+| Hint                         | Soek die woord 'seekaptein'. Lees daardie hele sin.                              |
+| Why (after answering)        | Die eerste paragraaf sê meneer Pillay het 'n storie oor 'n ou seekaptein vertel. |
+| Mix-up if b: CHARACTER_MIXED | Verwar wat een karakter sê of doen met wat 'n ander karakter sê of doen.         |
+| Mix-up if c: CHARACTER_MIXED | Verwar wat een karakter sê of doen met wat 'n ander karakter sê of doen.         |
+| Mix-up if d: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.        |
+
+### AFRFAL-G5-T1-02-02-Q10: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t1-kamp                                                                                                       |
+| Question                  | Waar het iets geritsel?                                                                                       |
+| Option a                  | by die vuur                                                                                                   |
+| Option b                  | in die kosblik                                                                                                |
+| Option c ✔                | agter die tent                                                                                                |
+| Option d                  | onder 'n boom                                                                                                 |
+| Answer                    | agter die tent                                                                                                |
+| Hint                      | Soek die woord 'geritsel'.                                                                                    |
+| Why (after answering)     | Die storie sê: 'Skielik het iets agter die tent geritsel.'                                                    |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if b: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                     |
+| Mix-up if d: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                     |
+
+### AFRFAL-G5-T1-02-02-Q11: Choose one
+
+|                          | Afrikaans                                                                             |
+| ------------------------ | ------------------------------------------------------------------------------------- |
+| Passage                  | t1-kamp                                                                               |
+| Question                 | Hoekom het Ruan nader aan Zanele geskuif?                                             |
+| Option a                 | Hy wou van haar brood hê.                                                             |
+| Option b ✔               | Hy het geskrik vir die geluid.                                                        |
+| Option c                 | Die rook het in sy oë gewaai.                                                         |
+| Option d                 | Meneer Pillay het hom nader geroep.                                                   |
+| Answer                   | Hy het geskrik vir die geluid.                                                        |
+| Hint                     | Wat het net voor dit gebeur? Hoe praat Ruan?                                          |
+| Why (after answering)    | Iets het in die donker geritsel, en Ruan sê 'W-wat'. So praat iemand wat geskrik het. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.             |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.             |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.             |
+
 ## AFRFAL-G5-T1-02-03
 
 ### AFRFAL-G5-T1-02-03-Q1: Match
@@ -824,6 +942,70 @@ Written for this app, not copied from a book.
 | Answer                | 'n opskrif bo-aan, die naam van die skrywer, die plek waar dit gebeur het, aan die begin               |
 | Hint                  | Kyk na die eerste drie reëls van die berig.                                                            |
 | Why (after answering) | Die berig het 'n opskrif, die skrywer se naam (Deur Anele Mbeki) en die plek (GQEBERHA) aan die begin. |
+
+### AFRFAL-G5-T1-02-04-Q9: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t1-bankie                                                                                                     |
+| Question                  | Wie het die leerders met die sement gehelp?                                                                   |
+| Option a                  | Lindani                                                                                                       |
+| Option b ✔                | mnr. Arendse                                                                                                  |
+| Option c                  | Sam Fortuin                                                                                                   |
+| Option d                  | die oumas                                                                                                     |
+| Answer                    | mnr. Arendse                                                                                                  |
+| Hint                      | Soek die woord 'sement' in die berig.                                                                         |
+| Why (after answering)     | Die berig sê mnr. Arendse, 'n bouer, het hulle met die sement gehelp.                                         |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if c: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+| Mix-up if d: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+
+### AFRFAL-G5-T1-02-04-Q10: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t1-bankie                                                                 |
+| Question                 | Hoe lank het die leerders bottels bymekaargemaak?                         |
+| Option a                 | drie weke                                                                 |
+| Option b                 | vyf maande                                                                |
+| Option c                 | een jaar                                                                  |
+| Option d ✔               | drie maande                                                               |
+| Answer                   | drie maande                                                               |
+| Hint                     | Soek die woord 'bymekaargemaak'. Lees daardie hele sin.                   |
+| Why (after answering)    | Die berig sê die leerders het drie maande lank bottels bymekaargemaak.    |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G5-T1-02-04-Q11: Choose one
+
+|                          | Afrikaans                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------- |
+| Passage                  | t1-bankie                                                                                     |
+| Question                 | Hoekom het die leerders die bankie by die skoolhek gesit?                                     |
+| Option a ✔               | Sodat die oumas kan sit terwyl hulle wag                                                      |
+| Option b                 | Sodat die leerders daar kan leer om te bou                                                    |
+| Option c                 | Sodat mnr. Arendse dit kan verkoop                                                            |
+| Option d                 | Sodat die boom nie kan omval nie                                                              |
+| Answer                   | Sodat die oumas kan sit terwyl hulle wag                                                      |
+| Hint                     | Lees wat Lindani sê. Wat was moeilik vir die oumas?                                           |
+| Why (after answering)    | Die oumas moes altyd in die son staan en wag. Nou kan hulle op die bankie onder die boom sit. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                     |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                     |
+
+### AFRFAL-G5-T1-02-04-Q12: Choose one
+
+|                          | Afrikaans                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Passage                  | t1-bankie                                                                                       |
+| Question                 | Hoekom het die leerders sand in die bottels gepak?                                              |
+| Option a                 | Sodat die bottels mooi kleure kry                                                               |
+| Option b                 | Sodat niemand daaruit kan drink nie                                                             |
+| Option c ✔               | Sodat die bankie hard en sterk is                                                               |
+| Option d                 | Sodat die sand nie wegwaai nie                                                                  |
+| Answer                   | Sodat die bankie hard en sterk is                                                               |
+| Hint                     | Druk jy 'n leë plastiekbottel, wat gebeur? En 'n vol een?                                       |
+| Why (after answering)    | 'n Leë bottel buig maklik. 'n Bottel styf vol sand is hard, en dan kan mense op die bankie sit. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
 
 ## AFRFAL-G5-T1-02-05
 
@@ -1785,6 +1967,55 @@ The gap is shown as `___`.
 | Mix-up if c: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.           |
 | Mix-up if d: CONTEXT_CLUE_MISSED | Gee 'n onbekende woord 'n betekenis sonder om die leidrade in die sinne rondom dit te gebruik.           |
 
+### AFRFAL-G5-T2-02-02-Q9: Choose one
+
+|                           | Afrikaans                                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Passage                   | t2-golwe                                                                                                      |
+| Question                  | Wanneer is die sandkasteelfees?                                                                               |
+| Option a                  | op 3 Augustus                                                                                                 |
+| Option b ✔                | op 17 Augustus                                                                                                |
+| Option c                  | op 6 Augustus                                                                                                 |
+| Option d                  | op 12 Augustus                                                                                                |
+| Answer                    | op 17 Augustus                                                                                                |
+| Hint                      | Soek die woord 'sandkasteelfees'. Lees daardie hele sin.                                                      |
+| Why (after answering)     | Die laaste sin sê die fees is nou eers op 17 Augustus.                                                        |
+| Mix-up if a: OTHER_DETAIL | Kies 'n ander besonderheid uit die teks ('n ander naam, getal of ding), nie die een waarna die vraag vra nie. |
+
+### AFRFAL-G5-T2-02-02-Q10: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t2-golwe                                                                  |
+| Question                 | Hoekom los die vissers hul bote in die hawe?                              |
+| Option a                 | Daar is geen vis in die see nie.                                          |
+| Option b                 | Die vissers gaan na die fees toe.                                         |
+| Option c                 | Die water in die hawe is te warm.                                         |
+| Option d ✔               | Die golwe in die see is te hoog.                                          |
+| Answer                   | Die golwe in die see is te hoog.                                          |
+| Hint                     | Lees die sin net voor die een oor die vissers.                            |
+| Why (after answering)    | Die golwe is tot 6 meter hoog. Die see is dus te rof vir die bote.        |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G5-T2-02-02-Q11: Choose one
+
+|                          | Afrikaans                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ |
+| Passage                  | t2-golwe                                                                                               |
+| Question                 | Hoekom hou hulle die fees nou later?                                                                   |
+| Option a ✔               | Dit gaan reën en hard waai.                                                                            |
+| Option b                 | Die strand is vol bote.                                                                                |
+| Option c                 | Die fees skuif na Durban toe.                                                                          |
+| Option d                 | Daar is nie genoeg sand nie.                                                                           |
+| Answer                   | Dit gaan reën en hard waai.                                                                            |
+| Hint                     | Kyk hoe die weer Saterdag in Kaapstad is.                                                              |
+| Why (after answering)    | Op 3 Augustus is daar reën en sterk wind in Kaapstad. In sulke weer kan mense nie sandkastele bou nie. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                              |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                              |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                              |
+
 ## AFRFAL-G5-T2-02-03
 
 ### AFRFAL-G5-T2-02-03-Q1: Choose one
@@ -1904,6 +2135,73 @@ The gap is shown as `___`.
 | Hint                        | Lees die toneelaanwysing by mev. Venter se laaste woorde.                                              |
 | Why (after answering)       | Onwaar. Mev. Venter lag en sê 'Dis reg so.' Sy is nie kwaad nie; sy vra net dat Lwazi die hek toemaak. |
 | Mix-up if true: FEELING_MIX | Kies 'n gevoel wat nie pas by wat in die teks gebeur of gesê word nie.                                 |
+
+### AFRFAL-G5-T2-02-03-Q9: Choose one
+
+|                              | Afrikaans                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| Passage                      | t2-drup                                                                   |
+| Question                     | Wie draai die kraan toe?                                                  |
+| Option a                     | Emma                                                                      |
+| Option b                     | Pa                                                                        |
+| Option c                     | die buurman                                                               |
+| Option d ✔                   | Themba                                                                    |
+| Answer                       | Themba                                                                    |
+| Hint                         | Lees wat tussen hakies staan. Dit sê wat elkeen doen.                     |
+| Why (after answering)        | By Themba se naam staan: '(draai die kraan toe)'.                         |
+| Mix-up if a: CHARACTER_MIXED | Verwar wat een karakter sê of doen met wat 'n ander karakter sê of doen.  |
+| Mix-up if b: CHARACTER_MIXED | Verwar wat een karakter sê of doen met wat 'n ander karakter sê of doen.  |
+| Mix-up if c: NOT_IN_TEXT     | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G5-T2-02-03-Q10: Choose one
+
+|                          | Afrikaans                                                                 |
+| ------------------------ | ------------------------------------------------------------------------- |
+| Passage                  | t2-drup                                                                   |
+| Question                 | Waar kom die geluid vandaan?                                              |
+| Option a                 | uit die badkamer                                                          |
+| Option b ✔               | uit die kombuis                                                           |
+| Option c                 | van buite af                                                              |
+| Option d                 | uit Pa se kamer                                                           |
+| Answer                   | uit die kombuis                                                           |
+| Hint                     | Lees wat Themba eerste sê.                                                |
+| Why (after answering)    | Themba sê: 'Dit kom uit die kombuis.'                                     |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie. |
+
+### AFRFAL-G5-T2-02-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------- |
+| Passage                  | t2-drup                                                                                         |
+| Question                 | Hoekom hou Themba 'n kussing voor hom vas?                                                      |
+| Option a ✔               | Hy is bang vir wat hulle gaan kry.                                                              |
+| Option b                 | Hy wil in die kombuis op die vloer slaap.                                                       |
+| Option c                 | Hy wil die water daarmee opvee.                                                                 |
+| Option d                 | Hy wil die kussing vir Pa gee.                                                                  |
+| Answer                   | Hy is bang vir wat hulle gaan kry.                                                              |
+| Hint                     | Lees wat Themba sê voordat hulle loop.                                                          |
+| Why (after answering)    | Themba wil nie alleen gaan nie. Hy is bang, en hy hou die kussing voor hom om veiliger te voel. |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+| Mix-up if c: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+| Mix-up if d: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                       |
+
+### AFRFAL-G5-T2-02-03-Q12: Choose one
+
+|                          | Afrikaans                                                                   |
+| ------------------------ | --------------------------------------------------------------------------- |
+| Passage                  | t2-drup                                                                     |
+| Question                 | Hoekom sit Emma 'n emmer onder die kraan?                                   |
+| Option a                 | Om tee vir Pa te maak                                                       |
+| Option b                 | Om op die emmer te staan                                                    |
+| Option c ✔               | Om die druppels op te vang                                                  |
+| Option d                 | Om die kraan stywer toe te draai                                            |
+| Answer                   | Om die druppels op te vang                                                  |
+| Hint                     | Wat doen die kraan nog?                                                     |
+| Why (after answering)    | Die kraan drup nog. Die water val nou in die emmer en nie op die vloer nie. |
+| Mix-up if a: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.   |
+| Mix-up if b: NOT_IN_TEXT | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.   |
 
 ## AFRFAL-G5-T2-02-04
 
@@ -3980,6 +4278,38 @@ The gap is shown as `___`.
 | Mix-up if a: NOT_IN_TEXT  | Kies 'n antwoord wat moontlik klink, maar wat die teks nie sê of wys nie.                                 |
 | Mix-up if c: SEQUENCE_MIX | Kies iets wat op 'n ander tyd in die teks gebeur, vroeër of later as waarna die vraag vra.                |
 | Mix-up if d: TABLE_READ   | Lees 'n ander ry of kolom in die tabel, grafiek of kaart as die een waarna die vraag vra.                 |
+
+### AFRFAL-G5-T4-02-03-Q9: Choose one
+
+|                         | Afrikaans                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| Passage                 | t4-dorpsfees                                                                              |
+| Question                | Waar is die poppekas?                                                                     |
+| Option a                | in die stadsaal                                                                           |
+| Option b                | op die sportveld                                                                          |
+| Option c ✔              | in die biblioteek                                                                         |
+| Option d                | by die rooi tent                                                                          |
+| Answer                  | in die biblioteek                                                                         |
+| Hint                    | Soek 'poppekas' in die tabel. Kyk dan onder 'Waar'.                                       |
+| Why (after answering)   | In die ry van die poppekas staan 'biblioteek' onder 'Waar'.                               |
+| Mix-up if a: TABLE_READ | Lees 'n ander ry of kolom in die tabel, grafiek of kaart as die een waarna die vraag vra. |
+| Mix-up if b: TABLE_READ | Lees 'n ander ry of kolom in die tabel, grafiek of kaart as die een waarna die vraag vra. |
+
+### AFRFAL-G5-T4-02-03-Q10: Choose one
+
+|                         | Afrikaans                                                                                 |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| Passage                 | t4-dorpsfees                                                                              |
+| Question                | Hoe laat begin die toutrek?                                                               |
+| Option a ✔              | om 14:00                                                                                  |
+| Option b                | om 09:00                                                                                  |
+| Option c                | om 12:00                                                                                  |
+| Option d                | om 15:00                                                                                  |
+| Answer                  | om 14:00                                                                                  |
+| Hint                    | Soek 'toutrek' in die tabel. Kyk dan onder 'Tyd'.                                         |
+| Why (after answering)   | In die ry van die toutrek staan 14:00 onder 'Tyd'.                                        |
+| Mix-up if b: TABLE_READ | Lees 'n ander ry of kolom in die tabel, grafiek of kaart as die een waarna die vraag vra. |
+| Mix-up if c: TABLE_READ | Lees 'n ander ry of kolom in die tabel, grafiek of kaart as die een waarna die vraag vra. |
 
 ## AFRFAL-G5-T4-04-01
 

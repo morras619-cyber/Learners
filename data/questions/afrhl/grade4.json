@@ -367,7 +367,7 @@
     "t1-stilklok": {
       "af": {
         "title": "Die stil klok",
-        "text": "Die klok by Laerskool Vaalkrans het Maandagoggend nie gelui nie. Juffrou Mokoena het aan die tou getrek, maar sy het net 'n sagte gepiep gehoor.\n\nKarabo en Mila het opgekyk. Styf teen die klok het 'n nes van gras en vere gesit. Drie klein bekkies het wawyd oopgegaan.\n\n\"Sjuut,\" het Mila gefluister. Juffrou Mokoena het die tou stadig laat los.\n\nVandat daardie dag het sy elke oggend met 'n handklokkie op die stoep gestaan. Eers toe die nes leeg was, het die groot klok weer oor die speelgrond gelui."
+        "text": "Die klok by Laerskool Vaalkrans het Maandagoggend nie gelui nie. Juffrou Mokoena het aan die tou getrek, maar sy het net 'n sagte gepiep gehoor.\n\nKarabo en Mila het opgekyk. Styf teen die klok het 'n nes van gras en vere gesit. Drie klein bekkies het wawyd oopgegaan.\n\n\"Sjuut,\" het Mila gefluister. Juffrou Mokoena het die tou stadig laat los.\n\nVan daardie dag af het sy elke oggend met 'n handklokkie op die stoep gestaan. Eers toe die nes leeg was, het die groot klok weer oor die speelgrond gelui."
       }
     },
     "t1-nuwehuis": {
@@ -4633,10 +4633,11 @@
           "d": "vraë"
         },
         "hint": "Sê dit hardop: een vraag, twee ... Hoor jy nog die g?",
-        "why": "Die g val weg: een vraag, twee vrae. Jy hoor een lang aa-klank, daarom kom daar geen deelteken nie."
+        "why": "Die g val weg: een vraag, twee vrae. Ons skryf dit sonder deelteken, soos in 'dae' en 'vlae'."
       },
       "answer": "c",
       "mixUps": {
+        "a": "SOUND_CHANGE_MISSED",
         "d": "WRITING_MARK_MIXED"
       }
     },
@@ -4647,7 +4648,7 @@
       "af": {
         "prompt": "Wat is die verkleinwoord van 'pad'?",
         "options": {
-          "a": "padjie",
+          "a": "padkie",
           "b": "paadjie",
           "c": "padtjie",
           "d": "paddetjie"
@@ -4655,10 +4656,7 @@
         "hint": "Sê eers die meervoud: een pad, twee ... Is die klank nou lank?",
         "why": "In 'paaie' is die klank lank. Dit bly lank in die verkleinwoord: paadjie."
       },
-      "answer": "b",
-      "mixUps": {
-        "a": "SOUND_CHANGE_MISSED"
-      }
+      "answer": "b"
     },
     {
       "id": "AFRHL-G4-T3-04-04-Q1",

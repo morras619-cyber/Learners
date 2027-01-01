@@ -5627,7 +5627,7 @@
         "options": {
           "a": "in 2009",
           "b": "op die eerste Vrydag van Desember",
-          "c": "een-en-dertig jaar gelede",
+          "c": "twintig jaar gelede",
           "d": "op die laaste Vrydag van November"
         },
         "hint": "Daar is meer as een tyd in die teks. Soek die een by die rakke.",
@@ -5635,7 +5635,8 @@
       },
       "answer": "d",
       "mixUps": {
-        "b": "NOT_IN_TEXT"
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
       }
     },
     {
