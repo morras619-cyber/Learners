@@ -1,0 +1,1957 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "H-001",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Was told once that Afrikaans plurals get a double letter and now doubles everywhere, so boot becomes bootte in their own book. One clear explanation about long and short sounds puts it right.",
+      "truth": {
+        "difficulty": true,
+        "reason": "always-doubles",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "always-doubles",
+            "slip": 0.04,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        5,
+        12,
+        26
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-002",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Knows the rule well but is careless. The word murre looks familiar to them and they always tap it for muur. Everything else that goes wrong is a slip.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.12,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q2": "c"
+            }
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        4,
+        9,
+        20
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-003",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Gets almost full marks on words like kat, pot and bus, and seems to know the work. They only ever double the last letter and never listen to the vowel. No explanation in the app changes the habit.",
+      "truth": {
+        "difficulty": true,
+        "reason": "always-doubles",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "always-doubles",
+            "slip": 0.02,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        7,
+        14,
+        28
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-004",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Leaves the last letter single in every word. The first explanation passes them by, the second one helps, but after a holiday week and more they are back to the old way about as often as not.",
+      "truth": {
+        "difficulty": true,
+        "reason": "never-doubles",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.06,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.08,
+            "guess": 0
+          }
+        },
+        {
+          "when": "forgot",
+          "afterDays": 10,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.05,
+            "guess": 0.1
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        3,
+        6,
+        13,
+        21,
+        35
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-005",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Cannot bear to drop a letter and writes boote and maane. Words with uu are right because vure and mure stand on the classroom wall. Short words are fine.",
+      "truth": {
+        "difficulty": true,
+        "reason": "keeps-both-vowels",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "keeps-both-vowels",
+            "slip": 0.05,
+            "guess": 0.08,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q2": "a",
+              "AFRFAL-G3-T1-07-03-Q7": "true"
+            }
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.07,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        7,
+        15,
+        30
+      ],
+      "usesHelp": "always"
+    },
+    {
+      "id": "H-006",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Understands short and long sounds and uses them. Only the odd word glas catches them every time, because nobody told them it is glase. One unknown exception, not a gap in the rule.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.03,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T3-04-09-Q4": "a"
+            }
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        6,
+        13,
+        27
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-007",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Speaks English at home and puts an s behind every new Afrikaans word. Listens well and changes as soon as someone explains.",
+      "truth": {
+        "difficulty": true,
+        "reason": "adds-s",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "adds-s",
+            "slip": 0.08,
+            "guess": 0.05
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        5,
+        11,
+        25
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-008",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Two wrong habits side by side: an s behind some words and a single letter in others, with no clear winner. After the second explanation mostly right.",
+      "truth": {
+        "difficulty": true,
+        "reason": "other",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "adds-s",
+            "slip": 0.05,
+            "guess": 0.1,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q1": "c",
+              "AFRFAL-G3-T1-07-03-Q3": "b",
+              "AFRFAL-G3-T1-07-03-Q4": "b",
+              "AFRFAL-G3-T3-04-08-Q1": "b",
+              "AFRFAL-G3-T3-04-08-Q2": "c",
+              "AFRFAL-G3-T3-04-08-Q3": "b",
+              "AFRFAL-G3-T3-04-08-Q4": "b",
+              "AFRFAL-G3-T3-04-08-Q5": "b",
+              "AFRFAL-G3-T3-04-08-Q6": "a",
+              "AFRFAL-G3-T3-04-09-Q1": "c",
+              "AFRFAL-G3-T3-04-09-Q2": "b",
+              "AFRFAL-G3-T3-04-09-Q3": "b",
+              "AFRFAL-G3-T3-04-09-Q5": "c",
+              "AFRFAL-G3-T3-04-09-Q6": "a"
+            }
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.12,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        4,
+        10,
+        18,
+        32
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-009",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "New to Afrikaans. Knows kat, bal and boom from picture books and does not know most of the other words at all, so cannot hear whether the sound is long or short. A spelling rule is no use to them yet.",
+      "truth": {
+        "difficulty": true,
+        "reason": "does-not-know-the-word",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "does-not-know-the-word",
+            "slip": 0,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T3-04-08-Q3": "a",
+              "AFRFAL-G3-T3-04-09-Q1": "a"
+            }
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        3,
+        8,
+        16
+      ],
+      "usesHelp": "always"
+    },
+    {
+      "id": "H-010",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Very excited about the new app and taps before reading on the first days. Once it is no longer new they work properly, and they knew the plurals all along.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0.65
+          }
+        },
+        {
+          "fromDay": 3,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        3,
+        6,
+        12,
+        24
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-011",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Taps anything to get to the end and does so every time. From these answers nobody could say what they know about plurals. They have in fact not learnt it, and do not read the explanations either.",
+      "truth": {
+        "difficulty": true,
+        "reason": "guess",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "guess",
+            "slip": 0,
+            "guess": 1
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        9,
+        17
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-012",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Knows the work. In the second week there is a new baby at home and little sleep, and many careless mistakes. Later they are themselves again.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.04,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 8,
+          "answers": {
+            "how": "right",
+            "slip": 0.42,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 18,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        4,
+        8,
+        10,
+        19,
+        33
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-013",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Spells plurals correctly when the question says one and two. In a sentence they do not work out that more than one is meant, and choose the single word. The trouble is reading the sentence, not spelling.",
+      "truth": {
+        "difficulty": true,
+        "reason": "other",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T3-04-08-Q6": "c",
+              "AFRFAL-G3-T3-04-09-Q6": "c"
+            }
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        5,
+        9,
+        16,
+        29
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-014",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Starts with pote for potte. The class does this work at school in the same week and they come right there, without help from the app.",
+      "truth": {
+        "difficulty": true,
+        "reason": "never-doubles",
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 4,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.05,
+            "guess": 0.35
+          }
+        },
+        {
+          "fromDay": 9,
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        4,
+        9,
+        14,
+        28
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-015",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Good at first, by ear. Then learns about double letters in class and starts using them everywhere, also in mane and mure. One explanation of when not to double sets them straight.",
+      "truth": {
+        "difficulty": true,
+        "reason": "always-doubles",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 10,
+          "answers": {
+            "how": "always-doubles",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        7,
+        11,
+        15,
+        22,
+        36
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-016",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Learnt the spelling list for the test by heart: bokke, rotte, potte, katte, balle, busse. Looks strong on those. Any word not on the list gets a single letter. The second explanation gives them the real rule.",
+      "truth": {
+        "difficulty": true,
+        "reason": "never-doubles",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.03,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q3": "a",
+              "AFRFAL-G3-T1-07-03-Q4": "a",
+              "AFRFAL-G3-T3-04-08-Q1": "a",
+              "AFRFAL-G3-T3-04-08-Q2": "a",
+              "AFRFAL-G3-T3-04-08-Q3": "a",
+              "AFRFAL-G3-T3-04-09-Q1": "a",
+              "AFRFAL-G3-T3-04-09-Q2": "a"
+            }
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.08,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        4,
+        8,
+        15,
+        31
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-017",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Always taps the top answer, and the top answer is often the right one. The good marks say nothing, and from those questions nobody could tell. They do not know how plurals are spelled.",
+      "truth": {
+        "difficulty": true,
+        "reason": "guess",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "guess",
+            "slip": 0,
+            "guess": 1,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q1": "a",
+              "AFRFAL-G3-T1-07-03-Q2": "a",
+              "AFRFAL-G3-T1-07-03-Q3": "a",
+              "AFRFAL-G3-T1-07-03-Q4": "a",
+              "AFRFAL-G3-T1-07-03-Q5": "a",
+              "AFRFAL-G3-T1-07-03-Q7": "true",
+              "AFRFAL-G3-T3-04-08-Q1": "a",
+              "AFRFAL-G3-T3-04-08-Q2": "a",
+              "AFRFAL-G3-T3-04-08-Q3": "a",
+              "AFRFAL-G3-T3-04-08-Q4": "a",
+              "AFRFAL-G3-T3-04-08-Q5": "a",
+              "AFRFAL-G3-T3-04-08-Q6": "a",
+              "AFRFAL-G3-T3-04-08-Q7": "true",
+              "AFRFAL-G3-T3-04-09-Q1": "a",
+              "AFRFAL-G3-T3-04-09-Q2": "a",
+              "AFRFAL-G3-T3-04-09-Q3": "a",
+              "AFRFAL-G3-T3-04-09-Q4": "a",
+              "AFRFAL-G3-T3-04-09-Q5": "a",
+              "AFRFAL-G3-T3-04-09-Q6": "a",
+              "AFRFAL-G3-T3-04-09-Q7": "true"
+            }
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        10
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-018",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Doubles t, p and k, which they can hear stop short, but leaves m, n, s and l single: blome, pene, mese. Half of the rule is there. Improves with the first explanation.",
+      "truth": {
+        "difficulty": true,
+        "reason": "never-doubles",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "never-doubles",
+            "slip": 0.04,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q3": "a",
+              "AFRFAL-G3-T1-07-03-Q4": "a",
+              "AFRFAL-G3-T1-07-03-Q6": {
+                "a": "2",
+                "b": "3",
+                "c": "1"
+              },
+              "AFRFAL-G3-T3-04-08-Q2": "a",
+              "AFRFAL-G3-T3-04-08-Q3": "a",
+              "AFRFAL-G3-T3-04-08-Q4": "c",
+              "AFRFAL-G3-T3-04-08-Q7": "true",
+              "AFRFAL-G3-T3-04-08-Q8": [
+                "a",
+                "b"
+              ],
+              "AFRFAL-G3-T3-04-09-Q6": "b"
+            }
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.09,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        7,
+        14,
+        23
+      ],
+      "usesHelp": "always"
+    },
+    {
+      "id": "H-019",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Knows the spelling. Where more than one answer must be chosen they choose one good one and go on, because they do not notice the instruction. It looks wrong but the plural they choose is always right.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q8": [
+                "b"
+              ],
+              "AFRFAL-G3-T3-04-08-Q8": [
+                "a"
+              ]
+            }
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        6,
+        12,
+        20
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-020",
+      "area": "afrikaans-plurals",
+      "language": "af",
+      "story": "Spells well and is suspicious. When the app asks whether something is true they expect a trick and say no every time. Hardly any other mistakes.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.04,
+            "guess": 0,
+            "exact": {
+              "AFRFAL-G3-T1-07-03-Q7": "false",
+              "AFRFAL-G3-T3-04-08-Q7": "false",
+              "AFRFAL-G3-T3-04-09-Q7": "false"
+            }
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        5,
+        13,
+        26
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-021",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Reads the part after the comma as an ordinary number. Gets every pair of equal length right, so some days look good. The pictures of the shaded square clear it up.",
+      "truth": {
+        "difficulty": true,
+        "reason": "whole-number",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "whole-number",
+            "slip": 0.04,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        3,
+        8,
+        15,
+        29
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-022",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Says 0,35 is more than 0,4 because 35 is more than 4. The shaded square does not help them, but writing both with the same number of digits does.",
+      "truth": {
+        "difficulty": true,
+        "reason": "whole-number",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "whole-number",
+            "slip": 0.07,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.07,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        5,
+        10,
+        19,
+        34
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-023",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Thinks a longer number is a bigger number, and often loses patience and taps something. Both explanations are shown and nothing changes. Needs a person next to them.",
+      "truth": {
+        "difficulty": true,
+        "reason": "whole-number",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "whole-number",
+            "slip": 0.05,
+            "guess": 0.3
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        4,
+        6,
+        13,
+        27
+      ],
+      "usesHelp": "always"
+    },
+    {
+      "id": "H-024",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Has heard that hundredths are smaller than tenths and so chooses the shorter number every time. Understands the first explanation at once, and loses it again within two weeks.",
+      "truth": {
+        "difficulty": true,
+        "reason": "shorter-is-larger",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "shorter-is-larger",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.04,
+            "guess": 0
+          }
+        },
+        {
+          "when": "forgot",
+          "afterDays": 12,
+          "answers": {
+            "how": "shorter-is-larger",
+            "slip": 0.05,
+            "guess": 0.15
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        4,
+        9,
+        18,
+        30,
+        44
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-025",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Stops at the first digit after the comma and calls 0,42 and 0,45 the same. Right whenever the tenths differ. The second explanation makes them look at both digits.",
+      "truth": {
+        "difficulty": true,
+        "reason": "first-digit-only",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "first-digit-only",
+            "slip": 0.05,
+            "guess": 0.05
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.08,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        3,
+        9,
+        17,
+        31
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-026",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Compares well, except that they believe a nought at the end makes a number bigger. Few questions show it. One explanation is enough.",
+      "truth": {
+        "difficulty": true,
+        "reason": "zero-at-the-end-counts",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "zero-at-the-end-counts",
+            "slip": 0.03,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.04,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        8,
+        14,
+        28
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-027",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Knows very well which number is bigger and can say it aloud, but turns the signs for more and less around. A matter of the sign, not of decimals. Comes right once the sign is made plain by the first explanation.",
+      "truth": {
+        "difficulty": true,
+        "reason": "sign-backwards",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "sign-backwards",
+            "slip": 0.04,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        5,
+        12,
+        24
+      ],
+      "usesHelp": "always"
+    },
+    {
+      "id": "H-028",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Does not know that a tenth is ten hundredths, so comparing decimals is a puzzle without a key. When the earlier step is explained, the rest follows.",
+      "truth": {
+        "difficulty": true,
+        "reason": "tenths-unknown",
+        "earlierGap": true,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "tenths-unknown",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.1,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        4,
+        11,
+        20,
+        33
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-029",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Missed the lessons on tenths. Covers it up with quick guesses, so the answers show no clear pattern. The second explanation helps, but not for long.",
+      "truth": {
+        "difficulty": true,
+        "reason": "tenths-unknown",
+        "earlierGap": true,
+        "learns": "second-explanation",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "tenths-unknown",
+            "slip": 0.05,
+            "guess": 0.35
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.12,
+            "guess": 0
+          }
+        },
+        {
+          "when": "forgot",
+          "afterDays": 9,
+          "answers": {
+            "how": "tenths-unknown",
+            "slip": 0.05,
+            "guess": 0.2
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        7,
+        14,
+        23,
+        38
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-030",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Compares bare numbers without trouble. In a story they pick out the numbers and do not read what is asked. Explanations about decimals leave this as it is.",
+      "truth": {
+        "difficulty": true,
+        "reason": "does-not-read-the-story",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "does-not-read-the-story",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        6,
+        13,
+        21
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-031",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Understands decimals. Works fast, never checks, and makes about one careless mistake in seven.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.15,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        5,
+        11,
+        22
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-032",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Understands decimals, but practises late at night from the second week on and gets many answers wrong then. In the holidays it is better.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 7,
+          "answers": {
+            "how": "right",
+            "slip": 0.38,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 21,
+          "answers": {
+            "how": "right",
+            "slip": 0.07,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        7,
+        9,
+        15,
+        22,
+        36
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-033",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "On the first day a little brother plays on the phone for half the time. After that the child works alone and does well.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0.55
+          }
+        },
+        {
+          "fromDay": 1,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        4,
+        10,
+        25
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-034",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Does well, except for one day when they are cross and tap anything. The next time it is over. Nothing was forgotten.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 5,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0.95
+          }
+        },
+        {
+          "fromDay": 6,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        5,
+        6,
+        12,
+        26
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-035",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Knows the work but is unsure of themselves, and opens the help at every question. Hardly makes mistakes. Needing help and asking for it are two different things here.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.04,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        3,
+        8,
+        16,
+        30
+      ],
+      "usesHelp": "always"
+    },
+    {
+      "id": "H-036",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Used the app on one day only, with a headache, and made a fair number of mistakes. In truth they understand it, but from one such day nobody could tell.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.3,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-037",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Has given up on decimals and taps blindly, every day. There is a real gap, but these answers could not show anyone which one.",
+      "truth": {
+        "difficulty": true,
+        "reason": "guess",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "guess",
+            "slip": 0,
+            "guess": 1
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        5,
+        8,
+        19
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-038",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Right for the first two weeks. Then hundredths as fractions are done at school and they begin to say that fewer digits means a bigger number. The second explanation brings them back.",
+      "truth": {
+        "difficulty": true,
+        "reason": "shorter-is-larger",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 12,
+          "answers": {
+            "how": "shorter-is-larger",
+            "slip": 0.06,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        4,
+        8,
+        12,
+        16,
+        24,
+        40
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-039",
+      "area": "decimals-compare",
+      "language": "en",
+      "story": "Starts by treating the digits after the comma as a whole number. An older cousin shows them with money, and from the next week it is right, without the app having done anything.",
+      "truth": {
+        "difficulty": true,
+        "reason": "whole-number",
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "whole-number",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 6,
+          "answers": {
+            "how": "right",
+            "slip": 0.07,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        6,
+        9,
+        18,
+        32
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-040",
+      "area": "decimals-compare",
+      "language": "af",
+      "story": "Understands decimals. After a month without practice they are rusty for a few days and careless, and then as good as before without being taught again.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.08,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 32,
+          "answers": {
+            "how": "right",
+            "slip": 0.28,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 37,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        32,
+        34,
+        37,
+        50
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-041",
+      "area": "fractions",
+      "language": "en",
+      "story": "Adds the top numbers and the bottom numbers, every time and with confidence. One explanation is enough.",
+      "truth": {
+        "difficulty": true,
+        "reason": "add-tops-and-bottoms",
+        "earlierGap": false,
+        "learns": "first-explanation",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "add-tops-and-bottoms",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        4,
+        9,
+        20
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-042",
+      "area": "fractions",
+      "language": "af",
+      "story": "Thinks an eighth is more than a quarter because 8 is more than 4. The second explanation works, and has faded two weeks later.",
+      "truth": {
+        "difficulty": true,
+        "reason": "bigger-bottom-is-bigger",
+        "earlierGap": false,
+        "learns": "second-explanation",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "bigger-bottom-is-bigger",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "when": "taught",
+          "answers": {
+            "how": "right",
+            "slip": 0.07,
+            "guess": 0
+          }
+        },
+        {
+          "when": "forgot",
+          "afterDays": 14,
+          "answers": {
+            "how": "bigger-bottom-is-bigger",
+            "slip": 0.05,
+            "guess": 0.2
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        5,
+        11,
+        22,
+        39
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-043",
+      "area": "fractions",
+      "language": "en",
+      "story": "Good with fractions and a little careless. Nothing more to it.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.11,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        7,
+        15,
+        28
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-044",
+      "area": "fractions",
+      "language": "af",
+      "story": "Good with fractions. A week with a cold brings many mistakes, and then it is over.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 6,
+          "answers": {
+            "how": "right",
+            "slip": 0.4,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 13,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        2,
+        6,
+        8,
+        14,
+        27
+      ],
+      "usesHelp": "when-wrong"
+    },
+    {
+      "id": "H-045",
+      "area": "fractions",
+      "language": "en",
+      "story": "Does not understand fractions and hides it by tapping anything. The answers alone could not tell anyone what the trouble is.",
+      "truth": {
+        "difficulty": true,
+        "reason": "guess",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "guess",
+            "slip": 0,
+            "guess": 1
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        3,
+        10,
+        21
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-046",
+      "area": "fractions",
+      "language": "af",
+      "story": "Adds tops and bottoms, and guesses now and then when bored. Keeps the habit whatever is explained.",
+      "truth": {
+        "difficulty": true,
+        "reason": "add-tops-and-bottoms",
+        "earlierGap": false,
+        "learns": "never",
+        "remembers": false
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "add-tops-and-bottoms",
+            "slip": 0.05,
+            "guess": 0.2
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        5,
+        8,
+        17,
+        30
+      ],
+      "usesHelp": "always"
+    },
+    {
+      "id": "H-047",
+      "area": "fractions",
+      "language": "en",
+      "story": "Races through the first two days to collect points, half of it blind. Then slows down and shows that they know fractions.",
+      "truth": {
+        "difficulty": false,
+        "reason": null,
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "right",
+            "slip": 0.05,
+            "guess": 0.5
+          }
+        },
+        {
+          "fromDay": 2,
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        7,
+        13
+      ],
+      "usesHelp": "never"
+    },
+    {
+      "id": "H-048",
+      "area": "fractions",
+      "language": "af",
+      "story": "Begins by thinking a bigger bottom number means a bigger piece. Cutting a pizza at home settles it in the second week, not the app.",
+      "truth": {
+        "difficulty": true,
+        "reason": "bigger-bottom-is-bigger",
+        "earlierGap": false,
+        "learns": "not-needed",
+        "remembers": true
+      },
+      "phases": [
+        {
+          "fromDay": 0,
+          "answers": {
+            "how": "bigger-bottom-is-bigger",
+            "slip": 0.06,
+            "guess": 0
+          }
+        },
+        {
+          "fromDay": 8,
+          "answers": {
+            "how": "right",
+            "slip": 0.06,
+            "guess": 0
+          }
+        }
+      ],
+      "days": [
+        0,
+        3,
+        8,
+        12,
+        24
+      ],
+      "usesHelp": "when-wrong"
+    }
+  ]
+}
