@@ -57,16 +57,17 @@ export const planOf = async (db: Db, id: string) =>
     unknown
   > & { items: Slot[]; noHints?: boolean; skillCheck?: { kind: string; step: string } };
 
-/** Answers the rest of a round; `right` says which ones. */
+/** Answers the rest of a round, or only up to question `to`; `right` says which ones. */
 export async function play(
   db: Db,
   f: Family,
   sessionId: string,
   right: (i: number, slot: Slot) => boolean,
   at: Date,
+  to = Infinity,
 ) {
   let i = await db.attempt.count({ where: { practiceSessionId: sessionId } });
-  for (let items = (await planOf(db, sessionId)).items; i < items.length; i++) {
+  for (let items = (await planOf(db, sessionId)).items; i < Math.min(items.length, to); i++) {
     const answer = await scriptedAnswer(db, sessionId, i, right(i, items[i]));
     const input = { sessionId, index: i, answer, hintShown: false };
     const now = new Date(at.getTime() + i * 20_000);
@@ -122,7 +123,7 @@ export const inMaths = (db: Db, f: Family, now: Date) =>
     now,
   });
 
-/** The check the maths page offers on this topic now, started as both apps start it. */
+/** The check the maths page offers on this topic now, started as the website starts it. */
 export async function check(db: Db, f: Family, topicId: string, now: Date) {
   const step = await inMaths(db, f, now);
   const skill = step?.activity.topicId === topicId ? skillOf(step.activity) : null;

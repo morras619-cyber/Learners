@@ -13,9 +13,8 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { evidenceOf } from "@/evidence/child";
 import { kindNameFor } from "@/i18n/kind-names";
 import { resetConfigForTests } from "@/lib/config";
-import { launchOf } from "@/lib/mobile-tutor";
 import { startMemory } from "@/practice/activities";
-import { kindOf } from "@/practice/lesson-first";
+import { kindOf, startWithLesson } from "@/practice/lesson-first";
 import { seededRng } from "@/practice/numbers";
 import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
 import { showMeHow } from "@/practice/show-me-how";
@@ -35,7 +34,13 @@ import {
 import { plannerFacts } from "./facts";
 import { freshCheckHere, topicHelp } from "./home";
 import { plan, skillOf } from "./plan";
-import { skillCheckEnd, startFreshQuestions, startSkillCheck } from "./skill-check";
+import {
+  BROAD_KINDS,
+  mayBeAsked,
+  skillCheckEnd,
+  startFreshQuestions,
+  startSkillCheck,
+} from "./skill-check";
 
 const db = testDb();
 const drafts = { allowDraftContent: true };
@@ -106,6 +111,15 @@ async function aloneSeen(gradeNumber = 4, language: "en" | "af" = "en") {
   await play(db, t.f, c.id, all, day(3));
   return { ...t, alone: c.id };
 }
+/** The ways of this child's lessons so far. */
+const helps = async (f: Family) =>
+  (
+    await db.practiceSession.findMany({
+      where: { learnerProfileId: f.child.id },
+      orderBy: { startedAt: "asc" },
+      select: { plan: true },
+    })
+  ).flatMap((s) => (s.plan as { helpWay?: string }).helpWay ?? []);
 const skillOffered = async (f: Family, now: Date) =>
   skillOf((await inMaths(db, f, now))?.activity ?? null);
 
@@ -131,7 +145,6 @@ describe("alone, on another day", () => {
       expect(step.board.mission).toBe(
         `${language === "af" ? "Op jou eie" : "On your own"}: ${name}`,
       );
-      expect(launchOf(step.activity)).toMatchObject({ kind: "topic", topicId, begin: "fresh" });
       // The topic's own page says it too.
       const topic = { id: topicId, subject: { code: "MATH" } };
       const here = await freshCheckHere(db, f.deviceId, f.child, topic, { ...drafts, now: day(3) });
@@ -189,6 +202,123 @@ describe("alone, on another day", () => {
     expect(await skillOffered(f, day(5))).toBeNull();
     const help = await topicHelp(db, f.deviceId, f.child, topicId, { ...drafts, now: day(5) });
     expect(help?.way).toBe("second_way");
+  });
+
+  it("always 3 of 5: each way of teaching once, then the long pause and a grown-up", async () => {
+    const { f, topicId } = await taught();
+    const ways: string[] = [(await helps(f))[0]];
+    const asked: number[] = [];
+    let told: number | null = null;
+    for (let n = 3; n <= 30; n++) {
+      const c = await check(db, f, topicId, day(n));
+      if (c) {
+        asked.push(n);
+        await play(db, f, c.id, first(3), day(n));
+        continue;
+      }
+      const help = await topicHelp(db, f.deviceId, f.child, topicId, { ...drafts, now: day(n) });
+      if (help?.way) {
+        ways.push(help.way);
+        await lesson(db, f, topicId, all, day(n));
+      } else if (help) told ??= n;
+    }
+    expect(new Set(ways).size, ways.join()).toBe(ways.length);
+    expect(asked).toHaveLength(2 * ways.length);
+    // Two days of questions for each way, and from the last one on a grown-up can help.
+    expect(told).toBe(asked.at(-1)! + 1);
+    const { way } = (await topicHelp(db, f.deviceId, f.child, topicId, {
+      ...drafts,
+      now: day(told! + 5),
+    }))!;
+    expect(way).toBeNull();
+  });
+
+  it("the later questions never right: no way of teaching twice within the pause", async () => {
+    const { f, topicId } = await aloneSeen();
+    const ways: [number, string][] = [[2, (await helps(f))[0]]];
+    for (let n = 4; n <= 39; n++) {
+      const c = await check(db, f, topicId, day(n));
+      if (c) {
+        await play(db, f, c.id, c.skill.step === "later" ? first(0) : all, day(n));
+        continue;
+      }
+      const help = await topicHelp(db, f.deviceId, f.child, topicId, { ...drafts, now: day(n) });
+      if (!help?.way) continue;
+      ways.push([n, help.way]);
+      await lesson(db, f, topicId, all, day(n));
+    }
+    const again = ways.filter(([, w], i) => ways.findIndex(([, x]) => x === w) !== i);
+    expect(again, JSON.stringify(ways)).toEqual([]);
+  });
+
+  it("two starts at the same moment make one round", async () => {
+    const { f, topicId } = await taught();
+    const start = () => startSkillCheck(db, f.child, topicId, { ...drafts, now: day(3) });
+    const ids = await Promise.all([start(), start(), start()]);
+    expect(ids[0]).not.toBeNull();
+    expect(new Set(ids).size).toBe(1);
+  });
+
+  it("a kind that runs out of new questions is not asked: never an old one to fill up", async () => {
+    const small = await db.question.findFirstOrThrow({
+      where: { objective: { code: "G4-T1-05-05" } },
+      select: { objective: { select: { id: true, topicId: true } } },
+    });
+    const { id: part, topicId } = small.objective;
+    const f = await family(db, 4, "en");
+    await round(db, f, topicId, [part], first(0), day(1));
+    const shown = (await lesson(db, f, topicId, all, day(2)))!;
+    const kind = await kindAsked(f, topicId, (await planOf(db, shown)).items[0].questionId);
+    // Nothing is held, retired or doubted: the questions are there.
+    const there = (await questionsForTopics(db, f.child, [topicId], true)).filter(
+      (q) => kindOf(q, "MATH", f.child) === kind && mayBeAsked(q, day(3)),
+    );
+    expect(there.length).toBeGreaterThan(0);
+    expect(skillOf((await inMaths(db, f, day(3)))?.activity ?? null)).toBeNull();
+    expect(await startSkillCheck(db, f.child, topicId, { ...drafts, now: day(3) })).toBeNull();
+  });
+
+  it("a question somebody doubts is never asked", async () => {
+    const q = await db.question.findUniqueOrThrow({
+      where: { authoredKey: "NST-G5-T2-01-04-Q3" },
+      select: { templateKey: true, authoredKey: true },
+    });
+    const sound = await db.question.findFirstOrThrow({
+      where: { authoredKey: { startsWith: "NST-G5-T2-01-01-" } },
+      select: { templateKey: true, authoredKey: true },
+    });
+    expect(mayBeAsked(q, day(3))).toBe(false);
+    expect(mayBeAsked(sound, day(3))).toBe(true);
+  });
+
+  it("a kind with more than one skill in it has no step (open question 621)", async () => {
+    const q = await db.question.findFirstOrThrow({
+      where: {
+        templateKey: { in: [...BROAD_KINDS] },
+        objective: {
+          topic: { subject: { code: "MATH" }, diagnosticSkills: { none: {} } },
+          // Only such questions on that part, so the lesson is surely about one.
+          questions: { every: { templateKey: { in: [...BROAD_KINDS] } } },
+        },
+      },
+      orderBy: { id: "asc" },
+      select: {
+        objective: {
+          select: {
+            id: true,
+            topicId: true,
+            topic: { select: { grade: { select: { number: true } } } },
+          },
+        },
+      },
+    });
+    const { id: part, topicId, topic } = q.objective;
+    const f = await family(db, topic.grade.number, "en");
+    await round(db, f, topicId, [part], first(0), day(1));
+    const shown = (await lesson(db, f, topicId, all, day(2)))!;
+    const asked = await kindAsked(f, topicId, (await planOf(db, shown)).items[0].questionId);
+    expect(BROAD_KINDS).toContain(asked);
+    for (const n of [3, 4]) expect(await check(db, f, topicId, day(n))).toBeNull();
   });
 
   it("too few new questions: today's ordinary round, and nothing says otherwise", async () => {
@@ -271,6 +401,21 @@ describe("later, after a real break", () => {
     expect(JSON.stringify(await inMaths(db, f, day(25)))).not.toMatch(/late\b|overdue|missed/i);
   });
 
+  it("two topics started at the same moment: still one look back that day", async () => {
+    const one = await aloneSeen();
+    const { f } = one;
+    const two = PLACES[14];
+    await round(db, f, two.topicId, [two.part], first(0), day(4));
+    await lesson(db, f, two.topicId, all, day(5));
+    await play(db, f, (await check(db, f, two.topicId, day(6)))!.id, all, day(6));
+    const ids = await Promise.all(
+      [one.topicId, two.topicId].map((id) =>
+        startSkillCheck(db, f.child, id, { ...drafts, now: day(20) }),
+      ),
+    );
+    expect(ids.filter(Boolean)).toHaveLength(1);
+  });
+
   it("none on a day that already had a look back", async () => {
     const { f, topicId } = await aloneSeen();
     const other = await askable(db, f, PLACES[4].topicId);
@@ -339,6 +484,35 @@ describe("what never counts, and what always wins", () => {
     });
     expect(await skillCheckEnd(db, f.child, id)).toEqual({ step: "alone", right: null });
     for (const n of [4, 9, 12]) expect(await skillOffered(f, day(n))).toBeNull();
+  });
+
+  it("a lesson before the last answer: no count is said, and nobody can tell", async () => {
+    const { f, topicId, kind } = await taught();
+    const { id } = (await check(db, f, topicId, day(3)))!;
+    await play(db, f, id, first(0), day(3), 1);
+    const shown = await startWithLesson(db, f.child, topicId, { ...drafts, now: day(3, 5) });
+    await showMeHow(db, f.child.id, shown!, { drafts: true, rng: seededRng(3) });
+    await play(db, f, shown!, all, day(3, 5));
+    await play(db, f, id, all, day(3, 10));
+    expect(await skillCheckEnd(db, f.child, id)).toEqual({ step: "alone", right: null });
+    // A lesson about another kind may have its own questions; this one is never asked on from here.
+    for (const n of [4, 9, 12]) expect((await skillOffered(f, day(n)))?.kind).not.toBe(kind);
+  });
+
+  it("a round without the mark is read as explained: what follows a mistake is no own work", async () => {
+    const { f, topicId } = await taught();
+    const { id } = (await check(db, f, topicId, day(3)))!;
+    const { skillCheck, ...plan } = await planOf(db, id);
+    await play(db, f, id, (i) => i !== 0, day(3));
+    expect((await skillCheckEnd(db, f.child, id))?.right).toBe(4);
+    const now = (await planOf(db, id)) as object;
+    const bare = { kind: skillCheck!.kind, step: skillCheck!.step };
+    expect(plan.items).toHaveLength(5);
+    await db.practiceSession.update({
+      where: { id },
+      data: { plan: { ...now, skillCheck: bare } as never },
+    });
+    expect((await skillCheckEnd(db, f.child, id))?.right).toBeNull();
   });
 
   it("a held part is never asked: the other parts of the kind, or no step at all", async () => {

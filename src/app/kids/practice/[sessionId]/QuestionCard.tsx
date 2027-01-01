@@ -404,7 +404,11 @@ export function QuestionCard(props: Props) {
         way: shown,
         resend,
       });
-      if (r.ok && r.help) {
+      if (r.ok && "kept" in r) {
+        // Nothing is said before the last answer: the next question, or the end, comes at once.
+        nextIsNew();
+        refresh();
+      } else if (r.ok && r.help) {
         // Not quite: help, then another try (Stage 49a). The answer stays a secret for now.
         playTryAgain();
         openHelp(r.help, r.twinLesson, r.firstMove);

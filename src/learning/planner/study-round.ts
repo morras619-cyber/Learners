@@ -23,7 +23,7 @@ import { testPracticeHeld } from "./test-holds";
 type Child = Parameters<typeof startLessonRound>[2] &
   Parameters<typeof startTestCheck>[1] &
   Parameters<typeof startOwnPractice>[1];
-type Opts = { allowDraftContent: boolean; now?: Date };
+type Opts = { allowDraftContent: boolean; now?: Date; noChecks?: boolean };
 
 /**
  * Is the planner's step on this topic about the ticked parts? Help is, where what is hard is one of

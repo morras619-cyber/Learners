@@ -14,9 +14,11 @@ import { z } from "zod";
 import { learnerOptions, topicFilter } from "@/curriculum/browse";
 import type { Db } from "@/db/client";
 import type { Learner } from "@/diagnosis/checkup";
-import { evidenceOf } from "@/evidence/child";
+import { RULES } from "@/diagnosis/evidence";
+import { evidenceOf, type EvidenceAnswer } from "@/evidence/child";
 import { markCounts } from "@/evidence/corrections";
 import { doubted } from "@/evidence/doubted-questions";
+import { asNothingExplained } from "@/evidence/nothing-explained";
 import {
   CHECK_SIZE,
   readCheck,
@@ -28,7 +30,9 @@ import {
 } from "@/evidence/skill-loop";
 import type { Prisma } from "@/generated/prisma/client";
 import { getConfig } from "@/lib/config";
+import { daysBetween, todayInSA } from "@/lib/calendar";
 import { RULES as ACTIVITY } from "@/practice/activities";
+import { AT_END, explainsAtEnd } from "@/practice/explained-at-end";
 import { helpWaysHere, topicRounds } from "@/practice/help-round";
 import { kindOf } from "@/practice/lesson-first";
 import type { Rng } from "@/practice/numbers";
@@ -42,20 +46,37 @@ import { metBefore, unseenQuestions, type Unseen } from "@/practice/unseen";
 import { startOfSaDay } from "@/practice/xp";
 import { heldObjectives } from "./held-objectives";
 import { wentWellAlone } from "./own-work";
-import type { Difficulty, HelpFacts, HelpWay, SkillCheck } from "./plan";
+import { HELP_WAYS, type Difficulty, type HelpFacts, type HelpWay, type SkillCheck } from "./plan";
 import { startTestCheck } from "./test-check";
 
 /** The subjects whose topics have this step. */
 export const SKILL_SUBJECTS: readonly string[] = ["MATH"];
 
+/**
+ * Kinds of question that hold more than one skill ("word-problem" mixes adding, taking away, times
+ * and sharing), so five of them say too little about the one a lesson was about: no step for these
+ * until a teacher answers open question 621. Others that are too broad are added here, and only here
+ * (asked there too: "number-neighbours" and "add-subtract-within").
+ */
+export const BROAD_KINDS: readonly string[] = ["word-problem"];
+
 type Child = Learner & Parameters<typeof learnerOptions>[0] & Parameters<typeof heldObjectives>[1];
 type Opts = { allowDraftContent: boolean; now?: Date; rng?: Rng };
+/** `noChecks`: asked for the phone (planner/facts.ts). */
+type PlannerOpts = Opts & { noChecks?: boolean };
 
-/** What the round's plan says about it: which kind was asked, and which of the two steps it is. */
-export type SkillCheckPlan = { skillCheck: { kind: string; step: CheckStep } };
+/**
+ * What the round's plan says about it: which kind was asked, which of the two steps it is, and that
+ * nothing is said about its answers before the last one (practice/explained-at-end.ts).
+ */
+export type SkillCheckPlan = {
+  skillCheck: { kind: string; step: CheckStep; explained: typeof AT_END };
+};
 const SkillCheckIn = z.object({
   skillCheck: z.object({ kind: z.string().min(1), step: z.enum(["alone", "later"]) }),
 });
+
+export const isSkillCheck = (plan: unknown) => SkillCheckIn.safeParse(plan).success;
 
 /** Only with the switch, the intelligent homepage and draft content (the lessons are drafts). */
 export const skillStepOn = (opts: { allowDraftContent: boolean }) => {
@@ -69,8 +90,43 @@ export const skillStepOn = (opts: { allowDraftContent: boolean }) => {
  * it is the kind of question. A kind that holds several sides (letters together at the start, in the
  * middle or at the end of a word) can be made narrower here, and only here.
  */
-const skillAsked = (q: PracticeQuestion, subjectCode: string, child: Child): string | null =>
-  kindOf(q, subjectCode, child);
+const skillAsked = (q: PracticeQuestion, subjectCode: string, child: Child): string | null => {
+  const kind = kindOf(q, subjectCode, child);
+  return kind && BROAD_KINDS.includes(kind) ? null : kind;
+};
+
+/** No puzzle, no question that somebody doubts, and none that was corrected and is not right yet. */
+export const mayBeAsked = (q: Pick<PracticeQuestion, "templateKey" | "authoredKey">, now: Date) =>
+  !isPuzzle(q) && !doubted(q.authoredKey) && markCounts(q.authoredKey, now);
+
+/** The answers as the loop reads them; `marked`: rounds that explained nothing before their end. */
+const forLoop = (
+  evidence: readonly EvidenceAnswer[],
+  marked: ReadonlySet<string>,
+  about: (a: EvidenceAnswer) => string | null,
+): LoopAnswer[] =>
+  asNothingExplained(evidence, marked).map((a) => ({
+    ...a,
+    about: about(a),
+    doubted: doubted(a.question),
+  }));
+
+/** Every round on these topics that gave a lesson. */
+const lessonsOf = async (db: Db, learnerId: string, evidence: readonly EvidenceAnswer[]) =>
+  (await topicRounds(db, learnerId, evidence)).filter((r) => r.way);
+type Lesson = Awaited<ReturnType<typeof lessonsOf>>[number];
+const asHelp = (r: Lesson, kind: string | null): LoopRound => ({
+  id: r.id,
+  topicId: r.topicId,
+  at: r.startedAt,
+  finished: r.finished,
+  kind,
+  step: "help",
+  opened: r.opened,
+  way: r.used ?? r.way,
+  wentWell: wentWellAlone(r),
+  offered: r.offered,
+});
 
 const isId = (id: string) => z.uuid().safeParse(id).success;
 
@@ -122,24 +178,11 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
     questions.map((q) => [q.id, skillAsked(q, subjectOf.get(q.objective.topicId)!, child)]),
   );
   const asked = new Map(attempts.map((a) => [a.id, a.questionId]));
-  const answers = evidence.map((a): LoopAnswer => ({
-    ...a,
-    about: about.get(asked.get(a.id) ?? "") ?? null,
-    doubted: doubted(a.question),
-  }));
-  const helps = (await topicRounds(db, child.id, evidence)).filter((r) => r.way);
+  const marked = new Set(checks.flatMap((c) => (explainsAtEnd(c.plan) ? [c.id] : [])));
+  const answers = forLoop(evidence, marked, (a) => about.get(asked.get(a.id) ?? "") ?? null);
+  const helps = await lessonsOf(db, child.id, evidence);
   const rounds: LoopRound[] = [
-    ...helps.map((r) => ({
-      id: r.id,
-      topicId: r.topicId,
-      at: r.startedAt,
-      finished: r.finished,
-      kind: about.get(r.first ?? "") ?? null,
-      step: "help" as const,
-      opened: r.opened,
-      wentWell: wentWellAlone(r),
-      offered: r.offered,
-    })),
+    ...helps.map((r) => asHelp(r, about.get(r.first ?? "") ?? null)),
     ...checks.flatMap((c) => {
       const p = SkillCheckIn.safeParse(c.plan);
       if (!p.success || !ids.includes(c.topicId)) return [];
@@ -148,15 +191,8 @@ async function read(db: Db, child: Child, opts: Opts, topicId?: string) {
       return [{ id, topicId: on, at: startedAt, finished: completedAt !== null, kind, step }];
     }),
   ];
-  // What may be asked today: no puzzle, nothing held, and no question somebody doubts or corrected.
-  const askable = questions.filter(
-    (q) =>
-      !isPuzzle(q) &&
-      !held.has(q.objectiveId) &&
-      !doubted(q.authoredKey) &&
-      markCounts(q.authoredKey, now),
-  );
-  return { now, topics, about, answers, helps, rounds, askable, checks };
+  const askable = questions.filter((q) => mayBeAsked(q, now) && !held.has(q.objectiveId));
+  return { now, topics, about, answers, rounds, askable };
 }
 type Found = NonNullable<Awaited<ReturnType<typeof read>>>;
 
@@ -226,22 +262,32 @@ async function ready(db: Db, child: Child, found: Found, rng?: Rng) {
   return out;
 }
 
-/** Checks that asked for another way lately (the memory challenge's own number of days). */
-const wantsOtherWay = (found: Found) =>
-  skillPlaces(found).filter(
-    (p) =>
-      p.otherWay &&
-      p.since < startOfSaDay(found.now) &&
-      +found.now - +p.since < ACTIVITY.memory.daysAgo * 86_400_000,
-  );
-
-/** The way the last lesson on this kind was given: the other one comes next. */
-const lastWay = (found: Found, p: SkillPlace): HelpWay | undefined => {
-  const r = found.helps.findLast(
-    (h) => h.topicId === p.topicId && h.opened && found.about.get(h.first ?? "") === p.kind,
-  );
-  return r && (r.used ?? r.way ?? undefined);
-};
+/**
+ * Where a check asked for another way: what the planner may still offer there. A way whose check
+ * ended like that is not offered again before the long pause (RULES.rounds, as in pastHelp). Every
+ * way used: the topic rests for that pause, and the planner's own "a grown-up can help" says so.
+ */
+async function otherWays(db: Db, child: Child, found: Found, opts: Opts) {
+  const out: { place: SkillPlace; ways: HelpWay[]; failed: HelpWay[]; rests: boolean }[] = [];
+  const today = todayInSA(found.now);
+  for (const place of skillPlaces(found)) {
+    const age = daysBetween(todayInSA(place.since), today);
+    if (!place.otherWay || age >= RULES.rounds.pauseDays) continue;
+    const ways = await helpWaysHere(db, child, place.topicId, new Set(partsOf(found, place)), {
+      allowDraftContent: opts.allowDraftContent,
+      now: found.now,
+    });
+    if (!ways) continue;
+    const failed = HELP_WAYS.filter((w) => place.tried?.includes(w));
+    const rests = ways.every((w) => failed.includes(w));
+    // Another way comes on another day, and only for as long as the memory challenge looks back.
+    if (!rests && (age < 1 || age >= ACTIVITY.memory.daysAgo)) continue;
+    out.push({ place, ways, failed, rests });
+  }
+  // One for each topic: a kind that can still be helped goes before one that rests.
+  out.sort((a, b) => +a.rests - +b.rests || longestWaiting(a.place, b.place));
+  return out.filter((x, i) => out.findIndex((y) => y.place.topicId === x.place.topicId) === i);
+}
 
 /**
  * For the planner: the help facts with this step added. With the switch off, or where no topic has
@@ -251,11 +297,12 @@ export async function withSkillSteps(
   db: Db,
   child: Child,
   help: HelpFacts,
-  opts: Opts,
+  opts: PlannerOpts,
 ): Promise<HelpFacts> {
   const found = skillStepOn(opts) ? await read(db, child, opts) : null;
   if (!found) return help;
-  const checks = await ready(db, child, found, opts.rng);
+  const checks = opts.noChecks ? [] : await ready(db, child, found, opts.rng);
+  const other = await otherWays(db, child, found, opts);
   const topicOf = new Map(found.topics.map((t) => [t.id, t]));
   const asCheck = ({ place, step }: (typeof checks)[number]): SkillCheck => {
     const t = topicOf.get(place.topicId)!;
@@ -269,7 +316,18 @@ export async function withSkillSteps(
     };
   };
   // Where the planner already offers the round alone, that round asks this kind.
-  const difficulties = (help.difficulties ?? []).map((d): Difficulty => {
+  const difficulties = (help.difficulties ?? []).map((given): Difficulty => {
+    const o = !given.open && other.find((x) => x.place.topicId === given.topicId);
+    // What the planner knows of its own rounds, with what the checks showed: a way that did not last
+    // is used, and its round alone is over.
+    const { alone, ...lasting } = given;
+    const d: Difficulty = o
+      ? {
+          ...lasting,
+          failed: HELP_WAYS.filter((w) => given.failed.includes(w) || o.failed.includes(w)),
+          ...(o.rests && { persistent: true, shown: o.failed }),
+        }
+      : { ...lasting, ...(alone && { alone }) };
     const c = d.alone && !d.open && checks.find((x) => x.place.topicId === d.topicId);
     if (!c) return d;
     const { kind, step, open } = asCheck(c);
@@ -281,22 +339,19 @@ export async function withSkillSteps(
     (c) => c.step === "later" || c.place.more || c.place.left || c.place.open,
   );
   const again: Difficulty[] = [];
-  for (const p of wantsOtherWay(found)) {
-    if ([...difficulties, ...again].some((d) => d.topicId === p.topicId)) continue;
-    const t = topicOf.get(p.topicId)!;
-    const way = lastWay(found, p);
-    const ways = await helpWaysHere(db, child, p.topicId, new Set(partsOf(found, p)), {
-      allowDraftContent: opts.allowDraftContent,
-      now: found.now,
-    });
-    if (!ways) continue;
+  for (const { place, ways, failed, rests } of other) {
+    if (difficulties.some((d) => d.topicId === place.topicId)) continue;
+    // Another kind on the topic can still be asked: that is not put aside for this rest.
+    if (rests && own.some((c) => c.place.topicId === place.topicId)) continue;
+    const t = topicOf.get(place.topicId)!;
     again.push({
       topicId: t.id,
       subjectCode: t.subject.code,
       approved: t.status === "approved",
-      persistent: false,
+      persistent: rests,
       ways,
-      failed: way ? [way] : [],
+      failed,
+      ...(rests && { shown: failed }),
     });
   }
   return {
@@ -321,13 +376,23 @@ const partsOf = (found: Found, p: SkillPlace) => [
  */
 export async function otherWayAbout(db: Db, child: Child, topicId: string, opts: Opts) {
   const found = skillStepOn(opts) && isId(topicId) ? await read(db, child, opts, topicId) : null;
-  const p = found && wantsOtherWay(found)[0];
+  const p = found && (await otherWays(db, child, found, opts)).find((x) => !x.rests)?.place;
   if (!found || !p) return null;
   const question = found.askable.find(
     (q) => q.objective.topicId === topicId && found.about.get(q.id) === p.kind,
   );
   return question ? { objectives: new Set(partsOf(found, p)), missed: [question.id] } : null;
 }
+
+/** One start at a time for this child: a double tap, or two screens, never make two rounds. */
+const oneAtATime = <T>(db: Db, childId: string, start: (tx: Db) => Promise<T>) =>
+  db.$transaction(
+    async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"skill-check:" + childId}))`;
+      return start(tx as Db);
+    },
+    { maxWait: 20_000, timeout: 60_000 },
+  );
 
 /**
  * Starts the check that is due on this topic, or goes on with today's. Everything is worked out again
@@ -339,12 +404,28 @@ export async function startSkillCheck(
   topicId: string,
   opts: Opts,
 ): Promise<string | null> {
-  const found = skillStepOn(opts) && isId(topicId) ? await read(db, child, opts, topicId) : null;
-  if (!found) return null;
-  const [check] = await ready(db, child, found, opts.rng);
-  if (!check) return null;
-  const { place, step, questions } = check;
-  if (place.open) return place.open;
+  if (!skillStepOn(opts) || !isId(topicId)) return null;
+  // Looked at first without the lock: on most days there is nothing to start.
+  if (!(await dueNow(db, child, topicId, opts))) return null;
+  return oneAtATime(db, child.id, async (tx) => {
+    const due = await dueNow(tx, child, topicId, opts);
+    return due && (due.place.open ?? makeCheck(tx, child, topicId, due, opts));
+  });
+}
+
+/** Everything about this topic, read now. */
+async function dueNow(db: Db, child: Child, topicId: string, opts: Opts) {
+  const found = await read(db, child, opts, topicId);
+  return (found && (await ready(db, child, found, opts.rng))[0]) ?? null;
+}
+
+async function makeCheck(
+  db: Db,
+  child: Child,
+  topicId: string,
+  { place, step, questions }: NonNullable<Awaited<ReturnType<typeof dueNow>>>,
+  opts: Opts,
+): Promise<string | null> {
   const id = await createSession(
     db,
     child,
@@ -365,7 +446,9 @@ export async function startSkillCheck(
   const where = { id, learnerProfileId: child.id };
   const { plan } = await db.practiceSession.findFirstOrThrow({ where, select: { plan: true } });
   const { items, ...rest } = plan as Prisma.JsonObject & { items: Prisma.JsonObject[] };
-  const extra: SkillCheckPlan = { skillCheck: { kind: place.kind, step } };
+  const extra: SkillCheckPlan = {
+    skillCheck: { kind: place.kind, step, explained: AT_END },
+  };
   const fresh = items.map((item, i) => ({
     ...item,
     ...(questions![i].variants && { variants: questions![i].variants }),
@@ -378,7 +461,7 @@ export async function startSkillCheck(
 }
 
 /**
- * A few new questions, by the one door of the website and the phone: the skill step first, then what
+ * A few new questions, by the website's one door: the skill step first, then what
  * was not right in a practice test (test-check.ts). Null: neither is asked for now.
  */
 export const startFreshQuestions = async (
@@ -392,14 +475,15 @@ export const startFreshQuestions = async (
 
 /**
  * The end of such a round: how many of these the child did alone. Only the count the step itself
- * reads, so nothing with help, met before or corrected is in it. Null: another round, or no count.
+ * reads, so only the child's own answers, and nothing with help, met before or corrected, are in it.
+ * What the round is comes from its own mark, whatever the switch says by now. Null: another round.
  */
 export async function skillCheckEnd(
   db: Db,
   child: Child,
   sessionId: string,
 ): Promise<{ step: CheckStep; right: number | null } | null> {
-  if (!getConfig().skillStep || !isId(sessionId)) return null;
+  if (!isId(sessionId)) return null;
   const s = await db.practiceSession.findFirst({
     where: {
       id: sessionId,
@@ -407,11 +491,7 @@ export async function skillCheckEnd(
       kind: "practice",
       completedAt: { not: null },
     },
-    select: {
-      topicId: true,
-      plan: true,
-      topic: { select: { subject: { select: { code: true } } } },
-    },
+    select: { topicId: true, startedAt: true, plan: true },
   });
   const p = s && SkillCheckIn.safeParse(s.plan);
   if (!s || !p?.success) return null;
@@ -421,12 +501,11 @@ export async function skillCheckEnd(
     select: { id: true },
   });
   const here = new Set(rows.map((r) => r.id));
-  const answers = (await evidenceOf(db, child.id, [s.topicId])).flatMap((a): LoopAnswer[] =>
-    // The round asked this one kind only.
-    here.has(a.id) ? [{ ...a, about: kind, doubted: doubted(a.question) }] : [],
-  );
-  return {
-    step,
-    right: readCheck({ id: sessionId, kind }, answers, CHECK_SIZE[step])?.right ?? null,
-  };
+  const evidence = await evidenceOf(db, child.id, [s.topicId]);
+  const marked = new Set(explainsAtEnd(s.plan) ? [sessionId] : []);
+  // The round asked this one kind only.
+  const answers = forLoop(evidence, marked, (a) => (here.has(a.id) ? kind : null));
+  const rounds = (await lessonsOf(db, child.id, evidence)).map((r) => asHelp(r, null));
+  const check = { id: sessionId, kind, topicId: s.topicId, at: s.startedAt };
+  return { step, right: readCheck(check, { answers, rounds }, CHECK_SIZE[step])?.right ?? null };
 }

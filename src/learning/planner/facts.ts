@@ -36,6 +36,12 @@ export type FactsOpts = {
   dayKindOf?: DayKindOf;
   /** Asked for the child's own screens (brain-states.ts FOR_THE_CHILD); never for a parent's. */
   parts?: boolean;
+  /**
+   * Asked for the phone. The app as it is built says right or wrong after every practice question,
+   * so it cannot ask the shared skill step (skill-check.ts): there the child gets what they got
+   * before, and the website goes on with the step.
+   */
+  noChecks?: boolean;
 };
 
 export async function plannerFacts(
@@ -206,7 +212,9 @@ export async function plannerFacts(
     const own = { allowDraftContent: opts.allowDraftContent, now, parts: opts.parts };
     const facts = await helpFacts(db, child, own);
     // Only on the child's own screens: what a parent reads is as it was.
-    return opts.parts ? withSkillSteps(db, child, facts, own) : facts;
+    return opts.parts
+      ? withSkillSteps(db, child, facts, { ...own, noChecks: opts.noChecks })
+      : facts;
   };
   return {
     today,

@@ -46,7 +46,7 @@ import { mobileJson, mobileLearner } from "@/lib/mobile-api";
 import { mobileBody } from "@/lib/mobile-device-api";
 import type { StudyStep } from "@/learning/planner/home";
 import { cardKey, studyStepsFor } from "@/learning/planner/study-round";
-import { phoneLaunch } from "@/lib/mobile-tutor";
+import { ON_PHONE, phoneLaunch } from "@/lib/mobile-tutor";
 import { markBookDayDone, sessionTopics, todaysSession } from "@/lib/study";
 import { isOptional, minutesOf, type PlanTopic } from "@/lib/study-plan";
 import { studyOffers, testOffer, type TestOffer } from "@/lib/test-offers";
@@ -115,7 +115,10 @@ export async function mobileCalendar(request: Request) {
   };
   // #176: what the planner has for each topic now, as on the website.
   const steps = s
-    ? await studyStepsFor(db, auth.session.deviceId, learner, sessionTopics(s), opts)
+    ? await studyStepsFor(db, auth.session.deviceId, learner, sessionTopics(s), {
+        ...opts,
+        ...ON_PHONE,
+      })
     : new Map<string, StudyStep>();
   const opens = new Map(
     await Promise.all(

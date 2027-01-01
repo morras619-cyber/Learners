@@ -1,9 +1,12 @@
 /**
- * The shared skill step (issue #6, FD-0127): how far it really reaches, found by playing it. For
- * every maths topic without a check-up, and every part of it that can be asked, one made-up child
- * gets that part wrong, takes the lesson the planner offers, and comes back on other days. An
- * objective counts only when a question on it was really asked alone, or really asked later. So this
- * is no count of links in the data, and it says nothing about children who learn.
+ * The shared skill step (issue #6, FD-0127): what it can reach at best, found by playing it once.
+ * Only maths topics WITHOUT a check-up: the others, and every other subject, are not in these
+ * numbers. For every part of such a topic that can be asked, one made-up child gets that part wrong,
+ * takes the lesson the planner offers and has everything right from then on. A perfect child, one
+ * pass: real children make mistakes and reach less. An objective counts when a question on it was
+ * asked in any child's check, so also in the check of a child for whom another part was hard; how
+ * many checks really asked the part that was hard is printed apart. It is no count of links in the
+ * data, and it says nothing about children who learn.
  *
  *   INTELLIGENT_HOME=true TEACHING_ENGINE=true ALLOW_DRAFT_CONTENT=true SKILL_STEP=true \
  *     npx tsx --tsconfig tsconfig.json scripts/review/skill-step-coverage.ts [--language af] [--list]
@@ -43,6 +46,8 @@ async function main() {
     orderBy: { code: "asc" },
   });
   type Count = { askable: number; alone: number; later: number };
+  /** Checks that were made, and those that asked the part that was hard for that child. */
+  const checks = { alone: [0, 0], later: [0, 0] };
   const grades = new Map<number, Count>();
   const missed: string[] = [];
   for (const t of topics) {
@@ -68,12 +73,16 @@ async function main() {
           why.set(part, "too few new questions of the kind alone");
           continue;
         }
-        const asked = async (id: string, into: Set<string>) =>
-          (await planOf(db, id)).items.forEach((x) => into.add(x.objectiveId));
-        await asked(one.id, alone);
+        const asked = async (id: string, step: "alone" | "later", into: Set<string>) => {
+          const on = (await planOf(db, id)).items.map((x) => x.objectiveId);
+          on.forEach((x) => into.add(x));
+          checks[step][0]++;
+          if (on.includes(part)) checks[step][1]++;
+        };
+        await asked(one.id, "alone", alone);
         await play(db, f, one.id, all, day(3));
         const two = await check(db, f, t.id, day(10));
-        if (two?.skill.step === "later") await asked(two.id, later);
+        if (two?.skill.step === "later") await asked(two.id, "later", later);
         else why.set(part, "alone, but nothing new later");
       } finally {
         await db.learnerProfile.delete({ where: { id: f.child.id } });
@@ -102,13 +111,20 @@ async function main() {
   }
   const line = (name: string, c: Count) =>
     console.log(`${name}: alone ${c.alone} of ${c.askable}, later ${c.later} of ${c.askable}`);
-  console.log(`Maths topics without a check-up, played in ${language}: ${topics.length}`);
+  console.log(
+    `Only maths topics without a check-up (${topics.length}), a perfect made-up child, one pass, in ${language}. Objectives asked in any check:`,
+  );
   const total: Count = { askable: 0, alone: 0, later: 0 };
   for (const [n, c] of [...grades].sort(([a], [b]) => a - b)) {
     line(`Grade ${n}`, c);
     for (const k of ["askable", "alone", "later"] as const) total[k] += c[k];
   }
   line("Together", total);
+  for (const step of ["alone", "later"] as const) {
+    const [made, hit] = checks[step];
+    const share = made ? Math.round((100 * hit) / made) : 0;
+    console.log(`The part that was hard was asked in ${hit} of ${made} checks ${step} (${share}%)`);
+  }
   if (process.argv.includes("--list")) missed.forEach((m) => console.log(m));
   await db.$disconnect();
 }

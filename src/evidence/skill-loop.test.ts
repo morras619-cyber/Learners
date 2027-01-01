@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { asNothingExplained } from "./nothing-explained";
 import { skillPlaces, type LoopAnswer, type LoopRound } from "./skill-loop";
 
 const DAY = 86_400_000;
 const on = (n: number, minutes = 0) =>
   new Date(Date.parse("2027-03-01T08:00:00Z") + (n - 1) * DAY + minutes * 60_000);
 
-/** A made-up child's work: rounds of one kind ("add") on one part ("o1") of one topic ("t"). */
-function work() {
+/**
+ * A made-up child's work: rounds of one kind ("add") on one part ("o1") of one topic ("t"). `marked`:
+ * the checks carry the server's mark that nothing was explained before their last answer.
+ */
+function work(marked = true) {
   const answers: LoopAnswer[] = [];
   const rounds: LoopRound[] = [];
   const asked = (session: string, at: Date, marks: string, change: Partial<LoopAnswer> = {}) => {
@@ -31,13 +35,18 @@ function work() {
     });
   };
   const base = { topicId: "t", kind: "add", finished: true };
+  const places = (n: number, minutes: number) => {
+    const checks = rounds.flatMap((r) => (marked && r.step !== "help" ? [r.id] : []));
+    const read = asNothingExplained(answers, new Set(checks));
+    return skillPlaces({ answers: read, rounds, now: on(n, minutes) });
+  };
   return {
     answers,
     rounds,
     asked,
-    help: (n: number, wentWell = true, offered = true) => {
+    help: (n: number, wentWell = true, offered = true, way = "lesson") => {
       const r = { ...base, id: `help${n}`, at: on(n), step: "help" as const };
-      rounds.push({ ...r, opened: true, wentWell, offered });
+      rounds.push({ ...r, opened: true, way, wentWell, offered });
       asked(r.id, on(n), "11111", { how: "after_teaching" });
     },
     check: (
@@ -50,9 +59,8 @@ function work() {
       rounds.push({ ...base, id: `${step}${n}`, at: on(n), step, finished });
       asked(`${step}${n}`, on(n), marks, change);
     },
-    state: (n: number, minutes = 60) =>
-      skillPlaces({ answers, rounds, now: on(n, minutes) })[0]?.state,
-    place: (n: number, minutes = 60) => skillPlaces({ answers, rounds, now: on(n, minutes) })[0],
+    state: (n: number, minutes = 60) => places(n, minutes)[0]?.state,
+    place: (n: number, minutes = 60) => places(n, minutes)[0],
   };
 }
 
@@ -119,6 +127,69 @@ describe("the shared skill step: where one taught kind stands", () => {
       w.check(2, "alone", "11111", change);
       expect(w.state(3)).toBe("not_known");
     }
+  });
+
+  it("where the answers were explained in between, what follows a mistake does not count", () => {
+    const w = work(false);
+    w.help(1);
+    w.check(2, "alone", "01111");
+    expect(w.state(3)).toBe("not_known");
+    // The mark takes back only that: a lesson just before the check is still a lesson.
+    const taught = work();
+    taught.help(1);
+    taught.check(2, "alone", "01111");
+    taught.answers.forEach((a) => a.session === "alone2" && (a.how = "after_teaching"));
+    expect(taught.state(3)).toBe("not_known");
+    // And an example opened in the check itself stays help, for what comes after it too.
+    const helped = work();
+    helped.help(1);
+    helped.check(2, "alone", "01111");
+    helped.answers.find((a) => a.session === "alone2" && a.index === 0)!.unaided = false;
+    expect(helped.state(3)).toBe("not_known");
+  });
+
+  it("a lesson, or the same parts somewhere else, before the last answer: nobody can tell", () => {
+    const during = new Date(+on(2) + 30_000);
+    const plain = () => {
+      const w = work();
+      w.help(1);
+      w.check(2, "alone", "01111");
+      return w;
+    };
+    expect(plain().state(2)).toBe("alone_seen");
+    const lesson = plain();
+    lesson.rounds.splice(1, 0, { ...(lesson.rounds[0] as LoopRound), id: "show", at: during });
+    expect(lesson.state(2)).not.toBe("alone_seen");
+    // A lesson about another kind on the topic too; the child chose it.
+    const other = plain();
+    const chosen = { ...other.rounds[0], id: "show", at: during, kind: "times", offered: false };
+    other.rounds.push(chosen as LoopRound);
+    expect(other.state(2)).toBe("not_known");
+    const elsewhere = plain();
+    elsewhere.asked("r2", during, "1");
+    expect(elsewhere.state(2)).toBe("not_known");
+    // Afterwards, or on another part, it changes nothing.
+    const after = plain();
+    after.asked("r2", on(2, 30), "1");
+    expect(after.state(2)).toBe("alone_seen");
+    const part = plain();
+    part.asked("r2", during, "1", { objectiveId: "o2" });
+    expect(part.state(2)).toBe("alone_seen");
+  });
+
+  it("remembers every way whose check asked for another one, until the long pause", () => {
+    const w = work();
+    w.help(1);
+    w.check(2, "alone", "10000");
+    expect(w.place(3).tried).toEqual(["lesson"]);
+    w.help(3, true, true, "second_way");
+    w.check(4, "alone", "11111");
+    w.check(10, "later", "000");
+    expect(w.place(11).tried).toEqual(["lesson", "second_way"]);
+    // Fourteen days after the last lesson it starts afresh.
+    w.help(17, true, true, "lesson");
+    w.check(18, "alone", "00000");
+    expect(w.place(19).tried).toEqual(["lesson"]);
   });
 
   it("later: from the sixth day, and only without work on that part in between", () => {

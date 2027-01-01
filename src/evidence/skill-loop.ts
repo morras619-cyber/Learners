@@ -17,6 +17,7 @@
 import { RULES, saDay } from "@/diagnosis/evidence";
 import { recheckOutcome, retentionDue, retentionOutcome } from "@/diagnosis/progression";
 import { BRAIN_RULES } from "@/learning/brain";
+import { daysBetween } from "@/lib/calendar";
 import type { EvidenceAnswer } from "./child";
 import { afterABreak, isOwn } from "./classes";
 
@@ -59,6 +60,8 @@ export type LoopRound = {
       opened: boolean;
       /** The child's answers after it went well (planner/own-work.ts, `helpWentWell`). */
       wentWell: boolean;
+      /** The way that was really on its screen (planner/plan.ts, HELP_WAYS). */
+      way: string | null;
       /** The planner offered it: the topic was hard. Else the child chose a lesson by themselves. */
       offered: boolean;
     }
@@ -89,6 +92,8 @@ export type SkillPlace = {
   more?: true;
   /** A check did not go well enough (once more was nearly enough again): another way may help. */
   otherWay?: true;
+  /** Then: every way whose check ended like that, since the last long pause (RULES.rounds). */
+  tried?: string[];
   /** The questions alone were begun on an earlier day and left: still to ask, never a mark. */
   left?: true;
   /** A check begun today and not finished. */
@@ -97,25 +102,35 @@ export type SkillPlace = {
 
 const HOUR = 3_600_000;
 
-/** What a finished check's answers say. Null: too few of them may count, so nobody can tell. */
+/**
+ * What a finished check's answers say. Null: too few of them may count, or the child worked on the
+ * same parts somewhere else or opened a lesson there before the last answer, so nobody can tell.
+ */
 export function readCheck(
-  check: Pick<LoopRound, "id" | "kind">,
-  answers: readonly LoopAnswer[],
+  check: Pick<LoopRound, "id" | "kind" | "topicId" | "at">,
+  { answers, rounds }: { answers: readonly LoopAnswer[]; rounds: readonly LoopRound[] },
   size: number,
 ): { right: number; objectives: string[]; from: Date; to: Date } | null {
-  const counted: LoopAnswer[] = [];
-  for (const a of answers.filter((x) => x.session === check.id).sort((x, y) => x.index - y.index)) {
-    if (a.about !== check.kind || a.correct === null) continue;
-    if (!a.unaided || a.seenBefore || a.doubted) continue;
-    // Straight after teaching it does not count. The one exception is the check itself: after a
-    // wrong answer the right one is shown, and the next question is then still part of this check,
-    // as it is in "show what you learnt" (recheckOutcome counts that whole round).
-    const inThisCheck =
-      a.how === "after_teaching" &&
-      counted.some((b) => b.objectiveId === a.objectiveId && b.correct === false);
-    if (isOwn(a.how) || inThisCheck) counted.push(a);
-  }
+  const mine = answers.filter((a) => a.session === check.id).sort((x, y) => x.index - y.index);
+  const counted = mine.filter(
+    (a) =>
+      a.about === check.kind &&
+      a.correct !== null &&
+      a.unaided &&
+      !a.seenBefore &&
+      !a.doubted &&
+      isOwn(a.how),
+  );
   if (counted.length < size) return null;
+  const end = mine.at(-1)!.at;
+  const during = (at: Date) => at >= check.at && at <= end;
+  const parts = new Set(mine.map((a) => a.objectiveId));
+  const elsewhere =
+    answers.some((a) => a.session !== check.id && during(a.at) && parts.has(a.objectiveId)) ||
+    rounds.some(
+      (r) => r.step === "help" && r.opened && r.topicId === check.topicId && during(r.at),
+    );
+  if (elsewhere) return null;
   return {
     right: counted.filter((a) => a.correct).length,
     objectives: [...new Set(counted.flatMap((a) => (a.objectiveId ? [a.objectiveId] : [])))],
@@ -156,6 +171,8 @@ export function skillPlaces(input: {
   const keyFor = (p: SkillPlace) => `${p.topicId}|${p.kind}`;
 
   const places = new Map<string, SkillPlace>();
+  /** Per kind: the ways whose check asked for another one, and the last lesson (pastHelp's pause). */
+  const ways = new Map<string, { tried: Set<string>; last: string; now: string | null }>();
   for (const r of rounds) {
     if (!r.kind) continue;
     const { topicId, kind } = r;
@@ -163,8 +180,21 @@ export function skillPlaces(input: {
     const put = (
       p: Omit<SkillPlace, "topicId" | "kind" | "objectives"> & { objectives?: string[] },
     ) => places.set(keyOf(r), { topicId, kind, objectives: [], ...p });
+    /** A check that did not go well enough: the way of the lesson before it is used. */
+    const notEnough = () => {
+      const w = ways.get(keyOf(r));
+      if (w?.now) w.tried.add(w.now);
+      return { otherWay: true as const, tried: [...(w?.tried ?? [])] };
+    };
     if (r.step === "help") {
       if (!r.opened) continue;
+      const w = ways.get(keyOf(r));
+      const rested = w && daysBetween(w.last, saDay(r.at)) >= RULES.rounds.pauseDays;
+      ways.set(keyOf(r), {
+        tried: w && !rested ? w.tried : new Set(),
+        last: saDay(r.at),
+        now: r.way,
+      });
       // A lesson the child chose by themselves later on takes nothing back; it only moves the break.
       const shownBefore =
         before && ["alone_seen", "later_seen", "not_known"].includes(before.state);
@@ -175,16 +205,18 @@ export function skillPlaces(input: {
       const begun = past.some((a) => a.session === r.id);
       if (begun && before.state === "alone_due") places.set(keyOf(r), { ...before, left: true });
     } else if (r.step === "alone") {
-      const seen = readCheck(r, past, CHECK_SIZE.alone);
+      const seen = readCheck(r, { answers, rounds }, CHECK_SIZE.alone);
       const outcome = seen && recheckOutcome(seen.right);
       if (!seen) put({ state: "not_known", since: lastAnswer(r.id, r.at) });
       else if (outcome === "learnt_for_now")
         put({ state: "alone_seen", since: seen.to, objectives: seen.objectives });
+      // DRAFT, open question 621: RULES says "once more" and nothing about a second time. Nearly
+      // enough twice is read here as "another way may help"; the founder or a teacher still decides.
       else if (outcome === "practise_once_more" && !before.more)
         put({ state: "alone_due", since: seen.to, more: true });
-      else put({ state: "taught", since: seen.to, otherWay: true });
+      else put({ state: "taught", since: seen.to, ...notEnough() });
     } else {
-      const seen = readCheck(r, past, CHECK_SIZE.later);
+      const seen = readCheck(r, { answers, rounds }, CHECK_SIZE.later);
       if (!seen) put({ state: "not_known", since: lastAnswer(r.id, r.at) });
       // There was work in between after all: these answers are work too, so the wait starts again.
       else if (!rested(before, seen.from, r.id)) continue;
@@ -195,7 +227,7 @@ export function skillPlaces(input: {
           state: "later_not_seen",
           since: seen.to,
           objectives: seen.objectives,
-          otherWay: true,
+          ...notEnough(),
         });
     }
   }

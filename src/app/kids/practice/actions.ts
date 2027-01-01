@@ -21,6 +21,7 @@ import { startLessonRound } from "@/learning/planner/start-help";
 import { startFreshQuestions } from "@/learning/planner/skill-check";
 import { restedOpts } from "./rested-opts";
 import { startMastery, startQuick } from "@/practice/activities";
+import { KEPT, saysNothingYet, type Kept } from "@/practice/explained-at-end";
 import { startMemoryCheck } from "@/practice/remember-help";
 import { startOwnPractice, startOwnPuzzles, waitsToday } from "@/practice/todays-holds";
 
@@ -163,27 +164,38 @@ async function withLesson<T extends AnswerResult | HelpResult>(
 
 export async function answerAction(
   input: z.infer<typeof AnswerInput>,
-): Promise<WithLesson<AnswerResult>> {
+): Promise<WithLesson<AnswerResult> | Kept> {
   const { learner } = await requireChild();
   const parsed = AnswerInput.safeParse(input);
   if (!parsed.success) return { ok: false, reason: "not_found" };
+  const r = await marked(learner, parsed.data);
+  // A round that explains at its end: the answer is kept, and the screen learns nothing more.
+  return r.ok && (await saysNothingYet(getLearnerDb(), learner.id, parsed.data.sessionId))
+    ? KEPT
+    : r;
+}
+
+async function marked(
+  learner: Awaited<ReturnType<typeof requireChild>>["learner"],
+  data: z.infer<typeof AnswerInput>,
+): Promise<WithLesson<AnswerResult>> {
   // #98: a round that still asks what the child stopped today waits (another tab, or a round left
   // open): nothing is marked, and the page then goes back to the topic.
-  const waits = await waitsToday(getLearnerDb(), learner, parsed.data.sessionId);
-  if (waits && !parsed.data.resend) return { ok: false, reason: "not_found" };
+  const waits = await waitsToday(getLearnerDb(), learner, data.sessionId);
+  if (waits && !data.resend) return { ok: false, reason: "not_found" };
   // submitAnswer checks the session belongs to THIS child.
   const r: AnswerResult = waits
     ? { ok: false, reason: "not_found" }
-    : await answerFairly(getLearnerDb(), learner.id, parsed.data);
-  const { sessionId, index, answer, resend } = parsed.data;
+    : await answerFairly(getLearnerDb(), learner.id, data);
+  const { sessionId, index, answer, resend } = data;
   // Refused: it is on record already, or the round ended with it.
   if (resend && !r.ok && (r.reason === "already_answered" || r.reason === "not_found"))
     return ownSteps(
       learner.id,
-      parsed.data,
+      data,
       await answeredResult(getLearnerDb(), learner.id, sessionId, index, answer),
     );
-  return withLesson(learner.id, parsed.data, await ownSteps(learner.id, parsed.data, r));
+  return withLesson(learner.id, data, await ownSteps(learner.id, data, r));
 }
 
 /** "Show me how" for hand-written questions: a draft strategy lesson with a fresh example. */

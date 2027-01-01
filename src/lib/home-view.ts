@@ -14,6 +14,7 @@ import { homeworkMessagesFor } from "@/i18n/homework";
 import { invitationLibrary } from "@/i18n/invitations";
 import { notOpenYet } from "@/i18n/not-open-yet";
 import { boardFor, homeInvitation } from "@/learning/planner/home";
+import type { FactsOpts } from "@/learning/planner/facts";
 import type { Candidate } from "@/learning/planner/types";
 import { addDays, childCalendar, isReminderDue, todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
@@ -25,6 +26,9 @@ import { missionsOn } from "@/missions/mission";
 /** The signed-in child, as both sessions (website and phone) have them. */
 type Session = { deviceId: string; learner: MobileLearner };
 export type HomeSession = Session & { learner: { nickname: string; avatarKey: string } };
+
+/** What this screen cannot open (planner/facts.ts): the phone has no skill check yet. */
+type Surface = Pick<FactsOpts, "noChecks">;
 
 /** The six LE2 destinations, in the approved order. */
 export const DESTINATIONS = [
@@ -49,11 +53,16 @@ export type Destination = {
  * The one invitation. The parent's daily-mission setting also governs it (founder decision 5, #38
  * comment 8037029768): with missions off, the plain choice, never a suggestion they switched off.
  */
-export async function childInvitation(db: Db, { deviceId, learner }: Session) {
+export async function childInvitation(
+  db: Db,
+  { deviceId, learner }: Session,
+  surface: Surface = {},
+) {
   const m = homeMessagesFor(learner.language);
   if (!(await missionsOn(db, learner.id)))
     return { board: boardFor(null, null, m), activity: null };
   return homeInvitation(db, deviceId, learner, m, {
+    ...surface,
     allowDraftContent: getConfig().allowDraftContent,
     inviter: inviterFor(learner),
   });
@@ -69,6 +78,7 @@ export async function invitationAtTap(
   db: Db,
   session: Session,
   shownTopicId: string,
+  surface: Surface = {},
 ): Promise<
   | { go: "activity"; activity: Candidate }
   | { go: "topic"; topicId: string; subjectCode: string }
@@ -76,7 +86,7 @@ export async function invitationAtTap(
 > {
   const { learner } = session;
   if (!(await missionsOn(db, learner.id))) return { go: "stay" };
-  const { activity } = await childInvitation(db, session);
+  const { activity } = await childInvitation(db, session, surface);
   if (activity?.topicId === shownTopicId) return { go: "activity", activity };
   const opts = learnerOptions(learner, getConfig().allowDraftContent);
   const topic = await topicForLearner(db, shownTopicId, opts);
@@ -86,13 +96,17 @@ export async function invitationAtTap(
 }
 
 /** Everything the home page shows. `world`: whether the caller can open Wraggies World now. */
-export async function homeView(db: Db, session: HomeSession, { world }: { world: boolean }) {
+export async function homeView(
+  db: Db,
+  session: HomeSession,
+  { world, ...surface }: { world: boolean } & Surface,
+) {
   const { learner } = session;
   const { allowDraftContent } = getConfig();
   const m = messagesFor(learner.language);
   const h = homeMessagesFor(learner.language);
   const grades = gradeGroup(learner.gradeNumber);
-  const { board, activity } = await childInvitation(db, session);
+  const { board, activity } = await childInvitation(db, session, surface);
   const { subjects, showsDraft } = await subjectsForGrade(
     db,
     learnerOptions(learner, allowDraftContent),

@@ -16,7 +16,6 @@ import { openTutorStep } from "@/diagnosis/held-steps";
 import { homeMessagesFor } from "@/i18n/home";
 import type { Inviter } from "@/i18n/invitations";
 import { subjectStep, type Board } from "@/learning/planner/home";
-import { skillOf } from "@/learning/planner/plan";
 import type { Candidate } from "@/learning/planner/types";
 import { tutorNextStep, type TutorStep } from "@/learning/tutor";
 import { getConfig } from "@/lib/config";
@@ -41,6 +40,9 @@ type Launch =
     };
 type Session = { deviceId: string; learner: MobileLearner };
 
+/** What the planner is told for every phone screen (planner/facts.ts, `noChecks`). */
+export const ON_PHONE = { noChecks: true } as const;
+
 /** What the child's one button opens now, and with the switch the board's own words. */
 export async function phoneNext(
   db: Db,
@@ -51,7 +53,7 @@ export async function phoneNext(
     const step = await tutorNextStep(db, learner, { allowDraftContent });
     return { next: await openTutorStep(db, learner, step, { allowDraftContent }) };
   }
-  const { board, activity } = await childInvitation(db, { deviceId, learner });
+  const { board, activity } = await childInvitation(db, { deviceId, learner }, ON_PHONE);
   return { next: await phoneLaunch(db, learner, activity), board };
 }
 
@@ -78,6 +80,7 @@ export async function mobileHome(request: Request) {
   const db = getLearnerDb();
   const { activity, board, showsDraft, ...page } = await homeView(db, auth.session, {
     world: pizzaShop,
+    ...ON_PHONE,
   });
   return mobileJson({
     version: 1,
@@ -122,7 +125,7 @@ export async function mobileInvitationTap(request: Request) {
         : { version: 1, go: "stay" },
     );
   }
-  const tap = await invitationAtTap(db, auth.session, topicId);
+  const tap = await invitationAtTap(db, auth.session, topicId, ON_PHONE);
   if (tap.go !== "activity") return mobileJson({ version: 1, ...tap });
   const next = await phoneLaunch(db, learner, tap.activity);
   return mobileJson({ version: 1, go: "activity", next });
@@ -160,6 +163,7 @@ export async function phoneSubjectStep(
   const m = homeMessagesFor(learner.language);
   const found = await subjectStep(db, deviceId, learner, subjectCode, m, {
     ...opts,
+    ...ON_PHONE,
     allowDraftContent,
   });
   if (!found) return null;
@@ -210,7 +214,7 @@ export function launchOf(a: Candidate | null): Launch {
       ? "lesson"
       : a.source === "look_back"
         ? "memory"
-        : a.source === "test_check" || skillOf(a)
+        : a.source === "test_check"
           ? "fresh"
           : undefined;
   return {

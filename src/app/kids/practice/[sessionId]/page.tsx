@@ -29,6 +29,7 @@ import {
   BTN_QUIET,
   cardClass,
   FinishCard,
+  FractionText,
 } from "@/components/kids/ui";
 import { learnerOptions, topicForLearner } from "@/curriculum/browse";
 import { buddyOf } from "@/lib/calm-rewards";
@@ -42,7 +43,8 @@ import { roundLengthLine } from "@/i18n/round-length";
 import { sessionEndMessagesFor } from "@/i18n/session-end";
 import { subjectInvitation, topicHelp } from "@/learning/planner/home";
 import { skillCheckEnd } from "@/learning/planner/skill-check";
-import { onYourOwnLine } from "@/i18n/skill-step";
+import { atTheEnd, onYourOwnLine } from "@/i18n/skill-step";
+import { explainedNow, saysNothingYet } from "@/practice/explained-at-end";
 import { underHalf } from "@/learning/went";
 import { justStarted } from "@/practice/just-started";
 import { opensWithLesson } from "@/practice/lesson-first";
@@ -145,6 +147,37 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
     ? await skillCheckEnd(getLearnerDb(), learner, view.sessionId)
     : null;
   const alone = onYourOwnLine(learner.language, skillEnd?.right);
+  const answersAtEnd = (await saysNothingYet(getLearnerDb(), learner.id, view.sessionId))
+    ? atTheEnd(learner.language)
+    : null;
+  // Said for the first time now: what was right, and how each of the others is done.
+  const explained = skillEnd ? await explainedNow(getLearnerDb(), learner.id, view.sessionId) : [];
+  const explanations = explained.length > 0 && answersAtEnd && (
+    <section data-testid="explained-at-end" className="w-full text-left text-lg text-zinc-700">
+      <h2 className="text-xl font-extrabold text-[#1b2540]">{answersAtEnd.title}</h2>
+      <ol className="mt-2 flex flex-col gap-3">
+        {explained.map((x) => (
+          <li key={x.index} data-right={x.correct}>
+            <p className="font-extrabold text-[#1b2540]">
+              {x.index + 1}. <FractionText text={x.prompt} />
+            </p>
+            <p>
+              <span aria-hidden>{x.correct ? "✓ " : ""}</span>
+              <FractionText text={m.help.youSaid(x.given)} />
+            </p>
+            {!x.correct && (
+              <>
+                <p className="font-bold">
+                  {t.rightAnswerWas} <FractionText text={x.correctAnswer} />
+                </p>
+                <p>{x.workedStep}</p>
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
   const finishTitle = wholeMastery
     ? passed
       ? a.masteryPassed
@@ -436,6 +469,11 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                 </h1>
               )}
               {lengthLine}
+              {view.current && answersAtEnd && (
+                <p className="text-center text-lg font-semibold text-zinc-700">
+                  {answersAtEnd.later}
+                </p>
+              )}
               {question ? (
                 <Visit index={view.index}>{question}</Visit>
               ) : (
@@ -460,6 +498,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
                       {l}
                     </p>
                   ))}
+                  {explanations}
                   <p data-testid="good-stop" className="text-lg font-semibold text-zinc-700">
                     {equal ? end.choose : end.goodStop}
                   </p>
@@ -494,6 +533,7 @@ async function Practice({ params }: { params: Promise<{ sessionId: string }> }) 
             xpEarned={view.xpEarned}
             buddy={<Buddy {...buddy} mood={celebrate ? "happy" : "idle"} size="md" />}
           >
+            {explanations}
             {finishActions}
           </FinishCard>
         )}
