@@ -70,7 +70,8 @@ describe("a label about the person is never a finding (FD-0124)", () => {
   /**
    * Every label of the other subjects that was read and decided: on PERSON_CODES, or about the
    * subject. A new label, new words, or an old one in a new subject, stops here: read its words, put it on
-   * PERSON_CODES where they could say something about the child, then add the line below to the file.
+   * PERSON_CODES where they could say something about the child, then add its line to the file. The line
+   * ends in "person" where it is listed, so a label cannot quietly leave the list either.
    */
   it("a label nobody has read does not slip through", () => {
     const read = new Set(
@@ -78,7 +79,7 @@ describe("a label about the person is never a finding (FD-0124)", () => {
     );
     const unread = new Set(
       LABELS.filter((x) => !["LS", "LO"].includes(x.subject))
-        .map((x) => `${x.code} ${x.subject} ${x.hash}`)
+        .map((x) => `${x.code} ${x.subject} ${x.hash}${PERSON_CODES.has(x.code) ? " person" : ""}`)
         .filter((line) => !read.has(line)),
     );
     expect([...unread]).toEqual([]);

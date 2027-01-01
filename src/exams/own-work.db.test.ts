@@ -4,6 +4,7 @@
  * mark but never makes a topic "Ready", supported practice never did, and a topic the Brain rests
  * is never "Ready". Made-up children only.
  */
+import { plainAnswer } from "@/app/account/children/[childId]/progress/plain-answer";
 import { randomUUID } from "node:crypto";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -192,6 +193,16 @@ describe("a dress rehearsal", () => {
     }))!;
     expect(phone.answers.kinds.shown).toContain("A parent marked 1 of these answers.");
     const said = "A parent marked some of these answers.";
+    // "Right at first" on the home page, the progress page and the phone.
+    for (const short of [true, false]) {
+      const line = (x: typeof p) => plainAnswer(x, short).facts.find((y) => y.id === "right")?.text;
+      expect(line(p)).toContain(said);
+      const appOnly = {
+        ...p.facts!,
+        right: p.facts!.right.map((r) => ({ ...r, byParent: undefined })),
+      };
+      expect(line({ ...p, facts: appOnly })).not.toContain(said);
+    }
     expect(renderToStaticMarkup(createElement(TestResults, { p }))).toContain(said);
     expect(
       renderToStaticMarkup(

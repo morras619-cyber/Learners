@@ -31,6 +31,23 @@ describe("facts for a parent while nothing is shown alone yet", () => {
     expect(of([early])).toMatchObject({ span: "soFar", topics: [{ topicId: "a" }] });
     expect(factsOf([], [], NOW)).toBeNull();
   });
+  it("says where a parent marked some of the answers, and only there (FD-0124)", () => {
+    const f = factsOf(
+      [
+        row("a", "2027-03-04", true, { byParent: true }),
+        row("a", "2027-03-04", true),
+        row("b", "2027-03-04", true, { byParent: false }),
+        row("c", "2027-03-04", false, { byParent: true }),
+      ],
+      [],
+      NOW,
+    )!;
+    expect(f.right).toEqual([
+      { topicId: "a", of: 2, byParent: true },
+      { topicId: "b", of: 1 },
+    ]);
+    expect(f.stuck).toEqual([{ topicId: "c", notRight: 1, of: 1, helped: 0, byParent: true }]);
+  });
   it("the topics with most not right at first, with help told apart, unmarked answers left out", () => {
     const f = factsOf(
       [
