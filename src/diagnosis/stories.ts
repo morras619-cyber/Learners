@@ -27,12 +27,16 @@ export const withoutStories = <A extends Pick<EvidenceAttempt, "skillCode" | "ca
 
 /**
  * Do the stories of this skill wait? A check-up opens without them until the skill itself goes well,
- * or what it is judged by would come in more slowly, and so would the teaching (FD-0126). The price:
- * while a child is still learning it, a check-up says nothing about stories. Teaching still asks one.
- * `own`: the child's own work on a skill of the list.
+ * or what it is judged by would come in more slowly, and so would the teaching (FD-0126). They wait
+ * again as soon as the newest answer without a story is not right: a child who slips is asked about
+ * the skill first, so that "goes well" is not said for longer than it is true. The price: meanwhile
+ * a check-up says nothing about stories. Teaching still asks one.
+ * `own`: the child's own work on a skill of the list, oldest first.
  */
-export const storiesWait = (own: readonly EvidenceAttempt[]) =>
-  skillEvidence(withoutStories(own)).state !== "strong";
+export function storiesWait(own: readonly EvidenceAttempt[]) {
+  const plain = withoutStories(own);
+  return skillEvidence(plain).state !== "strong" || !plain.at(-1)?.correct;
+}
 
 /** Right answers a stored score counted that say nothing about the skill (for a Prisma query). */
 export const RIGHT_STORIES = {
@@ -44,7 +48,7 @@ export const RIGHT_STORIES = {
 /** `apart`: the skills on the list that go well, but are harder in a story. Absent: not known. */
 export type StoryReading = WordProblemFinding & {
   apart?: string[];
-  /** Skills that go well, with a story that went wrong, where the rule cannot say yet. */
+  /** Skills that go well, with no story answered yet, or one wrong where the rule cannot say yet. */
   notYet?: string[];
 };
 
@@ -61,7 +65,7 @@ export function storyReading(attempts: readonly EvidenceAttempt[]): StoryReading
     const noHurdle =
       app.answers >= r.answers && app.days >= r.days && app.right / app.answers >= r.below;
     if (flagged) apart.push(code);
-    else if (app.right < app.answers && !noHurdle) notYet.push(code);
+    else if (app.answers === 0 || (app.right < app.answers && !noHurdle)) notYet.push(code);
   }
   return {
     ...wordProblemFinding(attempts.filter((a) => !READ_APART.includes(a.skillCode))),

@@ -479,12 +479,25 @@ describe("the stories of a check-up wait until the skill goes well", () => {
     const f = await family();
     for (const ago of [12, 11, 10]) await answered(f, "checkup", at(ago), [...plain, ...plain]);
     expect((await wordOf(f)).word).toBe("strong");
+    expect((await reportOf(f)).wordProblems.notYet).toEqual([SKILL]);
     for (const ago of [6, 5, 4, 3]) {
       const id = started(await startCheckup(db, f.learner, topicId, opts(at(ago), ago)));
       expect(await kindsOf(id)).toContain("application");
       await play(f, id, at(ago), (i) => i.category !== "application");
     }
     expect((await reportOf(f)).wordProblems.apart).toEqual([SKILL]);
+  }, 120_000);
+
+  it("they wait again after a slip, so that the skill is asked about first", async () => {
+    const f = await family();
+    for (const ago of [12, 11, 10]) await answered(f, "checkup", at(ago), [...plain, ...plain]);
+    const stories = [];
+    for (const ago of [4, 3]) {
+      const id = started(await startCheckup(db, f.learner, topicId, opts(at(ago), ago)));
+      stories.push((await kindsOf(id)).filter((k) => k === "application").length);
+      await play(f, id, at(ago), (i) => i.skillId !== skillId);
+    }
+    expect(stories).toEqual([1, 0]);
   }, 120_000);
 
   it("a skill that is not on the list is asked exactly as before", async () => {

@@ -41,6 +41,7 @@ describe("the skill, and its word problems", () => {
   });
 
   it.each([
+    ["no story answered yet", [4, 4, 0], [4, 4, 0], true],
     ["too few calculations for the rule", [3, 2, 0], [3, 2, 4], true],
     ["stories on too few days", [3, 4, 0], [3, 4, 3], true],
     ["too few stories, all right", [3, 4, 3], [3, 4, 3], false],
@@ -69,7 +70,18 @@ describe("the skill, and its word problems", () => {
   });
 });
 
+/** One more answer without a story, on a later day; or a wrong story. */
+const later = (correct: boolean, day = 9, category: Category = "procedural") =>
+  answers([0, 0, 0], { days: [day] })
+    .filter((a) => a.category === category)
+    .map((a) => ({ ...a, correct }));
+const story = () => later(false, 9, "application");
+/** Eight right and one wrong: still "goes well" by the rules. */
+const slipped = () => [...answers([4, 4, 4]), ...later(false, 8)];
+
 describe("the stories of a check-up wait", () => {
+  it("a slip alone does not change what is said of the skill", () =>
+    expect(skillEvidence(withoutStories(slipped())).state).toBe("strong"));
   it.each([
     ["nothing asked yet", [], true],
     ["everything wrong", answers([0, 0, 0]), true],
@@ -78,6 +90,9 @@ describe("the stories of a check-up wait", () => {
     ["going well on one day only", answers([4, 4, 4], { days: [1, 1, 1, 1] }), true],
     ["going well", answers([4, 4, 4]), false],
     ["going well, and the stories all wrong", answers([4, 4, 0]), false],
+    ["going well, but the newest answer was wrong", slipped(), true],
+    ["the same, and right again", [...slipped(), ...later(true)], false],
+    ["going well, and only a story wrong since", [...answers([4, 4, 4]), ...story()], false],
   ] as const)("%s", (_, own, wait) => expect(storiesWait(own)).toBe(wait));
 });
 
