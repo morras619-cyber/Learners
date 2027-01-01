@@ -28,6 +28,7 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { resetConfigForTests } from "@/lib/config";
 import { drive, replay } from "@/learning/engine/replay";
+import { rulesOf } from "@/learning/engine/store";
 import type { EngineEvent, EngineRequest } from "@/learning/engine/types";
 import { packFor } from "@/learning/packs";
 import { scriptedDxAnswer, startSkillSession, submitDx } from "@/diagnosis/checkup";
@@ -272,6 +273,9 @@ async function taughtJourney(
     upTo?: number;
     /** Stop where the child has shown it without help and the later check is still to come. */
     waiting?: boolean;
+    /** Answers to the later check then given, right or wrong, before the child stopped. */
+    checked?: boolean[];
+    version?: string;
     changed?: boolean;
     daysAgo?: number;
     episode?: number;
@@ -280,6 +284,7 @@ async function taughtJourney(
   },
 ) {
   const pack = packFor(how.skill ?? "FUN7-RULE")!;
+  const rules = how.version ? rulesOf(pack, how.version)! : pack.rules;
   let today = -1;
   let n = 0;
   const respond = (req: EngineRequest): EngineEvent => {
@@ -300,13 +305,24 @@ async function taughtJourney(
       },
     };
   };
-  const all = drive(how.mixUp ?? null, pack.rules, respond).events;
-  const shownAt = all.findIndex(
-    (_, i) =>
-      replay(how.mixUp ?? null, pack.rules, all.slice(0, i)).trace.phase ===
-      "waiting-for-later-check",
+  const all = drive(how.mixUp ?? null, rules, respond).events;
+  const shownAt = all.findIndex((_, i) =>
+    replay(how.mixUp ?? null, rules, all.slice(0, i)).trace.decisions.some(
+      (d) => d.kind === "independent-confirmed",
+    ),
   );
   const events = all.slice(0, how.waiting ? shownAt : how.upTo);
+  for (const correct of how.checked ?? []) {
+    for (;;) {
+      const { next } = replay(how.mixUp ?? null, rules, events);
+      if (next!.type === "ask") break;
+      events.push(respond(next!));
+    }
+    events.push({
+      type: "ask",
+      answer: { correct, notSure: false, misconception: null, form: "f9", category: "procedural" },
+    });
+  }
   if (how.waiting) today = Math.max(...events.map((e) => (e.type === "visit" ? e.day : 0)));
   const skill = await db.diagnosticSkill.findFirstOrThrow({
     where: { code: how.skill ?? "FUN7-RULE" },
@@ -317,7 +333,7 @@ async function taughtJourney(
       learnerProfileId: learnerId,
       skillId: skill.id,
       packKey: pack.key,
-      rulesVersion: pack.rules.version,
+      rulesVersion: rules.version,
       poolVersion: pack.poolVersion,
       ...(how.mixUp ? { basis: "misconception", mixUp: how.mixUp } : { basis: "skill_gap" }),
       episode: how.episode ?? 1,
@@ -582,7 +598,7 @@ describe("Lerato: one status for one skill, on every page", () => {
       const name = p.child.nickname;
       expect(topicSays(item, name, language)).toMatchObject({
         label: words.group.learning,
-        means: words.waiting(name),
+        means: words.waiting.later(name),
         notes: [],
       });
       expect(JSON.stringify([p.next, p.youCan])).not.toContain('"needs"');
@@ -597,6 +613,52 @@ describe("Lerato: one status for one skill, on every page", () => {
       });
     },
   );
+
+  const WAITS = {
+    right: true,
+    open: true,
+    waiting: true,
+    skill: SKILL,
+    mixUp: MIX,
+    daysAgo: 3,
+  } as const;
+
+  it("the later check is going badly: no longer waiting, before the check itself is finished", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, { ...WAITS, checked: [false, false, false] });
+    expect(await everywhere(f, "en")).toMatchObject({
+      child: "learning",
+      overview: "needs",
+      details: ["needs"],
+      planSaysHard: true,
+      elsewhere: ["needs", "needs", "needs"],
+    });
+  });
+
+  it("a wrong check-up answer stays, however the later check goes after it", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    // Shown alone a week before the later check; half of that check was right, so it is not settled.
+    await taughtJourney(f.childId, { ...WAITS, checked: [true, true, false, false] });
+    expect(await everywhere(f, "en")).toMatchObject({ overview: "learning" });
+    await hard(f.childId, 5);
+    expect(await everywhere(f, "en")).toMatchObject({ overview: "needs", details: ["needs"] });
+  });
+
+  it("the same with the newer versions of the teaching, where another check comes first", async () => {
+    for (const version of ["v4.4", "v4.5"]) {
+      const f = await child(6);
+      await hard(f.childId, 60);
+      await taughtJourney(f.childId, { ...WAITS, version });
+      expect(await everywhere(f, "en"), version).toMatchObject({
+        child: "learning",
+        overview: "learning",
+        details: ["learning"],
+        planSaysHard: false,
+      });
+    }
+  });
 
   it("waiting, but another mix-up was never taught: that one still stands", async () => {
     const f = await child(6);

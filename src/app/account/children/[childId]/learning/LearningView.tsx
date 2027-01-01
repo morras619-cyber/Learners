@@ -111,7 +111,7 @@ function Skill({
   s: FractionsSkillBrain;
   practisedBefore: boolean;
   aloneByTeaching: boolean;
-  waitingByTeaching: boolean;
+  waitingByTeaching: "later" | "due" | null;
   nickname: string;
   journeys: JourneyBoxProps[];
   language: ParentLanguage;
@@ -131,11 +131,11 @@ function Skill({
   const seen = skillState(s);
   const alone = oneNextStep && aloneByTeaching && seen !== "alone";
   // Shown without help there, and waiting for the later check: not "alone" yet (#167).
-  const waiting = oneNextStep && !alone && waitingByTeaching && seen !== "alone";
-  const settled = alone || waiting;
+  const waiting = oneNextStep && !alone && seen !== "alone" ? waitingByTeaching : null;
+  const settled = alone || waiting !== null;
   const state = alone ? "alone" : waiting ? "learning" : seen;
   const pattern = waiting
-    ? progressWords(language).waiting(nickname)
+    ? progressWords(language).waiting[waiting](nickname)
     : alone
       ? null
       : w.pattern[u.pattern];
@@ -272,7 +272,7 @@ export type LearningViewProps = {
   /** Skills the teaching sittings themselves showed alone, and still (child-progress.ts). */
   aloneByTeaching?: ReadonlySet<string>;
   /** Skills shown without help there that wait for their later check (#167). */
-  waitingByTeaching?: ReadonlySet<string>;
+  waitingByTeaching?: ReadonlyMap<string, "later" | "due">;
   showsDraft: boolean;
   /** The intelligent homepage switch: a journey's own next step is the only one for its skill. */
   oneNextStep: boolean;
@@ -395,7 +395,7 @@ export function LearningView({
                       language={language}
                       practisedBefore={practisedBefore?.has(s.skillId) ?? false}
                       aloneByTeaching={aloneByTeaching?.has(s.skillId) ?? false}
-                      waitingByTeaching={waitingByTeaching?.has(s.skillId) ?? false}
+                      waitingByTeaching={waitingByTeaching?.get(s.skillId) ?? null}
                     />
                   ))}
                 </ul>

@@ -111,7 +111,7 @@ describe("the parts of a topic in words", () => {
 
   it("shown alone and waiting for the later check: said beside the parts too, in both languages (#167)", () => {
     for (const language of ["en", "af"] as const) {
-      const x = item({ group: "learning", waiting: true, parts: [part("add", "well")] });
+      const x = item({ group: "learning", waiting: "later", parts: [part("add", "well")] });
       const s = topicSays(x, "Neo", language);
       expect(s.means).toBe(
         language === "en"

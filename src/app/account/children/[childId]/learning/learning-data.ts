@@ -144,8 +144,11 @@ export async function learningPageData(
     })),
     journeysOf,
     aloneByTeaching: new Set(all.flatMap((s) => (aloneByTeaching(s, taught) ? [s.skillId] : []))),
-    waitingByTeaching: new Set(
-      all.flatMap((s) => (waitingByTeaching(s, taught) ? [s.skillId] : [])),
+    waitingByTeaching: new Map(
+      all.flatMap((s) => {
+        const w = waitingByTeaching(s, taught);
+        return w ? [[s.skillId, w] as const] : [];
+      }),
     ),
     practisedBefore: new Set(
       all.flatMap((s) =>

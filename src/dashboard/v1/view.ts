@@ -39,6 +39,8 @@ export type TopicView = {
   /** The title, with the one part that is hard where only a part is. */
   named: string;
   group: Group;
+  /** Shown without help, and the later check is still to come. */
+  waiting: boolean;
   /** What goes well, what needs attention, what comes next, and the evidence for a fold. */
   says: TopicSays;
   own: { right: number; of: number };
@@ -188,6 +190,7 @@ export function dashboardView(
           title: displayTitle(x.title),
           named: titleWithPart(x),
           group: x.group,
+          waiting: !!x.waiting,
           says: topicSays(x, p.child.nickname, p.language),
           own: count(first.filter((a) => a.own)),
           helped: first.filter((a) => !a.own).length,

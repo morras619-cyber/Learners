@@ -36,8 +36,14 @@ const EN = {
     unknown: () => "We cannot say yet. We need more answers alone, on more than one day.",
   } as Record<Group, (n: string) => string>,
   /** "Getting there", when it was shown alone and the later check is still to come (#167). */
-  waiting: (n: string) =>
-    `${n} has shown this without help. A later check will show whether it stays.`,
+  waiting: {
+    later: (n: string) =>
+      `${n} has shown this without help. A later check will show whether it stays.`,
+    due: (n: string) =>
+      `${n} has shown this without help. It is now time for a short check, to see whether it stays.`,
+  },
+  /** Under the group's own sentence, when a topic in the group waits like that. */
+  waitingHere: "Where it was already shown without help, a later check is still to come.",
   nothingYet: (n: string) =>
     `There is nothing to show yet. When ${n} has done a few activities, we can start to tell you more.`,
   noItems: "Too early to say anything about a topic here.",
@@ -168,7 +174,12 @@ const AF: ProgressWords = {
     unknown: () =>
       "Ons kan nog nie sê nie. Ons het nog antwoorde sonder hulp nodig, op meer as een dag.",
   },
-  waiting: (n) => `${n} het dit sonder hulp gewys. 'n Latere kontrole sal wys of dit bly.`,
+  waiting: {
+    later: (n) => `${n} het dit sonder hulp gewys. 'n Latere kontrole sal wys of dit bly.`,
+    due: (n) =>
+      `${n} het dit sonder hulp gewys. Dit is nou tyd vir 'n kort kontrole, om te sien of dit bly.`,
+  },
+  waitingHere: "Waar dit reeds sonder hulp gewys is, kom daar nog 'n latere kontrole.",
   nothingYet: (n) =>
     `Daar is nog niks om te wys nie. Wanneer ${n} 'n paar aktiwiteite gedoen het, kan ons u meer begin vertel.`,
   noItems: "Nog te vroeg om iets oor 'n onderwerp hier te sê.",

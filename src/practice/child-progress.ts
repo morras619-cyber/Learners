@@ -36,6 +36,7 @@ import {
   taughtSkills,
   waitingByTeaching,
   type TaughtSkill,
+  type Waiting,
 } from "./taught-skills";
 
 export type { ProgressState };
@@ -54,7 +55,7 @@ export type LearningItem = ProgressItem & {
   /** "Alone" by the teaching sittings, which the Brain does not see: its own flags are older. */
   fromTeaching?: true;
   /** Shown without help in teaching; a later check will show whether it stays (#167). */
-  waiting?: true;
+  waiting?: Waiting;
   /** Elsewhere: the skill a teaching journey is about, when the item is that skill. */
   taught: TaughtSkill["skill"] | null;
   /** A topic told as one topic: its objectives' progress, and how many can be practised. */
@@ -151,7 +152,7 @@ export async function learningProgress(
       if (skills.length > 0) {
         for (const { name, s, state } of skills) {
           const known = state !== "alone" && aloneByTeaching(s, taught);
-          const waiting = state !== "alone" && !known && waitingByTeaching(s, taught);
+          const waiting = state !== "alone" && !known ? waitingByTeaching(s, taught) : null;
           items.push({
             id: s.skillId,
             topicId: topic.id,
@@ -159,7 +160,7 @@ export async function learningProgress(
             state: known ? "alone" : waiting ? "learning" : state,
             needsTeaching: !known && !waiting && needsTeaching(s, state),
             ...(known && { fromTeaching: true as const }),
-            ...(waiting && { waiting: true as const }),
+            ...(waiting && { waiting }),
             skill: s,
             taught: null,
           });
@@ -190,7 +191,7 @@ export async function learningProgress(
           title: child.language === "af" ? x.skill.childNameAf : x.skill.childName,
           state: x.state,
           needsTeaching: x.needsTeaching,
-          ...(x.waiting && { waiting: true as const }),
+          ...(x.waiting && { waiting: x.waiting }),
           skill: null,
           taught: x.skill,
         });

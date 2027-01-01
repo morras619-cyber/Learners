@@ -4,10 +4,17 @@
  */
 import { visibleStatuses } from "@/curriculum/status";
 import type { Db } from "@/db/client";
+import { SHOWN_ALONE } from "@/learning/engine/b51/came-back";
+import type { Trace } from "@/learning/engine/policy";
 import { finishedWord } from "@/learning/engine/sitting";
-import { dateOfDay, historyOf, QUESTIONS_CHANGED } from "@/learning/engine/store";
+import { dateOfDay, historyOf, QUESTIONS_CHANGED, rulesOf } from "@/learning/engine/store";
+import type { DecisionKind } from "@/learning/engine/types";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
+import { dateToDay, saDayStart, todayInSA } from "@/lib/calendar";
 import { getConfig } from "@/lib/config";
+import { packByKey } from "@/learning/packs";
+
+export type Waiting = "later" | "due";
 
 export type TaughtSkill = {
   skill: { id: string; code: string; name: string; childName: string; childNameAf: string };
@@ -16,9 +23,9 @@ export type TaughtSkill = {
   needsTeaching: boolean;
   /**
    * Shown without help, and waiting for the later check: nothing left to teach now, and not yet
-   * "alone" (#167). One reading of the journeys' own position, never a new rule.
+   * "alone" (#167). "due": that check can be done now. The journeys' own conclusions, no new rule.
    */
-  waiting: boolean;
+  waiting: Waiting | null;
   /** The mix-ups its teaching was about. */
   mixUps: string[];
   draft: boolean;
@@ -41,13 +48,46 @@ export function aloneByTeaching(
 export function waitingByTeaching(
   s: Pick<FractionsSkillBrain, "skillId" | "evidence">,
   taught: readonly TaughtSkill[],
-): boolean {
+): Waiting | null {
   const t = taught.find((x) => x.skill.id === s.skillId);
-  return !!t?.waiting && mixUpsTaught(s, t);
+  return t && mixUpsTaught(s, t) ? t.waiting : null;
 }
 
 const mixUpsTaught = (s: Pick<FractionsSkillBrain, "evidence">, t: TaughtSkill) =>
   s.evidence.mixUps.every((m) => m.status !== "likely" || t.mixUps.includes(m.code));
+
+/** What ends "shown alone" again, until it is shown alone anew. */
+const NOT_ALONE: readonly DecisionKind[] = [
+  "forgotten",
+  "not-shown-while-practising",
+  "late-check-failed",
+];
+
+/**
+ * The day an open journey last showed the skill without help, or null when its newest result says
+ * otherwise. A later check that can no longer be passed is not waited for either, although the
+ * engine only says so once its last question is answered.
+ */
+function shownAloneOn(r: Parameters<typeof historyOf>[0], trace: Trace): string | null {
+  const last = trace.decisions.findLast(
+    (d) => SHOWN_ALONE.includes(d.kind) || NOT_ALONE.includes(d.kind),
+  );
+  const pack = packByKey(r.packKey);
+  const L = pack && rulesOf(pack, r.rulesVersion)?.laterCheck;
+  if (!L || !last || !SHOWN_ALONE.includes(last.kind)) return null;
+  const since = Math.max(-1, ...last.evidence);
+  const check = trace.answers.filter((a, i) => i > since && a.purpose === "later-check");
+  // Its questions come in rounds: a second round only when the first did not settle it.
+  const before = Math.floor(Math.max(0, check.length - 1) / L.questions) * L.questions;
+  const round = check.slice(before);
+  const wrong = round.filter((a) => !a.correct).length;
+  const mixUps = round.filter((a) => r.mixUp !== null && a.misconception === r.mixUp).length;
+  const lost =
+    before === 0
+      ? wrong >= L.questions - L.failAtMost || mixUps >= L.clearMixUp
+      : wrong > L.moreQuestions - L.morePassRight;
+  return lost ? null : dateOfDay(r.startedOn, last.day);
+}
 
 /**
  * The skills in these topics that Wraggies has taught this child step by step, each with what its
@@ -61,6 +101,7 @@ export async function taughtSkills(
   childId: string,
   topicIds: string[],
   allowDraftContent: boolean,
+  now = new Date(),
 ): Promise<TaughtSkill[]> {
   if (!getConfig().teachingEngine) return [];
   const rows = await db.skillJourney.findMany({
@@ -103,20 +144,14 @@ export async function taughtSkills(
         const at = r.closedReason === QUESTIONS_CHANGED ? null : historyOf(r);
         const outcome = at?.outcome;
         const word = !outcome ? null : !r.open || outcome.referred ? finishedWord(outcome) : null;
-        // Waiting for the later check: shown without help on the day of its last answer.
-        const shown =
-          r.open && !outcome && at?.trace.phase === "waiting-for-later-check"
-            ? at.trace.answers.at(-1)?.day
-            : undefined;
+        const shown = r.open && !outcome && at ? shownAloneOn(r, at.trace) : null;
         return {
           open: !!r.open,
           started: +r.startedOn,
           ended: +(r.finishedAt ?? 0),
           word,
-          shownOn:
-            shown === undefined
-              ? null
-              : Date.parse(`${dateOfDay(r.startedOn, shown)}T00:00:00+02:00`),
+          shownOn: shown === null ? null : +saDayStart(shown),
+          due: shown !== null && r.nextDueOn !== null && dateToDay(r.nextDueOn) <= todayInSA(now),
         };
       });
     const last = Math.max(...ends.map((e) => e.ended));
@@ -143,7 +178,7 @@ export async function taughtSkills(
       topicId,
       state: alone ? "alone" : "learning",
       needsTeaching: asked !== null && !since,
-      waiting,
+      waiting: !waiting ? null : ends.some((e) => e.due) ? "due" : "later",
       mixUps: all.flatMap((r) => (r.mixUp ? [r.mixUp] : [])),
       draft: status !== "approved",
     });

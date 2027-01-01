@@ -267,7 +267,7 @@ export function topicSays(x: ParentItem, nickname: string, language: ParentLangu
     alone: own.of > 0 ? t.alone(own.right, own.of) : null,
     // Waiting for the later check is said beside the parts too: nothing else says it (#167).
     means: x.waiting
-      ? w.waiting(nickname)
+      ? w.waiting[x.waiting](nickname)
       : lines.length === 0
         ? w.groupMeans[x.group](nickname)
         : null,

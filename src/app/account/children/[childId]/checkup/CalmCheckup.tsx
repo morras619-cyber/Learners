@@ -80,7 +80,11 @@ function Topic({
   const notKnown = unknown.some(
     ({ s }) => s.id === nextPlan?.skillId || s.childName === nextPlan?.stepBackFor?.childName,
   );
-  const workOnNext = notKnown ? null : d.workOnNext;
+  // Nor for one that was shown alone and waits for its later check (#167).
+  const waits = p.subjects.some((x) =>
+    x.items.some((i) => i.waiting && i.id === nextPlan?.skillId),
+  );
+  const workOnNext = notKnown || waits ? null : d.workOnNext;
   const answered = skills.filter(({ s }) => s.evidence.answers > 0);
   const story = storyWords(p.language);
   // What went back is shown first: it is never left behind the fold.

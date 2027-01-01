@@ -114,7 +114,7 @@ export type ParentItem = {
   /** Shown alone on this day, but the Brain's level has since gone back to "getting it". */
   slippedSince?: string;
   /** Shown without help; a later check will show whether it stays (#167). Group "learning". */
-  waiting?: true;
+  waiting?: "later" | "due";
   /** Followed step by step by the Brain (Grade 6 fractions so far): it has a history. */
   steps?: true;
   /** The name in the school plan, where `title` is a friendlier one (small print). */
@@ -575,7 +575,7 @@ export async function parentProgress(
           notYetLater: x.skill.understanding.laterCheck.day,
         }),
       ...(x.skill && { steps: true as const }),
-      ...(x.waiting && { waiting: true as const }),
+      ...(x.waiting && { waiting: x.waiting }),
       ...(x.skill &&
         !x.fromTeaching &&
         !x.waiting &&
