@@ -348,8 +348,10 @@ export const parentEn = {
     notAlone: (marks: number) =>
       `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on work taught just before the test, or we cannot be sure. They count in the mark, but not towards "Ready".`,
     byParent: (test: string, marks: number, of: number) =>
-      `${test}: a parent marked answers worth ${marks} of these ${of} marks.${marks < of ? " Wraggies marked the rest." : ""}`,
-    topicByParent: "A parent marked some of these answers.",
+      marks < of
+        ? `${test}: a parent marked answers worth ${marks} of these ${of} marks. Wraggies marked the rest.`
+        : `${test}: a parent marked everything counted here.`,
+    topicByParent: "A parent marked some answers on this topic in the dress rehearsal.",
     short: "There are not enough study days left for every topic.",
     addDay: "Add a study day",
     all: "See every topic and how to help tonight",

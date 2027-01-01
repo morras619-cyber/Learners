@@ -59,10 +59,12 @@ export type TopicEvidence = {
   triedOnly?: boolean;
 };
 
+/** The dress rehearsal alone makes the topic "ready". */
+export const readyByTest = (test: TopicEvidence["test"]) =>
+  !!test && test.of >= RULES.minTestMarks && test.got / test.of >= RULES.readyTestShare;
+
 export function readiness(e: TopicEvidence): Readiness {
-  if (e.test && e.test.of >= RULES.minTestMarks && e.test.got / e.test.of >= RULES.readyTestShare) {
-    return "ready";
-  }
+  if (readyByTest(e.test)) return "ready";
   if (e.difficulty === "established") return "needs_work";
   if (e.sessions === 0) return e.triedOnly ? "too_early" : "not_started";
   if (e.sessions < RULES.minSessions || e.difficulty === "cannot_tell") return "too_early";

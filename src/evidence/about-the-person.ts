@@ -8,7 +8,8 @@
  *
  * Life Skills and Life Orientation: every label, whatever it says, also of questions still to be
  * written. Elsewhere: the labels below. In doubt a label is on the list: a missing remark harms
- * nobody, a wrong one about a child does.
+ * nobody, a wrong one about a child does. A label nobody has read yet stops the tests
+ * (mix-up-codes-read.txt).
  */
 const SUBJECTS = ["LS-", "LO-"];
 
@@ -19,11 +20,45 @@ export const PERSON_CODES: ReadonlySet<string> = new Set([
   "ONGESKIK",
   "ONVRIENDELIK",
   "UNKIND_CHOICE",
+  // Choosing what is safe, healthy or careful: conduct, not knowledge of the language or subject.
+  "DANCE_SAFETY_MISS",
+  "DRAMA_SAFETY",
+  "GESOND_KEUSE",
+  "HEALTHY_CHOICE",
+  "NOT_SUSTAINABLE",
+  "RULE_NOT_KNOWN",
+  "SOMS_VOEDSEL",
+  "TROETELDIER",
+  "WATER_SPAAR",
+  "ONVEILIG",
+  "SAFETY_ACTION_MIXED",
+  "SAFETY_IGNORED",
+  "TASTES_UNKNOWN_CHEMICALS",
+  "UNSAFE_CHOICE",
+  "UNSAFE_WITH_ELECTRICITY",
+  "UNSAFE_WITH_FIRE",
+  "VEILIGHEID",
+  // What someone believes, or thinks right.
+  "GERM_IDEA_MIXED",
+  "HEALING_ONE_KIND",
+  "HUMANS_NOT_ANIMALS",
+  "IKS_MIXED",
+  "ILLNESS_CAUSE_MIXED",
+  "LEADER_EASY",
+  "LEADER_PERFECT",
+  "LEADER_POPULAR",
+  "LEADER_POWER_ONLY",
+  "ONE_SIDED_VIEW",
+  "RULES_PURPOSE_MISSED",
+  "THEFT_IS_RECYCLING",
   // Seeing a prejudice, or what is thought of people.
   "BIAS_MISSED",
   "STEREOTYPE_MISSED",
   "SLAVERY_MINIMISED",
   "STATIC_SOCIETY",
+  "REFUGEE_NEEDS_MISSED",
+  "VARIATION_MEANS_DIFFERENT_SPECIES",
+  "WORK_IDEA_MIXED",
   // How someone behaves in a class or a group, or what they care about.
   "ART_TOOL_SAFETY",
   "DANCE_CONVENTION_MISS",

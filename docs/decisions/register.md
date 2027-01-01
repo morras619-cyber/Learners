@@ -1821,3 +1821,13 @@ they are next relied on.
 - **Research:** "Use our existing scientific research and approved educational requirements. Do not initiate another extensive research programme."
 - **Way of working:** "Resolve material findings directly with ChatGPT without requiring me to relay messages. Keep other authorised work moving when a dependency is blocked."
 - **Not authorised:** "hosted deployment, production changes, additional spending or real-child testing. Bring those back to me separately when required."
+
+### FD-0125 · UEI carries on without routine instructions; the Grade 5 multiplication gap
+
+**Date:** 1 January 2027. **Issue:** #6. Answers the founder's part of question 616.
+
+- **Grade 5 multiplication:** "Record the Grade 5 multiplication question coverage gap for targeted correction. Do not lower the educational threshold."
+- **Holdout:** "Keep the 48 holdout cases sealed until the appropriate verification stage."
+- **After acceptance:** "Once ChatGPT accepts UEI1, proceed immediately with UEI2 and UEI3, including both approved pilots." "Following acceptance of the shared architecture and evidence contracts, proceed with the eligible subject-specific UEI milestones without waiting for routine founder instructions."
+- **Interrupt the founder only for:** "material educational decisions, serious blockers or explicit approval requirements."
+- **Unchanged:** "All existing deployment, production, spending, content activation and real-child testing restrictions remain in place."

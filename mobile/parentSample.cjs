@@ -473,6 +473,7 @@ function sampleParent() {
     marks,
     of,
     waiting,
+    byParent: 0,
   });
 
   const pages = {
@@ -535,6 +536,7 @@ function sampleParent() {
             of,
             waiting,
             metBefore,
+            byParent: 0,
           }))
           .sort((a, b) => a.day.localeCompare(b.day)),
         improved: improved(c, w, from, null, subject),

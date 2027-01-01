@@ -1,3 +1,4 @@
+import { overviewWords } from "@/app/account/children/[childId]/progress/overview-words";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -89,6 +90,9 @@ async function Tests({
                       )
                     : t.notFinished(test.questionCount, test.total)}
                 </span>
+                {test.completedAt && test.byParent > 0 && (
+                  <span>{overviewWords(language).byParent}</span>
+                )}
                 {test.completedAt && test.waitingCount > 0 && (
                   <span className="font-semibold">{t.toCheck(test.waitingCount)}</span>
                 )}

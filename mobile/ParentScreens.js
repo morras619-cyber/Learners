@@ -712,6 +712,7 @@ export function Tests({ d }) {
             {x.subjectName} ·{" "}
             {x.completed ? v.checkedMarks(t.marks, x, w) : t.notFinished(x.answered, x.total)}
           </T>
+          {x.completed && x.byParent > 0 && <T>{w.overview.byParent}</T>}
           {x.completed && x.waiting > 0 && <T kind="strong">{t.toCheck(x.waiting)}</T>}
         </Pressable>
       ))}

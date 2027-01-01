@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -24,7 +25,11 @@ const LABELS = readdirSync(root, { withFileTypes: true })
       return Object.entries(file.mixUps ?? {}).map(([code, t]) => ({
         subject: d.name.toUpperCase(),
         code,
-        words: t.en ?? t.af ?? "",
+        /** Of its words in both languages: new words are read again. */
+        hash: createHash("sha256")
+          .update(`${t.en ?? ""}|${t.af ?? ""}`)
+          .digest("hex")
+          .slice(0, 8),
       }));
     }),
   );
@@ -62,26 +67,20 @@ describe("a label about the person is never a finding (FD-0124)", () => {
     for (const code of PERSON_CODES) expect(real, code).toContain(code);
   });
 
-  /** Words that could judge a person. A new label with one is listed, or added here after reading. */
-  const JUDGES =
-    /\b(unkind|rude|polite|honest|lazy|selfish|prejudice|stereotype|respect|conventions|someone else's job|friendship|onvriendelike?|beleefd|eerlik|maniere)\b/i;
-  const READ_AND_ABOUT_THE_SUBJECT = new Set([
-    "ADVERT_PRINCIPLES", // what a good advert is
-    "VALUE_MIXED", // which value a text shows
-    "SOCIAL_PHRASE", // which set phrase fits: thank you, goodbye
-    "PERSUASION_MIXED", // "maniere": the ways a text persuades
-    "REGISTER_MIXED", // formal and informal language
-    "TONE_MIXED", // the tone of a letter
-    "MOOD_MIXED", // the grammatical mood of a verb
-  ]);
-  it("a new label whose words could judge a child must be decided, not slip through", () => {
-    const open = LABELS.filter(
-      (x) =>
-        !["LS", "LO"].includes(x.subject) &&
-        JUDGES.test(x.words) &&
-        !PERSON_CODES.has(x.code) &&
-        !READ_AND_ABOUT_THE_SUBJECT.has(x.code),
+  /**
+   * Every label of the other subjects that was read and decided: on PERSON_CODES, or about the
+   * subject. A new label, new words, or an old one in a new subject, stops here: read its words, put it on
+   * PERSON_CODES where they could say something about the child, then add the line below to the file.
+   */
+  it("a label nobody has read does not slip through", () => {
+    const read = new Set(
+      readFileSync(path.join(__dirname, "mix-up-codes-read.txt"), "utf8").trim().split("\n"),
     );
-    expect(open).toEqual([]);
+    const unread = new Set(
+      LABELS.filter((x) => !["LS", "LO"].includes(x.subject))
+        .map((x) => `${x.code} ${x.subject} ${x.hash}`)
+        .filter((line) => !read.has(line)),
+    );
+    expect([...unread]).toEqual([]);
   });
 });

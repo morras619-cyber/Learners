@@ -217,7 +217,7 @@ function storyOf(
 }
 /** The questions of the bars, right and not; `after` and `note` are lines of words (story.ts). */
 const countedFor = (
-  { own, helped, after, unmarked = 0, kinds, leftOut }: Tally & Partial<Counted>,
+  { own, helped, after, unmarked = 0, kinds, leftOut, byParent }: Tally & Partial<Counted>,
   language: ParentLanguage,
 ) => ({
   own,
@@ -225,7 +225,7 @@ const countedFor = (
   after: after > 0 ? storyWords(language).rightAfter(after) : null,
   note: unmarked > 0 ? storyWords(language).unmarked(unmarked) : null,
   /** What the answers can and cannot show, in words (older apps leave it out). */
-  kinds: evidenceLines({ own, helped, unmarked, kinds, leftOut }, language),
+  kinds: evidenceLines({ own, helped, unmarked, kinds, leftOut, byParent }, language),
 });
 /** This week, for one child of the family; null before the first work. */
 const weekStory = (p: ParentProgress, today: string) => {
@@ -564,6 +564,7 @@ export const parentTests = (db: Db, parentId: string, childId: string, o: Mobile
         /** Checked answers only: what waits is told apart (`waiting`). */
         of: t.marksChecked,
         waiting: t.waitingCount,
+        byParent: t.byParent,
       })),
     };
   });

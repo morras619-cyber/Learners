@@ -10,9 +10,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@/generated/prisma/client";
 import { ReadyCard } from "@/app/account/calendar/ReadyCard";
+import { TestResults } from "@/app/account/children/[childId]/progress/ProgressOverview";
+import { parentChildProgress } from "@/lib/mobile-parent";
 import { countedOf } from "@/dashboard/day-work";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { evidenceOf } from "@/evidence/child";
+import { evidenceLines, markedByParent } from "@/i18n/parent/evidence";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { testAnswersBesideBrain } from "@/learning/planner/test-answers-shadow";
@@ -23,7 +26,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { planFor } from "@/lib/study";
 import { learningProgress } from "@/practice/child-progress";
-import { checkedTestReport } from "./checked-answers";
+import { checkedTestReport, checkedTestsForParent } from "./checked-answers";
 import { helpTonight } from "./help-tonight";
 import { ownProgress, sameQuestionKey } from "./own-work";
 import {
@@ -172,6 +175,33 @@ describe("a dress rehearsal", () => {
     const some = await card(f, eventId);
     expect(some.topics[0]).toEqual({ ...own.topics[0], markedByParent: true });
     expect(some.dressRehearsal).toEqual({ ...own.dressRehearsal, byParent: first.marks });
+    // Everywhere else these answers are counted, too: the test's own line and the work of the day.
+    const p = await parentProgress(db, f.parentId, f.child.id, {
+      ...opts,
+      language: "en",
+      teachingEngine: false,
+    });
+    expect(p.tests[0].byParent).toBe(first.marks);
+    const counted = countedOf(p.work);
+    expect(counted.byParent).toBe(1);
+    expect(evidenceLines(counted, "en").shown).toContain("A parent marked 1 of these answers.");
+    const phone = (await parentChildProgress(db, f.parentId, f.child.id, {
+      ...opts,
+      language: "en",
+      teachingEngine: false,
+    }))!;
+    expect(phone.answers.kinds.shown).toContain("A parent marked 1 of these answers.");
+    const said = "A parent marked some of these answers.";
+    expect(renderToStaticMarkup(createElement(TestResults, { p }))).toContain(said);
+    expect(
+      renderToStaticMarkup(
+        createElement(TestResults, { p: { ...p, tests: [{ ...p.tests[0], byParent: 0 }] } }),
+      ),
+    ).not.toContain(said);
+    const { tests } = await checkedTestsForParent(db, f.parentId, f.child.id);
+    expect(tests[0].byParent).toBe(first.marks);
+    // All of it marked by a parent reads as a sentence, not "10 of these 10 marks".
+    expect(markedByParent(10, 10, "en")).toBe("A parent marked everything counted here.");
     for (const [language, words] of [
       ["en", "a parent marked answers worth"],
       ["af", "&#x27;n ouer het antwoorde wat"],

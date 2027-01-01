@@ -169,6 +169,11 @@ test("practice tests: the subject tested last, in order, no average; an unchecke
     v.testNotes(r, WORDS[0]),
     "The tests differ, so these marks cannot be compared. 2 questions in these tests were not new to your child. 1 test has written answers for you to check. Also tested: ENG.",
   );
+  const marked = v.testResults([{ ...result("a", "MATH", "2027-01-05", 9), byParent: 2 }]);
+  assert.deepEqual(
+    WORDS.map((w) => v.testNotes(marked, w)),
+    ["A parent marked some of these answers.", "'n Ouer het sommige van hierdie antwoorde self nagesien."],
+  );
   const many = v.testResults(
     Array.from({ length: 7 }, (_, i) => result(`x${i}`, "MATH", `2027-01-1${i}`, i)),
   );

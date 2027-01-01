@@ -35,6 +35,7 @@ import {
   type Readiness,
   type ReadyTopic,
   type TopicEvidence,
+  readyByTest,
 } from "./readiness";
 
 /** Tests and exams this many days ahead get a card on the parent's home page. */
@@ -304,11 +305,12 @@ async function cardsFromPlan(
         ),
       }))
       // "Ready" that rests partly on a parent's own marking says so (FD-0124).
-      .map((x) =>
-        x.readiness === "ready" && marks?.fullByTopic?.get(x.id)?.byParent
+      .map((x) => {
+        const test = marks?.fullByTopic?.get(x.id);
+        return x.readiness === "ready" && test?.byParent && readyByTest(test)
           ? { ...x, markedByParent: true }
-          : x,
-      )
+          : x;
+      })
       .sort(
         (a, b) =>
           READINESS_ORDER[a.readiness] - READINESS_ORDER[b.readiness] ||

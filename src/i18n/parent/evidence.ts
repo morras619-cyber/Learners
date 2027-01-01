@@ -55,12 +55,12 @@ export const taughtLine = ({ right, of }: Count, language: ParentLanguage) =>
   wordsIn(language).taught(right, of);
 
 /**
- * `shown`: at most two lines, directly under the bars. A child who answered well after an
+ * `shown`: at most three lines, directly under the bars. A child who answered well after an
  * explanation must never read only as "alone 0 of 16". `folded`: behind the page's own fold.
  */
 export type EvidenceLines = { shown: string[]; folded: string[] };
 export function evidenceLines(
-  c: Pick<Tally, "own" | "helped" | "kinds" | "leftOut"> & { unmarked?: number },
+  c: Pick<Tally, "own" | "helped" | "kinds" | "leftOut"> & { unmarked?: number; byParent?: number },
   language: ParentLanguage,
 ): EvidenceLines {
   const w = wordsIn(language);
@@ -71,6 +71,7 @@ export function evidenceLines(
     shown: [
       ...(taught.of > 0 ? [taughtLine(taught, language)] : []),
       ...(later.of > 0 ? [w.later(later.right, later.of)] : []),
+      ...(c.byParent ? [answersMarkedByParent(c.byParent, language)] : []),
     ],
     folded: [
       ...(later.of > 0 ? [w.laterMeans] : []),
@@ -81,6 +82,20 @@ export function evidenceLines(
     ],
   };
 }
+
+/** Said wherever such answers or marks are counted: a parent's own marking is never hidden (FD-0124). */
+export const answersMarkedByParent = (n: number, language: ParentLanguage) =>
+  language === "af"
+    ? `'n Ouer het ${n === 1 ? "1 van hierdie antwoorde" : `${n} van hierdie antwoorde`} nagesien.`
+    : `A parent marked ${n} of these answers.`;
+export const markedByParent = (marks: number, of: number, language: ParentLanguage) =>
+  marks >= of
+    ? language === "af"
+      ? "'n Ouer het alles wat hier tel, self nagesien."
+      : "A parent marked everything counted here."
+    : language === "af"
+      ? `'n Ouer het antwoorde wat ${marks} van hierdie ${of} punte tel, self nagesien.`
+      : `A parent marked answers worth ${marks} of these ${of} marks.`;
 
 /** Answers that are in none of the numbers beside this line. */
 export const leftOutLine = (n: number, language: ParentLanguage) => wordsIn(language).leftOut(n);

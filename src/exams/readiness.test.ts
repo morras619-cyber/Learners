@@ -3,6 +3,7 @@ import {
   dayName,
   planSentence,
   readiness,
+  readyByTest,
   RULES,
   shortOfDays,
   type ReadyTopic,
@@ -143,4 +144,11 @@ describe("the parent's sentence", () => {
     );
     expect(say({ testDay: today })).toMatch(/^Die toets is vandag/);
   });
+});
+
+it("a dress rehearsal makes a topic ready by itself only with enough marks on it (FD-0124)", () => {
+  expect(readyByTest({ got: 3, of: 3 })).toBe(true);
+  expect(readyByTest({ got: 2, of: 2 })).toBe(false);
+  expect(readyByTest({ got: 2, of: 4 })).toBe(false);
+  expect(readyByTest(null)).toBe(false);
 });

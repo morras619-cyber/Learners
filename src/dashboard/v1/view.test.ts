@@ -128,7 +128,7 @@ describe("what is known of a topic", () => {
 
   it("nothing practised is not said to a child who did a practice test only", () => {
     const at = new Date("2027-03-01T09:00:00Z");
-    const only = { subject: "MATH", at, marks: 9, of: 20, waiting: 0, metBefore: 0 };
+    const only = { subject: "MATH", at, marks: 9, of: 20, waiting: 0, metBefore: 0, byParent: 0 };
     const said = view(week({ p: { tests: [only] } })).answer.text;
     expect(said).toBe(progressWords("en").noItems);
     expect(view(week()).answer.text).toBe(progressWords("en").nothingYet("Neo"));
@@ -236,6 +236,7 @@ describe("tests", () => {
       of: 20,
       waiting: 3,
       metBefore: 1,
+      byParent: 2,
     });
     const p = {
       tests: [
@@ -250,6 +251,7 @@ describe("tests", () => {
       of: 20,
       waiting: 3,
       metBefore: 1,
+      byParent: 2,
     });
     expect(view(week({ p }), [{ ...test1, subject: null }]).tests![0].practice).toBeNull();
   });

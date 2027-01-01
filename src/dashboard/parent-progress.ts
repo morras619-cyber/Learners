@@ -180,6 +180,8 @@ export type TestResult = {
   waiting: number;
   /** Questions the child had met before this test: not new work. */
   metBefore: number;
+  /** Of `of`: the marks on answers a parent marked (FD-0124). */
+  byParent: number;
 };
 
 /**
@@ -835,6 +837,7 @@ export async function parentProgress(
                 metBefore: evidence.filter(
                   (a) => a.kind === "test" && a.session === t.id && a.how === "supported",
                 ).length,
+                byParent: t.byParent,
               },
             ]
           : [],

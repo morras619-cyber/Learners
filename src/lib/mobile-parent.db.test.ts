@@ -211,7 +211,7 @@ const KEYS: Record<string, string | string[]> = {
   "progress.family[]": KID,
   "progress.filter": "period subject",
   "progress.choices[]": "code name",
-  "progress.tests[]": "day id marks metBefore of subject subjectName waiting",
+  "progress.tests[]": "byParent day id marks metBefore of subject subjectName waiting",
   "progress.subjects[]": "code items name practised",
   "progress.subjects[].practised": "done of",
   "progress.subjects[].items[]":
@@ -239,7 +239,8 @@ const KEYS: Record<string, string | string[]> = {
   "lessons.lessons[].update.request": LINES,
   tests: "child tests today version",
   "tests.child": "id nickname",
-  "tests.tests[]": "answered completed day id kind marks of subjectName time title total waiting",
+  "tests.tests[]":
+    "answered byParent completed day id kind marks of subjectName time title total waiting",
   test: "answers child completed corrected day exam id language marks metBefore minutes minutesTaken missingTopics mixUps notKnownYet of onPaper partsNotAsked perTopic restsOn shapedLike showsDraft subjectName time title today total version workOnNext",
   "test.child": "id nickname",
   "test.exam": "about lines onPaper",
