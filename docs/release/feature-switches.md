@@ -73,9 +73,10 @@ With all four new switches off, these still change:
 - **Logging in.** A badly typed email says "Please check your email address". At another web address
   the parent is told so, with a link to the right page (log in, sign up, forgot password).
 - **Four new draft teaching journeys** (Grade 3 adding and taking away to 400, Grade 4 dividing,
-  Grade 5 fractions of numbers, Grade 7 input and output rules). They can start wherever drafts are
-  allowed, because the teaching engine is on by default there. Not in production, unless drafts are
-  deliberately allowed there: they are drafts.
+  Grade 5 fractions of numbers, Grade 7 input and output rules). They **cannot start** under the
+  default rules (v4.3): a gap without a named mix-up needs v4.4, which is off and refused in production
+  (`src/learning/engine/store.ts`, question 297). Their check-ups, lessons and re-checks do work wherever
+  drafts are allowed. (Corrected 1 January 2027; this used to say they could start.)
 - **Hints on the website.** The open tab remembers that a hint was opened. When a round is reopened
   and that note is gone, the answer counts as "with a hint", never as alone (the careful side).
 - **Parent wording.** Calmer mix-up texts, plain words for an unknown mix-up, more Afrikaans.

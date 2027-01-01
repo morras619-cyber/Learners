@@ -14,17 +14,18 @@ tagged and archived.
 
 ## Going into `integration` now
 
-| Branch                                                  | Purpose                                                                                       | Writer  | Route                                                     |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------- | --------------------------------------------------------- |
-| `night-2-candidate`                                     | The one consolidated candidate                                                                | Claude  | One pull request (FD-0091)                                |
-| `wraggies-unified-candidate`                            | Store-build safety, three held Afrikaans questions, January grade question (pull request #65) | Claude  | Contained; #65 closes with the consolidated merge         |
-| `a-pln-1-planner`                                       | One planner and the Sketchbook look (#38, #66)                                                | Claude  | Contained                                                 |
-| `a-b51-2-regression`, `a-b51-3-slice1`, `a-b51-4-fixes` | The improved Brain (#51)                                                                      | Claude  | Contained                                                 |
-| `a-b51-6-transfer`                                      | The transfer check (#51, question 357)                                                        | Claude  | Contained                                                 |
-| `oq316-closeout`                                        | Checker corrections (questions 316, 332 to 334)                                               | Claude  | Contained (its last commit was missing until 25 December) |
-| `le-complete-1`, `le-web-3`, `le-phone-3`               | LE1 to LE9 web and phone (#67)                                                                | Claude  | First contained; the other two when reviewed              |
-| `a-hw-1-homework-helper`                                | Typed homework help (LE6)                                                                     | Claude  | Contained                                                 |
-| `docs/learner-experience-le1`                           | The approved LE1 to LE9 and LEC1 documents (pull request #61)                                 | ChatGPT | Contained; #61 closes with the consolidated merge         |
+| Branch                                                  | Purpose                                                                                                | Writer  | Route                                                     |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------- | --------------------------------------------------------- |
+| `uei1-coverage`                                         | UEI1: coverage register and the UEI2 and UEI3 specification (#6). Documents and one review script only | Claude  | One pull request after ChatGPT's review                   |
+| `night-2-candidate`                                     | The one consolidated candidate                                                                         | Claude  | One pull request (FD-0091)                                |
+| `wraggies-unified-candidate`                            | Store-build safety, three held Afrikaans questions, January grade question (pull request #65)          | Claude  | Contained; #65 closes with the consolidated merge         |
+| `a-pln-1-planner`                                       | One planner and the Sketchbook look (#38, #66)                                                         | Claude  | Contained                                                 |
+| `a-b51-2-regression`, `a-b51-3-slice1`, `a-b51-4-fixes` | The improved Brain (#51)                                                                               | Claude  | Contained                                                 |
+| `a-b51-6-transfer`                                      | The transfer check (#51, question 357)                                                                 | Claude  | Contained                                                 |
+| `oq316-closeout`                                        | Checker corrections (questions 316, 332 to 334)                                                        | Claude  | Contained (its last commit was missing until 25 December) |
+| `le-complete-1`, `le-web-3`, `le-phone-3`               | LE1 to LE9 web and phone (#67)                                                                         | Claude  | First contained; the other two when reviewed              |
+| `a-hw-1-homework-helper`                                | Typed homework help (LE6)                                                                              | Claude  | Contained                                                 |
+| `docs/learner-experience-le1`                           | The approved LE1 to LE9 and LEC1 documents (pull request #61)                                          | ChatGPT | Contained; #61 closes with the consolidated merge         |
 
 ## Approved work not in the candidate yet
 
