@@ -115,24 +115,32 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
   ],
   "goat, bring, sleepy: which is the noun?": [
     tryOut(
-      "Another way: try each word here. Then point at it.",
+      "Another way: try each word here. Which one names something?",
       [
-        card("bring", false, "The bring? There is nothing to point at."),
-        card("goat", true, "There is the goat! I can point at it. A noun."),
+        card("bring", false, "The bring? Here it does not name anything."),
+        card("goat", true, "There is the goat! It names an animal. A noun."),
         card("sleepy", false, "The sleepy what? Something is still missing."),
       ],
       "There is the ___!",
     ),
-    tell("A noun is a name. So there is something to point at.", "there is the [goat]"),
-    tell("Now you. Say 'the' before each word. Can you point at it?"),
+    tell(
+      "A noun is a name. Some you can see, and some you cannot.",
+      "I see it: the [goat]",
+      "I feel it: [happiness]",
+    ),
+    tell("Now you. Which word names somebody or something?"),
   ],
   "dig, spoon, muddy: which is the verb?": [
     tell("Another way: a verb can change for yesterday.", "today: I wash", "yesterday: I wash[ed]"),
-    tryOut("Which of these can change for yesterday?", [
-      card("dig", true, "Today I dig. Yesterday I dug. Yes, a verb!"),
-      card("spoon", false, "A spoon is a spoon, yesterday too. It is a thing."),
-      card("muddy", false, "Yesterday I was muddy. The word muddy stays the same."),
-    ]),
+    tryOut(
+      "Which one says what I do here? Then say it for yesterday.",
+      [
+        card("dig", true, "Today I dig. Yesterday I dug. Yes, here it is the verb!"),
+        card("spoon", false, "I spoon in the sand? Here a spoon is a thing."),
+        card("muddy", false, "I muddy in the sand? Here muddy tells what something is like."),
+      ],
+      "I ___ in the sand.",
+    ),
     tell("Now you. Start with 'Yesterday I ...'. Which word can you use?"),
   ],
   "muddy, sing, bed: which is the adjective?": [
@@ -348,7 +356,7 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
     ),
     tell("Now you. Let somebody disagree with your sentence. Could you check who is right?"),
   ],
-  "What is the main idea of the text about the kite club?": [
+  "What is the main idea of the kite club text?": [
     see(KITES, "Another way: cover the Friday sentence. Do the other two still belong together?", [
       card("No", false, "Read them: a new club, and their kites. They still fit."),
       card("Yes", true, "So Friday is only a detail. The text can do without it."),
@@ -378,7 +386,6 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
   ],
   "Choose ALL the things that Ayesha packs for the hike.": [
     see(PACK, "Another way: make your own list. What goes in?", [
-      card("torch", false, "That is a start. Read to the end of that sentence."),
       card("torch, apples", true, "Yes. That is the whole list, and it comes from the text."),
       card(
         "torch, apples, raincoat",

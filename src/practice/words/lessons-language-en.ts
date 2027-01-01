@@ -1514,7 +1514,7 @@ const factOpinion: WordLesson = {
 const mainIdea: WordLesson = {
   kind: "main-idea",
   band: "4-7",
-  prompt: "What is the main idea of the text about the kite club?",
+  prompt: "What is the main idea of the kite club text?",
   steps: [
     tell(
       "Read this small text. What is every sentence about?",
@@ -1528,11 +1528,7 @@ const mainIdea: WordLesson = {
         true,
         "Who meets? The club. Whose kites? The club's. All three fit.",
       ),
-      card(
-        "a meeting on Fridays",
-        false,
-        "True, but only one sentence tells that. It is a detail.",
-      ),
+      card("Friday meetings", false, "True, but only one sentence tells that. It is a detail."),
       card("why flying is fun", false, "You may think so, but no sentence says that."),
       card("clubs at schools", false, "Too wide. The text tells about one club only."),
     ]),

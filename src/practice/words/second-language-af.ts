@@ -159,17 +159,18 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
   ],
   "bok, bring, vaak: watter een is die selfstandige naamwoord?": [
     tryOut(
-      "Nog 'n manier: sê elke woord hier. Wys dan daarna.",
+      "Nog 'n manier: sê elke woord hier. Watter een noem iets?",
       [
         card("vaak", false, "Die vaak wat? Daar kort nog iets."),
-        card("bok", true, "Daar is die bok! Ek kan daarna wys."),
-        card("bring", false, "Die bring? Daar is niks om na te wys nie."),
+        card("bok", true, "Daar is die bok! Dit is die naam van 'n dier."),
+        card("bring", false, "Die bring? Hier is dit nie die naam van iets nie."),
       ],
       "Daar is die ___!",
     ),
     tell(
-      "'n Selfstandige naamwoord is 'n naam. Daarom is daar iets om na te wys.",
-      "daar is die [bok]",
+      "'n Selfstandige naamwoord is 'n naam. Party kan jy sien, en party nie.",
+      "ek sien dit: die [bok]",
+      "ek voel dit: [blydskap]",
     ),
     tell("Nou jy. Watter een pas by 'daar is die', en nie by 'ek kan' nie?"),
   ],
@@ -178,11 +179,11 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
     tryOut(
       "Watter een pas hier?",
       [
-        card("lepel", false, "Gelepel? 'n Lepel is 'n ding. Ek kan dit nie doen nie."),
-        card("klim", true, "Gister het ek geklim. Ja, dit is 'n werkwoord!"),
-        card("modderig", false, "Gemodderig? Nee. Modderig sê hoe iets is."),
+        card("lepel", false, "In die boom gelepel? Hier is 'n lepel 'n ding."),
+        card("klim", true, "In die boom geklim. Ja, hier is dit die werkwoord!"),
+        card("modderig", false, "In die boom gemodderig? Nee. Modderig sê hoe iets is."),
       ],
-      "Gister het ek ge___.",
+      "Gister het ek in die boom ge___.",
     ),
     tell("Nou jy. Vertel met elke woord van gister. Watter een pas?"),
   ],
@@ -228,7 +229,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Sê jou stelling met 'nie' en sonder 'nie'. Watter een bots met die teks?"),
   ],
   "Wat beteken die spreekwoord 'Wat jy saai, sal jy maai'?": [
-    see(["Wat jy saai, sal jy maai."], "Nog 'n manier: wanneer sê Ouma dit?", [
+    see(["Wat jy saai, sal jy maai."], "Wanneer sê Ouma dit?", [
       card("Ek weet nie hoe om te plant nie.", false, "Ouma praat nie regtig van plant nie."),
       card(
         "Ek het niks geleer nie, en nou is die toets moeilik.",
