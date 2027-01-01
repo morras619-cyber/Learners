@@ -76,6 +76,17 @@ describe("questions of the other subjects that share a way of thinking", () => {
     ["SSG-G5-T2-01-06-Q4", "which ocean is a fact to know"],
     ["SSG-G6-T4-01-06-Q3", "which province comes first is a fact to know"],
     ["SSG-G7-T4-01-05-Q1", "who uses the most water is a fact to know"],
+    // Read for the lessons of History, the arts, Technology and EMS, and left out on purpose.
+    ["SSH-G4-T2-01-02-Q5", "what makes a good leader: values"],
+    ["SSH-G5-T1-01-06-Q5", "beliefs of the San"],
+    ["SSH-G6-T2-01-05-Q5", "one of the reasons is faith"],
+    ["SSH-G6-T3-01-07-Q1", "rights and responsibilities: behaviour"],
+    ["SSH-G4-T3-01-07-Q3", "a year to know"],
+    ["SSH-G5-T3-01-06-Q2", "the two questions about the time leave two answers"],
+    ["TECH-G7-T2-01-01-Q7", "the lesson would give the answer"],
+    ["TECH-G7-T3-01-02-Q1", "the lesson would give the answer"],
+    ["LS-G4-T4-01-01-Q7", "safety on the road"],
+    ["LS-G6-T4-01-01-Q1", "first aid"],
   ])("leaves %s alone: %s", (id) => {
     expect(at(id).length).toBe(2);
     for (const q of at(id)) expect(isSkill(wordKind(q))).toBe(false);
@@ -93,6 +104,8 @@ describe("questions of the other subjects that share a way of thinking", () => {
       ["EMS-G7-T1-03-02-Q3", "EMS-G7-T1-03-02-Q1"],
       ["EMS-G7-T1-03-02-Q5", "EMS-G7-T1-03-02-Q1"],
       ["LS-G1-T1-03-04-Q2", "LS-G1-T1-03-04-Q1"],
+      ["LS-G4-T1-04-03-Q2", "CAMUSIC-G7-T1-01-01-Q6"],
+      ["LS-G5-T1-04-03-Q1", "CAMUSIC-G7-T1-01-01-Q6"],
     ]) {
       expect(at(own).map(wordKind)).toEqual(at(usual).map(wordKind));
       for (const i of [0, 1]) {

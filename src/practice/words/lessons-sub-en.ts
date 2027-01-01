@@ -5,6 +5,7 @@
  */
 import { usualLesson } from "./kinds-sub";
 import { SUB_MORE_EN } from "./lessons-sub-more-en";
+import { SUB_THIRD_EN } from "./lessons-sub-third-en";
 import { card, inOrder, mixed, tell, tryOut, type Card, type WordLesson } from "./lesson";
 
 const see = (show: string[], say: string, cards: Card[]) => ({ ...tryOut(say, cards), show });
@@ -1152,4 +1153,5 @@ export const SUB_LESSONS_EN: WordLesson[] = mixed([
   ...older,
   ...young,
   ...SUB_MORE_EN,
+  ...SUB_THIRD_EN,
 ]);
