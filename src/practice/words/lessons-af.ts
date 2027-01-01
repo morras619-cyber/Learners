@@ -1676,7 +1676,7 @@ const tense: WordLesson[] = [
         "'Gister' alleen is nie genoeg nie. Die werkwoord moet ook verander.",
         "gister + [het ... gekook]",
       ),
-      tell("Nou jy. Soek die werkwoord. Is albei dele daar?"),
+      tell("Nou jy. Is albei dele daar? Staan elkeen op sy plek?"),
     ],
     another: [
       tryOut(
@@ -1688,7 +1688,7 @@ const tense: WordLesson[] = [
         ],
         "Verlede week het Ma pap ___.",
       ),
-      tell("Nou jy. Sê elke sin hardop met 'verlede week'."),
+      tell("Nou jy. Sê elke sin met 'verlede week'. Het 'het' nog 'n werkwoord by hom?"),
     ],
   },
   {

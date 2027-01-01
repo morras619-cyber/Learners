@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade5.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-280 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+288 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33d: Afrikaans Eerste Addisionele Taal Grade 5, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1244,6 +1244,37 @@ Written for this app, not copied from a book.
 | Hint                  | Kyk na die woorde 'het' en 'sal', en na die vorm van die werkwoord.                                                          |
 | Why (after answering) | Pa verf: teenwoordige tyd. Pa het geverf: verlede tyd. Pa sal verf: toekomende tyd.                                          |
 
+### AFRFAL-G5-T1-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die kat klim in die boom.' Watter sin is in die verlede tyd?                                               |
+| Option a                 | Die kat klim nou weer in die boom.                                                                          |
+| Option b ✔               | Die kat het in die boom geklim.                                                                             |
+| Option c                 | Die kat sal in die boom klim.                                                                               |
+| Option d                 | Die kat het in die boom klim.                                                                               |
+| Answer                   | Die kat het in die boom geklim.                                                                             |
+| Hint                     | Dit is verby. Soek 'het' en 'n werkwoord met 'ge-'.                                                         |
+| Why (after answering)    | 'Het' en 'geklim' wys dat dit verby is.                                                                     |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G5-T1-04-01-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die winkel is in die toekomende tyd?                                                         |
+| Option a                 | Die winkel verkoop vars brood.                                                                              |
+| Option b                 | Die winkel is nou oop.                                                                                      |
+| Option c                 | Die winkel het vroeg gesluit.                                                                               |
+| Option d ✔               | Die winkel sal om ses sluit.                                                                                |
+| Answer                   | Die winkel sal om ses sluit.                                                                                |
+| Hint                     | Soek die sin oor iets wat nog moet gebeur.                                                                  |
+| Why (after answering)    | 'Sal ... sluit' wys vooruit: die winkel is nog nie toe nie.                                                 |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
 ## AFRFAL-G5-T1-04-02
 
 ### AFRFAL-G5-T1-04-02-Q1: Word bank
@@ -1364,6 +1395,37 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRFAL-G5-T1-04-02-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Ons dans op die verhoog.' Watter sin is in die verlede tyd?                                                |
+| Option a ✔               | Ons het op die verhoog gedans.                                                                              |
+| Option b                 | Ons dans nou saam op die verhoog.                                                                           |
+| Option c                 | Ons op die verhoog gedans.                                                                                  |
+| Option d                 | Ons sal op die verhoog dans.                                                                                |
+| Answer                   | Ons het op die verhoog gedans.                                                                              |
+| Hint                     | Een sin het net die tweede deel. Jy het albei dele nodig.                                                   |
+| Why (after answering)    | 'Het' en 'gedans' werk saam. Sonder 'het' is die sin nie klaar nie.                                         |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G5-T1-04-02-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Neo het 'n brief geskryf.' Watter sin is in die toekomende tyd?                                                                       |
+| Option a                 | Neo sal 'n brief geskryf.                                                                                                              |
+| Option b                 | Neo skryf 'n brief.                                                                                                                    |
+| Option c ✔               | Neo sal 'n brief skryf.                                                                                                                |
+| Option d                 | Neo sal skryf 'n brief.                                                                                                                |
+| Answer                   | Neo sal 'n brief skryf.                                                                                                                |
+| Hint                     | 'Het' word 'sal'. Wat gebeur met die 'ge-'?                                                                                            |
+| Why (after answering)    | 'Sal' wys vooruit. Die 'ge-' val weg, en 'skryf' staan aan die einde.                                                                  |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRFAL-G5-T1-04-03
 
 ### AFRFAL-G5-T1-04-03-Q1: Choose all that apply
@@ -1477,6 +1539,37 @@ The gap is shown as `___`.
 | Answer                | stam → ster → stoel → stuk                                                               |
 | Hint                  | Die eerste twee letters is dieselfde. Watter letter moet jy dan vergelyk?                |
 | Why (after answering) | Al vier begin met st-. Kyk na die derde letter: a, e, o, u. Dus stam, ster, stoel, stuk. |
+
+### AFRFAL-G5-T1-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die olifant is in die verlede tyd?                                                           |
+| Option a                 | Die olifant het 'n lang slurp.                                                                              |
+| Option b                 | Die olifant sal water soek.                                                                                 |
+| Option c ✔               | Die olifant het water gedrink.                                                                              |
+| Option d                 | Die olifant stap na die water.                                                                              |
+| Answer                   | Die olifant het water gedrink.                                                                              |
+| Hint                     | Twee sinne het 'het'. Watter een vertel wat die olifant gedoen het?                                         |
+| Why (after answering)    | 'Het' en 'gedrink' wys wat gebeur het. 'Het 'n lang slurp' is ook nou nog waar.                             |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G5-T1-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Juffrou soek haar bril.' Watter sin is in die verlede tyd?                                                 |
+| Option a                 | Juffrou het haar bril soek.                                                                                 |
+| Option b ✔               | Juffrou het haar bril gesoek.                                                                               |
+| Option c                 | Juffrou soek nou nog haar bril.                                                                             |
+| Option d                 | Juffrou sal haar bril soek.                                                                                 |
+| Answer                   | Juffrou het haar bril gesoek.                                                                               |
+| Hint                     | Kyk na die laaste woord van elke sin. Kyk dan na die helper.                                                |
+| Why (after answering)    | 'Het' en 'gesoek' hoort bymekaar in die verlede tyd.                                                        |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 
 ## AFRFAL-G5-T1-04-04
 
@@ -1597,6 +1690,36 @@ The gap is shown as `___`.
 | Answer                | Het Thabo sy pen gekry, Hoe laat begin die konsert, Waar is die skêr                                    |
 | Hint                  | Watter sinne vra iets en wag vir 'n antwoord?                                                           |
 | Why (after answering) | Die drie vraagsinne kry 'n vraagteken. 'Lebo wonder of dit gaan reën' vertel net iets: dit kry 'n punt. |
+
+### AFRFAL-G5-T1-04-04-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Koop jy brood?' Watter vraag is in die toekomende tyd?                                                                                |
+| Option a                 | Het jy brood gekoop?                                                                                                                   |
+| Option b                 | Koop jy nou brood?                                                                                                                     |
+| Option c                 | Sal koop jy brood?                                                                                                                     |
+| Option d ✔               | Sal jy brood koop?                                                                                                                     |
+| Answer                   | Sal jy brood koop?                                                                                                                     |
+| Hint                     | Die vraag begin met die helper. Wie kom daarna?                                                                                        |
+| Why (after answering)    | 'Sal' staan eerste, dan 'jy', en 'koop' staan aan die einde.                                                                           |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G5-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Sara skryf oor gister: 'Ons kuier by die dam.' Hoe lyk haar sin in die verlede tyd?                         |
+| Option a ✔               | Ons het by die dam gekuier.                                                                                 |
+| Option b                 | Ons sal Sondag by die dam kuier.                                                                            |
+| Option c                 | Ons het by die dam kuier.                                                                                   |
+| Option d                 | Ons gekuier by die dam.                                                                                     |
+| Answer                   | Ons het by die dam gekuier.                                                                                 |
+| Hint                     | Gister is verby. Is 'het' en 'ge-' albei in die sin?                                                        |
+| Why (after answering)    | 'Het' en 'gekuier' is albei daar, en 'gekuier' staan aan die einde.                                         |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
 
 ## AFRFAL-G5-T1-04-05
 

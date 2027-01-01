@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade4.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-278 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+293 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33c: Afrikaans Eerste Addisionele Taal Grade 4, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1416,6 +1416,54 @@ The gap is shown as `___`.
 | Mix-up if b: NO_FIGURE              | Kies 'n gewone, letterlike sin waar die vraag na beeldspraak of 'n klankspel soek.                                                                 |
 | Mix-up if d: FIGURE_OF_SPEECH_MIXED | Verwar die soorte beeldspraak: vergelyking (met 'soos'), metafoor (een ding IS 'n ander) en personifikasie ('n ding doen iets wat net mense doen). |
 
+### AFRFAL-G4-T1-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die trein is in die toekomende tyd?                                                          |
+| Option a                 | Die trein stop nou.                                                                                         |
+| Option b                 | Die trein het gestop.                                                                                       |
+| Option c ✔               | Die trein sal netnou stop.                                                                                  |
+| Option d                 | Die trein stop elke dag hier.                                                                               |
+| Answer                   | Die trein sal netnou stop.                                                                                  |
+| Hint                     | Dit moet nog gebeur. Watter klein woord wys dit?                                                            |
+| Why (after answering)    | 'Sal' wys dat die trein nog moet stop.                                                                      |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G4-T1-04-01-Q10: Choose one
+
+|                              | Afrikaans                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | 'Kabelo pluk lemoene.' Watter sin is in die verlede tyd?                                                                 |
+| Option a ✔                   | Kabelo het lemoene gepluk.                                                                                               |
+| Option b                     | Kabelo het lemoene pluk.                                                                                                 |
+| Option c                     | Kabelo sal môre lemoene pluk.                                                                                            |
+| Option d                     | Kabelo gepluk lemoene.                                                                                                   |
+| Answer                       | Kabelo het lemoene gepluk.                                                                                               |
+| Hint                         | Dit is verby. Soek twee dele: 'het' en 'n werkwoord met 'ge-'.                                                           |
+| Why (after answering)        | 'Het' en 'gepluk' wys saam dat dit verby is.                                                                             |
+| Mix-up if b: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |
+| Mix-up if c: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
+| Mix-up if d: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |
+
+### AFRFAL-G4-T1-04-01-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die hoender lê 'n eier.' Watter sin is in die toekomende tyd?                                                                         |
+| Option a                 | Die hoender het 'n eier gelê.                                                                                                          |
+| Option b ✔               | Die hoender sal 'n eier lê.                                                                                                            |
+| Option c                 | Die hoender lê nog 'n eier.                                                                                                            |
+| Option d                 | Die hoender sal lê 'n eier.                                                                                                            |
+| Answer                   | Die hoender sal 'n eier lê.                                                                                                            |
+| Hint                     | Soek 'sal'. Waar moet 'lê' dan staan?                                                                                                  |
+| Why (after answering)    | 'Sal' wys vooruit, en 'lê' staan aan die einde.                                                                                        |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRFAL-G4-T1-04-02
 
 ### AFRFAL-G4-T1-04-02-Q1: Word bank
@@ -1538,6 +1586,38 @@ The gap is shown as `___`.
 | Mix-up if a: WORD_FAMILY_MIXED | Kies 'n woord wat net soos die ander woord begin of klink, maar nie van dieselfde stamwoord kom nie.   |
 | Mix-up if b: WORD_FAMILY_MIXED | Kies 'n woord wat net soos die ander woord begin of klink, maar nie van dieselfde stamwoord kom nie.   |
 | Mix-up if c: WORD_FAMILY_MIXED | Kies 'n woord wat net soos die ander woord begin of klink, maar nie van dieselfde stamwoord kom nie.   |
+
+### AFRFAL-G4-T1-04-02-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die weer is in die verlede tyd?                                                              |
+| Option a                 | Dit reën nou nog buite.                                                                                     |
+| Option b                 | Dit sal môre reën.                                                                                          |
+| Option c                 | Die paaie is nat.                                                                                           |
+| Option d ✔               | Dit het hard gereën.                                                                                        |
+| Answer                   | Dit het hard gereën.                                                                                        |
+| Hint                     | Watter sin sê dat die reën verby is?                                                                        |
+| Why (after answering)    | 'Het' en 'gereën' wys dat dit verby is.                                                                     |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G4-T1-04-02-Q10: Choose one
+
+|                              | Afrikaans                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | 'Ek sny die papier.' Watter sin is in die verlede tyd?                                                                   |
+| Option a                     | Ek het gesny die papier.                                                                                                 |
+| Option b                     | Ek sal die papier sny.                                                                                                   |
+| Option c ✔                   | Ek het die papier gesny.                                                                                                 |
+| Option d                     | Ek gesny die papier.                                                                                                     |
+| Answer                       | Ek het die papier gesny.                                                                                                 |
+| Hint                         | Waar staan die woord met 'ge-' in so 'n sin?                                                                             |
+| Why (after answering)        | 'Het' staan tweede, en 'gesny' staan aan die einde.                                                                      |
+| Mix-up if a: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |
+| Mix-up if b: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
+| Mix-up if d: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |
 
 ## AFRFAL-G4-T1-04-03
 
@@ -1779,6 +1859,54 @@ The gap is shown as `___`.
 | Mix-up if a: DIACRITIC_MIXED | Verwar die skryftekens (deelteken, kappie, akkent) of sit dit op 'n ander letter as waar dit hoort.    |
 | Mix-up if c: DIACRITIC_MIXED | Verwar die skryftekens (deelteken, kappie, akkent) of sit dit op 'n ander letter as waar dit hoort.    |
 | Mix-up if d: DIACRITIC_MIXED | Verwar die skryftekens (deelteken, kappie, akkent) of sit dit op 'n ander letter as waar dit hoort.    |
+
+### AFRFAL-G4-T1-04-04-Q9: Choose one
+
+|                              | Afrikaans                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | 'Tannie Dineo maak sop.' Watter sin is in die verlede tyd?                                                               |
+| Option a                     | Tannie Dineo maak altyd sop.                                                                                             |
+| Option b ✔                   | Tannie Dineo het sop gemaak.                                                                                             |
+| Option c                     | Tannie Dineo sal sop maak.                                                                                               |
+| Option d                     | Tannie Dineo het sop maak.                                                                                               |
+| Answer                       | Tannie Dineo het sop gemaak.                                                                                             |
+| Hint                         | Soek 'het'. Kyk dan of die ander werkwoord ook verander het.                                                             |
+| Why (after answering)        | 'Het' en 'gemaak' wys saam dat die werk klaar is.                                                                        |
+| Mix-up if a: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
+| Mix-up if c: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
+| Mix-up if d: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |
+
+### AFRFAL-G4-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Anele vertel wat sy gister gedoen het. Watter sin is in die verlede tyd?                                    |
+| Option a                 | Ek plant 'n boom.                                                                                           |
+| Option b                 | Ek sal môre 'n boom plant.                                                                                  |
+| Option c                 | Ek het 'n klein boom.                                                                                       |
+| Option d ✔               | Ek het 'n boom geplant.                                                                                     |
+| Answer                   | Ek het 'n boom geplant.                                                                                     |
+| Hint                     | Een sin met 'het' sê net wat Anele nou besit. Soek die sin met 'n werk wat klaar is.                        |
+| Why (after answering)    | 'Het' en 'geplant' sê dat die werk klaar is.                                                                |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G4-T1-04-04-Q11: Choose one
+
+|                              | Afrikaans                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Question                     | 'Die klok het gelui.' Watter sin vertel in die verlede tyd verder?                                                       |
+| Option a ✔                   | Die kinders het klas toe gestap.                                                                                         |
+| Option b                     | Die kinders stap stadig klas toe.                                                                                        |
+| Option c                     | Die kinders sal klas toe stap.                                                                                           |
+| Option d                     | Die kinders het klas toe stap.                                                                                           |
+| Answer                       | Die kinders het klas toe gestap.                                                                                         |
+| Hint                         | Die klok is klaar gelui. Soek nog 'n sin wat verby is.                                                                   |
+| Why (after answering)        | 'Het' en 'gestap' pas by 'het gelui'. Albei is verby.                                                                    |
+| Mix-up if b: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
+| Mix-up if c: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).              |
+| Mix-up if d: PAST_FORM_MIXED | Vergeet die ge- by die werkwoord in die verlede tyd, of sit 'het' en die werkwoord op 'n ander plek as waar hulle hoort. |
 
 ## AFRFAL-G4-T1-04-05
 
@@ -3622,6 +3750,69 @@ The gap is shown as `___`.
 | Why (after answering)                    | Onwaar: dit is figuurlik. As iemand sy hande vol het, het hy baie werk. Juffrou hou nie regtig iets in haar hande nie. |
 | Mix-up if true: LITERAL_FIGURATIVE_MIXED | Verwar letterlike taal (die woorde beteken presies wat hulle sê) met figuurlike taal (die woorde beteken iets anders). |
 
+### AFRFAL-G4-T3-04-01-Q9: Choose one
+
+|                               | Afrikaans                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Die water is koud.' Watter sin is die ontkenning?                                                                                     |
+| Option a                      | Die water is koud nie.                                                                                                                 |
+| Option b ✔                    | Die water is nie koud nie.                                                                                                             |
+| Option c                      | Die water nie is koud nie.                                                                                                             |
+| Option d                      | Die water is nie koud.                                                                                                                 |
+| Answer                        | Die water is nie koud nie.                                                                                                             |
+| Hint                          | Tel die 'nie's. Jy het hier twee nodig.                                                                                                |
+| Why (after answering)         | Die eerste 'nie' kom ná 'is'. Die tweede 'nie' kom aan die einde.                                                                      |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G4-T3-04-01-Q10: Choose one
+
+|                               | Afrikaans                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Ek het 'n potlood.' Watter sin is die ontkenning?                                                                                     |
+| Option a                      | Ek nie het 'n potlood nie.                                                                                                             |
+| Option b                      | Ek het nie 'n potlood.                                                                                                                 |
+| Option c                      | Ek het 'n potlood nie.                                                                                                                 |
+| Option d ✔                    | Ek het nie 'n potlood nie.                                                                                                             |
+| Answer                        | Ek het nie 'n potlood nie.                                                                                                             |
+| Hint                          | Sê eers 'Ek het'. Wat kom dan?                                                                                                         |
+| Why (after answering)         | Die eerste 'nie' kom ná 'het'. Die tweede 'nie' sluit die sin.                                                                         |
+| Mix-up if a: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+
+### AFRFAL-G4-T3-04-01-Q11: Choose one
+
+|                         | Afrikaans                                                                                                                              |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                | 'Die voël vlieg.' Watter sin is die ontkenning?                                                                                        |
+| Option a ✔              | Die voël vlieg nie.                                                                                                                    |
+| Option b                | Die voël nie vlieg nie.                                                                                                                |
+| Option c                | Die voël vlieg nie nie.                                                                                                                |
+| Option d                | Die voël nie vlieg.                                                                                                                    |
+| Answer                  | Die voël vlieg nie.                                                                                                                    |
+| Hint                    | Kom daar nog 'n woord ná 'vlieg nie'? Dink of een 'nie' genoeg is.                                                                     |
+| Why (after answering)   | Ná 'vlieg nie' kom niks meer nie. Een 'nie' is dan genoeg.                                                                             |
+| Mix-up if b: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: WORD_ORDER | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRFAL-G4-T3-04-01-Q12: Choose one
+
+|                               | Afrikaans                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Hierdie bussie kan vinnig ry.' Watter sin is die ontkenning?                                                                          |
+| Option a                      | Hierdie bussie kan nie vinnig ry.                                                                                                      |
+| Option b                      | Hierdie bussie nie kan vinnig ry nie.                                                                                                  |
+| Option c ✔                    | Hierdie bussie kan nie vinnig ry nie.                                                                                                  |
+| Option d                      | Hierdie bussie kan vinnig ry nie.                                                                                                      |
+| Answer                        | Hierdie bussie kan nie vinnig ry nie.                                                                                                  |
+| Hint                          | Die eerste 'nie' kom ná 'kan'. Wat staan aan die einde?                                                                                |
+| Why (after answering)         | Die een 'nie' staan ná 'kan'. Die ander 'nie' staan ná 'ry'.                                                                           |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if b: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRFAL-G4-T3-04-02
 
 ### AFRFAL-G4-T3-04-02-Q1: Choose one
@@ -3749,6 +3940,54 @@ The gap is shown as `___`.
 | Mix-up if a: LITERAL_READING     | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                           |
 | Mix-up if b: LITERAL_READING     | Lees 'n idioom of beeldspraak woord vir woord in plaas van vir sy betekenis.                           |
 | Mix-up if d: IDIOM_MEANING_MIXED | Gee 'n idioom, spreekwoord of vaste vergelyking die betekenis van 'n ander een.                        |
+
+### AFRFAL-G4-T3-04-02-Q9: Choose one
+
+|                               | Afrikaans                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Iemand sit op die bank.' Watter sin is die ontkenning?                                                                                |
+| Option a                      | Niemand op die bank sit nie.                                                                                                           |
+| Option b ✔                    | Niemand sit op die bank nie.                                                                                                           |
+| Option c                      | Niemand sit op die bank.                                                                                                               |
+| Option d                      | Iemand sit op die bank nie.                                                                                                            |
+| Answer                        | Niemand sit op die bank nie.                                                                                                           |
+| Hint                          | Die nee-woord van 'iemand' begin met die letter n. Wat staan laaste?                                                                   |
+| Why (after answering)         | 'Iemand' word 'niemand', en 'nie' sluit die sin.                                                                                       |
+| Mix-up if a: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if d: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks).                            |
+
+### AFRFAL-G4-T3-04-02-Q10: Choose one
+
+|                               | Afrikaans                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Die biblioteek is altyd oop.' Watter sin is die ontkenning?                                                                           |
+| Option a ✔                    | Die biblioteek is nooit oop nie.                                                                                                       |
+| Option b                      | Die biblioteek is altyd oop nie.                                                                                                       |
+| Option c                      | Die biblioteek nooit is oop nie.                                                                                                       |
+| Option d                      | Die biblioteek is nooit oop.                                                                                                           |
+| Answer                        | Die biblioteek is nooit oop nie.                                                                                                       |
+| Hint                          | Wat is die nee-woord van 'altyd'? Sluit dan die sin.                                                                                   |
+| Why (after answering)         | 'Altyd' word 'nooit', en 'nie' sluit die sin.                                                                                          |
+| Mix-up if b: NEGATION_WORD    | Gebruik nie die ontkenningswoord wat by die sin pas nie (bv. altyd - nooit, iemand - niemand, iets - niks).                            |
+| Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if d: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+
+### AFRFAL-G4-T3-04-02-Q11: Choose one
+
+|                               | Afrikaans                                                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                      | 'Ons sal môre werk.' Watter sin is die ontkenning?                                                                                     |
+| Option a                      | Ons sal nie môre werk.                                                                                                                 |
+| Option b                      | Ons nie sal môre werk nie.                                                                                                             |
+| Option c                      | Ons sal môre werk nie.                                                                                                                 |
+| Option d ✔                    | Ons sal nie môre werk nie.                                                                                                             |
+| Answer                        | Ons sal nie môre werk nie.                                                                                                             |
+| Hint                          | Waar kom die eerste 'nie'? En is daar nog een aan die einde?                                                                           |
+| Why (after answering)         | Die eerste 'nie' kom ná 'sal'. Die tweede 'nie' kom ná 'werk'.                                                                         |
+| Mix-up if a: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if c: NEGATION_ONE_NIE | Vergeet die tweede 'nie' aan die einde van 'n ontkennende sin, of ontken nie die hele sin nie.                                         |
+| Mix-up if b: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 
 ## AFRFAL-G4-T3-04-03
 

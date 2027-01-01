@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade6.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-264 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+271 questions on 32 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33a: Afrikaans Huistaal Grade 6, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -3428,6 +3428,70 @@ The gap is shown as `___`.
 | Hint                  | Stel jou elkeen voor: 'n middelpunt met lyne, pyle van blok na blok, of rye en kolomme.                                                            |
 | Why (after answering) | 'n Breinkaart sit een onderwerp in die middel met idees rondom, 'n vloeidiagram wys stappe met pyle, en 'n tabel vergelyk dinge in rye en kolomme. |
 
+### AFRHL-G6-T3-04-02-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die brandweer blus die veldbrand.' Watter sin is in die verlede tyd?                                                                  |
+| Option a                 | Die brandweer het geblus die veldbrand.                                                                                                |
+| Option b                 | Die brandweer blus steeds die veldbrand.                                                                                               |
+| Option c                 | Die brandweer sal die veldbrand blus.                                                                                                  |
+| Option d ✔               | Die brandweer het die veldbrand geblus.                                                                                                |
+| Answer                   | Die brandweer het die veldbrand geblus.                                                                                                |
+| Hint                     | Soek albei dele van die werkwoord. Watter deel staan aan die einde?                                                                    |
+| Why (after answering)    | 'Het' staan tweede en 'geblus' sluit die sin af.                                                                                       |
+| Mix-up if a: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+
+### AFRHL-G6-T3-04-02-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin is heeltemal in die verlede tyd?                                                                 |
+| Option a                 | Die reën het gestop en die son skyn.                                                                        |
+| Option b ✔               | Die reën het gestop en die son het geskyn.                                                                  |
+| Option c                 | Die reën stop, maar die son het geskyn.                                                                     |
+| Option d                 | Die reën sal stop en die son sal skyn.                                                                      |
+| Answer                   | Die reën het gestop en die son het geskyn.                                                                  |
+| Hint                     | Elke sin het twee dele. Toets die werkwoord in albei.                                                       |
+| Why (after answering)    | 'Het gestop' en 'het geskyn' is albei verby. In die ander sinne is minstens een deel nie verby nie.         |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G6-T3-04-02-Q11: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die ingenieur het die brug getoets.' Watter sin is in die toekomende tyd?                                                             |
+| Option a ✔               | Die ingenieur sal die brug toets.                                                                                                      |
+| Option b                 | Die ingenieur sal toets die brug.                                                                                                      |
+| Option c                 | Die ingenieur sal die brug getoets.                                                                                                    |
+| Option d                 | Die ingenieur toets weer die brug.                                                                                                     |
+| Answer                   | Die ingenieur sal die brug toets.                                                                                                      |
+| Hint                     | 'Sal' is nie die enigste verandering nie. Kyk ook na die tweede werkwoord.                                                             |
+| Why (after answering)    | Saam met 'sal' verloor 'getoets' sy 'ge-', en dit bly aan die einde.                                                                   |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+
+### AFRHL-G6-T3-04-02-Q12: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Amina lag omdat die aap 'n piesang steel.' Watter sin is heeltemal in die verlede tyd?                                                |
+| Option a                 | Amina lag omdat die aap 'n piesang gesteel het.                                                                                        |
+| Option b                 | Amina sal lag omdat die aap 'n piesang steel.                                                                                          |
+| Option c ✔               | Amina het gelag omdat die aap 'n piesang gesteel het.                                                                                  |
+| Option d                 | Amina het gelag omdat die aap het 'n piesang gesteel.                                                                                  |
+| Answer                   | Amina het gelag omdat die aap 'n piesang gesteel het.                                                                                  |
+| Hint                     | Verander albei werkwoorde. Waar staan 'het' ná 'omdat'?                                                                                |
+| Why (after answering)    | 'Het gelag' en 'gesteel het' is albei verby. Ná 'omdat' skuif 'het' na die einde.                                                      |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
 ## AFRHL-G6-T3-04-03
 
 ### AFRHL-G6-T3-04-03-Q1: Word bank
@@ -3543,6 +3607,53 @@ The gap is shown as `___`.
 | Hint                                     | Sê albei woorde hardop. Klink hulle dieselfde? Word hulle dieselfde gespel?                            |
 | Why (after answering)                    | Waar: lei en ly klink dieselfde, maar word anders gespel en beteken iets anders. Dit is homofone.      |
 | Mix-up if false: HOMONYM_HOMOPHONE_MIXED | Verwar homonieme (dieselfde woord, ander betekenis) en homofone (klink dieselfde, word anders gespel). |
+
+### AFRHL-G6-T3-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Question                 | Watter sin oor die skoolkonsert is in die verlede tyd?                                                       |
+| Option a                 | Die orkes het twintig lede.                                                                                  |
+| Option b                 | Die orkes speel graag walse.                                                                                 |
+| Option c                 | Die orkes sal nog 'n wals speel.                                                                             |
+| Option d ✔               | Die orkes het 'n wals gespeel.                                                                               |
+| Answer                   | Die orkes het 'n wals gespeel.                                                                               |
+| Hint                     | Soek 'n sin wat vertel wat die orkes klaar gedoen het.                                                       |
+| Why (after answering)    | 'Het' en 'gespeel' hoort saam. In 'het twintig lede' is 'het' die enigste werkwoord, en dit is nou nog waar. |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).  |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).  |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).  |
+
+### AFRHL-G6-T3-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin op die koor se plakkaat is in die toekomende tyd?                                                |
+| Option a                 | Ons koor soek nuwe stemme.                                                                                  |
+| Option b ✔               | Ons koor sal in Mei toer.                                                                                   |
+| Option c                 | Ons koor het mooi baadjies.                                                                                 |
+| Option d                 | Ons koor het twee pryse gewen.                                                                              |
+| Answer                   | Ons koor sal in Mei toer.                                                                                   |
+| Hint                     | Watter sin vertel van iets wat die koor nog gaan doen?                                                      |
+| Why (after answering)    | 'Sal ... toer' moet nog gebeur. Die ander sinne is nou waar of verby.                                       |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G6-T3-04-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Question                 | Themba se sin meng twee tye: 'Ek het die deksel gelig en ruik die kerrie.' Hoe lyk dit heeltemal in die verlede tyd? |
+| Option a ✔               | Ek het die deksel gelig en die kerrie geruik.                                                                        |
+| Option b                 | Ek lig die deksel en ruik die kerrie.                                                                                |
+| Option c                 | Ek sal die deksel lig en die kerrie ruik.                                                                            |
+| Option d                 | Ek het die deksel gelig en die kerrie ruik.                                                                          |
+| Answer                   | Ek het die deksel gelig en die kerrie geruik.                                                                        |
+| Hint                     | Soek die twee werkwoorde. Watter een is nog nie verby nie?                                                           |
+| Why (after answering)    | Een 'het' werk hier vir albei: 'gelig' en 'geruik'.                                                                  |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).          |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).          |
 
 ## AFRHL-G6-T3-04-04
 

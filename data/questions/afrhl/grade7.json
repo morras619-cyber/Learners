@@ -1389,6 +1389,49 @@
       }
     },
     {
+      "id": "AFRHL-G7-T1-04-01-Q9",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin uit die reisjoernaal is in die toekomende tyd?",
+        "options": {
+          "a": "Ons gids ken elke voetpad.",
+          "b": "Ons tent het 'n lang skeur.",
+          "c": "Ons sal teen dagbreek vertrek.",
+          "d": "Ons het die grot met flitse verken."
+        },
+        "hint": "Vra by elke sin: is dit klaar, is dit nou waar, of lê dit nog voor?",
+        "why": "'Sal ... vertrek' lê nog voor. 'Het verken' is verby, en die ander twee is nou waar."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-01-Q10",
+      "objective": "AFRHL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die beeldhouer kap 'n leeu uit klip.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Die beeldhouer het 'n leeu uit klip gekap.",
+          "b": "Die beeldhouer kap nou nog 'n leeu uit klip.",
+          "c": "Die beeldhouer het 'n leeu uit klip kap.",
+          "d": "Die beeldhouer sal 'n leeu uit klip kap."
+        },
+        "hint": "Twee sinne begin met dieselfde helper. Vergelyk hoe hulle eindig.",
+        "why": "Die verlede tyd het hier 'het' én 'gekap' nodig."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G7-T1-04-02-Q1",
       "objective": "AFRHL-G7-T1-04-02",
       "format": "choose_one",
@@ -1709,6 +1752,72 @@
       }
     },
     {
+      "id": "AFRHL-G7-T1-04-03-Q9",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Lindani glimlag terwyl hy die brief lees.' Watter sin is heeltemal in die verlede tyd?",
+        "options": {
+          "a": "Lindani glimlag terwyl hy die brief gelees het.",
+          "b": "Lindani het geglimlag terwyl hy het die brief gelees.",
+          "c": "Lindani sal glimlag terwyl hy die brief lees.",
+          "d": "Lindani het geglimlag terwyl hy die brief gelees het."
+        },
+        "hint": "Toets die hoofsin en die bysin apart. Waar staan 'het' in die bysin?",
+        "why": "'Het geglimlag' en 'gelees het' is albei verby. In die bysin skuif 'het' na die einde."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "WORD_ORDER",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-Q10",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die kaptein bedank die skare.' Watter sin is in die toekomende tyd?",
+        "options": {
+          "a": "Die kaptein het die skare bedank.",
+          "b": "Die kaptein sal die skare bedank.",
+          "c": "Die kaptein sal bedank die skare.",
+          "d": "Die kaptein bedank nou die skare."
+        },
+        "hint": "'Bedank' lyk in meer as een tydsvorm dieselfde. Waaraan ken jy die tyd dan?",
+        "why": "'Bedank' kry nooit 'ge-' nie, so net die helper wys die tyd: 'sal' wys vooruit."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "d": "TENSE_MIXED",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-03-Q11",
+      "objective": "AFRHL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin is in die verlede tyd, al staan daar geen woord soos 'gister' in nie?",
+        "options": {
+          "a": "Vandag werk hulle by die grot.",
+          "b": "Die kleipot het 'n dun barsie aan die kant.",
+          "c": "Die argeoloog het 'n kleipot gevind.",
+          "d": "Môre sal hulle die pot teken."
+        },
+        "hint": "Moenie na die dag kyk nie. Kyk na die werkwoorde.",
+        "why": "'Het' en 'gevind' wys self dat dit verby is. In 'het 'n dun barsie' is 'het' die enigste werkwoord."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G7-T1-04-04-Q1",
       "objective": "AFRHL-G7-T1-04-04",
       "format": "word_bank",
@@ -1869,6 +1978,49 @@
       "answer": "true",
       "mixUps": {
         "false": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-04-Q9",
+      "objective": "AFRHL-G7-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Stuur jy die uitnodigings?' Watter vraag is in die verlede tyd?",
+        "options": {
+          "a": "Stuur jy vandag al die uitnodigings?",
+          "b": "Het jy die uitnodigings gestuur?",
+          "c": "Het jy die uitnodigings stuur?",
+          "d": "Sal jy die uitnodigings stuur?"
+        },
+        "hint": "In 'n vraag staan die twee dele van die werkwoord ver uitmekaar. Soek albei.",
+        "why": "'Het' begin die vraag en 'gestuur' eindig dit."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T1-04-04-Q10",
+      "objective": "AFRHL-G7-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'n Verslaggewer skryf: 'Die burgemeester open die nuwe brug.' Hoe lyk die sin in die verlede tyd?",
+        "options": {
+          "a": "Die burgemeester sal die nuwe brug open.",
+          "b": "Die burgemeester het geopen die nuwe brug.",
+          "c": "Die burgemeester open tans die nuwe brug.",
+          "d": "Die burgemeester het die nuwe brug geopen."
+        },
+        "hint": "Soek 'het' en die vorm met 'ge-'. Kyk dan waar die brug in die sin staan.",
+        "why": "Die brug staan tussen 'het' en 'geopen'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "WORD_ORDER",
+        "c": "TENSE_MIXED"
       }
     },
     {
@@ -5836,6 +5988,86 @@
       }
     },
     {
+      "id": "AFRHL-G7-T4-04-01-Q9",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die dam is amper leeg; ___ moet die boere minder water gebruik.",
+        "options": {
+          "a": "want",
+          "b": "daarom",
+          "c": "omdat"
+        },
+        "hint": "Wat is die tweede deel: 'n rede of 'n gevolg? Kyk ook wat dadelik ná die gaping kom.",
+        "why": "Minder water is die gevolg van die leë dam. Ná 'daarom' kom die werkwoord, 'moet', dadelik."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MIXED",
+        "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-01-Q10",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Hang die kaart hoër, ___ almal agter in die klas dit kan lees.",
+        "options": {
+          "a": "sodat",
+          "b": "want",
+          "c": "maar"
+        },
+        "hint": "Hoekom moet die kaart hoër hang? Kyk ook waar 'kan lees' staan.",
+        "why": "Die tweede deel is die doel. Ná 'sodat' staan die werkwoorde aan die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONJUNCTION_MIXED",
+        "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-01-Q11",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Bring 'n warm baadjie saam, ___ dit word koud op die berg.",
+        "options": {
+          "a": "omdat",
+          "b": "sodat",
+          "c": "want"
+        },
+        "hint": "Die tweede deel gee 'n rede. Staan 'word' op sy gewone plek of aan die einde?",
+        "why": "'Want' bring 'n rede en laat 'word' op sy gewone plek. Ná 'omdat' sou dit wees: omdat dit koud word."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-01-Q12",
+      "objective": "AFRHL-G7-T4-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die vlug is vertraag ___ daar mis oor die lughawe hang.",
+        "options": {
+          "a": "omdat",
+          "b": "want",
+          "c": "daarom"
+        },
+        "hint": "Die mis is die rede. Kyk waar 'hang' staan.",
+        "why": "'Omdat' bring 'n rede en stuur die werkwoord, 'hang', na die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G7-T4-04-02-Q1",
       "objective": "AFRHL-G7-T4-04-02",
       "format": "choose_one",
@@ -6161,6 +6393,66 @@
         "a": "CONNOTATION_MIXED",
         "b": "SYNONYM_ANTONYM_MIXED",
         "d": "CONNOTATION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q9",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Elke leerder mag net een sport kies: krieket ___ hokkie.",
+        "options": {
+          "a": "en",
+          "b": "of",
+          "c": "want"
+        },
+        "hint": "Lees weer hoeveel sportsoorte elke leerder mag kies.",
+        "why": "'Of' gee 'n keuse. 'En' sou twee sportsoorte beteken."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MIXED",
+        "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q10",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die boek is baie dik, ___ ek het dit in twee dae gelees.",
+        "options": {
+          "a": "sodat",
+          "b": "omdat",
+          "c": "maar"
+        },
+        "hint": "Het jy die tweede deel verwag nadat jy die eerste deel gelees het?",
+        "why": "'n Dik boek neem gewoonlik lank. 'Maar' wys dat die tweede deel 'n verrassing is."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MIXED",
+        "b": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-04-03-Q11",
+      "objective": "AFRHL-G7-T4-04-03",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die kaartjies was uitverkoop, ___ moes ons tuisbly.",
+        "options": {
+          "a": "want",
+          "b": "dus",
+          "c": "maar"
+        },
+        "hint": "Wat kom eerste: geen kaartjies nie, of tuisbly? Wat is dan die gevolg?",
+        "why": "Die tweede deel is die gevolg, en dit is wat 'dus' wys. Ná 'want' of 'maar' sou hier staan: ons moes tuisbly."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MIXED",
+        "c": "CONJUNCTION_MIXED"
       }
     },
     {

@@ -4,7 +4,7 @@ Made from `data/questions/afrhl/grade7.json` by `npm run review:questions`. Do n
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-284 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+298 questions on 35 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33b: Afrikaans Huistaal Grade 7, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c). Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -1362,6 +1362,37 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRHL-G7-T1-04-01-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin uit die reisjoernaal is in die toekomende tyd?                                                   |
+| Option a                 | Ons gids ken elke voetpad.                                                                                  |
+| Option b                 | Ons tent het 'n lang skeur.                                                                                 |
+| Option c ✔               | Ons sal teen dagbreek vertrek.                                                                              |
+| Option d                 | Ons het die grot met flitse verken.                                                                         |
+| Answer                   | Ons sal teen dagbreek vertrek.                                                                              |
+| Hint                     | Vra by elke sin: is dit klaar, is dit nou waar, of lê dit nog voor?                                         |
+| Why (after answering)    | 'Sal ... vertrek' lê nog voor. 'Het verken' is verby, en die ander twee is nou waar.                        |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G7-T1-04-01-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die beeldhouer kap 'n leeu uit klip.' Watter sin is in die verlede tyd?                                    |
+| Option a ✔               | Die beeldhouer het 'n leeu uit klip gekap.                                                                  |
+| Option b                 | Die beeldhouer kap nou nog 'n leeu uit klip.                                                                |
+| Option c                 | Die beeldhouer het 'n leeu uit klip kap.                                                                    |
+| Option d                 | Die beeldhouer sal 'n leeu uit klip kap.                                                                    |
+| Answer                   | Die beeldhouer het 'n leeu uit klip gekap.                                                                  |
+| Hint                     | Twee sinne begin met dieselfde helper. Vergelyk hoe hulle eindig.                                           |
+| Why (after answering)    | Die verlede tyd het hier 'het' én 'gekap' nodig.                                                            |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
 ## AFRHL-G7-T1-04-02
 
 ### AFRHL-G7-T1-04-02-Q1: Choose one
@@ -1601,6 +1632,54 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRHL-G7-T1-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Lindani glimlag terwyl hy die brief lees.' Watter sin is heeltemal in die verlede tyd?                                                |
+| Option a                 | Lindani glimlag terwyl hy die brief gelees het.                                                                                        |
+| Option b                 | Lindani het geglimlag terwyl hy het die brief gelees.                                                                                  |
+| Option c                 | Lindani sal glimlag terwyl hy die brief lees.                                                                                          |
+| Option d ✔               | Lindani het geglimlag terwyl hy die brief gelees het.                                                                                  |
+| Answer                   | Lindani het geglimlag terwyl hy die brief gelees het.                                                                                  |
+| Hint                     | Toets die hoofsin en die bysin apart. Waar staan 'het' in die bysin?                                                                   |
+| Why (after answering)    | 'Het geglimlag' en 'gelees het' is albei verby. In die bysin skuif 'het' na die einde.                                                 |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+
+### AFRHL-G7-T1-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die kaptein bedank die skare.' Watter sin is in die toekomende tyd?                                                                   |
+| Option a                 | Die kaptein het die skare bedank.                                                                                                      |
+| Option b ✔               | Die kaptein sal die skare bedank.                                                                                                      |
+| Option c                 | Die kaptein sal bedank die skare.                                                                                                      |
+| Option d                 | Die kaptein bedank nou die skare.                                                                                                      |
+| Answer                   | Die kaptein sal die skare bedank.                                                                                                      |
+| Hint                     | 'Bedank' lyk in meer as een tydsvorm dieselfde. Waaraan ken jy die tyd dan?                                                            |
+| Why (after answering)    | 'Bedank' kry nooit 'ge-' nie, so net die helper wys die tyd: 'sal' wys vooruit.                                                        |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if c: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+
+### AFRHL-G7-T1-04-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin is in die verlede tyd, al staan daar geen woord soos 'gister' in nie?                            |
+| Option a                 | Vandag werk hulle by die grot.                                                                              |
+| Option b                 | Die kleipot het 'n dun barsie aan die kant.                                                                 |
+| Option c ✔               | Die argeoloog het 'n kleipot gevind.                                                                        |
+| Option d                 | Môre sal hulle die pot teken.                                                                               |
+| Answer                   | Die argeoloog het 'n kleipot gevind.                                                                        |
+| Hint                     | Moenie na die dag kyk nie. Kyk na die werkwoorde.                                                           |
+| Why (after answering)    | 'Het' en 'gevind' wys self dat dit verby is. In 'het 'n dun barsie' is 'het' die enigste werkwoord.         |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
 ## AFRHL-G7-T1-04-04
 
 ### AFRHL-G7-T1-04-04-Q1: Word bank
@@ -1720,6 +1799,37 @@ The gap is shown as `___`.
 | Hint                         | Wanneer het die kinders gekyk, en watter werkwoorde gebruik die sin?                                        |
 | Why (after answering)        | Waar: 'gisteraand' en 'het ... gekyk' wys die verlede tyd.                                                  |
 | Mix-up if false: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G7-T1-04-04-Q9: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Stuur jy die uitnodigings?' Watter vraag is in die verlede tyd?                                            |
+| Option a                 | Stuur jy vandag al die uitnodigings?                                                                        |
+| Option b ✔               | Het jy die uitnodigings gestuur?                                                                            |
+| Option c                 | Het jy die uitnodigings stuur?                                                                              |
+| Option d                 | Sal jy die uitnodigings stuur?                                                                              |
+| Answer                   | Het jy die uitnodigings gestuur?                                                                            |
+| Hint                     | In 'n vraag staan die twee dele van die werkwoord ver uitmekaar. Soek albei.                                |
+| Why (after answering)    | 'Het' begin die vraag en 'gestuur' eindig dit.                                                              |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRHL-G7-T1-04-04-Q10: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'n Verslaggewer skryf: 'Die burgemeester open die nuwe brug.' Hoe lyk die sin in die verlede tyd?                                      |
+| Option a                 | Die burgemeester sal die nuwe brug open.                                                                                               |
+| Option b                 | Die burgemeester het geopen die nuwe brug.                                                                                             |
+| Option c                 | Die burgemeester open tans die nuwe brug.                                                                                              |
+| Option d ✔               | Die burgemeester het die nuwe brug geopen.                                                                                             |
+| Answer                   | Die burgemeester het die nuwe brug geopen.                                                                                             |
+| Hint                     | Soek 'het' en die vorm met 'ge-'. Kyk dan waar die brug in die sin staan.                                                              |
+| Why (after answering)    | Die brug staan tussen 'het' en 'geopen'.                                                                                               |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
 
 ## AFRHL-G7-T1-04-05
 
@@ -4688,6 +4798,70 @@ The gap is shown as `___`.
 | Why (after answering)            | Waar: die Drakensberg is die naam van 'n bepaalde bergreeks, so dit is 'n eienaam en kry 'n hoofletter.      |
 | Mix-up if false: NOUN_KIND_MIXED | Verwar die soorte selfstandige naamwoorde (soortnaam, eienaam, abstrakte naamwoord, stofnaam, versamelnaam). |
 
+### AFRHL-G7-T4-04-01-Q9: Word bank
+
+|                                | Afrikaans                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------- |
+| Question                       | Die dam is amper leeg; ___ moet die boere minder water gebruik.                             |
+| Option a                       | want                                                                                        |
+| Option b ✔                     | daarom                                                                                      |
+| Option c                       | omdat                                                                                       |
+| Answer                         | daarom                                                                                      |
+| Hint                           | Wat is die tweede deel: 'n rede of 'n gevolg? Kyk ook wat dadelik ná die gaping kom.        |
+| Why (after answering)          | Minder water is die gevolg van die leë dam. Ná 'daarom' kom die werkwoord, 'moet', dadelik. |
+| Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie.   |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie.   |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T4-04-01-Q10: Word bank
+
+|                                | Afrikaans                                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------- |
+| Question                       | Hang die kaart hoër, ___ almal agter in die klas dit kan lees.                            |
+| Option a ✔                     | sodat                                                                                     |
+| Option b                       | want                                                                                      |
+| Option c                       | maar                                                                                      |
+| Answer                         | sodat                                                                                     |
+| Hint                           | Hoekom moet die kaart hoër hang? Kyk ook waar 'kan lees' staan.                           |
+| Why (after answering)          | Die tweede deel is die doel. Ná 'sodat' staan die werkwoorde aan die einde.               |
+| Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie. |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie. |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T4-04-01-Q11: Word bank
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Bring 'n warm baadjie saam, ___ dit word koud op die berg.                                                                             |
+| Option a                       | omdat                                                                                                                                  |
+| Option b                       | sodat                                                                                                                                  |
+| Option c ✔                     | want                                                                                                                                   |
+| Answer                         | want                                                                                                                                   |
+| Hint                           | Die tweede deel gee 'n rede. Staan 'word' op sy gewone plek of aan die einde?                                                          |
+| Why (after answering)          | 'Want' bring 'n rede en laat 'word' op sy gewone plek. Ná 'omdat' sou dit wees: omdat dit koud word.                                   |
+| Mix-up if a: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie.                                              |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T4-04-01-Q12: Word bank
+
+|                                | Afrikaans                                                                                                                              |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                       | Die vlug is vertraag ___ daar mis oor die lughawe hang.                                                                                |
+| Option a ✔                     | omdat                                                                                                                                  |
+| Option b                       | want                                                                                                                                   |
+| Option c                       | daarom                                                                                                                                 |
+| Answer                         | omdat                                                                                                                                  |
+| Hint                           | Die mis is die rede. Kyk waar 'hang' staan.                                                                                            |
+| Why (after answering)          | 'Omdat' bring 'n rede en stuur die werkwoord, 'hang', na die einde.                                                                    |
+| Mix-up if b: WORD_ORDER        | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie.                                              |
+
+The gap is shown as `___`.
+
 ## AFRHL-G7-T4-04-02
 
 ### AFRHL-G7-T4-04-02-Q1: Choose one
@@ -4932,6 +5106,54 @@ The gap is shown as `___`.
 | Mix-up if a: CONNOTATION_MIXED     | Verwar 'n woord se letterlike betekenis (denotasie) met die gevoel of waarde wat daaraan gekoppel word (konnotasie).        |
 | Mix-up if b: SYNONYM_ANTONYM_MIXED | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).                    |
 | Mix-up if d: CONNOTATION_MIXED     | Verwar 'n woord se letterlike betekenis (denotasie) met die gevoel of waarde wat daaraan gekoppel word (konnotasie).        |
+
+### AFRHL-G7-T4-04-03-Q9: Word bank
+
+|                                | Afrikaans                                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------- |
+| Question                       | Elke leerder mag net een sport kies: krieket ___ hokkie.                                  |
+| Option a                       | en                                                                                        |
+| Option b ✔                     | of                                                                                        |
+| Option c                       | want                                                                                      |
+| Answer                         | of                                                                                        |
+| Hint                           | Lees weer hoeveel sportsoorte elke leerder mag kies.                                      |
+| Why (after answering)          | 'Of' gee 'n keuse. 'En' sou twee sportsoorte beteken.                                     |
+| Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie. |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie. |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T4-04-03-Q10: Word bank
+
+|                                | Afrikaans                                                                                 |
+| ------------------------------ | ----------------------------------------------------------------------------------------- |
+| Question                       | Die boek is baie dik, ___ ek het dit in twee dae gelees.                                  |
+| Option a                       | sodat                                                                                     |
+| Option b                       | omdat                                                                                     |
+| Option c ✔                     | maar                                                                                      |
+| Answer                         | maar                                                                                      |
+| Hint                           | Het jy die tweede deel verwag nadat jy die eerste deel gelees het?                        |
+| Why (after answering)          | 'n Dik boek neem gewoonlik lank. 'Maar' wys dat die tweede deel 'n verrassing is.         |
+| Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie. |
+| Mix-up if b: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie. |
+
+The gap is shown as `___`.
+
+### AFRHL-G7-T4-04-03-Q11: Word bank
+
+|                                | Afrikaans                                                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Question                       | Die kaartjies was uitverkoop, ___ moes ons tuisbly.                                                           |
+| Option a                       | want                                                                                                          |
+| Option b ✔                     | dus                                                                                                           |
+| Option c                       | maar                                                                                                          |
+| Answer                         | dus                                                                                                           |
+| Hint                           | Wat kom eerste: geen kaartjies nie, of tuisbly? Wat is dan die gevolg?                                        |
+| Why (after answering)          | Die tweede deel is die gevolg, en dit is wat 'dus' wys. Ná 'want' of 'maar' sou hier staan: ons moes tuisbly. |
+| Mix-up if a: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie.                     |
+| Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord wat die twee dele nie met die regte betekenis of woordorde verbind nie.                     |
+
+The gap is shown as `___`.
 
 ## AFRHL-G7-T4-04-04
 

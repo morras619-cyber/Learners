@@ -1428,6 +1428,71 @@
       }
     },
     {
+      "id": "AFRFAL-G7-T1-04-01-Q9",
+      "objective": "AFRFAL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die duiwe vlieg oor die dak.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Die duiwe sal oor die dak vlieg.",
+          "b": "Die duiwe vlieg nou weer oor die dak.",
+          "c": "Die duiwe het oor die dak gevlieg.",
+          "d": "Die duiwe het oor die dak vlieg."
+        },
+        "hint": "Soek die sin met 'het' en ook 'n werkwoord met 'ge-'.",
+        "why": "'Het' en 'gevlieg' wys saam dat dit verby is."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-01-Q10",
+      "objective": "AFRFAL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die nuwe skoolsaal is in die toekomende tyd?",
+        "options": {
+          "a": "Die werkers sal die deure verf.",
+          "b": "Die werkers meng sement.",
+          "c": "Die werkers het die mure gebou.",
+          "d": "Die werkers het 'n lang leer."
+        },
+        "hint": "Watter werk moet nog gedoen word?",
+        "why": "'Sal ... verf' wys dat die werk nog voorlê."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-01-Q11",
+      "objective": "AFRFAL-G7-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Ayanda sal die kitaar stem.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Ayanda stem die kitaar.",
+          "b": "Ayanda sal die kitaar gestem.",
+          "c": "Ayanda het gestem die kitaar.",
+          "d": "Ayanda het die kitaar gestem."
+        },
+        "hint": "'Sal' moet verander. Die werkwoord aan die einde ook.",
+        "why": "'Sal' word 'het', en 'stem' word 'gestem', aan die einde van die sin."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
       "id": "AFRFAL-G7-T1-04-02-Q1",
       "objective": "AFRFAL-G7-T1-04-02",
       "format": "choose_one",
@@ -1753,6 +1818,72 @@
       }
     },
     {
+      "id": "AFRFAL-G7-T1-04-03-Q9",
+      "objective": "AFRFAL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin is heeltemal in die verlede tyd?",
+        "options": {
+          "a": "Die baba huil, maar Pa het gesing.",
+          "b": "Die baba het gehuil en Pa het gesing.",
+          "c": "Die baba het gehuil en Pa sing nou.",
+          "d": "Die baba sal huil en Pa sal sing."
+        },
+        "hint": "Daar is twee werkwoorde in elke sin. Toets albei.",
+        "why": "'Het gehuil' en 'het gesing' is albei verby."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-03-Q10",
+      "objective": "AFRFAL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die bibliotekaris pak die boeke uit.' Watter sin is in die toekomende tyd?",
+        "options": {
+          "a": "Die bibliotekaris sal die boeke uitpak.",
+          "b": "Die bibliotekaris het die boeke uitgepak.",
+          "c": "Die bibliotekaris sal die boeke uitgepak.",
+          "d": "Die bibliotekaris sal uitpak die boeke."
+        },
+        "hint": "Soek 'sal'. 'Pak' en 'uit' word dan weer een woord.",
+        "why": "'Sal' wys vooruit. 'Uitpak' staan as een woord aan die einde, sonder '-ge-'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-03-Q11",
+      "objective": "AFRFAL-G7-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die museum is in die verlede tyd?",
+        "options": {
+          "a": "Die museum het ou treine.",
+          "b": "Die museum sal Sondag toe wees.",
+          "c": "Die gids het stadig gepraat.",
+          "d": "Die gids praat drie tale."
+        },
+        "hint": "'Het' kan ook wys wat iemand besit. Soek 'het' saam met 'n ander werkwoord.",
+        "why": "'Het' en 'gepraat' wys wat gebeur het. 'Het ou treine' sê wat nou daar is."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "AFRFAL-G7-T1-04-04-Q1",
       "objective": "AFRFAL-G7-T1-04-04",
       "format": "word_bank",
@@ -1914,6 +2045,48 @@
         "b": "IDIOM_MEANING_MIXED",
         "c": "IDIOM_MEANING_MIXED",
         "d": "IDIOM_MEANING_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-04-Q9",
+      "objective": "AFRFAL-G7-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Nadine skryf oor gister: 'Ek help die buurvrou.' Hoe lyk haar sin in die verlede tyd?",
+        "options": {
+          "a": "Ek sal die buurvrou môre help.",
+          "b": "Ek het die buurvrou gehelp.",
+          "c": "Ek het die buurvrou help.",
+          "d": "Ek gehelp die buurvrou."
+        },
+        "hint": "Het jy albei dele, en staan die deel met 'ge-' laaste?",
+        "why": "'Het' staan tweede en 'gehelp' staan laaste."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T1-04-04-Q10",
+      "objective": "AFRFAL-G7-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Hoekom lag jy?' Watter vraag is in die verlede tyd?",
+        "options": {
+          "a": "Hoekom sal jy lag?",
+          "b": "Hoekom lag jy nou?",
+          "c": "Hoekom jy het gelag?",
+          "d": "Hoekom het jy gelag?"
+        },
+        "hint": "Die vraagwoord staan eerste. Watter woord kom dan dadelik daarna?",
+        "why": "Ná 'hoekom' kom 'het', dan 'jy'. 'Gelag' staan aan die einde."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "c": "WORD_ORDER"
       }
     },
     {
@@ -5781,6 +5954,66 @@
       }
     },
     {
+      "id": "AFRFAL-G7-T4-04-01-Q9",
+      "objective": "AFRFAL-G7-T4-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Ons gebruik kerse, ___ die krag is af.",
+        "options": {
+          "a": "of",
+          "b": "omdat",
+          "c": "want"
+        },
+        "hint": "Die tweede deel gee die rede. Kyk waar 'is' staan.",
+        "why": "'Want' gee 'n rede, en 'is' bly op sy gewone plek. Met 'omdat' sou dit wees: omdat die krag af is."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MIXED",
+        "b": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-01-Q10",
+      "objective": "AFRFAL-G7-T4-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die brug is toe; ___ ry ons met 'n ander pad.",
+        "options": {
+          "a": "daarom",
+          "b": "omdat",
+          "c": "maar"
+        },
+        "hint": "Die brug is toe. Wat gebeur toe? Kyk ook na die woord ná die gaping.",
+        "why": "Die ander pad is die gevolg. Ná 'daarom' kom die werkwoord, 'ry', dadelik."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONJUNCTION_MIXED",
+        "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-01-Q11",
+      "objective": "AFRFAL-G7-T4-04-01",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die skoene is mooi, ___ hulle is te klein.",
+        "options": {
+          "a": "sodat",
+          "b": "maar",
+          "c": "want"
+        },
+        "hint": "Een deel is goeie nuus. Is die ander deel ook goeie nuus?",
+        "why": "'Maar' wys die verskil: mooi, en tog te klein."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONJUNCTION_MIXED",
+        "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
       "id": "AFRFAL-G7-T4-04-02-Q1",
       "objective": "AFRFAL-G7-T4-04-02",
       "format": "choose_one",
@@ -6111,6 +6344,66 @@
         "a": "ADVERB_KIND_MIXED",
         "b": "SENTENCE_PART_MIXED",
         "c": "SENTENCE_PART_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-03-Q9",
+      "objective": "AFRFAL-G7-T4-04-03",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die battery is pap, ___ kan ons nie die radio aanskakel nie.",
+        "options": {
+          "a": "dus",
+          "b": "want",
+          "c": "omdat"
+        },
+        "hint": "Die battery is pap. Wat is die gevolg? Kyk ook waar 'kan' staan.",
+        "why": "Die stil radio is die gevolg, en 'dus' wys 'n gevolg. Ná 'want' sou hier staan: ons kan nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CONJUNCTION_MIXED",
+        "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-03-Q10",
+      "objective": "AFRFAL-G7-T4-04-03",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Kies net een kleur vir die muur: blou ___ groen.",
+        "options": {
+          "a": "want",
+          "b": "en",
+          "c": "of"
+        },
+        "hint": "Hoeveel kleure mag jy kies?",
+        "why": "'Of' gee 'n keuse tussen twee dinge. 'En' sou albei kleure beteken."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONJUNCTION_MIXED",
+        "b": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-04-03-Q11",
+      "objective": "AFRFAL-G7-T4-04-03",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Die kinders het gejuig ___ die reën eindelik gekom het.",
+        "options": {
+          "a": "want",
+          "b": "omdat",
+          "c": "daarom"
+        },
+        "hint": "Die reën is die rede. Kyk waar 'het' in die tweede deel staan.",
+        "why": "'Omdat' gee die rede en stuur 'het' na die einde van die sin."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "c": "CONJUNCTION_MIXED"
       }
     },
     {

@@ -4,7 +4,7 @@ Made from `data/questions/afrfal/grade6.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-280 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+288 questions on 33 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage 33e: Afrikaans Eerste Addisionele Taal Grade 6, Terms 1-4, written by Claude in Afrikaans only from the objectives' own (Afrikaans ATP) words (Stage 27c), in simple Afrikaans for learners of Afrikaans as an additional language. Reading passages were written for this app. Listening and speaking, and writing whole texts, are classroom only. Draft, not teacher-reviewed.
 
@@ -3737,6 +3737,70 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
+### AFRFAL-G6-T3-04-02-Q9: Choose one
+
+|                              | Afrikaans                                                                                                                              |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                     | 'Die boer melk die koeie.' Watter sin is in die verlede tyd?                                                                           |
+| Option a                     | Die boer het gemelk die koeie.                                                                                                         |
+| Option b                     | Die boer het die koeie melk.                                                                                                           |
+| Option c ✔                   | Die boer het die koeie gemelk.                                                                                                         |
+| Option d                     | Die boer sal die koeie melk.                                                                                                           |
+| Answer                       | Die boer het die koeie gemelk.                                                                                                         |
+| Hint                         | Soek 'het' en 'ge-'. Kyk dan wat laaste staan.                                                                                         |
+| Why (after answering)        | 'Het' staan tweede, en 'gemelk' staan aan die einde.                                                                                   |
+| Mix-up if a: WORD_ORDER      | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if b: PAST_FORM_MIXED | Gebruik nie die voltooide deelwoord (bv. gebou, gespeel) waar die sin dit ná 'het', 'is' of 'word' nodig het nie.                      |
+| Mix-up if d: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+
+### AFRFAL-G6-T3-04-02-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die wedstryd is in die toekomende tyd?                                                       |
+| Option a ✔               | Die wedstryd sal laat begin.                                                                                |
+| Option b                 | Die skare het hard geskree.                                                                                 |
+| Option c                 | Ons span speel in rooi.                                                                                     |
+| Option d                 | Ons span het twee doelwagters.                                                                              |
+| Answer                   | Die wedstryd sal laat begin.                                                                                |
+| Hint                     | Watter sin vertel van iets wat nog nie gebeur het nie?                                                      |
+| Why (after answering)    | 'Sal ... begin' wys dat die wedstryd nog moet begin.                                                        |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G6-T3-04-02-Q11: Choose one
+
+|                              | Afrikaans                                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Question                     | 'Vee jy die stoep?' Watter vraag is in die verlede tyd?                                                           |
+| Option a                     | Sal jy die stoep vee?                                                                                             |
+| Option b ✔                   | Het jy die stoep gevee?                                                                                           |
+| Option c                     | Het jy die stoep vee?                                                                                             |
+| Option d                     | Vee jy weer die stoep?                                                                                            |
+| Answer                       | Het jy die stoep gevee?                                                                                           |
+| Hint                         | Die vraag begin met 'n helper. Watter een pas by iets wat verby is?                                               |
+| Why (after answering)        | 'Het' en 'gevee' wys saam dat die vraag oor iets gaan wat verby is.                                               |
+| Mix-up if a: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).       |
+| Mix-up if c: PAST_FORM_MIXED | Gebruik nie die voltooide deelwoord (bv. gebou, gespeel) waar die sin dit ná 'het', 'is' of 'word' nodig het nie. |
+| Mix-up if d: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).       |
+
+### AFRFAL-G6-T3-04-02-Q12: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin oor die skoolbus is in die verlede tyd?                                                          |
+| Option a                 | Die bus ry nou weg.                                                                                         |
+| Option b                 | Die bus het sestig sitplekke.                                                                               |
+| Option c                 | Die bus sal laat wees.                                                                                      |
+| Option d ✔               | Die bus het by die hek gewag.                                                                               |
+| Answer                   | Die bus het by die hek gewag.                                                                               |
+| Hint                     | Twee sinne het 'het'. Soek die een wat ook 'n woord met 'ge-' het.                                          |
+| Why (after answering)    | 'Het' en 'gewag' sê wat verby is. 'Het sestig sitplekke' sê wat die bus nou het.                            |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
 ## AFRFAL-G6-T3-04-03
 
 ### AFRFAL-G6-T3-04-03-Q1: Word bank
@@ -3855,6 +3919,70 @@ The gap is shown as `___`.
 | Mix-up if c: CONJUNCTION_MIXED | Kies 'n voegwoord of verbindingswoord wat nie die verband tussen die twee dele wys nie (en = byvoeg, maar = teenstelling, want = rede, daarom = gevolg). |
 
 The gap is shown as `___`.
+
+### AFRFAL-G6-T3-04-03-Q9: Choose one
+
+|                          | Afrikaans                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Palesa het 'n mat geweef.' Watter sin is in die toekomende tyd?                                                                       |
+| Option a                 | Palesa weef 'n mat.                                                                                                                    |
+| Option b                 | Palesa sal weef 'n mat.                                                                                                                |
+| Option c                 | Palesa sal 'n mat geweef.                                                                                                              |
+| Option d ✔               | Palesa sal 'n mat weef.                                                                                                                |
+| Answer                   | Palesa sal 'n mat weef.                                                                                                                |
+| Hint                     | Ruil 'het' vir 'sal'. Kyk dan na die werkwoord aan die einde.                                                                          |
+| Why (after answering)    | 'Sal' wys vooruit, en 'weef' staan sonder 'ge-' aan die einde.                                                                         |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+| Mix-up if b: WORD_ORDER  | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).                            |
+
+### AFRFAL-G6-T3-04-03-Q10: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | Watter sin is heeltemal in die verlede tyd?                                                                 |
+| Option a                 | Ons het gekook en ons eet.                                                                                  |
+| Option b                 | Ons kook en ons sal eet.                                                                                    |
+| Option c ✔               | Ons het gekook en ons het geëet.                                                                            |
+| Option d                 | Ons sal kook en dan sal ons eet.                                                                            |
+| Answer                   | Ons het gekook en ons het geëet.                                                                            |
+| Hint                     | Elke sin het twee dele. Is albei dele verby?                                                                |
+| Why (after answering)    | 'Het gekook' en 'het geëet' is albei verby.                                                                 |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if b: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G6-T3-04-03-Q11: Choose one
+
+|                          | Afrikaans                                                                                                   |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Question                 | 'Die klas verf 'n muur.' Watter sin is in die toekomende tyd?                                               |
+| Option a                 | Die klas het 'n muur geverf.                                                                                |
+| Option b ✔               | Die klas sal 'n muur verf.                                                                                  |
+| Option c                 | Die klas verf weer 'n muur.                                                                                 |
+| Option d                 | Die klas sal 'n muur geverf.                                                                                |
+| Answer                   | Die klas sal 'n muur verf.                                                                                  |
+| Hint                     | Soek 'sal'. Moet die ander werkwoord 'n 'ge-' kry?                                                          |
+| Why (after answering)    | 'Sal' staan saam met 'verf', sonder 'ge-'.                                                                  |
+| Mix-up if a: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if c: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+| Mix-up if d: TENSE_MIXED | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet). |
+
+### AFRFAL-G6-T3-04-03-Q12: Choose one
+
+|                              | Afrikaans                                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Question                     | Mandla vertel wat hy gisteraand gedoen het. Watter sin is in die verlede tyd?                                     |
+| Option a ✔                   | Ek het na musiek geluister.                                                                                       |
+| Option b                     | Ek luister graag na musiek.                                                                                       |
+| Option c                     | Ek sal na musiek luister.                                                                                         |
+| Option d                     | Ek het na musiek luister.                                                                                         |
+| Answer                       | Ek het na musiek geluister.                                                                                       |
+| Hint                         | Gisteraand is verby. Soek twee dele.                                                                              |
+| Why (after answering)        | 'Het' en 'geluister' wys saam dat dit verby is.                                                                   |
+| Mix-up if b: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).       |
+| Mix-up if c: TENSE_MIXED     | Verwar die tydsvorme: teenwoordige tyd (ek eet), verlede tyd (ek het geëet) en toekomende tyd (ek sal eet).       |
+| Mix-up if d: PAST_FORM_MIXED | Gebruik nie die voltooide deelwoord (bv. gebou, gespeel) waar die sin dit ná 'het', 'is' of 'word' nodig het nie. |
 
 ## AFRFAL-G6-T3-04-04
 
