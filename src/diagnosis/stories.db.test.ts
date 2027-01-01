@@ -559,6 +559,37 @@ describe("the stories of a check-up wait until the skill goes well", () => {
     expect(given.filter((k) => ONLY_READS.includes(k) || k.includes("story"))).toEqual([]);
   }, 120_000);
 
+  it("another skill in the same topic, not on the list, keeps its stories", async () => {
+    const own = await db.diagnosticItem.findMany({ where: { skillId } });
+    const from = await db.diagnosticSkill.findUniqueOrThrow({ where: { id: skillId } });
+    const other = await db.diagnosticSkill.create({
+      data: { ...from, id: undefined, code: "MADE-UP" },
+    });
+    try {
+      await db.diagnosticItem.createMany({
+        data: own.map((i) => ({
+          ...i,
+          id: undefined,
+          params: i.params ?? {},
+          skillId: other.id,
+        })),
+      });
+      const stories = { [SKILL]: 0, "MADE-UP": 0 };
+      for (let seed = 1; seed <= 12; seed++) {
+        const f = await family();
+        const id = started(await startCheckup(db, f.learner, topicId, opts(at(1), seed)));
+        for (const i of await itemsOf(id))
+          if (i.category === "application") stories[i.skillId === skillId ? SKILL : "MADE-UP"]++;
+      }
+      expect(stories[SKILL]).toBe(0);
+      expect(stories["MADE-UP"]).toBeGreaterThan(0);
+    } finally {
+      await db.attempt.deleteMany({ where: { skillId: other.id } });
+      await db.diagnosticItem.deleteMany({ where: { skillId: other.id } });
+      await db.diagnosticSkill.delete({ where: { id: other.id } });
+    }
+  }, 120_000);
+
   it.each([0, 1])("no dead end with only %i other question left", async (left) => {
     const others = await db.diagnosticItem.findMany({
       where: { skillId, category: { not: "application" }, use: "practice" },

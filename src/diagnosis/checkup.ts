@@ -254,7 +254,8 @@ export async function startCheckup(
     }
     // Where the word problems are read apart, they wait until the skill itself goes well (stories.ts):
     // they say nothing about the skill, and would only put off the teaching a child needs.
-    if (answers && storiesWait(independentOn(answers, skill.code))) withoutWaiting(chosen, ranked);
+    if (answers && storiesWait(independentOn(answers, skill.code)))
+      withoutWaiting(skill, chosen, ranked);
     chosen.forEach((item, i) => rounds[i].push(makeItem(skill, item, rng, m)));
   }
   const checkupItems = rounds.flatMap((r) => shuffle(rng, r));
@@ -291,15 +292,12 @@ export async function startCheckup(
  * who cannot do the skill gets those right, and "goes well" would be said too easily. With none
  * left the story stays, rather than no question.
  */
-function withoutWaiting(chosen: ItemRow[], ranked: ItemRow[]) {
+function withoutWaiting(skill: SkillRow, chosen: ItemRow[], ranked: ItemRow[]) {
+  const story = (i: ItemRow) => storyApart({ skillCode: skill.code, category: i.category });
   for (const [i, item] of chosen.entries()) {
-    const code = READ_APART.find((c) => storyApart({ skillCode: c, category: item.category }));
-    if (!code) continue;
+    if (!story(item)) continue;
     const free = ranked.filter(
-      (r) =>
-        !chosen.includes(r) &&
-        !storyApart({ skillCode: code, category: r.category }) &&
-        !ONLY_READS.includes(r.generatorKey),
+      (r) => !chosen.includes(r) && !story(r) && !ONLY_READS.includes(r.generatorKey),
     );
     chosen[i] = free.find((r) => !chosen.some((c) => c.category === r.category)) ?? free[0] ?? item;
   }
