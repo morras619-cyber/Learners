@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { skillEvidence, wordProblemFinding, type Category, type EvidenceAttempt } from "./evidence";
-import { READ_APART, storyApart, storyReading, withoutStories } from "./stories";
+import { READ_APART, storiesWait, storyApart, storyReading, withoutStories } from "./stories";
 
 const SKILL = "DEC6-COMPARE";
 const KINDS: Category[] = ["conceptual", "procedural", "application"];
@@ -67,6 +67,18 @@ describe("the skill, and its word problems", () => {
     expect(skillEvidence(withoutStories(given)).state).toBe("not_enough_evidence");
     expect(storyReading(given)).not.toHaveProperty("apart");
   });
+});
+
+describe("the stories of a check-up wait", () => {
+  it.each([
+    ["nothing asked yet", [], true],
+    ["everything wrong", answers([0, 0, 0]), true],
+    ["only the stories right", answers([0, 0, 4]), true],
+    ["still learning", answers([2, 3, 4]), true],
+    ["going well on one day only", answers([4, 4, 4], { days: [1, 1, 1, 1] }), true],
+    ["going well", answers([4, 4, 4]), false],
+    ["going well, and the stories all wrong", answers([4, 4, 0]), false],
+  ] as const)("%s", (_, own, wait) => expect(storiesWait(own)).toBe(wait));
 });
 
 describe("only the skills on the list", () => {

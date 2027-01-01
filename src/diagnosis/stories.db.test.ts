@@ -25,6 +25,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { classifyAnswers } from "@/learning/brain";
 import { DAY, makeFamily, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { helpFacts } from "@/learning/planner/difficulty";
+import { journeyCards } from "@/learning/engine/sitting";
 import { topicBrain } from "@/learning/topic-brain";
 import { getChild } from "@/lib/learners";
 import { resetConfigForTests } from "@/lib/config";
@@ -39,6 +40,7 @@ import {
   submitDx,
 } from "./checkup";
 import { checkupSkillGap, topicDiagnosis } from "./report";
+import { READ_APART } from "./stories";
 
 const db = testDb();
 state.db = db;
@@ -291,7 +293,7 @@ describe("the stories change nothing else that is said of the skill", () => {
   });
 });
 
-type Item = { skillId: string; category: string; laterRecheck?: boolean };
+type Item = { skillId: string; category: string; laterRecheck?: boolean; followUp?: boolean };
 const itemsOf = async (id: string) =>
   (
     (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as unknown as {
@@ -437,6 +439,99 @@ describe("both checks", () => {
       expect((await wordOf(f)).word).not.toBe("learnt");
     } finally {
       await db.diagnosticItem.updateMany({ where: notStory, data: { status: "draft" } });
+    }
+  });
+});
+
+describe("the stories of a check-up wait until the skill goes well", () => {
+  const plain = [
+    { kind: "conceptual" as const, right: true },
+    { kind: "procedural" as const, right: true },
+  ];
+  /** The questions a check-up opens with on the skill (not those added after a wrong answer). */
+  const opening = async (id: string) =>
+    (await itemsOf(id)).filter((i) => i.skillId === skillId && !i.followUp && !i.laterRecheck);
+  const kindsOf = async (id: string) => (await opening(id)).map((i) => i.category);
+
+  it.each([1, 2, 3])(
+    "a child who gets it all wrong is taught after the third check-up, as before (draw %i)",
+    async (seed) => {
+      for (const s of ["TEACHING_ENGINE", "RETEACH_V44"]) vi.stubEnv(s, "true");
+      resetConfigForTests();
+      const f = await family();
+      for (const [n, ago] of [5, 4, 2].entries()) {
+        const card = async () =>
+          (await journeyCards(db, f.learner, topicId, at(ago, 60))).find(
+            (c) => c.skillId === skillId,
+          )?.state;
+        expect(await card()).toBeUndefined();
+        const id = started(await startCheckup(db, f.learner, topicId, opts(at(ago), seed + n)));
+        expect(await kindsOf(id)).toHaveLength(2);
+        expect(await kindsOf(id)).not.toContain("application");
+        await play(f, id, at(ago), (i) => i.skillId !== skillId);
+        expect(await card()).toBe(n === 2 ? "start" : undefined);
+      }
+    },
+    120_000,
+  );
+
+  it("then they do come, and what they show is still told", async () => {
+    const f = await family();
+    for (const ago of [12, 11, 10]) await answered(f, "checkup", at(ago), [...plain, ...plain]);
+    expect((await wordOf(f)).word).toBe("strong");
+    for (const ago of [6, 5, 4, 3]) {
+      const id = started(await startCheckup(db, f.learner, topicId, opts(at(ago), ago)));
+      expect(await kindsOf(id)).toContain("application");
+      await play(f, id, at(ago), (i) => i.category !== "application");
+    }
+    expect((await reportOf(f)).wordProblems.apart).toEqual([SKILL]);
+  }, 120_000);
+
+  it("a skill that is not on the list is asked exactly as before", async () => {
+    const other = await skillRow(db, "FR6-ADDSUB");
+    const list = READ_APART as string[];
+    const planned = async (topic: string, seed: number, nothingApart: boolean) => {
+      const f = await family();
+      const kept = nothingApart ? list.splice(0) : [];
+      try {
+        const id = started(await startCheckup(db, f.learner, topic, opts(at(1), seed)));
+        return await itemsOf(id);
+      } finally {
+        list.push(...kept);
+      }
+    };
+    const kinds = new Set<string>();
+    let differs = false;
+    for (let seed = 1; seed <= 8; seed++) {
+      const now = await planned(other.topicId, seed, false);
+      expect(now).toEqual(await planned(other.topicId, seed, true));
+      for (const i of now) kinds.add(i.category);
+      const [a, b] = [await planned(topicId, seed, false), await planned(topicId, seed, true)];
+      differs ||= JSON.stringify(a) !== JSON.stringify(b);
+    }
+    expect(kinds).toContain("application");
+    // The comparison can see a difference: on the list, there is one.
+    expect(differs).toBe(true);
+  }, 120_000);
+
+  it.each([0, 1])("no dead end with only %i other question left", async (left) => {
+    const others = await db.diagnosticItem.findMany({
+      where: { skillId, category: { not: "application" }, use: "practice" },
+      orderBy: { id: "asc" },
+    });
+    const gone = { id: { in: others.slice(left).map((i) => i.id) } };
+    await db.diagnosticItem.updateMany({ where: gone, data: { status: "retired" } });
+    try {
+      const f = await family();
+      const id = started(await startCheckup(db, f.learner, topicId, opts(at(1), 1)));
+      const kinds = await kindsOf(id);
+      expect(kinds).toContain("application");
+      expect(kinds.filter((k) => k !== "application")).toHaveLength(left);
+      await play(f, id, at(1), () => false);
+      const { completedAt } = await db.practiceSession.findUniqueOrThrow({ where: { id } });
+      expect(completedAt).not.toBeNull();
+    } finally {
+      await db.diagnosticItem.updateMany({ where: gone, data: { status: "draft" } });
     }
   });
 });

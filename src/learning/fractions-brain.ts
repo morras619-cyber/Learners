@@ -9,7 +9,7 @@
  * the parent's family (getChild).
  */
 import type { Db } from "@/db/client";
-import { checkupTopicIds, topicContent, type Learner } from "@/diagnosis/checkup";
+import { checkupTopicIds, topicContent, type Learner } from "@/diagnosis/topic-content";
 import { getChild } from "@/lib/learners";
 import { questionCouldShow } from "@/diagnosis/could-show";
 import { questionTraits } from "@/diagnosis/question-traits";

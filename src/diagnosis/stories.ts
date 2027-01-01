@@ -25,6 +25,15 @@ export const withoutStories = <A extends Pick<EvidenceAttempt, "skillCode" | "ca
   attempts: readonly A[],
 ): A[] => attempts.filter((a) => !storyApart(a));
 
+/**
+ * Do the stories of this skill wait? A check-up opens without them until the skill itself goes well,
+ * or what it is judged by would come in more slowly, and so would the teaching (FD-0126). The price:
+ * while a child is still learning it, a check-up says nothing about stories. Teaching still asks one.
+ * `own`: the child's own work on a skill of the list.
+ */
+export const storiesWait = (own: readonly EvidenceAttempt[]) =>
+  skillEvidence(withoutStories(own)).state !== "strong";
+
 /** Right answers a stored score counted that say nothing about the skill (for a Prisma query). */
 export const RIGHT_STORIES = {
   isCorrect: true,
