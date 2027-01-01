@@ -1039,7 +1039,10 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
         return [
           w.group[s.group],
           <>
-            <p>{w.groupMeans[s.group](child.nickname)}</p>
+            <p>
+              {w.groupMeans[s.group](child.nickname)}
+              {mine.some(({ y }) => y.waiting) && ` ${w.waitingHere}`}
+            </p>
             {mine.map(({ x, y }) => (
               <button
                 key={y.id}

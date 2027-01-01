@@ -229,10 +229,12 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
   // LE5.09: where the Brain knows the topic (Grade 6 fractions), it says how much time the topic
   // needs, so the plan and My Progress never disagree. Other topics stay as they are.
   const brainKnows = new Set<string>();
+  const waited = new Set<string>();
   if (getConfig().intelligentHome) {
     const need = await brainStudyNeed(db, learner, allIds, opts);
     for (const [topicId, n] of need) {
       brainKnows.add(topicId);
+      if (n.waited) waited.add(topicId);
       brainSays.set(topicId, {
         evidence: n.evidence,
         lastPractised: n.lastPractised ? todayInSA(n.lastPractised) : null,
@@ -304,6 +306,10 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
         ...((parts.length === 0 ? brainSays.get(topicId) : undefined) ??
           evidenceIn(progress, topicId, parts) ?? { evidence: "new", lastPractised: null }),
         ...(checks.get(e.id)?.has(topicId) && { checkLow: true }),
+        // What practice itself showed is not lost while the Brain waits for a later check (#167).
+        ...(parts.length === 0 &&
+          waited.has(topicId) &&
+          evidenceIn(progress, topicId, [])?.evidence === "difficult" && { practiceHard: true }),
         ...(held.has(topicId) && { held: true }),
         ...(brainKnows.has(topicId) && parts.length === 0 && { brain: true }),
         ...(parts.length > 0 && { parts }),

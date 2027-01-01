@@ -45,6 +45,8 @@ export type ParentJourneyInput = {
   /** Why the journey started; absent means "misconception" (journeys before 22 Dec 2026). */
   basis?: "misconception" | "skill_gap";
   episode: number;
+  /** Shown alone, but something since was wrong (taught-skills.ts, `doubted`; #167). */
+  doubted?: boolean;
   phase:
     | "starting"
     | "explaining"
@@ -331,6 +333,8 @@ export const PARENT_WORDS_EN = {
     waiting: {
       status: (n: string) =>
         `${n} has shown this without help. Now we wait, to see whether it stays.`,
+      doubted: (n: string) =>
+        `${n} has shown this without help, but not every answer was right. So it is not settled yet.`,
       nextFrom: (due: string) => `A short check from ${due}, done without hints.`,
       nextNow: "A short check is due now, done without hints.",
     },
@@ -352,6 +356,9 @@ export const PARENT_WORDS_EN = {
         `${n} can do this without help while practising it. We don't know yet whether it stays without practice.`,
       lateCheckPassed: (n: string) =>
         `${n} did it without help at a late check. We don't know yet whether it stays.`,
+      doubted: (n: string) =>
+        `${n} did this without help, but a later answer was not right. So it is not settled any more.`,
+      nextDoubted: "If it stays hard, we'll start again from what helped.",
       notEnoughRecent: "We don't know yet: there wasn't enough recent practice to tell.",
       notYetConfirmed: (n: string) =>
         `${n} is improving, but we don't know yet whether ${n} can do this without help.`,
@@ -589,7 +596,7 @@ export function journeyForParent(
       break;
     case "waiting_for_later_check":
       label = "Waiting";
-      status = say.waiting.status(name);
+      status = j.doubted ? say.waiting.doubted(name) : say.waiting.status(name);
       next = dueLater ? say.waiting.nextFrom(due!) : say.waiting.nextNow;
       break;
     case "revising":
@@ -606,30 +613,38 @@ export function journeyForParent(
         next = say.closedAtRequest.next;
         break;
       }
+      // It ended well, and something since was wrong: the page no longer says "on their own" (#167).
+      const aloneBefore =
+        j.doubted &&
+        ["remembered", "alone_while_practising", "late_check_passed"].includes(last?.kind ?? "");
       // v4.4's early pause (after explanations A and B) names what happened; it never claims
       // that every kind of help was tried (adversarial review, 23 December 2026).
       status = asked
         ? /explanations A and B/.test(asked.note)
           ? say.finished.pausedAfterAb
           : say.finished.asked
-        : last?.kind === "remembered"
-          ? say.finished.remembered(name)
-          : last?.kind === "alone_while_practising"
-            ? say.finished.aloneWhilePractising(name)
-            : last?.kind === "late_check_passed"
-              ? say.finished.lateCheckPassed(name)
-              : last?.kind === "insufficient_recent_evidence"
-                ? say.finished.notEnoughRecent
-                : last?.kind === "not_yet_confirmed"
-                  ? (b51NotYet?.status(name) ?? say.finished.notYetConfirmed(name))
-                  : say.finished.ended;
+        : aloneBefore
+          ? say.finished.doubted(name)
+          : last?.kind === "remembered"
+            ? say.finished.remembered(name)
+            : last?.kind === "alone_while_practising"
+              ? say.finished.aloneWhilePractising(name)
+              : last?.kind === "late_check_passed"
+                ? say.finished.lateCheckPassed(name)
+                : last?.kind === "insufficient_recent_evidence"
+                  ? say.finished.notEnoughRecent
+                  : last?.kind === "not_yet_confirmed"
+                    ? (b51NotYet?.status(name) ?? say.finished.notYetConfirmed(name))
+                    : say.finished.ended;
       next = asked
         ? say.finished.nextAsked
-        : last?.kind === "not_yet_confirmed"
-          ? (b51NotYet?.next ?? say.finished.nextNotYet)
-          : j.basis === "skill_gap"
-            ? say.finished.nextSkillGap
-            : say.finished.nextMixUp;
+        : aloneBefore
+          ? say.finished.nextDoubted
+          : last?.kind === "not_yet_confirmed"
+            ? (b51NotYet?.next ?? say.finished.nextNotYet)
+            : j.basis === "skill_gap"
+              ? say.finished.nextSkillGap
+              : say.finished.nextMixUp;
       break;
   }
 

@@ -106,10 +106,12 @@ function Skill({
   oneNextStep,
   practisedBefore,
   aloneByTeaching,
+  waitingByTeaching,
 }: {
   s: FractionsSkillBrain;
   practisedBefore: boolean;
   aloneByTeaching: boolean;
+  waitingByTeaching: "later" | "due" | null;
   nickname: string;
   journeys: JourneyBoxProps[];
   language: ParentLanguage;
@@ -127,10 +129,17 @@ function Skill({
   // The teaching sittings, which the Brain does not see, may have shown it alone since. Then its
   // older flags are not said beside that (question 580); its record of answers stays as it is.
   const seen = skillState(s);
-  const settled = oneNextStep && aloneByTeaching && seen !== "alone";
-  const state = settled ? "alone" : seen;
-  const pattern = settled ? null : w.pattern[u.pattern];
-  const group = needsTeaching(s, state) ? "needs" : (state ?? "unknown");
+  const alone = oneNextStep && aloneByTeaching && seen !== "alone";
+  // Shown without help there, and waiting for the later check: not "alone" yet (#167).
+  const waiting = oneNextStep && !alone && seen !== "alone" ? waitingByTeaching : null;
+  const settled = alone || waiting !== null;
+  const state = alone ? "alone" : waiting ? "learning" : seen;
+  const pattern = waiting
+    ? progressWords(language).waiting[waiting](nickname)
+    : alone
+      ? null
+      : w.pattern[u.pattern];
+  const group = !waiting && needsTeaching(s, state) ? "needs" : (state ?? "unknown");
   const groupWord = progressWords(language).group[group];
   const story = (
     <>
@@ -262,6 +271,8 @@ export type LearningViewProps = {
   practisedBefore?: ReadonlySet<string>;
   /** Skills the teaching sittings themselves showed alone, and still (child-progress.ts). */
   aloneByTeaching?: ReadonlySet<string>;
+  /** Skills shown without help there that wait for their later check (#167). */
+  waitingByTeaching?: ReadonlyMap<string, "later" | "due">;
   showsDraft: boolean;
   /** The intelligent homepage switch: a journey's own next step is the only one for its skill. */
   oneNextStep: boolean;
@@ -277,6 +288,7 @@ export function LearningView({
   journeysOf,
   practisedBefore,
   aloneByTeaching,
+  waitingByTeaching,
   showsDraft,
   oneNextStep,
   pretendDay,
@@ -383,6 +395,7 @@ export function LearningView({
                       language={language}
                       practisedBefore={practisedBefore?.has(s.skillId) ?? false}
                       aloneByTeaching={aloneByTeaching?.has(s.skillId) ?? false}
+                      waitingByTeaching={waitingByTeaching?.get(s.skillId) ?? null}
                     />
                   ))}
                 </ul>

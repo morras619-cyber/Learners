@@ -523,6 +523,9 @@ const soundLast = (
     tell("Now you. Say the word and hold the last sound."),
   ],
 });
+/** Not x: it is said as two sounds, k and s, so the last thing heard is s. */
+const oneSound = (q: Parameters<typeof letters>[0]) =>
+  letters(q).length === 1 && letters(q) !== "x";
 const last: WordLesson[] = [
   soundLast(
     "t",
@@ -532,7 +535,7 @@ const last: WordLesson[] = [
       p("cat", true, "Ca-t. My mouth stops on t. Yes!"),
       p("train", false, "Trai-n. It starts with t. But the end is n."),
     ],
-    (q) => letters(q).length === 1,
+    oneSound,
   ),
   soundLast(
     "n",
@@ -542,7 +545,7 @@ const last: WordLesson[] = [
       p("bus", false, "Bu-s. The last thing I hear is s."),
       p("lion", true, "Lio-n. My mouth stops on n. Yes!"),
     ],
-    (q) => letters(q).length === 1,
+    oneSound,
   ),
   soundLast(
     "sh",
