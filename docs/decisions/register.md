@@ -1799,3 +1799,13 @@ they are next relied on.
 - Not authorised (exact, in part): "No production deployment. No additional spending. No new hosted database changes beyond the
   explicitly approved consolidated migration. No unapproved content activation. No unapproved Educational Brain activation. No
   real-child participation or real-family data."
+
+### FD-0123 · The next shared preview: approved; then UEI1
+
+**Date:** 1 January 2027. **Issues:** #67, #6.
+
+- **Founder:** "I authorise merging app version 85d6513bdfcf96cc223481af323757d29cac2c90 into the integration branch and updating the shared preview and its database to content version 5425d6abe9292d611281937da2011861b69e930d2aba34ef59d05531b7b2718f. This approval applies exclusively to the shared preview. Production must remain untouched, with no additional expenditure or unapproved activation."
+- **Before and after:** "Record the recovery point, complete the protected integration and deployment workflow, and verify that existing learner progress, answers and marks remain protected."
+- **Then:** "Once deployment has been successfully verified, begin UEI1 with the six parallel agents, following the formally documented UEI master programme on GitHub #6." In UEI1 agents only investigate and document. Subject batches wait until the shared architecture and evidence contracts are accepted.
+- **Priority:** "Universal Educational Intelligence is now our primary educational development priority, alongside Wraggies Marking Intelligence."
+- **Not included:** #168, any new threshold, activation, content status or release. Draft lessons stay drafts.
