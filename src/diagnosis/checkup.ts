@@ -17,6 +17,7 @@
  * the child's screen never receives an answer before the child has answered. Every function
  * checks that the session belongs to the signed-in child.
  */
+import { stableText } from "@/lib/stable-text";
 import { isServed } from "./retired-forms";
 import { z } from "zod";
 import type { Db } from "@/db/client";
@@ -1437,9 +1438,7 @@ async function contentFor(db: Db, learnerId: string, topicId: string, allowDraft
  * the first question's choices, 1 = a different answer, 0 = only a different question.
  */
 export function fairDxTwin(first: DxQuestion, twin: DxQuestion, strictness: 0 | 1 | 2) {
-  const same =
-    twin.prompt === first.prompt &&
-    JSON.stringify(twin.visual ?? null) === JSON.stringify(first.visual ?? null);
+  const same = twin.prompt === first.prompt && stableText(twin.visual) === stableText(first.visual);
   if (same) return false;
   const answer = answerLabel(twin);
   if (strictness >= 1 && answer === answerLabel(first)) return false;
@@ -1464,7 +1463,7 @@ function findDxTwin(
   const skill = content.skills.find((s) => s.id === item.skillId);
   if (!skill) return null;
   const forms = practiceItems(skill);
-  const key = (q: DxQuestion) => `${q.prompt}|${JSON.stringify(q.visual ?? null)}`;
+  const key = (q: DxQuestion) => `${q.prompt}|${stableText(q.visual)}`;
   const inSession = new Set(plan.items.map((i) => key(i.q)));
   const TRIES = 40;
   for (const rows of [forms.filter((i) => i.id === item.itemId), forms]) {

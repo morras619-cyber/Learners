@@ -3,6 +3,7 @@
  * reads nothing and stores nothing. src/practice/show-me-how.ts asks for it, after help was
  * recorded.
  */
+import { stableText } from "@/lib/stable-text";
 import "@/practice/fair-draw";
 import { whyAf } from "@/i18n/why-af";
 import { whyEn } from "@/i18n/why-en";
@@ -271,7 +272,7 @@ export function freshExample(
     answer: s.own.answer,
     choices: own.choices ?? s.own.choices,
   };
-  const seen = JSON.stringify([mine.prompt, mine.visual]);
+  const seen = stableText([mine.prompt, mine.visual]);
   const names = twoNames(mine);
   const usable = (q: GeneratedQuestion, answer: string, strict: boolean) => {
     // The letter of a bar says nothing about the next question; any other answer does.
@@ -281,7 +282,7 @@ export function freshExample(
     if (strict && !names && !LETTERS.has(key) && mine.choices?.includes(answer)) return false;
     if (solidIn(q.visual) && solidIn(q.visual) === solidIn(mine.visual)) return false;
     // Two names, and a picture that is always drawn the same: both are shown, so it is no secret.
-    if (!names && q.visual && JSON.stringify([q.prompt, q.visual]) === seen) return false;
+    if (!names && q.visual && stableText([q.prompt, q.visual]) === seen) return false;
     return !empty(key, q, answer, strict);
   };
   const make = (shown: Shown, q: GeneratedQuestion) => {
