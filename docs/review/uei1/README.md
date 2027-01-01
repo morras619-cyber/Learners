@@ -17,11 +17,13 @@ claims named below in the code.
 
 ## 1. In short
 
-- **7,276 objectives**, each in the register once. The app can ask about **3,592** of them (49%). The other 3,684 are mostly
+- **Corrected after ChatGPT's review (1 January 2027).** The levels used to follow links in the data. Now made-up children play the app's
+  own functions, and a level is given only for what they reached. That lowered 9 objectives and showed two defects (section 6, points 10 and 11).
+- **7,276 objectives**, each in the register once. The app can ask about **3,587** of them (49%). The other 3,689 are mostly
   listening, speaking, making, moving and other classroom work that a screen should not pretend to test.
-- For **3,542** the app offers ordinary practice. It can notice that a child finds the topic hard, but not why.
-- For **42** maths objectives a check-up can show a gap in one named skill.
-- For **8** objectives (Grade 6 fractions) it can name a likely mix-up, teach it, check it alone and check it again later.
+- For **3,540** the app offers ordinary practice. It can notice that a child finds the topic hard, but not why.
+- For **40** maths objectives a check-up showed a gap in one named skill.
+- For **7** objectives (Grade 6 fractions) it named a likely mix-up, taught it, checked it alone and checked it again later.
 - **No objective** has transfer to a new kind of task, a teacher's review or evidence from real children. Every objective has
   the status draft in a freshly filled database.
 
@@ -32,45 +34,58 @@ These are numbers about software and drafts. They do not say that children learn
 The audits used different rules: one called narrow language objectives C2, another gave C4 to maths skills whose reason can
 never be named. The register uses one rule, worked out by the script, not by opinion.
 
-| Level | The register gives it when                                                                  | Objectives |
-| ----- | ------------------------------------------------------------------------------------------- | ---------: |
-| C0    | No question a child can practise, or the question file calls it classroom only              |      3,684 |
-| C1    | Ordinary practice only. The general "finds this hard" signal exists, in every subject alike |      3,542 |
-| C2    | A check-up skill of its own can show a gap in it. The reason is not known                   |         42 |
-| C3    | Likely reasons are told apart, but not yet taught and checked                               |          0 |
-| C4    | A likely reason, teaching for it, and a check alone afterwards                              |          8 |
-| C5    | Also used later, in a new kind of task, and reported as one story                           |          0 |
+| Level | The register gives it when                                                                                                                                                  | Objectives |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------: |
+| C0    | No ordinary round can ask it                                                                                                                                                |      3,689 |
+| C1    | An ordinary round can ask it. The general "finds this hard" signal exists, in every subject alike                                                                           |      3,540 |
+| C2    | Also: in play, a check-up asked **this objective's own question** and named a gap in its skill, in English and in Afrikaans. The reason is not known                        |         40 |
+| C3    | Likely reasons are told apart, but not yet taught and checked                                                                                                               |          0 |
+| C4    | Also: wrong answers to **this objective's own questions** led to a likely reason, the lesson was shown in the child's language, and "show what you learnt" was passed alone |          7 |
+| C5    | Also used later, in a new kind of task, and reported as one story                                                                                                           |          0 |
 
-- **The parts are kept apart** in the register (`difficultySignal`, `reasonSignal`, `taughtChain`, `laterCheck`, `transfer`), so
-  a level never hides a missing part. The 42 already have two lessons (two skills' earlier step has one), a check alone and a
-  check a week later; they stay at C2 because no reason is known.
+**Reached, held or not known.** The `reach...` columns keep these apart for every row, with the languages in which each step was seen:
+
+| Column                         | Words used                                                                                                                                                |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reach`                        | `reachable` 3,587; `classroom only` 3,496; `held (sensitive topic)` 50; `no question` 138; `questions exist, never offered` 5                             |
+| `reachGap`, `reachReason`      | the languages, the mix-ups really named, or `not seen`                                                                                                    |
+| `reachLesson1`, `reachLesson2` | the languages in which that explanation was shown, `held` (two skills' second explanation), or `not seen`                                                 |
+| `reachAlone`, `reachLater`     | "show what you learnt" passed; the later check counted, or `asked, but not counted`                                                                       |
+| `journey`                      | `unknown (not played here)` for fractions; `refused under v4.3` for the other 14 drafts                                                                   |
+| structural only                | `checkupSkills`, `checkupItems`, `packs`, `mixUpCodes`, `lessonKinds`, `questionsWith...`: what stands in the data. They never raise a level on their own |
+
+- **How it was played** (`scripts/review/uei1-reach.ts`): every topic, in both languages, with the founder's hold list on, drafts allowed and a fixed
+  clock. For every target skill one child who keeps getting it wrong, fails the first explanation and then learns; and one child for each mix-up its
+  questions can show. It is software behaviour. It does not show that a child learns.
+- **Not played:** screens, the phone, the parent's pages, the step-by-step journey, and a child who answers at random. With drafts off, as in
+  production today, nothing at all is reachable, because every objective is a draft in a freshly filled database.
 - 35 objectives at C1 are also asked as an earlier step of a check-up, usually one from a later grade.
 - The subject audits proposed 374 language objectives as C2 because they name one sound or rule. That is a useful list of where a
   language skill could begin, and it is kept in the audits. It is a judgement, so it is not a level.
-- The 8 at C4 are not complete: two second lessons are held, and eight mix-ups have too few questions to start a journey.
+- The 7 at C4 are not complete: two second lessons are held, and eight mix-ups have too few questions to start a journey.
 
 ## 3. Totals
 
 | Subject                             |       All |        C0 |        C1 |     C2 |    C4 |
 | ----------------------------------- | --------: | --------: | --------: | -----: | ----: |
-| Mathematics                         |     1,037 |       138 |       849 |     42 |     8 |
+| Mathematics                         |     1,037 |       138 |       852 |     40 |     7 |
 | Afrikaans Home Language             |     1,139 |       679 |       460 |      0 |     0 |
 | Afrikaans First Additional Language |     1,297 |       840 |       457 |      0 |     0 |
 | English Home Language               |       833 |       493 |       340 |      0 |     0 |
 | English First Additional Language   |     1,290 |       794 |       496 |      0 |     0 |
 | Natural Sciences and Technology 4–6 |       213 |         1 |       212 |      0 |     0 |
 | Natural Sciences 7                  |       140 |        11 |       129 |      0 |     0 |
-| Technology 7                        |        37 |         5 |        32 |      0 |     0 |
+| Technology 7                        |        37 |         7 |        30 |      0 |     0 |
 | Geography 4–7                       |       126 |        12 |       114 |      0 |     0 |
 | History 4–7                         |       117 |        15 |       102 |      0 |     0 |
 | Economic and Management Sciences 7  |        35 |         3 |        32 |      0 |     0 |
 | Life Skills 1–6                     |       844 |       587 |       257 |      0 |     0 |
 | Life Orientation 7                  |        34 |        26 |         8 |      0 |     0 |
 | Dance 7                             |        25 |        13 |        12 |      0 |     0 |
-| Drama 7                             |        34 |        17 |        17 |      0 |     0 |
-| Music 7                             |        31 |        19 |        12 |      0 |     0 |
-| Visual Arts 7                       |        44 |        31 |        13 |      0 |     0 |
-| **All**                             | **7,276** | **3,684** | **3,542** | **42** | **8** |
+| Drama 7                             |        34 |        18 |        16 |      0 |     0 |
+| Music 7                             |        31 |        20 |        11 |      0 |     0 |
+| Visual Arts 7                       |        44 |        32 |        12 |      0 |     0 |
+| **All**                             | **7,276** | **3,689** | **3,540** | **40** | **7** |
 
 The script prints the same table by grade (`--totals`).
 
@@ -81,7 +96,7 @@ range and difficulty were judged. No language objective is "full".
 **Questions in use:** 21,631 to tap, 93 typed words, 623 written, and 1,054 maths patterns that make new questions. Written ones
 count only in practice tests and wait for the marking work (#130).
 
-**Baseline and target are separate.** The baseline denominator for any claim is the 3,592 askable objectives. The target is not
+**Baseline and target are separate.** The baseline denominator for any claim is the 3,587 objectives an ordinary round can ask. The target is not
 "all at C5": for the 3,634 "none" objectives the right answer stays "a teacher or parent sees this". No target number is proposed.
 
 ## 4. What holds true for every row
@@ -132,6 +147,13 @@ Whether the 2023/24 maths plans still hold for Grades 6 and 7 in 2027 is open (`
 7. **Eight questions per objective is one look and one repeat.** It is not enough for teaching, a check alone and a later check.
 8. **The 14 skills outside fractions have no check in a new kind of task;** forms are drafted for some and switched off.
 9. **No prerequisite is verified.** Maths has AI-checked proposals; no other subject has any.
+10. **One check-up skill can never show a gap** (found in play): Grade 5, multiplying a 3-digit by a 2-digit number. Its check-up asks one kind of
+    question and the rule needs two kinds, so a child who is always wrong stays "not enough answers". Three objectives went from C2 to C1. It needs a
+    second kind of question (content, draft, a maths teacher), not a lower rule.
+11. **The later check can be asked and never count** (reproduced in play): Grade 1, adding and taking away to 5. There are so few sums that a question
+    comes back as one the child has seen. The report leaves it out, the scheduler counts it, and the child waits for ever. This is S3 in the specification.
+12. **Five objectives have questions no round opens:** two revision topics in Technology 7 and one assessment topic each in Drama, Music and Visual Arts 7.
+    Their 8 questions each are written but the app lists only ordinary topics.
 
 ## 7. Where the audits disagreed, and what was decided
 
@@ -149,7 +171,7 @@ Whether the 2023/24 maths plans still hold for Grades 6 and 7 in 2027 is open (`
 
 **Checked in the code or files:** every guard named in the specification; both parent mix-up readers; the repeated explanation;
 the two different "earlier gap" rules (`report.ts:208-233`, `:327-334`); the later check that can get stuck (`checkup.ts:472,499`
-against `report.ts:394-402`, by reading, not reproduced); the 40 plural questions; 23 of the doubted questions; that every objective
+against `report.ts:394-402`, now reproduced in play); the 40 plural questions; 23 of the doubted questions; that every objective
 is in exactly one audit; that the content version is unchanged.
 
 **Not established:** whether any mix-up code matches what real children think; whether teaching works; the quality of the Afrikaans;
