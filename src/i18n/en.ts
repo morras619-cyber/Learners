@@ -513,7 +513,7 @@ export const en = {
     gotIt: "You got it! Well done for trying again.",
     hereIsHow: "Here's how it works.",
     nowYou: "Now try this one on your own.",
-    twinRight: "Well done! You did that one on your own.",
+    twinRight: "Well done! You got the second one right.",
     twinWrong: "This one is tricky. Let's keep practising it.",
     shown: "Here's the answer. Let's keep practising it.",
     rightWithHelp: (n: number) =>

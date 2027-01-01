@@ -492,7 +492,7 @@ export const af: Messages = {
     gotIt: "Jy het dit! Mooi so dat jy weer probeer het.",
     hereIsHow: "Só werk dit.",
     nowYou: "Probeer nou hierdie een self.",
-    twinRight: "Mooi so! Jy het dit self gedoen.",
+    twinRight: "Mooi so! Jy het die tweede een reg.",
     twinWrong: "Hierdie een is moeilik. Kom ons hou aan oefen.",
     shown: "Hier is die antwoord. Kom ons hou aan oefen.",
     rightWithHelp: (n: number) =>

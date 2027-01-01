@@ -27,6 +27,8 @@ import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
 import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } from "./levels";
 import type { Visual } from "./visuals";
 import type { Facts } from "./templates";
+import { answerNow, heldToOwn } from "@/evidence/child";
+import { isOwn } from "@/evidence/classes";
 import { explain, type Step } from "./tutor";
 import {
   boardView,
@@ -1205,7 +1207,22 @@ async function submitAnswerOnce(
   // A hint only counts as seen where there was one to open.
   const hintBefore = (!!input.hintShown && !!item.tap?.hint && !plan.noHints) || boardSteps > 0;
   const exampleBefore = !!plan.exampleBefore?.includes(input.index);
-  const { independent } = independence({ attempt: "first", hintBefore, exampleBefore });
+  const unaided = independence({ attempt: "first", hintBefore, exampleBefore }).independent;
+  // Straight after teaching of the same work, in this round or another, a right answer shows that
+  // the lesson was followed, not yet that the child can do it alone (src/evidence).
+  const { afterTeaching, earlier } = await answerNow(db, learnerId, {
+    at: now,
+    session: s.id,
+    index: input.index,
+    objectiveId: slot.objectiveId,
+    topicId: s.topicId,
+  });
+  const { independent } = independence({
+    attempt: "first",
+    hintBefore,
+    exampleBefore,
+    afterTeaching,
+  });
 
   // Stage 49a: a wrong first answer opens help, then another try. The answer stays secret.
   if (!correct && helpAllowed(plan)) {
@@ -1224,7 +1241,8 @@ async function submitAnswerOnce(
   let levelUp = false;
   // A supported answer leaves the level as it is: no climb, and never a drop for asking for
   // help (Stage 49, spec section 4.10).
-  if (plan.level && slot.variants && !plan.fixedLevel && independent) {
+  // Straight after teaching there is no climb either, but a wrong answer still makes it easier.
+  if (plan.level && slot.variants && !plan.fixedLevel && (independent || (unaided && !correct))) {
     plan.level = nextLevel(plan.level, correct);
     levelUp = plan.level.level > answeredAt;
     levelNow = plan.level.level;
@@ -1309,11 +1327,22 @@ async function submitAnswerOnce(
         // "Strong" only counts at the ATP's own numbers, not on the easier levels.
         atTopLevel: answeredAt === TOP_LEVEL || levelNow === TOP_LEVEL,
       });
+      const done = earlier.filter(
+        (a) => a.kind === "practice" && a.objectiveId === slot.objectiveId,
+      );
+      const own = done.filter((a) => isOwn(a.how));
+      // All of it the child's own: the level stays exactly what the existing rule gives.
+      const allOwn = independent && own.length === done.length;
       const data = {
         attemptsCount: attempts,
         correctCount: correctTotal,
         sessionsCount: sessions.length,
-        level: m.level,
+        level: allOwn
+          ? m.level
+          : heldToOwn(m.level, [
+              ...own,
+              ...(independent ? [{ session: s.id, correct, level: answeredAt }] : []),
+            ]),
         needsPractice: m.needsPractice,
         lastPractisedAt: now,
         ...(slot.variants && { difficultyLevel: levelNow }),

@@ -116,6 +116,25 @@ async function roundsOf(db: Db, learnerId: string) {
   };
 }
 
+/** The answer being marked now, before it is stored. */
+export type NextAnswer = {
+  at: Date;
+  session: string;
+  index: number;
+  objectiveId: string;
+  topicId: string;
+};
+const NEXT = "next";
+
+/** Is the answer being marked now straight after teaching of the same work, or can we not tell? */
+export async function answerNow(db: Db, learnerId: string, next: NextAnswer) {
+  const evidence = await evidenceOf(db, learnerId, [next.topicId], next);
+  return {
+    afterTeaching: !isOwn(evidence.find((a) => a.id === NEXT)!.how),
+    earlier: evidence.filter((a) => a.id !== NEXT),
+  };
+}
+
 /**
  * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
  * "seen before" and the teaching of the same work are still read whole).
@@ -124,6 +143,7 @@ export async function evidenceOf(
   db: Db,
   learnerId: string,
   only?: readonly string[],
+  next?: NextAnswer,
 ): Promise<EvidenceAnswer[]> {
   const mine = { learnerProfileId: learnerId };
   const inTopics = only && { topicId: { in: [...only] } };
@@ -351,6 +371,23 @@ export async function evidenceOf(
     }),
   ];
 
+  if (next)
+    facts.push({
+      ...next,
+      id: NEXT,
+      skillId: null,
+      skillCode: null,
+      correct: null,
+      withdrawn: false,
+      mixUpOut: false,
+      base: "own",
+      unaided: true,
+      traced: true,
+      level: null,
+      tries: [],
+      kind: "practice",
+    });
+
   const before = (session: string, index: number, startedAt: Date) =>
     attempts.findLast((a) => a.practiceSessionId === session && a.questionIndex < index)
       ?.answeredAt ?? startedAt;
@@ -489,6 +526,23 @@ const LEVELS: OwnProgress["level"][] = [
   "building_confidence",
   "strong",
 ];
+/** A level, never higher than these own answers alone would give. Practised but none: started. */
+export function heldToOwn(
+  level: OwnProgress["level"],
+  own: readonly { session: string; correct: boolean | null; level: number | null }[],
+): OwnProgress["level"] {
+  const recent = own.slice(-RECENT_WINDOW);
+  const alone = computeMastery({
+    attempts: own.length,
+    sessions: new Set(own.map((a) => a.session)).size,
+    recent: recent.map((a) => a.correct === true),
+    // Work on easier questions, or with no level on record, is not "Strong".
+    atTopLevel: recent.some((a) => a.level === TOP_LEVEL),
+  }).level;
+  const atMost = alone === "not_started" ? "getting_started" : alone;
+  return LEVELS.indexOf(atMost) < LEVELS.indexOf(level) ? atMost : level;
+}
+
 /** "cannot_tell": a difficulty was stored, and the records cannot confirm or refute it. */
 export type Difficulty = "established" | "not_established" | "cannot_tell";
 type DifficultyFact = Pick<
@@ -702,12 +756,9 @@ export async function progressFromOwnWork(
     // All of it alone: exactly what the existing rule stored. But "strong" there means the top level
     // was reached, and an answer that kept no level cannot show that: then it is held as below.
     if (own.length === done.length && (stored.level !== "strong" || reachedTop(own))) return stored;
-    const alone = masteryOf(own).level;
-    // Practised, but never yet on their own: started, and too early to tell.
-    const atMost = alone === "not_started" ? "getting_started" : alone;
     return {
       ...stored,
-      level: LEVELS.indexOf(atMost) < LEVELS.indexOf(stored.level) ? atMost : stored.level,
+      level: heldToOwn(stored.level, own),
       sessions: Math.min(r.sessionsCount, Math.max(1, roundsIn(own))),
     };
   });
