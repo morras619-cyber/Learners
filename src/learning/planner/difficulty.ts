@@ -56,7 +56,13 @@ type Child = Awaited<ReturnType<typeof getChild>>;
 /** `parts`: asked for the child (brain-states.ts FOR_THE_CHILD). */
 type Opts = { allowDraftContent: boolean; now: Date; parts?: boolean };
 type Round = Awaited<ReturnType<typeof topicRounds>>[number];
-type HardTopic = { persistent: boolean; objectives: Set<string>; last: number };
+type HardTopic = {
+  persistent: boolean;
+  /** Lasting only because a Brain that covers part of the topic says so: no parent is told that. */
+  onlyInPart?: boolean;
+  objectives: Set<string>;
+  last: number;
+};
 
 /** The topics this child finds hard, each with the objectives it is about. */
 async function hardTopics(
@@ -179,7 +185,9 @@ async function hardTopics(
       );
       if (hard.length > 0) {
         const about = ({ s }: (typeof hard)[number]) => brain.scope.objectives.get(s.code) ?? [];
+        const before = out.get(topicId)?.persistent;
         add(topicId, true, inPart ? hard.flatMap(about) : [], null);
+        if (inPart && !before) out.get(topicId)!.onlyInPart = true;
       } else if (inPart || flagged.length > 0) continue;
       // "Not enough to say yet" is no recovery: only a view on every skill tried ends what practice
       // showed. So one bad check-up never makes a difficulty disappear.
@@ -452,11 +460,14 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       rounds.filter((r) => r.topicId === t.id),
       now,
     );
+    // With every way used, a lasting difficulty is for a grown-up. Where only the Brain's part says it
+    // lasts, no parent hears of it, so the child is not sent to one: the ordinary next step instead.
+    const quietly = !!h.onlyInPart && !past.alone && ways.every((w) => past.failed.includes(w));
     found.push({
       topicId: t.id,
       subjectCode: t.subject.code,
       approved: t.status === "approved",
-      persistent: h.persistent,
+      persistent: h.persistent && !quietly,
       ways,
       failed: past.failed,
       shown: past.shown,

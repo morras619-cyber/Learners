@@ -13,8 +13,9 @@
  * The admin must exist and have two-step login set up, as for any status change.
  */
 import { createDb } from "@/db/client";
-import { applyFounderApproval, isLocalDatabase, planFounderApproval } from "@/curriculum/approval";
+import { applyFounderApproval, planFounderApproval } from "@/curriculum/approval";
 import { parseConfig } from "@/lib/config";
+import { isLocalDatabase } from "@/lib/local-database";
 
 try {
   process.loadEnvFile?.(".env");

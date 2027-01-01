@@ -38,6 +38,17 @@ describe("parseConfig: previewDayShift", () => {
       ).toBe(false);
   });
 
+  it("is off where the driver would be sent on to another host", () => {
+    const at = (query: string) =>
+      parseConfig({
+        ...base,
+        TEST_ENVIRONMENT: "temporary",
+        DATABASE_URL: `${base.DATABASE_URL}?${query}`,
+      }).previewDayShift;
+    expect(at("host=db.example.com")).toBe(false);
+    expect(at("schema=app")).toBe(true);
+  });
+
   it("refuses to start in production or on Vercel", () => {
     const prod = { ...base, APP_ENV: "production", APP_URL: "https://learners.example" };
     expect(() => parseConfig({ ...prod, TEST_ENVIRONMENT: "temporary" })).toThrow(

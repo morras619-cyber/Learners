@@ -28,12 +28,16 @@ describe("parseConfig: UEI_PILOT", () => {
   });
 
   const hosted = "postgresql://u:p@db.example.com:5432/db";
+  const sentOn = `${base.DATABASE_URL}?host=db.example.com`;
   it.each([
     ["local", dev, true],
     ["test", test, true],
     ["preview with a database on this machine", preview, true],
     ["preview with a hosted database", { ...preview, DATABASE_URL: hosted }, false],
     ["local with a hosted database", { ...dev, DATABASE_URL: hosted }, false],
+    ["local, sent on to another host", { ...dev, DATABASE_URL: sentOn }, false],
+    ["preview, sent on to another host", { ...preview, DATABASE_URL: sentOn }, false],
+    ["local, with a schema", { ...dev, DATABASE_URL: `${base.DATABASE_URL}?schema=app` }, true],
     ["production", prod, false],
     ["production with a hosted database", { ...prod, DATABASE_URL: hosted }, false],
   ] as const)("switched on: %s", (_, env, starts) => {
@@ -42,6 +46,8 @@ describe("parseConfig: UEI_PILOT", () => {
     else {
       expect(on).toThrow(ConfigError);
       expect(on).toThrow(/UEI_PILOT/);
+      // The message never shows the address.
+      expect(on).not.toThrow(/example\.com|u:p@/);
       // The same place starts without it.
       expect(parseConfig({ ...env }).ueiPilot).toBe(false);
     }

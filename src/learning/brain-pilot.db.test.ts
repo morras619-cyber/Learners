@@ -33,12 +33,14 @@ import {
 import { readyForTest } from "@/exams/ready";
 import { learnerOptions } from "@/curriculum/browse";
 import { homeMessagesFor } from "@/i18n/home";
+import { journeyMessagesFor } from "@/i18n/journey";
 import { createEvent } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { createChild, getChild } from "@/lib/learners";
+import { mobilePracticeView } from "@/lib/mobile-practice";
 import { mobileProgress } from "@/lib/mobile-progress";
 import { studyPlanForParent } from "@/lib/study";
 import { checkupAnswers } from "@/learning/engine/__fixtures__/journeys";
@@ -52,7 +54,7 @@ import { questionTraits } from "@/diagnosis/question-traits";
 import { packFor } from "./packs";
 import { referredJourney } from "./planner/__fixtures__/referred";
 import { plannerFacts } from "./planner/facts";
-import { homeInvitation } from "./planner/home";
+import { homeInvitation, topicHelp } from "./planner/home";
 import { plan } from "./planner/plan";
 import { brainScope } from "./brain-scope";
 import { hardObjectives, helpFacts } from "./planner/difficulty";
@@ -620,6 +622,69 @@ describe("the switch and the areas around it", () => {
     pilot(true);
     expect([before === topicId, (await next()) === topicId]).toEqual([false, true]);
   });
+
+  it("never sends the child to a grown-up who is told nothing: where only the pilot calls it lasting", async () => {
+    const f = await family();
+    const { token, device } = await createFamilyDevice(db, f.parentId);
+    const other = await db.topic.findFirstOrThrow({
+      where: { code: "G6-T1-01", subject: { code: "MATH" } },
+    });
+    await setClassTopic(db, f.child.id, other.id, learnerOptions(f.child, true));
+    // One hard round, every way of helping used (right only with hints), then bad check-ups.
+    await round(f, 6, () => false);
+    const { id: hardRound } = await db.practiceSession.findFirstOrThrow({
+      where: { learnerProfileId: f.child.id },
+    });
+    for (const [ago, way] of [
+      [5, "lesson"],
+      [4, "second_way"],
+      [3, "smaller"],
+    ] as const) {
+      await round(f, ago, all);
+      const { id } = await db.practiceSession.findFirstOrThrow({
+        where: { learnerProfileId: f.child.id },
+        orderBy: { startedAt: "desc" },
+      });
+      await db.$executeRaw`UPDATE app.practice_sessions
+        SET plan = plan || jsonb_build_object('helpWay', ${way}::text) WHERE id = ${id}::uuid`;
+      await db.attempt.updateMany({ where: { practiceSessionId: id }, data: { hintShown: true } });
+    }
+    await checkupAnswers(db, f.child.id, SKILL, at(1), { answers: 12, right: 0, days: 2 });
+    const login = await childLogin(db, token, f.child.id, "1234");
+    if (!login.ok) throw new Error("login failed");
+    const phoneEnd = async () => {
+      const r = await mobilePracticeView(
+        new Request(`https://example.test/api/mobile/v1/practice/${hardRound}`, {
+          headers: { authorization: `Bearer ${login.sessionToken}` },
+        }),
+        { params: Promise.resolve({ sessionId: hardRound }) } as never,
+      );
+      expect(r.status).toBe(200);
+      return JSON.stringify(((await r.json()) as { end?: unknown }).end);
+    };
+    const shown = async () => ({
+      help: await topicHelp(db, device.id, f.child, topicId, drafts),
+      home: (await homeInvitation(db, device.id, f.child, homeMessagesFor("en"), drafts)).board,
+      phone: await phoneEnd(),
+    });
+    pilot(false);
+    const off = await shown();
+    expect(off.phone).toBeDefined();
+    pilot(true);
+    expect((await brainOf(f)).understanding.pattern).toBe("pattern");
+    const on = await shown();
+    expect(on.help).not.toEqual({ way: null });
+    expect(on.phone).not.toContain(journeyMessagesFor("en").finishedGrownUp);
+    // The ordinary next step: the same as the child gets without the pilot.
+    expect(on).toEqual(off);
+    // Still a difficulty, and still about what the check-ups found.
+    const hard = await hardObjectives(db, f.child, topicId, {
+      ...drafts,
+      ...FOR_THE_CHILD,
+      now: new Date(),
+    });
+    expect(covered.every((o) => hard.has(o))).toBe(true);
+  }, 60_000);
 
   it("known alone in check-ups and never practised: not strong, not ready, not nearly", async () => {
     const f = await family();

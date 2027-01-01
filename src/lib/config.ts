@@ -17,6 +17,7 @@
  * draft content, the research shadow engine, test-only utilities and in-memory email.
  */
 import { z } from "zod";
+import { isLocalDatabase } from "./local-database";
 
 export const PLACEHOLDER_AUTH_SECRET = "replace-me-with-a-long-random-string-at-least-32-chars";
 export const DRAFT_OVERRIDE_VAR = "ALLOW_DRAFT_CONTENT_IN_PRODUCTION_I_UNDERSTAND";
@@ -239,15 +240,6 @@ const envSchema = z.object({
 type Env = Record<string, string | undefined>;
 
 /** Pure function: turns an environment object into a checked config, or throws ConfigError. */
-/** Whether a database address is on this machine (localhost, 127.0.0.1 or ::1). */
-function localDb(url: string): boolean {
-  try {
-    return ["localhost", "127.0.0.1", "[::1]"].includes(new URL(url).hostname);
-  } catch {
-    return false;
-  }
-}
-
 export function parseConfig(env: Env): AppConfig {
   // Treat empty strings as "not set", so `FOO=` in a .env file behaves like a missing value.
   const cleaned: Env = Object.fromEntries(
@@ -385,7 +377,7 @@ export function parseConfig(env: Env): AppConfig {
         "off: it already has both steps.",
     );
   }
-  if (e.UEI_PILOT && (isProduction || !localDb(e.DATABASE_URL))) {
+  if (e.UEI_PILOT && (isProduction || !isLocalDatabase(e.DATABASE_URL))) {
     problems.push(
       "UEI_PILOT is true in production or with a hosted database. The Brain's pilot areas are for " +
         "made-up children only, in a database on this machine, until they are independently " +
@@ -457,7 +449,8 @@ export function parseConfig(env: Env): AppConfig {
     ueiPilot: e.UEI_PILOT ?? false,
     // Defence in depth (review N1): also only against a database on this machine, never a
     // hosted one, whatever else is set.
-    previewDayShift: e.TEST_ENVIRONMENT === "temporary" && !isProduction && localDb(e.DATABASE_URL),
+    previewDayShift:
+      e.TEST_ENVIRONMENT === "temporary" && !isProduction && isLocalDatabase(e.DATABASE_URL),
   };
 }
 

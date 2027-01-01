@@ -21,6 +21,15 @@ describe("founder approval script: local databases only", () => {
       /not on this machine/,
     );
   });
+  it("refuses a local address that sends the driver on to another host", () => {
+    const sentOn = `${base.DATABASE_URL}?host=db.example.com`;
+    expect(() => refuseUnlessLocal({ ...base, DATABASE_URL: sentOn })).toThrow(
+      /not on this machine/,
+    );
+    expect(() => refuseUnlessLocal({ ...base, DATABASE_URL_UNPOOLED: sentOn })).toThrow(
+      /not on this machine/,
+    );
+  });
   it("refuses production settings and Vercel builds", () => {
     expect(() =>
       refuseUnlessLocal({ ...base, APP_ENV: "production", ALLOW_DRAFT_CONTENT: "false" }),
