@@ -1,6 +1,7 @@
 /**
  * Every step of the lessons about an idea of the subject (src/practice/words/ideas.ts) and about the
- * language terms and texts (kinds-terms.ts, kinds-scan.ts, kinds-texts.ts) fits a very short phone, in English and Afrikaans: nothing of a step is hidden behind the buttons.
+ * language terms and texts (kinds-terms.ts, kinds-scan.ts, kinds-texts.ts), and about writing and spelling in Grades 1 to 3
+ * (kinds-young.ts), fits a very short phone, in English and Afrikaans: nothing of a step is hidden behind the buttons.
  */
 import { execFileSync } from "node:child_process";
 import { expect, test } from "@playwright/test";
@@ -11,6 +12,8 @@ import { IDEA_KINDS, ideaKind } from "../src/practice/words/ideas";
 import { SCAN_KINDS } from "../src/practice/words/kinds-scan";
 import { TERM_KINDS } from "../src/practice/words/kinds-terms";
 import { TEXT_KINDS } from "../src/practice/words/kinds-texts";
+import { YOUNG_LESSONS_AF } from "../src/practice/words/lessons-young-af";
+import { YOUNG_LESSONS_EN } from "../src/practice/words/lessons-young-en";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 import type { Round } from "./seed-question-rounds";
 
@@ -67,7 +70,8 @@ const TERMS: Case[] = [5, 6].map((grade) => {
 
 /** Finding, comparing, plays, kinds of text and adverts: each lesson once, in the fewest children. */
 const shown = new Set<string>();
-const TEXTS: Case[] = [5, 4, 7, 6]
+const young = new Set([...YOUNG_LESSONS_EN, ...YOUNG_LESSONS_AF].map((l) => l.prompt));
+const TEXTS: Case[] = [5, 4, 7, 6, 3, 2, 1]
   .flatMap((grade) =>
     (["af", "en"] as const).map((home) => {
       const own = home === "af" ? ["AFRHL", "ENGFAL"] : ["ENGHL", "AFRFAL"];
@@ -76,7 +80,9 @@ const TEXTS: Case[] = [5, 4, 7, 6]
       for (const q of asked) {
         const found = q.grade === grade && own.includes(q.subject) ? lessonsFor(q) : [];
         // Only where the child surely gets this one, and not another lesson of the same kind.
-        if (found.length === 1 && kinds.includes(found[0].kind) && !shown.has(found[0].prompt)) {
+        const mine =
+          found.length === 1 && (kinds.includes(found[0].kind) || young.has(found[0].prompt));
+        if (mine && !shown.has(found[0].prompt)) {
           shown.add(found[0].prompt);
           lessons.set(found[0].prompt, q.id!);
         }
@@ -87,7 +93,7 @@ const TEXTS: Case[] = [5, 4, 7, 6]
   )
   .filter((c) => c.lessons.size > 0);
 test("every lesson about texts that a real question gets is opened here", () => {
-  expect(shown.size).toBeGreaterThanOrEqual(19);
+  expect(shown.size).toBeGreaterThanOrEqual(45);
 });
 
 for (const { title, grade, language, home, lessons } of [...IDEAS, ...TERMS, ...TEXTS])

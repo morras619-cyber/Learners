@@ -30,6 +30,7 @@ import { GAP_LESSONS_EN } from "./lessons-gaps-en";
 import { SCAN_LESSONS_EN } from "./lessons-scan-en";
 import { TERM_LESSONS_EN } from "./lessons-terms-en";
 import { TEXT_LESSONS_EN } from "./lessons-texts-en";
+import { YOUNG_LESSONS_EN } from "./lessons-young-en";
 import { READING_LESSONS_EN } from "./lessons-reading-en";
 import { LANGUAGE_LESSONS_EN } from "./lessons-language-en";
 
@@ -1954,5 +1955,6 @@ export const LESSONS_EN: WordLesson[] = [
   ...TERM_LESSONS_EN,
   ...SCAN_LESSONS_EN,
   ...TEXT_LESSONS_EN,
+  ...YOUNG_LESSONS_EN,
   ...IDEA_LESSONS_EN,
 ];

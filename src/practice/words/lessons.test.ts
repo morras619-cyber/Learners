@@ -102,6 +102,8 @@ describe("each lesson", () => {
       "plural-y 1-3",
       "plural-y 4-7",
       "self-word 4-7",
+      "silent-letter 1-3",
+      "sound-parts 1-3",
       "swap-word 4-7",
       "time-verb 4-7",
     ]);
@@ -114,6 +116,8 @@ describe("each lesson", () => {
       "word-order 4-7",
       "time-helper 4-7",
       "number-word 4-7",
+      "join-parts 1-3",
+      "small-form 1-3",
     ]);
   });
 });

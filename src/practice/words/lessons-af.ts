@@ -29,6 +29,8 @@ import { GAP_LESSONS_AF } from "./lessons-gaps-af";
 import { SCAN_LESSONS_AF } from "./lessons-scan-af";
 import { TERM_LESSONS_AF } from "./lessons-terms-af";
 import { TEXT_LESSONS_AF } from "./lessons-texts-af";
+import { asksYoung } from "./kinds-young";
+import { YOUNG_LESSONS_AF } from "./lessons-young-af";
 import { READING_LESSONS_AF } from "./lessons-reading-af";
 import { LANGUAGE_LESSONS_AF } from "./lessons-language-af";
 
@@ -1781,6 +1783,7 @@ const pluralAf: WordLesson[] = [
   {
     kind: "plural-af",
     band: "1-3",
+    when: (q) => !asksYoung("s-or-e")(q),
     prompt: "Watter meervoud is reg gespel?",
     steps: [
       tell("Sê die woord stadig. Is die klank lank of kort?", "b[oo]t: lank", "p[o]t: kort"),
@@ -1831,5 +1834,6 @@ export const LESSONS_AF: WordLesson[] = [
   ...TERM_LESSONS_AF,
   ...SCAN_LESSONS_AF,
   ...TEXT_LESSONS_AF,
+  ...YOUNG_LESSONS_AF,
   ...IDEA_LESSONS_AF,
 ];

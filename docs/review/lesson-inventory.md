@@ -121,6 +121,10 @@ happen (`src/practice/words/kinds-scan.ts` and `kinds-texts.ts`). Left out on pu
 feels or means, map directions, and questions that compare two texts. Drafts, read by AI reviewers only (open question
 602).
 
+On 1 January 2027 about 450 questions about writing and spelling in Grades 1 to 3 got a lesson, in English and in
+Afrikaans: marks and capital letters, ABC order, naming, doing and describing words, silent letters and sounds; in
+Afrikaans also joining parts, small forms and more than one (`src/practice/words/kinds-young.ts`, open question 603).
+
 ## What 07-C would need before more is written
 
 One subject lesson takes an idea many questions share, and each attached question is read by hand first. The next

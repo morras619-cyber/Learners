@@ -9,6 +9,7 @@
  * `scripts/review/word-lesson-coverage.ts` counts the kinds and draws samples to read by hand.
  */
 import { scanAsk } from "./kinds-scan";
+import { youngAsk } from "./kinds-young";
 import { textAsk } from "./kinds-texts";
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
 import { IDEA_KINDS, ideaKind } from "./ideas";
@@ -328,7 +329,8 @@ const TWO_PARTS =
 export function wordKind(q: Ask): WordKind | null {
   // An idea of the subject comes before a way to work: it is about what the child got wrong.
   const known = ideaKind(q) ?? taskKind(q);
-  if (known || q.grade < 4 || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
+  if (known || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
+  if (q.grade < 4) return youngAsk(q)?.kind ?? null;
   return languageKind(q) ?? textAsk(q) ?? scanAsk(q);
 }
 
