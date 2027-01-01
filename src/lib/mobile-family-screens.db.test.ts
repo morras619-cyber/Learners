@@ -39,6 +39,9 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import type { DxQuestion } from "@/diagnosis/generators";
 import { displayTitle } from "@/components/kids/title";
+import { helpOfferFor } from "@/i18n/help-offer";
+import { kindNameFor } from "@/i18n/kind-names";
+import { kindName } from "@/i18n/parent/part-names";
 import { topicNameFor } from "@/i18n/young-topics";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
 import { createEvent } from "@/lib/calendar";
@@ -73,6 +76,7 @@ type Reply = any;
 const phoneFile = (file: string) => createRequire(import.meta.url)(`../../mobile/${file}`);
 const { React, loadScreen, render } = phoneFile("tests/fixtures/renderNative.cjs");
 const { WORDS: TUTOR } = phoneFile("tutorFlow.cjs");
+const { finishTitle } = phoneFile("challengeWords.cjs");
 const { REASON_WORDS } = phoneFile("liveCheckup.cjs");
 const { WORDS: PLAN } = phoneFile("planWords.cjs");
 const { WORDS: WELCOME } = phoneFile("welcomeFlow.cjs");
@@ -141,7 +145,9 @@ const picture = () =>
   ]);
 const canTap = (name: string) => app.buttons().some((b) => nameOf(b) === name && !b.props.disabled);
 /** Tap the button with exactly this name. A tap that changes nothing and asks nothing is a fault. */
-async function tap(name: string) {
+async function tap(wanted: string) {
+  // "6 600" is written with a space that does not break; both sides are read on one line.
+  const name = wanted.replace(/\s+/g, " ").trim();
   const b = app.buttons().find((x) => nameOf(x) === name && !x.props.disabled);
   if (!b)
     throw new Error(`no button "${name}" to tap on:\n${app.text()}\n— ${names().join(" | ")}`);
@@ -441,7 +447,9 @@ async function round(k: Kid) {
     const last = replyOf(/^practice\/[0-9a-f-]{36}(\/(answer|help))?$/)!;
     const v = replyOf(/^practice\/[0-9a-f-]{36}$/)!.body;
     const id = last.path.split("/")[1];
-    reads(k, { work: await planOf(id) });
+    // The worked example is asked for on its own, when the child opens it or a topic is new.
+    const shown = sent.findLast((x) => x.path === `practice/${id}/example` && x.status < 300);
+    reads(k, { work: [await planOf(id), v.example, last.body.example, shown?.body] });
     const on = [
       say(k, "Next step", "Volgende stap"),
       say(k, "My turn", "My beurt"),
@@ -453,7 +461,10 @@ async function round(k: Kid) {
     }
     if (v.completed) {
       const { correctCount, total } = v;
-      expect(app.text().includes(w.goodTry)).toBe(correctCount * 2 < total);
+      // A memory challenge has its own closing words (mobile/challengeWords.cjs).
+      const own = v.activity === "memory" ? finishTitle(v, k.lang) : null;
+      if (own) expect(app.text()).toContain(own);
+      else expect(app.text().includes(w.goodTry)).toBe(correctCount * 2 < total);
       if (correctCount * 2 < total) {
         expect(app.text()).not.toMatch(PRAISE);
         expect(app.text()).not.toMatch(/You got \d|Jy het \d+ uit/);
@@ -541,7 +552,10 @@ async function doesWhatIsOffered(k: Kid) {
     if (grades === "young" && board.subject) expect(app.text()).toContain(board.subject.name);
     else expect(app.text()).toContain(board.line);
     if (kind === "none") break;
-    if (grades !== "young") expect(board.line).toContain(await topicName(k, topicId));
+    // A look back is about older work in the whole subject, so no one topic is named.
+    if (next.begin === "memory")
+      expect(board.line).toContain(helpOfferFor(k.lang ? "af" : "en").lookBack.line(""));
+    else if (grades !== "young") expect(board.line).toContain(await topicName(k, topicId));
     // One invitation, and an equally clear other choice (LE2.17).
     expect(names().filter((x) => x === `${board.action} →` || x === board.action)).toHaveLength(1);
     expect(names()).toContain(homeOf().somethingElse.name);
@@ -596,7 +610,8 @@ async function everyButtonOfTheHome(k: Kid) {
 /** A test at school on the topic of the skill that rests. */
 async function restingTest(k: Kid) {
   const title = say(k, "Big test", "Groot toets");
-  const date = new Date(Date.now() + 5 * DAY).toISOString().slice(0, 10);
+  // A week from now: always on the calendar's next week, whatever day the child looks.
+  const date = new Date(Date.now() + 7 * DAY).toISOString().slice(0, 10);
   const input = { kind: "test" as const, title, date, subjectCode: "MATH", topicIds: [k.topicId] };
   await createEvent(db, state.parentId, k.id, input, { allowDraftContent: true });
   await page(k, "exams", tile("exams"));
@@ -627,6 +642,14 @@ beforeAll(async () => {
   const called = every.flatMap((t) => [t.title, ...t.names.map((n) => n.title)]).map(displayTitle);
   for (const x of skills.values()) called.push(x.childName, x.childNameAf);
   for (const x of await db.objective.findMany({ select: { text: true } })) called.push(x.text);
+  // The parts of a topic too (part-names.ts), also in the middle of a sentence.
+  for (const kind of ["percent-of", "fraction-decimal-percent"])
+    for (const language of ["en", "af"] as const) {
+      const part = kindName(kind, language)!;
+      called.push(part, part[0].toLowerCase() + part.slice(1));
+    }
+  // And the kind of question named at the end of a round (kind-names.ts).
+  for (const language of ["en", "af"] as const) called.push(kindNameFor("percent-of", language)!);
   percentNames.push(...new Set(called.filter((x) => PERCENT.test(x))));
   untranslated.sort((a, b) => b.length - a.length);
   const switches = {

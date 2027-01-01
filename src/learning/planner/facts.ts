@@ -23,6 +23,7 @@ import { checkupRests } from "@/diagnosis/checkup-today";
 import { tutorStepInTopic, tutorTopicOrder, type TutorStep } from "../tutor";
 import { adviceFromTutor, pausedHolds } from "./brain-v43";
 import { helpFacts } from "./difficulty";
+import { firstCheckFacts } from "./first-check";
 import type { HelpFacts, SequenceFacts, SequenceTopic } from "./plan";
 import { testChecks } from "./test-check";
 import type { BrainAdvice, PlannerFacts } from "./types";
@@ -67,6 +68,7 @@ export async function plannerFacts(
   // The Brain's own order: the tutor's topics (started topic first, then class topics, then what
   // the child says feels hard), then marked class topics the Brain does not lead yet.
   const brain: BrainAdvice[] = [];
+  const asked: Parameters<typeof firstCheckFacts>[2][number][] = [];
   for (const id of ids) {
     const t = byId.get(id);
     if (!t) continue;
@@ -82,6 +84,7 @@ export async function plannerFacts(
         ? await hasPracticeQuestions(db, child, id, opts.allowDraftContent)
         : false;
     const topic = { topicId: id, subjectCode: t.subject.code, approved: t.status === "approved" };
+    asked.push({ ...topic, step });
     // Skills resting after grown-up help stay held even when the tutor offers another skill here.
     brain.push(...pausedHolds(topic, paused), adviceFromTutor({ ...topic, hasPractice }, step));
   }
@@ -206,6 +209,7 @@ export async function plannerFacts(
     assessments,
     ...(answered > 0 &&
       (await helpFacts(db, child, { allowDraftContent: opts.allowDraftContent, now }))),
+    ...(answered > 0 && (await firstCheckFacts(db, child, asked, { ...opts, now }))),
     testChecks: await testChecks(db, child, { ...opts, now }),
     testedSoon: [...new Set(testedSoon)],
     sequences,

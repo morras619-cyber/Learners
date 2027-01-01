@@ -142,6 +142,7 @@ const EN = {
     difficulty: null,
     hard_round: null,
     test_check: "It was not all right yet in the practice test, so a few new questions come first.",
+    just_checked: "Practice in the topic just checked comes before the next check-up.",
     look_back: "It is a short look back at older work.",
     brain_priority: null,
     brain_order: null,
@@ -271,6 +272,8 @@ const AF: CalmWords = {
     hard_round: null,
     test_check:
       "Dit was nog nie alles reg in die oefentoets nie, dus kom 'n paar nuwe vrae eerste.",
+    just_checked:
+      "Oefening in die onderwerp van die laaste toets-jouself kom voor die volgende een.",
     look_back: "Dit is 'n kort terugkyk na ouer werk.",
     brain_priority: null,
     brain_order: null,

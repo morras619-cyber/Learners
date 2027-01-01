@@ -79,12 +79,26 @@ export type Difficulty = {
   open?: boolean;
   /** Since that help a check-up here did not go well either: another one never leads as help. */
   checked?: boolean;
+  /** A memory check comes here within a week and needs a break first: no general round leads. */
+  quiet?: boolean;
 };
 
 /** A topic with a part that was not right in a practice test and not looked at since (test-check.ts). */
 export type TestCheck = { topicId: string; subjectCode: string; approved: boolean };
 
-export type HelpFacts = {
+/** Practice after a topic's first check-up, before the next one (#143, first-check.ts). */
+export type FirstCheckFacts = {
+  /** Topics whose first check-up is the Brain's step now. */
+  firstLooks?: string[];
+  /** Topics where the Brain needs another look, and the child practised since the last one. */
+  closerLooks?: string[];
+  /** The child finished a topic's first check-up today: no other one leads today. */
+  firstLookToday?: boolean;
+  /** The topic checked last, for the first time, and not practised since. */
+  justChecked?: { topicId: string; subjectCode: string; approved: boolean };
+};
+
+export type HelpFacts = FirstCheckFacts & {
   /** A few new questions may be offered here (#176, E3). Never a statement about the child. */
   testChecks?: TestCheck[];
   /** Longest without help first, so several hard topics take turns. */
@@ -104,7 +118,13 @@ type Facts = PlannerFacts & SequenceFacts & HelpFacts;
 
 /** Why the invitation was chosen: the frozen reasons of types.ts and those of FD-0098. */
 export type Reason =
-  ChosenBy | "test_very_soon" | "difficulty" | "hard_round" | "test_check" | "look_back";
+  | ChosenBy
+  | "test_very_soon"
+  | "difficulty"
+  | "hard_round"
+  | "test_check"
+  | "just_checked"
+  | "look_back";
 export type PlanResult = Omit<Plan, "chosenBy"> & { chosenBy: Reason | null };
 
 /**
@@ -116,7 +136,7 @@ export const WAYS_TRIED = "help_ways_tried";
 export const NO_WAY_LEFT = "help_no_way_left";
 
 /** Offers this planner adds itself. Every hold on their topic stops them. */
-const OWN_SOURCES = ["calendar", "difficulty", "test_check", "look_back"];
+const OWN_SOURCES = ["calendar", "difficulty", "test_check", "just_checked", "look_back"];
 
 /** What the Brain holds: a topic, a skill, or one teaching method on a skill. */
 export type Held = {
@@ -382,6 +402,10 @@ export function nextHelp(d: Difficulty, hasCheckup: boolean): HelpWay | "alone" 
   return left("smaller") ? "smaller" : null;
 }
 
+/** A topic's first check-up, as a new start. */
+const isFirstLook = (c: Candidate, facts: Facts) =>
+  c.purpose === "diagnose" && !c.inProgress && !!facts.firstLooks?.includes(c.topicId);
+
 /** An ordinary round on a topic: the same thing again, with nothing changed in the teaching. */
 const ordinaryRound = (c: Candidate) =>
   ["class_topic", "calendar", "next_topic"].includes(c.source) && !c.inProgress;
@@ -393,7 +417,13 @@ const ordinaryRound = (c: Candidate) =>
  * today, gets nothing. When every way was tried, adults are told and the child gets no other round
  * on it here. Its own choice of topic is never touched.
  */
-function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candidate[]) {
+function helpFor(
+  facts: Facts,
+  inScope: (code: string) => boolean,
+  input: Candidate[],
+  /** First check-ups kept for another day (#143): the next help there may still be one of them. */
+  later: Candidate[],
+) {
   const helped = new Set(facts.helpedToday ?? []);
   let eligible = input;
   const persistent: Candidate[] = [];
@@ -417,10 +447,29 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
     const mine = eligible.filter((c) => c.topicId === d.topicId && c.source.startsWith("brain:"));
     const step = mine.find((c) => c.purpose !== "diagnose");
     const checkup = mine.find((c) => c.purpose === "diagnose");
-    const way = step ? null : nextHelp(d, !!checkup);
-    if (d.checked && checkup && !checkup.inProgress) again.push(checkup);
+    // The Brain's next look leads to teaching on what is really hard. Practice now comes before it
+    // (#143), so a round that was hard must not put it off again: it goes before another general
+    // explanation. Once those are used up, the order of `nextHelp` holds.
+    const usual = nextHelp(d, !!checkup);
+    const look =
+      !!checkup &&
+      !d.open &&
+      (usual === "lesson" || usual === "second_way") &&
+      !!facts.closerLooks?.includes(d.topicId);
+    const next = step ? null : look ? "checkup" : usual;
+    // The week before a memory check (#106): only the general round waits. The Brain's own step or
+    // look, what adults are told, a round already begun, and work for a test very soon do not.
+    const waits =
+      !!d.quiet &&
+      !d.open &&
+      !!next &&
+      next !== "checkup" &&
+      !facts.testedSoon?.includes(d.topicId);
+    const way = waits ? null : next;
+    if (d.checked && !look && checkup && !checkup.inProgress) again.push(checkup);
+    const comes = !d.checked && later.some((c) => c.topicId === d.topicId);
     // Said also on the day of the last way itself, so the end of that round can say it.
-    if (sure && !step && !way && !d.open)
+    if (sure && !step && !next && !d.open && !comes)
       forAdults.push({
         kind: "qualified_support",
         who: "parent_or_teacher",
@@ -452,7 +501,7 @@ function helpFor(facts: Facts, inScope: (code: string) => boolean, input: Candid
     if (offer) {
       drop(d.topicId, "duplicate");
       (sure ? persistent : gentle).push(offer);
-    } else if (sure) drop(d.topicId, "unavailable");
+    } else if (waits || (sure && !comes)) drop(d.topicId, "unavailable");
   }
   return { eligible, persistent, gentle, again, excluded, forAdults };
 }
@@ -486,6 +535,26 @@ function testChecksFor(facts: Facts, inScope: (code: string) => boolean): Candid
 }
 
 /**
+ * After a topic's first check-up (#143): one ordinary round there. Help the topic already gets, or
+ * the fresh check after a practice test, comes instead of it.
+ */
+function afterFirstCheck(facts: Facts, inScope: (code: string) => boolean): Candidate[] {
+  const t = facts.justChecked;
+  if (!t || !inScope(t.subjectCode)) return [];
+  if (facts.difficulties?.some((d) => d.topicId === t.topicId)) return [];
+  if (facts.helpedToday?.includes(t.topicId)) return [];
+  return [
+    {
+      kind: "practice",
+      purpose: "practice",
+      ...t,
+      classTopic: facts.classTopics[t.subjectCode] === t.topicId,
+      source: "just_checked",
+    },
+  ];
+}
+
+/**
  * Step 3: the choice. The documented order (FD-0064, FD-0098; open questions 531 to 535):
  *  0. rests, stops and other holds were already taken out: they always win;
  *  1. open work is not interrupted: it is the invitation, but never forced;
@@ -494,7 +563,9 @@ function testChecksFor(facts: Facts, inScope: (code: string) => boolean): Candid
  *  4. the class topic, even from another term (FD-0064: several memory checks never block it);
  *  5. a memory check the Brain says is due, then a topic whose last round was hard, then a few new
  *     questions on what was not right in a practice test;
- *  6. the Brain's own order for the rest, first check-ups included;
+ *  6. the Brain's own order for the rest, first check-ups included. A round in the topic just
+ *     checked for the first time goes before the next check-up, also before a first check-up in
+ *     the class topic, and one first check-up a day is enough (#143);
  *  7. the next topic after a finished one, and looking back at older work.
  * After a round on a class topic today: the class topic of another subject, then step 5, then
  * looking back, and only then a second round on it. Looking back also goes before a second
@@ -522,9 +593,15 @@ function choose(
   const isGentle = (c: Candidate) =>
     help.gentle.includes(c) && ["difficulty", "test_check"].includes(c.source);
   const isLookBack = (c: Candidate) => c.source === "look_back";
+  const isAfterCheck = (c: Candidate) => c.source === "just_checked";
+  const toPractise = !byPriority && input.some(isAfterCheck);
+  const waitsForIt = (c: Candidate) =>
+    toPractise &&
+    (isFirstLook(c, facts) ||
+      (c.purpose === "diagnose" && !c.inProgress && c.topicId === facts.justChecked?.topicId));
 
   // 5 and 6: the Brain's order, with what is due and what was hard before a first check-up.
-  const plain = ordered.filter((c) => !isLookBack(c) && !isGentle(c));
+  const plain = ordered.filter((c) => !isLookBack(c) && !isGentle(c) && !isAfterCheck(c));
   const dueFirst = (c: Candidate) =>
     !byPriority && c.purpose === "retention_check" && c.source.startsWith("brain:");
   const firstLook = plain.findIndex((c) => c.purpose === "diagnose" && !c.inProgress);
@@ -533,6 +610,7 @@ function choose(
     ...plain.slice(0, at),
     ...plain.slice(at).filter(dueFirst),
     ...help.gentle.filter(isGentle),
+    ...ordered.filter(isAfterCheck),
     ...plain.slice(at).filter((c) => !dueFirst(c)),
   ];
   const usable = [
@@ -552,7 +630,11 @@ function choose(
           help.gentle.includes(c)),
     ),
   );
-  const classOnes = usable.filter((c) => c.classTopic && !tired(c));
+  // The round after a first check-up keeps its own place, below: a due memory check or teaching
+  // goes before it, also when it is on the class topic.
+  const classOnes = usable.filter(
+    (c) => c.classTopic && !tired(c) && !isAfterCheck(c) && !waitsForIt(c),
+  );
   if (new Set(classOnes.map((c) => c.subjectCode)).size > 1)
     pending.push("between_class_topics_order");
   const tests = usable.filter((c) => c.purpose === "test_preparation");
@@ -568,7 +650,7 @@ function choose(
   const worked = (c: Candidate) => !!facts.workedToday?.includes(c.topicId);
   const classNow =
     classOnes.find((c) => !again(c) && !worked(c)) ?? classOnes.find((c) => !again(c));
-  const step5 = usable.find((c) => !tired(c) && (dueFirst(c) || isGentle(c)));
+  const step5 = usable.find((c) => !tired(c) && (dueFirst(c) || isGentle(c) || isAfterCheck(c)));
   const first =
     open ??
     soon[0] ??
@@ -599,9 +681,11 @@ function choose(
                 ? primary.source === "test_check"
                   ? "test_check"
                   : "hard_round"
-                : byPriority
-                  ? "brain_priority"
-                  : "brain_order";
+                : isAfterCheck(primary)
+                  ? "just_checked"
+                  : byPriority
+                    ? "brain_priority"
+                    : "brain_order";
   // An approved context rule put before what the Brain itself ranked first: recorded, not silent.
   // Compared only with the Brain's own first choice by comparable priority (never another item).
   const top = byPriority ? usable.find((c) => c.source.startsWith("brain:")) : undefined;
@@ -733,7 +817,11 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   }
 
   // FD-0098: help on what is hard, and older work to look back at.
-  const help = helpFor(facts, inScope, eligible);
+  // One first check-up a day (#143): another one is for another day (its page stays open).
+  const another = eligible.filter((c) => !!facts.firstLookToday && isFirstLook(c, facts));
+  excluded.push(...another.map((candidate) => ({ candidate, why: "unavailable" as const })));
+  const now = eligible.filter((c) => !another.includes(c));
+  const help = helpFor(facts, inScope, now, another);
   excluded.push(...help.excluded);
   forAdults.push(...help.forAdults);
   const looking = (facts.lookBack ?? [])
@@ -750,7 +838,14 @@ export function plan(facts: Facts, surface: Surface, subjectCode?: string): Plan
   // The offers made here pass the same safety filter as everything else.
   const own = (c: Candidate) => c.source === "difficulty";
   const checks = testChecksFor(facts, inScope);
-  const safe = filterCandidates([...help.eligible.filter(own), ...checks, ...looking], facts, held);
+  const after = checks.some((c) => c.topicId === facts.justChecked?.topicId)
+    ? []
+    : afterFirstCheck(facts, inScope);
+  const safe = filterCandidates(
+    [...help.eligible.filter(own), ...checks, ...after, ...looking],
+    facts,
+    held,
+  );
   excluded.push(...safe.excluded);
   // The fresh check stands in the place of the same topic's ordinary round.
   const checked = new Set(

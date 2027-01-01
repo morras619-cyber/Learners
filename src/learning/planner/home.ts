@@ -314,7 +314,7 @@ export async function freshCheckHere(
   const step = (await studySteps(db, deviceId, child, on, m, opts)).get(topic.id);
   return step?.activity.source === "test_check" ? step : null;
 }
-const ORDINARY = ["class_topic", "calendar", "next_topic", "look_back"];
+const ORDINARY = ["class_topic", "calendar", "next_topic", "just_checked", "look_back"];
 
 const LEADS: Reason[] = ["open_work", "test_very_soon", "difficulty", "look_back"];
 

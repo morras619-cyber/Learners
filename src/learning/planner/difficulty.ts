@@ -19,6 +19,7 @@
  *    grown-up, and then the ways begin again.
  *  - A check-up in a hard topic leads as help once: when it goes badly since the last help, another
  *    one stays a choice and adults are told (open question 568: how many is a teacher's call).
+ *  - A topic with a memory check coming within a week gets no general round (quietBeforeCheck).
  *  - Older work: the memory challenge's own rule (activities.ts, RULES.memory).
  */
 import type { Db } from "@/db/client";
@@ -35,7 +36,7 @@ import {
 import { isOwn } from "@/evidence/classes";
 import { RULES as EVIDENCE } from "@/diagnosis/evidence";
 import { MIX_UP_MIN } from "@/exams/help-tonight";
-import { todayInSA, daysBetween } from "@/lib/calendar";
+import { addDays, dayToDate, daysBetween, todayInSA } from "@/lib/calendar";
 import type { getChild } from "@/lib/learners";
 import { RULES as ACTIVITY, subjectOffers } from "@/practice/activities";
 import { brainsOf, needsTeaching, skillState } from "@/practice/brain-states";
@@ -43,6 +44,7 @@ import { helpWaysHere, topicRounds } from "@/practice/help-round";
 import { RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import { startOfSaDay } from "@/practice/xp";
 import { EARLY_HELP } from "../early-help";
+import { ENGINE_RULES } from "../engine/rules";
 import { underHalf } from "../went";
 import { heldObjectives } from "./held-objectives";
 import type { Difficulty, HelpFacts, HelpWay } from "./plan";
@@ -350,11 +352,29 @@ async function olderWork(db: Db, child: Child, { now, allowDraftContent }: Opts)
   return out;
 }
 
+/**
+ * Topics with a memory check coming within the days it must be without practice (#106, as in
+ * `olderWork`): a general round there would spoil the check, and the parent would read "after a
+ * break with no practice" when there was none.
+ */
+async function quietBeforeCheck(db: Db, learnerId: string, now: Date) {
+  const today = todayInSA(now);
+  const until = addDays(today, ENGINE_RULES.retention.withoutPracticeDays);
+  const rows = await db.skillJourney.findMany({
+    where: {
+      ...{ learnerProfileId: learnerId, open: true },
+      nextDueOn: { gt: dayToDate(today), lte: dayToDate(until) },
+    },
+    select: { skill: { select: { topicId: true } } },
+  });
+  return new Set(rows.map((r) => r.skill.topicId));
+}
+
 export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpFacts> {
   const { now, allowDraftContent } = opts;
   const evidence = await evidenceOf(db, child.id);
   const rounds = await topicRounds(db, child.id, evidence);
-  const [hard, today, lookBack] = await Promise.all([
+  const [hard, today, lookBack, quiet] = await Promise.all([
     hardTopics(db, child, opts, evidence, rounds),
     db.practiceSession.findMany({
       where: { learnerProfileId: child.id, startedAt: { gte: startOfSaDay(now) } },
@@ -367,6 +387,7 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       },
     }),
     olderWork(db, child, opts),
+    quietBeforeCheck(db, child.id, now),
   ]);
   // The planner's help that went well is followed by one ordinary round, also when nothing is hard any
   // more. "Show me first" on a topic that was never hard brings no such offer.
@@ -427,6 +448,7 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
       ...(past.alone && { alone: true }),
       aloneToday: past.aloneToday,
       ...(past.open && { open: true }),
+      ...(quiet.has(t.id) && { quiet: true }),
       ...(checkups.some((c) => c.topicId === t.id && c.startedAt.getTime() > past.last) && {
         checked: true,
       }),
@@ -466,6 +488,7 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
         alone,
         open,
         checked,
+        quiet,
       }) => ({
         topicId,
         subjectCode,
@@ -477,6 +500,7 @@ export async function helpFacts(db: Db, child: Child, opts: Opts): Promise<HelpF
         ...(alone && { alone }),
         ...(open && { open }),
         ...(checked && { checked }),
+        ...(quiet && { quiet }),
       }),
     ),
     helpedToday: [...new Set([...teaching.map((s) => s.topicId), ...alone])],
