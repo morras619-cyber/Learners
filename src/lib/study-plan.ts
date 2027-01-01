@@ -66,6 +66,11 @@ export type PlanTopic = {
    */
   checkLow?: boolean;
   /**
+   * The Brain waits for the later check, but ordinary practice here is still established as hard
+   * (#167): the days and the order stay those of a hard topic. Planning only, like `checkLow`.
+   */
+  practiceHard?: boolean;
+  /**
    * The Educational Brain holds this topic now (it rests after a grown-up was asked to help), so
    * no session, review or warm-up includes it (planner decision 1, #38; LE5 section 4). It stays
    * on the test and comes back by itself when the Brain lets it go.
@@ -136,10 +141,11 @@ export const roundsFor = (minutes: number) => Math.max(1, Math.floor(minutes / R
 export const minutesOf = (d: { rounds?: number }, minutes: number) =>
   d.rounds === undefined ? minutes : d.rounds * ROUND_MINUTES;
 
-const shares = (t: PlanTopic) => SHARES[t.evidence] + (t.checkLow ? 1 : 0);
+const need = (t: PlanTopic): Evidence => (t.practiceHard ? "difficult" : t.evidence);
+const shares = (t: PlanTopic) => SHARES[need(t)] + (t.checkLow ? 1 : 0);
 
 const byNeed = (a: PlanTopic, b: PlanTopic) =>
-  ORDER[a.evidence] - ORDER[b.evidence] ||
+  ORDER[need(a)] - ORDER[need(b)] ||
   Number(!!b.checkLow) - Number(!!a.checkLow) ||
   (a.lastPractised ?? "").localeCompare(b.lastPractised ?? "") ||
   a.title.localeCompare(b.title);

@@ -80,7 +80,14 @@ function Topic({
   const notKnown = unknown.some(
     ({ s }) => s.id === nextPlan?.skillId || s.childName === nextPlan?.stepBackFor?.childName,
   );
-  const workOnNext = notKnown ? null : d.workOnNext;
+  // Nor for one that was shown alone and waits for its later check (#167).
+  const waiting = new Set(
+    p.subjects.flatMap((x) => x.items.filter((i) => i.waiting).map((i) => i.id)),
+  );
+  const workOnNext = notKnown || waiting.has(nextPlan?.skillId ?? "") ? null : d.workOnNext;
+  const waits = (skillNames: string[]) =>
+    skillNames.length > 0 &&
+    skillNames.every((name) => d.skills.some((s) => s.name === name && waiting.has(s.id)));
   const answered = skills.filter(({ s }) => s.evidence.answers > 0);
   const story = storyWords(p.language);
   // What went back is shown first: it is never left behind the fold.
@@ -199,7 +206,7 @@ function Topic({
               </p>
               <p>{mixUpForParent(f.parentText)}</p>
               <p className="text-sm text-zinc-700">{t.seen(f.times, f.days, f.skillNames)}</p>
-              {f.status === "likely" && (
+              {f.status === "likely" && !waits(f.skillNames) && (
                 <p>
                   <strong>{t.tryTogether}</strong> {f.doTogether}
                 </p>

@@ -1785,3 +1785,17 @@ they are next relied on.
   language, legal and educational validation requirements remain in place."
 - Recovery: the earlier app version and its content version go back through a pull request; the new tables can stay.
 - Not authorised: production, more spending, real children, the native parent area.
+
+### FD-0122 · Educational excellence and consolidation, while the founder sleeps
+
+- Date: 1 January 2027 · Category: way of working; priorities · Status: Approved
+- Source: the founder in the development chat (the "Autonomous Educational Excellence and Product Consolidation Programme").
+- Decision (exact, in part): "We are measuring progress by the quality and effectiveness of the complete educational
+  experience. … Above all, use your time to make Wraggies genuinely better, not simply bigger."
+- Order of work: 1 finish the approved preview; 2 one truthful parent picture (#167); 3 earlier help (#168); 4 Brain release
+  safeguards (#51, #166, #170); 5 the lock on written marking (#142); 6 teaching that is genuinely different; 7 complete
+  simulated journeys; 8 readiness; 9 ChatGPT through GitHub; one report on return.
+- The live preview is the stable baseline: later work stays on candidate branches until reviewed and, where needed, approved.
+- Not authorised (exact, in part): "No production deployment. No additional spending. No new hosted database changes beyond the
+  explicitly approved consolidated migration. No unapproved content activation. No unapproved Educational Brain activation. No
+  real-child participation or real-family data."

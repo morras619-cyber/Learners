@@ -40,6 +40,7 @@ import { addDays, dayToDate, daysBetween, todayInSA } from "@/lib/calendar";
 import type { getChild } from "@/lib/learners";
 import { RULES as ACTIVITY, subjectOffers } from "@/practice/activities";
 import { brainsOf, needsTeaching, skillState } from "@/practice/brain-states";
+import { aloneByTeaching, taughtSkills, waitingByTeaching } from "@/practice/taught-skills";
 import { helpWaysHere, topicRounds } from "@/practice/help-round";
 import { RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import { startOfSaDay } from "@/practice/xp";
@@ -157,7 +158,8 @@ async function hardTopics(
   // (child-progress.ts): without marks that were corrected, and never "alone" after teaching.
   const hows = howsOf(evidence);
   const unusable = unusableIn(evidence);
-  if (out.size > 0)
+  if (out.size > 0) {
+    const taught = await taughtSkills(db, child.id, [...out.keys()], allowDraftContent, now);
     for (const [topicId, brain] of await brainsOf(db, child, { allowDraftContent, now }, [
       ...out.keys(),
     ])) {
@@ -166,11 +168,17 @@ async function hardTopics(
         return { s, state: skillState(s) };
       });
       if (known.every((x) => x.state === null)) continue;
-      if (known.some((x) => needsTeaching(x.s, x.state))) add(topicId, true, [], null);
+      // A flag older than teaching that has since shown the skill alone is no new difficulty, as on
+      // the pages (#167); what practice itself showed is left as it is.
+      const flagged = known.filter((x) => needsTeaching(x.s, x.state));
+      if (flagged.some(({ s }) => !aloneByTeaching(s, taught) && !waitingByTeaching(s, taught)))
+        add(topicId, true, [], null);
+      else if (flagged.length > 0) continue;
       // "Not enough to say yet" is no recovery: only a view on every skill tried ends what practice
       // showed. So one bad check-up never makes a difficulty disappear.
       else if (!known.some((x) => x.state === "unknown")) out.delete(topicId);
     }
+  }
   return out;
 }
 

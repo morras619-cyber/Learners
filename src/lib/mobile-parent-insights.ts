@@ -29,6 +29,7 @@ import { parentFractionsBrain } from "@/learning/fractions-brain";
 import { mixUpForParent } from "@/i18n/parent/mix-up-wording";
 import { todayInSA } from "@/lib/calendar";
 import { ChildNotFoundError } from "@/lib/learners";
+import { doubtedJourneys } from "@/practice/taught-skills";
 
 const VERSION = 1;
 
@@ -71,6 +72,7 @@ export async function parentLearningInsights(
     ).map((k) => [k.code, k.name]),
   );
   const today = todayInSA(opts.now);
+  const doubted = await doubtedJourneys(db, child.id, opts.now);
   return {
     version: VERSION,
     child: { id: child.id, nickname: child.nickname, gradeNumber: child.gradeNumber },
@@ -142,7 +144,7 @@ export async function parentLearningInsights(
           r.mixUp ? mixUpForParent(m?.parentText ?? MIX_UP_UNKNOWN) : null,
         ),
         doTogether: m?.doTogether ?? null,
-        view: journeyForParent(r, child.nickname, today),
+        view: journeyForParent({ ...r, doubted: doubted.has(r.id) }, child.nickname, today),
       };
     }),
   };

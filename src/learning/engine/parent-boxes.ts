@@ -13,6 +13,8 @@ import "server-only";
 import type { Db } from "@/db/client";
 import { hasCurrentConsent } from "@/lib/consent";
 import { loginableChild } from "@/lib/family-device";
+import { saDayStart } from "@/lib/calendar";
+import { doubtedJourneys } from "@/practice/taught-skills";
 import { familyTargetHistory } from "./b51/history";
 import { parentUpdateOf, type ParentUpdate, type ParentUpdateFacts } from "./b51/parent-update";
 import { reconsideredWords } from "./b51/parent-update-words";
@@ -66,7 +68,12 @@ export async function parentJourneyBoxes(
   opts: { teachingEngine: boolean },
 ) {
   // I4: the teaching journeys (only where the teaching engine runs: never in production).
-  const rows = opts.teachingEngine ? await parentJourneys(db, parentId, childId) : [];
+  const own = opts.teachingEngine ? await parentJourneys(db, parentId, childId) : [];
+  // The box says what the other pages say: the one reader of the journeys' results (#167).
+  const doubted = own.length
+    ? await doubtedJourneys(db, childId, saDayStart(today))
+    : new Set<string>();
+  const rows = own.map((r) => (doubted.has(r.id) ? { ...r, doubted: true as const } : r));
   // Early help (founder decision 1): a gentle note on hard journeys, never in production.
   const warnings = await parentHeadsUps(db, parentId, childId);
   /** Question 300: the request's own record that the first mix-up no longer shows. */

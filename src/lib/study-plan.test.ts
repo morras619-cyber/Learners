@@ -300,4 +300,19 @@ describe("Stage 47: the dress rehearsal and the Where are we? check", () => {
     expect(count("b")).toBeGreaterThan(count("a"));
     expect(count("b")).toBeGreaterThan(count("c"));
   });
+
+  it("practice that is still hard plans exactly as a hard topic, whatever it is called (#167)", () => {
+    const planned = (b: object) =>
+      makePlan(
+        base({
+          tests: [test("t", "2027-03-19", [topic("a"), { ...topic("b"), ...b }, topic("c")])],
+        }),
+      )
+        .filter((d) => d.kind === "study")
+        .map((d) => [d.day, d.topics.map((t) => t.id)]);
+    expect(planned({ evidence: "in_progress", practiceHard: true })).toEqual(
+      planned({ evidence: "difficult" }),
+    );
+    expect(planned({ evidence: "in_progress" })).not.toEqual(planned({ evidence: "difficult" }));
+  });
 });

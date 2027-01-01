@@ -265,7 +265,12 @@ export function topicSays(x: ParentItem, nickname: string, language: ParentLangu
   return {
     label: isPart ? t.part(hard) : w.group[x.group],
     alone: own.of > 0 ? t.alone(own.right, own.of) : null,
-    means: lines.length === 0 ? w.groupMeans[x.group](nickname) : null,
+    // Waiting for the later check is said beside the parts too: nothing else says it (#167).
+    means: x.waiting
+      ? w.waiting[x.waiting](nickname)
+      : lines.length === 0
+        ? w.groupMeans[x.group](nickname)
+        : null,
     lines,
     notes: [
       ...(x.slippedSince ? [w.slipped(day(x.slippedSince))] : []),
