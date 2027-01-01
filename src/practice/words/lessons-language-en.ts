@@ -1522,7 +1522,7 @@ const mainIdea: WordLesson = {
       "They meet on Fridays.",
       "Last week their twenty kites flew over the school.",
     ),
-    tryOut("Hold each answer next to all three sentences. Which one fits them all?", [
+    tryOut("Which answer fits all three sentences?", [
       card(
         "the new kite club",
         true,

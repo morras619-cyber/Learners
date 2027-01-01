@@ -39,10 +39,7 @@ const KONSERT = [
   "Vanoggend is haar stem weg.",
   "Mia leer die lied en sing in haar plek.",
 ];
-const PAK = [
-  "Ayesha pak 'n flits en twee appels in.",
-  "Haar reënjas bly tuis, want die lug is blou.",
-];
+const PAK = ["Ayesha pak 'n flits en twee appels in.", "Haar reënjas bly tuis. Die lug is blou."];
 const TOUE = ["tou A hou 10 kg", "tou B hou 30 kg", "tou C hou 50 kg"];
 
 export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
@@ -231,7 +228,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Sê jou stelling met 'nie' en sonder 'nie'. Watter een bots met die teks?"),
   ],
   "Wat beteken die spreekwoord 'Wat jy saai, sal jy maai'?": [
-    see(["Wat jy saai, sal jy maai."], "Nog 'n manier: wanneer sal Ouma dit vir jou sê?", [
+    see(["Wat jy saai, sal jy maai."], "Nog 'n manier: wanneer sê Ouma dit?", [
       card("Ek weet nie hoe om te plant nie.", false, "Ouma praat nie regtig van plant nie."),
       card(
         "Ek het niks geleer nie, en nou is die toets moeilik.",
@@ -377,7 +374,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
     tell("Nou jy. Sit elke getal op 'n lyn, die kleinste links. Watter kant het jy nodig?"),
   ],
   "Kies AL die dinge wat Ayesha vir die staptog inpak.": [
-    see(PAK, "Nog 'n manier: bedek die antwoorde. Maak eers jou eie lys. Wat gaan in die sak?", [
+    see(PAK, "Nog 'n manier: maak jou eie lys. Wat gaan in?", [
       card("flits, appels, reënjas", false, "Waar bly die reënjas? Lees weer die tweede sin."),
       card("flits", false, "Dit is 'n begin. Lees daardie sin tot aan die einde."),
       card("flits, appels", true, "Ja. Dit is die hele lys, en dit kom uit die teks."),

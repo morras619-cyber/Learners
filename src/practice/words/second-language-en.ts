@@ -30,10 +30,7 @@ const CONCERT = [
   "This morning her voice is gone.",
   "Mia learns the song and sings in her place.",
 ];
-const PACK = [
-  "Ayesha packs a torch and two apples.",
-  "Her raincoat stays at home, because the sky is blue.",
-];
+const PACK = ["Ayesha packs a torch and two apples.", "Her raincoat stays home. The sky is blue."];
 const PAGE = ["[swim]  ...  [syrup]"];
 const POTS = ["pot A: 1 kg", "pot B: 3 kg", "pot C: 5 kg"];
 
@@ -380,7 +377,7 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
     tell("Now you. Put each number on a line, smallest on the left. Which end do you need?"),
   ],
   "Choose ALL the things that Ayesha packs for the hike.": [
-    see(PACK, "Another way: cover the answers. Make your own list first. What goes into the bag?", [
+    see(PACK, "Another way: make your own list. What goes in?", [
       card("torch", false, "That is a start. Read to the end of that sentence."),
       card("torch, apples", true, "Yes. That is the whole list, and it comes from the text."),
       card(
@@ -423,7 +420,7 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
     tell("Now you. Cover the words, or act them out. Which answer is closest to yours?"),
   ],
   "What is the problem in the story about the concert?": [
-    see(CONCERT, "Another way: start at the end. Mia sings. Why was that needed?", [
+    see(CONCERT, "Another way: why did Mia have to sing?", [
       card("Mia has a nice voice.", false, "Maybe. But that is no reason to take Nandi's place."),
       card(
         "Nandi could not sing.",

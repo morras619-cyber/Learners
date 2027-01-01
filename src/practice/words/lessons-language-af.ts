@@ -1550,7 +1550,7 @@ const mainIdea: WordLesson = {
       "Hulle kom Vrydae bymekaar.",
       "Verlede week was hul twintig vlieërs in die lug.",
     ),
-    tryOut("Hou elke antwoord langs al drie sinne. Watter een pas by almal?", [
+    tryOut("Watter antwoord pas by al drie sinne?", [
       card(
         "die nuwe vlieërklub",
         true,
