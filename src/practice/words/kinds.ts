@@ -13,6 +13,7 @@ import { youngAsk } from "./kinds-young";
 import { textAsk } from "./kinds-texts";
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
 import { IDEA_KINDS, ideaKind } from "./ideas";
+import { SUB_KINDS, subjectKind } from "./kinds-sub";
 import { LANGUAGE_KINDS, languageKind } from "./kinds-language";
 
 export const WORD_KINDS = [
@@ -47,6 +48,7 @@ export const WORD_KINDS = [
   "why",
   ...LANGUAGE_KINDS,
   ...IDEA_KINDS,
+  ...SUB_KINDS,
 ] as const;
 export type WordKind = (typeof WORD_KINDS)[number];
 
@@ -329,7 +331,10 @@ const TWO_PARTS =
 export function wordKind(q: Ask): WordKind | null {
   // An idea of the subject comes before a way to work: it is about what the child got wrong.
   const known = ideaKind(q) ?? taskKind(q);
-  if (known || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
+  // The other subjects: a way of thinking comes before the question's own clue (kinds-sub.ts).
+  if (!Object.hasOwn(LANGUAGE_SUBJECTS, q.subject))
+    return (known === null || known === "clue" ? subjectKind(q) : null) ?? known;
+  if (known) return known;
   if (q.grade < 4) return youngAsk(q)?.kind ?? null;
   return languageKind(q) ?? textAsk(q) ?? scanAsk(q);
 }

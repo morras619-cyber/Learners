@@ -7,6 +7,7 @@ import { clueLesson } from "./clue";
 import { wordKind, type Ask, type WordKind } from "./kinds";
 import { IDEA_KINDS } from "./ideas";
 import { LANGUAGE_KINDS } from "./kinds-language";
+import { SUB_KINDS } from "./kinds-sub";
 import { soundOf, type Card, type WordLesson } from "./lesson";
 import { LESSONS_AF } from "./lessons-af";
 import { LESSONS_EN } from "./lessons-en";
@@ -68,6 +69,20 @@ const FEW_ANSWERS: WordKind[] = [
   "idea-seed-place",
   "idea-alkali",
   "idea-adapted",
+  // Names of groups: the lesson has to say what each one is called.
+  "sub-need-want",
+  "sub-made-stage",
+  "sub-money-way",
+  "sub-farm-kind",
+  "sub-stiff-shape",
+  "sub-reuse",
+  "sub-which-bin",
+  "sub-eye-art",
+  "sub-art-element",
+  "sub-note-beats",
+  "sub-where-from",
+  "sub-dirty-what",
+  "sub-food-job",
 ];
 
 /**
@@ -91,7 +106,7 @@ export function givesAway(l: WordLesson, q: Ask, kind: WordKind): boolean {
   // "True" is not an answer that a lesson can show: its statement is another one.
   if (
     q.format === "true_false" &&
-    ([...LANGUAGE_KINDS, ...IDEA_KINDS] as readonly string[]).includes(kind)
+    ([...LANGUAGE_KINDS, ...IDEA_KINDS, ...SUB_KINDS] as readonly string[]).includes(kind)
   )
     return false;
   if (FEW_ANSWERS.includes(kind)) return cards.some((c) => c.fits && right.includes(flat(c.text)));
