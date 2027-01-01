@@ -330,6 +330,18 @@ describe("Help tonight", () => {
     void parentId;
   });
 
+  it("never names a label about the person, also not one an older answer kept (FD-0124)", async () => {
+    const { child } = await family("a@example.com");
+    const q = await db.question.findFirstOrThrow({
+      where: { content: { path: ["mixUpText", "LS_SEXISM_FAIR"], not: "null" as never } },
+      select: { objective: { select: { topic: true } } },
+    });
+    const topic = q.objective.topic;
+    await mixUps(child.id, topic.id, "LS_SEXISM_FAIR", 4);
+    const h = await helpTonight(db, child, topic, "LS", opts);
+    expect(h.watchOut?.kind).not.toBe("own");
+  });
+
   it("every national pattern names a mix-up code that questions in the app use", async () => {
     const n = nationalMistakes();
     for (const area of n.areas) {

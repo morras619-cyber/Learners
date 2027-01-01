@@ -80,6 +80,8 @@ export type ReadyTopic = {
   resting?: boolean;
   /** Work the Brain or a test has seen, so the sentence never says "not practised yet". */
   tried?: boolean;
+  /** "Ready", and some of its marks in the dress rehearsal were given by a parent (FD-0124). */
+  markedByParent?: boolean;
   /** Only these parts (objectives) of it are in the test, as the parent ticked (#176). */
   parts?: string[];
 };

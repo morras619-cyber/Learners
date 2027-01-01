@@ -376,6 +376,9 @@ export const parentAf: ParentWords = {
       `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
     notAlone: (marks) =>
       `${s(marks, "punt", "punte")} van die kleedrepetisie was vir werk wat net voor die toets verduidelik is, of ons is nie seker nie. Dit tel in die punt, maar nie vir "Gereed" nie.`,
+    byParent: (test, marks, of) =>
+      `${test}: 'n ouer het antwoorde wat ${marks} van hierdie ${of} punte tel, self nagesien.${marks < of ? " Wraggies het die res nagesien." : ""}`,
+    topicByParent: "'n Ouer het sommige van hierdie antwoorde self nagesien.",
     short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",
     addDay: "Voeg 'n studiedag by",
     all: "Sien elke onderwerp en hoe om vanaand te help",

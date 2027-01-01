@@ -131,7 +131,7 @@ const YOU_CAN = ["count kind", "kind title", "kind needs title", "kind"];
 const ASKED = [...YOU_CAN, "kind status title", "kind status teacher title", "kind teacher title"];
 const EVENT = "child day done endTime hasWorks id kind startTime subjectName title topics weekly";
 const COMING = "about childId day eventId kind ready sentence subjectName title topics";
-const TOPIC = "id onlyParts practise readiness title";
+const TOPIC = "id markedByParent onlyParts practise readiness title";
 const KID = "avatarKey id nickname";
 const LINES = "lines title";
 const tallyAt = (at: string) => ({
@@ -199,7 +199,7 @@ const KEYS: Record<string, string | string[]> = {
   "ready.card.topics[]": TOPIC,
   "ready.card.brief": "lines scope",
   "ready.card.brief.lines[]": "text title",
-  "ready.card.check": "got of waiting",
+  "ready.card.check": "byParent got of waiting",
   "ready.card.rehearsal": "got of waiting",
   "ready.help": "questions topic watchOut",
   "ready.help.questions[]": "answer choices question",

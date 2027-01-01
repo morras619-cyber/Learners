@@ -42,6 +42,8 @@ export const CARD_DAYS = 14;
 
 type Child = Awaited<ReturnType<typeof getChild>>;
 type PlanData = Awaited<ReturnType<typeof planFor>>;
+/** Marks on one topic in a dress rehearsal; `byParent`: on answers a parent marked. */
+type TopicMarks = { got: number; of: number; byParent: number };
 type Marks = {
   got: number;
   of: number;
@@ -51,6 +53,8 @@ type Marks = {
   metBefore: number;
   /** Marks on work taught just before, or where the records cannot tell: as metBefore. */
   notAlone: number;
+  /** Marks on answers a parent marked (FD-0124): they count as before, and the card says so. */
+  byParent: number;
   finishedAt: Date;
 };
 
@@ -164,7 +168,7 @@ async function testsFor(
     {
       check?: Marks;
       full?: Marks;
-      fullByTopic?: Map<string, { got: number; of: number }>;
+      fullByTopic?: Map<string, TopicMarks>;
       /** Topics whose only checked answers do not count (met before, just taught): nothing to say. */
       triedOnly?: Set<string>;
     }
@@ -179,9 +183,10 @@ async function testsFor(
       waiting: 0,
       metBefore: 0,
       notAlone: 0,
+      byParent: 0,
       finishedAt: t.completedAt!,
     };
-    const byTopic = new Map<string, { got: number; of: number }>();
+    const byTopic = new Map<string, TopicMarks>();
     const leftOut = new Set<string>();
     // Taken before only some parts were ticked: an answer on another part says nothing of this test.
     const parts = ticked.get(t.calendarEventId);
@@ -195,6 +200,7 @@ async function testsFor(
       }
       marks.got += a.marksAwarded ?? 0;
       marks.of += a.marks;
+      if (a.markedBy === "parent") marks.byParent += a.marks;
       const why = notCounted.get(t.id)!.get(a.questionIndex);
       if (why) {
         // In a test nothing is explained or hinted, so "supported" is a question met before.
@@ -204,9 +210,10 @@ async function testsFor(
         continue;
       }
       if (outside) continue;
-      const m = byTopic.get(a.topicId) ?? { got: 0, of: 0 };
+      const m = byTopic.get(a.topicId) ?? { got: 0, of: 0, byParent: 0 };
       m.got += a.marksAwarded ?? 0;
       m.of += a.marks;
+      if (a.markedBy === "parent") m.byParent += a.marks;
       byTopic.set(a.topicId, m);
     }
     entry[t.kind] = marks;
@@ -296,6 +303,12 @@ async function cardsFromPlan(
           x,
         ),
       }))
+      // "Ready" that rests partly on a parent's own marking says so (FD-0124).
+      .map((x) =>
+        x.readiness === "ready" && marks?.fullByTopic?.get(x.id)?.byParent
+          ? { ...x, markedByParent: true }
+          : x,
+      )
       .sort(
         (a, b) =>
           READINESS_ORDER[a.readiness] - READINESS_ORDER[b.readiness] ||

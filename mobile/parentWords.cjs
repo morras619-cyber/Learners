@@ -315,6 +315,9 @@ const WORDS = [
           `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on questions ${n} had seen before. They count in the mark, but not towards "Ready".`,
         notAlone: (marks) =>
           `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on work taught just before the test, or we cannot be sure. They count in the mark, but not towards "Ready".`,
+        byParent: (test, marks, of) =>
+          `${test}: a parent marked answers worth ${marks} of these ${of} marks.${marks < of ? " Wraggies marked the rest." : ""}`,
+        topicByParent: "A parent marked some of these answers.",
         short: "There are not enough study days left for every topic.",
         over: "This test is over. Good luck with the results!",
         meaning: "What the words mean",
@@ -663,6 +666,9 @@ const WORDS = [
           `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
         notAlone: (marks) =>
           `${s(marks, "punt", "punte")} van die kleedrepetisie was vir werk wat net voor die toets verduidelik is, of ons is nie seker nie. Dit tel in die punt, maar nie vir "Gereed" nie.`,
+        byParent: (test, marks, of) =>
+          `${test}: 'n ouer het antwoorde wat ${marks} van hierdie ${of} punte tel, self nagesien.${marks < of ? " Wraggies het die res nagesien." : ""}`,
+        topicByParent: "'n Ouer het sommige van hierdie antwoorde self nagesien.",
         short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",
         over: "Hierdie toets is verby. Sterkte met die uitslag!",
         meaning: "Wat die woorde beteken",

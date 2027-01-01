@@ -155,6 +155,7 @@ const readyOf = (c: ReadyCard) => ({
     readiness: t.readiness,
     practise: t.practise,
     onlyParts: !!t.parts,
+    markedByParent: !!t.markedByParent,
   })),
 });
 type FamilyItem = Awaited<ReturnType<typeof familyCalendar>>["items"][number];
@@ -681,8 +682,9 @@ export const parentReady = (db: Db, parentId: string, eventId: string, o: Mobile
   ownOrNull(async () => {
     const { allowDraftContent, language, now } = o;
     const r = await readyForTest(db, parentId, eventId, { allowDraftContent, language, now });
-    const marks = (m: { got: number; of: number; waiting: number } | null | undefined) =>
-      m ? { got: m.got, of: m.of, waiting: m.waiting } : null;
+    const marks = (
+      m: { got: number; of: number; waiting: number; byParent: number } | null | undefined,
+    ) => (m ? { got: m.got, of: m.of, waiting: m.waiting, byParent: m.byParent } : null);
     return {
       version: VERSION,
       today: r.today,

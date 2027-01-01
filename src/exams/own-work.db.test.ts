@@ -5,8 +5,11 @@
  * is never "Ready". Made-up children only.
  */
 import { randomUUID } from "node:crypto";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Prisma } from "@/generated/prisma/client";
+import { ReadyCard } from "@/app/account/calendar/ReadyCard";
 import { countedOf } from "@/dashboard/day-work";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { evidenceOf } from "@/evidence/child";
@@ -151,6 +154,45 @@ it("knows the same question again: not other numbers under the same words, not a
 });
 
 describe("a dress rehearsal", () => {
+  it("answers a parent marked count as before, and the card says so (FD-0124)", async () => {
+    const f = await family();
+    const { eventId, topicId } = await mathsTest(f);
+    const testId = (await startPracticeTest(db, f.child, eventId, opts))!;
+    await take(f, testId, () => true);
+    const mine = { practiceTestId: testId };
+    const own = await card(f, eventId);
+    expect(own.dressRehearsal!.byParent).toBe(0);
+    expect(own.topics[0].markedByParent).toBeUndefined();
+
+    const first = await db.practiceTestAnswer.findFirstOrThrow({ where: mine });
+    await db.practiceTestAnswer.updateMany({
+      where: { ...mine, questionIndex: first.questionIndex },
+      data: { markedBy: "parent" },
+    });
+    const some = await card(f, eventId);
+    expect(some.topics[0]).toEqual({ ...own.topics[0], markedByParent: true });
+    expect(some.dressRehearsal).toEqual({ ...own.dressRehearsal, byParent: first.marks });
+    for (const [language, words] of [
+      ["en", "a parent marked answers worth"],
+      ["af", "&#x27;n ouer het antwoorde wat"],
+    ] as const) {
+      const page = (full: boolean) =>
+        renderToStaticMarkup(
+          createElement(ReadyCard, { card: some, today: some.day, full, language }),
+        );
+      expect(page(true)).toContain(words);
+      expect(page(false)).toContain(words);
+    }
+
+    // It proves nothing by itself: no mastery from it, and a question met before still does not count.
+    expect(await db.mastery.count({ where: { learnerProfileId: f.child.id } })).toBe(0);
+    await db.practiceTestAnswer.updateMany({ where: mine, data: { markedBy: "parent" } });
+    await metBefore(f.child.id, topicId, testId);
+    const repeated = (await card(f, eventId)).topics[0];
+    expect(repeated.readiness).toBe("too_early");
+    expect(repeated.markedByParent).toBeUndefined();
+  });
+
   it("on new questions can show a topic is ready; the same questions met before cannot", async () => {
     const f = await family();
     const { eventId, topicId } = await mathsTest(f);
