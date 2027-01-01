@@ -97,7 +97,10 @@
       "params": {
         "laws": ["distributive"],
         "max": 99,
-        "factor": { "min": 100, "max": 999 }
+        "factor": {
+          "min": 100,
+          "max": 999
+        }
       },
       "hint": {
         "en": "Break up the 2-digit number. Both parts must be multiplied.",
@@ -110,7 +113,16 @@
       "category": "application",
       "objectiveCode": "G5-T1-05-05",
       "template": "multiply",
-      "params": { "a": { "min": 100, "max": 999 }, "b": { "min": 11, "max": 99 } },
+      "params": {
+        "a": {
+          "min": 100,
+          "max": 999
+        },
+        "b": {
+          "min": 11,
+          "max": 99
+        }
+      },
       "hint": {
         "en": "Find the equal groups and how many are in each. Then multiply in parts.",
         "af": "Soek die gelyke groepe en hoeveel in elkeen is. Vermenigvuldig dan in dele."
@@ -121,8 +133,8 @@
           "af": "In een seisoen stuur 'n plaas {y} vragte lemoene na die mark. Elke vrag het {x} kissies. Hoeveel kissies is dit altesaam?"
         },
         {
-          "en": "A water tank holds {x} litres. A town has {y} tanks like this, and all of them are full. How many litres of water is that altogether?",
-          "af": "'n Watertenk hou {x} liter. 'n Dorp het {y} sulke tenks, en almal is vol. Hoeveel liter water is dit altesaam?"
+          "en": "A water tank holds {x} litres. A farm has {y} tanks like this, and all of them are full. How many litres of water is that altogether?",
+          "af": "'n Watertenk hou {x} liter. 'n Plaas het {y} sulke tenks, en almal is vol. Hoeveel liter water is dit altesaam?"
         },
         {
           "en": "A sports club orders {y} soccer balls. Each ball costs R{x}. How many rand is that altogether?",
@@ -824,6 +836,7 @@
     "Story questions are filed under 'Multiplication of at least whole 3-digit by 2-digit numbers' (p.1): the question-template file links 'Solve problems' (G5-T1-05-05) to products to 144 only. Right?",
     "Story questions multiply two numbers of 10 to 100 (the template's limit), not a 3-digit by a 2-digit number: acceptable as Grade 5 problems, or should the story template be extended (review N10)?",
     "Earlier-skill lessons (2-digit multiplication, added 22 December 2026): A break the 2-digit number into tens and ones (like Grade 5 lesson A), B times 10 and then one group less or more. Is A too close to the Grade 5 lesson A for a child who stepped back?",
-    "The step-back lessons for MUL4-2BY1 use pictures close to the target lessons (review N8): the app's lesson pictures offer few other kinds. Is a child who steps back taught a genuinely different way, or should a teacher suggest one?"
+    "The step-back lessons for MUL4-2BY1 use pictures close to the target lessons (review N8): the app's lesson pictures offer few other kinds. Is a child who steps back taught a genuinely different way, or should a teacher suggest one?",
+    "New story questions: a tank can hold any size from 100 to 999 litres and a soccer ball can cost R100 to R999, so an order can be large (up to R98 901). Acceptable, or fewer contexts? Afrikaans reader: 'almal is vol' for tanks?"
   ]
 }
