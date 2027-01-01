@@ -20,7 +20,8 @@ import {
 import { RULES as SKILL } from "@/diagnosis/evidence";
 import { MAX_SKILLS_IN_PLAN } from "@/diagnosis/report";
 import { COMING_DAYS } from "@/exams/centre";
-import { MIX_UP_MIN, SUPPER_QUESTIONS } from "@/exams/help-tonight";
+import { MIX_UP_MIN } from "@/evidence/mix-up-came-back";
+import { SUPPER_QUESTIONS } from "@/exams/help-tonight";
 import { CHECK_LENGTH, MAX_PARENT_CHECKS, TEST_LENGTH } from "@/exams/limits";
 import { CHECK_MIN_NOTICE_DAYS, CHECK_OFFER_UNTIL_DAYS } from "@/exams/practice-test";
 import { RULES as READINESS } from "@/exams/readiness";
@@ -71,7 +72,7 @@ const testListDays = fromText(
   /const twoWeeksAgo = now\.getTime\(\) - (\d+) \* 86_400_000;/,
 );
 const maxPerVisit = fromText("src/learning/engine/sitting-rules.ts", /const MAX_VISITS = (\d+);/);
-const mixUpDays = fromText("src/exams/help-tonight.ts", /const MIX_UP_DAYS = (\d+);/);
+const askedDays = fromText("src/exams/help-tonight.ts", /const ASKED_DAYS = (\d+);/);
 const answersDays = fromText("src/notifications/notify.ts", /const ANSWERS_DAYS = (\d+);/);
 const browserDays = fromText(
   "src/lib/sign-in-limit.ts",
@@ -786,18 +787,26 @@ export const GROUPS: { title: string; intro: string; rows: Row[] }[] = [
         NONE,
       ),
       row(
-        "SUPPER_QUESTIONS, MIX_UP_MIN",
+        "SUPPER_QUESTIONS",
         "src/exams/help-tonight.ts",
-        `${SUPPER_QUESTIONS} questions; mix-up seen ${MIX_UP_MIN} times`,
-        `"Help tonight" for the parent: how many questions, and when a mix-up may be named.`,
+        `${SUPPER_QUESTIONS} questions`,
+        `"Help tonight" for the parent: how many questions.`,
         DEF,
         S47,
       ),
       row(
-        "MIX_UP_DAYS",
+        "MIX_UP_MIN",
+        "src/evidence/mix-up-came-back.ts",
+        `seen ${MIX_UP_MIN} times, in ${WEAK.minSessions} rounds`,
+        `When a mix-up of the child's own may be named, in "Help tonight" and on the topic page.`,
+        DEF,
+        S47,
+      ),
+      row(
+        "ASKED_DAYS",
         "src/exams/help-tonight.ts",
-        days(mixUpDays),
-        `"Help tonight" looks at mix-ups from this long back.`,
+        days(askedDays),
+        `"Help tonight" chooses its questions by the answers from this long back.`,
         DEF,
         NONE,
       ),

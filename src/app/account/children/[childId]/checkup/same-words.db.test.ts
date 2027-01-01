@@ -167,6 +167,48 @@ describe.each(["en", "af"] as const)("the parent's pages (%s)", (language) => {
   }, 240_000);
 });
 
+it("says that the practice starts at an earlier skill only while a step there is still to come", async () => {
+  const day = (n: number) => new Date(now.getTime() - n * 86_400_000);
+  const pages = async (childId: string) => {
+    const said: boolean[] = [];
+    for (const language of ["en", "af"])
+      for (const calm of [true, false]) {
+        state.language = language;
+        switchTo(calm);
+        const html = text(await page(childId));
+        said.push(/The practice starts there|Die oefening begin daar/.test(html));
+      }
+    return said;
+  };
+  const f = await family();
+  const skill = await skillRow(db, "FR6-EQUIV");
+  const { earlier } = await db.diagnosticSkill.findUniqueOrThrow({
+    where: { id: skill.id },
+    select: { earlier: { select: { earlierSkill: { select: { code: true } } } } },
+  });
+  for (const code of ["FR6-EQUIV", ...earlier.map((e) => e.earlierSkill.code)])
+    await checkupAnswers(db, f.childId, code, day(20), { answers: 12, right: 0, days: 5 });
+  const gap = async () => {
+    const child = await db.learnerProfile.findUniqueOrThrow({ where: { id: f.childId } });
+    const d = await topicDiagnosis(db, child, skill.topicId, { allowDraftContent: true });
+    return d!.skills.find((s) => s.id === skill.id)!;
+  };
+  expect((await gap()).earlier!.verdict).toBe("starts_earlier");
+  expect(await pages(f.childId)).toEqual([true, true, true, true]);
+  // Learnt for now: no plan, so nothing starts anywhere, and the same gap still stands.
+  for (const [i, kind] of (["lesson", "guided", "independent", "retest"] as const).entries())
+    await db.practiceSession.create({
+      data: {
+        ...{ learnerProfileId: f.childId, topicId: skill.topicId, skillId: skill.id, kind },
+        ...{ startedAt: day(9 - i), completedAt: day(9 - i) },
+        ...{ questionCount: 5, correctCount: 5 },
+      },
+    });
+  const after = await gap();
+  expect([after.earlier!.verdict, after.loop.phase]).toEqual(["starts_earlier", "learnt"]);
+  expect(await pages(f.childId)).toEqual([false, false, false, false]);
+}, 240_000);
+
 it("another family's child is not found; with the switch off the page is as released", async () => {
   state.language = "en";
   const f = await family();

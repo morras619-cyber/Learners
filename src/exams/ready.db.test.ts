@@ -6,6 +6,7 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { MIX_UP_MIN } from "@/evidence/mix-up-came-back";
 import { createEvent } from "@/lib/calendar";
 import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
@@ -18,7 +19,7 @@ import {
   testResult,
   testView,
 } from "./practice-test";
-import { helpTonight, nationalMistakes, MIX_UP_MIN } from "./help-tonight";
+import { helpTonight, nationalMistakes } from "./help-tonight";
 import { readyForTest, ReadyNotFoundError, upcomingReady } from "./ready";
 
 const db = testDb();
@@ -276,7 +277,11 @@ describe("Help tonight", () => {
       },
     });
     const session = await db.practiceSession.create({
-      data: { learnerProfileId: learnerId, topicId, completedAt: NOW, questionCount: times },
+      data: {
+        ...{ learnerProfileId: learnerId, topicId, completedAt: NOW, questionCount: times },
+        // As the app keeps a round: with its help recorded, or nobody knows whether it was alone.
+        plan: { allowDraft: true },
+      },
     });
     for (let i = 0; i < times; i++) {
       await db.attempt.create({
@@ -286,7 +291,8 @@ describe("Help tonight", () => {
           objectiveId: q.objectiveId,
           questionId: q.id,
           questionIndex: i,
-          shown: {},
+          // Another question each time: the same one again is no second sighting.
+          shown: { prompt: `Question ${session.id}-${i}` },
           answerGiven: "b",
           isCorrect: false,
           misconceptionCode: code,
@@ -324,7 +330,8 @@ describe("Help tonight", () => {
     // The question answered wrongly comes first at supper.
     expect(h.questions).toHaveLength(2);
 
-    await mixUps(child.id, topic.id, "TENSE_MIXED", MIX_UP_MIN);
+    // A second time, in another round: now it came back.
+    await mixUps(child.id, topic.id, "TENSE_MIXED", MIX_UP_MIN - 1);
     h = await help();
     expect(h.watchOut?.kind).toBe("own");
     void parentId;
@@ -337,7 +344,8 @@ describe("Help tonight", () => {
       select: { objective: { select: { topic: true } } },
     });
     const topic = q.objective.topic;
-    await mixUps(child.id, topic.id, "LS_SEXISM_FAIR", 4);
+    // Often enough and in two rounds, so that only the label itself keeps it out.
+    for (let round = 0; round < 2; round++) await mixUps(child.id, topic.id, "LS_SEXISM_FAIR", 2);
     const h = await helpTonight(db, child, topic, "LS", opts);
     expect(h.watchOut?.kind).not.toBe("own");
   });

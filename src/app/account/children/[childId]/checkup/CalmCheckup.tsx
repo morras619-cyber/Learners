@@ -54,6 +54,24 @@ export function skillGroup(
   return topic && mine !== "unknown" ? CAREFUL.find((g) => g === mine || g === topic.group)! : mine;
 }
 
+/** "The practice starts there" is said only while a step of the plan still does (both layouts). */
+export function practiceStartsEarlier(
+  s: Pick<ReportSkill, "id" | "childName">,
+  plans: readonly Pick<
+    TopicDiagnosis["plans"][number],
+    "skillId" | "steps" | "earlierSkillIds" | "stepBackFor"
+  >[],
+): boolean {
+  return plans.some(
+    (x) =>
+      x.stepBackFor?.childName === s.childName ||
+      (x.skillId === s.id &&
+        x.earlierSkillIds.length > 0 &&
+        // Only "practise with hints" opens with questions on the earlier skill.
+        x.steps.some((step) => step.kind === "guided" && step.status !== "done")),
+  );
+}
+
 function Topic({
   d,
   p,
@@ -228,6 +246,7 @@ function Topic({
                 {s.change &&
                   ` ${t.change(t.changeWord[s.change.word], s.change.before, s.change.after)}`}
                 {s.earlier?.verdict === "starts_earlier" &&
+                  practiceStartsEarlier(s, plans) &&
                   ` ${t.startsEarlier(n, s.earlier.names)}`}
                 {s.earlier?.verdict === "earlier_fine" &&
                   ` ${t.earlierFine(s.earlier.names, p.child.grade)}`}

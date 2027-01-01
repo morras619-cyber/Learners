@@ -4,9 +4,10 @@
  * - Ask at supper: two questions from the app's own question bank for that topic, with the
  *   answer. Questions the child got wrong recently come first, then questions not seen yet,
  *   then any; maths sums come from the templates (the code works out the answer).
- * - Watch out for: the child's own most common mix-up on the topic (only when it happened at
- *   least twice: one answer never describes a child), else a national pattern from the ANA
- *   reports (data/exams/national-mistakes.json) that this topic's questions can show, else nothing.
+ * - Watch out for: the child's own most common mix-up on the topic (only when it came back, by the
+ *   same rule as the parent's topic page: one answer never describes a child), else a national
+ *   pattern from the ANA reports (data/exams/national-mistakes.json) that this topic's questions
+ *   can show, else nothing.
  *
  * Nothing new is invented and nothing is stored. Parent functions only reach the parent's own
  * children (readyForTest checks that).
@@ -15,7 +16,9 @@ import "@/practice/fair-draw";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
 import type { Db } from "@/db/client";
+import { evidenceOf } from "@/evidence/child";
 import { usable } from "@/evidence/corrections";
+import { mixUpsSaid } from "@/evidence/mix-up-came-back";
 import { messagesFor } from "@/i18n";
 import { toLanguage, type Language } from "@/i18n/languages";
 import { addDays, todayInSA } from "@/lib/calendar";
@@ -31,10 +34,8 @@ import {
 import type { StoredContent } from "@/questions/import";
 import type { ReadyCard } from "./ready";
 
-/** Mix-ups from the last this-many days count. */
-const MIX_UP_DAYS = 60;
-/** A mix-up is mentioned only after the child made it this many times. */
-export const MIX_UP_MIN = 2;
+/** Questions from the last this-many days count as "wrong recently" and "seen". */
+const ASKED_DAYS = 60;
 export const SUPPER_QUESTIONS = 2;
 
 const NationalFile = z.object({
@@ -118,7 +119,7 @@ export async function helpTonight(
   // The same questions all evening; different ones tomorrow.
   const rng = opts.rng ?? seededRng(hash(`${learner.id}:${topic.id}:${today}`));
   const pool = await questionsForTopics(db, learner, [topic.id], opts.allowDraftContent);
-  const since = new Date(`${addDays(today, -MIX_UP_DAYS)}T00:00:00+02:00`);
+  const since = new Date(`${addDays(today, -ASKED_DAYS)}T00:00:00+02:00`);
   const attempts = await db.attempt.findMany({
     where: {
       learnerProfileId: learner.id,
@@ -131,7 +132,6 @@ export async function helpTonight(
       diagnosticItem: { select: { generatorKey: true } },
       shown: true,
       isCorrect: true,
-      misconceptionCode: true,
       answeredAt: true,
       question: { select: { authoredKey: true } },
       skill: { select: { code: true } },
@@ -158,27 +158,12 @@ export async function helpTonight(
     if (v) questions.push(supperQuestion(v));
   }
 
-  // Watch out for: the child's own mix-up (at least MIX_UP_MIN times), else a national pattern.
-  const counts = new Map<string, number>();
-  for (const a of attempts) {
-    // Not where the question, or only the mix-up it named, was wrong (src/evidence/corrections.ts).
-    if (a.misconceptionCode && usable(a, a.question, a.skill?.code).mixUp)
-      counts.set(a.misconceptionCode, (counts.get(a.misconceptionCode) ?? 0) + 1);
-  }
-  const mixUpText = (code: string) => {
-    for (const q of pool) {
-      const t = (q.content as { mixUpText?: Record<string, { en: string; af: string }> } | null)
-        ?.mixUpText?.[code];
-      if (t) return t[language];
-    }
-    return null;
-  };
+  // Watch out for: the child's own mix-up, said only where the parent's topic page says it too, by
+  // the one rule for both (src/evidence/mix-up-came-back.ts); else a national pattern.
+  const evidence = await evidenceOf(db, learner.id, [topic.id]);
+  const back = (await mixUpsSaid(db, learner.id, evidence, [topic.id], language)).get(topic.id)!;
   let watchOut: HelpTonight["watchOut"] = null;
-  const own = [...counts]
-    .filter(([, n]) => n >= MIX_UP_MIN)
-    .sort((a, b) => b[1] - a[1])
-    .map(([code]) => mixUpText(code))
-    .find((t): t is string => !!t);
+  const own = back.sort((a, b) => b.times - a.times)[0]?.text;
   if (own) watchOut = { kind: "own", text: own };
   else {
     const n = nationalMistakes();

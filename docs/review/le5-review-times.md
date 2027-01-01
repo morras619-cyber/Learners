@@ -8,7 +8,7 @@ Made by `scripts/review/le5-review-times.ts` from the app's own code; do not edi
 
 - **Used now** says if children meet the number with the normal settings.
 - **Approved by** gives the decision number (FD) if there is one, or the plan the founder approved. "No recorded approval" means that no record was found that names this number. It does not mean that the number is wrong.
-- There are 94 lines. 42 of them have no recorded approval.
+- There are 95 lines. 42 of them have no recorded approval.
 - No teacher has approved any of these numbers yet.
 
 ## 1. Memory checks: does the child still know it later?
@@ -128,8 +128,9 @@ Made by `scripts/review/le5-review-times.ts` from the app's own code; do not edi
 | The parent's home page shows a card for tests this near. | **14 days** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `CARD_DAYS` | `src/exams/ready.ts` |
 | The Exam Centre lists tests this far ahead. | **28 days** | Only with `INTELLIGENT_HOME` | No recorded approval | `COMING_DAYS` | `src/exams/centre.ts` |
 | The phone app lists tests this far ahead. | **56 days** | Yes | No recorded approval | `TESTS_AHEAD_DAYS` | `src/lib/mobile-tests.ts` |
-| "Help tonight" for the parent: how many questions, and when a mix-up may be named. | **2 questions; mix-up seen 2 times** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `SUPPER_QUESTIONS, MIX_UP_MIN` | `src/exams/help-tonight.ts` |
-| "Help tonight" looks at mix-ups from this long back. | **60 days** | Yes | No recorded approval | `MIX_UP_DAYS` | `src/exams/help-tonight.ts` |
+| "Help tonight" for the parent: how many questions. | **2 questions** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `SUPPER_QUESTIONS` | `src/exams/help-tonight.ts` |
+| When a mix-up of the child's own may be named, in "Help tonight" and on the topic page. | **seen 2 times, in 2 rounds** | Yes | Founder approved the Stage 47 plan, 8 December 2026; no decision number; teacher still to review | `MIX_UP_MIN` | `src/evidence/mix-up-came-back.ts` |
+| "Help tonight" chooses its questions by the answers from this long back. | **60 days** | Yes | No recorded approval | `ASKED_DAYS` | `src/exams/help-tonight.ts` |
 <!-- prettier-ignore-end -->
 
 ## 7. Calendar, reminders and phone messages
