@@ -129,6 +129,9 @@ export const SECOND_WAYS_EN: Record<string, WordStep[]> = {
       "Other joining words lead to other things.",
       "Take the red one or ... → another thing to choose",
       "Stay in bed until ... → when the staying ends",
+    ),
+    tell(
+      "And these lead somewhere else again.",
       "Phone me when ... → the moment to do it",
       "I save money so that ... → what I hope to reach",
       "He went swimming although ... → what could have stopped him",

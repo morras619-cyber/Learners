@@ -1816,7 +1816,14 @@
         "prompt": "Thabo looked in the kraal. Which dictionary meaning of 'kraal' fits the story?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q9",
+        "format": "choose_one",
+        "prompt": "What colour was the goat that Thabo looked for?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G4-CORE-T1-STORY-EN",
@@ -1903,7 +1910,14 @@
         "prompt": "Why did Emma put her shoes on a high shelf?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q10",
+        "format": "choose_one",
+        "prompt": "Why did Mama tell Emma to hurry?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G4-CORE-T1-BUS-EN",
@@ -2020,7 +2034,14 @@
         "prompt": "Why did Grandmother call Lucy her 'little helper'?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G4-T4-02-01-Q9",
+        "format": "choose_one",
+        "prompt": "What did Lucy put the clothes in?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G5-CORE-T1-NOVELLA-EN",
@@ -2078,7 +2099,14 @@
         "prompt": "Which word best describes Sophie?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q9",
+        "format": "choose_one",
+        "prompt": "Why did Sophie make the small cards?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G5-CORE-T3-LEGEND-EN",
@@ -2170,7 +2198,14 @@
         "prompt": "How did Aunt Nomvula feel when Sipho arrived?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G5-T1-02-02-Q9",
+        "format": "choose_one",
+        "prompt": "Who was waiting at the gate with a wide smile?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G5-CORE-T1-KITE-EN",
@@ -2209,7 +2244,14 @@
         "prompt": "True or false: After the kite tore, Chloe did not want to make another kite."
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G5-T1-02-03-Q10",
+        "format": "choose_one",
+        "prompt": "Why did Oliver start to cry?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G5-CORE-T3-HADEDA-EN",
@@ -2328,6 +2370,12 @@
         "format": "written",
         "prompt": "How does Emily feel at the end of the extract? Which words show this?",
         "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-02-Q9",
+        "format": "choose_one",
+        "prompt": "Why did Emily's mother tell her to stay on the road?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },
@@ -2364,6 +2412,12 @@
         "format": "written",
         "prompt": "Lwazi did not take the R100. What does this tell you about him?",
         "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q9",
+        "format": "true_false",
+        "prompt": "True or false: Lwazi took the R100 from the girl's mother.",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },
@@ -2569,7 +2623,14 @@
         "prompt": "Chloe looks up 'mane' in a dictionary. Which meaning fits the story?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G6-T1-02-04-Q10",
+        "format": "choose_one",
+        "prompt": "Why did Kagiso sit alone at break?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G6-CORE-T2-STORY-RAIN-EN",
@@ -2864,6 +2925,12 @@
         "format": "written",
         "prompt": "Emily came second, but she “felt like a champion”. Explain why.",
         "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q9",
+        "format": "choose_one",
+        "prompt": "Why did Emily want to stop running?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },
@@ -3055,7 +3122,14 @@
         "prompt": "You are writing a summary of the story. Choose ALL the sentences that give main ideas, not small details."
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G7-T1-02-04-Q9",
+        "format": "choose_one",
+        "prompt": "Which of these sentences is an opinion?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G7-CORE-T2-NOVEL-SPAZA-EN",
@@ -3084,7 +3158,20 @@
         "prompt": "Which words show Gogo's sadness most strongly?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q10",
+        "format": "choose_one",
+        "prompt": "Why did Lwazi paint the new sign?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      },
+      {
+        "id": "ENGFAL-G7-T2-02-03-Q11",
+        "format": "choose_one",
+        "prompt": "Why did the neighbours start to come back to Gogo?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGFAL-G7-CORE-T3-FOLK-CHAMELEON-EN",

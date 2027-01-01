@@ -32,6 +32,12 @@
         "format": "choose_one",
         "prompt": "In a play, what do the words in brackets, like (calmly), tell you?",
         "reason": "Existing pilot hold"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q9",
+        "format": "choose_one",
+        "prompt": "Why does Arjun's mother joke that Rex wants to go to school?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },
@@ -96,7 +102,14 @@
         "prompt": "'Her face softening' tells us that Mrs Botha..."
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGHL-G5-T2-02-03-Q9",
+        "format": "choose_one",
+        "prompt": "Why does Sipho want to run away?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGHL-G5-CORE-T2-LUNCHBOX-EN",
@@ -135,6 +148,12 @@
         "format": "choose_one",
         "prompt": "What does the stage direction 'Rain drums against the windows' tell us about the setting?",
         "reason": "Existing pilot hold"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q10",
+        "format": "choose_one",
+        "prompt": "Why does Riyaad point at the doorway?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
       }
     ]
   },

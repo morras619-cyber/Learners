@@ -730,9 +730,11 @@ describe("One App content compatibility (one commit: what the phone bundles = wh
       const superseded = Object.fromEntries(
         lsFiles.flatMap((f) => (f.superseded || []).map((s) => [s.id, s.by])),
       );
-      expect(superseded).toEqual(
-        Object.fromEntries(Object.entries(LS_CORRECTIONS).map(([id, c]) => [id, c.by])),
-      );
+      expect(superseded).toEqual({
+        ...Object.fromEntries(Object.entries(LS_CORRECTIONS).map(([id, c]) => [id, c.by])),
+        // Not a safety correction: a question with four right answers, replaced (FD-0129).
+        "LS-G2-T1-01-01-Q2": "LS-G2-T1-01-01-Q2v2",
+      });
       for (const [id, c] of Object.entries(LS_CORRECTIONS)) {
         expect(lsBank.has(id), id + " must not be a question again").toBe(false);
         const q = lsBank.get(c.by);

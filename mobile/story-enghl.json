@@ -1754,7 +1754,14 @@
         "prompt": "Put the events of the story in order."
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGHL-G4-T1-02-03-Q9",
+        "format": "choose_one",
+        "prompt": "Why did Zanele hold the string tightly?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGHL-G4-CORE-T3-TORTOISE-EN",
@@ -1866,7 +1873,14 @@
         "prompt": "The extract is called 'Chapter 2'. What does that tell you about the text?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGHL-G5-T1-02-02-Q9",
+        "format": "choose_one",
+        "prompt": "Lesedi 'struggled' to keep up with Tumelo. What does 'struggled' mean here?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGHL-G5-CORE-T1-STORY-EN",
@@ -1997,7 +2011,14 @@
         "prompt": "Why does Naledi bring sticks and string at the end of the story?"
       }
     ],
-    "held": []
+    "held": [
+      {
+        "id": "ENGHL-G5-T1-02-03-Q9",
+        "format": "choose_one",
+        "prompt": "What does 'drifted' mean in the story about Kagiso's kite?",
+        "reason": "FD-0129: added after the presentation review; existing renderer until its own visual review"
+      }
+    ]
   },
   {
     "passageId": "ENGHL-G5-CORE-T3-SUNBIRD-EN",
