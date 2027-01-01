@@ -1,0 +1,277 @@
+{
+  "note": "UEI3, pilot B (docs/specs/uei2-uei3-specification.md, section 5). A proposal for SIMULATION ONLY: made-up children, never the app. Written by Claude from the question files; no teacher and no first-language reader has reviewed it. It lives outside data/ on purpose, so the importer cannot reach it.",
+  "skill": {
+    "skill": "AF-FAL3-PLURAL",
+    "version": 1,
+    "status": "draft",
+    "subject": "AFRFAL",
+    "objectives": {
+      "AFRFAL-G3-T1-07-03": [
+        "AFRFAL-G3-T1-07-03-Q1",
+        "AFRFAL-G3-T1-07-03-Q2",
+        "AFRFAL-G3-T1-07-03-Q3",
+        "AFRFAL-G3-T1-07-03-Q4",
+        "AFRFAL-G3-T1-07-03-Q5",
+        "AFRFAL-G3-T1-07-03-Q6",
+        "AFRFAL-G3-T1-07-03-Q7",
+        "AFRFAL-G3-T1-07-03-Q8"
+      ],
+      "AFRFAL-G3-T3-04-08": [
+        "AFRFAL-G3-T3-04-08-Q1",
+        "AFRFAL-G3-T3-04-08-Q2",
+        "AFRFAL-G3-T3-04-08-Q3",
+        "AFRFAL-G3-T3-04-08-Q4",
+        "AFRFAL-G3-T3-04-08-Q5",
+        "AFRFAL-G3-T3-04-08-Q6",
+        "AFRFAL-G3-T3-04-08-Q7",
+        "AFRFAL-G3-T3-04-08-Q8"
+      ],
+      "AFRFAL-G3-T3-04-09": [
+        "AFRFAL-G3-T3-04-09-Q1",
+        "AFRFAL-G3-T3-04-09-Q2",
+        "AFRFAL-G3-T3-04-09-Q5",
+        "AFRFAL-G3-T3-04-09-Q6",
+        "AFRFAL-G3-T3-04-09-Q7",
+        "AFRFAL-G3-T3-04-09-Q8"
+      ]
+    }
+  },
+  "leftOut": {
+    "AFRFAL-G3-T3-04-09-Q3": "one of the wrong options can read as an unsuitable word",
+    "AFRFAL-G3-T3-04-09-Q4": "glas, glase: an exception to the rule, so it says nothing about the rule"
+  },
+  "maySay": {
+    "still_hard": "plural spelling is still hard, the reason is not known",
+    "not_known": "not known yet"
+  },
+  "teaching": [
+    {
+      "id": "hear-long-or-short",
+      "lesson": "plural-af",
+      "file": "src/practice/words/lessons-af.ts"
+    },
+    {
+      "id": "compare-with-a-known-word",
+      "lesson": "plural-af",
+      "file": "src/practice/words/lessons-second-af.ts"
+    }
+  ],
+  "mixUps": [
+    {
+      "contract": 1,
+      "id": "keeps-both-vowels",
+      "version": 1,
+      "skill": "AF-FAL3-PLURAL",
+      "statement": "Writes both vowels of a long sound: boot, boote.",
+      "source": "docs/review/uei1/audits/afrikaans.md, pilot A: written for the wrong options, not validated; no outside evidence says how common it is",
+      "status": "hypothesis",
+      "shownBy": [
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q1",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q2",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q5",
+          "answer": "a"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q8",
+          "answer": "a"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q8",
+          "answer": "d"
+        }
+      ],
+      "mustBeToldApartFrom": ["a slip", "guessing", "not knowing the word"],
+      "separatingQuestions": ["AFRFAL-G3-T1-07-03-Q2", "AFRFAL-G3-T1-07-03-Q5"],
+      "neverAbout": [],
+      "words": null,
+      "teaching": ["plural-af: hear long or short", "plural-af: compare with a known word"],
+      "reviewer": null
+    },
+    {
+      "contract": 1,
+      "id": "never-doubles",
+      "version": 1,
+      "skill": "AF-FAL3-PLURAL",
+      "statement": "Does not double the consonant after a short sound: pot, pote.",
+      "source": "docs/review/uei1/audits/afrikaans.md, pilot A: written for the wrong options, not validated; no outside evidence says how common it is",
+      "status": "hypothesis",
+      "shownBy": [
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q3",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q4",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q1",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q2",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q3",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q4",
+          "answer": "a"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q5",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q6",
+          "answer": "a"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q8",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q8",
+          "answer": "d"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-09-Q1",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-09-Q2",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-09-Q5",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-09-Q6",
+          "answer": "a"
+        }
+      ],
+      "mustBeToldApartFrom": ["a slip", "guessing", "not knowing the word"],
+      "separatingQuestions": [
+        "AFRFAL-G3-T1-07-03-Q4",
+        "AFRFAL-G3-T3-04-08-Q4",
+        "AFRFAL-G3-T3-04-08-Q5",
+        "AFRFAL-G3-T3-04-09-Q1"
+      ],
+      "neverAbout": [],
+      "words": null,
+      "teaching": ["plural-af: hear long or short", "plural-af: compare with a known word"],
+      "reviewer": null
+    },
+    {
+      "contract": 1,
+      "id": "always-doubles",
+      "version": 1,
+      "skill": "AF-FAL3-PLURAL",
+      "statement": "Doubles the consonant also after a long sound: maan, manne. Right on every question of the two Term 3 objectives.",
+      "source": "docs/review/uei1/audits/afrikaans.md, pilot A: written for the wrong options, not validated; no outside evidence says how common it is",
+      "status": "hypothesis",
+      "shownBy": [
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q2",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q5",
+          "answer": "c"
+        }
+      ],
+      "mustBeToldApartFrom": [
+        "a slip",
+        "guessing",
+        "not knowing the word",
+        "hearing the long sound as short"
+      ],
+      "separatingQuestions": ["AFRFAL-G3-T1-07-03-Q2", "AFRFAL-G3-T1-07-03-Q5"],
+      "neverAbout": [],
+      "words": null,
+      "teaching": ["plural-af: hear long or short", "plural-af: compare with a known word"],
+      "reviewer": null
+    },
+    {
+      "contract": 1,
+      "id": "adds-s",
+      "version": 1,
+      "skill": "AF-FAL3-PLURAL",
+      "statement": "Adds -s where -e is needed: pop, pops.",
+      "source": "docs/review/uei1/audits/afrikaans.md, pilot A: written for the wrong options, not validated; no outside evidence says how common it is",
+      "status": "hypothesis",
+      "shownBy": [
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q1",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q3",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T1-07-03-Q4",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q1",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q2",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q3",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q4",
+          "answer": "b"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-08-Q5",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-09-Q1",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-09-Q2",
+          "answer": "c"
+        },
+        {
+          "question": "AFRFAL-G3-T3-04-09-Q5",
+          "answer": "c"
+        }
+      ],
+      "mustBeToldApartFrom": [
+        "a slip",
+        "guessing",
+        "not knowing the word",
+        "the same ending in English"
+      ],
+      "separatingQuestions": [
+        "AFRFAL-G3-T1-07-03-Q4",
+        "AFRFAL-G3-T3-04-08-Q4",
+        "AFRFAL-G3-T3-04-08-Q5",
+        "AFRFAL-G3-T3-04-09-Q1"
+      ],
+      "neverAbout": [],
+      "words": null,
+      "teaching": ["plural-af: hear long or short", "plural-af: compare with a known word"],
+      "reviewer": null
+    }
+  ]
+}

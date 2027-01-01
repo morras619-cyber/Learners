@@ -130,6 +130,14 @@ const keyOf = (
   const kind = typeof x.generatorKey === "string" ? x.generatorKey : form;
   return skillCode && kind ? `${skillCode}/${kind}` : (authoredKey ?? null);
 };
+/** The authored id of a hand-written question: as kept with the answer, else as in the bank. */
+export const questionOf = (
+  shown: unknown,
+  question: { authoredKey: string | null } | null | undefined,
+) => {
+  const { authoredKey } = (shown ?? {}) as { authoredKey?: unknown };
+  return typeof authoredKey === "string" ? authoredKey : (question?.authoredKey ?? null);
+};
 /** Can we tell which question it was? The names kept with the answer and in the bank must agree. */
 const identified = (
   a: { questionId: string | null; shown: unknown; diagnosticItemId?: string | null },

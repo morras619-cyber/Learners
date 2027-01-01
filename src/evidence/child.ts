@@ -22,15 +22,21 @@ import {
   afterABreak,
   classifyEvidence,
   isOwn,
+  mayCountFor,
   type AnswerFact,
   type EvidenceClass,
   type Teaching,
 } from "./classes";
-import { usable } from "./corrections";
+import { questionOf, usable } from "./corrections";
+import { doubted } from "./doubted-questions";
 
 export type EvidenceAnswer = AnswerFact & {
   kind: "practice" | "skill" | "journey" | "test";
   topicId: string;
+  /** The subject it was asked in. A home language and the same language as a second one are two. */
+  subject: string;
+  /** The question's authored id, where it has one. */
+  question: string | null;
   skillCode: string | null;
   how: EvidenceClass;
   /** No hint and no example before this first answer (a question met before may still be). */
@@ -53,6 +59,11 @@ export type EvidenceAnswer = AnswerFact & {
   level: number | null;
   /** Later tries at the same question, after help: answers, but not one more question. */
   tries: { at: Date; correct: boolean }[];
+  /** A question the child was shown before, in practice or a test (in check-ups: see `how`). */
+  seenBefore: boolean;
+  /** For the contract (classes.ts, mayCountFor). */
+  laterCheck: boolean;
+  reasonOut: boolean;
 };
 export const testAnswerId = (testId: string, index: number) => `${testId}:${index}`;
 
@@ -132,6 +143,7 @@ export async function evidenceOf(
   const mine = { learnerProfileId: learnerId };
   const inTopics = only && { topicId: { in: [...only] } };
   const answeredAt = until && { lte: until };
+  const inSubject = { select: { subject: { select: { code: true } } } } as const;
   const [attempts, tests, rounds, sessions] = await Promise.all([
     db.attempt.findMany({
       where: {
@@ -154,10 +166,11 @@ export async function evidenceOf(
         answeredAt: true,
         objectiveId: true,
         skillId: true,
+        laterRecheck: true,
         category: true,
         diagnosticItemId: true,
         diagnosticItem: { select: { generatorKey: true } },
-        objective: { select: { topicId: true } },
+        objective: { select: { topicId: true, topic: inSubject } },
         skill: { select: { topicId: true, code: true } },
         practiceSession: { select: { kind: true, startedAt: true } },
         helpTries: {
@@ -181,6 +194,7 @@ export async function evidenceOf(
         questionIndex: true,
         questionId: true,
         topicId: true,
+        topic: inSubject,
         shown: true,
         isCorrect: true,
         misconceptionCode: true,
@@ -312,6 +326,11 @@ export async function evidenceOf(
         a.practiceSession.kind === "practice"
           ? a.objective.topicId
           : (a.skill?.topicId ?? a.objective.topicId),
+      subject: a.objective.topic.subject.code,
+      question: questionOf(a.shown, a.question),
+      seenBefore: familiar.has(a.id),
+      laterCheck: a.laterRecheck,
+      reasonOut: !usableIn(a).mixUp || doubted(questionOf(a.shown, a.question)),
       skillCode: a.skill?.code ?? null,
       tries: a.helpTries
         .filter(
@@ -357,6 +376,11 @@ export async function evidenceOf(
               ? ("own" as const)
               : ("not_known" as const),
         topicId: t.topicId,
+        subject: t.topic.subject.code,
+        question: questionOf(t.shown, question),
+        seenBefore: familiar.has(id),
+        laterCheck: false,
+        reasonOut: !may.mixUp || doubted(questionOf(t.shown, question)),
         skillCode: null,
         tries: [],
         kind: "test" as const,
@@ -688,7 +712,7 @@ export async function progressFromOwnWork(
   return rows.map((r) => {
     const done = all.filter((a) => a.kind === "practice" && a.objectiveId === r.objectiveId);
     const mine = done.filter((a) => !a.withdrawn);
-    const own = mine.filter((a) => isOwn(a.how));
+    const own = mine.filter((a) => mayCountFor(a).alone === "yes");
     // What was stored counted the marks of questions with a mistake. The same rule, asked again
     // without them: a wrong key must not leave a child "weak", nor "strong".
     const again = mine.length < done.length ? masteryOf(mine.filter((a) => a.unaided)) : null;
