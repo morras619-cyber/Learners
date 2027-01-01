@@ -1481,6 +1481,71 @@
       }
     },
     {
+      "id": "AFRHL-G4-T1-04-01-Q9",
+      "objective": "AFRHL-G4-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Die klas beplan Vrydag se markdag. Watter sin is in die toekomende tyd?",
+        "options": {
+          "a": "Ons sal pannekoek verkoop.",
+          "b": "Ons het pannekoek verkoop.",
+          "c": "Ons verkoop gereeld pannekoek.",
+          "d": "Ons sal verkoop pannekoek."
+        },
+        "hint": "Die markdag moet nog kom. Soek 'sal' en kyk waar die ander werkwoord staan.",
+        "why": "'Sal' wys dat dit nog moet gebeur, en 'verkoop' staan aan die einde."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-01-Q10",
+      "objective": "AFRHL-G4-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die skilpad byt aan 'n blaar.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Die skilpad sal aan 'n blaar byt.",
+          "b": "Die skilpad byt nou weer aan 'n blaar.",
+          "c": "Die skilpad het aan 'n blaar gebyt.",
+          "d": "Die skilpad het aan 'n blaar byt."
+        },
+        "hint": "Die verlede tyd het hier twee dele nodig. Is albei daar?",
+        "why": "'Het' en 'gebyt' wys saam dat dit verby is."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-01-Q11",
+      "objective": "AFRHL-G4-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin in Zinhle se storie is in die verlede tyd?",
+        "options": {
+          "a": "Die maan skyn oor die dam.",
+          "b": "Die paddas het hard gekwaak.",
+          "c": "'n Uil sal vannag in die boom roep.",
+          "d": "Iets roer tussen die riete."
+        },
+        "hint": "Vra by elke sin: gebeur dit nou, later, of is dit verby?",
+        "why": "'Het' en 'gekwaak' wys dat dit verby is. Die ander sinne vertel van nou of van later."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G4-T1-04-02-Q1",
       "objective": "AFRHL-G4-T1-04-02",
       "format": "word_bank",
@@ -1652,6 +1717,49 @@
         "a": "GENDER_FORM_MIXED",
         "b": "PLURAL_DIMINUTIVE_MIXED",
         "c": "GENDER_FORM_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-02-Q9",
+      "objective": "AFRHL-G4-T1-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die tuinier snoei die rose.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Die tuinier gesnoei die rose.",
+          "b": "Die tuinier het gesnoei die rose.",
+          "c": "Die tuinier sal die rose snoei.",
+          "d": "Die tuinier het die rose gesnoei."
+        },
+        "hint": "Soek die helper 'het'. Kyk dan waar die ander werkwoord staan.",
+        "why": "'Het' staan tweede en 'gesnoei' staan aan die einde."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "WORD_ORDER",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-02-Q10",
+      "objective": "AFRHL-G4-T1-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Eers het Riaan die deeg geknie.' Watter sin vertel in die verlede tyd verder?",
+        "options": {
+          "a": "Daarna het hy koekies gevorm.",
+          "b": "Nou vorm hy klein koekies.",
+          "c": "Netnou sal hy koekies vorm.",
+          "d": "Daarna hy het koekies gevorm."
+        },
+        "hint": "Die eerste sin is verby. Watter sin is ook verby, met die woorde in die regte volgorde?",
+        "why": "'Het' en 'gevorm' wys dat dit verby is. Ná 'daarna' kom eers 'het' en dan 'hy'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "WORD_ORDER"
       }
     },
     {
@@ -1989,6 +2097,49 @@
         "b": "INFLECTION_MIXED",
         "c": "INFLECTION_MIXED",
         "d": "DEGREE_INTENSIVE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-04-Q9",
+      "objective": "AFRHL-G4-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die uitstappie is in die verlede tyd?",
+        "options": {
+          "a": "Die gids het 'n groot sambreel.",
+          "b": "Almal sal na die diere kyk.",
+          "c": "Die gids wag vir ons by die groot hek.",
+          "d": "Ons bus het langs die pad gestop."
+        },
+        "hint": "'Het' alleen is nie genoeg nie. Soek ook die tweede deel.",
+        "why": "'Het' en 'gestop' hoort saam: dit is verby. In 'het 'n groot sambreel' beteken 'het' dat hy dit nou by hom het."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T1-04-04-Q10",
+      "objective": "AFRHL-G4-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Oupa sal die hemp stryk.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Oupa stryk die hemp.",
+          "b": "Oupa het die hemp gestryk.",
+          "c": "Oupa het die hemp stryk.",
+          "d": "Oupa sal die hemp gestryk."
+        },
+        "hint": "Verander die helper. Verander dan ook die werkwoord aan die einde.",
+        "why": "'Sal' word 'het', en 'stryk' word 'gestryk'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
       }
     },
     {
@@ -4281,6 +4432,72 @@
       }
     },
     {
+      "id": "AFRHL-G4-T3-04-01-Q9",
+      "objective": "AFRHL-G4-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die rivier vloei vinnig.",
+        "options": {
+          "a": "Die rivier vloei nie vinnig.",
+          "b": "Die rivier nie vloei vinnig nie.",
+          "c": "Die rivier vloei nie vinnig nie.",
+          "d": "Die rivier vloei vinnig nie."
+        },
+        "hint": "Tel die 'nie's. Kyk dan of die eerste een ná die werkwoord staan.",
+        "why": "Die eerste 'nie' staan ná 'vloei'. Die tweede 'nie' sluit die sin."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE",
+        "b": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-01-Q10",
+      "objective": "AFRHL-G4-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die vragmotor kan oor die brug ry.",
+        "options": {
+          "a": "Die vragmotor kan nie oor die brug ry nie.",
+          "b": "Die vragmotor kan oor die brug ry nie.",
+          "c": "Die vragmotor nie kan oor die brug ry nie.",
+          "d": "Die vragmotor kan nie oor die brug ry."
+        },
+        "hint": "Hier is twee werkwoorde: 'kan' en 'ry'. Ná watter een kom die eerste 'nie'?",
+        "why": "Die eerste 'nie' kom ná 'kan'. Die tweede 'nie' kom heel laaste, ná 'ry'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-01-Q11",
+      "objective": "AFRHL-G4-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Tannie Wilma dra altyd 'n hoed.",
+        "options": {
+          "a": "Tannie Wilma dra nooit 'n hoed.",
+          "b": "Tannie Wilma dra altyd 'n hoed nie.",
+          "c": "Tannie Wilma nooit dra 'n hoed nie.",
+          "d": "Tannie Wilma dra nooit 'n hoed nie."
+        },
+        "hint": "'Altyd' het 'n eie nee-woord. Wat moet nog aan die einde kom?",
+        "why": "'Altyd' word 'nooit', en een 'nie' sluit die sin."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "NEGATION_ONE_NIE",
+        "b": "NEGATION_ONE_NIE",
+        "c": "WORD_ORDER"
+      }
+    },
+    {
       "id": "AFRHL-G4-T3-04-02-Q1",
       "objective": "AFRHL-G4-T3-04-02",
       "format": "choose_one",
@@ -4452,6 +4669,71 @@
         "a": "NEGATION_ONE_NIE",
         "b": "WORD_ORDER",
         "c": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-02-Q9",
+      "objective": "AFRHL-G4-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die baba slaap.",
+        "options": {
+          "a": "Die baba nie slaap nie.",
+          "b": "Die baba slaap nie.",
+          "c": "Die baba slaap nie nie.",
+          "d": "Die baba nie slaap."
+        },
+        "hint": "Kom daar nog iets ná die eerste 'nie'? Dink of jy dan 'n tweede een nodig het.",
+        "why": "Ná 'slaap nie' kom niks meer nie. Dan is een 'nie' genoeg."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "d": "WORD_ORDER"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-02-Q10",
+      "objective": "AFRHL-G4-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Iemand woon in die ou huis.",
+        "options": {
+          "a": "Niemand woon in die ou huis nie.",
+          "b": "Niemand woon in die ou huis.",
+          "c": "Niemand in die ou huis woon nie.",
+          "d": "Iemand woon in die ou huis nie."
+        },
+        "hint": "Die nee-woord van 'iemand' begin met die letter n. Sluit dan die sin.",
+        "why": "'Iemand' word 'niemand', 'woon' bly tweede, en 'nie' sluit die sin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NEGATION_ONE_NIE",
+        "c": "WORD_ORDER",
+        "d": "NEGATION_ONE_NIE"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-02-Q11",
+      "objective": "AFRHL-G4-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Maak die sin ontkennend: Die koerier het die pakkie gebring.",
+        "options": {
+          "a": "Die koerier nie het die pakkie gebring nie.",
+          "b": "Die koerier het nie die pakkie gebring.",
+          "c": "Die koerier het nie die pakkie gebring nie.",
+          "d": "Die koerier het die pakkie gebring nie."
+        },
+        "hint": "Die eerste 'nie' kom iewers ná 'het'. Wat staan dan heel laaste?",
+        "why": "Die eerste 'nie' staan ná 'het', en die tweede staan ná 'gebring'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "NEGATION_ONE_NIE",
+        "d": "NEGATION_ONE_NIE"
       }
     },
     {

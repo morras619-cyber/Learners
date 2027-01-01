@@ -1814,6 +1814,93 @@
       }
     },
     {
+      "id": "AFRHL-G5-T1-04-03-Q9",
+      "objective": "AFRHL-G5-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die veldwagter tel die aasvoëls.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Die veldwagter sal die aasvoëls tel.",
+          "b": "Die veldwagter het getel die aasvoëls.",
+          "c": "Die veldwagter het die aasvoëls getel.",
+          "d": "Die veldwagter tel al die aasvoëls."
+        },
+        "hint": "Soek twee dele wat sê dat die werk klaar is. Kyk ook waar elke deel staan.",
+        "why": "'Het' staan tweede en 'getel' staan aan die einde."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "WORD_ORDER",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-03-Q10",
+      "objective": "AFRHL-G5-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die skip is in die verlede tyd?",
+        "options": {
+          "a": "Die matroos het 'n tou geknoop.",
+          "b": "Die skip het twee hoë maste.",
+          "c": "Die skip sal môre anker gooi.",
+          "d": "Die matroos loop vinnig oor die dek."
+        },
+        "hint": "Twee sinne het 'het'. In watter een werk 'het' saam met 'n ander werkwoord?",
+        "why": "'Het' en 'geknoop' sê wat gebeur het. In 'het twee hoë maste' sê 'het' net wat die skip nou besit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-03-Q11",
+      "objective": "AFRHL-G5-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die span het die tent opgeslaan.' Watter sin is in die toekomende tyd?",
+        "options": {
+          "a": "Die span slaan die tent op.",
+          "b": "Die span sal opslaan die tent.",
+          "c": "Die span sal die tent opgeslaan.",
+          "d": "Die span sal die tent opslaan."
+        },
+        "hint": "Ruil 'het' vir 'sal'. Het die ander werkwoord dan nog 'n '-ge-' nodig?",
+        "why": "Saam met 'sal' staan 'opslaan' sonder '-ge-', heel aan die einde."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "WORD_ORDER",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-03-Q12",
+      "objective": "AFRHL-G5-T1-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Busi skryf: 'Gister bou ons 'n sandkasteel.' Hoe lyk haar sin in die verlede tyd?",
+        "options": {
+          "a": "Gister ons het 'n sandkasteel gebou.",
+          "b": "Gister het ons 'n sandkasteel gebou.",
+          "c": "Gister sal ons 'n sandkasteel bou.",
+          "d": "Gister het ons 'n sandkasteel bou."
+        },
+        "hint": "Die woord 'gister' verander nie die werkwoord vanself nie. Wat moet nog bykom?",
+        "why": "'Het' kom dadelik ná 'gister', en 'gebou' staan aan die einde."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G5-T1-04-04-Q1",
       "objective": "AFRHL-G5-T1-04-04",
       "format": "choose_one",
@@ -1967,6 +2054,71 @@
         "why": "Waar het Thandi haar tas gelos? Die vraagwoord, dan 'het', dan die onderwerp, en 'gelos' aan die einde."
       },
       "answer": ["c", "e", "a", "d", "b"]
+    },
+    {
+      "id": "AFRHL-G5-T1-04-04-Q9",
+      "objective": "AFRHL-G5-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Skil jy die aartappels?' Watter vraag is in die verlede tyd?",
+        "options": {
+          "a": "Het jy die aartappels geskil?",
+          "b": "Sal jy die aartappels skil?",
+          "c": "Het jy die aartappels skil?",
+          "d": "Skil jy nou al die aartappels?"
+        },
+        "hint": "'n Vraag in die verlede tyd het ook twee dele nodig. Waar staan die eerste deel?",
+        "why": "'Het' begin die vraag en 'geskil' sluit dit af."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-04-Q10",
+      "objective": "AFRHL-G5-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin uit die weerberig is in die toekomende tyd?",
+        "options": {
+          "a": "Die mis het vroeg gelig.",
+          "b": "Die wind waai nou sterk.",
+          "c": "Die son sal ná middagete skyn.",
+          "d": "Dit het in die nag gereën."
+        },
+        "hint": "Watter sin vertel van iets wat nog moet kom?",
+        "why": "'Sal ... skyn' wys vooruit. Die ander sinne is verby of gebeur nou."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-04-Q11",
+      "objective": "AFRHL-G5-T1-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die pottebakker draai 'n beker.' Watter sin is in die toekomende tyd?",
+        "options": {
+          "a": "Die pottebakker sal draai 'n beker.",
+          "b": "Die pottebakker het 'n beker gedraai.",
+          "c": "Die pottebakker sal 'n beker gedraai.",
+          "d": "Die pottebakker sal 'n beker draai."
+        },
+        "hint": "Drie sinne het 'sal' of 'het'. Toets ook die vorm en die plek van 'draai'.",
+        "why": "'Sal' staan tweede en 'draai' staan sonder 'ge-' aan die einde."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "WORD_ORDER",
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
     },
     {
       "id": "AFRHL-G5-T1-04-05-Q1",

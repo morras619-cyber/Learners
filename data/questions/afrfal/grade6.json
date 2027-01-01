@@ -4622,6 +4622,94 @@
       }
     },
     {
+      "id": "AFRFAL-G6-T3-04-02-Q9",
+      "objective": "AFRFAL-G6-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die boer melk die koeie.' Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Die boer het gemelk die koeie.",
+          "b": "Die boer het die koeie melk.",
+          "c": "Die boer het die koeie gemelk.",
+          "d": "Die boer sal die koeie melk."
+        },
+        "hint": "Soek 'het' en 'ge-'. Kyk dan wat laaste staan.",
+        "why": "'Het' staan tweede, en 'gemelk' staan aan die einde."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PAST_FORM_MIXED",
+        "b": "PAST_FORM_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-02-Q10",
+      "objective": "AFRFAL-G6-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die wedstryd is in die toekomende tyd?",
+        "options": {
+          "a": "Die wedstryd sal laat begin.",
+          "b": "Die skare het hard geskree.",
+          "c": "Ons span speel in rooi.",
+          "d": "Ons span het twee doelwagters."
+        },
+        "hint": "Watter sin vertel van iets wat nog nie gebeur het nie?",
+        "why": "'Sal ... begin' wys dat die wedstryd nog moet begin."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-02-Q11",
+      "objective": "AFRFAL-G6-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Vee jy die stoep?' Watter vraag is in die verlede tyd?",
+        "options": {
+          "a": "Sal jy die stoep vee?",
+          "b": "Het jy die stoep gevee?",
+          "c": "Het jy die stoep vee?",
+          "d": "Vee jy weer die stoep?"
+        },
+        "hint": "Die vraag begin met 'n helper. Watter een pas by iets wat verby is?",
+        "why": "'Het' en 'gevee' wys saam dat die vraag oor iets gaan wat verby is."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "PAST_FORM_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-02-Q12",
+      "objective": "AFRFAL-G6-T3-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin oor die skoolbus is in die verlede tyd?",
+        "options": {
+          "a": "Die bus ry nou weg.",
+          "b": "Die bus het sestig sitplekke.",
+          "c": "Die bus sal laat wees.",
+          "d": "Die bus het by die hek gewag."
+        },
+        "hint": "Twee sinne het 'het'. Soek die een wat ook 'n woord met 'ge-' het.",
+        "why": "'Het' en 'gewag' sê wat verby is. 'Het sestig sitplekke' sê wat die bus nou het."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "AFRFAL-G6-T3-04-03-Q1",
       "objective": "AFRFAL-G6-T3-04-03",
       "format": "word_bank",
@@ -4772,6 +4860,94 @@
       "mixUps": {
         "b": "CONJUNCTION_MIXED",
         "c": "CONJUNCTION_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-03-Q9",
+      "objective": "AFRFAL-G6-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Palesa het 'n mat geweef.' Watter sin is in die toekomende tyd?",
+        "options": {
+          "a": "Palesa weef 'n mat.",
+          "b": "Palesa sal weef 'n mat.",
+          "c": "Palesa sal 'n mat geweef.",
+          "d": "Palesa sal 'n mat weef."
+        },
+        "hint": "Ruil 'het' vir 'sal'. Kyk dan na die werkwoord aan die einde.",
+        "why": "'Sal' wys vooruit, en 'weef' staan sonder 'ge-' aan die einde."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "WORD_ORDER",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-03-Q10",
+      "objective": "AFRFAL-G6-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter sin is heeltemal in die verlede tyd?",
+        "options": {
+          "a": "Ons het gekook en ons eet.",
+          "b": "Ons kook en ons sal eet.",
+          "c": "Ons het gekook en ons het geëet.",
+          "d": "Ons sal kook en dan sal ons eet."
+        },
+        "hint": "Elke sin het twee dele. Is albei dele verby?",
+        "why": "'Het gekook' en 'het geëet' is albei verby."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-03-Q11",
+      "objective": "AFRFAL-G6-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die klas verf 'n muur.' Watter sin is in die toekomende tyd?",
+        "options": {
+          "a": "Die klas het 'n muur geverf.",
+          "b": "Die klas sal 'n muur verf.",
+          "c": "Die klas verf weer 'n muur.",
+          "d": "Die klas sal 'n muur geverf."
+        },
+        "hint": "Soek 'sal'. Moet die ander werkwoord 'n 'ge-' kry?",
+        "why": "'Sal' staan saam met 'verf', sonder 'ge-'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "AFRFAL-G6-T3-04-03-Q12",
+      "objective": "AFRFAL-G6-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Mandla vertel wat hy gisteraand gedoen het. Watter sin is in die verlede tyd?",
+        "options": {
+          "a": "Ek het na musiek geluister.",
+          "b": "Ek luister graag na musiek.",
+          "c": "Ek sal na musiek luister.",
+          "d": "Ek het na musiek luister."
+        },
+        "hint": "Gisteraand is verby. Soek twee dele.",
+        "why": "'Het' en 'geluister' wys saam dat dit verby is."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "PAST_FORM_MIXED"
       }
     },
     {
