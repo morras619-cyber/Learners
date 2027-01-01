@@ -26,6 +26,7 @@ import { GRAMMAR_LESSONS_AF } from "./lessons-grammar-af";
 import { IDEA_LESSONS_AF } from "./lessons-ideas-af";
 import { COMPREHENSION_LESSONS_AF } from "./lessons-comprehension-af";
 import { GAP_LESSONS_AF } from "./lessons-gaps-af";
+import { TERM_LESSONS_AF } from "./lessons-terms-af";
 import { READING_LESSONS_AF } from "./lessons-reading-af";
 import { LANGUAGE_LESSONS_AF } from "./lessons-language-af";
 
@@ -1825,5 +1826,6 @@ export const LESSONS_AF: WordLesson[] = [
   ...READING_LESSONS_AF,
   ...COMPREHENSION_LESSONS_AF,
   ...GAP_LESSONS_AF,
+  ...TERM_LESSONS_AF,
   ...IDEA_LESSONS_AF,
 ];

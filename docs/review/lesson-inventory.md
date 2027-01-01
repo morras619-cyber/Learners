@@ -100,6 +100,11 @@ as it does) and the small words of grammar gaps (place words, who owns it, this 
 that sound the same, question words, how-words, "sal" and "het"). Still without one: true or false about a
 passage, matching, "why" and detail questions on a passage, group words, and formal or informal language.
 
+On 1 January 2027 about 82 more language questions, Grades 4 to 7, got a lesson about the term they ask:
+alliteration, assonance and sound words, words not meant literally, which drawing to choose for ideas,
+interjections, determiners and "lidwoorde", and "telwoorde" (`src/practice/words/kinds-terms.ts`). Left out on
+purpose: what a term means, group words and abbreviations. Drafts, read by two AI reviewers (open question 599).
+
 ## What 07-C would need before more is written
 
 One subject lesson takes an idea many questions share, and each attached question is read by hand first. The next

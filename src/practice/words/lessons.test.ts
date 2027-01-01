@@ -113,6 +113,7 @@ describe("each lesson", () => {
       "small-form 4-7",
       "word-order 4-7",
       "time-helper 4-7",
+      "number-word 4-7",
     ]);
   });
 });

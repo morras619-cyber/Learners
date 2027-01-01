@@ -61,6 +61,8 @@ const FEW_ANSWERS: WordKind[] = [
   "sounds-alike",
   "ask-word",
   "time-helper",
+  "picture-plan",
+  "before-noun",
 ];
 
 /**

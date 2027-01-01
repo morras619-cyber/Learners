@@ -1,5 +1,6 @@
 /**
- * Every step of the lessons about an idea of the subject (src/practice/words/ideas.ts) fits a very
+ * Every step of the lessons about an idea of the subject (src/practice/words/ideas.ts) and about the
+ * language terms (kinds-terms.ts) fits a very
  * short phone, in English and Afrikaans: nothing of a step is hidden behind the buttons.
  */
 import { execFileSync } from "node:child_process";
@@ -8,6 +9,7 @@ import { askedQuestions } from "../src/practice/words/bank";
 import { lessonsFor } from "../src/practice/words/choose";
 import { subjectLessons } from "../src/practice/subjects";
 import { IDEA_KINDS, ideaKind } from "../src/practice/words/ideas";
+import { TERM_KINDS } from "../src/practice/words/kinds-terms";
 import { freshVisitor, signUpConfirmedParent, uniqueEmail } from "./helpers";
 import type { Round } from "./seed-question-rounds";
 
@@ -17,23 +19,57 @@ test.use({
   reducedMotion: "reduce",
 });
 
-const TESTS = [5, 6, 7].flatMap((grade) => ["en", "af"].map((language) => ({ grade, language })));
+/** What each test opens: a made-up child, and one question for every lesson. */
+type Case = {
+  title: string;
+  grade: number;
+  language: string;
+  home: string;
+  lessons: Map<string, string>;
+};
+const asked = askedQuestions(process.cwd());
 
-for (const { grade, language } of TESTS)
-  test(`the idea lessons of Grade ${grade} fit a short phone (${language})`, async ({ page }) => {
+const IDEAS: Case[] = [5, 6, 7].flatMap((grade) =>
+  ["en", "af"].map((language) => {
+    const lessons = new Map<string, string>();
+    for (const kind of IDEA_KINDS) {
+      const q = asked.find(
+        (x) =>
+          x.grade === grade &&
+          x.language === language &&
+          ideaKind(x) === kind &&
+          lessonsFor(x).length > 0 &&
+          // A drawn lesson comes first where there is one.
+          subjectLessons(x).length === 0,
+      );
+      if (q) lessons.set(kind, q.id!);
+    }
+    return { title: `the idea lessons of Grade ${grade}`, grade, language, home: "en", lessons };
+  }),
+);
+/** The language terms (kinds-terms.ts): Afrikaans Home Language with English as the second one. */
+const TERMS: Case[] = [5, 6].map((grade) => {
+  const lessons = new Map<string, string>();
+  for (const q of asked)
+    if (q.grade === grade && (q.subject === "AFRHL" || q.subject === "ENGFAL"))
+      for (const l of lessonsFor(q))
+        if ((TERM_KINDS as readonly string[]).includes(l.kind) && !lessons.has(l.prompt))
+          lessons.set(l.prompt, q.id!);
+  return {
+    title: `the lessons about language terms of Grade ${grade}`,
+    grade,
+    language: "af",
+    home: "af",
+    lessons,
+  };
+});
+
+for (const { title, grade, language, home, lessons } of [...IDEAS, ...TERMS])
+  test(`${title} fit a short phone (${language})`, async ({ page }) => {
     test.setTimeout(300_000);
-    const helped = askedQuestions(process.cwd()).filter(
-      (q) =>
-        q.grade === grade &&
-        q.language === language &&
-        ideaKind(q) &&
-        lessonsFor(q).length > 0 &&
-        // A drawn lesson comes first where there is one.
-        subjectLessons(q).length === 0,
-    );
-    const kinds = IDEA_KINDS.filter((k) => helped.some((q) => ideaKind(q) === k));
-    expect(kinds.length).toBeGreaterThan(5);
-    const ids = kinds.map((k) => helped.find((q) => ideaKind(q) === k)!.id!);
+    expect(lessons.size).toBeGreaterThan(5);
+    const kinds = [...lessons.keys()];
+    const ids = [...lessons.values()];
 
     await freshVisitor(page);
     await signUpConfirmedParent(page, uniqueEmail("ideas"));
@@ -49,7 +85,7 @@ for (const { grade, language } of TESTS)
     await page.getByLabel("PIN (4 numbers)").fill("2580");
     await page.getByLabel("Type the PIN again").fill("2580");
     await page.getByRole("checkbox", { name: /parent or legal guardian/i }).check();
-    await page.locator('input[name="homeLanguage"][value="en"]').check();
+    await page.locator(`input[name="homeLanguage"][value="${home}"]`).check();
     await page.getByRole("button", { name: "Add child" }).click();
     await expect(page).toHaveURL(/notice=child_added/);
     await page.goto("/account/calendar");
@@ -83,7 +119,7 @@ for (const { grade, language } of TESTS)
         if (over > 2) hidden.push(`${kinds[n]}, step ${step}: ${over} px`);
         if (process.env.SHOTS)
           await page.screenshot({
-            path: `${process.env.SHOTS}/${language}-${kinds[n]}-${step}.png`,
+            path: `${process.env.SHOTS}/${language}-${home}-${grade}-${kinds[n].replace(/[^\w-]+/g, "-").slice(0, 30)}-${step}.png`,
           });
         if ((await next.count()) === 0) break;
         await next.click();
