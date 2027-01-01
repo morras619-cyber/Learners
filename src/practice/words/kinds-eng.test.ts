@@ -154,7 +154,7 @@ describe("with the questions in the bank", () => {
       if (!letters || !wrong.some((o) => o.includes(letters))) continue;
       seen++;
       for (const way of again(q)) {
-        expect(way, q.id).toMatch(/same mouth/i);
+        expect(way, q.id).toMatch(/mouth the same/i);
         expect(way, q.id).not.toMatch(/heaps/i);
         expect(way, q.id).not.toMatch(/do you need those|look for the team/i);
       }
@@ -223,7 +223,7 @@ describe("with the questions in the bank", () => {
 
   it("does not take a word without s for one, and says what a group without me is", () => {
     expect(text("ENGFAL-G3-T2-07-08-Q3")).toMatch(/people: more than one/);
-    expect(text("ENGFAL-G3-T2-07-08-Q3")).not.toMatch(/no s at the end/);
+    expect(text("ENGFAL-G3-T2-07-08-Q3")).not.toMatch(/one soup, two soups/);
     for (const { q } of mine.filter(
       (x) => x.found.ask === "others" && /^they$/i.test(x.q.right[0]),
     ))

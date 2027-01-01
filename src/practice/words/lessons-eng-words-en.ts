@@ -118,7 +118,7 @@ const gaps: WordLesson[] = [
         card("what it plays with", true, "So the small word is with."),
         card("who owns the kitten", false, "My tells that already."),
       ]),
-      tell("Now you. Say only the two parts. Which small word can join them?"),
+      tell("Now you. Say the part before the gap, then all after it. What joins them?"),
     ],
   ),
   young(
@@ -249,7 +249,11 @@ const gaps: WordLesson[] = [
         ],
         "We sweep ___ classroom.",
       ),
-      tell("Now you. Whose is it, or which one is it? Which word tells you?"),
+      tell(
+        "Now you. Which word can stand right in front, and tells whose or which one?",
+        "our bag, not ours bag",
+        "Ben's bag, not Ben bag",
+      ),
     ],
     [
       tell("Another way: think of the thing and point to it. Say who it belongs to."),
@@ -257,7 +261,11 @@ const gaps: WordLesson[] = [
         card("sweep classroom", false, "Now nobody knows whose it is."),
         card("our classroom", true, "I point to it, and I know whose it is."),
       ]),
-      tell("Now you. Point to it. Which word tells whose it is, or which one?"),
+      tell(
+        "Now you. Point to it. Say each word right in front. Which one fits?",
+        "our bag, not ours bag",
+        "Ben's bag, not Ben bag",
+      ),
     ],
   ),
   young(
@@ -330,7 +338,7 @@ const gaps: WordLesson[] = [
         ],
         "The mountain is ___ high.",
       ),
-      tell("Now you. Look at the word after the gap. Which word makes it stronger?"),
+      tell("Now you. Look after the gap. Which word says more, or more than is good?"),
     ],
     [
       tell("Another way: show it with your hands.", "high", "[really] high"),
@@ -342,7 +350,7 @@ const gaps: WordLesson[] = [
           "It is the same mountain. Only how high changed.",
         ),
       ]),
-      tell("Now you. Show the word after the gap, small and then big. Which word says big?"),
+      tell("Now you. Take the word after the gap, but more of it. Which word says that?"),
     ],
   ),
   young(
@@ -436,8 +444,11 @@ const byTheWord = (l: WordLesson): WordLesson => ({
       card("spoon: a word for just one", true, "One spoon, more spoons. So we can count them."),
       card("nothing I know", false, "Read it again without the s: spoon."),
     ]),
-    tell("Soup has no s at the end. We do not count it.", "spoons: count", "soup: do not count"),
-    tell("Now you. Is there an s at the end? Take it off. Is a word left?"),
+    tell(
+      "Soup has no such pair here. We do not say: one soup, two soups.",
+      "one spoon, two spoons",
+    ),
+    tell("Now you. Make a pair for each word: one ..., two ... Which words have a pair?"),
   ],
   when: (q) => !l.when!(q) && l.when!({ ...q, options: q.options.filter((o) => !ODD.test(o)) }),
 });

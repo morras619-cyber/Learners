@@ -368,7 +368,8 @@ const teams: WordLesson[] = [
         card("soup", false, "My lips stay small and round. That is not the mouth of out."),
         card("shout", true, "It starts wide and then closes, just as for out."),
       ]),
-      tell("Now you. Only words with your letters: same mouth as in your question? As long?"),
+      tell("Take only the words with your letters. Say your question word, then each one."),
+      tell("Now you. Is the mouth the same? Is the sound just as long?"),
     ],
   ),
   young(
