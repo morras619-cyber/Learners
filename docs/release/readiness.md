@@ -1,5 +1,47 @@
 # Release-readiness register
 
+## Where we stand, 1 January 2027
+
+On the shared preview (`integration` `be32204`, content version `c8bbe522`, 40 migrations). Checked against the code and
+the issues. Nothing here is a release approval, and only made-up children have used any of it.
+
+### Working on the preview, with made-up children
+
+The new learner screens, the Parent Dashboard, exam preparation (scope, parts of a topic, prescribed books), Homework Helper
+for typed questions, the Pizza Shop on the website, the joined line of the new Brain for Grade 6 fractions, and the phone
+app through a test link. The preview asks for a private login. Every new switch is off and refused in production
+([feature switches](feature-switches.md)).
+
+### What still stops real families
+
+| What                                                                                               | Who must do it                    | Where                                | Can more code solve it?     |
+| -------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------ | --------------------------- |
+| A lawyer checks consent, how long data is kept, children's privacy, and the prescribed-book titles | Lawyer, founder                   | #34, #176                            | No                          |
+| South African hosting for the app and the database                                                 | Founder (a cost)                  | #33                                  | No                          |
+| Teachers check questions, lessons and the Brain's numbers                                          | Teachers                          | #26, #29                             | No                          |
+| A first-language reader checks the Afrikaans                                                       | Reader                            | question 393                         | No                          |
+| The parent page must not give two statuses for one skill                                           | Claude, ChatGPT, then founder     | #167, branch `parent-waiting-status` | Candidate made              |
+| Teaching sooner after practice that does not work                                                  | Claude, ChatGPT, teacher, founder | #168, branch `sooner-help`           | Candidate made              |
+| The marking lock also covers written answers                                                       | Claude, ChatGPT, then founder     | #142, branch `written-marking-lock`  | Candidate made              |
+| The safety checks that could not be observed                                                       | ChatGPT confirms                  | #170, branch `safety-evidence`       | Tests made                  |
+| The present Brain (v4.3) lacks a correction, or the new Brain becomes the default                  | Founder                           | #166, #51                            | Decision first              |
+| Reading aloud for Grades 1 to 3                                                                    | Founder (voice, cost)             | #63                                  | Player built, no recordings |
+| Store accounts, and the app on real iPhones and Android phones                                     | Founder (a cost)                  | #35, #41                             | No                          |
+| Payments                                                                                           | Founder (a cost)                  | private board                        | No                          |
+
+### For Astra or a specialist
+
+| Work                                                                                        | For                                        | Ready                                        | Needed                                       |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------ | -------------------------------------------- | -------------------------------------------- |
+| The 512 × 512 picture for the Google store; a website home-screen icon to match the phone's | Astra                                      | The phone icons are in place (#31)           | Two files from the approved artwork          |
+| Animated teachers on a real phone                                                           | Founder's phone check, Astra for changes   | Built, off in store builds (#16)             | One look on the phone                        |
+| The phone's parent area and its sign-in                                                     | An independent security reviewer           | Built and tested, off (#83)                  | Review, a try on a real phone, founder's yes |
+| A child who uses a screen reader, or cannot see or hear well                                | An accessibility tester with a real device | Automatic checks and 48 px checks pass (#32) | A session on a real phone                    |
+
+## The register of 22 December 2026 (history)
+
+Kept as it was written. Where it differs from the section above, the section above is right.
+
 One table for everything that must be ready before Wraggies is released (directive, section 21).
 Last checked against the candidate commit 1a27f1b on 22 December 2026. The task behind each row
 is a GitHub issue; its labels are the live status (FD-0063).
@@ -15,7 +57,7 @@ In candidate, Integrated, Founder-tested, Ready for release, Held, Blocked. No p
 - A detailed list of production feature settings is planned with that work (row 23).
 - Approvals are the founder's; their IDs are in the [decision register](../decisions/register.md).
 
-## Register
+### Register
 
 | #   | Feature                         | Owner         | Implementation | Integration  | Verification   | Approval                                                                                                                                                                                                                             | Enabled or held                                                                                                             | Remaining                                                                                                |
 | --- | ------------------------------- | ------------- | -------------- | ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -48,7 +90,7 @@ In candidate, Integrated, Founder-tested, Ready for release, Held, Blocked. No p
 | 27  | Public release (`main`)         | Founder       | Not started    | Not started  | Not started    | FD-0009                                                                                                                                                                                                                              | Blocked: needs release authorisation                                                                                        | Everything above                                                                                         |
 | 28  | Preview isolation (SEC-24)      | Founder       | Not started    | Not started  | Not started    | None (related: FD-0071 synthetic-only rule)                                                                                                                                                                                          | Relies on Vercel Authentication, not verified                                                                               | Founder check; in-app controls (see 28)                                                                  |
 
-## Evidence per row
+### Evidence per row
 
 1. Standing approval: `docs/deployment-safety.md` approval list item 8. Vercel settings verified
    by the founder (FD-0062); the database identity itself is
