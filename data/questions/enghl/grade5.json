@@ -3434,12 +3434,12 @@
       "en": {
         "prompt": "The end marks are gone. Which one is a command?",
         "options": {
-          "a": "Will you hold the ladder for me",
+          "a": "Did Dad hold the ladder for me",
           "b": "Dad held the ladder for me",
           "c": "Please hold the ladder for me"
         },
-        "hint": "'Please' and 'will you' are both polite. Which one tells you to act and needs no answer?",
-        "why": "'Hold' tells the listener what to do, and 'please' only makes it polite. The first one is a question."
+        "hint": "Which one tells the listener to act, and not to answer?",
+        "why": "'Hold' tells the listener what to do, and 'please' only makes it polite. The first one wants an answer, and the second one only tells."
       },
       "answer": "c",
       "mixUps": {

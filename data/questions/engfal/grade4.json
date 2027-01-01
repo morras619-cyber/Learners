@@ -3404,7 +3404,7 @@
       "objective": "ENGFAL-G4-T2-04-04",
       "format": "word_bank",
       "en": {
-        "prompt": "Tomorrow Mom ___ bread for the school sale.",
+        "prompt": "Tomorrow Dad ___ bread for the school sale.",
         "options": {
           "a": "baked",
           "b": "baking",
@@ -4268,12 +4268,7 @@
         "hint": "Cut each sentence into parts. Look for a part that waits for more.",
         "why": "'When the bell rang' cannot stand alone: you wait for more. So the sentence is complex."
       },
-      "answer": "b",
-      "mixUps": {
-        "a": "SENTENCE_TYPE_MIXED",
-        "c": "SENTENCE_TYPE_MIXED",
-        "d": "SENTENCE_TYPE_MIXED"
-      }
+      "answer": "b"
     },
     {
       "id": "ENGFAL-G4-T3-04-01-Q10",
@@ -4290,12 +4285,7 @@
         "hint": "Count the verbs in each sentence.",
         "why": "'Went' is the only verb, so there is only one part. The other sentences have two parts."
       },
-      "answer": "d",
-      "mixUps": {
-        "a": "SENTENCE_TYPE_MIXED",
-        "b": "SENTENCE_TYPE_MIXED",
-        "c": "SENTENCE_TYPE_MIXED"
-      }
+      "answer": "d"
     },
     {
       "id": "ENGFAL-G4-T3-04-02-Q1",
@@ -4462,10 +4452,7 @@
         "hint": "Say each part alone. Does one of them wait for more?",
         "why": "'Until the storm passed' cannot stand alone. It leans on 'The children waited inside'."
       },
-      "answer": "true",
-      "mixUps": {
-        "false": "SENTENCE_TYPE_MIXED"
-      }
+      "answer": "true"
     },
     {
       "id": "ENGFAL-G4-T3-04-02-Q10",
@@ -4476,10 +4463,7 @@
         "hint": "A long sentence can have only one part. How many verbs do you see?",
         "why": "There is one verb, 'sells', and no second part. So it is a simple sentence."
       },
-      "answer": "false",
-      "mixUps": {
-        "true": "SENTENCE_TYPE_MIXED"
-      }
+      "answer": "false"
     },
     {
       "id": "ENGFAL-G4-T3-04-02-Q11",
@@ -4694,12 +4678,7 @@
         "hint": "Find two verbs first. Then see if one part needs the other.",
         "why": "'Before she left' cannot stand alone. It needs 'Mrs Mabaso locked the door', so the sentence is complex."
       },
-      "answer": "c",
-      "mixUps": {
-        "a": "SENTENCE_TYPE_MIXED",
-        "b": "SENTENCE_TYPE_MIXED",
-        "d": "SENTENCE_TYPE_MIXED"
-      }
+      "answer": "c"
     },
     {
       "id": "ENGFAL-G4-T3-04-04-Q1",
@@ -4874,10 +4853,7 @@
         "hint": "Do not count the words. Count the verbs.",
         "why": "There is one verb, 'looked'. 'On the wall' has no verb, so it is not a second part."
       },
-      "answer": "true",
-      "mixUps": {
-        "false": "SENTENCE_TYPE_MIXED"
-      }
+      "answer": "true"
     },
     {
       "id": "ENGFAL-G4-T3-04-04-Q10",
@@ -6271,7 +6247,7 @@
           "c": "sleeping"
         },
         "hint": "Say 'it' in the place of 'the cat'.",
-        "why": "One cat: it sleeps. With one person or animal the verb gets an s."
+        "why": "One cat: it sleeps. After he, she or it the verb gets an s."
       },
       "answer": "b",
       "mixUps": {
@@ -6311,7 +6287,7 @@
           "c": "writes"
         },
         "hint": "How many people stand at the board?",
-        "why": "The teacher is one person, so the verb gets an s: 'writes'. 'Names' is not who does it."
+        "why": "The teacher is he or she, so the verb gets an s: 'writes'. 'Names' is not who does it."
       },
       "answer": "c",
       "mixUps": {

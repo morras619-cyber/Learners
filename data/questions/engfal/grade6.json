@@ -2283,11 +2283,11 @@
       "objective": "ENGFAL-G6-T1-04-05",
       "format": "choose_one",
       "en": {
-        "prompt": "Change to reported speech: The twins said, \"We are hungry.\"",
+        "prompt": "Change to reported speech: The twins said to Mrs Botha, \"We are hungry.\"",
         "options": {
-          "a": "The twins said that they were hungry.",
-          "b": "The twins said that we are hungry.",
-          "c": "The twins said that they was hungry."
+          "a": "The twins said to Mrs Botha that they were hungry.",
+          "b": "The twins said to Mrs Botha that we are hungry.",
+          "c": "The twins said to Mrs Botha that they was hungry."
         },
         "hint": "Are you one of the twins? Then move the verb back in time.",
         "why": "'We' means the twins, so it becomes 'they'. 'Are' becomes 'were', because 'they' is more than one."
@@ -2341,11 +2341,11 @@
       "objective": "ENGFAL-G6-T1-04-05",
       "format": "choose_one",
       "en": {
-        "prompt": "Change to reported speech: The girls said, \"We can swim.\"",
+        "prompt": "Change to reported speech: The girls said to Mr Botha, \"We can swim.\"",
         "options": {
-          "a": "The girls said that they could swim.",
-          "b": "The girls said that we can swim.",
-          "c": "The girls said that we were able to swim."
+          "a": "The girls said to Mr Botha that they could swim.",
+          "b": "The girls said to Mr Botha that we can swim.",
+          "c": "The girls said to Mr Botha that we were able to swim."
         },
         "hint": "You are the messenger, not one of the girls. What does 'we' become?",
         "why": "'We' means the girls, so it becomes 'they'. 'Can' moves back to 'could'."

@@ -2786,17 +2786,17 @@ The gap is shown as `___`.
 
 ### ENGHL-G5-T2-04-03-Q9: Choose one
 
-|                                  | English                                                                                               |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Question                         | The end marks are gone. Which one is a command?                                                       |
-| Option a                         | Will you hold the ladder for me                                                                       |
-| Option b                         | Dad held the ladder for me                                                                            |
-| Option c ✔                       | Please hold the ladder for me                                                                         |
-| Answer                           | Please hold the ladder for me                                                                         |
-| Hint                             | 'Please' and 'will you' are both polite. Which one tells you to act and needs no answer?              |
-| Why (after answering)            | 'Hold' tells the listener what to do, and 'please' only makes it polite. The first one is a question. |
-| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).          |
-| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).          |
+|                                  | English                                                                                                                                |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                         | The end marks are gone. Which one is a command?                                                                                        |
+| Option a                         | Did Dad hold the ladder for me                                                                                                         |
+| Option b                         | Dad held the ladder for me                                                                                                             |
+| Option c ✔                       | Please hold the ladder for me                                                                                                          |
+| Answer                           | Please hold the ladder for me                                                                                                          |
+| Hint                             | Which one tells the listener to act, and not to answer?                                                                                |
+| Why (after answering)            | 'Hold' tells the listener what to do, and 'please' only makes it polite. The first one wants an answer, and the second one only tells. |
+| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).                                           |
+| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences (statement, question, command; or simple, compound and complex).                                           |
 
 ### ENGHL-G5-T2-04-03-Q10: Choose one
 

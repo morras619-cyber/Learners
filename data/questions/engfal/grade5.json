@@ -3013,14 +3013,14 @@
       "objective": "ENGFAL-G5-T2-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "Hooray, our team won the cup ___",
+        "prompt": "Yuck, this milk is sour ___",
         "options": {
           "a": "?",
           "b": "!",
           "c": ","
         },
-        "hint": "Say it as you would on the sports field. What do people hear in your voice?",
-        "why": "Somebody is very happy here. A strong feeling gets an exclamation mark."
+        "hint": "Say it as if you have just tasted the milk. What do people hear in your voice?",
+        "why": "Somebody bursts out with a strong feeling here. A strong feeling gets an exclamation mark."
       },
       "answer": "b",
       "mixUps": {

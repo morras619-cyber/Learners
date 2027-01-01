@@ -1858,6 +1858,7 @@ const speech: WordLesson[] = [
       tell(
         "Check three things: who, the verb, and the marks.",
         "I → [he]",
+        "my → [his] or [her]",
         "am → [was],  like → [liked]",
         "will → [would]",
         '" "  →  [that]',

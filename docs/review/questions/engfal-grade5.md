@@ -2480,13 +2480,13 @@ The gap is shown as `___`.
 
 |                                | English                                                                                      |
 | ------------------------------ | -------------------------------------------------------------------------------------------- |
-| Question                       | Hooray, our team won the cup ___                                                             |
+| Question                       | Yuck, this milk is sour ___                                                                  |
 | Option a                       | ?                                                                                            |
 | Option b ✔                     | !                                                                                            |
 | Option c                       | ,                                                                                            |
 | Answer                         | !                                                                                            |
-| Hint                           | Say it as you would on the sports field. What do people hear in your voice?                  |
-| Why (after answering)          | Somebody is very happy here. A strong feeling gets an exclamation mark.                      |
+| Hint                           | Say it as if you have just tasted the milk. What do people hear in your voice?               |
+| Why (after answering)          | Somebody bursts out with a strong feeling here. A strong feeling gets an exclamation mark.   |
 | Mix-up if a: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs. |
 | Mix-up if c: PUNCTUATION_MIXED | Uses or places a punctuation mark that does a different job from the one the sentence needs. |
 

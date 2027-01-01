@@ -1941,11 +1941,11 @@ The gap is shown as `___`.
 
 |                                        | English                                                                                             |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Question                               | Change to reported speech: The twins said, "We are hungry."                                         |
-| Option a ✔                             | The twins said that they were hungry.                                                               |
-| Option b                               | The twins said that we are hungry.                                                                  |
-| Option c                               | The twins said that they was hungry.                                                                |
-| Answer                                 | The twins said that they were hungry.                                                               |
+| Question                               | Change to reported speech: The twins said to Mrs Botha, "We are hungry."                            |
+| Option a ✔                             | The twins said to Mrs Botha that they were hungry.                                                  |
+| Option b                               | The twins said to Mrs Botha that we are hungry.                                                     |
+| Option c                               | The twins said to Mrs Botha that they was hungry.                                                   |
+| Answer                                 | The twins said to Mrs Botha that they were hungry.                                                  |
 | Hint                                   | Are you one of the twins? Then move the verb back in time.                                          |
 | Why (after answering)                  | 'We' means the twins, so it becomes 'they'. 'Are' becomes 'were', because 'they' is more than one.  |
 | Mix-up if b: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech. |
@@ -1981,11 +1981,11 @@ The gap is shown as `___`.
 
 |                                        | English                                                                                             |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Question                               | Change to reported speech: The girls said, "We can swim."                                           |
-| Option a ✔                             | The girls said that they could swim.                                                                |
-| Option b                               | The girls said that we can swim.                                                                    |
-| Option c                               | The girls said that we were able to swim.                                                           |
-| Answer                                 | The girls said that they could swim.                                                                |
+| Question                               | Change to reported speech: The girls said to Mr Botha, "We can swim."                               |
+| Option a ✔                             | The girls said to Mr Botha that they could swim.                                                    |
+| Option b                               | The girls said to Mr Botha that we can swim.                                                        |
+| Option c                               | The girls said to Mr Botha that we were able to swim.                                               |
+| Answer                                 | The girls said to Mr Botha that they could swim.                                                    |
 | Hint                                   | You are the messenger, not one of the girls. What does 'we' become?                                 |
 | Why (after answering)                  | 'We' means the girls, so it becomes 'they'. 'Can' moves back to 'could'.                            |
 | Mix-up if b: REPORTED_SPEECH_UNCHANGED | Keeps the speaker's exact words or tense when changing direct speech to reported (indirect) speech. |

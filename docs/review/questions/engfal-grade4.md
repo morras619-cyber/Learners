@@ -2772,7 +2772,7 @@ The gap is shown as `___`.
 
 |                              | English                                                                      |
 | ---------------------------- | ---------------------------------------------------------------------------- |
-| Question                     | Tomorrow Mom ___ bread for the school sale.                                  |
+| Question                     | Tomorrow Dad ___ bread for the school sale.                                  |
 | Option a                     | baked                                                                        |
 | Option b                     | baking                                                                       |
 | Option c ✔                   | will bake                                                                    |
@@ -3418,35 +3418,29 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T3-04-01-Q9: Choose one
 
-|                                  | English                                                                                 |
-| -------------------------------- | --------------------------------------------------------------------------------------- |
-| Question                         | Choose the complex sentence.                                                            |
-| Option a                         | We ate our bread under a big green tree.                                                |
-| Option b ✔                       | When the bell rang, we packed our books.                                                |
-| Option c                         | The girls sang and the boys danced.                                                     |
-| Option d                         | After lunch we read a story in class.                                                   |
-| Answer                           | When the bell rang, we packed our books.                                                |
-| Hint                             | Cut each sentence into parts. Look for a part that waits for more.                      |
-| Why (after answering)            | 'When the bell rang' cannot stand alone: you wait for more. So the sentence is complex. |
-| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.              |
-| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.              |
-| Mix-up if d: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.              |
+|                       | English                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Choose the complex sentence.                                                            |
+| Option a              | We ate our bread under a big green tree.                                                |
+| Option b ✔            | When the bell rang, we packed our books.                                                |
+| Option c              | The girls sang and the boys danced.                                                     |
+| Option d              | After lunch we read a story in class.                                                   |
+| Answer                | When the bell rang, we packed our books.                                                |
+| Hint                  | Cut each sentence into parts. Look for a part that waits for more.                      |
+| Why (after answering) | 'When the bell rang' cannot stand alone: you wait for more. So the sentence is complex. |
 
 ### ENGFAL-G4-T3-04-01-Q10: Choose one
 
-|                                  | English                                                                                 |
-| -------------------------------- | --------------------------------------------------------------------------------------- |
-| Question                         | Choose the simple sentence.                                                             |
-| Option a                         | The boat stopped because the river was low.                                             |
-| Option b                         | We waved when the boat came back.                                                       |
-| Option c                         | The river was wide, but the boat was fast.                                              |
-| Option d ✔                       | The small boat went slowly down the river.                                              |
-| Answer                           | The small boat went slowly down the river.                                              |
-| Hint                             | Count the verbs in each sentence.                                                       |
-| Why (after answering)            | 'Went' is the only verb, so there is only one part. The other sentences have two parts. |
-| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.              |
-| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.              |
-| Mix-up if c: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.              |
+|                       | English                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Question              | Choose the simple sentence.                                                             |
+| Option a              | The boat stopped because the river was low.                                             |
+| Option b              | We waved when the boat came back.                                                       |
+| Option c              | The river was wide, but the boat was fast.                                              |
+| Option d ✔            | The small boat went slowly down the river.                                              |
+| Answer                | The small boat went slowly down the river.                                              |
+| Hint                  | Count the verbs in each sentence.                                                       |
+| Why (after answering) | 'Went' is the only verb, so there is only one part. The other sentences have two parts. |
 
 ## ENGFAL-G4-T3-04-02
 
@@ -3568,23 +3562,21 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T3-04-02-Q9: True or false
 
-|                                      | English                                                                                   |
-| ------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Question                             | True or false: 'The children waited inside until the storm passed' is a complex sentence. |
-| Answer                               | True                                                                                      |
-| Hint                                 | Say each part alone. Does one of them wait for more?                                      |
-| Why (after answering)                | 'Until the storm passed' cannot stand alone. It leans on 'The children waited inside'.    |
-| Mix-up if false: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                |
+|                       | English                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Question              | True or false: 'The children waited inside until the storm passed' is a complex sentence. |
+| Answer                | True                                                                                      |
+| Hint                  | Say each part alone. Does one of them wait for more?                                      |
+| Why (after answering) | 'Until the storm passed' cannot stand alone. It leans on 'The children waited inside'.    |
 
 ### ENGFAL-G4-T3-04-02-Q10: True or false
 
-|                                     | English                                                                                   |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- |
-| Question                            | True or false: 'My uncle sells fruit at the station every morning' is a complex sentence. |
-| Answer                              | False                                                                                     |
-| Hint                                | A long sentence can have only one part. How many verbs do you see?                        |
-| Why (after answering)               | There is one verb, 'sells', and no second part. So it is a simple sentence.               |
-| Mix-up if true: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                |
+|                       | English                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| Question              | True or false: 'My uncle sells fruit at the station every morning' is a complex sentence. |
+| Answer                | False                                                                                     |
+| Hint                  | A long sentence can have only one part. How many verbs do you see?                        |
+| Why (after answering) | There is one verb, 'sells', and no second part. So it is a simple sentence.               |
 
 ### ENGFAL-G4-T3-04-02-Q11: Word bank
 
@@ -3738,19 +3730,16 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T3-04-03-Q9: Choose one
 
-|                                  | English                                                                                                  |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Question                         | Which one is a complex sentence?                                                                         |
-| Option a                         | Mrs Mabaso locked the door at five o'clock.                                                              |
-| Option b                         | Mrs Mabaso locked up, and Tim closed the gate.                                                           |
-| Option c ✔                       | Before she left, Mrs Mabaso locked the door.                                                             |
-| Option d                         | The big wooden door of the shop was locked.                                                              |
-| Answer                           | Before she left, Mrs Mabaso locked the door.                                                             |
-| Hint                             | Find two verbs first. Then see if one part needs the other.                                              |
-| Why (after answering)            | 'Before she left' cannot stand alone. It needs 'Mrs Mabaso locked the door', so the sentence is complex. |
-| Mix-up if a: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                               |
-| Mix-up if b: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                               |
-| Mix-up if d: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.                               |
+|                       | English                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| Question              | Which one is a complex sentence?                                                                         |
+| Option a              | Mrs Mabaso locked the door at five o'clock.                                                              |
+| Option b              | Mrs Mabaso locked up, and Tim closed the gate.                                                           |
+| Option c ✔            | Before she left, Mrs Mabaso locked the door.                                                             |
+| Option d              | The big wooden door of the shop was locked.                                                              |
+| Answer                | Before she left, Mrs Mabaso locked the door.                                                             |
+| Hint                  | Find two verbs first. Then see if one part needs the other.                                              |
+| Why (after answering) | 'Before she left' cannot stand alone. It needs 'Mrs Mabaso locked the door', so the sentence is complex. |
 
 ## ENGFAL-G4-T3-04-04
 
@@ -3872,13 +3861,12 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T3-04-04-Q9: True or false
 
-|                                      | English                                                                               |
-| ------------------------------------ | ------------------------------------------------------------------------------------- |
-| Question                             | True or false: 'The sleepy cat on the wall looked at the birds' is a simple sentence. |
-| Answer                               | True                                                                                  |
-| Hint                                 | Do not count the words. Count the verbs.                                              |
-| Why (after answering)                | There is one verb, 'looked'. 'On the wall' has no verb, so it is not a second part.   |
-| Mix-up if false: SENTENCE_TYPE_MIXED | Mixes up kinds of sentences: statement, question, command and exclamation.            |
+|                       | English                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------- |
+| Question              | True or false: 'The sleepy cat on the wall looked at the birds' is a simple sentence. |
+| Answer                | True                                                                                  |
+| Hint                  | Do not count the words. Count the verbs.                                              |
+| Why (after answering) | There is one verb, 'looked'. 'On the wall' has no verb, so it is not a second part.   |
 
 ### ENGFAL-G4-T3-04-04-Q10: Word bank
 
@@ -4940,7 +4928,7 @@ The gap is shown as `___`.
 | Option c                            | sleeping                                                                              |
 | Answer                              | sleeps                                                                                |
 | Hint                                | Say 'it' in the place of 'the cat'.                                                   |
-| Why (after answering)               | One cat: it sleeps. With one person or animal the verb gets an s.                     |
+| Why (after answering)               | One cat: it sleeps. After he, she or it the verb gets an s.                           |
 | Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
 | Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb.          |
 
@@ -4964,17 +4952,17 @@ The gap is shown as `___`.
 
 ### ENGFAL-G4-T4-04-03-Q11: Word bank
 
-|                                     | English                                                                                 |
-| ----------------------------------- | --------------------------------------------------------------------------------------- |
-| Question                            | The teacher ___ our names on the board.                                                 |
-| Option a                            | write                                                                                   |
-| Option b                            | writing                                                                                 |
-| Option c ✔                          | writes                                                                                  |
-| Answer                              | writes                                                                                  |
-| Hint                                | How many people stand at the board?                                                     |
-| Why (after answering)               | The teacher is one person, so the verb gets an s: 'writes'. 'Names' is not who does it. |
-| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.   |
-| Mix-up if b: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb.            |
+|                                     | English                                                                                |
+| ----------------------------------- | -------------------------------------------------------------------------------------- |
+| Question                            | The teacher ___ our names on the board.                                                |
+| Option a                            | write                                                                                  |
+| Option b                            | writing                                                                                |
+| Option c ✔                          | writes                                                                                 |
+| Answer                              | writes                                                                                 |
+| Hint                                | How many people stand at the board?                                                    |
+| Why (after answering)               | The teacher is he or she, so the verb gets an s: 'writes'. 'Names' is not who does it. |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.  |
+| Mix-up if b: VERB_FORM_MIXED        | Uses a verb form that does not fit, such as adding -ed to an irregular verb.           |
 
 The gap is shown as `___`.
 
