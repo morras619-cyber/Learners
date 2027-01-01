@@ -5970,14 +5970,14 @@
       "objective": "ENGHL-G4-T4-04-03",
       "format": "word_bank",
       "en": {
-        "prompt": "My aunt ___ the early bus to town.",
+        "prompt": "My uncle ___ the news at seven every evening.",
         "options": {
-          "a": "catch",
-          "b": "catching",
-          "c": "catches"
+          "a": "watch",
+          "b": "watching",
+          "c": "watches"
         },
-        "hint": "Put 'she' in the place of 'my aunt'.",
-        "why": "My aunt is one person: she catches. After 'ch' the verb takes -es."
+        "hint": "Put 'he' in the place of 'my uncle'.",
+        "why": "My uncle is one person: he watches. After 'ch' the verb takes -es."
       },
       "answer": "c",
       "mixUps": {

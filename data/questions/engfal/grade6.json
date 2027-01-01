@@ -1413,14 +1413,14 @@
       "objective": "ENGFAL-G6-T1-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "Last night the wind ___ the gate open.",
+        "prompt": "Last night the moon ___ over the dam.",
         "options": {
-          "a": "blew",
-          "b": "blows",
-          "c": "will blow"
+          "a": "shone",
+          "b": "shines",
+          "c": "will shine"
         },
         "hint": "Look at the first two words. Is that time over?",
-        "why": "Last night is over, so the verb is in the past. The past form of 'blow' is 'blew'."
+        "why": "Last night is over, so the verb is in the past. The past form of 'shine' is 'shone'."
       },
       "answer": "a",
       "mixUps": {
@@ -1433,14 +1433,14 @@
       "objective": "ENGFAL-G6-T1-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "Next month our class ___ the museum.",
+        "prompt": "Next month the workers ___ the old bridge.",
         "options": {
-          "a": "visited",
-          "b": "visiting",
-          "c": "will visit"
+          "a": "repaired",
+          "b": "repairing",
+          "c": "will repair"
         },
         "hint": "Must next month still come, or is it over?",
-        "why": "Next month is in the future, so we use 'will' and the plain verb: 'will visit'."
+        "why": "Next month is in the future, so we use 'will' and the plain verb: 'will repair'."
       },
       "answer": "c",
       "mixUps": {
@@ -4635,7 +4635,7 @@
       "objective": "ENGFAL-G6-T3-04-03",
       "format": "choose_one",
       "en": {
-        "prompt": "What is the stem of 'disagreement'?",
+        "prompt": "Take off every prefix and suffix. What is the stem of 'disagreement'?",
         "options": {
           "a": "dis",
           "b": "disagree",
@@ -4655,7 +4655,7 @@
       "objective": "ENGFAL-G6-T3-04-03",
       "format": "choose_one",
       "en": {
-        "prompt": "What is the stem of 'uncomfortable'?",
+        "prompt": "Take off every prefix and suffix. What is the stem of 'uncomfortable'?",
         "options": {
           "a": "comfort",
           "b": "comfortable",

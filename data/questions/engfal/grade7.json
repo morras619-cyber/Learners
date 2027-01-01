@@ -1168,7 +1168,7 @@
       "format": "choose_one",
       "passage": "t1-story-market",
       "en": {
-        "prompt": "Which sentence about the story is an opinion?",
+        "prompt": "Which of these sentences is an opinion?",
         "options": {
           "a": "Saturday is the best day to visit a market.",
           "b": "The woman bought a bag of oranges.",
@@ -2707,15 +2707,15 @@
       "format": "choose_one",
       "passage": "t2-novel-spaza",
       "en": {
-        "prompt": "Why was Gogo's shop empty for a week?",
+        "prompt": "Why did Lwazi paint the new sign?",
         "options": {
-          "a": "Her customers shopped elsewhere.",
-          "b": "She closed it and went on holiday.",
-          "c": "Lwazi was painting the walls.",
-          "d": "She had no bread left to sell."
+          "a": "He wanted to help Gogo's shop.",
+          "b": "The old sign had been stolen.",
+          "c": "The neighbours had asked him to.",
+          "d": "He earned money by painting signs."
         },
-        "hint": "What opened two streets away just before that week?",
-        "why": "A huge new supermarket opened nearby. In the same week nobody came to the little shop, so the customers were there."
+        "hint": "How did Lwazi feel when he saw Gogo on her chair?",
+        "why": "He could not bear to see Gogo so sad. The sign tells people what the supermarket cannot give them."
       },
       "answer": "a"
     },

@@ -1457,14 +1457,14 @@
       "objective": "ENGHL-G5-T1-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "Next week our choir ___ at the town hall.",
+        "prompt": "Next Tuesday the plumber ___ the leaking tap.",
         "options": {
-          "a": "sang",
-          "b": "singing",
-          "c": "will sing"
+          "a": "fixed",
+          "b": "fixing",
+          "c": "will fix"
         },
-        "hint": "Is next week over, or must it still come?",
-        "why": "Next week must still come. The simple future is 'will' and the plain verb: 'will sing'."
+        "hint": "Is next Tuesday over, or must it still come?",
+        "why": "Next Tuesday must still come. The simple future is 'will' and the plain verb: 'will fix'."
       },
       "answer": "c",
       "mixUps": {

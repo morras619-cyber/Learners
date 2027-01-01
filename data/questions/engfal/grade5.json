@@ -3243,7 +3243,10 @@
         "hint": "A long sentence can still have only one part. Count the verbs.",
         "why": "There is one verb, 'stopped'. 'On the wall' and 'at midnight' have no verb, so there is only one part."
       },
-      "answer": "true"
+      "answer": "true",
+      "mixUps": {
+        "false": "SENTENCE_TYPE_MIXED"
+      }
     },
     {
       "id": "ENGFAL-G5-T2-04-03-Q10",
@@ -3254,7 +3257,10 @@
         "hint": "Say the part before 'but' alone. Then say the part after it alone.",
         "why": "Both parts can stand alone: Themba kicked the ball. The goalkeeper caught it. The word 'but' joins them."
       },
-      "answer": "true"
+      "answer": "true",
+      "mixUps": {
+        "false": "SENTENCE_TYPE_MIXED"
+      }
     },
     {
       "id": "ENGFAL-G5-T2-04-04-Q1",
@@ -4556,6 +4562,7 @@
       "answer": "d",
       "mixUps": {
         "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED",
         "c": "TENSE_MIXED"
       }
     },

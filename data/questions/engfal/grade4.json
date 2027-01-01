@@ -2315,11 +2315,14 @@
       "format": "true_false",
       "passage": "t2-coldfront",
       "en": {
-        "prompt": "True or false: It will rain in Kimberley on Monday 10 June.",
-        "hint": "Find the row for Kimberley in the table.",
-        "why": "The table says 'sunny' next to Kimberley. The rain will be in George."
+        "prompt": "True or false: George will have a warmer morning than Gqeberha.",
+        "hint": "Min is the temperature early in the morning. Compare the two towns.",
+        "why": "Look at the Min column. George has 8 °C and Gqeberha has 10 °C, so Gqeberha is warmer."
       },
-      "answer": "false"
+      "answer": "false",
+      "mixUps": {
+        "true": "DETAIL_MISREAD"
+      }
     },
     {
       "id": "ENGFAL-G4-T2-02-03-Q1",

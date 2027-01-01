@@ -4860,7 +4860,10 @@
         "hint": "Who sings? Look where that person or group stands in the sentence.",
         "why": "The choir does the singing and comes first, so the sentence is active. The passive would be: Three songs will be sung by the choir."
       },
-      "answer": "false"
+      "answer": "false",
+      "mixUps": {
+        "true": "ACTIVE_PASSIVE_MIXED"
+      }
     },
     {
       "id": "ENGHL-G6-T3-04-05-Q10",
