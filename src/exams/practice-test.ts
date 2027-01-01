@@ -22,6 +22,7 @@ import { z } from "zod";
 import type { Db } from "@/db/client";
 import { learnerOptions, namesForParent, topicFilter } from "@/curriculum/browse";
 import { visibleStatuses } from "@/curriculum/status";
+import { mixUpToKeep } from "@/evidence/about-the-person";
 import { correctedInTests } from "@/evidence/corrections";
 import { Prisma } from "@/generated/prisma/client";
 import { messagesFor } from "@/i18n";
@@ -877,6 +878,18 @@ export async function submitTestAnswer(
     const v = item.variant!;
     const marked = markVariant(v, input.answer);
     if (!marked.ok) return marked;
+    const mixUp =
+      marked.correct || !marked.mixUp
+        ? null
+        : mixUpToKeep(
+            marked.mixUp,
+            (
+              await db.question.findUnique({
+                where: { id: item.questionId },
+                select: { authoredKey: true },
+              })
+            )?.authoredKey,
+          );
     row = {
       shown: {
         prompt: v.prompt,
@@ -891,7 +904,7 @@ export async function submitTestAnswer(
       },
       answerGiven: marked.answerGiven,
       isCorrect: marked.correct,
-      misconceptionCode: marked.correct ? null : marked.mixUp,
+      misconceptionCode: mixUp,
       marks: 1,
       marksAwarded: marked.correct ? 1 : 0,
       markedBy: "app",

@@ -136,13 +136,18 @@ async function dueForParents(db: Db, now: Date, opts: NotifyOpts): Promise<Due[]
         // only that there is a plan. The page behind it says what is not known.
         const counts = n > 0 && c.allCounted;
         const count = counts ? ` ${c.ready} of ${n} ${n === 1 ? "topic" : "topics"} ready.` : "";
+        // "Ready" that rests partly on a parent's own marking says so here too (FD-0124).
+        const marked =
+          counts && c.topics.some((x) => x.markedByParent)
+            ? " A parent marked some of the answers."
+            : "";
         out.push({
           owner,
           kind: "ready_card",
           ref: c.eventId,
           payload: {
             title: `Ready for ${dayName(c.day, today)}?`,
-            body: `${c.subjectName} ${c.kind} on ${dayName(c.day, today)}${counts ? ":" : "."}${count} See the plan.`,
+            body: `${c.subjectName} ${c.kind} on ${dayName(c.day, today)}${counts ? ":" : "."}${count}${marked} See the plan.`,
             url: `/account/calendar/event/${c.eventId}/ready`,
           },
         });

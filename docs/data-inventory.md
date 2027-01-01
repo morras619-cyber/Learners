@@ -214,7 +214,10 @@ Notes:
   and show the parent what was spelled. `attempts.shown` also records the question's id, its
   format and the options as shown. A wrong tap on an option that names a common mix-up stores
   that fixed code in `attempts.misconceptionCode` (as for check-ups; one answer is never enough
-  to tell a parent anything). Open for a lawyer: decision 25.3 (a stored spelled word).
+  to tell a parent anything). **Never a label about conduct, belief, family or self-image** (founder,
+  1 January 2027, FD-0124): none at all in Life Skills and Life Orientation, and not the ones listed in
+  `src/evidence/about-the-person.ts` elsewhere. Codes kept with older answers stay in the record and the
+  parent's data download, and no page, note, report or plan reads them. Open for a lawyer: decision 25.3 (a stored spelled word).
 - **Make the word (Stage 35).** For letter-tile questions (Grades 1-3), `attempts.answerGiven`
   holds the keys of the tiles tapped, in order (for example `c,a,b`), never letters typed by
   the child. Nothing new about the child is stored.

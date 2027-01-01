@@ -117,9 +117,20 @@ export async function checkedTestsForParent(...args: Parameters<typeof practiceT
     _sum: { marks: true },
   });
   const marks = new Map(waiting.map((w) => [w.practiceTestId, w._sum.marks ?? 0]));
+  const parent = await args[0].practiceTestAnswer.groupBy({
+    by: ["practiceTestId"],
+    where: { practiceTest: { learnerProfileId: child.id }, markedBy: "parent" },
+    _sum: { marks: true },
+  });
+  const byParent = new Map(parent.map((w) => [w.practiceTestId, w._sum.marks ?? 0]));
   return {
     child,
-    tests: tests.map((t) => ({ ...t, marksChecked: t.marksTotal - (marks.get(t.id) ?? 0) })),
+    tests: tests.map((t) => ({
+      ...t,
+      marksChecked: t.marksTotal - (marks.get(t.id) ?? 0),
+      /** Of those: the marks on answers a parent marked (FD-0124). */
+      byParent: byParent.get(t.id) ?? 0,
+    })),
   };
 }
 

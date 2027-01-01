@@ -135,6 +135,10 @@ A guard test (`src/learning/next/shadow.test.ts`) fails if any app file outside
 
 ## Current priorities (founder, 22 December 2026)
 
+**Since 1 January 2027 the first educational priority is Universal Educational Intelligence** (#6, FD-0123, FD-0124), with
+Wraggies Marking Intelligence (#130). Coverage register: `docs/review/uei1/`; what comes next: `docs/specs/uei2-uei3-specification.md`.
+UEI2 and UEI3 start once ChatGPT has accepted UEI1. Nothing of it is active.
+
 1. One application and one permanent preview (`integration`, website and phone, one backend).
 2. Same-day teaching (day-one teaching, engine v4.5).
 3. Grades 1-7 expansion (teaching journeys).

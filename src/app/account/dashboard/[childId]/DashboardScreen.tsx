@@ -22,6 +22,7 @@ import type {
   TopicView,
 } from "@/dashboard/v1/view";
 import type { Group } from "@/dashboard/parent-progress";
+import { markedByParent } from "@/i18n/parent/evidence";
 import {
   dashboardWords,
   dayNames,
@@ -686,6 +687,8 @@ export function DashboardScreen({ data }: { data: DashboardView }) {
                     : t.practiceUnmarked(day(x.practice.day)),
                 x.practice.waiting > 0 && t.waiting(x.practice.waiting),
                 x.practice.metBefore > 0 && t.metBefore(x.practice.metBefore),
+                x.practice.byParent > 0 &&
+                  markedByParent(x.practice.byParent, x.practice.of, data.language),
                 t.practiceNote,
               ]
                 .filter(Boolean)

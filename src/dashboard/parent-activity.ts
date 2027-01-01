@@ -114,6 +114,7 @@ export async function testAnswers(db: Db, childId: string) {
       answeredAt: true,
       isCorrect: true,
       marksAwarded: true,
+      markedBy: true,
       practiceTest: { select: { subject: { select: { code: true } } } },
     },
   });
@@ -124,5 +125,7 @@ export async function testAnswers(db: Db, childId: string) {
     subject: r.practiceTest.subject.code,
     at: r.answeredAt,
     correct: r.marksAwarded === null ? null : r.isCorrect,
+    /** A parent gave the marks (FD-0124). */
+    ...(r.markedBy === "parent" && { byParent: true as const }),
   }));
 }

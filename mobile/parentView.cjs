@@ -322,6 +322,7 @@ function testResults(tests) {
     name: shown[0]?.subjectName ?? null,
     shown,
     met: shown.reduce((n, t) => n + t.metBefore, 0),
+    byParent: shown.some((t) => t.byParent > 0),
     waiting: tests.length - final.length,
     others: [...new Set(tests.map((t) => t.subjectName))].filter((x) => x !== shown[0]?.subjectName),
     hidden: final.length > shown.length,
@@ -335,6 +336,7 @@ const testNotes = (r, w) =>
   [
     r.shown.length > 1 && w.overview.different,
     r.met > 0 && w.overview.met(r.met),
+    r.byParent && w.overview.byParent,
     r.waiting > 0 && w.overview.waiting(r.waiting),
     r.shown.length > 0 && r.others.length > 0 && w.overview.alsoTested(r.others.join(", ")),
   ]

@@ -177,6 +177,7 @@ const WORDS = [
     met: (n) => n === 1
         ? "1 question in these tests was not new to your child."
         : `${n} questions in these tests were not new to your child.`,
+    byParent: "A parent marked some of these answers.",
     waiting: (n) => n === 1
         ? "1 test has written answers for you to check."
         : `${n} tests have written answers for you to check.`,
@@ -315,6 +316,11 @@ const WORDS = [
           `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on questions ${n} had seen before. They count in the mark, but not towards "Ready".`,
         notAlone: (marks) =>
           `${marks} of the dress rehearsal marks ${marks === 1 ? "was" : "were"} on work taught just before the test, or we cannot be sure. They count in the mark, but not towards "Ready".`,
+        byParent: (test, marks, of) =>
+          marks < of
+            ? `${test}: a parent marked answers worth ${marks} of these ${of} marks. Wraggies marked the rest.`
+            : `${test}: a parent marked everything counted here.`,
+        topicByParent: "A parent marked some answers on this topic in the dress rehearsal.",
         short: "There are not enough study days left for every topic.",
         over: "This test is over. Good luck with the results!",
         meaning: "What the words mean",
@@ -521,6 +527,7 @@ const WORDS = [
     met: (n) => n === 1
         ? "1 vraag in hierdie toetse was nie vir u kind nuut nie."
         : `${n} vrae in hierdie toetse was nie vir u kind nuut nie.`,
+    byParent: "'n Ouer het sommige van hierdie antwoorde self nagesien.",
     waiting: (n) => n === 1
         ? "1 toets het geskrewe antwoorde wat u moet nagaan."
         : `${n} toetse het geskrewe antwoorde wat u moet nagaan.`,
@@ -663,6 +670,11 @@ const WORDS = [
           `${s(marks, "punt", "punte")} van die kleedrepetisie was vir vrae wat ${n} al vantevore gesien het. Dit tel in die punt, maar nie vir "Gereed" nie.`,
         notAlone: (marks) =>
           `${s(marks, "punt", "punte")} van die kleedrepetisie was vir werk wat net voor die toets verduidelik is, of ons is nie seker nie. Dit tel in die punt, maar nie vir "Gereed" nie.`,
+        byParent: (test, marks, of) =>
+          marks < of
+            ? `${test}: 'n ouer het antwoorde wat ${marks} van hierdie ${of} punte tel, self nagesien. Wraggies het die res nagesien.`
+            : `${test}: 'n ouer het alles wat hier tel, self nagesien.`,
+        topicByParent: "'n Ouer het sommige antwoorde oor hierdie onderwerp in die kleedrepetisie self nagesien.",
         short: "Daar is nie genoeg studiedae oor vir elke onderwerp nie.",
         over: "Hierdie toets is verby. Sterkte met die uitslag!",
         meaning: "Wat die woorde beteken",

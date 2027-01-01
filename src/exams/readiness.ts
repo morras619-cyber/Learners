@@ -59,10 +59,12 @@ export type TopicEvidence = {
   triedOnly?: boolean;
 };
 
+/** The dress rehearsal alone makes the topic "ready". */
+export const readyByTest = (test: TopicEvidence["test"]) =>
+  !!test && test.of >= RULES.minTestMarks && test.got / test.of >= RULES.readyTestShare;
+
 export function readiness(e: TopicEvidence): Readiness {
-  if (e.test && e.test.of >= RULES.minTestMarks && e.test.got / e.test.of >= RULES.readyTestShare) {
-    return "ready";
-  }
+  if (readyByTest(e.test)) return "ready";
   if (e.difficulty === "established") return "needs_work";
   if (e.sessions === 0) return e.triedOnly ? "too_early" : "not_started";
   if (e.sessions < RULES.minSessions || e.difficulty === "cannot_tell") return "too_early";
@@ -80,6 +82,8 @@ export type ReadyTopic = {
   resting?: boolean;
   /** Work the Brain or a test has seen, so the sentence never says "not practised yet". */
   tried?: boolean;
+  /** "Ready", and some of its marks in the dress rehearsal were given by a parent (FD-0124). */
+  markedByParent?: boolean;
   /** Only these parts (objectives) of it are in the test, as the parent ticked (#176). */
   parts?: string[];
 };

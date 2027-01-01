@@ -53,6 +53,8 @@ export type DayWork = {
   unsure: number;
   /** Answered, but in none of the numbers above: the question had a mistake. */
   leftOut?: number;
+  /** Of the marked questions above: a parent gave the marks (FD-0124). */
+  byParent?: number;
 };
 type Answered = {
   at: Date;
@@ -62,6 +64,7 @@ type Answered = {
   again?: true;
   how?: EvidenceClass;
   withdrawn?: true;
+  byParent?: true;
 };
 
 export function workOf(answers: readonly Answered[]): DayWork[] {
@@ -101,6 +104,7 @@ export function workOf(answers: readonly Answered[]): DayWork[] {
       if (a.correct) w.helpedRight++;
       if (a.correct === null) w.helpedUnmarked++;
     }
+    if (a.byParent) w.byParent = (w.byParent ?? 0) + 1;
     if (!a.again && a.how === "not_known") w.unsure++;
     if (!a.again && a.correct !== null && a.how === "after_teaching") {
       w.taught++;
@@ -117,6 +121,7 @@ export function workOf(answers: readonly Answered[]): DayWork[] {
 
 export type Counted = Tally & {
   unmarked: number;
+  byParent?: number;
 };
 /**
  * The same questions as the bars, counted right and not: one number means one thing everywhere.
@@ -126,8 +131,10 @@ export function countedOf(work: readonly Omit<DayWork, "day" | "subject">[]): Co
   const sum = (k: keyof Omit<DayWork, "day" | "subject">) =>
     work.reduce((n, w) => n + (w[k] ?? 0), 0);
   const leftOut = sum("leftOut");
+  const byParent = sum("byParent");
   return {
     ...(leftOut > 0 && { leftOut }),
+    ...(byParent > 0 && { byParent }),
     own: { right: sum("right"), of: sum("alone") - sum("unmarked") },
     helped: { right: sum("helpedRight"), of: sum("helped") - sum("helpedUnmarked") },
     after: sum("after"),
