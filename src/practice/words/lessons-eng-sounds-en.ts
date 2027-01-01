@@ -3,6 +3,7 @@
  * has a second way that works differently: first the ear, then the eye or a word the child knows.
  * Made up for Learners; no teacher has read them.
  */
+import type { Ask } from "./kinds";
 import { asksEng } from "./kinds-eng";
 import { card, mixed, tell, tryOut, type Card, type WordLesson, type WordStep } from "./lesson";
 
@@ -13,16 +14,29 @@ export const young = (
   prompt: string,
   steps: WordStep[],
   another: WordStep[],
-  about?: string,
+  { about, only }: { about?: string; only?: (right: string, q: Ask) => boolean } = {},
 ): WordLesson => ({
   kind,
   band: "1-3",
   prompt,
   ...(about && { about }),
-  when: asksEng(...[ask].flat()),
+  when: (q) =>
+    asksEng(...[ask].flat())(q) &&
+    !showsAnswer([...steps, ...another], q) &&
+    (only?.(q.right[0]?.toLowerCase() ?? "", q) ?? true),
   steps,
   another,
 });
+/** "It broke." is the whole answer to "My cup fell. ___ broke.": then another example is needed. */
+export function showsAnswer(steps: WordStep[], q: Ask): boolean {
+  if (q.format === "true_false") return false;
+  const words = (s: string) => ` ${s.toLowerCase().replace(/[^\p{L}' ]/gu, "")} `;
+  return steps.some(
+    (s) =>
+      s.act?.kind === "try" &&
+      s.act.cards.some((c) => c.fits && q.right.some((r) => words(c.text).includes(words(r)))),
+  );
+}
 /** Something to try with lines still on the board. */
 export const look = (show: string[], say: string, cards: Card[]): WordStep => ({
   ...tryOut(say, cards),
@@ -37,10 +51,10 @@ const soundTrue: WordLesson[] = [
     [
       tell("Say lemon slowly. Listen to the very start.", "[l] emon"),
       tryOut("What do you hear first?", [
-        card("l", true, "Lll-emon. I hear l first."),
+        card("l", true, "Lll-emon. I hear the sound lll first."),
         card("m", false, "M is in the middle: le-m-on. It is not first."),
       ]),
-      tell("The sentence says m. I hear l. So it is false.", "says: m", "hear: [l]"),
+      tell("The sentence says m. I hear another sound. So it is false.", "says: m", "hear: [l]"),
       tell("Now you. Say the word slowly. Do you hear the letter of the sentence first?"),
     ],
     [
@@ -94,6 +108,28 @@ const soundTrue: WordLesson[] = [
       ]),
       tell("Drill does not start like tree. So: false.", "[tr]ee   [tr]unk", "[dr]ill"),
       tell("Now you. Find a word you know with those two letters. Say both words."),
+    ],
+  ),
+  young(
+    "sound-true",
+    "start-pair",
+    "True or false: Thumb starts with sh.",
+    [
+      tell("S and h make one sound together: shhh.", "[sh]"),
+      tryOut("Say thumb slowly. What do you hear at the start?", [
+        card("the same sound as in think", true, "Th-umb, th-ink. T and h make that one sound."),
+        card("shhh, as in hush", false, "Say thumb again. Nobody says shhh-umb."),
+      ]),
+      tell("The sentence says sh. I hear th. So it is false.", "says: sh", "hear: [th]"),
+      tell("Now you. The two letters make one sound. Do you hear it at the start?"),
+    ],
+    [
+      tell("Another way: feel your tongue. Say shhh. Then say the start of thumb.", "sh", "th"),
+      tryOut("Where is your tongue when you start thumb?", [
+        card("behind my teeth, as for shhh", false, "Start thumb again, slowly. Feel the tip."),
+        card("the tip touches my top teeth", true, "For shhh it does not. So thumb is not sh."),
+      ]),
+      tell("Now you. Say the two letters. Then say your word. Does it feel the same?"),
     ],
   ),
   young(
@@ -164,7 +200,11 @@ const soundTrue: WordLesson[] = [
     "rhyme",
     "True or false: Lake and shake rhyme.",
     [
-      tell("Words rhyme when they sound the same at the end.", "l [ake]", "sh [ake]"),
+      tell(
+        "Words rhyme when they sound the same from the middle to the end.",
+        "l [ake]",
+        "sh [ake]",
+      ),
       tryOut("Take the start off. What is left of lake and of shake?", [
         card("ake and ake", true, "The same sound. So they rhyme. It is true."),
         card("l and sh", false, "That is the start. To rhyme, the end must be the same."),
@@ -189,7 +229,11 @@ const soundTrue: WordLesson[] = [
     "rhyme",
     "True or false: Lake and lace rhyme.",
     [
-      tell("Words rhyme when they sound the same at the end.", "l [ake]", "l [ace]"),
+      tell(
+        "Words rhyme when they sound the same from the middle to the end.",
+        "l [ake]",
+        "l [ace]",
+      ),
       tryOut("Take the start off. What is left of lake and of lace?", [
         card("ake and ake", false, "Say lace again. At the end I hear sss."),
         card("ake and ace", true, "Not the same sound. So they do not rhyme. It is false."),
@@ -241,7 +285,7 @@ const teams: WordLesson[] = [
     "in-eye",
     "Which word has wh?",
     [
-      tell("Your ear cannot help here. You must look. The letters stand together.", "w h"),
+      tell("Your ear is not enough here. You must look. The letters stand together.", "w h"),
       tryOut("Put a finger under each letter. Tap the word that has the team.", [
         card("wheel", true, "W, then h. They stand together at the start."),
         card("weed", false, "There is a w. But no h after it."),
@@ -256,6 +300,71 @@ const teams: WordLesson[] = [
         card("wheel", true, "Wh and wh. Both letters match."),
       ]),
       tell("Now you. Write your letters down. Slide them along each word. Where do they match?"),
+    ],
+  ),
+  young(
+    "letter-team",
+    "start-eye",
+    "Which word starts with kn?",
+    [
+      tell("Your ear is not enough here. Look at the first two letters.", "[k] [n]"),
+      tryOut("Which word starts with both letters?", [
+        card("knot", true, "First k, then n. You do not hear the k. You see it."),
+        card("nut", false, "It sounds the same at the start. But there is no k."),
+        card("kite", false, "There is a k. But the next letter is i, not n."),
+      ]),
+      tell("Now you. Check the first letter. Then the next one. Look, do not only listen."),
+    ],
+    [
+      tell("Another way: write the two letters on a slip. Put it on each word.", "[kn]"),
+      tryOut("Put it on the start of each word. Where do both letters match?", [
+        card("nut", false, "The slip starts with k. Nut starts with n. No match."),
+        card("knot", true, "Kn and kn. Both letters match."),
+      ]),
+      tell("Now you. Write your letters. Put them on the start of each word."),
+    ],
+  ),
+  young(
+    "letter-team",
+    "end-eye",
+    "Which word ends with dge?",
+    [
+      tell("Your ear is not enough here. Look at the last letters.", "...[dge]"),
+      tryOut("Put your hand over the start. Which word ends with all three?", [
+        card("bridge", true, "D, g, e. All three are there, in that order."),
+        card("cage", false, "It sounds the same at the end. But there is no d."),
+        card("bird", false, "There is a d. But no g and no e after it."),
+      ]),
+      tell("Now you. Cover the start of each word. Is every letter there?"),
+    ],
+    [
+      tell("Another way: write the letters on a slip. Put it on the end of each word.", "[dge]"),
+      tryOut("Where do all the letters match?", [
+        card("cage", false, "A, g, e. The first letter on my slip is d. No match."),
+        card("bridge", true, "Dge and dge. Every letter matches."),
+      ]),
+      tell("Now you. Write your letters. Put them on the end of each word."),
+    ],
+  ),
+  young(
+    "letter-team",
+    "hear-sort",
+    "Which one has ou like out: shout or soup?",
+    [
+      tell("Both words have ou. So looking is not enough. You must listen.", "sh[ou]t", "s[ou]p"),
+      tryOut("Say out. Then say each word slowly. Where do you hear the same sound?", [
+        card("shout", true, "Out, shout. The same sound."),
+        card("soup", false, "Out, soup. The same letters, but another sound."),
+      ]),
+      tell("Now you. Say each word slowly. Listen for the sound, not only the letters."),
+    ],
+    [
+      tell("Another way: make two heaps. Same sound as out, or not?", "out: ...", "not: ..."),
+      tryOut("Say out, soup. Out, shout. Which word goes with out?", [
+        card("soup", false, "Soup goes on the other heap. It does not sound like out."),
+        card("shout", true, "It even rhymes with out. The same heap."),
+      ]),
+      tell("Now you. Say the word from your question, then each word. Same sound or not?"),
     ],
   ),
   young(
@@ -351,14 +460,14 @@ const teams: WordLesson[] = [
           `Another way: say ${friend}. Only the first sound. Then look for that letter.`,
           `[${v}]${friend.slice(1)}`,
         ),
-        tryOut("Cover the first and last letters. What do you see in the middle?", [
+        tryOut("Cover the letters before and after the middle sound. What do you see?", [
           card(no2, false, "I see u. It does not fit."),
           card(yes, true, `I see ${v}, and I hear it too. It fits.`),
           card(no1, false, `I see ${no1[2]}. It does not fit.`),
         ]),
         tell("Now you. Look at the letter in the middle. Then say its sound."),
       ],
-      v,
+      { about: v },
     ),
   ),
 ];
@@ -389,21 +498,21 @@ const blend: WordLesson[] = [
   young(
     "blend",
     "team",
-    "Blend the sounds: sh-e-d",
+    "Blend the sounds: ch-i-n",
     [
-      tell("Letters with no line between them make one part. Say them together.", "[sh] - e - d"),
+      tell("Letters with no line between them make one part. Say them together.", "[ch] - i - n"),
       tryOut("Say the parts, slowly and then fast. What word is it?", [
-        card("shed", true, "Sh, e, d. Every part is there. Shed!"),
-        card("said", false, "That starts with only s. My first part is sh."),
-        card("shell", false, "Sh and e fit. But the last sound must be d."),
+        card("chin", true, "Ch, i, n. Every part is there. Chin!"),
+        card("tin", false, "That starts with t. My first part is ch."),
+        card("chick", false, "Ch and i fit. But the last sound must be n."),
       ]),
       tell("Now you. Which letters stand together? Say them as one. Then go faster."),
     ],
     [
-      tell("Another way: build it up. Add one part at a time.", "sh", "sh[e]", "she[d]"),
-      tryOut("I have she. What do I get with d at the end?", [
-        card("shell", false, "That is she with l at the end. I need d."),
-        card("shed", true, "She, shed. I kept the first part and added d."),
+      tell("Another way: build it up. Say ch, then i as in it.", "ch", "ch[i]", "chi[n]"),
+      tryOut("I hold ch and i together. What do I get with n at the end?", [
+        card("chick", false, "That has another sound at the end. I need n."),
+        card("chin", true, "I kept the first part and added n."),
       ]),
       tell("Now you. Say the first two parts together. Hold them. Then add the next."),
     ],
@@ -489,7 +598,7 @@ const magicE: WordLesson[] = [
       ]),
       tell("Now you. Which word has all the old letters, and then an e?"),
     ],
-    "pin",
+    { about: "pin" },
   ),
   young(
     "magic-e",
@@ -497,9 +606,10 @@ const magicE: WordLesson[] = [
     "In which word does the vowel say its name: grape, grab or grass?",
     [
       tell(
-        "A quiet e at the end helps the vowel to say its name.",
+        "A quiet e at the end often helps the vowel to say its name.",
         "gr[a]p[e]",
         "long a: a says its name",
+        "not in have or come",
       ),
       tryOut("Say each word. Where does the a say its own name?", [
         card("grape", true, "Gr-A-pe. I hear the name of a. I do not hear the e."),

@@ -1588,34 +1588,30 @@ const selfWord = (e: {
 }): WordLesson => ({
   kind: "self-word",
   band: "4-7",
-  prompt: `${e.who} cut ___ with the bread knife.`,
+  prompt: `${e.who} saw ___ in the mirror.`,
   when: (q) => e.not(q.right[0].toLowerCase()),
   steps: [
-    tell("Ask two things: who does it, and who does it happen to?", `[${e.who}] cut ...`),
-    keep(
-      `${e.who} cut ___ with the bread knife.`,
-      `Nobody else was in the kitchen. Who got hurt?`,
-      [
-        card(
-          e.who,
-          true,
-          `${e.who} did the cutting, and ${e.who} got hurt. The same person both times.`,
-        ),
-        card("a friend", false, "Nobody else was there. So it cannot be a friend."),
-      ],
-    ),
+    tell("Ask two things: who does it, and who does it happen to?", `[${e.who}] saw ...`),
+    keep(`${e.who} saw ___ in the mirror.`, `Nobody else was in the room. Who was in the mirror?`, [
+      card(
+        e.who,
+        true,
+        `${e.who} looked, and ${e.who} was in the mirror. The same person both times.`,
+      ),
+      card("a friend", false, "Nobody else was there. So it cannot be a friend."),
+    ]),
     tryOut(
       "Try each word. Which one points back to the same person?",
       [
-        card(e.self, true, `It points back to ${e.who}. The same person did it and got hurt.`),
+        card(e.self, true, `It points back to ${e.who}. The same person looked and was seen.`),
         card(
           e.him,
           false,
-          `Then ${e.he} cut somebody else. '${e.him[0].toUpperCase()}${e.him.slice(1)}' points to another person.`,
+          `Then ${e.he} saw somebody else. '${e.him[0].toUpperCase()}${e.him.slice(1)}' points to another person.`,
         ),
         card(e.wrong, false, e.wrongWhy),
       ],
-      `${e.who} cut ___ with the knife.`,
+      `${e.who} saw ___ in the mirror.`,
     ),
     tell(
       "The same person twice? Use the word with 'self' or 'selves'.",

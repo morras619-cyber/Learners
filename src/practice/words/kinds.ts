@@ -10,7 +10,7 @@
  */
 import { scanAsk } from "./kinds-scan";
 import { youngAsk } from "./kinds-young";
-import { engAsk } from "./kinds-eng";
+import { engAsk, engSide } from "./kinds-eng";
 import { textAsk } from "./kinds-texts";
 import { LANGUAGE_SUBJECTS, type Format } from "@/questions/formats";
 import { IDEA_KINDS, ideaKind } from "./ideas";
@@ -333,6 +333,15 @@ export function wordKind(q: Ask): WordKind | null {
   if (known || !Object.hasOwn(LANGUAGE_SUBJECTS, q.subject)) return known;
   if (q.grade < 4) return youngAsk(q)?.kind ?? engAsk(q)?.kind ?? null;
   return languageKind(q) ?? textAsk(q) ?? scanAsk(q);
+}
+
+/**
+ * Which side of its kind this question asks ("start" or "end" of a word), or null where the kind
+ * is taught and checked as one thing. Two questions are the same skill when both kind and side are.
+ */
+export function askedSide(q: Ask): string | null {
+  const kind = wordKind(q);
+  return kind && engSide(q, kind);
 }
 
 function taskKind(q: Ask): WordKind | null {

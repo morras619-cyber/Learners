@@ -81,7 +81,12 @@ const RHYME_TF = /^(\p{L}+) and (\p{L}+) rhyme\.$/iu;
 function soundTrue(q: Ask): Found {
   const p = q.prompt.trim();
   const starts = STARTS.exec(p);
-  if (starts) return { kind: "sound-true", ask: starts[2].length > 1 ? "start-two" : "start-one" };
+  if (starts) {
+    // Sh, ch and th are one sound; st and dr are two.
+    const pair = /^(sh|ch|th|wh)$/i.test(starts[2]) || /^(sh|ch|th|wh)/i.test(starts[1]);
+    const ask = starts[2].length < 2 ? "start-one" : pair ? "start-pair" : "start-two";
+    return { kind: "sound-true", ask };
+  }
   if (ENDS.test(p)) return { kind: "sound-true", ask: "end" };
   if (SAME_START.test(p)) return { kind: "sound-true", ask: "start-same" };
   return RHYME_TF.test(p) ? { kind: "sound-true", ask: "rhyme" } : null;
@@ -116,11 +121,18 @@ function team(q: Ask): Found {
   // "Food" and "foot" both have oo: there, and with pictures, the ear decides.
   const wrong = q.options.filter((o) => !q.right.includes(o));
   if (pictures || wrong.some((o) => fits(low(o)))) {
-    return where === "in" ? { kind: "letter-team", ask: "hear" } : null;
+    if (where !== "in") return null;
+    // "Moon, food, foot": the letters are in a wrong word too, so looking for them does not help.
+    return {
+      kind: "letter-team",
+      ask: wrong.some((o) => fits(low(o))) ? "hear-sort" : "hear",
+    };
   }
   // "Photo" and "foot" sound the same there, and so do "kick" and "kit": only the eye can choose.
-  const eye = where === "in" && /^(ph|ck|wh|kn|wr|gh)$/.test(letters);
-  return { kind: "letter-team", ask: eye ? "in-eye" : where };
+  // So do "rich" and "ditch" at the end, and "well" and "wheel" at the start.
+  const eye =
+    /^(ph|ck|wh|kn|wr|gh|t?ch|dge)$/.test(letters) && !(letters === "ch" && where !== "end");
+  return { kind: "letter-team", ask: eye ? `${where}-eye` : where };
 }
 
 const BLEND = /^(?:blend the sounds:|which (?:one|word) is) (\p{L}{1,4}(?:-\p{L}{1,4})+)[.?]?$/iu;
@@ -156,6 +168,18 @@ const CLAP = /^clap the (?:word|name): \p{L}+\.$/iu;
 
 // ---- words in a sentence
 
+/** What a small word does in its sentence. "So", "too" and "very" are left out: no lesson fits them. */
+const JOBS: [string, Set<string>][] = [
+  ["small-join", set("and but or because then to in on with at of for from about")],
+  ["small-who", set("i you he she it we they me him us them")],
+  ["small-whose", set("my your his her our their mine this that these those")],
+  [
+    "small-helper",
+    set("do does did can can't could couldn't will would shall must may didn't don't"),
+  ],
+  ["small-be", set("am is are was were have has had")],
+];
+
 const GENERIC = /^read the sentence(?: with each word)?\.(?: which word (?:makes sense|fits)\?)?$/i;
 function read(q: Ask): Found {
   const o = q.options.map(low);
@@ -167,10 +191,15 @@ function read(q: Ask): Found {
   if (o.filter((w) => /(er|est)$/.test(w)).length > 1 && /old/.test(o.join(" "))) return null;
   // A second sentence tells more about the missing word.
   if (/[.!?] \p{Lu}[^.!?]*[.!?]$/u.test(q.prompt.trim())) return { kind: "gap-read", ask: "clue" };
+  const right = low(q.right[0] ?? "");
+  // "Fan, van, man": they look alike and are all things, so only the meaning decides.
+  if (o.length > 2 && o.every((w) => w.length < 5 && w.slice(-2) === right.slice(-2)))
+    return { kind: "gap-read", ask: "meaning" };
   // "A can of beans" is a thing; "I can run" is a helper.
   const thing = /\b(a|an|the) ___/i.test(q.prompt);
-  const small = !thing && SMALL.has(low(q.right[0] ?? ""));
-  return { kind: "gap-read", ask: small ? "small" : "word" };
+  if (thing || !SMALL.has(right)) return { kind: "gap-read", ask: "word" };
+  const job = JOBS.find(([, words]) => words.has(right))?.[0];
+  return job ? { kind: "gap-read", ask: job } : null;
 }
 
 const PRONOUN = set("i you he she it we they");
@@ -416,3 +445,32 @@ export const asksEng =
   (...sides: string[]) =>
   (q: Ask) =>
     sides.includes(engAsk(q)?.ask ?? "");
+
+/**
+ * Which side of its kind a question asks, or null where the kind is one thing to learn. Taught on
+ * "how a word starts" and checked on "ends with tch" is not fair: only the same side can show that
+ * a lesson helped. Use it through askedSide() in kinds.ts.
+ */
+const SIDE_OF: Partial<Record<EngAsk["kind"], (ask: string) => string>> = {
+  "sound-true": (a) => (a === "start-same" ? "start-one" : a),
+  // To hear a vowel team is one skill, with or without a wrong word that has the same letters.
+  "letter-team": (a) => (a === "hear-sort" ? "hear" : a.replace("-eye", "")),
+  "gap-read": (a) => (a === "small-whose" ? "small-who" : a === "small-be" ? "small-helper" : a),
+  "who-word": (a) => a,
+  "when-sentence": (a) => a,
+  "time-now": (a) => a,
+  "short-not": (a) => a,
+  "belong-s": (a) => a,
+  "many-ending": (a) => a,
+  agree: (a) => a,
+  "magic-e": (a) => a,
+  capitals: (a) => a,
+  "count-noun": (a) => a,
+};
+export function engSide(q: Ask, kind: string): string | null {
+  if (q.language !== "en" || !q.subject.startsWith("ENG") || q.grade > 3) return null;
+  if (kind === "gap-when")
+    return PAST_TIME.test(q.prompt) ? "past" : LATER_TIME.test(q.prompt) ? "later" : null;
+  const found = engAsk(q);
+  return found?.kind === kind ? (SIDE_OF[found.kind]?.(found.ask) ?? null) : null;
+}

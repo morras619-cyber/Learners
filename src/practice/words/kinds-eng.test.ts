@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { askedQuestions } from "./bank";
-import { lessonsFor } from "./choose";
-import { wordKind, type Ask } from "./kinds";
+import { lessonsFor, textOf } from "./choose";
+import { askedSide, wordKind, type Ask } from "./kinds";
 import { ENG_KINDS, engAsk } from "./kinds-eng";
+import { LESSONS_EN } from "./lessons-en";
 import { ENG_SOUND_LESSONS } from "./lessons-eng-sounds-en";
 import { ENG_WORD_LESSONS } from "./lessons-eng-words-en";
 
@@ -45,7 +46,9 @@ describe("one kind of thinking", () => {
     ["blend single", ask("Blend the sounds: d-r-o-p", ["drop", "drip", "dog"])],
     ["spell-look look", ask("Which word is spelt right?", ["green", "gren", "grean"])],
     ["magic-e add", ask("Add e to hop. What word?", ["hope", "hip", "hot"])],
-    ["gap-read word", gap("Dad opens a ___ of beans.", ["can", "fan", "van", "man"])],
+    ["gap-read word", gap("The bird sits in the ___.", ["tree", "with", "had"])],
+    ["gap-read meaning", gap("Dad opens a ___ of beans.", ["can", "fan", "van", "man"])],
+    ["gap-read small-helper", gap("A bird ___ fly.", ["can", "cow", "small"])],
     ["gap-read clue", gap("The cup is empty. Ben wants ___ juice.", ["more", "famous", "bowl"])],
     ["time-now ing", gap("We are ___ a song.", ["singing", "sing", "sang"])],
     ["agree be", gap("They ___ here.", ["are", "is", "am"], { hint: "They: are. It: is." })],
@@ -89,7 +92,9 @@ describe("with the questions in the bank", () => {
     for (const kind of ENG_KINDS) expect(kinds.has(kind), kind).toBe(true);
     const used = new Set(mine.flatMap(({ q }) => lessonsFor(q).map((l) => l.prompt)));
     expect(lessons.filter((l) => !used.has(l.prompt)).map((l) => l.prompt)).toEqual([]);
-    for (const l of lessons) expect(l.another, l.prompt).toBeTruthy();
+    // Only "money" and "hours" keep to one way: nobody pours them.
+    for (const l of lessons.filter((x) => x.kind !== "count-noun"))
+      expect(l.another, l.prompt).toBeTruthy();
   });
 
   it("gives nearly every question it knows a lesson", () => {
@@ -111,5 +116,141 @@ describe("with the questions in the bank", () => {
         ).toEqual([]);
       }
     }
+  });
+
+  /** The faults the independent audit found on 1 January 2027, on the questions where it found them. */
+  const byId = (id: string) => all.find((q) => q.id === id)!;
+  const again = (q: Ask) =>
+    lessonsFor(q).map((l) =>
+      [...(l.another ?? [])].map((s) => `${s.say} ${s.show ?? ""}`).join(" "),
+    );
+  const text = (id: string) => lessonsFor(byId(id)).map(textOf).join(" ");
+
+  it("never shows the answer inside the sentence of a card that fits", () => {
+    const plain = (s: string) => ` ${s.toLowerCase().replace(/[^\p{L}' ]/gu, "")} `;
+    for (const { q, found } of mine) {
+      if (q.format === "true_false") continue;
+      for (const l of lessonsFor(q).filter((x) => lessons.some((y) => y.prompt === x.prompt)))
+        for (const s of [...l.steps, ...(l.another ?? [])])
+          for (const c of s.act?.kind === "try" ? s.act.cards.filter((x) => x.fits) : [])
+            for (const r of q.right)
+              expect(plain(c.text), `${q.id} ${found.kind}`).not.toContain(plain(r));
+    }
+    // Is and are stand inside a whole sentence there.
+    for (const { q } of mine.filter((x) => x.found.ask === "be")) {
+      const verb = /\b(is|are|am)\b/.exec(q.right[0])![1];
+      for (const l of lessonsFor(q))
+        if (verb !== "am")
+          expect(textOf(l), q.id).not.toContain(verb === "are" ? "The plates are" : "The soup is");
+    }
+    for (const id of ["ENGHL-G1-T3-04-06-Q5", "ENGFAL-G3-T4-07-06-Q3", "ENGHL-G1-T4-04-06-Q4"])
+      expect(lessonsFor(byId(id)).length, id).toBeGreaterThan(0);
+  });
+
+  it("does not send a child to the letters when a wrong word has them too", () => {
+    const teams = mine.filter(({ found }) => found.kind === "letter-team");
+    let seen = 0;
+    for (const { q } of teams) {
+      const letters = / (?:has|have) (\p{L}{2,4})\b/u.exec(q.prompt)?.[1];
+      const wrong = q.options.filter((o) => !q.right.includes(o));
+      if (!letters || !wrong.some((o) => o.includes(letters))) continue;
+      seen++;
+      for (const way of again(q)) {
+        expect(way, q.id).toMatch(/same sound/i);
+        expect(way, q.id).not.toMatch(/do you need those|look for the team/i);
+      }
+    }
+    expect(seen).toBe(4);
+  });
+
+  it("does not send a child to the ear when a wrong word sounds the same", () => {
+    for (const [id, kind] of [
+      ["ENGHL-G2-T2-02-03-Q6", "end-eye"],
+      ["ENGHL-G2-T1-02-06-Q4", "start-eye"],
+      ["ENGFAL-G3-T3-05-09-Q1", "in-eye"],
+    ]) {
+      expect(engAsk(byId(id))?.ask, id).toBe(kind);
+      for (const way of again(byId(id))) {
+        expect(way, id).toMatch(/slip/);
+        expect(way, id).not.toMatch(/listen|sounds? the same|ends the same/i);
+      }
+      expect(again(byId(id)).length, id).toBeGreaterThan(0);
+    }
+  });
+
+  it("gives a small word the lesson for its own job", () => {
+    for (const [id, ask] of [
+      ["ENGFAL-G3-T1-02-39-Q2", "small-helper"],
+      ["ENGFAL-G1-T2-02-46-Q6", "small-helper"],
+      ["ENGFAL-G3-T1-02-39-Q4", "small-join"],
+      ["ENGFAL-G1-T3-02-47-Q7", "small-whose"],
+      ["ENGFAL-G1-T1-02-38-Q4", "small-be"],
+    ]) {
+      expect(engAsk(byId(id))?.ask, id).toBe(ask);
+      expect(lessonsFor(byId(id)).length, id).toBeGreaterThan(0);
+      expect(text(id), id).not.toMatch(/two doing words/i);
+      if (ask !== "small-who") expect(text(id), id).not.toMatch(/good swimmers/);
+    }
+  });
+
+  it("builds a word from parts that are not a word with another sound", () => {
+    const team = lessons.filter((l) => l.kind === "blend").map((l) => JSON.stringify(l.another));
+    for (const way of team) expect(way).not.toMatch(/I have she|\bshe\b/i);
+  });
+
+  it("never teaches that money and hours can be told by pouring", () => {
+    for (const id of ["ENGFAL-G3-T3-07-06-Q2", "ENGFAL-G3-T3-07-06-Q3", "ENGFAL-G3-T3-07-06-Q6"]) {
+      const found = lessonsFor(byId(id));
+      expect(found.length, id).toBeGreaterThan(0);
+      for (const l of found) {
+        expect(l.another, id).toBeUndefined();
+        expect(textOf(l), id).not.toMatch(/one by one|pour/i);
+      }
+    }
+  });
+
+  it("knows a name by what it names, and a group by its members", () => {
+    expect(text("ENGHL-G1-T2-03-08-Q7")).not.toMatch(/label|road sign/);
+    const crew = LESSONS_EN.find((l) => l.prompt.startsWith("Which word is a collective noun"))!;
+    expect(textOf(crew)).not.toMatch(/with many people or things in it/);
+  });
+
+  it("uses brackets on the board to light something up, never as a drawing", () => {
+    for (const l of LESSONS_EN)
+      for (const s of [...l.steps, ...(l.another ?? [])])
+        for (const line of s.show ?? []) expect(line, l.prompt).not.toMatch(/\[\s*\]/);
+  });
+
+  it("asks nobody to act out something unkind or unsafe, and cuts nobody", () => {
+    for (const id of ["ENGFAL-G3-T2-02-27-Q2", "ENGFAL-G2-T4-02-25-Q1", "ENGFAL-G2-T3-05-08-Q2"]) {
+      expect(text(id).length, id).toBeGreaterThan(0);
+      expect(text(id), id).not.toMatch(/\bact\b/i);
+    }
+    expect(LESSONS_EN.map(textOf).join(" ")).not.toMatch(/bread knife/);
+  });
+});
+
+describe("askedSide", () => {
+  const all = askedQuestions(process.cwd());
+  const side = (id: string) => askedSide(all.find((q) => q.id === id)!);
+  it.each([
+    ["ENGHL-G2-T2-02-03-Q6", "end"],
+    ["ENGFAL-G3-T3-05-09-Q1", "in"],
+    ["ENGFAL-G2-T3-05-09-Q8", "hear"],
+    ["ENGFAL-G2-T2-05-01-Q3", "vowel"],
+    ["ENGFAL-G1-T2-04-08-Q7", "start-one"],
+    ["ENGHL-G1-T3-02-04-Q8", "start-pair"],
+    ["ENGFAL-G1-T3-04-06-Q5", null],
+    ["ENGFAL-G2-T2-05-05-Q1", "add"],
+    ["ENGHL-G2-T3-04-07-Q1", "later"],
+    ["ENGHL-G1-T3-04-05-Q4", "past"],
+    // One thing to learn: no side.
+    ["ENGHL-G3-T2-02-05-Q1", null],
+    ["ENGFAL-G3-T2-07-09-Q1", null],
+  ])("%s: %s", (id, expected) => expect(side(id)).toBe(expected));
+
+  it("says nothing outside English of Grades 1 to 3", () => {
+    for (const q of all)
+      if (askedSide(q) !== null) expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
   });
 });
