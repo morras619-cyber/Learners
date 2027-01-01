@@ -17,6 +17,7 @@ import {
   tidy,
   writtenFileProblems,
   writtenKey,
+  writtenMemo,
   WrittenFileSchema,
   type WrittenKey,
   type WrittenQuestion,
@@ -34,6 +35,39 @@ const key = (over: Partial<WrittenKey> = {}): WrittenKey => ({
   ...over,
 });
 
+describe("the memo kept with an answer", () => {
+  const side = (l: string) => ({
+    prompt: l,
+    points: [`point ${l}`],
+    model: `model ${l}`,
+    accept: [l],
+  });
+  const q = { id: "X", format: "written", marks: 1, en: side("en"), af: side("af") };
+  const memo = (over: object, l: "en" | "af") => writtenMemo({ ...q, ...over } as never, l);
+
+  it("is in the child's language, with the points in English for the parent", () => {
+    expect(memo({}, "af")).toMatchObject({
+      model: "model af",
+      points: ["point af"],
+      pointsEn: ["point en"],
+      accept: ["af"],
+    });
+    expect(memo({ pointsEn: ["for the parent"] }, "af").pointsEn).toEqual(["for the parent"]);
+    expect(memo({}, "en").model).toBe("model en");
+  });
+
+  it("keeps how strictly it is read", () => {
+    const strict = { closed: true, spellingCounts: true, reasonNeedsFirst: true, summary: true };
+    expect(memo(strict, "en")).toMatchObject(strict);
+    expect(memo({}, "en")).toMatchObject({
+      closed: false,
+      spellingCounts: false,
+      reasonNeedsFirst: false,
+      summary: false,
+    });
+  });
+});
+
 describe("tidying before comparing", () => {
   it("ignores capitals, spaces, curly quotes and a final full stop", () => {
     expect(tidy("  Because   it STARTED to rain. ")).toBe("because it started to rain");
@@ -43,6 +77,8 @@ describe("tidying before comparing", () => {
     expect(tidy("It isn't raining", { en: true })).toBe("it is not raining");
     expect(tidy("He can't swim", { en: true })).toBe("he cannot swim");
     expect(tidy("They won't come", { en: true })).toBe("they will not come");
+    expect(tidy("I shan't go", { en: true })).toBe("i shall not go");
+    expect(tidy("He can not swim", { en: true })).toBe("he cannot swim");
   });
   it("keeps capitals and punctuation when the question tests them", () => {
     expect(tidy("the dog ran.", { caseMatters: true, punctuationMatters: true })).toBe(

@@ -3,7 +3,7 @@ name: CI
 # Risk-based CI (WUI2 CI efficiency review, 17 December 2026; docs/integration/wui2-ci-efficiency.md).
 # Exactly the checks of `npm run ci`, split into parallel jobs, each with its own throwaway Postgres:
 #   scope      decides "full" or "light" (light = documentation and graphics only, work branches)
-#   static     format, lint, typecheck                 (always)
+#   static     format, lint, typecheck, memo lock      (always)
 #   unit       vitest unit project                     (full)
 #   db         vitest db project in 8 shards           (full)
 #   e2e        production build + Playwright           (full)
@@ -84,6 +84,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the memo lock is compared with the one on integration
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -92,6 +94,7 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run questions:lock-grew
 
   unit:
     needs: scope
