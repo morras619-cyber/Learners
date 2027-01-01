@@ -70,6 +70,9 @@ database change. Every batch: written as a draft, read by someone who did not wr
 Per subject and grade, before and after each batch, by script: objectives with a lesson for at least half their questions; with a second way; with enough
 unseen questions to check alone and again later; and a made-up child who goes through the whole loop on website and phone, in English and Afrikaans.
 
+Every combined update also carries a before-and-after content report that lists losses first (FD-0129); lessons follow
+[lesson-writing.md](../standards/lesson-writing.md).
+
 ## 6. Order
 
 1. **The consolidated preview** (`feature/uei-joined`), now frozen apart from corrections.

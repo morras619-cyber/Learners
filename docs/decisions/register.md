@@ -1864,3 +1864,16 @@ they are next relied on.
 - **Limits:** "Keep production untouched, both pilots and the shared learning step disabled, and all existing safety and validation restrictions in place."
 - **Next:** "Continue the parallel teaching expansion across mathematics, Afrikaans, English and the remaining CAPS subjects without interruption." Deployment verification is coordinated with ChatGPT on GitHub.
 - **Not included:** the decimals questions, word problems read apart, and the new lesson batches. They need their own approval.
+
+### FD-0129 · Expanding teaching never shrinks the question bank or coverage
+
+**Date:** 1 January 2027. **Issue:** #6; marking corrections also #117.
+
+- **Keep:** "Do not remove a valid question simply because a new reusable lesson is unsuitable for it. Correct the lesson or its association instead."
+- **Replace:** for incorrect, ambiguous or wrongly marked questions, "prioritise creating accurate replacements rather than permanently reducing curriculum coverage."
+- **History:** "Preserve existing answers, marks and learning histories. Where defective questions may have influenced educational conclusions, identify the impact and propose an appropriate correction without silently changing historical marks."
+- **Lessons:** the audit findings go into the shared instructions; "The independent practice step must genuinely test understanding." See [lesson-writing.md](../standards/lesson-writing.md).
+- **Report:** a before-and-after content report for every combined update, with added, corrected, retired and replaced questions, teaching gained and lost, alternative explanations, coverage by subject and grade, objectives with enough questions, and draft, independently reviewed, teacher-validated and learner-accessible coverage apart.
+- **Coverage:** "Flag any reduction in the educational coverage of a subject, grade or objective. Do not conceal reductions behind improvements in overall question totals."
+- **Carry on** with teaching across all subjects through the shared Brain. "Do not start another extensive audit or research programme." The approved preview is not delayed.
+- **Unchanged:** all existing approval requirements. New or replaced questions need the founder's approval of the exact content version.
