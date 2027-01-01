@@ -125,7 +125,7 @@ const START = new Date("2027-03-01T07:00:00Z");
  * Long enough to see past the rest: under v4.3 a grown-up is called in on about day 19, so the
  * rest ends on about day 33 (the restart test asserts that the run reaches past it).
  */
-export const SIMULATED_DAYS = 45;
+export const SIMULATED_DAYS = Number(process.env.DIAG_DAYS ?? 45);
 /** The approved rest after a grown-up is called in (days). */
 const REST_DAYS = 14;
 /** Every teaching sitting: a journey sitting, a lesson, practice, guided, independent, retest. */
