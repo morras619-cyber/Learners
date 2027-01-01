@@ -4,7 +4,7 @@ Made from `data/questions/engfal/grade3.json` by `npm run review:questions`. Do 
 
 **Status: draft.** Written by Claude from the objectives, not yet checked by a teacher. The app shows these with the Prototype banner, and hides them in production unless drafts are allowed.
 
-1160 questions on 145 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
+1165 questions on 145 objectives (2026 ATP). Objective wording, source document and page: see the curriculum pages for each code.
 
 Note: Stage CF-3: English First Additional Language Grade 3, Terms 1-4, written by Claude week by week from the 2021 revised ATP (its theme words, sight words, sounds and language structures), in English only. Pictures from the phone's own emoji, short fixed instructions, letter tiles. Stories were written for this app. Greetings, songs, the question of the day, group guided reading, shared reading of the teacher's book, writing frames and editing are classroom only. Draft, not teacher-reviewed.
 
@@ -16193,6 +16193,76 @@ The gap is shown as `___`.
 | Answer                | their                                                |
 | Hint                  | Who does it belong to? Choose the word that matches. |
 | Why (after answering) | The twins made their own beds.                       |
+
+The gap is shown as `___`.
+
+### ENGFAL-G3-T4-07-03-Q9: Word bank
+
+|                       | English                                                 |
+| --------------------- | ------------------------------------------------------- |
+| Question              | We painted ___ own classroom.                           |
+| Option a              | her                                                     |
+| Option b ✔            | our                                                     |
+| Option c              | your                                                    |
+| Answer                | our                                                     |
+| Hint                  | Who does the sentence tell about? Whose thing is it?    |
+| Why (after answering) | We painted our own classroom. We did it, so we say our. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G3-T4-07-03-Q10: Word bank
+
+|                       | English                                                     |
+| --------------------- | ----------------------------------------------------------- |
+| Question              | My brother can tie ___ own laces.                           |
+| Option a              | our                                                         |
+| Option b              | my                                                          |
+| Option c ✔            | his                                                         |
+| Answer                | his                                                         |
+| Hint                  | Who does the sentence tell about? Whose thing is it?        |
+| Why (after answering) | My brother can tie his own laces. For a brother we say his. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G3-T4-07-03-Q11: Word bank
+
+|                       | English                                               |
+| --------------------- | ----------------------------------------------------- |
+| Question              | My sister feeds ___ own cat.                          |
+| Option a ✔            | her                                                   |
+| Option b              | his                                                   |
+| Option c              | your                                                  |
+| Answer                | her                                                   |
+| Hint                  | Who does the sentence tell about? Whose thing is it?  |
+| Why (after answering) | My sister feeds her own cat. For a sister we say her. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G3-T4-07-03-Q12: Word bank
+
+|                       | English                                              |
+| --------------------- | ---------------------------------------------------- |
+| Question              | I can make ___ own bed.                              |
+| Option a              | your                                                 |
+| Option b ✔            | my                                                   |
+| Option c              | their                                                |
+| Answer                | my                                                   |
+| Hint                  | Who does the sentence tell about? Whose thing is it? |
+| Why (after answering) | I can make my own bed. I talk about me, so I say my. |
+
+The gap is shown as `___`.
+
+### ENGFAL-G3-T4-07-03-Q13: Word bank
+
+|                       | English                                                   |
+| --------------------- | --------------------------------------------------------- |
+| Question              | Neo, you must pack ___ own bag.                           |
+| Option a              | their                                                     |
+| Option b              | our                                                       |
+| Option c ✔            | your                                                      |
+| Answer                | your                                                      |
+| Hint                  | Who does the sentence tell about? Whose thing is it?      |
+| Why (after answering) | You must pack your own bag. I talk to Neo, so I say your. |
 
 The gap is shown as `___`.
 

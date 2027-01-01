@@ -161,7 +161,7 @@ describe("never a reason", () => {
         expect({ ...a, reason: "" }).toEqual({ ...b, reason: "" });
       }
   });
-  it("a doubted question: 65 by name and all 48 of 7 objectives; only its reason goes", () => {
+  it("a doubted question: 89 by name and all 24 of 4 objectives; only its reason goes", () => {
     // The two written ones are in files of their own; they name no mix-up.
     const written = [...DOUBTED].filter((id) => /-W\d+$/.test(id));
     const all = questionFiles().flatMap((f) => readQuestionFile(f).questions);
@@ -169,7 +169,7 @@ describe("never a reason", () => {
     const byName = out.filter((q) => DOUBTED.has(q.id));
     const named = out.filter((q) => q.mixUps);
     const objectives = [...DOUBTED].filter((id) => !/-[QW]\d+$/.test(id));
-    expect([DOUBTED.size, byName.length + written.length, objectives.length]).toEqual([72, 65, 7]);
+    expect([DOUBTED.size, byName.length + written.length, objectives.length]).toEqual([93, 89, 4]);
     expect([out.length + written.length, written.length, named.length]).toEqual([113, 2, 65]);
     for (const q of out) {
       const answer = { questionId: "q", shown: { authoredKey: q.id }, answeredAt: new Date() };
@@ -195,7 +195,9 @@ describe("never a reason", () => {
     expect(settled.filter(doubted)).toEqual([]);
     expect(settled.filter((id) => ids.includes(id))).toHaveLength(11);
     // Named there, but not doubted: possible duplicates, a good example, mistakes already put right.
-    const open = [...new Set(ids)].filter((id) => !doubted(id) && !settled.includes(id));
+    // An objective whose doubted questions are listed one by one, as it has sound ones too, is covered.
+    const listed = (id: string) => doubted(id) || [...DOUBTED].some((d) => d.startsWith(`${id}-Q`));
+    const open = [...new Set(ids)].filter((id) => !listed(id) && !settled.includes(id));
     expect(open.sort()).toEqual([
       "AFRFAL-G3-T2-06-05",
       "AFRHL-G1-T2-03-09-Q1",

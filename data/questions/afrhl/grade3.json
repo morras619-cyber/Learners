@@ -3414,6 +3414,50 @@
       "answer": "a"
     },
     {
+      "id": "AFRHL-G3-T2-02-03-Q9",
+      "objective": "AFRHL-G3-T2-02-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord eindig op -lm?",
+        "options": {
+          "a": "arm",
+          "b": "palm",
+          "c": "pal"
+        },
+        "hint": "Die l en die m staan langs mekaar.",
+        "why": "Palm eindig op -lm. Jou palm is die binnekant van jou hand."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "AFRHL-G3-T2-02-03-Q10",
+      "objective": "AFRHL-G3-T2-02-03",
+      "format": "choose_all",
+      "af": {
+        "prompt": "Watter woorde eindig op -lm?",
+        "options": {
+          "a": "film",
+          "b": "kam",
+          "c": "skelm",
+          "d": "arm"
+        },
+        "hint": "Kyk na die laaste twee letters van elke woord.",
+        "why": "Film en skelm eindig op -lm. Kam eindig op -am en arm eindig op -rm."
+      },
+      "answer": ["a", "c"]
+    },
+    {
+      "id": "AFRHL-G3-T2-02-03-Q11",
+      "objective": "AFRHL-G3-T2-02-03",
+      "format": "true_false",
+      "af": {
+        "prompt": "Arm eindig op -lm.",
+        "hint": "Watter letter staan net voor die m?",
+        "why": "Onwaar: a-r-m. Arm eindig op -rm, nie op -lm nie."
+      },
+      "answer": "false"
+    },
+    {
       "id": "AFRHL-G3-T2-02-04-Q1",
       "objective": "AFRHL-G3-T2-02-04",
       "format": "choose_one",

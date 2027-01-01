@@ -19369,6 +19369,86 @@
       "answer": "a"
     },
     {
+      "id": "ENGFAL-G3-T4-07-03-Q9",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "We painted ___ own classroom.",
+        "options": {
+          "a": "her",
+          "b": "our",
+          "c": "your"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "We painted our own classroom. We did it, so we say our."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q10",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My brother can tie ___ own laces.",
+        "options": {
+          "a": "our",
+          "b": "my",
+          "c": "his"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "My brother can tie his own laces. For a brother we say his."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q11",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "My sister feeds ___ own cat.",
+        "options": {
+          "a": "her",
+          "b": "his",
+          "c": "your"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "My sister feeds her own cat. For a sister we say her."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q12",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "I can make ___ own bed.",
+        "options": {
+          "a": "your",
+          "b": "my",
+          "c": "their"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "I can make my own bed. I talk about me, so I say my."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "ENGFAL-G3-T4-07-03-Q13",
+      "objective": "ENGFAL-G3-T4-07-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Neo, you must pack ___ own bag.",
+        "options": {
+          "a": "their",
+          "b": "our",
+          "c": "your"
+        },
+        "hint": "Who does the sentence tell about? Whose thing is it?",
+        "why": "You must pack your own bag. I talk to Neo, so I say your."
+      },
+      "answer": "c"
+    },
+    {
       "id": "ENGFAL-G3-T4-07-04-Q1",
       "objective": "ENGFAL-G3-T4-07-04",
       "format": "word_bank",

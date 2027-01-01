@@ -21236,6 +21236,65 @@
       }
     },
     {
+      "id": "NS-G7-T3-05-03-Q9",
+      "objective": "NS-G7-T3-05-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "A food mixer takes in 200 J of electrical energy and gives out 120 J of useful movement. What happened to the other 80 J?",
+        "options": {
+          "a": "It was destroyed inside the mixer.",
+          "b": "It also became useful movement.",
+          "c": "It escaped to the surroundings as heat and sound."
+        },
+        "hint": "What else do you notice when a mixer runs, besides the turning?",
+        "why": "The other 80 J escaped to the surroundings as heat and sound. That is why the useful output (120 J) is less than the input (200 J)."
+      },
+      "af": {
+        "prompt": "'n Voedselmenger neem 200 J elektriese energie in en gee 120 J nuttige beweging af. Wat het met die ander 80 J gebeur?",
+        "options": {
+          "a": "Dit is binne die menger vernietig.",
+          "b": "Dit het ook nuttige beweging geword.",
+          "c": "Dit het as hitte en klank na die omgewing ontsnap."
+        },
+        "hint": "Wat merk jy nog wanneer 'n menger werk, behalwe die draai?",
+        "why": "Die ander 80 J het as hitte en klank na die omgewing ontsnap. Daarom is die nuttige uitset (120 J) minder as die inset (200 J)."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ENERGY_USED_UP",
+        "b": "OUTPUT_EQUALS_INPUT"
+      }
+    },
+    {
+      "id": "NS-G7-T3-05-03-Q10",
+      "objective": "NS-G7-T3-05-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Two lamps each take in 10 J of energy every second. Lamp A gives out 1 J of light and lamp B gives out 4 J of light. From which lamp does more energy escape as heat?",
+        "options": {
+          "a": "lamp A",
+          "b": "lamp B",
+          "c": "the same from both lamps"
+        },
+        "hint": "For each lamp, compare the energy that goes in with the light that comes out.",
+        "why": "Each lamp takes in 10 J. In lamp A, 9 J is not turned into light; in lamp B, 6 J. So more energy escapes to the surroundings from lamp A."
+      },
+      "af": {
+        "prompt": "Twee lampe neem elk 10 J energie per sekonde in. Lamp A gee 1 J lig af en lamp B gee 4 J lig af. Uit watter lamp ontsnap meer energie as hitte?",
+        "options": {
+          "a": "lamp A",
+          "b": "lamp B",
+          "c": "ewe veel uit albei lampe"
+        },
+        "hint": "Vergelyk by elke lamp die energie wat ingaan met die lig wat uitkom.",
+        "why": "Elke lamp neem 10 J in. In lamp A word 9 J nie lig nie; in lamp B is dit 6 J. Dus ontsnap meer energie uit lamp A na die omgewing."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_USEFUL_AND_WASTED"
+      }
+    },
+    {
       "id": "NS-G7-T3-05-04-Q1",
       "objective": "NS-G7-T3-05-04",
       "format": "choose_all",
@@ -22255,6 +22314,170 @@
         "why": "Een draai om die as neem 'n dag, so dit veroorsaak dag en nag en die Son se daaglikse opkom en ondergaan. Die seisoene en die lengte van 'n jaar kom van die Aarde se wentelbaan om die Son, met sy gekantelde as."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "NS-G7-T4-01-03-Q9",
+      "objective": "NS-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "It is midday in Durban. About how long does the Earth take to turn until it is midday in Durban again?",
+        "options": {
+          "a": "about 12 hours",
+          "b": "about 24 hours",
+          "c": "about 365 days"
+        },
+        "hint": "Between one midday and the next there is also a night.",
+        "why": "The Earth spins on its axis once per day. After one full turn, about 24 hours, it is midday in Durban again."
+      },
+      "af": {
+        "prompt": "Dit is middaguur in Durban. Omtrent hoe lank neem die Aarde om te draai totdat dit weer middaguur in Durban is?",
+        "options": {
+          "a": "omtrent 12 uur",
+          "b": "omtrent 24 uur",
+          "c": "omtrent 365 dae"
+        },
+        "hint": "Tussen een middaguur en die volgende is daar ook 'n nag.",
+        "why": "Die Aarde draai een keer per dag om sy as. Ná een volle draai, omtrent 24 uur, is dit weer middaguur in Durban."
+      },
+      "answer": "b",
+      "mixUps": {
+        "c": "MIXES_UP_SPIN_AND_ORBIT"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-03-Q10",
+      "objective": "NS-G7-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "In one week the Earth spins on its axis about seven times.",
+        "hint": "How many times do you see the Sun rise in one week?",
+        "why": "True: the Earth spins on its axis once per day, and a week has seven days."
+      },
+      "af": {
+        "prompt": "In een week draai die Aarde omtrent sewe keer om sy as.",
+        "hint": "Hoeveel keer sien jy die Son in een week opkom?",
+        "why": "Waar: die Aarde draai een keer per dag om sy as, en 'n week het sewe dae."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "NS-G7-T4-01-03-Q11",
+      "objective": "NS-G7-T4-01-03",
+      "format": "match",
+      "en": {
+        "prompt": "Match each movement of the Earth to the time it takes.",
+        "options": {
+          "a": "half a turn on its axis",
+          "b": "one full turn on its axis",
+          "c": "one full orbit around the Sun"
+        },
+        "targets": {
+          "1": "about 365 days",
+          "2": "about 12 hours",
+          "3": "about 24 hours"
+        },
+        "hint": "How long is a day, and how long is a year?",
+        "why": "The Earth spins on its axis once in about 24 hours, so half a turn takes about 12 hours. One orbit around the Sun takes about a year."
+      },
+      "af": {
+        "prompt": "Pas elke beweging van die Aarde by die tyd wat dit neem.",
+        "options": {
+          "a": "'n halwe draai om sy as",
+          "b": "een volle draai om sy as",
+          "c": "een volle wentelbaan om die Son"
+        },
+        "targets": {
+          "1": "omtrent 365 dae",
+          "2": "omtrent 12 uur",
+          "3": "omtrent 24 uur"
+        },
+        "hint": "Hoe lank is 'n dag, en hoe lank is 'n jaar?",
+        "why": "Die Aarde draai een keer in omtrent 24 uur om sy as, dus neem 'n halwe draai omtrent 12 uur. Een wentelbaan om die Son neem omtrent 'n jaar."
+      },
+      "answer": {
+        "a": "2",
+        "b": "3",
+        "c": "1"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-03-Q12",
+      "objective": "NS-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "In a class play, a lamp is the Sun and Ayanda is the Earth. What must she do to show one day on Earth?",
+        "options": {
+          "a": "walk once around the lamp",
+          "b": "stand still while a friend carries the lamp around her",
+          "c": "turn around once on the spot"
+        },
+        "hint": "Her face must turn away from the lamp and then back to it. What really moves, the Sun or the Earth?",
+        "why": "One day is one spin of the Earth on its axis. So Ayanda turns once on the spot: towards the lamp is day, away from it is night."
+      },
+      "af": {
+        "prompt": "In 'n klastoneel is 'n lamp die Son en Ayanda is die Aarde. Wat moet sy doen om een dag op Aarde te wys?",
+        "options": {
+          "a": "een keer om die lamp stap",
+          "b": "stilstaan terwyl 'n maat die lamp om haar dra",
+          "c": "een keer op een plek omdraai"
+        },
+        "hint": "Haar gesig moet van die lamp af wegdraai en dan weer terug. Wat beweeg regtig, die Son of die Aarde?",
+        "why": "Een dag is een draai van die Aarde om sy as. Dus draai Ayanda een keer op een plek in die rondte: na die lamp toe is dag, weg daarvan is nag."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "MIXES_UP_SPIN_AND_ORBIT",
+        "b": "SUN_MOVES_AROUND_EARTH"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-03-Q13",
+      "objective": "NS-G7-T4-01-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "In winter the Earth spins more slowly, so one spin on its axis takes much longer than in summer.",
+        "hint": "How many hours are there in a day and a night together, in winter and in summer?",
+        "why": "False: the Earth spins on its axis once per day all year. Only the hours of light and dark change, not the time for one spin."
+      },
+      "af": {
+        "prompt": "In die winter draai die Aarde stadiger, dus neem een draai om sy as baie langer as in die somer.",
+        "hint": "Hoeveel uur is daar in 'n dag en 'n nag saam, in die winter en in die somer?",
+        "why": "Onwaar: die Aarde draai die hele jaar een keer per dag om sy as. Net die ure van lig en donker verander, nie die tyd vir een draai nie."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "SPIN_SPEED_CHANGES"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-03-Q14",
+      "objective": "NS-G7-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Imagine that the Earth spins on its axis twice as fast as it does now. What would change?",
+        "options": {
+          "a": "The time from one sunrise to the next would be shorter.",
+          "b": "A year would be shorter.",
+          "c": "The Sun would move faster around the Earth."
+        },
+        "hint": "Which of these times is set by the spin on the axis?",
+        "why": "One spin on the axis is one day. If the Earth spun faster, the next sunrise would come sooner. A year depends on the orbit around the Sun."
+      },
+      "af": {
+        "prompt": "Stel jou voor dat die Aarde twee keer so vinnig om sy as draai as nou. Wat sou verander?",
+        "options": {
+          "a": "Die tyd van een sonop tot die volgende sou korter wees.",
+          "b": "'n Jaar sou korter wees.",
+          "c": "Die Son sou vinniger om die Aarde beweeg."
+        },
+        "hint": "Watter een van hierdie tye word deur die draai om die as bepaal?",
+        "why": "Een draai om die as is een dag. As die Aarde vinniger gedraai het, sou die volgende sonop gouer kom. 'n Jaar hang van die wentelbaan om die Son af."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SPIN_AND_ORBIT",
+        "c": "SUN_MOVES_AROUND_EARTH"
+      }
     },
     {
       "id": "NS-G7-T4-01-04-Q1",
@@ -24163,6 +24386,55 @@
       }
     },
     {
+      "id": "NS-G7-T4-01-12-Q9",
+      "objective": "NS-G7-T4-01-12",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Caterpillars eat almost all the leaves of a young tree. What happens to the food that the tree can produce?",
+        "options": {
+          "a": "It stays the same, because the roots take in food from the soil.",
+          "b": "It becomes much less, because the tree absorbs less light.",
+          "c": "It becomes more, because the Sun now warms the bare branches."
+        },
+        "hint": "Which job do leaves do with sunlight?",
+        "why": "A tree absorbs light from the Sun mainly with its leaves and uses it to produce food. With few leaves it absorbs less light, so it produces less food."
+      },
+      "af": {
+        "prompt": "Ruspes vreet byna al die blare van 'n jong boom op. Wat gebeur met die voedsel wat die boom kan produseer?",
+        "options": {
+          "a": "Dit bly dieselfde, want die wortels neem voedsel uit die grond op.",
+          "b": "Dit word baie minder, want die boom absorbeer minder lig.",
+          "c": "Dit word meer, want die Son verhit nou die kaal takke."
+        },
+        "hint": "Watter werk doen blare met sonlig?",
+        "why": "'n Boom absorbeer lig van die Son hoofsaaklik met sy blare en gebruik dit om voedsel te produseer. Met min blare absorbeer dit minder lig, dus produseer dit minder voedsel."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PLANTS_FOOD_FROM_SOIL",
+        "c": "PLANT_USES_SUN_ONLY_FOR_HEAT"
+      }
+    },
+    {
+      "id": "NS-G7-T4-01-12-Q10",
+      "objective": "NS-G7-T4-01-12",
+      "format": "true_false",
+      "en": {
+        "prompt": "Compost in the soil is the food that gives a tomato plant its energy.",
+        "hint": "Roots take in water and minerals. What else does a green plant need?",
+        "why": "False: compost adds minerals to the soil, but a plant's energy comes from the Sun. The plant absorbs light and produces its own energy-containing food."
+      },
+      "af": {
+        "prompt": "Kompos in die grond is die voedsel wat vir 'n tamatieplant sy energie gee.",
+        "hint": "Wortels neem water en minerale op. Wat het 'n groen plant nog nodig?",
+        "why": "Onwaar: kompos voeg minerale by die grond, maar 'n plant se energie kom van die Son. Die plant absorbeer lig en produseer sy eie voedsel wat energie bevat."
+      },
+      "answer": "false",
+      "mixUps": {
+        "true": "PLANTS_FOOD_FROM_SOIL"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-13-Q1",
       "objective": "NS-G7-T4-01-13",
       "format": "best_explanation",
@@ -24384,6 +24656,35 @@
       "answer": ["a", "b", "c"]
     },
     {
+      "id": "NS-G7-T4-01-13-Q9",
+      "objective": "NS-G7-T4-01-13",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Sam eats a boerewors roll: bread with beef sausage. Which part of its energy can we trace back to plants that made food using sunlight?",
+        "options": {
+          "a": "only the energy in the bread",
+          "b": "only the energy in the sausage",
+          "c": "the energy in the bread and in the sausage"
+        },
+        "hint": "What is bread made from, and what do cattle eat?",
+        "why": "Bread is made from wheat, a plant. Beef comes from cattle, which eat plants such as grass. So the energy in both goes back to plants and the Sun."
+      },
+      "af": {
+        "prompt": "Sam eet 'n boereworsrol: brood met beeswors. Watter deel van die energie daarin kan ons terugvolg na plante wat voedsel met sonlig gemaak het?",
+        "options": {
+          "a": "net die energie in die brood",
+          "b": "net die energie in die wors",
+          "c": "die energie in die brood en in die wors"
+        },
+        "hint": "Waarvan word brood gemaak, en wat eet beeste?",
+        "why": "Brood word van koring gemaak, en koring is 'n plant. Beesvleis kom van beeste, wat plante soos gras eet. Dus gaan die energie in albei terug na plante en die Son."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "ANIMALS_DO_NOT_NEED_SUN"
+      }
+    },
+    {
       "id": "NS-G7-T4-01-14-Q1",
       "objective": "NS-G7-T4-01-14",
       "format": "true_false",
@@ -24588,6 +24889,32 @@
         "b": "ANIMALS_DO_NOT_NEED_SUN",
         "c": "ANIMALS_DO_NOT_NEED_SUN"
       }
+    },
+    {
+      "id": "NS-G7-T4-01-14-Q9",
+      "objective": "NS-G7-T4-01-14",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Mushrooms can grow in a dark room on old wheat straw. Do they still depend on the Sun's energy?",
+        "options": {
+          "a": "Yes, the wheat plants stored the Sun's energy in the straw.",
+          "b": "No, mushrooms make their food from darkness.",
+          "c": "No, they get all their energy from the walls of the room."
+        },
+        "hint": "Where did the straw come from, and how did that plant grow?",
+        "why": "Mushrooms feed on the straw. Straw is the stems of wheat plants, which absorbed light from the Sun. So mushrooms also depend on the Sun's energy."
+      },
+      "af": {
+        "prompt": "Sampioene kan in 'n donker kamer op ou koringstrooi groei. Is hulle nog van die Son se energie afhanklik?",
+        "options": {
+          "a": "Ja, die koringplante het die Son se energie in die strooi gestoor.",
+          "b": "Nee, sampioene maak hul voedsel uit donkerte.",
+          "c": "Nee, hulle kry al hul energie uit die mure van die kamer."
+        },
+        "hint": "Waar kom die strooi vandaan, en hoe het daardie plant gegroei?",
+        "why": "Sampioene leef van die strooi. Strooi is die stingels van koringplante, wat lig van die Son geabsorbeer het. Dus is sampioene ook van die Son se energie afhanklik."
+      },
+      "answer": "a"
     },
     {
       "id": "NS-G7-T4-01-15-Q1",
