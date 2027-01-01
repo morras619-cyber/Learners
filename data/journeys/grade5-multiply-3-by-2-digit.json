@@ -5,7 +5,7 @@
     "key": "grade5-multiply-3-by-2-digit",
     "label": "Grade 5 multiplying 3-digit by 2-digit numbers, skill gaps only (DRAFT, for teacher review)",
     "grades": [5],
-    "poolVersion": "j5-pool-1"
+    "poolVersion": "j5-pool-2"
   },
   "curriculumVersion": "2026 ATP",
   "topicCode": "G5-T1-05",
@@ -86,6 +86,49 @@
         "en": "Break the 2-digit number into tens and ones.",
         "af": "Breek die 2-syfergetal op in tiene en ene."
       },
+      "worked": "break-second"
+    },
+    {
+      "id": "j-g5-break-up",
+      "skill": "MUL5-3BY2",
+      "category": "conceptual",
+      "objectiveCode": "G5-T1-05-02",
+      "template": "number-properties",
+      "params": {
+        "laws": ["distributive"],
+        "max": 99,
+        "factor": { "min": 100, "max": 999 }
+      },
+      "hint": {
+        "en": "Break up the 2-digit number. Both parts must be multiplied.",
+        "af": "Breek die 2-syfergetal op. Albei dele moet vermenigvuldig word."
+      }
+    },
+    {
+      "id": "j-g5-big-story",
+      "skill": "MUL5-3BY2",
+      "category": "application",
+      "objectiveCode": "G5-T1-05-05",
+      "template": "multiply",
+      "params": { "a": { "min": 100, "max": 999 }, "b": { "min": 11, "max": 99 } },
+      "hint": {
+        "en": "Find the equal groups and how many are in each. Then multiply in parts.",
+        "af": "Soek die gelyke groepe en hoeveel in elkeen is. Vermenigvuldig dan in dele."
+      },
+      "story": [
+        {
+          "en": "In one season a farm sends {y} loads of oranges to the market. Each load has {x} boxes. How many boxes is that altogether?",
+          "af": "In een seisoen stuur 'n plaas {y} vragte lemoene na die mark. Elke vrag het {x} kissies. Hoeveel kissies is dit altesaam?"
+        },
+        {
+          "en": "A water tank holds {x} litres. A town has {y} tanks like this, and all of them are full. How many litres of water is that altogether?",
+          "af": "'n Watertenk hou {x} liter. 'n Dorp het {y} sulke tenks, en almal is vol. Hoeveel liter water is dit altesaam?"
+        },
+        {
+          "en": "A sports club orders {y} soccer balls. Each ball costs R{x}. How many rand is that altogether?",
+          "af": "'n Sportklub bestel {y} sokkerballe. Elke bal kos R{x}. Hoeveel rand is dit altesaam?"
+        }
+      ],
       "worked": "break-second"
     },
     {
@@ -771,6 +814,10 @@
     }
   ],
   "teacherReview": [
+    "Two practice forms were added on 1 January 2027 so that the first check-up sees this skill from more than one side: j-g5-break-up (the same answer as 234 × 12, broken into 234 × 10 + 234 × 2; 2026 ATP Grade 5 p.1, 'Building up and breaking down numbers') and j-g5-big-story (a 3-digit by a 2-digit number in a story; p.2, 'Solve problems involving whole numbers', financial and measurement contexts). Right forms and contexts for Grade 5?",
+    "j-g5-break-up: each wrong choice shows one likely mistake (the ones not multiplied; the tens digit read as ones; the two parts multiplied instead of added). Are these the mistakes you see? The app draws no conclusion from which one is chosen.",
+    "j-g5-big-story asks for a large calculation inside a story (up to 999 × 99), typed and with no working shown. Too heavy for a check-up, or should one of the numbers be smaller?",
+    "First-language Afrikaans reader: please confirm the three new stories and two new hints (vragte lemoene, kissies, 'n watertenk hou 234 liter, sulke tenks, sokkerballe; 'in dele vermenigvuldig').",
     "Lesson A breaks the 2-digit number (12 = 10 + 2); lesson B breaks the 3-digit number (234 = 200 + 30 + 4) in a table. Both use the distributive property: different enough, or should B be the column (long multiplication) method once the app has a picture for it (a later graphics item)?",
     "Story questions (word-problem template, factorMax 100) multiply two numbers up to 100, not always a 3-digit by a 2-digit number. Acceptable as Grade 5 problems?",
     "First-language reviewer to confirm all Afrikaans (the 2026 ATP for Grade 5 is in English).",

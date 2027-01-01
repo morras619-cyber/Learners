@@ -7,6 +7,7 @@
 import { readdirSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
 import { readTopicMap, type TopicMap } from "@/curriculum/topic-map";
+import { RULES } from "@/diagnosis/evidence";
 import { markDx } from "@/diagnosis/generators";
 import { checkDiagnosticFile } from "@/diagnosis/import";
 import { generateAny, isAnyGeneratorKey, revealsOf } from "@/diagnosis/registry";
@@ -45,6 +46,20 @@ describe("journey files", () => {
       expect(validateJourney(j, JOURNEYS)).toEqual([]);
     },
     120_000,
+  );
+
+  // The evidence rule needs answers in RULES.some.categories categories. A check-up asks practice
+  // kinds only, so with fewer a child who is always wrong is never told so (1 January 2027).
+  it.each(JOURNEYS.map((j) => [j.file.pack.key, j] as const))(
+    "%s: a check-up can see every target skill from enough sides",
+    (_, j) => {
+      for (const s of j.file.skills.filter((x) => x.kind === "target")) {
+        const practice = j.file.forms.filter((f) => f.skill === s.code && f.use === "practice");
+        expect(new Set(practice.map((f) => f.category)).size, s.code).toBeGreaterThanOrEqual(
+          RULES.some.categories,
+        );
+      }
+    },
   );
 
   // The content import refuses a file that breaks these rules, and with it the whole import.

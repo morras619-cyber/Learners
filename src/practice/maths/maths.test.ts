@@ -67,6 +67,7 @@ const SAMPLES: Record<Key, unknown[]> = {
   "number-properties": [
     { laws: ["commutative", "zero", "one"], max: 20 },
     { laws: ["associative", "distributive"], max: 999 },
+    { laws: ["distributive"], max: 99, factor: { min: 100, max: 999 } },
   ],
   "order-of-operations": [
     { max: 20, brackets: false },
