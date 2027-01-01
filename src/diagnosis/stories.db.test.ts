@@ -39,8 +39,9 @@ import {
   startSkillSession,
   submitDx,
 } from "./checkup";
+import { saDay } from "./evidence";
 import { checkupSkillGap, topicDiagnosis } from "./report";
-import { READ_APART } from "./stories";
+import { ONLY_READS, READ_APART } from "./stories";
 
 const db = testDb();
 state.db = db;
@@ -132,7 +133,8 @@ async function week(
     await answered(
       f,
       o.hint ? "independent" : "checkup",
-      o.oneDay ? at(3, n * 10 - 60) : at(ago),
+      // Midday in South Africa, or a run just after midnight there spreads them over two days.
+      o.oneDay ? new Date(+new Date(`${saDay(at(3))}T10:00:00Z`) + n * 600_000) : at(ago),
       KINDS.map((kind, k) => ({ kind, right: n < right[k], hint: o.hint })),
     );
 }
@@ -293,7 +295,13 @@ describe("the stories change nothing else that is said of the skill", () => {
   });
 });
 
-type Item = { skillId: string; category: string; laterRecheck?: boolean; followUp?: boolean };
+type Item = {
+  skillId: string;
+  category: string;
+  generatorKey: string;
+  laterRecheck?: boolean;
+  followUp?: boolean;
+};
 const itemsOf = async (id: string) =>
   (
     (await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as unknown as {
@@ -525,6 +533,30 @@ describe("the stories of a check-up wait until the skill goes well", () => {
     expect(kinds).toContain("application");
     // The comparison can see a difference: on the list, there is one.
     expect(differs).toBe(true);
+  }, 120_000);
+
+  it("the place of a waiting story never goes to a question that only reads a number", async () => {
+    const list = READ_APART as string[];
+    const openingOf = async (seed: number, nothingApart: boolean) => {
+      const f = await family();
+      const kept = nothingApart ? list.splice(0) : [];
+      try {
+        return await opening(
+          started(await startCheckup(db, f.learner, topicId, opts(at(1), seed))),
+        );
+      } finally {
+        list.push(...kept);
+      }
+    };
+    const given = [];
+    for (let seed = 1; seed <= 16; seed++) {
+      const [before, now] = [await openingOf(seed, true), await openingOf(seed, false)];
+      for (const [i, item] of before.entries())
+        if (item.category === "application") given.push(now[i].generatorKey);
+        else expect(now[i].generatorKey).toBe(item.generatorKey);
+    }
+    expect(given.length).toBeGreaterThan(4);
+    expect(given.filter((k) => ONLY_READS.includes(k) || k.includes("story"))).toEqual([]);
   }, 120_000);
 
   it.each([0, 1])("no dead end with only %i other question left", async (left) => {

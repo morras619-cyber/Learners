@@ -47,7 +47,7 @@ import { lessonScreen, type LessonStep } from "./import";
 import { twinStrictness, type HelpStep } from "@/practice/help";
 import { shouldAskCheckupReason } from "@/learning/why";
 import { questionTraits } from "./question-traits";
-import { READ_APART, RIGHT_STORIES, storyApart, storiesWait } from "./stories";
+import { ONLY_READS, READ_APART, RIGHT_STORIES, storyApart, storiesWait } from "./stories";
 import { answersOnTopic, independentOn } from "./topic-answers";
 import {
   checkupTopicIds,
@@ -242,23 +242,19 @@ export async function startCheckup(
   const rounds: PlanItem[][] = Array.from({ length: perSkill }, () => []);
   for (const skill of targets) {
     const ranked = rankItems(skill, practiceItems(skill), count, rng);
-    // Where the word problems are read apart, they wait until the skill itself goes well (stories.ts):
-    // they say nothing about the skill, and would only put off the teaching a child needs.
-    const first =
-      answers && storiesWait(independentOn(answers, skill.code))
-        ? aboutTheSkill(skill, ranked)
-        : ranked;
     // Different kinds of question for the same skill where possible.
     const chosen: ItemRow[] = [];
-    for (const item of first) {
+    for (const item of ranked) {
       if (chosen.length === perSkill) break;
       if (!chosen.some((c) => c.category === item.category)) chosen.push(item);
     }
-    // A story after all, rather than no question, where too few others are left.
-    for (const item of [...first, ...ranked]) {
+    for (const item of ranked) {
       if (chosen.length === perSkill) break;
       if (!chosen.includes(item)) chosen.push(item);
     }
+    // Where the word problems are read apart, they wait until the skill itself goes well (stories.ts):
+    // they say nothing about the skill, and would only put off the teaching a child needs.
+    if (answers && storiesWait(independentOn(answers, skill.code))) withoutWaiting(chosen, ranked);
     chosen.forEach((item, i) => rounds[i].push(makeItem(skill, item, rng, m)));
   }
   const checkupItems = rounds.flatMap((r) => shuffle(rng, r));
@@ -287,6 +283,26 @@ export async function startCheckup(
     },
   });
   return { ok: true, sessionId: session.id };
+}
+
+/**
+ * Gives the place of each waiting story to another question that asks for the skill itself, of a
+ * kind not chosen yet where possible. Never to one that only reads a number (stories.ts): a child
+ * who cannot do the skill gets those right, and "goes well" would be said too easily. With none
+ * left the story stays, rather than no question.
+ */
+function withoutWaiting(chosen: ItemRow[], ranked: ItemRow[]) {
+  for (const [i, item] of chosen.entries()) {
+    const code = READ_APART.find((c) => storyApart({ skillCode: c, category: item.category }));
+    if (!code) continue;
+    const free = ranked.filter(
+      (r) =>
+        !chosen.includes(r) &&
+        !storyApart({ skillCode: code, category: r.category }) &&
+        !ONLY_READS.includes(r.generatorKey),
+    );
+    chosen[i] = free.find((r) => !chosen.some((c) => c.category === r.category)) ?? free[0] ?? item;
+  }
 }
 
 const aboutTheSkill = (skill: SkillRow, items: ItemRow[]) =>

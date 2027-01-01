@@ -17,6 +17,12 @@ import {
 /** Another skill joins by its code here. Never a fraction skill (stories.test.ts). */
 export const READ_APART: readonly string[] = ["DEC6-COMPARE"];
 
+/**
+ * Questions of those skills that only read a number (which digit, how many hundredths). A child who
+ * compares nothing gets them right, so they never take the place of a story that waits.
+ */
+export const ONLY_READS: readonly string[] = ["dec-hundredths", "dec-digit-place"];
+
 /** Is this a story whose mark says nothing about the skill itself? */
 export const storyApart = (a: { skillCode: string | null | undefined; category: string | null }) =>
   a.category === "application" && !!a.skillCode && READ_APART.includes(a.skillCode);
