@@ -76,7 +76,11 @@ function shownAloneOn(r: Parameters<typeof historyOf>[0], trace: Trace): string 
   const L = pack && rulesOf(pack, r.rulesVersion)?.laterCheck;
   if (!L || !last || !SHOWN_ALONE.includes(last.kind)) return null;
   const since = Math.max(-1, ...last.evidence);
-  const check = trace.answers.filter((a, i) => i > since && a.purpose === "later-check");
+  // A missed second round starts a fresh check: the engine says so, and the count starts again.
+  const fresh = trace.decisions.findLast((d) => d.kind === "insufficient-recent-evidence")?.day;
+  const check = trace.answers.filter(
+    (a, i) => i > since && a.purpose === "later-check" && a.day >= (fresh ?? 0),
+  );
   // Its questions come in rounds: a second round only when the first did not settle it.
   const before = Math.floor(Math.max(0, check.length - 1) / L.questions) * L.questions;
   const round = check.slice(before);
@@ -85,7 +89,7 @@ function shownAloneOn(r: Parameters<typeof historyOf>[0], trace: Trace): string 
   const lost =
     before === 0
       ? wrong >= L.questions - L.failAtMost || mixUps >= L.clearMixUp
-      : wrong > L.moreQuestions - L.morePassRight;
+      : mixUps > 0 || wrong > L.moreQuestions - L.morePassRight;
   return lost ? null : dateOfDay(r.startedOn, last.day);
 }
 

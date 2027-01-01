@@ -273,8 +273,8 @@ async function taughtJourney(
     upTo?: number;
     /** Stop where the child has shown it without help and the later check is still to come. */
     waiting?: boolean;
-    /** Answers to the later check then given, right or wrong, before the child stopped. */
-    checked?: boolean[];
+    /** Answers to the later check then given (right, wrong, the mix-up, or a break in days). */
+    checked?: (boolean | "mix" | number)[];
     version?: string;
     changed?: boolean;
     daysAgo?: number;
@@ -312,7 +312,12 @@ async function taughtJourney(
     ),
   );
   const events = all.slice(0, how.waiting ? shownAt : how.upTo);
-  for (const correct of how.checked ?? []) {
+  if (how.waiting) today = Math.max(...events.map((e) => (e.type === "visit" ? e.day : 0)));
+  for (const said of how.checked ?? []) {
+    if (typeof said === "number") {
+      today += said;
+      continue;
+    }
     for (;;) {
       const { next } = replay(how.mixUp ?? null, rules, events);
       if (next!.type === "ask") break;
@@ -320,7 +325,13 @@ async function taughtJourney(
     }
     events.push({
       type: "ask",
-      answer: { correct, notSure: false, misconception: null, form: "f9", category: "procedural" },
+      answer: {
+        correct: said === true,
+        notSure: false,
+        misconception: said === "mix" ? how.mixUp! : null,
+        form: "f9",
+        category: "procedural",
+      },
     });
   }
   if (how.waiting) today = Math.max(...events.map((e) => (e.type === "visit" ? e.day : 0)));
@@ -643,6 +654,21 @@ describe("Lerato: one status for one skill, on every page", () => {
     await taughtJourney(f.childId, { ...WAITS, checked: [true, true, false, false] });
     expect(await everywhere(f, "en")).toMatchObject({ overview: "learning" });
     await hard(f.childId, 5);
+    expect(await everywhere(f, "en")).toMatchObject({ overview: "needs", details: ["needs"] });
+  });
+
+  it("half right, then a long break: the fresh check is counted on its own, as the teaching does", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    const half = [true, true, false, false];
+    await taughtJourney(f.childId, { ...WAITS, checked: [...half, 12, ...half] });
+    expect(await everywhere(f, "en")).toMatchObject({ overview: "learning" });
+  });
+
+  it("half right, then the old mix-up again: that check cannot be passed any more", async () => {
+    const f = await child(6);
+    await hard(f.childId, 60);
+    await taughtJourney(f.childId, { ...WAITS, checked: [true, true, false, false, "mix"] });
     expect(await everywhere(f, "en")).toMatchObject({ overview: "needs", details: ["needs"] });
   });
 
