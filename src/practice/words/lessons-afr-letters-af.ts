@@ -928,7 +928,7 @@ const spelling: WordLesson[] = [
       ]),
       tell(
         "Nou jy. Klap jou woord. Eindig die stukkie op die klinker?",
-        "Is die laaste klank d of t? Maak die woord langer.",
+        "Hoor jy t aan die einde? Dit kan d wees. Maak dit langer.",
         "Kyk ook na die ander letters.",
       ),
     ],
@@ -940,7 +940,7 @@ const spelling: WordLesson[] = [
       ]),
       tell(
         "Nou jy. Is die klank lank, en eindig die klap daarop? Skryf dan een klinker.",
-        "Is die laaste klank d of t? Maak die woord langer.",
+        "Hoor jy t aan die einde? Dit kan d wees. Maak dit langer.",
         "Kyk ook na die ander letters.",
       ),
     ],

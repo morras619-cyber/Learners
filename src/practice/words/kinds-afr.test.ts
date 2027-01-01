@@ -203,7 +203,7 @@ describe("next to the questions in the question files", () => {
     ["AFRHL-G2-T3-03-11-Q2", "twee eenderse klinkers"],
     ["AFRHL-G1-T4-05-07-Q7", "Skryf net een medeklinker."],
     ["AFRHL-G2-T1-03-03-Q7", "Kyk ook na die laaste klank: maak die woord langer."],
-    ["AFRHL-G3-T3-02-12-Q6", "Is die laaste klank d of t? Maak die woord langer."],
+    ["AFRHL-G3-T3-02-12-Q6", "Hoor jy t aan die einde? Dit kan d wees. Maak dit langer."],
     ["AFRHL-G3-T4-02-01-Q6", "Kyk ook na die ander letters."],
     ["AFRHL-G3-T1-02-11-Q3", "Kyk ook na die ander letters."],
     ["AFRHL-G3-T2-02-08-Q4", "Kyk ook na die ander letters."],
