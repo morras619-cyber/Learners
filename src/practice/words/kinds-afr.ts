@@ -33,6 +33,8 @@ type Older =
   | "join-parts"
   | "same-letters"
   | "sentence-order"
+  | "word-order"
+  | "order-events"
   | "sentence-marks"
   | "sentence-job"
   | "before-noun"
@@ -89,7 +91,9 @@ export function afrSide(q: Ask): string | null {
       if (a.ask === "name-word") return a.ask;
       return /hoofletter/.test(right) ? "capital" : "end-mark";
     case "stand-in":
-      return /^(hy|sy)$/.test(right) ? "hy-sy" : right;
+      if (a.ask === "whose") return a.ask;
+      // Matching who with hy, sy and hulle has no one right word: hy or sy is the hard part.
+      return /^(hy|sy)?$/.test(right) ? "hy-sy" : right;
     case "sound-box":
       return a.ask === "spot" ? "place" : a.ask;
     case "plural-af":
@@ -98,6 +102,7 @@ export function afrSide(q: Ask): string | null {
     case "split-word":
     case "join-parts":
     case "same-letters":
+    case "word-order":
     case "built-word":
       return a.ask;
     case "before-noun":

@@ -154,12 +154,23 @@ function gapWords(q: Ask): LanguageAsk | null {
       return forms ? { kind: "time-verb", ask: "past" } : null;
     }
     if (future) {
-      return /^will( \w+)?$/.test(right) && !/ing$|\bbe\b/.test(right) && !/this time/i.test(p)
+      return /^will( \w+)?$/.test(right) &&
+        !/[aeiouy]\p{L}*ing$|\bbe\b/u.test(right.slice(5)) &&
+        !/this time/i.test(p)
         ? { kind: "time-verb", ask: "future" }
         : null;
     }
     if (/\b(look|listen)\b.*!|\bright now\b|\bat the moment\b/i.test(p))
       return /^(is|are) \w+ing$/.test(right) ? { kind: "time-verb", ask: "now" } : null;
+    // "These days he ___", "The sun ___ and sets": first often or always, then who it is about.
+    if (
+      pair &&
+      right === pair[0] &&
+      !/^(is|was|has)$/.test(right) &&
+      o.some((x) => !pair.includes(x) && !/^\p{L}+ing$/u.test(x)) &&
+      (/\b(nowadays|these days)\b/i.test(p) || /___.* and \p{L}+[^s\W]s\b/iu.test(p))
+    )
+      return { kind: "time-verb", ask: "usual" };
     if (pair && pair.includes(right) && !TIMES_EN.test(p)) {
       if (/^there\b|\b(neither|everybody|nobody|team|class)\b/i.test(p)) return null;
       // "The bird / the birds in the tree ___": the word next to the gap is not who it is about.

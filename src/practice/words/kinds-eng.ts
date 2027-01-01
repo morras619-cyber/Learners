@@ -182,7 +182,8 @@ const JOBS: [string, Set<string>][] = [
   ["small-be", set("am is are was were have has had")],
 ];
 
-const GENERIC = /^read the sentence(?: with each word)?\.(?: which word (?:makes sense|fits)\?)?$/i;
+const GENERIC =
+  /^read (?:the sentence(?: with each word)?|both sentences)\.(?: which word (?:makes sense|fits)\?)?$/i;
 function read(q: Ask): Found {
   const o = q.options.map(low);
   if (!GENERIC.test(q.hint.trim()) || !o.every((w) => /^[\p{L}' -]+$/u.test(w))) return null;
@@ -258,10 +259,14 @@ const PAST_TIME =
   /\b(yesterday|last (?:night|week|year|summer|\p{L}+day)|\w+ (?:days|weeks) ago)\b/iu;
 const LATER_TIME = /\b(tomorrow|next (?:week|year|month|\p{L}+day))\b/iu;
 const WHEN_HINT = /happening now|happen before|happen later|already happened/i;
+const TIME_WORD = /^(every (?:day|week|morning)|yesterday|last (?:night|week|year))$/;
 function gapTime(q: Ask): Found {
   const o = q.options.map(low);
   const right = low(q.right[0] ?? "");
   const p = q.prompt;
+  // "We play with the dog ___": the verb is there, and the time is missing.
+  if (/^every /.test(right) && o.every((w) => TIME_WORD.test(w)))
+    return { kind: "time-now", ask: "time-word" };
   // "Gogo is ___ bread": only the word with ing goes with is.
   if (/\b(is|are|am) ___/i.test(p) && /^\p{L}+ing$/u.test(right))
     return o.every((w) => w[0] === right[0]) ? { kind: "time-now", ask: "ing" } : null;

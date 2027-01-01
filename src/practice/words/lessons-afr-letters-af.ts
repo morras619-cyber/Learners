@@ -68,7 +68,7 @@ const starts: WordLesson[] = [
         card("kip", false, "Nou is die n weg, en die k is nog daar."),
         card("nip", true, "Ja. Die n kom net ná die k."),
       ]),
-      tell("Nou jy. Haal die eerste klank weg. Begin die res met die volgende letter?"),
+      tell("Nou jy. Watter klank haal jy weg? Waarmee begin die res?"),
     ],
   },
   {

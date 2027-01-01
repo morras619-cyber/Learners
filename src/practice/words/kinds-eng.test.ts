@@ -295,3 +295,29 @@ describe("askedSide", () => {
       if (askedSide(q) !== null) expect(`${q.language} ${q.grade}`).toMatch(/^en [123]$/);
   });
 });
+
+describe("the questions that replaced a wrong one keep a lesson", () => {
+  const bank = new Map(
+    askedQuestions(".")
+      .filter((q) => q.language === "en")
+      .map((q) => [q.id, q]),
+  );
+  it.each([
+    ["ENGFAL-G2-T1-02-33-Q2v2", "My shoes are wet. I ___ in the puddle."],
+    ["ENGHL-G1-T4-04-05-Q2v2", "We visit Gogo ___. (every week, last week)"],
+    ["ENGHL-G3-T1-04-06-Q3v2", "We visit Gogo ___. (every week, last week)"],
+    ["ENGHL-G5-T3-04-02-Q1v2", "Next month Gogo ___ a new stove."],
+    ["ENGHL-G5-T3-04-02-Q6v2", "These days our neighbour ___ two stray cats."],
+    ["ENGHL-G7-T1-04-01-Q6v2", "These days our neighbour ___ two stray cats."],
+  ])("%s", (id, prompt) => {
+    const [lesson] = lessonsFor(bank.get(id)!);
+    expect(lesson?.prompt).toBe(prompt);
+    expect(lesson.another?.length).toBeGreaterThan(0);
+  });
+
+  it("leaves a time word alone when the verb does not decide", () => {
+    expect(side(ask("We ate ___.", ["yesterday", "every day"], { format: "word_bank" }))).not.toBe(
+      "time-now time-word",
+    );
+  });
+});

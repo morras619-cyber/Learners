@@ -885,5 +885,181 @@ const built: WordLesson[] = [
   },
 ];
 
+/** Questions that name a boy or a girl, or a person with a thing: the board must not say it for them. */
+const people: WordLesson[] = [
+  {
+    ...young,
+    kind: "stand-in",
+    prompt: "My broer slaap. Is dit hy, sy of hulle?",
+    when: asksAfr("stand-in", "who-child"),
+    steps: [
+      tell(
+        "Kyk na die groepies. Wat is dieselfde in elke groepie?",
+        "hy: oom, pa, oupa",
+        "sy: tannie, ma, ouma",
+        "hulle: twee oupas, al die katte",
+      ),
+      tryOut("In watter groepie pas 'my broer'?", [
+        card("by oom en pa", true, "Ja. 'n Broer is soos 'n oom. Kyk wat voor die groepie staan."),
+        card("by tannie en ma", false, "Ma en tannie is vroue. 'n Broer is nie 'n vrou nie."),
+        card("by al die katte", false, "Dit is baie katte. My broer is net een."),
+      ]),
+      tell(
+        "Nou jy. Oor wie gaan dit? Soek die groepie. Lees dan die klein woord.",
+        "hy: oom, pa, oupa",
+        "sy: tannie, ma, ouma",
+        "hulle: twee oupas, al die katte",
+      ),
+    ],
+    another: [
+      tell("Nog 'n manier: tel op jou vingers. Hoeveel is daar?", "een, of meer as een?"),
+      tryOut("Die twee bakkers is moeg. Hoeveel vingers?", [
+        card("een vinger", false, "Daar is twee bakkers. Elkeen kry 'n vinger."),
+        card("twee vingers", true, "Ja. Dit is meer as een. Ons sê: hulle."),
+      ]),
+      tell(
+        "Nou jy. Tel eers. Is dit net een? Vra dan: soos 'n pa of 'n ma?",
+        "meer as een: hulle",
+        "een, soos 'n pa: hy",
+        "een, soos 'n ma: sy",
+      ),
+    ],
+  },
+  {
+    ...young,
+    kind: "stand-in",
+    prompt: "Die twee bakkers dra ___ wit jasse.",
+    when: asksAfr("stand-in", "whose"),
+    steps: [
+      tell(
+        "Pasop: 'sy' het twee werke.",
+        "[Sy] lag. → die tannie lag",
+        "Dit is [sy] jas. → die jas van die oom",
+      ),
+      tryOut("Die twee bakkers dra ___ wit jasse. Van wie is die jasse?", [
+        card("hulle", true, "Van twee bakkers, dus meer as een. Hulle wit jasse."),
+        card("haar", false, "Haar jasse: dan is dit van net een vrou."),
+        card("sy", false, "Sy jasse: dan is dit van net een man."),
+      ]),
+      tell(
+        "Nou jy. Van wie is dit? Soos wie op die bord is dit?",
+        "van 'n oom: sy jas",
+        "van 'n tannie: haar jas",
+        "van twee ooms: hulle jasse",
+      ),
+    ],
+    another: [
+      tell(
+        "Nog 'n manier: sê eers 'van'.",
+        "die jas van hom → sy jas",
+        "die jas van haar → haar jas",
+        "die jasse van hulle → hulle jasse",
+      ),
+      tryOut("Oom Jan het 'n jas. Is die jas van hom of van haar?", [
+        card("van haar", false, "Haar is vir 'n vrou. 'n Oom is 'n man."),
+        card("van hom", true, "Ja, van hom. Watter woord kom dan voor 'jas'?"),
+      ]),
+      tell(
+        "Nou jy. Is dit van hom, van haar of van hulle? Kies dan die woord.",
+        "van hom → sy",
+        "van haar → haar",
+        "van hulle → hulle",
+      ),
+    ],
+  },
+];
+
+/** Putting words in order, Grades 4 to 7: where the verb stands when a sentence has two parts. */
+const twoParts: WordLesson[] = [
+  {
+    kind: "word-order",
+    band: "4-7",
+    prompt: "Sara vra of die hek oop is. Waar staan die werkwoord?",
+    when: asksAfr("word-order", "verb-end"),
+    steps: [
+      tell(
+        "Woorde soos of, hoekom en wie kan twee dele verbind. Kyk waar die tweede werkwoord staan.",
+        "Ek weet  +  hoekom die bus laat [kom].",
+      ),
+      tryOut("Bou verder: 'Sara vra of ...' Watter een is reg?", [
+        card("die hek oop is.", true, "Ná 'of' wag die werkwoord 'is' tot die einde."),
+        card("die hek is oop.", false, "So staan dit in 'n los sin. Ná 'of' moet 'is' wag."),
+        card("is die hek oop.", false, "So begin 'n vraag. Ná 'of' moet 'is' wag."),
+      ]),
+      tell(
+        "Nou jy. Wie doen wat? Dit kom eerste. Watter woord verbind die dele? Wat wag tot laaste?",
+      ),
+    ],
+    another: [
+      see(
+        ["Die baba slaap nou.", "Ek lees terwyl die baba ... ..."],
+        "'n Ander manier: begin met 'n los sinnetjie. Watter woord skuif na die einde ná 'terwyl'?",
+        [
+          card("nou", false, "'Nou' sê wanneer. Soek die werkwoord."),
+          card("slaap", true, "Ek lees terwyl die baba nou slaap. Net die werkwoord het geskuif."),
+        ],
+      ),
+      tell(
+        "Nou jy. Sê die tweede deel eers as 'n los sinnetjie. Skuif dan die werkwoord agtertoe.",
+      ),
+    ],
+  },
+  {
+    kind: "word-order",
+    band: "4-7",
+    prompt: "As die son sak, word dit koud. Wat staan langs die komma?",
+    when: asksAfr("word-order", "comma"),
+    steps: [
+      tell(
+        "Hierdie sin het twee dele. Kyk weerskante van die komma: aan elke kant staan 'n werkwoord.",
+        "As die son [sak], [word] dit koud.",
+      ),
+      tryOut("Watter een is reg?", [
+        card(
+          "Terwyl Pa kook, dek ons die tafel.",
+          true,
+          "Kook, dek: 'n werkwoord aan elke kant van die komma.",
+        ),
+        card(
+          "Terwyl Pa kook, ons dek die tafel.",
+          false,
+          "Ná die komma kom eers die werkwoord, en dan 'ons'.",
+        ),
+        card(
+          "Terwyl kook Pa, dek ons die tafel.",
+          false,
+          "In die eerste deel wag 'kook' tot by die komma.",
+        ),
+      ]),
+      tell(
+        "Nou jy. Bou eers die deel tot by die komma. Watter werkwoord kom net daarna?",
+        "Nog 'n werkwoord? Dit wag tot heel laaste.",
+      ),
+    ],
+    another: [
+      see(
+        ["As die klok lui, ...", "Dan ..."],
+        "'n Ander manier: sê net 'dan' in plaas van die lang eerste deel. Watter een is reg?",
+        [
+          card("Dan almal staan op.", false, "Ná 'dan' kom eers die werkwoord: dan staan."),
+          card(
+            "Dan staan almal op.",
+            true,
+            "Sit nou die lang deel terug: As die klok lui, staan almal op.",
+          ),
+        ],
+      ),
+      tell("Nou jy. Bou tot by die komma. Sê dan net 'toe' in die plek daarvan. Wat volg?"),
+    ],
+  },
+];
+
 /** Kept together so that the shared lesson list needs one line. */
-export const AFR_FORM_LESSONS: WordLesson[] = [...times, ...littleWords, ...lines, ...built];
+export const AFR_FORM_LESSONS: WordLesson[] = [
+  ...times,
+  ...littleWords,
+  ...lines,
+  ...built,
+  ...people,
+  ...twoParts,
+];

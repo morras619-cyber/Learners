@@ -103,11 +103,25 @@ function tense(q: Ask, { p, o, right, wrong, gap }: Parts): string | null {
 
 // ---- small words
 const WHO = set("hy|sy|dit|hulle|ons|ek|jy|julle|hom|haar");
+const WHOSE = set("my|jou|sy|haar|ons|hulle");
+/** The owner is named, and the thing stands after the gap: "die meisie pak ___ eie tas". */
+const AN_OWNER = /\bbehoort aan die \p{L}+\. dit is ___ |^die \p{L}+ \p{L}+ ___ eie /u;
+/** The usual board says "hy: seun of man": with these questions that would be the answer itself. */
+const A_CHILD = /^die (seun|meisie) /;
 const HE_OR_SHE =
   /\b(pa|oupa|oom|seun|broer|man|sy|hom|ma|mamma|ouma|tannie|meisie|suster|vrou|haar)\b/;
 function standIn(q: Ask, { p, right, wrong, gap }: Parts): string | null {
   if (q.grade > 3) return null;
-  const small = wrong.filter((w) => WHO.has(w)).length;
+  if (q.format === "match") {
+    const all = (re: RegExp) => (q.targets ?? []).length > 1 && q.targets!.every((t) => re.test(t));
+    if (/^wie se \p{L}+ is dit\?$/u.test(p) && all(/^(sy|haar|hulle) \p{L}+$/u)) return "whose";
+    if (p !== "watter woord pas?" || !all(/^(hy|sy|hulle)$/)) return null;
+    return q.options.some((x) => A_CHILD.test(`${plainAsk(x)} `)) ? "who-child" : "who";
+  }
+  if (gap && /^(sy|haar)$/.test(right) && wrong.every((w) => WHOSE.has(w)) && AN_OWNER.test(p))
+    return "whose";
+  // My never stands for a person by itself.
+  const small = wrong.filter((w) => WHO.has(w) || w === "my").length;
   if (gap && WHO.has(right) && small === wrong.length) {
     // Who it is must be said before the gap, and nothing that is owned may follow it.
     // A name alone does not say whether it is a boy or a girl: Pa, Ouma, sy or haar does.
@@ -115,7 +129,9 @@ function standIn(q: Ask, { p, right, wrong, gap }: Parts): string | null {
     return /^(hy|sy|dit|hulle|ons)$/.test(right) &&
       /([.;,] (want )?___|^\p{L}+( \p{L}+)*[.:,;] ___)/u.test(p) &&
       !/___ (hond|skoen|klaskamer|boek|bal)/.test(p)
-      ? "who"
+      ? /^(hy|sy)$/.test(right) && A_CHILD.test(p)
+        ? "who-child"
+        : "who"
       : null;
   }
   return null;
@@ -300,6 +316,26 @@ function find(q: Ask, { p, right, wrong }: Parts): string | null {
     : null;
 }
 
+// ---- words or sentences to put in order
+const WHEN = /^(Môre|Vandag|Gister|Vanaand|Vanoggend|Vanmiddag) ?/;
+/** Where the verb must stand: second, at the end of the last part, or next to the comma. */
+function wordOrder(q: Ask, { p }: Parts): string | null {
+  if (q.format !== "order" || !/^rangskik die woorde om 'n (korrekte )?sin te maak\.$/.test(p))
+    return null;
+  const first = q.options.find((o) => /^\p{Lu}/u.test(o)) ?? "";
+  if (/^(Toe|Omdat|As|Terwyl|Nadat|Voordat) /.test(first))
+    return q.options.some((o) => /,$/.test(o)) ? "comma" : null;
+  if (q.options.some((o) => /^(dat|waar|of|hoekom|omdat|wie|wat)\b/.test(o))) return "verb-end";
+  return WHEN.test(first) ? "second" : null;
+}
+/** The sentences are a story, and only one of them can be the start. */
+const story = (q: Ask, { p }: Parts) =>
+  q.format === "order" &&
+  p === "sit die sinne in volgorde." &&
+  q.options.some((o) => /^(Eendag|Eers) /.test(o))
+    ? "story"
+    : null;
+
 // ---- Grades 4 to 7
 function built(q: Ask, { p }: Parts): string | null {
   if (/noem ons|wat noem/.test(p) || q.format === "true_false") return null;
@@ -335,6 +371,8 @@ export function formsAsk(q: Ask): AfrAsk | null {
     say("sentence-job", job(q, x)) ??
     say("more-less", moreLess(q, x)) ??
     say("gap-word", sense(q, x)) ??
-    (young ? null : say("built-word", built(q, x)))
+    (young
+      ? say("order-events", story(q, x))
+      : (say("built-word", built(q, x)) ?? say("word-order", wordOrder(q, x))))
   );
 }

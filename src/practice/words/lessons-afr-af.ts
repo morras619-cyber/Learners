@@ -39,12 +39,16 @@ const OWN_LESSON = (a: AfrAsk) =>
 export const oldRule = (l: WordLesson): WordLesson => {
   const side = PLURALS[l.prompt];
   const old = !AFR_LESSONS_AF.some((x) => x.prompt === l.prompt);
-  if (!old || !["plural-af", "sentence-order", "same-letters"].includes(l.kind)) return l;
+  if (!old || !["plural-af", "sentence-order", "same-letters", "word-order"].includes(l.kind))
+    return l;
   return {
     ...l,
     when: (q) => {
       const a = afrAsk(q);
       if (!a || a.kind !== l.kind) return l.when?.(q) ?? true;
+      // "Vanaand kook Pa" is about the verb in the second place. The others ask something else.
+      if (l.kind === "word-order")
+        return a.ask === "second" && l.prompt.includes("'Vanaand kook Pa'");
       if (side) return side === a.ask;
       return !OWN_LESSON(a) && (l.when?.(q) ?? true);
     },

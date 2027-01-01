@@ -27,7 +27,7 @@ export function soundAsked(q: Ask): { where: "start" | "end" | "in"; letters: st
     letters(new RegExp(`^${WHICH} begin met (?:die |'n )?([a-z]{1,3})\\?$`, "u")) ??
     letters(/^(?:dit|hierdie dier|[\p{L}]+) begin met (?:die )?([a-z]{1,3})\.$/u);
   if (start) return { where: "start", letters: start };
-  if (/^(wat is die beginklank van|met watter klanke begin) \p{L}+\?$/u.test(p))
+  if (/^(wat is die beginklank van|met watter (?:twee |drie )?klanke begin) \p{L}+\?$/u.test(p))
     return { where: "start", letters: right };
   const end =
     letters(new RegExp(`^${WHICH} eindig (?:met|op) (?:die )?-?([a-z]{1,4})\\?$`, "u")) ??

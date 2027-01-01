@@ -577,6 +577,56 @@ const timeVerb: WordLesson[] = [
       card("Last night", false, "Last night is over. 'Is eating' still goes on."),
     ],
   }),
+  {
+    kind: "time-verb",
+    band: "4-7",
+    prompt: "These days our neighbour ___ two stray cats.",
+    when: asks("usual"),
+    steps: [
+      tell(
+        "Is it over, or often or always so? A time word or another verb in the sentence can tell.",
+        "[These days] our neighbour ... two stray cats.",
+        "often or always so → present tense",
+      ),
+      tryOut(
+        "Our neighbour is one person. Which form fits?",
+        [
+          card("feeds", true, "It is so these days, and one person does it: the verb gets an s."),
+          card("feed", false, "'Feed' goes with I, you, we and they. This is one person."),
+          card("feeding", false, "It cannot stand alone. It needs a helper: is feeding."),
+          card(
+            "feeded",
+            false,
+            "If you add -ed, you make a past form. And 'feed' has its own past form: fed.",
+          ),
+        ],
+        "These days our neighbour ___ two stray cats.",
+      ),
+      tell(
+        "A form with 'will' is for later. After 'will' comes the plain verb.",
+        "will feed",
+        "not: will fed, will feeding",
+      ),
+      tell("Now you. Is it often or always so? Is it about one, or more than one?"),
+    ],
+    another: [
+      tell(
+        "Another way: put an easy verb in the gap first, one you are sure of.",
+        "These days our neighbour ... [play] ... with two stray cats.",
+      ),
+      tryOut("Which form of 'play' fits?", [
+        card("plays", true, "One neighbour plays. The form is: verb and s."),
+        card("play", false, "We play, they play. One neighbour needs the s."),
+        card("played", false, "Then it is over. But these days it is still so."),
+      ]),
+      tell(
+        "Now give 'feed' the same form.",
+        "play[s] → feed[s]",
+        "after ch, sh, s, x: es, as in watch[es]",
+      ),
+      tell("Now you. Put 'play' in your sentence. Which form fits? Give your verb that form."),
+    ],
+  },
 ];
 
 // ---- parts of a word

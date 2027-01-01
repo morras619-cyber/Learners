@@ -632,6 +632,36 @@ const time: WordLesson[] = [
   ),
   young(
     "time-now",
+    "time-word",
+    "We visit Gogo ___. (every week, last week)",
+    [
+      tell("The verb is there. The time is missing.", "We [visit] Gogo ..."),
+      look(["visit, visits", "visit[ed]"], "Look at the verb: visit. What does it tell?", [
+        card("it still happens", true, "Visit has no ed. It happens again and again."),
+        card("it is over", false, "For that we say visited."),
+      ]),
+      tryOut(
+        "Which time goes with visit?",
+        [
+          card("every week", true, "Again and again. That goes with visit."),
+          card("last week", false, "Last week is over. Then we say: we visited Gogo."),
+        ],
+        "We visit Gogo ___.",
+      ),
+      tell("Now you. Look at the verb. Over, or does it still happen? Find that time."),
+    ],
+    [
+      tell("Another way: put a time in front. Then look at the verb.", "Last week we ... Gogo."),
+      tryOut("Which verb goes with last week?", [
+        card("visited", true, "Last week is over, so the verb must change."),
+        card("visit", false, "Visit is for what still happens."),
+      ]),
+      tell("My sentence says visit. So last week does not fit.", "We [visit] Gogo ..."),
+      tell("Now you. Put each time in front. Must the verb change? Then cross out that time."),
+    ],
+  ),
+  young(
+    "time-now",
     "usual",
     "Every night the owl ___ for food.",
     [

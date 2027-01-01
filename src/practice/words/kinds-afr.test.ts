@@ -209,7 +209,7 @@ describe("next to the questions in the question files", () => {
     ["AFRHL-G3-T2-02-08-Q4", "Kyk ook na die ander letters."],
     ["AFRHL-G3-T4-04-09-Q6", "Is al die letters van die lang woord daar?"],
     ["AFRHL-G3-T3-02-10-Q2", "Aa, oe en eeu is elk net een klank."],
-    ["AFRHL-G1-T3-05-07-Q3", "Watter woord op die bord pas?"],
+    ["AFRHL-G1-T3-05-07-Q3v2", "Watter woord op die bord pas?"],
     ["AFRFAL-G7-T3-04-05-Q2", "Beteken dit nog dieselfde? Dan pas 'n."],
     ["AFRHL-G1-T2-03-04-Q1", "Klink elke klap dieselfde?"],
     ["AFRHL-G3-T1-02-07-Q1", "Twee eenderse medeklinkers? Een na elke kant."],
@@ -230,6 +230,25 @@ describe("next to the questions in the question files", () => {
     ["AFRHL-G1-T3-03-10-Q6", "Staan daar net een?"],
     ["AFRHL-G3-T2-02-02-Q2", "Klap die woord."],
     ["AFRHL-G2-T4-03-03-Q5", "Hoor jy d of t?"],
+    // The replacement questions of 1 January 2027: none may be without teaching.
+    ["AFRFAL-G3-T1-07-01-Q2v2", "van hom → sy"],
+    ["AFRFAL-G3-T1-07-01-Q3v2", "Van wie is dit?"],
+    ["AFRFAL-G3-T1-07-01-Q6v2", "Van wie is dit?"],
+    ["AFRFAL-G3-T1-07-02-Q6v2", "Soek die groepie."],
+    ["AFRFAL-G3-T4-06-07-Q1v2", "Soek die groepie."],
+    ["AFRFAL-G3-T4-06-07-Q2v2", "Soek die groepie."],
+    ["AFRHL-G2-T3-03-01-Q4v2", "Hoor jy drie klanke"],
+    // Prys without its first sound begins with r, and so does br-: the first sound counts too.
+    ["AFRHL-G2-T3-03-05-Q8v2", "Watter klank haal jy weg? Waarmee begin die res?"],
+    ["AFRHL-G2-T3-03-07-Q7v2", "Hoor jy twee klanke"],
+    ["AFRHL-G2-T3-03-08-Q7v2", "Hoor jy twee klanke"],
+    ["AFRHL-G2-T3-03-09-Q7v2", "Hoor jy twee klanke"],
+    ["AFRHL-G2-T4-05-03-Q1v2", "Wat moet heel eerste kom?"],
+    ["AFRFAL-G4-T1-04-05-Q3v2", "Is die werkwoord in blokkie 2?"],
+    ["AFRHL-G4-T1-04-05-Q3v2", "Wat wag tot laaste?"],
+    ["AFRHL-G5-T3-04-03-Q4v2", "Wat wag tot laaste?"],
+    ["AFRHL-G5-T3-04-03-Q1v2", "Watter werkwoord kom net daarna?"],
+    ["AFRHL-G7-T3-04-02-Q1v2", "Nog 'n werkwoord? Dit wag tot heel laaste."],
   ])("%s has a lesson that says: %s", (id, words) => {
     const asked = bank.filter((q) => q.id === id);
     expect(asked.length).toBeGreaterThan(0);
@@ -240,6 +259,12 @@ describe("next to the questions in the question files", () => {
       found.some((l) => textOf(l).includes(words)),
       found.map(textOf).join("\n"),
     ).toBe(true);
+  });
+  it("a question about the boy or the girl does not get a board that says: seun, meisie", () => {
+    const asked = mine.filter((q) => told(q) === "stand-in who-child");
+    expect(asked.length).toBeGreaterThan(5);
+    for (const q of asked)
+      for (const l of lessonsFor(q)) expect(textOf(l)).not.toMatch(/\b(seun|meisie|kinders)\b/);
   });
   it("the opposite of a word in a text is not looked up in the text", () => {
     const q = bank.find((x) => x.id === "AFRHL-G2-T3-04-09-Q3")!;
