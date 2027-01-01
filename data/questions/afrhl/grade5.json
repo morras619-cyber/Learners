@@ -5245,14 +5245,14 @@
       "af": {
         "prompt": "Rangskik die woorde om 'n sin te maak.",
         "options": {
-          "a": "vra",
+          "a": "wonder",
           "b": "die kaartjies",
           "c": "Lara",
           "d": "gekoop het.",
           "e": "of ons"
         },
         "hint": "Begin met wie iets doen. Die klein woord 'of' verbind dan die tweede deel.",
-        "why": "Ná 'of' staan die werkwoorde aan die einde: Lara vra of ons die kaartjies gekoop het."
+        "why": "Ná 'of' staan die werkwoorde aan die einde: Lara wonder of ons die kaartjies gekoop het."
       },
       "answer": ["c", "a", "e", "b", "d"]
     },

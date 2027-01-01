@@ -4120,17 +4120,17 @@ The gap is shown as `___`.
 
 ### AFRHL-G5-T3-04-03-Q12: Put in order
 
-|                       | Afrikaans                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak.                                                |
-| Option a (place 2)    | vra                                                                                   |
-| Option b (place 4)    | die kaartjies                                                                         |
-| Option c (place 1)    | Lara                                                                                  |
-| Option d (place 5)    | gekoop het.                                                                           |
-| Option e (place 3)    | of ons                                                                                |
-| Answer                | Lara → vra → of ons → die kaartjies → gekoop het.                                     |
-| Hint                  | Begin met wie iets doen. Die klein woord 'of' verbind dan die tweede deel.            |
-| Why (after answering) | Ná 'of' staan die werkwoorde aan die einde: Lara vra of ons die kaartjies gekoop het. |
+|                       | Afrikaans                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                   |
+| Option a (place 2)    | wonder                                                                                   |
+| Option b (place 4)    | die kaartjies                                                                            |
+| Option c (place 1)    | Lara                                                                                     |
+| Option d (place 5)    | gekoop het.                                                                              |
+| Option e (place 3)    | of ons                                                                                   |
+| Answer                | Lara → wonder → of ons → die kaartjies → gekoop het.                                     |
+| Hint                  | Begin met wie iets doen. Die klein woord 'of' verbind dan die tweede deel.               |
+| Why (after answering) | Ná 'of' staan die werkwoorde aan die einde: Lara wonder of ons die kaartjies gekoop het. |
 
 ### AFRHL-G5-T3-04-03-Q13: Choose one
 
