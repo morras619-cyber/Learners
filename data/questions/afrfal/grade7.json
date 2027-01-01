@@ -417,6 +417,12 @@
         "title": "Strooibiljet: Koekverkoping",
         "text": "GROOT KOEKVERKOPING!\n\nWaar: Skoolsaal\nWanneer: Vrydag 14 Junie, 10:00 tot 13:00\n\nKoekies: R5 elk\nMuffins: R8 elk\nMelktert: R10 'n sny\n\nAl die geld gaan na die Graad 7's se uitstappie na die dieretuin.\nKom ondersteun ons, en bring jou maats saam!"
       }
+    },
+    "t4-tweedekans": {
+      "af": {
+        "title": "Advertensie: Tweede Kans Fietse",
+        "text": "TWEEDE KANS FIETSE\nMoenie jou ou fiets weggooi nie. Bring dit na ons toe!\n\nWaar: Markstraat 12, agter die bakkery\nOop: Dinsdag tot Saterdag, 09:00 tot 16:00\n\nOns pryse:\n- pap band regmaak: R40\n- remme stel: R60\n- hele fiets nasien: R180\n\nGRATIS: Op die eerste Saterdag van elke maand hou ons 'n klas vir kinders. Kom kyk hoe om 'n fiets reg te maak!\n\nRuil jou ou fiets in en kry R100 af op 'n ander een."
+      }
     }
   },
   "questions": [
@@ -5539,6 +5545,71 @@
       "passage": "t1-gedig",
       "mixUps": {
         "true": "DETAIL_MISSED"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-04-Q9",
+      "objective": "AFRFAL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-tweedekans",
+      "af": {
+        "prompt": "Waar is die fietswinkel?",
+        "options": {
+          "a": "voor die bakkery",
+          "b": "agter die bakkery",
+          "c": "in die mark",
+          "d": "langs die poskantoor"
+        },
+        "hint": "Soek die reël wat met 'Waar' begin.",
+        "why": "Die advertensie sê: 'Markstraat 12, agter die bakkery'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-04-Q10",
+      "objective": "AFRFAL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-tweedekans",
+      "af": {
+        "prompt": "Hoeveel kos dit om die remme te laat stel?",
+        "options": {
+          "a": "R60",
+          "b": "R40",
+          "c": "R100",
+          "d": "R180"
+        },
+        "hint": "Soek die woord 'remme' onder 'Ons pryse'.",
+        "why": "Langs 'remme stel' staan R60."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OTHER_DETAIL",
+        "c": "OTHER_DETAIL",
+        "d": "OTHER_DETAIL"
+      }
+    },
+    {
+      "id": "AFRFAL-G7-T4-02-04-Q11",
+      "objective": "AFRFAL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-tweedekans",
+      "af": {
+        "prompt": "Wanneer is die gratis klas vir kinders?",
+        "options": {
+          "a": "elke Saterdag om 09:00",
+          "b": "elke Dinsdag ná skool",
+          "c": "op die eerste Saterdag van die maand",
+          "d": "op die laaste Saterdag van die maand"
+        },
+        "hint": "Soek die woord 'GRATIS' en lees die sin daarna.",
+        "why": "Die klas is op die eerste Saterdag van elke maand."
+      },
+      "answer": "c",
+      "mixUps": {
+        "b": "NOT_IN_TEXT"
       }
     },
     {

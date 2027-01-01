@@ -4194,6 +4194,26 @@
       }
     },
     {
+      "id": "ENGHL-G6-T3-04-01-Q9",
+      "objective": "ENGHL-G6-T3-04-01",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to the passive voice: 'The librarian repaired the torn atlas.'",
+        "options": {
+          "a": "The librarian was repaired by the torn atlas.",
+          "b": "The torn atlas is repaired by the librarian.",
+          "c": "The torn atlas repaired the librarian.",
+          "d": "The torn atlas was repaired by the librarian."
+        },
+        "hint": "What needed mending? Let the sentence begin there, and check the time.",
+        "why": "The atlas receives the action, so it becomes the subject. 'Repaired' is in the past, so we need 'was repaired'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G6-T3-04-02-Q1",
       "objective": "ENGHL-G6-T3-04-02",
       "format": "choose_one",
@@ -4659,6 +4679,26 @@
       }
     },
     {
+      "id": "ENGHL-G6-T3-04-04-Q9",
+      "objective": "ENGHL-G6-T3-04-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to the active voice: 'The winning goal was scored by the smallest player.'",
+        "options": {
+          "a": "The winning goal scored the smallest player.",
+          "b": "The smallest player scored the winning goal.",
+          "c": "The smallest player was scored by the winning goal.",
+          "d": "The smallest player scores the winning goal."
+        },
+        "hint": "The word 'by' leads you to the doer.",
+        "why": "The smallest player does the scoring, so the player comes first. 'Was scored' is in the past, so the verb is 'scored'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "d": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G6-T3-04-05-Q1",
       "objective": "ENGHL-G6-T3-04-05",
       "format": "choose_one",
@@ -4810,6 +4850,37 @@
         "why": "'Hungry' describes the puppy, and 'warm' and 'soft' describe the bread. 'Quickly' is an adverb and 'ate' is a verb."
       },
       "answer": ["a", "b", "c"]
+    },
+    {
+      "id": "ENGHL-G6-T3-04-05-Q9",
+      "objective": "ENGHL-G6-T3-04-05",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'The choir will sing three songs' is in the passive voice.",
+        "hint": "Who sings? Look where that person or group stands in the sentence.",
+        "why": "The choir does the singing and comes first, so the sentence is active. The passive would be: Three songs will be sung by the choir."
+      },
+      "answer": "false"
+    },
+    {
+      "id": "ENGHL-G6-T3-04-05-Q10",
+      "objective": "ENGHL-G6-T3-04-05",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Change to the passive voice: 'The vet treats the rescued penguins.'",
+        "options": {
+          "a": "The rescued penguins are treated by the vet.",
+          "b": "The vet is treated by the rescued penguins.",
+          "c": "The rescued penguins were treated by the vet.",
+          "d": "The rescued penguins treat the vet."
+        },
+        "hint": "Who gets the help? Is the sentence about now or about the past?",
+        "why": "The penguins receive the action, so they come first. 'Treats' is in the present, and there are many penguins: 'are treated'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "TENSE_MIXED"
+      }
     },
     {
       "id": "ENGHL-G6-T4-02-01-Q1",

@@ -4575,6 +4575,70 @@
       }
     },
     {
+      "id": "ENGHL-G7-T3-04-02-Q9",
+      "objective": "ENGHL-G7-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word has a negative connotation for someone who likes to lead a group?",
+        "options": {
+          "a": "confident",
+          "b": "bossy",
+          "c": "capable",
+          "d": "decisive"
+        },
+        "hint": "Three of these words could stand in a good school report. Which one sounds like a complaint?",
+        "why": "'Bossy' suggests that the person orders others around. 'Confident', 'capable' and 'decisive' are all praise for a leader."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONNOTATION_MIXED",
+        "c": "CONNOTATION_MIXED",
+        "d": "CONNOTATION_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G7-T3-04-02-Q10",
+      "objective": "ENGHL-G7-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word has a positive connotation for someone who spends many hours on one hobby?",
+        "options": {
+          "a": "obsessed",
+          "b": "fixated",
+          "c": "dedicated"
+        },
+        "hint": "All three people spend the same number of hours. Which word admires them for it?",
+        "why": "'Dedicated' admires the time and care. 'Obsessed' and 'fixated' suggest that the person cannot stop or think of anything else."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONNOTATION_MIXED",
+        "b": "CONNOTATION_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G7-T3-04-02-Q11",
+      "objective": "ENGHL-G7-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which sentence is written in colloquial language?",
+        "options": {
+          "a": "We're gonna miss the bus, hey!",
+          "b": "Kindly confirm your attendance by Friday.",
+          "c": "Applicants must complete the form in black ink.",
+          "d": "The meeting will begin at nine o'clock."
+        },
+        "hint": "Which sentence would you hear between friends, and not read in an official letter?",
+        "why": "'Gonna' and 'hey' belong to relaxed, everyday speech. The other three use the careful language of letters and notices."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "REGISTER_MIXED",
+        "c": "REGISTER_MIXED",
+        "d": "REGISTER_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G7-T3-04-03-Q1",
       "objective": "ENGHL-G7-T3-04-03",
       "format": "spell",

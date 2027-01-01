@@ -315,6 +315,36 @@
         "title": "Graad 5C se biblioteekboeke in Mei",
         "text": "Die tabel wys hoeveel boeke Graad 5C elke week in Mei by die skoolbiblioteek uitgeneem het.\n\nWeek | Boeke\nweek 1 | 12\nweek 2 | 18\nweek 3 | 9\nweek 4 | 21\n\nIn week 3 was die biblioteek twee dae toe, want die mat is skoongemaak. In week 4 het die bibliotekaris nuwe boeke oor diere uitgepak."
       }
+    },
+    "t1-bankie": {
+      "af": {
+        "title": "Leerders bou 'n bankie van bottels",
+        "text": "Deur Sam Fortuin\n\nUPINGTON - Graad 5-leerders van Laerskool Oranje het 'n bankie van ou plastiekbottels gebou. Die bankie staan nou onder die groot boom by die skoolhek.\n\nDie leerders het drie maande lank bottels bymekaargemaak. Hulle het elke bottel styf vol sand gepak. Mnr. Arendse, 'n bouer, het hulle met die sement gehelp.\n\n\"Ons oumas moes altyd in die warm son staan en wag as hulle ons kom haal,\" het Lindani (11) gesê. \"Nou hoef hulle nie meer te staan nie.\""
+      }
+    },
+    "t1-kamp": {
+      "af": {
+        "title": "Uit 'Die eerste kamp' - Hoofstuk 3",
+        "text": "Dit was die eerste aand van die kamp. Zanele en Ruan het saam met meneer Pillay om die vuur gesit. Meneer Pillay het 'n storie oor 'n ou seekaptein vertel.\n\nSkielik het iets agter die tent geritsel. Almal het stil geword.\n\n\"W-wat was dit?\" het Ruan gevra. Hy het nader aan Zanele geskuif.\n\nMeneer Pillay het sy flits aangesit. In die lig het 'n ystervark met 'n stuk brood in sy bek gestaan. Hy het hulle rustig aangekyk en toe weggestap.\n\nZanele het begin lag. \"Hy wou ook na die storie luister!\""
+      }
+    },
+    "t2-drup": {
+      "af": {
+        "title": "Drup, drup, drup (toneel)",
+        "text": "KARAKTERS: Emma, Themba, Pa\n\n(Dit is nag. Emma en Themba sit regop in hul beddens.)\nEMMA: (fluister) Hoor jy dit? Drup ... drup ... drup.\nTHEMBA: Dit kom uit die kombuis. Ek gaan nie alleen nie!\n(Hulle loop op hul tone. Themba hou 'n kussing voor hom vas.)\nEMMA: (sit die lig aan) Kyk, Themba! Dit is net die kraan.\nPA: (kom in) Hoekom slaap julle nie?\nTHEMBA: (draai die kraan toe) Ons het 'n monster gevang, Pa!\n(Die kraan drup nog. Emma sit 'n emmer daaronder.)\nPA: (lag) Môre maak ek julle monster reg."
+      }
+    },
+    "t2-golwe": {
+      "af": {
+        "title": "Die weer: Saterdag 3 Augustus",
+        "text": "Kaapstad: reën en sterk wind, 12 °C\nGqeberha: bewolk, 15 °C\nDurban: sonnig, 23 °C\nKimberley: sonnig en koud, 9 °C\n\nIn die see by Kaapstad is die golwe tot 6 meter hoog. Die vissers los hul bote Saterdag in die hawe.\n\nDie sandkasteelfees op Kaapstad se strand is nou eers op 17 Augustus."
+      }
+    },
+    "t4-dorpsfees": {
+      "af": {
+        "title": "Dorpsfees: program",
+        "text": "Tyd | Wat | Waar\n09:00 | perde ry | sportveld\n10:30 | koor sing | stadsaal\n12:00 | poppekas | biblioteek\n14:00 | toutrek | sportveld\n\nKaartjies kos R15. Koop dit by die rooi tent langs die hek. Motors kan agter die poskantoor staan."
+      }
     }
   },
   "questions": [
@@ -666,6 +696,75 @@
       }
     },
     {
+      "id": "AFRFAL-G5-T1-02-02-Q9",
+      "objective": "AFRFAL-G5-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-kamp",
+      "af": {
+        "prompt": "Wie het van die seekaptein vertel?",
+        "options": {
+          "a": "meneer Pillay",
+          "b": "Zanele",
+          "c": "Ruan",
+          "d": "'n ou visser"
+        },
+        "hint": "Soek die woord 'seekaptein'. Lees daardie hele sin.",
+        "why": "Die eerste paragraaf sê meneer Pillay het 'n storie oor 'n ou seekaptein vertel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "CHARACTER_MIXED",
+        "c": "CHARACTER_MIXED",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T1-02-02-Q10",
+      "objective": "AFRFAL-G5-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-kamp",
+      "af": {
+        "prompt": "Waar het iets geritsel?",
+        "options": {
+          "a": "by die vuur",
+          "b": "in die kosblik",
+          "c": "agter die tent",
+          "d": "onder 'n boom"
+        },
+        "hint": "Soek die woord 'geritsel'.",
+        "why": "Die storie sê: 'Skielik het iets agter die tent geritsel.'"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "OTHER_DETAIL",
+        "b": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T1-02-02-Q11",
+      "objective": "AFRFAL-G5-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-kamp",
+      "af": {
+        "prompt": "Hoekom het Ruan nader aan Zanele geskuif?",
+        "options": {
+          "a": "Hy wou van haar brood hê.",
+          "b": "Hy het geskrik vir die geluid.",
+          "c": "Die rook het in sy oë gewaai.",
+          "d": "Meneer Pillay het hom gevra."
+        },
+        "hint": "Wat het net voor dit gebeur? Hoe praat Ruan?",
+        "why": "Iets het in die donker geritsel, en Ruan sê 'W-wat'. So praat iemand wat geskrik het."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "AFRFAL-G5-T1-02-03-Q1",
       "objective": "AFRFAL-G5-T1-02-03",
       "format": "match",
@@ -993,6 +1092,94 @@
       },
       "answer": ["a", "b", "c"],
       "passage": "t1-koerant"
+    },
+    {
+      "id": "AFRFAL-G5-T1-02-04-Q9",
+      "objective": "AFRFAL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-bankie",
+      "af": {
+        "prompt": "Wie het die leerders met die sement gehelp?",
+        "options": {
+          "a": "Lindani",
+          "b": "mnr. Arendse",
+          "c": "Sam Fortuin",
+          "d": "die oumas"
+        },
+        "hint": "Soek die woord 'sement' in die berig.",
+        "why": "Die berig sê mnr. Arendse, 'n bouer, het hulle met die sement gehelp."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "OTHER_DETAIL",
+        "c": "OTHER_DETAIL",
+        "d": "OTHER_DETAIL"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T1-02-04-Q10",
+      "objective": "AFRFAL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-bankie",
+      "af": {
+        "prompt": "Hoe lank het die leerders bottels bymekaargemaak?",
+        "options": {
+          "a": "drie weke",
+          "b": "vyf maande",
+          "c": "een jaar",
+          "d": "drie maande"
+        },
+        "hint": "Soek die woord 'bymekaargemaak'. Lees daardie hele sin.",
+        "why": "Die berig sê die leerders het drie maande lank bottels bymekaargemaak."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T1-02-04-Q11",
+      "objective": "AFRFAL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-bankie",
+      "af": {
+        "prompt": "Hoekom het die leerders die bankie by die skoolhek gesit?",
+        "options": {
+          "a": "Sodat die oumas kan sit terwyl hulle wag",
+          "b": "Sodat die leerders daar kan leer om te bou",
+          "c": "Sodat mnr. Arendse dit kan verkoop",
+          "d": "Sodat die boom nie kan omval nie"
+        },
+        "hint": "Lees wat Lindani sê. Wat was moeilik vir die oumas?",
+        "why": "Die oumas moes altyd in die son staan en wag. Nou kan hulle op die bankie onder die boom sit."
+      },
+      "answer": "a",
+      "mixUps": {
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T1-02-04-Q12",
+      "objective": "AFRFAL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-bankie",
+      "af": {
+        "prompt": "Hoekom het die leerders sand in die bottels gepak?",
+        "options": {
+          "a": "Sodat die bottels mooi kleure kry",
+          "b": "Sodat niemand daaruit kan drink nie",
+          "c": "Sodat die bankie hard en sterk is",
+          "d": "Sodat die sand nie wegwaai nie"
+        },
+        "hint": "Druk jy 'n leë plastiekbottel, wat gebeur? En 'n vol een?",
+        "why": "'n Leë bottel buig maklik. 'n Bottel styf vol sand is hard, en dan kan mense op die bankie sit."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT"
+      }
     },
     {
       "id": "AFRFAL-G5-T1-02-05-Q1",
@@ -2271,6 +2458,73 @@
       }
     },
     {
+      "id": "AFRFAL-G5-T2-02-02-Q9",
+      "objective": "AFRFAL-G5-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-golwe",
+      "af": {
+        "prompt": "Wanneer is die sandkasteelfees?",
+        "options": {
+          "a": "op 3 Augustus",
+          "b": "op 17 Augustus",
+          "c": "op 6 Augustus",
+          "d": "op 12 Augustus"
+        },
+        "hint": "Soek die woord 'sandkasteelfees'. Lees daardie hele sin.",
+        "why": "Die laaste sin sê die fees is nou eers op 17 Augustus."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "OTHER_DETAIL"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-02-02-Q10",
+      "objective": "AFRFAL-G5-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-golwe",
+      "af": {
+        "prompt": "Hoekom los die vissers hul bote in die hawe?",
+        "options": {
+          "a": "Daar is geen vis in die see nie.",
+          "b": "Die vissers gaan na die fees toe.",
+          "c": "Die water in die hawe is te warm.",
+          "d": "Die golwe in die see is te hoog."
+        },
+        "hint": "Lees die sin net voor die een oor die vissers.",
+        "why": "Die golwe is tot 6 meter hoog. Die see is dus te rof vir die bote."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-02-02-Q11",
+      "objective": "AFRFAL-G5-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-golwe",
+      "af": {
+        "prompt": "Hoekom is die fees nie op 3 Augustus nie?",
+        "options": {
+          "a": "Dit gaan reën en hard waai.",
+          "b": "Die strand is vol bote.",
+          "c": "Die fees skuif na Durban toe.",
+          "d": "Daar is nie genoeg sand nie."
+        },
+        "hint": "Kyk hoe die weer op 3 Augustus in Kaapstad is.",
+        "why": "Op 3 Augustus is daar reën en sterk wind in Kaapstad. In sulke weer kan mense nie sandkastele bou nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "AFRFAL-G5-T2-02-03-Q1",
       "objective": "AFRFAL-G5-T2-02-03",
       "format": "choose_one",
@@ -2426,6 +2680,97 @@
       "passage": "t2-drama",
       "mixUps": {
         "true": "FEELING_MIX"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-02-03-Q9",
+      "objective": "AFRFAL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-drup",
+      "af": {
+        "prompt": "Wie draai die kraan toe?",
+        "options": {
+          "a": "Emma",
+          "b": "Pa",
+          "c": "die buurman",
+          "d": "Themba"
+        },
+        "hint": "Lees wat tussen hakies staan. Dit sê wat elkeen doen.",
+        "why": "By Themba se naam staan: '(draai die kraan toe)'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "CHARACTER_MIXED",
+        "b": "CHARACTER_MIXED",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-02-03-Q10",
+      "objective": "AFRFAL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-drup",
+      "af": {
+        "prompt": "Waar kom die geluid vandaan?",
+        "options": {
+          "a": "uit die badkamer",
+          "b": "uit die kombuis",
+          "c": "van buite af",
+          "d": "uit Pa se kamer"
+        },
+        "hint": "Lees wat Themba eerste sê.",
+        "why": "Themba sê: 'Dit kom uit die kombuis.'"
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-02-03-Q11",
+      "objective": "AFRFAL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-drup",
+      "af": {
+        "prompt": "Hoekom hou Themba 'n kussing voor hom vas?",
+        "options": {
+          "a": "Hy is bang vir wat hulle gaan kry.",
+          "b": "Hy wil in die kombuis gaan slaap.",
+          "c": "Hy wil die water daarmee opvee.",
+          "d": "Hy wil die kussing vir Pa gee."
+        },
+        "hint": "Lees wat Themba sê voordat hulle loop.",
+        "why": "Themba wil nie alleen gaan nie. Hy is bang, en hy hou die kussing voor hom om veiliger te voel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T2-02-03-Q12",
+      "objective": "AFRFAL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-drup",
+      "af": {
+        "prompt": "Hoekom sit Emma 'n emmer onder die kraan?",
+        "options": {
+          "a": "Om tee vir Pa te maak",
+          "b": "Om op die emmer te staan",
+          "c": "Om die druppels op te vang",
+          "d": "Om die kraan toe te draai"
+        },
+        "hint": "Wat doen die kraan nog?",
+        "why": "Die kraan drup nog. Die water val nou in die emmer en nie op die vloer nie."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT"
       }
     },
     {
@@ -5187,6 +5532,50 @@
         "a": "NOT_IN_TEXT",
         "c": "SEQUENCE_MIX",
         "d": "TABLE_READ"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T4-02-03-Q9",
+      "objective": "AFRFAL-G5-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-dorpsfees",
+      "af": {
+        "prompt": "Waar is die poppekas?",
+        "options": {
+          "a": "in die stadsaal",
+          "b": "op die sportveld",
+          "c": "in die biblioteek",
+          "d": "by die rooi tent"
+        },
+        "hint": "Soek 'poppekas' in die tabel. Kyk dan onder 'Waar'.",
+        "why": "In die ry van die poppekas staan 'biblioteek' onder 'Waar'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TABLE_READ",
+        "b": "TABLE_READ"
+      }
+    },
+    {
+      "id": "AFRFAL-G5-T4-02-03-Q10",
+      "objective": "AFRFAL-G5-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-dorpsfees",
+      "af": {
+        "prompt": "Hoe laat begin die toutrek?",
+        "options": {
+          "a": "om 14:00",
+          "b": "om 09:00",
+          "c": "om 12:00",
+          "d": "om 15:00"
+        },
+        "hint": "Soek 'toutrek' in die tabel. Kyk dan onder 'Tyd'.",
+        "why": "In die ry van die toutrek staan 14:00 onder 'Tyd'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TABLE_READ",
+        "c": "TABLE_READ"
       }
     },
     {

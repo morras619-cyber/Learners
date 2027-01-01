@@ -402,6 +402,42 @@
         "title": "Jong boer kweek groente op die dak",
         "text": "JONG BOER KWEEK GROENTE OP DIE DAK\n\nDeur Anna Mokoena\n\nGraad 5-leerder Zanele Khumalo (11) kweek groente op die plat dak van haar skool se biblioteek.\n\nZanele het verlede jaar met drie emmers en 'n sakkie saad begin. Nou het sy twintig emmers vol spinasie, uie en kruie.\n\n\"Ek wou wys dat 'n mens nie 'n groot plaas nodig het om groente te kweek nie,\" sê sy.\n\nDie groente gaan na die skool se sopkombuis. Die hoof, me. Fourie, sê: \"Zanele het ons almal geleer om nie op te gee nie.\"\n\n[Foto: Zanele gee haar spinasie water tussen die emmers op die dak.]"
       }
+    },
+    "t1-reenjas": {
+      "af": {
+        "title": "Die groot reënjas",
+        "text": "Dit is Maandag en dit reën hard. Faizel se reënjas is te klein. Sy ma gee vir hom Oupa se groot, groen reënjas.\n\nFaizel trek dit aan. Die moue hang oor sy hande. Hy staan voor die spieël en sug. \"Almal gaan vir my lag,\" sê hy.\n\nBy die bushalte staan Nomsa. Sy het geen jas nie, en haar hare is nat. Faizel maak die groot jas oop.\n\n\"Kom in,\" sê hy. \"Hier is plek vir twee!\""
+      }
+    },
+    "t1-voerbak": {
+      "af": {
+        "title": "Die voëls by ons voerbak",
+        "text": "Graad 4A het 'n voerbak met saad by die skool opgehang. Op Vrydag het hulle die voëls getel.\n\nTyd | Voëls\n08:00 | 9\n10:00 | 5\n12:00 | 0\n\nOm 12:00 het 'n groot kat onder die voerbak gelê. Daar was nog baie saad in die bak.\n\nNou hang die klas die voerbak hoër. Die kat kan nie daar bykom nie."
+      }
+    },
+    "t2-trein": {
+      "af": {
+        "title": "Die trein",
+        "text": "Tjoef-tjaf, tjoef-tjaf, daar kom die trein,\nhy ry verby die ou fontein.\nHy fluit vir koeie op die land,\nen Sipho waai met elke hand.\n\nNou word die trein se fluit so dof,\ndaar bly net wolkies rook en stof.\nMaar môre staan Sipho weer hier\nen wag vir die trein met plesier."
+      }
+    },
+    "t2-fiets": {
+      "af": {
+        "title": "Die pap band",
+        "text": "(Anja stoot haar fiets by die fietswinkel in.)\n\nANJA: Middag, oom Vusi. My fiets se band is pap.\nOOM VUSI: Laat ek kyk. Ja, hier sit 'n doring in!\nANJA: Kan Oom dit vandag regmaak? Ek wil môre saam met my maat ry.\nOOM VUSI: Kom haal die fiets om vieruur. Dit kos R30.\nANJA: (kyk af) Ek het net R20.\nOOM VUSI: Dan help jy my om die winkel uit te vee. Is dit reg?\nANJA: (gryp die besem) Waar begin ek, Oom?"
+      }
+    },
+    "t2-boekmerk": {
+      "af": {
+        "title": "Maak 'n boekmerk",
+        "text": "Jy het nodig: dik papier, 'n skêr, kryte en 'n lint.\n\n1. Sny 'n lang stuk papier.\n2. Teken 'n prent daarop en kleur dit in.\n3. Vra 'n grootmens om bo 'n gaatjie te maak.\n4. Trek die lint deur die gaatjie.\n5. Is die papier krom? Sit die boekmerk een nag tussen twee swaar boeke."
+      }
+    },
+    "t4-flits": {
+      "af": {
+        "title": "Diere op die muur",
+        "text": "Die krag is af. Dit is donker in die huis, en Lebo se klein sussie, Naledi, huil.\n\nLebo kry 'n flits in die laai. Sy skyn die lig teen die muur. Toe hou sy haar hande voor die flits. Op die muur sit 'n groot hond! Sy bek gaan oop en toe. \"Woef!\" sê Lebo.\n\nNaledi vee haar trane af. \"Nog een!\" roep sy. Lebo maak 'n voël, en toe 'n haas met lang ore.\n\nSkielik gaan al die ligte aan. \"Ag nee,\" sê Naledi. \"Sit hulle weer af!\""
+      }
     }
   },
   "questions": [
@@ -564,6 +600,51 @@
       "passage": "t1-groente",
       "mixUps": {
         "false": "SEQUENCE_MIX"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-02-01-Q9",
+      "objective": "AFRFAL-G4-T1-02-01",
+      "format": "choose_one",
+      "passage": "t1-voerbak",
+      "af": {
+        "prompt": "Hoeveel voëls was daar om 10:00?",
+        "options": {
+          "a": "9",
+          "b": "0",
+          "c": "10",
+          "d": "5"
+        },
+        "hint": "Soek 10:00 in die tabel. Kyk langs dit.",
+        "why": "Langs 10:00 in die tabel staan 5."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TABLE_READ",
+        "b": "TABLE_READ"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-02-01-Q10",
+      "objective": "AFRFAL-G4-T1-02-01",
+      "format": "choose_one",
+      "passage": "t1-voerbak",
+      "af": {
+        "prompt": "Hoekom was daar om 12:00 geen voëls nie?",
+        "options": {
+          "a": "Die saad was op.",
+          "b": "Die voëls was bang vir die kat.",
+          "c": "Die voerbak het geval.",
+          "d": "Die kinders het te hard gepraat."
+        },
+        "hint": "Wat het om 12:00 onder die voerbak gelê?",
+        "why": "'n Groot kat het onder die voerbak gelê. Voëls bly weg van 'n kat, want hy kan hulle vang."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DETAIL_MISSED",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
       }
     },
     {
@@ -921,6 +1002,52 @@
       "passage": "t1-skilpad",
       "mixUps": {
         "true": "DETAIL_MISSED"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-02-03-Q9",
+      "objective": "AFRFAL-G4-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-reenjas",
+      "af": {
+        "prompt": "Waar sien Faizel vir Nomsa?",
+        "options": {
+          "a": "by die bushalte",
+          "b": "in die klas",
+          "c": "voor die spieël",
+          "d": "by Oupa se huis"
+        },
+        "hint": "Soek Nomsa se naam in die storie.",
+        "why": "Die storie sê: 'By die bushalte staan Nomsa.'"
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "OTHER_DETAIL",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T1-02-03-Q10",
+      "objective": "AFRFAL-G4-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-reenjas",
+      "af": {
+        "prompt": "Hoekom sug Faizel voor die spieël?",
+        "options": {
+          "a": "Hy is laat vir die bus.",
+          "b": "Hy is moeg en wil nog slaap.",
+          "c": "Hy dink die jas lyk snaaks.",
+          "d": "Hy wil nie vir Nomsa sien nie."
+        },
+        "hint": "Hoe pas die jas? Wat sê Faizel?",
+        "why": "Die jas is te groot, en Faizel sê almal gaan vir hom lag. Hy dink dus die jas lyk snaaks."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "b": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
       }
     },
     {
@@ -2252,6 +2379,51 @@
       }
     },
     {
+      "id": "AFRFAL-G4-T2-02-01-Q9",
+      "objective": "AFRFAL-G4-T2-02-01",
+      "format": "choose_one",
+      "passage": "t2-trein",
+      "af": {
+        "prompt": "Waar staan die koeie?",
+        "options": {
+          "a": "by die fontein",
+          "b": "in die trein",
+          "c": "op die land",
+          "d": "in die straat"
+        },
+        "hint": "Soek die woord 'koeie'. Lees daardie hele reël.",
+        "why": "Die gedig sê: 'Hy fluit vir koeie op die land.'"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "OTHER_DETAIL",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T2-02-01-Q10",
+      "objective": "AFRFAL-G4-T2-02-01",
+      "format": "choose_one",
+      "passage": "t2-trein",
+      "af": {
+        "prompt": "Hoe voel Sipho as die trein kom?",
+        "options": {
+          "a": "bly",
+          "b": "bang",
+          "c": "kwaad",
+          "d": "hartseer"
+        },
+        "hint": "Wat doen Sipho met sy hande? Wat doen hy môre?",
+        "why": "Sipho waai met elke hand, en môre wag hy weer met plesier vir die trein. Hy is bly."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEELING_MIX",
+        "c": "FEELING_MIX",
+        "d": "FEELING_MIX"
+      }
+    },
+    {
       "id": "AFRFAL-G4-T2-02-02-Q1",
       "objective": "AFRFAL-G4-T2-02-02",
       "format": "choose_one",
@@ -2582,6 +2754,72 @@
       "passage": "t2-beursie"
     },
     {
+      "id": "AFRFAL-G4-T2-02-03-Q9",
+      "objective": "AFRFAL-G4-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-fiets",
+      "af": {
+        "prompt": "Hoe laat moet Anja die fiets kom haal?",
+        "options": {
+          "a": "môre vroeg",
+          "b": "om twaalfuur",
+          "c": "om drie-uur",
+          "d": "om vieruur"
+        },
+        "hint": "Soek wat oom Vusi oor die tyd sê.",
+        "why": "Oom Vusi sê: 'Kom haal die fiets om vieruur.'"
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T2-02-03-Q10",
+      "objective": "AFRFAL-G4-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-fiets",
+      "af": {
+        "prompt": "Hoekom is die fiets se band pap?",
+        "options": {
+          "a": "Die fiets is baie oud.",
+          "b": "Daar sit 'n doring in die band.",
+          "c": "Anja het te vinnig gery.",
+          "d": "Oom Vusi het die wiel afgehaal."
+        },
+        "hint": "Wat kry oom Vusi toe hy kyk?",
+        "why": "Oom Vusi kyk en sien 'n doring in die band. 'n Doring maak 'n gaatjie, en dan gaan die lug uit."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T2-02-03-Q11",
+      "objective": "AFRFAL-G4-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-fiets",
+      "af": {
+        "prompt": "Hoekom kyk Anja af toe sy die prys hoor?",
+        "options": {
+          "a": "Sy het nie genoeg geld nie.",
+          "b": "Sy soek die doring op die vloer.",
+          "c": "Sy wil eers die winkel uitvee.",
+          "d": "Sy is kwaad vir haar maat."
+        },
+        "hint": "Hoeveel kos dit? Hoeveel geld het Anja?",
+        "why": "Dit kos R30, maar Anja het net R20. Sy het dus nie genoeg geld nie."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
       "id": "AFRFAL-G4-T2-02-04-Q1",
       "objective": "AFRFAL-G4-T2-02-04",
       "format": "order",
@@ -2736,6 +2974,51 @@
       "passage": "t2-pad",
       "mixUps": {
         "true": "SEQUENCE_MIX"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T2-02-04-Q9",
+      "objective": "AFRFAL-G4-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-boekmerk",
+      "af": {
+        "prompt": "Wat moet jy deur die gaatjie trek?",
+        "options": {
+          "a": "die papier",
+          "b": "die kryte",
+          "c": "die lint",
+          "d": "die skêr"
+        },
+        "hint": "Soek die woord 'gaatjie'. Lees ook die stap daarna.",
+        "why": "Stap 4 sê: 'Trek die lint deur die gaatjie.'"
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "OTHER_DETAIL",
+        "b": "OTHER_DETAIL",
+        "d": "OTHER_DETAIL"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T2-02-04-Q10",
+      "objective": "AFRFAL-G4-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-boekmerk",
+      "af": {
+        "prompt": "Hoekom sit jy die boekmerk tussen swaar boeke?",
+        "options": {
+          "a": "Om die kleure donker te maak",
+          "b": "Om die papier plat te druk",
+          "c": "Om die verf droog te kry",
+          "d": "Om die lint langer te maak"
+        },
+        "hint": "Hoe lyk die papier voor stap 5?",
+        "why": "Die papier is krom. Die swaar boeke druk daarop, en dan word dit plat."
+      },
+      "answer": "b",
+      "mixUps": {
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
       }
     },
     {
@@ -5044,6 +5327,74 @@
         "b": "SYNONYM_ANTONYM_MIXED",
         "c": "SEQUENCE_MIX",
         "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-02-01-Q9",
+      "objective": "AFRFAL-G4-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-flits",
+      "af": {
+        "prompt": "Hoekom huil Naledi aan die begin?",
+        "options": {
+          "a": "Sy is bang vir die groot hond.",
+          "b": "Sy kan nie die flits kry nie.",
+          "c": "Lebo wil nie met haar speel nie.",
+          "d": "Sy is bang, want dit is donker."
+        },
+        "hint": "Lees wat in die huis gebeur net voor sy huil.",
+        "why": "Die krag is af en dit is donker in die huis. 'n Klein kind kan dan bang word en huil."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "SEQUENCE_MIX",
+        "c": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-02-01-Q10",
+      "objective": "AFRFAL-G4-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-flits",
+      "af": {
+        "prompt": "Hoekom hou Lebo haar hande voor die flits?",
+        "options": {
+          "a": "Sy wil met skaduwees diere maak.",
+          "b": "Sy wil haar hande warm maak.",
+          "c": "Die lig is te skerp vir haar oë.",
+          "d": "Sy wil die flits wegsteek."
+        },
+        "hint": "Wat sien Naledi dan op die muur?",
+        "why": "Lebo se hande maak skaduwees op die muur: 'n hond, 'n voël en 'n haas."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRFAL-G4-T4-02-01-Q11",
+      "objective": "AFRFAL-G4-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-flits",
+      "af": {
+        "prompt": "Hoe voel Naledi toe die ligte weer aangaan?",
+        "options": {
+          "a": "Sy is bly dat sy weer kan sien.",
+          "b": "Sy is bang vir die skerp lig.",
+          "c": "Sy is jammer dat die speletjie verby is.",
+          "d": "Sy is kwaad omdat die flits stukkend is."
+        },
+        "hint": "Lees wat Naledi heel aan die einde sê.",
+        "why": "Naledi sê 'Ag nee' en vra dat die ligte weer afgaan. Sy wil nog diere op die muur sien."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "FEELING_MIX",
+        "b": "FEELING_MIX",
+        "d": "FEELING_MIX"
       }
     },
     {

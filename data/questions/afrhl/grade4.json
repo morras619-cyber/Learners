@@ -357,6 +357,30 @@
         "title": "Skoolspan wen skaaktrofee",
         "text": "Deur Pieter van Wyk\n\nSOETWATER - Die skaakspan van Laerskool Soetwater het Saterdag die streekkampioenskap in die stadsaal gewen. Dit is die eerste keer in tien jaar dat die skool hierdie trofee wen.\n\nVyf leerders van Graad 4 en 5 het in die span gespeel. Die kaptein, Zinhle Mokoena (10), het die laaste spel gewen.\n\n\"Ons het elke middag ná skool geoefen,\" het Zinhle gesê. \"Skaak leer jou om geduldig te wees en vooruit te dink.\"\n\nDie afrigter, mnr. Ismail Khan, is baie trots op die span. Volgende maand speel hulle in die provinsiale kampioenskap in Bloemfontein.\n\nFoto: Die span hou die blink trofee omhoog."
       }
+    },
+    "t1-boekdokters": {
+      "af": {
+        "title": "Plakkaat",
+        "text": "BOEKDOKTERS GESOEK!\nHelp ons om die biblioteek se stukkende boeke reg te maak.\n\nWanneer: elke Woensdag ná skool, 14:00 tot 15:00\nWaar: die skoolbiblioteek\nWie: leerders in Graad 4 tot 7\n\nHou asseblief jou kos en koeldrank buite. Nat of taai bladsye kan nie gered word nie!\n\nSkryf jou naam op die lys by mev. Petersen se toonbank."
+      }
+    },
+    "t1-stilklok": {
+      "af": {
+        "title": "Die stil klok",
+        "text": "Die klok by Laerskool Vaalkrans het Maandagoggend nie gelui nie. Juffrou Mokoena het aan die tou getrek, maar sy het net 'n sagte gepiep gehoor.\n\nKarabo en Mila het opgekyk. Styf teen die klok het 'n nes van gras en vere gesit. Drie klein bekkies het wawyd oopgegaan.\n\n\"Sjuut,\" het Mila gefluister. Juffrou Mokoena het die tou stadig laat los.\n\nVandat daardie dag het sy elke oggend met 'n handklokkie op die stoep gestaan. Eers toe die nes leeg was, het die groot klok weer oor die speelgrond gelui."
+      }
+    },
+    "t1-nuwehuis": {
+      "af": {
+        "title": "Uit 'Nommer sewentien' - Hoofstuk 1",
+        "text": "Die nuwe huis ruik na verf. Tariq loop van kamer tot kamer, en sy stem weergalm teen die kaal mure.\n\nIn die kombuis soek Ma die ketel tussen al die bokse. Pa dra die laaste stoel by die voordeur in. Tariq se suster, Nadia, sit op die trap met die kat op haar skoot.\n\nToe klop iemand. 'n Seun met 'n skaakbord onder sy arm staan op die stoep. \"Ek is Bongani van langsaan,\" sê hy. \"Speel jy skaak?\"\n\nTariq se gesig breek oop in 'n glimlag."
+      }
+    },
+    "t4-leesbus": {
+      "af": {
+        "title": "Ou bus word 'n leeskamer",
+        "text": "Deur Farah Isaacs\n\nWORCESTER - 'n Ou skoolbus staan nou stil, maar dit is elke middag vol kinders. Laerskool Bergrivier het die bus in 'n leeskamer verander.\n\nOuers het die ou sitplekke uitgehaal en boekrakke ingebou. Die kunstenaar Vuyo Mbatha het 'n blou walvis op die buitekant geverf.\n\n\"Ons biblioteek was te klein,\" het die bibliotekaris, mev. Louw, gesê. \"Nou het almal sitplek op die groot kussings.\"\n\nDie leeskamer is elke skooldag van 13:30 tot 15:00 oop."
+      }
     }
   },
   "questions": [
@@ -708,6 +732,25 @@
       }
     },
     {
+      "id": "AFRHL-G4-T1-02-02-Q9",
+      "objective": "AFRHL-G4-T1-02-02",
+      "format": "choose_all",
+      "passage": "t1-nuwehuis",
+      "af": {
+        "prompt": "Kies AL die mense wat in die nuwe huis kom woon het.",
+        "options": {
+          "a": "Nadia",
+          "b": "Pa",
+          "c": "Bongani",
+          "d": "Tariq",
+          "e": "Ma"
+        },
+        "hint": "Vra by elke naam: waar woon hierdie mens?",
+        "why": "Tariq, Ma, Pa en Nadia trek in. Bongani kom van langsaan: hy is die buurseun."
+      },
+      "answer": ["a", "b", "d", "e"]
+    },
+    {
       "id": "AFRHL-G4-T1-02-03-Q1",
       "objective": "AFRHL-G4-T1-02-03",
       "format": "choose_one",
@@ -876,6 +919,42 @@
       },
       "answer": ["a", "b", "e"],
       "passage": "t1-kortverhaal2"
+    },
+    {
+      "id": "AFRHL-G4-T1-02-03-Q9",
+      "objective": "AFRHL-G4-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-stilklok",
+      "af": {
+        "prompt": "Hoekom het juffrou Mokoena 'n handklokkie gebruik?",
+        "options": {
+          "a": "Omdat sy nie die klein voëltjies wou steur nie",
+          "b": "Omdat iemand die groot klok se tou gesteel het",
+          "c": "Omdat die kinders oor die harde klok gekla het",
+          "d": "Omdat Karabo die groot klok per ongeluk gebreek het"
+        },
+        "hint": "Wat het hulle by die klok gesien? Wat het juffrou toe met die tou gedoen?",
+        "why": "Daar was klein voëltjies in die nes teen die klok. Juffrou het die tou laat los en gewag tot die nes leeg was."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G4-T1-02-03-Q10",
+      "objective": "AFRHL-G4-T1-02-03",
+      "format": "choose_all",
+      "passage": "t1-stilklok",
+      "af": {
+        "prompt": "Kies AL die dinge waarvan die nes gemaak is.",
+        "options": {
+          "a": "modder",
+          "b": "gras",
+          "c": "tou",
+          "d": "vere"
+        },
+        "hint": "Soek die sin waarin die nes die eerste keer genoem word.",
+        "why": "Die teks sê: ''n nes van gras en vere'. Die tou hoort by die klok, en modder staan nie in die teks nie."
+      },
+      "answer": ["b", "d"]
     },
     {
       "id": "AFRHL-G4-T1-02-04-Q1",
@@ -1199,6 +1278,43 @@
       "mixUps": {
         "true": "DETAIL_MISSED"
       }
+    },
+    {
+      "id": "AFRHL-G4-T1-02-05-Q9",
+      "objective": "AFRHL-G4-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-boekdokters",
+      "af": {
+        "prompt": "Hoekom moet die helpers hul kos en koeldrank buite hou?",
+        "options": {
+          "a": "Omdat die biblioteek te klein is vir soveel mense",
+          "b": "Omdat mev. Petersen self vir almal kos gaan gee",
+          "c": "Omdat dit die boeke vuil en nat kan maak",
+          "d": "Omdat die boekdokters net een uur lank werk"
+        },
+        "hint": "Lees die sin oor nat en taai bladsye.",
+        "why": "Die plakkaat sê nat of taai bladsye kan nie gered word nie. Kos maak bladsye taai, en koeldrank maak dit nat."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "AFRHL-G4-T1-02-05-Q10",
+      "objective": "AFRHL-G4-T1-02-05",
+      "format": "choose_all",
+      "passage": "t1-boekdokters",
+      "af": {
+        "prompt": "Kies AL die leerders wat boekdokters mag wees.",
+        "options": {
+          "a": "Amahle in Graad 4",
+          "b": "Luca in Graad 2",
+          "c": "Riaan in Graad 7",
+          "d": "Tasneem in Graad 3",
+          "e": "Busi in Graad 6"
+        },
+        "hint": "Lees wat ná 'Wie:' staan. Toets dan elke leerder apart.",
+        "why": "Die plakkaat vra leerders in Graad 4 tot 7. Graad 4, 6 en 7 pas daarby; Graad 2 en 3 nie."
+      },
+      "answer": ["a", "c", "e"]
     },
     {
       "id": "AFRHL-G4-T1-04-01-Q1",
@@ -4505,6 +4621,46 @@
       }
     },
     {
+      "id": "AFRHL-G4-T3-04-03-Q9",
+      "objective": "AFRHL-G4-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die meervoud van 'vraag'?",
+        "options": {
+          "a": "vrage",
+          "b": "vraags",
+          "c": "vrae",
+          "d": "vraë"
+        },
+        "hint": "Sê dit hardop: een vraag, twee ... Hoor jy nog die g?",
+        "why": "Die g val weg: een vraag, twee vrae. Jy hoor een lang aa-klank, daarom kom daar geen deelteken nie."
+      },
+      "answer": "c",
+      "mixUps": {
+        "d": "WRITING_MARK_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-03-Q10",
+      "objective": "AFRHL-G4-T3-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die verkleinwoord van 'pad'?",
+        "options": {
+          "a": "padjie",
+          "b": "paadjie",
+          "c": "padtjie",
+          "d": "paddetjie"
+        },
+        "hint": "Sê eers die meervoud: een pad, twee ... Is die klank nou lank?",
+        "why": "In 'paaie' is die klank lank. Dit bly lank in die verkleinwoord: paadjie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SOUND_CHANGE_MISSED"
+      }
+    },
+    {
       "id": "AFRHL-G4-T3-04-04-Q1",
       "objective": "AFRHL-G4-T3-04-04",
       "format": "word_bank",
@@ -4838,6 +4994,147 @@
         "b": "INFLECTION_MIXED",
         "c": "INFLECTION_MIXED"
       }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q9",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die meervoud van 'wa'?",
+        "options": {
+          "a": "waers",
+          "b": "waens",
+          "c": "wae",
+          "d": "wa's"
+        },
+        "hint": "Sê dit in 'n sin: Die trekker trek twee ...",
+        "why": "Een wa, twee waens. Dit is een van die woorde wat 'ens' agteraan kry."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q10",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die meervoud van 'menu'?",
+        "options": {
+          "a": "menus",
+          "b": "menue",
+          "c": "menuus",
+          "d": "menu's"
+        },
+        "hint": "Op watter letter eindig 'menu'? Wat kom dan voor die s?",
+        "why": "Ná 'n u aan die einde kom daar 'n afkappingsteken en 'n s: menu's."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "WRITING_MARK_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q11",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die meervoud van 'sleutel'?",
+        "options": {
+          "a": "sleutels",
+          "b": "sleutele",
+          "c": "sleutelle",
+          "d": "sleutel's"
+        },
+        "hint": "Klap die woord. Hoe klink die laaste deel?",
+        "why": "'Sleu-tel' eindig sag op -el. Dan kom daar net 'n s by: sleutels."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "WRITING_MARK_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q12",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die meervoud van 'trein'?",
+        "options": {
+          "a": "treins",
+          "b": "treiners",
+          "c": "treine",
+          "d": "treinens"
+        },
+        "hint": "Hoeveel keer klap jy vir 'trein'?",
+        "why": "'Trein' is een klap. Die meeste kort woorde kry 'n e: een trein, twee treine."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q13",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die verkleinwoord van 'hoed'?",
+        "options": {
+          "a": "hoedtjie",
+          "b": "hoedjie",
+          "c": "hoedetjie",
+          "d": "hoedpie"
+        },
+        "hint": "Kyk na die laaste letter van 'hoed'.",
+        "why": "'Hoed' eindig op 'n d. Dan kom net 'jie' by: hoedjie."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q14",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die verkleinwoord van 'droom'?",
+        "options": {
+          "a": "droomjie",
+          "b": "droomtjie",
+          "c": "drommetjie",
+          "d": "droompie"
+        },
+        "hint": "Is die oo-klank lank of kort? Wat doen jou lippe by die m?",
+        "why": "Ná 'n lang klank en 'n m kom 'pie': droompie. 'Drommetjie' is 'n klein drom."
+      },
+      "answer": "d"
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q15",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "word_bank",
+      "af": {
+        "prompt": "Kies die verkleinwoord: Bo die berg blink een klein ___.",
+        "options": {
+          "a": "sterretjie",
+          "b": "stertjie",
+          "c": "sterpie"
+        },
+        "hint": "Hoe klink die e in 'ster': kort of lank?",
+        "why": "'Ster' het 'n kort klank voor die r. Dan kom 'etjie', en die r verdubbel: sterretjie. 'n 'Stertjie' is 'n klein stert."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "AFRHL-G4-T3-04-05-Q16",
+      "objective": "AFRHL-G4-T3-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die verkleinwoord van 'emmer'?",
+        "options": {
+          "a": "emmerretjie",
+          "b": "emmerpie",
+          "c": "emmertjie",
+          "d": "emmerjie"
+        },
+        "hint": "Sê 'emmer' stadig. Eindig dit hard of sag?",
+        "why": "'Em-mer' eindig sag op -er. Dan kom net 'tjie' by: emmertjie."
+      },
+      "answer": "c"
     },
     {
       "id": "AFRHL-G4-T4-02-01-Q1",
@@ -5369,6 +5666,73 @@
         "a": "SYNONYM_ANTONYM_MIXED",
         "b": "CONTEXT_CLUE_MISSED",
         "c": "CONTEXT_CLUE_MISSED"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T4-02-03-Q9",
+      "objective": "AFRHL-G4-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-leesbus",
+      "af": {
+        "prompt": "Wie het die walvis op die bus geverf?",
+        "options": {
+          "a": "Farah Isaacs",
+          "b": "die ouers",
+          "c": "mev. Louw",
+          "d": "Vuyo Mbatha"
+        },
+        "hint": "Soek die woord 'walvis' in die berig.",
+        "why": "Die berig sê die kunstenaar Vuyo Mbatha het 'n blou walvis op die buitekant geverf."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "OTHER_DETAIL",
+        "b": "OTHER_DETAIL",
+        "c": "OTHER_DETAIL"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T4-02-03-Q10",
+      "objective": "AFRHL-G4-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-leesbus",
+      "af": {
+        "prompt": "Wat het die ouers uit die bus gehaal?",
+        "options": {
+          "a": "die boekrakke",
+          "b": "die ou sitplekke",
+          "c": "die groot kussings",
+          "d": "die vensters"
+        },
+        "hint": "Soek wat die ouers gedoen het. Wat is uitgehaal, en wat is ingebou?",
+        "why": "Ouers het die ou sitplekke uitgehaal. Die boekrakke is daarna ingebou."
+      },
+      "answer": "b",
+      "mixUps": {
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G4-T4-02-03-Q11",
+      "objective": "AFRHL-G4-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-leesbus",
+      "af": {
+        "prompt": "Hoe laat sluit die leeskamer?",
+        "options": {
+          "a": "om 15:00",
+          "b": "om 13:30",
+          "c": "om 14:00",
+          "d": "om 17:00"
+        },
+        "hint": "Soek die sin met die tye. Watter tyd kom ná 'tot'?",
+        "why": "Die leeskamer is van 13:30 tot 15:00 oop. Dit sluit dus om 15:00."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "OTHER_DETAIL",
+        "c": "NOT_IN_TEXT",
+        "d": "NOT_IN_TEXT"
       }
     },
     {

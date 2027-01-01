@@ -348,6 +348,18 @@
         "title": "Besoekerskaart: Uilkop-natuurreservaat",
         "text": "(Die kaart wys 'n rivier wat van noord na suid deur die reservaat loop. Die hek is in die suide. Van die hek loop 'n grondpad noord tot by die piekniekplek langs die rivier. Wes van die rivier is die Voëlpad (3 km). Oos van die rivier is die Bergroete (8 km), wat tot bo-op Uilkop loop.)\n\nSleutel: tent = kampplek, boom = piekniekplek, voël = voëlkykhut\n\nDie kampplek is naby die hek. Besoekers mag nie in die rivier swem nie, want die water vloei vinnig."
       }
+    },
+    "t1-trekker": {
+      "af": {
+        "title": "Die trekker in die skuur",
+        "text": "Ons ou trekker staan in die skuur,\nmet stof op sy neus en 'n pap agterband.\nEens het hy gebrom van die vroegste uur\nen vore getrek oor die hele land.\n\nNou slaap daar 'n hen op sy sitplek se strooi,\nen swaeltjies vlieg in en weer uit.\nMaar Oupa vryf saans nog sy ligte mooi\nen staan dan 'n rukkie en fluit."
+      }
+    },
+    "t2-sneeu": {
+      "af": {
+        "title": "Die weer vir die naweek",
+        "text": "Vrydag bereik 'n koue front Kaapstad teen middernag. Swaar reën word verwag.\n\nSaterdag trek die front oor die Karoo. Op Sutherland daal die temperatuur tot -4 °C, en dit kan op die hoë berge sneeu.\n\nSondag bereik dit die Vrystaat. Bloemfontein kry sterk wind, maar geen reën nie.\n\nGastehuise op Sutherland is reeds vol. Baie mense ry daarheen om die wit berge te sien."
+      }
     }
   },
   "questions": [
@@ -1224,6 +1236,50 @@
       }
     },
     {
+      "id": "AFRHL-G5-T1-02-05-Q9",
+      "objective": "AFRHL-G5-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-trekker",
+      "af": {
+        "prompt": "Hoekom kan die hen rustig op die trekker slaap?",
+        "options": {
+          "a": "Omdat Oupa vir haar 'n hok op die trekker gebou het",
+          "b": "Omdat die trekker se enjin haar snags warm hou",
+          "c": "Omdat die swaeltjies haar teen gevaar beskerm",
+          "d": "Omdat niemand meer met die trekker werk nie"
+        },
+        "hint": "Hoe lyk die trekker in die eerste twee reëls?",
+        "why": "Die trekker staan vol stof en het 'n pap band. Hy trek nie meer vore nie, daarom pla niemand die hen nie."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-02-05-Q10",
+      "objective": "AFRHL-G5-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-trekker",
+      "af": {
+        "prompt": "Hoe voel Oupa oor die ou trekker?",
+        "options": {
+          "a": "Hy is nog altyd lief daarvoor.",
+          "b": "Hy is kwaad omdat dit nie werk nie.",
+          "c": "Hy is bang om naby dit te kom.",
+          "d": "Hy gee niks meer daarvoor om nie."
+        },
+        "hint": "Wat doen Oupa saans by die trekker?",
+        "why": "Oupa vryf nog elke aand die ligte mooi en staan dan daar en fluit. So maak iemand wat omgee."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FEELING_MIX",
+        "c": "FEELING_MIX",
+        "d": "FEELING_MIX"
+      }
+    },
+    {
       "id": "AFRHL-G5-T1-04-01-Q1",
       "objective": "AFRHL-G5-T1-04-01",
       "format": "choose_one",
@@ -1383,6 +1439,28 @@
       "answer": "false",
       "mixUps": {
         "true": "FIGURE_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-01-Q9",
+      "objective": "AFRHL-G5-T1-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord is die werkwoord in die sin? Oupa timmer 'n hok vir die hoenders.",
+        "options": {
+          "a": "hok",
+          "b": "Oupa",
+          "c": "hoenders",
+          "d": "timmer"
+        },
+        "hint": "Sê die sin vir gister. Watter woord verander?",
+        "why": "Gister het Oupa 'n hok getimmer. 'Timmer' sê wat Oupa doen, dus is dit die werkwoord."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "PART_OF_SPEECH_MIXED",
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED"
       }
     },
     {
@@ -1548,6 +1626,28 @@
         "b": "SYLLABLE_COUNT",
         "c": "SYLLABLE_COUNT",
         "d": "SYLLABLE_COUNT"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-02-Q9",
+      "objective": "AFRHL-G5-T1-04-02",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord is 'n byvoeglike naamwoord? Die nuwe leerder sing hard.",
+        "options": {
+          "a": "nuwe",
+          "b": "hard",
+          "c": "leerder",
+          "d": "sing"
+        },
+        "hint": "Soek eers die selfstandige naamwoord. Watter woord sê watter soort?",
+        "why": "Watter soort leerder? 'n Nuwe leerder. 'Hard' sê hoe die leerder sing, dus is dit 'n bywoord."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
       }
     },
     {
@@ -2038,6 +2138,50 @@
       }
     },
     {
+      "id": "AFRHL-G5-T1-04-05-Q9",
+      "objective": "AFRHL-G5-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord is 'n bywoord van tyd? Ons kuier môre by tannie Fatima.",
+        "options": {
+          "a": "kuier",
+          "b": "Ons",
+          "c": "môre",
+          "d": "tannie"
+        },
+        "hint": "Vra vir die werkwoord: wanneer?",
+        "why": "Wanneer kuier ons? Môre. 'Môre' is dus 'n bywoord van tyd."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "PART_OF_SPEECH_MIXED",
+        "b": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T1-04-05-Q10",
+      "objective": "AFRHL-G5-T1-04-05",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter woord is 'n bywoord van wyse? Die klein baba slaap rustig.",
+        "options": {
+          "a": "klein",
+          "b": "rustig",
+          "c": "slaap",
+          "d": "baba"
+        },
+        "hint": "Vra vir die werkwoord: hoe?",
+        "why": "Hoe slaap die baba? Rustig. 'Klein' vertel van die baba, nie van die slaap nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "PART_OF_SPEECH_MIXED",
+        "c": "PART_OF_SPEECH_MIXED",
+        "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G5-T2-02-01-Q1",
       "objective": "AFRHL-G5-T2-02-01",
       "format": "choose_one",
@@ -2367,6 +2511,45 @@
         "b": "TEXT_FEATURE_MIXED",
         "d": "TEXT_TYPE_MIXED"
       }
+    },
+    {
+      "id": "AFRHL-G5-T2-02-02-Q9",
+      "objective": "AFRHL-G5-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-sneeu",
+      "af": {
+        "prompt": "Wanneer bereik die koue front die Vrystaat?",
+        "options": {
+          "a": "Vrydag",
+          "b": "Saterdag",
+          "c": "Sondag",
+          "d": "Maandag"
+        },
+        "hint": "Die front beweeg elke dag verder. Soek die woord 'Vrystaat'.",
+        "why": "Die front is Vrydag by Kaapstad en Saterdag oor die Karoo. Sondag bereik dit die Vrystaat."
+      },
+      "answer": "c",
+      "mixUps": {
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G5-T2-02-02-Q10",
+      "objective": "AFRHL-G5-T2-02-02",
+      "format": "choose_one",
+      "passage": "t2-sneeu",
+      "af": {
+        "prompt": "Waar kan dit die naweek sneeu?",
+        "options": {
+          "a": "in die strate van Kaapstad",
+          "b": "op die hoë berge by Sutherland",
+          "c": "op die strate van Bloemfontein",
+          "d": "oral in die Vrystaat"
+        },
+        "hint": "Soek die woord 'sneeu' en lees daardie hele sin.",
+        "why": "Die berig sê dit kan Saterdag by Sutherland op die hoë berge sneeu."
+      },
+      "answer": "b"
     },
     {
       "id": "AFRHL-G5-T2-02-03-Q1",

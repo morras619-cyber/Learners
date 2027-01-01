@@ -972,6 +972,29 @@
       }
     },
     {
+      "id": "ENGFAL-G7-T1-02-03-Q9",
+      "objective": "ENGFAL-G7-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-research-steps",
+      "en": {
+        "prompt": "Which sentence states a fact about the text?",
+        "options": {
+          "a": "Choosing a topic is the hardest step.",
+          "b": "Reading sources is boring.",
+          "c": "Ms Khumalo's tip is about step 3.",
+          "d": "Every learner should enjoy research."
+        },
+        "hint": "For which sentence can you look in the text and check?",
+        "why": "You can look at the tip and see that it is about step 3. The other sentences tell what somebody thinks or wants."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "FACT_OPINION",
+        "b": "FACT_OPINION",
+        "d": "FACT_OPINION"
+      }
+    },
+    {
       "id": "ENGFAL-G7-T1-02-04-Q1",
       "objective": "ENGFAL-G7-T1-02-04",
       "format": "choose_one",
@@ -1140,6 +1163,29 @@
       "answer": ["a", "b", "e"]
     },
     {
+      "id": "ENGFAL-G7-T1-02-04-Q9",
+      "objective": "ENGFAL-G7-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-story-market",
+      "en": {
+        "prompt": "Which sentence about the story is an opinion?",
+        "options": {
+          "a": "Saturday is the best day to visit a market.",
+          "b": "The woman bought a bag of oranges.",
+          "c": "The stall stands under a green umbrella.",
+          "d": "Zanele works with her aunt on Saturdays."
+        },
+        "hint": "Three sentences can be checked in the story. Which one can people argue about?",
+        "why": "'Best' shows that somebody is judging. Another person may like a different day. The other sentences can be checked in the story."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "FACT_OPINION",
+        "c": "FACT_OPINION",
+        "d": "FACT_OPINION"
+      }
+    },
+    {
       "id": "ENGFAL-G7-T1-02-05-Q1",
       "objective": "ENGFAL-G7-T1-02-05",
       "format": "choose_one",
@@ -1306,6 +1352,29 @@
         "a": "WORD_MEANING_MIXED",
         "c": "WORD_MEANING_MIXED",
         "d": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGFAL-G7-T1-02-05-Q9",
+      "objective": "ENGFAL-G7-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-news-garden",
+      "en": {
+        "prompt": "Which sentence gives a fact about the garden?",
+        "options": {
+          "a": "It is the prettiest garden in the town.",
+          "b": "Gardening is more fun than sport.",
+          "c": "Every learner should work in it.",
+          "d": "A group of 25 learners started it."
+        },
+        "hint": "Which sentence could you check by counting or by asking the school?",
+        "why": "You can count the learners and check the number in the article. 'Prettiest', 'more fun' and 'should' show what somebody thinks."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "FACT_OPINION",
+        "b": "FACT_OPINION",
+        "c": "FACT_OPINION"
       }
     },
     {
@@ -2613,6 +2682,60 @@
       "mixUps": {
         "true": "LITERAL_READING"
       }
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-03-Q9",
+      "objective": "ENGFAL-G7-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-novel",
+      "en": {
+        "prompt": "Why did Emily want to stop running?",
+        "options": {
+          "a": "Her brother shouted that she must rest.",
+          "b": "Her knee was hurt by the fall.",
+          "c": "She had already won the race.",
+          "d": "It was getting too dark to see."
+        },
+        "hint": "What happened to her at the first corner?",
+        "why": "She had tripped and fallen. Her knee was bleeding and everyone was far ahead, so it was hard to go on."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-03-Q10",
+      "objective": "ENGFAL-G7-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-novel-spaza",
+      "en": {
+        "prompt": "Why was Gogo's shop empty for a week?",
+        "options": {
+          "a": "Her customers shopped elsewhere.",
+          "b": "She closed it and went on holiday.",
+          "c": "Lwazi was painting the walls.",
+          "d": "She had no bread left to sell."
+        },
+        "hint": "What opened two streets away just before that week?",
+        "why": "A huge new supermarket opened nearby. In the same week nobody came to the little shop, so the customers were there."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G7-T2-02-03-Q11",
+      "objective": "ENGFAL-G7-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-novel-spaza",
+      "en": {
+        "prompt": "Why did the neighbours start to come back to Gogo?",
+        "options": {
+          "a": "The supermarket had closed down.",
+          "b": "Her shop was now bigger and brighter.",
+          "c": "In her shop they were known by name.",
+          "d": "Lwazi was giving bread away."
+        },
+        "hint": "What did Lwazi write for everybody to see?",
+        "why": "The new sign reminded them that Gogo knows their names. The supermarket had many things, but it did not know anybody."
+      },
+      "answer": "c"
     },
     {
       "id": "ENGFAL-G7-T2-02-04-Q1",
@@ -4604,6 +4727,65 @@
         "c": "PART_OF_SPEECH_MIXED",
         "d": "PART_OF_SPEECH_MIXED"
       }
+    },
+    {
+      "id": "ENGFAL-G7-T3-04-02-Q9",
+      "objective": "ENGFAL-G7-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which word describes, in a positive way, a person who does not give up?",
+        "options": {
+          "a": "stubborn",
+          "b": "determined",
+          "c": "pig-headed"
+        },
+        "hint": "Imagine your friend says each word to you. After which one would you say thank you?",
+        "why": "'Determined' praises someone who keeps trying. 'Stubborn' and 'pig-headed' say that a person will not listen to others."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "CONNOTATION_MIXED",
+        "c": "CONNOTATION_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G7-T3-04-02-Q10",
+      "objective": "ENGFAL-G7-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'Save the photo as a JPEG and send it to me.' Which word is computer jargon?",
+        "options": {
+          "a": "photo",
+          "b": "send",
+          "c": "JPEG",
+          "d": "me"
+        },
+        "hint": "Which word would you have to explain to someone who never works with a computer?",
+        "why": "JPEG is the name of a kind of picture file. People who work with computers use it. The other words are used by everybody."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "JARGON_MISSED",
+        "b": "JARGON_MISSED",
+        "d": "JARGON_MISSED"
+      }
+    },
+    {
+      "id": "ENGFAL-G7-T3-04-02-Q11",
+      "objective": "ENGFAL-G7-T3-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "'Yoh, that maths test was hectic!' What kind of language is this?",
+        "options": {
+          "a": "formal language for a business letter",
+          "b": "jargon that only scientists use",
+          "c": "a proverb with a lesson",
+          "d": "colloquial (relaxed, everyday) language"
+        },
+        "hint": "Think who would say this, and to whom.",
+        "why": "'Yoh' and 'hectic' are words that friends use when they chat. That is colloquial language."
+      },
+      "answer": "d"
     },
     {
       "id": "ENGFAL-G7-T3-04-03-Q1",

@@ -2775,6 +2775,48 @@
       }
     },
     {
+      "id": "AFRHL-G6-T2-04-01-Q9",
+      "objective": "AFRHL-G6-T2-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die stamwoord van 'werkloosheid'?",
+        "options": {
+          "a": "werkloos",
+          "b": "werk",
+          "c": "loosheid",
+          "d": "heid"
+        },
+        "hint": "Haal die stukkies agter een vir een af.",
+        "why": "Haal '-heid' af: werkloos. Haal '-loos' af: werk. 'Werk' kan nie verder gesny word nie."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "AFFIX_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G6-T2-04-01-Q10",
+      "objective": "AFRHL-G6-T2-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter agtervoegsel maak van 'eet' 'n woord wat 'kan geëet word' beteken?",
+        "options": {
+          "a": "-loos",
+          "b": "-skap",
+          "c": "-baar",
+          "d": "-heid"
+        },
+        "hint": "Dink aan 'n ander woord wat 'kan gedoen word' beteken.",
+        "why": "'Eetbaar' beteken dit kan geëet word, net soos 'wasbaar' beteken dit kan gewas word."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "AFFIX_MIXED",
+        "b": "AFFIX_MIXED",
+        "d": "AFFIX_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G6-T2-04-02-Q1",
       "objective": "AFRHL-G6-T2-04-02",
       "format": "choose_one",
@@ -3118,6 +3160,70 @@
         "b": "3",
         "c": "4",
         "d": "1"
+      }
+    },
+    {
+      "id": "AFRHL-G6-T2-04-03-Q9",
+      "objective": "AFRHL-G6-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Wat is die stamwoord van 'onleesbaar'?",
+        "options": {
+          "a": "leesbaar",
+          "b": "onlees",
+          "c": "baar",
+          "d": "lees"
+        },
+        "hint": "Haal eers af wat voor aangelas is, en dan wat agter aangelas is.",
+        "why": "Sonder 'on-' bly 'leesbaar' oor, en sonder '-baar' bly 'lees' oor. 'Lees' is die stamwoord."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "AFFIX_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G6-T2-04-03-Q10",
+      "objective": "AFRHL-G6-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter voorvoegsel maak van 'orde' 'n woord wat 'geen orde' beteken?",
+        "options": {
+          "a": "wan-",
+          "b": "her-",
+          "c": "mede-",
+          "d": "ge-"
+        },
+        "hint": "Sê elke voorvoegsel saam met 'orde'. Watter woord ken jy vir 'n deurmekaar plek?",
+        "why": "'Wanorde' beteken dat daar geen orde is nie, soos in 'n kamer waar alles deurmekaar lê."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "AFFIX_MIXED",
+        "c": "AFFIX_MIXED",
+        "d": "AFFIX_MIXED"
+      }
+    },
+    {
+      "id": "AFRHL-G6-T2-04-03-Q11",
+      "objective": "AFRHL-G6-T2-04-03",
+      "format": "choose_one",
+      "af": {
+        "prompt": "Watter agtervoegsel maak van 'draad' 'n woord wat 'sonder draad' beteken?",
+        "options": {
+          "a": "-baar",
+          "b": "-loos",
+          "c": "-agtig",
+          "d": "-heid"
+        },
+        "hint": "Hoe noem ons 'n muis of 'n foon wat sonder 'n draad werk?",
+        "why": "'Draadloos' beteken sonder draad. '-loos' beteken sonder, soos in 'kosteloos'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "AFFIX_MIXED",
+        "c": "AFFIX_MIXED",
+        "d": "AFFIX_MIXED"
       }
     },
     {
@@ -4111,6 +4217,28 @@
       }
     },
     {
+      "id": "AFRHL-G6-T3-04-01-Q9",
+      "objective": "AFRHL-G6-T3-04-01",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die wind het die tent omgewaai.' Watter sin sê presies dieselfde in die lydende vorm, in dieselfde tyd?",
+        "options": {
+          "a": "Die tent word deur die wind omgewaai.",
+          "b": "Die wind is deur die tent omgewaai.",
+          "c": "Die tent is deur die wind omgewaai.",
+          "d": "Die tent het die wind omgewaai."
+        },
+        "hint": "Wat is omgewaai? Begin daarmee, en hou die tyd verby.",
+        "why": "Die tent is omgewaai, dus staan dit eerste. 'Het omgewaai' is verby, daarom kom 'is' en nie 'word' nie."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "ACTIVE_PASSIVE_MIXED",
+        "d": "ACTIVE_PASSIVE_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G6-T3-04-02-Q1",
       "objective": "AFRHL-G6-T3-04-02",
       "format": "choose_one",
@@ -4587,6 +4715,28 @@
       }
     },
     {
+      "id": "AFRHL-G6-T3-04-04-Q9",
+      "objective": "AFRHL-G6-T3-04-04",
+      "format": "choose_one",
+      "af": {
+        "prompt": "'Die bus word elke Vrydag deur meneer Jacobs skoongemaak.' Watter sin sê presies dieselfde in die bedrywende vorm, in dieselfde tyd?",
+        "options": {
+          "a": "Meneer Jacobs maak die bus elke Vrydag skoon.",
+          "b": "Meneer Jacobs het die bus elke Vrydag skoongemaak.",
+          "c": "Die bus maak meneer Jacobs elke Vrydag skoon.",
+          "d": "Meneer Jacobs word elke Vrydag deur die bus skoongemaak."
+        },
+        "hint": "Wie staan ná 'deur'? Begin met hom. Is dit nou of verby?",
+        "why": "Meneer Jacobs doen die werk, dus staan hy eerste. 'Word skoongemaak' is teenwoordige tyd: hy maak die bus skoon."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "ACTIVE_PASSIVE_MIXED",
+        "d": "ACTIVE_PASSIVE_MIXED"
+      }
+    },
+    {
       "id": "AFRHL-G6-T3-04-05-Q1",
       "objective": "AFRHL-G6-T3-04-05",
       "format": "word_bank",
@@ -4753,6 +4903,20 @@
         "why": "Gister (wanneer: tyd) en hard (hoe: wyse) is bywoorde. Span en veld is selfstandige naamwoorde, en geoefen is 'n werkwoord."
       },
       "answer": ["a", "b"]
+    },
+    {
+      "id": "AFRHL-G6-T3-04-05-Q9",
+      "objective": "AFRHL-G6-T3-04-05",
+      "format": "true_false",
+      "af": {
+        "prompt": "'Die doelwagter het die bal gekeer.' is in die bedrywende vorm.",
+        "hint": "Wie het iets gedoen? Staan daardie een eerste in die sin?",
+        "why": "Die doelwagter doen die handeling en staan eerste. Daar is ook geen 'deur' nie. Dit is die bedrywende vorm."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "ACTIVE_PASSIVE_MIXED"
+      }
     },
     {
       "id": "AFRHL-G6-T4-02-01-Q1",

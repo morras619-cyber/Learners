@@ -716,6 +716,27 @@
       }
     },
     {
+      "id": "ENGHL-G5-T1-02-02-Q9",
+      "objective": "ENGHL-G5-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-novella",
+      "en": {
+        "prompt": "Lesedi 'struggled' to keep up with Tumelo. What does 'struggled' mean here?",
+        "options": {
+          "a": "had a fight with someone",
+          "b": "ran far ahead",
+          "c": "found it hard",
+          "d": "stood still to rest"
+        },
+        "hint": "Read what Lesedi calls out next. Is she in front, or behind?",
+        "why": "Lesedi is behind Tumelo and asks how much further it is. Walking as fast as he does is hard for her."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "CONTEXT_CLUE_MISSED"
+      }
+    },
+    {
       "id": "ENGHL-G5-T1-02-03-Q1",
       "objective": "ENGHL-G5-T1-02-03",
       "format": "choose_one",
@@ -885,6 +906,24 @@
         "c": "CONTEXT_CLUE_MISSED",
         "d": "CONTEXT_CLUE_MISSED"
       }
+    },
+    {
+      "id": "ENGHL-G5-T1-02-03-Q9",
+      "objective": "ENGHL-G5-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-kite",
+      "en": {
+        "prompt": "What does 'drifted' mean in the story about Kagiso's kite?",
+        "options": {
+          "a": "floated slowly along",
+          "b": "fell like a stone",
+          "c": "was pulled back",
+          "d": "stood still in the air"
+        },
+        "hint": "The string has snapped. Read where the kite goes next.",
+        "why": "The kite is free, and it moves away over the rooftops on the wind. So it floated slowly along."
+      },
+      "answer": "a"
     },
     {
       "id": "ENGHL-G5-T1-02-04-Q1",
@@ -1058,6 +1097,28 @@
       }
     },
     {
+      "id": "ENGHL-G5-T1-02-04-Q9",
+      "objective": "ENGHL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-news",
+      "en": {
+        "prompt": "The Sea View learners 'fitted' new taps. What does 'fitted' mean here?",
+        "options": {
+          "a": "were the right size",
+          "b": "tried on",
+          "c": "painted",
+          "d": "put in place"
+        },
+        "hint": "Try each meaning in the sentence. What did the learners do with the taps?",
+        "why": "The learners put in taps that switch off by themselves. 'Fitted' can also be about clothes, but not in this article."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "CONTEXT_CLUE_MISSED",
+        "b": "CONTEXT_CLUE_MISSED"
+      }
+    },
+    {
       "id": "ENGHL-G5-T1-02-05-Q1",
       "objective": "ENGHL-G5-T1-02-05",
       "format": "order",
@@ -1218,6 +1279,24 @@
       }
     },
     {
+      "id": "ENGHL-G5-T1-02-05-Q9",
+      "objective": "ENGHL-G5-T1-02-05",
+      "format": "choose_one",
+      "passage": "t1-feeder",
+      "en": {
+        "prompt": "Step 1 asks for holes on 'opposite' sides of the bottle. What does 'opposite' mean?",
+        "options": {
+          "a": "the same",
+          "b": "facing each other",
+          "c": "close together",
+          "d": "at the bottom"
+        },
+        "hint": "In step 2 one spoon goes through both holes. Where must the holes be?",
+        "why": "A straight spoon can only go through both holes and stick out on each side if the holes face each other."
+      },
+      "answer": "b"
+    },
+    {
       "id": "ENGHL-G5-T1-04-01-Q1v2",
       "objective": "ENGHL-G5-T1-04-01",
       "format": "word_bank",
@@ -1371,6 +1450,46 @@
       "answer": "true",
       "mixUps": {
         "false": "LITERAL_READING"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-01-Q9",
+      "objective": "ENGHL-G5-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next week our choir ___ at the town hall.",
+        "options": {
+          "a": "sang",
+          "b": "singing",
+          "c": "will sing"
+        },
+        "hint": "Is next week over, or must it still come?",
+        "why": "Next week must still come. The simple future is 'will' and the plain verb: 'will sing'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "VERB_FORM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-01-Q10",
+      "objective": "ENGHL-G5-T1-04-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "These days Lindiwe ___ to school with her cousin.",
+        "options": {
+          "a": "walks",
+          "b": "walk",
+          "c": "walked"
+        },
+        "hint": "'These days' tells you what is usual now. Who is the sentence about?",
+        "why": "It is usual now, so we use the simple present. Lindiwe is one person, so the verb takes an s: 'walks'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SUBJECT_VERB_AGREEMENT",
+        "c": "TENSE_MIXED"
       }
     },
     {
@@ -1546,6 +1665,28 @@
       }
     },
     {
+      "id": "ENGHL-G5-T1-04-02-Q9",
+      "objective": "ENGHL-G5-T1-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last Saturday my uncle ___ a nest in the gutter.",
+        "options": {
+          "a": "finds",
+          "b": "finded",
+          "c": "will find",
+          "d": "found"
+        },
+        "hint": "Last Saturday is over. Does this verb take -ed?",
+        "why": "The simple past is needed. 'Find' does not take -ed: its past form is 'found'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "IRREGULAR_PAST_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
       "id": "ENGHL-G5-T1-04-03-Q1",
       "objective": "ENGHL-G5-T1-04-03",
       "format": "match",
@@ -1694,6 +1835,28 @@
       "answer": "false",
       "mixUps": {
         "true": "SYNONYM_ANTONYM_MIXED"
+      }
+    },
+    {
+      "id": "ENGHL-G5-T1-04-03-Q9",
+      "objective": "ENGHL-G5-T1-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Yesterday the cyclists ___ twenty kilometres.",
+        "options": {
+          "a": "rided",
+          "b": "rode",
+          "c": "ride",
+          "d": "will ride"
+        },
+        "hint": "Find the time word. Then think of the past form of 'ride'.",
+        "why": "Yesterday is over. 'Ride' has its own past form: 'rode'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "IRREGULAR_PAST_MIXED",
+        "c": "TENSE_MIXED",
+        "d": "TENSE_MIXED"
       }
     },
     {
@@ -1856,6 +2019,26 @@
         "why": "Who (Grandpa) + action (milks) + what (the goats) + when (daily): Grandpa milks the goats daily."
       },
       "answer": ["d", "b", "e", "a", "c"]
+    },
+    {
+      "id": "ENGHL-G5-T1-04-04-Q9",
+      "objective": "ENGHL-G5-T1-04-04",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Two kites ___ above the field right now.",
+        "options": {
+          "a": "flew",
+          "b": "are flying",
+          "c": "will fly"
+        },
+        "hint": "What does 'right now' tell you about the time?",
+        "why": "It is happening while we speak, so we use 'are' and the verb with -ing: 'are flying'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
     },
     {
       "id": "ENGHL-G5-T1-04-05-Q1",
@@ -2521,6 +2704,42 @@
       }
     },
     {
+      "id": "ENGHL-G5-T2-02-03-Q9",
+      "objective": "ENGHL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-play",
+      "en": {
+        "prompt": "Why does Sipho want to run away?",
+        "options": {
+          "a": "He wants to fetch the ball from the street.",
+          "b": "He is late for soccer practice.",
+          "c": "He is afraid that they are in trouble.",
+          "d": "He is racing Kabelo to the corner."
+        },
+        "hint": "What has just happened when he whispers?",
+        "why": "The ball has just gone through Mrs Botha's window. He whispers and wants to leave before she comes out."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "ENGHL-G5-T2-02-03-Q10",
+      "objective": "ENGHL-G5-T2-02-03",
+      "format": "choose_one",
+      "passage": "t2-lunchbox",
+      "en": {
+        "prompt": "Why does Riyaad point at the doorway?",
+        "options": {
+          "a": "to show a clue about who was there",
+          "b": "to show that the rain has stopped",
+          "c": "to ask Zinhle to close the door",
+          "d": "to send Zinhle out of the classroom"
+        },
+        "hint": "Read what Riyaad says while he points.",
+        "why": "He sees muddy paw prints there. They are a clue that an animal came in, and later we hear that it was the puppy."
+      },
+      "answer": "a"
+    },
+    {
       "id": "ENGHL-G5-T2-02-04-Q1",
       "objective": "ENGHL-G5-T2-02-04",
       "format": "choose_one",
@@ -2685,6 +2904,24 @@
       "mixUps": {
         "false": "GRAPH_MISREAD"
       }
+    },
+    {
+      "id": "ENGHL-G5-T2-02-04-Q9",
+      "objective": "ENGHL-G5-T2-02-04",
+      "format": "choose_one",
+      "passage": "t2-litter",
+      "en": {
+        "prompt": "Why have the learners asked for a bin next to the tuck shop counter?",
+        "options": {
+          "a": "The tuck shop sells more paper than drinks.",
+          "b": "The other bins at school are broken.",
+          "c": "The caretaker needs a place to store cans.",
+          "d": "People can recycle their bottles there."
+        },
+        "hint": "What does the tuck shop sell most drinks in?",
+        "why": "Most drinks are sold in plastic bottles, and these were the biggest problem. A bin close by lets people recycle the bottle straight away."
+      },
+      "answer": "d"
     },
     {
       "id": "ENGHL-G5-T2-04-01-Q1",

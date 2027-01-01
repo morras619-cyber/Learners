@@ -684,6 +684,24 @@
       }
     },
     {
+      "id": "ENGFAL-G4-T1-02-02-Q9",
+      "objective": "ENGFAL-G4-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-novelette",
+      "en": {
+        "prompt": "What colour was the goat that Thabo looked for?",
+        "options": {
+          "a": "brown",
+          "b": "black",
+          "c": "grey",
+          "d": "white"
+        },
+        "hint": "Find the sentence that says how Gogo felt about the goat.",
+        "why": "The story says: Gogo loved that little white goat."
+      },
+      "answer": "d"
+    },
+    {
       "id": "ENGFAL-G4-T1-02-03-Q1",
       "objective": "ENGFAL-G4-T1-02-03",
       "format": "choose_one",
@@ -2124,6 +2142,18 @@
       }
     },
     {
+      "id": "ENGFAL-G4-T2-02-01-Q9",
+      "objective": "ENGFAL-G4-T2-02-01",
+      "format": "true_false",
+      "passage": "t2-limerick",
+      "en": {
+        "prompt": "True or false: The monkey ate bananas only in the morning.",
+        "hint": "Look at line 2. It names two times of the day.",
+        "why": "He liked bananas 'for breakfast and tea'. Breakfast is in the morning, but tea is later in the day."
+      },
+      "answer": "false"
+    },
+    {
       "id": "ENGFAL-G4-T2-02-02-Q1",
       "objective": "ENGFAL-G4-T2-02-02",
       "format": "choose_one",
@@ -2278,6 +2308,18 @@
         "c": "DETAIL_MISREAD",
         "d": "DETAIL_MISREAD"
       }
+    },
+    {
+      "id": "ENGFAL-G4-T2-02-02-Q9",
+      "objective": "ENGFAL-G4-T2-02-02",
+      "format": "true_false",
+      "passage": "t2-coldfront",
+      "en": {
+        "prompt": "True or false: It will rain in Kimberley on Monday 10 June.",
+        "hint": "Find the row for Kimberley in the table.",
+        "why": "The table says 'sunny' next to Kimberley. The rain will be in George."
+      },
+      "answer": "false"
     },
     {
       "id": "ENGFAL-G4-T2-02-03-Q1",
@@ -2437,6 +2479,18 @@
         "c": "NOT_IN_TEXT",
         "d": "NOT_IN_TEXT"
       }
+    },
+    {
+      "id": "ENGFAL-G4-T2-02-03-Q9",
+      "objective": "ENGFAL-G4-T2-02-03",
+      "format": "true_false",
+      "passage": "t2-jersey",
+      "en": {
+        "prompt": "True or false: Alex's name is on the inside of his jersey.",
+        "hint": "Ethan asks what the jersey looks like. Read what Alex says.",
+        "why": "Alex says: It is green, and my name is written inside."
+      },
+      "answer": "true"
     },
     {
       "id": "ENGFAL-G4-T2-02-04-Q1",
@@ -4867,6 +4921,42 @@
       }
     },
     {
+      "id": "ENGFAL-G4-T4-02-01-Q9",
+      "objective": "ENGFAL-G4-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-storm",
+      "en": {
+        "prompt": "What did Lucy put the clothes in?",
+        "options": {
+          "a": "a cupboard",
+          "b": "a plastic bag",
+          "c": "a basket",
+          "d": "a bucket"
+        },
+        "hint": "Read the part about the wind and the first raindrops again.",
+        "why": "The story says she grabbed the clothes one by one and pushed them into the basket."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "ENGFAL-G4-T4-02-01-Q10",
+      "objective": "ENGFAL-G4-T4-02-01",
+      "format": "choose_one",
+      "passage": "t4-story",
+      "en": {
+        "prompt": "Why did Mama tell Emma to hurry?",
+        "options": {
+          "a": "The puppy was hungry.",
+          "b": "Breakfast was getting cold.",
+          "c": "It was starting to rain.",
+          "d": "The taxi was on its way."
+        },
+        "hint": "Read Mama's words again. What does she say after 'Hurry, Emma!'?",
+        "why": "Mama calls: 'The taxi is coming!' Emma could miss her ride to school."
+      },
+      "answer": "d"
+    },
+    {
       "id": "ENGFAL-G4-T4-02-02-Q1",
       "objective": "ENGFAL-G4-T4-02-02",
       "format": "choose_one",
@@ -5032,6 +5122,60 @@
       "mixUps": {
         "true": "NOT_IN_TEXT"
       }
+    },
+    {
+      "id": "ENGFAL-G4-T4-02-02-Q9",
+      "objective": "ENGFAL-G4-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-talent",
+      "en": {
+        "prompt": "Where does Liam stand before he sings?",
+        "options": {
+          "a": "behind the curtain",
+          "b": "next to the door",
+          "c": "outside the hall",
+          "d": "between the people"
+        },
+        "hint": "Read the first words in brackets. They tell you where he is.",
+        "why": "The first stage direction says: Liam stands behind the curtain. Later he walks onto the stage."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G4-T4-02-02-Q10",
+      "objective": "ENGFAL-G4-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-play",
+      "en": {
+        "prompt": "Why does the farmer call his wife?",
+        "options": {
+          "a": "He wants her to cook the big carrot.",
+          "b": "He cannot pull the carrot out alone.",
+          "c": "He wants her to hold the dog.",
+          "d": "He has hurt his hand."
+        },
+        "hint": "The farmer pulls. What does the carrot do?",
+        "why": "The carrot does not move when he pulls. He says it is too big and asks her to help."
+      },
+      "answer": "b"
+    },
+    {
+      "id": "ENGFAL-G4-T4-02-02-Q11",
+      "objective": "ENGFAL-G4-T4-02-02",
+      "format": "choose_one",
+      "passage": "t4-talent",
+      "en": {
+        "prompt": "Why does Chloe tell Liam to look only at her?",
+        "options": {
+          "a": "She wants to sing the song with him.",
+          "b": "She cannot hear him well.",
+          "c": "She wants him to feel less afraid.",
+          "d": "She has his microphone."
+        },
+        "hint": "What is Liam afraid of? Whom does Chloe tell him not to look at?",
+        "why": "Liam is afraid that everyone will laugh. If he looks at his friend and not at the people, he will feel braver."
+      },
+      "answer": "c"
     },
     {
       "id": "ENGFAL-G4-T4-02-03-Q1",
@@ -5204,6 +5348,24 @@
         "b": "DETAIL_FOR_MAIN_IDEA",
         "d": "DETAIL_FOR_MAIN_IDEA"
       }
+    },
+    {
+      "id": "ENGFAL-G4-T4-02-03-Q9",
+      "objective": "ENGFAL-G4-T4-02-03",
+      "format": "choose_one",
+      "passage": "t4-news",
+      "en": {
+        "prompt": "Who gave the trees to the school?",
+        "options": {
+          "a": "the learners' parents",
+          "b": "a local nursery",
+          "c": "the reporter",
+          "d": "a farmer from Polokwane"
+        },
+        "hint": "A nursery can also be a place that grows and sells plants. Look for the word 'gave'.",
+        "why": "The article says: A local nursery gave the trees."
+      },
+      "answer": "b"
     },
     {
       "id": "ENGFAL-G4-T4-04-01-Q1",

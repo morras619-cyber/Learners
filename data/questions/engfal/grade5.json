@@ -722,6 +722,24 @@
       }
     },
     {
+      "id": "ENGFAL-G5-T1-02-02-Q9",
+      "objective": "ENGFAL-G5-T1-02-02",
+      "format": "choose_one",
+      "passage": "t1-farm",
+      "en": {
+        "prompt": "Who was waiting at the gate with a wide smile?",
+        "options": {
+          "a": "Sipho's mother",
+          "b": "a farm worker",
+          "c": "the driver of the bakkie",
+          "d": "Aunt Nomvula"
+        },
+        "hint": "Find the sentence with the word 'gate' in it.",
+        "why": "The text says: Aunt Nomvula was waiting at the gate with a wide smile."
+      },
+      "answer": "d"
+    },
+    {
       "id": "ENGFAL-G5-T1-02-03-Q1",
       "objective": "ENGFAL-G5-T1-02-03",
       "format": "choose_one",
@@ -876,6 +894,42 @@
       "mixUps": {
         "true": "CHARACTER_TRAIT_MIXED"
       }
+    },
+    {
+      "id": "ENGFAL-G5-T1-02-03-Q9",
+      "objective": "ENGFAL-G5-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-story",
+      "en": {
+        "prompt": "Why did Sophie make the small cards?",
+        "options": {
+          "a": "She wanted to help Ethan practise.",
+          "b": "She also had a big test the next day.",
+          "c": "She was planning a birthday party.",
+          "d": "She wanted to win a prize at school."
+        },
+        "hint": "What did she write on the cards? What was Ethan worried about?",
+        "why": "Ethan was worried about spelling. Sophie wrote a word on each card, and they used the cards to practise."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "ENGFAL-G5-T1-02-03-Q10",
+      "objective": "ENGFAL-G5-T1-02-03",
+      "format": "choose_one",
+      "passage": "t1-kite",
+      "en": {
+        "prompt": "Why did Oliver start to cry?",
+        "options": {
+          "a": "He had cut his hand on a thorn.",
+          "b": "Chloe had shouted at him.",
+          "c": "The wind had blown him over.",
+          "d": "The kite they made was broken."
+        },
+        "hint": "Read the sentence just before he cries.",
+        "why": "The kite crashed into a thorn tree and tore. He and Chloe had made it together, so he was sad."
+      },
+      "answer": "d"
     },
     {
       "id": "ENGFAL-G5-T1-02-04-Q1",
@@ -1042,6 +1096,46 @@
         "b": "WORD_MEANING_MIXED",
         "d": "WORD_MEANING_MIXED"
       }
+    },
+    {
+      "id": "ENGFAL-G5-T1-02-04-Q9",
+      "objective": "ENGFAL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-news",
+      "en": {
+        "prompt": "How many computers does the new library have?",
+        "options": {
+          "a": "three",
+          "b": "ten",
+          "c": "seventeen",
+          "d": "five thousand"
+        },
+        "hint": "There are many numbers in the article. Look for the word 'computers'.",
+        "why": "The article says the library has more than 5 000 books and ten computers. Three is how many books a child can borrow."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "DETAIL_MISREAD",
+        "d": "DETAIL_MISREAD"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T1-02-04-Q10",
+      "objective": "ENGFAL-G5-T1-02-04",
+      "format": "choose_one",
+      "passage": "t1-river",
+      "en": {
+        "prompt": "Why will the learners put up signs at the river?",
+        "options": {
+          "a": "to show people where to swim",
+          "b": "to ask people not to drop rubbish there",
+          "c": "to tell people the name of the river",
+          "d": "to thank the principal"
+        },
+        "hint": "Read the words that will be on the signs.",
+        "why": "The signs will say: Keep our river clean! The learners hope that people will then leave no rubbish there."
+      },
+      "answer": "b"
     },
     {
       "id": "ENGFAL-G5-T1-02-05-Q1",
@@ -2923,6 +3017,68 @@
       }
     },
     {
+      "id": "ENGFAL-G5-T2-04-02-Q9",
+      "objective": "ENGFAL-G5-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a compound sentence?",
+        "options": {
+          "a": "The tired children sat on the grass.",
+          "b": "The bus was full, so we walked home.",
+          "c": "After the long walk, we drank cold water.",
+          "d": "Because the bus was full."
+        },
+        "hint": "Cut the sentence at the joining word. Can you say both parts alone?",
+        "why": "'The bus was full' and 'we walked home' can both stand alone, and 'so' joins them. That makes it compound."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-02-Q10",
+      "objective": "ENGFAL-G5-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one is a simple sentence?",
+        "options": {
+          "a": "My cousin plays the drum and I sing.",
+          "b": "I sing when my cousin plays the drum.",
+          "c": "My cousin plays the drum in the hall.",
+          "d": "My cousin plays well, but he is shy."
+        },
+        "hint": "Count the verbs. A simple sentence has one part only.",
+        "why": "This sentence has one verb, 'plays', and one part. Each of the others has two parts with a joining word."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "SENTENCE_TYPE_MIXED",
+        "b": "SENTENCE_TYPE_MIXED",
+        "d": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-02-Q11",
+      "objective": "ENGFAL-G5-T2-04-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which one makes 'The lights went out' part of a compound sentence?",
+        "options": {
+          "a": "The lights went out, and Dad lit a lamp.",
+          "b": "All the lights went out in our long street.",
+          "c": "The lights went out after supper."
+        },
+        "hint": "Look for a second part that has its own verb.",
+        "why": "'Dad lit a lamp' has its own verb and can stand alone. 'And' joins it to 'The lights went out'. The others have one part only."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "SENTENCE_TYPE_MIXED",
+        "c": "SENTENCE_TYPE_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G5-T2-04-03-Q1",
       "objective": "ENGFAL-G5-T2-04-03",
       "format": "choose_one",
@@ -3077,6 +3233,28 @@
         "why": "'Wash your hands' and 'Please pass the salt' tell someone to do something. The others are a statement, a question and an exclamation."
       },
       "answer": ["c", "e"]
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-03-Q9",
+      "objective": "ENGFAL-G5-T2-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'The old clock on the wall stopped at midnight' is a simple sentence.",
+        "hint": "A long sentence can still have only one part. Count the verbs.",
+        "why": "There is one verb, 'stopped'. 'On the wall' and 'at midnight' have no verb, so there is only one part."
+      },
+      "answer": "true"
+    },
+    {
+      "id": "ENGFAL-G5-T2-04-03-Q10",
+      "objective": "ENGFAL-G5-T2-04-03",
+      "format": "true_false",
+      "en": {
+        "prompt": "True or false: 'Themba kicked the ball, but the goalkeeper caught it' is a compound sentence.",
+        "hint": "Say the part before 'but' alone. Then say the part after it alone.",
+        "why": "Both parts can stand alone: Themba kicked the ball. The goalkeeper caught it. The word 'but' joins them."
+      },
+      "answer": "true"
     },
     {
       "id": "ENGFAL-G5-T2-04-04-Q1",
@@ -4188,6 +4366,26 @@
       }
     },
     {
+      "id": "ENGFAL-G5-T3-04-02-Q9",
+      "objective": "ENGFAL-G5-T3-04-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Next Friday Dad ___ the garden gate.",
+        "options": {
+          "a": "painted",
+          "b": "will paint",
+          "c": "painting"
+        },
+        "hint": "Has next Friday come yet?",
+        "why": "Next Friday must still come. For the future we use 'will' and the plain verb: 'will paint'."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED"
+      }
+    },
+    {
       "id": "ENGFAL-G5-T3-04-03-Q1",
       "objective": "ENGFAL-G5-T3-04-03",
       "format": "word_bank",
@@ -4338,6 +4536,27 @@
         "b": "PART_OF_SPEECH_MIXED",
         "c": "PART_OF_SPEECH_MIXED",
         "d": "PART_OF_SPEECH_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T3-04-03-Q9",
+      "objective": "ENGFAL-G5-T3-04-03",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Last month the farmer ___ two new goats.",
+        "options": {
+          "a": "buys",
+          "b": "buyed",
+          "c": "will buy",
+          "d": "bought"
+        },
+        "hint": "Is last month over? 'Buy' has its own past form.",
+        "why": "Last month is over. The past form of 'buy' is 'bought'."
+      },
+      "answer": "d",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
       }
     },
     {
@@ -4648,6 +4867,46 @@
         "a": "RHYME_SPELLING",
         "b": "RHYME_SPELLING",
         "c": "RHYME_SPELLING"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T3-04-05-Q9",
+      "objective": "ENGFAL-G5-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The ducklings ___ in the puddle right now.",
+        "options": {
+          "a": "are swimming",
+          "b": "swam",
+          "c": "will swim"
+        },
+        "hint": "Two words in the sentence tell you when.",
+        "why": "'Right now' means it is happening as we speak. We say 'are' and the verb with -ing: 'are swimming'."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "TENSE_MIXED",
+        "c": "TENSE_MIXED"
+      }
+    },
+    {
+      "id": "ENGFAL-G5-T3-04-05-Q10",
+      "objective": "ENGFAL-G5-T3-04-05",
+      "format": "word_bank",
+      "en": {
+        "prompt": "Please whisper. The baby ___ at the moment.",
+        "options": {
+          "a": "slept",
+          "b": "are sleeping",
+          "c": "is sleeping"
+        },
+        "hint": "When is 'at the moment'? How many babies are there?",
+        "why": "'At the moment' means now. There is one baby, so we say 'is sleeping'."
+      },
+      "answer": "c",
+      "mixUps": {
+        "a": "TENSE_MIXED",
+        "b": "SUBJECT_VERB_AGREEMENT"
       }
     },
     {

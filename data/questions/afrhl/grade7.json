@@ -342,6 +342,12 @@
         "title": "E-pos",
         "text": "Van: Mia Jacobs\nAan: Mev. T. Molefe (bibliotekaris)\nDatum: 3 September\nOnderwerp: Versoek om die leeskamer vir 'n boekeklub te gebruik\n\nGeagte mev. Molefe\n\nEk is 'n Graad 7-leerder van die laerskool in Soetwaterdal. Ek en vyf maats wil graag elke Woensdagmiddag 'n boekeklub hou.\n\nOns wil vra of ons van 15:00 tot 16:00 die klein leeskamer in die biblioteek mag gebruik. By die skool is daar ná skool nie 'n stil plek waar ons kan sit nie. Ons belowe om stil te wees en die kamer netjies te los.\n\nEk sal dit waardeer as u my teen 10 September kan laat weet.\n\nVriendelike groete\nMia Jacobs"
       }
+    },
+    "t4-skoenmaker": {
+      "af": {
+        "title": "Die laaste paar",
+        "text": "Mnr. Xaba het al een-en-dertig jaar 'n skoenmakery in Kerkstraat. Almal ken die koperklokkie bo sy deur.\n\nOp die laaste Vrydag van November het hy sy rakke leeggemaak. Net een paar bruin stewels het oorgebly. Aan die linkerstewel was 'n geel kaartjie vas: A. Smit, 2009.\n\nHy het die stewels opgevryf en in die venster gesit. Teen vieruur het 'n man met grys hare ingekom. \"My pa het sy stewels hier gelos,\" het hy gesê. \"Toe trek ons weg, en hy het altyd gesê hy sal hulle nog kom haal.\"\n\nMnr. Xaba het die stewels oor die toonbank geskuif. \"Sê vir hom dis klaar betaal.\"\n\nDie man het lank na die kaartjie gekyk. Toe het hy die koperklokkie saggies met sy vinger laat lui."
+      }
     }
   },
   "questions": [
@@ -5569,6 +5575,89 @@
       "mixUps": {
         "a": "INFERENCE_NO_CLUE",
         "b": "INFERENCE_NO_CLUE",
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-Q9",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-skoenmaker",
+      "af": {
+        "prompt": "Waar het mnr. Xaba die stewels neergesit nadat hy hulle opgevryf het?",
+        "options": {
+          "a": "op die toonbank",
+          "b": "op 'n leë rak",
+          "c": "in die venster",
+          "d": "langs die deur"
+        },
+        "hint": "Soek die woord 'opgevryf'.",
+        "why": "Hy het die stewels opgevryf en in die venster gesit. Eers later het hy hulle oor die toonbank geskuif."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-Q10",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-skoenmaker",
+      "af": {
+        "prompt": "Watter kleur was die kaartjie aan die stewel?",
+        "options": {
+          "a": "geel",
+          "b": "bruin",
+          "c": "grys",
+          "d": "wit"
+        },
+        "hint": "Die teks noem verskillende kleure. Waarby hoort elkeen?",
+        "why": "Die kaartjie was geel. Die stewels was bruin en die man se hare grys."
+      },
+      "answer": "a",
+      "mixUps": {
+        "d": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-Q11",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-skoenmaker",
+      "af": {
+        "prompt": "Wanneer het mnr. Xaba sy rakke leeggemaak?",
+        "options": {
+          "a": "in 2009",
+          "b": "op die eerste Vrydag van Desember",
+          "c": "een-en-dertig jaar gelede",
+          "d": "op die laaste Vrydag van November"
+        },
+        "hint": "Daar is meer as een tyd in die teks. Soek die een by die rakke.",
+        "why": "Die tweede paragraaf sê hy het sy rakke op die laaste Vrydag van November leeggemaak."
+      },
+      "answer": "d",
+      "mixUps": {
+        "b": "NOT_IN_TEXT"
+      }
+    },
+    {
+      "id": "AFRHL-G7-T4-02-04-Q12",
+      "objective": "AFRHL-G7-T4-02-04",
+      "format": "choose_one",
+      "passage": "t4-skoenmaker",
+      "af": {
+        "prompt": "Hoe lank het mnr. Xaba al sy skoenmakery?",
+        "options": {
+          "a": "elf jaar",
+          "b": "een-en-dertig jaar",
+          "c": "dertien jaar",
+          "d": "een-en-twintig jaar"
+        },
+        "hint": "Lees die heel eerste sin noukeurig.",
+        "why": "Die eerste sin sê hy het al een-en-dertig jaar 'n skoenmakery in Kerkstraat."
+      },
+      "answer": "b",
+      "mixUps": {
+        "a": "NOT_IN_TEXT",
+        "c": "NOT_IN_TEXT",
         "d": "NOT_IN_TEXT"
       }
     },
