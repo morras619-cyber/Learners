@@ -12,8 +12,9 @@ Your one page. Last updated 1 January 2027. Details sit behind the links.
   safeguards, one clear record of evidence, and two draft Grade 5 multiplication question kinds.
   Both pilots are off.
 - **Being built next, not on the preview yet:** lessons in two ways for English, Afrikaans and the
-  other subjects, 54 replaced and 288 new questions, better Grade 6 decimals questions, and a
-  shared "on your own, and again later" check (built, stays off). All are drafts, checked by AI reviewers only.
+  other subjects, 54 replaced and 288 new questions, and better Grade 6 decimals questions
+  ([before and after](../review/content/2027-01-01-next-update.md)). A shared "on your own, and again
+  later" check follows after it. All are drafts, checked by AI reviewers only.
 
 ## How to open it
 
