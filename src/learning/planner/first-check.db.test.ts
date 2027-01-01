@@ -166,7 +166,12 @@ it("the seven days before a memory check are quiet in that topic, and only there
   const day = (n: number) => dayToDate(addDays(todayInSA(new Date(at)), n));
   const { id } = await db.skillJourney.create({
     data: {
-      ...{ learnerProfileId: kid.id, skillId: skill.id, packKey: "grade6-fractions", startedOn: day(-1) },
+      ...{
+        learnerProfileId: kid.id,
+        skillId: skill.id,
+        packKey: "grade6-fractions",
+        startedOn: day(-1),
+      },
       ...{ rulesVersion: "v4.3", poolVersion: "g6-pool-3", basis: "skill_gap" },
       nextDueOn: day(1),
     },
