@@ -98,13 +98,13 @@ export const MORE_IDEAS_AF: WordLesson[] = [
     ),
     tryOut("Die stomp droog uit. Wie word geraak?", [
       card(
-        "Die mos, die kewers, en die voëls wat hulle eet",
+        "Die mos, die kewers en die voëls",
         true,
         "Elkeen het 'n ander een nodig. So raak een verandering almal.",
       ),
       card("Net die mos", false, "Die kewers kruip in klam hout weg, en voëls eet die kewers."),
       card(
-        "Niemand, want water leef nie.",
+        "Niemand: water leef nie.",
         false,
         "Reg, dit leef nie. Maar kan die mos en kewers daarsonder klaarkom?",
       ),

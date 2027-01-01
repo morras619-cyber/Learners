@@ -94,13 +94,13 @@ export const MORE_IDEAS_EN: WordLesson[] = [
     ),
     tryOut("The log dries out. Who is affected?", [
       card(
-        "The moss, the beetles, and the birds that eat them",
+        "The moss, the beetles and the birds",
         true,
         "Each one needs another, so one change reaches all of them.",
       ),
       card("Only the moss", false, "The beetles hide in damp wood, and birds eat the beetles."),
       card(
-        "Nobody, water is not alive.",
+        "Nobody: water is not alive.",
         false,
         "Right, it is not alive. But could the moss and beetles do without it?",
       ),
