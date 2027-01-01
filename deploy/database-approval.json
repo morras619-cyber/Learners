@@ -1,11 +1,11 @@
 {
   "note": "Database approval gate (docs/deployment-safety.md, section 4). A Vercel build changes the database only when 'approved' holds the content version it would import, after the read-only preflight passed against the hosted database. Change only with the founder's approval.",
   "approved": {
-    "preview": "5425d6abe9292d611281937da2011861b69e930d2aba34ef59d05531b7b2718f",
+    "preview": "263e9fef70dd87583475fd08c08326cb02c1fcbb8773e69ede141a93568280cf",
     "production": null
   },
   "verified": {
-    "preview": "5425d6ab approved by the founder on 1 January 2027 for 85d6513 (#67). No migration; no question or curriculum file changed. The build's own read-only preflight must pass before anything is imported.",
+    "preview": "263e9fef approved by the founder on 1 January 2027 for 64eebb0 (#6). No migration. Two draft Grade 5 multiplication question kinds are new. The build's own read-only preflight must pass before anything is imported.",
     "production": null
   }
 }

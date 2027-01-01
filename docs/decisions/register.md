@@ -1854,3 +1854,13 @@ they are next relied on.
 - **Measure:** "actual curriculum coverage, teaching availability, independent assessment, retention and complete learner experiences, rather than primarily through completed engineering tasks."
 - **Unchanged:** "Preserve all existing safety, educational validation, curriculum approval, content approval and deployment requirements." No new broad research. ChatGPT is coordinated with directly.
 - **Plan:** [docs/specs/uei-scale-plan.md](../specs/uei-scale-plan.md).
+
+### FD-0128 · The consolidated UEI preview: approved
+
+**Date:** 1 January 2027. **Issue:** #6.
+
+- **Founder:** "You may merge app version 64eebb0fa8a92426c18596e8e0df737d4b788a80 into integration and update the shared preview database to content version 263e9fef70dd87583475fd08c08326cb02c1fcbb8773e69ede141a93568280cf."
+- **Before and after:** "Record the recovery point, complete the preflight checks, verify deployment and confirm that existing learner answers, marks and progress are preserved."
+- **Limits:** "Keep production untouched, both pilots and the shared learning step disabled, and all existing safety and validation restrictions in place."
+- **Next:** "Continue the parallel teaching expansion across mathematics, Afrikaans, English and the remaining CAPS subjects without interruption." Deployment verification is coordinated with ChatGPT on GitHub.
+- **Not included:** the decimals questions, word problems read apart, and the new lesson batches. They need their own approval.
