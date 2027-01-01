@@ -389,6 +389,19 @@ export async function topicDiagnosis(
         )
         .map(([session]) => session),
     );
+    // Nor one finished after another had already decided (an old practice the child came back to).
+    const whole = [
+      ...Map.groupBy(
+        mine.filter((r) => r.laterRecheck && !unjudged.has(r.session)),
+        (r) => r.session,
+      ).values(),
+    ].sort((a, b) => +a.at(-1)!.attempt.at - +b.at(-1)!.attempt.at);
+    const decided = new Set<number>();
+    for (const asked of whole) {
+      const round = passes.filter((p) => p < asked.at(-1)!.attempt.at).length;
+      if (decided.has(round)) unjudged.add(asked[0].session);
+      decided.add(round);
+    }
     const history = wordHistory(
       mine.map((r) => ({ ...r, laterRecheck: r.laterRecheck && !unjudged.has(r.session) })),
       passes,

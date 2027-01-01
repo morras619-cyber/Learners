@@ -68,10 +68,16 @@ const itemsOf = async (id: string) =>
   ((await db.practiceSession.findUniqueOrThrow({ where: { id } })).plan as { items: Item[] }).items;
 
 /** Play a whole session as on the screen: after a wrong answer in practice comes the help. */
-async function play(child: Child, id: string, from: Date, right: (it: Item, i: number) => boolean) {
+async function play(
+  child: Child,
+  id: string,
+  from: Date,
+  right: (it: Item, i: number) => boolean,
+  [first, end] = [0, Infinity],
+) {
   let minute = 0;
   const now = () => at(new Date(from.getTime() + ++minute * 30_000));
-  for (let index = 0; index < (await itemsOf(id)).length; index++) {
+  for (let index = first; index < Math.min(end, (await itemsOf(id)).length); index++) {
     const how = right((await itemsOf(id))[index], index) ? "right" : "wrong";
     const answer = await scriptedDxAnswer(db, id, index, how);
     const r = await submitDx(db, child.id, { sessionId: id, index, answer }, now());
@@ -295,6 +301,116 @@ describe("S3: the later check ends in an answer", () => {
     const order = askNow([...all, x("settled", 0, 9, false)], day(12, 60)).map((r) => r.skillId);
     expect(order).toEqual(["a", "b", "again"]);
   });
+
+  /**
+   * On day 12 the child starts adding alone, with the later check in it, answers until `answers` of
+   * its three are done and leaves. Then a check-up a day, until the later check is asked or day 20. `wrong`: what goes wrong in those.
+   */
+  async function leftHalfway(
+    answers: number,
+    right: boolean,
+    wrong: (it: Partial<Item>) => boolean = () => false,
+  ) {
+    const child = await learntEquiv();
+    await steps(child, 12, ADDSUB, null);
+    const when = day(12, 100);
+    const id = started(
+      await startOpenStep(db, child, topicId, skillIds[ADDSUB], "independent", at(when)),
+    );
+    const items = await itemsOf(id);
+    const places = items.flatMap((i, n) => (i.laterRecheck ? [n] : []));
+    expect(places).toHaveLength(3);
+    const stop = places[answers - 1] + 1;
+    await play(child, id, when, (it) => !it.laterRecheck || right, [0, stop]);
+    for (let n = 13; n <= 20; n++) {
+      const offered = (await report(child, day(n))).plans.some(
+        (p) => p.code === ADDSUB && p.steps.some((s) => s.kind === "independent"),
+      );
+      const asked = await checkup(child, day(n), (it) => !wrong(it));
+      if (n < 20 && (await laterIn(asked)) === 0) continue;
+      expect(offered).toBe(wrong({ skillCode: ADDSUB }));
+      return { child, id, stop, asked, n };
+    }
+    throw new Error("unreachable");
+  }
+  const questions = async (id: string) => {
+    type Made = { generatorKey: string; q: DxQuestion; laterRecheck?: boolean };
+    return ((await itemsOf(id)) as unknown as Made[])
+      .filter((i) => i.laterRecheck)
+      .map(({ generatorKey, q }) =>
+        questionKey({
+          ...{ generatorKey, prompt: q.prompt, correctAnswer: q.answer },
+          choices: q.type === "multiple_choice" ? q.choices : null,
+        }),
+      );
+  };
+
+  it(
+    "a practice left halfway and not offered any more does not hold it; what it holds stays seen",
+    async () => {
+      const { child, id, stop, asked, n } = await leftHalfway(1, false);
+      const [old, fresh] = [await questions(id), await questions(asked)];
+      expect(fresh).toHaveLength(3);
+      expect(fresh.filter((q) => old.includes(q))).toEqual([]);
+      const before = (await inReport(child, day(n, 60), EQUIV)).laterRecheck;
+      expect(before).toMatchObject({ right: 3, outcome: "learnt" });
+      // Back to the old one: it is finished, and nothing is judged again.
+      await play(child, id, day(n + 1), () => false, [stop, Infinity]);
+      expect((await inReport(child, day(n + 1, 60), EQUIV)).laterRecheck).toMatchObject({
+        answered: 3,
+        right: 3,
+        outcome: "learnt",
+      });
+    },
+    LONG,
+  );
+
+  it(
+    "a practice left halfway that is still offered holds it",
+    async () => {
+      const { child, id, asked } = await leftHalfway(1, false, (it) => it.skillCode === ADDSUB);
+      expect(await laterIn(asked)).toBe(0);
+      const again = at(day(20, 90));
+      expect(
+        started(await startOpenStep(db, child, topicId, skillIds[ADDSUB], "independent", again)),
+      ).toBe(id);
+    },
+    LONG,
+  );
+
+  it(
+    "two right and then left: asked elsewhere, and that answer stands when the child comes back",
+    async () => {
+      const { child, id, stop, asked, n } = await leftHalfway(2, true);
+      expect(await laterIn(asked)).toBe(3);
+      const settled = await inReport(child, day(n, 60), EQUIV);
+      expect(settled.laterRecheck).toMatchObject({ answered: 3, right: 3, outcome: "learnt" });
+      await play(child, id, day(n + 1), (it) => it.skillCode !== EQUIV, [stop, Infinity]);
+      const after = await inReport(child, day(n + 1, 60), EQUIV);
+      expect(after.laterRecheck).toEqual({
+        ...settled.laterRecheck,
+        lastAskedAt: after.laterRecheck!.lastAskedAt,
+      });
+    },
+    LONG,
+  );
+
+  it(
+    "the story over time keeps that answer too: forgotten stays forgotten",
+    async () => {
+      const { child, id, stop, n } = await leftHalfway(2, true, (it) => !!it.laterRecheck);
+      // Right ever since: only the later check keeps it from "learnt".
+      for (let d = 1; d <= 8; d++) await checkup(child, day(n + d), () => true);
+      const settled = await inReport(child, day(n + 8, 60), EQUIV);
+      expect(settled.laterRecheck).toMatchObject({ right: 0, outcome: "fell_back" });
+      expect(settled.evidence.state).toBe("strong");
+      await play(child, id, day(n + 9), () => true, [stop, Infinity]);
+      const after = await inReport(child, day(n + 9, 60), EQUIV);
+      expect(after.laterRecheck).toMatchObject({ right: 0, outcome: "fell_back" });
+      expect([after.word, after.history.at(-1)!.word]).toEqual([settled.word, settled.word]);
+    },
+    LONG,
+  );
 
   // GAP S3, where it hurts: this child forgot. "Fell back" is never reached, so the skill stays
   // "learnt" in the plan and is never taught again, while every check-up shows it is hard.
