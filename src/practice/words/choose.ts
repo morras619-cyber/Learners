@@ -59,6 +59,7 @@ const FEW_ANSWERS: WordKind[] = [
   "point-word",
   "who-which",
   "sounds-alike",
+  "who-word",
   "ask-word",
   "time-helper",
   "picture-plan",

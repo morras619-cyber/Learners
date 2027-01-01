@@ -156,7 +156,7 @@ export const SECOND_LANGUAGE_EN: Record<string, WordStep[]> = {
       card("5 sounds", false, "It has five letters. Your ears hear b, ea, ch."),
       card("3 sounds", true, "Yes: b, ea, ch. Ears do not count letters."),
     ]),
-    see(["[  ] [  ] [  ]"], "Each sound gets one box. Which one fills three boxes?", [
+    see(["▢ ▢ ▢"], "Each sound gets one box. Which one fills three boxes?", [
       card("b-ea-ch", true, "Yes. Three sounds in three boxes."),
       card("b-e-a-ch", false, "That needs four boxes. Ea is only one sound."),
     ]),
