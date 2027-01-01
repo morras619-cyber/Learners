@@ -12,6 +12,9 @@ tagged and archived.
 | `integration` | The one development app and permanent founder preview                                                                                          |
 | `main`        | Production; only on the founder's written release decision. Also holds six loose picture files uploaded there in December, not used by the app |
 
+Only these two are deployed by Vercel (FD-0132). Every other branch gets GitHub's checks and no
+deployment: [deployment safety, section 12](../deployment-safety.md).
+
 ## Going into `integration` now
 
 | Branch                                                  | Purpose                                                                                                                       | Writer  | Route                                                                                                            |
@@ -25,7 +28,8 @@ tagged and archived.
 | `feature/uei-grade5-multiply`                           | Draft second kind of question for Grade 5 multiplying (#6, question 616)                                                      | Claude  | Merged into `integration` (#183)                                                                                 |
 | `feature/uei-decimals-questions`                        | Draft decimals questions that need real comparing (#6, FD-0126)                                                               | Claude  | `feature/uei-next`, after its audit                                                                              |
 | `feature/uei-joined`                                    | The joined UEI version: safeguards, UEI2, UEI3, comparator, three defect fixes, Grade 5 drafts (#6, FD-0126, FD-0127)         | Claude  | Merged into `integration` (#183, FD-0128)                                                                        |
-| `feature/uei-stories-apart`                             | Word problems read apart from the skill itself (#6, FD-0126)                                                                  | Claude  | `feature/uei-next`                                                                                               |
+| `feature/uei-stories-apart`                             | Word problems read apart from the skill itself (#6, FD-0126)                                                                  | Claude  | `feature/vercel-deploy-rules`                                                                                    | Only `integration` and `main` are deployed (FD-0132) | Claude | One pull request to `integration`, after the approved teaching update |
+| `feature/uei-next`                                      |
 | `feature/uei-teach-afrikaans`                           | UEI5: lessons by kind of question, Afrikaans (#6, FD-0127). Drafts                                                            | Claude  | `feature/uei-next`, after review                                                                                 |
 | `feature/uei-teach-english`                             | UEI6: the same for English                                                                                                    | Claude  | The same                                                                                                         |
 | `feature/uei-teach-subjects`                            | UEI7 and UEI8: the same for the other subjects, English and Afrikaans                                                         | Claude  | The same                                                                                                         |

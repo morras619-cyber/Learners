@@ -1888,3 +1888,15 @@ they are next relied on.
 - **Limits:** "Both educational pilots and the shared learning step must remain disabled. Production must remain untouched. This approval is for our private testing environment only."
 - **Next:** "Continue the existing parallel development work without interruption, including the shared learning step for both website and phone, and expanded teaching across all subjects."
 - **Content report:** [2027-01-01-next-update.md](../review/content/2027-01-01-next-update.md).
+
+### FD-0132 · Only `integration` and `main` are deployed (permanent)
+
+**Date:** 1 January 2027. **Issue:** #6. Rules for the work: [deployment safety, section 12](../deployment-safety.md).
+
+- **Founder:** "integration: Automatic deployment to our shared development and testing environment. main: Production deployment only following my explicit release approval. All other development and feature branches: Automatic Vercel deployments disabled by default. Special testing branches: Temporary deployments only when genuinely necessary and explicitly authorised."
+- **Work goes on:** "Do not disable GitHub CI, automated testing, database tests, mobile compatibility checks, branch protection rules or ChatGPT's independent review processes. We are restricting unnecessary hosting deployments, not engineering activity."
+- **The shared preview:** unnecessary builds cannot use up the allowance; feature branches cannot change the preview or production database; a failed deployment does not harm the working preview; approved updates go first; recovery points and checks afterwards stay mandatory; the address does not change.
+- **By settings, not memory:** "Do not rely solely on developers remembering to skip deployments manually."
+- **Money:** "No hosting upgrade, paid service, additional subscription or new expenditure is authorised." A real need comes to the founder with the problem, the alternatives and the expected cost.
+- **Oversight:** ChatGPT checks this as part of its ongoing technical review.
+- "This is a permanent requirement across all future Wraggies development."
