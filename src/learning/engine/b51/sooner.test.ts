@@ -25,6 +25,8 @@ type Child = {
   remembers?: boolean;
   /** The mix-up shows in the missed check. */
   mixUp?: boolean;
+  /** The check-ups show a gap in an earlier idea: still open `day` days after the missed check? */
+  earlierOpen?: (day: number) => boolean;
 };
 
 /** One made-up child: able alone, practises, misses the one-week check, then as `after` says. */
@@ -42,7 +44,9 @@ function run(c: Child, rules: EngineRules, everyDays = 1) {
       const due = req.reason === "later-check" ? (req.notBefore ?? 0) : 0;
       const early = missedOn === null && day < due - 3;
       day = early ? due - 3 : Math.max(day + (day < 0 ? 1 : everyDays), req.notBefore ?? 0);
-      return { type: "visit", day };
+      if (!c.earlierOpen) return { type: "visit", day };
+      const open = c.earlierOpen(missedOn === null ? 0 : day - missedOn);
+      return { type: "visit", day, earlier: open ? "open" : "reassessed" };
     }
     if (req.type === "session") {
       if (req.kind === "lesson") lessons.push({ method: req.method, day });
@@ -222,6 +226,16 @@ describe("earlier help after a missed memory check (#168; no child can meet it)"
     const [b, bNext] = both(KIDS["B helped first"]);
     expect(bNext.lessons).toEqual(["B4"]);
     expect(on(bNext, "parent-suggested")).toEqual(on(b, "parent-suggested"));
+  });
+
+  it("an earlier idea has a gap too: no request while it is open, and help comes as soon as for others", () => {
+    const earlierOpen = (day: number) => day < 30;
+    const [now, next] = both({ ...KIDS["every answer wrong"], earlierOpen });
+    expect(next.lessons).toEqual(["A4", "B8"]);
+    for (const r of [now, next]) expect(on(r, "parent-suggested")).toEqual([30]);
+    // Once it is closed in time, the day of the request is the same as without the gap.
+    const soon = both({ ...KIDS["every answer wrong"], earlierOpen: (day) => day < 10 });
+    expect(soon.map((r) => on(r, "parent-suggested"))).toEqual([[21], [21]]);
   });
 
   it("the mix-up shows in the missed check: taught again at once, exactly as now", () => {
