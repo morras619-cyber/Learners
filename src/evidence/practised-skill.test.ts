@@ -52,7 +52,6 @@ const play = (...rounds: Round[]): EvidenceAnswer[] => {
         tries: [],
         seenBefore: false,
         laterCheck: false,
-        reasonOut: false,
         ...more,
       } satisfies EvidenceAnswer;
     }),
@@ -140,8 +139,11 @@ describe("a later check", () => {
     const refused = (left: string[]) =>
       laterCheckFor(skill, new Set(all.filter((q) => !left.includes(q))));
     expect(refused([])).toEqual({ refused: "no_new_question", left: 0 });
-    expect(refused(["a1", "b1"])).toEqual({ refused: "no_new_question", left: 2 });
-    expect(refused(["a1", "a2", "b1", "b2"])).toEqual({ refused: "no_new_question", left: 4 });
+    expect(refused(["a1", "b1"])).toEqual({ refused: "too_few_new_questions", left: 2 });
+    expect(refused(["a1", "a2", "b1", "b2"])).toEqual({
+      refused: "not_across_objectives",
+      left: 4,
+    });
   });
 });
 

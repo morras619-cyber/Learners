@@ -5,6 +5,9 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { questionFiles } from "@/db/seed";
+import { MISCONCEPTIONS } from "@/diagnosis/generators";
+import { readQuestionFile } from "@/questions/import";
 import { computeMastery, RECENT_WINDOW } from "@/practice/mastery";
 import { answersOf, FILE, FILE_2, histories } from "./__fixtures__/histories";
 import { difficultyIn } from "./child";
@@ -18,7 +21,7 @@ import {
   type ContractFact,
   type CountsFor,
 } from "./classes";
-import { usable } from "./corrections";
+import { markCounts, usable } from "./corrections";
 import { DOUBTED, doubted } from "./doubted-questions";
 
 vi.mock("server-only", () => ({}));
@@ -31,7 +34,7 @@ const fact = (o: Partial<ContractFact>): ContractFact => ({
   seenBefore: false,
   laterCheck: false,
   skillId: null,
-  reasonOut: false,
+  mixUpOut: false,
   ...o,
 });
 const counts = (o: Partial<ContractFact>) => {
@@ -67,6 +70,7 @@ describe("what an answer may count for: the table", () => {
   });
   it("a question seen before, and a practice test, whoever marked it", () => {
     for (const correct of [true, false]) {
+      expect(counts({ ...checkUp, seenBefore: true, how: "supported", correct })).toBe(NOTHING);
       expect(counts({ seenBefore: true, how: "supported", correct })).toBe(NOTHING);
       for (const how of EVIDENCE_CLASSES)
         expect(counts({ kind: "test", how, correct })).toBe(NOTHING);
@@ -114,7 +118,7 @@ describe("what an answer may count for: the table", () => {
                 seenBefore: !!(bits & 2),
                 laterCheck: !!(bits & 4),
                 skillId: bits & 8 ? "s" : null,
-                reasonOut: !!(bits & 16),
+                mixUpOut: !!(bits & 16),
               }),
             );
     const hash = createHash("sha256").update(rows.join("\n")).digest("hex").slice(0, 16);
@@ -136,9 +140,9 @@ describe("never a reason", () => {
         misconceptionCode,
       },
       { authoredKey: question },
-    ).mixUp || doubted(question);
+    ).mixUp;
   const reason = (question: string, code: string) =>
-    mayCountFor(fact({ ...checkUp, correct: false, reasonOut: named(question, code) })).reason;
+    mayCountFor(fact({ ...checkUp, correct: false, mixUpOut: named(question, code) })).reason;
 
   it("a label about the person (FD-0124), a doubted question or a corrected one", () => {
     expect(reason("ENGHL-G4-T1-01-01-Q1", "UNKIND_CHOICE")).toBe("no");
@@ -150,11 +154,31 @@ describe("never a reason", () => {
   it("takes away nothing else", () => {
     for (const how of EVIDENCE_CLASSES)
       for (const correct of [true, false]) {
-        const [a, b] = [true, false].map((reasonOut) =>
-          mayCountFor(fact({ ...checkUp, how, correct, reasonOut })),
+        const [a, b] = [true, false].map((mixUpOut) =>
+          mayCountFor(fact({ ...checkUp, how, correct, mixUpOut })),
         );
         expect({ ...a, reason: "" }).toEqual({ ...b, reason: "" });
       }
+  });
+  it("a doubted question: 83 by name and all 48 of 7 objectives; only its reason goes", () => {
+    // The two written ones are in files of their own; they name no mix-up.
+    const written = [...DOUBTED].filter((id) => /-W\d+$/.test(id));
+    const all = questionFiles().flatMap((f) => readQuestionFile(f).questions);
+    const out = all.filter((q) => doubted(q.id));
+    const byName = out.filter((q) => DOUBTED.has(q.id));
+    const named = out.filter((q) => q.mixUps);
+    const objectives = [...DOUBTED].filter((id) => !/-[QW]\d+$/.test(id));
+    expect([DOUBTED.size, byName.length + written.length, objectives.length]).toEqual([90, 83, 7]);
+    expect([out.length + written.length, written.length, named.length]).toEqual([131, 2, 71]);
+    for (const q of out) {
+      const answer = { questionId: "q", shown: { authoredKey: q.id }, answeredAt: new Date() };
+      const may = usable(answer, { authoredKey: q.id });
+      expect(may.mixUp, q.id).toBe(false);
+      expect(may.mark, q.id).toBe(markCounts(q.id, answer.answeredAt));
+    }
+    // No check-up, journey or Brain skill uses one of these names: nothing there can change.
+    const codes = named.flatMap((q) => Object.values(q.mixUps!));
+    expect(codes.filter((c) => c in MISCONCEPTIONS)).toEqual([]);
   });
   it("the doubted questions are those of the findings, and they exist", () => {
     const findings = readFileSync("docs/review/uei1/content-findings.md", "utf8");

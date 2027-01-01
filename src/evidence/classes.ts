@@ -229,8 +229,8 @@ export type ContractFact = {
   /** Asked as the later check of a skill. */
   laterCheck: boolean;
   skillId: string | null;
-  /** What it names may not be used: corrected, about the person (FD-0124), or doubted. */
-  reasonOut: boolean;
+  /** The mix-up it names may not be used: corrected, about the person (FD-0124), or doubted. */
+  mixUpOut: boolean;
 };
 
 const all = (x: "no" | "its_journey"): CountsFor => ({
@@ -261,7 +261,7 @@ export function mayCountFor(a: ContractFact): CountsFor {
     // In everyday practice a wrong answer counts with help and without: then that need not be known.
     difficulty: a.traced && !a.correct && !checkUp ? "yes" : own(true),
     reason:
-      checkUp && !a.reasonOut && a.skillId === null ? "not_known" : own(checkUp && !a.reasonOut),
+      checkUp && !a.mixUpOut && a.skillId === null ? "not_known" : own(checkUp && !a.mixUpOut),
     alone: own(true),
     // And only after a break: afterABreak (#106).
     remembered: own(checkUp && a.laterCheck),

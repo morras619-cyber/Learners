@@ -15,7 +15,7 @@ import { saDay } from "@/diagnosis/evidence";
 import { sameQuestionKey, type OwnProgress } from "@/exams/own-work";
 import { familiarFlags } from "@/learning/brain";
 import { ownWork, type SittingPlan } from "@/learning/engine/own-work";
-import { answerUsesOf, journeyTaught } from "@/learning/fractions-brain";
+import { answerUsesOf, journeyTaught, questionKey } from "@/learning/fractions-brain";
 import { LEVELS as LEVELS_OF_WORK, TOP_LEVEL } from "@/practice/levels";
 import { computeMastery, RECENT_WINDOW, WEAK } from "@/practice/mastery";
 import {
@@ -28,7 +28,6 @@ import {
   type Teaching,
 } from "./classes";
 import { questionOf, usable } from "./corrections";
-import { doubted } from "./doubted-questions";
 
 export type EvidenceAnswer = AnswerFact & {
   kind: "practice" | "skill" | "journey" | "test";
@@ -53,17 +52,19 @@ export type EvidenceAnswer = AnswerFact & {
    * (Not knowing if there was help is something else: then the mark stands, and `traced` is false.)
    */
   withdrawn: boolean;
-  /** The mix-up it was taken to show may not be used: as `withdrawn`, or only that name was wrong. */
+  /**
+   * The mix-up it was taken to show may not be used (corrections.ts usable): as `withdrawn`, or only
+   * that name was wrong, it is about the person, or the question is doubted.
+   */
   mixUpOut: boolean;
   /** The difficulty level the question was asked at, where it was kept. */
   level: number | null;
   /** Later tries at the same question, after help: answers, but not one more question. */
   tries: { at: Date; correct: boolean }[];
-  /** A question the child was shown before, in practice or a test (in check-ups: see `how`). */
+  /** A question the child was shown before (a journey keeps its own record of that). */
   seenBefore: boolean;
   /** For the contract (classes.ts, mayCountFor). */
   laterCheck: boolean;
-  reasonOut: boolean;
 };
 export const testAnswerId = (testId: string, index: number) => `${testId}:${index}`;
 
@@ -278,6 +279,24 @@ export async function evidenceOf(
     })),
   ]);
 
+  // Check-up questions have names of their own: the Brain's own rule and key, over the same answers.
+  const checkUps = attempts.filter(
+    (a) => a.diagnosticItemId && !["practice", "journey"].includes(a.practiceSession.kind),
+  );
+  const asBrain = (a: (typeof attempts)[number]) => ({
+    at: a.answeredAt,
+    questionKey: questionKey(a.shown, a.id),
+  });
+  familiarFlags(
+    checkUps.map(asBrain),
+    checkUps.flatMap((a) =>
+      a.helpTries.map((t) => ({
+        at: t.answeredAt,
+        questionKey: t.step === "twin" ? questionKey(t.shown) : asBrain(a).questionKey,
+      })),
+    ),
+  ).forEach((met, i) => met && familiar.add(checkUps[i].id));
+
   const levelOf = (shown: unknown) => {
     const { level } = (shown ?? {}) as { level?: unknown };
     return typeof level === "number" ? level : null;
@@ -330,7 +349,6 @@ export async function evidenceOf(
       question: questionOf(a.shown, a.question),
       seenBefore: familiar.has(a.id),
       laterCheck: a.laterRecheck,
-      reasonOut: !usableIn(a).mixUp || doubted(questionOf(a.shown, a.question)),
       skillCode: a.skill?.code ?? null,
       tries: a.helpTries
         .filter(
@@ -380,7 +398,6 @@ export async function evidenceOf(
         question: questionOf(t.shown, question),
         seenBefore: familiar.has(id),
         laterCheck: false,
-        reasonOut: !may.mixUp || doubted(questionOf(t.shown, question)),
         skillCode: null,
         tries: [],
         kind: "test" as const,

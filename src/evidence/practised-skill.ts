@@ -90,7 +90,13 @@ export function newQuestions(skill: PractisedSkill, shown: ReadonlySet<string>):
   ).flat();
 }
 
-export type LaterCheck = { ask: string[] } | { refused: "no_new_question"; left: number };
+export type LaterCheck =
+  | { ask: string[] }
+  | {
+      /** None left at all; fewer than the rule needs; or enough, but not from enough objectives. */
+      refused: "no_new_question" | "too_few_new_questions" | "not_across_objectives";
+      left: number;
+    };
 
 /**
  * The questions for a later check, or an honest no. A question met before would only show that the
@@ -102,7 +108,10 @@ export function laterCheckFor(skill: PractisedSkill, shown: ReadonlySet<string>)
   const ask = left.slice(0, RULES.retention.questions);
   const from = Object.values(skill.objectives);
   const drawn = from.filter((ids) => ids.some((id) => ask.includes(id))).length;
-  return ask.length === RULES.retention.questions && drawn === Math.min(ask.length, from.length)
-    ? { ask }
-    : { refused: "no_new_question", left: left.length };
+  if (left.length === 0) return { refused: "no_new_question", left: 0 };
+  if (ask.length < RULES.retention.questions)
+    return { refused: "too_few_new_questions", left: left.length };
+  if (drawn < Math.min(ask.length, from.length))
+    return { refused: "not_across_objectives", left: left.length };
+  return { ask };
 }

@@ -12,9 +12,13 @@ import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
 import { scriptedTestAnswer, startChosenTest, submitTestAnswer } from "@/exams/practice-test";
 import { checkupAnswers, makeFamily } from "@/learning/engine/__fixtures__/journeys";
+import { itemParts } from "@/dashboard/parent-parts";
+import { helpTonight } from "@/exams/help-tonight";
+import { helpFacts } from "@/learning/planner/difficulty";
 import { getChild } from "@/lib/learners";
-import { evidenceOf, type EvidenceAnswer } from "./child";
+import { evidenceOf, progressFromOwnWork, type EvidenceAnswer } from "./child";
 import { mayCountFor, once } from "./classes";
+import { doubted } from "./doubted-questions";
 import { practisedSkill, practisedSkillSchema } from "./practised-skill";
 
 const db = testDb();
@@ -168,4 +172,119 @@ it("reads one child only", async () => {
   const [a, b] = [await family(), await family()];
   await round(b.childId, ago(2), SECOND.slice(0, 5));
   expect(practisedSkill(await evidenceOf(db, a.childId), skill).from).toEqual([]);
+});
+
+/** Energy output and input, Grade 7: every question on the objective is doubted. */
+const LABEL = "OUTPUT_EQUALS_INPUT";
+/** Two rounds on two days, each four right and one wrong: nothing is hard but the same label twice. */
+async function sameLabelTwice(keys: [string, string]) {
+  const f = await family();
+  await db.learnerProfile.update({ where: { id: f.childId }, data: { gradeNumber: 7 } });
+  const qs = await db.question.findMany({
+    where: { authoredKey: { in: keys } },
+    include: { objective: { include: { topic: { include: { subject: true } } } } },
+  });
+  const [q] = qs;
+  for (const [n, days] of [3, 1].entries()) {
+    const wrong = qs.find((x) => x.authoredKey === keys[n])!;
+    const s = await db.practiceSession.create({
+      data: {
+        learnerProfileId: f.childId,
+        topicId: q.objective.topicId,
+        startedAt: ago(days),
+        completedAt: ago(days),
+        plan: { allowDraft: true },
+      },
+    });
+    await db.attempt.createMany({
+      data: [true, true, true, true, false].map((right, i) => ({
+        practiceSessionId: s.id,
+        learnerProfileId: f.childId,
+        objectiveId: wrong.objectiveId,
+        questionId: wrong.id,
+        questionIndex: i,
+        shown: { prompt: `Question ${n}-${i}`, authoredKey: wrong.authoredKey },
+        answerGiven: right ? "a" : "b",
+        isCorrect: right,
+        misconceptionCode: right ? null : LABEL,
+        answeredAt: ago(days, i),
+      })),
+    });
+  }
+  await db.mastery.create({
+    data: {
+      learnerProfileId: f.childId,
+      objectiveId: q.objectiveId,
+      level: "strong",
+      attemptsCount: 10,
+      correctCount: 8,
+      sessionsCount: 2,
+    },
+  });
+  const child = await getChild(db, f.parentId, f.childId);
+  const topic = q.objective.topic;
+  const all = await evidenceOf(db, f.childId);
+  const parts = await itemParts(
+    db,
+    f.childId,
+    all,
+    [{ topicId: topic.id, alone: false, progress: [], practisable: 1 }],
+    "en",
+  );
+  const drafts = { allowDraftContent: true };
+  const note = await helpTonight(db, child, topic, topic.subject.code, drafts);
+  const plan = await helpFacts(db, child, { ...drafts, now: NOW });
+  return {
+    parent: parts.get(topic.id)!.mixUps.length > 0,
+    evening: note.watchOut?.kind === "own",
+    plan: JSON.stringify(plan).includes(topic.id),
+    counts: counts(all),
+    marks: all.map((a) => a.correct),
+    progress: (await progressFromOwnWork(db, f.childId, [topic.id])).map((p) => [
+      p.level,
+      p.difficulty,
+      p.needsPractice,
+    ]),
+  };
+}
+
+it("a doubted question gives nobody a reason; its mark counts as before", async () => {
+  const other = await db.question.findMany({
+    where: { content: { path: ["mixUpText", LABEL], not: "null" as never } },
+    orderBy: { authoredKey: "asc" },
+  });
+  const sure = [
+    ...Map.groupBy(
+      other.filter((q) => !doubted(q.authoredKey)),
+      (q) => q.objectiveId,
+    ).values(),
+  ].find((qs) => qs.length > 1)!;
+  const known = await sameLabelTwice([sure[0].authoredKey!, sure[1].authoredKey!]);
+  const unsure = await sameLabelTwice(["NS-G7-T3-05-03-Q1", "NS-G7-T3-05-03-Q2"]);
+  expect(known).toMatchObject({ parent: true, evening: true, plan: true });
+  expect(unsure).toMatchObject({ parent: false, evening: false, plan: false });
+  const { counts, marks, progress } = known;
+  expect(progress).toHaveLength(1);
+  expect(unsure).toMatchObject({ counts, marks, progress });
+});
+
+it("a check-up question seen before counts for nothing, also not as teaching", async () => {
+  const f = await family();
+  await checkupAnswers(db, f.childId, "FR6-EQUIV", NOW, { answers: 6, right: 4, days: 2 });
+  const where = { learnerProfileId: f.childId };
+  const [first] = await db.attempt.findMany({ where, orderBy: { answeredAt: "asc" } });
+  const last = await db.attempt.findFirstOrThrow({ where, orderBy: { answeredAt: "desc" } });
+  const shown = (prompt: string) => ({ ...(first.shown as object), prompt });
+  const show = (id: string, prompt: string) =>
+    db.attempt.update({ where: { id }, data: { shown: shown(prompt) } });
+  await show(first.id, "This one");
+  await show(last.id, "Another one");
+  const before = await evidenceOf(db, f.childId);
+  await show(last.id, "This one");
+  const after = await evidenceOf(db, f.childId);
+  const at = (xs: EvidenceAnswer[]) => xs.find((a) => a.id === last.id)!;
+  expect(at(before).seenBefore).toBe(false);
+  expect(at(after)).toMatchObject({ seenBefore: true, how: "supported" });
+  expect(counts([at(after)])).toEqual(["no no no no no"]);
+  expect(after.filter((a) => a.seenBefore)).toHaveLength(1);
 });

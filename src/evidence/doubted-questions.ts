@@ -4,8 +4,13 @@
  * does not fit it. Nobody has decided about them yet, so they are asked and marked as before. Only
  * one thing may not be done with such an answer: taking it as a reason WHY a child finds work hard.
  *
- * Not the corrections (corrections.ts): there the mistake is settled. A question comes off this list
- * when a teacher or a first-language reader has looked at it and the finding is closed.
+ * 90 entries: 83 questions, and 7 objectives of which every question is doubted (48 questions; the
+ * objective AFRHL-G1-T1-04-10 has none yet). Together 131 questions, 2 of them written, and 71 that
+ * name a mix-up (contract.test.ts counts them).
+ *
+ * Read in one place, `usable` in corrections.ts, and apart from the list of corrections there: in
+ * those the mistake is settled. A question comes off this list when a teacher or a first-language
+ * reader has looked at it and the finding is closed.
  */
 const LIST = `
 AFRHL-G2-T4-05-03-Q1 AFRFAL-G3-T1-07-01-Q2 AFRFAL-G3-T1-07-01-Q3 AFRHL-G6-T2-04-01-Q7

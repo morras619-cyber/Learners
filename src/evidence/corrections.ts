@@ -17,6 +17,7 @@
 import type { Db } from "@/db/client";
 import { HELD_QUESTIONS } from "@/curriculum/held-content";
 import { aboutThePerson } from "./about-the-person";
+import { doubted } from "./doubted-questions";
 
 export type CorrectionKind = "marking" | "grade" | "label" | "wording";
 /**
@@ -181,7 +182,12 @@ export function usable(
   const known = identified(a, question);
   return {
     mark: known && markCounts(key, a.answeredAt),
-    mixUp: known && mixUpCounts(key, a.answeredAt) && !aboutThePerson(key, a.misconceptionCode),
+    mixUp:
+      known &&
+      mixUpCounts(key, a.answeredAt) &&
+      !aboutThePerson(key, a.misconceptionCode) &&
+      // Somebody doubts the question: marked as before, never a reason (doubted-questions.ts).
+      !doubted(key),
   };
 }
 

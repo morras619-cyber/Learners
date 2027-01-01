@@ -62,6 +62,8 @@ export type PilotDay = {
   /** The explanation given before the round. */
   taught: string | null;
   laterCheck: LaterCheck | null;
+  /** Another question of the same kind, shown after a second wrong answer: then it is met too. */
+  twins: string[];
   says: SkillConclusion;
   words: string;
 };
@@ -116,9 +118,11 @@ export function runPilotB(c: PluralCase, seed = 1): PilotResult {
     const helpful = lessons[helps[c.truth.learns]];
     const way = answersOn(c, day, helpful?.day ?? null);
     let right = 0;
-    asked.forEach((id, index) => {
+    const twins: string[] = [];
+    /** The answer the child gives, marked by the app's own marking. */
+    const answer = (id: string, attempt: "first" | "again" | "twin") => {
       const q = QUESTIONS.get(id)!;
-      const rng = simRng(hashSeed(seed, c.id, day, id));
+      const rng = simRng(hashSeed(seed, c.id, day, id, ...(attempt === "first" ? [] : [attempt])));
       const marked = markAnswer(
         {
           format: q.format,
@@ -129,6 +133,10 @@ export function runPilotB(c: PluralCase, seed = 1): PilotResult {
         answerOf(q, way, rng),
       );
       if (marked.status === "unmarkable") throw new Error(`${c.id}: no answer to ${id}`);
+      return marked;
+    };
+    asked.forEach((id, index) => {
+      const marked = answer(id, "first");
       const seenBefore = shown.has(id);
       const helped = c.usesHelp === "always";
       const fact: AnswerFact = {
@@ -141,6 +149,7 @@ export function runPilotB(c: PluralCase, seed = 1): PilotResult {
         correct: marked.status === "right",
         base: helped || seenBefore ? "supported" : "own",
       };
+      const tries: EvidenceAnswer["tries"] = [];
       facts.push({
         ...fact,
         given: marked.given,
@@ -152,26 +161,45 @@ export function runPilotB(c: PluralCase, seed = 1): PilotResult {
         unaided: !helped,
         traced: true,
         withdrawn: false,
-        mixUpOut: false,
+        mixUpOut: doubted(id),
         level: null,
-        tries: [],
+        tries,
         seenBefore,
         laterCheck: false,
-        reasonOut: doubted(id),
       });
       shown.add(id);
-      if (fact.correct) right++;
-      // A wrong answer is always explained, as in the app.
-      else
-        teaching.push({
-          objectiveIds: [fact.objectiveId!],
-          skillId: null,
-          session: fact.session,
-          index,
-          from: fact.at,
-          to: fact.at,
-          help: true,
-        });
+      if (fact.correct) {
+        right++;
+        return;
+      }
+      // A wrong answer is always explained, as in the app. A child who takes the help tries again, and
+      // after a second wrong answer gets a twin. Those tries are never answers of their own.
+      let until = fact.at;
+      const tryAgain = (again: string, step: "again" | "twin") => {
+        until = new Date(+until + 15_000);
+        const ok = answer(again, step).status === "right";
+        tries.push({ at: until, correct: ok });
+        return ok;
+      };
+      if (c.usesHelp === "when-wrong" && !tryAgain(id, "again")) {
+        const twin = REVIEW.skill.objectives[fact.objectiveId!].find(
+          (other) => !asked.includes(other) && !shown.has(other),
+        );
+        if (twin) {
+          tryAgain(twin, "twin");
+          twins.push(twin);
+          shown.add(twin);
+        }
+      }
+      teaching.push({
+        objectiveIds: [fact.objectiveId!],
+        skillId: null,
+        session: fact.session,
+        index,
+        from: fact.at,
+        to: until,
+        help: true,
+      });
     });
     const says = practisedSkill(evidence(), REVIEW.skill);
     return {
@@ -180,6 +208,7 @@ export function runPilotB(c: PluralCase, seed = 1): PilotResult {
       right,
       taught: next?.id ?? null,
       laterCheck: due,
+      twins,
       says,
       words: REVIEW.maySay[says.says],
     };

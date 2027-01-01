@@ -1,6 +1,8 @@
 /** Pilot B: made-up children and Afrikaans plurals. It tests the software, never whether a child learns. */
 import { describe, expect, it, vi } from "vitest";
 import { mayCountFor } from "@/evidence/classes";
+import { difficultyIn } from "@/evidence/child";
+import { computeMastery } from "@/practice/mastery";
 import { doubted } from "@/evidence/doubted-questions";
 import { reasonFrom, wordsOf } from "@/evidence/mix-up";
 import { markAnswer } from "@/questions/formats";
@@ -143,9 +145,36 @@ describe("what it says", () => {
     expect(wrong.length).toBeGreaterThan(2);
     expect(new Set(wrong.map((a) => a.objectiveId))).toEqual(new Set(["AFRFAL-G3-T1-07-03"]));
   });
+  it("why two wrong ways are missed: the rounds the mistakes fall in, not how many there are", () => {
+    // The eight questions of the first objective, as a child answers them who keeps both vowels.
+    const r = runPilotB(child("keeps-both-vowels"));
+    const one = r.evidence.filter((a) => a.objectiveId === "AFRFAL-G3-T1-07-03" && !a.seenBefore);
+    const rounds = [...Map.groupBy(one, (a) => a.session).values()];
+    expect(rounds.map((xs) => xs.map((a) => (a.correct ? "C" : "W")).join(""))).toEqual([
+      "WW",
+      "CC",
+      "WC",
+      "WW",
+    ]);
+    // Five of eight wrong: under half right. But the two bad rounds hold four answers, not six, and
+    // without one of them half of the rest is right.
+    expect(
+      computeMastery({
+        attempts: one.length,
+        sessions: rounds.length,
+        recent: one.map((a) => a.correct === true),
+      }).needsPractice,
+    ).toBe(true);
+    expect(difficultyIn(one, false)).toBe("not_established");
+    // The same answers in the same order, in two rounds.
+    const grouped = one.map((a, i) => ({ ...a, session: i < 3 ? "first" : "second" }));
+    expect(difficultyIn(grouped, false)).toBe("established");
+  });
   /**
-   * A finding, not a goal: the existing rule needs under half right, and a child with ONE wrong way
-   * of spelling is right on most of these questions. Never change a rule or a child to improve it.
+   * A finding, not a goal. Two things together cause the zeros: each round draws about two questions
+   * from each objective, and the existing rule wants the mistakes in several bad rounds of some size
+   * (the test above). Over the whole skill such a child is right on most questions. Never change a
+   * rule or a child to improve these numbers.
    */
   it("how many of 25 such children it sees at all: the two wrong ways it mostly misses", () => {
     const seen = (how: How) =>
@@ -187,7 +216,7 @@ describe("teaching and the later check", () => {
     const r = runPilotB(learns("never-doubles", "first-explanation"));
     const checks = r.days.flatMap((d) => d.laterCheck ?? []);
     expect(checks.length).toBeGreaterThan(0);
-    for (const c of checks) expect(c).toMatchObject({ refused: "no_new_question" });
+    expect(checks[0]).toEqual({ refused: "too_few_new_questions", left: 2 });
     expect(checks.at(-1)).toEqual({ refused: "no_new_question", left: 0 });
     // What is asked then was met before: it shows nothing, in either direction.
     const last = r.evidence.filter((a) => a.session === "round 29");
@@ -204,6 +233,26 @@ describe("teaching and the later check", () => {
         for (const seed of SEEDS)
           for (const d of runPilotB(learns(how, "first-explanation", { days }), seed).days)
             if (d.laterCheck) expect(d.laterCheck).toHaveProperty("refused");
+  });
+  it("help after a wrong answer: the next tries are no answers, and a twin uses up a question", () => {
+    const [with_, without] = ["when-wrong", "never"].map((usesHelp) =>
+      runPilotB(child("never-doubles", { usesHelp })),
+    );
+    expect(without.evidence.every((a) => a.tries.length === 0)).toBe(true);
+    expect(without.days.every((d) => d.twins.length === 0)).toBe(true);
+    for (const a of with_.evidence) expect(a.tries.length > 0).toBe(!a.correct);
+    expect(with_.evidence).toHaveLength(without.evidence.length);
+    expect(with_.days[0].twins.length).toBeGreaterThan(0);
+    // A twin was met, so it is never new again, and fewer answers are left to read.
+    const own = (r: typeof with_) => r.evidence.filter((a) => !a.seenBefore);
+    const twins = with_.days.flatMap((d) => d.twins);
+    expect(own(with_).filter((a) => twins.includes(a.question!))).toEqual([]);
+    expect(own(with_)).toHaveLength(IDS.length - twins.length);
+    expect(own(without)).toHaveLength(IDS.length);
+    expect(with_.days.at(-1)!.says.from).toHaveLength(own(with_).length);
+    // A right try after help, in every round, does not end it.
+    const c = learns("never-doubles", "first-explanation", { usesHelp: "when-wrong" });
+    expect(runPilotB(c).days.find((d) => d.taught)!.says.says).toBe("still_hard");
   });
   it("help before every answer: nothing of it is the child's own", () => {
     const r = runPilotB(child("right", { usesHelp: "always" }));
