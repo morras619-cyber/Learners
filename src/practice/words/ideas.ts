@@ -105,6 +105,22 @@ export const IDEA_KINDS = [
   "idea-system",
   "idea-useful-output",
   "idea-shore",
+  "idea-diet",
+  "idea-moon-spin",
+  "idea-moon-orbit",
+  "idea-moon-sun",
+  "idea-ecosystem",
+  "idea-less-power",
+  "idea-rock-kind",
+  "idea-any-stage",
+  "idea-element",
+  "idea-boiling",
+  "idea-same-tilt",
+  "idea-flower-job",
+  "idea-inherited",
+  "idea-mixture",
+  "idea-all-directions",
+  "idea-backbone",
 ] as const;
 export type IdeaKind = (typeof IDEA_KINDS)[number];
 
@@ -242,6 +258,22 @@ const GOALS: Record<IdeaKind, string[]> = {
   "idea-system": ["NS-G7-T3-02-04"],
   "idea-useful-output": ["NS-G7-T3-05-01"],
   "idea-shore": ["NS-G7-T4-02-12"],
+  "idea-diet": ["NST-G6-T1-03-01"],
+  "idea-moon-spin": ["NST-G6-T4-03-01"],
+  "idea-moon-orbit": ["NST-G6-T4-03-02"],
+  "idea-moon-sun": ["NST-G6-T4-03-03"],
+  "idea-ecosystem": ["NST-G6-T1-04-01"],
+  "idea-less-power": ["NST-G6-T3-04-08"],
+  "idea-rock-kind": ["NST-G5-T4-03-03"],
+  "idea-any-stage": ["NST-G5-T1-05-04"],
+  "idea-element": ["NS-G7-T2-01-01"],
+  "idea-boiling": ["NS-G7-T2-02-02"],
+  "idea-same-tilt": ["NS-G7-T4-01-06"],
+  "idea-flower-job": ["NS-G7-T1-03-01"],
+  "idea-inherited": ["NS-G7-T1-04-05"],
+  "idea-mixture": ["NS-G7-T2-03-01"],
+  "idea-all-directions": ["NS-G7-T4-01-01"],
+  "idea-backbone": ["NS-G7-T1-02-07"],
 };
 const IDEA_OF = new Map(IDEA_KINDS.flatMap((k) => GOALS[k].map((goal) => [goal, k] as const)));
 
@@ -501,6 +533,21 @@ export const NOT_THESE = new Set([
   "NS-G7-T4-02-08-Q2",
   "NS-G7-T4-02-09-Q1",
   "NS-G7-T4-02-11-Q5",
+  // The later science ideas: another task, or the lesson says the answer.
+  "NST-G6-T4-03-01-Q8",
+  "NST-G6-T4-03-02-Q7",
+  "NS-G7-T2-01-01-Q1",
+  "NS-G7-T2-02-02-Q1",
+  "NST-G6-T4-03-02-Q1",
+  "NST-G6-T4-03-02-Q8",
+  "NS-G7-T2-02-02-Q6",
+  "NS-G7-T2-02-02-Q7",
+  "NS-G7-T4-01-06-Q5",
+  "NS-G7-T4-01-01-Q3",
+  "NS-G7-T4-01-01-Q8",
+  "NS-G7-T1-02-07-Q2",
+  "NS-G7-T2-01-01-Q7",
+  "NS-G7-T1-03-01-Q3",
 ]);
 
 /** The other formats have their own lesson: decide about each answer with the question's clue. */
