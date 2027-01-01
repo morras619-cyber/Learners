@@ -11,7 +11,7 @@ import { resetDb, testDb } from "@/db/test-helpers";
 import { startPlannedStep, topicDiagnosis } from "@/diagnosis/report";
 import { resetConfigForTests } from "@/lib/config";
 import { DAY, checkupAnswers, driveSitting, makeFamily, skillRow } from "../__fixtures__/journeys";
-import { sittingView, startSitting, startSkillSitting } from "../sitting";
+import { sittingView, startExtraPractice, startSitting, startSkillSitting } from "../sitting";
 import { CLOSED_AT_REQUEST, closedReasonOf, startJourney } from "../store";
 import { failedOnSkill, targetHistory } from "./history";
 import { EXPLANATION_A, EXPLANATION_B } from "./strategies";
@@ -186,7 +186,7 @@ describe("another journey on the skill when a grown-up is asked", () => {
     600_000,
   );
 
-  it("one waiting for its memory check keeps only that check: it was already due, and teaches nothing", async () => {
+  it("one waiting for its memory check keeps only that check (and extra practice): it was already due, and teaches nothing", async () => {
     // How long the asking journey takes, so that the other one is waiting at that moment.
     const first = await begin("measure@example.test");
     const request = await until(
@@ -216,6 +216,23 @@ describe("another journey on the skill when a grown-up is asked", () => {
     expect(row.phase).toBe("waiting_for_later_check");
     expect(row.open).toBe(true);
     const due = Math.ceil((row.nextDueOn!.getTime() - START.getTime()) / DAY);
+
+    // Extra practice the child asks for while it waits: it opens, it is only questions, and it
+    // neither gives back a failed explanation nor moves the memory check.
+    const extra: string[] = [];
+    for (let d = day; d < due; d++) {
+      const s = await startExtraPractice(db, c.learner, c.skill.id, at(d, 3));
+      extra.push(s.ok ? "opened" : s.reason);
+      if (!s.ok) continue;
+      expect(await through(c, s.sessionId, d, wrongWith(MIX))).toEqual([]);
+      const plan = (await db.practiceSession.findUniqueOrThrow({ where: { id: s.sessionId } }))
+        .plan as unknown as { extra?: boolean; items: unknown[] };
+      expect(plan.extra).toBe(true);
+      expect(plan.items.length).toBeGreaterThan(0);
+    }
+    expect(extra).toContain("opened");
+    expect((await journeyRow(waiting)).nextDueOn).toEqual(row.nextDueOn);
+    expect(await asked(c.childId)).toBe(1);
 
     // Nothing before it is due but the check itself when it is, with no teaching in it.
     let checks = 0;
