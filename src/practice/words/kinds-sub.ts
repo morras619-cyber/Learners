@@ -234,7 +234,7 @@ const SKILLS: Record<SubKind, Named> = {
     "LS-G4-T4-01-04": "1 3 4 5",
   },
   "sub-food-job": {
-    "LS-G2-T1-01-01": "1 2 4 5 6 7 8",
+    "LS-G2-T1-01-01": "1 2v2 4 5 6 7 8",
     "LS-G3-T2-01-01": "1 2 3 4 5 6 7 8",
     "LS-G3-T2-01-02": "1 2 4 5 6 8",
   },
@@ -657,7 +657,7 @@ export const SUB_SIDES: Partial<Record<SubKind, Record<string, Named>>> = {
     },
   },
   "sub-food-job": {
-    "one food": { "LS-G2-T1-01-01": "1 2 4 5 6 8", "LS-G3-T2-01-01": "1 2 3 4 5 6 7 8" },
+    "one food": { "LS-G2-T1-01-01": "1 2v2 4 5 6 8", "LS-G3-T2-01-01": "1 2 3 4 5 6 7 8" },
     "a whole plate": { "LS-G2-T1-01-01": "7", "LS-G3-T2-01-02": "1 2 4 5 6 8" },
   },
 };
