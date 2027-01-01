@@ -31,8 +31,10 @@ import {
   submitDxHelp,
 } from "@/diagnosis/checkup";
 import { readyForTest } from "@/exams/ready";
+import { learnerOptions } from "@/curriculum/browse";
+import { homeMessagesFor } from "@/i18n/home";
 import { createEvent } from "@/lib/calendar";
-
+import { setClassTopic } from "@/lib/class-topics";
 import { resetConfigForTests } from "@/lib/config";
 import { giveAccountConsent } from "@/lib/consent";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
@@ -40,10 +42,18 @@ import { createChild, getChild } from "@/lib/learners";
 import { mobileProgress } from "@/lib/mobile-progress";
 import { studyPlanForParent } from "@/lib/study";
 import { checkupAnswers } from "@/learning/engine/__fixtures__/journeys";
-import { brainStudyNeed } from "@/practice/brain-states";
+import { brainStudyNeed, FOR_THE_CHILD } from "@/practice/brain-states";
 import { childProgress } from "@/practice/child-progress";
 import { seededRng } from "@/practice/numbers";
 import { scriptedAnswer, startPractice, submitAnswer } from "@/practice/session";
+import { asWorded } from "@/evidence/as-worded";
+import { evidenceOf } from "@/evidence/child";
+import { questionTraits } from "@/diagnosis/question-traits";
+import { packFor } from "./packs";
+import { referredJourney } from "./planner/__fixtures__/referred";
+import { plannerFacts } from "./planner/facts";
+import { homeInvitation } from "./planner/home";
+import { plan } from "./planner/plan";
 import { brainScope } from "./brain-scope";
 import { hardObjectives, helpFacts } from "./planner/difficulty";
 import { topicBrain } from "./topic-brain";
@@ -176,9 +186,9 @@ const brainOf = async (f: Family) => (await topicBrain(db, f.child, topicId, dra
 const progressOf = async (f: Family) =>
   (await childProgress(db, f.child, drafts)).subjects.flatMap((s) => s.items);
 const hardOf = async (f: Family) =>
-  (await helpFacts(db, f.child, { ...drafts, now: new Date() })).difficulties?.find(
-    (d) => d.topicId === topicId,
-  );
+  (
+    await helpFacts(db, f.child, { ...drafts, ...FOR_THE_CHILD, now: new Date() })
+  ).difficulties?.find((d) => d.topicId === topicId);
 async function testOn(f: Family) {
   const [eventId] = await createEvent(
     db,
@@ -212,7 +222,7 @@ async function everything(f: Family, eventId?: string) {
       language: "en",
       teachingEngine: true,
     }),
-    hard: await helpFacts(db, f.child, opts),
+    hard: await helpFacts(db, f.child, { ...opts, ...FOR_THE_CHILD }),
     need: await brainStudyNeed(db, f.child, [topicId], opts),
     plan: eventId ? await studyPlanForParent(db, f.parentId, f.child.id, opts) : null,
     ready: eventId ? await readyForTest(db, f.parentId, eventId, opts) : null,
@@ -281,7 +291,11 @@ describe("Pilot A: what a family sees", () => {
 
       // Help is about what was hard in practice AND what the check-ups found.
       expect(await hardOf(f)).toMatchObject({ persistent: true });
-      const hard = await hardObjectives(db, f.child, topicId, { ...drafts, now: new Date() });
+      const hard = await hardObjectives(db, f.child, topicId, {
+        ...drafts,
+        ...FOR_THE_CHILD,
+        now: new Date(),
+      });
       expect(covered.every((o) => hard.has(o))).toBe(true);
       expect([...hard].some(elsewhere)).toBe(true);
 
@@ -363,7 +377,7 @@ describe("only the child's own new work raises a level", () => {
     expect((await brainOf(f)).activity.questionsAnswered).toBe(0);
   });
 
-  it("a mix-up kept with an answer is not read: the reason is not known", async () => {
+  it("a mix-up kept with an answer is never named, only that the same mistake came back", async () => {
     const f = await family();
     const code = "ADDS_TOPS_AND_BOTTOMS";
     await checkupAnswers(db, f.child.id, SKILL, new Date(), {
@@ -374,12 +388,210 @@ describe("only the child's own new work raises a level", () => {
     });
     const b = await brainOf(f);
     expect(b.understanding.pattern).toBe("pattern");
-    expect(b.evidence.mixUps).toEqual([]);
+    expect(b.evidence.mixUps.map((m) => m.code)).toEqual(["NOT_NAMED_1"]);
     expect(JSON.stringify(b)).not.toContain(code);
+  });
+
+  it("a mistake that came back holds 'on my own' back, though it may not be named", async () => {
+    const f = await family();
+    const code = "READS_DECIMALS_AS_WHOLE_NUMBERS";
+    const mine = { learnerProfileId: f.child.id };
+    // Twenty answers over five days; the last one of two days was wrong: one typed, one tapped.
+    const skill = await checkupAnswers(db, f.child.id, SKILL, new Date(), {
+      answers: 20,
+      right: 20,
+      days: 5,
+    });
+    const items = await db.diagnosticItem.findMany({ where: { skillId: skill.id } });
+    const rows = await db.attempt.findMany({ where: mine, orderBy: { answeredAt: "asc" } });
+    for (const [i, tapped] of [
+      [15, false],
+      [19, true],
+    ] as const) {
+      const item = items.find((x) => questionTraits(x.generatorKey).multipleChoice === tapped)!;
+      await db.attempt.update({ where: { id: rows[i].id }, data: { diagnosticItemId: item.id } });
+    }
+    expect((await brainOf(f)).understanding.level).toBe("can_do_alone");
+    const wrong = async (misconceptionCode: string | null) => {
+      for (const i of [15, 19])
+        await db.attempt.update({
+          where: { id: rows[i].id },
+          data: { isCorrect: false, misconceptionCode },
+        });
+      return brainOf(f);
+    };
+    // The same two mistakes with nothing in common are slips: here the code makes the difference.
+    expect((await wrong(null)).understanding.level).toBe("can_do_alone");
+    const b = await wrong(code);
+    expect(b.understanding).toMatchObject({ level: "getting_it", pattern: "pattern" });
+    expect((await progressOf(f)).map((x) => x.state)).toEqual(["learning"]);
+    // No name leaves, in any part of it, nor after the pages have read the answers again.
+    const all = await topicBrain(db, f.child, topicId, drafts);
+    const again = asWorded(all!.skills[0], new Map(), { mark: new Set(), mixUp: new Set() });
+    for (const text of [JSON.stringify(all), JSON.stringify(again)])
+      expect(text).not.toContain(code);
+    expect(again.understanding.level).not.toBe("can_do_alone");
+    // A correction that takes another answer out reads the rest with the same care.
+    const less = asWorded(all!.skills[0], new Map(rows.map((r) => [r.id, "own"] as const)), {
+      mark: new Set([rows[0].id]),
+      mixUp: new Set(),
+    });
+    expect(less.understanding.level).toBe("getting_it");
+  });
+});
+
+describe("which answers count, and how often", () => {
+  const hard = { answers: 12, right: 0, days: 4 };
+
+  it("a corrected question, and one nobody can trace, say nothing", async () => {
+    for (const [done, data] of [
+      // Its answer was wrong in the bank (corrections.ts): the child did answer it. And an answer
+      // whose question is gone: nothing tells what was asked.
+      [12, { shown: { authoredKey: "LS-G1-T2-04-04-Q3" } }],
+      [0, { shown: { prompt: "?" }, diagnosticItemId: null, questionId: null }],
+    ] as const) {
+      const f = await family();
+      await checkupAnswers(db, f.child.id, SKILL, new Date(), hard);
+      expect((await brainOf(f)).understanding.pattern).toBe("pattern");
+      await db.attempt.updateMany({ where: { learnerProfileId: f.child.id }, data });
+      const b = await brainOf(f);
+      expect(b.activity.questionsAnswered).toBe(done);
+      expect(b.evidence.independent.answers).toBe(0);
+      expect(b.understanding).toMatchObject({ level: "not_enough_evidence", pattern: "none" });
+      expect((await progressOf(f)).map((x) => x.state)).not.toContain("learning");
+      expect(await hardOf(f)).toBeUndefined();
+    }
+  });
+
+  it("an answer that waits for a parent's mark changes nothing yet", async () => {
+    const f = await family();
+    await checkupAnswers(db, f.child.id, SKILL, new Date(), { answers: 20, right: 20, days: 5 });
+    await round(f, 3, all);
+    const before = [await brainOf(f), await progressOf(f), await hardOf(f)];
+    const question = await db.question.findFirstOrThrow({
+      where: { objectiveId: { in: covered } },
+      include: { objective: { include: { topic: true } } },
+    });
+    const written = await db.practiceTest.create({
+      data: {
+        learnerProfileId: f.child.id,
+        subjectId: question.objective.topic.subjectId,
+        minutes: 30,
+        plan: {},
+        questionCount: 8,
+        waitingCount: 8,
+        completedAt: at(0),
+        answers: {
+          create: [0, 1, 2, 3, 4, 5, 6, 7].map((questionIndex) => ({
+            questionIndex,
+            topicId,
+            questionId: question.id,
+            shown: { prompt: `Written ${questionIndex}` },
+            answerGiven: "",
+            isCorrect: false,
+            markedBy: "waiting" as const,
+          })),
+        },
+      },
+    });
+    const now = [await brainOf(f), await progressOf(f), await hardOf(f)];
+    const still = (x: unknown) => JSON.stringify(x, (k, v) => (k === "now" ? 0 : (v as unknown)));
+    expect(still(now)).toBe(still(before));
+    const marks = async () =>
+      (await evidenceOf(db, f.child.id)).flatMap((a) => (a.kind === "test" ? [a.correct] : []));
+    expect(new Set(await marks())).toEqual(new Set([null]));
+    // Once marked they are evidence of their own kind; the wait was what held them back.
+    await db.practiceTestAnswer.updateMany({
+      where: { practiceTestId: written.id },
+      data: { marksAwarded: 0, markedBy: "parent" },
+    });
+    expect(await marks()).toEqual(Array(8).fill(false));
+  });
+
+  it("one answer is counted once, also when it is sent twice or read twice", async () => {
+    const f = await family();
+    const r = await startCheckup(db, f.child, topicId, {
+      ...drafts,
+      now: at(1),
+      rng: seededRng(1),
+    });
+    if (!r.ok) throw new Error(r.reason);
+    const input = {
+      sessionId: r.sessionId,
+      index: 0,
+      answer: await scriptedDxAnswer(db, r.sessionId, 0, "wrong"),
+    };
+    const send = () => submitDx(db, f.child.id, input, { ...drafts, now: at(1, 1) });
+    expect((await send()).ok).toBe(true);
+    expect((await send()).ok).toBe(false);
+    const { skills } = (await topicBrain(db, f.child, topicId, drafts))!;
+    const asked = await db.attempt.findMany({ where: { learnerProfileId: f.child.id } });
+    expect(asked).toHaveLength(1);
+    const mine = asked[0].skillId === skillId ? 1 : 0;
+    expect(skills[0].activity.questionsAnswered).toBe(mine);
+    // In My Progress and in the help offered it is a check-up answer, and never a practice one too.
+    const brain = await brainOf(f);
+    expect(brain.evidence.independent.answers + brain.evidence.supported.answers).toBe(mine);
+    const g = await family();
+    await checkupAnswers(db, g.child.id, SKILL, new Date(), hard);
+    expect((await brainOf(g)).evidence.independent.answers).toBe(12);
+    expect((await progressOf(g)).map((x) => x.id)).toEqual([skillId]);
+  });
+
+  it("hard first, then good work beside it: both are kept, and only enough of it settles it", async () => {
+    const f = await family();
+    const add = (ago: number, answers: number, days: number, right: number) =>
+      checkupAnswers(db, f.child.id, SKILL, at(ago), { answers, right, days });
+    await add(20, 12, 4, 0);
+    const first = await brainOf(f);
+    expect(first.understanding.pattern).toBe("pattern");
+    // One good day: the difficulty stays, and the good answers stand beside it.
+    await add(8, 3, 1, 3);
+    const beside = await brainOf(f);
+    expect(beside.activity.questionsAnswered).toBe(15);
+    expect(beside.evidence.independent.answers).toBe(15);
+    expect(beside.understanding.pattern).toBe("pattern");
+    expect((await progressOf(f)).map((x) => x.state)).toEqual(["learning"]);
+    // Enough good days since: it is settled by that, with every old answer still there.
+    await add(1, 20, 5, 20);
+    const later = await brainOf(f);
+    expect(later.evidence.independent.answers).toBe(35);
+    expect(later.understanding.level).toBe("can_do_alone");
+    expect((await progressOf(f)).map((x) => x.state)).toEqual(["alone"]);
   });
 });
 
 describe("the switch and the areas around it", () => {
+  it("a topic that rests stays at rest, with all its history", async () => {
+    // Fractions: nothing at all changes with the switch.
+    const f = await family();
+    const held = await referredJourney(db, f.child.id, new Date());
+    await checkupAnswers(db, f.child.id, "FR6-ADDSUB", at(20), { answers: 12, right: 0, days: 4 });
+    const { off, on } = await onAndOff(f);
+    expect(on).toEqual(off);
+    const offers = async (x: Family, topic: string) => {
+      const facts = await plannerFacts(db, x.parentId, x.child.id, { ...drafts, ...FOR_THE_CHILD });
+      const p = plan(facts, "home");
+      const holds = facts.brain.filter((b) => b.advice === "hold" && b.topicId === topic).length;
+      const steps = [...(p.primary ? [p.primary] : []), ...p.alternatives];
+      return { holds, steps: steps.filter((c) => c.topicId === topic && c.purpose === "teach") };
+    };
+    expect(await offers(f, held.topicId)).toMatchObject({ holds: 1, steps: [] });
+
+    // Decimals itself: a grown-up was asked to help with this skill, and it was hard before that.
+    const g = await family();
+    const pack = packFor(SKILL)!;
+    await referredJourney(db, g.child.id, new Date(), { skill: SKILL, pack });
+    await checkupAnswers(db, g.child.id, SKILL, at(20), { answers: 12, right: 0, days: 4 });
+    await round(g, 2, () => false);
+    // My Progress keeps saying what is known, and the rest is not lifted by the pilot.
+    expect((await progressOf(g)).find((x) => x.id === skillId)?.state).toBe("learning");
+    expect((await offers(g, topicId)).holds).toBeGreaterThan(0);
+    const rested = (await offers(g, topicId)).steps;
+    pilot(false);
+    expect(rested).toEqual((await offers(g, topicId)).steps);
+  });
+
   it("one bad round and hard check-ups: the switch only adds the difficulty", async () => {
     const f = await family();
     await round(f, 2, () => false);
@@ -389,6 +601,24 @@ describe("the switch and the areas around it", () => {
     expect(before).toMatchObject({ persistent: false });
     pilot(true);
     expect(await hardOf(f)).toMatchObject({ persistent: true });
+  });
+
+  it("the child's own next step goes to help with it, before the class topic", async () => {
+    const f = await family();
+    const { device } = await createFamilyDevice(db, f.parentId);
+    const other = await db.topic.findFirstOrThrow({
+      where: { code: "G6-T1-01", subject: { code: "MATH" } },
+    });
+    await setClassTopic(db, f.child.id, other.id, learnerOptions(f.child, true));
+    await round(f, 3, () => false);
+    await checkupAnswers(db, f.child.id, SKILL, at(1), { answers: 12, right: 0, days: 4 });
+    const next = async () =>
+      (await homeInvitation(db, device.id, f.child, homeMessagesFor("en"), drafts)).activity
+        ?.topicId;
+    pilot(false);
+    const before = await next();
+    pilot(true);
+    expect([before === topicId, (await next()) === topicId]).toEqual([false, true]);
   });
 
   it("known alone in check-ups and never practised: not strong, not ready, not nearly", async () => {
@@ -454,10 +684,11 @@ describe("the switch and the areas around it", () => {
     await checkupAnswers(db, f.child.id, SKILL, new Date(), { answers: 12, right: 0, days: 4 });
     const { off, on } = (await onAndOff(f)) as Record<
       "on" | "off",
-      { child: unknown; parent: { subjects: unknown } }
+      { child: unknown; parent: unknown; need: unknown }
     >;
     expect(on.child).not.toEqual(off.child);
-    expect(on.parent.subjects).toEqual(off.parent.subjects);
+    expect(on.parent).toEqual(off.parent);
+    expect(on.need).toEqual(off.need);
   });
 
   it("only draft content: without drafts the Brain has nothing to speak about", async () => {

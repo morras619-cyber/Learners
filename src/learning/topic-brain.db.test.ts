@@ -22,7 +22,7 @@ import { giveAccountConsent } from "@/lib/consent";
 import { createChild, getChild } from "@/lib/learners";
 import { studyPlanForParent } from "@/lib/study";
 import { childProgress, learningProgress } from "@/practice/child-progress";
-import { brainsOf, brainStudyNeed } from "@/practice/brain-states";
+import { brainsOf, brainStudyNeed, FOR_THE_CHILD } from "@/practice/brain-states";
 import type { BrainArea } from "./brain-areas";
 import { brainScope } from "./brain-scope";
 import { topicBrain } from "./topic-brain";
@@ -234,8 +234,8 @@ describe("the register decides", () => {
     expect(b.scope).toMatchObject({ coverage: "named_objectives", mixUps: false });
     expect(b.scope.objectives.get(SKILL)).toEqual(covered);
     expect(b.skills.map((s) => [s.code, s.understanding.pattern])).toEqual([[SKILL, "pattern"]]);
-    // A code was stored, and nobody has said a mix-up may be named here: the reason is not known.
-    expect(b.skills[0].evidence.mixUps).toEqual([]);
+    // A code was stored, and nobody has said a mix-up may be named here: no name leaves.
+    expect(JSON.stringify(b)).not.toContain("MADE_UP_REASON");
     expect(await seen(child)).toEqual([["Made-up words", "learning"]]);
   });
 
@@ -265,7 +265,7 @@ describe("the register decides", () => {
       register({ ...area, ...change } as BrainArea);
       expect(await reason()).toBe(why);
       expect(await topicBrain(db, child, topicId, opts)).toBeNull();
-      expect((await brainsOf(db, child, { ...opts, parts: true })).size).toBe(0);
+      expect((await brainsOf(db, child, { ...opts, ...FOR_THE_CHILD })).size).toBe(0);
       expect(await seen(child)).toEqual([]);
     }
     register(area);
@@ -316,20 +316,20 @@ describe("a Brain that covers only a part of the topic (P4)", () => {
     expect(await test(f)).toMatchObject({ evidence: "new", lastPractised: null });
   });
 
-  it("hard there, well practised otherwise: the plan hears of it, and keeps practice's own day", async () => {
+  it("hard there, well practised otherwise: the child's page hears of it, the plan does not", async () => {
     const f = await family();
     await practise(f.child.id, [6, 4], true, true);
     await checkups(f.child.id, [5, 3, 1], false);
-    expect(await test(f)).toMatchObject({
-      evidence: "difficult",
-      brain: true,
-      lastPractised: "2027-02-25",
-    });
+    // The plan is the parent's too, and it is the child's day: practice alone decides it (P5).
+    const on = await test(f);
+    expect(on).toMatchObject({ evidence: "strong", lastPractised: "2027-02-25" });
     // "On my own" is not said of the whole topic while a skill in it is still being learned.
     const states = await seen(f.child);
     expect(states.map(([, s]) => s)).toEqual(["learning", "learning"]);
     pilot(false);
     expect((await seen(f.child)).map(([, s]) => s)).toEqual(["alone"]);
+    const off = (await studyPlanForParent(db, f.parentId, f.child.id, opts)).tests[0].topics[0];
+    expect(on).toEqual(off);
   });
 
   it("the same area as a whole topic behaves as fractions do", async () => {

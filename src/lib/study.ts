@@ -227,8 +227,7 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
   const progress = await progressForReady(db, learner.id, allIds);
   const brainSays = new Map<string, Known>();
   // LE5.09: where the Brain knows the topic (Grade 6 fractions), it says how much time the topic
-  // needs, so the plan and My Progress never disagree. Other topics stay as they are. Where it covers
-  // only some objectives it can only add a difficulty (brainStudyNeed): practice keeps its own date.
+  // needs, so the plan and My Progress never disagree. Other topics stay as they are.
   const brainKnows = new Set<string>();
   const waited = new Set<string>();
   if (getConfig().intelligentHome) {
@@ -236,10 +235,9 @@ export async function planFor(db: Db, learner: Learner, opts: PlanOpts & { forPa
     for (const [topicId, n] of need) {
       brainKnows.add(topicId);
       if (n.waited) waited.add(topicId);
-      const practised = n.partly && evidenceIn(progress, topicId, [])?.lastPractised;
       brainSays.set(topicId, {
         evidence: n.evidence,
-        lastPractised: practised || (n.lastPractised ? todayInSA(n.lastPractised) : null),
+        lastPractised: n.lastPractised ? todayInSA(n.lastPractised) : null,
       });
     }
   }

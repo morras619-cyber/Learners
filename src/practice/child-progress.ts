@@ -31,7 +31,13 @@ import {
 } from "@/evidence/child";
 import type { OwnProgress } from "@/exams/own-work";
 import type { FractionsSkillBrain } from "@/learning/fractions-brain";
-import { brainsOf, needsTeaching, skillState, type ProgressState } from "./brain-states";
+import {
+  brainsOf,
+  FOR_THE_CHILD,
+  needsTeaching,
+  skillState,
+  type ProgressState,
+} from "./brain-states";
 import { WEAK } from "./mastery";
 import { practiceQuestionWhere } from "./session";
 import {
@@ -97,7 +103,7 @@ const ORDER: ProgressState[] = ["alone", "learning", "unknown"];
 
 /** What the child's own page may have: subjects with something to say, and no reasons. */
 export async function childProgress(db: Db, child: Child, opts: { allowDraftContent: boolean }) {
-  const { subjects, showsDraft } = await learningProgress(db, child, { ...opts, parts: true });
+  const { subjects, showsDraft } = await learningProgress(db, child, { ...opts, ...FOR_THE_CHILD });
   return {
     subjects: subjects
       .filter((s) => s.items.length > 0)
@@ -119,7 +125,7 @@ export async function learningProgress(
     allowDraftContent: boolean;
     evidence?: readonly EvidenceAnswer[];
     now?: Date;
-    /** Also the skills of a topic the Brain covers only in part (brainsOf). */
+    /** Also the skills of a topic the Brain covers only in part (brain-states.ts FOR_THE_CHILD). */
     parts?: boolean;
   },
 ) {

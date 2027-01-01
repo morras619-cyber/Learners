@@ -53,7 +53,8 @@ import { helpWayOf } from "./own-work";
 import { challengeRests } from "./practice-rests";
 
 type Child = Awaited<ReturnType<typeof getChild>>;
-type Opts = { allowDraftContent: boolean; now: Date };
+/** `parts`: asked for the child (brain-states.ts FOR_THE_CHILD). */
+type Opts = { allowDraftContent: boolean; now: Date; parts?: boolean };
 type Round = Awaited<ReturnType<typeof topicRounds>>[number];
 type HardTopic = { persistent: boolean; objectives: Set<string>; last: number };
 
@@ -61,7 +62,7 @@ type HardTopic = { persistent: boolean; objectives: Set<string>; last: number };
 async function hardTopics(
   db: Db,
   child: Child,
-  { now, allowDraftContent }: Opts,
+  { now, allowDraftContent, parts }: Opts,
   evidence: readonly EvidenceAnswer[],
   helped: readonly Round[],
 ) {
@@ -160,9 +161,7 @@ async function hardTopics(
   const unusable = unusableIn(evidence);
   if (out.size > 0) {
     const taught = await taughtSkills(db, child.id, [...out.keys()], allowDraftContent, now);
-    const brains = await brainsOf(db, child, { allowDraftContent, now, parts: true }, [
-      ...out.keys(),
-    ]);
+    const brains = await brainsOf(db, child, { allowDraftContent, now, parts }, [...out.keys()]);
     for (const [topicId, brain] of brains) {
       // Where the Brain covers only some objectives it can add a difficulty on those, and nothing it
       // says ends what practice showed on the topic.

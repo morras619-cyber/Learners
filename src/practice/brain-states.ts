@@ -34,8 +34,8 @@ type Child = Parameters<typeof learnerOptions>[0] & { id: string; language: stri
  * cautious flag the parent's page calls "still needs teaching"; "strong" only when EVERY skill of
  * the topic is "on my own". A skill that teaching sittings showed alone counts as it does on that
  * page (question 580). A topic with nothing done on it is not in the map: the plan then
- * reads it as it reads every other topic. Where the Brain covers only some objectives of a topic it
- * can say "difficult" and nothing else: the plan then reads the rest as it always did (`partly`).
+ * reads it as it reads every other topic. A topic the Brain covers only in part is not in it either:
+ * the parent sees this plan, and it is the child's day too, so both stay as practice says.
  */
 export async function brainStudyNeed(
   db: Db,
@@ -50,12 +50,10 @@ export async function brainStudyNeed(
       lastPractised: Date | null;
       /** Found hard before; not called so now, only because a later check is waited for. */
       waited: boolean;
-      /** Only some objectives are covered: this adds a difficulty to what practice says. */
-      partly: boolean;
     }
   >();
   if (topicIds.length === 0) return out;
-  const brains = await brainsOf(db, child, { ...opts, parts: true }, topicIds);
+  const brains = await brainsOf(db, child, { ...opts, parts: false }, topicIds);
   if (brains.size === 0) return out;
   const taught = await taughtSkills(
     db,
@@ -74,10 +72,7 @@ export async function brainStudyNeed(
       .flatMap((s) => (s.activity.lastActive ? [s.activity.lastActive.getTime()] : []))
       .sort((a, b) => b - a)[0];
     const hard = brain.skills.flatMap((s, i) => (needsTeaching(s, states[i]) ? [waits[i]] : []));
-    const partly = brain.scope.coverage !== "whole_topic";
-    if (partly && !hard.some((w) => !w)) continue;
     out.set(topicId, {
-      partly,
       waited: hard.length > 0 && hard.every((w) => w),
       evidence: hard.some((w) => !w)
         ? "difficult"
@@ -95,9 +90,17 @@ export const needsTeaching = (s: Pick<SkillBrain, "understanding">, state: Progr
   state === "learning" && s.understanding.pattern === "pattern";
 
 /**
+ * Who asks (P5). Only the child's own screens also hear of a topic the Brain covers in part: My
+ * Progress, and the help the child's next step offers. They say so with this. Everything else,
+ * everything a parent can see first of all, leaves it out and gets whole topics only.
+ */
+export const FOR_THE_CHILD = { parts: true } as const;
+
+/**
  * The Learning Brain where it is connected (src/learning/brain-areas.ts), by topic. Whole topics
- * only, unless the caller asks for `parts` too: it then keeps to what a Brain that covers only some
- * objectives may do (`scope.coverage`): add a skill or a difficulty, and never take anything away.
+ * only, unless it is asked for the child (FOR_THE_CHILD): the caller then keeps to what a Brain
+ * that covers only some objectives may do (`scope.coverage`): add a skill or a difficulty, and never
+ * take anything away.
  */
 export async function brainsOf(
   db: Db,

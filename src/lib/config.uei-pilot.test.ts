@@ -1,4 +1,7 @@
-/** UEI_PILOT (UEI2, issue #6, FD-0124): off by default everywhere, and refused in production. */
+/**
+ * UEI_PILOT (UEI2, issue #6, FD-0124): off by default everywhere, and only with made-up
+ * children: refused in production, and with a database that is not on this machine.
+ */
 import { describe, expect, it } from "vitest";
 import { ConfigError, parseConfig } from "./config";
 
@@ -22,11 +25,25 @@ describe("parseConfig: UEI_PILOT", () => {
       if (env !== prod)
         expect(parseConfig({ ...env, INTELLIGENT_HOME: "true" }).ueiPilot).toBe(false);
     }
-    expect(parseConfig({ ...dev, UEI_PILOT: "true" }).ueiPilot).toBe(true);
   });
 
-  it("production refuses to start with it", () => {
-    expect(() => parseConfig({ ...prod, UEI_PILOT: "true" })).toThrow(ConfigError);
-    expect(() => parseConfig({ ...prod, UEI_PILOT: "true" })).toThrow(/UEI_PILOT/);
+  const hosted = "postgresql://u:p@db.example.com:5432/db";
+  it.each([
+    ["local", dev, true],
+    ["test", test, true],
+    ["preview with a database on this machine", preview, true],
+    ["preview with a hosted database", { ...preview, DATABASE_URL: hosted }, false],
+    ["local with a hosted database", { ...dev, DATABASE_URL: hosted }, false],
+    ["production", prod, false],
+    ["production with a hosted database", { ...prod, DATABASE_URL: hosted }, false],
+  ] as const)("switched on: %s", (_, env, starts) => {
+    const on = () => parseConfig({ ...env, UEI_PILOT: "true" });
+    if (starts) expect(on().ueiPilot).toBe(true);
+    else {
+      expect(on).toThrow(ConfigError);
+      expect(on).toThrow(/UEI_PILOT/);
+      // The same place starts without it.
+      expect(parseConfig({ ...env }).ueiPilot).toBe(false);
+    }
   });
 });

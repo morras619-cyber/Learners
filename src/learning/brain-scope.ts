@@ -10,14 +10,12 @@ import { BRAIN_AREAS, type BrainArea } from "./brain-areas";
 
 export type SupportedScope = {
   state: "supported";
-  topicCode: string;
   coverage: BrainArea["coverage"];
   /** The skills covered; null for a whole topic: every skill it has. */
   skills: readonly string[] | null;
   /** The objectives each skill covers, by skill code, from the stored links. */
   objectives: ReadonlyMap<string, readonly string[]>;
   mixUps: boolean;
-  needsSwitch: boolean;
 };
 export type BrainScope =
   | SupportedScope
@@ -57,11 +55,9 @@ export async function brainScope(
   if (covered.length === 0) return { state: "unsupported", reason: "no_skill" };
   return {
     state: "supported",
-    topicCode: area.topicCode,
     coverage: area.coverage,
     skills,
     objectives: new Map(covered.map((s) => [s.code, s.objectives.map((o) => o.objectiveId)])),
     mixUps: area.mixUps,
-    needsSwitch: area.needsSwitch,
   };
 }

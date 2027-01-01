@@ -156,8 +156,10 @@ export type AppConfig = {
   /**
    * UEI2 (issue #6, FD-0124): the areas of the Brain's register that are still a pilot
    * (src/learning/brain-areas.ts), now Grade 6 comparing decimals. OFF by default in every
-   * environment, and production refuses to start with it. Made-up children only. Off, every page,
-   * plan and recommendation is exactly as without the pilot. The parent progress pages have none of them.
+   * environment. Made-up children only: the app refuses to start with it in production, or with a
+   * database that is not on this machine. Off, everything is exactly as without the pilot. On, only
+   * the child's own progress and next step know of it: every page, plan and message for a parent,
+   * and the study plan they share with the child, stays as with it off.
    */
   ueiPilot: boolean;
   /**
@@ -383,10 +385,11 @@ export function parseConfig(env: Env): AppConfig {
         "off: it already has both steps.",
     );
   }
-  if (isProduction && e.UEI_PILOT) {
+  if (e.UEI_PILOT && (isProduction || !localDb(e.DATABASE_URL))) {
     problems.push(
-      "UEI_PILOT is true in production. The Brain's pilot areas are for made-up children only " +
-        "until they are independently reviewed and the founder approves them (issue #6, FD-0124).",
+      "UEI_PILOT is true in production or with a hosted database. The Brain's pilot areas are for " +
+        "made-up children only, in a database on this machine, until they are independently " +
+        "reviewed and the founder approves them (issue #6, FD-0124).",
     );
   }
   if (e.B51_SLICE1 && e.RETEACH_V44) {

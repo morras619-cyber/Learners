@@ -362,11 +362,24 @@ export type FractionsBrain = {
   skills: FractionsSkillBrain[];
 };
 
-/** Where no mix-up may be named, the answers keep their marks and say nothing of why. */
-const withoutMixUps = (h: SkillHistory): SkillHistory => ({
-  ...h,
-  answers: h.answers.map((a) => ({ ...a, misconception: null, couldShow: [] })),
-});
+/**
+ * Where no mix-up may be named, each code becomes "NOT_NAMED_1" and so on, before the Brain reads the
+ * answers. So it still sees that the same mistake came back (that holds "can do it alone" back, here
+ * and wherever the answers are read again), and no name can leave in any part of what it concludes.
+ */
+function withoutNames(h: SkillHistory): SkillHistory {
+  const codes = new Map<string, string>();
+  const hide = (code: string) => {
+    if (!codes.has(code)) codes.set(code, `NOT_NAMED_${codes.size + 1}`);
+    return codes.get(code)!;
+  };
+  const answers = h.answers.map((a) => ({
+    ...a,
+    misconception: a.misconception && hide(a.misconception),
+    couldShow: a.couldShow.map(hide),
+  }));
+  return { ...h, answers };
+}
 
 /** Everything the Brain concludes about one child's work on a topic, per target skill. */
 export async function fractionsBrain(
@@ -405,7 +418,7 @@ export async function fractionsBrain(
     showsDraft: content.showsDraft,
     skills: skills.map((s) => {
       const { history: read, childEnded, did, familiar: familiarOwn } = skillHistory(loaded, s.id);
-      const history = scope?.mixUps === false ? withoutMixUps(read) : read;
+      const history = scope?.mixUps === false ? withoutNames(read) : read;
       const brain = understandSkill(history, familiarOwn, now);
       return {
         skillId: s.id,

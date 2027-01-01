@@ -8,6 +8,7 @@ import { DAY, skillRow } from "@/learning/engine/__fixtures__/journeys";
 import { drive } from "@/learning/engine/replay";
 import { positionOf } from "@/learning/engine/store";
 import type { EngineEvent, EngineRequest } from "@/learning/engine/types";
+import type { SubjectPack } from "@/learning/engine/pack";
 import { grade6Fractions } from "@/learning/packs/grade6-fractions";
 
 const MIX_UP = "ADDS_TOPS_AND_BOTTOMS";
@@ -37,20 +38,30 @@ function respond() {
   };
 }
 
-/** The topic the Brain now holds, for a request made the day before `now`. */
-export async function referredJourney(db: Db, learnerId: string, now: Date) {
-  const skill = await skillRow(db, REFERRED_SKILL);
-  const events = drive(MIX_UP, grade6Fractions.rules, respond()).events;
+/**
+ * The topic the Brain now holds, for a request made the day before `now`. `gap`: teaching on a gap
+ * without a mix-up, in another pack.
+ */
+export async function referredJourney(
+  db: Db,
+  learnerId: string,
+  now: Date,
+  gap?: { skill: string; pack: SubjectPack },
+) {
+  const skill = await skillRow(db, gap?.skill ?? REFERRED_SKILL);
+  const pack = gap?.pack ?? grade6Fractions;
+  const mixUp = gap ? null : MIX_UP;
+  const events = drive(mixUp, pack.rules, respond()).events;
   const lastDay = Math.max(...events.flatMap((e) => (e.type === "visit" ? [e.day] : [])));
   const row = await db.skillJourney.create({
     data: {
       learnerProfileId: learnerId,
       skillId: skill.id,
-      packKey: grade6Fractions.key,
-      rulesVersion: grade6Fractions.rules.version,
-      poolVersion: grade6Fractions.poolVersion,
-      basis: "misconception",
-      mixUp: MIX_UP,
+      packKey: pack.key,
+      rulesVersion: pack.rules.version,
+      poolVersion: pack.poolVersion,
+      basis: gap ? "skill_gap" : "misconception",
+      mixUp,
       episode: 1,
       startedOn: new Date(now.getTime() - (lastDay + 1) * DAY),
       open: null,
