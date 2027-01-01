@@ -92,9 +92,7 @@ describe("with the questions in the bank", () => {
     for (const kind of ENG_KINDS) expect(kinds.has(kind), kind).toBe(true);
     const used = new Set(mine.flatMap(({ q }) => lessonsFor(q).map((l) => l.prompt)));
     expect(lessons.filter((l) => !used.has(l.prompt)).map((l) => l.prompt)).toEqual([]);
-    // Only "money" and "hours" keep to one way: nobody pours them.
-    for (const l of lessons.filter((x) => x.kind !== "count-noun"))
-      expect(l.another, l.prompt).toBeTruthy();
+    for (const l of lessons) expect(l.another, l.prompt).toBeTruthy();
   });
 
   it("gives nearly every question it knows a lesson", () => {
@@ -156,7 +154,8 @@ describe("with the questions in the bank", () => {
       if (!letters || !wrong.some((o) => o.includes(letters))) continue;
       seen++;
       for (const way of again(q)) {
-        expect(way, q.id).toMatch(/same sound/i);
+        expect(way, q.id).toMatch(/same mouth/i);
+        expect(way, q.id).not.toMatch(/heaps/i);
         expect(way, q.id).not.toMatch(/do you need those|look for the team/i);
       }
     }
@@ -193,6 +192,44 @@ describe("with the questions in the bank", () => {
     }
   });
 
+  it("teaches whose only where a thing or a person follows the gap", () => {
+    for (const [n, ask] of [
+      ["1-T4-02-38-Q1", "small-mine"],
+      ["1-T2-02-44-Q6", "small-point"],
+      ["2-T4-02-29-Q5", "small-point"],
+      ["3-T3-02-34-Q3", "small-point"],
+      // So, too and very make the next word stronger.
+      ["1-T1-02-38-Q5", "small-much"],
+      ["1-T4-02-40-Q6", "small-much"],
+      ["2-T2-02-49-Q5", "small-much"],
+      ["1-T2-02-41-Q3", "small-much"],
+    ]) {
+      const q = byId(`ENGFAL-G${n}`);
+      expect(askedSide(q), n).toBe(ask);
+      expect(lessonsFor(q).length, n).toBe(1);
+      expect(lessonsFor(q)[0].another, n).toBeTruthy();
+    }
+    for (const n of ["1-T1-02-33-Q6", "1-T4-02-38-Q7", "3-T4-05-01-Q7"])
+      expect(engAsk(byId(`ENGFAL-G${n}`))?.ask, n).toBe("small-whose");
+  });
+
+  it("asks for two short sentences only where there are two", () => {
+    for (const { q, found } of mine.filter((x) => /^small-(join|link)$/.test(x.found.ask))) {
+      const whole = /but|because|then/i.test(q.right[0]);
+      expect(text(q.id).includes("two short sentences"), `${q.id} ${found.ask}`).toBe(whole);
+      expect(lessonsFor(q).length, q.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("does not take a word without s for one, and says what a group without me is", () => {
+    expect(text("ENGFAL-G3-T2-07-08-Q3")).toMatch(/people: more than one/);
+    expect(text("ENGFAL-G3-T2-07-08-Q3")).not.toMatch(/no s at the end/);
+    for (const { q } of mine.filter(
+      (x) => x.found.ask === "others" && /^they$/i.test(x.q.right[0]),
+    ))
+      expect(text(q.id), q.id).toMatch(/I am not in the group: they/);
+  });
+
   it("builds a word from parts that are not a word with another sound", () => {
     const team = lessons.filter((l) => l.kind === "blend").map((l) => JSON.stringify(l.another));
     for (const way of team) expect(way).not.toMatch(/I have she|\bshe\b/i);
@@ -203,7 +240,7 @@ describe("with the questions in the bank", () => {
       const found = lessonsFor(byId(id));
       expect(found.length, id).toBeGreaterThan(0);
       for (const l of found) {
-        expect(l.another, id).toBeUndefined();
+        expect(l.another, id).toBeTruthy();
         expect(textOf(l), id).not.toMatch(/one by one|pour/i);
       }
     }
@@ -241,6 +278,10 @@ describe("askedSide", () => {
     ["ENGFAL-G1-T2-04-08-Q7", "start-one"],
     ["ENGHL-G1-T3-02-04-Q8", "start-pair"],
     ["ENGFAL-G1-T3-04-06-Q5", null],
+    ["ENGFAL-G1-T4-02-42-Q3", "small-whose"],
+    ["ENGHL-G1-T1-03-13-Q5", "small-be"],
+    ["ENGFAL-G1-T2-02-46-Q6", "small-helper"],
+    ["ENGFAL-G1-T1-02-35-Q5", "small-join"],
     ["ENGFAL-G2-T2-05-05-Q1", "add"],
     ["ENGHL-G2-T3-04-07-Q1", "later"],
     ["ENGHL-G1-T3-04-05-Q4", "past"],

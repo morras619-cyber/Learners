@@ -1588,30 +1588,29 @@ const selfWord = (e: {
 }): WordLesson => ({
   kind: "self-word",
   band: "4-7",
-  prompt: `${e.who} saw ___ in the mirror.`,
+  prompt: `${e.who} made ___ a sandwich.`,
   when: (q) => e.not(q.right[0].toLowerCase()),
   steps: [
-    tell("Ask two things: who does it, and who does it happen to?", `[${e.who}] saw ...`),
-    keep(`${e.who} saw ___ in the mirror.`, `Nobody else was in the room. Who was in the mirror?`, [
-      card(
-        e.who,
-        true,
-        `${e.who} looked, and ${e.who} was in the mirror. The same person both times.`,
-      ),
+    tell(
+      "Ask two things: who does it, and who does it happen to?",
+      `[${e.who}] made ... a sandwich`,
+    ),
+    keep(`${e.who} made ___ a sandwich.`, `Nobody else was at home. Who got the sandwich?`, [
+      card(e.who, true, `${e.who} made it, and ${e.who} got it. The same person both times.`),
       card("a friend", false, "Nobody else was there. So it cannot be a friend."),
     ]),
     tryOut(
       "Try each word. Which one points back to the same person?",
       [
-        card(e.self, true, `It points back to ${e.who}. The same person looked and was seen.`),
+        card(e.self, true, `It points back to ${e.who}. The same person made it and got it.`),
         card(
           e.him,
           false,
-          `Then ${e.he} saw somebody else. '${e.him[0].toUpperCase()}${e.him.slice(1)}' points to another person.`,
+          `Then somebody else got the sandwich. '${e.him[0].toUpperCase()}${e.him.slice(1)}' points to another person.`,
         ),
         card(e.wrong, false, e.wrongWhy),
       ],
-      `${e.who} saw ___ in the mirror.`,
+      `${e.who} made ___ a sandwich.`,
     ),
     tell(
       "The same person twice? Use the word with 'self' or 'selves'.",

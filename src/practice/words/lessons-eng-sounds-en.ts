@@ -359,12 +359,16 @@ const teams: WordLesson[] = [
       tell("Now you. Say each word slowly. Listen for the sound, not only the letters."),
     ],
     [
-      tell("Another way: make two heaps. Same sound as out, or not?", "out: ...", "not: ..."),
-      tryOut("Say out, soup. Out, shout. Which word goes with out?", [
-        card("soup", false, "Soup goes on the other heap. It does not sound like out."),
-        card("shout", true, "It even rhymes with out. The same heap."),
+      tell(
+        "Another way: feel your mouth. Say out. Say soup.",
+        "out: starts wide, then closes",
+        "soup: small and round",
+      ),
+      tryOut("Say each word slowly. Where does your mouth do the same as for out?", [
+        card("soup", false, "My lips stay small and round. That is not the mouth of out."),
+        card("shout", true, "It starts wide and then closes, just as for out."),
       ]),
-      tell("Now you. Say the word from your question, then each word. Same sound or not?"),
+      tell("Now you. Only words with your letters: same mouth as in your question? As long?"),
     ],
   ),
   young(
@@ -622,7 +626,7 @@ const magicE: WordLesson[] = [
       tell("Another way: cover the e at the end. What do you read then?", "hide", "hid"),
       tryOut("Hide became hid. What did the e do?", [
         card(
-          "it made the i say its name",
+          "it lets the i say its name",
           true,
           "Hid is short. With e it is hide: i says its name.",
         ),

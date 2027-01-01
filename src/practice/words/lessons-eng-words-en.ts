@@ -97,7 +97,7 @@ const gaps: WordLesson[] = [
   ),
   young(
     "gap-read",
-    "small-join",
+    "small-link",
     KITTEN,
     [
       tell("A small word can hold two parts together.", "My kitten plays", "the wool"),
@@ -118,7 +118,42 @@ const gaps: WordLesson[] = [
         card("what it plays with", true, "So the small word is with."),
         card("who owns the kitten", false, "My tells that already."),
       ]),
-      tell("Now you. Does your word tell where, why, what with, or one more thing?"),
+      tell("Now you. Say only the two parts. Which small word can join them?"),
+    ],
+  ),
+  young(
+    "gap-read",
+    "small-link",
+    "The bag is ___ the chair. (under, run, we)",
+    [
+      tell("A small word can hold two parts together.", "The bag is", "the chair"),
+      tryOut(
+        "Which small word joins the two parts?",
+        [
+          card("under", true, "Under the chair. Now I know where the bag is."),
+          card("run", false, "Run is something we do. It does not join the two parts."),
+          card("we", false, "We stands for people. It does not join the two parts."),
+        ],
+        "The bag is ___ the chair.",
+      ),
+      tell("Now you. What comes before the gap? What comes after it? What joins them?"),
+    ],
+    [
+      tell("Another way: read the whole sentence with each word. Cross out what cannot be."),
+      tryOut("Which sentence is left?", [
+        card(
+          "The bag is run the chair.",
+          false,
+          "Is run the chair? That tells me nothing. Cross it out.",
+        ),
+        card(
+          "The bag is we the chair.",
+          false,
+          "We the chair? That tells me nothing. Cross it out.",
+        ),
+        card("The bag is under the chair.", true, "I can see it in my mind. This one is left."),
+      ]),
+      tell("Now you. Read the whole sentence each time, to the very end. Which one is left?"),
     ],
   ),
   young(
@@ -130,7 +165,7 @@ const gaps: WordLesson[] = [
       tryOut(
         "Which small word can join them?",
         [
-          card("before", true, "First wash, then cook. Before joins the two."),
+          card("before", true, "First we wash. After that we cook. Before joins the two."),
           card("soap", false, "Soap is a thing. It joins nothing."),
           card("they", false, "They stands for people. It joins nothing."),
         ],
@@ -142,9 +177,9 @@ const gaps: WordLesson[] = [
       tell("Another way: make two short sentences first.", "We wash our hands.", "We cook."),
       tryOut("How do the two belong together?", [
         card("they do not belong together", false, "Clean hands are for cooking!"),
-        card("one comes first, then the other", true, "So I need a word that tells when."),
+        card("one comes first, the other after it", true, "So I need a word that tells when."),
       ]),
-      tell("Now you. Say the two parts. Is it one more thing, a place, or a reason?"),
+      tell("Now you. Say both. Is one a reason? Does one come later? Or a surprise?"),
     ],
   ),
   young(
@@ -204,7 +239,7 @@ const gaps: WordLesson[] = [
     "small-whose",
     "We sweep ___ classroom. (our, sweep, we)",
     [
-      tell("After the gap comes a thing. Ask: whose, or which one?", "[whose] classroom?"),
+      tell("Look just after the gap. Ask: whose, or which one?", "[whose] classroom?"),
       tryOut(
         "Which word tells whose classroom it is?",
         [
@@ -217,12 +252,97 @@ const gaps: WordLesson[] = [
       tell("Now you. Whose is it, or which one is it? Which word tells you?"),
     ],
     [
-      tell("Another way: point to the thing in your mind. Say who it belongs to."),
+      tell("Another way: think of the thing and point to it. Say who it belongs to."),
       tryOut("You point to the classroom and say a word in front. Which fits?", [
         card("sweep classroom", false, "Now nobody knows whose it is."),
         card("our classroom", true, "I point to it, and I know whose it is."),
       ]),
-      tell("Now you. Point to the thing in your mind. Which word can you say in front?"),
+      tell("Now you. Point to it. Which word tells whose it is, or which one?"),
+    ],
+  ),
+  young(
+    "gap-read",
+    "small-point",
+    "___ are my shoes. (These, Jump, With)",
+    [
+      tell("You can point to a thing and not say its name.", "[?] are my shoes."),
+      tryOut(
+        "Which small word can you say while you point?",
+        [
+          card("These", true, "I point to the shoes and say: these are my shoes."),
+          card("Jump", false, "Jump is something we do. It does not stand for a thing."),
+          card("With", false, "With joins two parts. It does not stand for a thing."),
+        ],
+        "___ are my shoes.",
+      ),
+      tell("Now you. Point to the thing in your mind. Which small word can you say?"),
+    ],
+    [
+      tell("Another way: put a thing in the gap first.", "[The red ones] are my shoes."),
+      tryOut("Now use one small word in its place. Which one can it be?", [
+        card("With are my shoes.", false, "With what? It does not stand for the red ones."),
+        card("These are my shoes.", true, "These stands for the red ones."),
+      ]),
+      tell("Now you. Put a thing in the gap. Which small word can take its place?"),
+    ],
+  ),
+  young(
+    "gap-read",
+    "small-mine",
+    "The red ball is ___. (yours, this, no)",
+    [
+      tell(
+        "I know which ball: the red one. What can I still tell about it?",
+        "The red ball is ...",
+      ),
+      tryOut(
+        "Which word tells who it belongs to?",
+        [
+          card("yours", true, "It belongs to you. I do not have to say ball again."),
+          card("this", false, "This points to a ball. But I know which ball already."),
+          card("no", false, "No answers a question. It tells nothing about the ball."),
+        ],
+        "The red ball is ___.",
+      ),
+      tell("Now you. Which word tells who it belongs to?"),
+    ],
+    [
+      tell("Another way: make it longer.", "It is your ball.", "The ball is [yours]."),
+      tryOut("Which two words became the one word yours?", [
+        card("the red", false, "Those words are still there: the red ball."),
+        card("your ball", true, "Yours says both: you, and the ball."),
+      ]),
+      tell("Now you. Say who owns it, the long way. Which one word says the same?"),
+    ],
+  ),
+  young(
+    "gap-read",
+    "small-much",
+    "The mountain is ___ high. (really, climb, he)",
+    [
+      tell("Leave the gap out. I still understand it.", "The mountain is high."),
+      tryOut(
+        "Which word can stand before high and make it stronger?",
+        [
+          card("really", true, "Really high: more than just high."),
+          card("climb", false, "Climb is something we do. It does not make high stronger."),
+          card("he", false, "He stands for a boy or a man. It does not make high stronger."),
+        ],
+        "The mountain is ___ high.",
+      ),
+      tell("Now you. Look at the word after the gap. Which word makes it stronger?"),
+    ],
+    [
+      tell("Another way: show it with your hands.", "high", "[really] high"),
+      tryOut("Show high. Then show really high. What did your hands do?", [
+        card("they went up more", true, "The small word tells how much. It makes high bigger."),
+        card(
+          "they showed another mountain",
+          false,
+          "It is the same mountain. Only how high changed.",
+        ),
+      ]),
+      tell("Now you. Show the word after the gap, small and then big. Which word says big?"),
     ],
   ),
   young(
@@ -230,7 +350,7 @@ const gaps: WordLesson[] = [
     "small-helper",
     "You ___ wash the cup. (must, cup, she)",
     [
-      tell("Find the doing word. It needs a helper here.", "You ___ [wash] the cup."),
+      tell("Find the doing word. There is room for a helper here.", "You ___ [wash] the cup."),
       tryOut(
         "Which word can help wash?",
         [
@@ -306,11 +426,19 @@ const gaps: WordLesson[] = [
 ];
 
 const line = (a: string, b: string, c: string) => [`before: ${a}`, `now: ${b}`, `later: ${c}`];
-/** "Money" and "hours" cannot be poured or put in a box: there only the first way helps. */
+/** "Money" and "hours" are not poured: there the second way looks at the word itself. */
 const ODD = /^(money|hours)$/i;
-const oneWay = (l: WordLesson): WordLesson => ({
+const byTheWord = (l: WordLesson): WordLesson => ({
   ...l,
-  another: undefined,
+  another: [
+    tell("Another way: look for two words, one for one thing and one for more.", "spoon, spoon[s]"),
+    tryOut("Take the s off spoons. What is left?", [
+      card("spoon: a word for just one", true, "One spoon, more spoons. So we can count them."),
+      card("nothing I know", false, "Read it again without the s: spoon."),
+    ]),
+    tell("Soup has no s at the end. We do not count it.", "spoons: count", "soup: do not count"),
+    tell("Now you. Is there an s at the end? Take it off. Is a word left?"),
+  ],
   when: (q) => !l.when!(q) && l.when!({ ...q, options: q.options.filter((o) => !ODD.test(o)) }),
 });
 const time: WordLesson[] = [
@@ -726,7 +854,7 @@ const many: WordLesson[] = [
     [
       tryOut("What is it about? One thing, or more?", [
         card("one", true, "The soup: one thing."),
-        card("more than one", false, "There is no s at the end. It is one pot of soup."),
+        card("more than one", false, "Soup is one thing. I can say: it."),
       ]),
       tell(
         "Each one has its own word.",
@@ -738,7 +866,11 @@ const many: WordLesson[] = [
         card("The soup is hot.", true, "One thing: is."),
         card("The soup am hot.", false, "Am goes only with I."),
       ]),
-      tell("Now you. Is it I, one, or more than one? Two names are more than one."),
+      tell(
+        "Now you. Is it I, one, or more than one?",
+        "people: more than one",
+        "Zodwa and Ben: more than one",
+      ),
     ],
     [
       tell("Another way: use a short word for it.", "the soup: it", "Zodwa and Ben: they"),
@@ -975,7 +1107,11 @@ const people: WordLesson[] = [
         card("only me", false, "Mom bakes too. I is only for me."),
         card("Mom, and not me", false, "I am in it too: Mom and I."),
       ]),
-      tell("Now you. Is it me, or a group? Am I in the group?"),
+      tell(
+        "Now you. Is it me, the one I talk to, or a group?",
+        "I am in the group: we",
+        "I am not in the group: they",
+      ),
     ],
     [
       tell("Another way: act it with your finger. Say the sentence and point.", "Mom and I bake."),
@@ -1209,7 +1345,7 @@ export const ENG_WORD_LESSONS: WordLesson[] = mixed([
   ...gaps,
   ...time,
   ...many,
-  ...many.filter((l) => l.kind === "count-noun").map(oneWay),
+  ...many.filter((l) => l.kind === "count-noun").map(byTheWord),
   ...marks,
   ...people,
   ...stories,

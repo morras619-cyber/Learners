@@ -168,9 +168,11 @@ const CLAP = /^clap the (?:word|name): \p{L}+\.$/iu;
 
 // ---- words in a sentence
 
-/** What a small word does in its sentence. "So", "too" and "very" are left out: no lesson fits them. */
+/** What a small word does in its sentence. "So", "too" and "very" are asked first. */
 const JOBS: [string, Set<string>][] = [
-  ["small-join", set("and but or because then to in on with at of for from about")],
+  // Between two whole parts ("I stayed home ___ I was sick"), or in front of one thing.
+  ["small-join", set("but because then")],
+  ["small-link", set("and or to in on with at of for from about")],
   ["small-who", set("i you he she it we they me him us them")],
   ["small-whose", set("my your his her our their mine this that these those")],
   [
@@ -196,9 +198,14 @@ function read(q: Ask): Found {
   if (o.length > 2 && o.every((w) => w.length < 5 && w.slice(-2) === right.slice(-2)))
     return { kind: "gap-read", ask: "meaning" };
   // "A can of beans" is a thing; "I can run" is a helper.
+  if (/^(so|too|very)$/.test(right)) return { kind: "gap-read", ask: "small-much" };
   const thing = /\b(a|an|the) ___/i.test(q.prompt);
   if (thing || !SMALL.has(right)) return { kind: "gap-read", ask: "word" };
   const job = JOBS.find(([, words]) => words.has(right))?.[0];
+  // "___ is my book", "Is ___ a worm?": no thing follows, so the word stands for the thing itself.
+  const before = /___ (?!(?:is|an?|the|my|your|his|her|our|their)\b)\p{L}/iu.test(q.prompt);
+  if (job === "small-whose" && !before)
+    return { kind: "gap-read", ask: right === "mine" ? "small-mine" : "small-point" };
   return job ? { kind: "gap-read", ask: job } : null;
 }
 
@@ -455,7 +462,7 @@ const SIDE_OF: Partial<Record<EngAsk["kind"], (ask: string) => string>> = {
   "sound-true": (a) => (a === "start-same" ? "start-one" : a),
   // To hear a vowel team is one skill, with or without a wrong word that has the same letters.
   "letter-team": (a) => (a === "hear-sort" ? "hear" : a.replace("-eye", "")),
-  "gap-read": (a) => (a === "small-whose" ? "small-who" : a === "small-be" ? "small-helper" : a),
+  "gap-read": (a) => (a === "small-link" ? "small-join" : a),
   "who-word": (a) => a,
   "when-sentence": (a) => a,
   "time-now": (a) => a,

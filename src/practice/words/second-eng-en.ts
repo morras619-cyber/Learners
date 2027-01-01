@@ -25,11 +25,19 @@ const herds = (who: string, picture: string, word: string, no: [string, string])
 const mirror = (who: string, other: string, self: string): WordStep[] => [
   tell(
     "Another way: draw an arrow from the one who does it to the one who gets it.",
-    `[${who}] saw → ?`,
+    `[${who}] made a sandwich → for?`,
   ),
   tryOut("The arrow turns round and comes back. What does that tell you?", [
-    card(`${who} saw ${other}.`, false, `Here the arrow goes to someone else: ${other}.`),
-    card(`${who} saw ${self}.`, true, "The arrow comes back, like a mirror. So we need 'self'."),
+    card(
+      `${who} made ${other} a sandwich.`,
+      false,
+      `Here the arrow goes to someone else: ${other}.`,
+    ),
+    card(
+      `${who} made ${self} a sandwich.`,
+      true,
+      "The arrow comes back, like a mirror. So we need 'self'.",
+    ),
   ]),
   tell("Now you. Draw the arrow. Does it come back? Then match 'self' to the person or animal."),
 ];
@@ -160,8 +168,8 @@ const WAYS: Record<string, WordStep[]> = {
     ]),
     tell("Now you. Put each word in the frame. Are the people or animals the group?"),
   ],
-  "Uncle Dan saw ___ in the mirror.": mirror("Uncle Dan", "the cat", "himself"),
-  "Aunt Rose saw ___ in the mirror.": mirror("Aunt Rose", "the cat", "herself"),
+  "Uncle Dan made ___ a sandwich.": mirror("Uncle Dan", "Sam", "himself"),
+  "Aunt Rose made ___ a sandwich.": mirror("Aunt Rose", "Sam", "herself"),
   "You see only the title 'The Empty Fish Tank'. What will the story be about?": [
     tell("Another way: test each guess. Would the writer choose this title for it?"),
     tryOut("For which story is 'The Empty Fish Tank' a good title?", [
