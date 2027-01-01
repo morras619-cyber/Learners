@@ -6692,11 +6692,11 @@
       }
     },
     {
-      "id": "TECH-G7-T4-05-01-Q1",
+      "id": "TECH-G7-T4-05-01-Q1v2",
       "objective": "TECH-G7-T4-05-01",
       "format": "choose_all",
       "en": {
-        "prompt": "What must the emergency shelter in the scenario be? Tap all of them.",
+        "prompt": "A flood took a family's home. Six people need an emergency shelter for a month, and they must put it up themselves. What must it be? Tap all of them.",
         "options": {
           "a": "sturdy",
           "b": "waterproof",
@@ -6704,11 +6704,11 @@
           "d": "big enough for six people",
           "e": "beautifully decorated"
         },
-        "hint": "From the scenario.",
-        "why": "The shelter must be sturdy, waterproof and easy to erect, and house a family of six for a month. It does not need to be decorated."
+        "hint": "Think what each part of the story asks for.",
+        "why": "A month is long, so the shelter must be sturdy and keep the rain out. They put it up themselves, so it must be easy to erect. Six people must fit in. It does not need to be decorated."
       },
       "af": {
-        "prompt": "Wat moet die noodskuiling in die scenario wees? Tik almal.",
+        "prompt": "'n Vloed het 'n gesin se huis weggespoel. Ses mense het 'n maand lank 'n noodskuiling nodig, en hulle moet dit self oprig. Wat moet dit wees? Tik almal.",
         "options": {
           "a": "stewig",
           "b": "waterdig",
@@ -6716,8 +6716,8 @@
           "d": "groot genoeg vir ses mense",
           "e": "pragtig versier"
         },
-        "hint": "Uit die scenario.",
-        "why": "Die skuiling moet stewig, waterdig en maklik om op te rig wees, en 'n gesin van ses vir 'n maand huisves. Dit hoef nie versier te wees nie."
+        "hint": "Dink wat elke deel van die storie vra.",
+        "why": "'n Maand is lank, dus moet die skuiling stewig wees en die reën uithou. Hulle rig dit self op, dus moet dit maklik wees om op te rig. Ses mense moet daarin pas. Dit hoef nie versier te wees nie."
       },
       "answer": ["a", "b", "c", "d"]
     },
@@ -7379,6 +7379,13 @@
     {
       "objective": "TECH-G7-T2-07-03",
       "why": "A formal test written in class. The topics it covers are practised through their own objectives."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "TECH-G7-T4-05-01-Q1",
+      "by": "TECH-G7-T4-05-01-Q1v2",
+      "why": "The question asked about 'the scenario', but no scenario was shown, so a child could not know that six people need the shelter; the new question tells the story itself."
     }
   ]
 }

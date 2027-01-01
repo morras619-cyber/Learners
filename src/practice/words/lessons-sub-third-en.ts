@@ -79,7 +79,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         "What must people still do by hand?",
       ),
       tryOut("The inventor builds one robot by hand. What will it probably cost?", [
-        card("a lot", true, "Yes. One that is made by hand takes long. Few people can buy it."),
+        card("a lot", true, "Yes. One that is made by hand takes long."),
         card("as much as a spoon", false, "Who pays for all those months of work?"),
       ]),
       tryOut("Will the very first one do everything by itself?", [
@@ -93,12 +93,12 @@ export const SUB_THIRD_EN: WordLesson[] = [
       tell(
         "Another way: draw a staircase. Today's thing stands at the top, the first one at the bottom.",
         "lamp on the wall",
-        "oil lamp",
+        "paraffin lamp",
         "candle",
         "fire",
       ),
       tryOut("You walk down the stairs of light. What do you lose first?", [
-        card("the switch", true, "Yes. An oil lamp has no switch and no wire."),
+        card("the switch", true, "Yes. A paraffin lamp has no switch and no wire."),
         card(
           "the flame",
           false,
@@ -337,7 +337,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("more children came", true, "Yes. What you find tells you how life changed."),
         card("everybody left", false, "Who would build rooms for nobody?"),
       ]),
-      tell("Both can be true at the same time. The place changes, and the lessons go on."),
+      tell("Both can be true at the same time. The children change, and the bell goes on ringing."),
       tell(
         "Now make two lines for your question: earlier and later. What is new, and what goes on?",
       ),
@@ -411,7 +411,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
       ),
       tryOut("Children teach each other a clapping game. Can you put it in a box?", [
         card("no, you have to do it", true, "Yes. It lives because people go on doing it."),
-        card("yes, in a glass case", false, "You can keep a photo. But where is the game itself?"),
+        card("yes, in a suitcase", false, "You can keep a photo. But where is the game itself?"),
       ]),
       tryOut("Who made the waterfall?", [
         card("nature did", true, "Yes. We did not build it, but we can look after it."),
@@ -456,11 +456,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("honey", false, "Where would A get it? Look at what it has plenty of."),
       ]),
       tryOut("Zodwa buys fish in A for 5 shells and sells it in B for 8. What does she gain?", [
-        card(
-          "3 shells",
-          true,
-          "Yes. She did not catch one fish. She carried it where it is wanted.",
-        ),
+        card("3 shells", true, "Yes. She carried it to where people want it."),
         card("nothing", false, "She gave 5 and got 8. What is left in her hand?"),
       ]),
       tell("Others can gain too: who carries the goods, and who rules the road and the market."),
@@ -530,7 +526,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
   {
     kind: "sub-law-who",
     band,
-    prompt: "A soccer league has a founding book, a committee and a referee. Who does what?",
+    prompt: "A soccer league has a main rule book, a committee and a referee. Who does what?",
     steps: [
       tell(
         "Ask three things about a law or a rule.",
@@ -546,7 +542,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         ),
         card("the committee", false, "They write the rules. Who judges during the match?"),
       ]),
-      tryOut("The committee wants a rule that goes against the founding book. May it?", [
+      tryOut("The committee wants a rule that goes against the main rule book. May it?", [
         card("no, the book is higher", true, "Yes. Every new rule has to agree with it."),
         card("yes, it makes the rules", false, "It does, but it too must keep to the book."),
       ]),
@@ -572,7 +568,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("at desk 1", false, "There they make new laws. This law is there already."),
       ]),
       tryOut("Ma says: 'No bicycles in our kitchen!' Does that need a desk?", [
-        card("no, it is for our house", true, "Yes. It counts for a small group only."),
+        card("no, it is for our house", true, "Yes. It counts only in our home."),
         card("yes, it is for everybody", false, "Must your neighbour also keep to it?"),
       ]),
       tell("Now bring your question to the right desk, or leave it at home. Who must keep to it?"),
@@ -670,7 +666,9 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("one more beat", true, "Yes. 2 + 2 + 1 = 5. Now the bar is full."),
         card("nothing more", false, "A minim lasts two beats. Add up: is it five yet?"),
       ]),
-      tell("Now count your question aloud. Lean on your voice each time you begin again at one."),
+      tell(
+        "Now count your question aloud. Say it a little louder each time you begin again at one.",
+      ),
     ],
     another: [
       tell(
@@ -760,7 +758,11 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("its neighbour", false, "A neighbour is in the mixture. This pot stayed shut."),
       ]),
       tryOut("How do you find out if two colours are related?", [
-        card("see if they share a pot", true, "Yes. Related colours have some of the same paint."),
+        card(
+          "see if one is mixed into the other",
+          true,
+          "Yes. Then they are neighbours, and they look alike.",
+        ),
         card("see which one is nicer", false, "People differ about that. Ask what is in them."),
       ]),
       tell("Now open the pots for your question. What goes into each colour, and what stays shut?"),
@@ -770,23 +772,30 @@ export const SUB_THIRD_EN: WordLesson[] = [
     kind: "sub-note-beats",
     band,
     when: ownLesson("note values"),
-    prompt: "Two semiquavers and a crotchet: how long do they last together?",
+    prompt: "A crotchet, a crotchet rest and one more crotchet: how long do they last together?",
     steps: [
       tell(
-        "The crotchet is our beat: one tap of your foot. Work out every other note from there.",
-        "each flag on the stem: half as long",
+        "The crotchet is our beat: one tap of your foot. Measure every other note against it.",
+        "a flag on the stem: half as long",
         "an open note with a stem: twice as long",
         "an open note without a stem: twice as long again",
       ),
-      tryOut("A semiquaver has two flags. How many of them fit in one tap?", [
-        card("four", true, "Yes. Halve the crotchet, and halve it again."),
-        card("eight", false, "That is one flag too many. Halve once for each flag."),
+      tryOut("Somebody sings a note with a flag. When does the next note begin?", [
+        card("before the next tap", true, "Yes. The flag makes the note shorter than one tap."),
+        card("after many taps", false, "Then it is one of the long notes. Look at the flag."),
       ]),
-      tryOut("Two semiquavers and a crotchet: how long is that?", [
-        card("one and a half beats", true, "Yes. ¼ + ¼ + 1. Write it above the notes and add."),
-        card("three long beats", false, "Two of them are very short. How much is each one?"),
+      tryOut("A crotchet, a crotchet rest and one more crotchet: how long is that?", [
+        card(
+          "three: the rest counts too",
+          true,
+          "Yes. 1 + 1 + 1. A rest is silent, but it takes time.",
+        ),
+        card(
+          "only as long as I hear it",
+          false,
+          "Tap your foot along. Does it stop during the rest?",
+        ),
       ]),
-      tell("A rest is a silence, but it also takes time. It has the name of a note."),
       tell(
         "Now write the beats above each note or rest in your question. Start from the crotchet.",
       ),
@@ -797,8 +806,12 @@ export const SUB_THIRD_EN: WordLesson[] = [
         "shorter notes: fold the strip",
         "longer notes: lay more strips in a row",
       ),
-      tryOut("You need a strip for a semiquaver, the one with two flags. What do you do?", [
-        card("fold it, and fold again", true, "Yes. One fold for each flag."),
+      tryOut("You need a strip for a note with a flag. What do you do?", [
+        card(
+          "fold the crotchet strip",
+          true,
+          "Yes. A flag makes a note shorter, so the strip gets shorter.",
+        ),
         card("lay a strip next to it", false, "That makes it longer. What does a flag do?"),
       ]),
       tryOut("There is a rest in the music. What do you lay down?", [
@@ -919,7 +932,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         ),
         card("yes, it grips", false, "Now lift your foot a thousand times. And then?"),
       ]),
-      tryOut("A friend says: 'I just do not like it.' Does that help the maker?", [
+      tryOut("A friend says: 'It is boring.' Does that help the maker?", [
         card("no, give a reason", true, "Yes. 'It slips on wet stone' helps. That can be fixed."),
         card("yes, that is enough", false, "What must the maker change? Nobody knows."),
       ]),
@@ -933,7 +946,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
       ]),
       tryOut("Two bags want the job. How do you choose fairly?", [
         card("give both the same test", true, "Yes. The same load, the same rain, the same road."),
-        card("take my friend's bag", false, "Does a friend's bag carry better? Test it."),
+        card("take the newest bag", false, "Does new carry better? Test it."),
       ]),
       tell(
         "Now send the thing in your question to work. What goes well there, and what goes wrong?",
@@ -947,7 +960,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
     steps: [
       tell(
         "Drawings have different jobs. Ask who needs the drawing, and when.",
-        "you, now: quick and rough, before the idea is gone",
+        "you, at the start: quick and rough",
         "somebody who wants to see it: with depth",
         "somebody who must build it: flat, with every size",
       ),
@@ -963,9 +976,6 @@ export const SUB_THIRD_EN: WordLesson[] = [
         ),
         card("only the front", false, "From the front nobody can see how deep it is."),
       ]),
-      tell(
-        "Begin with faint lines: you will rub them out. At the end, go over the edges you can see.",
-      ),
       tell("Now ask who needs the drawing in your question, and for what. What must be on it?"),
     ],
     another: [
@@ -1053,11 +1063,11 @@ export const SUB_THIRD_EN: WordLesson[] = [
     another: [
       tell("Another way: push a row of toy blocks over the table. The last one must move."),
       tryOut("The blocks all touch each other. You push the first. What does the last one do?", [
-        card("moves at once", true, "Yes. That is how liquid passes on a push."),
+        card("moves at once", true, "Yes. There is no gap, so the push goes straight through."),
         card("waits a little", false, "There is no gap anywhere. What can it wait for?"),
       ]),
       tryOut("You put a soft sponge between the blocks. What does the last one do now?", [
-        card("moves later and less", true, "Yes. First the sponge gives in. Air does that too."),
+        card("moves later and less", true, "Yes. First the sponge gives in."),
         card("moves further", false, "Part of your push goes into the sponge. What is left?"),
       ]),
       tryOut(
@@ -1072,7 +1082,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         ],
       ),
       tell(
-        "Now look at your question. Is there a sponge in the pipe, and is an end narrow or wide?",
+        "Now your question: what in the pipe gives in like a sponge, and is an end narrow or wide?",
       ),
     ],
   },
@@ -1094,18 +1104,10 @@ export const SUB_THIRD_EN: WordLesson[] = [
         ),
         card("the ring is too heavy", false, "It is light. What is it made of?"),
       ]),
-      tryOut(
-        "The pins must fall back into the box by themselves. Which kind of magnet can do that?",
-        [
-          card(
-            "one that works on current",
-            true,
-            "Yes. No current, no pull. Then everything falls.",
-          ),
-          card("one that is stronger", false, "That one holds the pins even better."),
-        ],
-      ),
-      tell("Do not mix up two things.", "Does a magnet pull it?", "Does current flow through it?"),
+      tryOut("The pins must fall back into the box. What must you be able to do with the magnet?", [
+        card("switch it off", true, "Yes. Then the pull is gone, and everything falls."),
+        card("make it stronger", false, "Then it holds the pins even better."),
+      ]),
       tell(
         "Now ask: what is the thing in my question made of, and must the magnet be able to let go?",
       ),
@@ -1117,7 +1119,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("the pie dish", false, "It is metal, but without iron. You feel nothing."),
       ]),
       tryOut("You hang over the right bin with your bolt. How does it get in?", [
-        card("my current is cut", true, "Yes. That is why such a magnet is so useful."),
+        card("somebody switches me off", true, "Yes. That is why such a magnet is so useful."),
         card("I pull harder", false, "Then it sticks even tighter. What must stop?"),
       ]),
       tell(
@@ -1129,7 +1131,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
     kind: "sub-make-use",
     band,
     prompt:
-      "Gogo sews curtains, and Mr Adams washes dogs. Who makes, who buys, and what do you get?",
+      "Gogo sews curtains, and Mr Adams walks dogs. Who makes, who buys, and what do you get?",
     steps: [
       tell(
         "Ask two things.",
@@ -1144,13 +1146,13 @@ export const SUB_THIRD_EN: WordLesson[] = [
         ),
         card("the one who sells", false, "That was yesterday. What is she doing in the shop?"),
       ]),
-      tryOut("Mr Adams washes your dog. What can you put in your bag afterwards?", [
+      tryOut("Mr Adams takes your dog for a walk. What can you put in your bag afterwards?", [
         card(
           "nothing, it was work",
           true,
           "Yes. Work for somebody is a service. A thing is a good.",
         ),
-        card("the washing", false, "It happened, and then it was over. What did you pay for?"),
+        card("the walk", false, "It happened, and then it was over. What did you pay for?"),
       ]),
       tell("Now ask about your question: who makes or does, who uses? Can it go in a bag?"),
     ],
@@ -1243,9 +1245,9 @@ export const SUB_THIRD_EN: WordLesson[] = [
       ]),
       tryOut("The stall buys a popcorn machine. What is true?", [
         card(
-          "it helps, and it costs",
+          "it has a good and a hard side",
           true,
-          "Yes. Somebody must pay for it, learn it and mend it.",
+          "Yes. Ask what gets easier, and what gets harder.",
         ),
         card("it needs nothing", false, "What goes in, and who switches it on?"),
       ]),
@@ -1260,11 +1262,7 @@ export const SUB_THIRD_EN: WordLesson[] = [
         card("it is ready to wear", false, "Could you put on a ball of wool?"),
       ]),
       tryOut("There is a new knitting machine. What could you see at the gate?", [
-        card(
-          "more jerseys go out",
-          true,
-          "Yes. And perhaps somebody who comes to mend the machine.",
-        ),
+        card("more jerseys go out", true, "Yes. Count what goes out before and after."),
         card("no more wool goes in", false, "A machine cannot knit without wool."),
       ]),
       tell(
