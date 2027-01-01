@@ -5,6 +5,7 @@
  *
  *   npx tsx --tsconfig tsconfig.json scripts/review/lesson-inventory.ts            tables
  *   npx tsx --tsconfig tsconfig.json scripts/review/lesson-inventory.ts --missing  objectives without one
+ *   npx tsx --tsconfig tsconfig.json scripts/review/lesson-inventory.ts --one-way  hand-written questions with one way only
  *
  * A lesson existing says nothing about whether it teaches well: that is a teacher's judgement.
  */
@@ -86,6 +87,26 @@ for (const path of questionFiles()) {
 for (const q of askedQuestions(process.cwd()))
   add(objectiveOf.get(q.id)!, subjectLessons(q).length > 0 || lessonsFor(q).length > 0);
 
+/**
+ * Hand-written questions (once per language) whose lessons all explain in one way only: what a child
+ * meets again when that way did not help. By lesson kind, grade band and number of questions.
+ */
+function oneWay() {
+  const by = new Map<string, number>();
+  const total = { none: 0, one: 0, two: 0 };
+  for (const q of askedQuestions(process.cwd())) {
+    const words = lessonsFor(q);
+    const all: { another?: unknown }[] = [...subjectLessons(q), ...words];
+    const state = !all.length ? "none" : all.some((l) => l.another) ? "two" : "one";
+    total[state]++;
+    if (state !== "one") continue;
+    const key = `${words[0]?.kind ?? "drawn lesson"} · Grades ${q.grade <= 3 ? "1-3" : "4-7"}`;
+    by.set(key, (by.get(key) ?? 0) + 1);
+  }
+  console.log(`no lesson: ${total.none}; one way: ${total.one}; two ways: ${total.two}\n`);
+  for (const [key, n] of [...by].sort((a, b) => b[1] - a[1])) console.log(`${n} | ${key}`);
+}
+
 const STATES = ["every", "some", "none", "classroom", "nothing"] as const;
 type State = (typeof STATES)[number];
 const HEAD =
@@ -125,4 +146,5 @@ async function main() {
   for (const [k, c] of [...kinds].sort())
     if (c.lesson < c.asked) console.log(`${k}: ${c.lesson} of ${c.asked}`);
 }
-void main();
+if (process.argv.includes("--one-way")) oneWay();
+else void main();

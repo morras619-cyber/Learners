@@ -70,7 +70,9 @@ describe("next to every gap in the question files", () => {
   });
 
   it("has a question for every lesson", () => {
-    const used = new Set(found.flatMap(lessonsFor));
-    expect(lessons.filter((l) => !used.has(l)).map((l) => l.prompt)).toEqual([]);
+    // By prompt: a lesson with a second way (lessons-second-en.ts) is a copy of the one listed here.
+    const used = new Set(found.flatMap(lessonsFor).map((l) => l.prompt));
+    expect(lessons.map((l) => l.prompt).filter((p) => !used.has(p))).toEqual([]);
+    expect(new Set(lessons.map((l) => l.prompt)).size).toBe(lessons.length);
   });
 });

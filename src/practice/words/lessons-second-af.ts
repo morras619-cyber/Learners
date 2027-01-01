@@ -3,6 +3,8 @@
  * (open question 607). The same idea as lessons-second-en.ts.
  */
 import { card, inOrder, inTheText, tell, tryOut, type Card, type WordStep } from "./lesson";
+import { SECOND_LANGUAGE_AF } from "./second-language-af";
+import { SECOND_SCIENCE_AF } from "./second-science-af";
 
 const see = (show: string[], say: string, cards: Card[], frame?: string): WordStep => ({
   ...tryOut(say, cards, frame),
@@ -17,6 +19,8 @@ const HEK = [
 ];
 
 export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
+  ...SECOND_LANGUAGE_AF,
+  ...SECOND_SCIENCE_AF,
   "Sit die storie in volgorde.": [
     see(KOS, "Nog 'n manier: hoe eindig die storie?", [
       card("Hulle deel die brood.", true, "Ja. Dit is die laaste ding wat gebeur."),
