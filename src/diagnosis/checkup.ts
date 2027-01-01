@@ -410,6 +410,33 @@ export type LaterRecheck = {
 };
 
 /**
+ * The sittings of the later check that decide, at most one for each time the skill was learnt
+ * (`passes`): the first one finished, so that an old one the child comes back to is never judged as
+ * well. One rule for the report's history and for what is due. Judged only when it is complete, all
+ * the child's own work, and every answer came after the wait (retentionDue, as when the questions
+ * were mixed in) since the skill was learnt and since it was last taught: questions made in time may
+ * be answered much later. Any other is asked again when due.
+ */
+export function decidingRechecks<A extends { at: Date; own: boolean }>(
+  sittings: readonly (readonly A[])[],
+  passes: readonly Date[],
+  lastTaught: (at: Date) => Date | null,
+): (readonly A[])[] {
+  const learntBefore = (at: Date) => Math.max(...passes.filter((p) => p < at).map(Number));
+  const out = new Map<number, readonly A[]>();
+  const whole = sittings.filter((s) => s.length >= RULES.retention.questions);
+  for (const s of whole.toSorted((a, b) => +a.at(-1)!.at - +b.at(-1)!.at)) {
+    const learnt = learntBefore(s[0].at);
+    const inTime = ({ at, own }: A) =>
+      own &&
+      learntBefore(at) === learnt &&
+      retentionDue(new Date(Math.max(learnt, +(lastTaught(at) ?? learnt))), at);
+    if (Number.isFinite(learnt) && !out.has(learnt) && s.every(inTime)) out.set(learnt, s);
+  }
+  return [...out.values()];
+}
+
+/**
  * The re-check about a week later (spec 6.4), per skill of a topic that has been learnt for
  * now. Worked out from the stored sessions and answers every time.
  *
@@ -481,18 +508,17 @@ export async function laterRecheckStatus(
     );
     // So is one that ended with fewer answers (a part was taken out). An unfinished check-up is always
     // carried on, so it is waited for; an unfinished practice only while it is offered (mixInLaterRecheck).
-    const clean = sittings.filter((s) => s.every(own));
-    // The first one finished decides: an older one the child comes back to is never judged as well.
-    const whole =
-      clean
-        .filter((s) => s.length >= RULES.retention.questions)
-        .sort((a, b) => +a.at(-1)!.answeredAt - +b.at(-1)!.answeredAt)[0] ??
-      clean.find(([{ practiceSession: s }]) => s.kind === "checkup" && s.completedAt === null) ??
-      [];
+    const [decides] = decidingRechecks(
+      sittings.map((s) => s.map((a) => ({ ...a, at: a.answeredAt, own: own(a) }))),
+      [learntAt],
+      (at) => brain.lastTaught(history, id, at),
+    );
+    const goesOn = ([{ practiceSession: s }]: typeof found) =>
+      s.kind === "checkup" && s.completedAt === null;
+    const whole = decides ?? sittings.find((s) => goesOn(s) && s.every(own)) ?? [];
     // Nothing to judge yet: what the child did show alone is still told.
     const later = whole.length > 0 ? whole : sittings.flat().filter(own);
     const right = later.filter((a) => a.isCorrect).length;
-    const complete = whole.length >= RULES.retention.questions;
     out.push({
       skillId: id,
       learntAt,
@@ -501,7 +527,7 @@ export async function laterRecheckStatus(
       right,
       lastAnsweredAt: later.length ? later[later.length - 1].answeredAt : null,
       lastAskedAt: found.at(-1)?.answeredAt ?? null,
-      outcome: complete ? retentionOutcome(right) : null,
+      outcome: decides ? retentionOutcome(right) : null,
     });
   }
   return out;

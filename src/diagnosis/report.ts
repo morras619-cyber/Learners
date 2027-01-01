@@ -26,6 +26,7 @@ import {
   checkupStatus,
   checkupTopicIds,
   EVIDENCE_KINDS,
+  decidingRechecks,
   laterRecheckStatus,
   startSkillSession,
   topicContent,
@@ -34,7 +35,7 @@ import {
 import { GENERATORS, isGeneratorKey } from "./generators";
 import { questionCouldShow } from "./could-show";
 import type { AnswerUse } from "@/learning/brain";
-import { answerUses } from "@/learning/fractions-brain";
+import { answerUses, lastTaught, loadTopicHistory } from "@/learning/fractions-brain";
 import {
   changeAfterPractice,
   chooseSkills,
@@ -335,6 +336,11 @@ export async function topicDiagnosis(
   const bySkill = (id: string) => own.filter((r) => r.skillId === id).map((r) => r.attempt);
   const language = toLanguage(learner.language);
 
+  // When each skill was taught or helped: read only where a later check was asked.
+  const taught = rows.some((r) => r.laterRecheck)
+    ? await loadTopicHistory(db, learner.id, topicId)
+    : null;
+
   const codeOf = new Map(skillRows.map((s) => [s.id, s.code]));
   const skills = skillRows.map((s) => {
     const evidence = skillEvidence(bySkill(s.id));
@@ -376,34 +382,22 @@ export async function topicDiagnosis(
       )
       .map((x) => x.completedAt!);
     // A later re-check that cannot be judged (laterRecheckStatus) decides no word in the past either.
-    const unjudged = new Set(
-      [
-        ...Map.groupBy(
-          rows.filter((r) => r.laterRecheck),
-          (r) => r.session,
+    const judged = new Set(
+      decidingRechecks(
+        [
+          ...Map.groupBy(
+            rows.filter((r) => r.laterRecheck && r.skillId === s.id),
+            (r) => r.session,
+          ).values(),
+        ].map((asked) =>
+          asked.map((r) => ({ ...r, at: r.attempt.at, own: r.use === "independent" })),
         ),
-      ]
-        .filter(
-          ([, asked]) =>
-            asked.length < RULES.retention.questions || asked.some((r) => r.use !== "independent"),
-        )
-        .map(([session]) => session),
+        passes,
+        (at) => taught && lastTaught(taught, s.id, at),
+      ).map(([r]) => r.session),
     );
-    // Nor one finished after another had already decided (an old practice the child came back to).
-    const whole = [
-      ...Map.groupBy(
-        mine.filter((r) => r.laterRecheck && !unjudged.has(r.session)),
-        (r) => r.session,
-      ).values(),
-    ].sort((a, b) => +a.at(-1)!.attempt.at - +b.at(-1)!.attempt.at);
-    const decided = new Set<number>();
-    for (const asked of whole) {
-      const round = passes.filter((p) => p < asked.at(-1)!.attempt.at).length;
-      if (decided.has(round)) unjudged.add(asked[0].session);
-      decided.add(round);
-    }
     const history = wordHistory(
-      mine.map((r) => ({ ...r, laterRecheck: r.laterRecheck && !unjudged.has(r.session) })),
+      mine.map((r) => ({ ...r, laterRecheck: r.laterRecheck && judged.has(r.session) })),
       passes,
     );
     return {

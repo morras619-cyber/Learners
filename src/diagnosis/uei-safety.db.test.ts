@@ -320,7 +320,7 @@ describe("S3: the later check ends in an answer", () => {
     const items = await itemsOf(id);
     const places = items.flatMap((i, n) => (i.laterRecheck ? [n] : []));
     expect(places).toHaveLength(3);
-    const stop = places[answers - 1] + 1;
+    const stop = answers ? places[answers - 1] + 1 : places[0];
     await play(child, id, when, (it) => !it.laterRecheck || right, [0, stop]);
     for (let n = 13; n <= 20; n++) {
       const offered = (await report(child, day(n))).plans.some(
@@ -408,6 +408,70 @@ describe("S3: the later check ends in an answer", () => {
       const after = await inReport(child, day(n + 9, 60), EQUIV);
       expect(after.laterRecheck).toMatchObject({ right: 0, outcome: "fell_back" });
       expect([after.word, after.history.at(-1)!.word]).toEqual([settled.word, settled.word]);
+    },
+    LONG,
+  );
+
+  /** The child forgot on day n, and learnt equal fractions again: shown alone on the day returned. */
+  async function learntAgain(child: Child, n: number) {
+    await steps(child, n + 1, EQUIV, "right");
+    expect((await inReport(child, day(n + 2, 60), EQUIV)).loop).toMatchObject({ phase: "learnt" });
+    return n + 2;
+  }
+  const notJudged = { due: false, outcome: null };
+
+  it(
+    "an old practice finished the day after it was learnt again is not judged; the first day allowed is",
+    async () => {
+      const { child, id, stop, n } = await leftHalfway(0, true, (it) => !!it.laterRecheck);
+      expect((await inReport(child, day(n, 60), EQUIV)).laterRecheck!.outcome).toBe("fell_back");
+      const pass = await learntAgain(child, n);
+      await play(child, id, day(pass + 1), () => true, [stop, Infinity]);
+      const early = await inReport(child, day(pass + 1, 60), EQUIV);
+      expect(early.laterRecheck).toMatchObject(notJudged);
+      expect(early.history.map((h) => h.word)).not.toContain("learnt");
+      expect(await laterIn(await checkup(child, day(pass + 5), () => true))).toBe(0);
+      expect(await laterIn(await checkup(child, day(pass + 6), () => true))).toBe(3);
+      const { laterRecheck } = await inReport(child, day(pass + 6, 60), EQUIV);
+      expect(laterRecheck).toMatchObject({ answered: 3, right: 3, outcome: "learnt" });
+    },
+    LONG,
+  );
+
+  for (const answered of [0, 1])
+    it(
+      `a check-up left after ${answered} of the three, then a lesson, then the rest: not judged`,
+      async () => {
+        const child = await learntEquiv();
+        const id = started(await startCheckupToday(db, child, topicId, at(day(12))));
+        const places = (await itemsOf(id)).flatMap((i, n) => (i.laterRecheck ? [n] : []));
+        await play(child, id, day(12), () => true, [0, places[answered]]);
+        expect(await openLesson(db, child, skillIds[EQUIV], at(day(12, 60)))).toBe(true);
+        await play(child, id, day(13), () => true, [places[answered], Infinity]);
+        const early = await inReport(child, day(13, 60), EQUIV);
+        expect(early.laterRecheck).toMatchObject(notJudged);
+        expect(early.history.map((h) => h.word)).not.toContain("learnt");
+        expect(await laterIn(await checkup(child, day(17), () => true))).toBe(0);
+        expect(await laterIn(await checkup(child, day(18), () => true))).toBe(3);
+        expect((await inReport(child, day(18, 60), EQUIV)).laterRecheck!.outcome).toBe("learnt");
+      },
+      LONG,
+    );
+
+  it(
+    "one begun before it was learnt again and finished after does not hide the real one",
+    async () => {
+      const { child, id, stop, n } = await leftHalfway(2, true, (it) => !!it.laterRecheck);
+      const pass = await learntAgain(child, n);
+      await play(child, id, day(pass + 1), () => true, [stop, Infinity]);
+      for (let d = 2; d < 6; d++) await checkup(child, day(pass + d), () => true);
+      expect(await laterIn(await checkup(child, day(pass + 6), () => true))).toBe(3);
+      const s = await inReport(child, day(pass + 6, 60), EQUIV);
+      expect([s.laterRecheck!.outcome, s.word, s.history.at(-1)!.word]).toEqual([
+        "learnt",
+        "learnt",
+        "learnt",
+      ]);
     },
     LONG,
   );
