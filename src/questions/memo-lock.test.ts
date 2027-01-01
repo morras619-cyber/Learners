@@ -5,6 +5,7 @@ import { basename, dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   currentMemos,
+  lockLosses,
   memoViolations,
   readMemoLock,
   unlockedMemos,
@@ -102,6 +103,28 @@ describe("a changed memo under the same id (#142)", () => {
     expect(refused(two, [second])).toHaveLength(1);
     expect(refused(two, [second, first])).not.toEqual([]);
     expect(refused(FILE, [first])).toHaveLength(1);
+  });
+
+  it("the lock itself may only grow beside the one before it: nothing quietly refreshed", () => {
+    const [a, b] = [...was.keys()];
+    const line = (id: string, now: string): MemoChange => ({
+      id,
+      was: was.get(id)!,
+      now,
+      why: "The memo left out a right answer.",
+      decision: "#142",
+    });
+    const [x, y] = ["0".repeat(16), "1".repeat(16)];
+    const before = { ...lock, changes: [line(a, x), line(b, x)] };
+    expect(lockLosses(before, { ...before, changes: [...before.changes, line(a, y)] })).toEqual([]);
+    expect(lockLosses(before, { ...before, memos: { ...lock.memos, new: x } })).toEqual([]);
+    const { [a]: gone, ...rest } = lock.memos;
+    expect(gone).toBeDefined();
+    expect(lockLosses(before, { ...before, memos: rest })).toHaveLength(1);
+    expect(lockLosses(before, { ...before, memos: { ...lock.memos, [a]: x } })).toHaveLength(1);
+    expect(lockLosses(before, { ...before, changes: [line(a, x)] })).toHaveLength(1);
+    expect(lockLosses(before, { ...before, changes: [line(a, y), line(b, x)] })).toHaveLength(1);
+    expect(lockLosses(before, { ...before, changes: [line(b, x), line(a, x)] })).toHaveLength(2);
   });
 
   it("the lock file only gains memos: an unexplained change writes nothing", () => {

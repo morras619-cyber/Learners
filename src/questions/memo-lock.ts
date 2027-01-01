@@ -67,8 +67,8 @@ export const currentMemos = (paths: string[] = writtenFiles()) =>
     ),
   );
 
-export const readMemoLock = (path = MEMO_LOCK_FILE): MemoLock =>
-  MemoLockSchema.parse(JSON.parse(readFileSync(path, "utf8")));
+export const parseMemoLock = (text: string): MemoLock => MemoLockSchema.parse(JSON.parse(text));
+export const readMemoLock = (path = MEMO_LOCK_FILE) => parseMemoLock(readFileSync(path, "utf8"));
 
 /** Every memo that differs from the lock without an explanation, as readable lines. */
 export function memoViolations(lock: MemoLock, now: ReadonlyMap<string, string>): string[] {
@@ -89,6 +89,22 @@ export function memoViolations(lock: MemoLock, now: ReadonlyMap<string, string>)
           `Put it back, or add to the end of "changes" in ${MEMO_LOCK_FILE}: the id, "was": "${print}", "now": "${now.get(id)}", why, and the decision.`,
       );
   return out;
+}
+
+/**
+ * The lock may only grow. Beside the questions alone, a changed memo could be hidden by rewriting
+ * its fingerprint or an old line here; beside the lock as it was before (the base branch, in CI:
+ * scripts/review/memo-lock-grew.ts) it cannot. Returns what was lost, as readable lines.
+ */
+export function lockLosses(before: MemoLock, after: MemoLock): string[] {
+  return [
+    ...Object.entries(before.memos)
+      .filter(([id, print]) => after.memos[id] !== print)
+      .map(([id]) => `${id}: its first fingerprint was changed or removed. Put it back.`),
+    ...before.changes
+      .filter((c, i) => canonical(c) !== canonical(after.changes[i] ?? null))
+      .map((c) => `${c.id}: the listed change to ${c.now} was edited, removed or moved.`),
+  ];
 }
 
 /** Written questions whose memo is not locked yet. */

@@ -65,7 +65,7 @@ Counted by running the app's own reader (`src/questions/import-written.ts:68`) o
 | 7 Life Orientation questions                     | **Held** out of tests (`notInTests`)                                                                                                                                                                                  |
 | The phone's parent area                          | **Switched off** (`MOBILE_PARENT_AREA`), and read-only even when on                                                                                                                                                   |
 | Comparing test answers with the Brain            | Report only. No screen or decision uses it (`src/learning/planner/test-answers-shadow.ts:2`)                                                                                                                          |
-| Safeguards SM1 to SM6                            | **Proposed, not built**                                                                                                                                                                                               |
+| Safeguards SM1 to SM6                            | **SM1 built** (1 January 2027, #142: `src/questions/memo-lock.ts`), except for reading passages. The others: proposed, not built                                                                                      |
 
 ## 2. How each format is marked now
 
@@ -181,7 +181,7 @@ The full table is in Annex A.
 | G6 template versions                           | Does not apply: no written question is made by code                                                                              |
 | G7 no test that reports never re-mark          | **Still open.** From the code, reports read the stored marks. I found no test that proves it by changing the question afterwards |
 
-SM1 to SM5 all apply here, and none is built. SM6 does not apply.
+SM1 to SM5 all apply here. SM1 is now built for the memos (#142, 1 January 2027); reading passages (G4) and SM2 to SM5 are not. SM6 does not apply.
 
 ## 6. Which answers plain rules could mark, without AI or cost
 
@@ -207,7 +207,7 @@ Three outcomes are needed: **right**, **wrong** and **not sure**. "Not sure" mus
 
 **Clashes to settle first**
 
-- **#117 (approved with conditions) and "no silent marking change":** adding "toneelspeler" to a list changes what a past answer means. The principle asks for a new question ID where answers exist. The importer allows an edit in place, and the lock would not notice. Do SM1 before correcting any list.
+- **#117 (approved with conditions) and "no silent marking change":** adding "toneelspeler" to a list changes what a past answer means. The principle asks for a new question ID where answers exist. The importer allows an edit in place. Since 1 January 2027 the memo lock notices it and asks for a listed reason (#142, SM1).
 - **#134** decides the shared design. Items B1 to B4 below fit inside today's design. The rest should wait for it.
 - **#135 and #136:** units, money and dates (family 3) sit in language, science and history questions, not in Mathematics. Agree which card owns them. Recommended: #135 builds the reader, #136 uses it.
 - **#139** must set the reference answers and pass marks before any new rule is active. The answers in Annex A have been seen, so they must not be used as its hidden cases.

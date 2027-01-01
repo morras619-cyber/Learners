@@ -56,7 +56,8 @@ answer is marked and what a wrong answer is taken to show:
 - written questions: objective, format and marks (what the importer compares). Their memos
   (accepted answers, memo points, model answer, how strictly they are read) have their own lock,
   `src/questions/memo-lock.json` (#142): a memo may be corrected, because every answer keeps the
-  memo it was marked with, but only with a listed reason and decision.
+  memo it was marked with, but only with a listed reason and decision. CI also compares the list with the one on
+  `integration` (`npm run questions:lock-grew`), so an old line or fingerprint cannot be rewritten.
 
 If any of these changes under an existing id, or an id disappears without a `superseded` entry,
 or a replaced id is reused, the test fails and says which question and what to do. It also
