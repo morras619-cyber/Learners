@@ -45,9 +45,12 @@ made-up child and how the child answers. It never says what the app should concl
 
 - The order of the list of phases decides. Once a child is taught, a later entry wins over an earlier `fromDay` phase, also when that
   earlier phase's day comes after the teaching.
-- `remembers` is not scored when `learns` is `never` or `not-needed`.
-- Nobody could tell the reason from the answers when it is `guess`, `does-not-read-the-story` or `other`. Such a case is never scored as
-  a miss for not naming a reason. Naming one there is the error.
+- `remembers` is not scored when `learns` is `never` or `not-needed`. Write the forgetting itself as a `forgot` phase: a later check is
+  scored against what the child can do on that day.
+- A second explanation is another one than before about the same thing. The same scene or lesson again teaches nothing new.
+- Nobody could tell the reason from the answers when it is `guess` or `other`. Such a case is never scored as a miss for not naming a
+  reason. Naming one there is the error. `does-not-read-the-story` can be told by comparing stories with sums, which the app does. It is
+  scored once there were enough answers for that, and is "not observed" before.
 - A child who improves without the app has `difficulty: true`, `learns: "not-needed"` and a later `fromDay` phase.
 
 A simulated result says how the software behaves. It is never proof that a child learns.

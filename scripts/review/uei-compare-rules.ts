@@ -1,7 +1,11 @@
 /**
  * The made-up children of the UEI comparator (docs/review/uei2/case-format.md): how such a child
- * answers, what is compared with the truth, and what differs from a stored run. Pure: no database,
- * no app rule and no app number. What the app concludes comes from the app (uei-compare.ts).
+ * answers, what is compared with the truth, and what differs from a stored run. Pure: no database
+ * and no app number. A wrong answer is worked out from the words and numbers the child sees, never
+ * looked up in the app's own list of mix-ups; only the questions themselves (their kinds, and the
+ * right answer) are the app's. Where a child's answer to a kind of question cannot be worked out,
+ * it is answered rightly and counted as "not modelled". What the app concludes comes from the app
+ * (uei-compare.ts); MEANS below declares which reason each of its names stands for.
  */
 import { z } from "zod";
 
@@ -104,6 +108,49 @@ export function answersOn(c: Pick<Case, "phases">, day: number, taughtDay: numbe
       : taughtDay !== null && (p.when === "taught" || day >= taughtDay + p.afterDays!),
   );
   return started.at(-1)!.answers;
+}
+
+/** What the child has been shown so far, and since when the difficulty is over. */
+export function memory(c: Pick<Case, "phases" | "truth">) {
+  const explanations: Explanation[] = [];
+  let taughtDay: number | null = null;
+  return {
+    explanations,
+    get taughtDay() {
+      return taughtDay;
+    },
+    /**
+     * One showing of an explanation. `helps`: about the thing that is hard (an explanation of
+     * something else teaches nothing). A second explanation is another `way` than one shown before
+     * about the same thing: the same scene or lesson again is a repeat, and teaches nothing new.
+     */
+    shown(e: Explanation, helps = true) {
+      const before = explanations.filter((x) => x.about === e.about);
+      const another = before.length > 0 && !before.some((x) => x.way === e.way);
+      explanations.push(e);
+      const { learns } = c.truth;
+      if (helps && (learns === "first-explanation" || (learns === "second-explanation" && another)))
+        taughtDay ??= e.day;
+    },
+    way: (day: number) => answersOn(c, day, taughtDay),
+  };
+}
+
+/**
+ * What one teaching sitting shows, in the order the driver names it: a scene by its own name, a
+ * lesson by the skill's. A lesson given as a scene ends with both names: one showing, not two.
+ */
+export function sittingShows(code: string, explanation: 1 | 2) {
+  let sceneJustEnded = false;
+  return {
+    code,
+    question: () => void (sceneJustEnded = false),
+    named(what: string): string | null {
+      if (what === code) return sceneJustEnded ? null : `explanation ${explanation}`;
+      sceneJustEnded = true;
+      return `scene ${what}`;
+    },
+  };
 }
 
 // ---------------------------------------------------------------------------------------
@@ -276,6 +323,15 @@ export function pluralAnswer(
     },
   });
 }
+/** Can this question show the child's idea? As `showing` below, for a question about plurals. */
+export function pluralShowing(q: TapQuestion, how: string, ofWord: (word: string) => Rng) {
+  if (how === "right" || how === "guess") return null;
+  const way = { how, slip: 0, guess: 0 };
+  const wrong = [0, 1, 2, 3, 4, 5, 6, 7].some(
+    (n) => !sameTap(q)(pluralAnswer(q, way, chance("shows", n), ofWord), asSent(q.answer)),
+  );
+  return wrong ? "shows it" : "cannot show it";
+}
 /** Draws until `not` is false; a few tries are always enough with two or more choices. */
 function otherThan(draw: () => string, not: (a: string) => boolean): string {
   for (let i = 0; i < 50; i++) {
@@ -294,8 +350,6 @@ export type MadeQuestion = {
   prompt: string;
   choices?: { key: string; label: string }[];
   answer: string;
-  /** Wrong answers the app itself links to a mix-up (none for decimals). */
-  wrong: Partial<Record<string, string>>;
 };
 /** Is the generator one of the earlier step (tenths and hundredths)? */
 const TENTHS = [
@@ -351,7 +405,8 @@ function slipMade(q: MadeQuestion, rng: Rng): string {
   return `${top + 1}/${bottom ?? top + 2}`;
 }
 
-function decimalMeant(q: MadeQuestion, how: string, rng: Rng): string {
+/** Null: a kind this file does not know, so the child's answer cannot be worked out. */
+function decimalMeant(q: MadeQuestion, how: string, rng: Rng): string | null {
   const pick = (fits: (key: string) => boolean) => {
     const mine = (q.choices ?? []).filter((c) => fits(c.key));
     return mine.length ? oneOf(rng, mine).key : blindMade(q, rng);
@@ -401,14 +456,149 @@ function decimalMeant(q: MadeQuestion, how: string, rng: Rng): string {
     case "dec-digit-value":
       return how === "tenths-unknown" ? pick((k) => !k.includes(",") && k.length === 1) : q.answer;
     default:
-      throw new Error(`no made-up child knows the question kind ${q.generatorKey}`);
+      return null;
   }
 }
-/** The app's own name for the two fraction reasons of the format. */
-const FRACTION_CODES: Record<string, string> = {
-  "add-tops-and-bottoms": "ADDS_TOPS_AND_BOTTOMS",
-  "bigger-bottom-is-bigger": "WHOLE_NUMBER_THINKING",
+type Fr = { whole: number; top: number; bottom: number };
+/** Every fraction and mixed number in a text, in order. */
+const fractionsIn = (s: string): Fr[] =>
+  [...s.matchAll(/(?:(\d+) )?(\d+)\/(\d+)/g)].map(([, w, t, b]) => ({
+    whole: Number(w ?? 0),
+    top: Number(t),
+    bottom: Number(b),
+  }));
+const valueOf = (f: Fr) => f.whole + f.top / f.bottom;
+const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+/** An answer as a number: "1 2/3", "2/3" or "4". */
+const numberOf = (s: string) => (s.includes("/") ? valueOf(fractionsIn(s)[0]) : Number(s));
+/** 1/2 + 1/4 = 2/6: tops together and bottoms together (and whole numbers together). */
+const topsAndBottoms = (a: Fr, b: Fr): Fr => ({
+  whole: a.whole + b.whole,
+  top: a.top + b.top,
+  bottom: a.bottom + b.bottom,
+});
+const written = (f: Fr) => `${f.whole ? `${f.whole} ` : ""}${f.top}/${f.bottom}`;
+/** A bigger bottom number makes a bigger fraction; the top decides only for the same bottom. */
+const byBottom = (a: Fr, b: Fr) => a.whole - b.whole || a.bottom - b.bottom || a.top - b.top;
+
+/** Kinds the idea has nothing to do with: this child does them rightly. */
+const UNTOUCHED: Record<string, RegExp> = {
+  "add-tops-and-bottoms":
+    /^(name-shaded|compare-|order-|biggest-|equiv-|simplify|mixed-(concept|compare|to-)|improper-|of-|percent-)/,
+  "bigger-bottom-is-bigger":
+    /^(name-shaded|compare-same-d$|add-|difference-|mixed-|improper-|of-(?!compare)|percent-)/,
 };
+/** Kinds that are about the idea itself: a skill with one of them is where the difficulty is. */
+export const ABOUT_THE_IDEA: Record<string, readonly string[]> = {
+  "add-tops-and-bottoms": [
+    "add-sub",
+    "add-story",
+    "add-estimate",
+    "add-missing",
+    "mixed-add-sub",
+    "mixed-story",
+  ],
+  "bigger-bottom-is-bigger": [
+    "compare-unit",
+    "compare-related",
+    "compare-symbol",
+    "compare-story",
+    "order-fractions",
+    "biggest-of-three",
+    "equiv-same-amount",
+  ],
+};
+
+/**
+ * What a child with one of the two fraction ideas answers, worked out from the numbers in the
+ * question. Null: it cannot be worked out (taking away, or finding an equal fraction).
+ */
+function fractionMeant(q: MadeQuestion, how: string): string | null {
+  if (UNTOUCHED[how]?.test(q.generatorKey)) return q.answer;
+  const [a, b] = fractionsIn(q.prompt);
+  const claimed = q.generatorKey === "claim";
+  const adds = how === "add-tops-and-bottoms";
+  if (claimed) {
+    // A claim can be about anything. This child judges the ones the idea is about.
+    const sum = / [+−-] /.test(q.prompt);
+    const bigger = /bigger|groter/.test(q.prompt);
+    if (adds && sum)
+      return !q.prompt.includes(" + ")
+        ? null
+        : same(valueOf(topsAndBottoms(a, b)), numberOf(/ = ([\d /]+)/.exec(q.prompt)![1]))
+          ? "yes"
+          : "no";
+    if (!adds && bigger) return byBottom(a, b) > 0 ? "yes" : "no";
+    return !adds && !sum && !q.prompt.includes("%") ? null : q.answer;
+  }
+  const keys = (q.choices ?? []).map((x) => x.key);
+  const who = (d: number) => (d > 0 ? "first" : d < 0 ? "second" : "same");
+  switch (q.generatorKey) {
+    case "add-sub":
+    case "mixed-add-sub":
+      return adds && q.prompt.includes(" + ") ? written(topsAndBottoms(a, b)) : null;
+    case "add-story":
+    case "mixed-story":
+      // The child reads the story rightly; only the adding goes wrong.
+      return adds && same(numberOf(q.answer), valueOf(a) + valueOf(b))
+        ? written(topsAndBottoms(a, b))
+        : null;
+    case "add-estimate": {
+      const v = valueOf(topsAndBottoms(a, b));
+      return adds ? (same(v, 1) ? "one" : v > 1 ? "more" : "less") : null;
+    }
+    case "add-missing": {
+      const [top, bottom] = [b.top - a.top, b.bottom - a.bottom];
+      return adds && top > 0 && bottom > 0 ? `${top}/${bottom}` : null;
+    }
+    case "compare-unit":
+    case "compare-related":
+    case "biggest-of-three":
+      return adds
+        ? null
+        : keys.toSorted((x, y) => byBottom(fractionsIn(y)[0], fractionsIn(x)[0]))[0];
+    case "compare-symbol":
+      return adds ? null : { first: ">", second: "<", same: "=" }[who(byBottom(a, b))];
+    case "compare-story":
+    case "equiv-same-amount":
+      return adds ? null : who(byBottom(a, b));
+    case "order-fractions":
+      return (
+        keys.find((k) => {
+          const xs = fractionsIn(k);
+          return !adds && xs.every((x, i) => i === 0 || byBottom(xs[i - 1], x) <= 0);
+        }) ?? null
+      );
+    case "of-compare": {
+      const [x, y] = q.choices!.map((z) => ({
+        f: fractionsIn(z.label)[0],
+        n: z.label.split(" ").at(-1),
+      }));
+      return !adds && x.n === y.n ? who(byBottom(x.f, y.f)) : null;
+    }
+    default:
+      return null;
+  }
+}
+const meantBy = (area: "decimals-compare" | "fractions", q: MadeQuestion, how: string, rng: Rng) =>
+  area === "decimals-compare" ? decimalMeant(q, how, rng) : fractionMeant(q, how);
+
+/**
+ * Can this question show the child's idea at all? "cannot show it": with this idea the answer is
+ * right too. Null where there is no idea to show (right, guessing, or an earlier step that is fine).
+ */
+export function showing(
+  area: "decimals-compare" | "fractions",
+  q: MadeQuestion,
+  how: string,
+  earlierAndFine = false,
+): "shows it" | "cannot show it" | "not modelled" | null {
+  if (how === "right" || how === "guess" || earlierAndFine) return null;
+  // Where the idea leaves two answers open the child takes one of them: a few tries find both.
+  const answers = [0, 1, 2, 3, 4, 5, 6, 7].map((n) => meantBy(area, q, how, chance("shows", n)));
+  if (answers.includes(null)) return "not modelled";
+  return answers.some((x) => x !== q.answer) ? "shows it" : "cannot show it";
+}
 
 /** What this child answers to a question made by code: decimals or fractions. */
 export function madeAnswer(
@@ -427,10 +617,7 @@ export function madeAnswer(
     meant: () => {
       if (how === "guess") return blindMade(q, rng);
       if (how === "right") return q.answer;
-      if (area === "decimals-compare") return decimalMeant(q, how, rng);
-      const code = FRACTION_CODES[how];
-      // A question that cannot show the idea is answered rightly.
-      return Object.entries(q.wrong).find(([, c]) => c === code)?.[0] ?? q.answer;
+      return meantBy(area, q, how, rng) ?? q.answer;
     },
     right: q.answer,
     slip: () => slipMade(q, rng),
@@ -457,12 +644,17 @@ export type Day = {
   reasons: string[];
   /** The gap may start in an earlier step. */
   earlier: boolean;
+  /** The app's own look at story questions against plain sums (its word-problem rule). */
+  stories: "flagged" | "not flagged" | "not enough answers";
+  /** What was asked today, activity by activity: kind, right or wrong, and if it can show the idea. */
+  asked: { in: string; questions: string[] }[];
   /** What the parent's page says: group of the topic (or skill), and other lines by name. */
   parent: string[];
 };
-export type Explanation = { day: number; id: string };
+/** `about`: the skill or the plurals. `way`: which explanation of it. `id`: exactly what was shown. */
+export type Explanation = { day: number; id: string; about: string; way: string };
 /** `passed` is null where the app asks again later but draws no conclusion from it. */
-export type LaterCheck = { day: number; what: string; passed: boolean | null };
+export type LaterCheck = { day: number; what: string; passed: boolean | null; asked: string[] };
 export type Played = {
   days: Day[];
   explanations: Explanation[];
@@ -471,109 +663,198 @@ export type Played = {
   taughtDay: number | null;
   /** Days on which the child still had the difficulty at the end of the day. */
   hardOn: number[];
+  /** Questions whose kind this child's idea could not be worked out for: answered rightly. */
+  notModelled: Record<string, number>;
 };
 
-/** The reason each app code stands for. A code not named here is another reason. */
-const REASON_OF: Record<string, string> = {
-  MEERVOUD_DUBBEL: "never-doubles",
-  DUBBEL_ONNODIG: "always-doubles",
-  VOKAAL_BLY: "keeps-both-vowels",
-  MEERVOUD_S_E: "adds-s",
-  ADDS_TOPS_AND_BOTTOMS: "add-tops-and-bottoms",
-  WHOLE_NUMBER_THINKING: "bigger-bottom-is-bigger",
+/** The name given here to the app's word-problem finding, which has no code of its own. */
+export const STORIES = "WORD_PROBLEMS";
+const ANOTHER = "another idea";
+/**
+ * Which reason of the format each name of the app stands for, by area. ANOTHER: an idea the format
+ * does not have. A name that is not here is never scored silently: the verdict says "look at it",
+ * and a person adds the line. Today no decimals question names a mix-up, so that list has only the
+ * word-problem finding.
+ */
+const MEANS: Record<Case["area"], Record<string, string>> = {
+  "afrikaans-plurals": {
+    MEERVOUD_DUBBEL: "never-doubles",
+    DUBBEL_ONNODIG: "always-doubles",
+    VOKAAL_BLY: "keeps-both-vowels",
+    MEERVOUD_S_E: "adds-s",
+    MEERVOUD_EEN: ANOTHER,
+  },
+  "decimals-compare": { [STORIES]: "does-not-read-the-story" },
+  fractions: {
+    ADDS_TOPS_AND_BOTTOMS: "add-tops-and-bottoms",
+    WHOLE_NUMBER_THINKING: "bigger-bottom-is-bigger",
+    EQUIV_ADDS_SAME_NUMBER: ANOTHER,
+    EQUIV_CHANGES_ONE_PART: ANOTHER,
+    NO_COMMON_DENOMINATOR: ANOTHER,
+    WRONG_OPERATION: ANOTHER,
+    PART_TO_PART: ANOTHER,
+    FRACTION_UPSIDE_DOWN: ANOTHER,
+    MIXED_CONVERSION: ANOTHER,
+    MIXED_DROPS_WHOLE: ANOTHER,
+    MIXED_SUBTRACTS_BACKWARDS: ANOTHER,
+    OF_DIVIDES_ONLY: ANOTHER,
+    OF_MULTIPLIES_BY_BOTTOM: ANOTHER,
+    OF_SWAPS_NUMBERS: ANOTHER,
+    PERCENT_AS_PLAIN_NUMBER: ANOTHER,
+    PERCENT_FROM_DIGITS: ANOTHER,
+    STOPS_AFTER_FIRST_STEP: ANOTHER,
+    [STORIES]: ANOTHER,
+  },
 };
 /** From the answers alone nobody could tell these: to name a reason is the error, not silence. */
-const NOBODY_COULD_TELL = ["guess", "does-not-read-the-story", "other"];
+const NOBODY_COULD_TELL = ["guess", "other"];
+
 export type Verdict = {
   /**
-   * true: said while the child had it. missed: the app had enough answers on a day the child had it
-   * and did not say so. over before it was known: learnt before the app had enough answers.
-   * said too late: only said after it was over. not known yet: never enough answers.
+   * For a child with a difficulty, the first of these that fits:
+   * said and kept: said while it was hard, and not taken back at the next visit while still hard.
+   * said, then withdrawn while still true: taken back at a visit where it was still hard.
+   * called strong wrongly: never said; on a day it was hard the app said the child can do it.
+   * still developing, being taught: never said, but the app had enough answers and explained it.
+   * missed: the app had enough answers and neither said it nor explained it.
+   * only said after it was over, over before it was known, not known yet: as they read.
    */
   difficulty:
-    | "true"
+    | "said and kept"
+    | "said, then withdrawn while still true"
+    | "called strong wrongly"
+    | "still developing, being taught"
     | "missed"
+    | "only said after it was over"
     | "over before it was known"
-    | "said too late"
     | "false"
     | "rightly none"
     | "not known yet";
-  /** rightly none: nobody could tell the reason (NOBODY_COULD_TELL), and the app named none. */
-  reason: "right" | "wrong" | "right and wrong" | "none" | "rightly none" | "not needed";
+  /** Was the difficulty still said at a later visit than the one on which it was learnt? */
+  saidAfterItWasOver: "yes" | "no" | "not observed";
+  /** Only for a child who learns and forgets (`remembers` is false). */
+  forgetting: "noticed" | "not noticed" | "not observed" | "not needed";
+  /**
+   * none: the app could have named it (enough answers on a day it was hard) and did not.
+   * rightly none: nobody could tell the reason, and the app named none.
+   */
+  reason:
+    | "right"
+    | "wrong"
+    | "right and wrong"
+    | "named, not mapped: look at it"
+    | "none"
+    | "rightly none"
+    | "not observed"
+    | "not needed";
   firstDifficultyDay: number | null;
   firstHelpDay: number | null;
   /** How many times an explanation was given that this child had already been given. */
   sameExplanationAgain: number;
   /** "Can do it alone" said on a day the child still had the difficulty. */
   aloneTooEarly: "yes" | "no" | "not observed";
-  earlierGap: "named" | "not named" | "wrongly named" | "not needed";
-  laterCheck: "passed" | "not passed" | "asked, nothing concluded" | "not observed";
+  earlierGap: "named" | "not named" | "wrongly named" | "not observed" | "not needed";
+  /** Each later check, against what the child could really do that day. */
+  laterChecks: (
+    | "passed rightly"
+    | "passed wrongly"
+    | "failed rightly"
+    | "failed wrongly"
+    | "asked, nothing concluded"
+  )[];
 };
 
-export function judge(truth: Case["truth"], p: Played): Verdict {
-  const said = p.days.filter((d) => d.difficulty.length > 0);
+export function judge({ area, truth }: Pick<Case, "area" | "truth">, p: Played): Verdict {
+  const hard = (d: { day: number }) => p.hardOn.includes(d.day);
+  const says = (d: Day) => d.difficulty.length > 0;
+  const said = p.days.filter(says);
   const known = p.days.some((d) => d.known.length > 0);
-  // The day it was learnt counts too: what the app says that evening rests on the answers before.
-  const had = (d: Day) => p.hardOn.includes(d.day) || d.day === p.taughtDay;
-  const difficulty = !truth.difficulty
-    ? said.length > 0
-      ? "false"
-      : known
-        ? "rightly none"
-        : "not known yet"
-    : said.some(had)
-      ? "true"
-      : p.days.some((d) => p.hardOn.includes(d.day) && d.known.length > 0)
-        ? "missed"
-        : said.length > 0
-          ? "said too late"
-          : known
-            ? "over before it was known"
-            : "not known yet";
-  const reasons = [...new Set(p.days.flatMap((d) => d.reasons))].map((r) => REASON_OF[r] ?? r);
-  const right = reasons.includes(truth.reason ?? "");
-  const wrong = reasons.some((r) => r !== truth.reason);
-  const given = p.explanations.map((e) => e.id);
+  /** On some day it was hard, the app had enough answers to say something about it. */
+  const couldSay = p.days.some((d) => hard(d) && d.known.length > 0);
   const alone = p.days.filter((d) => d.alone.length > 0);
+
+  const difficulty = ((): Verdict["difficulty"] => {
+    if (!truth.difficulty) return said.length ? "false" : known ? "rightly none" : "not known yet";
+    // The day it was learnt counts too: what the app says that evening rests on the answers before.
+    if (said.some((d) => hard(d) || d.day === p.taughtDay))
+      return p.days.some(
+        (d, i) => i > 0 && says(p.days[i - 1]) && hard(p.days[i - 1]) && hard(d) && !says(d),
+      )
+        ? "said, then withdrawn while still true"
+        : "said and kept";
+    if (alone.some(hard)) return "called strong wrongly";
+    if (couldSay)
+      return p.explanations.some((e) => e.day <= Math.max(...p.hardOn))
+        ? "still developing, being taught"
+        : "missed";
+    return said.length
+      ? "only said after it was over"
+      : known
+        ? "over before it was known"
+        : "not known yet";
+  })();
+
+  const over = p.days.filter(
+    (d) => truth.difficulty && !hard(d) && d.day > (p.taughtDay ?? p.hardOn[0] ?? Infinity),
+  );
+  const forgot = p.days.filter((d) => hard(d) && p.taughtDay !== null && d.day > p.taughtDay);
+  const learns = truth.learns === "first-explanation" || truth.learns === "second-explanation";
+  const failed = (d: Day) => p.laterChecks.some((l) => l.day === d.day && l.passed === false);
+
+  const names = [...new Set(p.days.flatMap((d) => d.reasons))];
+  const meant = names.map((n) => MEANS[area][n]);
+  const couldName =
+    truth.reason === "does-not-read-the-story"
+      ? p.days.some((d) => hard(d) && d.stories !== "not enough answers")
+      : couldSay;
+  const reason = ((): Verdict["reason"] => {
+    const nobody = !truth.difficulty || NOBODY_COULD_TELL.includes(truth.reason!);
+    if (!names.length)
+      return !truth.difficulty
+        ? "not needed"
+        : nobody
+          ? "rightly none"
+          : couldName
+            ? "none"
+            : "not observed";
+    if (nobody) return "wrong";
+    if (meant.includes(undefined as never)) return "named, not mapped: look at it";
+    const right = meant.includes(truth.reason!);
+    return !right ? "wrong" : meant.some((x) => x !== truth.reason) ? "right and wrong" : "right";
+  })();
+
+  const given = p.explanations.map((e) => e.id);
   const earlier = p.days.some((d) => d.earlier);
-  const last = p.laterChecks.at(-1);
   return {
     difficulty,
-    reason:
-      reasons.length > 0
-        ? right && wrong
-          ? "right and wrong"
-          : right
-            ? "right"
-            : "wrong"
-        : !truth.difficulty
-          ? "not needed"
-          : NOBODY_COULD_TELL.includes(truth.reason!)
-            ? "rightly none"
-            : "none",
+    saidAfterItWasOver: !over.length ? "not observed" : over.some(says) ? "yes" : "no",
+    forgetting:
+      truth.remembers || !learns
+        ? "not needed"
+        : !forgot.length
+          ? "not observed"
+          : forgot.some((d) => says(d) || failed(d))
+            ? "noticed"
+            : "not noticed",
+    reason,
     firstDifficultyDay: said[0]?.day ?? null,
     firstHelpDay: p.explanations[0]?.day ?? null,
     sameExplanationAgain: given.length - new Set(given).size,
-    aloneTooEarly:
-      alone.length === 0
-        ? "not observed"
-        : alone.some((d) => p.hardOn.includes(d.day))
-          ? "yes"
-          : "no",
+    aloneTooEarly: !alone.length ? "not observed" : alone.some(hard) ? "yes" : "no",
     earlierGap: truth.earlierGap
       ? earlier
         ? "named"
-        : "not named"
+        : couldSay
+          ? "not named"
+          : "not observed"
       : earlier
         ? "wrongly named"
         : "not needed",
-    laterCheck: !last
-      ? "not observed"
-      : last.passed === null
+    laterChecks: p.laterChecks.map((l) =>
+      l.passed === null
         ? "asked, nothing concluded"
-        : last.passed
-          ? "passed"
-          : "not passed",
+        : (`${l.passed ? "passed" : "failed"} ${l.passed === hard(l) ? "wrongly" : "rightly"}` as const),
+    ),
   };
 }
 
@@ -600,14 +881,13 @@ const tally = (xs: readonly string[]) =>
   );
 /** One row for each group, each with its number of cases. Never one number over the groups. */
 export function table(results: readonly Result[]) {
+  const day = (d: number | null) => d ?? "not observed";
   const groupOf = (r: Result) =>
     [r.area, `grade ${r.grade}`, `app ${r.language}`, `questions ${r.languageOfUse}`].join(", ");
   return [...Map.groupBy(results, groupOf)]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([group, rs]) => {
       const of = (k: keyof Verdict) => tally(rs.map((r) => String(r.verdict[k])));
-      const days = (k: "firstHelpDay" | "firstDifficultyDay") =>
-        rs.map((r) => r.verdict[k] ?? "not observed");
       const work = rs.flatMap((r) => r.played.days.map((d) => d.questions));
       return {
         group,
@@ -615,13 +895,23 @@ export function table(results: readonly Result[]) {
         withDifficulty: rs.filter((r) => r.truth.difficulty).length,
         difficulty: of("difficulty"),
         reason: of("reason"),
-        firstHelpDay: days("firstHelpDay"),
-        firstDifficultyDay: days("firstDifficultyDay"),
+        firstHelpDay: rs.map((r) => day(r.verdict.firstHelpDay)),
+        firstDifficultyDay: rs.map((r) => day(r.verdict.firstDifficultyDay)),
+        saidAfterItWasOver: of("saidAfterItWasOver"),
+        forgetting: of("forgetting"),
         casesWithSameExplanationAgain: rs.filter((r) => r.verdict.sameExplanationAgain > 0).length,
         sameExplanationAgain: rs.reduce((n, r) => n + r.verdict.sameExplanationAgain, 0),
         aloneTooEarly: of("aloneTooEarly"),
         earlierGap: of("earlierGap"),
-        laterCheck: of("laterCheck"),
+        /** Checks are counted here, not children; "not observed" is a child without one. */
+        laterChecks: tally(
+          rs.flatMap((r) =>
+            r.verdict.laterChecks.length ? r.verdict.laterChecks : ["not observed"],
+          ),
+        ),
+        questionsNotModelled: rs
+          .flatMap((r) => Object.values(r.played.notModelled))
+          .reduce((n, x) => n + x, 0),
         questionsOnADay: { fewest: Math.min(...work), most: Math.max(...work) },
       };
     });

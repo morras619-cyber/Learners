@@ -22,7 +22,6 @@ import { createDb, type Db } from "@/db/client";
 import { parentProgress } from "@/dashboard/parent-progress";
 import { RETEST_LENGTH } from "@/diagnosis/checkup";
 import { RULES, saDay } from "@/diagnosis/evidence";
-import { GENERATORS, isGeneratorKey } from "@/diagnosis/generators";
 import { topicDiagnosis } from "@/diagnosis/report";
 import { helpTonight } from "@/exams/help-tonight";
 import { newJourneyRules } from "@/learning/engine/store";
@@ -46,15 +45,20 @@ import { rightAnswer } from "@/questions/formats";
 import { contentFingerprint } from "../db/content-fingerprint";
 import { syntheticChildren, type Child, type Item } from "../test-environment/synthetic-child";
 import {
-  answersOn,
+  ABOUT_THE_IDEA,
   CaseFile,
   chance,
   compareRuns,
   judge,
   madeAnswer,
+  memory,
   LONG_VOWEL_OBJECTIVES,
   PLURAL_OBJECTIVES,
   pluralAnswer,
+  pluralShowing,
+  showing,
+  sittingShows,
+  STORIES,
   table,
   type Case,
   type Day,
@@ -218,24 +222,6 @@ async function removeFamily(db: Db, email: string) {
   await db.user.delete({ where: { id: user.id } });
 }
 
-/** What the child has met so far: explanations, and since when the difficulty is over. */
-function memory(c: Case) {
-  const explanations: Played["explanations"] = [];
-  let taughtDay: number | null = null;
-  return {
-    explanations,
-    get taughtDay() {
-      return taughtDay;
-    },
-    /** `helps`: about the thing that is hard; an explanation of something else teaches nothing. */
-    shown(day: number, id: string, second: boolean, helps = true) {
-      explanations.push({ day, id });
-      if (helps && c.truth.learns === (second ? "second-explanation" : "first-explanation"))
-        taughtDay ??= day;
-    },
-    way: (day: number) => answersOn(c, day, taughtDay),
-  };
-}
 type Memory = ReturnType<typeof memory>;
 const topicIdOf = async (db: Db, code: string) =>
   (
@@ -254,6 +240,9 @@ async function questionsOn({ db, child }: Ctx, day: number) {
   });
   return all.filter((a) => saDay(a.answeredAt) === on).length;
 }
+/** One question as it is written down: kind, what the child did, and if it could show the idea. */
+const askedOne = (kind: string, right: boolean, shows: string | null) =>
+  `${kind}: ${right ? "right" : "wrong"}${shows ? `, ${shows}` : ""}`;
 const unique = (xs: string[]) => [...new Set(xs)].sort();
 
 // ---- ordinary practice: Afrikaans plurals ------------------------------------------------
@@ -273,6 +262,7 @@ async function pluralDay(
 ) {
   const { db, c, child } = ctx;
   const did: string[] = [];
+  const asked: Day["asked"] = [];
   const opts = { allowDraftContent: getConfig().allowDraftContent };
   // The subject's page offers a memory challenge on older work: taken first whenever it is there.
   clock = START + day * DAY - 1_800_000;
@@ -287,8 +277,9 @@ async function pluralDay(
     if (id) {
       const went = await round(ctx, m, id, day);
       did.push(`memory challenge: ${went.said}`);
-      if (went.plurals)
-        later.push({ day, what: `memory challenge: ${went.plurals}`, passed: null });
+      asked.push({ in: "memory challenge", questions: went.asked });
+      if (went.asked.length)
+        later.push({ day, what: "memory challenge", passed: null, asked: went.asked });
     }
   }
   for (const [turn, code] of TOPICS["afrikaans-plurals"].codes.entries()) {
@@ -309,14 +300,17 @@ async function pluralDay(
       continue;
     }
     const went = await round(ctx, m, sessionId, day);
+    asked.push({ in: `${code}: round`, questions: went.asked });
     did.push(`${code}: round${help?.way ? ` with help (${help.way})` : ""} ${went.said}`);
   }
-  return did;
+  return { did, asked };
 }
 
 async function round({ db, c, child }: Ctx, m: Memory, sessionId: string, day: number) {
   const drafts = getConfig().allowDraftContent;
-  let [first, right, plurals, pluralsRight] = [0, 0, 0, 0];
+  let [first, right] = [0, 0];
+  /** The questions about plurals, in order. */
+  const asked: string[] = [];
   const aboutPlurals = (s: Slot) =>
     PLURAL_OBJECTIVES.some((o) => s.authoredKey!.startsWith(`${o}-`));
   /** The way on the lesson's screen last, sent back with the answer as the website does. */
@@ -324,11 +318,12 @@ async function round({ db, c, child }: Ctx, m: Memory, sessionId: string, day: n
     const lesson = await openWordLesson(db, child.id, sessionId, { drafts, pictures: true });
     if (!lesson) return undefined;
     if (aboutPlurals(slot) && !lesson.own)
-      m.shown(
+      m.shown({
         day,
-        `${lesson.subject?.kind ?? "words"}: ${lesson.prompt} (${lesson.way})`,
-        lesson.way === "second_way",
-      );
+        id: `${lesson.subject?.kind ?? "words"}: ${lesson.prompt} (${lesson.way})`,
+        about: "plurals",
+        way: lesson.way,
+      });
     return lesson.way;
   };
   for (let n = 0; n < 200; n++) {
@@ -337,7 +332,7 @@ async function round({ db, c, child }: Ctx, m: Memory, sessionId: string, day: n
     if (view.completed && !view.help)
       return {
         said: `${right}/${first} right at first`,
-        plurals: plurals ? `plurals ${pluralsRight}/${plurals}` : null,
+        asked,
       };
     const plan = (await db.practiceSession.findUniqueOrThrow({ where: { id: sessionId } }))
       .plan as unknown as RoundPlan;
@@ -345,22 +340,21 @@ async function round({ db, c, child }: Ctx, m: Memory, sessionId: string, day: n
     const index = p?.index ?? view.index;
     const slot = p?.step === "twin" ? p.twin! : plan.items[index];
     const rng = setChance(c.id, "answer", sessionNumber(day, slot), p?.step ?? "first", index);
-    const reply = () => {
-      const q: TapQuestion = {
-        id: slot.authoredKey!,
-        format: slot.tap!.format,
-        prompt: slot.tap!.prompt,
-        options: slot.tap!.options,
-        targets: slot.tap!.targets,
-        // A word made of tiles is sent as its tiles, in order.
-        answer:
-          slot.tap!.format === "build_word"
-            ? rightAnswer(slot.mark!).split(",")
-            : (slot.mark!.answer as TapQuestion["answer"]),
-        ruledOut: p?.ruledOut,
-      };
-      return pluralAnswer(q, m.way(day), rng, (w) => chance(c.id, "word", w));
+    const q: TapQuestion = {
+      id: slot.authoredKey!,
+      format: slot.tap!.format,
+      prompt: slot.tap!.prompt,
+      options: slot.tap!.options,
+      targets: slot.tap!.targets,
+      // A word made of tiles is sent as its tiles, in order.
+      answer:
+        slot.tap!.format === "build_word"
+          ? rightAnswer(slot.mark!).split(",")
+          : (slot.mark!.answer as TapQuestion["answer"]),
+      ruledOut: p?.ruledOut,
     };
+    const ofWord = (w: string) => chance(c.id, "word", w);
+    const reply = () => pluralAnswer(q, m.way(day), rng, ofWord);
     if (p) {
       if (c.usesHelp === "never") {
         // "Show me the answer": no lesson, no second try.
@@ -401,10 +395,8 @@ async function round({ db, c, child }: Ctx, m: Memory, sessionId: string, day: n
     if (!r.ok) throw new Error(`${c.id}: ${slot.authoredKey} refused (${r.reason})`);
     first++;
     if (r.correct) right++;
-    if (aboutPlurals(slot)) {
-      plurals++;
-      if (r.correct) pluralsRight++;
-    }
+    if (aboutPlurals(slot))
+      asked.push(askedOne(q.id, r.correct, pluralShowing(q, m.way(day).how, ofWord)));
   }
   throw new Error(`${c.id}: the round did not end`);
 }
@@ -412,11 +404,15 @@ async function round({ db, c, child }: Ctx, m: Memory, sessionId: string, day: n
 const sessionNumber = (day: number, slot: Slot) => `${day}:${slot.authoredKey}`;
 
 /** What the parent's page and the evening note say about the plural parts of the two topics. */
-async function pluralState(ctx: Ctx, day: number, did: string[]): Promise<Day> {
+async function pluralState(
+  ctx: Ctx,
+  day: number,
+  { did, asked }: Pick<Day, "did" | "asked">,
+): Promise<Day> {
   const { db, c, child, parentId } = ctx;
   const cfg = getConfig();
   const now = new Date();
-  const out: Day = { ...emptyDay(day, did), questions: await questionsOn(ctx, day) };
+  const out: Day = { ...emptyDay(day, did, asked), questions: await questionsOn(ctx, day) };
   const p = await parentProgress(db, parentId, child.id, {
     language: c.language,
     allowDraftContent: cfg.allowDraftContent,
@@ -491,15 +487,18 @@ async function mixUpCodes(db: Db, topicId: string) {
   );
 }
 
-const emptyDay = (day: number, did: string[]): Day => ({
+const emptyDay = (day: number, did: string[], asked: Day["asked"]): Day => ({
   day,
   did,
+  asked: asked.filter((a) => a.questions.length > 0),
   questions: 0,
   difficulty: [],
   known: [],
   alone: [],
   reasons: [],
   earlier: false,
+  // Ordinary practice has no such rule; the check-up says its own below.
+  stories: "not enough answers",
   parent: [],
 });
 const tidy = (d: Day): Day => ({
@@ -513,24 +512,14 @@ const tidy = (d: Day): Day => ({
 // ---- the check-up and what follows it: decimals and fractions ------------------------------
 
 /**
- * The skills this child's difficulty is in: those whose questions can show the reason. The "is this
- * claim true" question is left out: it stands in every skill and can be about any idea.
+ * The skills this child's difficulty is in: those with a kind of question that is about the idea
+ * (declared in uei-compare-rules.ts). For a child without one idea, and for decimals: every target.
  */
 function focusSkills(c: Case, skills: { code: string; kind: string; items: string[] }[]) {
-  const code = {
-    "add-tops-and-bottoms": "ADDS_TOPS_AND_BOTTOMS",
-    "bigger-bottom-is-bigger": "WHOLE_NUMBER_THINKING",
-  }[c.truth.reason ?? ""];
-  const targets = skills.filter((s) => s.kind === "target");
-  const showing = targets.filter((s) =>
-    s.items.some(
-      (k) =>
-        k !== "claim" &&
-        isGeneratorKey(k) &&
-        (GENERATORS[k].reveals as readonly string[]).includes(code ?? ""),
-    ),
-  );
-  return (code ? showing : targets).map((s) => s.code);
+  const kinds = ABOUT_THE_IDEA[c.truth.reason ?? ""];
+  return skills
+    .filter((s) => s.kind === "target" && (!kinds || s.items.some((k) => kinds.includes(k))))
+    .map((s) => s.code);
 }
 
 async function checkupChild(ctx: Ctx, m: Memory) {
@@ -554,12 +543,15 @@ async function checkupChild(ctx: Ctx, m: Memory) {
     allowDraftContent: getConfig().allowDraftContent,
   });
   let day = 0;
-  let asked = 0;
-  /** The explanation of today's teaching sitting, and its skill. */
-  let sitting: { code: string; second: boolean } | null = null;
-  const explained = (code: string, what: string, second: boolean) => {
-    if (teaches.includes(code) || focus.includes(code))
-      m.shown(day, `${code}: ${what}`, second, teaches.includes(code));
+  let n = 0;
+  /** The questions of the activity going on, and of today's later checks by skill. */
+  let questions: string[] = [];
+  const laterAsked = new Map<string, string[]>();
+  const notModelled: Record<string, number> = {};
+  let sitting: ReturnType<typeof sittingShows> | null = null;
+  const explained = (about: string, way: string) => {
+    if (teaches.includes(about) || focus.includes(about))
+      m.shown({ day, id: `${about}: ${way}`, about, way }, teaches.includes(about));
   };
   const player: Child = {
     name: c.id,
@@ -568,19 +560,30 @@ async function checkupChild(ctx: Ctx, m: Memory) {
     // The driver asks for an answer; the child's own choice is handed over under a name of ours,
     // in the driver's copy of the question only. The app marks what was sent, as always.
     behave: ({ item, skill }) => {
-      const q = item.q as Item["q"] & MadeQuestion;
-      const generatorKey = (item as Item & { generatorKey?: string }).generatorKey ?? "";
-      const rng = chance(c.id, "answer", day, asked++, q.prompt);
-      const a = madeAnswer(
-        area,
-        { ...q, generatorKey },
-        m.way(day),
-        rng,
-        !c.truth.earlierGap && earlierSteps.has(skill ?? ""),
-      );
-      if (a === q.answer) return "right";
-      (q.wrong as Record<string, string>)[a] = "chosen";
-      for (const k of Object.keys(q.wrong)) if (k !== a) delete q.wrong[k];
+      const planned = item as Item & {
+        generatorKey?: string;
+        laterRecheck?: boolean;
+        purpose?: string;
+      };
+      const kind = planned.generatorKey ?? "";
+      sitting?.question();
+      // The child gets the question without the app's list of mix-ups (`wrong`).
+      const { type, prompt, answer } = item.q;
+      const choices = "choices" in item.q ? item.q.choices : undefined;
+      const q: MadeQuestion = { generatorKey: kind, type, prompt, choices, answer };
+      const fine = !c.truth.earlierGap && earlierSteps.has(skill ?? "");
+      const way = m.way(day);
+      const a = madeAnswer(area, q, way, chance(c.id, "answer", day, n++, prompt), fine);
+      const shows = showing(area, q, way.how, fine);
+      if (shows === "not modelled") notModelled[kind] = (notModelled[kind] ?? 0) + 1;
+      const line = askedOne(kind, a === answer, shows);
+      questions.push(line);
+      if (planned.laterRecheck || planned.purpose === "later-check") {
+        const key = `${day} ${skill}`;
+        laterAsked.set(key, [...(laterAsked.get(key) ?? []), line]);
+      }
+      if (a === answer) return "right";
+      item.q.wrong = { [a]: "chosen" } as unknown as typeof item.q.wrong;
       return "chosen";
     },
     learner: child,
@@ -588,16 +591,8 @@ async function checkupChild(ctx: Ctx, m: Memory) {
     // The driver adds a skill's code when its lesson is finished, or a scene's when that is done.
     taught: new (class extends Set<string> {
       add(what: string) {
-        if (sitting && what === sitting.code)
-          explained(what, `explanation ${sitting.second ? 2 : 1}`, sitting.second);
-        else if (sitting) {
-          const { code } = sitting;
-          explained(
-            code,
-            `scene ${what}`,
-            m.explanations.some((e) => e.id.startsWith(`${code}:`)),
-          );
-        }
+        const way = sitting?.named(what);
+        if (way) explained(sitting!.code, way);
         return super.add(what);
       }
     })(),
@@ -611,12 +606,14 @@ async function checkupChild(ctx: Ctx, m: Memory) {
   const hardOn: number[] = [];
   for (day of c.days) {
     const did: string[] = [];
+    const asked: Day["asked"] = [];
     for (let k = 0; k < ACTIVITIES_A_DAY; k++) {
       clock = START + day * DAY + k * 3_600_000;
       setChance(c.id, "activity", day, k);
       const now = new Date();
       const step = await tutorStepInTopic(db, child, topicId, driver.opts(now));
       sitting = null;
+      questions = [];
       if (step.kind === "journey") {
         const code = skills.find((s) => s.id === step.skillId)!.code;
         // Opening it is what the driver does next; opened once, the same sitting is given again.
@@ -625,24 +622,31 @@ async function checkupChild(ctx: Ctx, m: Memory) {
           ? ((await db.practiceSession.findUniqueOrThrow({ where: { id: r.sessionId } }))
               .plan as unknown as { lesson?: { explanation: 1 | 2; skillId?: string } })
           : null;
-        sitting = { code, second: plan?.lesson?.explanation === 2 };
-      }
+        sitting = sittingShows(code, plan?.lesson?.explanation ?? 1);
+      } else if (step.kind === "practice")
+        // Extra practice can stop for a scene as well.
+        sitting = sittingShows(skills.find((s) => s.id === step.skillId)!.code, 1);
       const line = await driver.act(player, step, now);
       if (line === null) {
         did.push(`rest${step.kind === "rest" ? ` (${step.why})` : ""}`);
         break;
       }
       did.push(line);
+      asked.push({ in: line, questions });
       if (step.kind === "step" && step.step === "lesson") {
         const code = skills.find((s) => s.id === step.skillId)!.code;
-        explained(code, `explanation ${step.explanation}`, step.explanation === 2);
+        explained(code, `explanation ${step.explanation}`);
       }
       if (/refused/.test(line)) break;
     }
-    days.push(await checkupState(ctx, topicId, focus, day, did));
+    days.push(await checkupState(ctx, topicId, focus, day, { did, asked }));
     if (isHard(c, m, day)) hardOn.push(day);
   }
-  return { days, hardOn, laterChecks: await laterChecks(ctx, topicId, focus) };
+  const later = (await laterChecks(ctx, topicId, focus)).map(({ skill, ...l }) => ({
+    ...l,
+    asked: laterAsked.get(`${l.day} ${skill}`) ?? [],
+  }));
+  return { days, hardOn, laterChecks: later, notModelled };
 }
 const isHard = (c: Case, m: Memory, day: number) => {
   const { how, guess } = m.way(day);
@@ -654,12 +658,12 @@ async function checkupState(
   topicId: string,
   focus: string[],
   day: number,
-  did: string[],
+  { did, asked }: Pick<Day, "did" | "asked">,
 ): Promise<Day> {
   const { db, c, child, parentId } = ctx;
   const cfg = getConfig();
   const now = new Date();
-  const out: Day = { ...emptyDay(day, did), questions: await questionsOn(ctx, day) };
+  const out: Day = { ...emptyDay(day, did, asked), questions: await questionsOn(ctx, day) };
   const d = (await topicDiagnosis(db, child, topicId, {
     allowDraftContent: cfg.allowDraftContent,
     now,
@@ -673,6 +677,18 @@ async function checkupState(
     if (s.earlier?.verdict === "starts_earlier") out.earlier = true;
   }
   for (const f of d.findings.filter((x) => x.status === "likely")) out.reasons.push(f.code);
+  const { flagged, application: told, calculation: sums } = d.wordProblems;
+  const rule = RULES.wordProblems;
+  if (flagged) {
+    out.stories = "flagged";
+    out.reasons.push(STORIES);
+    out.parent.push("check-up page: word problems are the hard part");
+  } else if (
+    told.answers >= rule.answers &&
+    told.days >= rule.days &&
+    sums.answers >= rule.calcAnswers
+  )
+    out.stories = "not flagged";
   if (d.resting.length) out.parent.push("check-up page: a teacher could help");
   const p = await parentProgress(db, parentId, child.id, {
     language: c.language,
@@ -710,6 +726,7 @@ async function laterChecks({ db, child }: Ctx, topicId: string, focus: string[])
     .filter((xs) => xs.length >= RULES.retention.questions)
     .map((xs) => ({
       day: dayOf(xs[0].answeredAt),
+      skill: codeOf(xs[0].skillId),
       what: `${codeOf(xs[0].skillId)}: a week later`,
       passed: xs.filter((x) => x.isCorrect).length >= RULES.retention.passRight,
     }));
@@ -732,6 +749,7 @@ async function laterChecks({ db, child }: Ctx, topicId: string, focus: string[])
     ...sittings,
     ...decided.map((d) => ({
       day: dayOf(d.decidedOn),
+      skill: codeOf(d.journey.skillId),
       what: `${codeOf(d.journey.skillId)}: ${d.kind}`,
       passed: kinds[d.kind as keyof typeof kinds],
     })),
@@ -748,17 +766,17 @@ async function play(db: Db, c: Case, setting: Setting): Promise<Result> {
   idRng = chance(c.id, "ids");
   const { ctx, email, deviceId } = await family(db, c, setting);
   const m = memory(c);
-  let played: Pick<Played, "days" | "hardOn" | "laterChecks">;
+  let played: Omit<Played, "explanations" | "taughtDay">;
   if (c.area === "afrikaans-plurals") {
     const days: Day[] = [];
     const hardOn: number[] = [];
     const laterChecks: Played["laterChecks"] = [];
     for (const day of c.days) {
-      const did = await pluralDay(ctx, deviceId, m, day, laterChecks);
-      days.push(await pluralState(ctx, day, did));
+      const went = await pluralDay(ctx, deviceId, m, day, laterChecks);
+      days.push(await pluralState(ctx, day, went));
       if (isHard(c, m, day)) hardOn.push(day);
     }
-    played = { days, hardOn, laterChecks };
+    played = { days, hardOn, laterChecks, notModelled: {} };
   } else played = await checkupChild(ctx, m);
   await removeFamily(db, email);
   const all: Played = {
@@ -774,7 +792,7 @@ async function play(db: Db, c: Case, setting: Setting): Promise<Result> {
     language: c.language,
     languageOfUse: use === "af" ? "af" : c.language,
     truth: c.truth,
-    verdict: judge(c.truth, all),
+    verdict: judge(c, all),
     played: all,
   };
 }
