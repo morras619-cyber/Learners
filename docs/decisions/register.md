@@ -1878,3 +1878,13 @@ they are next relied on.
 - **Coverage:** "Flag any reduction in the educational coverage of a subject, grade or objective. Do not conceal reductions behind improvements in overall question totals."
 - **Carry on** with teaching across all subjects through the shared Brain. "Do not start another extensive audit or research programme." The approved preview is not delayed.
 - **Unchanged:** all existing approval requirements. New or replaced questions need the founder's approval of the exact content version.
+
+### FD-0131 · The next teaching update on the shared preview: approved
+
+**Date:** 1 January 2027. **Issue:** #6. (FD-0130 is the WhatsApp decision, recorded on a later branch.)
+
+- **Founder:** "Merge app version 9aee4b5078059413b8348bf900820793c7e8457f into integration and update the shared preview database to content version 21db37e0bfb1aeaadb81de6b249027cdeb066e57f1b2d6b19d06a464f62fa391."
+- **Before and after:** "Complete the pre-deployment checks, establish a recovery point, preserve existing learner answers, marks and progress, and verify the deployment afterwards."
+- **Limits:** "Both educational pilots and the shared learning step must remain disabled. Production must remain untouched. This approval is for our private testing environment only."
+- **Next:** "Continue the existing parallel development work without interruption, including the shared learning step for both website and phone, and expanded teaching across all subjects."
+- **Content report:** [2027-01-01-next-update.md](../review/content/2027-01-01-next-update.md).
