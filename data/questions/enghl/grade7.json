@@ -1405,24 +1405,24 @@
       }
     },
     {
-      "id": "ENGHL-G7-T1-04-01-Q6",
+      "id": "ENGHL-G7-T1-04-01-Q6v2",
       "objective": "ENGHL-G7-T1-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "Every morning, Lebo ___ the bus to school.",
+        "prompt": "Nowadays my cousin ___ the early bus to school.",
         "options": {
           "a": "catch",
-          "b": "caught",
-          "c": "catches",
-          "d": "catched"
+          "b": "catches",
+          "c": "catched",
+          "d": "catching"
         },
-        "hint": "'Every morning' tells you something happens as a habit, now. Who does it: one person or more?",
-        "why": "'Every morning' needs the simple present tense, and Lebo is one person, so the verb takes -es: 'catches'."
+        "hint": "How many people is the sentence about? The verb must agree with the subject and must stand on its own.",
+        "why": "'Nowadays' needs the simple present tense, and 'my cousin' is one person, so the verb takes -es: 'catches'. 'Catching' needs a helping verb, and 'catched' is not a word."
       },
-      "answer": "c",
+      "answer": "b",
       "mixUps": {
         "a": "SUBJECT_VERB_AGREEMENT",
-        "b": "TENSE_MIXED",
+        "c": "VERB_FORM_MIXED",
         "d": "VERB_FORM_MIXED"
       }
     },
@@ -6528,6 +6528,13 @@
     {
       "objective": "ENGHL-G7-T4-03-04",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGHL-G7-T1-04-01-Q6",
+      "by": "ENGHL-G7-T1-04-01-Q6v2",
+      "why": "Two right answers: a habit can also be in the past. 'Every morning, Lebo caught the bus' was marked wrong but is right English; the plain past is no longer an option."
     }
   ]
 }

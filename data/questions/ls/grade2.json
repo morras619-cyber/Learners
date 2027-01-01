@@ -45,37 +45,37 @@
       }
     },
     {
-      "id": "LS-G2-T1-01-01-Q2",
+      "id": "LS-G2-T1-01-01-Q2v2",
       "objective": "LS-G2-T1-01-01",
       "format": "choose_one",
       "en": {
-        "prompt": "Which food gives us energy?",
+        "prompt": "Which food is mainly for energy?",
         "options": {
-          "a": "bread",
-          "b": "sweets",
-          "c": "chocolate",
-          "d": "ice cream"
+          "a": "carrot",
+          "b": "egg",
+          "c": "bread",
+          "d": "broccoli"
         },
-        "hint": "It is healthy and filling.",
-        "why": "Bread gives us energy. Sweets are a treat."
+        "hint": "Think of food that gives us power to play.",
+        "why": "Bread is mainly for energy. Eggs help us grow. Vegetables keep us healthy."
       },
       "af": {
-        "prompt": "Watter voedsel gee ons energie?",
+        "prompt": "Watter voedsel is veral vir energie?",
         "options": {
-          "a": "brood",
-          "b": "lekkers",
-          "c": "sjokolade",
-          "d": "roomys"
+          "a": "wortel",
+          "b": "eier",
+          "c": "brood",
+          "d": "broccoli"
         },
-        "hint": "Dit is gesond en maak versadig.",
-        "why": "Brood gee ons energie. Lekkers is iets vir soms."
+        "hint": "Dink aan kos wat ons krag gee om te speel.",
+        "why": "Brood is veral vir energie. Eiers help ons groei. Groente hou ons gesond."
       },
-      "answer": "a",
+      "answer": "c",
       "pictures": {
-        "a": "bread",
-        "b": "sweets",
-        "c": "chocolate",
-        "d": "ice cream"
+        "a": "carrot",
+        "b": "egg",
+        "c": "bread",
+        "d": "broccoli"
       }
     },
     {
@@ -11744,6 +11744,11 @@
       "id": "LS-G2-T1-04-02-Q7",
       "by": "LS-G2-T1-04-02-Q7v2",
       "why": "Child safety (audit CA3j-02): the last step 'Boil the water' was the child's; CAPS p.42 'Simple ways of purifying water' is kept, and a grown-up now boils it."
+    },
+    {
+      "id": "LS-G2-T1-01-01-Q2",
+      "by": "LS-G2-T1-01-01-Q2v2",
+      "why": "Four right answers: sweets, chocolate and ice cream also give energy; the question now asks which food is mainly for energy, next to foods with another main job."
     }
   ]
 }

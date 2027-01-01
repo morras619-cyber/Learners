@@ -887,18 +887,18 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGFAL-G2-T1-02-33-Q2: Word bank
+### ENGFAL-G2-T1-02-33-Q2v2: Word bank
 
-|                       | English                                    |
-| --------------------- | ------------------------------------------ |
-| Question              | I ___ find my shoe.                        |
-| Option a ✔            | can't                                      |
-| Option b              | help                                       |
-| Option c              | wish                                       |
-| Option d              | green                                      |
-| Answer                | can't                                      |
-| Hint                  | Read the sentence. Which word makes sense? |
-| Why (after answering) | I can't find my shoe.                      |
+|                       | English                                      |
+| --------------------- | -------------------------------------------- |
+| Question              | It is too dark. I ___ see.                   |
+| Option a              | help                                         |
+| Option b ✔            | can't                                        |
+| Option c              | wish                                         |
+| Option d              | green                                        |
+| Answer                | can't                                        |
+| Hint                  | Read both sentences. Which word makes sense? |
+| Why (after answering) | It is too dark, so I can't see.              |
 
 The gap is shown as `___`.
 
@@ -3404,20 +3404,20 @@ The gap is shown as `___`.
 | Why (after answering)                  | Yes. A forest is a place with many trees.                                             |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
-### ENGFAL-G2-T2-02-38-Q4: Word bank
+### ENGFAL-G2-T2-02-38-Q4v2: Word bank
 
 |                                    | English                                                                                                                        |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Question                           | Lisa is the ___ of Mr and Mrs Dube.                                                                                            |
-| Option a                           | son                                                                                                                            |
-| Option b                           | safe                                                                                                                           |
-| Option c ✔                         | daughter                                                                                                                       |
+| Question                           | The girl is the ___ of Mr and Mrs Dube.                                                                                        |
+| Option a ✔                         | daughter                                                                                                                       |
+| Option b                           | son                                                                                                                            |
+| Option c                           | safe                                                                                                                           |
 | Option d                           | wear                                                                                                                           |
 | Answer                             | daughter                                                                                                                       |
 | Hint                               | Read the sentence. Which word makes sense?                                                                                     |
-| Why (after answering)              | Lisa is a girl, so she is their daughter.                                                                                      |
-| Mix-up if a: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action.                                          |
-| Mix-up if b: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
+| Why (after answering)              | A girl is the daughter of her mother and father.                                                                               |
+| Mix-up if b: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action.                                          |
+| Mix-up if c: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 | Mix-up if d: SAME_THEME_WORD       | Picks another word or picture from the same topic that does not fit here. The child may know the word but not yet its meaning. |
 
 The gap is shown as `___`.
@@ -3602,15 +3602,15 @@ The gap is shown as `___`.
 | Mix-up if c: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 | Mix-up if d: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
-### ENGFAL-G2-T2-02-39-Q8: True or false
+### ENGFAL-G2-T2-02-39-Q8v2: True or false
 
-|                                       | English                                                                               |
-| ------------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                              | A clean plate has food.                                                               |
-| Answer                                | False                                                                                 |
-| Hint                                  | Think about what the words mean.                                                      |
-| Why (after answering)                 | No. A clean plate has no food on it.                                                  |
-| Mix-up if true: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
+|                               | English                                                               |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Question                      | Mud makes a white shirt clean.                                        |
+| Answer                        | False                                                                 |
+| Hint                          | Think about what mud looks like on a shirt.                           |
+| Why (after answering)         | No. Mud makes a shirt dirty.                                          |
+| Mix-up if true: OPPOSITE_WORD | Picks the word with the opposite meaning (for example rich for poor). |
 
 ## ENGFAL-G2-T2-02-40
 
@@ -6541,14 +6541,14 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGFAL-G2-T3-02-37-Q7: True or false
+### ENGFAL-G2-T3-02-37-Q7v2: True or false
 
 |                                        | English                                                                               |
 | -------------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                               | Peanuts are a healthy snack.                                                          |
+| Question                               | We think with the brain.                                                              |
 | Answer                                 | True                                                                                  |
-| Hint                                   | Think about what the words mean.                                                      |
-| Why (after answering)                  | Yes. Peanuts give us protein. They are a healthy snack.                               |
+| Hint                                   | Which part of the body helps us to learn?                                             |
+| Why (after answering)                  | Yes. The brain is in the head. It helps us to think.                                  |
 | Mix-up if false: MEANING_NOT_YET_KNOWN | May not know this word's meaning yet. Try the word again with a picture or an action. |
 
 ### ENGFAL-G2-T3-02-37-Q8: Word bank

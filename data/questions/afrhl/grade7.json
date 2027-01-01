@@ -4418,23 +4418,23 @@
       }
     },
     {
-      "id": "AFRHL-G7-T3-04-02-Q1",
+      "id": "AFRHL-G7-T3-04-02-Q1v2",
       "objective": "AFRHL-G7-T3-04-02",
       "format": "order",
       "af": {
         "prompt": "Rangskik die woorde om 'n korrekte sin te maak.",
         "options": {
-          "a": "Ons",
-          "b": "het",
-          "c": "gister",
-          "d": "met die bus",
-          "e": "skool toe",
-          "f": "gery"
+          "a": "moes",
+          "b": "was,",
+          "c": "Omdat die pad",
+          "d": "die bus",
+          "e": "oorstroom",
+          "f": "omdraai."
         },
-        "hint": "Onderwerp, werkwoord, tyd, wyse, plek, en die tweede werkwoord aan die einde.",
-        "why": "Ons het gister met die bus skool toe gery: tyd (gister), wyse (met die bus), plek (skool toe)."
+        "hint": "Begin met die bysin. Waar staan die werkwoord in die bysin, en waar staan dit direk ná die komma?",
+        "why": "Omdat die pad oorstroom was, moes die bus omdraai: in die bysin staan die werkwoord laaste, en ná die komma kom die werkwoord voor die onderwerp."
       },
-      "answer": ["a", "b", "c", "d", "e", "f"]
+      "answer": ["c", "e", "b", "a", "d", "f"]
     },
     {
       "id": "AFRHL-G7-T3-04-02-Q2",
@@ -6399,6 +6399,11 @@
       "id": "AFRHL-G7-T2-04-01-Q4",
       "by": "AFRHL-G7-T2-04-01-Q4v2",
       "why": "Wrong key: 'kamera's' was marked right and 'kameras' wrong. A word that ends in an unstressed a takes a plain s (kameras, oumas, sofas); only a stressed a takes 's (ma's, pa's)."
+    },
+    {
+      "id": "AFRHL-G7-T3-04-02-Q1",
+      "by": "AFRHL-G7-T3-04-02-Q1v2",
+      "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
     }
   ]
 }

@@ -981,18 +981,18 @@ The gap is shown as `___`.
 | Hint                  | Waar kom die breek as daar twee k's is?   |
 | Why (after answering) | Lek-ker: ons verdeel tussen die twee k's. |
 
-### AFRHL-G3-T1-02-07-Q8: Choose all that apply
+### AFRHL-G3-T1-02-07-Q8v2: Choose all that apply
 
-|                       | Afrikaans                                                                 |
-| --------------------- | ------------------------------------------------------------------------- |
-| Question              | Watter woorde het twee lettergrepe?                                       |
-| Option a ✔            | sussie                                                                    |
-| Option b ✔            | lepel                                                                     |
-| Option c              | son                                                                       |
-| Option d              | banana                                                                    |
-| Answer                | sussie, lepel                                                             |
-| Hint                  | Twee is reg. Klap elke woord.                                             |
-| Why (after answering) | Sus-sie en le-pel het twee lettergrepe. Son het een en ba-na-na het drie. |
+|                       | Afrikaans                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Question              | Watter woorde het drie lettergrepe?                                                |
+| Option a ✔            | tamatie                                                                            |
+| Option b              | piesang                                                                            |
+| Option c ✔            | aartappel                                                                          |
+| Option d              | brood                                                                              |
+| Answer                | tamatie, aartappel                                                                 |
+| Hint                  | Twee is reg. Klap elke woord.                                                      |
+| Why (after answering) | Ta-ma-tie en aart-ap-pel het drie lettergrepe. Pie-sang het twee en brood het een. |
 
 ## AFRHL-G3-T1-02-08
 
@@ -6923,17 +6923,17 @@ The gap is shown as `___`.
 | Hint                  | 'n Voorsetsel sê waar iets is.          |
 | Why (after answering) | Onder sê waar iets is: onder die tafel. |
 
-### AFRHL-G3-T3-04-07-Q3: Word bank
+### AFRHL-G3-T3-04-07-Q3v2: Word bank
 
-|                       | Afrikaans                                          |
-| --------------------- | -------------------------------------------------- |
-| Question              | Naledi het 'n nuwe fiets. ___ ry elke dag daarmee. |
-| Option a ✔            | Sy                                                 |
-| Option b              | Hy                                                 |
-| Option c              | Hulle                                              |
-| Answer                | Sy                                                 |
-| Hint                  | Naledi is een meisie.                              |
-| Why (after answering) | Sy staan in die plek van Naledi.                   |
+|                       | Afrikaans                                             |
+| --------------------- | ----------------------------------------------------- |
+| Question              | My suster het 'n nuwe fiets. ___ ry elke dag daarmee. |
+| Option a ✔            | Sy                                                    |
+| Option b              | Hy                                                    |
+| Option c              | Haar                                                  |
+| Answer                | Sy                                                    |
+| Hint                  | Watter woord kan in die plek van 'my suster' staan?   |
+| Why (after answering) | Sy staan in die plek van 'my suster'.                 |
 
 The gap is shown as `___`.
 

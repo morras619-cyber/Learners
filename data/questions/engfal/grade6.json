@@ -2620,23 +2620,23 @@
       }
     },
     {
-      "id": "ENGFAL-G6-T2-04-01-Q1",
+      "id": "ENGFAL-G6-T2-04-01-Q1v2",
       "objective": "ENGFAL-G6-T2-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "She taught ___ to cook.",
+        "prompt": "My aunt painted the whole house all by ___.",
         "options": {
-          "a": "herself",
+          "a": "hers",
           "b": "her",
-          "c": "hers"
+          "c": "herself"
         },
-        "hint": "She taught the same person.",
-        "why": "'Herself' is a reflexive pronoun."
+        "hint": "Nobody else helped. Which word points back to my aunt?",
+        "why": "'Herself' points back to my aunt: it is a reflexive pronoun."
       },
-      "answer": "a",
+      "answer": "c",
       "mixUps": {
-        "b": "PART_OF_SPEECH_MIXED",
-        "c": "PART_OF_SPEECH_MIXED"
+        "a": "PRONOUN_FORM",
+        "b": "PRONOUN_FORM"
       }
     },
     {
@@ -5796,6 +5796,13 @@
     {
       "objective": "ENGFAL-G6-T4-03-03",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGFAL-G6-T2-04-01-Q1",
+      "by": "ENGFAL-G6-T2-04-01-Q1v2",
+      "why": "Two right answers: the plain pronoun also makes a right sentence about somebody else; the new sentence leaves room only for the reflexive pronoun."
     }
   ]
 }

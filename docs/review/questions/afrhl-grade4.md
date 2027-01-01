@@ -1648,19 +1648,19 @@ The gap is shown as `___`.
 | Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 | Mix-up if d: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat'). |
 
-### AFRHL-G4-T1-04-05-Q3: Put in order
+### AFRHL-G4-T1-04-05-Q3v2: Put in order
 
-|                       | Afrikaans                                                     |
-| --------------------- | ------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak.                        |
-| Option a (place 5)    | skool toe                                                     |
-| Option b (place 1)    | Ek                                                            |
-| Option c (place 2)    | gaan                                                          |
-| Option d (place 3)    | môre                                                          |
-| Option e (place 4)    | per bus                                                       |
-| Answer                | Ek → gaan → môre → per bus → skool toe                        |
-| Hint                  | Onderwerp, werkwoord, tyd, wyse, plek.                        |
-| Why (after answering) | Ek gaan môre per bus skool toe: eers tyd, dan wyse, dan plek. |
+|                       | Afrikaans                                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                                                     |
+| Option a (place 4)    | die sleutels                                                                                                               |
+| Option b (place 2)    | weet                                                                                                                       |
+| Option c (place 5)    | is nie.                                                                                                                    |
+| Option d (place 1)    | Niemand                                                                                                                    |
+| Option e (place 3)    | waar                                                                                                                       |
+| Answer                | Niemand → weet → waar → die sleutels → is nie.                                                                             |
+| Hint                  | Begin by die hoofletter. Waar staan die werkwoord ná 'waar'?                                                               |
+| Why (after answering) | Niemand weet waar die sleutels is nie: ná 'waar' staan die werkwoord aan die einde, en 'niemand' kry 'n 'nie' heel laaste. |
 
 ### AFRHL-G4-T1-04-05-Q4: Choose one
 

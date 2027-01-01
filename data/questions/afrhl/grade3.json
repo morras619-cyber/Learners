@@ -1061,21 +1061,21 @@
       "answer": "false"
     },
     {
-      "id": "AFRHL-G3-T1-02-07-Q8",
+      "id": "AFRHL-G3-T1-02-07-Q8v2",
       "objective": "AFRHL-G3-T1-02-07",
       "format": "choose_all",
       "af": {
-        "prompt": "Watter woorde het twee lettergrepe?",
+        "prompt": "Watter woorde het drie lettergrepe?",
         "options": {
-          "a": "sussie",
-          "b": "lepel",
-          "c": "son",
-          "d": "banana"
+          "a": "tamatie",
+          "b": "piesang",
+          "c": "aartappel",
+          "d": "brood"
         },
         "hint": "Twee is reg. Klap elke woord.",
-        "why": "Sus-sie en le-pel het twee lettergrepe. Son het een en ba-na-na het drie."
+        "why": "Ta-ma-tie en aart-ap-pel het drie lettergrepe. Pie-sang het twee en brood het een."
       },
-      "answer": ["a", "b"]
+      "answer": ["a", "c"]
     },
     {
       "id": "AFRHL-G3-T1-02-08-Q1",
@@ -8448,18 +8448,18 @@
       "answer": "a"
     },
     {
-      "id": "AFRHL-G3-T3-04-07-Q3",
+      "id": "AFRHL-G3-T3-04-07-Q3v2",
       "objective": "AFRHL-G3-T3-04-07",
       "format": "word_bank",
       "af": {
-        "prompt": "Naledi het 'n nuwe fiets. ___ ry elke dag daarmee.",
+        "prompt": "My suster het 'n nuwe fiets. ___ ry elke dag daarmee.",
         "options": {
           "a": "Sy",
           "b": "Hy",
-          "c": "Hulle"
+          "c": "Haar"
         },
-        "hint": "Naledi is een meisie.",
-        "why": "Sy staan in die plek van Naledi."
+        "hint": "Watter woord kan in die plek van 'my suster' staan?",
+        "why": "Sy staan in die plek van 'my suster'."
       },
       "answer": "a"
     },
@@ -11712,6 +11712,18 @@
     {
       "objective": "AFRHL-G3-T4-05-04",
       "why": "Handwriting: forming letters, cursive and using writing tools need a pencil and paper."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRHL-G3-T3-04-07-Q3",
+      "by": "AFRHL-G3-T3-04-07-Q3v2",
+      "why": "A name does not tell a gender, so hy and sy (or sy and haar) were both right; the sentence itself now says it."
+    },
+    {
+      "id": "AFRHL-G3-T1-02-07-Q8",
+      "by": "AFRHL-G3-T1-02-07-Q8v2",
+      "why": "Wording: the option 'banana' was not an Afrikaans word. The old marks stay valid."
     }
   ]
 }

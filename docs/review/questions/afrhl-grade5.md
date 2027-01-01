@@ -3477,20 +3477,19 @@ The gap is shown as `___`.
 
 ## AFRHL-G5-T3-04-03
 
-### AFRHL-G5-T3-04-03-Q1: Put in order
+### AFRHL-G5-T3-04-03-Q1v2: Put in order
 
-|                       | Afrikaans                                                                     |
-| --------------------- | ----------------------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak.                                        |
-| Option a (place 6)    | gery                                                                          |
-| Option b (place 1)    | Ons                                                                           |
-| Option c (place 2)    | het                                                                           |
-| Option d (place 3)    | gister                                                                        |
-| Option e (place 4)    | met die trein                                                                 |
-| Option f (place 5)    | Durban toe                                                                    |
-| Answer                | Ons → het → gister → met die trein → Durban toe → gery                        |
-| Hint                  | Onderwerp, werkwoord, tyd, wyse, plek, en die laaste werkwoord aan die einde. |
-| Why (after answering) | Ons het gister met die trein Durban toe gery: tyd, dan wyse, dan plek.        |
+|                       | Afrikaans                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------ |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                     |
+| Option a (place 3)    | hardloop                                                                                   |
+| Option b (place 5)    | buitentoe.                                                                                 |
+| Option c (place 1)    | Toe die reën                                                                               |
+| Option d (place 4)    | die kinders                                                                                |
+| Option e (place 2)    | ophou,                                                                                     |
+| Answer                | Toe die reën → ophou, → hardloop → die kinders → buitentoe.                                |
+| Hint                  | Begin by die hoofletter. Die komma wys waar die eerste deel eindig.                        |
+| Why (after answering) | Toe die reën ophou, hardloop die kinders buitentoe: ná die komma kom die werkwoord eerste. |
 
 ### AFRHL-G5-T3-04-03-Q2: Word bank
 
@@ -3524,19 +3523,19 @@ The gap is shown as `___`.
 | Mix-up if c: SYNONYM_ANTONYM_MIXED     | Verwar sinonieme (woorde met dieselfde betekenis) en antonieme (woorde met teenoorgestelde betekenisse).                        |
 | Mix-up if d: COMPOUND_DERIVATIVE_MIXED | Verwar 'n samestelling (twee woorde saam, bv. voetbal) en 'n afleiding ('n woord met 'n voor- of agtervoegsel, bv. vriendskap). |
 
-### AFRHL-G5-T3-04-03-Q4: Put in order
+### AFRHL-G5-T3-04-03-Q4v2: Put in order
 
-|                       | Afrikaans                                                                       |
-| --------------------- | ------------------------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak.                                          |
-| Option a (place 2)    | ry                                                                              |
-| Option b (place 4)    | met haar fiets                                                                  |
-| Option c (place 5)    | in die park.                                                                    |
-| Option d (place 1)    | Thandi                                                                          |
-| Option e (place 3)    | elke middag                                                                     |
-| Answer                | Thandi → ry → elke middag → met haar fiets → in die park.                       |
-| Hint                  | Wie, doen wat, wanneer, hoe, waar?                                              |
-| Why (after answering) | Thandi ry elke middag met haar fiets in die park: eers tyd, dan wyse, dan plek. |
+|                       | Afrikaans                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                             |
+| Option a (place 3)    | dat ons                                                                            |
+| Option b (place 1)    | Juffrou                                                                            |
+| Option c (place 5)    | moet lees.                                                                         |
+| Option d (place 4)    | die boek                                                                           |
+| Option e (place 2)    | sê                                                                                 |
+| Answer                | Juffrou → sê → dat ons → die boek → moet lees.                                     |
+| Hint                  | Begin by die hoofletter. Waar staan die werkwoorde ná 'dat'?                       |
+| Why (after answering) | Juffrou sê dat ons die boek moet lees: ná 'dat' skuif die werkwoorde na die einde. |
 
 ### AFRHL-G5-T3-04-03-Q5: Choose one
 

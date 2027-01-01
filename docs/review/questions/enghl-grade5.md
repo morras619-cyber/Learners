@@ -1110,19 +1110,19 @@ Written for this app, not copied from a book.
 
 ## ENGHL-G5-T1-04-01
 
-### ENGHL-G5-T1-04-01-Q1: Word bank
+### ENGHL-G5-T1-04-01-Q1v2: Word bank
 
-|                                     | English                                                                               |
-| ----------------------------------- | ------------------------------------------------------------------------------------- |
-| Question                            | Every morning my father ___ the newspaper.                                            |
-| Option a ✔                          | reads                                                                                 |
-| Option b                            | read                                                                                  |
-| Option c                            | will reading                                                                          |
-| Answer                              | reads                                                                                 |
-| Hint                                | Something he does every day, and 'my father' is one person.                           |
-| Why (after answering)               | The simple present for one person adds -s: my father reads.                           |
-| Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject. |
-| Mix-up if c: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                           |
+|                                     | English                                                                                                      |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                            | Each evening my father ___ the vegetable garden.                                                             |
+| Option a                            | water                                                                                                        |
+| Option b                            | will watering                                                                                                |
+| Option c ✔                          | waters                                                                                                       |
+| Answer                              | waters                                                                                                       |
+| Hint                                | 'My father' is one person. Which form goes with one person?                                                  |
+| Why (after answering)               | The simple present for one person adds -s: my father waters.                                                 |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                        |
+| Mix-up if b: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
 
 The gap is shown as `___`.
 
@@ -3327,19 +3327,19 @@ The gap is shown as `___`.
 
 ## ENGHL-G5-T3-04-02
 
-### ENGHL-G5-T3-04-02-Q1: Word bank
+### ENGHL-G5-T3-04-02-Q1v2: Word bank
 
-|                          | English                                                     |
-| ------------------------ | ----------------------------------------------------------- |
-| Question                 | Next week our class ___ a play.                             |
-| Option a ✔               | will perform                                                |
-| Option b                 | performed                                                   |
-| Option c                 | performs                                                    |
-| Answer                   | will perform                                                |
-| Hint                     | 'Next week' is in the future.                               |
-| Why (after answering)    | The simple future uses 'will': will perform.                |
-| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
-| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about. |
+|                              | English                                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Question                     | Next month the choir ___ at the town hall.                                                                   |
+| Option a                     | singing                                                                                                      |
+| Option b                     | sang                                                                                                         |
+| Option c ✔                   | will sing                                                                                                    |
+| Answer                       | will sing                                                                                                    |
+| Hint                         | When does it happen? The verb must also be complete.                                                         |
+| Why (after answering)        | 'Next month' is in the future, so we use the simple future tense: will sing. 'Singing' needs a helping verb. |
+| Mix-up if a: VERB_FORM_MIXED | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
+| Mix-up if b: TENSE_MIXED     | Uses the wrong tense for the time the sentence talks about.                                                  |
 
 The gap is shown as `___`.
 
@@ -3402,20 +3402,20 @@ The gap is shown as `___`.
 | Mix-up if c: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
 | Mix-up if d: LITERAL_FIGURATIVE_MIXED | Mixes up words used literally (meaning exactly what they say) and words used figuratively (with a special meaning). |
 
-### ENGHL-G5-T3-04-02-Q6: Word bank
+### ENGHL-G5-T3-04-02-Q6v2: Word bank
 
 |                                     | English                                                                                                      |
 | ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Question                            | The sun ___ in the east every morning.                                                                       |
-| Option a                            | rose                                                                                                         |
+| Question                            | The sun ___ in the east and sets in the west.                                                                |
+| Option a ✔                          | rises                                                                                                        |
 | Option b                            | rise                                                                                                         |
-| Option c ✔                          | rises                                                                                                        |
+| Option c                            | rising                                                                                                       |
 | Option d                            | will rose                                                                                                    |
 | Answer                              | rises                                                                                                        |
-| Hint                                | This is something that happens every day. Which tense do we use for habits and facts?                        |
-| Why (after answering)               | We use the simple present tense for things that always happen. 'The sun' is singular, so: rises.             |
-| Mix-up if a: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                                  |
+| Hint                                | Both verbs in this sentence tell a fact about the same sun. Look at the form of the second verb.             |
+| Why (after answering)               | Facts that are always true take the simple present tense. 'The sun' is singular, so: rises, just like sets.  |
 | Mix-up if b: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                        |
+| Mix-up if c: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
 | Mix-up if d: VERB_FORM_MIXED        | Mixes up verb forms: a finite verb (with a subject and tense), an infinitive ('to' + verb) and an -ing form. |
 
 The gap is shown as `___`.

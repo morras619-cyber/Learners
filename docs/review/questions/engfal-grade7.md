@@ -5040,19 +5040,19 @@ The gap is shown as `___`.
 
 ## ENGFAL-G7-T4-04-04
 
-### ENGFAL-G7-T4-04-04-Q1: Word bank
+### ENGFAL-G7-T4-04-04-Q1v2: Word bank
 
-|                                   | English                                                                                 |
-| --------------------------------- | --------------------------------------------------------------------------------------- |
-| Question                          | The players blamed ___ for losing.                                                      |
-| Option a ✔                        | themselves                                                                              |
-| Option b                          | them                                                                                    |
-| Option c                          | their                                                                                   |
-| Answer                            | themselves                                                                              |
-| Hint                              | They blamed the same people.                                                            |
-| Why (after answering)             | 'Themselves' is a reflexive pronoun.                                                    |
-| Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
-| Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+|                            | English                                                                   |
+| -------------------------- | ------------------------------------------------------------------------- |
+| Question                   | The learners behaved ___ on the museum trip.                              |
+| Option a ✔                 | themselves                                                                |
+| Option b                   | them                                                                      |
+| Option c                   | their                                                                     |
+| Answer                     | themselves                                                                |
+| Hint                       | The doers and the receivers of this action are the same people.           |
+| Why (after answering)      | 'Themselves' points back to the learners: it is a reflexive pronoun.      |
+| Mix-up if b: PRONOUN_MIXED | Uses a pronoun of another kind, person or number than the sentence needs. |
+| Mix-up if c: PRONOUN_MIXED | Uses a pronoun of another kind, person or number than the sentence needs. |
 
 The gap is shown as `___`.
 

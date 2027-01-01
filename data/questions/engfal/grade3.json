@@ -2865,38 +2865,38 @@
       "answer": "a"
     },
     {
-      "id": "ENGFAL-G3-T1-07-02-Q6",
+      "id": "ENGFAL-G3-T1-07-02-Q6v2",
       "objective": "ENGFAL-G3-T1-07-02",
       "format": "word_bank",
       "en": {
-        "prompt": "Sipho is my friend. ___ likes soccer.",
+        "prompt": "My brother is strong. ___ carries the bags.",
+        "options": {
+          "a": "She",
+          "b": "They",
+          "c": "He",
+          "d": "We"
+        },
+        "hint": "He is for a boy or man. She is for a girl or woman.",
+        "why": "A brother is a boy or a man. He carries the bags."
+      },
+      "answer": "c"
+    },
+    {
+      "id": "ENGFAL-G3-T1-07-02-Q7v2",
+      "objective": "ENGFAL-G3-T1-07-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The girl is tall. ___ runs fast.",
         "options": {
           "a": "He",
           "b": "She",
           "c": "They",
-          "d": "We"
-        },
-        "hint": "He is for a boy or man. She is for a girl or woman.",
-        "why": "Sipho is my friend. He likes soccer."
-      },
-      "answer": "a"
-    },
-    {
-      "id": "ENGFAL-G3-T1-07-02-Q7",
-      "objective": "ENGFAL-G3-T1-07-02",
-      "format": "word_bank",
-      "en": {
-        "prompt": "Naledi is tall. ___ runs fast.",
-        "options": {
-          "a": "She",
-          "b": "He",
-          "c": "They",
           "d": "I"
         },
         "hint": "He is for a boy or man. She is for a girl or woman.",
-        "why": "Naledi is tall. She runs fast."
+        "why": "The sentence is about one girl. She runs fast."
       },
-      "answer": "a"
+      "answer": "b"
     },
     {
       "id": "ENGFAL-G3-T1-07-02-Q8",
@@ -20973,6 +20973,18 @@
     {
       "objective": "ENGFAL-G3-T4-06-10",
       "why": "Writing revision with the teacher in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGFAL-G3-T1-07-02-Q6",
+      "by": "ENGFAL-G3-T1-07-02-Q6v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
+    },
+    {
+      "id": "ENGFAL-G3-T1-07-02-Q7",
+      "by": "ENGFAL-G3-T1-07-02-Q7v2",
+      "why": "A name does not tell a gender, so he and she were both right; the sentence itself now says it."
     }
   ]
 }

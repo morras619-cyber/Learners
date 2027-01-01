@@ -2190,19 +2190,19 @@ The gap is shown as `___`.
 
 ## ENGFAL-G6-T2-04-01
 
-### ENGFAL-G6-T2-04-01-Q1: Word bank
+### ENGFAL-G6-T2-04-01-Q1v2: Word bank
 
-|                                   | English                                                                                 |
-| --------------------------------- | --------------------------------------------------------------------------------------- |
-| Question                          | She taught ___ to cook.                                                                 |
-| Option a ✔                        | herself                                                                                 |
-| Option b                          | her                                                                                     |
-| Option c                          | hers                                                                                    |
-| Answer                            | herself                                                                                 |
-| Hint                              | She taught the same person.                                                             |
-| Why (after answering)             | 'Herself' is a reflexive pronoun.                                                       |
-| Mix-up if b: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
-| Mix-up if c: PART_OF_SPEECH_MIXED | Mixes up what job a word does in the sentence (for example an adjective and an adverb). |
+|                           | English                                                                                                                                       |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                  | My aunt painted the whole house all by ___.                                                                                                   |
+| Option a                  | hers                                                                                                                                          |
+| Option b                  | her                                                                                                                                           |
+| Option c ✔                | herself                                                                                                                                       |
+| Answer                    | herself                                                                                                                                       |
+| Hint                      | Nobody else helped. Which word points back to my aunt?                                                                                        |
+| Why (after answering)     | 'Herself' points back to my aunt: it is a reflexive pronoun.                                                                                  |
+| Mix-up if a: PRONOUN_FORM | Uses a pronoun form that does not fit its place in the sentence (for example 'them' where 'they' is needed, or 'her' where 'hers' is needed). |
+| Mix-up if b: PRONOUN_FORM | Uses a pronoun form that does not fit its place in the sentence (for example 'them' where 'they' is needed, or 'her' where 'hers' is needed). |
 
 The gap is shown as `___`.
 

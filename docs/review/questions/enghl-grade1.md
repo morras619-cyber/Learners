@@ -5132,31 +5132,31 @@ The gap is shown as `___`.
 
 ## ENGHL-G1-T3-04-06
 
-### ENGHL-G1-T3-04-06-Q1: Word bank
+### ENGHL-G1-T3-04-06-Q1v2: Word bank
 
 |                       | English                                              |
 | --------------------- | ---------------------------------------------------- |
-| Question              | Sipho is tall. ___ is my friend.                     |
+| Question              | That boy is kind. ___ is my friend.                  |
 | Option a ✔            | He                                                   |
-| Option b              | She                                                  |
-| Option c              | It                                                   |
+| Option b              | It                                                   |
+| Option c              | She                                                  |
 | Answer                | He                                                   |
 | Hint                  | Who is the sentence about? A boy, a girl or a thing? |
-| Why (after answering) | Sipho is a boy, so we say he.                        |
+| Why (after answering) | For a boy we say he.                                 |
 
 The gap is shown as `___`.
 
-### ENGHL-G1-T3-04-06-Q2: Word bank
+### ENGHL-G1-T3-04-06-Q2v2: Word bank
 
 |                       | English                                              |
 | --------------------- | ---------------------------------------------------- |
-| Question              | Lerato has a hat. ___ likes it.                      |
-| Option a ✔            | She                                                  |
+| Question              | The girl has a hat. ___ likes it.                    |
+| Option a              | It                                                   |
 | Option b              | He                                                   |
-| Option c              | It                                                   |
+| Option c ✔            | She                                                  |
 | Answer                | She                                                  |
 | Hint                  | Who is the sentence about? A boy, a girl or a thing? |
-| Why (after answering) | Lerato is a girl, so we say she.                     |
+| Why (after answering) | For a girl we say she.                               |
 
 The gap is shown as `___`.
 
@@ -6515,17 +6515,17 @@ The gap is shown as `___`.
 
 ## ENGHL-G1-T4-04-02
 
-### ENGHL-G1-T4-04-02-Q1: Word bank
+### ENGHL-G1-T4-04-02-Q1v2: Word bank
 
-|                       | English                                              |
-| --------------------- | ---------------------------------------------------- |
-| Question              | Musa has a ball. ___ kicks it.                       |
-| Option a ✔            | He                                                   |
-| Option b              | She                                                  |
-| Option c              | It                                                   |
-| Answer                | He                                                   |
-| Hint                  | Who is the sentence about? A boy, a girl or a thing? |
-| Why (after answering) | Musa is a boy, so we say he.                         |
+|                       | English                                       |
+| --------------------- | --------------------------------------------- |
+| Question              | My brother has a ball. ___ kicks it.          |
+| Option a              | It                                            |
+| Option b ✔            | He                                            |
+| Option c              | She                                           |
+| Answer                | He                                            |
+| Hint                  | Who kicks the ball? A boy, a girl or a thing? |
+| Why (after answering) | A brother is a boy, so we say he.             |
 
 The gap is shown as `___`.
 
@@ -6878,17 +6878,17 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGHL-G1-T4-04-05-Q2: Word bank
+### ENGHL-G1-T4-04-05-Q2v2: Word bank
 
-|                       | English                                       |
-| --------------------- | --------------------------------------------- |
-| Question              | Every day I ___ my teeth.                     |
-| Option a ✔            | brush                                         |
-| Option b              | brushed                                       |
-| Option c              | brushing                                      |
-| Answer                | brush                                         |
-| Hint                  | Is it happening now, or did it happen before? |
-| Why (after answering) | Every day I brush my teeth.                   |
+|                       | English                                                        |
+| --------------------- | -------------------------------------------------------------- |
+| Question              | We play with the dog ___.                                      |
+| Option a ✔            | every day                                                      |
+| Option b              | yesterday                                                      |
+| Option c              | last night                                                     |
+| Answer                | every day                                                      |
+| Hint                  | We play. Did it happen before, or does it still happen?        |
+| Why (after answering) | We play every day. For yesterday and last night we say played. |
 
 The gap is shown as `___`.
 
@@ -7072,19 +7072,18 @@ The gap is shown as `___`.
 | Mix-up if a: TENSE_MIX | Used the now form for something that already happened, or the other way round. |
 | Mix-up if b: TENSE_MIX | Used the now form for something that already happened, or the other way round. |
 
-### ENGHL-G1-T4-04-06-Q7: Word bank
+### ENGHL-G1-T4-04-06-Q7v2: Word bank
 
-|                        | English                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------- |
-| Question               | Every morning Gran ___ tea.                                                                       |
-| Option a ✔             | drinks                                                                                            |
-| Option b               | drank                                                                                             |
-| Option c               | drinking                                                                                          |
-| Answer                 | drinks                                                                                            |
-| Hint                   | Does it happen every day?                                                                         |
-| Why (after answering)  | It happens every morning, so we say drinks.                                                       |
-| Mix-up if b: TENSE_MIX | Used the now form for something that already happened, or the other way round.                    |
-| Mix-up if c: VERB_FORM | Chose a form of the doing word that does not fit who the sentence is about (I am, we are, he is). |
+|                        | English                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| Question               | Look! Gran is ___ tea.                                                         |
+| Option a               | drinks                                                                         |
+| Option b               | drank                                                                          |
+| Option c ✔             | drinking                                                                       |
+| Answer                 | drinking                                                                       |
+| Hint                   | She is busy with it now. Read the whole sentence aloud.                        |
+| Why (after answering)  | Gran is busy with it now: she is drinking tea.                                 |
+| Mix-up if b: TENSE_MIX | Used the now form for something that already happened, or the other way round. |
 
 The gap is shown as `___`.
 

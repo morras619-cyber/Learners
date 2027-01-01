@@ -1961,21 +1961,22 @@
       }
     },
     {
-      "id": "AFRFAL-G4-T1-04-05-Q3",
+      "id": "AFRFAL-G4-T1-04-05-Q3v2",
       "objective": "AFRFAL-G4-T1-04-05",
       "format": "order",
       "af": {
         "prompt": "Rangskik die woorde om 'n sin te maak.",
         "options": {
-          "a": "buite",
-          "b": "Ons",
-          "c": "vandag",
-          "d": "speel"
+          "a": "ons",
+          "b": "kuier.",
+          "c": "Môre",
+          "d": "by Ouma",
+          "e": "wil"
         },
-        "hint": "Wie? Doen wat? Wanneer? Waar?",
-        "why": "Ons speel vandag buite."
+        "hint": "Begin by die hoofletter. Wat kom direk ná die woord wat sê wanneer?",
+        "why": "Môre wil ons by Ouma kuier: as die tyd voor staan, kom 'wil' direk daarna, en 'kuier' staan laaste."
       },
-      "answer": ["b", "d", "c", "a"]
+      "answer": ["c", "e", "a", "d", "b"]
     },
     {
       "id": "AFRFAL-G4-T1-04-05-Q4",
@@ -6027,6 +6028,11 @@
       "id": "AFRFAL-G4-T2-04-01-Q6",
       "by": "AFRFAL-G4-T2-04-01-Q6v2",
       "why": "Wrong key: 'ouma's' was marked right and 'oumas' wrong. A word that ends in an unstressed a takes a plain s (oumas, kameras); only a stressed a takes 's (ma's, pa's)."
+    },
+    {
+      "id": "AFRFAL-G4-T1-04-05-Q3",
+      "by": "AFRFAL-G4-T1-04-05-Q3v2",
+      "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
     }
   ]
 }

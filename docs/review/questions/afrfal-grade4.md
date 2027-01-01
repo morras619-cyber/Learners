@@ -1667,18 +1667,19 @@ The gap is shown as `___`.
 | Mix-up if c: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 | Mix-up if d: WORD_ORDER       | Sit die werkwoord waar dit in Engels sou staan, in plaas van volgens die Afrikaanse woordorde (bv. aan die einde ná 'omdat' of 'dat'). |
 
-### AFRFAL-G4-T1-04-05-Q3: Put in order
+### AFRFAL-G4-T1-04-05-Q3v2: Put in order
 
-|                       | Afrikaans                              |
-| --------------------- | -------------------------------------- |
-| Question              | Rangskik die woorde om 'n sin te maak. |
-| Option a (place 4)    | buite                                  |
-| Option b (place 1)    | Ons                                    |
-| Option c (place 3)    | vandag                                 |
-| Option d (place 2)    | speel                                  |
-| Answer                | Ons → speel → vandag → buite           |
-| Hint                  | Wie? Doen wat? Wanneer? Waar?          |
-| Why (after answering) | Ons speel vandag buite.                |
+|                       | Afrikaans                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n sin te maak.                                                              |
+| Option a (place 3)    | ons                                                                                                 |
+| Option b (place 5)    | kuier.                                                                                              |
+| Option c (place 1)    | Môre                                                                                                |
+| Option d (place 4)    | by Ouma                                                                                             |
+| Option e (place 2)    | wil                                                                                                 |
+| Answer                | Môre → wil → ons → by Ouma → kuier.                                                                 |
+| Hint                  | Begin by die hoofletter. Wat kom direk ná die woord wat sê wanneer?                                 |
+| Why (after answering) | Môre wil ons by Ouma kuier: as die tyd voor staan, kom 'wil' direk daarna, en 'kuier' staan laaste. |
 
 ### AFRFAL-G4-T1-04-05-Q4: Choose one
 

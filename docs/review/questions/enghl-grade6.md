@@ -1305,19 +1305,18 @@ The gap is shown as `___`.
 | Hint                  | Ancient means very old.                                             |
 | Why (after answering) | Ancient means very old; its opposite is modern. 'Old' is a synonym. |
 
-### ENGHL-G6-T1-04-02-Q3: Word bank
+### ENGHL-G6-T1-04-02-Q3v2: Word bank
 
-|                          | English                                                                     |
-| ------------------------ | --------------------------------------------------------------------------- |
-| Question                 | Tomorrow we ___ the museum.                                                 |
-| Option a ✔               | will visit                                                                  |
-| Option b                 | visited                                                                     |
-| Option c                 | visit                                                                       |
-| Answer                   | will visit                                                                  |
-| Hint                     | 'Tomorrow' tells you the time.                                              |
-| Why (after answering)    | 'Tomorrow' is in the future, so we use the simple future tense: will visit. |
-| Mix-up if b: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                 |
-| Mix-up if c: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                 |
+|                          | English                                                                                                        |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Question                 | Next month my cousins ___ the museum in Kimberley.                                                             |
+| Option a                 | visited                                                                                                        |
+| Option b ✔               | will visit                                                                                                     |
+| Option c                 | visiting                                                                                                       |
+| Answer                   | will visit                                                                                                     |
+| Hint                     | When does it happen? The verb must also be complete.                                                           |
+| Why (after answering)    | 'Next month' is in the future, so we use the simple future tense: will visit. 'Visiting' needs a helping verb. |
+| Mix-up if a: TENSE_MIXED | Uses the wrong tense for the time the sentence talks about.                                                    |
 
 The gap is shown as `___`.
 
@@ -2276,17 +2275,17 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGHL-G6-T2-04-01-Q2: Word bank
+### ENGHL-G6-T2-04-01-Q2v2: Word bank
 
-|                       | English                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------- |
-| Question              | The children taught ___ to swim.                                                   |
-| Option a ✔            | themselves                                                                         |
-| Option b              | theirselves                                                                        |
-| Option c              | them                                                                               |
-| Answer                | themselves                                                                         |
-| Hint                  | The children did it to the children.                                               |
-| Why (after answering) | The reflexive pronoun for 'children' is 'themselves'. 'Theirselves' is not a word. |
+|                       | English                                                                                              |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| Question              | The twins baked the bread all by ___.                                                                |
+| Option a              | theirselves                                                                                          |
+| Option b              | them                                                                                                 |
+| Option c ✔            | themselves                                                                                           |
+| Answer                | themselves                                                                                           |
+| Hint                  | Nobody else helped. Which word is correct and points back to the twins?                              |
+| Why (after answering) | The reflexive pronoun for 'the twins' is 'themselves'. 'Theirselves' is not a standard English word. |
 
 The gap is shown as `___`.
 

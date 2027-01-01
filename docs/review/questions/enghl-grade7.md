@@ -1502,21 +1502,21 @@ The gap is shown as `___`.
 
 The gap is shown as `___`.
 
-### ENGHL-G7-T1-04-01-Q6: Word bank
+### ENGHL-G7-T1-04-01-Q6v2: Word bank
 
-|                                     | English                                                                                                   |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Question                            | Every morning, Lebo ___ the bus to school.                                                                |
-| Option a                            | catch                                                                                                     |
-| Option b                            | caught                                                                                                    |
-| Option c ✔                          | catches                                                                                                   |
-| Option d                            | catched                                                                                                   |
-| Answer                              | catches                                                                                                   |
-| Hint                                | 'Every morning' tells you something happens as a habit, now. Who does it: one person or more?             |
-| Why (after answering)               | 'Every morning' needs the simple present tense, and Lebo is one person, so the verb takes -es: 'catches'. |
-| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                     |
-| Mix-up if b: TENSE_MIXED            | Uses the wrong tense for the time the sentence talks about.                                               |
-| Mix-up if d: VERB_FORM_MIXED        | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have').          |
+|                                     | English                                                                                                                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                            | Nowadays my cousin ___ the early bus to school.                                                                                                                           |
+| Option a                            | catch                                                                                                                                                                     |
+| Option b ✔                          | catches                                                                                                                                                                   |
+| Option c                            | catched                                                                                                                                                                   |
+| Option d                            | catching                                                                                                                                                                  |
+| Answer                              | catches                                                                                                                                                                   |
+| Hint                                | How many people is the sentence about? The verb must agree with the subject and must stand on its own.                                                                    |
+| Why (after answering)               | 'Nowadays' needs the simple present tense, and 'my cousin' is one person, so the verb takes -es: 'catches'. 'Catching' needs a helping verb, and 'catched' is not a word. |
+| Mix-up if a: SUBJECT_VERB_AGREEMENT | Uses a singular verb with a plural subject, or a plural verb with a singular subject.                                                                                     |
+| Mix-up if c: VERB_FORM_MIXED        | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have').                                                                          |
+| Mix-up if d: VERB_FORM_MIXED        | Uses a verb form that does not fit (for example 'sung' for 'sang', 'could of' for 'could have').                                                                          |
 
 The gap is shown as `___`.
 

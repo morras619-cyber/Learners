@@ -2361,33 +2361,33 @@ The gap is shown as `___`.
 | Hint                  | He, she or one name: the verb gets an s. I, you, we, they: no s. |
 | Why (after answering) | He jumps high. After he, the verb gets an s.                     |
 
-### ENGFAL-G3-T1-07-02-Q6: Word bank
+### ENGFAL-G3-T1-07-02-Q6v2: Word bank
 
 |                       | English                                             |
 | --------------------- | --------------------------------------------------- |
-| Question              | Sipho is my friend. ___ likes soccer.               |
-| Option a ✔            | He                                                  |
-| Option b              | She                                                 |
-| Option c              | They                                                |
+| Question              | My brother is strong. ___ carries the bags.         |
+| Option a              | She                                                 |
+| Option b              | They                                                |
+| Option c ✔            | He                                                  |
 | Option d              | We                                                  |
 | Answer                | He                                                  |
 | Hint                  | He is for a boy or man. She is for a girl or woman. |
-| Why (after answering) | Sipho is my friend. He likes soccer.                |
+| Why (after answering) | A brother is a boy or a man. He carries the bags.   |
 
 The gap is shown as `___`.
 
-### ENGFAL-G3-T1-07-02-Q7: Word bank
+### ENGFAL-G3-T1-07-02-Q7v2: Word bank
 
 |                       | English                                             |
 | --------------------- | --------------------------------------------------- |
-| Question              | Naledi is tall. ___ runs fast.                      |
-| Option a ✔            | She                                                 |
-| Option b              | He                                                  |
+| Question              | The girl is tall. ___ runs fast.                    |
+| Option a              | He                                                  |
+| Option b ✔            | She                                                 |
 | Option c              | They                                                |
 | Option d              | I                                                   |
 | Answer                | She                                                 |
 | Hint                  | He is for a boy or man. She is for a girl or woman. |
-| Why (after answering) | Naledi is tall. She runs fast.                      |
+| Why (after answering) | The sentence is about one girl. She runs fast.      |
 
 The gap is shown as `___`.
 

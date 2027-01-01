@@ -1218,23 +1218,23 @@
       }
     },
     {
-      "id": "ENGHL-G5-T1-04-01-Q1",
+      "id": "ENGHL-G5-T1-04-01-Q1v2",
       "objective": "ENGHL-G5-T1-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "Every morning my father ___ the newspaper.",
+        "prompt": "Each evening my father ___ the vegetable garden.",
         "options": {
-          "a": "reads",
-          "b": "read",
-          "c": "will reading"
+          "a": "water",
+          "b": "will watering",
+          "c": "waters"
         },
-        "hint": "Something he does every day, and 'my father' is one person.",
-        "why": "The simple present for one person adds -s: my father reads."
+        "hint": "'My father' is one person. Which form goes with one person?",
+        "why": "The simple present for one person adds -s: my father waters."
       },
-      "answer": "a",
+      "answer": "c",
       "mixUps": {
-        "b": "SUBJECT_VERB_AGREEMENT",
-        "c": "TENSE_MIXED"
+        "a": "SUBJECT_VERB_AGREEMENT",
+        "b": "VERB_FORM_MIXED"
       }
     },
     {
@@ -4153,23 +4153,23 @@
       }
     },
     {
-      "id": "ENGHL-G5-T3-04-02-Q1",
+      "id": "ENGHL-G5-T3-04-02-Q1v2",
       "objective": "ENGHL-G5-T3-04-02",
       "format": "word_bank",
       "en": {
-        "prompt": "Next week our class ___ a play.",
+        "prompt": "Next month the choir ___ at the town hall.",
         "options": {
-          "a": "will perform",
-          "b": "performed",
-          "c": "performs"
+          "a": "singing",
+          "b": "sang",
+          "c": "will sing"
         },
-        "hint": "'Next week' is in the future.",
-        "why": "The simple future uses 'will': will perform."
+        "hint": "When does it happen? The verb must also be complete.",
+        "why": "'Next month' is in the future, so we use the simple future tense: will sing. 'Singing' needs a helping verb."
       },
-      "answer": "a",
+      "answer": "c",
       "mixUps": {
-        "b": "TENSE_MIXED",
-        "c": "TENSE_MIXED"
+        "a": "VERB_FORM_MIXED",
+        "b": "TENSE_MIXED"
       }
     },
     {
@@ -4254,24 +4254,24 @@
       }
     },
     {
-      "id": "ENGHL-G5-T3-04-02-Q6",
+      "id": "ENGHL-G5-T3-04-02-Q6v2",
       "objective": "ENGHL-G5-T3-04-02",
       "format": "word_bank",
       "en": {
-        "prompt": "The sun ___ in the east every morning.",
+        "prompt": "The sun ___ in the east and sets in the west.",
         "options": {
-          "a": "rose",
+          "a": "rises",
           "b": "rise",
-          "c": "rises",
+          "c": "rising",
           "d": "will rose"
         },
-        "hint": "This is something that happens every day. Which tense do we use for habits and facts?",
-        "why": "We use the simple present tense for things that always happen. 'The sun' is singular, so: rises."
+        "hint": "Both verbs in this sentence tell a fact about the same sun. Look at the form of the second verb.",
+        "why": "Facts that are always true take the simple present tense. 'The sun' is singular, so: rises, just like sets."
       },
-      "answer": "c",
+      "answer": "a",
       "mixUps": {
-        "a": "TENSE_MIXED",
         "b": "SUBJECT_VERB_AGREEMENT",
+        "c": "VERB_FORM_MIXED",
         "d": "VERB_FORM_MIXED"
       }
     },
@@ -5924,6 +5924,23 @@
     {
       "objective": "ENGHL-G5-T4-03-03",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGHL-G5-T3-04-02-Q6",
+      "by": "ENGHL-G5-T3-04-02-Q6v2",
+      "why": "Two right answers: a habit can also be in the past. 'The sun rose in the east every morning' was marked wrong but is right English; the plain past is no longer an option."
+    },
+    {
+      "id": "ENGHL-G5-T1-04-01-Q1",
+      "by": "ENGHL-G5-T1-04-01-Q1v2",
+      "why": "Two right answers: 'read' is also the past tense, so 'Every morning my father read the newspaper' is right English but was marked wrong; the new verb has no such double form."
+    },
+    {
+      "id": "ENGHL-G5-T3-04-02-Q1",
+      "by": "ENGHL-G5-T3-04-02-Q1v2",
+      "why": "Two right answers: 'Next week our class performs a play' (a fixed plan) is right English but was marked wrong; the plain present is no longer an option."
     }
   ]
 }

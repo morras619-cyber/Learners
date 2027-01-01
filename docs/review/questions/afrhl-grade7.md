@@ -3611,20 +3611,20 @@ The gap is shown as `___`.
 
 ## AFRHL-G7-T3-04-02
 
-### AFRHL-G7-T3-04-02-Q1: Put in order
+### AFRHL-G7-T3-04-02-Q1v2: Put in order
 
-|                       | Afrikaans                                                                                      |
-| --------------------- | ---------------------------------------------------------------------------------------------- |
-| Question              | Rangskik die woorde om 'n korrekte sin te maak.                                                |
-| Option a (place 1)    | Ons                                                                                            |
-| Option b (place 2)    | het                                                                                            |
-| Option c (place 3)    | gister                                                                                         |
-| Option d (place 4)    | met die bus                                                                                    |
-| Option e (place 5)    | skool toe                                                                                      |
-| Option f (place 6)    | gery                                                                                           |
-| Answer                | Ons → het → gister → met die bus → skool toe → gery                                            |
-| Hint                  | Onderwerp, werkwoord, tyd, wyse, plek, en die tweede werkwoord aan die einde.                  |
-| Why (after answering) | Ons het gister met die bus skool toe gery: tyd (gister), wyse (met die bus), plek (skool toe). |
+|                       | Afrikaans                                                                                                                                         |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question              | Rangskik die woorde om 'n korrekte sin te maak.                                                                                                   |
+| Option a (place 4)    | moes                                                                                                                                              |
+| Option b (place 3)    | was,                                                                                                                                              |
+| Option c (place 1)    | Omdat die pad                                                                                                                                     |
+| Option d (place 5)    | die bus                                                                                                                                           |
+| Option e (place 2)    | oorstroom                                                                                                                                         |
+| Option f (place 6)    | omdraai.                                                                                                                                          |
+| Answer                | Omdat die pad → oorstroom → was, → moes → die bus → omdraai.                                                                                      |
+| Hint                  | Begin met die bysin. Waar staan die werkwoord in die bysin, en waar staan dit direk ná die komma?                                                 |
+| Why (after answering) | Omdat die pad oorstroom was, moes die bus omdraai: in die bysin staan die werkwoord laaste, en ná die komma kom die werkwoord voor die onderwerp. |
 
 ### AFRHL-G7-T3-04-02-Q2: Choose one
 

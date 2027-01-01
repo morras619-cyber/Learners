@@ -4390,23 +4390,22 @@
       }
     },
     {
-      "id": "AFRHL-G5-T3-04-03-Q1",
+      "id": "AFRHL-G5-T3-04-03-Q1v2",
       "objective": "AFRHL-G5-T3-04-03",
       "format": "order",
       "af": {
         "prompt": "Rangskik die woorde om 'n sin te maak.",
         "options": {
-          "a": "gery",
-          "b": "Ons",
-          "c": "het",
-          "d": "gister",
-          "e": "met die trein",
-          "f": "Durban toe"
+          "a": "hardloop",
+          "b": "buitentoe.",
+          "c": "Toe die reën",
+          "d": "die kinders",
+          "e": "ophou,"
         },
-        "hint": "Onderwerp, werkwoord, tyd, wyse, plek, en die laaste werkwoord aan die einde.",
-        "why": "Ons het gister met die trein Durban toe gery: tyd, dan wyse, dan plek."
+        "hint": "Begin by die hoofletter. Die komma wys waar die eerste deel eindig.",
+        "why": "Toe die reën ophou, hardloop die kinders buitentoe: ná die komma kom die werkwoord eerste."
       },
-      "answer": ["b", "c", "d", "e", "f", "a"]
+      "answer": ["c", "e", "a", "d", "b"]
     },
     {
       "id": "AFRHL-G5-T3-04-03-Q2",
@@ -4451,22 +4450,22 @@
       }
     },
     {
-      "id": "AFRHL-G5-T3-04-03-Q4",
+      "id": "AFRHL-G5-T3-04-03-Q4v2",
       "objective": "AFRHL-G5-T3-04-03",
       "format": "order",
       "af": {
         "prompt": "Rangskik die woorde om 'n sin te maak.",
         "options": {
-          "a": "ry",
-          "b": "met haar fiets",
-          "c": "in die park.",
-          "d": "Thandi",
-          "e": "elke middag"
+          "a": "dat ons",
+          "b": "Juffrou",
+          "c": "moet lees.",
+          "d": "die boek",
+          "e": "sê"
         },
-        "hint": "Wie, doen wat, wanneer, hoe, waar?",
-        "why": "Thandi ry elke middag met haar fiets in die park: eers tyd, dan wyse, dan plek."
+        "hint": "Begin by die hoofletter. Waar staan die werkwoorde ná 'dat'?",
+        "why": "Juffrou sê dat ons die boek moet lees: ná 'dat' skuif die werkwoorde na die einde."
       },
-      "answer": ["d", "a", "e", "b", "c"]
+      "answer": ["b", "e", "a", "d", "c"]
     },
     {
       "id": "AFRHL-G5-T3-04-03-Q5",
@@ -6036,6 +6035,18 @@
     {
       "objective": "AFRHL-G5-T4-04-04",
       "why": "Revision and the formal assessment of the oral presentation, done in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRHL-G5-T3-04-03-Q4",
+      "by": "AFRHL-G5-T3-04-03-Q4v2",
+      "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
+    },
+    {
+      "id": "AFRHL-G5-T3-04-03-Q1",
+      "by": "AFRHL-G5-T3-04-03-Q1v2",
+      "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
     }
   ]
 }

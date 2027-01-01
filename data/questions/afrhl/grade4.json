@@ -1923,22 +1923,22 @@
       }
     },
     {
-      "id": "AFRHL-G4-T1-04-05-Q3",
+      "id": "AFRHL-G4-T1-04-05-Q3v2",
       "objective": "AFRHL-G4-T1-04-05",
       "format": "order",
       "af": {
         "prompt": "Rangskik die woorde om 'n sin te maak.",
         "options": {
-          "a": "skool toe",
-          "b": "Ek",
-          "c": "gaan",
-          "d": "môre",
-          "e": "per bus"
+          "a": "die sleutels",
+          "b": "weet",
+          "c": "is nie.",
+          "d": "Niemand",
+          "e": "waar"
         },
-        "hint": "Onderwerp, werkwoord, tyd, wyse, plek.",
-        "why": "Ek gaan môre per bus skool toe: eers tyd, dan wyse, dan plek."
+        "hint": "Begin by die hoofletter. Waar staan die werkwoord ná 'waar'?",
+        "why": "Niemand weet waar die sleutels is nie: ná 'waar' staan die werkwoord aan die einde, en 'niemand' kry 'n 'nie' heel laaste."
       },
-      "answer": ["b", "c", "d", "e", "a"]
+      "answer": ["d", "b", "e", "a", "c"]
     },
     {
       "id": "AFRHL-G4-T1-04-05-Q4",
@@ -6015,6 +6015,13 @@
     {
       "objective": "AFRHL-G4-T4-04-04",
       "why": "Revision and the formal assessment of the oral presentation, done in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRHL-G4-T1-04-05-Q3",
+      "by": "AFRHL-G4-T1-04-05-Q3v2",
+      "why": "More than one right order: in Afrikaans time, manner and place can also stand in another order; the new sentence has one possible order only."
     }
   ]
 }

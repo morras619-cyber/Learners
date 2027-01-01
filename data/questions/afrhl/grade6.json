@@ -2733,23 +2733,23 @@
       }
     },
     {
-      "id": "AFRHL-G6-T2-04-01-Q7",
+      "id": "AFRHL-G6-T2-04-01-Q7v2",
       "objective": "AFRHL-G6-T2-04-01",
       "format": "word_bank",
       "af": {
-        "prompt": "Thandi het ___ fiets by die skool vergeet.",
+        "prompt": "My suster soek ___ eie fiets by die skool.",
         "options": {
-          "a": "sy",
+          "a": "haar",
           "b": "hare",
-          "c": "haar"
+          "c": "sy"
         },
         "hint": "Aan wie behoort die fiets? Staan daar 'n naamwoord ná die gaping?",
-        "why": "Haar is die besitlike voornaamwoord vir 'n meisie of vrou, voor 'n naamwoord: haar fiets. Hare staan alleen (die fiets is hare), en sy is die onderwerpsvorm."
+        "why": "Haar is die besitlike voornaamwoord vir 'n meisie of vrou, voor 'n naamwoord: haar eie fiets. Hare staan alleen: die fiets is hare."
       },
-      "answer": "c",
+      "answer": "a",
       "mixUps": {
-        "a": "PRONOUN_MIXED",
-        "b": "PRONOUN_MIXED"
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
       }
     },
     {
@@ -5760,6 +5760,13 @@
     {
       "objective": "AFRHL-G6-T4-04-03",
       "why": "Revision and the formal assessment of the oral presentation, done in class."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "AFRHL-G6-T2-04-01-Q7",
+      "by": "AFRHL-G6-T2-04-01-Q7v2",
+      "why": "Two right answers: 'sy fiets' (someone else's bicycle) was also good Afrikaans; 'my suster' and 'eie' now allow only one form."
     }
   ]
 }

@@ -1453,23 +1453,22 @@
       "answer": "a"
     },
     {
-      "id": "ENGHL-G6-T1-04-02-Q3",
+      "id": "ENGHL-G6-T1-04-02-Q3v2",
       "objective": "ENGHL-G6-T1-04-02",
       "format": "word_bank",
       "en": {
-        "prompt": "Tomorrow we ___ the museum.",
+        "prompt": "Next month my cousins ___ the museum in Kimberley.",
         "options": {
-          "a": "will visit",
-          "b": "visited",
-          "c": "visit"
+          "a": "visited",
+          "b": "will visit",
+          "c": "visiting"
         },
-        "hint": "'Tomorrow' tells you the time.",
-        "why": "'Tomorrow' is in the future, so we use the simple future tense: will visit."
+        "hint": "When does it happen? The verb must also be complete.",
+        "why": "'Next month' is in the future, so we use the simple future tense: will visit. 'Visiting' needs a helping verb."
       },
-      "answer": "a",
+      "answer": "b",
       "mixUps": {
-        "b": "TENSE_MIXED",
-        "c": "TENSE_MIXED"
+        "a": "TENSE_MIXED"
       }
     },
     {
@@ -2744,20 +2743,20 @@
       }
     },
     {
-      "id": "ENGHL-G6-T2-04-01-Q2",
+      "id": "ENGHL-G6-T2-04-01-Q2v2",
       "objective": "ENGHL-G6-T2-04-01",
       "format": "word_bank",
       "en": {
-        "prompt": "The children taught ___ to swim.",
+        "prompt": "The twins baked the bread all by ___.",
         "options": {
-          "a": "themselves",
-          "b": "theirselves",
-          "c": "them"
+          "a": "theirselves",
+          "b": "them",
+          "c": "themselves"
         },
-        "hint": "The children did it to the children.",
-        "why": "The reflexive pronoun for 'children' is 'themselves'. 'Theirselves' is not a word."
+        "hint": "Nobody else helped. Which word is correct and points back to the twins?",
+        "why": "The reflexive pronoun for 'the twins' is 'themselves'. 'Theirselves' is not a standard English word."
       },
-      "answer": "a"
+      "answer": "c"
     },
     {
       "id": "ENGHL-G6-T2-04-01-Q3",
@@ -5925,6 +5924,18 @@
     {
       "objective": "ENGHL-G6-T4-03-03",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGHL-G6-T1-04-02-Q3",
+      "by": "ENGHL-G6-T1-04-02-Q3v2",
+      "why": "Two right answers: 'Tomorrow we visit the museum' (a fixed plan) is right English but was marked wrong; the plain present is no longer an option."
+    },
+    {
+      "id": "ENGHL-G6-T2-04-01-Q2",
+      "by": "ENGHL-G6-T2-04-01-Q2v2",
+      "why": "Two right answers: the plain pronoun also makes a right sentence about somebody else; the new sentence leaves room only for the reflexive pronoun."
     }
   ]
 }

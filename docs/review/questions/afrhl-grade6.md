@@ -2198,19 +2198,19 @@ The gap is shown as `___`.
 | Hint                  | Vra: wie doen iets, wat doen hulle, en waarop is die handeling gerig? |
 | Why (after answering) | Die span (onderwerp) wen (gesegde) die beker (voorwerp).              |
 
-### AFRHL-G6-T2-04-01-Q7: Word bank
+### AFRHL-G6-T2-04-01-Q7v2: Word bank
 
-|                            | Afrikaans                                                                                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Question                   | Thandi het ___ fiets by die skool vergeet.                                                                                                                    |
-| Option a                   | sy                                                                                                                                                            |
-| Option b                   | hare                                                                                                                                                          |
-| Option c ✔                 | haar                                                                                                                                                          |
-| Answer                     | haar                                                                                                                                                          |
-| Hint                       | Aan wie behoort die fiets? Staan daar 'n naamwoord ná die gaping?                                                                                             |
-| Why (after answering)      | Haar is die besitlike voornaamwoord vir 'n meisie of vrou, voor 'n naamwoord: haar fiets. Hare staan alleen (die fiets is hare), en sy is die onderwerpsvorm. |
-| Mix-up if a: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom).                 |
-| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom).                 |
+|                            | Afrikaans                                                                                                                                     |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Question                   | My suster soek ___ eie fiets by die skool.                                                                                                    |
+| Option a ✔                 | haar                                                                                                                                          |
+| Option b                   | hare                                                                                                                                          |
+| Option c                   | sy                                                                                                                                            |
+| Answer                     | haar                                                                                                                                          |
+| Hint                       | Aan wie behoort die fiets? Staan daar 'n naamwoord ná die gaping?                                                                             |
+| Why (after answering)      | Haar is die besitlike voornaamwoord vir 'n meisie of vrou, voor 'n naamwoord: haar eie fiets. Hare staan alleen: die fiets is hare.           |
+| Mix-up if b: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
+| Mix-up if c: PRONOUN_MIXED | Verwar die soorte voornaamwoorde: persoonlike (ek, hy), besitlike (my, sy, myne) en refleksiewe (hom, haar ná die werkwoord, bv. hy was hom). |
 
 The gap is shown as `___`.
 

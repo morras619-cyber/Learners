@@ -3957,17 +3957,17 @@ The gap is shown as `___`.
 
 ## ENGFAL-G1-T2-02-42
 
-### ENGFAL-G1-T2-02-42-Q1: Word bank
+### ENGFAL-G1-T2-02-42-Q1v2: Word bank
 
 |                       | English                             |
 | --------------------- | ----------------------------------- |
-| Question              | They ___ my friends.                |
-| Option a ✔            | are                                 |
+| Question              | They ___ at the park.               |
+| Option a              | love                                |
 | Option b              | and                                 |
-| Option c              | love                                |
+| Option c ✔            | are                                 |
 | Answer                | are                                 |
 | Hint                  | Read the sentence. Which word fits? |
-| Why (after answering) | They are my friends.                |
+| Why (after answering) | They are at the park.               |
 
 The gap is shown as `___`.
 

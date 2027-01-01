@@ -6196,23 +6196,23 @@
       }
     },
     {
-      "id": "ENGFAL-G7-T4-04-04-Q1",
+      "id": "ENGFAL-G7-T4-04-04-Q1v2",
       "objective": "ENGFAL-G7-T4-04-04",
       "format": "word_bank",
       "en": {
-        "prompt": "The players blamed ___ for losing.",
+        "prompt": "The learners behaved ___ on the museum trip.",
         "options": {
           "a": "themselves",
           "b": "them",
           "c": "their"
         },
-        "hint": "They blamed the same people.",
-        "why": "'Themselves' is a reflexive pronoun."
+        "hint": "The doers and the receivers of this action are the same people.",
+        "why": "'Themselves' points back to the learners: it is a reflexive pronoun."
       },
       "answer": "a",
       "mixUps": {
-        "b": "PART_OF_SPEECH_MIXED",
-        "c": "PART_OF_SPEECH_MIXED"
+        "b": "PRONOUN_MIXED",
+        "c": "PRONOUN_MIXED"
       }
     },
     {
@@ -6499,6 +6499,13 @@
     {
       "objective": "ENGFAL-G7-T4-03-04",
       "why": "Writing a whole text is done in class with the writing process; the language it uses is practised under Language Structures and Conventions."
+    }
+  ],
+  "superseded": [
+    {
+      "id": "ENGFAL-G7-T4-04-04-Q1",
+      "by": "ENGFAL-G7-T4-04-04-Q1v2",
+      "why": "Two right answers: the plain pronoun also makes a right sentence about somebody else; the new sentence leaves room only for the reflexive pronoun."
     }
   ]
 }
