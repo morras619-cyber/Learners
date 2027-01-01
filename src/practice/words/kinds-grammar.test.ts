@@ -4,6 +4,7 @@ import { lessonsFor } from "./choose";
 import { wordKind, type Ask } from "./kinds";
 import { GRAMMAR_KINDS } from "./kinds-grammar";
 import { languageAsk } from "./kinds-language";
+import type { WordLesson } from "./lesson";
 import { GRAMMAR_LESSONS_AF } from "./lessons-grammar-af";
 import { GRAMMAR_LESSONS_EN } from "./lessons-grammar-en";
 
@@ -175,8 +176,10 @@ describe("next to the questions children get", () => {
   });
 
   it("has a question for every lesson: none is written for nobody", () => {
-    const used = new Set(found.flatMap(({ q }) => lessonsFor(q)).map((l) => l.prompt));
-    expect(lessons.map((l) => l.prompt).filter((p) => !used.has(p))).toEqual([]);
+    // A shared rule may copy a lesson (lessons-afr-af.ts): its prompt, kind and band stay.
+    const name = (l: WordLesson) => `${l.kind} ${l.band}: ${l.prompt}`;
+    const used = new Set(found.flatMap(({ q }) => lessonsFor(q)).map(name));
+    expect(lessons.map(name).filter((n) => !used.has(n))).toEqual([]);
   });
 
   it("never opens a lesson about another side of the concept", () => {

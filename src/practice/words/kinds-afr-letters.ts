@@ -66,7 +66,9 @@ function findLetters(q: Ask): string | null {
       return letters === "ei" && wrong.some((o) => /y/.test(o)) ? null : "in-pair";
     if (/^(aai|ooi|oei|eeu)$/.test(letters)) return "in-three";
     // Buur has the letter u but not that sound: eye and ear would then disagree.
-    return /^[aeiouy]$/.test(letters) && !wrong.some((o) => o.includes(letters)) ? "in-one" : null;
+    if (!/^[aeiouy]$/.test(letters)) return null;
+    if (/\bkort [aeiou]\?$/.test(plainAsk(q.prompt))) return "in-short";
+    return wrong.some((o) => o.includes(letters)) ? null : "in-one";
   }
   // V sounds like f, and an x or a c does not say its own name.
   // N and g make one sound together, so "hear both" is not true there.
@@ -154,6 +156,9 @@ function spellLength(p: string, q: Ask): string | null {
   // Three of the same letter are never right: then there is nothing to hear.
   const near = wrong.filter((o) => once(o) === once(right) && !/(\p{L})\1\1/u.test(o));
   if (near.length === 0 || near.length < wrong.length / 2) return null;
+  // Nagg, sterr: long or short does not say why that is not right.
+  if (beats(right) === 1 && wrong.some((o) => /([^aeiou])\1$/.test(o)))
+    return /^[^aeiouy]+[aeiou][^aeiouy]+$/.test(right) ? "one-end" : null;
   const long = /(aa|ee|oo|uu)(?![iu])/;
   if (beats(right) === 1)
     return !/(eeu|aai|ooi|oei)/.test(right) && near.some((o) => long.test(o) !== long.test(right))
@@ -223,7 +228,11 @@ export function lettersAsk(q: Ask): AfrAsk | null {
     say("letter-find", findLetters(q)) ??
     say("sound-swap", swap(p)) ??
     say("join-parts", blend(p, q)) ??
-    say("word-inside", INSIDE.test(p) ? "small" : null) ??
+    // "kom + buistafel": the letters of every choice are there, so looking does not settle it.
+    say(
+      "word-inside",
+      !INSIDE.test(p) ? null : q.options.some((o) => /\+/.test(o)) ? "two-parts" : "small",
+    ) ??
     say("spell-end", spellEnd(p, q)) ??
     say("rhyme", rhyme(p)) ??
     say("same-letters", same(p)) ??

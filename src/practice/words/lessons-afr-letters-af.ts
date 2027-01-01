@@ -40,10 +40,10 @@ const starts: WordLesson[] = [
       tell("Nou jy. Sê jou woord stadig. Watter klank kom eerste?"),
     ],
     another: [
-      tell("Nog 'n manier: sê die klank lank, en dan die hele woord.", "nnn ... neus"),
-      tryOut("Waar pas nnn voor die woord?", [
-        card("seep", false, "Nnn-seep pas nie. Seep begin met s."),
-        card("naald", true, "Nnn-naald pas. Dit is dieselfde klank."),
+      tell("Nog 'n manier: sê die klank 'n paar keer, en dan die woord.", "n, n, n ... neus"),
+      tryOut("Voor watter woord pas n, n, n?", [
+        card("seep", false, "N, n, seep pas nie. Seep begin met s."),
+        card("naald", true, "N, n, naald pas. Dit is dieselfde klank."),
       ]),
       tell("Nou jy. Sê die klank, en dan jou woord. Begin hulle dieselfde?"),
     ],
@@ -51,22 +51,22 @@ const starts: WordLesson[] = [
   {
     ...young,
     kind: "letter-find",
-    prompt: "Hoor jy twee klanke voor in vlag?",
-    when: other("vl", find("start-2")),
+    prompt: "Hoor jy twee klanke voor in knop?",
+    when: other("kn", find("start-2")),
     steps: [
-      tell("Twee klanke staan styf teen mekaar. Ek hoor elkeen.", "[v][l]ag"),
-      tryOut("Watter woord begin ook met vl?", [
-        card("vloer", true, "V en dan l. Albei is daar."),
-        card("voer", false, "Die v is daar. Maar ek hoor nie 'n l nie."),
-        card("loer", false, "Die l is daar. Maar die v is weg."),
+      tell("Twee klanke staan styf teen mekaar. Ek hoor elkeen.", "[k][n]op"),
+      tryOut("Watter woord begin ook met kn?", [
+        card("knie", true, "K en dan n. Albei is daar."),
+        card("kis", false, "Die k is daar. Maar ek hoor nie 'n n nie."),
+        card("nies", false, "Die n is daar. Maar die k is weg."),
       ]),
       tell("Nou jy. Sê die begin stadig. Hoor jy albei klanke?"),
     ],
     another: [
-      tell("Nog 'n manier: haal die eerste klank weg. Wat bly oor?", "[v]lag → lag"),
-      tryOut("Haal die v van vloer af. Wat bly oor?", [
-        card("voer", false, "Nou is die l weg, en die v is nog daar."),
-        card("loer", true, "Ja. Die l kom net ná die v."),
+      tell("Nog 'n manier: haal die eerste klank weg. Wat bly oor?", "[k]nop → nop"),
+      tryOut("Haal die k van knip af. Wat bly oor?", [
+        card("kip", false, "Nou is die n weg, en die k is nog daar."),
+        card("nip", true, "Ja. Die n kom net ná die k."),
       ]),
       tell("Nou jy. Haal die eerste klank weg. Begin die res met die volgende letter?"),
     ],
@@ -81,7 +81,7 @@ const starts: WordLesson[] = [
       tryOut("Watter woord begin ook met spl?", [
         card("splits", true, "S, p, l. Al drie is daar."),
         card("spits", false, "S en p is daar. Die l is weg."),
-        card("sleep", false, "S en l is daar. Die p is weg."),
+        card("sleep", false, "S en l is daar. Die p kom eers heel laaste."),
       ]),
       tell("Nou jy. Sê die begin stadig. Hoor jy al drie klanke?"),
     ],
@@ -96,7 +96,32 @@ const starts: WordLesson[] = [
   },
 ];
 
+/** In gans the n is not heard by itself, and in bank it sounds like ng: there the eye must do it. */
+const SEEN_NOT_HEARD = (q: Ask) => /^n[ks]$/.test(soundAsked(q)?.letters ?? "");
 const ends: WordLesson[] = [
+  {
+    ...young,
+    kind: "letter-find",
+    prompt: "Hoe lyk die einde van stamp?",
+    when: (q) => find("end-2")(q) && SEEN_NOT_HEARD(q),
+    steps: [
+      tell("Jou oor kan hier mis hoor. Bedek die begin en kyk na twee letters.", "···[mp]"),
+      tryOut("Watter woord eindig ook op -mp?", [
+        card("lamp", true, "M en dan p. Albei is daar."),
+        card("stam", false, "Hier is net die m."),
+        card("stop", false, "Die p is daar. Maar voor die p staan o."),
+      ]),
+      tell("Nou jy. Bedek die begin. Pas die laaste twee letters, in volgorde?"),
+    ],
+    another: [
+      tell("Nog 'n manier: lees van agter af, een letter op 'n slag.", "stam[p]", "sta[m]p"),
+      tryOut("Watter letter staan net voor die p in stamp?", [
+        card("a", false, "Die a staan nog een verder."),
+        card("m", true, "M en dan p. Saam is dit -mp."),
+      ]),
+      tell("Nou jy. Soek die laaste letter. Soek dan die een net voor dit."),
+    ],
+  },
   {
     ...young,
     kind: "letter-find",
@@ -129,7 +154,7 @@ const ends: WordLesson[] = [
     ...young,
     kind: "letter-find",
     prompt: `Watter twee klanke hoor jy laaste in ${word}?`,
-    when: other(end, find("end-2")),
+    when: (q) => other(end, find("end-2"))(q) && !SEEN_NOT_HEARD(q),
     steps: [
       tell(
         "Sê die woord stadig. Aan die einde kom twee klanke na mekaar.",
@@ -196,9 +221,9 @@ const ends: WordLesson[] = [
       tryOut(`Watter woord eindig ook op -${end}?`, [
         card(fits, true, `Klap dit: ${cut}. Die laaste klap eindig op ${end}.`),
         card(wrong, false, `Klap dit: ${wrongCut}. Die einde is anders.`),
-        card(front, false, "Daardie letters staan voor. Ons soek dit agter."),
+        card(front, false, "Daardie letters staan voor. Ons soek dit aan die einde."),
       ]),
-      tell("Nou jy. Klap jou woord. Luister net na die einde."),
+      tell("Nou jy. Klap jou woord. Lang einde? Luister na die laaste twee klappe."),
     ],
     another: [
       tell(
@@ -259,25 +284,47 @@ const inside: WordLesson[] = [
     ],
     another: [
       tell(
-        "Nog 'n manier: ruil die klank om en luister of die woord verander.",
-        letters === "i" ? "l[i]p, l[a]p" : "p[o]p, p[a]p",
+        "Nog 'n manier: sit die klank in die woord. Bly dit dieselfde woord?",
+        letters === "i" ? "Is i in lap?" : "Is o in pap?",
       ),
-      tryOut(
-        letters === "i"
-          ? "Jy soen met jou ... Wat klink reg?"
-          : "Sy speel met 'n ... Wat klink reg?",
-        [
-          card(
-            letters === "i" ? "lep" : "pup",
-            false,
-            "Daardie klank pas nie hier nie. Luister weer.",
-          ),
-          card(fits, true, `Ja. Die klank in die middel is ${letters}.`),
-        ],
-      ),
-      tell("Nou jy. Sê jou woord met die klank in die vraag. Klink dit reg?"),
+      tryOut(`Ek sit ${letters} in ${a}. Wat kry ek?`, [
+        card(`weer ${a}`, false, `Sê dit hardop met ${letters}. Die woord verander.`),
+        card(`nou ${fits}`, true, `Dit is 'n ander woord. Daar was nie 'n ${letters} in ${a} nie.`),
+      ]),
+      tell("Nou jy. Sit die klank in die woord. Bly die woord dieselfde? Dan hoort dit."),
     ],
   })),
+  {
+    ...young,
+    kind: "letter-find",
+    prompt: "Is die a in kat kort of lank?",
+    when: find("in-short"),
+    steps: [
+      tell(
+        "'n Kort klank is gou klaar. 'n Lang klank kan jy aanhou.",
+        "k[a]t: kort",
+        "k[aa]rt: lank",
+      ),
+      tryOut("Watter woord het ook 'n kort a?", [
+        card("tak", true, "Tak. Die klank is gou klaar."),
+        card("taak", false, "Hier hou ek die klank lank aan."),
+        card("tik", false, "Dit is kort, maar dit is i."),
+      ]),
+      tell("Nou jy. Sê elke woord. Watter een het die klank, en is dit gou klaar?"),
+    ],
+    another: [
+      tell(
+        "Nog 'n manier: kyk na die letters. Hoeveel a's staan langs mekaar?",
+        "k[a]t",
+        "k[aa]rt",
+      ),
+      tryOut("Waar staan net een a tussen ander letters?", [
+        card("maan", false, "Hier is twee a's. Dit is die lang klank."),
+        card("man", true, "Net een a. Dit is die kort klank."),
+      ]),
+      tell("Nou jy. Soek die letter. Staan daar net een? Dan is dit gewoonlik kort."),
+    ],
+  },
   ...(
     [
       ["aa", "maan", "baas", "bas", "a"],
@@ -315,14 +362,15 @@ const inside: WordLesson[] = [
   })),
   ...(
     [
-      ["ou", "vrou", "hout", "hoed", "Hier maak o en e saam oe.", "goud"],
-      ["ie", "vier", "dief", "duif", "Hier maak u en i saam ui.", "riem"],
+      ["ou", "vrou", "hout", "hoed", "Hier maak o en e saam oe.", "goud", "oe"],
+      ["ie", "vier", "dief", "duim", "Hier maak u en i saam ui.", "riem", "ui"],
     ] as const
-  ).map(([letters, word, fits, wrong, why, more]): WordLesson => ({
+  ).map(([letters, word, fits, wrong, why, more, named]): WordLesson => ({
     ...young,
     kind: "letter-find",
     prompt: `Watter twee letters maak een klank in ${word}?`,
-    when: other(letters, find("in-pair")),
+    // A card says which letters make the other sound: not for a question about that one.
+    when: other(named, other(letters, find("in-pair"))),
     steps: [
       tell(
         "Twee letters werk saam. Ek sê nie elkeen apart nie. Hulle maak een klank.",
@@ -408,7 +456,7 @@ const boxes: WordLesson[] = [
         card("op my kop", false, "By my kop sê ek m, die eerste klank."),
         card("op my tone", true, "Tone is die einde. Daar sê ek s."),
       ]),
-      tell("Nou jy. Raak aan jou kop, maag en tone terwyl jy die woord sê."),
+      tell("Nou jy. Sê die woord en wys na kop, maag en tone. Waar is jou klank?"),
     ],
   },
   ...(
@@ -428,7 +476,7 @@ const boxes: WordLesson[] = [
         card(wrong, false, "Sê dit weer stadig. Een klank kort nog."),
         card("5", false, "Dit is te veel. Gee elke klank net een vinger."),
       ]),
-      tell("Nou jy. Een vinger vir elke klank. Twee letters soos oe is een klank."),
+      tell("Nou jy. Een vinger vir elke klank. Oe is een klank, en eeu ook."),
     ],
     another: [
       tell(`Nog 'n manier: haal elke keer die eerste klank af.`, peel.join(" → ")),
@@ -481,24 +529,24 @@ const swaps: WordLesson[] = [
   {
     ...young,
     kind: "sound-swap",
-    prompt: "Ruil in voordeur die stukkie voor om vir agter.",
+    prompt: "Vervang tuin in tuinhek met skool.",
     when: says(WHOLE, asksAfr("sound-swap", "swap")),
     steps: [
-      tell("Die lang woord het twee stukke. Ek vat een uit.", "[voor] + deur"),
-      tryOut("Nou sit ek agter op daardie plek. Watter woord is dit?", [
-        card("agterdeur", true, "Agter staan nou waar voor was. Deur het gebly."),
-        card("deuragter", false, "Die nuwe stuk moet op die ou plek kom, heel voor."),
-        card("voordeur", false, "Dit is nog die ou woord."),
+      tell("Die lang woord het twee stukke. Ek vat een uit.", "[tuin] + hek"),
+      tryOut("Nou sit ek skool op daardie plek. Watter woord is dit?", [
+        card("skoolhek", true, "Skool staan nou waar tuin was. Hek het gebly."),
+        card("hekskool", false, "Die nuwe stuk moet op die ou plek kom, heel voor."),
+        card("tuinhek", false, "Dit is nog die ou woord."),
       ]),
       tell("Nou jy. Watter stuk gaan uit? Sit die nuwe stuk op dieselfde plek."),
     ],
     another: [
       inOrder("Nog 'n manier: dink aan kaartjies. Bou die nuwe woord in volgorde.", [
-        card("agter", true, "Dit kom op die plek van voor."),
-        card("deur", true, "Deur bly waar dit was.", "Dit bly agter. Wat kom eerste?"),
-        card("voor", false, "Daardie kaartjie is uitgehaal."),
+        card("skool", true, "Dit kom op die plek van tuin."),
+        card("hek", true, "Hek bly waar dit was.", "Dit bly agter. Wat kom eerste?"),
+        card("tuin", false, "Daardie kaartjie is uitgehaal."),
       ]),
-      tell("Nou jy. Draai een kaartjie om. Lees dan albei kaartjies saam."),
+      tell("Nou jy. Ruil een kaartjie, op dieselfde plek. Lees dan albei saam."),
     ],
   },
   {
@@ -543,7 +591,7 @@ const swaps: WordLesson[] = [
     ],
     another: [
       tell("Nog 'n manier: maak twee vuiste. Een is sand, een is kasteel.", "sand", "kasteel"),
-      tryOut("Steek die sand-vuis agter jou rug weg. Watter vuis sien jy nog?", [
+      tryOut("Steek die sandvuis agter jou rug weg. Watter vuis sien jy nog?", [
         card("sand", false, "Daardie vuis is agter jou rug."),
         card("kasteel", true, "Ja. Dit is wat oorbly."),
       ]),
@@ -579,7 +627,7 @@ const swaps: WordLesson[] = [
     prompt: "Watter klein woord sit in deurmat?",
     when: asksAfr("word-inside", "small"),
     steps: [
-      tell("Sê die lang woord stadig. Luister vir 'n woord wat jy ken.", "deur ... mat"),
+      tell("Sê die lang woord stadig. Hoor jy 'n woord wat jy ken?", "deur ... mat"),
       tryOut("Watter woordjie hoor jy in deurmat?", [
         card("mat", true, "Deur-mat. Ek hoor mat aan die einde."),
         card("mot", false, "Amper. Maar ek hoor a, nie o nie."),
@@ -599,6 +647,31 @@ const swaps: WordLesson[] = [
   },
 ];
 
+/** Every choice holds all the letters, so here the meaning of both parts decides. */
+const twoParts: WordLesson = {
+  ...young,
+  kind: "word-inside",
+  prompt: "Waar knip ek skooltas in twee woorde?",
+  when: asksAfr("word-inside", "two-parts"),
+  steps: [
+    tell("Knip die lang woord. Albei stukke moet woorde wees wat jy ken.", "skool | tas"),
+    tryOut("Watter knip gee twee regte woorde?", [
+      card("skool + tas", true, "Skool is 'n woord. Tas is 'n woord."),
+      card("skoo + ltas", false, "Ltas is nie 'n woord nie."),
+      card("skoolt + as", false, "As is 'n woord, maar skoolt nie."),
+    ]),
+    tell("Nou jy. Lees albei stukke van elke keuse. Is elke stuk 'n regte woord?"),
+  ],
+  another: [
+    tell("Nog 'n manier: sê wat die lang woord beteken.", "'n skooltas is 'n tas vir skool"),
+    tryOut("Watter twee woorde hoor jy in 'n tas vir skool?", [
+      card("as en skool", false, "Dit is nie 'n as nie. Dit is 'n tas."),
+      card("tas en skool", true, "Ja. Dit is die twee stukke."),
+    ]),
+    tell("Nou jy. Sê wat jou lang woord beteken. Watter twee woorde gebruik jy?"),
+  ],
+};
+
 const join: WordLesson[] = [
   {
     ...young,
@@ -615,12 +688,12 @@ const join: WordLesson[] = [
       tell("Nou jy. Sê die stukkies stadig, en dan vinnig na mekaar."),
     ],
     another: [
-      tell("Nog 'n manier: tel die stukkies. Een klap vir elkeen.", "ta (1) · fel (2) · doek (3)"),
-      tryOut("Watter woord kry ook drie klappe?", [
-        card("tafel", false, "Ta-fel. Dit is net twee klappe."),
-        card("tafeldoek", true, "Drie stukkies, drie klappe."),
+      tell("Nog 'n manier: klap die stukkies. Vergelyk dan klap vir klap.", "ta · fel · doek"),
+      tryOut("Watter woord klap net so?", [
+        card("tafelpoot", false, "Ook drie klappe. Maar die laaste klap is poot."),
+        card("tafeldoek", true, "Ta, fel, doek. Elke klap is dieselfde."),
       ]),
-      tell("Nou jy. Klap elke keuse. Watter een het net soveel klappe?"),
+      tell("Nou jy. Klap die stukkies. Klap dan elke keuse. Klink elke klap dieselfde?"),
     ],
   },
   {
@@ -687,7 +760,7 @@ const sameWords: WordLesson[] = [
       tryOut("Watter woord is dieselfde as Nag?", [
         card("nag", true, "N, a, g. Elke letter pas."),
         card("nat", false, "Die laaste letter is t, nie g nie."),
-        card("dag", false, "Die eerste letter is d, nie n nie."),
+        card("lag", false, "Die eerste letter is l, nie n nie."),
       ]),
       tell("Nou jy. Kyk letter vir letter. Kyk ook na tekens bo-op letters."),
     ],
@@ -716,7 +789,7 @@ const sameWords: WordLesson[] = [
         card("kat", false, "Dit lyk amper so, maar dit begin met k."),
         card("lê", false, "Hier is ander letters."),
       ]),
-      tell("Nou jy. Wys na elke woord. Is al die letters dieselfde?"),
+      tell("Nou jy. Is al die letters dieselfde? 'n Groot letter voor tel ook: Mat is mat."),
     ],
     another: [
       {
@@ -726,11 +799,12 @@ const sameWords: WordLesson[] = [
         ]),
         show: ["Die kat lê op die [m]at."],
       },
-      tell("Nou jy. Soek die eerste letter. Kyk dan na die res van die woord."),
+      tell("Nou jy. Soek die eerste letter, groot of klein. Kyk dan na die hele woord."),
     ],
   },
 ];
 
+const WITH_GE = (q: Ask) => /^(het )?ge/.test(plainAsk(q.right[0] ?? ""));
 const spelling: WordLesson[] = [
   {
     ...young,
@@ -759,6 +833,54 @@ const spelling: WordLesson[] = [
   },
   {
     ...young,
+    kind: "spell-end",
+    prompt: "Skryf ons tand met d of t?",
+    when: asksAfr("spell-end", "longer"),
+    steps: [
+      tell(
+        "Agteraan klink d en t eenders. Maak dit dus langer en luister weer.",
+        "tan[?]  →  tan[d]e",
+      ),
+      tryOut("Een tand, twee ... Wat hoor jy?", [
+        card("tande", true, "Nou hoor ek d. Ek skryf dus ook tand met d."),
+        card("tante", false, "Dit klink anders. 'n Tante is 'n mens."),
+      ]),
+      tell("Nou jy. Maak dit langer: een ..., twee ... Hoor jy d of t?"),
+    ],
+    another: [
+      tell("Nog 'n manier: soek iets wat daarmee begin. Waar hoor jy die letter?", "tan[d]eborsel"),
+      tryOut("Ek sê tandeborsel stadig. Watter letter hoor ek ná tan?", [
+        card("t", false, "Sê dit weer: tan-de-borsel."),
+        card("d", true, "Tan-de. Daar is die d."),
+      ]),
+      tell("Nou jy. Dink aan iets langer uit dieselfde familie. Hoor jy d of t?"),
+    ],
+  },
+  {
+    ...young,
+    kind: "spell-length",
+    prompt: "Is dit bus, buss of buus?",
+    when: asksAfr("spell-length", "one-end"),
+    steps: [
+      tell("Een klap met 'n kort klank: een klinker, en dan net een medeklinker.", "b[u][s]"),
+      tryOut("Watter een is reg geskryf?", [
+        card("bus", true, "Kort u, en een s aan die einde."),
+        card("buss", false, "Ons skryf nie twee s'e heel agter nie."),
+        card("buus", false, "Twee u's maak die klank lank."),
+      ]),
+      tell("Nou jy. Is die klank kort? Skryf een klinker, en een medeklinker aan die einde."),
+    ],
+    another: [
+      tell("Nog 'n manier: kyk waar twee eenderse letters kan staan.", "een bus", "twee bu[ss]e"),
+      tryOut("Waar staan die twee s'e in busse?", [
+        card("heel agter", false, "Heel agter staan die e."),
+        card("in die middel", true, "Ja, tussen twee klinkers. In bus is daar net een."),
+      ]),
+      tell("Nou jy. Twee medeklinkers heel agter? Nee. Twee klinkers? Net as die klank lank is."),
+    ],
+  },
+  {
+    ...young,
     kind: "spell-length",
     prompt: "Die glas sit in 'n raam of 'n ram?",
     when: asksAfr("spell-length", "one-beat"),
@@ -770,7 +892,7 @@ const spelling: WordLesson[] = [
       ),
       tryOut("Die glas van die venster sit in 'n ...", [
         card("raam", true, "Ek hou die klank lank aan. Ek skryf twee a's."),
-        card("ram", false, "Dit is kort. 'n Ram is 'n manskaap."),
+        card("ram", false, "Dit is kort. 'n Ram is 'n skaap."),
       ]),
       tell("Nou jy. Sê jou woord. Is die klank lank of kort?"),
     ],
@@ -778,9 +900,9 @@ const spelling: WordLesson[] = [
       tell("Nog 'n manier: trek 'n streep solank jy die klank hoor.", "raam  ————————", "ram  ——"),
       tryOut("Watter streep hoort by die raam van 'n venster?", [
         card("die kort streep", false, "Dit is te gou klaar. Dit is ram."),
-        card("die lang streep", true, "Die klank hou lank aan. Dus twee letters."),
+        card("die lang streep", true, "Die klank hou lank aan. Dus twee a's."),
       ]),
-      tell("Nou jy. Trek jou streep. Lank is dikwels twee letters. Kort is een."),
+      tell("Nou jy. Trek jou streep. Lank is dikwels twee eenderse klinkers. Kort is een."),
     ],
   },
   {
@@ -803,7 +925,7 @@ const spelling: WordLesson[] = [
         card("benne", false, "Hier is die e kort. So sê ons dit nie."),
         card("bene", true, "Die e is lank. Net een n kom daarna."),
       ]),
-      tell("Nou jy. Lees elke keuse hardop. Watter een klink soos jou woord?"),
+      tell("Nou jy. Is die klank lank, en eindig die klap daarop? Skryf dan een klinker."),
     ],
   },
   {
@@ -826,18 +948,18 @@ const spelling: WordLesson[] = [
         card("der", true, "Nou staan daar twee d's.", "Dit is die tweede klap."),
         card("mo", false, "Hier bly die o oop en lank."),
       ]),
-      tell("Nou jy. Bou jou woord uit twee klappe. Watter letter staan twee keer?"),
+      tell("Nou jy. Bou jou woord klap vir klap. Watter letter staan twee keer?"),
     ],
   },
   {
     ...young,
     kind: "spell-length",
-    prompt: "Is ro in ro-de oop of toe?",
+    prompt: "Is ro in ro-se oop of toe?",
     when: asksAfr("spell-length", "open"),
     steps: [
       tell(
         "Oop: die lettergreep eindig op 'n klinker. Geslote: dit eindig op 'n medeklinker.",
-        "r[o] · de: oop",
+        "r[o] · se: oop",
         "ro[k] · ke: geslote",
       ),
       tryOut("Watter lettergreep is oop?", [
@@ -847,7 +969,7 @@ const spelling: WordLesson[] = [
       ]),
       tell(
         "Dit help met spelling: lank en oop, een klinker. Kort, dikwels twee medeklinkers.",
-        "ro-de",
+        "ro-se",
         "ro[k]-[k]e",
       ),
       tell("Nou jy. Verdeel die woord. Wat is die laaste letter van die lettergreep?"),
@@ -878,7 +1000,11 @@ const spelling: WordLesson[] = [
         card(a, false, "Sê dit hardop. Die tweede klap begin nie met 'n klinker nie."),
         card(b, false, "Sê dit hardop. Die eerste stukkie klink vreemd."),
       ]),
-      tell("Nou jy. Klap jou woord. Sê dan elke keuse hardop."),
+      tell(
+        many === "een"
+          ? "Nou jy. Klap jou woord. Sê dan elke keuse hardop."
+          : "Nou jy. Klap jou woord. Twee eenderse medeklinkers? Een na elke kant.",
+      ),
     ],
     another: [
       tell(
@@ -917,7 +1043,11 @@ const spelling: WordLesson[] = [
         card("kniee", false, "Nou lyk dit of ee een klank is."),
         card("kniêe", false, "Dit is 'n kappie, nie twee puntjies nie."),
       ]),
-      tell("Nou jy. Klap jou woord. Watter klinker begin 'n nuwe klap?"),
+      tell(
+        "Nou jy. Hoor jy twee klappe, maar lyk dit soos een klank? Dan kom puntjies.",
+        "ee en oe lyk soos een klank",
+        "Kyk ook na die ander letters.",
+      ),
     ],
     another: [
       tell("Nog 'n manier: lees dit sonder puntjies. Klink dit nog reg?", "kniee", "knieë"),
@@ -925,14 +1055,16 @@ const spelling: WordLesson[] = [
         card("Sê dit harder.", false, "Dit gaan nie oor hard of sag nie."),
         card("Begin weer 'n klap.", true, "Ja. Dit hou die twee klinkers uitmekaar."),
       ]),
-      tell("Nou jy. Lees elke keuse presies soos dit daar staan. Watter klink reg?"),
+      tell(
+        "Nou jy. Lees dit sonder puntjies. Is dit nog dieselfde woord? Anders kort dit puntjies.",
+      ),
     ],
   },
   {
     kind: "two-dots",
     band: "4-7",
     prompt: "Waar kom die deelteken in 'geerf'?",
-    when: asksAfr("two-dots", "apart"),
+    when: (q) => asksAfr("two-dots", "apart")(q) && WITH_GE(q),
     steps: [
       tell(
         "'n Deelteken wys waar 'n nuwe lettergreep begin. Sonder dit lees ons een klank.",
@@ -943,14 +1075,17 @@ const spelling: WordLesson[] = [
         card("geerf", false, "So lees jy een lang ee-klank: 'geerf'."),
         card("gêerf", false, "Dit is 'n kappie, en dit staan op die verkeerde e."),
       ]),
-      tell("Die teken kom op die eerste letter van die nuwe lettergreep.", "re·[ë]l", "vo·[ë]l"),
+      tell(
+        "Die teken kom op die eerste letter van die nuwe lettergreep.",
+        "knie → knie·[ë]",
+        "tree → tre·[ë]: net een e bly voor die teken",
+      ),
       tell("Nou jy. Verdeel jou woord in lettergrepe. Watter klinker begin 'n nuwe een?"),
     ],
     another: [
       tell(
         "'n Ander manier: kyk eers hoe die woord gebou is. Wat was daar voordat dit langer geword het?",
         "erf → [ge] + erf",
-        "knie → knie + [e]",
       ),
       tryOut("Waar bots twee klinkers wat nie een klank is nie?", [
         card("tussen g en e", false, "G is 'n medeklinker. Daar is niks om uitmekaar te hou nie."),
@@ -960,7 +1095,35 @@ const spelling: WordLesson[] = [
           "Ge eindig op e en erf begin met e. Die teken hou hulle uitmekaar.",
         ),
       ]),
-      tell("Nou jy. Haal die deel af wat bygekom het. Sou die klinkers anders saamsmelt?"),
+      tell("Nou jy. Haal ge- af. Bly die hele woord oor? Sit die teken op sy eerste klinker."),
+    ],
+  },
+  {
+    kind: "two-dots",
+    band: "4-7",
+    prompt: "Een tree, twee ...: waar kom die deelteken?",
+    when: (q) => asksAfr("two-dots", "apart")(q) && !WITH_GE(q),
+    steps: [
+      tell(
+        "'n Deelteken wys waar 'n nuwe lettergreep begin. Sonder dit lees ons een klank.",
+        "knie → knie·[ë]",
+      ),
+      tryOut("Een tree, twee ... Watter een is reg?", [
+        card("treë", true, "Tre-ë. Die tweede e begin 'n nuwe lettergreep en kry die teken."),
+        card("treeë", false, "Hier bly een e te veel voor die teken."),
+        card("trêe", false, "Dit is 'n kappie, nie 'n deelteken nie."),
+      ]),
+      tell(
+        "Nou jy. Verdeel jou woord in lettergrepe. Watter klinker begin 'n nuwe een? Kyk ook na die ander letters.",
+      ),
+    ],
+    another: [
+      inOrder("'n Ander manier: bou 'treë' uit sy twee lettergrepe. Tik in volgorde.", [
+        card("tre", true, "Die eerste lettergreep hou net een e."),
+        card("ë", true, "Die tweede lettergreep begin met die teken.", "Dit kom tweede."),
+        card("tree", false, "Dit het een e te veel vir die eerste lettergreep."),
+      ]),
+      tell("Nou jy. Skryf die eerste lettergreep, dan die tweede. Die tweede begin met die teken."),
     ],
   },
 ];
@@ -972,6 +1135,7 @@ export const AFR_LETTER_LESSONS: WordLesson[] = [
   ...inside,
   ...boxes,
   ...swaps,
+  twoParts,
   ...join,
   ...sameWords,
   ...spelling,

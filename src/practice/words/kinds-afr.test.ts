@@ -1,7 +1,7 @@
 /** The Afrikaans rules and lessons of UEI6 (DRAFT): what they know, and what they leave alone. */
 import { describe, expect, it } from "vitest";
 import { askedQuestions } from "./bank";
-import { cardsOf, lessonsFor, textOf } from "./choose";
+import { cardsOf, lessonsFor, ownWordOnCard, textOf } from "./choose";
 import { wordKind, type Ask } from "./kinds";
 import { AFR_KINDS, afrAsk, afrSide } from "./kinds-afr";
 import { AFR_LESSONS_AF } from "./lessons-afr-af";
@@ -39,6 +39,33 @@ describe("what the question asks", () => {
     ["letter-find end-t", ask("Watter woord eindig met -nt?", ["tent", "ten", "tak"])],
     ["letter-find end-part", ask("Watter woord is in die -ot-familie?", ["pot", "kat", "pen"])],
     ["letter-find in-one", truth("Ons hoor a in pan.")],
+    ["letter-find in-short", ask("Watter woord het 'n kort u?", ["bus", "buur"])],
+    [
+      "word-inside two-parts",
+      ask("Watter twee woorde is in reënjas?", ["reën + jas", "re + ënjas"]),
+    ],
+    ["spell-length one-end", ask("Watter woord is reg gespel?", ["nag", "nagg", "naag"])],
+    ["compare changed", ask("Lank, langer, ...", ["langste", "lankste", "lank"])],
+    [
+      "sentence-order command",
+      ask("Watter sin is in volgorde?", [
+        "Spaar water nou.",
+        "Water spaar nou.",
+        "Nou water spaar.",
+      ]),
+    ],
+    [
+      "sentence-marks name-in-line",
+      ask("Wat ontbreek: Pa ry na durban.", ["'n Hoofletter", "'n Punt"]),
+    ],
+    [
+      "tense to-now",
+      ask("Maak dit teenwoordig: Hulle het gesing.", ["Hulle sing.", "Hulle het sing."]),
+    ],
+    [
+      "before-noun any-line",
+      ask("Watter sinne praat van enige ding?", ["Lina soek 'n pen.", "Die pen is rooi."]),
+    ],
     ["letter-find in-long", ask("Watter woord het oo?", ["boog", "bok", "buig"])],
     ["letter-find in-pair", ask("Watter woord het ui?", ["tuin", "toon", "tien"])],
     ["letter-find in-three", truth("Kraai het die klank aai.")],
@@ -82,7 +109,6 @@ describe("what the question asks", () => {
       "a name does not say he or she",
       gap("Sipho lees. ___ lees 'n storie.", ["Hy", "Sy", "Hulle"]),
     ],
-    ["u is there, but not that sound", ask("Watter woord het 'n kort u?", ["bus", "buur"])],
     ["a fact, not a way to work", ask("Waar is die hond?", ["hond", "kat", "vis"])],
     ["English", ask("Which word has oo?", ["moon", "man"], { language: "en", subject: "ENGHL" })],
     ["another subject", ask("Watter woord het oo?", ["boog", "bok"], { subject: "LS" })],
@@ -91,9 +117,29 @@ describe("what the question asks", () => {
 
 describe("which side of a kind", () => {
   it.each<[string | null, Ask]>([
-    ["start", truth("Pan begin met p.")],
-    ["middle", truth("Ons hoor a in pan.")],
-    ["end", ask("Watter woord eindig op -lm?", ["helm", "hel", "hek"])],
+    ["start-one", truth("Pan begin met p.")],
+    ["start-blend", truth("Drie begin met dr.")],
+    ["middle-short", truth("Ons hoor a in pan.")],
+    ["middle-long", truth("Ons hoor aa in tas.")],
+    ["middle-pair", truth("Ons hoor ui in duif.")],
+    ["end-part", truth("Tafel eindig met -el.")],
+    ["present", ask("Watter sin gebeur nou?", ["Ek lees.", "Ek het gelees."])],
+    ["future", ask("Watter sin gebeur later?", ["Ek sal lees.", "Ek lees."])],
+    ["future", ask("Watter sin gaan nog gebeur?", ["Ek sal lees.", "Ek lees."])],
+    ["past", ask("Watter sin het al gebeur?", ["Ek het gelees.", "Ek lees."])],
+    ["past", ask("Watter sin het reeds gebeur?", ["Ek het gelees.", "Ek lees."])],
+    ["which-time", truth("'Sy sal speel' gebeur nou.")],
+    ["more", ask("Watter kant het meer sirkels?", ["● ● ●", "●"])],
+    ["less", gap("Sipho: ●. Lebo: ● ● ●. Sipho het ___.", ["minder", "meer"])],
+    ["question", ask("Watter sin is 'n vraagsin?", ["Waar is jy?", "Ek is hier."])],
+    ["command", ask("Watter sin is 'n bevelsin?", ["Kom hier.", "Ek kom."])],
+    ["statement", ask("Watter een is 'n stelling?", ["Ek kom.", "Kom jy?"])],
+    ["capital", ask("Wat ontbreek in: die hond blaf.", ["'n Hoofletter", "'n Punt"])],
+    ["end-mark", ask("Watter teken kort: Wie is dit", ["?", "."])],
+    ["hulle", gap("Die kinders lag. ___ is bly.", ["Hulle", "Sy", "Dit"])],
+    ["hy-sy", gap("Ouma is moeg. ___ slaap.", ["Sy", "Hy", "Dit"])],
+    ["place", ask("Die laaste klank in sag?", ["g", "s", "a"])],
+    ["end-letters", ask("Watter woord eindig op -lm?", ["helm", "hel", "hek"])],
     ["past", ask("Watter sin is verlede tyd?", ["Ek het gelees.", "Ek lees."])],
     ["future", gap("Volgende week ___ ons see toe gaan.", ["sal", "het", "is"])],
     ["which-more", ask("Watter woord is 'n meervoud?", ["huise", "huis", "huisie"])],
@@ -129,6 +175,71 @@ describe("next to the questions in the question files", () => {
           const right = q.right.map((r) => r.toLowerCase());
           expect(right, `${q.prompt} / ${l.prompt}`).not.toContain(c.text.toLowerCase());
         }
+  });
+
+  it("a true or false question's own word is never on a card", () => {
+    const ui = mine.find((q) => q.id === "AFRFAL-G3-T3-04-05-Q7")!;
+    expect(ui.prompt).toBe("Duif het die klank ui.");
+    expect(lessonsFor(ui).map((l) => l.prompt)).toEqual([
+      "Watter twee letters maak een klank in vrou?",
+    ]);
+    for (const q of mine.filter((x) => x.format === "true_false"))
+      for (const l of lessonsFor(q))
+        expect(ownWordOnCard(l, q), `${q.prompt} / ${l.prompt}`).toBe(false);
+  });
+
+  /** The questions that an audit walked through and found a misleading or empty lesson (1 January 2027). */
+  it.each<[string, string]>([
+    ["AFRFAL-G2-T2-04-03-Q3", "Bly die woord dieselfde?"],
+    ["AFRHL-G3-T1-02-01-Q5", "Bly die woord dieselfde?"],
+    ["AFRFAL-G3-T1-02-45-Q8", "'n Groot letter voor tel ook"],
+    ["AFRHL-G2-T1-05-06-Q7", "Geen sal nie? Dis nou."],
+    ["AFRFAL-G3-T3-06-01-Q3", "Geen sal nie? Dis nou."],
+    ["AFRFAL-G3-T2-06-07-Q1", "Geen tydwoord nie? Kyk na die laaste woord."],
+    ["AFRHL-G3-T4-02-03-Q8", "maar lyk dit soos een klank"],
+    ["AFRFAL-G7-T2-04-01-Q6", "Die eerste lettergreep hou net een e."],
+    ["AFRHL-G3-T3-02-12-Q1", "Skryf dan een klinker."],
+    ["AFRHL-G3-T2-02-05-Q6", "klap vir klap"],
+    ["AFRHL-G2-T3-03-11-Q2", "twee eenderse klinkers"],
+    ["AFRHL-G1-T4-05-07-Q7", "een medeklinker aan die einde"],
+    ["AFRHL-G1-T2-03-04-Q1", "Klink elke klap dieselfde?"],
+    ["AFRHL-G3-T1-02-07-Q1", "Twee eenderse medeklinkers? Een na elke kant."],
+    ["AFRHL-G3-T4-04-09-Q7", "Is elke stuk 'n regte woord?"],
+    ["AFRFAL-G3-T3-06-06-Q4", "Verander die woord?"],
+    ["AFRFAL-G3-T3-06-05-Q4", "Of is dit nuut?"],
+    ["AFRFAL-G3-T4-06-02-Q8", "Watter woordjie sê enige een?"],
+    ["AFRHL-G1-T3-05-06-Q3", "soek 'n leidraad soos haar"],
+    ["AFRHL-G7-T2-04-03-Q4", "Toets elke eerste deel"],
+    ["AFRHL-G4-T2-04-01-Q6", "Sê wat dit beteken."],
+    ["AFRHL-G1-T3-05-04-Q7", "Soek dan name van mense en plekke."],
+    ["AFRHL-G1-T2-04-29-Q4", "Vertel of vra dit?"],
+    ["AFRFAL-G3-T4-06-04-Q3", "Kyk na trap 2."],
+    ["AFRFAL-G2-T4-06-07-Q6", "wat jy moet doen"],
+    ["AFRFAL-G4-T2-04-01-Q6v2", "Ná 'n sagte a net s."],
+    ["AFRHL-G3-T2-02-04-Q1", "Bedek die begin."],
+    ["AFRHL-G3-T2-04-10-Q2", "Haal het weg. Haal ge- weg."],
+    ["AFRHL-G1-T3-03-10-Q6", "Staan daar net een?"],
+    ["AFRHL-G3-T2-02-02-Q2", "Klap die woord."],
+    ["AFRHL-G2-T4-03-03-Q5", "Hoor jy d of t?"],
+  ])("%s has a lesson that says: %s", (id, words) => {
+    const asked = bank.filter((q) => q.id === id);
+    expect(asked.length).toBeGreaterThan(0);
+    const found = asked.flatMap(lessonsFor);
+    expect(found.length).toBeGreaterThan(0);
+    for (const l of found) expect(l.another, l.prompt).toBeDefined();
+    expect(
+      found.some((l) => textOf(l).includes(words)),
+      found.map(textOf).join("\n"),
+    ).toBe(true);
+  });
+  it("the opposite of a word in a text is not looked up in the text", () => {
+    const q = bank.find((x) => x.id === "AFRHL-G2-T3-04-09-Q3")!;
+    expect(wordKind(q)).toBe("opposite");
+    expect(lessonsFor(q).length).toBeGreaterThan(0);
+  });
+  it("bank, gans: the ear cannot tell, so no lesson asks it to", () => {
+    for (const q of mine.filter((x) => /-n[ks]\b/.test(x.prompt)))
+      for (const l of lessonsFor(q)) expect(l.steps.at(-1)!.say).not.toMatch(/hoor/i);
   });
 
   it("Home Language and First Additional Language get their own words for the three times", () => {

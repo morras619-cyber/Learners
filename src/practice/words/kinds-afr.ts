@@ -8,7 +8,7 @@
  * f or v) have no rule here on purpose: a child knows them or learns them, no lesson works them out.
  */
 import type { Ask } from "./kinds";
-import { lettersAsk } from "./kinds-afr-letters";
+import { lettersAsk, plainAsk, soundAsked } from "./kinds-afr-letters";
 import { formsAsk } from "./kinds-afr-forms";
 
 /** Kinds of their own. The rules also use older kinds (plural-af, tense, rhyme and others). */
@@ -64,30 +64,66 @@ export const asksAfr =
 export function afrSide(q: Ask): string | null {
   const a = afrAsk(q);
   if (!a) return null;
+  const p = plainAsk(q.prompt);
+  const right = plainAsk(q.right[0] ?? "");
   switch (a.kind) {
-    case "letter-find":
-      return a.ask.split("-")[0] === "in" ? "middle" : a.ask.split("-")[0];
-    case "tense": {
-      if (a.ask !== "which-time")
-        return { "make-past": "past", helper: "future", now: "present" }[a.ask] ?? null;
-      const asked = /\b(verlede|teenwoordige|toekomende) tyd\b/.exec(q.prompt.toLowerCase())?.[1];
-      // True or false, and matching: all three times are weighed.
-      if (!asked || q.format === "true_false" || q.format === "match") return "which-time";
-      return { verlede: "past", teenwoordige: "present", toekomende: "future" }[asked] ?? null;
+    case "letter-find": {
+      // Y is one letter with the sound of ei.
+      const y = a.ask === "in-one" && soundAsked(q)?.letters === "y";
+      return y ? "middle-pair" : (FOUND[a.ask] ?? null);
     }
-    case "plural-af":
+    case "tense":
+      if (a.ask !== "which-time")
+        return (
+          { "make-past": "past", helper: "future", now: "present", "to-now": "present" }[a.ask] ??
+          null
+        );
+      // True or false, and matching: all three times are weighed.
+      if (q.format === "true_false" || q.format === "match") return "which-time";
+      return TIMES.find(([, re]) => re.test(p))?.[0] ?? "which-time";
+    case "more-less":
+      return /\bmeer\b/.test(p) ? "more" : /\bminder\b/.test(p) ? "less" : (MORE[right] ?? null);
+    case "sentence-job":
+      return /vraag|vrae/.test(p) ? "question" : /bevel/.test(p) ? "command" : "statement";
+    case "sentence-marks":
+      if (a.ask === "name-word") return a.ask;
+      return /hoofletter/.test(right) ? "capital" : "end-mark";
+    case "stand-in":
+      return /^(hy|sy)$/.test(right) ? "hy-sy" : right;
     case "sound-box":
+      return a.ask === "spot" ? "place" : a.ask;
+    case "plural-af":
     case "sound-swap":
     case "spell-length":
     case "split-word":
     case "join-parts":
     case "same-letters":
-    case "sentence-marks":
     case "built-word":
       return a.ask;
     case "before-noun":
-      return a.ask === "any" ? "'n" : "die";
+      return a.ask === "known" ? "die" : "'n";
     default:
       return null;
   }
 }
+const FOUND: Record<string, string> = {
+  "start-1": "start-one",
+  "start-2": "start-blend",
+  "start-3": "start-blend",
+  "end-1": "end-letters",
+  "end-2": "end-letters",
+  "end-t": "end-letters",
+  "end-part": "end-part",
+  "in-one": "middle-short",
+  "in-short": "middle-short",
+  "in-long": "middle-long",
+  "in-pair": "middle-pair",
+  "in-three": "middle-pair",
+};
+const TIMES: [string, RegExp][] = [
+  ["past", /\bverlede tyd\b|\b(al|reeds|gister) gebeur\b|\bvan gister\b/],
+  ["future", /\btoekomende tyd\b|\bgebeur later\b|\bnog gebeur\b/],
+  ["present", /\bteenwoordig(e tyd)?\b|\bnou\?$/],
+];
+/** "Lebo het ___." asks for the word itself. */
+const MORE: Record<string, string | undefined> = { meer: "more", minder: "less" };

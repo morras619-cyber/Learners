@@ -676,7 +676,7 @@ const af: Record<string, string> = {
   "idea-backbone": "diere met en sonder 'n ruggraat",
   "letter-find": "klanke voor, agter of binne-in",
   "sound-box": "elke klank op sy plek",
-  "sound-swap": "’n klank ruil of weglaat",
+  "sound-swap": "'n klank ruil of weglaat",
   "word-inside": "die klein woord binne-in",
   "spell-end": "d of t aan die einde",
   "spell-length": "een letter of twee",

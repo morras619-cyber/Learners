@@ -105,7 +105,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
         ),
       ],
     ),
-    tell("Nou jy. Lees elke keuse presies soos dit daar staan. Bly die laaste klinker reg?"),
+    tell("Nou jy. Eindig dit op o, i of u? Dan kom die teken. Ná 'n sagte a net s."),
   ],
   "Wat is die meervoud van 'emmer'?": [
     see(
@@ -124,7 +124,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
       "'n Ander manier: werk agteruit. Vat 'n meervoud en sê 'net een ...'. Wat is 'een' van 'vlae'?",
       [
         card("vlag", true, "Die g het in die meervoud weggeval. By een is dit weer daar."),
-        card("vla", false, "Vla eet jy met poeding. Hier wapper iets."),
+        card("vla", false, "Vla is nagereg. Hier wapper iets."),
       ],
     ),
     tell("Nou jy. Begin by die meervoude. Sê by elkeen: net een ..."),
@@ -143,7 +143,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
   ],
   "Wat is die verkleinwoord van 'raam'?": [
     see(
-      ["boom → boompie", "besem → besempie"],
+      ["duim → duimpie", "besem → besempie"],
       "'n Ander manier: sê m en dan tjie. Wat wil jou lippe doen?",
       [
         card("Hulle maak 'n p.", true, "Ná m is jou lippe toe. Daarom is pie makliker: raampie."),
@@ -281,14 +281,14 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
   ],
   "Die besem staan ___ die oop deur.": [
     see(
-      ["deur", "besem", "jy"],
-      "'n Ander manier: teken dit van bo af. Jy staan voor die deur. Waar is die besem?",
+      ["jy   deur   besem"],
+      "'n Ander manier: teken dit van die kant af. Jy staan voor die deur. Waar is die besem?",
       [
         card("tussen my en die deur", false, "Dan sou jy die besem sien. Dit is weggesteek."),
         card("aan die ander kant van die deur", true, "Daarvoor sê ons: agter die deur."),
       ],
     ),
-    tell("Nou jy. Teken albei dinge vinnig. Watter woord sê waar die een teen die ander staan?"),
+    tell("Nou jy. Teken albei dinge van die kant af. Watter woord sê waar die eerste een is?"),
   ],
   // ---- words and sounds
   "Watter een is 'n abstrakte selfstandige naamwoord: 'woede', 'hamer' of 'woedend'?": [
@@ -342,13 +342,15 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
   "'Die tyd vlieg.' Het tyd vlerke?": [
     see(
       ["Die tyd vlieg.", "Die voël vlieg."],
-      "'n Ander manier: sit dieselfde woord by iets anders. In watter sin kan jy 'n foto daarvan neem?",
+      "'n Ander manier: toets dit met jou sintuie. Wat kan jy regtig sien, net soos dit daar staan?",
       [
-        card("Die voël vlieg.", true, "Jy kan dit sien gebeur: letterlik."),
-        card("Die tyd vlieg.", false, "Daar is niks om af te neem nie. Dit is figuurlik."),
+        card("Die voël vlieg.", true, "Jy kan opkyk en dit sien gebeur: letterlik."),
+        card("Die tyd vlieg.", false, "Niemand sien tyd met vlerke nie. Dit is figuurlik."),
       ],
     ),
-    tell("Nou jy. Kan jy presies dit afneem wat die woorde sê? Of net wat dit beteken?"),
+    tell(
+      "Nou jy. Kan jy dit regtig sien, hoor of voel, net soos dit daar staan? Dan is dit letterlik.",
+    ),
   ],
   // ---- reading
   "Wat is die boodskap van die storie oor Zinhle se ketel?": [
@@ -383,7 +385,11 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
       "'n Ander manier: wees die leser. Wat sou jy nou doen as jy gister 'n grys kat gesien het?",
       [
         card("'n kat koop", false, "Niemand verkoop hier iets nie."),
-        card("mev. Naidoo bel", true, "Presies wat die skrywer wou hê. Dit is die doel."),
+        card(
+          "'n grootmens vra om mev. Naidoo te bel",
+          true,
+          "Presies wat die skrywer wou hê. Dit is die doel.",
+        ),
       ],
     ),
     tell("Nou jy. Jy het dit pas gelees. Wat sou jy nou doen of weet? Dit wys die doel."),

@@ -49,7 +49,7 @@ const times: WordLesson[] = [
         card("by gister", false, "Ons sê nie 'Gister sal Ma' nie."),
         card("by môre", true, "'Môre sal Ma die brood sny.' Dit klink reg."),
       ]),
-      tell("Nou jy. Sê jou sin met gister, nou en môre. Watter een pas?"),
+      tell("Nou jy. Pas gister? Nee? Sien jy sal? Dis môre. Geen sal nie? Dis nou."),
     ],
   },
   {
@@ -59,14 +59,14 @@ const times: WordLesson[] = [
     when: added(asksAfr("tense", "which-time")),
     steps: [
       tell(
-        "Kyk vir klein woorde. Hulle sê wanneer.",
+        "Soek die klein woordjies. Hulle sê wanneer.",
         "[het ge]sny = verby: verlede tyd",
         "[sny] = nou: teenwoordige tyd",
         "[sal] sny = later: toekomende tyd",
       ),
       tryOut("Watter sin is al verby?", [
         card("Ma het brood gesny.", true, "Ek sien het en ge-. Dit is verby."),
-        card("Ma sny brood.", false, "Geen het nie. Geen sal nie. Dit is nou."),
+        card("Ma sny brood.", false, "Geen het nie. Geen sal nie. Dit is gewoonlik nou."),
         card("Ma sal brood sny.", false, "Ek sien sal. Dit kom later."),
       ]),
       tell("Nou jy. Sien jy het en ge-? Sien jy sal? Of nie een nie?"),
@@ -77,7 +77,7 @@ const times: WordLesson[] = [
         card("Gister", false, "Gister is verby. Sal is vir later."),
         card("Môre", true, "Môre kom nog. Dit pas by sal."),
       ]),
-      tell("Nou jy. Sê gister, nou of môre voor jou sin. Wat klink reg?"),
+      tell("Nou jy. Pas gister? Nee? Sien jy sal? Dis môre. Geen sal nie? Dis nou."),
     ],
   },
   {
@@ -111,6 +111,29 @@ const times: WordLesson[] = [
   {
     ...young,
     kind: "tense",
+    prompt: "Ons het geklim. Hoe sê ek dit vir nou?",
+    when: asksAfr("tense", "to-now"),
+    steps: [
+      tell("Nou is nie verby nie. Het gaan weg, en ge- ook.", "[het] [ge]klim → klim"),
+      tryOut("Ons het geklim. Hoe sê ek dit vir nou?", [
+        card("Ons klim.", true, "Geen het en geen ge- nie. Dit gebeur nou."),
+        card("Ons het klim.", false, "Het is nog daar. Dit moet ook weg."),
+        card("Ons sal klim.", false, "Sal is vir later."),
+      ]),
+      tell("Nou jy. Haal het weg. Haal ge- weg. Moenie sal bysit nie."),
+    ],
+    another: [
+      tell("Nog 'n manier: dink jy doen dit nou. Wat sê jy?", "Kyk! Ek ..."),
+      tryOut("Jy is nou in die boom. Wat sê jy?", [
+        card("Kyk! Ek het geklim.", false, "Dan is jy al klaar."),
+        card("Kyk! Ek klim.", true, "Ja. Jy doen dit nou."),
+      ]),
+      tell("Nou jy. Dink dit gebeur nou voor jou. Sê wat jy sien."),
+    ],
+  },
+  {
+    ...young,
+    kind: "tense",
     prompt: "Laas week ___ ons gespeel.",
     when: asksAfr("tense", "helper"),
     steps: [
@@ -127,7 +150,7 @@ const times: WordLesson[] = [
         ],
         "Laas week ___ ons gespeel.",
       ),
-      tell("Nou jy. Wat sê wanneer? Is dit verby, of moet dit nog kom?"),
+      tell("Nou jy. Verby, of kom dit nog? Geen tydwoord nie? Kyk na die laaste woord."),
     ],
     another: [
       tell("Nog 'n manier: kyk na die laaste woord van die sin.", "... [ge]speel", "... speel"),
@@ -192,7 +215,9 @@ const times: WordLesson[] = [
         card("by môre", false, "'Môre het Musa geteken' maak nie sin nie."),
         card("by gister", true, "'Gister het Musa 'n kaart geteken.' Dit pas."),
       ]),
-      tell("Nou jy. Sê elke sin met gister, nou en môre. Waar op die lyn pas dit?"),
+      tell(
+        "Nou jy. Toets eers gister. Pas dit nie? Sal wys na môre. Geen sal nie? Teenwoordige tyd.",
+      ),
     ],
   },
   {
@@ -207,7 +232,7 @@ const times: WordLesson[] = [
         card("deur", false, "Dit is net een deur."),
         card("deurtjie", false, "Dit is een klein deur. Klein is nie meer nie."),
       ]),
-      tell("Nou jy. Sê een en twee voor elke woord. Wat klink reg?"),
+      tell("Nou jy. Sit een en twee voor elke woord. Watter woord hoort by twee?"),
     ],
     another: [
       tell(
@@ -224,64 +249,95 @@ const times: WordLesson[] = [
   },
 ];
 
+/** The example's word is always the other one, so each of these lessons meets one side only. */
 const A_OR_THE = [
-  ["1-3", "Daar sit ___ voël in die boom. Watter een? Ek weet nie.", "'n", "any"],
-  ["4-7", "Daar staan ___ hond by ons hek. Niemand ken hom nie.", "'n", "any"],
-  ["1-3", "Ons huis het net een hek. ___ hek is oop.", "die", "known"],
-  ["4-7", "Ons huis het een voordeur. Maak ___ voordeur toe.", "die", "known"],
+  ["1-3", "Daar sit ___ voël in die boom. Watter een? Ek weet nie.", "'n"],
+  ["4-7", "Daar staan ___ hond by ons hek. Niemand ken hom nie.", "'n"],
+  ["1-3", "Ons huis het net een hek. ___ hek is oop.", "die"],
+  ["4-7", "Ons huis het een voordeur. Maak ___ voordeur toe.", "die"],
 ] as const;
 const littleWords: WordLesson[] = [
-  ...A_OR_THE.map(([band, prompt, right, kind]): WordLesson => ({
+  ...A_OR_THE.map(([band, prompt, right]): WordLesson => ({
     kind: "before-noun",
     band,
     prompt,
-    when: asksAfr("before-noun", "any", "known"),
+    when: asksAfr("before-noun", right === "die" ? "any" : "known"),
     steps: [
       tell(
-        "Weet ons presies watter een? Of kan dit enige een wees?",
-        "[die]: ons weet watter een",
-        "['n]: enige een",
+        "Weet ons al watter een? Of hoor ons nou eers daarvan?",
+        band === "1-3"
+          ? "[die]: ons weet watter een"
+          : "[die], bepaalde lidwoord: ons weet watter een",
+        band === "1-3"
+          ? "['n]: nuut, of enige een"
+          : "['n], onbepaalde lidwoord: nuut, of enige een",
       ),
       {
         ...tryOut("Watter woordjie pas hier?", [
-          card(
-            right,
-            true,
-            kind === "any"
-              ? "Ons ken hierdie een nog nie. Dit is enige een."
-              : "Daar is net een so. Ons weet watter een.",
-          ),
-          card(
-            right === "die" ? "'n" : "die",
-            false,
-            kind === "any"
-              ? "Dan moet ons al weet watter een."
-              : "Dan kan dit enige een wees. Maar ons weet watter een.",
-          ),
+          right === "die"
+            ? card("die", true, "Ons het pas daarvan gepraat. Ons weet watter een.")
+            : card("'n", true, "Ons hoor nou eers hiervan. Ons weet nie watter een nie."),
+          right === "die"
+            ? card("'n", false, "Dan is dit iets nuuts. Maar ons het pas daarvan gepraat.")
+            : card("die", false, "Dan moet ons al weet watter een."),
         ]),
         show: [prompt],
       },
-      tell("Nou jy. Lees die hele sin. Weet ons watter een dit is?"),
+      tell("Nou jy. Lees die hele sin. Weet ons al watter een? Of is dit nuut?"),
+    ],
+    another:
+      right === "die"
+        ? [
+            {
+              ...tryOut("Nog 'n manier: sit die woord een in die gaping. Klink dit reg?", [
+                card("Ja", false, "Daar is net een. 'Een' klink of daar nog is."),
+                card("Nee", true, "Dan pas 'n ook nie. Hier pas die."),
+              ]),
+              show: [prompt],
+            },
+            tell("Nou jy. Lees jou sin met een. Klink dit reg? Dan pas 'n ook."),
+          ]
+        : [
+            {
+              ...tryOut("Nog 'n manier: soek woorde wat presies sê watter een.", [
+                card(
+                  band === "1-3" ? "Ek weet nie." : "Niemand ken hom nie.",
+                  false,
+                  "Dit sê juis dat ons nie weet nie.",
+                ),
+                card("Daar is nie een nie.", true, "Dan is dit enige een: 'n."),
+              ]),
+              show: [prompt],
+            },
+            tell("Nou jy. Soek woorde wat sê watter een. Of ken almal dit al, soos die lug?"),
+          ],
+  })),
+  {
+    ...young,
+    kind: "before-noun",
+    prompt: "Bring 'n lepel. Bring die lepel. Wat is die verskil?",
+    when: asksAfr("before-noun", "any-line"),
+    steps: [
+      tell(
+        "Een klein woordjie maak die verskil.",
+        "Bring ['n] lepel: enige een",
+        "Bring [die] lepel: net daardie een",
+      ),
+      tryOut("Watter sin praat van enige stoel?", [
+        card("Vat 'n stoel.", true, "'n: enige stoel is goed."),
+        card("Vat die stoel.", false, "Die: ons praat van een wat ons ken."),
+      ]),
+      tell("Nou jy. Soek 'n of die in elke sin. Watter woordjie sê enige een?"),
     ],
     another: [
-      {
-        ...tryOut("Nog 'n manier: dink jy is daar. Kan jy wys en sê: net daardie een?", [
-          card(
-            "Ja, net een pas.",
-            kind === "known",
-            kind === "known" ? "Dan sê ons die." : "Daar is baie. Ons weet nie watter een nie.",
-          ),
-          card(
-            "Nee, dit kan baie wees.",
-            kind === "any",
-            kind === "any" ? "Dan sê ons 'n." : "Lees weer. Daar is net een so.",
-          ),
-        ]),
-        show: [prompt],
-      },
-      tell("Nou jy. Wys in jou kop. Is dit net een, of enige een?"),
+      tell("Nog 'n manier: dink jy moet dit gaan haal.", "Bring 'n lepel."),
+      tryOut("In die laai is baie lepels. Wat doen jy?", [
+        card("Ek vra: watter een?", false, "Dit vra jy by: bring die lepel."),
+        card("Ek vat enige een.", true, "Ja. Almal is goed."),
+      ]),
+      tell("Nou jy. Dink jy is daar. Is enige een goed, of net daardie een?"),
     ],
-  })),
+  },
   ...(
     [
       [
@@ -291,7 +347,9 @@ const littleWords: WordLesson[] = [
         "die bal",
         "Een ding: dit.",
         "Hulle is meer as een. Hier is net een bal.",
-        "Die bal rol weg.",
+        "na een ding",
+        "Hier is net een bal.",
+        "na baie mense",
       ],
       [
         "Anna en Ben is klaar. ___ gaan huis toe.",
@@ -300,10 +358,12 @@ const littleWords: WordLesson[] = [
         "Anna en Ben",
         "Twee mense: hulle.",
         "Ek praat van myself. Hier is twee ander mense.",
-        "Anna en Ben gaan huis toe.",
+        "na twee ander mense",
+        "Ek is nie self by nie. Dit is Anna en Ben.",
+        "na myself",
       ],
     ] as const
-  ).map(([prompt, right, wrong, who, why, whyNot, back]): WordLesson => ({
+  ).map(([prompt, right, wrong, who, why, whyNot, points, notSo, elsewhere]): WordLesson => ({
     ...young,
     kind: "stand-in",
     prompt,
@@ -311,7 +371,7 @@ const littleWords: WordLesson[] = [
     steps: [
       tell(
         "'n Klein woord kom in die plek van 'n naam. Vra: wie of wat?",
-        "hy: een man   sy: een vrou   dit: een ding",
+        "hy: seun of man   sy: meisie of vrou   dit: 'n ding",
         "hulle: meer as een",
         "ons: ek en nog iemand",
       ),
@@ -322,15 +382,15 @@ const littleWords: WordLesson[] = [
         ]),
         show: [prompt],
       },
-      tell("Nou jy. Oor wie gaan die eerste sin? Is dit een, of meer?"),
+      tell("Nou jy. Een of meer? By een persoon, soek 'n leidraad soos haar of oupa."),
     ],
     another: [
-      tell("Nog 'n manier: sit die naam self in die gaping. Dit moet sin maak.", back),
-      tryOut(`Watter woord kan nou in die plek van ${who} staan?`, [
-        card(wrong, false, "Dan gaan dit oor iemand anders."),
-        card(right, true, "Die sin sê nog dieselfde."),
+      tell("Nog 'n manier: dink hulle is hier. Wys met jou hand.", prompt),
+      tryOut(`Dit gaan oor ${who}. Waarheen wys jy?`, [
+        card(elsewhere, false, notSo),
+        card(points, true, `Ja. Daarvoor sê ons ${right.toLowerCase()}.`),
       ]),
-      tell("Nou jy. Lees dit eers met die naam. Ruil dan die naam om."),
+      tell("Nou jy. Wys. Een of meer? Jy ook? 'n Vrou: sy. 'n Man: hy."),
     ],
   })),
   ...(
@@ -341,7 +401,7 @@ const littleWords: WordLesson[] = [
         "op",
         "Die glas is om die melk. Dus in.",
         "Dan lê die melk bo die glas.",
-        "Een hand is 'n bakkie. Waar is jou vinger?",
+        "jou hand is 'n bakkie. Sit jou vinger in. Waar is dit?",
         "binne-in die bakkie",
         "bo my hand",
       ],
@@ -351,7 +411,7 @@ const littleWords: WordLesson[] = [
         "in",
         "Die hoed raak bo aan my kop. Dus op.",
         "Dan is die hoed binne-in my kop!",
-        "'n Vuis is my kop. Waar sit die hoed?",
+        "jou vuis is 'n kop. Sit jou hand bo-op. Waar is dit?",
         "bo, teen die vuis",
         "binne-in die vuis",
       ],
@@ -375,7 +435,7 @@ const littleWords: WordLesson[] = [
       tell("Nou jy. Sien albei dinge in jou kop. Waar is die eerste een?"),
     ],
     another: [
-      tryOut(`Nog 'n manier: gebruik jou hande. ${hand}`, [
+      tryOut(`Nog 'n manier: ${hand}`, [
         card(notThere, false, "Kyk weer na jou hande. So is dit nie."),
         card(where, true, `Ja. Daarvoor sê ons ${right}.`),
       ]),
@@ -410,9 +470,37 @@ const littleWords: WordLesson[] = [
       ),
       tryOut("Watter woord kry net gat 3?", [
         card("dieper", false, "Gat 2 is ook dieper as gat 1."),
-        card("diepste", true, "Nie een is meer as gat 3 nie."),
+        card("diepste", true, "Geen gat is dieper as gat 3 nie."),
       ]),
-      tell("Nou jy. Dink aan drie dinge in 'n ry. Watter een kort 'n woord?"),
+      tell("Nou jy. Dink aan drie dinge. Nommer 2 kry -er. Nommer 3 kry net -ste."),
+    ],
+  },
+  {
+    ...young,
+    kind: "compare",
+    prompt: "Jonk, jonger: wat kom dan?",
+    when: asksAfr("compare", "changed"),
+    steps: [
+      tell(
+        "By party woorde verander die einde. Kyk na trap 2.",
+        "jonk",
+        "jo[ng]er",
+        "jo[ng] + ste",
+      ),
+      tryOut("Jonk, jonger, ... Watter een is die laaste trap?", [
+        card("jongste", true, "Jong, net soos in jonger, en dan -ste."),
+        card("jonkste", false, "Kyk na jonger. Daar is die k al weg."),
+        card("jonk", false, "Dit is die eerste trap."),
+      ]),
+      tell("Nou jy. Kyk na trap 2. Haal -er af en sit -ste by."),
+    ],
+    another: [
+      tell("Nog 'n manier: sê dit hardop en luister na die middel.", "jonger", "jong... + ste"),
+      tryOut("Watter klank hoor jy in jonger?", [
+        card("nk, soos in dink", false, "Sê dit weer: jong-er."),
+        card("ng, soos in sing", true, "Ja. Hou daardie klank vir trap 3."),
+      ]),
+      tell("Nou jy. Sê trap 2 hardop. Hoor jy dieselfde klank in jou keuse?"),
     ],
   },
   {
@@ -424,26 +512,26 @@ const littleWords: WordLesson[] = [
       tell(
         "Sê een, twee, drie voor die woord. Klink dit reg?",
         "een lepel, twee lepels: [telbaar] = ek kan tel",
-        "sop, sop: [ontelbaar] = ek kan nie tel nie",
+        "een sop, twee ...?: [ontelbaar] = ek kan nie tel nie",
       ),
       tryOut("Watter een kan ek tel?", [
         card("lepels", true, "Een lepel, twee lepels. Lepels is telbaar."),
         card("sop", false, "Ek kan die borde tel, maar nie die sop self nie."),
-        card("olie", false, "Ons sê nie twee olies op tafel nie. Dit is ontelbaar."),
+        card("olie", false, "Ons sê nie drie olies nie. Dit is ontelbaar."),
       ]),
       tell("Nou jy. Sê een, twee, drie voor elke woord."),
     ],
     another: [
       tell(
-        "Nog 'n manier: pak dit in jou kop in 'n ry.",
-        "lepel   lepel   lepel",
-        "olie: dit loop weg",
+        "Nog 'n manier: sit baie voor die woord. Kyk of die woord verander.",
+        "een lepel → baie lepel[s]",
+        "olie → baie olie",
       ),
-      tryOut("Watter een kan jy een vir een in 'n ry pak?", [
-        card("olie", false, "Dit loop weg. Jy het 'n bottel nodig."),
-        card("lepels", true, "Elkeen lê op sy eie. Jy kan hulle tel."),
+      tryOut("Watter woord kry 'n ander vorm ná baie?", [
+        card("olie", false, "Baie olie. Die woord bly net so."),
+        card("lepel", true, "Een lepel, baie lepels. Dit is telbaar."),
       ]),
-      tell("Nou jy. Kan jy dit een vir een neersit? Of loop of val dit?"),
+      tell("Nou jy. Sê een ..., en dan baie ... Verander die woord? Dan is dit gewoonlik telbaar."),
     ],
   },
   {
@@ -491,7 +579,7 @@ const lines: WordLesson[] = [
         ),
         card("Drink kat melk die.", false, "'Die' moet voor kat staan."),
       ]),
-      tell("Nou jy. Lees elke sin hardop. Waar hoor jy wie dit doen?"),
+      tell("Nou jy. Kom wie of wat eerste? En dan wat dit doen of is?"),
     ],
     another: [
       tell("Nog 'n manier: bou self die sin met vrae.", "wie? die kat", "doen wat? drink"),
@@ -499,7 +587,59 @@ const lines: WordLesson[] = [
         card("melk", false, "Eers wat sy doen. Dan wat sy drink."),
         card("drink", true, "Die kat drink. Nou kan melk kom."),
       ]),
-      tell("Nou jy. Wie doen dit? Wat doen hulle? Soek daardie sin."),
+      tell("Nou jy. Vra: wie of wat? Vra dan: wat doen of is dit? Soek daardie sin."),
+    ],
+  },
+  {
+    ...young,
+    kind: "sentence-order",
+    prompt: "Iemand moet iets doen: watter sin klink reg?",
+    when: asksAfr("sentence-order", "command"),
+    steps: [
+      tell(
+        "Sê iemand vir jou wat om te doen? Dan kom die doen-woord eerste.",
+        "[Hang] jou jas op.",
+      ),
+      tryOut("Watter sin klink reg?", [
+        card("Hang jou jas op.", true, "Wat moet ek doen? Hang. Dan: wat? Jou jas."),
+        card("Jas hang op jou.", false, "'n Jas kan dit nie self doen nie."),
+        card("Op jou hang jas.", false, "Die woorde staan deurmekaar."),
+      ]),
+      tell("Nou jy. Watter sin begin met wat jy moet doen? Lees dit hardop."),
+    ],
+    another: [
+      tell("Nog 'n manier: dink 'n grootmens vra jou dit. Wat hoor jy?", "'Hang jou jas op.'"),
+      tryOut("Kan jy doen wat die sin sê?", [
+        card("Nee: 'Op jas jou hang.'", false, "Dit sê nie duidelik wat jy moet doen nie."),
+        card("Ja: 'Hang jou jas op.'", true, "Ek weet wat om te doen."),
+      ]),
+      tell("Nou jy. Hoor elke sin. By watter een weet jy presies wat om te doen?"),
+    ],
+  },
+  {
+    ...young,
+    kind: "sentence-marks",
+    prompt: "Sipho woon in soweto. Wat is nog nie reg nie?",
+    when: asksAfr("sentence-marks", "name-in-line"),
+    steps: [
+      tell("Kyk eers heel voor en heel agter. Kyk dan na elke naam.", "[S]ipho woon in soweto[.]"),
+      tryOut("Watter woord is nog nie reg geskryf nie?", [
+        card("soweto", true, "Dit is 'n plek se naam. Die s is nog klein."),
+        card("woon", false, "Dit is nie 'n naam nie. Dit is reg."),
+        card("Sipho", false, "Die S is groot. Dit is reg."),
+      ]),
+      tell("Nou jy. Is voor en agter reg? Soek dan name van mense en plekke."),
+    ],
+    another: [
+      tell(
+        "Nog 'n manier: wys na elke woord en vra: kan ek dit op 'n kaart soek?",
+        "woon? soweto?",
+      ),
+      tryOut("Watter een kan jy op 'n kaart soek?", [
+        card("woon", false, "Dit is wat iemand doen."),
+        card("soweto", true, "Ja, dit is 'n plek. Kyk hoe die naam begin."),
+      ]),
+      tell("Nou jy. Watter woord is 'n plek op 'n kaart? Hoe moet dit begin?"),
     ],
   },
   {
@@ -513,15 +653,19 @@ const lines: WordLesson[] = [
         card("iets heel agter", true, "Die W is groot. Maar agter staan geen teken nie."),
         card("iets heel voor", false, "Voor is dit reg: daar is 'n groot W."),
       ]),
-      tell("Nou jy. Is die eerste letter groot? Staan daar 'n teken aan die einde?"),
+      tell(
+        "Nou jy. Is die eerste letter groot? Staan daar 'n teken agter? Vertel of vra dit?",
+        "vertel: .",
+        "vra: ?",
+      ),
     ],
     another: [
       tell("Nog 'n manier: lees dit hardop en luister na jou stem.", "Waar slaap die uil"),
       tryOut("Wat doen hierdie sin?", [
-        card("Dit vertel iets.", false, "Dan sou 'n punt aan die einde kom."),
-        card("Dit vra iets.", true, "Dus kom 'n vraagteken aan die einde."),
+        card("Dit vertel iets.", false, "Waar wys dat iemand iets wil weet."),
+        card("Dit vra iets.", true, "Ja. Jy wag vir 'n antwoord."),
       ]),
-      tell("Nou jy. Lees hardop. Vertel of vra dit? En hoe begin dit?"),
+      tell("Nou jy. Lees hardop. Vertel of vra dit? En hoe begin dit?", "vertel: .", "vra: ?"),
     ],
   },
   {
@@ -531,7 +675,7 @@ const lines: WordLesson[] = [
     when: asksAfr("sentence-marks", "name-word"),
     steps: [
       tell(
-        "Die eie naam van 'n mens, plek of dier kry 'n hoofletter, net heel voor.",
+        "Die eie naam van 'n mens, plek of dier kry 'n hoofletter, gewoonlik net heel voor.",
         "[L]wazi",
         "[P]olokwane",
       ),
@@ -561,7 +705,7 @@ const lines: WordLesson[] = [
         "Sinne doen verskillende werk.",
         "vraagsin: wil 'n antwoord hê",
         "bevelsin: jy moet iets doen",
-        "stelsin: vertel iets",
+        "stelsin (stelling): vertel iets",
       ),
       tryOut("Watter sin wil 'n antwoord hê?", [
         card("Is jy honger?", true, "Jy antwoord ja of nee. Dit is 'n vraagsin."),
@@ -638,6 +782,66 @@ const built: WordLesson[] = [
   {
     kind: "built-word",
     band: "4-7",
+    prompt: "Watter dele pas saam: koffie, tande, pasta, beker?",
+    when: asksAfr("built-word", "which-pair"),
+    steps: [
+      tell(
+        "Nie enige twee woorde maak 'n samestelling nie. Die nuwe woord moet iets beteken.",
+        "koffie + beker → koffiebeker",
+        "'n [beker] vir koffie",
+      ),
+      tryOut("Watter deel pas by 'tande'?", [
+        card("pasta", true, "Tandepasta: pasta vir jou tande."),
+        card("beker", false, "'n Beker vir tande is nie 'n gewone ding nie."),
+      ]),
+      tell("Nou jy. Sit elke twee dele saam. Ken jy die ding? Sê wat dit beteken."),
+    ],
+    another: [
+      tell(
+        "'n Ander manier: begin by 'n raaisel. Die antwoord is die nuwe woord.",
+        "Waaruit drink ek koffie?",
+      ),
+      tryOut("Waarmee borsel jy jou tande? Dit begin met 'tande'.", [
+        card("tandekoffie", false, "Daarmee borsel niemand nie."),
+        card("tandepasta", true, "Nou ken jy albei dele: tande en pasta."),
+      ]),
+      tell("Nou jy. Maak 'n raaisel vir elke paar. Watter paar gee 'n regte antwoord?"),
+    ],
+  },
+  {
+    kind: "built-word",
+    band: "4-7",
+    prompt: "Uit watter soort woorde is 'witbrood' gebou?",
+    when: asksAfr("built-word", "first-part"),
+    steps: [
+      tell(
+        "Knip die samestelling. Vra dan by elke deel: watter soort woord is dit?",
+        "[wit] + brood: wit sê hoe iets is → byvoeglike naamwoord",
+        "wit + [brood]: brood is 'n ding → selfstandige naamwoord",
+      ),
+      tryOut("Watter woord begin ook met 'n byvoeglike naamwoord?", [
+        card("rooibos", true, "Rooi sê hoe iets is. Bos is 'n ding."),
+        card("broodmes", false, "Brood is 'n ding. Mes ook."),
+        card("tuinhek", false, "Tuin is 'n ding. Hek ook."),
+      ]),
+      tell("Nou jy. Knip elke woord. Sê die eerste deel hoe iets is, of is dit self 'n ding?"),
+    ],
+    another: [
+      tell(
+        "'n Ander manier: toets die eerste deel in 'n sin.",
+        "Dit is baie [wit].",
+        "Dit is baie [brood]. ?",
+      ),
+      tryOut("Watter eerste deel pas ná 'Dit is baie ...'?", [
+        card("tuin, uit tuinhek", false, "'Dit is baie tuin' sê ons nie. Tuin is 'n ding."),
+        card("rooi, uit rooibos", true, "'Dit is baie rooi.' Rooi is 'n byvoeglike naamwoord."),
+      ]),
+      tell("Nou jy. Toets elke eerste deel: 'Dit is baie ...'. Watter een pas?"),
+    ],
+  },
+  {
+    kind: "built-word",
+    band: "4-7",
     prompt: "Is 'bangheid' 'n afleiding?",
     when: asksAfr("built-word", "with-piece"),
     steps: [
@@ -648,7 +852,7 @@ const built: WordLesson[] = [
       ),
       tryOut("Watter woord is ook 'n afleiding?", [
         card("leesbaar", true, "Lees is 'n woord. Die stukkie -baar staan nie so alleen nie."),
-        card("bangbroek", false, "Bang en broek is albei woorde. Dit is 'n samestelling."),
+        card("tuinhek", false, "Tuin en hek is albei woorde. Dit is 'n samestelling."),
         card("bang", false, "Hier het niks bygekom nie."),
       ]),
       tell("Nou jy. Soek die woord binne-in. Kan die stukkie wat oorbly, alleen staan?"),

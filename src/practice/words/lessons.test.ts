@@ -180,16 +180,10 @@ describe("next to every question in the question files", () => {
         }
         const same = q.options.filter((o) => cardsOf(l).some((c) => plain(c.text) === plain(o)));
         // One of a few small words or names: there the answer itself was checked above.
-        const few = [
-          "gap-who",
-          "gap-when",
-          "syllables",
-          "joining",
-          "figure",
-          "point-word",
-          "before-noun",
-        ];
-        if (!few.includes(l.kind))
+        const few = ["gap-who", "gap-when", "syllables", "joining", "figure", "point-word"];
+        // Only 'n and die can be chosen in some questions: every lesson about them has both.
+        const twoWords = l.kind === "before-noun" && q.options.every((o) => /^('n|die)$/i.test(o));
+        if (!few.includes(l.kind) && !twoWords)
           expect(same.length, `${where}: the same choices`).toBeLessThan(
             Math.max(2, q.options.length),
           );
@@ -228,9 +222,8 @@ describe("next to every question in the question files", () => {
             "same-letters",
             "word-class",
             "plural-af",
-            "tense",
-            "syllables",
-            "gap-word",
+            // Only the Afrikaans questions have rules for these (kinds-afr.ts).
+            ...(q.subject.startsWith("AFR") ? ["tense", "syllables", "gap-word"] : []),
             ...LANGUAGE_KINDS,
           ],
           where,
@@ -270,7 +263,10 @@ describe("next to every question in the question files", () => {
     for (const q of all("true-parts")) expect(q.prompt).not.toMatch(/^(Om|Wanneer|When|If) /);
     for (const q of all("read-why")) expect(q.prompt).not.toMatch(/do we call|noem ons/);
     for (const q of all("gap-word")) expect(q.options).not.toContain("happier");
-    for (const q of all("tense")) expect(q.right[0] ?? "").not.toMatch(/gaan swem|het .*vertrek/);
+    for (const q of all("tense"))
+      // Match and order have no right option: there every card counts.
+      for (const said of q.right.length > 0 ? q.right : q.options)
+        expect(said, q.prompt).not.toMatch(/gaan swem|het .*vertrek/);
     for (const q of all("speech-indirect")) {
       expect(q.right[0]).not.toMatch(/stel voor| if | of |klaar is met/);
       expect(q.prompt).not.toMatch(/Jy is laat/);

@@ -28,9 +28,12 @@ const PLURALS: Record<string, string> = {
 };
 /** Asked in a way that the older lesson of the same kind does not fit: only the new one is given. */
 const OWN_LESSON = (a: AfrAsk) =>
-  ["sentence-order which", "same-letters letters", "same-letters in-line"].includes(
-    `${a.kind} ${a.ask}`,
-  ) ||
+  [
+    "sentence-order which",
+    "sentence-order command",
+    "same-letters letters",
+    "same-letters in-line",
+  ].includes(`${a.kind} ${a.ask}`) ||
   (a.kind === "plural-af" && a.ask === "which-more");
 
 export const oldRule = (l: WordLesson): WordLesson => {

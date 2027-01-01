@@ -81,6 +81,8 @@ function tense(q: Ask, { p, o, right, wrong, gap }: Parts): string | null {
     const bare = wrong.some((w) => w === `ge${right}` || w === `sal ${right}`);
     return bare && !/\b(sal|het|gister|verlede|môre|volgende)\b/.test(p) ? "now" : null;
   }
+  if (q.grade <= 3 && /^(maak dit teenwoordig:|teenwoordige tyd van) ['"]?.*\bhet\b.*\bge/.test(p))
+    return "to-now";
   const sides = (q.targets ?? []).map(plainAsk);
   const named =
     sides.length > 1 && sides.every((t) => /^(verlede|teenwoordige|toekomende) tyd$/.test(t));
@@ -121,8 +123,9 @@ function standIn(q: Ask, { p, right, wrong, gap }: Parts): string | null {
 function theOrA(q: Ask, { p, o, right, gap }: Parts): string | null {
   if (gap && o.length === 2 && o.includes("'n") && o.includes("die"))
     return right === "die" ? "known" : right === "'n" ? "any" : null;
-  if (q.grade <= 3 && /^watter sinne praat van enige ding\?$|^watter sin is spesifiek\?$/.test(p))
-    return /enige/.test(p) ? "any" : "known";
+  if (q.grade <= 3 && /^watter sin is spesifiek\?$/.test(p)) return "known";
+  // Every choice is a whole sentence, with 'n or die in it already.
+  if (q.grade <= 3 && /^watter sinne praat van enige ding\?$/.test(p)) return "any-line";
   return null;
 }
 const PLACES = set("op|in|onder|bo-op|deur|uit|oor|langs|agter|voor|na|bo|tussen|by");
@@ -138,8 +141,11 @@ function place(q: Ask, { p, o, right, gap }: Parts): string | null {
     ? "where"
     : null;
 }
-function compare(q: Ask, { p }: Parts): string | null {
+function compare(q: Ask, { p, right, wrong }: Parts): string | null {
+  // Lank, langer, langste: the word itself changes, and "lankste" follows the rule.
+  const first = /^(\p{L}+),/u.exec(p)?.[1];
   if (q.grade > 3) return null;
+  if (wrong.includes(`${first}ste`) && !right.startsWith(`${first}`)) return "changed";
   if (
     /^\p{L}+, (\p{L}+|\.\.\.), (\.\.\.|\p{L}+)$/u.test(p) ||
     /^die trappe is: .+\.$|^sit die trappe in volgorde\.$/.test(p)
@@ -163,6 +169,8 @@ const words = (s: string) =>
     .split(" ")
     .sort()
     .join(" ");
+/** "Spaar water": a command has no who. */
+const A_DOER = /^(Die|Ons|Ek|Hy|Sy|Hulle|Sipho|Neo) /;
 function order(q: Ask, { o, right }: Parts): string | null {
   if (!one(q) || q.grade > 3 || right.split(" ").length < 3 || /["']/.test(right)) return null;
   const say = (s: string) => s.replace(/[.?!,]/g, "");
@@ -170,7 +178,9 @@ function order(q: Ask, { o, right }: Parts): string | null {
     o.every((x) => words(x) === words(right)) &&
     new Set(o.map(say)).size === o.length &&
     !/\?$/.test(right)
-    ? "which"
+    ? A_DOER.test(q.right[0])
+      ? "which"
+      : "command"
     : null;
 }
 const A_NAME =
@@ -179,8 +189,11 @@ function marks(q: Ask, { p, right }: Parts): string | null {
   if (q.grade > 3 || !pick(q)) return null;
   // Days and months follow a rule of their own.
   if (A_NAME.test(p)) return /(dag|desember|maart|mei)$/.test(right) ? null : "name-word";
-  if (/^wat ontbreek( in)?: .+|^watter teken kort: .+/.test(p))
+  if (/^wat ontbreek( in)?: .+|^watter teken kort: .+/.test(p)) {
+    // "Pa ry na durban.": nothing is missing at the front or at the end.
+    if (/hoofletter/.test(right) && /: \p{Lu}/u.test(q.prompt)) return "name-in-line";
     return /komma|^,$/.test(right) ? null : "missing";
+  }
   return null;
 }
 function job(q: Ask, { p }: Parts): string | null {
@@ -260,7 +273,7 @@ const content = (t: string) =>
   (t.match(/[\p{L}\d]+/gu) ?? []).filter((w) => !small.has(w) && (w.length > 2 || /\d/.test(w)));
 const stem = (w: string) => w.replace(/^ge(?=\p{L}{3})/u, "").slice(0, 5);
 const NOT_ONE_SENTENCE =
-  /\b(hoekom|waarom|voel|dink|dalk|titel|storie|teks|gedig|digter|skrywer|reëls?|sinne?|woorde?|beteken|probleem|les|eerste|laaste|volgende|ná|voor|meeste|minste|meer|minder|hoofkarakter|karakter|warmste|koudste|einde|begin|advertensie|plakkaat|prent|kaart|grafiek|waaroor|rym|soort|strofe|opskrif|bladsy|hoeveel|vertel|leer ons|wys|nie|as)\b/;
+  /\b(hoekom|waarom|voel|dink|dalk|titel|storie|teks|gedig|digter|skrywer|reëls?|sinne?|woorde?|beteken|probleem|les|eerste|laaste|volgende|ná|voor|meeste|minste|meer|minder|hoofkarakter|karakter|warmste|koudste|einde|begin|advertensie|plakkaat|prent|kaart|grafiek|waaroor|rym|soort|strofe|opskrif|bladsy|hoeveel|vertel|leer ons|teenoorgestelde|wys|nie|as)\b/;
 /** One sentence of the text holds the whole answer and a word of the question, and no wrong choice. */
 function find(q: Ask, { p, right, wrong }: Parts): string | null {
   if (
@@ -290,12 +303,11 @@ function find(q: Ask, { p, right, wrong }: Parts): string | null {
 // ---- Grades 4 to 7
 function built(q: Ask, { p }: Parts): string | null {
   if (/noem ons|wat noem/.test(p) || q.format === "true_false") return null;
-  if (
-    /^(watter woord is 'n samestelling( van .*)?\?|pas die twee dele om samestellings te maak\.)$/.test(
-      p,
-    )
-  )
-    return "two-words";
+  if (/^watter woord is 'n samestelling\?$/.test(p)) return "two-words";
+  // Here every part is a word already: another reason has to choose.
+  if (/^pas die twee dele om samestellings te maak\.$/.test(p)) return "which-pair";
+  if (/^watter woord is 'n samestelling van 'n byvoeglike naamwoord en /.test(p))
+    return "first-part";
   return /^(watter woord is 'n afleiding( van '\p{L}+')?\?|kies al die afleidings\.)$/u.test(p)
     ? "with-piece"
     : null;

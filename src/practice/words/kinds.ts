@@ -377,6 +377,9 @@ function taskKind(q: Ask): WordKind | null {
     case "build_word":
       return /^(make the word|maak die woord)\.$/i.test(p) ? "make-word" : null;
   }
+  // The text may hold the word, but the answer is the word on the other side.
+  if (q.language === "af" && own && q.grade <= 3 && q.format === "choose_one" && OPPOSITE.test(p))
+    return "opposite";
   if (q.passage) return reading({ ...q, passage: q.passage });
   if (own) {
     if (q.format === "word_bank") return gap(q);
