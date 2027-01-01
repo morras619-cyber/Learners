@@ -82,6 +82,8 @@ export const PARENT_WORDS_AF: ParentWords = {
       `Die eerste verduideliking het nie vir ${n} gewerk nie, so ons het na 'n ander manier van verduidelik oorgegaan sonder om vir meer oefening te wag.`,
     switchedMixUpBack: () =>
       "Dieselfde verwarring het teruggekom, so ons verduidelik dit nou op 'n ander manier.",
+    switchedPracticeAlone: (n) =>
+      `Oefening sonder hulp gaan nog nie goed genoeg vir ${n} nie, so ons verduidelik dit nou op 'n ander manier.`,
     switched: () =>
       "Die eerste verduideliking het nie genoeg gehelp nie, so ons leer dit op 'n ander manier.",
     steppedBack: (n) =>

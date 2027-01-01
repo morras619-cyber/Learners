@@ -142,6 +142,9 @@ export function changeForParent(
   return changeAfterPractice(before, after) ?? "too-early-to-tell";
 }
 
+/** Issue #168: how the note starts when a lesson came because practice alone did not work. */
+export const PRACTICE_ALONE = "practice alone did not work after the missed check";
+
 /**
  * The notes of the "not yet confirmed" decisions that only the slice's checkpoint reviews write
  * (policy.ts; review F3). v4.3 never writes them. Their parent words: parent-update-words.ts.

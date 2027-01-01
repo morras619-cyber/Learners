@@ -20,6 +20,7 @@ import {
 } from "./b51/parent-update-words";
 import {
   B51_NOT_YET_NOTES,
+  PRACTICE_ALONE,
   B51_WHY_UNKNOWN,
   PRACTISED_ELSEWHERE,
   TRANSFER_CUT_SHORT,
@@ -284,6 +285,9 @@ export const PARENT_WORDS_EN = {
     // The first explanation did help before: never "didn't help enough" (v4.3-b51).
     switchedMixUpBack: () =>
       `The same mix-up came back, so we're now explaining it a different way.`,
+    // Issue #168: an explanation may have helped before, so nothing says it failed.
+    switchedPracticeAlone: (n: string) =>
+      `Practice without help isn't going well enough for ${n} yet, so we're now explaining it a different way.`,
     switched: () =>
       `The first explanation didn't help enough, so we're teaching it a different way.`,
     steppedBack: (n: string) =>
@@ -491,6 +495,7 @@ export function decisionWords(
       if (oneKindWords(d.note, language)) return oneKindWords(d.note, language)!;
       if (d.note.startsWith("child unsure")) return say.switchedUnsure(name);
       if (d.note.startsWith("the mix-up showed again")) return say.switchedMixUpBack();
+      if (d.note.startsWith(PRACTICE_ALONE)) return say.switchedPracticeAlone(name);
       return d.note.startsWith("clearly confused") ? say.switchedConfused(name) : say.switched();
     case "stepped_back":
       return say.steppedBack(name);

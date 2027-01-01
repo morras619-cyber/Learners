@@ -56,6 +56,7 @@ import { missesOf, repeatedKinds } from "./b51/repeated-kind";
 import { sufficient as enoughEvidence } from "./b51/choose";
 import {
   B51_NOT_YET_NOTES,
+  PRACTICE_ALONE,
   B51_WHY_UNKNOWN,
   PRACTISED_ELSEWHERE,
   improvingOf,
@@ -1084,6 +1085,20 @@ function* wholeJourney(
      */
     let reteachToCheck = !!B && retaughtNow;
     let teachSooner = soonerHelp && practiceOnly;
+    /**
+     * #168: the explanation given early, until a review reaches the point where it would have
+     * given it. That review still counts it as the next step and then gives it its fair try, but
+     * it is not taught twice. So a request to a grown-up passes the same reviews as without #168.
+     */
+    let givenEarly: Method | null = null;
+    /** #168: whether any explanation came early in this window. */
+    let earlyLesson = false;
+    const stillToGive = () =>
+      givenEarly ? [...remainingLessons(), givenEarly].sort() : remainingLessons();
+    const earlyNote = () =>
+      givenEarly
+        ? [`explanation ${givenEarly} was already given early; it is counted here, not repeated`]
+        : [];
     let windowReview: B51Review | null = null;
     const latest = () => checks.slice(-R.progress.recent);
     const cannotManage = () => rung < R.practice.lowestRung && stuck >= 4;
@@ -1095,8 +1110,20 @@ function* wholeJourney(
     const oneShare = (xs: typeof checks) =>
       xs.length ? xs.filter((c) => c.a.correct).length / xs.length : 0;
     /** Gives the explanation a review chose, at the next sitting. False: the six weeks passed. */
-    const giveChosen = function* (m: Method): Gen<boolean> {
+    const giveChosen = function* (m: Method, early = false): Gen<boolean> {
+      // A review's own explanation comes now, so #168 gives none after it.
+      if (!early) teachSooner = false;
+      if (m === givenEarly) {
+        givenEarly = null;
+        lessonMark = reviewMark = checks.length;
+        stuck = 0;
+        best = -1;
+        return true;
+      }
+      // The parent's "what comes next" follows the phase until the lesson starts.
+      if (early) t.phase = "explaining";
       const d2 = yield* visit("teaching");
+      if (early) t.phase = "practising";
       if (d2 - startDay > R.calendarCapDays) {
         day = d2;
         return false;
@@ -1236,14 +1263,25 @@ function* wholeJourney(
         decide("not-yet-confirmed", missesOf(t.answers, form), B51_NOT_YET_NOTES.kindFirst);
         return "go on";
       }
-      const r = review("repeated-kind", false, remainingLessons(), [
+      // #168: after a lesson given early, one kind alone asks for nobody before the window ends.
+      if (earlyLesson && learn < until && !stillToGive().length) {
+        watchKind = form;
+        return "go on";
+      }
+      const r = review("repeated-kind", false, stillToGive(), [
         ...earlierLimit(),
+        ...earlyNote(),
         "judged on one kind of question only; the other kinds may be going well",
       ]);
       if (r.chosen) {
+        const early = r.chosen === givenEarly;
         if (!(yield* giveChosen(r.chosen))) return "capped";
         teachKind = form;
         t.phase = "practising";
+        if (early) {
+          decide("not-yet-confirmed", missesOf(t.answers, form), B51_NOT_YET_NOTES.kindFirst);
+          return "go on";
+        }
         decide(
           "switched-method",
           missesOf(t.answers, form),
@@ -1280,12 +1318,13 @@ function* wholeJourney(
             R,
             checks.map((c) => ({ correct: c.a.correct })),
           );
-          const left = remainingLessons();
+          const left = stillToGive();
           // Half right, not rising: v4.3 keeps practising. Here an explanation not yet given
           // comes first, and a chain that already had a whole window is not kept waiting.
           const steady =
             !left.length && !chainHadWindow && oneShare(latest()) >= R.progress.lowShare;
-          windowReview = review("window-end", improvingNow, left, earlierLimit(), steady);
+          const also = [...earlierLimit(), ...earlyNote()];
+          windowReview = review("window-end", improvingNow, left, also, steady);
           reviewMark = checks.length;
           if (windowReview.chosen) {
             if (!(yield* giveChosen(windowReview.chosen))) {
@@ -1521,38 +1560,39 @@ function* wholeJourney(
       }
 
       // #168: practice alone is not working (v4.3's own measure), so teaching comes now, not at
-      // the day-12 review. Never on one bad day: these answers take three days. An explanation
+      // the day-12 review. Never on one bad day (these answers take three days), and never while
+      // the child gains: overall, or from the first of these days to the latest. An explanation
       // given here has the same fair try before the next one.
-      if (
-        teachSooner &&
-        checks.length - lessonMark >= R.progress.recent &&
-        oneShare(latest()) < R.progress.lowShare &&
-        !improvingOf(
-          R,
-          checks.map((c) => ({ correct: c.a.correct })),
-        )
-      ) {
-        const left = remainingLessons();
-        const helped = worked === "A" || worked === "B" ? worked : null;
-        const m = helped && lessons[helped] < 2 ? helped : (left[0] ?? null);
-        teachSooner = left.some((x) => x !== m);
-        if (m) {
-          const missed = latest()
-            .filter((c) => !c.a.correct)
-            .map((c) => c.i);
-          const again = lessons[m] > 0;
-          if (!(yield* giveChosen(m))) {
-            capped = true;
-            break;
-          }
-          // The new way the day-12 review would have given came now: a request is not sooner.
-          if (!again) day12Reviewed = true;
-          decide(
-            again ? "retaught" : "switched-method",
-            missed,
-            `practice alone did not work after the missed check: explanation ${m}${again ? ", once more" : ", a different way"}`,
+      if (teachSooner && checks.length - lessonMark >= R.progress.recent) {
+        const recent = latest();
+        const on = (d: number) => oneShare(recent.filter((c) => c.day === d));
+        const gaining =
+          on(recent.at(-1)!.day) >= on(recent[0].day) + R.progress.gain ||
+          improvingOf(
+            R,
+            checks.map((c) => ({ correct: c.a.correct })),
           );
-          continue;
+        if (oneShare(recent) < R.progress.lowShare && !gaining) {
+          const left = remainingLessons();
+          const helped = worked === "A" || worked === "B" ? worked : null;
+          const m = helped && lessons[helped] < 2 ? helped : (left[0] ?? null);
+          if (!m) teachSooner = false;
+          else {
+            const again = lessons[m] > 0;
+            if (!(yield* giveChosen(m, true))) {
+              capped = true;
+              break;
+            }
+            if (!again) givenEarly = m;
+            earlyLesson = true;
+            teachSooner = left.some((x) => x !== m);
+            decide(
+              again ? "retaught" : "switched-method",
+              recent.filter((c) => !c.a.correct).map((c) => c.i),
+              `${PRACTICE_ALONE}: explanation ${m}${again ? ", once more" : ", a different way"}`,
+            );
+            continue;
+          }
         }
       }
 
@@ -1572,8 +1612,8 @@ function* wholeJourney(
               R,
               checks.map((c) => ({ correct: c.a.correct })),
             ),
-            remainingLessons(),
-            earlierLimit(),
+            stillToGive(),
+            [...earlierLimit(), ...earlyNote()],
           );
           if (r.outcome !== "c") {
             if (r.chosen) {
@@ -1627,8 +1667,8 @@ function* wholeJourney(
         ? review(
             "window-end",
             gaining,
-            remainingLessons(),
-            [],
+            stillToGive(),
+            earlyNote(),
             !chainHadWindow && oneShare(recent) >= R.progress.lowShare,
           )
         : null;
@@ -1643,7 +1683,7 @@ function* wholeJourney(
               ? kindsNote()!
               : r.improving
                 ? "still improving; not yet confirmed"
-                : r.remaining.length
+                : remainingLessons().length
                   ? B51_NOT_YET_NOTES.lessonLeft
                   : B51_NOT_YET_NOTES.steady,
         );

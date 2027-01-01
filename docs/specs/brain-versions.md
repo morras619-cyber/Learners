@@ -35,25 +35,35 @@ The joined line plus one change, approved in principle on 31 December 2026 "subj
 validation". No subject lists it and no setting chooses it; `b51/sooner.test.ts` holds that.
 
 - **When:** a memory check is missed by a child who practised in the week before, and the known mix-up did not show. As
-  now, practice comes first. If under half of the last 6 answers alone are right, the next sitting teaches.
-- **What:** the explanation that helped before, once more. After its own 6 answers alone, if that did not work either,
-  the explanation not given yet. If none is left, nothing changes.
-- **Numbers:** none new. They are v4.3's own review measure.
-- **Unchanged:** one practice a day, every review before a request to a grown-up, the memory checks, every older journey.
+  now, practice comes first. If under half of the last 6 answers alone are right, and the child is not gaining (overall,
+  or from the first of these days to the latest), the next sitting teaches.
+- **What:** the explanation that helped before, once more; if it was already given a second time, the one not given yet.
+  After its own 6 answers alone, if that did not work either, the explanation not given yet. If none is left, nothing
+  changes.
+- **Numbers:** none new. They are v4.3's own review measures.
+- **Requests to a grown-up:** every review stays. An explanation given early still takes its place in the reviews, so the
+  early lesson does not use up the steps before a request.
+- **Unchanged:** one practice a day, the memory checks, every older journey.
 - **Made-up children, days after the missed check** (what the software does, never that children learn):
 
-| The child                     | The joined line                     | With this change                                                    |
-| ----------------------------- | ----------------------------------- | ------------------------------------------------------------------- |
-| Every answer wrong            | first lesson day 13; request day 21 | lessons on days 4 and 8; request day 21                             |
-| Needs the same lesson again   | able on day 20                      | able on day 8                                                       |
-| Needs a different explanation | able on day 20                      | able on day 13                                                      |
-| One bad day; better quickly   | no lesson                           | exactly the same                                                    |
-| Half right                    | first lesson day 22                 | exactly the same                                                    |
-| Better slowly                 | no lesson, able on day 6            | one lesson that may not have been needed, able on day 7 (weak spot) |
+| The child                                  | The joined line                     | With this change                        |
+| ------------------------------------------ | ----------------------------------- | --------------------------------------- |
+| Every answer wrong                         | first lesson day 13; request day 21 | lessons on days 4 and 8; request day 21 |
+| Needs the same lesson again                | able on day 20                      | able on day 8                           |
+| Needs a different explanation              | able on day 20                      | able on day 13                          |
+| One bad day; better quickly; better slowly | no lesson                           | exactly the same                        |
+| Half right                                 | first lesson day 22                 | exactly the same                        |
+| Right on every third answer, every day     | lesson day 22; request day 25       | lessons on days 4 and 8; request day 24 |
+| The same child, on fewer days              | no request                          | no request                              |
+| One kind of question stays wrong           | no request; "we don't know yet"     | request on day 21                       |
 
+- **2,000 mixed made-up children:** 921 exactly the same; 478 able sooner; 265 able only with the change, 10 only without
+  it; 94 later (at most 17 days). 210 reach a request sooner: 201 were able again first and then missed three later
+  checks (question 107, unchanged), and 9 had worse answers than without the lesson, as chance has it.
 - **Not solved:** a child for whom both explanations were already used gets no new teaching. Help with an earlier idea
-  still comes only where a check-up showed that gap. A child who is able sooner and then forgets again and again also
-  reaches question 107's request sooner. Other subjects, on `v4.3`, keep the long wait.
+  still comes only where a check-up showed that gap. Other subjects, on `v4.3`, keep the long wait.
+- **For a teacher:** is under half of 6 answers over three days enough for a lesson; the same explanation once more first,
+  or the other at once; and does a lesson suit a child who forgot with no mix-up showing (question 348)?
 
 ## Held, and not counted as passed
 

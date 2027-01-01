@@ -11,7 +11,10 @@
  * numbers), the next sitting teaches: the explanation that helped before, once more; if it was
  * already given again, or none helped, the one not given yet; and if nothing is left, no lesson.
  * Each explanation then has its own fair try (the same number of answers alone) before the next.
- * Requests to a grown-up keep their own reviews and come no sooner.
+ * Never while the child gains: over all answers, or from the first of these days to the latest.
+ * A request to a grown-up is not brought forward by the early lesson: each review still counts it
+ * as the explanation it would have given now, with its fair try after that; and one kind of
+ * question alone asks for nobody before the practice window ends.
  */
 import { ENGINE_RULES_V43_B51_JOINED } from "./joined";
 import type { EngineRulesB51 } from "./rules";

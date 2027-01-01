@@ -8,7 +8,9 @@ import { PACKS } from "@/learning/packs";
 import { drive } from "../replay";
 import type { EngineRules } from "../rules";
 import type { EngineEvent, EngineRequest } from "../types";
+import { decisionWords } from "../parent-words";
 import { ENGINE_RULES_V43_B51_JOINED } from "./joined";
+import { PRACTICE_ALONE } from "./review";
 import { ENGINE_RULES_V43_B51_SOONER } from "./sooner";
 
 const JOINED = { ...ENGINE_RULES_V43_B51_JOINED, entryQuestions: 0 };
@@ -18,7 +20,7 @@ const SOONER = { ...ENGINE_RULES_V43_B51_SOONER, entryQuestions: 0 };
 type Child = {
   /** The explanation that worked at first. */
   helped?: "A" | "B" | "practice";
-  after: (x: { k: number; day: number; lessons: string[] }) => boolean;
+  after: (x: { k: number; day: number; lessons: string[]; form: string }) => boolean;
   /** The answers of later memory checks, once able again. */
   remembers?: boolean;
   /** The mix-up shows in the missed check. */
@@ -50,6 +52,7 @@ function run(c: Child, rules: EngineRules, everyDays = 1) {
     if (req.type === "help-again") return { type: "help-again", correct: false };
     const since = lessons.filter((l) => missedOn !== null && l.day > missedOn);
     let correct = true;
+    const form = req.form ?? `f${n % 4}`;
     if (req.purpose === "later-check") {
       if (missedOn === null || missedOn === day) {
         missedOn = day;
@@ -57,7 +60,7 @@ function run(c: Child, rules: EngineRules, everyDays = 1) {
       } else correct = c.remembers !== false;
       checks++;
     } else if (missedOn !== null && req.purpose === "check")
-      correct = c.after({ k: k++, day: day - missedOn, lessons: since.map((l) => l.method) });
+      correct = c.after({ k: k++, day: day - missedOn, lessons: since.map((l) => l.method), form });
     else if (missedOn === null && req.purpose === "after-explain") {
       // A or B helps at first; or neither does, and practice with help does.
       const m = lessons.at(-1)!.method;
@@ -69,7 +72,7 @@ function run(c: Child, rules: EngineRules, everyDays = 1) {
         correct,
         notSure: false,
         misconception: !correct && c.mixUp && req.purpose === "later-check" ? "MIX" : null,
-        form: req.form ?? `f${n % 4}`,
+        form,
         category: req.kind === "application" || n++ % 2 === 0 ? "application" : "procedural",
       },
     };
@@ -89,6 +92,9 @@ function run(c: Child, rules: EngineRules, everyDays = 1) {
 }
 
 const KIDS = {
+  "right on every third answer": { after: ({ k }) => k % 3 === 0 },
+  "right from the third day": { after: ({ k }) => k >= 4 },
+  "one kind stays wrong": { after: ({ lessons, form }) => lessons.length > 0 && form !== "f2" },
   "every answer wrong": { after: () => false },
   "half right": { after: ({ k }) => k % 2 === 0 },
   "one bad day": { after: ({ k }) => k >= 2 },
@@ -139,18 +145,75 @@ describe("earlier help after a missed memory check (#168; no child can meet it)"
     expect(on(next, "independent-confirmed").at(-1)).toBe(13);
   });
 
-  it.each(["one bad day", "better quickly", "half right"] as const)(
-    "%s: nothing changes at all",
-    (kid) => {
-      const [now, next] = both(KIDS[kid]);
-      expect(next.trace).toEqual(now.trace);
-    },
-  );
+  it.each([
+    "one bad day",
+    "better quickly",
+    "better slowly",
+    "right from the third day",
+    "half right",
+  ] as const)("%s: nothing changes at all", (kid) => {
+    const [now, next] = both(KIDS[kid]);
+    expect(next.trace).toEqual(now.trace);
+  });
 
-  it("KNOWN WEAK SPOT, better slowly: gets one lesson that may not have been needed", () => {
-    const [now, next] = both(KIDS["better slowly"]);
-    expect([now.lessons, next.lessons]).toEqual([[], ["A4"]]);
-    expect(on(next, "independent-confirmed").at(-1)).toBe(7);
+  it("an explanation given early keeps its place in the reviews, so a request is not brought forward", () => {
+    for (const every of [1, 2, 3]) {
+      const [now, next] = both(KIDS["right on every third answer"], every);
+      const asked = [now, next].map((r) => on(r, "parent-suggested"));
+      // Every day: day 24, not 25, only because no practice day goes to a second lesson B.
+      // On two days or fewer in three: no request now, and none here.
+      expect(asked).toEqual(every === 1 ? [[25], [24]] : [[], []]);
+      const points = (r: typeof now) => r.trace.reviews?.map((x) => [x.point, x.chosen]);
+      if (every === 1) expect(points(next)).toEqual(points(now));
+    }
+  });
+
+  it("KNOWN DIFFERENCE, one kind stays wrong after every lesson: a request, but not before the practice weeks end (day 21)", () => {
+    const [now, next] = both(KIDS["one kind stays wrong"]);
+    expect([now, next].map((r) => on(r, "parent-suggested"))).toMatchInlineSnapshot(`
+      [
+        [],
+        [
+          21,
+        ],
+      ]
+    `);
+    expect([now.lessons, next.lessons]).toMatchInlineSnapshot(`
+      [
+        [
+          "B13",
+        ],
+        [
+          "A4",
+          "B11",
+        ],
+      ]
+    `);
+  });
+
+  it("what the parent reads is true: nothing says the explanation that helped before failed", () => {
+    for (const language of ["en", "af"] as const) {
+      const say = (kind: "switched_method" | "retaught", x: string) =>
+        decisionWords(
+          {
+            kind,
+            note: `${PRACTICE_ALONE}: explanation ${x}`,
+            decidedOn: new Date("2027-03-01T00:00:00Z"),
+            evidence: [],
+            laterCheck: null,
+            mixUpShown: false,
+            practiceSessions: 3,
+          },
+          "Sam",
+          [],
+          language,
+        );
+      expect(say("switched_method", "B, a different way")).toMatch(
+        language === "en" ? /now explaining it a different way/ : /nou op 'n ander manier/,
+      );
+      expect(say("switched_method", "B, a different way")).not.toMatch(/first expl|eerste verd/i);
+      expect(say("retaught", "A, once more")).toMatch(/helped before|voorheen|vantevore|gehelp/);
+    }
   });
 
   it("both explanations used before: none is given a third time, and a request stays on its day", () => {
@@ -226,12 +289,18 @@ describe("2,000 made-up children after a missed memory check", () => {
       const asked = [now, next].map((r) => on(r, "parent-suggested")[0]);
       // Every request still passes the existing reviews. Sooner on the calendar happens in two ways:
       // the child was able again sooner and then missed the later checks (question 107, unchanged),
-      // or the answers after the extra lesson happened to go worse (the lesson moves the days).
+      // or the answers, which follow the days and the lessons, went worse than without them.
       if (asked[1] !== undefined && asked[1] < (asked[0] ?? Infinity)) {
         if (able[1] === undefined) {
           requestsInPractice++;
           expect(asked[1], `child ${n}`).toBeGreaterThanOrEqual(R12);
           const last = next.trace.reviews!.at(-1)!;
+          // A new explanation given early was counted by a review first, as one given by it is.
+          const fresh = next.lessons
+            .map((l) => l[0])
+            .filter((m) => !next.all.slice(0, next.all.length - next.lessons.length).includes(m));
+          const counted = next.trace.reviews!.map((x) => x.chosen);
+          for (const m of fresh) expect(counted, `child ${n}`).toContain(m);
           expect(["day-12", "window-end"], `child ${n}`).toContain(last.point);
           expect([last.outcome, last.improving], `child ${n}`).toEqual(["c", false]);
         } else {
@@ -251,15 +320,15 @@ describe("2,000 made-up children after a missed memory check", () => {
     }
     expect({ ...count, latest, requestsAfterAble, requestsInPractice }).toMatchInlineSnapshot(`
       {
-        "ableLater": 117,
-        "ableOnlyNew": 296,
-        "ableOnlyNow": 5,
-        "ableSooner": 609,
+        "ableLater": 94,
+        "ableOnlyNew": 265,
+        "ableOnlyNow": 10,
+        "ableSooner": 478,
         "latest": 17,
-        "neverAble": 203,
-        "requestsAfterAble": 261,
-        "requestsInPractice": 8,
-        "same": 735,
+        "neverAble": 206,
+        "requestsAfterAble": 201,
+        "requestsInPractice": 9,
+        "same": 921,
       }
     `);
   });
