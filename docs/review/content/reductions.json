@@ -1,0 +1,4 @@
+{
+  "note": "Every loss of content that we know of (founder, 1 January 2027). One entry names the question or objective ids, what is lost (question, teaching, second way, enough alone, enough with lesson, enough in topic, enough in topic with lesson, objective), why, the plan to bring it back, and the state: open or restored. An entry explains a loss. It never takes it out of a report. Add lang (en or af) when only one language lost it. Entries are never deleted: a loss that is back becomes restored. Checked by scripts/review/content-report.ts --check. For losses only: what is at risk because somebody doubts a question is worked out by the report itself (section 2).",
+  "entries": []
+}

@@ -61,3 +61,12 @@ A lesson belongs to a **kind** of question, so one sentence reaches many questio
 
 Every combined update carries a content report (`scripts/review/content-report.ts`, stored in `docs/review/content/`). Losses come
 first, listed by id for each subject, grade and objective. A gain elsewhere never hides a loss.
+
+```
+npx tsx --tsconfig tsconfig.json scripts/review/content-snapshot.ts after.json --name "the new version"
+npx tsx --tsconfig tsconfig.json scripts/review/content-report.ts before.json after.json --out report.md --check
+```
+
+For the older version, copy `content-snapshot.ts` into a copy of that version and run it there. `--check` fails on a loss that is not
+written down in `docs/review/content/reductions.json`. Questions somebody doubts are shown apart, as at risk. The shared skill step (off)
+leaves doubted questions out of its checks, so for that step they count as missing.
