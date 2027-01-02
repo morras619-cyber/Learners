@@ -40,6 +40,22 @@ export async function startOwnPractice(db: Db, learner: Learner, topicId: string
 /** Inside the plan (as `fromGame` is): the app invited to this round, and it leaves parts out. */
 export const isInvited = (plan: unknown) => !!(plan as { invited?: true } | null)?.invited;
 
+/** Inside the plan: the check after a practice test, begun by an invitation while parts wait. */
+export const isTestCheck = (plan: unknown) => !!(plan as { testCheck?: true } | null)?.testCheck;
+
+/** Says in the plan of this child's round what it is, so the same request finds it again. */
+export async function markRound(
+  db: Db,
+  learnerId: string,
+  id: string,
+  mark: { invited: true } | { testCheck: true },
+) {
+  const where = { id, learnerProfileId: learnerId };
+  const { plan } = await db.practiceSession.findFirstOrThrow({ where, select: { plan: true } });
+  const marked = { ...(plan as Prisma.JsonObject), ...mark };
+  await db.practiceSession.updateMany({ where, data: { plan: marked } });
+}
+
 /** The round the app itself invites to, without the parts that wait (planner/home.ts, `quietHere`). */
 export async function startInvited(
   db: Db,
@@ -49,11 +65,7 @@ export async function startInvited(
   opts: Omit<Opts, "heldObjectives">,
 ) {
   const id = await startOwnPractice(db, learner, topicId, { ...opts, heldObjectives: waiting });
-  if (!id || waiting.size === 0) return id;
-  const where = { id, learnerProfileId: learner.id };
-  const { plan } = await db.practiceSession.findFirstOrThrow({ where, select: { plan: true } });
-  const marked = { ...(plan as Prisma.JsonObject), invited: true };
-  await db.practiceSession.updateMany({ where, data: { plan: marked } });
+  if (id && waiting.size > 0) await markRound(db, learner.id, id, { invited: true });
   return id;
 }
 

@@ -406,11 +406,7 @@ export function Question({
     />
   );
 }
-/**
- * The end of a round. With the server's own words (`end`, LE1.06): what was worked on, that this
- * is a good place to stop, and at most one step from the planner, said last. `onNext` is given
- * only where the child is free to stop, so the welcome and the Pizza Shop carry on as before.
- */
+
 /** After a check on your own: every question again, in the server's words (the website's). */
 function AtTheEnd({ title, answers }) {
   return (
@@ -432,6 +428,11 @@ function AtTheEnd({ title, answers }) {
     </View>
   );
 }
+/**
+ * The end of a round. With the server's own words (`end`, LE1.06): what was worked on, that this
+ * is a good place to stop, and at most one step from the planner, said last. `onNext` is given
+ * only where the child is free to stop, so the welcome and the Pizza Shop carry on as before.
+ */
 function RoundEnd({ view, lang, buddy, onClose, onStop, onNext }) {
   const t = (en, af) => (lang ? af : en);
   const end = onNext && Array.isArray(view.end?.lines) ? view.end : null;

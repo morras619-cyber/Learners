@@ -33,7 +33,7 @@ import { inviterFor } from "@/lib/inviter";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { freshCheckHere, topicHelp } from "@/learning/planner/home";
 import { skillOf } from "@/learning/planner/plan";
-import { skillStepOn } from "@/learning/planner/skill-check";
+import { checkRunning, skillStepOn } from "@/learning/planner/skill-check";
 import { phoneSubjectStep } from "@/lib/mobile-tutor";
 import { masteryStars, subjectOffers, topicOffers } from "@/practice/activities";
 import { childProgressMessagesFor } from "@/i18n/child-progress";
@@ -224,9 +224,12 @@ export async function mobileTopic(
   const rested =
     rests && (await topicOffers(db, learner, topic.id, { allowDraftContent, ...rests }));
   // "Show me first", as on the website's topic page.
-  const lessonFirst =
+  const offered =
     today.practice &&
     (await lessonFirstOffer(db, learner, topic.id, { allowDraftContent, ...rests }));
+  // Half-way a check nothing here follows its answers: no line about a lesson, no challenge.
+  const running = await checkRunning(db, learner.id, topic.id);
+  const lessonFirst = offered && { advised: offered.advised && !running };
   const skill =
     phone?.keeps && today.practice
       ? await skillHere(db, phone.deviceId, learner, topic, allowDraftContent)
@@ -251,13 +254,13 @@ export async function mobileTopic(
     activities: {
       practice: today.practice,
       checkup: hasCheckup,
-      mastery: offers.mastery,
+      mastery: offers.mastery && !running,
       masteryTriedToday: offers.masteryTriedToday,
       puzzles: offers.puzzle && today.puzzles,
     },
     ...(rested && {
       challenges: {
-        mastery: rested.mastery,
+        mastery: rested.mastery && !running,
         masteryTriedToday: offers.masteryTriedToday,
       },
     }),

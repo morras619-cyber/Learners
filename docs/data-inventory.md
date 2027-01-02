@@ -204,6 +204,8 @@ Notes:
   the Brain rests or holds that day.
   A round the app invited to that leaves out what waits for its later questions (switch `SKILL_STEP`)
   is marked `invited`, so the child's own "Start" never gets that shorter choice back.
+  The few questions after a practice test, begun on the phone by such an invitation, are marked
+  `testCheck`, so a start sent again after a lost reply gets the same round back and not a second one.
   A round of the shared skill step (switch `SKILL_STEP`, off everywhere) is marked `skillCheck`: the
   kind of question it asks (a name from the question bank, such as "round-off") and whether it is the
   one alone or the later one, and that its answers are explained after the last one (`explained`).

@@ -41,8 +41,10 @@ import {
 import PracticePage from "@/app/kids/practice/[sessionId]/page";
 import TopicPage from "@/app/kids/topics/[topicId]/page";
 import { learnerOptions } from "@/curriculum/browse";
+import { scriptedTestAnswer, startChosenTest, submitTestAnswer } from "@/exams/practice-test";
 import { seedCurriculum } from "@/db/seed";
 import { resetDb, testDb } from "@/db/test-helpers";
+import { messagesFor } from "@/i18n";
 import { atTheEnd } from "@/i18n/skill-step";
 import { kindNameFor } from "@/i18n/kind-names";
 import { resetConfigForTests } from "@/lib/config";
@@ -50,7 +52,7 @@ import { addDays, createEvent, todayInSA } from "@/lib/calendar";
 import { setClassTopic } from "@/lib/class-topics";
 import { childLogin, createFamilyDevice } from "@/lib/family-device";
 import { phoneNext } from "@/lib/mobile-tutor";
-import { planOf, round, family } from "@/learning/planner/__fixtures__/skill-step";
+import { home, inMaths, planOf, round, family } from "@/learning/planner/__fixtures__/skill-step";
 import { skillCheckEnd } from "@/learning/planner/skill-check";
 import { AT_END, explainedNow } from "@/practice/explained-at-end";
 import { formatNumber } from "@/practice/numbers";
@@ -208,6 +210,64 @@ describe("on the website", () => {
   });
 });
 
+describe("half-way a check", () => {
+  it.each(["alone", "later"] as const)(
+    "no page or invitation says how it goes: all right and all wrong look the same (%s)",
+    async (step) => {
+      const seen = [];
+      for (const right of [true, false]) {
+        const kid = await child(5, "en");
+        const topicId = await hard(kid, "G5-T1-01", "round-off");
+        const lesson = roundOf(await goesTo(startWithLessonAction(topicId)));
+        await showMeHow(db, kid.child.id, lesson, { drafts: true });
+        const upTo = async (sessionId: string, to: number, well: boolean) => {
+          for (let i = 0; i < to; i++) {
+            const answer = await scriptedAnswer(db, sessionId, i, well);
+            expect((await answerAction({ sessionId, index: i, answer })).ok).toBe(true);
+          }
+        };
+        await upTo(lesson, await count(lesson), true);
+        await wait(kid, 1);
+        let check = roundOf(await goesTo(startTestCheckAction(topicId)));
+        if (step === "later") {
+          await upTo(check, await count(check), true);
+          await wait(kid, 7);
+          check = roundOf(await goesTo(startTestCheckAction(topicId)));
+        }
+        expect(await planOf(db, check)).toMatchObject({ skillCheck: { step } });
+        await upTo(check, (await count(check)) - 1, right);
+
+        const phone = phoneOf(kid, "kept");
+        const old = phoneOf(kid);
+        const topics = [await phone.topic(topicId), await old.topic(topicId)];
+        for (const t of topics) {
+          expect(t.lessonFirst).toEqual({ advised: false });
+          expect(t.activities.mastery).toBe(false);
+        }
+        const page = await topicPage(topicId);
+        expect(page).toContain('data-testid="lesson-first"');
+        expect(page).not.toContain(messagesFor("en").activity.mastery);
+        const first = await home(db, kid, new Date());
+        expect(first.activity).toMatchObject({ topicId, source: "skill_check", inProgress: true });
+        seen.push({
+          topics,
+          // What a build gives a form or an action differs by itself; the words and buttons do not.
+          page: page.replace(/<input[^>]*>/g, ""),
+          home: first,
+          maths: await inMaths(db, kid, new Date()),
+          tap: await phone.ok(phoneHome(phone.post({ topicId }))),
+          oldTap: await old.ok(phoneHome(old.post({ topicId }))),
+          // (The mascot's words there differ from child to child.)
+          oldHome: (await phoneNext(db, { deviceId: kid.deviceId, learner: kid.child })).next,
+        });
+        // And the one it leads to is the same round still.
+        expect(roundOf(await goesTo(startTestCheckAction(topicId)))).toBe(check);
+      }
+      expect(seen[1]).toEqual(seen[0]);
+    },
+  );
+});
+
 describe("the end list", () => {
   it("shows a typed number as the question does: 87 000, not 87000", async () => {
     const kid = await child(5, "en");
@@ -317,6 +377,30 @@ describe("the app's own invitation while the later questions wait", () => {
     expect(await again({ topicId })).toBe(own);
     // And the invitation never gets the child's own round back.
     expect(await again({ topicId, fresh: true })).toBe(sessionId);
+
+    // A check after a practice test is due there as well: sent twice, one round, and never the
+    // child's own short one, though that has the same size.
+    await db.practiceSession.deleteMany({
+      where: { learnerProfileId: kid.child.id, completedAt: null },
+    });
+    const testId = (await startChosenTest(
+      db,
+      kid.child,
+      { subjectCode: "MATH", topicIds: [topicId] },
+      { allowDraftContent: true },
+    ))!;
+    const paper = await db.practiceTest.findUniqueOrThrow({ where: { id: testId } });
+    for (const index of (paper.plan as { items: unknown[] }).items.keys()) {
+      const answer = await scriptedTestAnswer(db, testId, index, false);
+      expect((await submitTestAnswer(db, kid.child.id, { testId, index, answer })).ok).toBe(true);
+    }
+    const short = await again({ topicId, size: 5 });
+    const checked = await again({ topicId, fresh: true });
+    expect(checked).not.toBe(short);
+    expect(await planOf(db, checked)).toMatchObject({ size: 5, testCheck: true });
+    expect(await again({ topicId, fresh: true })).toBe(checked);
+    await db.practiceSession.deleteMany({ where: { id: { in: [short, checked] } } });
+    await db.practiceTest.deleteMany({ where: { id: testId } });
 
     // A test on exactly the parts that wait, from the calendar's study card: those are asked.
     const event = await createEvent(

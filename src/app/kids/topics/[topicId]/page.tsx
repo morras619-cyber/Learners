@@ -42,6 +42,7 @@ import sk from "@/components/sketch/sketch.module.css";
 import { lessonFirstMessagesFor } from "@/i18n/lesson-first";
 import { lessonFirstOffer } from "@/practice/lesson-first";
 import { freshCheckHere, topicHelp } from "@/learning/planner/home";
+import { checkRunning } from "@/learning/planner/skill-check";
 import { openStudyTopicAction } from "../../home/actions";
 import { journeyMessagesFor } from "@/i18n/journey";
 import { topicOffers } from "@/practice/activities";
@@ -82,12 +83,17 @@ async function Topic({
   const inClass =
     (await classTopicIds(getLearnerDb(), learner.id)).get(topic.subject.code) === topic.id;
   const rested = await restedOpts(learner, topic.id);
+  // Half-way a check nothing here follows its answers: no line about a lesson, no challenge.
+  const running = await checkRunning(getLearnerDb(), learner.id, topic.id);
+  const challenges = await topicOffers(getLearnerDb(), learner, topic.id, rested);
   const offers = {
-    ...(await topicOffers(getLearnerDb(), learner, topic.id, rested)),
+    ...challenges,
+    mastery: challenges.mastery && !running,
     puzzle: today.puzzles,
   };
   // Only a choice: beside "Start practice", with a line where a lesson is likely to help.
   const lesson = canPractise && (await lessonFirstOffer(getLearnerDb(), learner, topic.id, rested));
+  const advised = lesson && lesson.advised && !running;
   const lf = lessonFirstMessagesFor(learner.language);
   // FD-0098: when the planner has help here, the same button says which way it begins.
   const help =
@@ -187,11 +193,11 @@ async function Topic({
               </form>
               {lesson && !help?.way && (
                 <form action={startWithLessonAction.bind(null, topic.id)} className="mt-4">
-                  {lesson.advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
+                  {advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
                   <button
                     type="submit"
                     data-testid="lesson-first"
-                    className={lesson.advised ? sk.other : "min-h-12 text-lg font-bold underline"}
+                    className={advised ? sk.other : "min-h-12 text-lg font-bold underline"}
                   >
                     {lf.showFirst}
                   </button>
@@ -303,7 +309,7 @@ async function Topic({
         )}
         {lesson && (
           <form action={startWithLessonAction.bind(null, topic.id)} className="w-full">
-            {lesson.advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
+            {advised && <p className="mb-2 text-lg font-bold">{lf.seeHow}</p>}
             <button type="submit" data-testid="lesson-first" className={BTN_QUIET}>
               {lf.showFirst}
             </button>

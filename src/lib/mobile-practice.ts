@@ -62,6 +62,8 @@ import { todayInSA } from "@/lib/calendar";
 import { practiseAfterCheckup } from "@/practice/after-checkup";
 import {
   isInvited,
+  isTestCheck,
+  markRound,
   ownPracticeToday,
   startInvited,
   startOwnPractice,
@@ -186,7 +188,9 @@ async function untouchedStart(
   learnerId: string,
   kind: Kind,
   match:
-    | { topicId: string; size?: number; lesson?: boolean; invited?: boolean }
+    | { topicId: string; size?: number; lesson?: boolean }
+    /** An invitation while these parts wait: only a round an invitation made, by its own mark. */
+    | { topicId: string; waiting: ReadonlySet<string> }
     /** A round for a test on these parts only: never another round on the topic (#176). */
     | { topicId: string; within: readonly string[] }
     | { subjectCode: string }
@@ -215,12 +219,18 @@ async function untouchedStart(
     take: 3,
   });
   const wanted = "size" in match && match.size ? match.size : SESSION_LENGTH;
-  const same = rows.find(
-    (r) =>
+  const same = rows.find((r) => {
+    if ("waiting" in match)
+      // The check after a practice test may ask what waits; the other round leaves it out.
+      return (
+        (isTestCheck(r.plan) && !asksRested(r, 0, rests)) ||
+        (isInvited(r.plan) && !asksRested(r, 0, withQuiet(rests, match.waiting)))
+      );
+    return (
       // A check of the shared skill step is another round, whatever was asked for.
       !isSkillCheck(r.plan) &&
       // A round that leaves parts out is only for the invitation, never the child's own "Start".
-      isInvited(r.plan) === ("invited" in match && !!match.invited) &&
+      !isInvited(r.plan) &&
       (kind !== "topic" ||
         "lookAgainOf" in match ||
         ("within" in match && onlyOn(r.plan, match.within)) ||
@@ -229,8 +239,9 @@ async function untouchedStart(
           ((r.plan as { size?: number }).size ?? SESSION_LENGTH) === wanted &&
           !!(r.plan as { lessonFirst?: boolean }).lessonFirst ===
             ("lesson" in match && !!match.lesson))) &&
-      !asksRested(r, 0, rests),
-  );
+      !asksRested(r, 0, rests)
+    );
+  });
   return same?.id ?? null;
 }
 
@@ -290,7 +301,7 @@ export function mobileStart(kind: Kind) {
         : parts
           ? { topicId, within: parts }
           : quiet.size > 0
-            ? { topicId, invited: true }
+            ? { topicId, waiting: quiet }
             : { topicId, size, lesson };
       if (forTest && parts) {
         rested = await awake({ topicId });
@@ -306,10 +317,13 @@ export function mobileStart(kind: Kind) {
         begin = () => startLookAgain(db, learner, lookAgain, opts);
       } else if (fresh && intelligentHome) {
         if (auth.session.keeps) checkOn = topicId;
-        rested = withQuiet(await awake({ topicId }), quiet);
-        begin = async () =>
-          (await startTestCheck(db, learner, topicId, opts)) ??
-          (await startInvited(db, learner, topicId, quiet, opts));
+        rested = await awake({ topicId });
+        begin = async () => {
+          const check = await startTestCheck(db, learner, topicId, opts);
+          if (!check) return startInvited(db, learner, topicId, quiet, opts);
+          if (quiet.size > 0) await markRound(db, learner.id, check, { testCheck: true });
+          return check;
+        };
       } else if (lesson) {
         rested = await awake({ topicId });
         begin = async () =>

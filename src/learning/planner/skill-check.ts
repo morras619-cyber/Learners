@@ -85,6 +85,21 @@ export const skillStepOn = (opts: { allowDraftContent: boolean }) => {
 };
 
 /**
+ * Is a check of today still going on here? Its answers are on record already, so a page that reads
+ * them would say half-way how it goes. By the round's own mark, whatever the switch says by now.
+ */
+export async function checkRunning(db: Db, learnerId: string, topicId: string, now = new Date()) {
+  const rounds = await db.practiceSession.findMany({
+    where: {
+      ...{ learnerProfileId: learnerId, topicId, kind: "practice", completedAt: null },
+      startedAt: { gte: startOfSaDay(now) },
+    },
+    select: { plan: true },
+  });
+  return rounds.some((r) => isSkillCheck(r.plan));
+}
+
+/**
  * Which skill this question asks. The ONE place that says when two questions are about the same: the
  * lesson, the questions alone and the later ones are all matched by this value and nothing else. Now
  * it is the kind of question. A kind that holds several sides (letters together at the start, in the
@@ -364,6 +379,9 @@ export async function withSkillSteps(
   const checks = opts.noChecks ? [] : due;
   const other = await otherWays(db, child, found, opts);
   const topicOf = new Map(found.topics.map((t) => [t.id, t]));
+  // While a check is going on, its answers move nothing the child is offered: that topic has the
+  // check and no other step, for they could make it look hard (or not any more) half-way.
+  const going = new Set(due.flatMap(({ place }) => (place.open ? [place.topicId] : [])));
   const asCheck = ({ place, step }: (typeof checks)[number]): SkillCheck => {
     const t = topicOf.get(place.topicId)!;
     return {
@@ -376,7 +394,8 @@ export async function withSkillSteps(
     };
   };
   // Where the planner already offers the round alone, that round asks this kind.
-  const difficulties = (help.difficulties ?? []).map((given): Difficulty => {
+  const hard = (help.difficulties ?? []).filter((d) => !going.has(d.topicId));
+  const difficulties = hard.map((given): Difficulty => {
     const o = !given.open && other.find((x) => x.place.topicId === given.topicId);
     // What the planner knows of its own rounds, with what the checks showed: a way that did not last
     // is used, and its round alone is over.
@@ -405,7 +424,7 @@ export async function withSkillSteps(
   );
   const again: Difficulty[] = [];
   for (const { place, ways, failed, rests } of other) {
-    if (difficulties.some((d) => d.topicId === place.topicId)) continue;
+    if (going.has(place.topicId) || difficulties.some((d) => d.topicId === place.topicId)) continue;
     // Another kind on the topic can still be asked: that is not put aside for this rest.
     if (rests && own.some((c) => c.place.topicId === place.topicId)) continue;
     const t = topicOf.get(place.topicId)!;

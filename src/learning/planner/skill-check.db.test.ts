@@ -16,6 +16,7 @@ import { kindNameFor } from "@/i18n/kind-names";
 import { resetConfigForTests } from "@/lib/config";
 import { setClassTopic } from "@/lib/class-topics";
 import { startMemory } from "@/practice/activities";
+import { HOW_TO_KINDS } from "@/practice/how-to";
 import { kindOf, startWithLesson } from "@/practice/lesson-first";
 import { seededRng } from "@/practice/numbers";
 import { practiceView, questionsForTopics, submitHelp } from "@/practice/session";
@@ -250,6 +251,26 @@ describe("alone, on another day", () => {
     const second = (await lesson(db, f, topicId, all, day(4)))!;
     expect(await kindAsked(f, topicId, (await planOf(db, second)).items[0].questionId)).toBe(kind);
     expect((await check(db, f, topicId, day(5)))?.skill).toEqual({ kind, step: "alone" });
+  });
+
+  it("another way waits on a topic where a check of another kind is going on", async () => {
+    const { f, topicId, kind } = await taught();
+    const other = (await questionsForTopics(db, f.child, [topicId], true)).find(
+      ({ templateKey: k }) =>
+        k && k !== kind && HOW_TO_KINDS.includes(k) && !BROAD_KINDS.includes(k),
+    )!;
+    const like = { ...drafts, now: day(2, 60), like: other.id };
+    const second = (await startWithLesson(db, f.child, topicId, like))!;
+    await showMeHow(db, f.child.id, second, { drafts: true });
+    await play(db, f, second, all, day(2, 60));
+    await play(db, f, (await check(db, f, topicId, day(3)))!.id, first(2), day(3));
+    const at = { ...drafts, now: day(4) };
+    const going = (await startSkillCheck(db, f.child, topicId, at))!;
+    await play(db, f, going, first(0), day(4), 4);
+    const now = day(4, 30);
+    const { activity } = (await inMaths(db, f, now))!;
+    expect(activity).toMatchObject({ topicId, source: "skill_check", inProgress: true });
+    expect(await topicHelp(db, f.deviceId, f.child, topicId, { ...drafts, now })).toBeNull();
   });
 
   it("3 of 5: once more on another day; nearly enough again: the other way", async () => {
