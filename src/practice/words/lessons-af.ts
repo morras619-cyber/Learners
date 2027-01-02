@@ -1608,7 +1608,8 @@ const wordClass: WordLesson[] = [
       card("geel", false, "Die ou bus geel stadig? Niks gebeur nie. Dit pas nie."),
       card("ry", true, "Dit pas. 'Ry' sê wat die bus doen."),
     ],
-    yours: "Nou jy. Sê dit vir gister, en dan vir môre. Watter woord kry 'het' of 'sal' by?",
+    yours:
+      "Nou jy. Sê dit vir gister, en dan vir môre. Watter woord verander, of kry 'het' of 'sal' by?",
   }),
   job({
     what: "adjective",
@@ -1679,7 +1680,7 @@ const tense: WordLesson[] = [
         "'Gister' alleen is nie genoeg nie. Die werkwoord moet ook verander.",
         "gister + [het ... gekook]",
       ),
-      tell("Nou jy. Is albei dele daar? Staan elkeen op sy plek?"),
+      tell("Nou jy. Is 'het' daar? Is die ander werkwoord reg vir verby, en staan dit agter?"),
     ],
     another: [
       tryOut(
@@ -1748,7 +1749,9 @@ const speech: WordLesson[] = [
         "dat hy laat [is]",
         'geen " "',
       ),
-      tell("Nou jy. Wie is 'ek' of 'ons' in jou sin? Sit dan die werkwoord aan die einde."),
+      tell(
+        "Nou jy. Wie is 'ek' of 'ons' in jou sin? Staan 'dat' daar? Dan kom die werkwoord laaste.",
+      ),
     ],
     another: [
       tell("Nog 'n manier: speel dit uit. Musa sê dit vir jou, en jy vertel dit vir 'n maat."),

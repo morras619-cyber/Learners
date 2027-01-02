@@ -22,3 +22,20 @@ Please say for each rule: is it true, and is it clear for the grade?
 9. **sin- and ant-** (lessons-afr-more-af.ts, was and was). The board says "sin-: saam (twee woorde)" and "ant-: teen (twee
    woorde)": synonyms and antonyms are two different words, homonyms and polysemes look like one. Is this clear? The full names
    may not stand there, because they are the answer options of some questions.
+
+Added after the last five lesson files were read:
+
+10. **Saamgestelde sin and komplekse sin** (lessons-language-af.ts). The app calls a sentence saamgestel only when both parts can
+    stand alone (en, maar, want). A sentence with omdat is "kompleks" and is marked wrong as an answer to "Watter sin is 'n
+    saamgestelde sin?" (AFRFAL-G5-T1-04-05-Q2, AFRFAL-G7-T2-04-04-Q5). Is that the school's use, or does "saamgestelde sin"
+    include a sentence with a bysin? If it does, those two questions have two right options.
+11. **Verb or not: the gister and môre test** (lessons-af.ts). "Watter woord verander, of kry 'het' of 'sal' by?" It now covers
+    is and was. Does it also work for kan, moet and wil?
+12. **The past tense sentence** (lessons-af.ts). "Is 'het' daar? Is die ander werkwoord reg vir verby, en staan dit agter?" This
+    leaves room for verbs without ge- (het begin). Was, had, kon and wou have no het: must the lesson say so?
+13. **Indirect speech** (lessons-af.ts). "Staan 'dat' daar? Dan kom die werkwoord laaste." Without dat the order does not change
+    (Musa sê hy is laat). Is that form accepted at school in Grades 4 to 7?
+14. **The work of a bysin** (lessons-usage-af.ts). The lesson now says "Hier is twee soorte werk": like an adjective and like an
+    adverb. Does Grade 7 also teach the naamwoordelike bysin (Ek weet dat hy siek is)?
+15. **Which part can move to the front** (lessons-language-af.ts). "Begin een deel met 'n voegwoord? Kan dit met sy voegwoord na
+    voor skuif?" Is this test clear for a bysin with wat or wie, which cannot move?

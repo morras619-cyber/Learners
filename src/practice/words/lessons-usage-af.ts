@@ -450,9 +450,10 @@ const jobs: WordLesson[] = [
         card("bal", false, "Dit is die ding wat geskop is, nie wat gedoen is nie."),
       ]),
       tell(
-        "Meestal kry dit ge- voor. Begin die werkwoord met be-, ge-, her-, er-, ont- of ver-? Dan nie.",
+        "Meestal kry dit ge- voor. Het die werkwoord al 'n voorvoegsel, soos be-, ont- of ver-? Dan nie.",
         "skop → het [ge]skop",
         "besoek → het besoek",
+        "verf → het [ge]verf (hier is ver- nie 'n voorvoegsel nie)",
       ),
       tell("Nou jy. Soek 'het'. Watter woord aan die einde werk saam met hom?"),
     ],
@@ -496,7 +497,7 @@ const jobs: WordLesson[] = [
         card("Watter mens bedoel jy?", false, "Hier word geen mens beskryf nie."),
       ]),
       tell(
-        "Twee vrae, twee soorte werk:",
+        "Hier is twee soorte werk wat 'n bysin kan doen:",
         "Watter een? Dit werk soos 'n byvoeglike naamwoord.",
         "Wanneer, waar, hoekom? Dit werk soos 'n bywoord.",
       ),
@@ -522,7 +523,7 @@ const jobs: WordLesson[] = [
         card("Wanneer wen sy?", false, "Die sin sê nie wanneer nie."),
       ]),
       tell(
-        "Twee vrae, twee soorte werk:",
+        "Hier is twee soorte werk wat 'n bysin kan doen:",
         "Watter een? Dit werk soos 'n byvoeglike naamwoord.",
         "Wanneer, waar, hoekom? Dit werk soos 'n bywoord.",
       ),

@@ -802,9 +802,9 @@ const clauses: WordLesson[] = [
       tell(
         "Tel dus nie woorde nie. Tel wie iets doen.",
         "een keer [wie + doen] → enkelvoudig",
-        "twee keer [wie + doen] → saamgestel",
+        "twee keer [wie + doen], en elke deel is klaar → saamgestel",
       ),
-      tell("Nou jy. Soek die werkwoorde. Het elkeen sy eie 'wie' of 'wat'?"),
+      tell("Nou jy. Het elke werkwoord sy eie 'wie' of 'wat'? Kan elke deel alleen staan?"),
     ],
   },
   {
@@ -864,7 +864,7 @@ const clauses: WordLesson[] = [
           "Dit breek. 'En', 'maar' en 'want' staan tussen twee hoofsinne en bly in die middel.",
         ),
       ]),
-      tell("Nou jy. Watter deel kan met sy voegwoord na voor skuif?"),
+      tell("Nou jy. Begin een deel met 'n voegwoord? Kan dit met sy voegwoord na voor skuif?"),
     ],
   },
 ];
@@ -1178,7 +1178,8 @@ const splitWord: WordLesson[] = [
       tell(
         "Luister eers. Kyk dan na die medeklinkers in die middel.",
         "twee: gewoonlik een na elke kant → mu[s-k]ie",
-        "met l of r agteraan bly hulle saam → fa-[br]iek",
+        "met l of r agteraan: dikwels saam → fa-[br]iek",
+        "maar eers die heel woorde: eet-lus",
         "een: gaan saam met wat volg → kie-[t]e",
       ),
       tell("Nou jy. Klap die slae. Sê dan elke stukkie hardop. Klink almal reg?"),
@@ -1281,7 +1282,7 @@ const compare: WordLesson = {
       "Van al tien toue is hierdie een die ___.",
     ),
     tell(
-      "Party woorde verander heeltemal. Kyk na die einde: -ste wys nog een bo almal.",
+      "Party woorde se vorm verander. Kyk na die einde: -ste wys nog een bo almal.",
       "laag → la[er] → laag[ste]",
       "min → min[der] → min[ste]",
     ),
@@ -1728,7 +1729,7 @@ const negative: WordLesson[] = [
     when: asks("word"),
     steps: [
       tell(
-        "Party woorde het hul eie nee-woord. Dit begin met n.",
+        "Party woorde het hul eie nee-woord. Dit begin dikwels met n.",
         "iets → [n]iks",
         "ooit → [n]ooit",
         "êrens → [n]êrens",
@@ -1747,7 +1748,9 @@ const negative: WordLesson[] = [
         ),
       ]),
       tell("So tel jy: een nee-woord, en een 'nie' aan die einde.", "[niks] gesien [nie]"),
-      tell("Nou jy. Watter woord in jou sin kry 'n n voor? Sluit dan die sin met 'nie'."),
+      tell(
+        "Nou jy. Watter woord in jou sin het 'n eie nee-woord? Ruil dit. Sluit dan die sin met 'nie'.",
+      ),
     ],
   },
   {

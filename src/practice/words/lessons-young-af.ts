@@ -319,9 +319,10 @@ const smalls: WordLesson[] = [
     "end",
     "wurm",
     [
-      "Die laaste letter wys watter stukkie bykom.",
+      "Die laaste letter help jou. Dit wys dikwels watter stukkie bykom.",
       "tafe[l] → tafel[tjie]   vuu[r] → vuur[tjie]",
-      "ar[m] → arm[pie]   ten[t] → tent[jie]   hoe[k] → hoek[ie]",
+      "ar[m] → arm[pie]   hoe[k] → hoek[ie]",
+      "ten[t] → tent[jie]   een[d] → eend[jie]",
     ],
     "Wurm eindig op m. Tik op een.",
     [
