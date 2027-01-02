@@ -11,7 +11,7 @@
  */
 import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
 import { box, count, disc, drawn, open, path, ringBox, text, type Part } from "./draw";
-import { numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words12 } from "./kit-12";
@@ -32,9 +32,13 @@ const pen = (x: number, y: number, w: number, when: { from?: number } = {}): Par
   path("a", `M${x + w - 14},${y} l10,11 l-10,11 Z`, when),
 ];
 
-function rate(s: Setting, [ownK, ownCost]: number[]): HowTo | null {
+function rate(s: Setting, [ownK, ownCost, ownWant]: number[]): HowTo | null {
   const big = ownCost / ownK >= 10;
-  const made = search(() => {
+  const ownPens = () =>
+    ownK > 1 && ownWant > 0 && ownCost % ownK === 0
+      ? { k: ownK, want: ownWant, each: ownCost / ownK }
+      : null;
+  const made = ownOr(s, ownPens, () => {
     const k = randomInt(s.rng, 2, 4);
     const want = randomInt(s.rng, k + 1, 6);
     const each = big ? pick(s.rng, [11, 12, 15, 20, 25]) : randomInt(s.rng, 2, 9);
@@ -46,7 +50,7 @@ function rate(s: Setting, [ownK, ownCost]: number[]): HowTo | null {
   const { k, want, each } = made;
   const w = words12(s).rate;
   const [K, W, E, C, T] = [k, want, each, k * each, want * each].map(f);
-  const wide = 54;
+  const wide = Math.min(54, 330 / Math.max(k, want));
   const from = (n: number) => 170 - (n * wide) / 2;
   const pens = stepOn(
     drawn(
@@ -127,24 +131,31 @@ function rate(s: Setting, [ownK, ownCost]: number[]): HowTo | null {
       pens(w.many(W, `${W} × ${E} = ${T}`, T), 2, { tap: w.tapPens }),
       show(w.yours),
     ],
-    another: [
-      table(w.table(K, C), 0),
-      table(w.adds(`${K} × ${E} = ${C}`, E), 1, {
-        ...ask(s.rng, w.askEach, `R${E}`, [
-          [`R${C}`, w.allOfThem],
-          [`R${K}`, w.countsPens],
-        ]),
-      }),
-      table(w.until(W, T), 1 + want - k, { tap: w.tapMore }),
-      show(w.yoursTable),
-    ],
+    // The table goes on from the pens that are known.
+    another:
+      want <= k
+        ? []
+        : [
+            table(w.table(K, C), 0),
+            table(w.adds(`${K} × ${E} = ${C}`, E), 1, {
+              ...ask(s.rng, w.askEach, `R${E}`, [
+                [`R${C}`, w.allOfThem],
+                [`R${K}`, w.countsPens],
+              ]),
+            }),
+            table(w.until(W, T), 1 + want - k, { tap: w.tapMore }),
+            show(w.yoursTable),
+          ],
   };
 }
 
 // ---------- Sharing in a ratio ----------
 
 function share(s: Setting, [ownTotal, ownX, ownY]: number[]): HowTo | null {
-  const made = search(() => {
+  const ownUnit = ownTotal / (ownX + ownY);
+  const ownParts = () =>
+    Number.isInteger(ownUnit) && ownX + ownY <= 8 ? { x: ownX, y: ownY, unit: ownUnit } : null;
+  const made = ownOr(s, ownParts, () => {
     const [x, y] = [randomInt(s.rng, 2, 4), randomInt(s.rng, 2, 5)];
     const unit = randomInt(s.rng, 3, 5);
     // The parts, the money in a part and the number of rounds are never the same number.
@@ -156,14 +167,19 @@ function share(s: Setting, [ownTotal, ownX, ownY]: number[]): HowTo | null {
   if (!made) return null;
   const { x, y, unit } = made;
   const w = words12(s).ratio;
-  const [a, b] = shuffle(
-    s.rng,
-    s.m.mq.names.filter((n) => !s.own.prompt.includes(n)),
-  );
+  const at = (name: string) => s.own.prompt.indexOf(name);
+  const [a, b] = s.exact
+    ? s.m.mq.names.filter((n) => at(n) >= 0).sort((p, q) => at(p) - at(q))
+    : shuffle(
+        s.rng,
+        s.m.mq.names.filter((n) => !s.own.prompt.includes(n)),
+      );
+  if (!a || !b) return null;
   const parts = x + y;
   const [X, Y, N, U, T, A] = [x, y, parts, unit, parts * unit, x * unit].map(f);
   const wide = 320 / parts;
   const left = (i: number) => 10 + i * wide;
+  const inPart = Math.min(22, Math.floor((wide - 4) / (0.6 * (U.length + 1))));
   const bar = stepOn(
     drawn(
       142,
@@ -173,7 +189,7 @@ function share(s: Setting, [ownTotal, ownX, ownY]: number[]): HowTo | null {
         text([left(x) + (y * wide) / 2, 16], b, 20),
         ...upToN(parts).map((i) => box(i < x ? "a" : "b", left(i), 32, wide, 52)),
         ...upToN(parts).map((i) => count([left(i) + wide / 2, 58], i + 1, { from: 1, to: 1 })),
-        ...upToN(parts).map((i) => text([left(i) + wide / 2, 58], `R${U}`, 22, { from: 2 })),
+        ...upToN(parts).map((i) => text([left(i) + wide / 2, 58], `R${U}`, inPart, { from: 2 })),
         open(
           "line",
           [
@@ -237,26 +253,36 @@ function share(s: Setting, [ownTotal, ownX, ownY]: number[]): HowTo | null {
       bar(w.gets(a, X, `${X} × ${U} = ${A}`, A), 3, { tap: w.tapTake }),
       show(w.yours),
     ],
-    another: [
-      piles(w.rounds(a, X, b, Y), 0),
-      piles(w.round(`${X} + ${Y} = ${N}`), 1, {
-        ...ask(s.rng, w.askRound, `R${N}`, [
-          [`R${X}`, w.oneOnly(a)],
-          [`R${f(x * y)}`, w.multiplied],
-        ]),
-      }),
-      piles(w.empty(U, T), unit, { tap: w.tapRound }),
-      piles(w.pile(a, `${U} × ${X} = ${A}`, A), unit + 1),
-      show(w.yoursRounds),
-    ],
+    // Six coins on the left and five on the right fit in one round.
+    another:
+      x > 6 || y > 5
+        ? []
+        : [
+            piles(w.rounds(a, X, b, Y), 0),
+            piles(w.round(`${X} + ${Y} = ${N}`), 1, {
+              ...ask(s.rng, w.askRound, `R${N}`, [
+                [`R${X}`, w.oneOnly(a)],
+                [`R${f(x * y)}`, w.multiplied],
+              ]),
+            }),
+            piles(w.empty(U, T), unit, { tap: w.tapRound }),
+            piles(w.pile(a, `${U} × ${X} = ${A}`, A), unit + 1),
+            show(w.yoursRounds),
+          ],
   };
 }
 
 // ---------- Simple interest ----------
 
 export function howToInterest(s: Setting): HowTo | null {
-  const [ownAmount] = numbersIn(s.own.prompt);
-  const made = search(() => {
+  const [ownAmount, ownRate, ownYears] = numbersIn(s.own.prompt);
+  const ownMoney = () => {
+    const hundreds = ownAmount / 100;
+    return Number.isInteger(hundreds)
+      ? { hundreds, r: ownRate, years: ownYears, year: hundreds * ownRate }
+      : null;
+  };
+  const made = ownOr(s, ownMoney, () => {
     const hundreds = randomInt(s.rng, 2, 6);
     const r = pick(s.rng, [2, 4, 5, 8, 10]);
     const years = randomInt(s.rng, 2, 4);

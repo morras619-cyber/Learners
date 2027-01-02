@@ -5,7 +5,7 @@
 import { formatNumber as f, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { arrow, box, disc, drawn, open, path, text, upToLit, type Part, type P } from "./draw";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { askEither, show } from "./kit-3";
 import { words5 } from "./kit-5";
 
@@ -45,7 +45,9 @@ function compare(s: Setting, mine: number[]): HowTo | null {
   const { rng } = s;
   const w = words5(s).integers;
   const signs = (a: number, b: number) => [a < 0, b < 0].filter(Boolean).length;
-  const found = search(() => {
+  // The line and the thermometers go from −11 to 11.
+  const ownTwo = () => (mine[0] !== mine[1] && mine.every((n) => Math.abs(n) <= 11) ? mine : null);
+  const found = ownOr(s, ownTwo, () => {
     const [a, b] = [randomInt(rng, -11, 11), randomInt(rng, -11, 11)];
     if (
       Math.abs(a) < 2 ||
@@ -143,7 +145,11 @@ function addOrTake(s: Setting, oa: number, take: boolean, ob: number): HowTo | n
   const w = words5(s).integers;
   const move = (b: number) => (take ? -b : b);
   const crosses = (a: number, b: number) => a !== 0 && a * (a + move(b)) < 0;
-  const found = search(() => {
+  const ownSum = () => {
+    const total = oa + move(ob);
+    return oa && ob && Math.max(Math.abs(oa), Math.abs(total)) <= 11 ? { a: oa, b: ob } : null;
+  };
+  const found = ownOr(s, ownSum, () => {
     const [a, b] = [randomInt(rng, -8, 8), randomInt(rng, -9, 9)];
     if (!a || Math.abs(b) < 2 || a < 0 !== oa < 0 || b < 0 !== ob < 0) return null;
     const total = a + move(b);
@@ -305,6 +311,17 @@ function addOrTake(s: Setting, oa: number, take: boolean, ob: number): HowTo | n
       show(w.yoursTake),
     ];
   }
+  // Fourteen counters fit in one row.
+  const sameKind = a < 0 === b < 0;
+  const [na, nb] = [Math.abs(a), Math.abs(b)];
+  const inRow = take
+    ? sameKind
+      ? Math.max(na, nb)
+      : na + nb
+    : sameKind
+      ? na + nb
+      : Math.max(na, nb);
+  if (inRow > 14) another = [];
   return {
     prompt: `${A} ${take ? "−" : "+"} ${b < 0 ? `(${B})` : B} = ?`,
     answer: T,

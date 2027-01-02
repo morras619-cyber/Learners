@@ -7,7 +7,7 @@ import { pick, randomInt } from "../numbers";
 import type { Scene, Step } from "../tutor";
 import { cap, f, line, lines, say, search, ticks, tok, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
-import { mix, mixedLesson, wholesLesson } from "./fractions-wholes";
+import { HAS_WORD, mix, mixedLesson, wholesLesson } from "./fractions-wholes";
 import { howToMixedUnlike } from "./mixed-unlike";
 
 type Fr = { n: number; d: number };
@@ -46,8 +46,8 @@ export function howToFractions(s: Setting): HowTo | null {
     const d = (a.d * b.d) / gcd(a.d, b.d);
     const [x, y] = [(a.n * d) / a.d, (b.n * d) / b.d];
     const n = add ? x + y : x - y;
-    // Nothing left to simplify, and pieces that can still be seen.
-    if (n <= 0 || n === d || gcd(n, d) !== 1 || d > 24) return null;
+    // Pieces with a word of their own, and never exactly one whole.
+    if (n <= 0 || n === d || ![a.d, b.d, d].every((x) => HAS_WORD.includes(x))) return null;
     return { a, b, x: { n: x, d }, y: { n: y, d }, answer: { n, d } };
   };
   const drawnSum = () => {

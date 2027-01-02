@@ -10,7 +10,7 @@
 import { UNITS } from "@/homework/kinds";
 import { randomInt } from "../numbers";
 import { arrow, box, disc, drawn, open, text, upToLit, type P, type Part } from "./draw";
-import { f, numbersIn, placeNames, search, upTo, type HowTo, type Setting } from "./kit";
+import { f, numbersIn, placeNames, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, askWhere, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words9 } from "./kit-9";
@@ -28,7 +28,17 @@ export function howToMoreMeasure(s: Setting): HowTo | null {
   const zero = String(numbersIn(ownRest)[0]).length < unit.tens;
   const mine = own.map((c) => numbersIn(c)[0]);
   const grain = per === 1000 ? 10 : 1;
-  const made = search(() => {
+  const ownTwo = () => {
+    const [mixed, other] = MIXED.test(own[0]) ? own : [own[1], own[0]];
+    const [n, rest] = numbersIn(mixed);
+    const b = numbersIn(other)[0];
+    const a = n * per + rest;
+    // The other one must be in the small unit.
+    return MIXED.test(other) || !other.endsWith(` ${small}`) || a === b
+      ? null
+      : { n, rest, a, b, joined: Number(`${n}${rest}`) };
+  };
+  const made = ownOr(s, ownTwo, () => {
     const n = randomInt(s.rng, 1, 4);
     const rest =
       grain *
@@ -149,23 +159,27 @@ export function howToMoreMeasure(s: Setting): HowTo | null {
   return {
     prompt: w.or(s.m.mq.whichMore(kind), A, B),
     answer: best,
-    steps: [
-      go(w.start(big, small), 0),
-      go(w.opened(one, `${bigs(n)} = ${smalls(n * per)}`), n, {
-        tap: w.tapOpen(big, small),
-        taps: 2,
-      }),
-      go(w.all(`${total} ${small}`), n + 1, {
-        before: upToLit(drawn(172, w.altSame(A, B), boxes), n),
-        ...ask(s.rng, w.askAll(A, small), smalls(a), wrong.slice(0, 2)),
-      }),
-      go(w.more(smalls(high), smalls(low)), n + 2, {
-        before: upToLit(drawn(172, w.altSame(A, B), boxes), n + 1),
-        ...ask(s.rng, w.askMore(small), smalls(high), [[smalls(low), less]]),
-      }),
-      show(w.so(kind, best), upToLit(drawn(172, w.altSame(A, B), boxes), n + 2)),
-      show(w.yours(small)),
-    ],
+    // Four big units and the rest fit next to each other.
+    steps:
+      n > 4
+        ? []
+        : [
+            go(w.start(big, small), 0),
+            go(w.opened(one, `${bigs(n)} = ${smalls(n * per)}`), n, {
+              tap: w.tapOpen(big, small),
+              taps: 2,
+            }),
+            go(w.all(`${total} ${small}`), n + 1, {
+              before: upToLit(drawn(172, w.altSame(A, B), boxes), n),
+              ...ask(s.rng, w.askAll(A, small), smalls(a), wrong.slice(0, 2)),
+            }),
+            go(w.more(smalls(high), smalls(low)), n + 2, {
+              before: upToLit(drawn(172, w.altSame(A, B), boxes), n + 1),
+              ...ask(s.rng, w.askMore(small), smalls(high), [[smalls(low), less]]),
+            }),
+            show(w.so(kind, best), upToLit(drawn(172, w.altSame(A, B), boxes), n + 2)),
+            show(w.yours(small)),
+          ],
     another: [
       on(w.line(big, one), 0),
       on(

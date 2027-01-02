@@ -6,7 +6,7 @@
 import { formatNumber as f, pick, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { arrow, box, drawn, open, path, text, upToLit, type Part, type P } from "./draw";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { under } from "./under";
 import { words5 } from "./kit-5";

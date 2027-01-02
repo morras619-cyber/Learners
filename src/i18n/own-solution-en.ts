@@ -162,6 +162,7 @@ export const ownSolutionEn = {
     oneOf,
     filled: (sum: S) => `Now it says: ${sum}.`,
     sameFirst: (n: S) => `Both numbers are ${n}. Start on one of them.`,
+    rewrite: (n: S, unit: S) => `We write ${n} in ${unit}.`,
     oneTen: "Look only at the bundle. 1 ten makes 10.",
     squarePair: (sum: S, a: S) => `${sum}. So ${a} is a factor.`,
     so: (sum: S) => `So ${sum}.`,

@@ -10,7 +10,7 @@
 import { randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { arrow, box, disc, drawn, text, upToLit, type P, type Part } from "./draw";
-import { f, search, upTo, type HowTo, type Setting } from "./kit";
+import { f, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words9 } from "./kit-9";

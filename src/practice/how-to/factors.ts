@@ -8,9 +8,10 @@
  * CAPS Intermediate Phase Mathematics, Numbers 1.1: "Multiples ... Factors ..." of whole numbers
  * (the ATP row of each question gives its own page).
  */
+import { ownSolutionFor } from "@/i18n/own-solution";
 import { formatNumber as f, pick, randomInt, shuffle } from "../numbers";
 import { box, disc, drawn, ringBox, text, type P, type Part } from "./draw";
-import { numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words12 } from "./kit-12";
@@ -19,7 +20,7 @@ const upToN = (n: number) => upTo(0, n - 1);
 
 /** The numbers to choose from, on cards in a row at the top. */
 const cards = (all: number[], good: number, found: number): Part[] => {
-  const x = (i: number) => 170 + (i - (all.length - 1) / 2) * 92;
+  const x = (i: number) => 170 + (i - (all.length - 1) / 2) * Math.min(92, 330 / all.length);
   return [
     ...all.flatMap((n, i) => [box("pale", x(i) - 36, 4, 72, 36), text([x(i), 23], f(n), 24)]),
     ringBox(x(all.indexOf(good)) - 41, 0, 82, 44, { from: found }),
@@ -28,7 +29,15 @@ const cards = (all: number[], good: number, found: number): Part[] => {
 
 export function howToMultipleOf(s: Setting): HowTo | null {
   const [ownD] = numbersIn(s.own.prompt);
-  const made = search(() => {
+  const given = (s.own.choices ?? []).map((c) => numbersIn(c)[0]);
+  const ownGood = Number(s.own.answer.replace(/\D/g, ""));
+  const ownNumbers = () => {
+    const [d, n] = [ownD, ownGood];
+    const near = given.find((q) => q > d && q % d !== 0);
+    const small = given.find((q) => q < d && d % q === 0) ?? null;
+    return n % d === 0 && n > d && near ? { d, k: n / d, near, small } : null;
+  };
+  const made = ownOr(s, ownNumbers, () => {
     const d =
       ownD >= 10 ? pick(s.rng, [11, 12, 13, 14, 15, 20, 25]) : pick(s.rng, [3, 4, 6, 7, 8, 9]);
     const k = randomInt(s.rng, 3, 5);
@@ -49,7 +58,7 @@ export function howToMultipleOf(s: Setting): HowTo | null {
   const n = d * k;
   const [D, K, N, B] = [d, k, n, near].map(f);
   const below = Math.floor(near / d);
-  const all = shuffle(s.rng, [n, near, ...(small ? [small] : [])]);
+  const all = s.exact ? given : shuffle(s.rng, [n, near, ...(small ? [small] : [])]);
   const wide = 324 / k;
   const x = (i: number) => 8 + (i + 0.5) * wide;
   const row = stepOn(
@@ -69,7 +78,7 @@ export function howToMultipleOf(s: Setting): HowTo | null {
       { taps: upTo(3, k + 1).map((t): P => [x(Math.min(t, k) - 1), 88]) },
     ),
   );
-  const scale = 316 / n;
+  const scale = 316 / Math.max(n, near);
   const over = near % d;
   /** One number as blocks of `d`, with what is left over in another colour. */
   const blocks = (y: number, total: number, when: { from?: number }): Part[] => [
@@ -138,7 +147,16 @@ export function howToFactorOf(s: Setting): HowTo | null {
   // Every example would say that 1 is a factor: the child gets first steps instead (why/example.ts).
   if (s.own.answer === "1") return null;
   const [ownN] = numbersIn(s.own.prompt);
-  const made = search(() => {
+  const given = (s.own.choices ?? []).map((c) => numbersIn(c)[0]);
+  const ownNumbers = () => {
+    const [n, good] = [ownN, Number(s.own.answer.replace(/\D/g, ""))];
+    const pairs = upTo(2, Math.floor(Math.sqrt(n)))
+      .filter((a) => n % a === 0)
+      .map((a): [number, number] => [a, n / a]);
+    const bad = given.find((q) => q > 1 && q < n && n % q !== 0);
+    return pairs.length && bad && good < n && n % good === 0 ? { n, pairs, good, bad } : null;
+  };
+  const made = ownOr(s, ownNumbers, () => {
     const n = pick(s.rng, [6, 8, 10, 12, 14, 15, 18, 20, 21, 24, 27, 28]);
     const pairs = upTo(2, Math.floor(Math.sqrt(n)))
       .filter((a) => n % a === 0)
@@ -152,7 +170,7 @@ export function howToFactorOf(s: Setting): HowTo | null {
   const { n, pairs, good, bad } = made;
   const w = words12(s).factor;
   const [N, G, B, over] = [n, good, bad, n % bad].map(f);
-  const all = shuffle(s.rng, [good, bad, 2 * n]);
+  const all = s.exact ? given : shuffle(s.rng, [good, bad, 2 * n]);
   const gap = 24;
   /** `n` counters in rows of `size`; the ones that do not fill a row are another colour. */
   const packed = (size: number, when: { from?: number; to?: number }): Part[] =>
@@ -185,6 +203,9 @@ export function howToFactorOf(s: Setting): HowTo | null {
     ),
   );
   const [a, b] = pairs[0];
+  const first = `${f(a)} × ${f(b)} = ${N}`;
+  const isPair =
+    a === b ? ownSolutionFor(s.m).lesson.squarePair(first, f(a)) : w.pair(first, f(a), f(b));
   const y = (i: number) => 78 + i * 40;
   const list = stepOn(
     drawn(
@@ -202,20 +223,24 @@ export function howToFactorOf(s: Setting): HowTo | null {
   return {
     prompt: s.m.q.factorOf(N),
     answer: G,
-    steps: [
-      pic(w.start(N), 0),
-      pic(w.leaves(B, over, N), 1, { tap: w.tapRows(B) }),
-      pic(w.fits(G, `${f(n / good)} × ${G} = ${N}`), 2, {
-        ...ask(s.rng, w.askFits, G, [
-          [B, w.notFull(B)],
-          [f(2 * n), w.isMultiple(f(2 * n), N)],
-        ]),
-      }),
-      show(w.yours),
-    ],
+    // Rows of more than twelve do not fit, and 60 counters are too many to see.
+    steps:
+      Math.max(good, bad) > 12 || n > 60
+        ? []
+        : [
+            pic(w.start(N), 0),
+            pic(w.leaves(B, over, N), 1, { tap: w.tapRows(B) }),
+            pic(w.fits(G, `${f(n / good)} × ${G} = ${N}`), 2, {
+              ...ask(s.rng, w.askFits, G, [
+                [B, w.notFull(B)],
+                [f(2 * n), w.isMultiple(f(2 * n), N)],
+              ]),
+            }),
+            show(w.yours),
+          ],
     another: [
       list(w.pairs(N), 0),
-      list(w.pair(`${f(a)} × ${f(b)} = ${N}`, f(a), f(b)), 1, {
+      list(isPair, 1, {
         ...ask(s.rng, w.askPair(f(a), N), f(b), [
           [f(n - a), w.adds(`${f(a)} + ${f(n - a)} = ${N}`)],
         ]),

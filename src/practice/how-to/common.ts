@@ -191,7 +191,7 @@ function ribbons(a: number, b: number, small: number, big: number, alt: string):
         ...(p * unit > 24 ? [text([10 + (k - 0.5) * p * unit, y + 17], f(p), 16, when)] : []),
       ]);
     return [
-      text([26, y - 12], `${f(n)} cm`, 17, { ink: "soft" }),
+      text([b > 99 ? 34 : 26, y - 12], `${f(n)} cm`, 17, { ink: "soft" }),
       box(ink, 10, y, n * unit - 3, 34, { to: r }),
       ...cut(small, { from: r + 1, to: 2 }),
       ...cut(big, { from: 3 }),

@@ -144,6 +144,19 @@ function sumIn(prompt: string): { a: number; op: string; b: number } | null {
 }
 const BACK: Record<string, string> = { "+": "−", "−": "+", "×": "÷", "÷": "×" };
 
+/** "5" and "9" next to each other in a place value table are 59. */
+function inColumns(d: Drawn): string[] {
+  const rows = new Map<number, { x: number; t: string }[]>();
+  for (const [p] of seenParts(d))
+    if (p.is === "text" && /^\d$/.test(p.t))
+      rows.set(p.at[1], [...(rows.get(p.at[1]) ?? []), { x: p.at[0], t: p.t }]);
+  return [...rows.values()].map((row) =>
+    row
+      .sort((a, b) => a.x - b.x)
+      .map((c) => c.t)
+      .join(""),
+  );
+}
 /** Everything a way says and shows. */
 const shownIn = (steps: DoStep[]) =>
   steps
@@ -151,7 +164,8 @@ const shownIn = (steps: DoStep[]) =>
       const pic = pictureOf(s);
       // The times under a line of minutes.
       const under = pic.kind === "jumps" ? (pic.notes ?? []) : [];
-      return [s.say, JSON.stringify(s.scene), ...printedIn(pic), ...under];
+      const table = pic.kind === "drawn" ? inColumns(pic) : [];
+      return [s.say, JSON.stringify(s.scene), ...printedIn(pic), ...under, ...table];
     })
     .join(" | ");
 
@@ -182,7 +196,7 @@ export function fromLesson(kind: string, q: Finished, words: Words): Solution | 
   const second = good[1];
   return {
     steps: first,
-    ...(second && { another: [...second, say(t.bothWays(nice(x.answer)), line(nice(x.answer)))] }),
+    ...(second && { another: [...second, say(t.bothWays(nice(x.answer)).replace("..", "."), line(nice(x.answer)))] }),
   };
 
   /** The whole sum at the end, and a check the other way round where the question is one sum. */
@@ -194,19 +208,19 @@ export function fromLesson(kind: string, q: Finished, words: Words): Solution | 
     if (sum) {
       const answer = numbersIn(q.answer)[0];
       if (grade <= 3 || (sum.op === "×" && sum.b === 0))
-        return last.includes(filled) ? steps : [...steps, say(t.so(filled), line(filled))];
+        return last.includes(plain(filled)) ? steps : [...steps, say(t.so(filled), line(filled))];
       const back = `${nice(q.answer)} ${BACK[sum.op]} ${f(sum.b)} = ${f(sum.a)}`;
       const undone = { "+": answer - sum.b, "−": answer + sum.b, "×": answer / sum.b }[sum.op];
       if ((undone ?? answer * sum.b) !== sum.a) return steps;
       // The sum is said once.
-      const words = last.includes(filled)
+      const words = last.includes(plain(filled))
         ? t.check
         : (...said: [string, string]) => t.soCheck(filled, ...said);
       return [...steps, say(words(back, f(sum.a)), line(filled))];
     }
     // A board line of more than 60 letters does not fit: the lesson has said that sum already.
     if (filled.length > 60) return steps;
-    if (!/□/.test(whole) || !/=/.test(whole) || last.includes(filled)) return steps;
+    if (!/□/.test(whole) || !/=/.test(whole) || last.includes(plain(filled))) return steps;
     return [...steps, say(t.filled(filled), line(filled))];
   }
 }

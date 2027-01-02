@@ -105,6 +105,8 @@ export function howToCompare(s: Setting): HowTo | null {
   if (own.length !== 2) return null;
   const c = placeWords(words2(s).compare, s.grade);
   const big = Math.max(...own);
+  // Every digit needs the name of its place.
+  if (digits(big) > placeNames(s).length) return null;
   const picked = pickPair(s, own);
   if (!picked) return null;
   const { lo, hi } = picked;

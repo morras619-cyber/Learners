@@ -2,7 +2,7 @@
 import { formatNumber as f, randomInt } from "../numbers";
 import type { DoStep } from "./act";
 import { box, count, drawn, path, poly, text, upToLit, type Part, type P } from "./draw";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { words5 } from "./kit-5";
 
@@ -14,7 +14,10 @@ export function howToPowers(s: Setting): HowTo | null {
   if (!cube && !/²|√/.test(p)) return null;
   const given = Number(/\d+/.exec(p)?.[0]);
   const mine = root ? Math.round(cube ? Math.cbrt(given) : Math.sqrt(given)) : given;
-  const n = search(() => {
+  const ownN = () =>
+    mine >= (root ? 3 : 2) && (!root || mine ** (cube ? 3 : 2) === given) ? mine : null;
+  const begin = (x: number) => (s.exact ? Math.max(1, x - 3) : triesFrom(mine, x, cube ? 3 : 2));
+  const n = ownOr(s, ownN, () => {
     const x = cube ? randomInt(rng, root ? 3 : 4, root ? 6 : 5) : randomInt(rng, 4, 8);
     // Numbers are tried one by one: never the child's own number on the way (triesFrom).
     if (x === mine || (root && x - triesFrom(mine, x, cube ? 3 : 2) < 1)) return null;
@@ -23,8 +26,8 @@ export function howToPowers(s: Setting): HowTo | null {
     return x;
   });
   if (!n) return null;
-  if (cube) return root ? cubeRoot(s, n, triesFrom(mine, n, cube ? 3 : 2)) : cubed(s, n);
-  return root ? squareRoot(s, n, triesFrom(mine, n, cube ? 3 : 2)) : squared(s, n);
+  if (cube) return root ? cubeRoot(s, n, begin(n)) : cubed(s, n);
+  return root ? squareRoot(s, n, begin(n)) : squared(s, n);
 }
 
 /**
@@ -234,8 +237,9 @@ function cubed(s: Setting, n: number): HowTo {
     ]),
     { taps: upTo(1, n - 1).map((k): P => [160, at(k) - 20]) },
   );
-  const tens = Math.floor((n * n) / 10) * 10;
-  const ones = n * n - tens;
+  // 10 × 10 is 100: that is not cut in tens and units.
+  const ones = (n * n) % 10;
+  const tens = ones ? n * n - ones : 0;
   const lines = [
     `${N} × ${N} = ${NN}`,
     ...(tens

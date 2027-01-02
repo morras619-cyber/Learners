@@ -8,7 +8,7 @@
  */
 import { randomInt } from "../numbers";
 import { W, box, drawn, path, poly, text, type Ink, type P, type Part } from "./draw";
-import { f, numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { f, numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words10 } from "./kit-10";
@@ -93,7 +93,11 @@ export function howToVolume(s: Setting): HowTo | null {
   // Counting cubes, or three measurements in centimetres.
   const cubes = s.own.prompt === mq.volumeCubes;
   const own = cubes ? [] : numbersIn(s.own.prompt.replace(/cm³.*/, "")).slice(0, 3);
-  const size = search((): Size | null => {
+  const ownSize = () => {
+    const box = s.own.visual?.kind === "cuboid" ? s.own.visual : null;
+    return box && { l: box.l, w: box.w, h: box.h };
+  };
+  const size = ownOr(s, ownSize, (): Size | null => {
     const l = randomInt(s.rng, cubes ? 2 : 4, cubes ? 5 : 8);
     const w = randomInt(s.rng, 2, 4);
     const h = randomInt(s.rng, 2, cubes ? 4 : 5);
@@ -111,6 +115,8 @@ export function howToVolume(s: Setting): HowTo | null {
   );
 
   const at = boxAt(size, cubes ? W / 2 : W / 2 - 22, 168, 230, 146);
+  // Cubes that are too small to count.
+  if (at.s < 8) return null;
   const labels = cubes ? [] : at.labels();
   const go = stepOn(
     drawn(
@@ -191,25 +197,28 @@ export function howToVolume(s: Setting): HowTo | null {
       ),
       show(w10.yoursLayers),
     ],
-    another: [
-      cut(w10.slices, 0),
-      cut(w10.hidden, 1, {
-        ...askEither(w10.askSee, [w10.yes, w10.no], 1, w10.lookBehind),
-        before: cut("", 0).draw,
-      }),
-      cut(w10.flat(f(w), `${times(h, l)} = ${f(slice)}`), w + 1, { tap: w10.tapSlice }),
-      under(
-        cut(w10.same(sliced), w + 1, {
-          ...ask(s.rng, w10.askSum, times(w, slice), [
-            [plus([w, slice]), w10.slicesAdded(f(slice))],
-            [times(w - 1, slice), w10.countSlices],
-          ]),
-          before: cut("", w + 1).draw,
-        }),
-        sliced,
-      ),
-      show(w10.yoursSlices),
-    ],
+    another:
+      w > 6
+        ? []
+        : [
+            cut(w10.slices, 0),
+            cut(w10.hidden, 1, {
+              ...askEither(w10.askSee, [w10.yes, w10.no], 1, w10.lookBehind),
+              before: cut("", 0).draw,
+            }),
+            cut(w10.flat(f(w), `${times(h, l)} = ${f(slice)}`), w + 1, { tap: w10.tapSlice }),
+            under(
+              cut(w10.same(sliced), w + 1, {
+                ...ask(s.rng, w10.askSum, times(w, slice), [
+                  [plus([w, slice]), w10.slicesAdded(f(slice))],
+                  [times(w - 1, slice), w10.countSlices],
+                ]),
+                before: cut("", w + 1).draw,
+              }),
+              sliced,
+            ),
+            show(w10.yoursSlices),
+          ],
   };
 }
 
@@ -232,7 +241,8 @@ export function howToSurface(s: Setting): HowTo | null {
   const own = numbersIn(s.own.prompt.replace(/cm².*/, "")).slice(0, 3);
   // A cube has six equal faces: then the example is a cube too.
   const cube = new Set(own).size === 1;
-  const size = search((): Size | null => {
+  const ownSize = () => (own.length === 3 ? { l: own[0], w: own[1], h: own[2] } : null);
+  const size = ownOr(s, ownSize, (): Size | null => {
     const l = randomInt(s.rng, 2, 9);
     const w = cube ? l : randomInt(s.rng, 2, 5);
     const h = cube ? l : randomInt(s.rng, 2, 6);

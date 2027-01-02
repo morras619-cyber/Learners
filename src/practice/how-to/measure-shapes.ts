@@ -23,7 +23,7 @@ import {
   type Part,
   type P,
 } from "./draw";
-import { numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, show } from "./kit-3";
 import { words5 } from "./kit-5";
 

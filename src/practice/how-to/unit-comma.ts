@@ -4,6 +4,7 @@
  * First way: fill whole boxes and then tenths of the last one, so that the comma means something.
  * Second way: divide, digits moving in a place value table. AI-written, AI-checked only.
  */
+import { ownSolutionFor } from "@/i18n/own-solution";
 import { shortDecimal } from "../maths/kit";
 import { formatNumber as f, randomInt } from "../numbers";
 import { box, drawn, open, text, upToLit, type Part } from "./draw";
@@ -37,6 +38,8 @@ export function howToUnitComma(s: Setting): HowTo | null {
   const mine = Number(own[1].replace(/ /g, ""));
   const ownSize = () =>
     mine > per && mine % per > 0 && mine % (long ? tenth / 10 : tenth) === 0 ? mine : null;
+  // The table has names up to the thousands.
+  if (s.exact && !words4(s).decimals.heads[String(mine).length + 3]) return null;
   const n = ownOr(s, ownSize, () => {
     const x =
       randomInt(s.rng, 1, 3) * per +
@@ -45,6 +48,7 @@ export function howToUnitComma(s: Setting): HowTo | null {
     return x === mine ? null : x;
   });
   if (!n) return null;
+  const own1 = ownSolutionFor(s.m).lesson;
   const whole = Math.floor(n / per);
   const rest = n % per;
   const full = Math.floor(rest / tenth);
@@ -143,7 +147,12 @@ export function howToUnitComma(s: Setting): HowTo | null {
       whole > 3
         ? []
         : [
-            on(w.start(big, units(per)), 0),
+            on(
+              s.exact
+                ? `${own1.rewrite(units(n), big)} ${w.start(big, units(per))}`
+                : w.start(big, units(per)),
+              0,
+            ),
             on(w.whole(f(whole), big, units(whole * per), units(rest)), whole, { tap: w.tapFill }),
             on(
               none
@@ -179,7 +188,7 @@ export function howToUnitComma(s: Setting): HowTo | null {
     another: [
       move(w.table(units(per), big, f(per)), 0),
       // Why to the right: a bigger unit, so fewer of them.
-      move(w.worthLess, 0, {
+      move(s.exact ? `${w.fewerTip} ${w.worthLess.replace(/^\p{L}+\. /u, "")}` : w.worthLess, 0, {
         ...askEither(w.askMore(big), [w.more, w.fewer], 1, w.fewerTip),
       }),
       move(w.moved(f(per), w.places(places)), places, { tap: w.tapMove }),

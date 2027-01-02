@@ -7,7 +7,7 @@ import { formatNumber as f, pick, randomInt } from "../numbers";
 import { decimal, shortDecimal } from "../maths/kit";
 import type { DoStep } from "./act";
 import { arrow, drawn, open, text, upToLit, type Drawn, type Part, type P } from "./draw";
-import { search, upTo, type HowTo, type Setting } from "./kit";
+import { search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { howToDivide } from "./divide";
 import { howToMultiply } from "./multiply";
 import { ask, askEither, box, disc, show } from "./kit-3";

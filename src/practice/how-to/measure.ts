@@ -7,7 +7,7 @@
 import type { MeasureKind } from "@/i18n/how-to-2-en";
 import { pick, randomInt } from "../numbers";
 import { type Scene, type Step } from "../tutor";
-import { biggest, f, jumps, line, lines, numbersIn, say, search, tok, upTo } from "./kit";
+import { biggest, f, jumps, line, lines, numbersIn, say, search, tok, upTo, ownOr } from "./kit";
 import type { HowTo, Setting } from "./kit";
 import {
   bar,

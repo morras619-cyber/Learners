@@ -10,6 +10,8 @@ import type { HowTo, Setting } from "./kit";
 
 /** Whole number and pieces of one size: 2 3/5 is { w: 2, n: 3 } in fifths. */
 export type Mixed = { w: number; n: number; d: number };
+/** The parts with a word of their own: thirds, but no sevenths. */
+export const HAS_WORD = [2, 3, 4, 5, 6, 8, 10];
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 export const mix = ({ w, n, d }: Mixed) =>
   [w > 0 ? f(w) : "", n > 0 ? `${n}/${d}` : ""].filter(Boolean).join("\u00a0");
@@ -32,12 +34,12 @@ function wholesRuler(from: number, to: number, d: number, stops: Mixed[]): Scene
   };
 }
 
-/** The child's own two numbers with their answer, when nothing is left to simplify. */
+/** The child's own two numbers with their answer, not simplified. */
 function ownMixed([a, b]: [Mixed, Mixed], add: boolean, over: boolean) {
   const d = a.d;
   const n = (add ? a.n + b.n : a.n - b.n) + (over ? (add ? -d : d) : 0);
   const w = (add ? a.w + b.w : a.w - b.w) + (over ? (add ? 1 : -1) : 0);
-  return n < 1 || n >= d || w < 0 || gcd(n, d) !== 1 ? null : { a, b, answer: { w, n, d } };
+  return n < 1 || n >= d || w < 0 || !HAS_WORD.includes(d) ? null : { a, b, answer: { w, n, d } };
 }
 
 /** Mixed numbers where nothing is opened or swapped: 4 2/5 − 1 1/5. Wholes and pieces apart. */

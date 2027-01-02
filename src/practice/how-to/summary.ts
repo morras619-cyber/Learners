@@ -9,7 +9,7 @@
 import { randomInt, shuffle } from "../numbers";
 import type { DoStep } from "./act";
 import { W, box, disc, drawn, open, path, ringBox, text, type P, type Part } from "./draw";
-import { f, list, numbersIn, search, upTo, type HowTo, type Setting } from "./kit";
+import { f, list, numbersIn, search, upTo, type HowTo, type Setting, ownOr } from "./kit";
 import { ask, askEither, show } from "./kit-3";
 import { stepOn } from "./kit-6";
 import { words10 } from "./kit-10";

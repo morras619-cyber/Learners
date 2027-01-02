@@ -64,8 +64,8 @@ export function howToMixedUnlike(s: Setting, own: [Mixed, Mixed], add: boolean):
     const [x, y] = [(p.n * d) / p.d, (q.n * d) / q.d];
     const n = (add ? x + y : x - y) + (crosses ? (add ? -d : d) : 0);
     const w = p.w + (add ? q.w : -q.w) + (crosses ? (add ? 1 : -1) : 0);
-    // Nothing left to simplify, and pieces that have a name.
-    if (n <= 0 || n >= d || w < 0 || gcd(n, d) > 1 || !words6(s).unlike.piece[d]) return null;
+    // Pieces that have a name.
+    if (n <= 0 || n >= d || w < 0 || !words6(s).unlike.piece[d]) return null;
     return { a: p, b: q, d, x, y, crosses, out: { w, n, d } };
   };
   const drawnSum = (): Sum | null => {
