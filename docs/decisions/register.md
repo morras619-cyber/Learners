@@ -2002,3 +2002,10 @@ they are next relied on.
 - **On verification, for every confirmed defect:** correct the underlying problem; identify similar defects elsewhere; add regression tests; verify both correct-answer acceptance and incorrect-answer rejection; preserve question-bank coverage and curriculum alignment; document all changes that affect marking or evidence.
 - **On execution:** independently on the separate branch, without interrupting the Parent Dashboard, Interactive Diagnostic Teaching or other work, and not "an unnecessarily large new programme". One consolidated candidate for ChatGPT's independent review and the founder's approval, with: total content reviewed, confirmed defects by grade and subject, corrections implemented, marking changes and their impact, regression test results, remaining uncertainties and teacher-validation requirements.
 - **Standard:** "Wraggies must never knowingly teach incorrect information or penalise a child for demonstrating correct understanding."
+
+### FD-0143 · Parents swipe through a test's answers; a more premium look (#190)
+
+- **Date:** 2 January 2027.
+- **Status:** Instruction. Being built; the founder sees pictures and approves before anything is deployed.
+- **Founder:** "With the parent's dashboard, at the question and answer marks (showing the correct and incorrect answers) I would much rather prefer if the parent can swipe the answers to the right, instead of making them scroll down the wholetime. Their interface could look more professional and premium"
+- **What follows:** one question per card, swiped sideways; buttons and the tick and cross numbers do the same for a mouse, a keyboard and a screen reader. Marks, evidence and data do not change.
