@@ -18,11 +18,14 @@ export function Words({
   pick,
   className,
   heading = false,
+  second = "opacity-70",
 }: {
   lang: ErrorLanguage;
   pick: (w: (typeof errorWords)["en"]) => string;
   className: string;
   heading?: boolean;
+  /** How the Afrikaans line under the English one looks. */
+  second?: string;
 }) {
   const Tag = heading ? "h1" : "p";
   if (lang !== "both") {
@@ -35,7 +38,7 @@ export function Words({
   return (
     <Tag className={`flex flex-col gap-1 ${className}`}>
       <span lang="en-ZA">{pick(errorWords.en)}</span>
-      <span lang="af-ZA" className="opacity-70">
+      <span lang="af-ZA" className={second}>
         {pick(errorWords.af)}
       </span>
     </Tag>

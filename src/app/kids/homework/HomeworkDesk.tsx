@@ -232,7 +232,7 @@ export function HomeworkDesk({
   const signChoice = (label: string, signs: string[]) => (
     <div role="group" aria-label={label} className="flex flex-col gap-2">
       <p className="text-base font-bold">{label}</p>
-      <div className="grid grid-cols-4 gap-2">
+      <div className={sk.keys}>
         {signs.map((s) => (
           <button
             key={s}
@@ -317,13 +317,13 @@ export function HomeworkDesk({
               }}
             />
           </label>
-          <div role="group" aria-label={h.extraKeys} className="grid grid-cols-4 gap-2">
+          <div role="group" aria-label={h.extraKeys} className={sk.keys}>
             {signs.first.map(signKey)}
           </div>
           {signs.more.length > 0 && (
             <details className={sk.more}>
               <summary>{w.moreSigns}</summary>
-              <div role="group" aria-label={w.moreSigns} className="grid grid-cols-4 gap-2 pb-2">
+              <div role="group" aria-label={w.moreSigns} className={`${sk.keys} pb-2`}>
                 {signs.more.map(signKey)}
               </div>
             </details>

@@ -47,13 +47,11 @@ export function FormButtons({
       <h2 id={id} className={sk.heading}>
         {k.pickTitle}
       </h2>
-      <div className={`grid gap-3 ${shown.length > 1 ? "grid-cols-2" : ""}`}>
-        {shown.map(button)}
-      </div>
+      <div className={shown.length > 1 ? sk.pairs : "grid"}>{shown.map(button)}</div>
       {rest.length > 0 && (
         <details className={sk.more}>
           <summary>{moreKinds}</summary>
-          <div className="grid grid-cols-2 gap-3 pb-2">{rest.map(button)}</div>
+          <div className={`${sk.pairs} pb-2`}>{rest.map(button)}</div>
         </details>
       )}
     </section>

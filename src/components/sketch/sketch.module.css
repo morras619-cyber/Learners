@@ -210,10 +210,21 @@
   pointer-events: none;
 }
 
+/* On a phone it stands between Back and the short word, smaller when those need the room. */
+@media (max-width: 499px) {
+  .topLogo {
+    position: static;
+    flex: 0 99 auto;
+    min-width: 0;
+    margin-inline: auto;
+    object-fit: contain;
+    translate: none;
+  }
+}
+
 /*
  * The head of a page: its name on the mint and the child's own buddy beside it. The buddy's
- * picture is cut straight at the bottom, so it stands behind the taped card that follows; where
- * something else follows, it stands on a white edge of its own.
+ * picture is cut straight at the bottom, so it stands behind the white card that follows.
  */
 .head {
   --buddy: 108px;
@@ -369,6 +380,11 @@
 
 .oops section {
   width: 100%;
+}
+
+/* Afrikaans under English: the same strength, never a faded second. */
+.secondLanguage {
+  color: var(--ink-soft);
 }
 
 .oops .free {
@@ -1363,8 +1379,22 @@
   display: grid;
   width: 100%;
   max-width: 560px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(50% - 6px, min(7em, 100%)), 1fr));
   gap: 12px;
+}
+
+/* Kinds of question: two beside each other, and with big text one under the other. */
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(50% - 6px, min(7em, 100%)), 1fr));
+  gap: 12px;
+}
+
+/* Four keys in a row; a key with a word on it may take a little more room than a sign. */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(min-content, 1fr));
+  gap: 8px;
 }
 
 /* One day of the week on a white card; its events are parts of that card. */

@@ -1,6 +1,6 @@
 /*
  * Only where the page carries the Soft Mint mark (src/app/kids/layout.tsx); else this does nothing.
- * The colours are those of src/components/sketch/sketch.module.css (KidsWaiting.test.ts compares).
+ * The colours are those of src/components/sketch/sketch.module.css (soft-mint.test.ts there compares).
  */
 :global(body:has([data-learner-look="soft-mint"])) .waiting {
   min-height: 100dvh;

@@ -216,7 +216,58 @@ test.describe("switch on", () => {
     await expect(lost.getByRole("heading")).toHaveText("We can't find that page");
     await expect(lost.getByTestId("mascot")).toHaveCount(0);
     await page.waitForLoadState("networkidle");
+    // An address that no page answers at all: the same page, in the child's own language.
+    const answer = await page.goto("/kids/nope/nope/x");
+    expect(answer!.status()).toBe(404);
+    await expect(lost.getByRole("heading")).toHaveText("We can't find that page");
+    await expect(lost.getByRole("link", { name: "Go home" })).toHaveAttribute("href", "/kids/home");
+    await page.waitForLoadState("networkidle");
     expect(lions).toEqual([]);
+  });
+
+  test("with text twice as large, the top line and the buttons keep their words apart", async ({
+    page,
+  }) => {
+    await childAtHome(page, "ihometop", "7", true);
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/kids/subjects/MATH");
+    const back = page.getByRole("link", { name: /Terug/ }).filter({ visible: true });
+    await expect(back).toBeVisible();
+    await doubleText(page);
+    if (process.env.DEVICE_SHOTS)
+      await page.screenshot({ path: `${process.env.DEVICE_SHOTS}/x2-top.png` });
+    const edges = await back.evaluate((el) =>
+      [...el.parentElement!.children].map((x) => {
+        const { left, right } = x.getBoundingClientRect();
+        return { left, right };
+      }),
+    );
+    expect(edges).toHaveLength(3);
+    for (const [i, e] of edges.entries()) {
+      expect(e.right).toBeGreaterThan(e.left);
+      if (i) expect(e.left).toBeGreaterThanOrEqual(edges[i - 1].right);
+    }
+    expect(edges[2].right).toBeLessThanOrEqual(320);
+
+    for (const path of ["/kids/calendar", "/kids/homework"]) {
+      await page.goto(path);
+      await expect(page.locator("main h1").filter({ visible: true })).toBeVisible();
+      await page.evaluate(() => {
+        for (const fold of document.querySelectorAll("main details")) fold.setAttribute("open", "");
+      });
+      await doubleText(page);
+      if (process.env.DEVICE_SHOTS)
+        await page.screenshot({
+          path: `${process.env.DEVICE_SHOTS}/x2${path.replace(/\W+/g, "-")}.png`,
+          fullPage: true,
+        });
+      const wide = await page.evaluate(() =>
+        [...document.querySelectorAll<HTMLElement>("main nav a, main button")]
+          .filter((el) => el.checkVisibility() && el.scrollWidth > el.clientWidth + 1)
+          .map((el) => el.innerText),
+      );
+      expect(wide, path).toEqual([]);
+    }
   });
 
   test("the buddy at the top of a page stands on a real card, and no card is empty", async ({
@@ -1358,6 +1409,16 @@ test.describe("switch off (default server)", () => {
       await expect(home.getByText(name).first()).toBeVisible();
     await expect(page.getByText("Your XP")).toBeVisible();
     await expect(page.locator("[data-learner-look]")).toHaveCount(0);
+    // An address that no page answers: the same page as anywhere else, as before.
+    const answer = await page.goto("/kids/nope/nope/x");
+    expect(answer!.status()).toBe(404);
+    const words = await page.locator("main").filter({ visible: true }).innerText();
+    await expect(page.locator("[data-learner-look]")).toHaveCount(0);
+    await page.goto("/nope/nope/x");
+    await expect(page.locator("main").filter({ visible: true })).toHaveText(words, {
+      useInnerText: true,
+    });
+    await page.goto("/kids/home");
     await expect(page.getByText("Learn & Practise")).toHaveCount(0);
     await expect(home.getByRole("link", { name: "Something else: see all choices" })).toHaveCount(
       0,

@@ -39,8 +39,14 @@ export function SketchErrorScreen({
             />
           )}
           <section className={sk.taped}>
-            <Words heading lang={lang} pick={title} className={sk.tapedLine} />
-            <Words lang={lang} pick={text} className={sk.about} />
+            <Words
+              heading
+              lang={lang}
+              pick={title}
+              className={sk.tapedLine}
+              second={sk.secondLanguage}
+            />
+            <Words lang={lang} pick={text} className={sk.about} second={sk.secondLanguage} />
             <div className={sk.choices}>
               <Link href="/kids/home" className={sk.go}>
                 {label(lang, (w) => w.goHome)}

@@ -93,6 +93,13 @@ describe("children's pages", () => {
     );
     expect(unknown).not.toContain("/mascots/");
     expect(known + unknown).not.toContain("lion");
+    // Afrikaans under English is as strong as English here; the old screen keeps its softer line.
+    expect(unknown).toContain('lang="af-ZA"');
+    expect(unknown).not.toContain("opacity");
+    const old = renderToStaticMarkup(
+      createElement(KidsErrorScreen, { kind: "error", lang: "both" }),
+    );
+    expect(old.match(/<span lang="af-ZA" class="opacity-70">/g)).toHaveLength(2);
     for (const words of ["Go home / Gaan huis toe", "Try again / Probeer weer", "123"])
       expect(unknown).toContain(words);
     expect(unknown).toContain('href="/kids/home"');
