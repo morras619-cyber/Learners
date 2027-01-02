@@ -2,12 +2,11 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const { transformSync } = require("esbuild");
+const { compile } = require("./fixtures/renderNative.cjs");
 
 // The look of the question pages, loaded without a phone: only the styles matter here.
 function load() {
-  const file = path.join(__dirname, "..", "mintLook.js");
-  const code = transformSync(fs.readFileSync(file, "utf8"), { format: "cjs", loader: "jsx" }).code;
+  const code = compile(path.join(__dirname, "..", "mintLook.js"));
   let look = false;
   const tables = []; // in the order of the file: every page, the practice page, the topic pages
   const known = {

@@ -210,4 +210,4 @@ async function render(element, { caught } = {}) {
     },
   };
 }
-module.exports = { React, loadScreen, render, opened, stored, phone, window, flatten: native.StyleSheet.flatten };
+module.exports = { React, compile, loadScreen, render, opened, stored, phone, window, flatten: native.StyleSheet.flatten };
