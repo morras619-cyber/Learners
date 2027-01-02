@@ -68,6 +68,12 @@ const LONG_WORDS = "[overflow-wrap:anywhere]";
 /** Only in the two narrow columns of a match: a hyphen, and only in a long word. */
 const NARROW_WORDS = `${LONG_WORDS} hyphens-auto [hyphenate-limit-chars:10_4_4]`;
 
+/**
+ * Two pictures in a row with large text: the picture goes under its tick box. Counted in text
+ * sizes (rem), so at the usual size nothing moves, not even on a phone of 320px.
+ */
+const BIG_TEXT = "@max-[17.5rem]:flex-wrap @max-[17.5rem]:justify-center";
+
 const NOTE = "text-center text-lg font-semibold";
 
 export function TapAnswer({ tap, pending, onSend, t, ruledOut, triedLabel }: Props) {
@@ -164,32 +170,34 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
       }}
     >
       <p className={`${NOTE} ${part.soft}`}>{t.tapAll}</p>
-      <div
-        className={`grid w-full gap-3 ${two ? "grid-cols-2" : "grid-cols-1"}`}
-        data-testid="choices"
-      >
-        {tap.options.map((o) => {
-          const on = picked.includes(o.key);
-          return (
-            <button
-              key={o.key}
-              type="button"
-              aria-pressed={on}
-              onClick={() => toggle(o.key)}
-              className={`${TAP} ${part.tap} flex items-center gap-3 ${two ? "px-2 text-lg" : "px-4 text-left text-xl"} ${words} ${
-                on ? part.tapChosen : part.tapIdle
-              }`}
-            >
-              <span
-                aria-hidden
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${part.tick(on)}`}
+      <div className="@container w-full">
+        <div
+          className={`grid w-full gap-3 ${two ? "grid-cols-2" : "grid-cols-1"}`}
+          data-testid="choices"
+        >
+          {tap.options.map((o) => {
+            const on = picked.includes(o.key);
+            return (
+              <button
+                key={o.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => toggle(o.key)}
+                className={`${TAP} ${part.tap} flex items-center gap-3 ${two ? `px-2 text-lg ${BIG_TEXT}` : "px-4 text-left text-xl"} ${words} ${
+                  on ? part.tapChosen : part.tapIdle
+                }`}
               >
-                {on && <Check className="h-5 w-5" />}
-              </span>
-              <Face o={o} showWords={tap.showWords} />
-            </button>
-          );
-        })}
+                <span
+                  aria-hidden
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${part.tick(on)}`}
+                >
+                  {on && <Check className="h-5 w-5" />}
+                </span>
+                <Face o={o} showWords={tap.showWords} />
+              </button>
+            );
+          })}
+        </div>
       </div>
       <CheckButton disabled={pending || picked.length === 0} label={t.checkAnswer} />
     </form>

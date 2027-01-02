@@ -5,6 +5,7 @@ import { usePracticeLook } from "@/components/kids/practice-look";
 import { ReadToMe } from "@/components/kids/ReadToMe";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { AnswerWait, useSend } from "@/components/kids/AnswerWait";
 import { ChoiceText } from "@/components/kids/ChoiceText";
 import { calmChoices, choiceColumns } from "@/components/kids/choice-columns";
@@ -270,8 +271,11 @@ export function QuestionCard(props: Props) {
   // The worked example covers the screen; closed, the child is back where it was opened.
   const openedFrom = useRef<Element | null>(null);
   function closeLesson() {
-    setLesson(null);
-    setWordLesson(null);
+    // At once: behind an open window nothing can take the focus (window-focus.ts).
+    flushSync(() => {
+      setLesson(null);
+      setWordLesson(null);
+    });
     // After a word lesson too: its closing line is the one tip that stays. A lesson about the
     // child's own clue leaves the clue itself: a tip may only point at what is on the screen.
     if (look && wordLesson && !feedback && !done)
@@ -284,6 +288,7 @@ export function QuestionCard(props: Props) {
     // The box with the button goes away after the lesson: then the question itself gets the focus.
     const back = from instanceof HTMLButtonElement && !helpAgain.current?.contains(from);
     if (look) (back ? from : start.current)?.focus();
+    else if (from instanceof HTMLButtonElement) from.focus({ preventScroll: true });
   }
 
   /** "Show me how": the tutor works through a similar example (not this question). */

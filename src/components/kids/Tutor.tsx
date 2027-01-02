@@ -24,6 +24,7 @@ import { ArrowRight, BulbIcon, Close } from "./icons";
 import { usePracticeLook } from "./practice-look";
 import { ReadToMe } from "./ReadToMe";
 import { FractionText } from "./ui";
+import { useWindowFocus } from "./window-focus";
 
 /** Colours for the place value parts, the same on every picture. */
 const TONE_TEXT: Record<Tone, string> = {
@@ -401,6 +402,8 @@ export function Tutor({
   const [i, setI] = useState(0);
   const [round, setRound] = useState(0); // restarts the animations on "Watch again"
   const nextRef = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useWindowFocus(box);
   const step = steps[i];
   const last = i === steps.length - 1;
   const headings = [...placeShortOf(m)];
@@ -422,6 +425,7 @@ export function Tutor({
       role="dialog"
       aria-modal="true"
       aria-labelledby="tutor-title"
+      ref={box}
       className={`fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-2 backdrop-blur-[2px] ${look.over}`}
     >
       <div

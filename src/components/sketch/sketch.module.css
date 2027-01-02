@@ -1500,6 +1500,11 @@
   background: linear-gradient(transparent, var(--paper) 10px);
 }
 
+/* With the keyboard: what has the focus stops above that button, never behind it. */
+form:has(> .stay) :is(summary, input) {
+  scroll-margin-bottom: 96px;
+}
+
 /* A suggested study day (LE5 section 2): dashed, never like a recorded school date. */
 .suggested {
   display: flex;

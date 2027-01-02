@@ -17,6 +17,7 @@ import { Guide } from "./Guide";
 import { usePracticeLook } from "./practice-look";
 import { ReadToMe } from "./ReadToMe";
 import { Clue, Gap, JudgeAct, WordAct } from "./WordAct";
+import { useWindowFocus } from "./window-focus";
 
 /**
  * One line on the board; [square brackets] light up a part. On a very short phone (under 600 px) the
@@ -75,6 +76,8 @@ export function WordTutor({
   /** Counts the taps, so the same reply is said again when the same card is tapped again. */
   const [taps, setTaps] = useState(0);
   const nextRef = useRef<HTMLButtonElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useWindowFocus(box);
   const tapped = (said: string, done: boolean) => {
     setReply(said);
     setTaps((n) => n + 1);
@@ -118,6 +121,7 @@ export function WordTutor({
       aria-modal="true"
       aria-labelledby="word-tutor-title"
       data-testid="word-tutor"
+      ref={box}
       className={`fixed inset-0 z-50 flex items-start justify-center overflow-y-auto backdrop-blur-[2px] sm:p-2 ${look.over}`}
     >
       <div
