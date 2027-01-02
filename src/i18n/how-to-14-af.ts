@@ -145,7 +145,7 @@ export const howTo14Af: HowTo14Messages = {
     oneShort: "Dan is vandag as die eerste dag getel.",
     tooFar: "Dit is een dag te veel.",
     dateIs: (sum, n, y) => `${sum}. Die ${n} is ${y}.`,
-    yoursDates: "Gee jou dag 'n datum. Skryf die volgende datums met hulle dae.",
+    yoursDates: "Gee jou dag 'n datum. Skryf die volgende datums en dae.",
   },
   names: {
     alt: "'n Paar plat vorms langs mekaar.",

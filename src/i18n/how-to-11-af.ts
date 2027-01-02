@@ -14,7 +14,7 @@ export const howTo11Af: HowTo11Messages = {
     wentAway: "Dit word meer. In die storie gaan daar weg.",
     startWhole: (n) => `Begin met wat eerste daar was: ${n}.`,
     askRows: "Watter som pas by die rye?",
-    countsGroups: (a, b) => `${a} tel die groepe. Tel elke groep se ${b} by.`,
+    countsGroups: (a, b) => `${a} tel die groepe. Tel elke groep se ${b}.`,
     countsPens: (a, b) => `${a} tel die penne. Tel elke pen se ${b} by.`,
     joinsOnce: (a, b) => `Plus sit ${a} en ${b} net een keer bymekaar. Ons het ${a} keer ${b}.`,
     sharedOut: "Dit word baie meer. In die storie deel ons dit uit.",

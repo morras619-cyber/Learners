@@ -176,7 +176,7 @@ const af: DoItMessages = {
     tooMany: (n, m) => `Kontroleer: ${n} = ${m}. Dit is te veel.`,
     tooFew: (n, m) => `Kontroleer: ${n} = ${m}. Dit is nog nie genoeg nie.`,
     order: () => "Kyk na die tekens. Doen × en ÷ voor + en −.",
-    bottoms: () => "Die stukke bly ewe groot. Die onderste getal bly dus dieselfde.",
+    bottoms: () => "Die stukke bly ewe groot. Die onderste getal verander nie.",
     skipped: (n) => `Sê dit stadig. Wat kom ná ${n}?`,
     same: (n) => `Albei het ${n} hier. Gaan een plek na regs.`,
     later: () => "Begin links. Soek die eerste verskil.",

@@ -284,7 +284,7 @@ export const howTo2Af: HowTo2Messages = {
     again: (k, t) => `Weer om. Tel ${k}. Nou is dit ${t}.`,
     halfMore: (t) => `Nou net halfpad om. Dit is ${t}. Stop.`,
     total: (rounds, half, length) =>
-      half && rounds ? `Die halwe draai is 'n halfuur: ${length}.` : `Elke draai is 'n uur: ${length}.`,
+      half && rounds ? `Halfpad om is 'n halfuur: ${length}.` : `Elke draai is 'n uur: ${length}.`,
     yoursRounds: "Nou jou partytjie. Tel die volle draaie.",
     line: "Teken 'n lyn met ure. Merk begin en einde.",
     startMark: "begin",
@@ -300,7 +300,7 @@ export const howTo2Af: HowTo2Messages = {
   measure: {
     twoParts: (a, b) => `Ons ken twee hoeveelhede: ${a} en ${b}.`,
     join: {
-      length: "Ons sit hulle punt aan punt. Ons tel hulle dus bymekaar.",
+      length: "Hulle lê punt aan punt. Ons tel hulle dus bymekaar.",
       mass: "Ons weeg albei saam. Ons tel hulle dus bymekaar.",
       capacity: "Ons gooi albei bymekaar. Ons tel hulle dus op.",
     },
@@ -315,7 +315,7 @@ export const howTo2Af: HowTo2Messages = {
       mass: (a) => `Dink aan 'n skaal. Begin by ${a}.`,
       capacity: (a) => `Dink aan 'n maatbeker. Begin by ${a}.`,
     },
-    bigger: (a) => `Begin by die groter een: ${a}. Die totaal bly dieselfde.`,
+    bigger: (a) => `Begin by die grootste: ${a}. Die totaal bly dieselfde.`,
     moveOn: (b, parts) => `Ons moet ${b} verder gaan.${parts ? ` Dit is ${parts}.` : ""}`,
     moveOnes: (b) => `Gaan ${b} verder, een op 'n slag.`,
     landed: (ans) => `Jy stop by ${ans}. Dit is die hele hoeveelheid.`,

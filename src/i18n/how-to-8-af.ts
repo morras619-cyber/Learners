@@ -210,7 +210,7 @@ export const howTo8Af: HowTo8Messages = {
     fullParts: (n, amount) => `Dit is ${n} vol dele: ${amount}.`,
     together: (sum, big) => `${sum}. Die getal is kleiner, want 1 ${big} is 'n groot eenheid.`,
     yours:
-      "Nou jy. Hoeveel heles? Hoeveel tiendes? En honderdstes? Is daar nie een nie? Skryf 0 op daardie plek.",
+      "Nou jy. Hoeveel heles? Hoeveel tiendes? En honderdstes? Is daar nie een nie? Daardie plek kry 'n nul.",
     altTable: (n) => `'n Plekwaardetabel met ${n}.`,
     table: (per, big, K) =>
       `'n Ander manier: ${per} maak 1 ${big}. Ons deel dus deur ${K}. Skryf die getal in die tabel.`,
