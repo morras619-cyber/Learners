@@ -44,7 +44,9 @@ export function Jumps({ pic, hit, room, high }) {
   const tall = Math.min(105, Math.max(44, gap * 0.8));
   const Y = 145;
   const letters = Math.max(...labels.map((l) => l.length));
-  const small = Math.min(26, Math.max(12, Math.min(gap * 0.42, (gap - 6) / (letters * 0.62))));
+  const small = Math.min(26, Math.max(15, Math.min(gap * 0.42, (gap - 6) / (letters * 0.62))));
+  // Long ones over short jumps stand on two levels too, rather than smaller than can be read.
+  const up = letters * small * 0.62 > gap - 2;
   const next = hit ? shown + 1 : -1;
   const below = (i) => Y + 50 + (two && i % 2 ? size + 4 : 0);
   const spanY = Y + 66 + (two ? size + 4 : 0) + (notes ? 18 : 0);
@@ -76,7 +78,7 @@ export function Jumps({ pic, hit, room, high }) {
               {i <= shown || (i === last && !hideLast) ? num(s) : i === last || i === next ? "?" : ""}
             </Label>
             {!!notes && (
-              <Label x={x(i)} y={Y + 74} size={Math.min(18, gap / 3)} weight="700" fill="#006d70">
+              <Label x={x(i)} y={Y + 74} size={Math.min(18, Math.max(14, gap / 3))} weight="700" fill="#006d70">
                 {i <= shown || i === last ? notes[i] : ""}
               </Label>
             )}
@@ -94,7 +96,7 @@ export function Jumps({ pic, hit, room, high }) {
                 strokeLinecap="round"
                 {...(ghost && { strokeDasharray: "2 10" })}
               />
-              <Label x={middle(i)} y={Y - tall - 8} size={small} fill="#c2410c">
+              <Label x={middle(i)} y={Y - tall - 8 - (up && i % 2 ? small + 3 : 0)} size={small} fill="#c2410c">
                 {label}
               </Label>
             </G>

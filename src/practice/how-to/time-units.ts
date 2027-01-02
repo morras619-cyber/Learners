@@ -31,8 +31,9 @@ export function howToTimeUnits(s: Setting): HowTo | null {
   const pair = PAIRS.find(
     ([big, small]) => s.own.prompt === mq.howManyIn(mq.timeUnit(small), f(own), mq.timeUnit(big)),
   );
-  const k = randomInt(s.rng, 2, 5);
-  if (!pair || k === own) return null;
+  const k = s.exact ? own : randomInt(s.rng, 2, 5);
+  // "How many days are in 1 week?" is a fact to know: there is nothing to work out.
+  if (!pair || (s.exact ? k < 2 || k > 12 : k === own)) return null;
   const [bigKey, smallKey, per] = pair;
   const w = words13(s).time;
   const [big, small, one] = [mq.timeUnit(bigKey), mq.timeUnit(smallKey), w.single[bigKey]];
@@ -52,7 +53,7 @@ export function howToTimeUnits(s: Setting): HowTo | null {
           box("a", x(i - 1) - wide / 2 + 3, 26, wide - 6, 44, when),
           text([x(i - 1), 48], N, 26, when),
           // The child's own answer is never in the row: that box has no total under it.
-          ...(i === own
+          ...(!s.exact && i === own
             ? []
             : [text([x(i - 1), 94], f(i * per), 22, { ...when, ink: i === k ? "lit" : "word" })]),
         ];
@@ -72,8 +73,13 @@ export function howToTimeUnits(s: Setting): HowTo | null {
     show(w.yours(small, one)),
   ];
 
-  const y = (i: number) => 4 + i * 30;
-  const under = y(k) + 14;
+  // More than 8 rows would be too small to read on a phone: then they stand in two columns.
+  const two = k > 8;
+  const half = two ? Math.ceil(k / 2) : k;
+  const y = (i: number) => 4 + (i % half) * 30;
+  const side = (i: number) => (i < half ? 0 : 170);
+  const bottom = 4 + half * 30;
+  const under = bottom + 14;
   if (per === 60) {
     const tens = stepOn(
       drawn(
@@ -82,13 +88,20 @@ export function howToTimeUnits(s: Setting): HowTo | null {
         [
           ...upTo(0, k - 1).flatMap((i) =>
             upTo(0, 5).flatMap((t): Part[] => [
-              box("a", 26 + t * 48, y(i), 44, 26),
-              text([48 + t * 48, y(i) + 13], "10", 18),
+              ...(two
+                ? [
+                    box("a", 6 + side(i) + t * 26, y(i), 24, 26),
+                    text([18 + side(i) + t * 26, y(i) + 13], "10", 16),
+                  ]
+                : [
+                    box("a", 26 + t * 48, y(i), 44, 26),
+                    text([48 + t * 48, y(i) + 13], "10", 18),
+                  ]),
             ]),
           ),
           text([170, under], total, 24, { from: 1, ink: "good" }),
         ],
-        { taps: [[170, y(k) / 2]] },
+        { taps: [[170, bottom / 2]] },
       ),
     );
     return {
@@ -116,20 +129,38 @@ export function howToTimeUnits(s: Setting): HowTo | null {
       under + 48,
       w.altSplit(K),
       [
-        ...upTo(0, k - 1).flatMap((i): Part[] => [
-          box("a", 20, y(i), left - 4, 26),
-          text([20 + left / 2, y(i) + 13], A, 18),
-          box("b", 20 + left, y(i), 100, 26),
-          text([70 + left, y(i) + 13], B, 18),
-        ]),
-        text([20 + left / 2, under], f(k * a), 22, { from: 1 }),
-        text([70 + left, under], f(k * b), 22, { from: 1 }),
+        ...upTo(0, k - 1).flatMap((i): Part[] =>
+          two
+            ? [
+                box("a", 6 + side(i), y(i), 102, 26),
+                text([57 + side(i), y(i) + 13], A, 18),
+                box("b", 110 + side(i), y(i), 50, 26),
+                text([135 + side(i), y(i) + 13], B, 18),
+              ]
+            : [
+                box("a", 20, y(i), left - 4, 26),
+                text([20 + left / 2, y(i) + 13], A, 18),
+                box("b", 20 + left, y(i), 100, 26),
+                text([70 + left, y(i) + 13], B, 18),
+              ],
+        ),
+        ...(two
+          ? [
+              box("a", 6, under - 11, 154, 24, { from: 1 }),
+              text([83, under + 1], `${K} × ${A} = ${f(k * a)}`, 17, { from: 1 }),
+              box("b", 176, under - 11, 154, 24, { from: 1 }),
+              text([253, under + 1], `${K} × ${B} = ${f(k * b)}`, 17, { from: 1 }),
+            ]
+          : [
+              text([20 + left / 2, under], f(k * a), 22, { from: 1 }),
+              text([70 + left, under], f(k * b), 22, { from: 1 }),
+            ]),
         text([170, under + 32], `${f(k * a)} + ${f(k * b)} = ${total}`, 24, {
           from: 2,
           ink: "good",
         }),
       ],
-      { taps: [[170, y(k) / 2]] },
+      { taps: [[170, bottom / 2]] },
     ),
   );
   const [first, second] = [`${K} × ${A}`, `${K} × ${B}`];

@@ -114,15 +114,19 @@ export function Plates({ pic, hit, room, high }) {
   const across = size <= 4 ? Math.min(size, 2) : size <= 6 ? 3 : size <= 8 ? 4 : 5;
   const down = Math.ceil(size / across);
   const wanted = size <= 4 ? 28 : size <= 6 ? 24 : 18;
-  const boxOf = (px) => Math.max(72, across * (px + 4) + 22);
-  const perRow = count === 4 || boxOf(wanted) > 100 ? 2 : 3;
+  // Many boxes: small ones, four next to each other, as on the website.
+  const many = count > 8 || (count > 6 && size > 4);
+  const boxOf = (px) => (many ? 68 : Math.max(72, across * (px + 4) + 22));
+  const perRow = many ? 4 : count === 4 || boxOf(wanted) > 100 ? 2 : 3;
   const rows = Math.ceil(count / perRow);
-  const px = Math.max(8, Math.min(wanted, ((high - (total ? 58 : 0)) / rows - 32 - 18) / down - 4, ((room - 16 * (perRow - 1)) / perRow - 22) / across - 4));
+  const px = many
+    ? Math.max(5, Math.floor(Math.min(56 / across, ((high - (total ? 58 : 0)) / rows - 22 - 14) / down) - 4))
+    : Math.max(8, Math.min(wanted, ((high - (total ? 58 : 0)) / rows - 32 - 18) / down - 4, ((room - 16 * (perRow - 1)) / perRow - 22) / across - 4));
   const box = boxOf(px);
   const next = !hit ? -1 : hit.ask === "plate" ? filled : said;
   return (
     <View style={{ alignItems: "center", gap: 6 }}>
-      <View style={[wrap, { columnGap: 16, maxWidth: perRow * (box + 16) }]}>
+      <View style={[wrap, { columnGap: many ? 8 : 16, maxWidth: perRow * (box + 16) }]}>
         {range(count).map((i) => (
           <View key={i} style={{ alignItems: "center" }}>
             <View>
@@ -130,7 +134,7 @@ export function Plates({ pic, hit, room, high }) {
                 style={[
                   wrap,
                   {
-                    width: box, height: Math.max(52, down * (px + 4) + 16), alignItems: "center", alignContent: "center", gap: 4,
+                    width: box, height: Math.max(many ? (hit ? 42 : 34) : 52, down * (px + 4) + (many ? 12 : 16)), alignItems: "center", alignContent: "center", gap: 4,
                     borderRadius: 16, borderWidth: 4,
                   },
                   i < filled ? { borderColor: "#bfdbfe" } : { borderColor: "#d4d4d8", borderStyle: "dashed" },
@@ -140,8 +144,8 @@ export function Plates({ pic, hit, room, high }) {
               </View>
               {hit && i === next && <Tap hit={hit} style={{ top: -4, bottom: -4, left: -4, right: -4 }} />}
             </View>
-            <View style={{ height: 30 }}>
-              {i < said && <Pop><T size={23} color={POINT}>{(i + 1) * size}</T></Pop>}
+            <View style={{ height: many ? 22 : 30 }}>
+              {i < said && <Pop><T size={many ? 16 : 23} color={POINT}>{(i + 1) * size}</T></Pop>}
             </View>
           </View>
         ))}

@@ -163,7 +163,9 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
   const middle = (i: number) => (x(i) + x(i + 1)) / 2;
   // Never so big that the words of two jumps run into each other (−100 beside −1 000).
   const widest = Math.max(...labels.map((l) => l.length));
-  const small = Math.min(26, Math.max(14, gap * 0.42), Math.max(12, (gap - 4) / (widest * 0.6)));
+  const small = Math.min(26, Math.max(14, gap * 0.42), Math.max(14, (gap - 4) / (widest * 0.6)));
+  // Long ones over short jumps stand on two levels too, rather than smaller than can be read.
+  const up = widest * small * 0.6 > gap - 2;
   const next = hit ? shown + 1 : -1;
   return (
     <div className="relative" style={lineBox}>
@@ -204,7 +206,7 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
                 x={x(i)}
                 y={Y + 74}
                 textAnchor="middle"
-                fontSize={Math.min(18, gap / 3)}
+                fontSize={Math.min(18, Math.max(14, gap / 3))}
                 fontWeight={700}
                 fill="#006d70"
               >
@@ -230,7 +232,7 @@ function Jumps({ pic, hit }: { pic: Extract<Pic, { kind: "jumps" }>; hit?: Hit }
               />
               <text
                 x={middle(i)}
-                y={Y - high - 8}
+                y={Y - high - 8 - (up && i % 2 ? small + 3 : 0)}
                 textAnchor="middle"
                 fontSize={small}
                 fontWeight={800}
@@ -615,15 +617,18 @@ function Grouping({ pic, hit }: { pic: Extract<Pic, { kind: "grouping" }>; hit?:
 function Plates({ pic, hit }: { pic: Extract<Pic, { kind: "plates" }>; hit?: Hit }) {
   const { count, size, filled, said = 0, total } = pic;
   const across = size <= 4 ? Math.min(size, 2) : size <= 6 ? 3 : size <= 8 ? 4 : 5;
-  const px = size <= 4 ? 28 : size <= 6 ? 24 : 18;
-  const box = Math.max(76, across * (px + 4) + 22);
-  const perRow = count === 4 || box > 100 ? 2 : 3;
+  // Many boxes: small ones, four next to each other, so that they fit on a small phone.
+  const many = count > 8 || (count > 6 && size > 4);
+  const wanted = size <= 4 ? 28 : size <= 6 ? 24 : 18;
+  const px = many ? Math.min(wanted, Math.floor(56 / across) - 4) : wanted;
+  const box = many ? 68 : Math.max(76, across * (px + 4) + 22);
+  const perRow = many ? 4 : count === 4 || box > 100 ? 2 : 3;
   const next = hit?.ask === "plate" ? filled : hit ? said : -1;
   const high = Math.ceil(size / across) * (px + 4) + 16;
   return (
     <div className="flex w-full flex-col items-center gap-2">
       <div
-        className="flex flex-wrap justify-center gap-x-4 gap-y-1"
+        className={`flex flex-wrap justify-center gap-y-1 ${many ? "gap-x-2" : "gap-x-4"}`}
         style={{ maxWidth: perRow * (box + 16) }}
       >
         {times(count, (i) => (
@@ -634,18 +639,21 @@ function Plates({ pic, hit }: { pic: Extract<Pic, { kind: "plates" }>; hit?: Hit
                 className={`flex flex-wrap content-center items-center justify-center gap-1 rounded-2xl border-4 ${
                   i < filled ? "border-blue-200" : "border-dashed border-zinc-300"
                 }`}
-                style={{ width: box, height: Math.max(60, high) }}
+                style={{ width: box, height: Math.max(many ? 48 : 60, high) }}
               >
                 {i < filled &&
                   times(size, (k) => (
-                    <span key={k} className="tutor-pop leading-none">
+                    <span key={k} className="tutor-pop flex leading-none">
                       <Dot px={px} />
                     </span>
                   ))}
               </span>
               {hit && i === next && <Tap hit={hit} className="-inset-1" />}
             </div>
-            <b aria-hidden className="h-8 text-2xl text-[#c2410c]">
+            <b
+              aria-hidden
+              className={`text-[#c2410c] ${many ? "h-6 text-lg leading-6" : "h-8 text-2xl"}`}
+            >
               {i < said && <span className="tutor-pop inline-block">{(i + 1) * size}</span>}
             </b>
           </div>
@@ -670,7 +678,7 @@ function Rows({ pic, last, hit }: { pic: Extract<Pic, { kind: "dots" }>; last: P
   const [long, high] = pic.first
     ? [Math.max(rows, pic.cols), Math.max(rows, pic.cols)]
     : [pic.cols, rows];
-  const px = Math.floor(Math.min(30, 280 / long - 6, (pic.first ? 245 : 270) / high - 8));
+  const px = Math.floor(Math.min(30, 280 / long - 6, (pic.first ? 245 : rows > 6 ? 200 : 270) / high - 8));
   const split = hit?.ask === "split" || hit?.ask === "turn";
   const { mark } = pic;
   return (

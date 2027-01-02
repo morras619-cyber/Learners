@@ -31,7 +31,7 @@ try {
   // use the real environment
 }
 
-export type Round = { sessionId: string; kind: string };
+export type Round = { sessionId: string; kind: string; answer: string };
 
 const answersOf = (v: Variant) =>
   v.choices ?? [...(v.tap?.options ?? []), ...(v.tap?.targets ?? [])].map((o) => o.text);
@@ -148,7 +148,7 @@ async function main() {
         where: { id: s.id },
         data: { plan: JSON.parse(JSON.stringify(plan)) },
       });
-      rounds.push({ sessionId: s.id, kind });
+      rounds.push({ sessionId: s.id, kind, answer: v.answer });
     }
     console.log(JSON.stringify(rounds));
   } finally {

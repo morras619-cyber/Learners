@@ -7,8 +7,8 @@
  * "flard cards" (Foundation Phase Mathematics, Numbers 1.5).
  */
 import { randomInt, shuffle } from "../numbers";
-import { W, box, count, disc, drawn, text, type P, type Part } from "./draw";
-import { f, numbersIn, placeNames, search, upTo, type HowTo, type Setting } from "./kit";
+import { W, box, count, drawn, text, type P, type Part } from "./draw";
+import { f, numbersIn, placeNames, ownOr, upTo, type HowTo, type Setting } from "./kit";
 import { ask, show } from "./kit-3";
 import { digits, stepOn } from "./kit-6";
 import { words7 } from "./kit-7";
@@ -20,7 +20,14 @@ export function howToPlaceValue(s: Setting): HowTo | null {
   const place = String(worth).length - 1;
   const size = String(own).length;
   if (!worth || size < 2 || size > 4) return null;
-  const n = search(() => {
+  /** The child's own number; "the 4 in 44" could be either of them. */
+  const ownNumber = () => {
+    const d = Math.floor(own / 10 ** place) % 10;
+    return d * 10 ** place === worth && digits(own).filter((x) => x === d).length === 1
+      ? own
+      : null;
+  };
+  const n = ownOr(s, ownNumber, () => {
     // Every digit once, no zeros; few enough to count.
     const all = shuffle(s.rng, upTo(1, 9)).slice(0, size);
     all[place] = randomInt(s.rng, 2, 5);
@@ -44,7 +51,7 @@ export function howToPlaceValue(s: Setting): HowTo | null {
   /** Where the k-th thing of a place lies. */
   const at = (p: number, k: number): P => {
     const [across, dx, dy] = big
-      ? [3, 26, 26]
+      ? [2, 37, 22]
       : p === 1
         ? [9, 11, 0]
         : p === 0
@@ -53,15 +60,15 @@ export function howToPlaceValue(s: Setting): HowTo | null {
     const inRow = Math.min(across, all[p]);
     return [
       middle(p) + ((k % across) - (inRow - 1) / 2) * dx,
-      (big ? 48 : p === 1 ? 74 : p === 0 ? 46 : 52) + Math.floor(k / across) * dy,
+      (big ? 39 : p === 1 ? 74 : p === 0 ? 46 : 52) + Math.floor(k / across) * dy,
     ];
   };
   const thing = (p: number, k: number): Part[] => {
     const [x, y] = at(p, k);
     if (big)
       return [
-        disc(p % 2 ? "b" : "a", [x, y], 12),
-        text([x, y], f(10 ** p).replace(/\D/g, ""), p > 2 ? 9 : 11),
+        box(p % 2 ? "b" : "a", x - 17.5, y - 10, 35, 20),
+        text([x, y], f(10 ** p).replace(/\D/g, ""), 13),
       ];
     if (p === 0) return [box("c", x - 7, y - 7, 14, 14)];
     if (p === 1) return [box("a", x - 4, y - 38, 8, 76)];

@@ -14,7 +14,7 @@ import { howToLesson } from "@/practice/how-to";
 import { actsFor, asksIn, handsOn } from "@/practice/how-to/act";
 import { questionAtLevel } from "@/practice/levels";
 import { seededRng } from "@/practice/numbers";
-import { ownSolution } from "@/practice/own-solution";
+import { ownSolution, SOLVED_KINDS } from "@/practice/own-solution";
 import { clueLesson } from "@/practice/words/clue";
 import type { StepView } from "@/practice/words/open";
 import { explain, type Step } from "@/practice/tutor";
@@ -265,5 +265,44 @@ describe("the worked solution of the child's own question on the phone", () => {
     }
     const json = JSON.parse(JSON.stringify(sent));
     expect(playable(json)).toEqual(json);
+  });
+
+  it("the app can draw and play the solution of every kind that is switched on", () => {
+    const sentKinds = new Set<string>();
+    let seed = 0;
+    for (const lang of ["en", "af"])
+      for (const { grade, templateKey: key, params } of ROWS) {
+        if (!SOLVED_KINDS.includes(key)) continue;
+        const m = messagesFor(lang);
+        for (const level of [1, 3] as const) {
+          const own = questionAtLevel(key, params, level, seededRng(++seed), m);
+          const q = {
+            prompt: own.prompt,
+            answer: String(own.answer),
+            choices: own.type === "multiple_choice" ? own.choices : undefined,
+            visual: own.visual,
+            says: own.facts.kind === "steps" ? own.facts.steps.map((s) => s.say) : [],
+            params,
+          };
+          const made = ownSolution(key, q, { grade, m, h: howToMessagesFor(lang) });
+          if (!made) continue;
+          sentKinds.add(key);
+          const sent = phoneLesson(
+            { prompt: null, ...made, finished: true, handsOn: { grade, ask: false } },
+            lang,
+          );
+          expect(sent.yours).toBe(false);
+          for (const step of sent.ways.flat()) {
+            if (!step.show) continue;
+            const pic = step.show.picture;
+            expect(SCENE_KINDS, `${key} ${own.prompt}`).toContain(pic.kind);
+            if (pic.kind === "visual") expect(VISUAL_KINDS).toContain(pic.visual.kind);
+            expect(step.show.words).not.toMatch(/\{n\}|undefined|NaN/);
+          }
+          const json = JSON.parse(JSON.stringify(sent));
+          expect(playable(json), `${key} ${own.prompt}`).toEqual(json);
+        }
+      }
+    expect(SOLVED_KINDS.filter((k) => !sentKinds.has(k))).toEqual([]);
   });
 });
