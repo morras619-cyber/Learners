@@ -25,7 +25,7 @@ const YOUNG: WordLesson[] = [
         "[My] [pa] [eet] ['n] [ryp] [peer]",
       ),
       tryOut("Hoeveel vingers is op?", [
-        card("6", true, "My, pa, eet, 'n, ryp, peer. 'n Is ook 'n woord."),
+        card("6", true, "My, pa, eet, 'n, ryp, peer. Ook 'n is 'n woord."),
         card("5", false, "Het jy die woordjie 'n vergeet? Dit is klein, maar dit tel."),
       ]),
       tell("Nou jy. Sê jou sin stadig. Lig 'n vinger vir elke woord."),
@@ -153,11 +153,11 @@ const YOUNG: WordLesson[] = [
       tell("Nou jy. Wat sê iemand hardop? Gaan die tekens daar oop en toe?"),
     ],
     another: [
-      see(["Ouma roep: Kom eet!"], "Nog 'n manier: teken 'n praatborrel. Wat skryf jy binne-in?", [
+      see(["Ouma roep: Kom eet!"], "Nog 'n manier: teken 'n spraakborrel. Wat skryf jy binne-in?", [
         card("Ouma roep", false, "Dit sê wie praat. Ouma sê dit nie self nie."),
         card("Kom eet!", true, "Dit kom uit haar mond, met die uitroepteken by."),
       ]),
-      tell("Nou jy. Teken die praatborrel by jou sin. Die tekens staan om dieselfde woorde."),
+      tell("Nou jy. Teken die spraakborrel by jou sin. Die tekens staan om dieselfde woorde."),
     ],
   },
   {
@@ -167,7 +167,7 @@ const YOUNG: WordLesson[] = [
     when: asksAfr("joining", "young"),
     steps: [
       tell(
-        "Klein woorde las twee dele. Elkeen doen sy eie werk.",
+        "Klein woorde verbind twee dele. Elkeen doen sy eie werk.",
         "en: nog iets by",
         "of: kies een",
       ),
@@ -255,7 +255,7 @@ const WORDS: WordLesson[] = [
   {
     ...older,
     kind: "sound-twins",
-    prompt: "Watter paar is homofone: 'hout en houd' of 'hout en goud'?",
+    prompt: "Watter paar is homofone: 'graad en graat' of 'graad en draad'?",
     when: asksAfr("sound-twins", "pair"),
     steps: [
       tell(
@@ -264,8 +264,8 @@ const WORDS: WordLesson[] = [
         "styl: sy dans in haar eie styl",
       ),
       tryOut("Watter paar klink heeltemal eenders?", [
-        card("hout en houd", true, "Aan die einde klink d soos t. Tog beteken hulle iets anders."),
-        card("hout en goud", false, "Hulle rym net. Die eerste klank verskil."),
+        card("graad en graat", true, "Aan die einde klink d soos t. 'n Graat is 'n visbeentjie."),
+        card("graad en draad", false, "Hulle rym net. Die eerste klank verskil."),
       ]),
       see(["'n grys muis", "die rekenaar se muis"], "Is die twee muise homofone?", [
         card("ja, die klank is eenders", false, "Dit is waar, maar kyk ook na die spelling."),
@@ -335,7 +335,7 @@ const WORDS: WordLesson[] = [
         "Die stam (basisvorm) is 'seker'.",
       ),
       see(["onleesbaar"], "Wat bly oor as alles afgehaal is?", [
-        card("leesbaar", false, "Daar sit nog 'n stukkie agter aan vas."),
+        card("leesbaar", false, "Agteraan sit nog 'n stukkie vas."),
         card("lees", true, "On- en -baar is af. 'Lees' kan alleen staan."),
         card("baar", false, "Dit is die plakstukkie, nie die woord self nie."),
       ]),
@@ -354,7 +354,7 @@ const WORDS: WordLesson[] = [
           "ongesond",
           true,
           "On- kom voor by.",
-          "Daar sit al iets voor aan. Soek 'n korter een.",
+          "Vooraan is al iets bygevoeg. Soek 'n korter een.",
         ),
         card("ongesondheid", true, "Laaste kom -heid by.", "Dit is klaar gebou. Soek die begin."),
       ]),
@@ -392,7 +392,7 @@ const WORDS: WordLesson[] = [
         card("Oos-Londen", true, "'Oos' is 'n windrigting. Hierdie pleknaam kry 'n koppelteken."),
       ]),
       tell(
-        "Nou jy. Staan 'n windrigting voor 'n pleknaam? Druk anders die dele teen mekaar. Lees dit maklik?",
+        "Nou jy. Staan 'n windrigting voor 'n pleknaam? Anders skryf jy die dele aanmekaar. Lees dit maklik?",
       ),
     ],
   },
@@ -531,12 +531,12 @@ const FORMS: WordLesson[] = [
         "die gewaste hemp: dit is klaar gewas",
       ),
       see(["Die hond blaf nou. Dit is 'n ___ hond."], "Watter vorm pas?", [
-        card("blaffende", true, "Hy is nog besig. Dan eindig dit op -ende."),
+        card("blaffende", true, "Hy is nog besig. Dan eindig dit meestal op -ende."),
         card("geblaf", false, "'Geblaf' hoort by 'het': hy het geblaf."),
       ]),
       see(["Iemand het die appel geskil: 'n ___ appel."], "Watter vorm pas hier?", [
         card("geskil", false, "So lyk dit ná 'is' of 'het'. Hier kom 'n ding agterna."),
-        card("geskilde", true, "Dit is klaar gedoen: ge- voor, en -de of -te agter."),
+        card("geskilde", true, "Dit is klaar gedoen: ge- voor, en meestal -de of -te agter."),
       ]),
       tell("Nou jy. Is die ding nou besig, of is iets klaar daarmee gedoen? Hoe eindig die vorm?"),
     ],
@@ -629,7 +629,7 @@ const FORMS: WordLesson[] = [
     steps: [
       tell(
         "Een woord kan twee soorte werk doen. Die name help jou.",
-        "by + woord: hoort by die aksie",
+        "by + woord: hoort meestal by die aksie",
         "byvoeglik: hoort by 'n ding, dus by 'n naamwoord",
       ),
       see(["Die klok lui hard."], "Waarvan vertel 'hard' hier?", [

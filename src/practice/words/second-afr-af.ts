@@ -21,10 +21,10 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
   ],
   "'n Klein doring: hoe sê ons dit?": [
     see(["do · rin · kie"], "Nog 'n manier: klap die klein woord. Hoeveel klappe?", [
-      card("drie", true, "Do-rin-kie. Dit sê maklik. Ons hoor nk."),
+      card("drie", true, "Do-rin-kie. Dit is maklik om te sê. Ons hoor nk."),
       card("vyf", false, "Klap weer stadig saam met die bord."),
     ]),
-    tell("Nou jy. Klap elke keuse. Watter een sê jou mond maklik?"),
+    tell("Nou jy. Klap elke keuse. Watter een is maklik om te sê?"),
   ],
   "'n Klein wurm: hoe sê ons dit?": [
     see(["wurm: my lippe is toe"], "Nog 'n manier: voel jou mond. Hoe is jou lippe by die m?", [
@@ -409,7 +409,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
         card("die tweede een", false, "Jou oog val juis daarop."),
       ],
     ),
-    tell("Nou jy. Dink die teks is oral eenders gedruk. Wat raak dan weg?"),
+    tell("Nou jy. Sê nou die teks is oral eenders gedruk. Wat raak dan weg?"),
   ],
   "Wat maak hierdie teks 'n partytjie-uitnodiging?": [
     see(
@@ -424,7 +424,7 @@ export const SECOND_AFR_AF: Record<string, WordStep[]> = {
         card("'n grappie", false, "Sonder 'n grappie kan sy steeds kom."),
       ],
     ),
-    tell("Nou jy. Dink elke ding weg. Werk die teks dan nog vir die leser?"),
+    tell("Nou jy. Haal elke ding in jou kop uit. Werk die teks dan nog vir die leser?"),
   ],
   "'2 pasteie R30, 1 sap R12, totaal R42. Dankie!' Wat is dit?": [
     see(

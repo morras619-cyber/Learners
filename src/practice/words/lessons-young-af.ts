@@ -247,7 +247,7 @@ const parts: WordLesson[] = [
         card("kap", false, "Hier is geen l nie. Een klank is weg."),
         card("krap", false, "Hier is 'n r. Ons deel het 'n l."),
       ]),
-      tell("Nou jy. Sê die dele stadig, en dan vinnig na mekaar."),
+      tell("Nou jy. Sê die dele stadig, en dan vinnig ná mekaar."),
     ],
   },
   {

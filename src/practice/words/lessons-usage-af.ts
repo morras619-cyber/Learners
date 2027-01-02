@@ -27,7 +27,7 @@ const words: WordLesson[] = [
         card("tros", false, "Dit is vir vrugte wat aan een steel hang."),
       ]),
       tell(
-        "Nie seker nie? Dink waar jy elke woord al gehoor het. Een woord kan by meer groepe pas.",
+        "Nie seker nie? Dink waar jy elke woord al gehoor het. Een woord kan by meer as een groep pas.",
         "swerm: voëls",
         "skool: dolfyne",
       ),
@@ -51,7 +51,7 @@ const words: WordLesson[] = [
         card("vloot", false, "Dit is vir skepe wat saam vaar."),
       ]),
       tell(
-        "Nie seker nie? Dink waar jy elke woord al gehoor het. Een woord kan by meer groepe pas.",
+        "Nie seker nie? Dink waar jy elke woord al gehoor het. Een woord kan by meer as een groep pas.",
         "trop: skape, leeus",
         "span: osse, spelers",
       ),
@@ -179,7 +179,7 @@ const words: WordLesson[] = [
         "in die bakkery: [rys], [knie]",
       ),
       tryOut("Watter woord het vir 'n bakker 'n spesiale betekenis?", [
-        card("rys", true, "By 'n bakker beteken dit: die deeg word groter. Dit is 'n vakwoord."),
+        card("rys", true, "Vir 'n bakker beteken dit: die deeg word groter. Dit is 'n vakwoord."),
         card("laat", false, "Almal gebruik daardie woord, elke dag."),
         card("die", false, "Dit is 'n gewone klein woordjie vir almal."),
       ]),

@@ -80,7 +80,7 @@ const figure: WordLesson[] = [
           "Hier IS hy sommer 'n skaduwee, sonder 'soos'. Dit is 'n metafoor.",
         ),
         card(
-          "Die hondjie loop agter my.",
+          "Die hondjie loop agter my aan.",
           false,
           "Dit is net wat gebeur. Daar is geen prentjie in die woorde nie.",
         ),
@@ -233,7 +233,7 @@ const figure: WordLesson[] = [
         card(
           "Is een ding sommer 'n ander ding?",
           true,
-          "Die toets word 'n doolhof genoem. In albei raak jy maklik verdwaal. Metafoor.",
+          "Die toets word 'n doolhof genoem. In albei verdwaal jy maklik. Metafoor.",
         ),
         card(
           "Word iets vergelyk met 'soos'?",
@@ -567,7 +567,7 @@ const wordParts: WordLesson[] = [
         card(
           "kopdoek",
           false,
-          "Dit is twee heel woorde saam: kop en doek. Dit is 'n samestelling.",
+          "Dit is twee hele woorde saam: kop en doek. Dit is 'n samestelling.",
         ),
       ]),
       tell("Nou jy. Dink aan nog 'n woord met dieselfde stukkie. Wat deel hulle?"),
@@ -698,7 +698,7 @@ const image: WordLesson[] = [
     when: asks("meaning"),
     steps: [
       tell(
-        "Twee dinge word bymekaar gesit. Soek hulle eers.",
+        "Twee dinge word langs mekaar gesit. Soek hulle eers.",
         "[Oupa se stem]  en  ['n donderslag]",
       ),
       keep(
@@ -719,7 +719,7 @@ const image: WordLesson[] = [
         card("Daar kom 'n storm.", false, "Dit is te letterlik. Die weer is net die prentjie."),
         card("Oupa fluister vir ons.", false, "Is 'n donderslag sag? Nee, dan deel hulle dit nie."),
       ]),
-      tell("Nou jy. Watter twee dinge word bymekaar gesit? Wat is van albei waar?"),
+      tell("Nou jy. Watter twee dinge word langs mekaar gesit? Wat is van albei waar?"),
     ],
   },
   {

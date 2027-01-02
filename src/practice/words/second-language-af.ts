@@ -302,7 +302,9 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
       card("skoon", false, "Nie altyd nie. Dit kan vol stof wees en tog nie nat nie."),
       card("droog", true, "Ja. Albei toetse pas, dus is dit die teenoorgestelde."),
     ]),
-    tell("Nou jy. Kan iets albei tegelyk wees? Dan pas dit nie. Twee oor? Vat die verste een."),
+    tell(
+      "Nou jy. Kan iets albei tegelyk wees? Dan pas dit nie. Twee oor? Kies die een wat die meeste verskil.",
+    ),
   ],
   "Hierdie tou is ___ as daardie een.": [
     see(TOUE, "Nog 'n manier: sit drie toue in 'n ry. Watter woord kan net een van hulle kry?", [
@@ -314,7 +316,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
       card(
         "Ja, B teen A.",
         true,
-        "B wen vir A, maar nie vir almal nie. Dus is die woord 'sterker'.",
+        "B is sterker as A, maar nie as almal nie. Dus is die woord 'sterker'.",
       ),
     ]),
     tell("Nou jy. Gaan jou sin oor die wenner van almal, of net oor een teenoor 'n ander?"),
@@ -423,7 +425,7 @@ export const SECOND_LANGUAGE_AF: Record<string, WordStep[]> = {
       card(
         "Mia het 'n mooi stem.",
         false,
-        "Dalk. Maar dit is nie 'n rede om Nandi se plek te vat nie.",
+        "Dalk. Maar dit is nie 'n rede om Nandi se plek in te neem nie.",
       ),
     ]),
     tryOut("Toets dit. Nandi word wakker en haar stem is reg. Wat bly van die storie oor?", [

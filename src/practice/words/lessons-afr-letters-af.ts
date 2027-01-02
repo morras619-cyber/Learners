@@ -157,7 +157,7 @@ const ends: WordLesson[] = [
     when: (q) => other(end, find("end-2"))(q) && !SEEN_NOT_HEARD(q),
     steps: [
       tell(
-        "Sê die woord stadig. Aan die einde kom twee klanke na mekaar.",
+        "Sê die woord stadig. Aan die einde kom twee klanke ná mekaar.",
         `${word.slice(0, -2)}[${end[0]}][${end[1]}]`,
       ),
       tryOut(`Watter woord eindig ook op -${end}?`, [
@@ -350,7 +350,7 @@ const inside: WordLesson[] = [
     ],
     another: [
       tell(
-        `Nog 'n manier: kyk na die letters. Lang ${one} word hier met twee letters geskryf.`,
+        `Nog 'n manier: kyk na die letters. Die lang ${one} word hier met twee letters geskryf.`,
         `${one} ${one} → [${letters}]`,
       ),
       tryOut(`Waar staan twee ${one}'s langs mekaar?`, [
@@ -448,7 +448,7 @@ const boxes: WordLesson[] = [
         card("heel voor", false, "Heel voor is die m."),
         card("in die tweede blokkie", false, "Daar is die e."),
       ]),
-      tell("Nou jy. Wys 'n blokkie vir elke klank. Waar stop jy by joune?"),
+      tell("Nou jy. Wys 'n blokkie vir elke klank. By watter blokkie stop jy?"),
     ],
     another: [
       tell("Nog 'n manier: gebruik jou lyf. Kop, maag, tone.", "m: kop", "e: maag", "s: tone"),
@@ -685,7 +685,7 @@ const join: WordLesson[] = [
         card("tafel", false, "Die laaste stukkie kort nog."),
         card("doek", false, "Dit is net die laaste stukkie."),
       ]),
-      tell("Nou jy. Sê die stukkies stadig, en dan vinnig na mekaar."),
+      tell("Nou jy. Sê die stukkies stadig, en dan vinnig ná mekaar."),
     ],
     another: [
       tell("Nog 'n manier: klap die stukkies. Vergelyk dan klap vir klap.", "ta · fel · doek"),
@@ -702,7 +702,7 @@ const join: WordLesson[] = [
     prompt: "b, e, s: sê dit as een woord.",
     when: asksAfr("join-parts", "blend"),
     steps: [
-      tell("Sê die stukkies styf na mekaar. Moenie tussenin stop nie.", "b → e → s"),
+      tell("Sê die stukkies kort ná mekaar. Moenie tussenin stop nie.", "b → e → s"),
       tryOut("Watter woord hoor jy?", [
         card("bes", true, "B, e, s. Elke klank is daar, in volgorde."),
         card("les", false, "Die begin is l. Dit moet b wees."),

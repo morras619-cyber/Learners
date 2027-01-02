@@ -447,7 +447,7 @@ const pluralForm: WordLesson[] = [
     [
       tryOut("Die pyl en die boog. Een boog, twee ...", [
         card("boë", true, "Die g is weg. Die deelteken wys: hier begin 'n nuwe lettergreep, bo-ë."),
-        card("boge", false, "Luister weer: ons sê geen g in die meervoud nie."),
+        card("boge", false, "Luister weer: ons sê geen g in hierdie meervoud nie."),
         card(
           "boe",
           false,
@@ -577,7 +577,7 @@ const smallForm: WordLesson[] = [
     ["per[d]", "Ná d of t kom net: jie"],
     [
       card("perdjie", true, "Die d staan al daar. Dan kom net 'jie' by."),
-      card("perdtjie", false, "Jy hoor net een t-klank, en die d maak dit al. Los die t uit."),
+      card("perdtjie", false, "Die d staan al daar. Los dus die t uit."),
       card("perdpie", false, "'Pie' kom ná 'n m, soos in 'raampie'."),
     ],
     "Nou jy. Eindig jou woord op d of t? Wat kom dan by?",
@@ -611,9 +611,9 @@ const smallForm: WordLesson[] = [
     [
       card("lepeltjie", true, "Le-pel eindig sag. Dan kom net 'tjie' by."),
       card("lepelletjie", false, "'Etjie' kom ná 'n kort klank wat jy hard sê, soos in 'kam'."),
-      card("lepelkie", false, "Sê dit hardop. Ná die l hoor jy 'n t, nie 'n k nie."),
+      card("lepelkie", false, "Dit klink dalk so, maar ná 'n sagte einde skryf ons 'tjie'."),
     ],
-    "Nou jy. Eindig jou woord sag, of is die klank lank? Dan kom net 'tjie' by.",
+    "Nou jy. Eindig jou woord sag, of is die klank voor l, n, r lank? Dan kom 'tjie' by.",
   ),
   small(
     "long",

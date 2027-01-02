@@ -34,7 +34,7 @@ const speech: Record<string, WordStep[]> = {
         card("Of ...", true, "Of die winkel oop is. Die antwoord kan ja of nee wees."),
       ],
     ),
-    tell("Nou jy. Antwoord: 'Wat wou die mens weet?' Begin met 'of'. Waar wag die werkwoorde?"),
+    tell("Nou jy. Antwoord: 'Wat wou die persoon weet?' Begin met 'of'. Waar wag die werkwoorde?"),
   ],
   'Ma sê vir Lwazi: "Jy is moeg." Watter sin is die indirekte rede?': [
     see(
@@ -60,7 +60,7 @@ const marks: Record<string, WordStep[]> = {
       ],
     ),
     tell(
-      "Nou jy. Probeer: ''n ... met die naam ...'. Kyk ook na die heel eerste woord van 'n sin.",
+      "Nou jy. Probeer: “'n ... met die naam ...”. Kyk ook na die heel eerste woord van 'n sin.",
     ),
   ],
   "'Mia pak sokkies hemde en skoene in.' Waar kom die komma?": [
@@ -225,7 +225,7 @@ const sentences: Record<string, WordStep[]> = {
         card(
           "Ons sien die seuns daar op die bult.",
           false,
-          "Nou kan die seuns nog op die bult wees.",
+          "Hier kan die seuns nog steeds op die bult wees.",
         ),
       ],
     ),
@@ -301,7 +301,7 @@ const wordWork: Record<string, WordStep[]> = {
         "bek → bekkie   lap → lappie",
         "tong → tongetjie",
       ],
-      "'n Ander manier: soek 'n woord met dieselfde einde. Soos watter een werk 'skerm'?",
+      "'n Ander manier: soek 'n woord met dieselfde einde. Hoe werk 'skerm'?",
       [
         card("soos 'arm'", true, "Skerm, arm: albei eindig op -rm. Dus skermpie."),
         card("soos 'tand'", false, "Tand eindig op d. Skerm eindig op m."),
@@ -778,11 +778,11 @@ const reading: Record<string, WordStep[]> = {
 /** Grades 1 to 3. */
 const youngOnes: Record<string, WordStep[]> = {
   "dapper, klim, bed: watter een beskryf?": [
-    see(["Dit is baie ..."], "Nog 'n manier: sit 'baie' voor die woord. Watter een pas?", [
-      card("stoel", false, "Dit is baie stoel? 'n Stoel is 'n ding."),
-      card("warm", true, "Dit is baie warm. Warm sê hoe iets is."),
+    see(["Hoe ... is dit?"], "Nog 'n manier: sit die woord in hierdie vraag. Watter een pas?", [
+      card("stoel", false, "Hoe stoel is dit? Nee. 'n Stoel is 'n ding."),
+      card("warm", true, "Hoe warm is dit? Ja! Warm sê hoe iets is."),
     ]),
-    tell("Nou jy. Sê 'Dit is baie' voor elke woord. Watter een pas?"),
+    tell("Nou jy. Sit elke woord in: 'Hoe ... is dit?' Watter een pas?"),
   ],
 };
 

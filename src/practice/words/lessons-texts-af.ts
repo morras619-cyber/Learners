@@ -114,11 +114,7 @@ export const TEXT_LESSONS_AF: WordLesson[] = mixed([
           true,
           "'n Rivier kan nie raas nie. Iemand het dit uitgedink.",
         ),
-        card(
-          "Die rivier het veertig huise oorstroom.",
-          false,
-          "Dit is nuus. Jy kan dit gaan nagaan.",
-        ),
+        card("Die rivier het veertig huise oorstroom.", false, "Dit is nuus. Jy kan dit nagaan."),
         card(
           "Liewe Ouma, ek het vandag die vloed gesien.",
           false,

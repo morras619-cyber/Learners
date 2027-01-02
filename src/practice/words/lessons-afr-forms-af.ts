@@ -177,7 +177,7 @@ const times: WordLesson[] = [
         ],
         "Elke aand ___ Pa kos.",
       ),
-      tell("Nou jy. Wanneer gebeur dit? Kies die werkwoord sonder iets by."),
+      tell("Nou jy. Wanneer gebeur dit? Kies die werkwoord waar niks bygevoeg is nie."),
     ],
     another: [
       tell("Nog 'n manier: soek het of sal in die sin.", "Elke aand ___ Pa kos."),
@@ -195,7 +195,7 @@ const times: WordLesson[] = [
     when: asksAfr("tense", "which-time"),
     steps: [
       tell(
-        "Soek eers die hulpwerkwoord. Kyk dan na die hoofwerkwoord aan die einde.",
+        "Soek eers die hulpwerkwoord. Kyk dan na die hoofwerkwoord.",
         "[het] ... [ge]teken → verlede tyd",
         "[sal] ... teken → toekomende tyd",
         "teken, sonder hulpwerkwoord → teenwoordige tyd",
@@ -230,7 +230,7 @@ const times: WordLesson[] = [
       tryOut("Watter woord pas ná twee?", [
         card("deure", true, "Twee deure. Dit is meer as een."),
         card("deur", false, "Dit is net een deur."),
-        card("deurtjie", false, "Dit is een klein deur. Klein is nie meer nie."),
+        card("deurtjie", false, "Dit is 'n klein deur, maar dit is nog net een."),
       ]),
       tell("Nou jy. Sit een en twee voor elke woord. Watter woord hoort by twee?"),
     ],
@@ -241,7 +241,7 @@ const times: WordLesson[] = [
         "broer → broer[s]",
       ),
       tryOut("Wat het by deur gekom om meer as een te wys?", [
-        card("-tjie", false, "Dit maak die deur klein, nie meer nie."),
+        card("-tjie", false, "Dit maak die deur net klein. Dit bly een deur."),
         card("-e", true, "Deur word deure. By broer is dit -s."),
       ]),
       tell("Nou jy. Dink aan die woord vir een. Wat het agter bygekom?"),
@@ -462,7 +462,7 @@ const littleWords: WordLesson[] = [
       tryOut("Diep, dieper, ... Watter een is die laaste trap?", [
         card("diepste", true, "-ste wys die een bo almal."),
         card("dieper", false, "-er is die middelste trap."),
-        card("diepte", false, "Dit is nie 'n trap nie. Dit sê hoe ver ondertoe."),
+        card("diepte", false, "Dit is nie 'n trap nie. Dit sê hoe ver dit ondertoe gaan."),
       ]),
       tell("Nou jy. Sê al drie trappe hardop. Watter een kort?"),
     ],
@@ -761,7 +761,7 @@ const built: WordLesson[] = [
     when: asksAfr("built-word", "two-words"),
     steps: [
       tell(
-        "'n Samestelling is twee of meer woorde wat een nuwe woord maak. Elke deel kan alleen staan.",
+        "'n Samestelling is twee of meer woorde wat saam een nuwe woord vorm. Elke deel kan alleen staan.",
         "[reën] + [jas] → reënjas",
       ),
       tryOut("Watter woord bestaan ook uit twee hele woorde?", [
@@ -781,7 +781,7 @@ const built: WordLesson[] = [
         card("leesbaar", false, "'n Baar vir lees? Dit beteken niks nie."),
         card("boekrak", true, "'n Rak vir boeke. Dit werk, dus is dit 'n samestelling."),
       ]),
-      tell("Nou jy. Probeer: ''n ... vir ...' of ''n ... van ...'. By watter woord werk dit?"),
+      tell("Nou jy. Probeer: “'n ... vir ...” of “'n ... van ...”. By watter woord werk dit?"),
     ],
   },
   {
@@ -834,14 +834,14 @@ const built: WordLesson[] = [
     another: [
       tell(
         "'n Ander manier: toets die eerste deel in 'n sin.",
-        "Dit is baie [wit].",
-        "Dit is baie [brood]. ?",
+        "Hoe [wit] is dit?",
+        "Hoe [brood] is dit? ?",
       ),
-      tryOut("Watter eerste deel pas ná 'Dit is baie ...'?", [
-        card("tuin, uit tuinhek", false, "'Dit is baie tuin' sê ons nie. Tuin is 'n ding."),
-        card("rooi, uit rooibos", true, "'Dit is baie rooi.' Rooi is 'n byvoeglike naamwoord."),
+      tryOut("Watter eerste deel pas in 'Hoe ... is dit?'", [
+        card("tuin, uit tuinhek", false, "'Hoe tuin is dit?' sê ons nie. Tuin is 'n ding."),
+        card("rooi, uit rooibos", true, "'Hoe rooi is dit?' Rooi is 'n byvoeglike naamwoord."),
       ]),
-      tell("Nou jy. Toets elke eerste deel: 'Dit is baie ...'. Watter een pas?"),
+      tell("Nou jy. Toets elke eerste deel: 'Hoe ... is dit?' Watter een pas?"),
     ],
   },
   {
@@ -851,7 +851,7 @@ const built: WordLesson[] = [
     when: asksAfr("built-word", "with-piece"),
     steps: [
       tell(
-        "'n Afleiding is 'n woord met 'n stukkie by. Daardie stukkie kan nie alleen staan nie.",
+        "'n Afleiding kry 'n voor- of agtervoegsel by. Daardie stukkie kan nie alleen staan nie.",
         "bang + [heid] → bangheid",
         "[on] + veilig → onveilig",
       ),

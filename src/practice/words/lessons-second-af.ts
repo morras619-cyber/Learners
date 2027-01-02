@@ -276,7 +276,7 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
   ],
   "Hoekom is dit in Februarie warm in Suid-Afrika, maar koel in Augustus?": [
     tell(
-      "Nog 'n manier: sit papier plat neer. Skyn met 'n flits reguit af daarop, en dan skuins.",
+      "Nog 'n manier: sit papier plat neer. Skyn met 'n flits reguit van bo af daarop, en dan skuins.",
       "Reguit af: 'n klein, helder kol",
       "Skuins: 'n lang, flou kol",
     ),
@@ -336,7 +336,7 @@ export const SECOND_WAYS_AF: Record<string, WordStep[]> = {
     tryOut(
       "Nog 'n manier: dink aan 'n fietsketting. Dit loop heel rondom. Een skakel breek. En nou?",
       [
-        card("Die wiel draai stadiger.", false, "Niks bring jou trap meer by die wiel nie."),
+        card("Die wiel draai stadiger.", false, "Jou trap bereik nie meer die wiel nie."),
         card(
           "Jy trap, maar die wiel word nie gedryf nie.",
           true,

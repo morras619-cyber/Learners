@@ -417,7 +417,7 @@ const inside: WordLesson[] = [
   }),
   soundIn({
     sound: "aa",
-    how: "Twee a's maak een lang klank: aa. Hou dit lank aan.",
+    how: "Twee a's maak een lang klank: aa. Rek dit uit.",
     tries: [
       p("ball", false, "B-a-l. Dit is kort. Ek hoor net a."),
       p("cheese", true, "K-aa-s. Dit is lank. Ja!"),
@@ -801,7 +801,7 @@ const find: WordLesson[] = [
       card(
         "Op Vrydae mag leerders twee boeke huis toe neem.",
         true,
-        "Op Vrydae is 'n tyd. Huis toe neem beteken hier leen. Hier is dit.",
+        "'Op Vrydae' is 'n tyd. 'Huis toe neem' beteken hier 'leen'. Hier is dit.",
       ),
     ],
     check: tell(
@@ -1261,9 +1261,9 @@ const truth: WordLesson[] = [
     word: "alle",
     ask: "[Alle] insekte het ses pote.",
     tries: [
-      card("'n mier", true, "'n Mier is 'n insek. Dit het ses pote. Dit pas."),
-      card("'n by", true, "'n By is 'n insek. Dit het ses pote. Dit pas."),
-      card("'n spinnekop", false, "Agt pote! Maar 'n spinnekop is nie 'n insek nie. Dit tel nie."),
+      card("'n mier", true, "'n Mier is 'n insek. Hy het ses pote. Dit pas."),
+      card("'n by", true, "'n By is 'n insek. Hy het ses pote. Dit pas."),
+      card("'n spinnekop", false, "Agt pote! Maar 'n spinnekop is nie 'n insek nie. Hy tel nie."),
     ],
     so: "Elke insek pas. Dus is dit waar. Die woord 'alle' beteken nie onwaar nie.",
   }),
@@ -1558,7 +1558,7 @@ const job = (e: {
   steps: [
     tell(e.ask, e.board),
     tryOut("Vra dit oor elke woord. Wat is sy werk hier?", e.tries),
-    tell("'n Woord kry sy naam van sy werk in die sin, nie van hoe dit lyk nie.", LINE),
+    tell("'n Woord kry sy naam van sy werk in die sin, nie van hoe hy lyk nie.", LINE),
     tell(e.yours),
   ],
   another: [
@@ -1594,7 +1594,7 @@ const wordClass: WordLesson[] = [
     name: "werkwoord",
     names: "werkwoorde",
     ask: "'n Werkwoord sê wat iemand of iets doen of is. Toets: sê dit met 'gister'.",
-    board: "gister het dit [ge...]",
+    board: "gister [het] dit ...   môre [sal] dit ...",
     tries: [
       card("ou", false, "'Ou' sê watter soort bus. Gister het dit geou? Nee."),
       card("bus", false, "'Bus' noem die ding. Dit sê nie wat gebeur nie."),
@@ -1608,7 +1608,7 @@ const wordClass: WordLesson[] = [
       card("geel", false, "Die ou bus geel stadig? Niks gebeur nie. Dit pas nie."),
       card("ry", true, "Dit pas. 'Ry' sê wat die bus doen."),
     ],
-    yours: "Nou jy. Sê dit vir gister, en dan vir môre. Watter woord verander?",
+    yours: "Nou jy. Sê dit vir gister, en dan vir môre. Watter woord kry 'het' of 'sal' by?",
   }),
   job({
     what: "adjective",
@@ -1691,7 +1691,7 @@ const tense: WordLesson[] = [
         ],
         "Verlede week het Ma pap ___.",
       ),
-      tell("Nou jy. Sê elke sin met 'verlede week'. Het 'het' nog 'n werkwoord by hom?"),
+      tell("Nou jy. Sê elke sin met 'verlede week'. Staan daar nog 'n werkwoord by 'het'?"),
     ],
   },
   {

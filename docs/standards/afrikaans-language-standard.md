@@ -107,7 +107,7 @@ Follow the _Afrikaanse Woordelys en Spelreëls_. We had no copy open while writi
   stand together. _Geen, niks, niemand, nooit_ also need the closing _nie_, except as a one-word answer.
 - **'n** is always the straight apostrophe and small n (26 723 texts; 231 have the curly ’n: use the straight one **unless the file is compared with another**, then
   change both or neither). At the start of a sentence the next word takes the capital: _'n Bietjie_. Never _'N_.
-- **Apostrophe plurals:** _foto's, ouma's, PIN's_; no apostrophe in _tablette, fone, pizzas_.
+- **Apostrophe plurals:** _foto's, ma's, PIN's_; no apostrophe in _tablette, fone, pizzas, oumas, oupas_.
 - **Signs on letters:** _ná_ (after) against _na_ (to); _vóór_ only where _voor_ could be misread; _reël, hoër, oë, geïnteresseerd, môre, sê, één_ (only for stress).
 - **Small words:** _asseblief_ once a screen, not in every line. _Hoekom_ everywhere, also to parents (68 uses; _waarom_ 4).
 - **Numbers:** decimal comma (_0,25_), a space in thousands (_1 000_), _R18,99_ with no space, _25%_, _60 cm_. Ordinals: _1ste, 2de, 3de_.
