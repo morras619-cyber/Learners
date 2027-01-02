@@ -1,0 +1,63 @@
+{
+  "note": "MIF1.1 item 4 (20 December 2026). Prerequisites INFERRED from CAPS Foundation Phase 2011 teaching guidelines ('before learners...', 'once learners...'). They are NOT curriculum prerequisites: no ATP lists them. Each carries the CAPS sentence it rests on. Proposed by an AI curriculum-researcher agent; not teacher-reviewed.",
+  "basis": "inferred-pedagogical",
+  "source": "docs/sources/CAPS_FP_Mathematics_Gr1-3_2011.pdf (printed page = PDF page - 5)",
+  "proposedBy": "curriculum-researcher agent, 20 December 2026 (MIF1.1 item 4)",
+  "verification": "ai-proposed-not-teacher-reviewed",
+  "links": [
+    {
+      "objectiveCode": "G1-T2-08-01",
+      "requires": "G1-T1-07-01",
+      "capsQuote": "Learners should first be able to answer questions such as 3 and 2; 5 take away 3, before the sign is used.",
+      "capsPage": "FP p.140",
+      "why": "CAPS Grade 1 Term 2 (topic 1.13 Addition and subtraction) puts answering oral \"3 and 2\" / \"take away\" questions before the +/- sign. G1-T1-07-01 is the Grade 1 Term 1 practical problem-solving objective with addition and subtraction; G1-T2-08-01 is the first Term 2 objective using the signs.",
+      "confidence": "low",
+      "interpretation": "Conflict: CAPS FP p.111 says the sign is not introduced in Grade 1 Term 1, but the ATP already uses '+, -, =' in Grade 1 Term 1 objectives (G1-T1-08-02, 08-04, 08-06, 08-07), and G1-T1-06-05 is taught in Weeks 5-6, after the ATP first uses the sign. So G1-T2-08-01 is not where the sign is introduced. Kept as an inferred link; see framework 9.4 (sign question)."
+    },
+    {
+      "objectiveCode": "G1-T2-08-01",
+      "requires": "G1-T1-06-05",
+      "capsQuote": "Before learners are introduced to the symbols of addition and subtraction learners should have had sufficient experience in: • counting all; • counting on from the larger number; • using and understanding the language of addition and subtraction; and • ordering and comparing numbers.",
+      "capsPage": "FP p.140",
+      "why": "Same CAPS note: comparing numbers comes before the symbols. G1-T1-06-05 is a Term 1 comparing objective (\"more than, less than, is equal to\"); ordering is G1-T1-06-08.",
+      "confidence": "low",
+      "interpretation": "Conflict: CAPS FP p.111 says the sign is not introduced in Grade 1 Term 1, but the ATP already uses '+, -, =' in Grade 1 Term 1 objectives (G1-T1-08-02, 08-04, 08-06, 08-07), and G1-T1-06-05 is taught in Weeks 5-6, after the ATP first uses the sign. So G1-T2-08-01 is not where the sign is introduced. Kept as an inferred link; see framework 9.4 (sign question)."
+    },
+    {
+      "objectiveCode": "G1-T2-08-01",
+      "requires": "G1-T1-03-01",
+      "capsQuote": "Before learners are introduced to the symbols of addition and subtraction learners should have had sufficient experience in: • counting all;",
+      "capsPage": "FP p.140",
+      "why": "Same CAPS note: \"counting all\" comes before the symbols. G1-T1-03-01 is the Term 1 reliable-counting objective.",
+      "confidence": "low",
+      "interpretation": "Conflict: CAPS FP p.111 says the sign is not introduced in Grade 1 Term 1, but the ATP already uses '+, -, =' in Grade 1 Term 1 objectives (G1-T1-08-02, 08-04, 08-06, 08-07), and G1-T1-06-05 is taught in Weeks 5-6, after the ATP first uses the sign. So G1-T2-08-01 is not where the sign is introduced. Kept as an inferred link; see framework 9.4 (sign question)."
+    },
+    {
+      "objectiveCode": "G1-T2-08-03",
+      "requires": "G1-T1-06-10",
+      "capsQuote": "Once learners have a really good concept of the numbers 1 to 5, repeated addition will make sense to them.",
+      "capsPage": "FP p.146",
+      "why": "CAPS Grade 1 Term 2 (topic 1.14 Repeated addition). \"Concept of the numbers 1 to 5\" is a whole Term 1 topic (G1-T1-06, numbers to 5); G1-T1-06-10 (symbols and names up to 5, on the number line) is the closest single objective. Lower confidence: the CAPS sentence names no single skill.",
+      "confidence": "low",
+      "interpretation": "CAPS names no single skill here; choosing G1-T1-06-10 to stand for 'concept of the numbers 1 to 5' is our interpretation."
+    },
+    {
+      "objectiveCode": "G2-T1-08-04",
+      "requires": "G1-T4-09-03",
+      "capsQuote": "Once learners have had sufficient experience, the multiplication sign can be introduced together with the following language that has been developed: • 4 groups of 2 • 4 twos • 2+2+2+2=8",
+      "capsPage": "FP p.232",
+      "why": "CAPS Grade 2 Term 1 (topic 1.14 Repeated addition leading to multiplication) introduces the × sign only after repeated-addition and array experience. G1-T4-09-03 is the latest Grade 1 repeated-addition objective; G2-T1-08-04 is the first Grade 2 multiplying objective.",
+      "confidence": "low",
+      "interpretation": "The CAPS sentence is about experience within Grade 2 Term 1; linking it to a Grade 1 Term 4 objective is our interpretation."
+    },
+    {
+      "objectiveCode": "G2-T2-09-01",
+      "requires": "G2-T1-07-03",
+      "capsQuote": "Once learners can share fairly well, fraction names can be given to the parts.",
+      "capsPage": "FP p.256",
+      "why": "CAPS Grade 2 Term 2 (topic 1.10 Sharing leading to fractions). G2-T2-09-01 (\"Thirds, fifths\") is the first Grade 2 fraction-naming objective; G2-T1-07-03 is the Term 1 equal-sharing problem objective. Note: the CAPS sentence is about sharing within the same Term 2 topic; using the Term 1 sharing objective is an interpretation.",
+      "confidence": "medium",
+      "interpretation": "Direct reading of the CAPS note: equal sharing comes before naming fractions."
+    }
+  ]
+}

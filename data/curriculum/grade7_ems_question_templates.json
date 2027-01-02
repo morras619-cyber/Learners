@@ -1,0 +1,57 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "note": "Draft (Stage 38d). Links Grade 7 EMS ATP objectives to money-sum templates, where the code makes the amounts and works out the answer. The ATP gives no amounts, so every 'max' is NOT FROM ATP: a choice for a teacher to confirm. Other EMS objectives have hand-written concept questions in data/questions/ems/grade7.json.",
+  "questions": [
+    {
+      "objectiveCode": "EMS-G7-T2-02-01",
+      "templateKey": "ems.profit-loss",
+      "type": "multiple_choice",
+      "params": { "max": 10000 },
+      "basis": "ATP: 'Capital, assets, liability, income, expenses, profit'. Amounts up to R10 000: NOT FROM ATP."
+    },
+    {
+      "objectiveCode": "EMS-G7-T2-02-02",
+      "templateKey": "ems.profit-loss",
+      "type": "multiple_choice",
+      "params": { "max": 10000 },
+      "basis": "ATP: 'Losses, budgets, savings, banking, financial records, transactions'. Amounts up to R10 000: NOT FROM ATP."
+    },
+    {
+      "objectiveCode": "EMS-G7-T2-03-01",
+      "templateKey": "ems.net-worth",
+      "type": "numeric",
+      "params": { "max": 10000 },
+      "basis": "ATP: 'Personal statement of net worth'. Amounts up to R10 000: NOT FROM ATP."
+    },
+    {
+      "objectiveCode": "EMS-G7-T2-03-02",
+      "templateKey": "ems.profit-loss",
+      "type": "multiple_choice",
+      "params": { "max": 50000 },
+      "basis": "ATP: 'Business income Business expenses'. Amounts up to R50 000: NOT FROM ATP."
+    },
+    {
+      "objectiveCode": "EMS-G7-T2-04-01",
+      "templateKey": "ems.budget",
+      "type": "numeric",
+      "params": { "max": 5000 },
+      "basis": "ATP: 'Definition of a budget, income, expenditure'. Income up to R5 000: NOT FROM ATP."
+    },
+    {
+      "objectiveCode": "EMS-G7-T3-01-03",
+      "templateKey": "ems.trading-profit",
+      "type": "numeric",
+      "params": { "maxItems": 50, "maxPrice": 100 },
+      "basis": "ATP: 'Entrepreneurial skills of buying and selling (making profit through trading)'. Up to 50 items at up to R100: NOT FROM ATP."
+    },
+    {
+      "objectiveCode": "EMS-G7-T3-02-06",
+      "templateKey": "ems.total-cost",
+      "type": "numeric",
+      "params": { "maxItems": 50, "maxFixed": 500 },
+      "basis": "ATP: 'Budget for Entrepreneur’s Day Simple cost calculations Explain the following: Fixed cost, cost price, variable cost'. Up to 50 items, fixed cost up to R500: NOT FROM ATP."
+    }
+  ],
+  "activities": [],
+  "later": []
+}

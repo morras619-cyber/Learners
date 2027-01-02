@@ -1,0 +1,542 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade3-multiply-2-3-4-5",
+    "label": "Grade 3 multiplying by 2, 3, 4 and 5, skill gaps only (DRAFT, for teacher review)",
+    "grades": [3],
+    "poolVersion": "j3-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G3-T1-08",
+  "source": {
+    "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 3",
+    "year": "2023/24 ATP",
+    "file": "docs/sources/2023-24_ATP_Mathematics_Grade_3.pdf",
+    "labelNote": "2023/24 ATP retained for 2026 (DBE Circular S19 of 2025, p.2); the curriculum version label stays '2026 ATP'."
+  },
+  "note": "DRAFT, for teacher review (Term 1 batch 1, data-driven journey). One skill gap from Grade 3 Term 1 'Calculations (context-free)' (2023/24 ATP Grade 3, Term 1, p.2: 'Multiply, 1 to 10 by 2, 5, 3, 4 (×, □, =)'), with Grade 2 Term 1 repeated addition (2023/24 ATP Grade 2, p.2: 'Add the same number repeatedly to 20') as the earlier skill. Questions come from the app's existing practice templates with fixed settings; code computes every answer. Tables 2, 3, 4 and 5 only; every number a child sees is 50 or less (20 or less for the earlier skill). No question points to a mix-up (decision 268). The earlier skill (repeated addition) has its own lessons A and B, so the journey can step back to it. Written by Claude for founder and teacher review; Afrikaans AI-checked only.",
+  "skills": [
+    {
+      "code": "MUL3-TABLES",
+      "kind": "target",
+      "gradeLabel": "Grade 3",
+      "name": "Multiplying by 2, 3, 4 and 5",
+      "description": "Multiplies 1 to 10 by 2, 3, 4 and 5 (4 × 3 = 12), knows that 4 × 3 means 4 groups of 3, and solves short stories about equal groups.",
+      "childName": "Times 2, 3, 4 and 5",
+      "childNameAf": "Maal 2, 3, 4 en 5",
+      "objectiveCodes": ["G3-T1-08-04", "G3-T1-08-03", "G3-T1-07-03", "G3-T1-01-02"],
+      "earlier": ["REP3-ADD"],
+      "learnAfter": [],
+      "workOnNext": "Multiplying: 4 × 3 means 4 groups of 3. Add the groups (3 + 3 + 3 + 3) or count in threes (3, 6, 9, 12).",
+      "tryTogether": "Make 4 small piles of 3 beans. How many piles? How many in each? Count them in threes together, then say the number sentence: 4 × 3 = 12.",
+      "source": {
+        "page": 2,
+        "quote": "Multiply, 1 to 10 by 2, 5, 3, 4 (×, □, =)"
+      },
+      "range": {
+        "max": 50,
+        "basis": "ATP Grade 3 Term 1 p.2: 'Multiply, 1 to 10 by 2, 5, 3, 4': the biggest product is 5 × 10 = 50."
+      },
+      "transfer": []
+    },
+    {
+      "code": "REP3-ADD",
+      "kind": "earlier",
+      "gradeLabel": "Grade 2 (repeated addition, Term 1)",
+      "name": "Adding the same number again and again",
+      "description": "Adds the same number repeatedly to 20 (5 + 5 + 5 = 15), counts in 2s and 5s, and doubles numbers 1 to 10.",
+      "childName": "Add the same number",
+      "childNameAf": "Tel dieselfde getal by",
+      "objectiveCodes": ["G2-T1-08-03", "G2-T1-08-04", "G2-T1-01-04", "G2-T1-07-01"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Repeated addition: 5 + 5 + 5 is three fives. Count in fives: 5, 10, 15.",
+      "tryTogether": "Put out 3 cups with 5 bottle tops in each. Count in fives together: 5, 10, 15. Then try 4 cups of 2.",
+      "source": {
+        "page": 2,
+        "quote": "Add the same number repeatedly to 20",
+        "document": "2023/24 Annual Teaching Plans: Mathematics: Grade 2"
+      },
+      "range": {
+        "max": 20,
+        "basis": "ATP Grade 2 Term 1 p.2: 'Add the same number repeatedly to 20'; 'Multiply number 1 to 10 by 2'."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g3-times",
+      "skill": "MUL3-TABLES",
+      "category": "procedural",
+      "objectiveCode": "G3-T1-08-04",
+      "template": "times-table",
+      "params": {
+        "tables": [2, 3, 4, 5],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "How many groups? How many in each group?",
+        "af": "Hoeveel groepe? Hoeveel in elke groep?"
+      }
+    },
+    {
+      "id": "j-g3-groups",
+      "skill": "MUL3-TABLES",
+      "category": "conceptual",
+      "objectiveCode": "G3-T1-08-04",
+      "template": "repeated-addition",
+      "params": {
+        "sizes": [2, 3, 4, 5],
+        "maxTotal": 50,
+        "maxGroups": 10
+      },
+      "hint": {
+        "en": "Count in the number you add.",
+        "af": "Tel in spronge van die getal wat jy bytel."
+      }
+    },
+    {
+      "id": "j-g3-story",
+      "skill": "MUL3-TABLES",
+      "category": "application",
+      "objectiveCode": "G3-T1-07-03",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 50,
+        "groupMax": 50,
+        "tables": [2, 3, 4, 5],
+        "factorMax": 10
+      },
+      "hint": {
+        "en": "How many groups, and how many in each?",
+        "af": "Hoeveel groepe, en hoeveel in elkeen?"
+      }
+    },
+    {
+      "id": "j-g3-times-2-5",
+      "skill": "MUL3-TABLES",
+      "category": "procedural",
+      "objectiveCode": "G3-T1-08-03",
+      "use": "recheck",
+      "template": "times-table",
+      "params": {
+        "tables": [2, 5],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "Count in 2s or in 5s.",
+        "af": "Tel in 2'e of in 5'e."
+      }
+    },
+    {
+      "id": "j-g3-skip",
+      "skill": "MUL3-TABLES",
+      "category": "conceptual",
+      "objectiveCode": "G3-T1-01-02",
+      "use": "recheck",
+      "template": "count-on",
+      "params": {
+        "steps": [2, 3, 4, 5],
+        "max": 50
+      },
+      "hint": {
+        "en": "How much does it change each time?",
+        "af": "Hoeveel verander dit elke keer?"
+      }
+    },
+    {
+      "id": "j-g3-story-money",
+      "skill": "MUL3-TABLES",
+      "category": "application",
+      "objectiveCode": "G3-T1-07-03",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 50,
+        "groupMax": 50,
+        "tables": [2, 3, 4, 5],
+        "factorMax": 10,
+        "money": true
+      },
+      "hint": {
+        "en": "Equal amounts: how many, and how much each?",
+        "af": "Gelyke bedrae: hoeveel, en hoeveel elk?"
+      }
+    },
+    {
+      "id": "j-g3-repeat20",
+      "skill": "REP3-ADD",
+      "category": "conceptual",
+      "objectiveCode": "G2-T1-08-03",
+      "template": "repeated-addition",
+      "params": {
+        "sizes": [2, 3, 4, 5, 10],
+        "maxTotal": 20,
+        "maxGroups": 5
+      },
+      "hint": {
+        "en": "Add one group at a time.",
+        "af": "Tel een groep op 'n slag by."
+      }
+    },
+    {
+      "id": "j-g3-double",
+      "skill": "REP3-ADD",
+      "category": "procedural",
+      "objectiveCode": "G2-T1-08-04",
+      "use": "recheck",
+      "template": "times-table",
+      "params": {
+        "tables": [2],
+        "upTo": 10,
+        "divide": false
+      },
+      "hint": {
+        "en": "Count in 2s.",
+        "af": "Tel in 2'e."
+      }
+    },
+    {
+      "id": "j-g3-count2-5",
+      "skill": "REP3-ADD",
+      "category": "procedural",
+      "objectiveCode": "G2-T1-01-04",
+      "use": "recheck",
+      "template": "count-on",
+      "params": {
+        "steps": [2, 5],
+        "max": 20
+      },
+      "hint": {
+        "en": "How much does it change each time?",
+        "af": "Hoeveel verander dit elke keer?"
+      }
+    },
+    {
+      "id": "j-g3-groups-story",
+      "skill": "REP3-ADD",
+      "category": "application",
+      "objectiveCode": "G2-T1-07-01",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["×"],
+        "max": 20,
+        "groupMax": 20,
+        "tables": [2, 5, 10],
+        "noSigns": "times-divide"
+      },
+      "hint": {
+        "en": "Add the same number for each bag.",
+        "af": "Tel dieselfde getal vir elke sakkie by."
+      }
+    }
+  ],
+  "lessonExamples": [
+    "3 + 3 + 3 + 3",
+    "4 × 3",
+    "5 × 4",
+    "4 + 4 + 4 + 4 + 4",
+    "2 × 5",
+    "5 + 5",
+    "10 + 5",
+    "5 + 5 + 5",
+    "2 + 2 + 2 + 2"
+  ],
+  "lessons": [
+    {
+      "skill": "MUL3-TABLES",
+      "explanation": 1,
+      "representation": "rows of dots, one row a group",
+      "strategy": "see the equal groups and add them (repeated addition)",
+      "screens": [
+        {
+          "en": "Times means equal groups.",
+          "af": "Maal beteken gelyke groepe.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
+        },
+        {
+          "en": "4 × 3 means 4 groups of 3.",
+          "af": "4 × 3 beteken 4 groepe van 3.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
+        },
+        {
+          "en": "Each row is one group of 3.",
+          "af": "Elke ry is een groep van 3.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
+        },
+        {
+          "en": "Add the groups: 3 + 3 + 3 + 3 = 12.",
+          "af": "Tel die groepe bymekaar: 3 + 3 + 3 + 3 = 12.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
+        },
+        {
+          "en": "There are 12 dots. So 4 × 3 = 12.",
+          "af": "Daar is 12 kolle. Dus 4 × 3 = 12.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 3
+          }
+        },
+        {
+          "en": "Now 5 × 4: 5 groups of 4.",
+          "af": "Nou 5 × 4: 5 groepe van 4.",
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 4
+          }
+        },
+        {
+          "en": "Add: 4 + 4 + 4 + 4 + 4 = 20.",
+          "af": "Tel bymekaar: 4 + 4 + 4 + 4 + 4 = 20.",
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 4
+          }
+        },
+        {
+          "en": "So 5 × 4 = 20.",
+          "af": "Dus 5 × 4 = 20.",
+          "picture": {
+            "kind": "dots",
+            "rows": 5,
+            "cols": 4
+          }
+        }
+      ]
+    },
+    {
+      "skill": "MUL3-TABLES",
+      "explanation": 2,
+      "representation": "a number line with equal jumps from 0",
+      "strategy": "skip count: jump the size of one group, as many times as there are groups",
+      "screens": [
+        {
+          "en": "Another way: jump along a number line.",
+          "af": "Nog 'n manier: spring op 'n getallelyn.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 3, 6, 9, 12],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "4 × 3: make 4 jumps of 3.",
+          "af": "4 × 3: maak 4 spronge van 3.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, null, null, null, null],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Start on 0. Jump 3 each time.",
+          "af": "Begin by 0. Spring elke keer 3.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 3, 6, 9, 12],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "0, 3, 6, 9, 12. We are on 12.",
+          "af": "0, 3, 6, 9, 12. Ons is by 12.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 3, 6, 9, 12],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "So 4 × 3 = 12.",
+          "af": "Dus 4 × 3 = 12.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 3, 6, 9, 12],
+            "step": 3,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Now 2 × 5: 2 jumps of 5.",
+          "af": "Nou 2 × 5: 2 spronge van 5.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10],
+            "step": 5,
+            "forwards": true
+          }
+        },
+        {
+          "en": "0, 5, 10. We are on 10.",
+          "af": "0, 5, 10. Ons is by 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10],
+            "step": 5,
+            "forwards": true
+          }
+        },
+        {
+          "en": "So 2 × 5 = 10.",
+          "af": "Dus 2 × 5 = 10.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 5, 10],
+            "step": 5,
+            "forwards": true
+          }
+        }
+      ]
+    },
+    {
+      "skill": "REP3-ADD",
+      "explanation": 1,
+      "representation": "rows of dots, one row a group",
+      "strategy": "add one group at a time, keeping a running total",
+      "screens": [
+        {
+          "en": "Here are 3 groups. Each group has 5.",
+          "af": "Hier is 3 groepe. Elke groep het 5.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "Add one group at a time.",
+          "af": "Tel een groep op 'n slag by.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "5 + 5 = 10. Then 10 + 5 = 15.",
+          "af": "5 + 5 = 10. Dan 10 + 5 = 15.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "There are 15 dots.",
+          "af": "Daar is 15 kolle.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        },
+        {
+          "en": "So 5 + 5 + 5 = 15.",
+          "af": "Dus 5 + 5 + 5 = 15.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 5
+          }
+        }
+      ]
+    },
+    {
+      "skill": "REP3-ADD",
+      "explanation": 2,
+      "representation": "equal jumps on a number line",
+      "strategy": "skip count: make one jump of the same size for each group and read where you land",
+      "screens": [
+        {
+          "en": "Another way: jump on a number line.",
+          "af": "Nog 'n manier: spring op 'n getallelyn.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 2, 4, 6, 8],
+            "step": 2,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Work out 2 + 2 + 2 + 2. Start on 0.",
+          "af": "Werk 2 + 2 + 2 + 2 uit. Begin by 0.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, null, null, null, null],
+            "step": 2,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Make 4 jumps of 2.",
+          "af": "Maak 4 spronge van 2.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 2, 4, 6, 8],
+            "step": 2,
+            "forwards": true
+          }
+        },
+        {
+          "en": "2, 4, 6, 8. We are on 8.",
+          "af": "2, 4, 6, 8. Ons is by 8.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 2, 4, 6, 8],
+            "step": 2,
+            "forwards": true
+          }
+        },
+        {
+          "en": "So 2 + 2 + 2 + 2 = 8.",
+          "af": "Dus 2 + 2 + 2 + 2 = 8.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 2, 4, 6, 8],
+            "step": 2,
+            "forwards": true
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "4 × 3 is read as '4 groups of 3' (as the app's times-table worked steps say). Some South African classrooms read it as '4, 3 times'. Which reading should Grade 3 use?",
+    "Recheck kinds include skip counting (count-on in 2s to 5s): is that a fair 'show what you learnt' question for multiplication, or a different skill?",
+    "The earlier skill is a Grade 2 objective (repeated addition to 20). Right as the step back for Grade 3 Term 1, or should it be Grade 3 skip counting?",
+    "First-language reviewer to confirm all Afrikaans ('maal', 'groepe van', 'spronge van').",
+    "Times-table and groups questions show countable dots, also in check blocks: should checks drop the dots so the child cannot just count (review N9)?",
+    "Earlier-skill lessons (repeated addition to 20, added 22 December 2026): A rows of dots with a running total, B equal jumps on a number line. Lesson B of the times tables also skip counts on a number line: too close for a child who stepped back?",
+    "The step-back lessons for REP3-ADD use pictures close to the target lessons (review N8): the app's lesson pictures offer few other kinds. Is a child who steps back taught a genuinely different way, or should a teacher suggest one?"
+  ]
+}

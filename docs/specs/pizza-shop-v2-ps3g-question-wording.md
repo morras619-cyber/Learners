@@ -1,0 +1,3 @@
+# PS3G — Unambiguous fraction-addition prompts
+
+Founder found that "op twee dele van die pizza" confuses the number of addends with the number of equal slices. Remove the misleading portion count in both languages. The customer and requested topping remain contextual; the displayed equation supplies the actual operands. Ask explicitly for the total fraction. Do not put the calculated numerator, fraction or slice count in the pre-answer sentence. Preserve the partition size, actual order, existing answer choices, hints, feedback, baking duration and cooking mechanics. Regression tests cover varied addends in both languages. The update is preview-only; no curriculum, backend or reward change.

@@ -1,0 +1,115 @@
+{
+  "version": "G3.11",
+  "teachers": {
+    "rhino": {
+      "layouts": "rhino/layouts.json",
+      "poses": {
+        "welcoming": "rhino/welcoming.png",
+        "pointing": "../source/rhino-pointing.png",
+        "thinking": "rhino/thinking.png",
+        "explaining": "rhino/explaining.png",
+        "encouraging": "rhino/encouraging.png",
+        "celebrating": "rhino/celebrating.png"
+      }
+    },
+    "elephant": {
+      "layouts": "elephant/layouts.json",
+      "poses": {
+        "welcoming": "elephant/welcoming.png",
+        "pointing": "elephant/pointing.png",
+        "thinking": "elephant/thinking.png",
+        "explaining": "elephant/explaining.png",
+        "encouraging": "elephant/encouraging.png",
+        "celebrating": "elephant/celebrating.png"
+      }
+    },
+    "lion": {
+      "layouts": "lion/layouts.json",
+      "poses": {
+        "welcoming": "lion/welcoming.png",
+        "pointing": "lion/pointing.png",
+        "thinking": "lion/thinking.png",
+        "explaining": "lion/explaining.png",
+        "encouraging": "lion/encouraging.png",
+        "celebrating": "lion/celebrating.png"
+      }
+    },
+    "zebra": {
+      "layouts": "zebra/layouts.json",
+      "poses": {
+        "welcoming": "zebra/welcoming.png",
+        "pointing": "zebra/pointing.png",
+        "thinking": "zebra/thinking.png",
+        "explaining": "zebra/explaining.png",
+        "encouraging": "zebra/encouraging.png",
+        "celebrating": "zebra/celebrating.png"
+      }
+    },
+    "panda": {
+      "layouts": "panda/layouts.json",
+      "poses": {
+        "welcoming": "panda/welcoming.png",
+        "pointing": "panda/pointing.png",
+        "thinking": "panda/thinking.png",
+        "explaining": "panda/explaining.png",
+        "encouraging": "panda/encouraging.png",
+        "celebrating": "panda/celebrating.png"
+      }
+    },
+    "owl": {
+      "layouts": "owl/layouts.json",
+      "poses": {
+        "welcoming": "owl/welcoming.png",
+        "pointing": "owl/pointing.png",
+        "thinking": "owl/thinking.png",
+        "explaining": "owl/explaining.png",
+        "encouraging": "owl/encouraging.png",
+        "celebrating": "owl/celebrating.png"
+      }
+    },
+    "giraffe": {
+      "layouts": "giraffe/layouts.json",
+      "poses": {
+        "welcoming": "giraffe/welcoming.png",
+        "pointing": "giraffe/pointing.png",
+        "thinking": "giraffe/thinking.png",
+        "explaining": "giraffe/explaining.png",
+        "encouraging": "giraffe/encouraging.png",
+        "celebrating": "giraffe/celebrating.png"
+      }
+    },
+    "fox": {
+      "layouts": "fox/layouts.json",
+      "poses": {
+        "welcoming": "fox/welcoming.png",
+        "pointing": "fox/pointing.png",
+        "thinking": "fox/thinking.png",
+        "explaining": "fox/explaining.png",
+        "encouraging": "fox/encouraging.png",
+        "celebrating": "fox/celebrating.png"
+      }
+    },
+    "rabbit": {
+      "layouts": "rabbit/layouts.json",
+      "poses": {
+        "welcoming": "rabbit/welcoming.png",
+        "pointing": "rabbit/pointing.png",
+        "thinking": "rabbit/thinking.png",
+        "explaining": "rabbit/explaining.png",
+        "encouraging": "rabbit/encouraging.png",
+        "celebrating": "rabbit/celebrating.png"
+      }
+    },
+    "penguin": {
+      "layouts": "penguin/layouts.json",
+      "poses": {
+        "welcoming": "penguin/welcoming.png",
+        "pointing": "penguin/pointing.png",
+        "thinking": "penguin/thinking.png",
+        "explaining": "penguin/explaining.png",
+        "encouraging": "penguin/encouraging.png",
+        "celebrating": "penguin/celebrating.png"
+      }
+    }
+  }
+}

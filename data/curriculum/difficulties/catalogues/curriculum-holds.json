@@ -1,0 +1,65 @@
+{
+  "status": "draft",
+  "decided": "Founder, 21 December 2026: CAPS and ATP differences are resolved through the existing curriculum authority (the CRA numeric registry, src/curriculum/numeric-registry.ts, and the CAPS/ATP register, data/curriculum/caps-atp-discrepancies.json). MIF2 has no curriculum policy of its own. Where authorisation remains unresolved, the affected questions are withheld from learner use.",
+  "note": "Nothing here is active: MIF2 r2 and both catalogues are inactive. The frozen r2 probes are not changed; this list only records which of them may not be used with learners until the open question is settled. The teacher review packs keep every item, so teachers can still see and comment on them.",
+  "holds": [
+    {
+      "item": "k1-pv-write-102",
+      "kind": "catalogue-question",
+      "reason": "102 is above the Grade 2 bound of 99 (numeric registry, comparing and place value); the CAPS/ATP difference on writing numbers past 100 has no resolution in the CAPS/ATP register.",
+      "openQuestion": 260
+    },
+    {
+      "item": "k1-pv-choose-written",
+      "kind": "catalogue-question",
+      "reason": "102 and 1002 are above the Grade 2 bound of 99 (numeric registry); the CAPS/ATP difference on writing numbers past 100 has no resolution in the CAPS/ATP register.",
+      "openQuestion": 260
+    },
+    {
+      "item": "flu-near-double",
+      "kind": "r2-probe",
+      "reason": "8 + 5 needs recall of facts to 15: CAPS places it in Grade 2 Term 3, the ATP in Term 4. No resolution in the CAPS/ATP register; withheld before Grade 2 Term 4.",
+      "openQuestion": 260
+    },
+    {
+      "item": "sub-regroup-tens",
+      "kind": "r2-probe",
+      "reason": "Column subtraction with regrouping is Grade 5 in the ATP but the probe is Grade 4. No resolution in the CAPS/ATP register.",
+      "openQuestion": 255
+    },
+    {
+      "item": "sub-regroup-hundreds",
+      "kind": "r2-probe",
+      "reason": "Column subtraction is Grade 5 in the ATP but the probe is Grade 4. No resolution in the CAPS/ATP register.",
+      "openQuestion": 255
+    },
+    {
+      "item": "sub-no-regroup",
+      "kind": "r2-probe",
+      "reason": "Column subtraction is Grade 5 in the ATP but the probe is Grade 4. No resolution in the CAPS/ATP register.",
+      "openQuestion": 255
+    },
+    {
+      "item": "meas-shifted",
+      "kind": "r2-probe",
+      "reason": "Reading a ruler from a mark other than 0 appears later than Grade 3; placement unresolved.",
+      "openQuestion": 255
+    },
+    {
+      "item": "meas-shifted-ribbon",
+      "kind": "r2-probe",
+      "reason": "Reading a ruler from a mark other than 0 appears later than Grade 3; placement unresolved.",
+      "openQuestion": 255
+    },
+    {
+      "item": "dec-number-line",
+      "kind": "r2-probe",
+      "reason": "Number lines for decimal fractions are named only in Grade 7; placement for Grade 6 unresolved.",
+      "openQuestion": 255
+    }
+  ],
+  "notHeld": [
+    "Grade 6 percentages and multiplying or dividing decimals by 1 000 (open question 261): no catalogue question uses them. The one teaching step that used a percentage (DEC-006 transfer) was replaced with a money example.",
+    "Grade 2 money (numeric registry: 'Grade 2 money rows not extracted'): the teaching steps that used money (PV-001 and PV-002 transfer, PV-005 alternative) were replaced. The PV-002 response pattern 'Make R31' describes published research on learners, not a Wraggies question."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "set": "hidden-1",
+  "ranOn": "2026-12-10T01:17:42.185Z",
+  "dryRun": false,
+  "frozenFilesMatched": 51,
+  "hiddenSetSha256": "92a48506cc84c2cb88d8230b65409761de370d0d622db3039f4d550a6085a27e",
+  "results": {
+    "data/simulation/hidden/set-1-results.json": "a8e7903aec922146da4da7fcf12bb46a42e0ccfa8dd8852f734ecdd57efb50ab",
+    "docs/review/simulation/hidden-test/set-1-results.md": "26dadd48eea89428d1e01f42fcf82957a741aebb702a0d99a31201c47065edf8"
+  }
+}

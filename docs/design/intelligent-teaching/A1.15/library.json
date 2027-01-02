@@ -1,0 +1,113 @@
+{
+  "version": "A1.15",
+  "poses": [
+    "welcoming",
+    "explaining",
+    "pointing",
+    "thinking",
+    "encouraging",
+    "celebrating"
+  ],
+  "teachers": {
+    "rhino": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/rhino/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/rhino/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/rhino/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/rhino/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/rhino/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/rhino/celebrating.webp"
+      }
+    },
+    "elephant": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/elephant/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/elephant/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/elephant/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/elephant/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/elephant/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/elephant/celebrating.webp"
+      }
+    },
+    "zebra": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/zebra/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/zebra/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/zebra/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/zebra/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/zebra/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/zebra/celebrating.webp"
+      }
+    },
+    "panda": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/panda/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/panda/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/panda/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/panda/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/panda/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/panda/celebrating.webp"
+      }
+    },
+    "owl": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/owl/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/owl/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/owl/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/owl/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/owl/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/owl/celebrating.webp"
+      }
+    },
+    "giraffe": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/giraffe/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/giraffe/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/giraffe/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/giraffe/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/giraffe/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/giraffe/celebrating.webp"
+      }
+    },
+    "fox": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/fox/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/fox/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/fox/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/fox/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/fox/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/fox/celebrating.webp"
+      }
+    },
+    "rabbit": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/rabbit/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/rabbit/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/rabbit/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/rabbit/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/rabbit/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/rabbit/celebrating.webp"
+      }
+    },
+    "penguin": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/penguin/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/penguin/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/penguin/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/penguin/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/penguin/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/penguin/celebrating.webp"
+      }
+    },
+    "lion": {
+      "poses": {
+        "welcoming": "mobile/assets/mascots/poses/lion/welcoming.webp",
+        "explaining": "mobile/assets/mascots/poses/lion/explaining.webp",
+        "pointing": "mobile/assets/mascots/poses/lion/pointing.webp",
+        "thinking": "mobile/assets/mascots/poses/lion/thinking.webp",
+        "encouraging": "mobile/assets/mascots/poses/lion/encouraging.webp",
+        "celebrating": "mobile/assets/mascots/poses/lion/celebrating.webp"
+      }
+    }
+  }
+}

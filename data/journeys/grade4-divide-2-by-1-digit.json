@@ -1,0 +1,740 @@
+{
+  "format": "journey-1",
+  "status": "draft",
+  "pack": {
+    "key": "grade4-divide-2-by-1-digit",
+    "label": "Grade 4 dividing a 2-digit by a 1-digit number, skill gaps only (DRAFT, for teacher review)",
+    "grades": [4],
+    "poolVersion": "j4b-pool-1"
+  },
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G4-T2-02",
+  "source": {
+    "document": "2026 Annual Teaching Plans: English Mathematics: Grade 4",
+    "year": "2026 ATP",
+    "file": "docs/sources/2026_ATP_Mathematics_Grade_4.pdf",
+    "labelNote": "The 2026 ATP itself (DBE Circular S19 of 2025, p.2); the curriculum version label is '2026 ATP'."
+  },
+  "note": "DRAFT, for founder and teacher review (batch 3, data-driven journey, 25 December 2026). One skill gap from Grade 4 Term 2 'WHOLE NUMBERS: DIVISION' (2026 ATP Grade 4, Term 2, p.3: 'Division of at least a two-digit number by a one-digit number'), with Grade 4 Term 1 multiplication and division as inverse operations (p.1) as the earlier skill, which has its own lessons A and B, so the journey can step back. Lesson A shares tens and ones and opens a ten; lesson B builds up with multiplication facts. After a lesson the child answers new questions alone, first try, typed in every check and in more than one form; later checks ask again after some days with no teaching in between. Every division has nothing left over: remainders (p.4) and 3-digit numbers (p.3) are left for later journeys. The sharing stories use 2 to 6 people; dividing by 7, 8 and 9 is in the plain questions. Questions come from the app's existing practice templates with fixed settings; code computes every answer. No question points to a mix-up (decision 268). Written by Claude: a draft for founder and teacher review, reviewed by neither yet; the Afrikaans is only AI-checked.",
+  "skills": [
+    {
+      "code": "DIV4-2BY1",
+      "kind": "target",
+      "gradeLabel": "Grade 4",
+      "name": "Dividing a 2-digit by a 1-digit number",
+      "description": "Divides a 2-digit number by a 1-digit number with nothing left over (56 ÷ 4 = 14) by sharing the tens and then the ones, or by building up with multiplication facts, checks by multiplying, and solves sharing stories.",
+      "childName": "Divide 2-digit numbers",
+      "childNameAf": "Deel 2-syfergetalle",
+      "objectiveCodes": ["G4-T2-02-01", "G4-T2-02-03", "G4-T2-02-04"],
+      "earlier": ["DIV4-FACTS"],
+      "learnAfter": [],
+      "workOnNext": "Dividing a 2-digit number: for 56 ÷ 4, share the 5 tens first (1 each, 1 ten left), open the ten that is left, then share 16 ones (4 each): 14. Check: 4 × 14 = 56.",
+      "tryTogether": "Take 5 bundles of ten straws and 6 loose ones. Share them between 4 people: bundles first, then open the last bundle. How many does each person get?",
+      "source": {
+        "page": 3,
+        "quote": "Division of at least a two-digit number by a one-digit number"
+      },
+      "range": {
+        "max": 99,
+        "basis": "2026 ATP Grade 4 Term 2 p.3: 'Division of at least a two-digit number by a one-digit number': the biggest 2-digit number is 99."
+      },
+      "transfer": [
+        {
+          "form": "j-g4d-measure",
+          "note": "Division with lengths, masses and capacities (ATP p.4 'Measurement contexts'): a new setting that the journey's teaching and checks never use."
+        }
+      ]
+    },
+    {
+      "code": "DIV4-FACTS",
+      "kind": "earlier",
+      "gradeLabel": "Grade 4 (multiplication, Term 1)",
+      "name": "Division facts from the times tables",
+      "description": "Uses a multiplication fact to find a division fact (4 × 7 = 28, so 28 ÷ 4 = 7) and knows that multiplying and dividing undo each other.",
+      "childName": "Division facts",
+      "childNameAf": "Deelfeite",
+      "objectiveCodes": ["G4-T1-05-04", "G4-T1-05-01", "G4-T1-05-05", "G4-T1-05-08"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Division facts: for 28 ÷ 4, think '4 times what makes 28?'. 4 × 7 = 28, so 28 ÷ 4 = 7.",
+      "tryTogether": "Put 18 beans in 3 equal rows. Say all the facts you can see: 3 × 6 = 18, 18 ÷ 3 = 6, 18 ÷ 6 = 3. Then try 20 beans in 4 rows.",
+      "source": {
+        "page": 1,
+        "quote": "Use any two techniques to perform and check written and mental calculations of whole numbers including:\n– Estimation\n– Building up and breaking down numbers\n– Doubling and halving\n– Using multiplication and division as inverse operations"
+      },
+      "range": {
+        "max": 100,
+        "basis": "2026 ATP Grade 4 Term 1 p.1-2: 'Multiplication of one-digit numbers by numbers up to 10' and 'Multiples of one-digit numbers to at least 100'."
+      },
+      "transfer": []
+    }
+  ],
+  "forms": [
+    {
+      "id": "j-g4d-div",
+      "skill": "DIV4-2BY1",
+      "category": "procedural",
+      "objectiveCode": "G4-T2-02-01",
+      "template": "divide",
+      "params": {
+        "dividend": {
+          "min": 30,
+          "max": 99
+        },
+        "divisor": {
+          "min": 2,
+          "max": 9
+        }
+      },
+      "hint": {
+        "en": "Break the first number into parts that are easy to divide.",
+        "af": "Breek die eerste getal op in dele wat maklik is om te deel."
+      }
+    },
+    {
+      "id": "j-g4d-inverse",
+      "skill": "DIV4-2BY1",
+      "category": "conceptual",
+      "objectiveCode": "G4-T2-02-03",
+      "use": "recheck",
+      "template": "times-table",
+      "params": {
+        "tables": [2, 3, 4, 5, 6, 7, 8, 9],
+        "upTo": 12,
+        "divide": true,
+        "maxProduct": 99
+      },
+      "hint": {
+        "en": "Multiplying and dividing undo each other. Which fact fits these numbers?",
+        "af": "Vermenigvuldiging en deling maak mekaar ongedaan. Watter feit pas by hierdie getalle?"
+      },
+      "only": "two-digit-dividend"
+    },
+    {
+      "id": "j-g4d-story",
+      "skill": "DIV4-2BY1",
+      "category": "application",
+      "objectiveCode": "G4-T2-02-04",
+      "template": "word-problem",
+      "params": {
+        "ops": ["÷"],
+        "max": 99,
+        "groupMax": 99,
+        "divisors": [2, 3, 4, 5, 6],
+        "factorMax": 40
+      },
+      "hint": {
+        "en": "Everyone gets the same number: divide.",
+        "af": "Almal kry ewe veel: deel."
+      },
+      "beyondLink": "Grade 4 sharing stories with 2-digit totals to 99 and answers to 40, inside 'Division of at least a two-digit number by a one-digit number' (p.3); the question-template file's sample for this objective stops at 9 × 9 = 81.",
+      "only": "two-digit-dividend"
+    },
+    {
+      "id": "j-g4d-div-check",
+      "skill": "DIV4-2BY1",
+      "category": "procedural",
+      "objectiveCode": "G4-T2-02-01",
+      "use": "recheck",
+      "template": "divide",
+      "params": {
+        "dividend": {
+          "min": 48,
+          "max": 99
+        },
+        "divisor": {
+          "min": 2,
+          "max": 6
+        }
+      },
+      "hint": {
+        "en": "Start with 10 groups. How much is still left to share?",
+        "af": "Begin met 10 groepe. Hoeveel moet nog gedeel word?"
+      },
+      "only": "ten-or-more-groups"
+    },
+    {
+      "id": "j-g4d-story-money",
+      "skill": "DIV4-2BY1",
+      "category": "application",
+      "objectiveCode": "G4-T2-02-04",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["÷"],
+        "max": 99,
+        "groupMax": 99,
+        "divisors": [2, 3, 4, 5, 6],
+        "factorMax": 40,
+        "money": true
+      },
+      "hint": {
+        "en": "Share the rand equally: divide.",
+        "af": "Deel die rand gelykop: deel."
+      },
+      "beyondLink": "Grade 4 sharing stories with 2-digit totals to 99 and answers to 40, inside 'Division of at least a two-digit number by a one-digit number' (p.3); the question-template file's sample for this objective stops at 9 × 9 = 81.",
+      "only": "two-digit-dividend"
+    },
+    {
+      "id": "j-g4d-measure",
+      "skill": "DIV4-2BY1",
+      "category": "application",
+      "objectiveCode": "G4-T2-02-04",
+      "use": "recheck",
+      "template": "measure-story",
+      "params": {
+        "kinds": ["length", "mass", "capacity"],
+        "ops": ["÷"],
+        "max": 99
+      },
+      "hint": {
+        "en": "Equal pieces or equal parts: divide.",
+        "af": "Gelyke stukke of gelyke dele: deel."
+      },
+      "only": "two-digit-dividend"
+    },
+    {
+      "id": "j-g4d-facts",
+      "skill": "DIV4-FACTS",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-04",
+      "template": "times-table",
+      "params": {
+        "tables": [2, 3, 4, 5, 6, 7, 8, 9, 10],
+        "upTo": 10,
+        "divide": true
+      },
+      "hint": {
+        "en": "Use a multiplication fact with the same numbers.",
+        "af": "Gebruik 'n vermenigvuldigingsfeit met dieselfde getalle."
+      },
+      "only": "two-or-more-groups"
+    },
+    {
+      "id": "j-g4d-mult1by1",
+      "skill": "DIV4-FACTS",
+      "category": "procedural",
+      "objectiveCode": "G4-T1-05-01",
+      "use": "recheck",
+      "template": "multiply",
+      "params": {
+        "a": {
+          "min": 2,
+          "max": 9
+        },
+        "b": {
+          "min": 1,
+          "max": 10
+        }
+      },
+      "hint": {
+        "en": "How many groups? How many in each?",
+        "af": "Hoeveel groepe? Hoeveel in elkeen?"
+      }
+    },
+    {
+      "id": "j-g4d-multiples",
+      "skill": "DIV4-FACTS",
+      "category": "conceptual",
+      "objectiveCode": "G4-T1-05-05",
+      "use": "recheck",
+      "template": "multiple-of",
+      "params": {
+        "divisor": {
+          "min": 2,
+          "max": 9
+        },
+        "max": 100
+      },
+      "hint": {
+        "en": "Count in the number asked. Which one do you land on?",
+        "af": "Tel in spronge van die getal. Op watter een kom jy uit?"
+      }
+    },
+    {
+      "id": "j-g4d-share-money",
+      "skill": "DIV4-FACTS",
+      "category": "application",
+      "objectiveCode": "G4-T1-05-08",
+      "use": "recheck",
+      "template": "word-problem",
+      "params": {
+        "ops": ["÷"],
+        "max": 100,
+        "factorMax": 10,
+        "money": true
+      },
+      "hint": {
+        "en": "How many rand for each friend? Think of a times fact.",
+        "af": "Hoeveel rand vir elke maat? Dink aan 'n maalfeit."
+      }
+    }
+  ],
+  "lessonExamples": [
+    "16 ÷ 4",
+    "56 ÷ 4",
+    "4 × 14",
+    "24 ÷ 3",
+    "54 ÷ 3",
+    "10 × 4",
+    "20 × 4",
+    "92 − 80",
+    "3 × 4",
+    "20 + 3",
+    "92 ÷ 4",
+    "80 + 12",
+    "10 × 6",
+    "78 − 60",
+    "3 × 6",
+    "10 + 3",
+    "78 ÷ 6",
+    "18 ÷ 3",
+    "18 ÷ 6",
+    "4 × 7",
+    "28 ÷ 4",
+    "24 ÷ 6",
+    "5 × 8",
+    "40 + 8",
+    "48 ÷ 8"
+  ],
+  "lessonFacts": [
+    "50 + 6 = 56",
+    "10 + 6 = 16",
+    "16 ÷ 4 = 4",
+    "56 ÷ 4 = 14",
+    "10 + 4 = 14",
+    "20 + 4 = 24",
+    "24 ÷ 3 = 8",
+    "54 ÷ 3 = 18",
+    "10 + 8 = 18",
+    "10 × 4 = 40",
+    "20 × 4 = 80",
+    "92 − 80 = 12",
+    "3 × 4 = 12",
+    "20 + 3 = 23",
+    "92 ÷ 4 = 23",
+    "10 × 6 = 60",
+    "78 − 60 = 18",
+    "3 × 6 = 18",
+    "10 + 3 = 13",
+    "78 ÷ 6 = 13",
+    "4 × 7 = 28",
+    "6 + 6 = 12",
+    "12 + 6 = 18",
+    "18 + 6 = 24",
+    "1 × 6 = 6",
+    "2 × 6 = 12",
+    "4 × 6 = 24",
+    "5 × 8 = 40",
+    "40 + 8 = 48",
+    "48 ÷ 8 = 6"
+  ],
+  "lessons": [
+    {
+      "skill": "DIV4-2BY1",
+      "explanation": 1,
+      "representation": "bundles of ten sticks and loose sticks",
+      "strategy": "share the tens first, open a ten that is left over, then share the ones",
+      "screens": [
+        {
+          "en": "Dividing can mean sharing equally. 56 ÷ 4: share 56 sticks into 4 equal groups.",
+          "af": "Deel kan gelyke verdeling beteken. 56 ÷ 4: verdeel 56 stokkies in 4 gelyke groepe.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 5,
+            "ones": 6
+          }
+        },
+        {
+          "en": "Share the tens first. Each of the 4 groups gets one ten, and 1 ten is left.",
+          "af": "Deel eers die tiene uit. Elk van die 4 groepe kry een tien, en 1 tien bly oor.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 6
+          }
+        },
+        {
+          "en": "Open the bundle that is left. A ten is ten ones, so with the loose sticks there are 16 ones.",
+          "af": "Maak die bondel wat oorbly, oop. 'n Tien is tien ene, dus is daar saam met die los stokkies 16 ene.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 16
+          }
+        },
+        {
+          "en": "Share the 16 ones: 16 ÷ 4 = 4. Each group gets four more.",
+          "af": "Deel die 16 ene uit: 16 ÷ 4 = 4. Elke groep kry nog vier.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 16
+          }
+        },
+        {
+          "en": "Each group now has 1 ten and 4 ones. So 56 ÷ 4 = 14.",
+          "af": "Elke groep het nou 1 tien en 4 ene. Dus 56 ÷ 4 = 14.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 4
+          }
+        },
+        {
+          "en": "Check: put the 4 groups back together. 4 × 14 = 56. That is the number we started with.",
+          "af": "Kontroleer: sit die 4 groepe weer bymekaar. 4 × 14 = 56. Dit is die getal waarmee ons begin het.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 5,
+            "ones": 6
+          }
+        },
+        {
+          "en": "Now 54 ÷ 3. Each of the 3 groups gets one ten, and 2 tens are left.",
+          "af": "Nou 54 ÷ 3. Elk van die 3 groepe kry een tien, en 2 tiene bly oor.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 2,
+            "ones": 4
+          }
+        },
+        {
+          "en": "Open them: now there are 24 ones to share. 24 ÷ 3 = 8 for each group.",
+          "af": "Maak hulle oop: nou is daar 24 ene om te deel. 24 ÷ 3 = 8 vir elke groep.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 0,
+            "ones": 24
+          }
+        },
+        {
+          "en": "Each group has 1 ten and 8 ones. So 54 ÷ 3 = 18.",
+          "af": "Elke groep het 1 tien en 8 ene. Dus 54 ÷ 3 = 18.",
+          "picture": {
+            "kind": "bundles",
+            "tens": 1,
+            "ones": 8
+          }
+        }
+      ]
+    },
+    {
+      "skill": "DIV4-2BY1",
+      "explanation": 2,
+      "representation": "a table of multiplication facts",
+      "strategy": "turn the question around: build up to the number with multiplication facts you know, then count the groups",
+      "screens": [
+        {
+          "en": "Another way: turn the question around. 92 ÷ 4 asks: how many 4s make 92?",
+          "af": "Nog 'n manier: draai die vraag om. 92 ÷ 4 vra: hoeveel 4'e maak 92?"
+        },
+        {
+          "en": "Start with facts you know. 10 × 4 = 40 and 20 × 4 = 80. That is close to 92.",
+          "af": "Begin met feite wat jy ken. 10 × 4 = 40 en 20 × 4 = 80. Dit is naby 92.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["10 × 4", "40"],
+              ["20 × 4", "80"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["10 × 4", "40"],
+              ["20 × 4", "80"]
+            ]
+          }
+        },
+        {
+          "en": "How much is still needed? 92 − 80 = 12.",
+          "af": "Hoeveel kort ons nog? 92 − 80 = 12.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["92", "92"],
+              ["−", "−"],
+              ["80", "80"],
+              ["=", "="],
+              ["", "12"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["92", "92"],
+              ["−", "−"],
+              ["80", "80"],
+              ["=", "="],
+              ["", "12"]
+            ]
+          }
+        },
+        {
+          "en": "How many 4s make 12? 3 × 4 = 12. So we need 3 more groups.",
+          "af": "Hoeveel 4'e maak 12? 3 × 4 = 12. Dus kort ons nog 3 groepe.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["3 × 4", "12"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["3 × 4", "12"]]
+          }
+        },
+        {
+          "en": "Add the groups: 20 + 3 = 23. So 92 ÷ 4 = 23.",
+          "af": "Tel die groepe bymekaar: 20 + 3 = 23. Dus 92 ÷ 4 = 23.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["20", "20"],
+              ["+", "+"],
+              ["3", "3"],
+              ["=", "="],
+              ["", "23"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["20", "20"],
+              ["+", "+"],
+              ["3", "3"],
+              ["=", "="],
+              ["", "23"]
+            ]
+          }
+        },
+        {
+          "en": "Why does it work? The two parts, 80 and 12, make the whole 92: 80 + 12 = 92.",
+          "af": "Hoekom werk dit? Die twee dele, 80 en 12, maak die hele 92: 80 + 12 = 92.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["80", "80"],
+              ["+", "+"],
+              ["12", "12"],
+              ["=", "="],
+              ["", "92"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["80", "80"],
+              ["+", "+"],
+              ["12", "12"],
+              ["=", "="],
+              ["", "92"]
+            ]
+          }
+        },
+        {
+          "en": "Now 78 ÷ 6. 10 × 6 = 60. Still needed: 78 − 60 = 18.",
+          "af": "Nou 78 ÷ 6. 10 × 6 = 60. Kort nog: 78 − 60 = 18.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [["10 × 6", "60"]]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [["10 × 6", "60"]]
+          }
+        },
+        {
+          "en": "3 × 6 = 18. The groups are 10 + 3 = 13. So 78 ÷ 6 = 13.",
+          "af": "3 × 6 = 18. Die groepe is 10 + 3 = 13. Dus 78 ÷ 6 = 13.",
+          "picture": {
+            "kind": "table",
+            "top": "Calculation",
+            "bottom": "Answer",
+            "columns": [
+              ["10", "10"],
+              ["+", "+"],
+              ["3", "3"],
+              ["=", "="],
+              ["", "13"]
+            ]
+          },
+          "pictureAf": {
+            "kind": "table",
+            "top": "Berekening",
+            "bottom": "Antwoord",
+            "columns": [
+              ["10", "10"],
+              ["+", "+"],
+              ["3", "3"],
+              ["=", "="],
+              ["", "13"]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "DIV4-FACTS",
+      "explanation": 1,
+      "representation": "one picture of dots in equal rows",
+      "strategy": "see one multiplication fact and two division facts in the same picture",
+      "screens": [
+        {
+          "en": "There are 3 rows with 6 in each: 3 × 6 = 18.",
+          "af": "Daar is 3 rye met 6 in elkeen: 3 × 6 = 18.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 6
+          }
+        },
+        {
+          "en": "Now go backwards. Share 18 dots into 3 rows: 18 ÷ 3 = 6. That is 6 in each row.",
+          "af": "Gaan nou terug. Verdeel 18 kolle in 3 rye: 18 ÷ 3 = 6. Dit is 6 in elke ry.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 6
+          }
+        },
+        {
+          "en": "Or make groups of 6: 18 ÷ 6 = 3. There are 3 groups.",
+          "af": "Of maak groepe van 6: 18 ÷ 6 = 3. Daar is 3 groepe.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 6
+          }
+        },
+        {
+          "en": "The same dots show all three facts. Multiplying joins equal groups; dividing takes them apart.",
+          "af": "Dieselfde kolle wys al drie feite. Vermenigvuldiging voeg gelyke groepe saam; deling haal hulle uitmekaar.",
+          "picture": {
+            "kind": "dots",
+            "rows": 3,
+            "cols": 6
+          }
+        },
+        {
+          "en": "So for 28 ÷ 4, think: 4 times what makes 28? 4 × 7 = 28.",
+          "af": "Dus vir 28 ÷ 4, dink: 4 maal wat maak 28? 4 × 7 = 28.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 7
+          }
+        },
+        {
+          "en": "That tells us 28 ÷ 4 = 7. Each row has 7.",
+          "af": "Dit sê vir ons 28 ÷ 4 = 7. Elke ry het 7.",
+          "picture": {
+            "kind": "dots",
+            "rows": 4,
+            "cols": 7
+          }
+        }
+      ]
+    },
+    {
+      "skill": "DIV4-FACTS",
+      "explanation": 2,
+      "representation": "equal jumps on a number line",
+      "strategy": "count in the number you divide by, or go on from a fact you know, and count the jumps",
+      "screens": [
+        {
+          "en": "Another way for 24 ÷ 6: count in sixes until you reach 24.",
+          "af": "Nog 'n manier vir 24 ÷ 6: tel in sesse totdat jy by 24 kom.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, null, null, null, null],
+            "step": 6,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Start on 0 and make jumps of 6: 6, 12, 18, 24.",
+          "af": "Begin by 0 en maak spronge van 6: 6, 12, 18, 24.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 6, 12, 18, 24],
+            "step": 6,
+            "forwards": true
+          }
+        },
+        {
+          "en": "It took 4 jumps to reach 24. So 24 ÷ 6 = 4: each jump is one group of six.",
+          "af": "Dit het 4 spronge gevat om by 24 te kom. Dus 24 ÷ 6 = 4: elke sprong is een groep van ses.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [0, 6, 12, 18, 24],
+            "step": 6,
+            "forwards": true
+          }
+        },
+        {
+          "en": "You can also start from a fact you know. For 48 ÷ 8, you may know 5 × 8 = 40.",
+          "af": "Jy kan ook begin by 'n feit wat jy ken. Vir 48 ÷ 8 weet jy dalk 5 × 8 = 40.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, null],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "en": "One more eight takes you from 40 to 48: 40 + 8 = 48.",
+          "af": "Nog een agt vat jou van 40 na 48: 40 + 8 = 48.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 48],
+            "step": 8,
+            "forwards": true
+          }
+        },
+        {
+          "en": "Five eights and one more is six eights. So 48 ÷ 8 = 6 groups.",
+          "af": "Vyf agte en nog een is ses agte. Dus 48 ÷ 8 = 6 groepe.",
+          "picture": {
+            "kind": "numberLine",
+            "numbers": [40, 48],
+            "step": 8,
+            "forwards": true
+          }
+        }
+      ]
+    }
+  ],
+  "teacherReview": [
+    "Lesson A shares tens and ones with sticks and opens a ten; lesson B builds up with multiplication facts. The ATP asks for 'any two' techniques. Are these the two a Grade 4 teacher would choose, and which first?",
+    "The stick picture holds at most 5 tens, so lesson A's examples (56 ÷ 4 and 54 ÷ 3) stay below 60; questions go to 99. Enough for a child to carry the idea to bigger numbers?",
+    "Remainders (p.4 'Grouping and equal sharing with remainders') and 3-digit numbers (p.3) are not in this journey: the child is not told that a sum may have something left over. Right for a first division journey?",
+    "Some questions are facts (72 ÷ 9), some need two steps (92 ÷ 4). Should the journey keep only divisions with an answer of 10 or more?",
+    "The transfer stories (rope, flour, milk) sometimes divide by 10, a 2-digit number, although the page says 'by a one-digit number' (the template's own setting). Acceptable as an easy case?",
+    "One word per idea: 'deel' is used for divide, share and part in the Afrikaans; 'vermenigvuldig' for multiply and 'maalfeit' for a times fact. First-language reviewer to confirm.",
+    "The earlier skill's lessons use dots and a number line. Is a child who steps back taught in a genuinely different way from the lessons on 2-digit division?"
+  ]
+}

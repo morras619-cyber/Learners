@@ -1,0 +1,186 @@
+[
+  {
+    "passageId": "AFRHL-G7-CORE-T1-KORTVERHAAL-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t1-kortverhaal",
+    "language": "af",
+    "title": "Die tweede kans",
+    "text": "Die bus was laat, en Anke het geweet sy gaan die wiskundetoets mis. Sy het by die halte gestaan, die reën op haar gesig, en na die leë pad gestaar.\n\nToe sien sy die ou man. Hy het langs die pad op sy knieë gesit en tussen sy uitgestorte appels rondgevroetel. Mense het verbygestap. Niemand het gestop nie.\n\nAnke het op haar horlosie gekyk. As sy nou begin stap, kon sy die skool betyds haal. Sy het geaarsel. Toe het sy haar tas neergesit en langs hom gekniel.\n\n\"Dankie, my kind,\" het hy gesê toe die laaste appel in die sak was. \"Wat is jou naam?\"\n\nDie volgende oggend het die skoolhoof haar na sy kantoor geroep. Anke se hart het in haar skoene gesink. Maar langs die skoolhoof het die ou man gesit, glimlaggend.\n\n\"Mnr. Bester is die voorsitter van ons beheerliggaam,\" het die skoolhoof gesê. \"Hy het my vertel hoekom jy laat was. Jy kan die toets Vrydag skryf.\"",
+    "subtype": "short_narrative",
+    "art": null,
+    "passageSha256": "65ea70811b3cf6825c787602ea39550763f6f9293fbc218f8391ed9c6044d795",
+    "questions": [
+      {
+        "id": "AFRHL-G7-T1-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is die konflik in die kortverhaal?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Wie vertel die verhaal?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-Q3",
+        "format": "best_explanation",
+        "prompt": "'Anke se hart het in haar skoene gesink.' Wat beteken dit?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Watter tema pas die beste by die verhaal?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Waar en wanneer begin die verhaal (die ruimte en agtergrond)?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-Q6",
+        "format": "order",
+        "prompt": "Rangskik die gebeure in die volgorde van die intrige."
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-Q7",
+        "format": "best_explanation",
+        "prompt": "'Mense het verbygestap. Niemand het gestop nie.' Hoekom sit die skrywer hierdie sinne in?"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Watter opsomming van die verhaal is die beste?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G7-T1-02-01-W1",
+        "format": "written",
+        "prompt": "Hoekom het Anke geaarsel voordat sy die ou man gehelp het?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-W2",
+        "format": "written",
+        "prompt": "“Anke se hart het in haar skoene gesink.” Verduidelik wat hierdie uitdrukking beteken en hoekom sy so gevoel het.",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRHL-G7-T1-02-01-W3",
+        "format": "written",
+        "prompt": "Watter les leer hierdie verhaal? Verwys na die einde van die verhaal.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRHL-G7-CORE-T2-ROMAN-AF",
+    "source": "data/questions/afrhl/grade7.json",
+    "key": "t2-roman",
+    "language": "af",
+    "title": "Uit die roman 'Die Kode in die Kelder' - Hoofstuk 9",
+    "text": "Marli het die kelderdeur net 'n skrefie oopgedruk. Die skarniere het gekerm soos 'n ou hond.\n\n\"Jy is mal,\" het Thabo agter haar gefluister. \"Mnr. Venter sal ons uitskop as hy ons hier kry.\"\n\n\"Mnr. Venter is in Kaapstad,\" het Marli gesê, al was haar stem nie so seker soos haar woorde nie. \"En die kaart sê die sleutel is hier onder.\"\n\nDie kelder het na klam papier geruik. Rakke vol ou lêers het tot teen die plafon gestaan. Marli se flits het oor die stof gedans - en toe gaan staan.\n\nOp die middelste rak, tussen die lêers, het 'n klein metaalkissie gelê. Daar was nie 'n stoffie op nie.\n\n\"Thabo,\" het sy stadig gesê, \"iemand was nou net hier.\"",
+    "subtype": "novel_extract",
+    "art": null,
+    "passageSha256": "8acd309a5f9947a6b5cea1c5600147f09118e49847518b8cbdfa03f42c6adb01",
+    "questions": [
+      {
+        "id": "AFRHL-G7-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "'Die skarniere het gekerm soos 'n ou hond.' Watter atmosfeer skep hierdie sin?"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-03-Q2",
+        "format": "best_explanation",
+        "prompt": "'Marli het gesê, al was haar stem nie so seker soos haar woorde nie.' Wat leer ons oor Marli?"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-03-Q3",
+        "format": "best_explanation",
+        "prompt": "Hoekom sê Marli 'iemand was nou net hier'?"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Waar speel hierdie uittreksel af (die ruimte)?"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Wat leer ons oor Thabo uit wat hy in die uittreksel sê?"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "'Marli het die kelderdeur net 'n skrefie oopgedruk.' Wat beteken 'n skrefie?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRHL-G7-T2-02-03-W1",
+        "format": "written",
+        "prompt": "Watter bewys het Marli dat iemand pas in die kelder was?",
+        "reason": "Existing unsupported/written response route"
+      },
+      {
+        "id": "AFRHL-G7-T2-02-03-W2",
+        "format": "written",
+        "prompt": "“Die skarniere het gekerm soos 'n ou hond.” Benoem die stylfiguur en sê watter stemming dit skep.",
+        "reason": "Existing unsupported/written response route"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T4-LEGENDE-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t4-legende",
+    "language": "af",
+    "title": "Thembi en die Reënvoël",
+    "text": "Lank gelede was daar 'n dorpie in die berge. Daar het 'n dapper meisie gewoon met die naam Thembi.\n\nEen somer het die rivier opgedroog. Die mielies het verlep en die koeie was dors. Die ou mense het gesê: \"Bo-op die berg woon die Reënvoël. Net hy kan reën bring.\"\n\nNiemand wou die steil berg uitklim nie. Maar Thembi het haar kalbas vol water gemaak en begin klim. Sy het drie dae lank in die hitte geklim.\n\nBo-op die berg het sy die Reënvoël gekry. Hy was siek en dors. Thembi het haar laaste water vir hom gegee.\n\nDie Reënvoël het sy vlerke oopgesprei en hoog in die lug gevlieg. Donker wolke het gekom, en dit het drie dae lank gereën.\n\nToe die son weer uitkom, het 'n reënboog oor die waterval by die dorpie gestaan. Die mense sê dit is Thembi se pad na die berg.\n\nTot vandag toe sê die ouers vir hul kinders: \"'n Goeie hart bring reën.\"",
+    "subtype": "legend",
+    "art": null,
+    "passageSha256": "082870d52961d417bc751c75582cdc0486b6c53865134a15f80c0b741e5416cc",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Wat was die dorpie se probleem?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q2",
+        "format": "best_explanation",
+        "prompt": "Hoekom het die Reënvoël reën gebring?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q3",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Thembi die beste?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "\"'n Goeie hart bring reën.\" Wat beteken dit?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q5",
+        "format": "choose_one",
+        "prompt": "Waar speel die verhaal af?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "'Die mielies het verlep.' Wat beteken 'verlep'?"
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q7",
+        "format": "order",
+        "prompt": "Rangskik die gebeure van die legende."
+      },
+      {
+        "id": "AFRFAL-G5-T4-02-01-Q8",
+        "format": "choose_one",
+        "prompt": "Wat is die reënboog oor die waterval, volgens die mense in die dorpie?"
+      }
+    ],
+    "held": []
+  }
+]

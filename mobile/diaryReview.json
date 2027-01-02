@@ -1,0 +1,269 @@
+[
+  {
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t4-dagboek",
+    "language": "af",
+    "kind": "personal",
+    "title": "Uit Hannah se dagboek",
+    "text": "Maandag\nMôre skryf ons 'n wiskundetoets. Ek is baie gespanne. Ek kan nie slaap nie.\n\nDinsdag\nVoor skool het ek met my hond gaan stap. Ek het na die voëls in die natuur geluister. Toe was ek baie kalmer. Die toets was nie so moeilik nie.",
+    "questions": [
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q11",
+        "format": "choose_one",
+        "prompt": "Watter toets skryf Hannah?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q12",
+        "format": "choose_one",
+        "prompt": "Hoe voel Hannah op Maandag?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q13",
+        "format": "choose_one",
+        "prompt": "Met wie gaan stap Hannah?"
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q14",
+        "format": "true_false",
+        "prompt": "Hannah gaan stap ná skool."
+      },
+      {
+        "id": "AFRFAL-G3-T4-03-01-Q15",
+        "format": "choose_one",
+        "prompt": "Wat maak Hannah kalmer?"
+      }
+    ],
+    "structure": "Two weekday-headed entries without a greeting.",
+    "sourceBlobSha": "c260e35792ff8a0260c9f553871bba3896840a0d",
+    "writtenQuestions": []
+  },
+  {
+    "source": "data/questions/enghl/grade3.json",
+    "key": "diary",
+    "language": "en",
+    "kind": "observation-log",
+    "title": "My weather diary",
+    "text": "Monday: sunny and hot\nTuesday: cloudy\nWednesday: rainy, so we played inside\nThursday: windy, my hat blew away\nFriday: sunny again",
+    "questions": [
+      {
+        "id": "ENGHL-G3-T2-04-05-Q1",
+        "format": "choose_one",
+        "prompt": "Which day was rainy?"
+      },
+      {
+        "id": "ENGHL-G3-T2-04-05-Q2",
+        "format": "choose_one",
+        "prompt": "What happened on Thursday?"
+      },
+      {
+        "id": "ENGHL-G3-T2-04-05-Q4",
+        "format": "choose_one",
+        "prompt": "What was the weather on Friday?"
+      },
+      {
+        "id": "ENGHL-G3-T2-04-05-Q5",
+        "format": "true_false",
+        "prompt": "It was sunny on two days."
+      },
+      {
+        "id": "ENGHL-G3-T2-04-05-Q6",
+        "format": "choose_one",
+        "prompt": "Why did they play inside?"
+      },
+      {
+        "id": "ENGHL-G3-T3-04-03-Q6",
+        "format": "match",
+        "prompt": "Match each day to its weather."
+      }
+    ],
+    "structure": "Five weekday observations, one per line; not a conventional personal diary.",
+    "sourceBlobSha": "1fe840e0660ad414177ff3af1c0f56931cec8d80",
+    "writtenQuestions": []
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t1-diary",
+    "language": "en",
+    "kind": "personal",
+    "title": "From 'Sipho and the Big Match': Sipho's diary",
+    "text": "Saturday, 8 February\n\nDear Diary\n\nToday was the big final. In the first minute I slipped in the mud and fell. My face went hot when the other children laughed.\n\nThen I remembered what Kagiso told me. I just played like I do at break. In the last five minutes I passed the ball to Kagiso, and he scored! We won 2-1.\n\nMy legs were exhausted, but I could not stop smiling all the way home. Tomorrow I will wash my muddy boots.",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T1-02-02-Q5",
+        "format": "choose_all",
+        "prompt": "Choose ALL the clues that show this text is a diary."
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "How did Sipho feel at the end of the day?"
+      },
+      {
+        "id": "ENGHL-G4-T1-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Sipho writes, 'My legs were exhausted.' Which dictionary meaning fits 'exhausted'?"
+      }
+    ],
+    "structure": "One date, separate greeting and three body paragraphs.",
+    "sourceBlobSha": "74201465d377ea8169cf784307e493da7ec6aaa2",
+    "writtenQuestions": []
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-diary",
+    "language": "en",
+    "kind": "personal",
+    "title": "From the novelette 'Ayanda's New School': Ayanda's diary",
+    "text": "Monday, 3 February\n\nDear Diary\n\nToday was my first day at my new school in Mthatha. I did not know anybody. At break I sat alone under a tree. I felt shy and lonely.\n\nThen a girl called Sophie sat next to me. She shared her orange with me and showed me the library. Now I have a friend!\n\nTomorrow I will take two apples to school, one for me and one for Sophie.",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q6",
+        "format": "choose_all",
+        "prompt": "This text is a diary, not an ordinary story. Choose ALL the clues that show it is a diary."
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "How did Ayanda feel at break, before Sophie came?"
+      },
+      {
+        "id": "ENGFAL-G4-T1-02-02-Q8",
+        "format": "match",
+        "prompt": "Use the summary frame. Match each question to its answer from the diary."
+      }
+    ],
+    "structure": "One date, separate greeting and three body paragraphs.",
+    "sourceBlobSha": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad",
+    "writtenQuestions": []
+  },
+  {
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-dagboek",
+    "language": "af",
+    "kind": "personal",
+    "title": "Mia se dagboek",
+    "text": "Dinsdag, 14 Februarie\n\nLiewe Dagboek\n\nVandag was 'n snaakse dag. In die pouse het Kabelo sy toebroodjie laat val, en Wollie, die skoolhond, het dit gegryp en weggehardloop! Die hele klas het gelag, selfs Kabelo.\n\nEk het die helfte van my kaasbroodjie vir hom gegee. Hy het gesê ek is die beste maat ter wêreld. Ek dink ek gaan môre ekstra brood saamvat, net vir ingeval.\n\nMia",
+    "questions": [
+      {
+        "id": "AFRHL-G5-T1-02-02-Q5",
+        "format": "choose_all",
+        "prompt": "Watter leidrade wys dat hierdie teks uit 'n dagboek kom? Kies AL die regte antwoorde."
+      },
+      {
+        "id": "AFRHL-G5-T1-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Hoe het Kabelo gevoel toe Mia die helfte van haar broodjie vir hom gegee het?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-02-Q7",
+        "format": "best_explanation",
+        "prompt": "Hoekom wil Mia môre ekstra brood saamvat?"
+      },
+      {
+        "id": "AFRHL-G5-T1-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Vir wie skryf Mia haar dagboek in die eerste plek?"
+      }
+    ],
+    "structure": "One date, separate greeting, body and final signature.",
+    "sourceBlobSha": "f944e5d1fea55a1d885b8e1c396f3bc3c912bada",
+    "writtenQuestions": []
+  },
+  {
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-dagboek",
+    "language": "af",
+    "kind": "personal",
+    "title": "Uit 'Jabu se dagboek' - Hoofstuk 2",
+    "text": "Dinsdag, 4 Februarie\nLiewe Dagboek\nVandag het ons 'n nuwe seun in die klas gekry. Sy naam is Pieter en hy praat net Afrikaans. Ek praat isiZulu by die huis.\nIn pouse het Pieter alleen gesit. Ek het na hom toe gegaan en my koekie met hom gedeel. Ons het met hande en voete gepraat en baie gelag.\n\nWoensdag, 5 Februarie\nLiewe Dagboek\nPieter het vandag vir my 'n nuwe Afrikaanse woord geleer: 'vriend'. Ek het hom 'n isiZulu-woord geleer: 'umngane'. Dit beteken ook vriend!\nEk dink ek het 'n nuwe vriend.",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T1-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Wat het Jabu in pouse gedoen?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-02-Q2",
+        "format": "choose_one",
+        "prompt": "Wat beteken die isiZulu-woord 'umngane'?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-02-Q3",
+        "format": "choose_all",
+        "prompt": "Kies AL die dinge wat wys dat die teks 'n dagboek is."
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe voel Jabu aan die einde van die uittreksel?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-02-Q6",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Jabu in pouse die beste?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-02-Q7",
+        "format": "choose_one",
+        "prompt": "Jabu skryf: 'Ons het met hande en voete gepraat.' Wat beteken dit?"
+      },
+      {
+        "id": "AFRFAL-G5-T1-02-02-Q8",
+        "format": "best_explanation",
+        "prompt": "Hoekom is 'Jabu se dagboek' 'n dagboek en nie 'n biografie nie?"
+      }
+    ],
+    "structure": "Two dated entries, each with greeting and body in the same paragraph block; preserve single line breaks.",
+    "sourceBlobSha": "0a20b92c2c135ebb60d47e1e9cc8749ee82f0e53",
+    "writtenQuestions": []
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-diary",
+    "language": "en",
+    "kind": "personal",
+    "title": "Diary entry",
+    "text": "Saturday, 7 November\n\nDear Diary\nI did it! I ran the whole 5 km without stopping once. My legs felt like jelly at the end, but I didn't care. Gogo was waiting at the finish line, waving my school scarf like a flag. I've never felt so proud.\n\nTomorrow I'm going to sleep until lunchtime!\nNomsa",
+    "questions": [
+      {
+        "id": "ENGHL-G7-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "How does the language of the diary differ from the flyer?"
+      }
+    ],
+    "structure": "One date, greeting and body share a block; signature shares last block. Also linked to one separate written question.",
+    "sourceBlobSha": "1e66789aa1378138b6bed11b5ab5c1e0845ea655",
+    "writtenQuestions": [
+      {
+        "source": "data/questions/enghl/grade7-written.json",
+        "sourceBlobSha": "c9861238221630c3d9450d49a63f3cfde019eab3",
+        "id": "ENGHL-G7-T4-02-03-W2",
+        "format": "written",
+        "prompt": "“My legs felt like jelly.” Name the figure of speech and explain what Nomsa means."
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-diary-spelling",
+    "language": "en",
+    "kind": "personal",
+    "title": "Diary entry",
+    "text": "Saturday, 3 August\n\nDear Diary\n\nToday was the inter-school spelling competition. I was so nervous that I couldn't eat breakfast!\n\nThe first words were easy: 'necessary', 'library' and 'February'. Then the judge said 'rhythm'. My mind went blank. I spelt it very slowly... and I got it right!\n\nIn the end I came third out of 40 learners. Not bad for my first time!\n\nTomorrow I will start practising for next year.\n\nZinhle",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T4-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Which feature shows that this text is a diary entry?"
+      },
+      {
+        "id": "ENGFAL-G7-T4-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Who is the audience of a diary entry like this one?"
+      }
+    ],
+    "structure": "One date, separate greeting, body and final signature.",
+    "sourceBlobSha": "347ad7b4288b9921267cee5623138dfe2b534f2a",
+    "writtenQuestions": []
+  }
+]

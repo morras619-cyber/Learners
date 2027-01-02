@@ -1,0 +1,2666 @@
+{
+  "curriculumVersion": "2026 ATP",
+  "topicCode": "G6-T2-05",
+  "note": "DRAFT, for teacher review. Our breakdown of the Grade 6 'COMMON FRACTIONS' objectives (2023/24 ATP, Term 2) into small skills that can be checked one by one, plus four skills from Grades 4-5 used to see where a gap starts. Every skill lists the ATP objectives it comes from; nothing here adds a CAPS requirement. Question wording, the misconception list and the lesson are ours, inspired by the style of the DBE workbooks (nothing copied).",
+  "skills": [
+    {
+      "code": "FR6-COMPARE",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Comparing and ordering fractions",
+      "description": "Says which fraction is bigger and puts fractions in order, including fractions with different bottom numbers and tenths and hundredths.",
+      "childName": "Which fraction is bigger?",
+      "childNameAf": "Watter breuk is groter?",
+      "objectiveCodes": ["G6-T2-05-01"],
+      "earlier": ["FR5-COMPARE"],
+      "learnAfter": [],
+      "workOnNext": "Comparing fractions: which one is bigger, and why. A bigger bottom number means smaller pieces, so 1/8 is smaller than 1/4.",
+      "tryTogether": "Fold two sheets of paper the same size: one into 4 strips, one into 8. Colour 1 strip on each. Which coloured part is bigger? Then try 3/4 and 5/8, and ask how they know."
+    },
+    {
+      "code": "FR6-EQUIV",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Equivalent fractions",
+      "description": "Recognises and makes fractions that are the same amount (for example 1/2 = 2/4 = 4/8), where one bottom number is a multiple of the other.",
+      "childName": "Fractions that are the same amount",
+      "childNameAf": "Breuke wat ewe veel is",
+      "objectiveCodes": ["G6-T2-05-07"],
+      "earlier": ["FR5-EQUIV"],
+      "learnAfter": [],
+      "workOnNext": "Equivalent fractions: the same amount written in different ways, like 1/2 = 2/4 = 4/8. Whatever you multiply the bottom number by, you multiply the top number by too.",
+      "tryTogether": "Cut a slice of bread in half, then cut each half in two, then again. Count the pieces each time: 1 of 2, 2 of 4, 4 of 8. Talk about why it is still the same amount of bread."
+    },
+    {
+      "code": "FR6-ADDSUB",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Adding and subtracting fractions",
+      "description": "Adds and subtracts fractions where one bottom number is a multiple of the other (for example 1/2 + 1/4).",
+      "childName": "Adding and taking away fractions",
+      "childNameAf": "Breuke bymekaartel en aftrek",
+      "objectiveCodes": ["G6-T2-05-02"],
+      "earlier": ["FR5-ADDSUB", "FR5-EQUIV"],
+      "learnAfter": ["FR6-EQUIV"],
+      "workOnNext": "Adding and taking away fractions: first make the bottom numbers the same, then add or take away the top numbers only.",
+      "tryTogether": "Use a measuring jug or cups: pour 1/2 a cup and then 1/4 of a cup. How much is there now? Write it as 2/4 + 1/4 = 3/4 together."
+    },
+    {
+      "code": "FR6-MIXED",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Adding and subtracting mixed numbers",
+      "description": "Adds and subtracts mixed numbers such as 2 1/4 + 1 3/4, including taking away when a whole has to be broken into parts. For now our questions use the same bottom number in both mixed numbers.",
+      "childName": "Mixed numbers",
+      "childNameAf": "Gemengde getalle",
+      "objectiveCodes": ["G6-T2-05-03"],
+      "earlier": ["FR5-ADDSUB"],
+      "learnAfter": ["FR6-ADDSUB"],
+      "workOnNext": "Mixed numbers: adding the whole numbers and the fractions, and breaking a whole into parts when there are not enough parts to take away.",
+      "tryTogether": "Use whole and cut-up fruit (or paper circles): show 2 1/4 and take away 3/4. Let them find out they need to cut one whole into quarters first."
+    },
+    {
+      "code": "FR6-OF",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Fractions of whole numbers",
+      "description": "Finds a fraction of an amount, such as 3/4 of 20.",
+      "childName": "A fraction of an amount",
+      "childNameAf": "'n Breuk van 'n hoeveelheid",
+      "objectiveCodes": ["G6-T2-05-04"],
+      "earlier": ["FR5-OF"],
+      "learnAfter": [],
+      "workOnNext": "Finding a fraction of an amount, like 3/4 of 20: divide by the bottom number to find one part, then multiply by the top number.",
+      "tryTogether": "Share 20 sweets, beans or buttons into 4 equal groups. How many in 1 group? In 3 groups? That is 3/4 of 20. Try it with other amounts."
+    },
+    {
+      "code": "FR6-PERCENT",
+      "kind": "target",
+      "gradeLabel": "Grade 6",
+      "name": "Fractions and percentages",
+      "description": "Knows which percentage a fraction is (1/4 = 25%) and finds percentages of whole numbers.",
+      "childName": "Fractions and percentages",
+      "childNameAf": "Breuke en persentasies",
+      "objectiveCodes": ["G6-T2-05-08", "G6-T2-05-06"],
+      "earlier": ["FR5-EQUIV"],
+      "learnAfter": [],
+      "workOnNext": "Percentages: a percentage is a fraction out of 100, so 1/4 is 25% and 1/2 is 50%.",
+      "tryTogether": "Look for percentages on shop signs or food labels. Ask: is 50% off the same as half price? What is 25% off a R40 item?"
+    },
+    {
+      "code": "FR5-COMPARE",
+      "kind": "earlier",
+      "gradeLabel": "Grades 4-5",
+      "name": "Naming and comparing fractions (Grades 4-5)",
+      "description": "Names a fraction from a picture and compares simple fractions.",
+      "childName": "Naming fractions",
+      "childNameAf": "Breuke benoem",
+      "objectiveCodes": ["G4-T3-02-01", "G4-T3-02-02", "G5-T2-03-02"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Naming fractions from a picture and comparing simple fractions: the bottom number is how many equal parts, the top number how many are taken.",
+      "tryTogether": "Cut a pizza, roti or paper circle into equal parts. Ask them to name the fraction for 1 piece, 2 pieces, and so on, and say which is more."
+    },
+    {
+      "code": "FR5-EQUIV",
+      "kind": "earlier",
+      "gradeLabel": "Grades 4-5",
+      "name": "Simple equivalent fractions (Grades 4-5)",
+      "description": "Sees that fractions like 1/2 and 2/4 are the same amount, using halves, thirds and quarters.",
+      "childName": "Halves, quarters and the same amount",
+      "childNameAf": "Halwes, kwarte en ewe veel",
+      "objectiveCodes": ["G4-T3-02-06", "G5-T2-03-08"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Seeing that fractions like 1/2 and 2/4 are the same amount, with halves, thirds and quarters.",
+      "tryTogether": "Fold a piece of paper in half and colour one half. Fold it again: how many parts now, and how many are coloured? 1/2 and 2/4 show the same amount."
+    },
+    {
+      "code": "FR5-ADDSUB",
+      "kind": "earlier",
+      "gradeLabel": "Grades 4-5",
+      "name": "Adding and subtracting with the same bottom number (Grades 4-5)",
+      "description": "Adds and subtracts fractions that already have the same bottom number, such as 2/5 + 1/5.",
+      "childName": "Adding fractions with the same bottom number",
+      "childNameAf": "Breuke met dieselfde onderste getal bymekaartel",
+      "objectiveCodes": ["G4-T3-02-04", "G5-T2-03-03"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Adding and taking away fractions with the same bottom number: only the top numbers change, the bottom number stays the same.",
+      "tryTogether": "Cut an orange or paper strip into 5 equal parts. Eat (or take) 2 parts, then 1 more. How many fifths are gone? Notice the parts are still fifths."
+    },
+    {
+      "code": "FR5-OF",
+      "kind": "earlier",
+      "gradeLabel": "Grade 5",
+      "name": "Simple fractions of whole numbers (Grade 5)",
+      "description": "Finds a unit fraction of a small number, such as 1/4 of 12.",
+      "childName": "Sharing into equal parts",
+      "childNameAf": "In gelyke dele deel",
+      "objectiveCodes": ["G5-T2-03-05"],
+      "earlier": [],
+      "learnAfter": [],
+      "workOnNext": "Finding a simple fraction of a number, like 1/4 of 12, by sharing into equal groups.",
+      "tryTogether": "Share 12 spoons, pegs or coins into 4 equal groups. How many in each group? That is 1/4 of 12."
+    }
+  ],
+  "misconceptions": [
+    {
+      "code": "WHOLE_NUMBER_THINKING",
+      "name": "Treats fractions like whole numbers",
+      "parentText": "Thinks bigger numbers in a fraction mean a bigger fraction, for example that 1/8 is more than 1/4 because 8 is more than 4, or that 2/4 is more than 1/2.",
+      "doTogether": "Cut two slices of bread the same size: one into 4 pieces and one into 8. Ask which single piece is bigger, and why. Then put 2 of the quarters next to 1 half."
+    },
+    {
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "name": "Adds instead of multiplies to make equivalent fractions",
+      "parentText": "Makes 'the same' fraction by adding the same number to the top and bottom (1/2 becomes 2/3), instead of multiplying both by the same number (1/2 becomes 2/4).",
+      "doTogether": "Fold a piece of paper in half and colour one half. Fold it again: count the parts and the coloured parts (2/4). Fold again (4/8). Talk about how both numbers doubled each time."
+    },
+    {
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "name": "Changes only the top or only the bottom number",
+      "parentText": "Multiplies only the top or only the bottom number when making an equivalent fraction, which changes the amount.",
+      "doTogether": "Use the folded paper again: when the number of parts doubles, the coloured parts double too. Ask what happens to the amount if only one number changes."
+    },
+    {
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "name": "Adds the top numbers and the bottom numbers",
+      "parentText": "Adds fractions by adding the top numbers together and the bottom numbers together (1/2 + 1/4 = 2/6). This is one of the most common fraction mistakes.",
+      "doTogether": "Ask: is 1/2 + 1/4 more or less than 1/2? (More.) Then check whether 2/6 is more or less than 1/2 (less). Seeing that the answer can't be right is a powerful first step."
+    },
+    {
+      "code": "NO_COMMON_DENOMINATOR",
+      "name": "Adds without first making the bottom numbers the same",
+      "parentText": "Adds or subtracts the top numbers while the bottom numbers are still different (1/2 + 1/4 = 2/4), instead of first changing 1/2 into 2/4.",
+      "doTogether": "With coins or measuring cups: 'half a cup plus a quarter of a cup'. Pour it and see it's three quarters. Talk about swapping the half for two quarters first."
+    },
+    {
+      "code": "MIXED_DROPS_WHOLE",
+      "name": "Loses the whole numbers in mixed numbers",
+      "parentText": "Works only with the fraction parts of mixed numbers and forgets the whole numbers (for example 2 1/4 + 1 2/4 = 3/4).",
+      "doTogether": "Use whole and cut apples or sandwiches: '2 and a quarter apples plus 1 and two quarters'. Count the whole ones first, then the pieces."
+    },
+    {
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "name": "Takes the smaller fraction from the bigger one, whichever comes first",
+      "parentText": "When taking away mixed numbers like 3 1/4 - 1 3/4, takes 1/4 from 3/4 because it is easier, instead of breaking a whole into quarters.",
+      "doTogether": "Take away with real things: 3 whole sandwiches and a quarter, eat 1 and three quarters. You need to cut a whole sandwich into quarters first. Let your child do the cutting."
+    },
+    {
+      "code": "MIXED_CONVERSION",
+      "name": "Mixes up how to change a mixed number into parts",
+      "parentText": "Struggles to count how many parts are in a mixed number (for example how many quarters are in 2 3/4).",
+      "doTogether": "Count quarters out loud with a clock face or cut-up paper: 'one quarter, two quarters, ... four quarters is one whole'. Then count to 2 3/4."
+    },
+    {
+      "code": "OF_DIVIDES_ONLY",
+      "name": "Divides by the bottom number but forgets the top number",
+      "parentText": "To find 3/4 of 20, works out 20 ÷ 4 = 5 and stops, instead of taking 3 of those parts (15).",
+      "doTogether": "Share 20 sweets or bottle tops into 4 equal piles. Ask how many are in 1 pile, then in 3 piles."
+    },
+    {
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "name": "Multiplies by the bottom number",
+      "parentText": "To find a fraction of a number, multiplies by the bottom number (1/4 of 20 = 80), so the answer gets bigger instead of smaller.",
+      "doTogether": "Ask first: 'Will a quarter of 20 be more or less than 20?' Then share real objects into equal groups."
+    },
+    {
+      "code": "OF_SWAPS_NUMBERS",
+      "name": "Uses the top and bottom numbers the wrong way round",
+      "parentText": "To find 3/4 of an amount, divides by 3 and multiplies by 4 instead of dividing by 4 and multiplying by 3.",
+      "doTogether": "Say it in words together: 'three quarters' means cut into quarters (4 equal parts), then take three of them."
+    },
+    {
+      "code": "PERCENT_FROM_DIGITS",
+      "name": "Makes a percentage from the digits of the fraction",
+      "parentText": "Thinks a fraction's percentage comes from its digits, for example that 1/4 is 4% or 14%, instead of 25%.",
+      "doTogether": "Use R1 = 100 cents: a quarter of R1 is 25c, so 1/4 = 25%. Try half (50c) and a tenth (10c)."
+    },
+    {
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "name": "Treats a percentage as a plain number",
+      "parentText": "Treats 25% of R80 as R25 off (or R80 - 25 = R55), instead of a quarter of the amount (R20).",
+      "doTogether": "Look at real sale signs in a shop or flyer: work out together how many rand 10% or 25% off really is."
+    },
+    {
+      "code": "PART_TO_PART",
+      "name": "Compares coloured parts with uncoloured parts",
+      "parentText": "Names a fraction as 'coloured parts over uncoloured parts' (3 of 4 coloured written as 3/1), instead of 'coloured parts over all the parts' (3/4).",
+      "doTogether": "Cut a sandwich into equal pieces and eat some. Ask: how many pieces were there altogether, and how many were eaten?"
+    },
+    {
+      "code": "FRACTION_UPSIDE_DOWN",
+      "name": "Writes fractions upside down",
+      "parentText": "Puts the number of all the parts on top and the chosen parts at the bottom.",
+      "doTogether": "Say a fraction out loud while pointing: 'the bottom number is how many equal pieces altogether; the top number is how many we have.'"
+    },
+    {
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "name": "Stops a word problem after the first step",
+      "parentText": "Does the first step of a two-step word problem correctly but gives that as the answer (for example works out how much was spent when the question asks how much is left).",
+      "doTogether": "Before answering, ask your child to say what the question wants in their own words, and how they'll know they're finished."
+    },
+    {
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "name": "Answers a different question from the one asked",
+      "parentText": "Works out a related amount, but not the one the question asked for (for example how much is left when the question asks how much was spent).",
+      "doTogether": "Read a word problem together and underline the question part. Ask: 'What exactly must the answer tell us?'"
+    },
+    {
+      "code": "WRONG_OPERATION",
+      "name": "Chooses the wrong operation in a word problem",
+      "parentText": "Adds when the story needs taking away, or the other way round. The fraction work itself may be fine: the difficulty is in reading the story.",
+      "doTogether": "Act out a short story with real objects ('there was some cake, the family ate some'). Ask: will there be more or less at the end?"
+    }
+  ],
+  "items": [
+    {
+      "skill": "FR6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "compare-unit",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10, 12], "sameTopUpTo": 3 }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "compare-related",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [4, 12],
+          [10, 100]
+        ]
+      }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "order-fractions",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10, 12] }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "claim",
+      "params": { "about": "compare" }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "equiv-choose",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 5
+      }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "equiv-missing",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 6
+      }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "equiv-same-amount",
+      "params": { "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5"], "maxMultiplier": 4 }
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "claim",
+      "params": { "about": "equiv", "fractions": ["1/2", "1/3", "2/3", "3/4", "2/5"] }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-concept",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-sub",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "add-story",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [2, 8],
+          [5, 10]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "claim",
+      "params": {
+        "about": "add",
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [2, 8],
+          [5, 10]
+        ]
+      }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-concept",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8], "maxWhole": 5 }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-add-sub",
+      "params": { "denominators": [3, 4, 5, 6, 8, 10], "maxWhole": 6, "ops": ["+", "-"] }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "mixed-story",
+      "params": { "denominators": [3, 4, 5, 8, 10], "maxWhole": 6, "ops": ["+", "-"] }
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "claim",
+      "params": { "about": "mixed" }
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-concept",
+      "params": { "denominators": [3, 4, 5, 6, 8, 10], "maxWhole": 120 }
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-whole",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10, 12], "maxWhole": 200 }
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "of-story",
+      "params": { "denominators": [2, 3, 4, 5, 10], "maxWhole": 300 }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-08",
+      "generator": "percent-equiv",
+      "params": {
+        "fractions": [
+          "1/2",
+          "1/4",
+          "3/4",
+          "1/5",
+          "2/5",
+          "3/5",
+          "4/5",
+          "1/10",
+          "3/10",
+          "7/10",
+          "1/20",
+          "1/25",
+          "1/50"
+        ]
+      }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-of",
+      "params": { "percents": [5, 10, 20, 25, 30, 50, 75], "maxWhole": 800 }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-story",
+      "params": { "percents": [10, 20, 25, 50], "maxWhole": 500 }
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "misconception_check",
+      "objectiveCode": "G6-T2-05-08",
+      "generator": "claim",
+      "params": {
+        "about": "percent",
+        "fractions": ["1/2", "1/4", "3/4", "1/5", "2/5", "1/20", "1/25"]
+      }
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G4-T3-02-02",
+      "generator": "name-shaded",
+      "params": { "denominators": [3, 4, 5, 6, 8] }
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-02",
+      "generator": "compare-same-d",
+      "params": { "denominators": [3, 4, 5, 6, 7, 8, 10, 12] }
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "misconception_check",
+      "objectiveCode": "G4-T3-02-01",
+      "generator": "compare-unit",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8], "sameTopUpTo": 1 }
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-choose",
+      "params": { "fractions": ["1/2", "1/3", "1/4"], "maxMultiplier": 4, "picture": true }
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "procedural",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-missing",
+      "params": { "fractions": ["1/2", "1/3", "1/4", "1/5"], "maxMultiplier": 4 }
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "add-sub",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ],
+        "ops": ["+", "-"]
+      }
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-whole",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 40, "unitOnly": true }
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "compare-symbol",
+      "params": {
+        "mode": "related",
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [4, 12],
+          [10, 100]
+        ],
+        "allowEqual": true
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-01",
+      "generator": "biggest-of-three",
+      "params": { "denominators": [2, 3, 4, 6, 8, 12], "unitOnly": false },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "compare-story",
+      "params": {
+        "mode": "related",
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [5, 10]
+        ],
+        "allowEqual": true
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "equiv-odd-one-out",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 5
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-07",
+      "generator": "simplify",
+      "params": {
+        "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5", "3/5", "5/6", "3/10"],
+        "maxMultiplier": 6
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "equiv-story",
+      "params": { "fractions": ["1/2", "1/3", "2/3", "1/4", "3/4", "2/5"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-estimate",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-02",
+      "generator": "add-missing",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [2, 6],
+          [3, 6],
+          [2, 8],
+          [4, 8],
+          [3, 9],
+          [5, 10],
+          [3, 12],
+          [4, 12],
+          [6, 12]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "difference-story",
+      "params": {
+        "pairs": [
+          [2, 4],
+          [3, 6],
+          [4, 8],
+          [2, 8],
+          [5, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-compare",
+      "params": { "denominators": [3, 4, 5, 6, 8], "maxWhole": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "mixed-to-improper",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8], "maxWhole": 5 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-MIXED",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-03",
+      "generator": "improper-to-mixed",
+      "params": { "denominators": [3, 4, 5, 6, 8, 10], "maxWhole": 6 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-compare",
+      "params": { "denominators": [2, 3, 4, 5, 10], "maxWhole": 120 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-04",
+      "generator": "of-dots",
+      "params": { "denominators": [2, 3, 4, 5, 6], "maxWhole": 36 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-OF",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-05",
+      "generator": "of-missing-whole",
+      "params": { "denominators": [2, 3, 4, 5, 10], "maxWhole": 200 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "conceptual",
+      "objectiveCode": "G6-T2-05-08",
+      "generator": "percent-to-fraction",
+      "params": {
+        "fractions": [
+          "1/2",
+          "1/4",
+          "3/4",
+          "1/5",
+          "2/5",
+          "3/5",
+          "4/5",
+          "1/10",
+          "3/10",
+          "7/10",
+          "1/20",
+          "1/25",
+          "1/50"
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "procedural",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-compare",
+      "params": {
+        "percents": [10, 20, 25, 50, 75],
+        "fractions": ["1/2", "1/4", "3/4", "1/5", "1/10"],
+        "maxWhole": 400
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "category": "application",
+      "objectiveCode": "G6-T2-05-06",
+      "generator": "percent-missing-whole",
+      "params": { "percents": [10, 20, 25, 50], "maxWhole": 500 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-02",
+      "generator": "compare-symbol",
+      "params": { "mode": "same-bottom", "denominators": [3, 4, 5, 6, 7, 8, 10, 12] },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "procedural",
+      "objectiveCode": "G4-T3-02-01",
+      "generator": "biggest-of-three",
+      "params": { "denominators": [2, 3, 4, 5, 6, 8, 10], "unitOnly": true },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "category": "application",
+      "objectiveCode": "G4-T3-02-01",
+      "generator": "compare-story",
+      "params": { "mode": "same-top", "denominators": [2, 3, 4, 5, 6, 8] },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-08",
+      "generator": "equiv-odd-one-out",
+      "params": { "fractions": ["1/2", "1/3", "1/4", "1/5"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "application",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-same-amount",
+      "params": { "fractions": ["1/2", "1/3", "1/4"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "category": "application",
+      "objectiveCode": "G4-T3-02-06",
+      "generator": "equiv-story",
+      "params": { "fractions": ["1/2", "1/3", "1/4"], "maxMultiplier": 4 },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "add-estimate",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "add-missing",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "category": "application",
+      "objectiveCode": "G5-T2-03-03",
+      "generator": "difference-story",
+      "params": {
+        "pairs": [
+          [3, 3],
+          [4, 4],
+          [5, 5],
+          [6, 6],
+          [8, 8],
+          [10, 10]
+        ]
+      },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "conceptual",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-dots",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 24, "unitOnly": true },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "procedural",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-missing-whole",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 40, "unitOnly": true },
+      "use": "recheck"
+    },
+    {
+      "skill": "FR5-OF",
+      "category": "application",
+      "objectiveCode": "G5-T2-03-05",
+      "generator": "of-compare",
+      "params": { "denominators": [2, 3, 4, 5], "maxWhole": 40, "unitOnly": true },
+      "use": "recheck"
+    }
+  ],
+  "lessons": [
+    {
+      "skill": "FR6-COMPARE",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "Om 3/4 en 5/8 te vergelyk, moet die stukke eers ewe groot wees. Kwarte is groter as agtstes.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 4, "label": "3/4" },
+              { "n": 5, "d": 8, "label": "5/8" }
+            ]
+          }
+        },
+        {
+          "text": "Sny elke kwart in 2: 3/4 = 6/8. Nou is albei breuke in agtstes.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 6, "d": 8, "label": "3/4=6/8" },
+              { "n": 5, "d": 8, "label": "5/8" }
+            ]
+          }
+        },
+        {
+          "text": "Ewe groot stukke, so vergelyk die boonste getalle: 6 is meer as 5, dus is 3/4 groter as 5/8."
+        },
+        {
+          "text": "Tiendes en honderdstes werk net so. 3/10 = 30/100, dus is 3/10 groter as 25/100.",
+          "visual": { "kind": "hundredGrid", "coloured": 30 }
+        },
+        {
+          "text": "Pasop! Groter getalle beteken nie 'n groter breuk nie. 3/8 het groter getalle as 1/2, maar 1/2 = 4/8, wat meer is as 3/8.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 3, "d": 8, "label": "3/8" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: rangskik van kleinste tot grootste: 1/2, 2/5, 3/10. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "Maak hulle almal tiendes: 1/2 = 5/10 en 2/5 = 4/10. Volgorde: 3/10, 2/5, 1/2.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 10, "label": "3/10" },
+              { "n": 4, "d": 10, "label": "2/5" },
+              { "n": 5, "d": 10, "label": "1/2" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "To compare 3/4 and 5/8, the pieces must be the same size first. Quarters are bigger than eighths.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 4, "label": "3/4" },
+              { "n": 5, "d": 8, "label": "5/8" }
+            ]
+          }
+        },
+        {
+          "text": "Cut each quarter into 2: 3/4 = 6/8. Now both fractions are in eighths.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 6, "d": 8, "label": "3/4=6/8" },
+              { "n": 5, "d": 8, "label": "5/8" }
+            ]
+          }
+        },
+        {
+          "text": "Same-size pieces, so compare the top numbers: 6 is more than 5, so 3/4 is bigger than 5/8."
+        },
+        {
+          "text": "Tenths and hundredths work the same way. 3/10 = 30/100, so 3/10 is bigger than 25/100.",
+          "visual": { "kind": "hundredGrid", "coloured": 30 }
+        },
+        {
+          "text": "Careful! Bigger numbers do not mean a bigger fraction. 3/8 has bigger numbers than 1/2, but 1/2 = 4/8, which is more than 3/8.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 3, "d": 8, "label": "3/8" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: put in order from smallest: 1/2, 2/5, 3/10. Think about it, then tap Next."
+        },
+        {
+          "text": "Make them all tenths: 1/2 = 5/10 and 2/5 = 4/10. Order: 3/10, 2/5, 1/2.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 10, "label": "3/10" },
+              { "n": 4, "d": 10, "label": "2/5" },
+              { "n": 5, "d": 10, "label": "1/2" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "'n Ander manier: vergelyk elke breuk met 'n helfte. Is die boonste getal meer of minder as die helfte van die onderste getal?"
+        },
+        {
+          "text": "3/8: die helfte van 8 is 4, en 3 is minder, dus is 3/8 minder as 'n helfte. 4/6: die helfte van 6 is 3, en 4 is meer, dus is 4/6 meer as 'n helfte. Dus is 4/6 groter.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 3, "d": 8, "label": "3/8" },
+              { "n": 4, "d": 6, "label": "4/6" }
+            ]
+          }
+        },
+        {
+          "text": "Amper 'n heel? Kyk na die stuk wat kortkom. By 7/8 kort 1/8; by 3/4 kort 1/4. 1/8 is die kleiner gaping, dus is 7/8 groter.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 7, "d": 8, "label": "7/8" },
+              { "n": 3, "d": 4, "label": "3/4" }
+            ]
+          }
+        },
+        {
+          "text": "Honderdstes: 75/100 is 75 blokkies uit 100, en 7/10 is 70 blokkies. Dus is 75/100 groter.",
+          "visual": { "kind": "hundredGrid", "coloured": 75 }
+        },
+        {
+          "text": "Probeer dit: watter een is groter, 4/10 of 3/5? Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "4/10 is minder as 'n helfte (die helfte van 10 is 5). 3/5 is meer as 'n helfte. Dus is 3/5 groter.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 10, "label": "4/10" },
+              { "n": 3, "d": 5, "label": "3/5" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-COMPARE",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Another way: compare each fraction with a half. Is the top number more or less than half of the bottom number?"
+        },
+        {
+          "text": "3/8: half of 8 is 4, and 3 is less, so 3/8 is less than a half. 4/6: half of 6 is 3, and 4 is more, so 4/6 is more than a half. So 4/6 is bigger.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 3, "d": 8, "label": "3/8" },
+              { "n": 4, "d": 6, "label": "4/6" }
+            ]
+          }
+        },
+        {
+          "text": "Close to a whole? Look at the missing piece. 7/8 is missing 1/8; 3/4 is missing 1/4. 1/8 is the smaller gap, so 7/8 is bigger.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 7, "d": 8, "label": "7/8" },
+              { "n": 3, "d": 4, "label": "3/4" }
+            ]
+          }
+        },
+        {
+          "text": "Hundredths: 75/100 is 75 squares out of 100, and 7/10 is 70 squares. So 75/100 is bigger.",
+          "visual": { "kind": "hundredGrid", "coloured": 75 }
+        },
+        {
+          "text": "Try it: which is bigger, 4/10 or 3/5? Think about it, then tap Next."
+        },
+        {
+          "text": "4/10 is less than a half (half of 10 is 5). 3/5 is more than a half. So 3/5 is bigger.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 10, "label": "4/10" },
+              { "n": 3, "d": 5, "label": "3/5" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "'n Breuk is 'n deel van 'n heel. Hierdie strook is in 2 gelyke dele gesny, en 1 deel is ingekleur. Dis 1/2.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 1, "d": 2, "label": "1/2" }] }
+        },
+        {
+          "text": "Sny nou elke deel in twee. Daar is 4 dele, en 2 is ingekleur: 2/4. Die ingekleurde deel het NIE verander nie!",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "Sny elke deel weer in twee: 8 dele, en 4 is ingekleur. Dus 1/2 = 2/4 = 4/8. Ewe veel, kleiner stukke.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "As jy elke deel in 2 sny, verdubbel die aantal dele EN die aantal ingekleurde dele. Ons maal dus die boonste en onderste getal met dieselfde getal: 1/2 = (1×2)/(2×2) = 2/4."
+        },
+        {
+          "text": "Pasop! Om dieselfde getal by die boonste en onderste getal te tel, werk NIE. 1 + 1 = 2 en 2 + 1 = 3, maar 2/3 is nie dieselfde as 1/2 nie. Kyk na die stroke.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 3, "label": "2/3" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: 1/3 = ?/6. Die onderste getal het van 3 na 6 gegaan: dis × 2. Die boonste getal gaan dus ook × 2: 1 × 2 = 2. Die antwoord is 2/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "A fraction is part of a whole. This bar is cut into 2 equal parts, and 1 part is coloured. That's 1/2.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 1, "d": 2, "label": "1/2" }] }
+        },
+        {
+          "text": "Now cut each part in two. There are 4 parts, and 2 are coloured: 2/4. The coloured amount did NOT change!",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "Cut each part in two again: 8 parts, and 4 are coloured. So 1/2 = 2/4 = 4/8. Same amount, smaller pieces.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "Cutting every part into 2 doubles the number of parts AND the number of coloured parts. So we multiply the top and the bottom by the same number: 1/2 = (1×2)/(2×2) = 2/4."
+        },
+        {
+          "text": "Careful! Adding the same number to the top and bottom does NOT work. 1 + 1 = 2 and 2 + 1 = 3, but 2/3 is not the same as 1/2. Look at the bars.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 3, "label": "2/3" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: 1/3 = ?/6. The bottom number went from 3 to 6: that's × 2. So the top goes × 2 too: 1 × 2 = 2. The answer is 2/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "'n Ander manier: gebruik 'n groep dinge. Hier is 12 kolletjies in 4 gelyke rye. Elke ry is 1/4 van die kolletjies.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        {
+          "text": "Neem 3 van die rye. Dis 3/4 van die kolletjies: 3 + 3 + 3 = 9 kolletjies.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        {
+          "text": "Kyk nou na elke kolletjie alleen. Elke kolletjie is 1/12 van die 12 kolletjies. 9 kolletjies is 9/12. Dis dieselfde 9 kolletjies, dus 3/4 = 9/12.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        {
+          "text": "Hoekom × 3? Elke ry het 3 kolletjies. Dus is 3 rye 3 × 3 = 9 kolletjies, en al 4 rye is 4 × 3 = 12 kolletjies. Die boonste en die onderste getal is albei × 3: 3/4 = (3×3)/(4×3) = 9/12."
+        },
+        {
+          "text": "Pasop! Om dieselfde getal by die boonste en onderste getal te tel, werk NIE. 3 + 8 = 11 en 4 + 8 = 12, maar 11/12 is 11 kolletjies, nie 9 nie. Om net die onderste getal te verander, werk ook nie: 3/12 is net 3 kolletjies.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        {
+          "text": "Probeer dit: 12 kolletjies in 3 gelyke rye. 2/3 = ?/12. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "Elke ry is 1/3: 4 kolletjies. 2 rye is 2/3: 4 + 4 = 8 kolletjies. Elke kolletjie is 1/12, dus is 8 kolletjies 8/12. 2/3 = 8/12.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 4 }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-EQUIV",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Another way: use a group of things. Here are 12 dots in 4 equal rows. Each row is 1/4 of the dots.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        {
+          "text": "Take 3 of the rows. That is 3/4 of the dots: 3 + 3 + 3 = 9 dots.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        {
+          "text": "Now look at single dots. Each dot is 1/12 of the 12 dots. 9 dots is 9/12. They are the same 9 dots, so 3/4 = 9/12.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        {
+          "text": "Why × 3? Each row has 3 dots. So 3 rows are 3 × 3 = 9 dots, and all 4 rows are 4 × 3 = 12 dots. The top and the bottom are both × 3: 3/4 = (3×3)/(4×3) = 9/12."
+        },
+        {
+          "text": "Careful! Adding the same number to the top and bottom does NOT work. 3 + 8 = 11 and 4 + 8 = 12, but 11/12 is 11 dots, not 9. Changing only the bottom does not work either: 3/12 is just 3 dots.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 3 }
+        },
+        { "text": "Try it: 12 dots in 3 equal rows. 2/3 = ?/12. Think about it, then tap Next." },
+        {
+          "text": "Each row is 1/3: 4 dots. 2 rows are 2/3: 4 + 4 = 8 dots. Each dot is 1/12, so 8 dots is 8/12. 2/3 = 8/12.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 4 }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "1/2 + 1/4: die stukke is nie ewe groot nie, so ons kan hulle nog nie bymekaartel nie.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 1, "d": 4, "label": "1/4" }
+            ]
+          }
+        },
+        {
+          "text": "Verander die helfte in kwarte: 1/2 = 2/4. Nou is al die stukke kwarte.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 4, "label": "1/2=2/4" },
+              { "n": 1, "d": 4, "label": "1/4" }
+            ]
+          }
+        },
+        {
+          "text": "2/4 + 1/4 = 3/4.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 3, "d": 4, "label": "3/4" }] }
+        },
+        {
+          "text": "Pasop! 1/2 + 1/4 is nie 2/6 nie. Kyk: 2/6 is selfs minder as die 1/2 waarmee ons begin het.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: 2/3 − 1/6. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "Verander derdes in sesdes: 2/3 = 4/6. Dan 4/6 − 1/6 = 3/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 6, "label": "2/3=4/6" },
+              { "n": 3, "d": 6, "label": "3/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "1/2 + 1/4: the pieces are different sizes, so we cannot count them together yet.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 1, "d": 4, "label": "1/4" }
+            ]
+          }
+        },
+        {
+          "text": "Change the half into quarters: 1/2 = 2/4. Now all the pieces are quarters.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 4, "label": "1/2=2/4" },
+              { "n": 1, "d": 4, "label": "1/4" }
+            ]
+          }
+        },
+        {
+          "text": "2/4 + 1/4 = 3/4.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 3, "d": 4, "label": "3/4" }] }
+        },
+        {
+          "text": "Careful! 1/2 + 1/4 is not 2/6. Look: 2/6 is even less than the 1/2 we started with.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: 2/3 − 1/6. Think about it, then tap Next."
+        },
+        {
+          "text": "Change thirds into sixths: 2/3 = 4/6. Then 4/6 − 1/6 = 3/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 6, "label": "2/3=4/6" },
+              { "n": 3, "d": 6, "label": "3/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "'n Ander manier: kyk na die twee onderste getalle. In 1/3 + 1/6 is 6 'n veelvoud van 3 (3 × 2 = 6). Ons kan dus albei breuke sesdes maak."
+        },
+        {
+          "text": "Maal die boonste en onderste getal van 1/3 met 2: 1/3 = 2/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        },
+        {
+          "text": "Tel nou die sesdes bymekaar: 2/6 + 1/6 = 3/6. Net die boonste getalle word bymekaargetel. Die onderste getal sê hoe groot die stukke is.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 6, "label": "2/6" },
+              { "n": 1, "d": 6, "label": "1/6" },
+              { "n": 3, "d": 6, "label": "3/6" }
+            ]
+          }
+        },
+        {
+          "text": "Aftrek is dieselfde: 3/4 − 3/8. 8 is 4 × 2, dus 3/4 = 6/8, en 6/8 − 3/8 = 3/8.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 6, "d": 8, "label": "6/8" },
+              { "n": 3, "d": 8, "label": "3/8" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: 2/5 + 3/10. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "10 is 5 × 2, dus 2/5 = 4/10. Dan 4/10 + 3/10 = 7/10.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 10, "label": "4/10" },
+              { "n": 3, "d": 10, "label": "3/10" },
+              { "n": 7, "d": 10, "label": "7/10" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-ADDSUB",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Another way: look at the two bottom numbers. In 1/3 + 1/6, the 6 is a multiple of 3 (3 × 2 = 6). So we can make both fractions sixths."
+        },
+        {
+          "text": "Multiply the top and bottom of 1/3 by 2: 1/3 = 2/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" }
+            ]
+          }
+        },
+        {
+          "text": "Now add the sixths: 2/6 + 1/6 = 3/6. Only the top numbers are added. The bottom number names the size of the pieces.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 6, "label": "2/6" },
+              { "n": 1, "d": 6, "label": "1/6" },
+              { "n": 3, "d": 6, "label": "3/6" }
+            ]
+          }
+        },
+        {
+          "text": "Taking away is the same: 3/4 − 3/8. 8 is 4 × 2, so 3/4 = 6/8, and 6/8 − 3/8 = 3/8.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 6, "d": 8, "label": "6/8" },
+              { "n": 3, "d": 8, "label": "3/8" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: 2/5 + 3/10. Think about it, then tap Next."
+        },
+        {
+          "text": "10 is 5 × 2, so 2/5 = 4/10. Then 4/10 + 3/10 = 7/10.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 10, "label": "4/10" },
+              { "n": 3, "d": 10, "label": "3/10" },
+              { "n": 7, "d": 10, "label": "7/10" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-MIXED",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "'n Gemengde getal het heles en 'n breuk. 2 3/4 beteken 2 hele stroke en 3/4 van nog 'n strook.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 3, "d": 4, "label": "3/4" }
+            ]
+          }
+        },
+        {
+          "text": "Om bymekaar te tel, tel die heles en tel die breuke: 2 1/4 + 1 2/4. Heles: 2 + 1 = 3. Kwarte: 1/4 + 2/4 = 3/4. Antwoord: 3 3/4."
+        },
+        {
+          "text": "Pasop! Moenie die heles vergeet nie. 2 1/4 + 1 2/4 is nie net 3/4 nie."
+        },
+        {
+          "text": "Aftrek: 3 1/4 − 1 3/4. Jy kan nie 3 kwarte van 1 kwart wegneem nie, so breek een heel op in kwarte: 3 1/4 = 2 5/4.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 4, "d": 4, "label": "4/4" },
+              { "n": 1, "d": 4, "label": "1/4" }
+            ]
+          }
+        },
+        {
+          "text": "Nou 2 5/4 − 1 3/4: heles 2 − 1 = 1, kwarte 5/4 − 3/4 = 2/4. Antwoord: 1 2/4. Moenie die breuke omruil na 3/4 − 1/4 net omdat dit makliker is nie."
+        },
+        {
+          "text": "Probeer dit: 4 1/5 + 2 3/5. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "Heles: 4 + 2 = 6. Vyfdes: 1/5 + 3/5 = 4/5. Antwoord: 6 4/5."
+        }
+      ]
+    },
+    {
+      "skill": "FR6-MIXED",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "A mixed number has wholes and a fraction. 2 3/4 means 2 whole bars and 3/4 of another bar.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 3, "d": 4, "label": "3/4" }
+            ]
+          }
+        },
+        {
+          "text": "To add, add the wholes and add the fractions: 2 1/4 + 1 2/4. Wholes: 2 + 1 = 3. Quarters: 1/4 + 2/4 = 3/4. Answer: 3 3/4."
+        },
+        {
+          "text": "Careful! Do not forget the wholes. 2 1/4 + 1 2/4 is not just 3/4."
+        },
+        {
+          "text": "Taking away: 3 1/4 − 1 3/4. You cannot take 3 quarters from 1 quarter, so break one whole into quarters: 3 1/4 = 2 5/4.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 4, "d": 4, "label": "1" },
+              { "n": 4, "d": 4, "label": "4/4" },
+              { "n": 1, "d": 4, "label": "1/4" }
+            ]
+          }
+        },
+        {
+          "text": "Now 2 5/4 − 1 3/4: wholes 2 − 1 = 1, quarters 5/4 − 3/4 = 2/4. Answer: 1 2/4. Do not swap them round to 3/4 − 1/4 just because that is easier."
+        },
+        {
+          "text": "Try it: 4 1/5 + 2 3/5. Think about it, then tap Next."
+        },
+        {
+          "text": "Wholes: 4 + 2 = 6. Fifths: 1/5 + 3/5 = 4/5. Answer: 6 4/5."
+        }
+      ]
+    },
+    {
+      "skill": "FR6-MIXED",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "'n Ander manier: spring na 'n heelgetal. Dink aan pizzas wat in kwarte gesny is. 4 kwarte maak 1 hele pizza.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "1/4", "parts": 1 },
+              { "label": "1/4", "parts": 1 },
+              { "label": "1/4", "parts": 1 },
+              { "label": "1/4", "parts": 1 }
+            ]
+          }
+        },
+        {
+          "text": "Optel: 2 3/4 + 1 2/4. Tel eers die heel by: 2 3/4 + 1 = 3 3/4. Tel 1/4 by om die pizza vol te maak: 3 3/4 + 1/4 = 4. Tel die laaste 1/4 by: 4 + 1/4 = 4 1/4.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "3/4", "parts": 3 },
+              { "label": "+1/4", "parts": 1 }
+            ]
+          }
+        },
+        {
+          "text": "Aftrek: 5 1/4 − 2 3/4. Neem eers die heles weg: 5 1/4 − 2 = 3 1/4. Daar is nog 3/4 om weg te neem."
+        },
+        {
+          "text": "Neem die 1/4 wat jy het weg: 3 1/4 − 1/4 = 3. Daar is nog 2/4 om weg te neem, want 3/4 − 1/4 = 2/4."
+        },
+        {
+          "text": "Neem 2/4 van een hele pizza weg: 2/4 van daardie pizza bly oor. Dus 3 − 2/4 = 2 2/4. Antwoord: 2 2/4.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "", "parts": 2 },
+              { "label": "2/4", "parts": 2 }
+            ]
+          }
+        },
+        {
+          "text": "Pasop! Moenie die heles vergeet nie: die antwoord is nie net 2/4 nie. En moenie die breuke omruil na 3/4 − 1/4 nie. Dit gee 3 2/4, en dis te veel. Jy moet 3/4 wegneem, dus spring deur 'n heel."
+        },
+        { "text": "Probeer dit: 4 1/5 − 1 3/5. Dink daaroor en tik dan Volgende." },
+        {
+          "text": "Neem 1 heel weg: 4 1/5 − 1 = 3 1/5. Neem 1/5 weg: 3. Nog 2/5 om weg te neem: 3 − 2/5 = 2 3/5. Antwoord: 2 3/5.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "", "parts": 2 },
+              { "label": "3/5", "parts": 3 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-MIXED",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Another way: jump to a whole number. Think of pizzas cut into quarters. 4 quarters make 1 whole pizza.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "1/4", "parts": 1 },
+              { "label": "1/4", "parts": 1 },
+              { "label": "1/4", "parts": 1 },
+              { "label": "1/4", "parts": 1 }
+            ]
+          }
+        },
+        {
+          "text": "Adding: 2 3/4 + 1 2/4. Add the whole first: 2 3/4 + 1 = 3 3/4. Add 1/4 to fill up the pizza: 3 3/4 + 1/4 = 4. Add the last 1/4: 4 + 1/4 = 4 1/4.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "3/4", "parts": 3 },
+              { "label": "+1/4", "parts": 1 }
+            ]
+          }
+        },
+        {
+          "text": "Taking away: 5 1/4 − 2 3/4. Take away the wholes first: 5 1/4 − 2 = 3 1/4. There is still 3/4 to take away."
+        },
+        {
+          "text": "Take away the 1/4 you have: 3 1/4 − 1/4 = 3. There is still 2/4 to take away, because 3/4 − 1/4 = 2/4."
+        },
+        {
+          "text": "Take 2/4 from one whole pizza: 2/4 of that pizza is left. So 3 − 2/4 = 2 2/4. Answer: 2 2/4.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "", "parts": 2 },
+              { "label": "2/4", "parts": 2 }
+            ]
+          }
+        },
+        {
+          "text": "Careful! Do not forget the wholes: the answer is not just 2/4. And do not swap the fractions to 3/4 − 1/4. That gives 3 2/4, which is too much. You must take 3/4 away, so jump through a whole."
+        },
+        { "text": "Try it: 4 1/5 − 1 3/5. Think about it, then tap Next." },
+        {
+          "text": "Take away 1 whole: 4 1/5 − 1 = 3 1/5. Take away 1/5: 3. Still 2/5 to take away: 3 − 2/5 = 2 3/5. Answer: 2 3/5.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "", "parts": 2 },
+              { "label": "3/5", "parts": 3 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-OF",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "3/4 van 20 het twee stappe. Stap 1: deel deur die onderste getal om een kwart te kry: 20 ÷ 4 = 5.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 5 }
+        },
+        {
+          "text": "Stap 2: maal met die boonste getal, want ons wil 3 kwarte hê: 5 × 3 = 15. Dus is 3/4 van 20 = 15."
+        },
+        {
+          "text": "Pasop! Moenie ná stap 1 ophou nie. 5 is net EEN kwart van 20."
+        },
+        {
+          "text": "En moenie die getalle omruil nie: deel deur die onderste getal (hoeveel dele), maal met die boonste getal (hoeveel ons neem)."
+        },
+        {
+          "text": "Kontroleer: 3/4 is minder as een heel, dus moet die antwoord minder as 20 wees. 15 is minder as 20."
+        },
+        {
+          "text": "Probeer dit: 2/3 van 18. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "18 ÷ 3 = 6 (een derde). 6 × 2 = 12 (twee derdes). Dus is 2/3 van 18 = 12.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 6 }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-OF",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "3/4 of 20 has two steps. Step 1: divide by the bottom number to find one quarter: 20 ÷ 4 = 5.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 5 }
+        },
+        {
+          "text": "Step 2: multiply by the top number, because we want 3 quarters: 5 × 3 = 15. So 3/4 of 20 = 15."
+        },
+        {
+          "text": "Careful! Do not stop after step 1. 5 is only ONE quarter of 20."
+        },
+        {
+          "text": "And do not swap the numbers: divide by the bottom (how many parts), multiply by the top (how many we take)."
+        },
+        {
+          "text": "Check: 3/4 is less than one whole, so the answer must be less than 20. 15 is less than 20."
+        },
+        {
+          "text": "Try it: 2/3 of 18. Think about it, then tap Next."
+        },
+        {
+          "text": "18 ÷ 3 = 6 (one third). 6 × 2 = 12 (two thirds). So 2/3 of 18 = 12.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 6 }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-OF",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "'n Ander manier: teken 'n strook vir die hele hoeveelheid, 24, en sny dit in gelyke dele. Vir 5/6 van 24, sny dit in 6 dele.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 0, "d": 6, "label": "24" }] }
+        },
+        {
+          "text": "Elke deel is 24 ÷ 6 = 4. Skryf 4 in elke deel."
+        },
+        {
+          "text": "Kleur 5 van die dele in en tel hulle bymekaar: 4 + 4 + 4 + 4 + 4 = 20. Dus is 5/6 van 24 = 20.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 5, "d": 6, "label": "5/6" }] }
+        },
+        {
+          "text": "Maklike kontrole: die deel wat nie ingekleur is nie, is 1/6, wat 4 is. 24 − 4 = 20."
+        },
+        {
+          "text": "Probeer dit: 3/5 van 35. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "Een deel: 35 ÷ 5 = 7. Drie dele: 7 + 7 + 7 = 21.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 3, "d": 5, "label": "3/5" }] }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-OF",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Another way: draw a bar for the whole amount, 24, and cut it into equal parts. For 5/6 of 24, cut it into 6 parts.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 0, "d": 6, "label": "24" }] }
+        },
+        {
+          "text": "Each part is 24 ÷ 6 = 4. Write 4 in every part."
+        },
+        {
+          "text": "Colour 5 of the parts and add them: 4 + 4 + 4 + 4 + 4 = 20. So 5/6 of 24 = 20.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 5, "d": 6, "label": "5/6" }] }
+        },
+        {
+          "text": "Easier check: the uncoloured part is 1/6, which is 4. 24 − 4 = 20."
+        },
+        {
+          "text": "Try it: 3/5 of 35. Think about it, then tap Next."
+        },
+        {
+          "text": "One part: 35 ÷ 5 = 7. Three parts: 7 + 7 + 7 = 21.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 3, "d": 5, "label": "3/5" }] }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "Persent beteken 'uit 100'. Hierdie rooster het 100 blokkies. 25 is ingekleur: dit is 25/100, of 25%.",
+          "visual": { "kind": "hundredGrid", "coloured": 25 }
+        },
+        {
+          "text": "25 uit 100 is dieselfde as 1 uit 4, want 4 × 25 = 100. Dus 1/4 = 25/100 = 25%."
+        },
+        {
+          "text": "Om 'n breuk in 'n persentasie te verander, maak die onderste getal 100: 1/2 = 50/100 = 50%; 3/5 = 60/100 = 60%.",
+          "visual": { "kind": "hundredGrid", "coloured": 60 }
+        },
+        {
+          "text": "Pasop! Die persentasie kom nie van die syfers af nie. 1/4 is nie 4% of 14% nie. Dit is 25%."
+        },
+        {
+          "text": "Persentasie van 'n bedrag: 25% van R80 is 1/4 van R80. R80 ÷ 4 = R20."
+        },
+        {
+          "text": "Probeer dit: watter persentasie is 3/4? Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "3/4 = 75/100 = 75%.",
+          "visual": { "kind": "hundredGrid", "coloured": 75 }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "Per cent means 'out of 100'. This grid has 100 squares. 25 are coloured: that is 25/100, or 25%.",
+          "visual": { "kind": "hundredGrid", "coloured": 25 }
+        },
+        {
+          "text": "25 out of 100 is the same as 1 out of 4, because 4 × 25 = 100. So 1/4 = 25/100 = 25%."
+        },
+        {
+          "text": "To turn a fraction into a percentage, make the bottom number 100: 1/2 = 50/100 = 50%; 3/5 = 60/100 = 60%.",
+          "visual": { "kind": "hundredGrid", "coloured": 60 }
+        },
+        {
+          "text": "Careful! The percentage does not come from the digits. 1/4 is not 4% or 14%. It is 25%."
+        },
+        {
+          "text": "Percentage of an amount: 25% of R80 is 1/4 of R80. R80 ÷ 4 = R20."
+        },
+        {
+          "text": "Try it: what percentage is 3/4? Think about it, then tap Next."
+        },
+        {
+          "text": "3/4 = 75/100 = 75%.",
+          "visual": { "kind": "hundredGrid", "coloured": 75 }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "'n Ander manier: leer 'n paar 'maats' uit jou kop. 100% is die heel, 50% is 'n helfte, 25% is 'n kwart, 10% is 'n tiende."
+        },
+        {
+          "text": "10% van R60: 'n tiende van R60 is R6.",
+          "visual": { "kind": "hundredGrid", "coloured": 10 }
+        },
+        {
+          "text": "Bou ander persentasies uit 10%: 30% is drie keer 10%. 30% van R60 = R6 + R6 + R6 = R18.",
+          "visual": { "kind": "hundredGrid", "coloured": 30 }
+        },
+        {
+          "text": "Pasop! 25% van R80 beteken nie R25 nie. 'n Persentasie is 'n deel van die bedrag: 25% van R80 is 'n kwart van R80, wat R20 is."
+        },
+        {
+          "text": "Probeer dit: 20% van R50. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "10% van R50 is R5. 20% is twee keer soveel: R10.",
+          "visual": { "kind": "hundredGrid", "coloured": 20 }
+        }
+      ]
+    },
+    {
+      "skill": "FR6-PERCENT",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Another way: learn a few 'friends' by heart. 100% is the whole, 50% is a half, 25% is a quarter, 10% is a tenth."
+        },
+        {
+          "text": "10% of R60: a tenth of R60 is R6.",
+          "visual": { "kind": "hundredGrid", "coloured": 10 }
+        },
+        {
+          "text": "Build other percentages from 10%: 30% is three lots of 10%. 30% of R60 = R6 + R6 + R6 = R18.",
+          "visual": { "kind": "hundredGrid", "coloured": 30 }
+        },
+        {
+          "text": "Careful! 25% of R80 does not mean R25. A percentage is a part of the amount: 25% of R80 is a quarter of R80, which is R20."
+        },
+        {
+          "text": "Try it: 20% of R50. Think about it, then tap Next."
+        },
+        {
+          "text": "10% of R50 is R5. 20% is two lots: R10.",
+          "visual": { "kind": "hundredGrid", "coloured": 20 }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "'n Breuk het twee getalle. Die onderste getal sê in hoeveel gelyke dele die heel gesny is. Die boonste getal sê hoeveel van daardie dele ons het. 3/4: 4 gelyke dele, 3 ingekleur.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 3, "d": 4, "label": "3/4" }] }
+        },
+        {
+          "text": "Dieselfde onderste getal? Dan is die stukke ewe groot, so tel hulle net. 3/5 is meer as 2/5.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 5, "label": "3/5" },
+              { "n": 2, "d": 5, "label": "2/5" }
+            ]
+          }
+        },
+        {
+          "text": "Dieselfde boonste getal? Kyk na die grootte van die stukke. 'n Strook wat in 8 gesny is, het kleiner stukke as een wat in 4 gesny is. Dus is 1/8 MINDER as 1/4.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 4, "label": "1/4" },
+              { "n": 1, "d": 8, "label": "1/8" }
+            ]
+          }
+        },
+        {
+          "text": "Pasop! 'n Groter onderste getal maak nie 'n groter breuk nie. Meer dele beteken kleiner dele."
+        },
+        {
+          "text": "Probeer dit: watter een is groter, 1/3 of 1/6? Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "1/3 is groter. As jy in 3 sny, kry jy groter stukke as wanneer jy in 6 sny.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 1, "d": 6, "label": "1/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "A fraction has two numbers. The bottom number says how many equal parts the whole is cut into. The top number says how many of those parts we have. 3/4: 4 equal parts, 3 coloured.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 3, "d": 4, "label": "3/4" }] }
+        },
+        {
+          "text": "Same bottom number? Then the pieces are the same size, so just count them. 3/5 is more than 2/5.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 5, "label": "3/5" },
+              { "n": 2, "d": 5, "label": "2/5" }
+            ]
+          }
+        },
+        {
+          "text": "Same top number? Look at the size of the pieces. A bar cut into 8 has smaller pieces than a bar cut into 4. So 1/8 is LESS than 1/4.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 4, "label": "1/4" },
+              { "n": 1, "d": 8, "label": "1/8" }
+            ]
+          }
+        },
+        {
+          "text": "Careful! A bigger bottom number does not make a bigger fraction. More parts means smaller parts."
+        },
+        {
+          "text": "Try it: which is bigger, 1/3 or 1/6? Think about it, then tap Next."
+        },
+        {
+          "text": "1/3 is bigger. Cutting into 3 gives bigger pieces than cutting into 6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 1, "d": 6, "label": "1/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Dink daaraan om een pizza te deel. As 2 mense deel, kry elkeen 1/2.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "1/2", "parts": 1 },
+              { "label": "1/2", "parts": 1 }
+            ]
+          }
+        },
+        {
+          "text": "As 8 mense deel, kry elkeen 1/8. Hoe meer mense deel, hoe kleiner is elke stuk. Dus is 1/8 minder as 1/2, al is 8 meer as 2.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "1/8", "parts": 1 },
+              { "label": "", "parts": 7 }
+            ]
+          }
+        },
+        {
+          "text": "As die stukke ewe groot is (dieselfde onderste getal), tel die stukke: 5/8 is meer as 3/8, want 5 stukke is meer as 3 ewe groot stukke.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 5, "d": 8, "label": "5/8" },
+              { "n": 3, "d": 8, "label": "3/8" }
+            ]
+          }
+        },
+        {
+          "text": "Is dit meer of minder as 'n helfte? Die helfte van 8 stukke is 4 stukke. 3/8 is minder as 'n helfte; 5/8 is meer."
+        },
+        {
+          "text": "Probeer dit: watter een is kleiner, 1/5 of 1/10? Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "1/10 is kleiner. As tien mense deel, kry hulle kleiner stukke as wanneer vyf mense deel.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 5, "label": "1/5" },
+              { "n": 1, "d": 10, "label": "1/10" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-COMPARE",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Think of sharing one pizza. Shared by 2 people, each person gets 1/2.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "1/2", "parts": 1 },
+              { "label": "1/2", "parts": 1 }
+            ]
+          }
+        },
+        {
+          "text": "Shared by 8 people, each person gets 1/8. The more people share, the smaller each piece. So 1/8 is less than 1/2, even though 8 is more than 2.",
+          "visual": {
+            "kind": "pie",
+            "slices": [
+              { "label": "1/8", "parts": 1 },
+              { "label": "", "parts": 7 }
+            ]
+          }
+        },
+        {
+          "text": "When the pieces are the same size (same bottom number), count the pieces: 5/8 is more than 3/8, because 5 pieces is more than 3 pieces of the same size.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 5, "d": 8, "label": "5/8" },
+              { "n": 3, "d": 8, "label": "3/8" }
+            ]
+          }
+        },
+        {
+          "text": "Is it more or less than a half? Half of 8 pieces is 4 pieces. 3/8 is less than a half; 5/8 is more."
+        },
+        {
+          "text": "Try it: which is smaller, 1/5 or 1/10? Think about it, then tap Next."
+        },
+        {
+          "text": "1/10 is smaller. Ten people sharing get smaller pieces than five people sharing.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 5, "label": "1/5" },
+              { "n": 1, "d": 10, "label": "1/10" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "Hierdie twee stroke is ewe groot. Een is in 2 gelyke dele gesny, die ander in 4.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "1 helfte bedek net soveel as 2 kwarte. Dus 1/2 = 2/4. Hulle is ekwivalent: dieselfde hoeveelheid met 'n ander naam."
+        },
+        {
+          "text": "Derdes en sesdes ook: 1/3 = 2/6, en 2/3 = 4/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" },
+              { "n": 2, "d": 3, "label": "2/3" },
+              { "n": 4, "d": 6, "label": "4/6" }
+            ]
+          }
+        },
+        {
+          "text": "Elke deel is in 2 gesny. Daar is dus twee keer soveel dele, en twee keer soveel ingekleurde dele."
+        },
+        {
+          "text": "Pasop! Om 1 by die boonste en die onderste getal te tel, werk nie: 1/2 en 2/3 is nie ewe veel nie. Kyk na die stroke.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 3, "label": "2/3" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: 1/4 = ?/8. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "2/8. Sny elke kwart in twee: 1 ingekleurde deel word 2.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 4, "label": "1/4" },
+              { "n": 2, "d": 8, "label": "2/8" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "These two bars are the same size. One is cut into 2 equal parts, the other into 4.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "1 half covers the same amount as 2 quarters. So 1/2 = 2/4. They are equivalent: the same amount with a different name."
+        },
+        {
+          "text": "Thirds and sixths too: 1/3 = 2/6, and 2/3 = 4/6.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 3, "label": "1/3" },
+              { "n": 2, "d": 6, "label": "2/6" },
+              { "n": 2, "d": 3, "label": "2/3" },
+              { "n": 4, "d": 6, "label": "4/6" }
+            ]
+          }
+        },
+        {
+          "text": "Each part was cut into 2. So there are twice as many parts, and twice as many coloured parts."
+        },
+        {
+          "text": "Careful! Adding 1 to the top and the bottom does not work: 1/2 and 2/3 are not the same amount. Look at the bars.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 3, "label": "2/3" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: 1/4 = ?/8. Think about it, then tap Next."
+        },
+        {
+          "text": "2/8. Cut each quarter in two: 1 coloured part becomes 2.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 4, "label": "1/4" },
+              { "n": 2, "d": 8, "label": "2/8" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Vou 'n strook papier in die helfte en kleur een helfte in.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 1, "d": 2, "label": "1/2" }] }
+        },
+        {
+          "text": "Vou dit weer in die helfte en maak dit oop: 4 dele, 2 ingekleur. Niks nuuts is ingekleur nie, so 2/4 is steeds ewe veel.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "Vou nog een keer: 8 dele, 4 ingekleur. 1/2 = 2/4 = 4/8.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "Elke vou verdubbel die dele EN die ingekleurde dele. Albei getalle verander op dieselfde manier."
+        },
+        {
+          "text": "Probeer dit: 2/3 = ?/6. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "4/6. Die dele het verdubbel (3 na 6), so die ingekleurde dele verdubbel ook (2 na 4).",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 3, "label": "2/3" },
+              { "n": 4, "d": 6, "label": "4/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-EQUIV",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Fold a strip of paper in half and colour one half.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 1, "d": 2, "label": "1/2" }] }
+        },
+        {
+          "text": "Fold it in half again and open it: 4 parts, 2 coloured. Nothing new was coloured, so 2/4 is still the same amount.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" }
+            ]
+          }
+        },
+        {
+          "text": "Fold once more: 8 parts, 4 coloured. 1/2 = 2/4 = 4/8.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 1, "d": 2, "label": "1/2" },
+              { "n": 2, "d": 4, "label": "2/4" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "Every fold doubles the parts AND the coloured parts. Both numbers change in the same way."
+        },
+        {
+          "text": "Try it: 2/3 = ?/6. Think about it, then tap Next."
+        },
+        {
+          "text": "4/6. The parts doubled (3 to 6), so the coloured parts double too (2 to 4).",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 3, "label": "2/3" },
+              { "n": 4, "d": 6, "label": "4/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "2/5 + 1/5: die stukke is ewe groot (vyfdes). Tel hulle: 2 vyfdes en 1 vyfde maak 3 vyfdes.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 5, "label": "2/5" },
+              { "n": 1, "d": 5, "label": "1/5" },
+              { "n": 3, "d": 5, "label": "3/5" }
+            ]
+          }
+        },
+        {
+          "text": "Dus 2/5 + 1/5 = 3/5. Die onderste getal bly 5: dit sê hoe groot die stukke is, en as jy stukke bymekaarsit, verander hulle grootte nie."
+        },
+        {
+          "text": "Pasop! 2/5 + 1/5 is nie 3/10 nie. Tiendes is kleiner stukke as vyfdes, en ons het niks kleiner gesny nie.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 5, "label": "3/5" },
+              { "n": 3, "d": 10, "label": "3/10" }
+            ]
+          }
+        },
+        {
+          "text": "Aftrek werk net so: 7/8 − 3/8 = 4/8. Neem 3 agtstes weg van 7 agtstes.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 7, "d": 8, "label": "7/8" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: 5/6 − 2/6. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "3/6. Vyf sesdes min twee sesdes laat drie sesdes.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 5, "d": 6, "label": "5/6" },
+              { "n": 3, "d": 6, "label": "3/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "2/5 + 1/5: the pieces are the same size (fifths). Count them: 2 fifths and 1 fifth make 3 fifths.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 2, "d": 5, "label": "2/5" },
+              { "n": 1, "d": 5, "label": "1/5" },
+              { "n": 3, "d": 5, "label": "3/5" }
+            ]
+          }
+        },
+        {
+          "text": "So 2/5 + 1/5 = 3/5. The bottom number stays 5: it tells the size of the pieces, and putting pieces together does not change their size."
+        },
+        {
+          "text": "Careful! 2/5 + 1/5 is not 3/10. Tenths are smaller pieces than fifths, and we did not cut anything smaller.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 3, "d": 5, "label": "3/5" },
+              { "n": 3, "d": 10, "label": "3/10" }
+            ]
+          }
+        },
+        {
+          "text": "Taking away works the same way: 7/8 − 3/8 = 4/8. Take 3 eighths away from 7 eighths.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 7, "d": 8, "label": "7/8" },
+              { "n": 4, "d": 8, "label": "4/8" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: 5/6 − 2/6. Think about it, then tap Next."
+        },
+        {
+          "text": "3/6. Five sixths take away two sixths leaves three sixths.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 5, "d": 6, "label": "5/6" },
+              { "n": 3, "d": 6, "label": "3/6" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Lees breuke as woorde: 2/5 is '2 vyfdes'. Dan is 2 vyfdes + 1 vyfde soos 2 appels + 1 appel: 3 vyfdes."
+        },
+        {
+          "text": "'Vyfdes' is die ding wat jy tel. Appels verander nie in iets anders as jy hulle bymekaartel nie, en vyfdes ook nie."
+        },
+        {
+          "text": "4 sewendes + 2 sewendes = 6 sewendes = 6/7.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 7, "label": "4/7" },
+              { "n": 2, "d": 7, "label": "2/7" },
+              { "n": 6, "d": 7, "label": "6/7" }
+            ]
+          }
+        },
+        {
+          "text": "Aftrek: 9 tiendes − 4 tiendes = 5 tiendes = 5/10.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 9, "d": 10, "label": "9/10" },
+              { "n": 5, "d": 10, "label": "5/10" }
+            ]
+          }
+        },
+        {
+          "text": "Probeer dit: 3 agtstes + 4 agtstes. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "7 agtstes, geskryf 7/8.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 7, "d": 8, "label": "7/8" }] }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-ADDSUB",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Read fractions as words: 2/5 is '2 fifths'. Then 2 fifths + 1 fifth is like 2 apples + 1 apple: 3 fifths."
+        },
+        {
+          "text": "'Fifths' is the thing you count. Apples do not turn into something else when you add them, and fifths do not either."
+        },
+        {
+          "text": "4 sevenths + 2 sevenths = 6 sevenths = 6/7.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 4, "d": 7, "label": "4/7" },
+              { "n": 2, "d": 7, "label": "2/7" },
+              { "n": 6, "d": 7, "label": "6/7" }
+            ]
+          }
+        },
+        {
+          "text": "Taking away: 9 tenths − 4 tenths = 5 tenths = 5/10.",
+          "visual": {
+            "kind": "fractionStrips",
+            "strips": [
+              { "n": 9, "d": 10, "label": "9/10" },
+              { "n": 5, "d": 10, "label": "5/10" }
+            ]
+          }
+        },
+        {
+          "text": "Try it: 3 eighths + 4 eighths. Think about it, then tap Next."
+        },
+        {
+          "text": "7 eighths, written 7/8.",
+          "visual": { "kind": "fractionStrips", "strips": [{ "n": 7, "d": 8, "label": "7/8" }] }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-OF",
+      "language": "af",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "1/3 van 12 lekkers beteken: deel die 12 lekkers in 3 gelyke groepe. Een groep is 1/3.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 4 }
+        },
+        {
+          "text": "12 ÷ 3 = 4. Elke groep het 4 lekkers, dus is 1/3 van 12 = 4."
+        },
+        {
+          "text": "2/3 van 12 is twee van daardie groepe: 4 + 4 = 8."
+        },
+        {
+          "text": "Pasop! 'n Breuk van 'n hoeveelheid is kleiner as die hoeveelheid. As jou antwoord groter as 12 is, het iets skeefgeloop."
+        },
+        {
+          "text": "Probeer dit: 1/5 van 20. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "Deel 20 in 5 gelyke groepe: 20 ÷ 5 = 4. Dus is 1/5 van 20 = 4.",
+          "visual": { "kind": "dots", "rows": 5, "cols": 4 }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-OF",
+      "language": "en",
+      "explanation": 1,
+      "steps": [
+        {
+          "text": "1/3 of 12 sweets means: share the 12 sweets into 3 equal groups. One group is 1/3.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 4 }
+        },
+        {
+          "text": "12 ÷ 3 = 4. Each group has 4 sweets, so 1/3 of 12 = 4."
+        },
+        {
+          "text": "2/3 of 12 is two of those groups: 4 + 4 = 8."
+        },
+        {
+          "text": "Careful! A fraction of an amount is smaller than the amount. If your answer is bigger than 12, something went wrong."
+        },
+        {
+          "text": "Try it: 1/5 of 20. Think about it, then tap Next."
+        },
+        {
+          "text": "Share 20 into 5 equal groups: 20 ÷ 5 = 4. So 1/5 of 20 = 4.",
+          "visual": { "kind": "dots", "rows": 5, "cols": 4 }
+        }
+      ]
+    },
+    {
+      "skill": "FR5-OF",
+      "language": "af",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Dink daaraan om geld te deel. R15 gelykop gedeel deur 3 vriende: elkeen kry R5. Dit is 1/3 van R15.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 5 }
+        },
+        {
+          "text": "'Van' beteken: vind eers uit hoe groot een deel is. Die onderste getal sê hoeveel dele daar is."
+        },
+        {
+          "text": "1/4 van 16: 4 dele. 16 ÷ 4 = 4.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 4 }
+        },
+        {
+          "text": "Dan sê die boonste getal hoeveel dele jy neem. 3/4 van 16 is 3 dele van 4, wat 12 is."
+        },
+        {
+          "text": "Probeer dit: 2/5 van R10. Dink daaroor en tik dan Volgende."
+        },
+        {
+          "text": "Een deel: R10 ÷ 5 = R2. Twee dele: R4."
+        }
+      ]
+    },
+    {
+      "skill": "FR5-OF",
+      "language": "en",
+      "explanation": 2,
+      "steps": [
+        {
+          "text": "Think of sharing money. R15 shared equally by 3 friends: each gets R5. That is 1/3 of R15.",
+          "visual": { "kind": "dots", "rows": 3, "cols": 5 }
+        },
+        {
+          "text": "'Of' means: find the size of one share first. The bottom number tells how many shares."
+        },
+        {
+          "text": "1/4 of 16: 4 shares. 16 ÷ 4 = 4.",
+          "visual": { "kind": "dots", "rows": 4, "cols": 4 }
+        },
+        {
+          "text": "Then the top number tells how many shares you take. 3/4 of 16 is 3 shares of 4, which is 12."
+        },
+        {
+          "text": "Try it: 2/5 of R10. Think about it, then tap Next."
+        },
+        {
+          "text": "One share: R10 ÷ 5 = R2. Two shares: R4."
+        }
+      ]
+    }
+  ]
+}

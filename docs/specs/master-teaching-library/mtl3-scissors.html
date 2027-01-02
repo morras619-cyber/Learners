@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wraggies — The Scissors</title>
+<style>
+:root{color-scheme:light;--teal:#105b56;--cream:#fff7e6;--ink:#203c38;--gold:#ffb84d;--lav:#8b80e8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.48 "Nunito Sans",system-ui,sans-serif}header{background:var(--teal);color:white;padding:14px 18px}header>div,main{max-width:680px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:25px;letter-spacing:-.04em}.tag{font-size:12px;display:block;letter-spacing:0;font-weight:600;color:#f9e5ae}.language{display:flex;gap:4px}button,input{font:inherit}button{cursor:pointer;min-height:48px;padding:10px 16px;font-weight:750;border:2px solid transparent;border-radius:14px;background:var(--teal);color:white;touch-action:manipulation}button:hover{filter:brightness(1.06)}button:focus-visible,input:focus-visible{outline:3px solid #7460d2;outline-offset:3px}.language button{font-size:14px;padding:5px 9px;min-height:40px;border:1px solid #cee1d9;background:transparent}.language button[aria-pressed=true]{background:var(--cream);color:var(--teal)}main{padding:18px 14px 26px}.stage{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800}.progress{margin:8px 0 18px;height:9px;background:#dbe8df;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);transition:width .25s}.panel{background:#fffdf8;border:1px solid #e5d8ba;border-radius:23px;padding:18px;box-shadow:0 7px 0 #e8d9b8}h1{font-size:clamp(23px,5vw,32px);line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}h1:focus{outline:none}p{margin:8px 0 14px}figure{margin:12px 0 15px;background:#f5e6cc;border:1px solid #e7d2a8;border-radius:17px;padding:5px;overflow:hidden}svg{display:block;width:100%;height:auto;max-height:300px}figcaption{font-size:14px;text-align:center;padding:4px 7px;color:#354740}.buttons{display:grid;gap:9px;margin-top:14px}.buttons.two{grid-template-columns:repeat(2,minmax(0,1fr))}.secondary{background:#fff;border-color:#acc7bd;color:var(--teal)}.equation{background:#eaf2e9;padding:12px 8px;border-radius:13px;font-size:clamp(20px,5.5vw,30px);font-weight:900;text-align:center;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.feedback{min-height:0;padding:0;margin:0}.feedback:not(:empty){background:#fff0ce;border:1px solid #e2c177;border-radius:12px;padding:11px;margin:12px 0 0}.check{font-size:14px;letter-spacing:.02em;font-weight:850;color:#446960;text-transform:uppercase;margin-bottom:8px}.answer-label{display:block;font-weight:750;margin:12px 0 5px}input{width:100%;border:2px solid #809c92;border-radius:12px;min-height:52px;padding:8px 12px;background:white;color:var(--ink);font-size:22px}.footer{font-size:12px;color:#536962;margin-top:18px;text-align:center}.piece{animation:arrive .35s ease-out}.cut{stroke-dasharray:200;animation:draw .55s ease-out both}@keyframes draw{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}@keyframes arrive{from{opacity:.25;transform:scale(.95);transform-box:fill-box;transform-origin:center}to{opacity:1;transform:scale(1)}}@media(max-width:350px){main{padding:12px 9px}.panel{padding:12px}.buttons.two{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* MTL2.1: guided attention. A visible outline and labels distinguish focus without colour alone. */
+.spotlight{margin:14px 0;padding:12px;border:1px solid #a9c4b7;border-radius:15px;background:#f0f6ed}
+.spotlight .focus-label{margin:0 0 9px;font-weight:900;color:#105b56;font-size:14px}
+.math-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:8px 0 14px;font-size:clamp(23px,5.6vw,34px);line-height:1.12;font-weight:900}
+.frac{display:inline-grid;grid-template-rows:auto auto;justify-items:stretch;text-align:center;min-width:1.55em;vertical-align:middle}
+.frac>span{padding:3px 6px;min-height:1.32em}.frac>.top-num{border-bottom:2px solid currentColor}
+.focus-token{background:#ffdc88;color:#253a31;outline:2px solid #925316;outline-offset:-2px;border-radius:5px}
+.hold-token{background:#e2e5f7;color:#323957;outline:2px dashed #6963a5;outline-offset:-2px;border-radius:5px}
+svg [data-filled="true"]{paint-order:fill stroke} svg [data-focus-piece="true"]{stroke:#105b56;stroke-width:4;stroke-dasharray:5 2} .spotlight dl{margin:0;display:grid;gap:8px;font-size:15px}.spotlight dt{font-weight:850;color:#105b56;display:inline}.spotlight dd{display:inline;margin:0}.spotlight dl>div{padding-top:7px;border-top:1px solid #d1dfd4}
+@media(max-width:350px){.math-row{gap:5px;font-size:22px}.spotlight{padding:9px}.frac>span{padding:3px 4px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Wraggies!<span class="tag">Nou verstaan ek!</span></div><nav class="language" aria-label="Language / Taal"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="af" aria-pressed="false">AF</button></nav></div></header>
+<main><div class="stage"><span id="phase"></span><span id="counter"></span></div><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span></span></div><section id="panel" class="panel"></section><p class="footer" id="footer"></p></main>
+<script>
+"use strict";
+// Offline review only. No network, storage or learner records.
+const copy={
+ en:{
+ stages:["See it","Look closely","Think first","Make the pieces match","Take away","Check it","Try together","Try alone","Try alone","Look what you learned"],
+ titles:["What will be left?","These pieces are different sizes","How many sixths fit into a third?","Cut the reference strip","Use the scissors","Does our answer make sense?","Let's try together","Your turn: question 1","Your turn: question 2","Look at what you learned"],
+ look:"Look",why:"Why?",do:"Do",check:"Check",focus:"Numbers to focus on",next:"Continue",progress:"Lesson progress",
+ goal:["Look at the minus sign and the first amount, 5/6.","We have five sixths of a metre of ribbon. We want to remove one third of a metre, not one third of what is left.","Let's work out how much ribbon remains."],
+ compare:["Look at the bottom numbers: 6 and 3.","A whole metre can be divided into six sixths or three thirds. A third is twice as long as a sixth. The pieces do not match yet.","Keep the sixths. We can split the larger third-sized pieces to make sixths."],
+ predict:["Look at 3 × 2 = 6.","There are three thirds in a whole metre. Split each into two equal pieces, and there will be six sixths.","How many sixths will fit in one third?"],
+ predictRight:"Exactly! Two sixths have the same length as one third.",
+ predictWrong:"Imagine splitting one third into two equal pieces. Count the two smaller pieces, not the pieces in the entire metre. Try again.",
+ cutting:["Look at the 3 in 1/3. We need to make it 6.","Six is twice three. We split each third into two. The first ribbon already uses sixths, so leave 5/6 as it is.","Tap the scissors to split the reference strip. No ribbon is removed yet."],
+ renamed:["Look at 1 × 2 and 3 × 2.","One third became two sixths. Both numbers doubled because each piece was split in two. The length stayed exactly the same.","Now we can write 1/3 = 2/6. Keep the first amount, 5/6, unchanged."],
+ removing:["Look at the 5, the minus sign and the 2 on top.","Five tells us how many sixth-sized pieces we have. Two tells us how many to take away. The bottom numbers are both 6, so each piece is the same size.","Tap the scissors to remove the outlined sixth. We need to remove two sixths in total."],
+ removed:["Look at 5 − 2 = 3.","We took two sixth-sized pieces away from five. Three are left. Six of these pieces still make one whole metre, so the denominator stays 6.","Write 3 on top and keep 6 at the bottom: 3/6. That is also 1/2."],
+ checking:["Look at 5/6 and the amount left, 3/6.","We removed a positive amount, so the answer must be smaller than the amount we started with.","Choose whether the amount left should be bigger or smaller than 5/6."],
+ checked:["Look at 3 + 2 = 5.","If we put the two sixths back, we recover the original five sixths. Three sixths is smaller than five sixths.","That checks our answer. We took away, not added."],
+ guidedStart:["Look at the bottom numbers, 4 and 2.","Four is twice two. To match the quarters, split each half into two. The first fraction is already in quarters.","Tap the scissors to rename one half as quarters."],
+ guidedRemove:["Look at the top numbers, 3 and 2.","One half is two quarters. We have three quarters and must take two of them away. The pieces stay quarter-sized.","Remove the outlined quarter, one at a time."],
+ guidedAnswer:["Look at the quarter that is still on the ribbon.","The whole is still four equal positions. The top number counts what remains, not what we removed.","Which fraction shows the amount left?"],
+ guidedDone:["Look at 3 − 2 = 1.","We had three quarters and removed two. One quarter remains. The denominator stays 4 because the piece size hasn't changed.","Now try two different questions on your own."],
+ ribbon:"Ribbon we have",reference:"Reference amount to remove",removedLabel:"Removed pieces",remaining:"Remaining",whole:"One whole metre",split:"Split the thirds",remove:"Cut off one piece",guidedSplit:"Split the halves",bigger:"Bigger",smaller:"Smaller",checkWrong:"We took ribbon away, so the remaining length cannot be bigger. Look at the original and remaining amounts.",checkRight:"That's right. The ribbon is shorter after removing the pieces.",
+ guidedWrong:"Count the filled pieces on the remaining ribbon, not the pieces in the removed tray. One of the four equal positions is filled.",guidedRight:"That's it! One quarter remains.",
+ independent:"Try without hints. Write a fraction. Equivalent fractions are welcome. We'll check both answers together at the end.",answer:"Your fraction",submit:"Submit answer",unsure:"I'm not sure",invalid:"Write a fraction with a nonzero denominator, or choose I'm not sure.",correct:"Correct",incorrect:"Not quite",notSure:"Not sure",your:"Your answer",expected:"One correct answer",good:"Both new questions correct on your first independent attempt. Well done!",more:"You can practise again or ask for another explanation. Let's keep learning.",restart:"Start again",noMastery:"A short independent check, not proof of mastery or retention.",footer:"Interactive draft • FR-006 • Review only • No learner data saved",partition:"Equal parts",caption:"All strips use the same whole. Outlined pieces show the next action."
+ },
+ af:{
+ stages:["Sien dit","Kyk mooi","Dink eers","Maak die dele ewe groot","Neem weg","Kontroleer","Probeer saam","Probeer alleen","Probeer alleen","Kyk wat jy geleer het"],
+ titles:["Wat sal oorbly?","Hierdie dele verskil in grootte","Hoeveel sesdes pas in een derde?","Verdeel die verwysingstrook","Gebruik die skêr","Maak ons antwoord sin?","Kom ons probeer saam","Jou beurt: vraag 1","Jou beurt: vraag 2","Kyk wat jy geleer het"],
+ look:"Kyk",why:"Hoekom?",do:"Doen",check:"Kontroleer",focus:"Getalle waarop ons fokus",next:"Gaan voort",progress:"Lesvordering",
+ goal:["Kyk na die minusteken en die eerste hoeveelheid, 5/6.","Ons het vyf sesdes van 'n meter lint. Ons wil een derde van 'n meter wegneem, nie een derde van die oorblywende lint nie.","Kom ons bepaal hoeveel lint oorbly."],
+ compare:["Kyk na die onderste getalle: 6 en 3.","Een hele meter kan in ses sesdes of drie derdes verdeel word. 'n Derde is twee maal so lank soos 'n sesde. Die dele is nog nie ewe groot nie.","Hou die sesdes. Ons kan die groter derdes in sesdes verdeel."],
+ predict:["Kyk na 3 × 2 = 6.","Daar is drie derdes in een hele meter. Verdeel elkeen in twee gelyke dele, dan is daar ses sesdes.","Hoeveel sesdes sal in een derde pas?"],
+ predictRight:"Presies! Twee sesdes is net so lank soos een derde.",
+ predictWrong:"Stel jou voor jy verdeel een derde in twee gelyke dele. Tel daardie twee kleiner dele, nie al die dele in die hele meter nie. Probeer weer.",
+ cutting:["Kyk na die 3 in 1/3. Ons wil dit 6 maak.","Ses is twee maal drie. Ons verdeel elke derde in twee. Die eerste lint bestaan reeds uit sesdes, so los 5/6 net so.","Tik die skêr om die verwysingstrook te verdeel. Ons neem nog geen lint weg nie."],
+ renamed:["Kyk na 1 × 2 en 3 × 2.","Een derde het twee sesdes geword. Albei getalle het verdubbel omdat elke deel in twee verdeel is. Die lengte het presies dieselfde gebly.","Nou kan ons 1/3 = 2/6 skryf. Hou die eerste hoeveelheid, 5/6, onveranderd."],
+ removing:["Kyk na die 5, die minusteken en die 2 boaan.","Vyf sê hoeveel sesdes ons het. Twee sê hoeveel ons moet wegneem. Albei noemers is 6, dus is elke deel ewe groot.","Tik die skêr om die gemerkte sesde weg te neem. Ons moet altesaam twee sesdes wegneem."],
+ removed:["Kyk na 5 − 2 = 3.","Ons het twee sesdes van vyf weggeneem. Drie bly oor. Ses van hierdie dele vorm steeds een hele meter, dus bly die noemer 6.","Skryf 3 bo en hou 6 onder: 3/6. Dit is ook 1/2."],
+ checking:["Kyk na 5/6 en die hoeveelheid wat oorbly, 3/6.","Ons het 'n positiewe hoeveelheid weggeneem, dus moet die antwoord kleiner wees as die hoeveelheid waarmee ons begin het.","Kies of die oorblywende hoeveelheid groter of kleiner as 5/6 moet wees."],
+ checked:["Kyk na 3 + 2 = 5.","As ons die twee sesdes terugsit, kry ons die oorspronklike vyf sesdes terug. Drie sesdes is kleiner as vyf sesdes.","Dit bevestig ons antwoord. Ons het weggeneem, nie bygevoeg nie."],
+ guidedStart:["Kyk na die onderste getalle, 4 en 2.","Vier is twee maal twee. Om die kwarte te laat ooreenstem, verdeel ons elke helfte in twee. Die eerste breuk bestaan reeds uit kwarte.","Tik die skêr om een helfte in kwarte te verdeel."],
+ guidedRemove:["Kyk na die boonste getalle, 3 en 2.","Een helfte is twee kwarte. Ons het drie kwarte en moet twee daarvan wegneem. Die dele bly kwartgrootte.","Neem die gemerkte kwart weg, een op 'n slag."],
+ guidedAnswer:["Kyk na die kwart wat nog op die lint is.","Die geheel het steeds vier gelyke plekke. Die teller tel wat oorbly, nie wat ons weggeneem het nie.","Watter breuk wys die oorblywende hoeveelheid?"],
+ guidedDone:["Kyk na 3 − 2 = 1.","Ons het drie kwarte gehad en twee weggeneem. Een kwart bly oor. Die noemer bly 4 omdat die grootte van die dele nie verander het nie.","Probeer nou twee ander vrae op jou eie."],
+ ribbon:"Lint wat ons het",reference:"Verwysingshoeveelheid om weg te neem",removedLabel:"Weggeneemde dele",remaining:"Oorblywend",whole:"Een hele meter",split:"Verdeel die derdes",remove:"Sny een deel af",guidedSplit:"Verdeel die helftes",bigger:"Groter",smaller:"Kleiner",checkWrong:"Ons het lint weggeneem, dus kan die oorblywende lengte nie groter wees nie. Kyk na die oorspronklike en oorblywende hoeveelhede.",checkRight:"Dis reg. Die lint is korter nadat ons die dele weggeneem het.",
+ guidedWrong:"Tel die gevulde dele van die oorblywende lint, nie die dele wat weggeneem is nie. Een van die vier gelyke plekke is gevul.",guidedRight:"Dis reg! Een kwart bly oor.",
+ independent:"Probeer sonder leidrade. Skryf 'n breuk. Ekwivalente breuke is welkom. Ons gaan albei antwoorde aan die einde saam na.",answer:"Jou breuk",submit:"Dien antwoord in",unsure:"Ek is nie seker nie",invalid:"Skryf 'n breuk met 'n noemer wat nie nul is nie, of kies Ek is nie seker nie.",correct:"Reg",incorrect:"Nie heeltemal nie",notSure:"Nie seker nie",your:"Jou antwoord",expected:"Een korrekte antwoord",good:"Albei nuwe vrae met jou eerste onafhanklike poging reg! Mooi so!",more:"Jy kan weer oefen of vir 'n ander verduideliking vra. Kom ons hou aan leer.",restart:"Begin weer",noMastery:"'n Kort onafhanklike toets, nie 'n bewys van bemeestering of onthou nie.",footer:"Interaktiewe konsep • FR-006 • Slegs vir hersiening • Geen leerderdata word gestoor nie",partition:"Gelyke dele",caption:"Alle stroke gebruik dieselfde geheel. Die gemerkte dele wys die volgende aksie."
+ }
+};
+let lang="en",stage=0,predicted=false,split=false,removed=0,checked=false,gSplit=false,gRemoved=0,gAnswer=false,answers=[],entry="",feedback="";
+const t=()=>copy[lang],panel=document.getElementById("panel");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cutterIcon='<svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;margin-right:8px;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 13M8 16L21 3"/></svg>';
+const btn=(id,label,secondary=false)=>'<button type="button" data-testid="'+id+'" class="'+(secondary?"secondary":"")+'">'+(["split","remove","guided-split","guided-remove"].includes(id)?cutterIcon:"")+esc(label)+'</button>';
+const eq=s=>'<div class="equation">'+esc(s)+'</div>';
+const hi="focus-token",hold="hold-token";
+const f=(k,n,d,nr="",dr="")=>'<span class="frac"><span class="top-num '+nr+'" data-number="'+k+'-numerator">'+esc(n)+'</span><span class="'+dr+'" data-number="'+k+'-denominator">'+esc(d)+'</span></span>';
+const symbol=(k,s,r="")=>'<span class="'+r+'" data-number="'+k+'">'+esc(s)+'</span>';
+const minus=()=>symbol("operator","−",hi);
+function spotlight(key,math){
+ const l=t(),labels=[l.look,l.why,stage===5?l.check:l.do];
+ return '<aside class="spotlight" data-testid="spotlight" data-focus-stage="'+key+'" aria-label="'+esc(l.focus)+'"><p class="focus-label">'+esc(l.focus)+'</p><div class="math-row">'+math+'</div><dl>'+l[key].map((p,i)=>'<div><dt>'+esc(labels[i])+': </dt><dd>'+esc(p)+'</dd></div>').join("")+'</dl></aside>';
+}
+// Every row has the same 270-unit whole length. Removed pieces occupy a separate
+// reference tray with identical partition geometry; the original whole is never resized.
+function strip(y,d,n,role,label,focusIndex=-1){
+ let s='<text x="32" y="'+(y-7)+'" font-size="13" font-weight="700" fill="#31453e">'+esc(label)+'</text>';
+ const w=270/d;
+ for(let j=0;j<d;j++){
+  const full=j<n,focus=full&&j===focusIndex;
+  s+='<rect data-role="'+role+'" data-part="'+j+'" data-filled="'+full+'" data-focus-piece="'+focus+'" x="'+(32+j*w)+'" y="'+y+'" width="'+w+'" height="30" fill="'+(full?(role==="removed"?"#e98270":"#ffca73"):"#fff9e9")+'" stroke="'+(focus?"#105b56":"#667c71")+'" stroke-width="'+(focus?3:1.2)+'" '+(focus?'stroke-dasharray="5 2"':'')+'/>';
+ }
+ return s+'<text x="167" y="'+(y+47)+'" text-anchor="middle" font-size="15" font-weight="750" fill="#31453e">'+n+'/'+d+'</text>';
+}
+function scene(d,start,refD,refN,count,removeMode=false){
+ const l=t(),n=start-count;
+ let s=strip(24,d,n,"remaining",l.ribbon,removeMode&&count<2?n-1:-1);
+ s+=strip(88,refD,refN,"reference",l.reference);
+ if((stage===3&&!split)||(stage===6&&!gSplit)){const w=270/refD;for(let i=0;i<refD;i++){const x=32+(i+.5)*w;s+='<line data-cut-guide="true" x1="'+x+'" x2="'+x+'" y1="88" y2="118" stroke="#105b56" stroke-width="2.5" stroke-dasharray="4 3"/>';}}
+ if(removeMode)s+=strip(152,d,count,"removed",l.removedLabel);
+ const desc=l.ribbon+" "+n+"/"+d+"; "+l.reference+" "+refN+"/"+refD+(removeMode?"; "+l.removedLabel+" "+count+"/"+d:"");
+ return '<figure><svg viewBox="0 0 340 '+(removeMode?208:143)+'" role="img" aria-label="'+esc(desc)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg><figcaption>'+esc(l.caption)+'</figcaption></figure>';
+}
+const questions=[{q:"7/8 − 1/4 = ?",a:"5/8"},{q:"9/10 − 2/5 = ?",a:"1/2"}];
+function fraction(s){if(typeof s!=="string"||s.length>64||/[\r\n\t\u0000-\u001f\u007f]/.test(s))return null;const m=/^([0-9]{1,9})(?: *\/ *([0-9]{1,9}))?$/.exec(s.trim());if(!m)return null;const d=BigInt(m[2]||"1");return d===0n?null:{n:BigInt(m[1]),d};}
+function go(){stage++;entry="";feedback="";render();}
+function reset(){stage=0;predicted=split=checked=gSplit=gAnswer=false;removed=gRemoved=0;answers=[];entry=feedback="";render();}
+function submit(unsure){
+ const q=questions[stage-7],r=unsure?null:fraction(entry),a=fraction(q.a);
+ if(!unsure&&!r){feedback=t().invalid;render(true);return;}
+ answers.push({raw:unsure?null:entry.trim(),outcome:unsure?"not-sure":r.n*a.d===a.n*r.d?"correct":"incorrect"});go();
+}
+function render(focusInput=false){
+ const l=t();document.documentElement.lang=lang;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+ document.getElementById("phase").textContent=l.stages[stage];document.getElementById("counter").textContent=(stage+1)+" / 10";
+ document.querySelector(".progress").setAttribute("aria-label",l.progress);document.querySelector(".progress").setAttribute("aria-valuenow",String(stage+1));document.querySelector(".progress span").style.width=((stage+1)*10)+"%";
+ document.getElementById("footer").textContent=l.footer;
+ let body="",controls="";
+ const original=(nr="",dr="",bn="",bd="")=>f("first","5","6",nr,dr)+minus()+f("second","1","3",bn,bd);
+ const ready=()=>f("first","5","6",hi,hold)+minus()+f("second","2","6",hi,hold);
+ const guided=(d,n)=>f("first","3","4",hi,hold)+minus()+f("second",n,d,hi,hold);
+ if(stage===0){body=spotlight("goal",original(hi,hi))+scene(6,5,3,1,0);controls=btn("next",l.next);}
+ if(stage===1){body=spotlight("compare",original("",hi,"",hi))+scene(6,5,3,1,0);controls=btn("next",l.next);}
+ if(stage===2){body=spotlight("predict",f("first","5","6",hold,hold)+minus()+f("second","1","3","",hi)+symbol("factor","× 2",hi))+scene(6,5,3,1,0);controls=predicted?btn("next",l.next):btn("predict-1","1",true)+btn("predict-2","2",true)+btn("predict-3","3",true);}
+ if(stage===3){body=spotlight(split?"renamed":"cutting",split?f("second","1","3",hi,hi)+symbol("equal","=")+f("scaled","1 × 2","3 × 2",hi,hi)+symbol("equal2","=")+f("converted","2","6",hi,hi):original(hold,hold,"",hi))+scene(6,5,split?6:3,split?2:1,0);controls=split?btn("next",l.next):btn("split",l.split);}
+ if(stage===4){body=spotlight(removed===2?"removed":"removing",ready()+(removed===2?symbol("equal","=")+f("result","3","6",hi,hold):""))+scene(6,5,6,2,removed,true);controls=removed===2?btn("next",l.next):btn("remove",l.remove+" ("+removed+"/2)");}
+ if(stage===5){body=spotlight(checked?"checked":"checking",checked?f("result","3","6",hi,hold)+symbol("reverse","+",hi)+f("removed","2","6",hi,hold)+symbol("equal","=")+f("original","5","6",hi,hold):f("result","3","6",hi,hi)+symbol("comparison","?",hi)+f("first","5","6",hi,hi))+scene(6,5,6,2,2,true);controls=checked?btn("next",l.next):btn("bigger",l.bigger,true)+btn("smaller",l.smaller,true);}
+ if(stage===6){
+  const key=!gSplit?"guidedStart":gRemoved<2?"guidedRemove":gAnswer?"guidedDone":"guidedAnswer";
+  const math=!gSplit?f("first","3","4","",hi)+minus()+f("second","1","2","",hi):guided("4","2")+(gAnswer?symbol("equal","=")+f("result","1","4",hi,hold):"");
+  body=spotlight(key,math)+scene(4,3,gSplit?4:2,gSplit?2:1,gRemoved,gSplit);
+  controls=!gSplit?btn("guided-split",l.guidedSplit):gRemoved<2?btn("guided-remove",l.remove+" ("+gRemoved+"/2)"):gAnswer?btn("next",l.next):btn("guided-1","1/4",true)+btn("guided-2","2/4",true)+btn("guided-3","3/4",true);
+ }
+ if(stage===7||stage===8){body="<p>"+esc(l.independent)+"</p>"+eq(questions[stage-7].q)+'<label class="answer-label" for="response">'+esc(l.answer)+'</label><input id="response" data-testid="response" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" value="'+esc(entry)+'">';controls=btn("submit",l.submit)+btn("unsure",l.unsure,true);}
+ if(stage===9){const score=answers.filter(a=>a.outcome==="correct").length;body='<div class="equation" data-testid="score">'+score+' / 2</div><p>'+esc(score===2?l.good:l.more)+'</p>'+answers.map((a,i)=>'<p><strong>'+esc(questions[i].q)+'</strong><br>'+esc(l.your)+': '+esc(a.raw??l.notSure)+' — '+esc(a.outcome==="correct"?l.correct:a.outcome==="incorrect"?l.incorrect:l.notSure)+'<br>'+esc(l.expected)+': '+esc(questions[i].a)+'</p>').join("")+'<p>'+esc(l.noMastery)+'</p>';controls=btn("restart",l.restart);}
+ panel.innerHTML='<div class="check">'+esc(l.stages[stage])+'</div><h1 id="heading" tabindex="-1">'+esc(l.titles[stage])+'</h1>'+body+'<div class="feedback" role="status" aria-live="polite">'+esc(feedback)+'</div><div class="buttons">'+controls+'</div>';
+ const input=document.getElementById("response");if(input){input.addEventListener("input",e=>entry=e.target.value);input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit(false);}});}
+ (focusInput&&input?input:document.getElementById("heading")).focus();
+}
+panel.addEventListener("click",e=>{const b=e.target.closest("button[data-testid]");if(!b)return;const l=t();switch(b.dataset.testid){
+ case "next":go();return;case "restart":reset();return;
+ case "predict-1":case "predict-3":feedback=l.predictWrong;break;case "predict-2":predicted=true;feedback=l.predictRight;break;
+ case "split":split=true;feedback="";break;case "remove":removed++;feedback="";break;
+ case "bigger":feedback=l.checkWrong;break;case "smaller":checked=true;feedback=l.checkRight;break;
+ case "guided-split":gSplit=true;feedback="";break;case "guided-remove":gRemoved++;feedback="";break;
+ case "guided-2":case "guided-3":feedback=l.guidedWrong;break;case "guided-1":gAnswer=true;feedback=l.guidedRight;break;
+ case "submit":submit(false);return;case "unsure":submit(true);return;default:return;
+ }render();});
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;feedback="";render();}));
+render();
+</script></body></html>

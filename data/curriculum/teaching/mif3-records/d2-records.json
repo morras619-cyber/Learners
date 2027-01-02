@@ -1,0 +1,467 @@
+{
+  "version": "MIF3-D2-records-1",
+  "status": "draft",
+  "note": "MIF3.3 demonstration D2, Grade 6 decimal fractions (founder, 21 December 2026). Draft records, not teacher-reviewed, not read by the app.",
+  "records": [
+    {
+      "id": "INT-DEC-001-A",
+      "recordVersion": 1,
+      "writtenBy": "Claude (MIF3 lead)",
+      "difficultyId": "DEC-001",
+      "mtlLessonId": "LESSON-DEC-001-A",
+      "grades": [6],
+      "role": "first-teaching",
+      "alternativeTo": null,
+      "approach": {
+        "mode": ["picture", "symbol"],
+        "model": "area",
+        "context": "none",
+        "strategy": "Wraggies shows one whole as a 10 by 10 grid: a column is one tenth (0,1), a small square one hundredth (0,01). 0,5 and 0,25 are shaded on the same whole, and 0,5 covers more: 50 hundredths against 25. Together the learner shades 0,4 by tapping columns, then compares 0,4 with 0,35 and says how many hundredths 0,3 is; then tries 0,6 against 0,65 and finds the grid for 0,07.",
+        "changes": [],
+        "whyFirstMayHaveFailed": null
+      },
+      "shows": {
+        "kind": "concept",
+        "whatToNotice": "0,5 covers more of the same whole than 0,25: the number of digits does not decide the size.",
+        "relationship": "0,5 = 5 tenths = 50 hundredths > 25 hundredths = 0,25",
+        "whyItMatters": "Comparing, ordering and calculating with decimals all depend on reading each digit as tenths or hundredths of one whole."
+      },
+      "rationale": {
+        "learnerThinking": "The learner reads the digits after the comma as a whole number, so 25 looks bigger than 5 and 0,25 looks bigger than 0,5.",
+        "whyThisConfrontsIt": "Both numbers are shaded on the same whole, so the learner sees 0,5 cover twice as much; converting both to hundredths (50 and 25) gives a rule that never depends on length. A try question where the longer number IS bigger (0,65 against 0,6) stops a new 'shorter is bigger' rule.",
+        "mixUpCodes": ["DEC_LONGER_LARGER"],
+        "notFor": ["slip", "language", "not-yet-taught"]
+      },
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Resnick, L. B., Nesher, P., Leonard, F., Magone, M., Omanson, S., & Peled, I. (1989). Conceptual bases of arithmetic errors: The case of decimal fractions. Journal for Research in Mathematics Education, 20(1), 8-27.",
+            "page": null,
+            "supports": "Whole-number errors (longer is larger) and fraction errors (shorter is larger) are consistent error families when decimals are learned.",
+            "verified": false
+          },
+          {
+            "reference": "CAPS Intermediate Phase Mathematics Grades 4-6 (DBE, 2011)",
+            "page": "p.252 (PDF p.257)",
+            "supports": "Grade 6 decimal fractions to two places: place value, comparing and ordering, equivalence; the 0,012 slip is named as a possible error.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "fading": [
+        {
+          "step": "Watch the whole, a tenth and a hundredth; see 0,5 and 0,25 shaded on the same whole",
+          "support": "full"
+        },
+        {
+          "step": "Shade 0,4 together by tapping columns; the hand is offered after a pause",
+          "support": "partial"
+        },
+        {
+          "step": "Pick the bigger of 0,4 and 0,35; say how many hundredths 0,3 is",
+          "support": "prompt"
+        },
+        {
+          "step": "Pick the bigger of 0,6 and 0,65; pick the grid for 0,07",
+          "support": "unprompted-practice"
+        }
+      ],
+      "immediateCheck": null,
+      "laterIndependentCheck": {
+        "when": "later-sitting",
+        "what": "Questions in four forms: which is bigger, 0,3 or 0,25; 0,45 or 0,3; 0,4 or 0,38 (picture answers, built so neither 'pick the longer' nor 'pick the shorter' passes); how many hundredths are shaded, 38 (typed); write 12 shaded hundredths as a decimal (typed with a comma); which bag is heavier, 0,35 kg or 0,4 kg. Success needs right answers in at least 2 forms.",
+        "differsBy": ["numbers", "picture", "form"],
+        "revealsMixUps": ["DEC_LONGER_LARGER"]
+      },
+      "transfer": {
+        "what": "Which bag is heavier: 0,35 kg or 0,4 kg?",
+        "differsBy": ["context", "wording", "picture"],
+        "revealsMixUps": ["DEC_LONGER_LARGER"],
+        "unfamiliarBecause": "Mass in kilograms instead of a grid: the learner must compare the decimals themselves."
+      },
+      "retention": {
+        "laterCheck": "Which is bigger, 0,7 or 0,65?"
+      },
+      "developmentalFit": {
+        "band": "intermediate",
+        "readingLoad": "one short sentence (about six words, longer only to explain) per screen, said by Wraggies; read-aloud planned before release",
+        "why": "Grade 6 learners read short sentences fluently; the voice is direct and respectful for 11-12 year olds, and the work is done on the grid."
+      },
+      "reviews": [],
+      "status": "draft",
+      "understanding": "A decimal names tenths and hundredths of one whole: 0,5 is 50 hundredths and is bigger than 0,25, whatever the number of digits.",
+      "strategyId": "ST-DEC-01",
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "skillMapPath": [
+            "G6-T2-06-02",
+            "G5-T2-03-02",
+            "G3-T4-09-01",
+            "G2-T1-08-04",
+            "G1-T4-07-05"
+          ],
+          "stepBack": "INT-PV-001-C"
+        }
+      ],
+      "curriculum": {
+        "objectiveIds": ["G6-T2-06-02", "G6-T2-06-03"],
+        "source": "CAPS IP Mathematics (DBE, 2011), Grade 6 topic 1.3 Decimal fractions, Term 2; 2023/24 ATP Grade 6 Term 2 weeks 8-9",
+        "page": "CAPS p.252 (PDF p.257); ATP Grade 6 Term 2",
+        "checked": {
+          "by": "curriculum-researcher (AI agent)",
+          "date": "2026-12-21",
+          "result": "fits-with-note",
+          "note": "CAPS p.252 (PDF ~p.257): Grade 6 Term 2 decimal fractions to two places: place value, compare and order, equivalence with common fractions; CAPS warns of 12 hundredths written as 0,012. 2023/24 ATP Grade 6 Term 2 weeks 8-9. CAPS does not name the number line for decimals: zooming in is a Wraggies teaching choice (ST-DEC-02). Whether a 2027 ATP supersedes is not verified."
+        }
+      },
+      "highlighting": [
+        {
+          "target": "the shaded parts of 0,5 and 0,25 on the same whole",
+          "role": "focus",
+          "why": "the area shows which is bigger, whatever the digits look like"
+        },
+        {
+          "target": "the count of hundredths, 50 and 25",
+          "role": "hold",
+          "why": "turning both into hundredths gives a rule that never depends on length"
+        }
+      ],
+      "participation": [
+        {
+          "action": "shade (tap columns of the grid to shade tenths; tap the last one again to take it away)",
+          "onModel": true,
+          "purpose": "the learner builds 0,4 as four tenths of one whole"
+        },
+        {
+          "action": "pick (choose the bigger decimal or the grid that shows a decimal)",
+          "onModel": false,
+          "purpose": "the learner shows which decimal is bigger, or which picture a decimal stands for"
+        }
+      ],
+      "guidedChecks": [
+        {
+          "ask": "Which is bigger: 0,4 or 0,35?",
+          "kind": "predict",
+          "revealsMixUps": ["DEC_LONGER_LARGER"]
+        },
+        {
+          "ask": "How many hundredths is 0,3? (3 or 30)",
+          "kind": "show",
+          "revealsMixUps": []
+        },
+        {
+          "ask": "Which is bigger: 0,6 or 0,65?",
+          "kind": "predict",
+          "revealsMixUps": []
+        },
+        {
+          "ask": "Which grid shows 0,07? (7 squares or 7 columns)",
+          "kind": "show",
+          "revealsMixUps": []
+        }
+      ]
+    },
+    {
+      "id": "INT-DEC-001-B",
+      "recordVersion": 1,
+      "writtenBy": "Claude (MIF3 lead)",
+      "difficultyId": "DEC-001",
+      "mtlLessonId": "LESSON-DEC-001-B",
+      "grades": [6],
+      "role": "alternative",
+      "alternativeTo": "INT-DEC-001-A",
+      "approach": {
+        "mode": ["picture", "symbol"],
+        "model": "number-line",
+        "context": "none",
+        "strategy": "Wraggies shows a number line from 0 to 1 drawn to scale, in ten equal steps (tenths). The tenth between 0,4 and 0,5 is shown again in a separate magnified view with ten tiny steps (hundredths), joined to its place by dashed guides; 0,45 sits further from 0 than 0,3. Together the learner puts a dot on 0,63 on the magnified tenth, predicts which of 0,25 and 0,5 is further from 0 and finds the line for 0,72; then compares 0,8 with 0,84 and finds 0,05.",
+        "changes": ["model", "strategy"],
+        "whyFirstMayHaveFailed": "Some learners compare shaded areas without connecting them to the number's size; a position on a line shows size as distance from 0, and the magnified tenth shows why 0,45 lies past 0,4 while 0,3 lies before it."
+      },
+      "shows": {
+        "kind": "concept",
+        "whatToNotice": "Further right on the line means bigger: 0,45 lies past 0,4, so it is further from 0 than 0,3.",
+        "relationship": "0,3 < 0,4 < 0,45 < 0,5 on one line from 0 to 1",
+        "whyItMatters": "Seeing decimals as positions on one line lets the learner compare and order any decimals and later place them on scales."
+      },
+      "rationale": {
+        "learnerThinking": "The learner reads the digits after the comma as a whole number, so 25 looks bigger than 5.",
+        "whyThisConfrontsIt": "On one line drawn to scale, 0,25 sits before 0,5; the magnified tenth shows hundredths as tiny steps inside a tenth, so more digits only means a finer position, not a bigger number. 0,84 against 0,8 shows a longer number can also be bigger.",
+        "mixUpCodes": ["DEC_LONGER_LARGER"],
+        "notFor": ["slip", "language", "not-yet-taught"]
+      },
+      "evidence": {
+        "basis": "research-supported",
+        "citations": [
+          {
+            "reference": "Resnick, L. B., Nesher, P., Leonard, F., Magone, M., Omanson, S., & Peled, I. (1989). Conceptual bases of arithmetic errors: The case of decimal fractions. Journal for Research in Mathematics Education, 20(1), 8-27.",
+            "page": null,
+            "supports": "Whole-number errors (longer is larger) and fraction errors (shorter is larger) are consistent error families when decimals are learned.",
+            "verified": false
+          },
+          {
+            "reference": "CAPS Intermediate Phase Mathematics Grades 4-6 (DBE, 2011)",
+            "page": "p.252 (PDF p.257)",
+            "supports": "Grade 6 decimal fractions to two places: place value, comparing and ordering, equivalence; the 0,012 slip is named as a possible error.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "fading": [
+        {
+          "step": "Watch the line split into tenths, then one tenth magnified into hundredths",
+          "support": "full"
+        },
+        {
+          "step": "Put a dot on 0,63 by tapping the magnified tenth (the hand is offered after a pause); predict which of 0,25 and 0,5 is further from 0",
+          "support": "partial"
+        },
+        {
+          "step": "Pick the line that shows 0,72",
+          "support": "prompt"
+        },
+        {
+          "step": "Pick the bigger of 0,8 and 0,84; pick the line for 0,05",
+          "support": "unprompted-practice"
+        }
+      ],
+      "immediateCheck": null,
+      "laterIndependentCheck": {
+        "when": "later-sitting",
+        "what": "Questions in four forms: which is bigger, 0,6 or 0,59; 0,72 or 0,7 (picture answers); write the number at a dot on the line, 0,64 (typed with a comma); how many hundredths is 0,7 (typed); which rope is longer, 0,9 m or 0,85 m. Success needs right answers in at least 2 forms.",
+        "differsBy": ["numbers", "picture", "form", "context"],
+        "revealsMixUps": ["DEC_LONGER_LARGER"]
+      },
+      "transfer": {
+        "what": "Which rope is longer: 0,9 m or 0,85 m?",
+        "differsBy": ["context", "wording"],
+        "revealsMixUps": ["DEC_LONGER_LARGER"],
+        "unfamiliarBecause": "Lengths in metres instead of points on a line: the learner must compare the decimals themselves."
+      },
+      "retention": {
+        "laterCheck": "Which is bigger, 0,38 or 0,4?"
+      },
+      "developmentalFit": {
+        "band": "intermediate",
+        "readingLoad": "one short sentence (about six words, longer only to explain) per screen, said by Wraggies; read-aloud planned before release",
+        "why": "Grade 6 learners read short sentences fluently; the voice is direct and respectful for 11-12 year olds, and the work is done on the grid."
+      },
+      "reviews": [],
+      "status": "draft",
+      "understanding": "Decimals are positions on one line from 0 to 1: tenths are equal steps, hundredths are tiny steps inside a tenth, and further right means bigger.",
+      "strategyId": "ST-DEC-02",
+      "prerequisites": [
+        {
+          "id": "PV-001",
+          "skillMapPath": [
+            "G6-T2-06-02",
+            "G5-T2-03-02",
+            "G3-T4-09-01",
+            "G2-T1-08-04",
+            "G1-T4-07-05"
+          ],
+          "stepBack": "INT-PV-001-C"
+        }
+      ],
+      "curriculum": {
+        "objectiveIds": ["G6-T2-06-02", "G6-T2-06-03"],
+        "source": "CAPS IP Mathematics (DBE, 2011), Grade 6 topic 1.3 Decimal fractions, Term 2; 2023/24 ATP Grade 6 Term 2 weeks 8-9",
+        "page": "CAPS p.252 (PDF p.257); ATP Grade 6 Term 2",
+        "checked": {
+          "by": "curriculum-researcher (AI agent)",
+          "date": "2026-12-21",
+          "result": "fits-with-note",
+          "note": "CAPS p.252 (PDF ~p.257): Grade 6 Term 2 decimal fractions to two places: place value, compare and order, equivalence with common fractions; CAPS warns of 12 hundredths written as 0,012. 2023/24 ATP Grade 6 Term 2 weeks 8-9. CAPS does not name the number line for decimals: zooming in is a Wraggies teaching choice (ST-DEC-02). Whether a 2027 ATP supersedes is not verified."
+        }
+      },
+      "highlighting": [
+        {
+          "target": "the magnified tenth from 0,4 to 0,5",
+          "role": "focus",
+          "why": "hundredths are tiny steps inside one tenth, so 0,45 lies past 0,4"
+        },
+        {
+          "target": "0,3 on the main line",
+          "role": "hold",
+          "why": "0,3 lies before 0,4, so it is nearer to 0 than 0,45"
+        }
+      ],
+      "participation": [
+        {
+          "action": "place (tap the magnified tenth to put a dot on 0,63; tap again to move it)",
+          "onModel": true,
+          "purpose": "the learner finds a hundredth by position: 6 tenths, then 3 hundredths"
+        },
+        {
+          "action": "pick (choose the decimal further from 0, or the line that shows a decimal)",
+          "onModel": false,
+          "purpose": "the learner judges size by position on the line"
+        }
+      ],
+      "guidedChecks": [
+        {
+          "ask": "Which is further from 0: 0,25 or 0,5?",
+          "kind": "predict",
+          "revealsMixUps": ["DEC_LONGER_LARGER"]
+        },
+        {
+          "ask": "Which line shows 0,72? (0,72 or 0,27)",
+          "kind": "show",
+          "revealsMixUps": []
+        },
+        {
+          "ask": "Which is bigger: 0,8 or 0,84?",
+          "kind": "predict",
+          "revealsMixUps": []
+        },
+        {
+          "ask": "Which line shows 0,05? (0,05 or 0,5)",
+          "kind": "show",
+          "revealsMixUps": []
+        }
+      ]
+    },
+    {
+      "id": "INT-PV-001-C",
+      "recordVersion": 1,
+      "writtenBy": "Claude (MIF3 lead)",
+      "difficultyId": "PV-001",
+      "mtlLessonId": "LESSON-PV-001-C",
+      "grades": [6],
+      "role": "first-teaching",
+      "alternativeTo": null,
+      "approach": {
+        "mode": ["picture", "symbol"],
+        "model": "area",
+        "context": "none",
+        "strategy": "A step back for decimals: Wraggies splits one whole into 10 equal parts (tenths), then each tenth into 10 (hundredths), and shows 3 tenths cover 30 hundredths, written 3/10, 30/100 and 0,3. Together the learner shades 6 tenths and says how many hundredths that is; then tries 2 tenths and finds 9 hundredths.",
+        "changes": [],
+        "whyFirstMayHaveFailed": null
+      },
+      "shows": {
+        "kind": "concept",
+        "whatToNotice": "One tenth is ten hundredths of the same whole, so 3 tenths and 30 hundredths are the same amount.",
+        "relationship": "1 whole = 10 tenths = 100 hundredths; 3 tenths = 30 hundredths",
+        "whyItMatters": "Comparing decimals needs tenths and hundredths seen as parts of one whole, and tenths turned into hundredths."
+      },
+      "rationale": {
+        "learnerThinking": "The learner reads the digits as separate whole numbers, so 3 tenths seems to be 3 of anything and 30 hundredths a bigger amount.",
+        "whyThisConfrontsIt": "Splitting the same whole first into tenths, then into hundredths, shows each column holding ten small squares, so 3 tenths and 30 hundredths cover exactly the same part.",
+        "mixUpCodes": ["PV_DIGIT_FACE"],
+        "notFor": ["slip", "language", "not-yet-taught"]
+      },
+      "evidence": {
+        "basis": "curriculum-guided",
+        "citations": [
+          {
+            "reference": "CAPS Intermediate Phase Mathematics Grades 4-6 (DBE, 2011)",
+            "page": "pp.226-227 (common fractions: tenths and hundredths); p.252",
+            "supports": "Grade 6 gives special attention to tenths and hundredths to lay the basis for decimal fractions.",
+            "verified": false
+          }
+        ],
+        "experimentPlan": null
+      },
+      "fading": [
+        {
+          "step": "Watch one whole split into tenths, then hundredths; see 3/10 and 30/100 written as 0,3",
+          "support": "full"
+        },
+        {
+          "step": "Shade 6 tenths together; the hand is offered after a pause",
+          "support": "partial"
+        },
+        {
+          "step": "Say how many hundredths are in 6 tenths",
+          "support": "prompt"
+        },
+        {
+          "step": "Say the hundredths in 2 tenths; pick the grid for 9 hundredths",
+          "support": "unprompted-practice"
+        }
+      ],
+      "immediateCheck": null,
+      "laterIndependentCheck": {
+        "when": "later-sitting",
+        "what": "Questions in three forms: how many hundredths is 0,5 (typed, no grid); how many hundredths are shaded, 14 (typed); which number matches a grid of 7 small squares, 0,07 or 0,7 (number answers); how many cents is R0,80 (typed). Success needs right answers in at least 2 forms.",
+        "differsBy": ["numbers", "picture", "form"],
+        "revealsMixUps": ["PV_DIGIT_FACE"]
+      },
+      "transfer": {
+        "what": "How many cents is R0,80? (typed)",
+        "differsBy": ["context", "wording", "picture"],
+        "revealsMixUps": ["PV_DIGIT_FACE"],
+        "unfamiliarBecause": "Money instead of a grid: the learner must see 0,80 as 80 hundredths of a rand without squares to count."
+      },
+      "retention": {
+        "laterCheck": "How many hundredths in 4 tenths?"
+      },
+      "developmentalFit": {
+        "band": "intermediate",
+        "readingLoad": "one short sentence (about six words, longer only to explain) per screen, said by Wraggies; read-aloud planned before release",
+        "why": "A step back for a Grade 6 learner, in the same respectful voice; the work is shading and counting tenths and hundredths."
+      },
+      "reviews": [],
+      "status": "draft",
+      "understanding": "One whole is 10 tenths or 100 hundredths, and one tenth is ten hundredths of the same whole.",
+      "strategyId": "ST-DEC-01",
+      "prerequisites": [],
+      "curriculum": {
+        "objectiveIds": ["G6-T2-06-02"],
+        "source": "CAPS IP Mathematics (DBE, 2011), Grade 6 topic 1.3 Decimal fractions, Term 2; 2023/24 ATP Grade 6 Term 2 weeks 8-9",
+        "page": "CAPS pp.226-227 and p.252; ATP Grade 6 Term 2",
+        "checked": {
+          "by": "curriculum-researcher (AI agent)",
+          "date": "2026-12-21",
+          "result": "fits-with-note",
+          "note": "Tenths and hundredths of one whole come before decimal comparison (CAPS pp.226-227, p.252). Using PV-001 (digits read as separate single digits) as the step back is a teaching judgement: r2 lists PV-001 as the prerequisite of DEC-001 with a skill path starting at G6-T2-06-02. Teacher to confirm."
+        }
+      },
+      "highlighting": [
+        {
+          "target": "one column of ten small squares",
+          "role": "focus",
+          "why": "one tenth is ten hundredths of the same whole"
+        },
+        {
+          "target": "the whole square",
+          "role": "hold",
+          "why": "tenths and hundredths are both parts of the same one whole"
+        }
+      ],
+      "participation": [
+        {
+          "action": "shade (tap columns to shade tenths)",
+          "onModel": true,
+          "purpose": "the learner builds 6 tenths and sees 60 hundredths"
+        },
+        {
+          "action": "pick (choose a number or a grid)",
+          "onModel": false,
+          "purpose": "the learner shows how many hundredths, or which grid shows hundredths"
+        }
+      ],
+      "guidedChecks": [
+        {
+          "ask": "How many hundredths in 6 tenths? (6 or 60)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        },
+        {
+          "ask": "How many hundredths in 2 tenths? (20 or 2)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        },
+        {
+          "ask": "Which grid shows 9 hundredths? (9 columns or 9 squares)",
+          "kind": "show",
+          "revealsMixUps": ["PV_DIGIT_FACE"]
+        }
+      ]
+    }
+  ]
+}

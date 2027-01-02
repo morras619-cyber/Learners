@@ -1,0 +1,138 @@
+{
+  "note": "The four Grade 6 NST questions as stored in the hosted preview database (imported from learners-mobile-development, same as before a3bfe7d), before their misconception labels were corrected. Used by superseded.db.test.ts to rebuild a database that still holds them.",
+  "mixUps": {
+    "MIXES_UP_ROTATION_AND_REVOLUTION": {
+      "en": "Mixes up rotation (spinning on an axis) and revolution (travelling around something).",
+      "af": "Verwar rotasie (om 'n as draai) en omwenteling (om iets beweeg)."
+    },
+    "MIXES_UP_SEPARATING_METHODS": {
+      "en": "Mixes up which separating method suits which mixture.",
+      "af": "Verwar watter skeidingsmetode by watter mengsel pas."
+    },
+    "MOON_MAKES_ITS_OWN_LIGHT": {
+      "en": "Thinks the Moon gives out its own light, rather than reflecting sunlight.",
+      "af": "Dink die Maan gee sy eie lig af, eerder as dat dit sonlig weerkaats."
+    }
+  },
+  "questions": [
+    {
+      "id": "NST-G6-T2-03-02-Q2",
+      "objective": "NST-G6-T2-03-02",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which pair can be mixed to make a solution?",
+        "options": {
+          "a": "salt and water",
+          "b": "sand and stones",
+          "c": "rice and beans"
+        },
+        "hint": "A solid that dissolves, and a liquid.",
+        "why": "Some solutions are made by mixing a solid and a liquid, such as salt and water."
+      },
+      "af": {
+        "prompt": "Watter paar kan gemeng word om 'n oplossing te maak?",
+        "options": {
+          "a": "sout en water",
+          "b": "sand en klippe",
+          "c": "rys en bone"
+        },
+        "hint": "'n Vaste stof wat oplos, en 'n vloeistof.",
+        "why": "Sommige oplossings word gemaak deur 'n vaste stof en 'n vloeistof te meng, soos sout en water."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_SEPARATING_METHODS"
+      }
+    },
+    {
+      "id": "NST-G6-T4-03-01-Q1",
+      "objective": "NST-G6-T4-03-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One complete rotation of the Moon takes about ___ days.",
+        "options": {
+          "a": "28",
+          "b": "1",
+          "c": "365"
+        },
+        "hint": "About a month.",
+        "why": "The Moon spins, and one complete rotation takes about 28 days."
+      },
+      "af": {
+        "prompt": "Een volledige rotasie van die Maan neem omtrent ___ dae.",
+        "options": {
+          "a": "28",
+          "b": "1",
+          "c": "365"
+        },
+        "hint": "Omtrent 'n maand.",
+        "why": "Die Maan draai, en een volledige rotasie neem omtrent 28 dae."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ROTATION_AND_REVOLUTION",
+        "c": "MIXES_UP_ROTATION_AND_REVOLUTION"
+      }
+    },
+    {
+      "id": "NST-G6-T4-03-02-Q2",
+      "objective": "NST-G6-T4-03-02",
+      "format": "word_bank",
+      "en": {
+        "prompt": "One revolution of the Moon around the Earth takes about a ___.",
+        "options": {
+          "a": "month",
+          "b": "day",
+          "c": "year"
+        },
+        "hint": "About 28 days.",
+        "why": "The Moon revolves around the Earth, and one revolution takes about a month (about 28 days)."
+      },
+      "af": {
+        "prompt": "Een omwenteling van die Maan om die Aarde neem omtrent 'n ___.",
+        "options": {
+          "a": "maand",
+          "b": "dag",
+          "c": "jaar"
+        },
+        "hint": "Omtrent 28 dae.",
+        "why": "Die Maan wentel om die Aarde, en een omwenteling neem omtrent 'n maand (omtrent 28 dae)."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_ROTATION_AND_REVOLUTION",
+        "c": "MIXES_UP_ROTATION_AND_REVOLUTION"
+      }
+    },
+    {
+      "id": "NST-G6-T4-04-02-Q3",
+      "objective": "NST-G6-T4-04-02",
+      "format": "best_explanation",
+      "en": {
+        "prompt": "Why do scientists from other countries come to use telescopes in South Africa?",
+        "options": {
+          "a": "South Africa has some of the largest telescopes.",
+          "b": "Only South Africa can see the Moon.",
+          "c": "The Moon makes more light over South Africa."
+        },
+        "hint": "What has South Africa built?",
+        "why": "South Africa has built and uses some of the largest telescopes, so scientists come here to gather information about space."
+      },
+      "af": {
+        "prompt": "Hoekom kom wetenskaplikes van ander lande om teleskope in Suid-Afrika te gebruik?",
+        "options": {
+          "a": "Suid-Afrika het van die grootste teleskope.",
+          "b": "Net Suid-Afrika kan die Maan sien.",
+          "c": "Die Maan maak meer lig oor Suid-Afrika."
+        },
+        "hint": "Wat het Suid-Afrika gebou?",
+        "why": "Suid-Afrika het van die grootste teleskope gebou en gebruik hulle, so wetenskaplikes kom hierheen om inligting oor die ruimte in te samel."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MOON_MAKES_ITS_OWN_LIGHT",
+        "c": "MOON_MAKES_ITS_OWN_LIGHT"
+      }
+    }
+  ]
+}

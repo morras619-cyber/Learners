@@ -1,0 +1,1860 @@
+{
+  "histories": [
+    {
+      "id": "K01",
+      "group": "levels",
+      "story": "Oratile climbs to grade level in every round and gets it wrong each time she arrives.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 2,
+          "answers": "CCWCCWCCW",
+          "levels": "223223223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCWCCW",
+          "levels": "223223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 11,
+          "answers": "CWCCWCCW",
+          "levels": "22112112",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Easier work is fine, but every grade-level answer on three days is wrong.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K02",
+      "group": "levels",
+      "story": "Dumisani makes a slip now and then as the work gets harder, and climbs straight back.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCWCCCC",
+          "levels": "22332233",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCWCCCCC",
+          "levels": "2233322333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "CCWCCCCC",
+          "levels": "22322333",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "He is being stretched; most of his grade-level answers are right.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K03",
+      "group": "bad-day",
+      "story": "Yusuf has three strong rounds and then a short poor one.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 3,
+          "answers": "CCCCCCC",
+          "levels": "2233333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "CCCWCCCC",
+          "levels": "22332233",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 10,
+          "answers": "CCCCC",
+          "levels": "33333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 14,
+          "answers": "WWCW",
+          "levels": "3211",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "One weak short round against a strong independent record; just see how the next one goes.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K04",
+      "group": "decline",
+      "story": "Refilwe was strong for ten days and then has two weak rounds on different days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCCCWCCC",
+          "levels": "33333223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 10,
+          "answers": "CCCCCC",
+          "levels": "333333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 17,
+          "answers": "WCWWCW",
+          "levels": "322111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 21,
+          "answers": "WWCWW",
+          "levels": "32111",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The weakness came back on a second day and reaches easier work, so it is more than a bad day; some would wait for a third.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K05",
+      "group": "decline",
+      "story": "Gugu was strong for ten days and then has two weak rounds on the same afternoon.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCCCCC",
+          "levels": "22333333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "CCCCCWC",
+          "levels": "3333332",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 10,
+          "answers": "CCCCC",
+          "levels": "33333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 18,
+          "answers": "WWCWW",
+          "levels": "32111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 18,
+          "answers": "WCWW",
+          "levels": "2111",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Two weak rounds, but one afternoon; a good record stands against it.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K06",
+      "group": "improvement",
+      "story": "Mandla needs a month and eight rounds, but gets there.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWCW",
+          "levels": "32111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WCWW",
+          "levels": "2111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCWCW",
+          "levels": "11211",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CCWCCWC",
+          "levels": "1121121",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 17,
+          "answers": "CCCWCCW",
+          "levels": "2233223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 22,
+          "answers": "CCCCWCC",
+          "levels": "2233322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "g",
+          "day": 27,
+          "answers": "CCCCCWCC",
+          "levels": "33333322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "h",
+          "day": 31,
+          "answers": "CCCCCC",
+          "levels": "333333",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Slow recovery, but the last three rounds are strong, unaided and at grade level.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K07",
+      "group": "improvement",
+      "story": "Boitumelo improved on easier work over three weeks but still has not managed grade level.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "WCWCCW",
+          "levels": "111112",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 10,
+          "answers": "CCWCCW",
+          "levels": "112112",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 16,
+          "answers": "CCCCWCCW",
+          "levels": "11223223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 22,
+          "answers": "CCWCCW",
+          "levels": "223223",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Real progress, but every grade-level answer so far is wrong; she needs help with that step.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K08",
+      "group": "helped",
+      "story": "Jabu gets it wrong alone, then right as soon as he takes a hint, on four days.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 2,
+          "answers": "WcWccW",
+          "levels": "211112",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WcWcc",
+          "levels": "21111",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "WWcccW",
+          "levels": "211122",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "WcccW",
+          "levels": "21122",
+          "help": "on some questions",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "All his unaided answers are wrong on four days; success depends on the hint.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K09",
+      "group": "helped",
+      "story": "Precious leans on hints at first, uses fewer each time, and ends with none.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WcWcw",
+          "levels": "21111",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "ccWcC",
+          "levels": "11211",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "CcCCWcC",
+          "levels": "2233322",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 15,
+          "answers": "CCCCWCC",
+          "levels": "2233322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 20,
+          "answers": "CCCCCC",
+          "levels": "333333",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Help was faded and the last two rounds are secure and unaided.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K10",
+      "group": "helped",
+      "story": "Ntombi uses hints now and then in three short rounds, with no clear pattern.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "cCwC",
+          "levels": "2232",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "Wc",
+          "levels": "21",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "cCW",
+          "levels": "223",
+          "help": "on some questions",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Only five unaided answers, mixed; hard to see what she can do alone.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K11",
+      "group": "missing-records",
+      "story": "Arno has good rounds before and after two rounds whose records are incomplete.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCWCC",
+          "levels": "2233322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "????",
+          "levels": "2222",
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "??????",
+          "levels": "222222",
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CCCCCWCC",
+          "levels": "22333322",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "The usable rounds are strong and the gaps say nothing against him.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K12",
+      "group": "missing-records",
+      "story": "Sanele has four rounds, but most answers are missing details.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "??W?",
+          "levels": "2221",
+          "help": "partly unknown",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "?????",
+          "levels": "22222",
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "C??",
+          "levels": "222",
+          "help": "partly unknown",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "?W??",
+          "levels": "2211",
+          "help": "partly unknown",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Three usable answers in all.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K13",
+      "group": "missing-records",
+      "story": "Tebogo has two incomplete rounds among six, and does badly in all four that can be read.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "????",
+          "levels": "2222",
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 7,
+          "answers": "WW?CW",
+          "levels": "21111",
+          "help": "partly unknown",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 10,
+          "answers": "WCWWW",
+          "levels": "11111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 12,
+          "answers": "???",
+          "levels": "111",
+          "help": "unknown",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 16,
+          "answers": "WWCW",
+          "levels": "1111",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The readable answers fail on four days, even on the easiest work.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K14",
+      "group": "abandoned",
+      "story": "Mia practises in tiny sittings over three weeks and is nearly always right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CC",
+          "levels": "22",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 2,
+          "answers": "C",
+          "levels": "3",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 5,
+          "answers": "CCC",
+          "levels": "333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 8,
+          "answers": "CW",
+          "levels": "33",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 11,
+          "answers": "CC",
+          "levels": "33",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 13,
+          "answers": "C",
+          "levels": "3",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "g",
+          "day": 16,
+          "answers": "CCC",
+          "levels": "333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "h",
+          "day": 19,
+          "answers": "CC",
+          "levels": "33",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "i",
+          "day": 22,
+          "answers": "C",
+          "levels": "3",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Short sittings, but together sixteen of seventeen right alone, mostly at grade level.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K15",
+      "group": "abandoned",
+      "story": "Luthando practises in tiny sittings and is nearly always wrong, even on the easiest work.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WW",
+          "levels": "21",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 2,
+          "answers": "W",
+          "levels": "1",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 5,
+          "answers": "WCW",
+          "levels": "111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 8,
+          "answers": "WW",
+          "levels": "11",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 12,
+          "answers": "W",
+          "levels": "1",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 15,
+          "answers": "CWW",
+          "levels": "111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "g",
+          "day": 20,
+          "answers": "WW",
+          "levels": "11",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Twelve of fourteen wrong over seven days, mostly at the easiest level; he is giving up early because he cannot do it.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K16",
+      "group": "abandoned",
+      "story": "Zoe has opened practice twice and answered three questions in all.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "W",
+          "levels": "2",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "CW",
+          "levels": "11",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Three answers say nothing yet.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K17",
+      "group": "same-day",
+      "story": "Kyle is thrown by the grade-level start, drops down, then climbs back and finishes well two days later.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCCCCWC",
+          "levels": "32112232",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "CCCCCCWCC",
+          "levels": "223333322",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "He settled and then did well at grade level alone; only two sittings though.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K18",
+      "group": "long-gap",
+      "story": "Amahle struggled through one term and, ten weeks later, does well in three rounds.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCW",
+          "levels": "3211",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "WCWWC",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 13,
+          "answers": "WWWCW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 20,
+          "answers": "CWWCW",
+          "levels": "11111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 90,
+          "answers": "CCWCCCC",
+          "levels": "2232233",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 94,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "g",
+          "day": 99,
+          "answers": "CCCCWCC",
+          "levels": "3333322",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "The old difficulty was real, but recent fair work over three days shows it is over.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K19",
+      "group": "long-gap",
+      "story": "Ethan has one poor round from last term and three answers since.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WCWWW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 75,
+          "answers": "C",
+          "levels": "2",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 78,
+          "answers": "CW",
+          "levels": "22",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "One old bad session and almost nothing recent.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K20",
+      "group": "after-teaching",
+      "story": "Nokuthula does well right after each of two lessons and badly a week after each.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "c",
+          "day": 11,
+          "answers": "WCWWW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "CCCCWCC",
+          "levels": "2233322",
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "e",
+          "day": 20,
+          "answers": "WWCWCW",
+          "levels": "211111",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The learning fades each time; another way of teaching it is needed.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K21",
+      "group": "after-teaching",
+      "story": "Hlengiwe had a lesson after two poor rounds; since then easier work is right and grade level is mixed.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "levels": "32111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WCWW",
+          "levels": "2111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 6,
+          "answers": "CCCCC",
+          "levels": "22333",
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "d",
+          "day": 13,
+          "answers": "CCCWCC",
+          "levels": "223322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 18,
+          "answers": "CCWCCC",
+          "levels": "223223",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Clearly better than before, but only a few grade-level answers, half of them right; one more round will tell.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K22",
+      "group": "after-teaching",
+      "story": "Dylan has only ever practised straight after a lesson, and does well each time.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCWCCC",
+          "levels": "223223",
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "b",
+          "day": 8,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "c",
+          "day": 15,
+          "answers": "CCCCC",
+          "levels": "33333",
+          "help": "none",
+          "after": true
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Doing well, yet nobody has seen him do it without a lesson just before; no worry either.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K23",
+      "group": "decline",
+      "story": "Siphokazi was right at grade level in the first weeks; her grade-level work then slips away while easier work stays right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 8,
+          "answers": "CCCCWCCC",
+          "levels": "22333223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 22,
+          "answers": "CCWCCCW",
+          "levels": "2232233",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 30,
+          "answers": "CCWCCWCCW",
+          "levels": "223223223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 37,
+          "answers": "CCWCCW",
+          "levels": "223223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 44,
+          "answers": "CCWCCW",
+          "levels": "223223",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Over the last three weeks every grade-level answer but one is wrong; the early success is out of date.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K24",
+      "group": "repeated",
+      "story": "Mbali gets questions she has seen right, but fresh ones wrong.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCW",
+          "levels": "2111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "rrWrW",
+          "levels": "11211",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 7,
+          "answers": "WrrWW",
+          "levels": "21121",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "rWWr",
+          "levels": "2211",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "She remembers answers; nearly all fresh questions are wrong on four days.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K25",
+      "group": "persistent",
+      "story": "Chad misses even the easiest questions in each of three rounds of different lengths.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 2,
+          "answers": "WWCWWCWW",
+          "levels": "11111111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "WCWWW",
+          "levels": "11111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "WWW",
+          "levels": "111",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Fails on three days with nothing easier to drop to; probably an earlier gap.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K26",
+      "group": "levels",
+      "story": "Zinhle is right on easier questions but has met only two grade-level questions, both wrong.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCW",
+          "levels": "223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCCCW",
+          "levels": "11223",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "Two grade-level answers are too few, though it is worth watching.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K27",
+      "group": "strong-slip",
+      "story": "Hendrik is right all along, with two slips in his last round.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "levels": "22333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCCCCC",
+          "levels": "33333333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCCWCCWC",
+          "levels": "33332232",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Two slips among many right answers.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K28",
+      "group": "inconsistent",
+      "story": "Thandeka has a good day, then a poor day, then a good day, for a month.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "levels": "22333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "WWCWW",
+          "levels": "32111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 11,
+          "answers": "CCCCWC",
+          "levels": "223332",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 17,
+          "answers": "WCWW",
+          "levels": "3221",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 24,
+          "answers": "CCCCC",
+          "levels": "22333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 30,
+          "answers": "WWCCW",
+          "levels": "32112",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "She can do it on some days and not on others; the cause (setting, tiredness, a type of question) must be found first.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K29",
+      "group": "stretched",
+      "story": "Riaan is right on more than four of five questions for six rounds, whatever the level.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCWCCC",
+          "levels": "2233223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCWCCCCW",
+          "levels": "22322333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCCCWC",
+          "levels": "333332",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CWCCCCCC",
+          "levels": "33223333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 17,
+          "answers": "CCCCCWCC",
+          "levels": "33333322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 21,
+          "answers": "CCCWCCCC",
+          "levels": "33332233",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Steady, mostly right at grade level; ordinary practice is enough.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K30",
+      "group": "inconsistent",
+      "story": "Lesedi starts each round with a mistake or two and is then right to the end.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCCCCC",
+          "levels": "3211223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WCCCCC",
+          "levels": "322333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "WWCCCCCC",
+          "levels": "32112233",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "She warms up slowly but works it out alone every time, reaching grade level again.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K31",
+      "group": "inconsistent",
+      "story": "Unathi starts long rounds well and falls apart in the last few questions each time.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCCCWWWW",
+          "levels": "2233333211",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCCCCWWWCW",
+          "levels": "2233332111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 10,
+          "answers": "CCCCCCWCWW",
+          "levels": "2233333221",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "not_enough",
+      "why": "He can do the work when fresh; the late errors look like tiredness, so try shorter rounds before deciding.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K32",
+      "group": "persistent",
+      "story": "Bradley gets ten out of ten wrong, and both questions wrong the next day before stopping.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWWWWWWWW",
+          "levels": "2111111111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 2,
+          "answers": "WW",
+          "levels": "11",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Twelve wrong on two days, down to the easiest level, with nothing right; though he may just be clicking through.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K33",
+      "group": "interleaved",
+      "story": "Olwethu keeps an aided and an unaided round open together and is right only in the aided one.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "cccc",
+          "levels": "1122",
+          "help": "on every question",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 5,
+          "answers": "WWCW",
+          "levels": "2111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 9,
+          "answers": "WWWC",
+          "levels": "1111",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "With help she is right; alone she is mostly wrong on three days.",
+      "confidence": "clear",
+      "interleaved": [
+        ["b", 0],
+        ["c", 0],
+        ["b", 1],
+        ["c", 1],
+        ["b", 2],
+        ["c", 2],
+        ["b", 3],
+        ["c", 3]
+      ]
+    },
+    {
+      "id": "K34",
+      "group": "interleaved",
+      "story": "Priya swaps between an easy round and a grade-level round, and both go well.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCC",
+          "levels": "22333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCCCC",
+          "levels": "11223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 4,
+          "answers": "CCCWCCC",
+          "levels": "3333223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 8,
+          "answers": "CCCC",
+          "levels": "3333",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Right alone on both kinds of work, on three days.",
+      "confidence": "clear",
+      "interleaved": [
+        ["b", 0],
+        ["c", 0],
+        ["c", 1],
+        ["b", 1],
+        ["b", 2],
+        ["c", 2],
+        ["c", 3],
+        ["c", 4],
+        ["b", 3],
+        ["b", 4],
+        ["c", 5],
+        ["c", 6]
+      ]
+    },
+    {
+      "id": "K35",
+      "group": "relapse",
+      "story": "Vusi failed, recovered, failed again after the holiday, and has now recovered again.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWCWW",
+          "levels": "32111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "WCWW",
+          "levels": "2111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 14,
+          "answers": "CCCWCC",
+          "levels": "333322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 48,
+          "answers": "WWCW",
+          "levels": "3211",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 51,
+          "answers": "WCWWC",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "g",
+          "day": 57,
+          "answers": "CCCCWCC",
+          "levels": "2233322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "h",
+          "day": 63,
+          "answers": "CCCCCC",
+          "levels": "333333",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "His two latest rounds are good, alone and at grade level; it has come back before, so a later check is wise.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K36",
+      "group": "relapse",
+      "story": "Nosipho recovered after a lesson, but after the holiday fails again, even with hints.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WWWCW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "WCWW",
+          "levels": "1111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 5,
+          "answers": "CCCCC",
+          "levels": "22333",
+          "help": "none",
+          "after": true
+        },
+        {
+          "id": "d",
+          "day": 10,
+          "answers": "CCCWCC",
+          "levels": "223322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 50,
+          "answers": "WWCWW",
+          "levels": "21111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "f",
+          "day": 53,
+          "answers": "wwcw",
+          "levels": "1111",
+          "help": "on every question",
+          "after": false
+        },
+        {
+          "id": "g",
+          "day": 58,
+          "answers": "WwWcW",
+          "levels": "11111",
+          "help": "on some questions",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "The recovery is gone and three recent days fail even with support.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K37",
+      "group": "long-gap",
+      "story": "Tyler is rusty in his first round after the holiday and back to normal in the next two.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 6,
+          "answers": "CCCCWCC",
+          "levels": "3333322",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 50,
+          "answers": "WWCWCC",
+          "levels": "321111",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 52,
+          "answers": "CCCCCC",
+          "levels": "223333",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "e",
+          "day": 56,
+          "answers": "CCCCC",
+          "levels": "33333",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "It was rust and passed at once.",
+      "confidence": "clear"
+    },
+    {
+      "id": "K38",
+      "group": "abandoned",
+      "story": "Khanyi stops each round as soon as she gets the first grade-level question wrong.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CCW",
+          "levels": "223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 3,
+          "answers": "CCW",
+          "levels": "223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 8,
+          "answers": "CCW",
+          "levels": "223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 12,
+          "answers": "CCW",
+          "levels": "223",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "need",
+      "why": "Only four grade-level answers, but all wrong on four days, and she leaves each time; short, but a consistent picture.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K39",
+      "group": "stretched",
+      "story": "Neo has been getting more and more of the grade-level questions right.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "WCWCC",
+          "levels": "32211",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 5,
+          "answers": "CCWCCCW",
+          "levels": "2232233",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 10,
+          "answers": "CCCCWCCC",
+          "levels": "22333223",
+          "help": "none",
+          "after": false
+        },
+        {
+          "id": "d",
+          "day": 15,
+          "answers": "CCCWCCCC",
+          "levels": "22332233",
+          "help": "none",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Not perfect yet, but growing by himself; more practice, not a lesson.",
+      "confidence": "arguable"
+    },
+    {
+      "id": "K40",
+      "group": "helped",
+      "story": "Ilse sometimes opens a hint to check herself, and is right with or without it.",
+      "rounds": [
+        {
+          "id": "a",
+          "day": 1,
+          "answers": "CcCCCc",
+          "levels": "223333",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "b",
+          "day": 4,
+          "answers": "CCcCCWCC",
+          "levels": "22333322",
+          "help": "on some questions",
+          "after": false
+        },
+        {
+          "id": "c",
+          "day": 9,
+          "answers": "cCCCC",
+          "levels": "33333",
+          "help": "on some questions",
+          "after": false
+        }
+      ],
+      "expect": "no_need",
+      "why": "Nearly all her unaided answers are right; the hints are not carrying her.",
+      "confidence": "clear"
+    }
+  ]
+}

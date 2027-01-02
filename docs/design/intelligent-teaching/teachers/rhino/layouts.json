@@ -1,0 +1,7 @@
+{
+  "phone-portrait": ".hero{left:0;width:213px;top:63px}.bubble{left:204px;width:176px;top:76px}.bubble:before{bottom:42px}",
+  "phone-landscape": "",
+  "tablet-portrait": ".hero{left:55px;width:322px;top:53px}",
+  "tablet-landscape": "",
+  "desktop": ""
+}

@@ -1,0 +1,453 @@
+{
+  "note": "Lerato-B, engine v4.3, selection seed 20270301, both tie orders, restart rig (OQ 316). Simulated child. Decisions with the skill and result of each cited answer; memory checks; FR6-ADDSUB Brain level history. Also: the month with 5 extra unrelated set-up audit rows produced identical day logs for every child (setup independence, founder condition 1).",
+  "setupNoiseIdenticalLogs": true,
+  "asc": {
+    "memory": [
+      {
+        "milestone": 16,
+        "checkDays": [23],
+        "scenes": 0
+      },
+      {
+        "milestone": null,
+        "checkDays": [],
+        "scenes": 0
+      },
+      {
+        "milestone": null,
+        "checkDays": [],
+        "scenes": 0
+      }
+    ],
+    "levels": {
+      "FR6-COMPARE": ["getting_it", "can_do_alone", "can_do_alone"],
+      "FR6-EQUIV": ["getting_it", "can_do_alone", "remembers_it", "remembers_it"],
+      "FR6-ADDSUB": ["getting_it", "getting_it"],
+      "FR6-MIXED": ["getting_it", "getting_it"],
+      "FR6-OF": ["getting_it", "can_do_alone", "can_do_alone"],
+      "FR6-PERCENT": ["getting_it", "can_do_alone", "can_do_alone"]
+    },
+    "journeys": [
+      {
+        "skill": "FR6-ADDSUB",
+        "basis": "misconception",
+        "mixUp": "NO_COMMON_DENOMINATOR",
+        "decisions": [
+          {
+            "kind": "independent_confirmed",
+            "decidedOn": "2027-03-16T00:00:00.000Z",
+            "independentOnly": true,
+            "evidence": [
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "conceptual"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "application"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "conceptual"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "application"
+              }
+            ]
+          },
+          {
+            "kind": "not_shown_while_practising",
+            "decidedOn": "2027-03-23T00:00:00.000Z",
+            "independentOnly": true,
+            "evidence": [
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "conceptual"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              }
+            ]
+          },
+          {
+            "kind": "practise_again",
+            "decidedOn": "2027-03-23T00:00:00.000Z",
+            "independentOnly": false,
+            "evidence": []
+          }
+        ]
+      },
+      {
+        "skill": "FR6-ADDSUB",
+        "basis": "misconception",
+        "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+        "decisions": []
+      },
+      {
+        "skill": "FR6-ADDSUB",
+        "basis": "misconception",
+        "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+        "decisions": [
+          {
+            "kind": "parent_suggested",
+            "decidedOn": "2027-03-19T00:00:00.000Z",
+            "independentOnly": false,
+            "evidence": []
+          }
+        ]
+      }
+    ]
+  },
+  "desc": {
+    "memory": [
+      {
+        "milestone": null,
+        "checkDays": [],
+        "scenes": 0
+      },
+      {
+        "milestone": null,
+        "checkDays": [],
+        "scenes": 0
+      },
+      {
+        "milestone": 16,
+        "checkDays": [23],
+        "scenes": 0
+      }
+    ],
+    "levels": {
+      "FR6-COMPARE": ["getting_it", "can_do_alone", "can_do_alone"],
+      "FR6-EQUIV": ["getting_it", "can_do_alone", "remembers_it", "remembers_it"],
+      "FR6-ADDSUB": ["getting_it", "getting_it"],
+      "FR6-MIXED": ["getting_it", "getting_it"],
+      "FR6-OF": ["getting_it", "can_do_alone", "can_do_alone"],
+      "FR6-PERCENT": ["getting_it", "can_do_alone", "can_do_alone"]
+    },
+    "journeys": [
+      {
+        "skill": "FR6-ADDSUB",
+        "basis": "misconception",
+        "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+        "decisions": []
+      },
+      {
+        "skill": "FR6-ADDSUB",
+        "basis": "misconception",
+        "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+        "decisions": [
+          {
+            "kind": "parent_suggested",
+            "decidedOn": "2027-03-19T00:00:00.000Z",
+            "independentOnly": false,
+            "evidence": []
+          }
+        ]
+      },
+      {
+        "skill": "FR6-ADDSUB",
+        "basis": "misconception",
+        "mixUp": "NO_COMMON_DENOMINATOR",
+        "decisions": [
+          {
+            "kind": "independent_confirmed",
+            "decidedOn": "2027-03-16T00:00:00.000Z",
+            "independentOnly": true,
+            "evidence": [
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "conceptual"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "application"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "conceptual"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "application"
+              }
+            ]
+          },
+          {
+            "kind": "not_shown_while_practising",
+            "decidedOn": "2027-03-23T00:00:00.000Z",
+            "independentOnly": true,
+            "evidence": [
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "conceptual"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "later-check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              }
+            ]
+          },
+          {
+            "kind": "practise_again",
+            "decidedOn": "2027-03-23T00:00:00.000Z",
+            "independentOnly": false,
+            "evidence": []
+          },
+          {
+            "kind": "parent_suggested",
+            "decidedOn": "2027-04-13T00:00:00.000Z",
+            "independentOnly": true,
+            "evidence": [
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": true,
+                "mixUp": null,
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "application"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "procedural"
+              },
+              {
+                "skill": "FR6-ADDSUB",
+                "correct": false,
+                "mixUp": "ADDS_TOPS_AND_BOTTOMS",
+                "hint": false,
+                "example": false,
+                "planHelped": false,
+                "purpose": "check",
+                "sessionKind": "journey",
+                "category": "application"
+              }
+            ]
+          },
+          {
+            "kind": "copying_noticed",
+            "decidedOn": "2027-04-13T00:00:00.000Z",
+            "independentOnly": false,
+            "evidence": []
+          }
+        ]
+      }
+    ]
+  }
+}

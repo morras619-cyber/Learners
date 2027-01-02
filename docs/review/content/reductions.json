@@ -1,0 +1,78 @@
+{
+  "note": "Every loss of content that we know of (founder, 1 January 2027). One entry names the question or objective ids, what is lost (question, teaching, second way, enough alone, enough with lesson, enough in topic, enough in topic with lesson, objective), why, the plan to bring it back, and the state: open or restored. An entry explains a loss. It never takes it out of a report. Add lang (en or af) when only one language lost it. Entries are never deleted: a loss that is back becomes restored. Checked by scripts/review/content-report.ts --check. For losses only: what is at risk because somebody doubts a question is worked out by the report itself (section 2).",
+  "entries": [
+    {
+      "ids": ["DEC6-COMPARE/dec-compare-pair"],
+      "lost": ["question"],
+      "why": "Not wrong, and its marking and every answer given to it stay as they are. It could not show a child who thinks 0,50 is more than 0,5.",
+      "plan": "Replaced in this update by dec-sign, where the two numbers can also be the same.",
+      "state": "open",
+      "recorded": "2027-01-01"
+    },
+    {
+      "ids": ["DEC6-COMPARE/dec-order"],
+      "lost": ["question"],
+      "why": "Not wrong, and its marking and every answer given to it stay as they are. A child who looks only at the tenths always got it right.",
+      "plan": "Replaced in this update by dec-four-in-order.",
+      "state": "open",
+      "recorded": "2027-01-01"
+    },
+    {
+      "ids": ["DEC6-COMPARE/dec-compare-story"],
+      "lost": ["question"],
+      "why": "Not wrong, and its marking and every answer given to it stay as they are. Only 1 pair in 11 shared its tenths, and none had a zero at the end.",
+      "plan": "Replaced in this update by dec-pair-story.",
+      "state": "open",
+      "recorded": "2027-01-01"
+    },
+    {
+      "ids": ["DEC6-COMPARE/dec-between"],
+      "lost": ["question"],
+      "why": "Not wrong, and its marking and every answer given to it stay as they are. It did not show a child who always picks the smaller number.",
+      "plan": "Replaced in this update by dec-right-less, dec-right-more and dec-right-two.",
+      "state": "open",
+      "recorded": "2027-01-01"
+    },
+    {
+      "ids": ["DEC6-COMPARE/dec-digit-value"],
+      "lost": ["question"],
+      "why": "Not wrong, and its marking and every answer given to it stay as they are. As a later check one lucky answer was enough to pass.",
+      "plan": "The same question is asked in practice as dec-digit-place.",
+      "state": "open",
+      "recorded": "2027-01-01"
+    },
+    {
+      "ids": ["DEC6-COMPARE/dec-grid-decimal"],
+      "lost": ["question"],
+      "why": "Not wrong, and its marking and every answer given to it stay as they are. It asks which decimal a shaded grid shows. Nothing is compared, so as a later check it let a child pass who cannot compare decimals. NOT replaced: no question in this check-up asks a child to read a decimal from a picture now, and objective G6-T2-06-03 has 3 of these question makers where it had 4. The grid is still in the lessons, and the objective keeps its other practice questions.",
+      "plan": "Bring it back as a practice question, never as a later check, in the next decimals revision, once a maths teacher has answered the place-value question in data/journeys/grade6-decimals.json.",
+      "state": "open",
+      "recorded": "2027-01-01"
+    },
+    {
+      "ids": [
+        "LS-G5-T1-01-02-Q6",
+        "LS-G5-T2-08-01-Q1",
+        "LS-G6-T2-01-02-Q2",
+        "NS-G7-T4-02-01-Q5",
+        "NST-G4-T3-04-02-Q5",
+        "NST-G6-T1-04-05-Q1",
+        "SSG-G5-T2-01-02-Q1",
+        "SSG-G6-T3-01-03-Q8"
+      ],
+      "lost": ["teaching", "second way"],
+      "why": "The questions are right and stay in the bank. They ask for an order that is not about time (the dictionary, the lines of a stave, soft to loud, the coast going inland, wet to dry, what revolves around what, who eats whom, what matters most), and a lesson about \"what happened first?\" was given with them. That lesson could only mislead.",
+      "plan": "Each gets a lesson about its own kind of order when one is written. Until then the question's own hint and explanation help.",
+      "state": "open",
+      "recorded": "2027-01-02"
+    },
+    {
+      "ids": ["SSH-G7-T2-01-02-Q3", "SSH-G7-T2-01-03-Q2", "SSH-G7-T2-01-07-Q2"],
+      "lost": ["teaching", "second way"],
+      "why": "The questions stay in the bank. They are about the slave trade and people held as slaves, and the general lesson about order explained them with a small everyday mishap. That is not respectful.",
+      "plan": "A lesson of their own, written with a History teacher (open question 625). Until then the question's own hint and explanation help.",
+      "state": "open",
+      "recorded": "2027-01-02"
+    }
+  ]
+}

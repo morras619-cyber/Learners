@@ -1,0 +1,1218 @@
+{
+ "label": "simulated, AI-written held-out cases; not teacher-reviewed",
+ "assumptions": [
+  "facts {attempt:'first'} = independent",
+  "observations on probes not in the difficulty's probe list are ignored",
+  "within one day, array order is time order (no case depends on it at a boundary)",
+  "isolated-error is listed in notRuledOut while the rule is unmet"
+ ],
+ "cases": [
+  {
+   "id": "H01-eq-tap-plus-one-constructed",
+   "story": "Says 7 = 3 + 4 is false (tap), later writes 7 in 3 + 4 = __ + 5.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "h01-q1",
+     "response": "EQ_SAYS_FALSE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-open-middle",
+     "questionKey": "h01-q2",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "likely"
+    }
+   },
+   "educationalVerdict": "Probably EQ-001, but resting on one constructed answer and one 50/50 tap; a teacher would want one more constructed answer.",
+   "contractMayBeWrong": false,
+   "contractWhy": "Meets the minimum rule exactly (2 answers, 2 days, 2 probes, not all taps). Proposal for the founder: count a tap as half when deciding 'likely'."
+  },
+  {
+   "id": "H02-eq-isolated-slip",
+   "story": "One wrong blank-in-the-middle answer, then three right constructed ones on later days.",
+   "observations": [
+    {
+     "day": 2,
+     "probeId": "eq-open-middle",
+     "questionKey": "h02-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "eq-same-value",
+     "questionKey": "h02-q2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 9,
+     "probeId": "eq-open-middle",
+     "questionKey": "h02-q3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 14,
+     "probeId": "eq-balance-story",
+     "questionKey": "h02-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "mixed: no conclusion",
+     "notRuledOutIncludes": [
+      "isolated-error"
+     ]
+    }
+   },
+   "educationalVerdict": "A one-off slip. EQ-001 not supported.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Once a single supporting answer exists, 'not supported' can never be reached, however many right answers follow: one slip leaves the child 'mixed' forever. The isolated-error rival should win when the against answers clearly outnumber one support."
+  },
+  {
+   "id": "H03-eq-same-question-six-times",
+   "story": "The same question 3 + 4 = __ + 5 answered 7 six days running, with no help flags.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-same-value",
+     "questionKey": "h03-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-same-value",
+     "questionKey": "h03-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-same-value",
+     "questionKey": "h03-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "eq-same-value",
+     "questionKey": "h03-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "eq-same-value",
+     "questionKey": "h03-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "eq-same-value",
+     "questionKey": "h03-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "possible",
+     "notRuledOutIncludes": [
+      "isolated-error"
+     ]
+    }
+   },
+   "educationalVerdict": "Possible. Repeating one question shows the child remembers their own answer; new questions are needed.",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H04-eq-wrong-only-with-help",
+   "story": "Every EQ-style wrong answer came with a hint, worked example, retry, a 'said' reason or a supported activity; the right one came straight after teaching.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "h04-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first",
+      "hintBefore": true
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-same-value",
+     "questionKey": "h04-q2",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first",
+      "exampleBefore": true
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "eq-balance-story",
+     "questionKey": "h04-q3",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "after_help"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "eq-open-middle",
+     "questionKey": "h04-q4",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first",
+      "said": true
+     }
+    },
+    {
+     "day": 8,
+     "probeId": "eq-same-value",
+     "questionKey": "h04-q5",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first",
+      "supportedActivity": true
+     }
+    },
+    {
+     "day": 9,
+     "probeId": "eq-open-middle",
+     "questionKey": "h04-q6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "not enough evidence"
+    }
+   },
+   "educationalVerdict": "A teacher would suspect EQ-001 strongly: the same wrong answer kept coming even WITH help. Check with independent new questions.",
+   "contractMayBeWrong": true,
+   "contractWhy": "The independence rule is built for 'can do it alone'. For errors, a wrong answer despite a hint is arguably stronger evidence, not none. Open question: keep helped wrong answers as a separate 'seen with help' clue in the result."
+  },
+  {
+   "id": "H05-eq-adds-all-pattern",
+   "story": "Writes 12 for 3 + 4 = __ + 5 (adds every number) on three different questions and days.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "h05-q1",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "eq-same-value",
+     "questionKey": "h05-q2",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 8,
+     "probeId": "eq-balance-story",
+     "questionKey": "h05-q3",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "not enough evidence"
+    }
+   },
+   "educationalVerdict": "A clear operational view of the equals sign; the taxonomy itself lists EQ_ADDS_ALL as a manifestation of EQ-001.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Probe predicts only EQ_ANSWER_BEFORE for EQ-001, while EQ-001 manifestations include EQ_ADDS_ALL; EQ-ADDS-ALL exists only as a rival with no difficulty entry of its own, so this child's pattern is reported nowhere."
+  },
+  {
+   "id": "H06-eq-lucky-taps-only",
+   "story": "Two right true/false taps and one other-wrong on the wordy story.",
+   "observations": [
+    {
+     "day": 2,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "h06-q1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "h06-q2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "eq-balance-story",
+     "questionKey": "h06-q3",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "not enough evidence"
+    }
+   },
+   "educationalVerdict": "Nothing known yet; taps could be guesses.",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H07-eq-mixed-after-rule",
+   "story": "Alternates right and wrong on blank-in-the-middle questions across four days.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "h07-q1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-open-middle",
+     "questionKey": "h07-q2",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "eq-same-value",
+     "questionKey": "h07-q3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "eq-same-value",
+     "questionKey": "h07-q4",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "mixed: no conclusion"
+    }
+   },
+   "educationalVerdict": "Inconsistent; idea not secure; no conclusion.",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H08-pv-everything-one-day",
+   "story": "Five place-value answers all read as face value, all on one day.",
+   "observations": [
+    {
+     "day": 7,
+     "probeId": "pv-digit-worth",
+     "questionKey": "h08-q1",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "pv-blocks",
+     "questionKey": "h08-q2",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "pv-ten-more",
+     "questionKey": "h08-q3",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "pv-digit-worth",
+     "questionKey": "h08-q4",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "pv-ten-more",
+     "questionKey": "h08-q5",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "PV-001": {
+     "status": "possible",
+     "notRuledOutIncludes": [
+      "isolated-error"
+     ]
+    }
+   },
+   "educationalVerdict": "Strong sign in one session, but never conclude from one session; check on another day.",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H09-pv-and-sub-together",
+   "story": "Place-value learner who also takes smaller from larger in column subtraction.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "h09-q1",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "h09-q2",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "pv-ten-more",
+     "questionKey": "h09-q3",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "h09-q4",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "sub-no-regroup",
+     "questionKey": "h09-q5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "PV-001": {
+     "status": "likely"
+    },
+    "SUB-001": {
+     "status": "cannot tell apart yet",
+     "notRuledOutIncludes": [
+      "PV-001"
+     ]
+    }
+   },
+   "educationalVerdict": "PV-001 likely; the subtraction errors are probably caused by it. Teach place value first.",
+   "contractMayBeWrong": false,
+   "contractWhy": "Assumes observations on probes outside the difficulty's own probe list are ignored."
+  },
+  {
+   "id": "H10-sub-rival-same-answer-but-separated",
+   "story": "Smaller-from-larger in three subtractions, yet right twice on the place-value check that tells SUB-001 from PV-001.",
+   "observations": [
+    {
+     "day": 3,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "h10-q1",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "h10-q2",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "sub-place-value-check",
+     "questionKey": "h10-q3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 9,
+     "probeId": "sub-place-value-check",
+     "questionKey": "h10-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 10,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "h10-q5",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "SUB-001": {
+     "status": "cannot tell apart yet",
+     "notRuledOutIncludes": [
+      "PV-001"
+     ]
+    }
+   },
+   "educationalVerdict": "SUB-001 likely: place value is in place (taxonomy separatedBy: sub-place-value-check).",
+   "contractMayBeWrong": true,
+   "contractWhy": "Rivals are separated only by SUPPORTING answers, and SUB-001 predicts 'correct' on its separating probe, so PV-001 can never be ruled out and SUB-001 can never be 'likely'. Separation should also count answers on a rival's separatedBy probe that contradict the rival."
+  },
+  {
+   "id": "H11-dec-grown-out",
+   "story": "Longer-is-larger on three probes and days, then right on three later questions including constructed.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-order-built",
+     "questionKey": "h11-q1",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "h11-q2",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "dec-number-line",
+     "questionKey": "h11-q3",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 8,
+     "probeId": "dec-pair-longer-larger",
+     "questionKey": "h11-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 12,
+     "probeId": "dec-number-line",
+     "questionKey": "h11-q5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 16,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "h11-q6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 21,
+     "probeId": "dec-order-built",
+     "questionKey": "h11-q7",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "status": "grown out of"
+    }
+   },
+   "educationalVerdict": "Grew out of it; day-8 right answer on the longer-larger pair fits the misconception and says nothing.",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H12-dec-one-wrong-one-lucky-tap",
+   "story": "One constructed longer-is-larger answer, then one right 50/50 tap.",
+   "observations": [
+    {
+     "day": 2,
+     "probeId": "dec-order-built",
+     "questionKey": "h12-q1",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "h12-q2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "status": "mixed: no conclusion"
+    }
+   },
+   "educationalVerdict": "Possible DEC-001; a single right tap is weak counter-evidence.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Below the rule every against answer counts, including taps, so a 50/50 tap cancels a constructed answer. Taps are discounted for support (3 needed) but not for against: asymmetric."
+  },
+  {
+   "id": "H13-dec-grown-out-in-one-sitting",
+   "story": "DEC-001 established, then three right answers all in one sitting on day 20.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-order-built",
+     "questionKey": "h13-q1",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "h13-q2",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "dec-number-line",
+     "questionKey": "h13-q3",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 20,
+     "probeId": "dec-number-line",
+     "questionKey": "h13-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 20,
+     "probeId": "dec-order-built",
+     "questionKey": "h13-q5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 20,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "h13-q6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "status": "grown out of"
+    }
+   },
+   "educationalVerdict": "Improving, but not yet shown 'later' (standards 1.3); check again on another day.",
+   "contractMayBeWrong": true,
+   "contractWhy": "'Grown out of' has no days condition; support needs 2 days but recovery needs none. Proposal: grownOut needs at least 2 days."
+  },
+  {
+   "id": "H14-wp-wordy-only",
+   "story": "Gives the larger number on wordy comparison problems, right on bare subtraction and on the wordy non-comparison problem.",
+   "observations": [
+    {
+     "day": 2,
+     "probeId": "wp-how-many-more",
+     "questionKey": "h14-q1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "wp-fewer-picture",
+     "questionKey": "h14-q2",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "wp-how-many-more",
+     "questionKey": "h14-q3",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "wp-bare-subtraction",
+     "questionKey": "h14-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 8,
+     "probeId": "wp-wont-get",
+     "questionKey": "h14-q5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "status": "cannot tell apart yet",
+     "notRuledOutIncludes": [
+      "LANG-001",
+      "reading-the-question"
+     ]
+    }
+   },
+   "educationalVerdict": "WP-001 likely: general reading is fine (right on wp-wont-get, the taxonomy's separator for LANG-001); comparison words are the problem.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Both WP-001 supporting probes are high-language, where LANG-001 and reading-the-question predict 'any', so WP-001 can never be 'likely' whatever the child does."
+  },
+  {
+   "id": "H15-language-barrier",
+   "story": "Right on low-language taps, wrong on every wordy question.",
+   "observations": [
+    {
+     "day": 2,
+     "probeId": "op-price-half",
+     "questionKey": "h15-q1",
+     "response": "OP_DIVIDES_FOR_SMALLER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "op-predict-size",
+     "questionKey": "h15-q2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "op-price-half",
+     "questionKey": "h15-q3",
+     "response": "OP_DIVIDES_FOR_SMALLER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "op-predict-size",
+     "questionKey": "h15-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "op-same-story-whole",
+     "questionKey": "h15-q5",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 8,
+     "probeId": "wp-how-many-more",
+     "questionKey": "h15-q6",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 9,
+     "probeId": "wp-bare-subtraction",
+     "questionKey": "h15-q7",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "OP-001": {
+     "status": "mixed: no conclusion",
+     "notRuledOutIncludes": [
+      "LANG-001",
+      "reading-the-question"
+     ]
+    },
+    "WP-001": {
+     "status": "not enough evidence"
+    }
+   },
+   "educationalVerdict": "A language barrier, not OP-001 or WP-001; read questions aloud / home language and recheck.",
+   "contractMayBeWrong": false,
+   "contractWhy": "No LANG-001 probes exist, so the likeliest explanation cannot be evaluated at all (open question)."
+  },
+  {
+   "id": "H16-cnt-inconsistent-recent-rights",
+   "story": "Recounts on three days, right on two between, and right on two later taps.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "h16-q1",
+     "response": "CNT_RECOUNTS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "cnt-give-me",
+     "questionKey": "h16-q2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "cnt-give-me",
+     "questionKey": "h16-q3",
+     "response": "CNT_GIVES_HANDFUL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "h16-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 8,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "h16-q5",
+     "response": "CNT_RECOUNTS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 10,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "h16-q6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 12,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "h16-q7",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "CNT-001": {
+     "status": "likely"
+    }
+   },
+   "educationalVerdict": "Emerging: 4 right versus 3 wrong; still learning, not a settled 'likely'.",
+   "contractMayBeWrong": true,
+   "contractWhy": "Once the rule is met, against answers after the last support are ignored for 'mixed' until there are 3 (incl. a constructed): 4 rights to 3 wrongs reads 'likely' to a parent."
+  },
+  {
+   "id": "H17-eq-and-flu-together",
+   "story": "Reads = as 'answer next' AND counts facts with off-by-one errors.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "h17-q1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-near-double",
+     "questionKey": "h17-q2",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-same-value",
+     "questionKey": "h17-q3",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "flu-bond-ten",
+     "questionKey": "h17-q4",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "eq-balance-story",
+     "questionKey": "h17-q5",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "flu-count-on-objects",
+     "questionKey": "h17-q6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 9,
+     "probeId": "eq-same-value",
+     "questionKey": "h17-q7",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "status": "likely"
+    },
+    "FLU-001": {
+     "status": "likely"
+    }
+   },
+   "educationalVerdict": "Both likely. The day-3 '9' (off-by-one sum of the left side) fits both at once and is rightly neither.",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H18-fluent-child",
+   "story": "Right on all three fact questions.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "flu-near-double",
+     "questionKey": "h18-q1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "flu-bond-ten",
+     "questionKey": "h18-q2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "flu-count-on-objects",
+     "questionKey": "h18-q3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "FLU-001": {
+     "status": "not supported"
+    }
+   },
+   "educationalVerdict": "No sign of FLU-001 (speed not measured, though).",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H19-cnt-right-only-after-teaching",
+   "story": "CNT-001 established; right answers come only straight after teaching, with a hint, or on a repeat.",
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "h19-q1",
+     "response": "CNT_RECOUNTS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "cnt-give-me",
+     "questionKey": "h19-q2",
+     "response": "CNT_GIVES_HANDFUL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "cnt-how-many-after",
+     "questionKey": "h19-q3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "cnt-give-me",
+     "questionKey": "h19-q4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "h19-q5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "hintBefore": true
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "cnt-give-me",
+     "questionKey": "h19-q2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "familiar": true
+     }
+    }
+   ],
+   "expected": {
+    "CNT-001": {
+     "status": "likely"
+    }
+   },
+   "educationalVerdict": "Still likely; learning with help, recheck independently later.",
+   "contractMayBeWrong": false
+  },
+  {
+   "id": "H20-meas-single-probe",
+   "story": "Reads the end of a shifted ruler on four questions over four days.",
+   "observations": [
+    {
+     "day": 2,
+     "probeId": "meas-shifted",
+     "questionKey": "h20-q1",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "meas-from-zero",
+     "questionKey": "h20-q5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "meas-shifted",
+     "questionKey": "h20-q2",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 7,
+     "probeId": "meas-paper-clips",
+     "questionKey": "h20-q6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 11,
+     "probeId": "meas-shifted",
+     "questionKey": "h20-q3",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 15,
+     "probeId": "meas-shifted",
+     "questionKey": "h20-q4",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "MEAS-001": {
+     "status": "possible",
+     "notRuledOutIncludes": [
+      "isolated-error"
+     ]
+    }
+   },
+   "educationalVerdict": "MEAS-001 likely (MEAS-UNITS ruled out by the paper-clip answer).",
+   "contractMayBeWrong": true,
+   "contractWhy": "Only one MEAS-001 probe predicts a specific wrong answer, so the 2-probe rule can never be met: a taxonomy gap more than a reader fault (fix: add a second probe)."
+  }
+ ]
+}

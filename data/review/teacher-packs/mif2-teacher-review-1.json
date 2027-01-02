@@ -1,0 +1,1260 @@
+{
+  "version": "MIF2-teacher-review-1",
+  "status": "draft",
+  "verification": "ai-drafted-not-teacher-reviewed",
+  "note": "Founder approval, 21 December 2026: MIF2 continues as educational content and validation. This file holds the teacher review packs for the frozen r2 questions and difficulties (data/curriculum/difficulties/r2/, unchanged). The questions are quoted from r2 word for word; the Afrikaans versions are DRAFT translations written here for review only, not checked by a person and not used anywhere. Curriculum references come from an AI curriculum check of the CAPS and ATP documents in docs/sources (21 December 2026), not from a teacher. Generated documents: npx tsx scripts/review/teacher-packs.ts.",
+  "packs": [
+    {
+      "id": "foundation",
+      "title": "Foundation Phase teachers (Grades 1 to 3)",
+      "audience": "a qualified South African Foundation Phase teacher; ideally one who teaches in English and one who teaches in Afrikaans",
+      "grades": [1, 2, 3],
+      "difficulties": [
+        "CNT-001",
+        "FLU-001",
+        "WP-001",
+        "EQ-001",
+        "EQ-002",
+        "PV-001",
+        "MEAS-001",
+        "LANG-001",
+        "OPS-001"
+      ],
+      "scenarios": [
+        {
+          "id": "FP-A",
+          "learner": "Learner A, Grade 2, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "eq-open-middle",
+              "shown": "3 + 4 = __ + 5",
+              "answer": "7",
+              "code": "EQ_ANSWER_BEFORE"
+            },
+            {
+              "day": "Monday",
+              "probe": "flu-bond-ten",
+              "shown": "7 + __ = 10",
+              "answer": "3",
+              "code": "correct"
+            },
+            {
+              "day": "Tuesday",
+              "probe": "eq-true-false-easy",
+              "shown": "Is 7 = 3 + 4 true or false? (tap one)",
+              "answer": "false",
+              "code": "EQ_SAYS_FALSE"
+            },
+            {
+              "day": "Thursday",
+              "probe": "flu-near-double",
+              "shown": "8 + 5",
+              "answer": "13",
+              "code": "correct"
+            }
+          ]
+        },
+        {
+          "id": "FP-B",
+          "learner": "Learner B, Grade 2, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "pv-digit-worth",
+              "shown": "In 46, how much is the 4 worth?",
+              "answer": "4",
+              "code": "PV_DIGIT_FACE"
+            },
+            {
+              "day": "Monday",
+              "probe": "eq-open-middle",
+              "shown": "3 + 4 = __ + 5",
+              "answer": "2",
+              "code": "correct"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "flu-near-double",
+              "shown": "8 + 5",
+              "answer": "13",
+              "code": "correct"
+            }
+          ]
+        },
+        {
+          "id": "FP-C",
+          "learner": "Learner C, Grade 1, Term 3 (the questions were in English; the learner's home language is isiXhosa)",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "wp-how-many-more",
+              "shown": "There are 5 birds and 3 worms. How many more birds than worms? (written, no picture)",
+              "answer": "5",
+              "code": "WP_GIVES_LARGER"
+            },
+            {
+              "day": "Monday",
+              "probe": "wp-bare-subtraction",
+              "shown": "5 - 3",
+              "answer": "2",
+              "code": "correct"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "wp-wont-get",
+              "shown": "There are 5 birds and 3 worms. Each bird wants a worm. How many birds won't get a worm? (written)",
+              "answer": "8",
+              "code": "other-wrong"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "wp-more-read-aloud",
+              "shown": "Picture of 6 dogs and 4 bones; the question is read aloud: How many more dogs than bones?",
+              "answer": "2",
+              "code": "correct"
+            }
+          ]
+        },
+        {
+          "id": "FP-D",
+          "learner": "Learner D, Grade 3, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "meas-from-zero",
+              "shown": "Picture: a centimetre ruler; the pencil lies from 0 cm to 5 cm. How long is the pencil?",
+              "answer": "5 cm",
+              "code": "correct"
+            },
+            {
+              "day": "Monday",
+              "probe": "meas-shifted",
+              "shown": "Picture: the pencil lies from 2 cm to 7 cm. How long is the pencil?",
+              "answer": "7 cm",
+              "code": "MEAS_READS_END"
+            },
+            {
+              "day": "Thursday",
+              "probe": "meas-shifted-ribbon",
+              "shown": "Picture: the ribbon lies from 3 cm to 9 cm. How long is the ribbon?",
+              "answer": "9 cm",
+              "code": "MEAS_READS_END"
+            }
+          ],
+          "askTeacher": "Our draft rules call this 'likely', although two explanations are still open: measuring from a mark other than 0 may not have been taught yet (CAPS FP p.439 says it 'can be left to Grade 4'), and the learner may not have noticed where the pencil starts. Would you reach a conclusion here?"
+        },
+        {
+          "id": "FP-E",
+          "learner": "Learner E, Grade 1, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "cnt-give-me",
+              "shown": "Drag 5 apples into the basket.",
+              "answer": "dragged 7 apples",
+              "code": "other-wrong"
+            },
+            {
+              "day": "Tuesday",
+              "probe": "cnt-moved-objects",
+              "shown": "Picture: 6 blocks in a row, counted, then spread out. How many blocks are there now? (tap one: 6 / I need to count them again / 5 / 7)",
+              "answer": "I need to count them again",
+              "code": "CNT_RECOUNTS",
+              "support": "hint",
+              "help": "a hint was shown first"
+            },
+            {
+              "day": "Thursday",
+              "probe": "flu-count-on-objects",
+              "shown": "There are 8 counters. Put 5 more. How many now?",
+              "answer": "12",
+              "code": "other-wrong"
+            }
+          ]
+        },
+        {
+          "id": "FP-F",
+          "learner": "Learner F, Grade 3, Term 4 (Afrikaans learner; the questions were in Afrikaans)",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "pv-write-number-name",
+              "shown": "Skryf die getal: vier honderd en ses",
+              "answer": "4006",
+              "code": "PV_CONCATENATES"
+            },
+            {
+              "day": "Monday",
+              "probe": "pv-digit-worth",
+              "shown": "In 46, hoeveel is die 4 werd?",
+              "answer": "40",
+              "code": "correct"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "eq-balance-story",
+              "shown": "Thabo het 6 albasters en nog 2 in sy sak. Lerato het 5. Hoeveel meer het Lerato nodig om dieselfde as Thabo te hê? Skryf dit as 6 + 2 = 5 + __",
+              "answer": "8",
+              "code": "EQ_ANSWER_BEFORE"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "eq-open-middle",
+              "shown": "3 + 4 = __ + 5",
+              "answer": "2",
+              "code": "correct"
+            }
+          ]
+        },
+        {
+          "id": "FP-G",
+          "learner": "Learner G, Grade 3, Term 4",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "meas-from-zero",
+              "shown": "(Picture: a centimetre ruler; the pencil lies from the 0 cm mark to the 5 cm mark.) How long is the pencil?",
+              "answer": "5 cm",
+              "code": "correct"
+            },
+            {
+              "day": "Tuesday",
+              "probe": "meas-shifted",
+              "shown": "(Picture: a centimetre ruler; the pencil lies from the 2 cm mark to the 7 cm mark.) How long is the pencil?",
+              "answer": "7 cm",
+              "code": "MEAS_READS_END"
+            },
+            {
+              "day": "Thursday",
+              "probe": "meas-shifted-ribbon",
+              "shown": "(Picture: a centimetre ruler; the ribbon lies from the 3 cm mark to the 9 cm mark.) How long is the ribbon?",
+              "answer": "6 cm",
+              "code": "correct"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grade6",
+      "title": "Grade 6 teachers (with some Grade 4 and Grade 7 questions)",
+      "audience": "a qualified South African Intermediate Phase teacher who has taught Grade 6 mathematics; ideally one who teaches in English and one who teaches in Afrikaans",
+      "grades": [4, 5, 6, 7],
+      "difficulties": [
+        "EQ-001",
+        "EQ-002",
+        "PV-001",
+        "SUB-001",
+        "DEC-001",
+        "DEC-002",
+        "OP-001",
+        "LANG-001",
+        "WP-001"
+      ],
+      "scenarios": [
+        {
+          "id": "G6-P",
+          "learner": "Learner P, Grade 6, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "dec-pair-longer-smaller",
+              "shown": "Which is bigger: 0,25 or 0,5? (tap one)",
+              "answer": "0,25",
+              "code": "DEC_LONGER_LARGER"
+            },
+            {
+              "day": "Monday",
+              "probe": "dec-pair-longer-larger",
+              "shown": "Which is bigger: 0,3 or 0,45? (tap one)",
+              "answer": "0,45",
+              "code": "correct"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "dec-number-line",
+              "shown": "Mark 0,25 and 0,5 on a number line from 0 to 1.",
+              "answer": "put 0,5 near the middle and 0,25 near the end, close to 1",
+              "code": "DEC_LONGER_LARGER"
+            }
+          ]
+        },
+        {
+          "id": "G6-Q",
+          "learner": "Learner Q, Grade 6, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "dec-pair-longer-larger",
+              "shown": "Which is bigger: 0,3 or 0,45? (tap one)",
+              "answer": "0,3",
+              "code": "DEC_SHORTER_LARGER"
+            },
+            {
+              "day": "Tuesday",
+              "probe": "dec-pair-longer-smaller",
+              "shown": "Which is bigger: 0,25 or 0,5? (tap one)",
+              "answer": "0,5",
+              "code": "correct"
+            },
+            {
+              "day": "Friday",
+              "probe": "dec-number-line",
+              "shown": "Mark 0,25 and 0,5 on a number line from 0 to 1.",
+              "answer": "0,25 at a quarter, 0,5 at the middle",
+              "code": "correct"
+            }
+          ]
+        },
+        {
+          "id": "G6-R",
+          "learner": "Learner R, Grade 6, Term 1",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "sub-regroup-tens",
+              "shown": "352 - 128",
+              "answer": "236",
+              "code": "SUB_SMALLER_FROM_LARGER"
+            },
+            {
+              "day": "Monday",
+              "probe": "sub-no-regroup",
+              "shown": "487 - 152",
+              "answer": "335",
+              "code": "correct"
+            },
+            {
+              "day": "Thursday",
+              "probe": "sub-regroup-hundreds",
+              "shown": "614 - 251",
+              "answer": "443",
+              "code": "SUB_SMALLER_FROM_LARGER"
+            },
+            {
+              "day": "Thursday",
+              "probe": "sub-place-value-check",
+              "shown": "In 352, how many tens are there altogether?",
+              "answer": "5",
+              "code": "PV_DIGIT_FACE"
+            }
+          ],
+          "askTeacher": "One answer ('5' for the tens in 352) holds our draft rules back, although '5' may be a reasonable answer to a question not worded as in CAPS. Would you hold back a conclusion about the subtraction answers because of it?"
+        },
+        {
+          "id": "G6-S",
+          "learner": "Learner S, Grade 7, Term 1",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "op-same-story-whole",
+              "shown": "1 kg of apples costs R40. How much do 3 kg cost? Write the calculation.",
+              "answer": "40 x 3 = 120",
+              "code": "correct"
+            },
+            {
+              "day": "Monday",
+              "probe": "op-price-half",
+              "shown": "1 kg of apples costs R40. How much does 0,5 kg cost? Write the calculation.",
+              "answer": "40 ÷ 0,5 = 80",
+              "code": "OP_DIVIDES_FOR_SMALLER"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "op-predict-size",
+              "shown": "Without working it out: is 40 x 0,5 bigger or smaller than 40? (tap one)",
+              "answer": "bigger",
+              "code": "OP_SAYS_BIGGER"
+            },
+            {
+              "day": "Wednesday",
+              "probe": "op-make-smaller",
+              "shown": "Write a number in the box so that the answer is smaller than 40: 40 x [ ]",
+              "answer": "writes \"can't\"",
+              "code": "OP_NO_SMALLER_PRODUCT"
+            }
+          ]
+        },
+        {
+          "id": "G6-T",
+          "learner": "Learner T, Grade 6, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "dec-pair-longer-smaller",
+              "shown": "Which is bigger: 0,25 or 0,5? (tap one)",
+              "answer": "0,25",
+              "code": "DEC_LONGER_LARGER",
+              "support": "example",
+              "help": "a worked example was shown just before"
+            },
+            {
+              "day": "Tuesday",
+              "probe": "dec-pair-longer-larger",
+              "shown": "Which is bigger: 0,3 or 0,45? (tap one)",
+              "answer": "0,3",
+              "code": "DEC_SHORTER_LARGER"
+            }
+          ]
+        },
+        {
+          "id": "G6-U",
+          "learner": "Learner U, Grade 4, Term 2 (the language of learning changed to English this year)",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "eq-same-value",
+              "shown": "8 + 2 = __ + 6",
+              "answer": "10",
+              "code": "EQ_ANSWER_BEFORE"
+            },
+            {
+              "day": "Thursday",
+              "probe": "eq-open-middle",
+              "shown": "3 + 4 = __ + 5",
+              "answer": "12",
+              "code": "EQ_ADDS_ALL"
+            }
+          ]
+        },
+        {
+          "id": "G6-V",
+          "learner": "Learner V, Grade 6, Term 3",
+          "answers": [
+            {
+              "day": "Monday",
+              "probe": "dec-pair-longer-smaller",
+              "shown": "Which is bigger: 0,25 or 0,5?",
+              "answer": "0,25",
+              "code": "DEC_LONGER_LARGER"
+            },
+            {
+              "day": "Tuesday",
+              "probe": "dec-number-line",
+              "shown": "Mark 0,25 and 0,5 on a number line from 0 to 1",
+              "answer": "0,25 at a quarter, 0,5 at the middle",
+              "code": "correct"
+            },
+            {
+              "day": "Thursday",
+              "probe": "dec-pair-longer-larger",
+              "shown": "Which is bigger: 0,3 or 0,45?",
+              "answer": "0,45",
+              "code": "correct"
+            },
+            {
+              "day": "Friday",
+              "probe": "dec-pair-longer-smaller",
+              "shown": "Which is bigger: 0,25 or 0,5?",
+              "answer": "0,5",
+              "code": "correct"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "eq-open-middle": {
+      "af": "3 + 4 = __ + 5",
+      "purpose": "To see whether the learner reads = as 'is the same as' when the blank is not at the end.",
+      "wrongAnswers": [
+        {
+          "answer": "7",
+          "ourReading": "may read = as 'write the answer next' (adds 3 + 4 and stops)",
+          "otherReasons": [
+            "has only ever seen the blank at the end and copies that habit",
+            "reads the sentence left to right and stops at =",
+            "a slip"
+          ]
+        },
+        {
+          "answer": "12",
+          "ourReading": "may add every number shown",
+          "otherReasons": ["has only ever seen the blank at the end", "a slip"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G2-T1-08-01",
+        "ref": "ATP Grade 2 (2023/24) p.2",
+        "quote": "Addition and subtraction to 15 (+, -, =, □)"
+      },
+      "placementNote": "In our check, CAPS for the Foundation Phase names the = sign and the blank but does not say that = means 'the same value' or put the blank in the middle; that is said only in the Intermediate Phase (Grade 4). Is this question fair in Grade 2?"
+    },
+    "eq-true-false-easy": {
+      "af": "Is 7 = 3 + 4 waar of onwaar?",
+      "purpose": "To see whether the learner accepts a number sentence with the answer on the left.",
+      "wrongAnswers": [
+        {
+          "answer": "false",
+          "ourReading": "may think the answer must come after =",
+          "otherReasons": [
+            "does not know the words 'true' and 'false' in this sense",
+            "a guess (it is a two-way choice)"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G2-T1-05-01",
+        "ref": "ATP Grade 2 (2023/24) p.1",
+        "quote": "1 more than, 1 less than; is equal to"
+      },
+      "placementNote": "The true-or-false format is not named in the Foundation Phase documents (our check)."
+    },
+    "eq-balance-story": {
+      "af": "Thabo het 6 albasters en nog 2 in sy sak. Lerato het 5. Hoeveel meer het Lerato nodig om dieselfde as Thabo te hê? Skryf dit as 6 + 2 = 5 + __",
+      "purpose": "To see whether the learner uses 'the same as' in a story, and can write it as a number sentence with the blank in the middle.",
+      "wrongAnswers": [
+        {
+          "answer": "8",
+          "ourReading": "may read = as 'write the answer next'",
+          "otherReasons": [
+            "did not follow the story or the long sentence",
+            "answered 'how many does Thabo have?'"
+          ]
+        },
+        {
+          "answer": "13",
+          "ourReading": "may add every number shown",
+          "otherReasons": ["did not follow the story", "a slip"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G3-T1-07-01",
+        "ref": "ATP Grade 3 (2023/24) p.2; CAPS FP pp.79-81",
+        "quote": "Solve problems in context and explain solutions to addition and subtraction"
+      },
+      "placementNote": null
+    },
+    "eq-same-value": {
+      "af": "8 + 2 = __ + 6",
+      "purpose": "To see whether the learner reads = as 'is the same as' (Grade 4 version).",
+      "wrongAnswers": [
+        {
+          "answer": "10",
+          "ourReading": "may read = as 'write the answer next'",
+          "otherReasons": ["habit from many sums with the blank at the end", "a slip"]
+        },
+        {
+          "answer": "16",
+          "ourReading": "may add every number shown",
+          "otherReasons": ["a slip"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G4-T1-02-02",
+        "ref": "ATP Grade 4 (2026) p.1; CAPS IP p.39",
+        "quote": "learners need to be trained to understand the equivalence"
+      },
+      "placementNote": null
+    },
+    "pv-digit-worth": {
+      "af": "In 46, hoeveel is die 4 werd?",
+      "purpose": "To see whether the learner knows the value of a digit from its place.",
+      "wrongAnswers": [
+        {
+          "answer": "4",
+          "ourReading": "may read each digit as ones (face value)",
+          "otherReasons": [
+            "does not understand the word 'worth' (werd)",
+            "thinks the question asks which digit it is",
+            "knows '4 tens' but did not write it as 40"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G2-T2-06-02",
+        "ref": "ATP Grade 2 (2023/24) p.4; CAPS FP p.253",
+        "quote": "What number does the 7 represent in 27?"
+      },
+      "placementNote": "46 is above the Term 1 place-value range (to 25); our check places this question from Term 2."
+    },
+    "pv-blocks": {
+      "af": "Wys 46 met tiene-stafies en ene-blokkies. Hoeveel stafies?",
+      "purpose": "Meant to see whether the learner links the tens digit to groups of ten.",
+      "wrongAnswers": [],
+      "curriculum": {
+        "objective": "G2-T2-06-04",
+        "ref": "ATP Grade 2 (2023/24) p.4; CAPS FP p.216",
+        "quote": "Base ten blocks ... can be introduced"
+      },
+      "placementNote": "We have taken this question out of use: a learner who reads digits by face value can still answer '4 rods', so it cannot show the difficulty it was written for. Do you agree? Could it be rewritten to work?",
+      "outOfUse": true
+    },
+    "pv-write-number-name": {
+      "af": "Skryf die getal: vier honderd en ses",
+      "purpose": "To see whether the learner writes a number from its name using place value (and the zero).",
+      "wrongAnswers": [
+        {
+          "answer": "4006",
+          "ourReading": "may write each spoken part with its own zeros ('400' then '6')",
+          "otherReasons": [
+            "a normal step in learning to write bigger numbers",
+            "did not hear or read 'and six' as part of the same number",
+            "number names to this size not yet taught"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G3-T3-04-02",
+        "ref": "ATP Grade 3 (2023/24) p.7; CAPS FP p.344",
+        "quote": "Write number symbols and number names to 500 ... They might write 3004."
+      },
+      "placementNote": "CAPS itself names this error. Our check places the question from Term 3; the Term 1 range differs between CAPS and the ATP."
+    },
+    "pv-ten-more": {
+      "af": "Wat is 10 meer as 386?",
+      "purpose": "Meant to see whether the learner changes the tens digit when adding ten.",
+      "wrongAnswers": [],
+      "curriculum": {
+        "objective": "G3-T2-02-06",
+        "ref": "ATP Grade 3 (2023/24) p.4",
+        "quote": "Compare numbers to 400 and say which is ... 10 more"
+      },
+      "placementNote": "We have taken this question out of use: we could not say in advance which wrong answer a face-value reading would give. Do you know a typical wrong answer that would tell us something?",
+      "outOfUse": true
+    },
+    "sub-regroup-tens": {
+      "af": "352 - 128",
+      "purpose": "To see whether the learner regroups (exchanges a ten) when the top digit is smaller.",
+      "wrongAnswers": [
+        {
+          "answer": "236",
+          "ourReading": "may take the smaller digit from the larger in each column",
+          "otherReasons": [
+            "column method not yet taught (CAPS starts columns in Grade 5)",
+            "does not see the digits as tens and ones",
+            "a slip in one column"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G4-T1-03-01",
+        "ref": "ATP Grade 4 (2026) p.1; CAPS IP p.14",
+        "quote": "Summary, not a quotation: Grade 4 techniques: estimation, building up and breaking down, number line, rounding and compensating, inverse operations (no columns)"
+      },
+      "placementNote": "Our check found that column subtraction starts in Grade 5 in both CAPS and the ATP, but this question is placed in Grade 4. Is that suitable?"
+    },
+    "sub-regroup-hundreds": {
+      "af": "614 - 251",
+      "purpose": "To see whether the learner regroups (exchanges a hundred) when the top digit is smaller.",
+      "wrongAnswers": [
+        {
+          "answer": "443",
+          "ourReading": "may take the smaller digit from the larger in each column",
+          "otherReasons": ["column method not yet taught", "a slip in one column"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G4-T1-03-02",
+        "ref": "ATP Grade 4 (2026) p.1; CAPS IP p.14",
+        "quote": "Summary, not a quotation: Grade 4 techniques: estimation, building up and breaking down, number line, rounding and compensating, inverse operations (no columns)"
+      },
+      "placementNote": "Our check found that column subtraction starts in Grade 5 in both CAPS and the ATP, but this question is placed in Grade 4."
+    },
+    "sub-no-regroup": {
+      "af": "487 - 152",
+      "purpose": "A subtraction with no exchange, to compare with the two above: a learner who swaps digits gets this one right.",
+      "wrongAnswers": [
+        {
+          "answer": "any wrong answer",
+          "ourReading": "says nothing about swapping digits; may be a slip or slow facts",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G4-T1-03-01",
+        "ref": "ATP Grade 4 (2026) p.1",
+        "quote": "Summary, not a quotation: Grade 4 techniques: estimation, building up and breaking down, number line, rounding and compensating, inverse operations (no columns)"
+      },
+      "placementNote": "Our check found that column subtraction starts in Grade 5 in both CAPS and the ATP, but this question is placed in Grade 4."
+    },
+    "sub-place-value-check": {
+      "af": "In 352, hoeveel tiene is daar altesaam?",
+      "purpose": "To see whether the learner can see 352 as 35 tens (place value behind regrouping).",
+      "wrongAnswers": [
+        {
+          "answer": "5",
+          "ourReading": "may read the tens digit only (face value)",
+          "otherReasons": [
+            "was taught to give 'the value of each digit' and answered the question it expected",
+            "'altogether' (altesaam) not understood",
+            "a reasonable answer to a question that is not worded as in CAPS"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G4-T1-01-04",
+        "ref": "ATP Grade 4 (2026) p.1",
+        "quote": "Recognise the place value of digits in whole numbers to at least four-digit numbers"
+      },
+      "placementNote": "'How many tens altogether' is not CAPS wording (our check). A learner may answer 5 for a good reason. Is this question misleading?"
+    },
+    "dec-pair-longer-smaller": {
+      "af": "Watter een is groter: 0,25 of 0,5?",
+      "purpose": "A pair where the longer decimal is the smaller one.",
+      "wrongAnswers": [
+        {
+          "answer": "0,25",
+          "ourReading": "may judge size by the digits after the comma as a whole number (25 > 5)",
+          "otherReasons": [
+            "a guess (two-way choice)",
+            "rushed, knows better when asked to explain",
+            "reads 0,25 as 'twenty-five'"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G6-T2-06-02",
+        "ref": "ATP Grade 6 (2023/24) p.2; CAPS IP p.17",
+        "quote": "Compare and order decimal fractions to at least two decimal places"
+      },
+      "placementNote": null
+    },
+    "dec-pair-longer-larger": {
+      "af": "Watter een is groter: 0,3 of 0,45?",
+      "purpose": "A pair where the longer decimal is the larger one: the mirror of the pair above.",
+      "wrongAnswers": [
+        {
+          "answer": "0,3",
+          "ourReading": "may think more digits make smaller pieces, so the shorter decimal is larger",
+          "otherReasons": [
+            "a guess",
+            "over-corrected after being told 'longer is not always larger'"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G6-T2-06-02",
+        "ref": "ATP Grade 6 (2023/24) p.2; CAPS IP p.17",
+        "quote": "Compare and order decimal fractions to at least two decimal places"
+      },
+      "placementNote": null
+    },
+    "dec-order-built": {
+      "af": "Skryf van kleinste tot grootste: 0,4; 0,35; 0,375",
+      "purpose": "Ordering three decimals with different lengths (Grade 7: three decimal places).",
+      "wrongAnswers": [
+        {
+          "answer": "0,4; 0,35; 0,375",
+          "ourReading": "may order by length or by the digits as whole numbers",
+          "otherReasons": [
+            "three decimal places not yet taught",
+            "copied the list without reordering"
+          ]
+        },
+        {
+          "answer": "0,375; 0,35; 0,4",
+          "ourReading": "may think the shorter decimal is larger",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G7-T1-04-03",
+        "ref": "ATP Grade 7 (2023/24) p.1; CAPS SP p.51",
+        "quote": "Order and compare decimal fractions to at least 3 decimals"
+      },
+      "placementNote": null
+    },
+    "dec-number-line": {
+      "af": "Merk 0,25 en 0,5 op 'n getallelyn van 0 tot 1",
+      "purpose": "Placing decimals on a number line, without choosing between two options.",
+      "wrongAnswers": [
+        {
+          "answer": "0,25 to the right of 0,5",
+          "ourReading": "may judge size by length",
+          "otherReasons": ["not used to number lines with decimals", "drew carelessly"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G6-T2-06-02",
+        "ref": "ATP Grade 6 (2023/24) p.2; CAPS IP pp.252, 292",
+        "quote": "Indicate the position of the numbers 0,1; [fractions] ... on a number line (IP p.292)"
+      },
+      "placementNote": "CAPS places 0,1 on a number line in Grade 6 (IP p.292) and extends number lines for decimals in Grade 7 (SP p.51). Is this question fair in Grade 6 Term 2?"
+    },
+    "op-price-half": {
+      "af": "1 kg appels kos R40. Hoeveel kos 0,5 kg? Skryf die berekening neer.",
+      "purpose": "To see which operation the learner chooses when the amount is less than 1 (Grade 7).",
+      "wrongAnswers": [
+        {
+          "answer": "40 ÷ 0,5 = 80",
+          "ourReading": "may believe dividing makes smaller, so chooses division for a smaller answer",
+          "otherReasons": [
+            "did not follow the story",
+            "knows half of 40 is 20 but wrote a calculation they thought was expected"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G7-T1-04-06",
+        "ref": "ATP Grade 7 (2023/24) p.1",
+        "quote": "Decimal fractions to at least 3 decimal places by whole numbers"
+      },
+      "placementNote": null
+    },
+    "op-same-story-whole": {
+      "af": "1 kg appels kos R40. Hoeveel kos 3 kg? Skryf die berekening neer.",
+      "purpose": "The same story with a whole number, for comparison with the question above.",
+      "wrongAnswers": [
+        {
+          "answer": "any wrong answer",
+          "ourReading": "says nothing about decimals; may be the story or the calculation",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G6-T1-03-09",
+        "ref": "ATP Grade 6 (2023/24) p.1",
+        "quote": "Solve problems involving whole numbers, including: – Financial contexts"
+      },
+      "placementNote": null
+    },
+    "op-make-smaller": {
+      "af": "Skryf 'n getal in die blokkie sodat die antwoord kleiner as 40 is: 40 x [ ]",
+      "purpose": "To see whether the learner believes multiplying always makes bigger.",
+      "wrongAnswers": [
+        {
+          "answer": "\"It can't be done\" or a whole number of 1 or more",
+          "ourReading": "may believe multiplying always makes bigger",
+          "otherReasons": [
+            "did not understand the task",
+            "has not yet multiplied by numbers less than 1"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G7-T1-04-06",
+        "ref": "ATP Grade 7 (2023/24) pp.1-2; CAPS SP p.16",
+        "quote": "Summary, not a quotation: Grade 7 adds and subtracts integers; multiplying integers is Grade 8 (SP p.16). The link to this question is weak."
+      },
+      "placementNote": "We accept a negative number as correct, but would never expect one in Grade 7. The curriculum link above is weak: is this question suitable in Grade 7?"
+    },
+    "op-predict-size": {
+      "af": "Sonder om dit uit te werk: is 40 x 0,5 groter of kleiner as 40?",
+      "purpose": "To see the learner's expectation before calculating.",
+      "wrongAnswers": [
+        {
+          "answer": "bigger",
+          "ourReading": "may believe multiplying always makes bigger",
+          "otherReasons": [
+            "a guess (two of the three choices are wrong: smaller / bigger / the same)",
+            "read 0,5 as 5"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G7-T1-04-08",
+        "ref": "ATP Grade 7 (2023/24) p.1; CAPS SP p.52",
+        "quote": "estimate their answers before calculating, especially with multiplication by decimal fractions"
+      },
+      "placementNote": null
+    },
+    "wp-how-many-more": {
+      "af": "Daar is 5 voëls en 3 wurms. Hoeveel meer voëls as wurms is daar?",
+      "purpose": "A comparison story in words: 'how many more ... than ...'.",
+      "wrongAnswers": [
+        {
+          "answer": "5",
+          "ourReading": "may not yet understand the comparison sentence, so gives the larger number",
+          "otherReasons": [
+            "reading the question (it is written)",
+            "the language of the question is not the home language",
+            "heard 'how many birds'"
+          ]
+        },
+        {
+          "answer": "8",
+          "ourReading": "may add the two numbers",
+          "otherReasons": ["reading the question", "'more' heard as 'add'"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G1-T1-07-01",
+        "ref": "ATP Grade 1 (2023/24) p.2; CAPS FP p.105",
+        "quote": "Nosisi has five bananas. Themba has one banana. How many more bananas does Nosisi..."
+      },
+      "placementNote": null
+    },
+    "wp-wont-get": {
+      "af": "Daar is 5 voëls en 3 wurms. Elke voël wil 'n wurm hê. Hoeveel voëls kry nie 'n wurm nie?",
+      "purpose": "The same numbers as a matching story without the word 'more'.",
+      "wrongAnswers": [
+        {
+          "answer": "8",
+          "ourReading": "may have chosen the wrong operation from the story",
+          "otherReasons": [
+            "reading the question",
+            "the double negative in Afrikaans ('kry nie ... nie')"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G1-T1-07-01",
+        "ref": "ATP Grade 1 (2023/24) p.2",
+        "quote": "Nosisi has five bananas. Themba has one banana. How many more bananas does Nosisi..."
+      },
+      "placementNote": null
+    },
+    "wp-bare-subtraction": {
+      "af": "5 - 3",
+      "purpose": "The same calculation with no words, for comparison.",
+      "wrongAnswers": [
+        {
+          "answer": "any wrong answer",
+          "ourReading": "says nothing about the comparison language; may be counting",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G1-T1-08-05",
+        "ref": "ATP Grade 1 (2023/24) p.2",
+        "quote": "Addition and subtraction up to 5"
+      },
+      "placementNote": null
+    },
+    "wp-more-read-aloud": {
+      "af": "(Prente van 6 honde en 4 bene; die vraag word hardop gelees.) Hoeveel meer honde as bene is daar?",
+      "purpose": "A comparison story with a picture and read aloud, so reading is not needed.",
+      "wrongAnswers": [
+        {
+          "answer": "6",
+          "ourReading": "may not yet understand the comparison sentence",
+          "otherReasons": ["the spoken language is not the home language"]
+        },
+        {
+          "answer": "10",
+          "ourReading": "may add the two numbers",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G1-T2-07-01",
+        "ref": "ATP Grade 1 (2023/24) p.5; CAPS FP p.45",
+        "quote": "she must still pose the problem orally"
+      },
+      "placementNote": "One of the numbers is above the Term 1 range, so our check places this question from Term 2."
+    },
+    "wp-fewer-picture": {
+      "af": "Prent: 7 rooi motors, 4 blou motors. Hoeveel minder blou motors as rooi motors is daar?",
+      "purpose": "A comparison with 'fewer' and a picture.",
+      "wrongAnswers": [
+        {
+          "answer": "7",
+          "ourReading": "may not yet understand the comparison sentence",
+          "otherReasons": ["a guess (four choices)", "reading"]
+        },
+        {
+          "answer": "11",
+          "ourReading": "may add the two numbers",
+          "otherReasons": ["a guess"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G2-T1-07-01",
+        "ref": "ATP Grade 2 (2023/24) p.2; CAPS FP p.215",
+        "quote": "...more than, less than, fewer than..."
+      },
+      "placementNote": "Afrikaans uses 'minder' for both 'less' and 'fewer'."
+    },
+    "cnt-how-many-after": {
+      "af": "(Prent: 6 blokkies in 'n ry.) Tel die blokkies. Hoeveel blokkies is daar?",
+      "purpose": "Meant to see whether the last number counted tells 'how many'.",
+      "wrongAnswers": [],
+      "curriculum": {
+        "objective": "G1-T1-03-01",
+        "ref": "ATP Grade 1 (2023/24) p.1",
+        "quote": "Give a reasonable estimate, check by counting out objects reliably"
+      },
+      "placementNote": "We have taken this question out of use: the app cannot see a child count again, so a wrong answer cannot be told apart from a counting slip. Is there a way to see this on a screen?",
+      "outOfUse": true
+    },
+    "cnt-give-me": {
+      "af": "Sleep 5 appels in die mandjie (of tik om hulle te plaas).",
+      "purpose": "To see whether the learner can make a set of a given size.",
+      "wrongAnswers": [
+        {
+          "answer": "a handful dragged without counting",
+          "ourReading": "may not yet use counting to make a set",
+          "otherReasons": [
+            "dragging on a screen is hard for small hands",
+            "counted, but lost track"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G1-T1-03-01",
+        "ref": "ATP Grade 1 (2023/24) p.1",
+        "quote": "Give a reasonable estimate, check by counting out objects reliably"
+      },
+      "placementNote": "On a screen, 'grabbed a handful' and 'counted wrongly' both show only as the wrong number of apples."
+    },
+    "cnt-moved-objects": {
+      "af": "(Prent: 6 blokkies in 'n ry; die kind tel hulle; dan word dieselfde blokkies uitgesprei.) Hoeveel blokkies is daar nou?",
+      "purpose": "To see whether the learner knows the number stays the same when the objects are moved.",
+      "wrongAnswers": [
+        {
+          "answer": "\"I need to count them again\"",
+          "ourReading": "may not yet trust that the count stays the same",
+          "otherReasons": ["a careful child who likes to check", "thought the picture had changed"]
+        },
+        {
+          "answer": "5 or 7",
+          "ourReading": "says little: a guess or a miscount",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G1-T1-03-01",
+        "ref": "ATP Grade 1 (2023/24) p.1",
+        "quote": "Give a reasonable estimate, check by counting out objects reliably"
+      },
+      "placementNote": "CAPS FP p.212 says Grade 1 learners have developed 'the concept of conservation', and p.93 that 'sameness is a prerequisite for conservation'. Does this question test that fairly?"
+    },
+    "flu-near-double": {
+      "af": "8 + 5",
+      "purpose": "A fact near a double, to see whether the learner still counts every fact out.",
+      "wrongAnswers": [
+        {
+          "answer": "12 or 14",
+          "ourReading": "may still count each fact out and lose one",
+          "otherReasons": [
+            "quick recall of facts to 15 is expected only from Term 4 (ATP) or Term 3 (CAPS)",
+            "a slip"
+          ]
+        }
+      ],
+      "curriculum": {
+        "objective": "G2-T1-08-01; G2-T4-02-03",
+        "ref": "ATP Grade 2 (2023/24) pp.2, 10",
+        "quote": "Rapid recall addition and subtraction facts to 15 (Term 4)"
+      },
+      "placementNote": "The ATP expects quick recall of facts to 15 only in Term 4 (p.10); CAPS already in Term 3 (FP p.60). Counting this out earlier is normal."
+    },
+    "flu-bond-ten": {
+      "af": "7 + __ = 10",
+      "purpose": "A bond to 10, which Grade 2 learners are expected to recall quickly.",
+      "wrongAnswers": [
+        {
+          "answer": "2 or 4",
+          "ourReading": "may still count each fact out and lose one",
+          "otherReasons": ["a slip"]
+        },
+        {
+          "answer": "17",
+          "ourReading": "may read the blank as 'write the answer' and add the numbers shown (see the = questions)",
+          "otherReasons": ["a slip"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G2-T1-02-03",
+        "ref": "ATP Grade 2 (2023/24) p.1",
+        "quote": "Rapid recall of addition & subtraction facts to 10"
+      },
+      "placementNote": null
+    },
+    "flu-count-on-objects": {
+      "af": "Daar is 8 tellers. Sit nog 5 by. Hoeveel is daar nou?",
+      "purpose": "The same fact with objects, for comparison: a child who counts slowly but correctly gets this right.",
+      "wrongAnswers": [
+        {
+          "answer": "12 or 14",
+          "ourReading": "a counting slip",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G1-T3-09-05; G1-T4-02-14",
+        "ref": "ATP Grade 1 (2023/24) pp.8, 10",
+        "quote": "Addition and subtraction up to 15; recall only facts to 10 in Term 4"
+      },
+      "placementNote": "Counting this out is expected in Grade 1; it is not a fluency difficulty at that grade."
+    },
+    "meas-from-zero": {
+      "af": "(Prent: 'n sentimeterliniaal; die potlood lê van die 0 cm-merk tot die 5 cm-merk.) Hoe lank is die potlood?",
+      "purpose": "Reading a ruler when the object starts at 0, for comparison.",
+      "wrongAnswers": [
+        {
+          "answer": "6 cm",
+          "ourReading": "may count the marks instead of the spaces",
+          "otherReasons": ["a slip"]
+        }
+      ],
+      "curriculum": {
+        "objective": "G3-T1-12-05",
+        "ref": "ATP Grade 3 (2023/24) p.2; CAPS FP p.438",
+        "quote": "In Term 3 learners can begin to measure in centimetres using a ruler"
+      },
+      "placementNote": "CAPS starts the ruler in Term 3; the ATP in Term 1 (our check)."
+    },
+    "meas-shifted": {
+      "af": "(Prent: 'n sentimeterliniaal; die potlood lê van die 2 cm-merk tot die 7 cm-merk.) Hoe lank is die potlood?",
+      "purpose": "Reading a ruler when the object does not start at 0.",
+      "wrongAnswers": [
+        {
+          "answer": "7 cm",
+          "ourReading": "may read the number at the end, not the distance",
+          "otherReasons": [
+            "CAPS says starting away from 0 'can be left to Grade 4', so it may not have been taught",
+            "did not notice where the pencil starts"
+          ]
+        },
+        {
+          "answer": "6 cm",
+          "ourReading": "may count the marks instead of the spaces",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G3-T1-12-05",
+        "ref": "CAPS FP p.439; CAPS IP p.73",
+        "quote": "The eraser is (3 cm - 1 cm) = 2 cm long. Unless learners ask about this ... it can be left to Grade 4."
+      },
+      "placementNote": "CAPS says this can be left to Grade 4. A wrong answer in Grade 3 may simply mean it has not been taught yet."
+    },
+    "meas-shifted-ribbon": {
+      "af": "(Prent: 'n sentimeterliniaal; die lint lê van die 3 cm-merk tot die 9 cm-merk.) Hoe lank is die lint?",
+      "purpose": "Reading a ruler when the object does not start at 0, with a different object and numbers (a second, separate check).",
+      "wrongAnswers": [
+        {
+          "answer": "9 cm",
+          "ourReading": "may read the number at the end, not the distance",
+          "otherReasons": ["not yet taught in Grade 3 (see above)"]
+        },
+        {
+          "answer": "7 cm",
+          "ourReading": "may count the marks instead of the spaces",
+          "otherReasons": []
+        }
+      ],
+      "curriculum": {
+        "objective": "G3-T1-12-05",
+        "ref": "CAPS FP p.439",
+        "quote": "The eraser is (3 cm - 1 cm) = 2 cm long. Unless learners ask about this ... it can be left to Grade 4."
+      },
+      "placementNote": "CAPS says this can be left to Grade 4. A wrong answer in Grade 3 may simply mean it has not been taught yet."
+    },
+    "meas-paper-clips": {
+      "af": "Hoeveel skuifspelde lank is die lint? (skuifspelde met gapings tussen hulle)",
+      "purpose": "Meant to see whether the learner counts only the clips, not the gaps.",
+      "wrongAnswers": [],
+      "curriculum": {
+        "objective": "G3-T1-12-01",
+        "ref": "ATP Grade 3 (2023/24) p.2; CAPS FP p.407",
+        "quote": "no gaps are left between the objects: they need to be packed out so that they touch each other"
+      },
+      "placementNote": "We have taken this question out of use: it has no picture or numbers yet, so it cannot be marked.",
+      "outOfUse": true
+    }
+  },
+  "difficulties": {
+    "EQ-001": {
+      "plain": "Reading = as 'write the answer next' instead of 'is the same as'.",
+      "example": "3 + 4 = __ + 5 answered with 7."
+    },
+    "EQ-002": {
+      "plain": "Adding every number shown, on both sides of =.",
+      "example": "3 + 4 = __ + 5 answered with 12."
+    },
+    "PV-001": {
+      "plain": "Reading the digits of a number as separate ones (face value) rather than tens, hundreds and so on. Counting, reading and writing numbers can still look right.",
+      "example": "'In 46, how much is the 4 worth?' answered with 4."
+    },
+    "SUB-001": {
+      "plain": "In column subtraction, taking the smaller digit from the larger in each column instead of exchanging.",
+      "example": "352 - 128 = 236."
+    },
+    "DEC-001": {
+      "plain": "Judging decimal size by the digits after the comma as a whole number: the longer decimal looks larger.",
+      "example": "0,25 said to be bigger than 0,5."
+    },
+    "DEC-002": {
+      "plain": "Judging the shorter decimal to be larger (more digits seen as smaller pieces).",
+      "example": "0,3 said to be bigger than 0,45."
+    },
+    "OP-001": {
+      "plain": "Believing multiplying always makes bigger and dividing always makes smaller, and choosing the operation from that.",
+      "example": "Half a kilogram at R40/kg worked out as 40 ÷ 0,5."
+    },
+    "WP-001": {
+      "plain": "Not yet understanding comparison sentences ('how many more', 'fewer than'), so giving one of the numbers or adding them.",
+      "example": "'5 birds and 3 worms. How many more birds than worms?' answered with 5 or 8."
+    },
+    "CNT-001": {
+      "plain": "Counting without the last number telling 'how many'.",
+      "example": "After counting 6 blocks, counting again when asked 'how many?'."
+    },
+    "FLU-001": {
+      "plain": "Understanding addition and subtraction but still counting every fact out, so answers are slow and often one away. Not a misunderstanding.",
+      "example": "8 + 5 = 12."
+    },
+    "MEAS-001": {
+      "plain": "Reading the number at the end of an object on a ruler instead of the distance from its start.",
+      "example": "A pencil from 2 cm to 7 cm said to be 7 cm long."
+    },
+    "LANG-001": {
+      "plain": "The wording of the question, in the language of learning and teaching, stops a learner who can do the mathematics. A language difficulty, never a judgement of ability.",
+      "example": "Wrong on a wordy question, right on the same mathematics with a picture or read aloud."
+    },
+    "OPS-001": {
+      "plain": "Calculating correctly with bare numbers but choosing the wrong operation when the situation is told in words or a picture.",
+      "example": "'8 birds, 3 worms; how many birds get no worm?' answered with 11."
+    }
+  },
+  "thresholds": [
+    "One wrong answer never shows a difficulty.",
+    "'Possible': two answers that fit the same pattern, on two different questions (this can be in one sitting).",
+    "'Likely': answers that fit the pattern on at least two different questions, on at least two different days; a tap (choice) answer counts as two-thirds of a written answer; every other explanation we know of (including a guess and the language of the question) must have been ruled out by the learner's answers.",
+    "'Persistent': 'likely' on three different days.",
+    "'Resolved': after 'likely', three right answers on the learner's own (no help), on two different questions and two different days, at least one written, and no wrong answer on these questions since.",
+    "Only answers given without help count. An answer straight after a hint, a worked example or teaching does not count as evidence that the learner understands.",
+    "Questions above the learner's grade are never used."
+  ],
+  "openQuestions": [
+    {
+      "pack": "both",
+      "text": "Column subtraction starts in Grade 5 in CAPS and the ATP, but our subtraction questions are placed in Grade 4. Should they move to Grade 5?"
+    },
+    {
+      "pack": "foundation",
+      "text": "CAPS says measuring from a mark other than 0 'can be left to Grade 4'. Should our two Grade 3 ruler questions be used only from Grade 4, or kept in Grade 3 as practice that is never used to judge a difficulty?"
+    },
+    {
+      "pack": "foundation",
+      "text": "Quick recall of facts to 15 is expected from Grade 2 Term 4 in the ATP, but Term 3 in CAPS. Before then, should counting out 8 + 5 ever be read as a difficulty?"
+    },
+    {
+      "pack": "foundation",
+      "text": "Afrikaans says the ones before the tens ('ses-en-veertig'). We found no study of Afrikaans-speaking children on this. Do you see learners write 64 for 'ses-en-veertig'? Does it last?"
+    },
+    {
+      "pack": "foundation",
+      "text": "English teen numbers ('seventeen') also say the ones first. Do you see learners write 71 for seventeen?"
+    },
+    {
+      "pack": "grade6",
+      "text": "CAPS places 0,1 on a number line in Grade 6 (IP p.292) but its Grade 6 decimals section uses 'number chains'. Is a number-line question for 0,25 and 0,5 fair in Grade 6 Term 2?"
+    },
+    {
+      "pack": "grade6",
+      "text": "How do you and your learners read 0,25 aloud: 'nought comma two five', 'twenty-five hundredths', 'nul komma twee vyf', 'vyf-en-twintig honderdstes'? Does it matter for how they compare decimals?"
+    },
+    {
+      "pack": "grade6",
+      "text": "Learners meet the decimal point on calculators and phones and the decimal comma at school. Do you see confusion from this (for example 1,500 read as fifteen hundred)?"
+    },
+    {
+      "pack": "both",
+      "text": "Some questions are read aloud to the learner. The app cannot read aloud yet. Until it can, should these questions be used at all?"
+    },
+    {
+      "pack": "foundation",
+      "text": "Some Afrikaans number names are written as separate words here (vier honderd en ses). Which form do you teach (for example vierhonderd-en-ses)? Several draft words also need checking: 'tiene-stafies en ene-blokkies', 'bene' in the dogs question (could be heard as legs), and the English 'Put 5 more'."
+    },
+    {
+      "pack": "both",
+      "text": "Which difficulties do you see often that are missing from this list?"
+    }
+  ]
+}

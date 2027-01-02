@@ -1,0 +1,19 @@
+{
+  "set": "hidden-1",
+  "file": "data/simulation/hidden/set-1.json",
+  "sha256": "92a48506cc84c2cb88d8230b65409761de370d0d622db3039f4d550a6085a27e",
+  "author": "assessment-specialist agent, working from docs/review/simulation/hidden-test/brief-set-1.md",
+  "sealedOn": "2026-12-10",
+  "frozenSystem": "data/simulation/frozen/dx-v2-manifest.json",
+  "counts": {
+    "learners": 56,
+    "seeds": 3,
+    "holdingNoMixUp": 20,
+    "holdingOneMixUp": 27,
+    "holdingSeveralMixUps": 9,
+    "guessers": 14,
+    "expectationsWritten": 174,
+    "cannotExpress": 3
+  },
+  "status": "sealed, not yet run. The developer has not read the file. To be run once, on the frozen system, in phase 2."
+}

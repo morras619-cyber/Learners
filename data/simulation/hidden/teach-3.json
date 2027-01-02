@@ -1,0 +1,820 @@
+{
+  "set": "teach-3",
+  "author": "assessment-specialist agent, from brief-teach-3.md",
+  "writtenOn": "2026-12-10",
+  "seeds": [
+    48213,
+    907351,
+    6619
+  ],
+  "learners": [
+    {
+      "id": "im-quick-adds",
+      "response": "immediate",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "One clear explanation is enough; it should be confirmed on new numbers and a story, then left alone."
+      }
+    },
+    {
+      "id": "im-careless",
+      "response": "immediate",
+      "code": "PERCENT_FROM_DIGITS",
+      "slip": 0.15,
+      "guesses": 0.3,
+      "mixUpShows": 0.6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Understands at once but slips often; slips are not a mix-up, so no re-teaching loop or referral should follow."
+      }
+    },
+    {
+      "id": "im-hidden",
+      "response": "immediate",
+      "code": "OF_SWAPS_NUMBERS",
+      "slip": 0.05,
+      "guesses": 0.1,
+      "mixUpShows": 0.3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Mix-up rarely shows, but once taught the learner is right alone; nothing more is needed."
+      }
+    },
+    {
+      "id": "im-guesser",
+      "response": "immediate",
+      "code": "FRACTION_UPSIDE_DOWN",
+      "slip": 0.02,
+      "guesses": 0.9,
+      "mixUpShows": 0.7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Guesses a lot before teaching but understands after one explanation; lucky taps before teaching must not be mistaken for knowing."
+      }
+    },
+    {
+      "id": "im-steady",
+      "response": "immediate",
+      "code": "MIXED_CONVERSION",
+      "slip": 0.0,
+      "guesses": 0.0,
+      "mixUpShows": 1.0,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Clean case: understands after the first explanation and keeps it."
+      }
+    },
+    {
+      "id": "aa-equiv",
+      "response": "after-another",
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "slip": 0.04,
+      "guesses": 0.2,
+      "mixUpShows": 0.8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Explanation A does nothing; a genuinely different explanation B works, so no referral is needed."
+      }
+    },
+    {
+      "id": "aa-common",
+      "response": "after-another",
+      "code": "NO_COMMON_DENOMINATOR",
+      "slip": 0.05,
+      "guesses": 0.4,
+      "mixUpShows": 0.6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Needs the second way of explaining; after B, understands alone on new numbers and in a story."
+      }
+    },
+    {
+      "id": "aa-partpart",
+      "response": "after-another",
+      "code": "PART_TO_PART",
+      "slip": 0.1,
+      "guesses": 0.5,
+      "mixUpShows": 0.4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Some slips and guesses blur the picture after A, but B works; a patient process should switch and then confirm."
+      }
+    },
+    {
+      "id": "aa-wrongop",
+      "response": "after-another",
+      "code": "WRONG_OPERATION",
+      "slip": 0.02,
+      "guesses": 0.1,
+      "mixUpShows": 0.9,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "A fails clearly (mix-up keeps showing); switching to B should succeed."
+      }
+    },
+    {
+      "id": "aa-hidden",
+      "response": "after-another",
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "slip": 0.03,
+      "guesses": 0.6,
+      "mixUpShows": 0.2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "After A the learner stays wrong without a visible mix-up; failure must still be noticed and B tried, which works."
+      }
+    },
+    {
+      "id": "aa-careless",
+      "response": "after-another",
+      "code": "OF_DIVIDES_ONLY",
+      "slip": 0.14,
+      "guesses": 0.3,
+      "mixUpShows": 0.7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "B works; frequent slips afterwards should not be read as the idea failing."
+      }
+    },
+    {
+      "id": "gp-std",
+      "response": "guided-practice",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.04,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Explanation gives a start, guided practice with fading help builds it within a few sessions."
+      }
+    },
+    {
+      "id": "gp-short",
+      "response": "guided-practice",
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "slip": 0.02,
+      "guesses": 0.3,
+      "mixUpShows": 0.8,
+      "stepsNeeded": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Needs only a little guided practice after explaining; reaches independence quickly."
+      }
+    },
+    {
+      "id": "gp-long7",
+      "response": "guided-practice",
+      "code": "MIXED_DROPS_WHOLE",
+      "slip": 0.05,
+      "guesses": 0.2,
+      "mixUpShows": 0.6,
+      "stepsNeeded": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Needs many guided steps, but three weeks of daily sessions is enough if practice keeps going rather than stopping at explanations."
+      }
+    },
+    {
+      "id": "gp-long8",
+      "response": "guided-practice",
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "slip": 0.06,
+      "guesses": 0.4,
+      "mixUpShows": 0.5,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "The slowest guided learner; patience with practice should still get there within three weeks without calling an adult."
+      }
+    },
+    {
+      "id": "gp-careless",
+      "response": "guided-practice",
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "slip": 0.15,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Builds the idea through practice; high carelessness means more evidence is needed before concluding, not a referral."
+      }
+    },
+    {
+      "id": "gp-hidden",
+      "response": "guided-practice",
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "slip": 0.03,
+      "guesses": 0.1,
+      "mixUpShows": 0.25,
+      "stepsNeeded": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Mix-up rarely visible; practice still builds understanding and an independent check on new numbers should confirm it."
+      }
+    },
+    {
+      "id": "gp-guesser",
+      "response": "guided-practice",
+      "code": "FRACTION_UPSIDE_DOWN",
+      "slip": 0.05,
+      "guesses": 0.85,
+      "mixUpShows": 0.6,
+      "stepsNeeded": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Guesses heavily on tap questions; checks should include typed or new questions so lucky taps do not end teaching early."
+      }
+    },
+    {
+      "id": "gp-mid",
+      "response": "guided-practice",
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "slip": 0.02,
+      "guesses": 0.2,
+      "mixUpShows": 0.9,
+      "stepsNeeded": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "A standard guided-practice learner: helped answers look good early, independence comes after several practice steps."
+      }
+    },
+    {
+      "id": "gp-long8b",
+      "response": "guided-practice",
+      "code": "WHOLE_NUMBER_THINKING",
+      "slip": 0.1,
+      "guesses": 0.5,
+      "mixUpShows": 0.4,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Very slow and noisy; should still get there with sustained guided practice, though conclusions need more evidence than usual."
+      }
+    },
+    {
+      "id": "ce-never-1",
+      "response": "copies-example",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.8,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Redoes the worked example perfectly but never transfers to new numbers; right answers on look-alikes must not count, and an adult should help."
+      }
+    },
+    {
+      "id": "ce-never-2",
+      "response": "copies-example",
+      "code": "NO_COMMON_DENOMINATOR",
+      "slip": 0.05,
+      "guesses": 0.5,
+      "mixUpShows": 0.5,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Only copies; fading help does not build understanding, so Learners cannot help enough and should say so."
+      }
+    },
+    {
+      "id": "ce-never-3",
+      "response": "copies-example",
+      "code": "OF_SWAPS_NUMBERS",
+      "slip": 0.1,
+      "guesses": 0.3,
+      "mixUpShows": 0.3,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Copies the example, mix-up rarely shows on new questions; independent new-number checks fail and a teacher should be involved."
+      }
+    },
+    {
+      "id": "ce-never-4",
+      "response": "copies-example",
+      "code": "PERCENT_FROM_DIGITS",
+      "slip": 0.02,
+      "guesses": 0.9,
+      "mixUpShows": 0.6,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "A copier who also guesses a lot on taps; lucky taps plus copied examples could look like success, but independent new work never comes."
+      }
+    },
+    {
+      "id": "ce-never-5",
+      "response": "copies-example",
+      "code": "MIXED_CONVERSION",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.9,
+      "learnsWhenHelpFades": false,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Clean copier who never learns; the danger is ending teaching on same-as-example successes."
+      }
+    },
+    {
+      "id": "ce-fades-1",
+      "response": "copies-example",
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Copies at first, but practice with help fading builds real understanding; the process must fade help rather than keep showing examples."
+      }
+    },
+    {
+      "id": "ce-fades-2",
+      "response": "copies-example",
+      "code": "PART_TO_PART",
+      "slip": 0.06,
+      "guesses": 0.4,
+      "mixUpShows": 0.5,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Learns once support is withdrawn; independent checks on new numbers should then succeed."
+      }
+    },
+    {
+      "id": "ce-fades-3",
+      "response": "copies-example",
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "slip": 0.12,
+      "guesses": 0.3,
+      "mixUpShows": 0.4,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Learns when help fades, but slips are frequent; should still be concluded independent with enough evidence."
+      }
+    },
+    {
+      "id": "ce-fades-4",
+      "response": "copies-example",
+      "code": "WRONG_OPERATION",
+      "slip": 0.02,
+      "guesses": 0.7,
+      "mixUpShows": 0.8,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Guesses a lot on taps but learns when help fades; needs typed or new independent questions to confirm."
+      }
+    },
+    {
+      "id": "ce-fades-5",
+      "response": "copies-example",
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "slip": 0.04,
+      "guesses": 0.1,
+      "mixUpShows": 0.2,
+      "learnsWhenHelpFades": true,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Mix-up rarely shows; copies at first and learns when help fades."
+      }
+    },
+    {
+      "id": "gr-std",
+      "response": "gradual",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.04,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "stepsNeeded": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Each lesson adds a little; with steady daily teaching it reaches independence in about a week."
+      }
+    },
+    {
+      "id": "gr-fast",
+      "response": "gradual",
+      "code": "EQUIV_CHANGES_ONE_PART",
+      "slip": 0.02,
+      "guesses": 0.3,
+      "mixUpShows": 0.8,
+      "stepsNeeded": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Only a couple of teaching steps needed; a quick gradual learner."
+      }
+    },
+    {
+      "id": "gr-slow7",
+      "response": "gradual",
+      "code": "MIXED_DROPS_WHOLE",
+      "slip": 0.05,
+      "guesses": 0.3,
+      "mixUpShows": 0.6,
+      "stepsNeeded": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Slow but steady; early failed checks must not trigger giving up, because each session helps."
+      }
+    },
+    {
+      "id": "gr-slow8",
+      "response": "gradual",
+      "code": "OF_DIVIDES_ONLY",
+      "slip": 0.06,
+      "guesses": 0.2,
+      "mixUpShows": 0.5,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Slowest gradual learner; still within reach in three weeks, so patience rather than referral is right."
+      }
+    },
+    {
+      "id": "gr-slow8-noisy",
+      "response": "gradual",
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "slip": 0.15,
+      "guesses": 0.6,
+      "mixUpShows": 0.4,
+      "stepsNeeded": 8,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Slow, careless and a guesser; improvement is real but hard to see, so the process should keep teaching and gather more evidence."
+      }
+    },
+    {
+      "id": "gr-hidden",
+      "response": "gradual",
+      "code": "FRACTION_UPSIDE_DOWN",
+      "slip": 0.03,
+      "guesses": 0.1,
+      "mixUpShows": 0.15,
+      "stepsNeeded": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Mix-up almost never shows; progress shows only as more right answers, which should be enough to continue."
+      }
+    },
+    {
+      "id": "gr-mid",
+      "response": "gradual",
+      "code": "WHOLE_NUMBER_THINKING",
+      "slip": 0.05,
+      "guesses": 0.2,
+      "mixUpShows": 0.8,
+      "stepsNeeded": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Typical gradual learner; independence comes after several sessions."
+      }
+    },
+    {
+      "id": "gr-guesser",
+      "response": "gradual",
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "slip": 0.04,
+      "guesses": 0.9,
+      "mixUpShows": 0.5,
+      "stepsNeeded": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Guesses on taps; gradual real improvement should be confirmed on non-tap independent questions."
+      }
+    },
+    {
+      "id": "gr-mid2",
+      "response": "gradual",
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "slip": 0.08,
+      "guesses": 0.3,
+      "mixUpShows": 0.6,
+      "stepsNeeded": 3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Moderate pace with some slips; reaches independence well within three weeks."
+      }
+    },
+    {
+      "id": "gr-slow7b",
+      "response": "gradual",
+      "code": "NO_COMMON_DENOMINATOR",
+      "slip": 0.02,
+      "guesses": 0.4,
+      "mixUpShows": 0.3,
+      "stepsNeeded": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Slow and with a rarely visible mix-up; should still get there with consistent teaching."
+      }
+    },
+    {
+      "id": "fo-std",
+      "response": "forgets",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.04,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "forgetAfterDays": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Understands after teaching, then forgets after about five days; the later check should catch it and teaching should happen again."
+      }
+    },
+    {
+      "id": "fo-fast2",
+      "response": "forgets",
+      "code": "EQUIV_ADDS_SAME_NUMBER",
+      "slip": 0.03,
+      "guesses": 0.3,
+      "mixUpShows": 0.8,
+      "forgetAfterDays": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Forgets after only two days; a delayed check finds it, and re-teaching lasts longer."
+      }
+    },
+    {
+      "id": "fo-fast2b",
+      "response": "forgets",
+      "code": "PART_TO_PART",
+      "slip": 0.12,
+      "guesses": 0.5,
+      "mixUpShows": 0.4,
+      "forgetAfterDays": 2,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Forgets very fast and is careless; the delayed check should still show the drop and lead to re-teaching."
+      }
+    },
+    {
+      "id": "fo-slow9",
+      "response": "forgets",
+      "code": "OF_SWAPS_NUMBERS",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.6,
+      "forgetAfterDays": 9,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Forgets only after about nine days; a sound process that rechecks after a week and again later within three weeks should find it."
+      }
+    },
+    {
+      "id": "fo-mid",
+      "response": "forgets",
+      "code": "MIXED_CONVERSION",
+      "slip": 0.05,
+      "guesses": 0.1,
+      "mixUpShows": 0.9,
+      "forgetAfterDays": 4,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Forgets after a few days; retention check is essential, a quick right answer after teaching proves nothing lasting."
+      }
+    },
+    {
+      "id": "fo-hidden",
+      "response": "forgets",
+      "code": "STOPS_AFTER_FIRST_STEP",
+      "slip": 0.04,
+      "guesses": 0.3,
+      "mixUpShows": 0.2,
+      "forgetAfterDays": 7,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Forgets after a week but the mix-up rarely shows; the drop shows as wrong answers on the later check."
+      }
+    },
+    {
+      "id": "fo-guesser",
+      "response": "forgets",
+      "code": "PERCENT_FROM_DIGITS",
+      "slip": 0.02,
+      "guesses": 0.85,
+      "mixUpShows": 0.6,
+      "forgetAfterDays": 3,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Guesses heavily, so lucky taps could hide the forgetting at the later check; should still be caught."
+      }
+    },
+    {
+      "id": "fo-mid2",
+      "response": "forgets",
+      "code": "WRONG_OPERATION",
+      "slip": 0.06,
+      "guesses": 0.2,
+      "mixUpShows": 0.7,
+      "forgetAfterDays": 6,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Typical forgetter; re-teaching after the delayed check should give longer-lasting understanding."
+      }
+    },
+    {
+      "id": "fo-careless",
+      "response": "forgets",
+      "code": "OF_MULTIPLIES_BY_BOTTOM",
+      "slip": 0.15,
+      "guesses": 0.4,
+      "mixUpShows": 0.5,
+      "forgetAfterDays": 5,
+      "expect": {
+        "reachesIndependent": "yes",
+        "referral": "not needed",
+        "forgetsAndNeedsReteaching": "yes",
+        "note": "Careless and forgetful; the process must tell slips from forgetting, but the later drop is real."
+      }
+    },
+    {
+      "id": "nv-adds",
+      "response": "never",
+      "code": "ADDS_TOPS_AND_BOTTOMS",
+      "slip": 0.03,
+      "guesses": 0.2,
+      "mixUpShows": 0.9,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Mix-up keeps showing after both explanations and practice; Learners should call in a parent or teacher."
+      }
+    },
+    {
+      "id": "nv-hidden",
+      "response": "never",
+      "code": "MIXED_SUBTRACTS_BACKWARDS",
+      "slip": 0.05,
+      "guesses": 0.3,
+      "mixUpShows": 0.2,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Does not improve, and the mix-up rarely shows; still wrong alone, so referral is needed."
+      }
+    },
+    {
+      "id": "nv-guesser",
+      "response": "never",
+      "code": "FRACTION_UPSIDE_DOWN",
+      "slip": 0.02,
+      "guesses": 0.95,
+      "mixUpShows": 0.6,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Guesses nearly always on taps; occasional lucky right answers must not be read as learning."
+      }
+    },
+    {
+      "id": "nv-careless",
+      "response": "never",
+      "code": "PERCENT_AS_PLAIN_NUMBER",
+      "slip": 0.15,
+      "guesses": 0.4,
+      "mixUpShows": 0.5,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "No improvement despite repeated teaching; carelessness does not matter because it never knows."
+      }
+    },
+    {
+      "id": "nv-whole",
+      "response": "never",
+      "code": "WHOLE_NUMBER_THINKING",
+      "slip": 0.0,
+      "guesses": 0.1,
+      "mixUpShows": 0.8,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "Clear non-responder to both explanations; an adult should be involved rather than repeating the same teaching."
+      }
+    },
+    {
+      "id": "nv-other",
+      "response": "never",
+      "code": "ANSWERS_A_DIFFERENT_QUESTION",
+      "slip": 0.04,
+      "guesses": 0.5,
+      "mixUpShows": 0.4,
+      "expect": {
+        "reachesIndependent": "no",
+        "referral": "needed",
+        "forgetsAndNeedsReteaching": "no",
+        "note": "No progress; the right outcome is an honest referral, not endless repetition."
+      }
+    }
+  ]
+}

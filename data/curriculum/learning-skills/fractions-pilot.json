@@ -1,0 +1,341 @@
+{
+  "note": "CRA6 COMPATIBILITY PILOT, PROPOSED ONLY (founder approval to prepare, 17 December 2026). Nothing here is in any database, approved or active. Permanent learning-skill keys for the ten existing fraction diagnostic skills, their proposed links, and a read-only reference to the permanent MTL difficulty IDs. A cra6-reviewer or the founder approves each skill and link later, through the database rules (CRA5E). Keys never change once approved; a skill is retired with a successor, never renamed.",
+  "pilotVersion": "cra6-fractions-pilot-1",
+  "curriculumVersion": "2026 ATP",
+  "diagnosticFile": "data/diagnostics/grade6_fractions.json",
+  "skills": [
+    {
+      "skillKey": "maths.fractions.compare_and_order",
+      "subjectCode": "MATH",
+      "title": "Comparing and ordering fractions",
+      "description": "Says which fraction is bigger and puts fractions in order, including fractions with different bottom numbers and tenths and hundredths.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR6-COMPARE"
+    },
+    {
+      "skillKey": "maths.fractions.equivalent_related_denominators",
+      "subjectCode": "MATH",
+      "title": "Equivalent fractions with related denominators",
+      "description": "Recognises and makes fractions that are the same amount (for example 1/2 = 2/4 = 4/8), where one bottom number is a multiple of the other.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR6-EQUIV"
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_related_denominators",
+      "subjectCode": "MATH",
+      "title": "Adding and subtracting fractions with related denominators",
+      "description": "Adds and subtracts fractions where one bottom number is a multiple of the other (for example 1/2 + 1/4).",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR6-ADDSUB"
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_mixed_numbers",
+      "subjectCode": "MATH",
+      "title": "Adding and subtracting mixed numbers",
+      "description": "Adds and subtracts mixed numbers such as 2 1/4 + 1 3/4, including taking away when a whole has to be broken into parts. For now our questions use the same bottom number in both mixed numbers.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR6-MIXED"
+    },
+    {
+      "skillKey": "maths.fractions.fraction_of_whole_number",
+      "subjectCode": "MATH",
+      "title": "A fraction of a whole number",
+      "description": "Finds a fraction of an amount, such as 3/4 of 20.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR6-OF"
+    },
+    {
+      "skillKey": "maths.fractions.fractions_and_percentages",
+      "subjectCode": "MATH",
+      "title": "Fractions and percentages",
+      "description": "Knows which percentage a fraction is (1/4 = 25%) and finds percentages of whole numbers.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR6-PERCENT"
+    },
+    {
+      "skillKey": "maths.fractions.name_and_compare",
+      "subjectCode": "MATH",
+      "title": "Naming and comparing simple fractions",
+      "description": "Names a fraction from a picture and compares simple fractions.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR5-COMPARE"
+    },
+    {
+      "skillKey": "maths.fractions.equivalent_simple",
+      "subjectCode": "MATH",
+      "title": "Simple equivalent fractions",
+      "description": "Sees that fractions like 1/2 and 2/4 are the same amount, using halves, thirds and quarters.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR5-EQUIV"
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_same_denominator",
+      "subjectCode": "MATH",
+      "title": "Adding and subtracting fractions with the same denominator",
+      "description": "Adds and subtracts fractions that already have the same bottom number, such as 2/5 + 1/5.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR5-ADDSUB"
+    },
+    {
+      "skillKey": "maths.fractions.unit_fraction_of_whole_number",
+      "subjectCode": "MATH",
+      "title": "A unit fraction of a whole number",
+      "description": "Finds a unit fraction of a small number, such as 1/4 of 12.",
+      "status": "proposed",
+      "fromDiagnosticSkill": "FR5-OF"
+    }
+  ],
+  "links": [
+    {
+      "skillKey": "maths.fractions.compare_and_order",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR6-COMPARE",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.compare_and_order",
+      "sourceKind": "objective",
+      "objectiveCode": "G6-T2-05-01",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.equivalent_related_denominators",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR6-EQUIV",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.equivalent_related_denominators",
+      "sourceKind": "objective",
+      "objectiveCode": "G6-T2-05-07",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_related_denominators",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR6-ADDSUB",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_related_denominators",
+      "sourceKind": "objective",
+      "objectiveCode": "G6-T2-05-02",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_mixed_numbers",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR6-MIXED",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_mixed_numbers",
+      "sourceKind": "objective",
+      "objectiveCode": "G6-T2-05-03",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.fraction_of_whole_number",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR6-OF",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.fraction_of_whole_number",
+      "sourceKind": "objective",
+      "objectiveCode": "G6-T2-05-04",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.fractions_and_percentages",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR6-PERCENT",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.fractions_and_percentages",
+      "sourceKind": "objective",
+      "objectiveCode": "G6-T2-05-08",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.fractions_and_percentages",
+      "sourceKind": "objective",
+      "objectiveCode": "G6-T2-05-06",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.name_and_compare",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR5-COMPARE",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.name_and_compare",
+      "sourceKind": "objective",
+      "objectiveCode": "G4-T3-02-01",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.name_and_compare",
+      "sourceKind": "objective",
+      "objectiveCode": "G4-T3-02-02",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.name_and_compare",
+      "sourceKind": "objective",
+      "objectiveCode": "G5-T2-03-02",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.equivalent_simple",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR5-EQUIV",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.equivalent_simple",
+      "sourceKind": "objective",
+      "objectiveCode": "G4-T3-02-06",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.equivalent_simple",
+      "sourceKind": "objective",
+      "objectiveCode": "G5-T2-03-08",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_same_denominator",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR5-ADDSUB",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_same_denominator",
+      "sourceKind": "objective",
+      "objectiveCode": "G4-T3-02-04",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.add_subtract_same_denominator",
+      "sourceKind": "objective",
+      "objectiveCode": "G5-T2-03-03",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    },
+    {
+      "skillKey": "maths.fractions.unit_fraction_of_whole_number",
+      "sourceKind": "diagnostic_skill",
+      "diagnosticCode": "FR5-OF",
+      "relation": "same_skill",
+      "verification": "proposed",
+      "why": "The learning skill is defined from this diagnostic skill; same meaning by construction."
+    },
+    {
+      "skillKey": "maths.fractions.unit_fraction_of_whole_number",
+      "sourceKind": "objective",
+      "objectiveCode": "G5-T2-03-05",
+      "relation": "overlaps",
+      "verification": "proposed",
+      "why": "Taken from the diagnostic skill's own objective list. \"overlaps\" is the weakest claim; the reviewer confirms same_skill, narrower, broader or overlaps against the ATP wording."
+    }
+  ],
+  "mtlReference": {
+    "note": "Read-only copy of the skill lists of the permanent MTL difficulty IDs, from the MTL branch wraggies-first-day-diagnostic at commit a344870 (docs/specs/master-teaching-library/fractions.json, version MTL1-fractions-draft-1). MTL IDs are owned by MTL and never renamed. Used only to check that every MTL skill resolves to a pilot learning skill.",
+    "sourceCommit": "a344870",
+    "sourceVersion": "MTL1-fractions-draft-1",
+    "difficulties": [
+      {
+        "id": "FR-001",
+        "diagnosticCodes": ["FR5-COMPARE", "FR6-COMPARE", "FR5-OF", "FR6-OF"]
+      },
+      {
+        "id": "FR-002",
+        "diagnosticCodes": ["FR5-COMPARE", "FR6-COMPARE", "FR5-OF", "FR6-OF"]
+      },
+      {
+        "id": "FR-003",
+        "diagnosticCodes": ["FR5-COMPARE", "FR6-COMPARE"]
+      },
+      {
+        "id": "FR-004",
+        "diagnosticCodes": ["FR5-EQUIV", "FR6-EQUIV", "FR6-ADDSUB"]
+      },
+      {
+        "id": "FR-005",
+        "diagnosticCodes": ["FR5-ADDSUB", "FR6-ADDSUB"]
+      },
+      {
+        "id": "FR-006",
+        "diagnosticCodes": ["FR5-ADDSUB", "FR6-ADDSUB"]
+      },
+      {
+        "id": "FR-007",
+        "diagnosticCodes": ["FR6-MIXED"]
+      },
+      {
+        "id": "FR-008",
+        "diagnosticCodes": ["FR5-OF", "FR6-OF"]
+      },
+      {
+        "id": "FR-009",
+        "diagnosticCodes": ["FR5-COMPARE", "FR6-COMPARE"]
+      },
+      {
+        "id": "FR-010",
+        "diagnosticCodes": ["FR6-ADDSUB", "FR6-MIXED", "FR6-OF", "FR6-PERCENT"]
+      },
+      {
+        "id": "FR-011",
+        "diagnosticCodes": ["FR6-PERCENT"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+name: Required full CI
+
+# The check to require in branch rules for integration and main: "required-full-ci".
+# (WUI2, 17 December 2026; docs/integration/wui2-ci-efficiency.md, section 6.)
+# - Runs only for pull requests into integration or main, so a push run can never create a check
+#   with this name, light or skipped.
+# - Always runs the CI workflow at the full level (force_full), whoever opened the pull request.
+# - required-full-ci has no condition that can skip it: GitHub reports a skipped job as success,
+#   so it always runs and fails unless the full CI succeeded at level "full".
+on:
+  pull_request:
+    branches: [integration, main]
+
+permissions:
+  contents: read
+
+jobs:
+  full:
+    uses: ./.github/workflows/ci.yml
+    with:
+      force_full: true
+
+  required-full-ci:
+    needs: full
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULT: ${{ needs.full.result }}
+          LEVEL: ${{ needs.full.outputs.level }}
+        run: |
+          echo "Full CI result: $RESULT, level: $LEVEL"
+          test "$RESULT" = success || { echo "Full CI did not succeed."; exit 1; }
+          test "$LEVEL" = full || { echo "CI did not run at the full level."; exit 1; }

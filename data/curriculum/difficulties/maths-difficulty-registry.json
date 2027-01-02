@@ -1,0 +1,167 @@
+{
+  "registryVersion": "MIF1-difficulty-registry-1",
+  "status": "draft",
+  "note": "MIF1 (founder approval, 20 December 2026). The one register of stable difficulty IDs for maths. Seeded ONLY with the eleven existing Master Teaching Library fraction difficulties (docs/specs/master-teaching-library/fractions.json, version MTL1-fractions-draft-1) and the eighteen existing mix-up codes of data/diagnostics/grade6_fractions.json. No new difficulty is added in MIF1. The MTL owns the teaching for each ID; the Brain owns the evidence. Draft: nothing here is teacher-approved.",
+  "idRules": [
+    "An ID is PREFIX-NNN: a registered prefix of 2-4 capital letters, a hyphen and three digits (FR-001).",
+    "An ID names one underlying mathematical difficulty (a misunderstanding of an idea), not a question, a wrong answer or a lesson.",
+    "IDs are never renumbered, reused or renamed. A wrong or merged difficulty is retired with a successor (replacedBy); its ID stays in this file for ever.",
+    "A new ID is added here, with its source (published research, a DBE diagnostic report, or observed learner evidence) and status draft, before any lesson, check or parent wording uses it.",
+    "A mix-up code (an observed answer pattern) is evidence for a difficulty, never the difficulty itself. One wrong answer never establishes a difficulty: the Brain's evidence rules decide.",
+    "A new prefix is registered here (inUse false) before its first ID, named after the CAPS content area or topic family it belongs to.",
+    "Only a qualified teacher moves a difficulty to approved. AI review never counts as approval."
+  ],
+  "prefixes": [
+    {
+      "prefix": "FR",
+      "family": "Common fractions and percentages (CAPS: Numbers, Operations and Relationships)",
+      "inUse": true
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "FR-001",
+      "title": {
+        "en": "What the numerator and denominator mean",
+        "af": "Wat die teller en noemer beteken"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-COMPARE", "FR6-COMPARE", "FR5-OF", "FR6-OF"],
+      "mixUpCodes": ["FRACTION_UPSIDE_DOWN"],
+      "mtlLessons": ["LESSON-FR-001-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-002",
+      "title": {
+        "en": "Equal-sized parts and identifying the whole",
+        "af": "Ewe groot dele en die geheel"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-COMPARE", "FR6-COMPARE", "FR5-OF", "FR6-OF"],
+      "mixUpCodes": ["PART_TO_PART"],
+      "mtlLessons": ["LESSON-FR-002-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-003",
+      "title": {
+        "en": "A bigger denominator does not always mean a bigger fraction",
+        "af": "'n Groter noemer beteken nie altyd 'n groter breuk nie"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-COMPARE", "FR6-COMPARE"],
+      "mixUpCodes": ["WHOLE_NUMBER_THINKING"],
+      "mtlLessons": ["LESSON-FR-003-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-004",
+      "title": {
+        "en": "Equivalent fractions: same amount, different pieces",
+        "af": "Ekwivalente breuke: dieselfde hoeveelheid, ander stukke"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-EQUIV", "FR6-EQUIV", "FR6-ADDSUB"],
+      "mixUpCodes": ["EQUIV_ADDS_SAME_NUMBER", "EQUIV_CHANGES_ONE_PART"],
+      "mtlLessons": ["LESSON-FR-004-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-005",
+      "title": {
+        "en": "Adding the numerators and denominators",
+        "af": "Tel die tellers én noemers bymekaar"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-ADDSUB", "FR6-ADDSUB"],
+      "mixUpCodes": ["ADDS_TOPS_AND_BOTTOMS"],
+      "mtlLessons": ["LESSON-FR-005-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-006",
+      "title": {
+        "en": "Using a common denominator",
+        "af": "Gebruik 'n gemene noemer"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-ADDSUB", "FR6-ADDSUB"],
+      "mixUpCodes": ["NO_COMMON_DENOMINATOR"],
+      "mtlLessons": ["LESSON-FR-006-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-007",
+      "title": {
+        "en": "Mixed numbers and regrouping",
+        "af": "Gemengde getalle en hergroepering"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR6-MIXED"],
+      "mixUpCodes": ["MIXED_DROPS_WHOLE", "MIXED_SUBTRACTS_BACKWARDS", "MIXED_CONVERSION"],
+      "mtlLessons": ["LESSON-FR-007-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-008",
+      "title": {
+        "en": "Finding a fraction of an amount",
+        "af": "Bereken 'n breuk van 'n hoeveelheid"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-OF", "FR6-OF"],
+      "mixUpCodes": ["OF_DIVIDES_ONLY", "OF_MULTIPLIES_BY_BOTTOM", "OF_SWAPS_NUMBERS"],
+      "mtlLessons": ["LESSON-FR-008-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-009",
+      "title": {
+        "en": "Comparing and ordering fraction magnitudes",
+        "af": "Vergelyk en rangskik breukgroottes"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR5-COMPARE", "FR6-COMPARE"],
+      "mixUpCodes": [],
+      "mtlLessons": ["LESSON-FR-009-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-010",
+      "title": {
+        "en": "Choosing the operation in a word problem",
+        "af": "Kies die bewerking in 'n woordprobleem"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR6-ADDSUB", "FR6-MIXED", "FR6-OF", "FR6-PERCENT"],
+      "mixUpCodes": ["STOPS_AFTER_FIRST_STEP", "ANSWERS_A_DIFFERENT_QUESTION", "WRONG_OPERATION"],
+      "mtlLessons": ["LESSON-FR-010-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    },
+    {
+      "id": "FR-011",
+      "title": {
+        "en": "Percentages represent parts out of 100",
+        "af": "Persentasies verteenwoordig dele uit 100"
+      },
+      "status": "draft",
+      "replacedBy": null,
+      "diagnosticSkills": ["FR6-PERCENT"],
+      "mixUpCodes": ["PERCENT_FROM_DIGITS", "PERCENT_AS_PLAIN_NUMBER"],
+      "mtlLessons": ["LESSON-FR-011-A"],
+      "source": "MTL MTL1-fractions-draft-1 (docs/specs/master-teaching-library/fractions.json)"
+    }
+  ],
+  "mixUpCodesWithoutDifficulty": []
+}

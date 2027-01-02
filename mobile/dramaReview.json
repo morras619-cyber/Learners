@@ -1,0 +1,343 @@
+[
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-toneel",
+    "language": "af",
+    "title": "Die towerhoed (toneel)",
+    "text": "KARAKTERS: Ben, Zinzi, Ma\n\n(Die sitkamer. Ben hou 'n ou swart hoed vas.)\n\nBEN: Zinzi, kyk! Ek het 'n towerhoed in die solder gekry!\nZINZI: (lag) 'n Towerhoed? Wys my.\nBEN: (sit die hoed op) Abrakadabra! Ek wens vir ... koek!\n(Ma kom in met 'n bord koek.)\nMA: Wie wil koek hê?\nZINZI: (verbaas) Dit werk!\nMA: (glimlag) Nee, dit is Ben se verjaardag. Veels geluk, my seun!",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q1",
+        "prompt": "Wat dink Ben het die hoed gedoen?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q2",
+        "prompt": "Hoekom bring Ma eintlik koek?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q3",
+        "prompt": "Waar speel die toneel af?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-koekies",
+    "language": "af",
+    "title": "Wie het die koekies geëet? (toneel)",
+    "text": "KARAKTERS: Sizwe, Ella, Oupa\n\n(Die kombuis. Op die tafel staan 'n leë koekieblik.)\n\nSIZWE: (kyk in die blik) Wie het al die koekies opgeëet?\nELLA: (skud haar kop) Nie ek nie! Ek was heeldag by die swembad.\nSIZWE: Daar is krummels op die vloer ... en hulle loop na die agterdeur.\n(Hulle volg die krummels. Buite lê die hond, Rakker, met 'n koekie in sy bek.)\nELLA: (lag) Daar is ons dief!\nOUPA: (kom in en glimlag) Gelukkig het ek nog 'n blik in die kas weggesit.",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q5",
+        "prompt": "Watter leidraad help die kinders om die 'dief' te vind?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q7",
+        "prompt": "Ella het die koekies geëet.",
+        "format": "true_false"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q8",
+        "prompt": "Hoe voel Ella toe sy die hond met die koekie sien?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t2-drama",
+    "language": "af",
+    "title": "Waar is Rakker? (toneel)",
+    "text": "KARAKTERS: Lwazi, Diya, mev. Venter\n\n(Die park. Lwazi sit op 'n bankie en huil.)\nDIYA: Lwazi, wat makeer?\nLWAZI: (vee sy trane af) Ek het die hek oopgelos. Nou is my hond, Rakker, weg!\nDIYA: Moenie bekommerd wees nie. Ons sal hom soek. Hoe lyk hy?\nLWAZI: Hy is klein en bruin, met een wit oor.\n(Hulle loop deur die park en roep.)\nDIYA EN LWAZI: Rakker! Rakker!\n(Mev. Venter kom aangestap met 'n klein bruin hond.)\nMEV. VENTER: Soek julle dalk hierdie rakker? Hy het my wors uit my mandjie gesteel!\nLWAZI: (spring op) Rakker! Jammer, Mevrou. Dankie, dankie!\nMEV. VENTER: (lag) Dis reg so. Maar maak volgende keer die hek toe, hoor?",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q1",
+        "prompt": "Hoekom is Rakker weg?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q2",
+        "prompt": "Hoe voel Lwazi aan die begin van die toneel?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q4",
+        "prompt": "Mev. Venter sê: 'Soek julle dalk hierdie rakker?' Hoekom is dit snaaks?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q5",
+        "prompt": "Hoe voel Lwazi toe hy Rakker sien?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q6",
+        "prompt": "Wat doen Diya om Lwazi te help?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q7",
+        "prompt": "Rangskik die gebeure in die volgorde van die toneel.",
+        "format": "order"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q8",
+        "prompt": "Mev. Venter is kwaad, omdat Rakker haar wors gesteel het.",
+        "format": "true_false"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-drama",
+    "language": "af",
+    "title": "Die antwoorde (toneel)",
+    "text": "KARAKTERS: Kabelo, Diya, mnr. Pretorius (onderwyser)\n\n(Die klaskamer, ná skool. Kabelo en Diya pak hul tasse.)\nDIYA: (fluister) Kabelo, kyk! Mnr. Pretorius het die wiskundetoets se antwoorde op sy lessenaar gelos.\nKABELO: (kyk om) Niemand is hier nie ... Ons kan gou kyk.\nDIYA: (huiwer) Ek weet nie. Dit voel nie reg nie.\nKABELO: Toe nou, Diya! Net een kykie.\n(Kabelo stap na die lessenaar. Hy steek sy hand uit, maar trek dit dan terug.)\nKABELO: (sag) Nee. Jy is reg. As ek kul, weet ek nie of ek die werk regtig verstaan nie.\n(Mnr. Pretorius kom in.)\nMNR. PRETORIUS: O, julle is nog hier! Sal julle my môre help om die toetse uit te deel?\nDIYA: (glimlag) Graag, Meneer.\n(Kabelo draai die papier op die lessenaar om en stap saam met Diya uit.)",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q1",
+        "prompt": "Wat is die tema van die toneel?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q2",
+        "prompt": "Hoekom besluit Kabelo om nie na die antwoorde te kyk nie?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q4",
+        "prompt": "Watter woord beskryf Diya se karakter die beste?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q5",
+        "prompt": "Aan die einde van die toneel weet mnr. Pretorius dat Kabelo amper gekul het.",
+        "format": "true_false"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-boekdrama",
+    "language": "af",
+    "title": "Die vermiste boek (toneel)",
+    "text": "KARAKTERS: Leah (11), James (9, haar broer), Ouma Rosa\n\n(Die sitkamer. Saterdagoggend. Boeke lê oral op die vloer. Leah soek onder die bank.)\nLEAH: (benoud) Ek kan dit nêrens kry nie! Die biblioteekboek moet Maandag terug.\nJAMES: (sit op die mat en lees) Watter boek?\nLEAH: Die een met die rooi draak op die voorblad. Het jy dit gesien?\nJAMES: (kyk vinnig weg) Nee ... ek weet niks van 'n draak nie.\nOUMA ROSA: (kom in met 'n mandjie wasgoed) James, wat lê daar onder jou kussing?\n(James trek die boek stadig uit. Sy ore word rooi.)\nJAMES: Ek wou net die einde lees ... Dit is so 'n goeie storie!\nLEAH: (lag) Hoekom het jy nie net gevra nie? Ons kan dit vanaand saam klaar lees.\nOUMA ROSA: (glimlag) En Maandag neem julle twee dit saam terug biblioteek toe.",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q6",
+        "prompt": "Watter woord beskryf Leah se stemming aan die begin van die toneel die beste?",
+        "format": "choose_one"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q8",
+        "prompt": "Som die toneel op: rangskik die gebeure in die regte volgorde.",
+        "format": "order"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-play",
+    "language": "en",
+    "title": "The Big Carrot (a short play)",
+    "text": "CHARACTERS: Farmer, Wife, Dog\n\n(The farmer pulls a big carrot. It does not move.)\nFARMER: This carrot is too big! Wife, come and help!\nWIFE: (pulling) Oh! It is very big!\nFARMER: Dog, come and help!\nDOG: (pulling) Woof! Woof!\n(The carrot comes out. Everyone falls down.)\nALL: (laughing) We did it together!",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q3",
+        "prompt": "What is the message of the play?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t4-talent",
+    "language": "en",
+    "title": "The Talent Show (a short play)",
+    "text": "CHARACTERS: Liam, Chloe, Teacher\nSETTING: The school hall, before the talent show.\n\n(LIAM stands behind the curtain. His hands are shaking.)\nLIAM: (quietly) I can't do it. Everyone will laugh at me.\nCHLOE: You sang so well at practice! Just look at me, not at the people.\nTEACHER: Liam, you are next. Are you ready?\nLIAM: (taking a deep breath) Yes... I am ready.\n(LIAM walks onto the stage and sings. Everyone claps loudly.)\nCHLOE: (cheering) I told you so!",
+    "questions": [
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q4",
+        "prompt": "Where does the play take place?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q5",
+        "prompt": "How does Liam feel at the start of the play?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q7",
+        "prompt": "Match each character to what they do in the play.",
+        "format": "match"
+      },
+      {
+        "id": "ENGFAL-G4-T4-02-02-Q8",
+        "prompt": "True or false: Liam forgets the words and runs off the stage.",
+        "format": "true_false"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t3-play-trophy",
+    "language": "en",
+    "title": "The Missing Trophy (a short play)",
+    "text": "CHARACTERS: LINDA (12), RIYAAD (13), MS NAIDOO (their teacher)\n\nSCENE: A classroom after school. A glass cabinet stands open. It is empty.\n\nLINDA: (pointing at the cabinet) Riyaad! The soccer trophy is gone!\nRIYAAD: (scratching his head) Gone? But I saw it there at lunch time.\nLINDA: Somebody must have taken it. We must tell Ms Naidoo.\n(MS NAIDOO enters, carrying the trophy and a cloth.)\nMS NAIDOO: (smiling) Is this what you two are looking for? I took it out to polish it for tomorrow's prize-giving.\nRIYAAD: (laughing) Linda was ready to call the police!\nLINDA: (folding her arms) I was not! ...Well, maybe a little.",
+    "questions": [
+      {
+        "id": "ENGFAL-G7-T3-02-01-Q5",
+        "prompt": "How is the conflict in the play solved?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGFAL-G7-T3-02-01-Q6",
+        "prompt": "What does Linda's last line show about her?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-play",
+    "language": "en",
+    "title": "The Lost Shoe (a short play)",
+    "text": "CHARACTERS: Arjun, his mother\n\n(It is morning. ARJUN hops around the kitchen with only one shoe on.)\n\nARJUN: (shouting) Ma! I can't find my other shoe!\n\nMOTHER: (calmly) Where did you take it off?\n\nARJUN: (thinking) I was playing with the dog...\n\n(They both look at the dog's bed. The DOG is chewing a black shoe.)\n\nMOTHER: (laughing) I think Rex wants to go to school too!",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-02-Q3",
+        "prompt": "Where was the lost shoe?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q8",
+        "prompt": "In 'The Lost Shoe', how should the actor playing Arjun say his first line?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t4-shop",
+    "language": "en",
+    "title": "Lunch for Two (a short play)",
+    "text": "CHARACTERS: Thabo, Aaliyah, Mr Nkosi (the shopkeeper)\n\n(A small shop. THABO and AALIYAH count coins on the counter.)\n\nTHABO: (worried) We only have R15. The pies cost R10 each.\n\nAALIYAH: Then we can buy one pie and share it.\n\nMR NKOSI: (smiling) Or you can buy one pie and one vetkoek. A vetkoek is R5.\n\nAALIYAH: (clapping) Yes! Half a pie and half a vetkoek each!\n\nTHABO: (counting on his fingers) R10 and R5... that is exactly R15!\n\n(They pay. MR NKOSI hands them a paper bag.)\n\nMR NKOSI: Enjoy your lunch, you two.",
+    "questions": [
+      {
+        "id": "ENGHL-G4-T4-02-02-Q4",
+        "prompt": "Where does the play take place?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q6",
+        "prompt": "How does Aaliyah feel when Mr Nkosi talks about the vetkoek?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G4-T4-02-02-Q7",
+        "prompt": "Why does Mr Nkosi suggest a pie and a vetkoek?",
+        "format": "best_explanation"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-play",
+    "language": "en",
+    "title": "The Broken Window (a short play)",
+    "text": "CHARACTERS: Kabelo, Sipho, Mrs Botha (a neighbour)\n\n(A quiet street. KABELO kicks a soccer ball hard. CRASH! The ball flies through MRS BOTHA's window.)\n\nSIPHO: (whispering) Run!\n\nKABELO: (shaking his head) No. That's not right.\n\n(MRS BOTHA opens her door, holding the ball.)\n\nKABELO: (looking at the ground) I'm sorry, Mrs Botha. I kicked it. I'll help pay for the glass.\n\nMRS BOTHA: (her face softening) Thank you for being honest. You can wash my car on Saturdays until it's paid.",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T2-02-03-Q1",
+        "prompt": "What caused the window to break?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q2",
+        "prompt": "What was the effect of Kabelo telling the truth?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q3",
+        "prompt": "'Her face softening' tells us that Mrs Botha...",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade5.json",
+    "key": "t2-lunchbox",
+    "language": "en",
+    "title": "The Missing Lunchbox (a short play)",
+    "text": "CHARACTERS: Zinhle, Riyaad, Mr Dube (a teacher)\n\n(A classroom at break time. Rain drums against the windows. ZINHLE searches under every desk.)\n\nZINHLE: (frantically) It was right here! My lunchbox has vanished!\n\nRIYAAD: (calmly, pointing at the doorway) Look. Muddy paw prints.\n\n(MR DUBE comes in, holding a chewed, empty lunchbox.)\n\nMR DUBE: (trying not to smile) I found this outside, next to the caretaker's puppy.\n\nZINHLE: (groaning) My cheese sandwich!\n\nRIYAAD: (opening his own lunchbox) Here. We can share mine.",
+    "questions": [
+      {
+        "id": "ENGHL-G5-T2-02-03-Q5",
+        "prompt": "Zinhle speaks 'frantically'. How is she searching?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q6",
+        "prompt": "Why was the lunchbox empty?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q7",
+        "prompt": "Why does Mr Dube try not to smile?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G5-T2-02-03-Q8",
+        "prompt": "What do Riyaad's words and actions show about his character?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-play",
+    "language": "en",
+    "title": "The Missing Lunchbox (a short play)",
+    "text": "CHARACTERS: ZINHLE, a learner; SIPHO, her younger brother; MRS DLAMINI, their mother\n\n(A kitchen, early morning. ZINHLE searches the table.)\n\nZINHLE: (worried) Ma, have you seen my lunchbox? The blue one?\n\nMRS DLAMINI: (packing a bag) Did you leave it in the car again?\n\nZINHLE: No! I always put it on the table.\n\n(SIPHO walks in, chewing. He hides something behind his back.)\n\nSIPHO: Morning, everyone! (He smiles too widely.)\n\nMRS DLAMINI: (folding her arms) Sipho. What is behind your back?\n\nSIPHO: (slowly showing a blue lunchbox) I was only... checking that it was still fresh?",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-05-Q2",
+        "prompt": "Why does Sipho smile 'too widely' when he walks in?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-Q3",
+        "prompt": "Which sentence best summarises the play?",
+        "format": "choose_one"
+      }
+    ]
+  },
+  {
+    "source": "data/questions/enghl/grade6.json",
+    "key": "t1-play2",
+    "language": "en",
+    "title": "The Radio Competition (a short play)",
+    "text": "CHARACTERS: GRANDPA ZOLA; AYANDA, his granddaughter; JAMIE, Ayanda's friend\n\n(A small lounge. An old radio sits on a shelf. GRANDPA ZOLA dozes in his armchair.)\n\nAYANDA: (whispering) Jamie, the competition starts at four. The first caller who names the song wins a bicycle.\n\nJAMIE: (looking at the clock) It's one minute to four!\n\n(The radio crackles. A song begins.)\n\nGRANDPA ZOLA: (opening one eye) That's 'Sunrise over Soweto'. I danced to it at my wedding.\n\nAYANDA: (grabbing the phone) Grandpa, you're a genius!\n\nJAMIE: (pacing up and down) Hurry! Hurry!\n\nAYANDA: (into the phone, out of breath) Hello? It's 'Sunrise over Soweto'! ... (Her face falls.) Oh. The second caller. Thank you anyway.\n\n(Silence. Then GRANDPA ZOLA starts to hum. JAMIE begins to sway. AYANDA laughs and pulls Grandpa to his feet.)\n\nGRANDPA ZOLA: Come. The prize was never the bicycle. The prize is the music.\n\n(They dance as the lights fade.)",
+    "questions": [
+      {
+        "id": "ENGHL-G6-T1-02-05-Q4",
+        "prompt": "'GRANDPA ZOLA dozes in his armchair.' What does 'dozes' mean?",
+        "format": "choose_one"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-Q6",
+        "prompt": "Which is the best explanation of what Grandpa Zola means by 'The prize is the music'?",
+        "format": "best_explanation"
+      },
+      {
+        "id": "ENGHL-G6-T1-02-05-Q7",
+        "prompt": "True or false: Ayanda wins the bicycle.",
+        "format": "true_false"
+      }
+    ]
+  }
+]

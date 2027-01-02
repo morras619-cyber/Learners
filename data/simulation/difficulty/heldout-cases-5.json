@@ -1,0 +1,2491 @@
+{
+ "label": "simulated, AI-written held-out cases set 5 (r2); not teacher-reviewed",
+ "cases": [
+  {
+   "id": "S501",
+   "scenario": "a",
+   "grade": 6,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s501-1",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-number-line",
+     "questionKey": "s501-2",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-place-value-check",
+     "questionKey": "s501-3",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s501-4",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s501-5",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "PV-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "CNT-001",
+      "origin": "undetermined"
+     },
+     "why": "weight 2 on 2 constructed low-reading probes over 2 days; CNT-001 never checked"
+    },
+    "DEC-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "both present"
+     },
+     "why": "weight 1 + 2/3 + 2/3; dec-number-line (constructed) separates guessing; PV-001 is likely but predicts none of the decimal answers"
+    }
+   }
+  },
+  {
+   "id": "S502",
+   "scenario": "a",
+   "grade": 5,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s502-1",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "s502-2",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "pv-write-number-name",
+     "questionKey": "s502-3",
+     "response": "PV_CONCATENATES",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "s502-4",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "s502-5",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "PV-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "CNT-001",
+      "origin": "undetermined"
+     },
+     "why": "SUB_SMALLER_FROM_LARGER is owned by SUB-001, so it never fits PV-001; PV-001 fits on days 1 and 2 only"
+    },
+    "SUB-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "prerequisite gap"
+     },
+     "why": "all three answers are shared with PV-001, which reads likely, so none counts"
+    }
+   }
+  },
+  {
+   "id": "S503",
+   "scenario": "k",
+   "grade": 4,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s503-1",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "s503-2",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "pv-write-number-name",
+     "questionKey": "s503-3",
+     "response": "PV_CONCATENATES",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-no-regroup",
+     "questionKey": "s503-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "sub-place-value-check",
+     "questionKey": "s503-5",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "s503-6",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "PV-001": {
+     "stage": "persistent",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "CNT-001",
+      "origin": "undetermined"
+     },
+     "why": "fitting answers on 3 probes and 3 days, every rival separated"
+    },
+    "SUB-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "prerequisite gap"
+     },
+     "why": "both SUB answers are shared with a persistent PV-001; the right answer on sub-no-regroup is also what PV-001 predicts"
+    }
+   },
+   "profile": {
+    "responses": {
+     "pv-digit-worth": "correct",
+     "pv-write-number-name": "correct",
+     "sub-place-value-check": "correct",
+     "sub-regroup-tens": "correct",
+     "sub-regroup-hundreds": "correct"
+    },
+    "target": {
+     "PV-001": "resolved"
+    }
+   }
+  },
+  {
+   "id": "S504",
+   "scenario": "c",
+   "grade": 5,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s504-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-place-value-check",
+     "questionKey": "s504-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "s504-3",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "s504-4",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "SUB-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "current concept"
+     },
+     "why": "PV-001 is in place (2 right constructed answers on 2 of its own probes) before the shared answers, so they count: weight 2, 2 probes, 2 days"
+    },
+    "PV-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "the SUB_SMALLER_FROM_LARGER answers show a code PV-001 predicts, so the 'not supported' clock restarts after its two right answers"
+    }
+   }
+  },
+  {
+   "id": "S505",
+   "scenario": "c",
+   "grade": 2,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "cnt-give-me",
+     "questionKey": "s505-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "s505-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-near-double",
+     "questionKey": "s505-3",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "flu-bond-ten",
+     "questionKey": "s505-4",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "FLU-001": {
+     "stage": "likely",
+     "stillDeveloping": true,
+     "origin": {
+      "prerequisite": "CNT-001",
+      "origin": "current concept"
+     },
+     "why": "CNT-001 in place before the FLU answers; Grade 2 is within stillDevelopingUntilGrade 2, which leaves the stage unchanged"
+    },
+    "CNT-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "two right answers on targeted questions, but on one day only, so not 'not supported'"
+    }
+   }
+  },
+  {
+   "id": "S506",
+   "scenario": "c",
+   "grade": 7,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-order-built",
+     "questionKey": "s506-1",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "op-make-smaller",
+     "questionKey": "s506-2",
+     "response": "OP_NO_SMALLER_PRODUCT",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-number-line",
+     "questionKey": "s506-3",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s506-4",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "op-same-story-whole",
+     "questionKey": "s506-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "op-price-half",
+     "questionKey": "s506-6",
+     "response": "OP_DIVIDES_FOR_SMALLER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "undetermined"
+     },
+     "why": "dec-order-built separates DEC-002 and guessing; PV-001 never checked"
+    },
+    "OP-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "DEC-001",
+      "origin": "both present"
+     },
+     "why": "op-make-smaller (low reading) separates LANG-001 and WP-001; op-same-story-whole is not targeted; DEC-001 is likely but predicts none of the OP answers"
+    }
+   }
+  },
+  {
+   "id": "S507",
+   "scenario": "k",
+   "grade": 6,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s507-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-place-value-check",
+     "questionKey": "s507-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-number-line",
+     "questionKey": "s507-3",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "undetermined"
+     },
+     "why": "PV-001 is in place, but DEC-001 has only one answer, and one answer never fixes an origin"
+    },
+    "PV-001": {
+     "stage": "not supported",
+     "stillDeveloping": false,
+     "why": "nothing fitted; 2 right constructed answers on 2 targeted probes on 2 days; no decimal probe predicts a PV code"
+    }
+   },
+   "profile": {
+    "responses": {
+     "dec-number-line": "DEC_LONGER_LARGER",
+     "dec-pair-longer-smaller": "DEC_LONGER_LARGER",
+     "dec-pair-longer-larger": "correct",
+     "pv-digit-worth": "correct",
+     "pv-write-number-name": "correct",
+     "sub-place-value-check": "correct"
+    },
+    "target": {
+     "DEC-001": "persistent"
+    }
+   }
+  },
+  {
+   "id": "S508",
+   "scenario": "b",
+   "grade": 6,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-number-line",
+     "questionKey": "s508-1",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-larger",
+     "questionKey": "s508-2",
+     "response": "DEC_SHORTER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s508-3",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s508-4",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-pair-longer-larger",
+     "questionKey": "s508-5",
+     "response": "DEC_SHORTER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "stage": "possible",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "undetermined"
+     },
+     "why": "fitting weight 7/3 would reach likely, but two wrong answers (weight 4/3) on its own dec-pair-longer-larger, where it predicts right, are at least half: contradiction caps at possible"
+    },
+    "DEC-002": {
+     "stage": "possible",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "undetermined"
+     },
+     "why": "two fitting taps on one probe: weight 4/3, guessing not separated; DEC-002 has no own questions, so nothing contradicts it"
+    }
+   }
+  },
+  {
+   "id": "S509",
+   "scenario": "b",
+   "grade": 5,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s509-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-place-value-check",
+     "questionKey": "s509-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "sub-regroup-tens",
+     "questionKey": "s509-3",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "sub-regroup-hundreds",
+     "questionKey": "s509-4",
+     "response": "SUB_SMALLER_FROM_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "sub-no-regroup",
+     "questionKey": "s509-5",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "SUB-001": {
+     "stage": "possible",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "current concept"
+     },
+     "why": "a wrong answer on its own control question sub-no-regroup (predicted right), weight 1, is half the fitting weight 2: contradiction caps at possible"
+    },
+    "PV-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "in place for SUB-001, but the shared SUB answers restart its 'not supported' clock; sub-no-regroup is not PV-001's question"
+    }
+   }
+  },
+  {
+   "id": "S510",
+   "scenario": "b",
+   "grade": 4,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "s510-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "eq-same-value",
+     "questionKey": "s510-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "s510-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "s510-4",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-same-value",
+     "questionKey": "s510-5",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "stage": "possible",
+     "stillDeveloping": false,
+     "why": "right answers on targeted questions before the last fitting answer weigh 3, more than the fitting weight 2: conflict caps at possible"
+    },
+    "EQ-002": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "three right answers on its targeted questions, but all on day 1, so not 'not supported'"
+    }
+   }
+  },
+  {
+   "id": "S511",
+   "scenario": "d",
+   "grade": 3,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "s511-1",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "meas-shifted",
+     "questionKey": "s511-2",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-open-middle",
+     "questionKey": "s511-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "meas-from-zero",
+     "questionKey": "s511-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-balance-story",
+     "questionKey": "s511-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "meas-shifted-ribbon",
+     "questionKey": "s511-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-002": {
+     "stage": "not supported",
+     "stillDeveloping": false,
+     "why": "one slip (weight 1), then 2 right constructed answers on 2 targeted probes on 2 days (weight 2 > 1)"
+    },
+    "EQ-001": {
+     "stage": "not supported",
+     "stillDeveloping": false,
+     "why": "nothing ever fitted (EQ_ADDS_ALL is not an EQ-001 code); the same 2 right answers are on its targeted questions"
+    },
+    "MEAS-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": true,
+     "why": "one slip; only one right answer since on a targeted question (meas-from-zero is not targeted)"
+    }
+   }
+  },
+  {
+   "id": "S512",
+   "scenario": "l",
+   "grade": 2,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "s512-1",
+     "response": "EQ_SAYS_FALSE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "s512-2",
+     "response": "EQ_SAYS_FALSE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-true-false-easy",
+     "questionKey": "s512-3",
+     "response": "EQ_SAYS_FALSE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "stage": "possible",
+     "stillDeveloping": false,
+     "why": "three taps reach weight 2 on 3 days, but one probe only, and neither guessing nor EQ-002 ('any') is separated by taps"
+    }
+   }
+  },
+  {
+   "id": "S513",
+   "scenario": "i",
+   "grade": 1,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "s513-1",
+     "response": "CNT_RECOUNTS",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "cnt-give-me",
+     "questionKey": "s513-2",
+     "response": "CNT_GIVES_HANDFUL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "s513-3",
+     "response": "CNT_RECOUNTS",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "CNT-001": {
+     "stage": "likely",
+     "stillDeveloping": true,
+     "why": "weight 1 + 4/3 on 2 probes and 2 days; cnt-give-me separates CNT-ONE-TO-ONE and guessing; normal development in Grade 1 leaves the stage unchanged"
+    }
+   }
+  },
+  {
+   "id": "S514",
+   "scenario": "j",
+   "grade": 3,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-same-value",
+     "questionKey": "s514-1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "pv-blocks",
+     "questionKey": "s514-2",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "s514-3",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "pv-ten-more",
+     "questionKey": "s514-4",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "eq-same-value",
+     "questionKey": "s514-5",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s514-6",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "eq-balance-story",
+     "questionKey": "s514-7",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "why": "eq-same-value is Grade 4, above this Grade 3 child, so only days 1 and 3 count: likely, not persistent"
+    },
+    "PV-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "CNT-001",
+      "origin": "undetermined"
+     },
+     "why": "pv-blocks and pv-ten-more are quarantined; only pv-digit-worth counts"
+    }
+   }
+  },
+  {
+   "id": "S515",
+   "scenario": "e",
+   "grade": 3,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "s515-1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "s515-2",
+     "response": "WP_ADDS_BOTH",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "wp-how-many-more",
+     "questionKey": "s515-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "hintBefore": true
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "s515-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "exampleBefore": true
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "wp-fewer-picture",
+     "questionKey": "s515-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "familiar": true
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "wp-how-many-more",
+     "questionKey": "s515-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "s515-7",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "hintBefore": true
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "s515-7",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "wp-how-many-more",
+     "questionKey": "s515-8",
+     "response": "correct",
+     "facts": {
+      "attempt": "after_help"
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "why": "every later right answer is supported (hint, example, familiar, after teaching, after help) or a second sight of s515-7, so none counts towards resolution"
+    }
+   }
+  },
+  {
+   "id": "S516",
+   "scenario": "f",
+   "grade": 4,
+   "observations": [
+    {
+     "day": 3,
+     "probeId": "eq-open-middle",
+     "questionKey": "s516-1",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "eq-same-value",
+     "questionKey": "s516-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "eq-same-value",
+     "questionKey": "s516-3",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    },
+    {
+     "day": 8,
+     "probeId": "eq-open-middle",
+     "questionKey": "s516-4",
+     "response": "EQ_ANSWER_BEFORE",
+     "facts": {
+      "attempt": "first",
+      "afterTeaching": true
+     }
+    }
+   ],
+   "expected": {
+    "EQ-001": {
+     "stage": "persistent",
+     "stillDeveloping": false,
+     "why": "wrong fitting answers straight after teaching still count (days 3, 5, 8); the right answer after teaching never counts, so no conflict"
+    }
+   }
+  },
+  {
+   "id": "S517",
+   "scenario": "f",
+   "grade": 6,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s517-1",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "pv-write-number-name",
+     "questionKey": "s517-2",
+     "response": "PV_CONCATENATES",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 5,
+     "probeId": "sub-place-value-check",
+     "questionKey": "s517-3",
+     "response": "PV_DIGIT_FACE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "pv-digit-worth",
+     "questionKey": "s517-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "sub-place-value-check",
+     "questionKey": "s517-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 6,
+     "probeId": "pv-write-number-name",
+     "questionKey": "s517-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "PV-001": {
+     "stage": "persistent",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "CNT-001",
+      "origin": "undetermined"
+     },
+     "why": "three right answers afterwards, but all on one day: short of resolution, which never lowers persistent"
+    }
+   }
+  },
+  {
+   "id": "S518",
+   "scenario": "g",
+   "grade": 4,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "cnt-give-me",
+     "questionKey": "s518-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "cnt-moved-objects",
+     "questionKey": "s518-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "flu-near-double",
+     "questionKey": "s518-3",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "flu-bond-ten",
+     "questionKey": "s518-4",
+     "response": "FLU_OFF_BY_ONE",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "flu-near-double",
+     "questionKey": "s518-5",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "flu-bond-ten",
+     "questionKey": "s518-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "flu-near-double",
+     "questionKey": "s518-7",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "flu-count-on-objects",
+     "questionKey": "s518-8",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "FLU-001": {
+     "stage": "resolved",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "CNT-001",
+      "origin": "current concept"
+     },
+     "why": "likely by day 2; then 3 right constructed answers on 2 targeted probes over days 3 and 4, and no wrong answer on its own questions"
+    },
+    "CNT-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "in place (2 right on 2 own probes, one constructed), but both right answers fall on one day"
+    }
+   }
+  },
+  {
+   "id": "S519",
+   "scenario": "g",
+   "grade": 4,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "meas-shifted",
+     "questionKey": "s519-1",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "meas-shifted-ribbon",
+     "questionKey": "s519-2",
+     "response": "MEAS_READS_END",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "meas-shifted",
+     "questionKey": "s519-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "meas-shifted-ribbon",
+     "questionKey": "s519-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "meas-shifted",
+     "questionKey": "s519-5",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "probeId": "meas-shifted-ribbon",
+     "questionKey": "s519-6",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "MEAS-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "why": "3 right answers on 2 probes and 2 days, but a counted wrong answer (other-wrong) on its own question meas-shifted since the last fitting answer blocks resolution (premature)"
+    }
+   }
+  },
+  {
+   "id": "S520",
+   "scenario": "g",
+   "grade": 6,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s520-1",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s520-2",
+     "response": "DEC_LONGER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-number-line",
+     "questionKey": "s520-3",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "probeId": "dec-pair-longer-smaller",
+     "questionKey": "s520-4",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-001": {
+     "stage": "not supported",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "undetermined"
+     },
+     "why": "possible on two taps (weight 4/3); then 2 right answers on 2 targeted probes, 2 days, one constructed, weight 5/3 > 4/3"
+    }
+   }
+  },
+  {
+   "id": "S521",
+   "scenario": "g",
+   "grade": 2,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "s521-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-fewer-picture",
+     "questionKey": "s521-2",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "stage": "not supported",
+     "stillDeveloping": false,
+     "why": "nothing ever fitted; 2 right answers on 2 targeted probes on 2 days, one constructed"
+    }
+   }
+  },
+  {
+   "id": "S522",
+   "scenario": "h",
+   "grade": 3,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "flu-count-on-objects",
+     "questionKey": "s522-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "contrastAnswers": [
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-fruit",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-fruit",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-fruit",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-fruit",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-fruit",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "LANG-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "why": "two sets on two days: right when heard (term included), wrong only when the child reads the same text"
+    }
+   },
+   "language": {
+    "explanation": "reading comprehension",
+    "stage": "likely"
+   }
+  },
+  {
+   "id": "S523",
+   "scenario": "h",
+   "grade": 2,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "s523-1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "contrastAnswers": [
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "read-aloud",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "read-aloud",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-cars",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-cars",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-cars",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-cars",
+     "representation": "read-aloud",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-cars",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "written",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "LANG-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "the contrast explanation is mathematical vocabulary, which is reported only in the language field, not as LANG-001"
+    },
+    "WP-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "WP-001 takes its stage from its own probes alone: one fitting answer"
+    }
+   },
+   "language": {
+    "explanation": "mathematical vocabulary",
+    "stage": "likely"
+   }
+  },
+  {
+   "id": "S524",
+   "scenario": "h",
+   "grade": 1,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-bare-subtraction",
+     "questionKey": "s524-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "contrastAnswers": [
+    {
+     "day": 1,
+     "set": "cs-sweets",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-sweets",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-sweets",
+     "representation": "everyday",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-sweets",
+     "representation": "read-aloud",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-sweets",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-cars",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-cars",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-cars",
+     "representation": "everyday",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-cars",
+     "representation": "read-aloud",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-cars",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "LANG-001": {
+     "stage": "possible",
+     "stillDeveloping": false,
+     "why": "cs-cars is a Grade 2 set, above this Grade 1 child, so only one set is read, and one set gives at most possible"
+    }
+   },
+   "language": {
+    "explanation": "language of the story",
+    "stage": "possible"
+   }
+  },
+  {
+   "id": "S525",
+   "scenario": "h",
+   "grade": 4,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "sub-no-regroup",
+     "questionKey": "s525-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "contrastAnswers": [
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "visual",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "everyday",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "read-aloud",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "written",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "visual",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "everyday",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "read-aloud",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "written",
+     "response": "OPS_WRONG_OPERATION",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "OPS-001": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "why": "numeric right, the wrong operation in every story form (shown, everyday, term heard, read) in two sets on two days"
+    },
+    "LANG-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "the contrast explanation belongs to OPS-001, not LANG-001"
+    }
+   },
+   "language": {
+    "explanation": "operation selection",
+    "stage": "likely"
+   }
+  },
+  {
+   "id": "S526",
+   "scenario": "h",
+   "grade": 3,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "flu-count-on-objects",
+     "questionKey": "s526-1",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "contrastAnswers": [
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "numeric",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "visual",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "everyday",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "read-aloud",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-bus",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-pages",
+     "representation": "written",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "LANG-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "one set points to the mathematics (wrong in every form, numeric included), the other shows no language difference: no language explanation"
+    }
+   },
+   "language": {
+    "explanation": null,
+    "stage": "no conclusion"
+   }
+  },
+  {
+   "id": "S527",
+   "scenario": "h",
+   "grade": 3,
+   "observations": [],
+   "contrastAnswers": [
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "set": "cs-birds-worms",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "set": "cs-sweets",
+     "representation": "written",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 3,
+     "set": "cs-fruit",
+     "representation": "written",
+     "response": "other-wrong",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "set": "cs-bus",
+     "representation": "numeric",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "set": "cs-bus",
+     "representation": "visual",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "set": "cs-bus",
+     "representation": "everyday",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "set": "cs-bus",
+     "representation": "read-aloud",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 4,
+     "set": "cs-bus",
+     "representation": "written",
+     "response": "correct",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "LANG-001": {
+     "stage": "possible",
+     "stillDeveloping": false,
+     "why": "reading comprehension in 2 sets on 2 days, but 2 sets show no language difference, which is not fewer than half (of 2 explanation sets or of 4 sets): likely is blocked"
+    }
+   },
+   "language": {
+    "explanation": "reading comprehension",
+    "stage": "possible"
+   }
+  },
+  {
+   "id": "S528",
+   "scenario": "k",
+   "grade": 1,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "wp-how-many-more",
+     "questionKey": "s528-1",
+     "response": "WP_GIVES_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "wp-more-read-aloud",
+     "questionKey": "s528-2",
+     "response": "WP_ADDS_BOTH",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "WP-001": {
+     "stage": "likely",
+     "stillDeveloping": true,
+     "why": "wp-more-read-aloud (low reading, LANG-001 predicts right) separates LANG-001; Grade 1 is normal development, the stage is unchanged"
+    }
+   },
+   "profile": {
+    "responses": {
+     "wp-how-many-more": "WP_GIVES_LARGER",
+     "wp-more-read-aloud": "WP_GIVES_LARGER",
+     "wp-wont-get": "correct",
+     "wp-bare-subtraction": "correct"
+    },
+    "target": {
+     "WP-001": "persistent"
+    }
+   }
+  },
+  {
+   "id": "S529",
+   "scenario": "k",
+   "grade": 7,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-larger",
+     "questionKey": "s529-1",
+     "response": "DEC_SHORTER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "dec-pair-longer-larger",
+     "questionKey": "s529-2",
+     "response": "DEC_SHORTER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 2,
+     "probeId": "dec-order-built",
+     "questionKey": "s529-3",
+     "response": "DEC_SHORTER_LARGER",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "DEC-002": {
+     "stage": "likely",
+     "stillDeveloping": false,
+     "origin": {
+      "prerequisite": "PV-001",
+      "origin": "undetermined"
+     },
+     "why": "taps alone would leave guessing unseparated; the constructed dec-order-built answer (Grade 7) separates guessing and DEC-001"
+    },
+    "DEC-001": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "no fitting answer; the two wrong answers on its own dec-pair-longer-larger are contradictions only"
+    }
+   },
+   "profile": {
+    "responses": {
+     "dec-pair-longer-larger": "DEC_SHORTER_LARGER",
+     "dec-order-built": "DEC_SHORTER_LARGER",
+     "dec-pair-longer-smaller": "correct",
+     "dec-number-line": "correct"
+    },
+    "target": {
+     "DEC-002": "persistent"
+    }
+   }
+  },
+  {
+   "id": "S530",
+   "scenario": "k",
+   "grade": 3,
+   "observations": [
+    {
+     "day": 1,
+     "probeId": "eq-open-middle",
+     "questionKey": "s530-1",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    },
+    {
+     "day": 1,
+     "probeId": "eq-same-value",
+     "questionKey": "s530-2",
+     "response": "EQ_ADDS_ALL",
+     "facts": {
+      "attempt": "first"
+     }
+    }
+   ],
+   "expected": {
+    "EQ-002": {
+     "stage": "no conclusion",
+     "stillDeveloping": false,
+     "why": "eq-same-value is Grade 4, above this child, so only one fitting answer counts"
+    }
+   },
+   "profile": {
+    "responses": {
+     "eq-open-middle": "EQ_ADDS_ALL",
+     "eq-balance-story": "EQ_ADDS_ALL",
+     "eq-same-value": "EQ_ADDS_ALL",
+     "eq-true-false-easy": "correct"
+    },
+    "target": {
+     "EQ-002": "persistent"
+    }
+   }
+  }
+ ],
+ "policyAmbiguities": [
+  "The contrast decision table lives in src/teaching/difficulty/r2/contrast.ts, which I may not read. I used only clean, textbook patterns: reading comprehension = only the written form wrong; mathematical vocabulary = the two term forms (read-aloud, written) wrong, the three term-free forms right; language of the story = numeric and visual right, everyday, read-aloud and written wrong; operation selection = numeric right and OPS_WRONG_OPERATION in all four story forms; the mathematics = every form wrong, numeric included; no language difference = all five right. Non-OPS patterns use other-wrong, never OPS_WRONG_OPERATION, so they cannot be read as operation selection.",
+  "Which contrast explanations 'belong to' LANG-001: LANG-001's own reason text names 'its print, its story or its mathematical terms', but the brief says vocabulary is reported only in the language field. I read reading comprehension and language of the story as LANG-001, operation selection as OPS-001, and vocabulary as neither (S523).",
+  "'Fewer than half as many sets showing no language difference': half of the explanation's sets or of all sets? S523 (3 vs 1 of 4) and S527 (2 vs 2 of 4) give the same answer under both readings.",
+  "Whether a prerequisite's 'any' counts as predicting 'the same code' (shared) and as restarting the resolution clock (CNT-001 on the FLU probes). Avoided: in every FLU case CNT-001 is in place before any FLU answer, and its right answers fall on one day, so the stage is the same either way.",
+  "Whether 'in place' is judged when the shared answer is given or at the end (retroactively). Avoided: in S504, S509 and S518 the prerequisite's right answers all come before the first shared answer.",
+  "Conflict: 'may weigh as much as' read as 'at least as much'. S510 uses right weight 3 against fitting weight 2, so a strict 'more than' reading gives the same result.",
+  "'Not supported' with more than 2 right answers: avoided; every not-supported case uses exactly 2 right answers.",
+  "Whether a contradiction that comes after a 'likely' pattern's last fitting answer lowers the stage: avoided; S519 blocks resolution with other-wrong on an own question where MEAS-001 predicts a code (not a contradiction).",
+  "Rule 11 read literally: an answer showing a code the manifestation predicts restarts its clock even when another manifestation owns that code. So SUB_SMALLER_FROM_LARGER answers (predicted by PV-001 on the regroup probes) restart PV-001's clock, and PV-001 is 'no conclusion', not 'not supported', in S504 and S509.",
+  "Origin with one answer while the prerequisite is in place: the brief's rule 9 (one answer gives undetermined) is taken to override 'current concept' (S507).",
+  "Profile targets: unclear whether the target must hold at the end of questioning or at any point. I chose targets that stay stable under further answers from the same profile (persistent, resolved), so both readings agree.",
+  "Contrast-only cases with an empty observations array (S527): assumed allowed by the format."
+ ],
+ "taxonomyProblems": [
+  "Every SUB-001 fitting answer is also predicted by PV-001 (SUB_SMALLER_FROM_LARGER on both regroup probes), so SUB-001 can never have origin 'both present', and none of its evidence counts until PV-001 is checked.",
+  "DEC-002 has no own questions (every decimal probe is 'for' DEC-001), so nothing can ever contradict DEC-002, and a wrong answer cannot block its resolution.",
+  "DEC-002's only fitting probes are one tap (Grade 6) and dec-order-built (Grade 7): in Grade 6 guessing can never be separated, so DEC-002 can never pass 'possible'.",
+  "PV-001 predicts SUB_SMALLER_FROM_LARGER, a code it does not own, on the regroup probes. Under rule 11 these answers keep restarting PV-001's clock, even when PV-001 is in place.",
+  "CNT-001 predicts 'any' on the FLU probes: it is unclear whether that makes FLU answers 'shared' and whether it restarts CNT-001's clock.",
+  "No probe is non-discriminating in practice: every tap has at least one rival that predicts 'correct', so the 'not discriminating' rule is never exercised by this taxonomy."
+ ]
+}

@@ -1,0 +1,108 @@
+{
+  "note": "Founder decision, 22 December 2026: the existing curriculum content and question bank are approved for Wraggies release-candidate integration, except the items below, which have a known mathematical or marking error, unresolved curriculum authorisation or another material educational defect. Each is isolated (kept draft) until it is corrected and re-checked; nothing else is withheld. Founder approval is not teacher review. Used by src/curriculum/approval.ts (admin page /admin/founder-approval and scripts/content/founder-approve.ts). Codes are in the active curriculum version. Founder decision, 22 December 2026 (later the same day): \"I approve D1–D3 for integration and activation in the private release candidate. ... Correct the curriculum source labels using the verified source documents. Do not unnecessarily withhold otherwise eligible journeys because of a labelling issue.\" The five D1-D3 journey skills (PV2-TENS, CNT2-COUNT, DEC6-COMPARE, DEC6-TENTHS, OPS7-ORDER) are therefore no longer held; the source-label correction (open question 278) continues separately. Engine v4.4 is approved for the private release candidate only (TEST_ENVIRONMENT=temporary); production still refuses it. Released 22 December 2026 (founder approval): the seven corrected Life Skills questions (v2 ids) after an independent Life Skills re-check passed all seven; record in docs/review/holds/life-skills-recheck-2026-12-22.md. Their original ids stay superseded (retired) and cannot be served. Held 24 December 2026 (A-SAF-3, CAR1 RDG-03; founder directive of 24 December 2026, containment only): the three Afrikaans FAL Grade 7 reading questions R0 found defective. No rewording is applied; each is released only after a reviewed correction.",
+  "decision": "Founder decisions, 22 December 2026 (existing content; D1-D3 for the private release candidate)",
+  "holds": [
+    {
+      "kind": "diagnostic_item",
+      "key": "FR6-EQUIV/simplify",
+      "reason": "Assesses simplifying in a Grade 6 check-up and marks 6/8 wrong for 12/16; CAPS p.227: 'It is not expected that learners know rules for simplifying fractions' (I3 review A2, still open; generator in the frozen DX files).",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A2",
+      "status": "fixed-awaiting-recheck",
+      "change": "Already resolved outside the frozen files: this question kind is listed in src/diagnosis/retired-forms.ts (8b90bdb, 10 December 2026, CAPS p.227 reason), so the Grade 6 check-up (checkup.ts), the Grade 6 fractions pack pool g6-pool-3 and skill-gap packs never serve it. The item row stays in the frozen data/diagnostics/grade6_fractions.json only because the recorded S1/DX results are built from it (removing it changes them; docs/review/holds-fractions-proposal.md). Stays draft and held until re-checked."
+    },
+    {
+      "kind": "diagnostic_item",
+      "key": "FR6-MIXED/mixed-to-improper",
+      "reason": "Assesses converting mixed numbers to improper fractions in Grade 6; CAPS p.227 says conversion rules are not expected (I3 review A3, still open).",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A3",
+      "status": "fixed-awaiting-recheck",
+      "change": "Already resolved outside the frozen files: this question kind is listed in src/diagnosis/retired-forms.ts (8b90bdb, 10 December 2026, CAPS p.227 reason), so the Grade 6 check-up (checkup.ts), the Grade 6 fractions pack pool g6-pool-3 and skill-gap packs never serve it. The item row stays in the frozen data/diagnostics/grade6_fractions.json only because the recorded S1/DX results are built from it (removing it changes them; docs/review/holds-fractions-proposal.md). Stays draft and held until re-checked."
+    },
+    {
+      "kind": "diagnostic_item",
+      "key": "FR6-MIXED/improper-to-mixed",
+      "reason": "Same as above: conversion assessed in Grade 6 against CAPS p.227 (I3 review A3, still open).",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A3",
+      "status": "fixed-awaiting-recheck",
+      "change": "Already resolved outside the frozen files: this question kind is listed in src/diagnosis/retired-forms.ts (8b90bdb, 10 December 2026, CAPS p.227 reason), so the Grade 6 check-up (checkup.ts), the Grade 6 fractions pack pool g6-pool-3 and skill-gap packs never serve it. The item row stays in the frozen data/diagnostics/grade6_fractions.json only because the recorded S1/DX results are built from it (removing it changes them; docs/review/holds-fractions-proposal.md). Stays draft and held until re-checked."
+    },
+    {
+      "kind": "skill_lesson",
+      "key": "FR6-EQUIV/2",
+      "reason": "Lesson 2 teaches 'this is called simplifying' as Grade 6 content (I3 review A2, still open); both languages.",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A2",
+      "status": "fixed-awaiting-recheck",
+      "change": "Lesson 2 (en and af) was rewritten in ee1e67e (10 December 2026), before the v2.3 freeze: it now teaches 3/4 = 9/12 with 12 dots in rows (multiply top and bottom by the same number), with no simplifying. Never independently re-checked (commit says 'not yet reviewed'), so it stays held. Frozen file; not edited (docs/review/holds-fractions-proposal.md)."
+    },
+    {
+      "kind": "skill_lesson",
+      "key": "FR6-MIXED/2",
+      "reason": "Lesson 2 teaches '2 3/4 = 11/4' conversion, which contradicts CAPS p.227 and our own idea I4 (I3 review A3, still open); both languages.",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A3",
+      "status": "fixed-awaiting-recheck",
+      "change": "Lesson 2 (en and af) was rewritten in ee1e67e (10 December 2026), before the v2.3 freeze: it now adds and subtracts by jumping through a whole (5 1/4 - 2 3/4 = 2 2/4), with no mixed-to-improper conversion, matching idea I4 and CAPS p.227. Never independently re-checked, so it stays held. Frozen file; not edited (docs/review/holds-fractions-proposal.md)."
+    },
+    {
+      "kind": "question",
+      "key": "AFRFAL-G7-T1-02-01-Q6",
+      "reason": "Afrikaans FAL Grade 7 reading ('Die stalletjie'): the correct option and its explanation say the narrator calls the characters 'sy', but the passage never uses 'sy' in narration (ChatGPT #42; CAR1 RDG-03). The key teaches something the text does not say. Held as containment (A-SAF-3, founder 24 December 2026); no rewording applied.",
+      "source": "docs/integration/wui4/reading-review-r0.md, row AFRFAL-G7-T1-02-01-Q6; docs/reconciliation/car1/register.md, RDG-03"
+    },
+    {
+      "kind": "question",
+      "key": "AFRFAL-G7-T3-02-01-Q7",
+      "reason": "Afrikaans FAL Grade 7 poem: the explanation claims only a person can smile, and the hint repeats the 'only a person can' framing; personification is giving a thing a human characteristic (R0). Held as a precaution until a reviewed correction (A-SAF-3; CAR1 RDG-03); no rewording applied.",
+      "source": "docs/integration/wui4/reading-review-r0.md, row AFRFAL-G7-T3-02-01-Q7; docs/reconciliation/car1/register.md, RDG-03"
+    },
+    {
+      "kind": "question",
+      "key": "AFRFAL-G7-T3-02-02-Q8",
+      "reason": "Afrikaans FAL Grade 7 information text ('rooijakkals'): the explanation and hint refer to a separate folktale instead of only this passage (R0). Held as a precaution until a reviewed correction (A-SAF-3; CAR1 RDG-03); no rewording applied.",
+      "source": "docs/integration/wui4/reading-review-r0.md, row AFRFAL-G7-T3-02-02-Q8; docs/reconciliation/car1/register.md, RDG-03"
+    }
+  ],
+  "fixCandidates": [
+    {
+      "key": "LS-G1-T1-03-05-Q1",
+      "fix": "Option 'tooth' / 'tand' to 'teeth' / 'tande' (the stem asks what we brush; the 'why' says teeth). Marking unchanged in meaning, but the option text is part of the marking lock, so it needs a new id and a superseded entry.",
+      "source": "docs/review/curriculum-audit/07-inaccurate-items.md, Tier 1 #9 (CA3j-03)"
+    },
+    {
+      "key": "data/diagnostics/grade6_fractions_ideas.json idea I6 explanation B",
+      "fix": "'Four 25c coins make R1': there is no 25c coin in South Africa (I3 review A6). Ideas are not database content; they reach children only through draft teaching journeys.",
+      "source": "docs/review/integration/i3-teacher-review.md, section A, A6"
+    },
+    {
+      "key": "Grade 6 fractions Afrikaans lessons and ideas",
+      "fix": "KABV terms: 'ekwivalente breuke', 'agtstes', 'halwes', 'as 'n persentasie'; ''n geheel' for ''n heel' (I3 review A9, B2; audit CA4b-13). Partly in the frozen grade6_fractions.json; needs a first-language Afrikaans teacher.",
+      "source": "docs/review/integration/i3-teacher-review.md, A9 and B2"
+    }
+  ],
+  "notInDatabase": [
+    {
+      "item": "MIF2 r2 difficulty reader and its probes",
+      "status": "Frozen and inactive; not content in the database, so this batch neither approves nor activates it.",
+      "source": "PROJECT_STATUS.md, MIF2 r2"
+    },
+    {
+      "item": "CRA6 learning-skill pilot keys",
+      "status": "Not certified; inactive; not content in the database.",
+      "source": "docs/specs/cra6-fractions-pilot.md"
+    },
+    {
+      "item": "K4.2 catalogue findings 7, 13 and 16",
+      "status": "Kept for teacher review; difficulty catalogues are draft research, not database content.",
+      "source": "PROJECT_STATUS.md, K4.2 (founder, 22 December 2026)"
+    },
+    {
+      "item": "Catalogue and r2 probes withheld for unresolved CAPS/ATP placement",
+      "status": "Already withheld in data/curriculum/difficulties/catalogues/curriculum-holds.json; not database content.",
+      "source": "data/curriculum/difficulties/catalogues/curriculum-holds.json"
+    },
+    {
+      "item": "Teaching scenes, D1-D3 review lessons, Grade 6 fraction ideas I1-I8",
+      "status": "Code and data drafts shown only where draft content is allowed; not changed by this batch.",
+      "source": "src/teaching/scenes.ts; PROJECT_STATUS.md"
+    }
+  ]
+}

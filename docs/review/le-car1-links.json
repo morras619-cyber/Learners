@@ -1,0 +1,1013 @@
+{
+  "note": "Hand-made on 25 December 2026 by Claude (the builder, not an independent reviewer). Every one of the 321 CAR1 items was read in short form (title, website and phone state, gap); the items named under 'conflicts' were read in full and checked against today's code. CAR1 was written at fd0e580 on 23 December 2026, before most of this work. 'closed' relies on the register's named tests.",
+  "relations": {
+    "same": "Same subject",
+    "partly": "Partly: it touches the subject, not the whole requirement",
+    "closed": "CAR1 found it missing; built since",
+    "gap": "CAR1 found a gap that is still open",
+    "none": "Nothing in CAR1 near it"
+  },
+  "conflicts": [
+    {
+      "le": ["LE3.06"],
+      "car1": ["EDI-01", "EDI-14", "ASM-16"],
+      "files": ["src/learning/brain.test.ts", "src/learning/fractions-brain.ts"],
+      "finding": "The register says Verified, with no limit. The only test named is the Brain's own, and `BRAIN_GRADES` is still Grade 6 only (fractions). The register's own rule of 25 December says that a requirement met only for Grade 6 fractions is 'partly done'.",
+      "ask": "Lower to 'partly done', or name a test for other work."
+    },
+    {
+      "le": ["LE3.18"],
+      "car1": ["EXP-14"],
+      "files": [
+        "src/practice/session-end.db.test.ts",
+        "src/app/kids/practice/[sessionId]/page.tsx"
+      ],
+      "finding": "The register says Verified, with no switch. The calm end shows only with `INTELLIGENT_HOME` on. With it off, today's end screen shows XP and the next unlock, and the same test file checks that the 'good place to stop' line is not there.",
+      "ask": "Add '(switch)', as LE1.06 has."
+    },
+    {
+      "le": ["LE9.15"],
+      "car1": ["EDI-24"],
+      "files": [
+        "src/learning/engine-regression/newer.engine-regression.test.ts",
+        ".github/workflows/ci.yml"
+      ],
+      "finding": "The register says Verified and 'permanent'. On GitHub the whole set of checks runs for the default Brain only. The same checks on the newer versions run by hand (`npm run test:engines`): no workflow names them.",
+      "ask": "Say so in the row, or run them regularly (#18)."
+    },
+    {
+      "le": ["LE9.27"],
+      "car1": ["EXP-05", "EXP-06"],
+      "files": ["src/lib/mobile-tutor.ts", "src/app/kids/home/page.tsx"],
+      "finding": "The register says Verified, with no switch. The tests named show safe saving and carrying on. They do not compare the two homes. With the switch off, the website's home still plans a daily mission while the phone asks the tutor, so one child can be told two things.",
+      "ask": "Add that one plan on both needs the switch."
+    },
+    {
+      "le": ["LE9.10"],
+      "car1": ["EDI-14", "ASM-16"],
+      "files": ["src/learning/fractions-brain.db.test.ts", "src/exams/own-work.db.test.ts"],
+      "finding": "The register says Verified, with no limit. One test named is for Grade 6 fractions, and the other applies only with `INTELLIGENT_HOME` on. CAR1 also notes that the default lesson steps accept 4 of 5 right in one sitting, which is weaker.",
+      "ask": "Lower to 'partly done', or add the limits."
+    },
+    {
+      "le": ["LE8.24"],
+      "car1": ["SEC-09"],
+      "files": ["src/lib/family-device.ts", "mobile/MobileAccess.js"],
+      "finding": "The register says Verified. Still true in the code: a linked phone never expires by age, and 'forget this phone' clears only the phone. The server keeps the link until the parent removes it on the website.",
+      "ask": "A small security decision: an end date, and unlinking from the phone."
+    },
+    {
+      "le": ["LE7.04", "LE7.05"],
+      "car1": ["EXP-01"],
+      "files": [
+        "mobile/pizzaShopPreviewPayload.json",
+        "e2e/pizza-shop.spec.ts",
+        "scripts/vercel-build.ts"
+      ],
+      "finding": "The register says Verified on the web. The browser test builds the game itself first. The website's own build on Vercel does not, and the stored game file is an empty stand-in, so a hosted page would say 'The game is not ready here yet'. The hosted page itself was not opened for this check.",
+      "ask": "Build the game in the website build, or add the limit to both rows."
+    },
+    {
+      "le": ["LE7.07"],
+      "car1": ["EXP-03"],
+      "files": ["src/games/pizza/orders.test.ts"],
+      "finding": "The register quotes a test called 'has approved entries for all 28 grade and term cells'. The test only checks that each cell has at least one entry. CAR1 found no teacher review, and LE7.14 is 'partly done' for that reason.",
+      "ask": "Rename the test, and say that a teacher has not reviewed the fit."
+    },
+    {
+      "le": ["LE4.19"],
+      "car1": ["ASM-04", "CUR-27"],
+      "files": ["src/practice/picture-leaks.test.ts", "src/questions/formats.ts"],
+      "finding": "The register says Verified. The test that no picture gives the answer away covers every maths question made by code. It does not read the 823 written questions that show a picture word (#25 is open). No leak is known.",
+      "ask": "Extend the test to written questions with a picture (#25)."
+    },
+    {
+      "le": ["LE8.16", "LE8.17", "LE8.20", "LE8.23", "LE8.29"],
+      "car1": ["CAL-06", "NAV-09", "NAV-10", "NAV-11", "NAV-15", "NAV-16", "SEC-04", "SEC-05"],
+      "files": [
+        "mobile/ParentAreaPreview.js",
+        "e2e/stage47.spec.ts",
+        "e2e/study-plan.spec.ts",
+        "e2e/privacy.spec.ts",
+        "src/notifications/notify.db.test.ts"
+      ],
+      "finding": "The register adds 'web' where only the website is covered. These Verified rows do not have it. In the phone app no parent can sign in, so none of this can be used there.",
+      "ask": "Add 'web' to the five rows."
+    },
+    {
+      "le": ["LE1.02"],
+      "car1": ["EXP-07", "EDI-09"],
+      "files": ["src/lib/mobile-welcome.db.test.ts", "src/learning/planner/plan.test.ts"],
+      "finding": "The register says Verified, with no limit. The welcome is on the phone only, from Grade 4. On the website a first login is met by the planner's invitation, and only with `INTELLIGENT_HOME` on. (CAR1 already named this row.)",
+      "ask": "Add 'phone; web (switch)' and the grades."
+    }
+  ],
+  "links": {
+    "LE1.01": {
+      "relation": "closed",
+      "car1": ["LEX-02", "EXP-05", "EXP-06"],
+      "note": "CAR1 found two different 'next step' engines and no invitation. The home invitation with its equal alternative was built later (switch)."
+    },
+    "LE1.05": {
+      "relation": "gap",
+      "car1": ["EDI-27", "ASM-16", "ASM-17"],
+      "note": "CAR1: one planner is missing, and Brain levels exist for Grade 6 fractions only. The planner now exists. Test answers still do not reach the Brain."
+    },
+    "LE1.09": {
+      "relation": "partly",
+      "car1": ["SEC-25", "EXP-14", "EXP-15", "MAS-20"],
+      "note": "CAR1 found no leaderboards, chat or purchases, and lists XP, unlocks and dress-up as built. They still show with the switch off."
+    },
+    "LE1.10": {
+      "relation": "gap",
+      "car1": ["EDI-19", "EDI-20", "EDI-21", "EDI-22", "EDI-23"],
+      "note": "The five #51 release blockers are still open in the default Brain. The register says so too."
+    },
+    "LE2.01": {
+      "relation": "partly",
+      "car1": ["GFX-02", "GFX-04", "GFX-05"],
+      "note": "CAR1 records the older approved home look. It is older than the Sketchbook decision."
+    },
+    "LE2.08": {
+      "relation": "partly",
+      "car1": ["NAV-04", "EXP-22"],
+      "note": "CAR1 lists subject and topic choice as built. It has no item on freedom of choice itself."
+    },
+    "LE2.11": {
+      "relation": "gap",
+      "car1": ["LNG-02", "LNG-03", "LNG-04", "LNG-11"],
+      "note": "Both languages are built. Still true: no first-language reader has checked the words, and most phone words have no completeness test."
+    },
+    "LE2.12": {
+      "relation": "closed",
+      "car1": ["NAV-02"],
+      "note": "CAR1 found double controls under the website's home. With the switch on, a browser test finds none of the old page."
+    },
+    "LE2.15": {
+      "relation": "gap",
+      "car1": ["NAV-06", "RSP-08", "GFX-28"],
+      "note": "CAR1 lists experience, device and design audits that nobody has done. Trying it with learners still waits."
+    },
+    "LE2.16": {
+      "relation": "closed",
+      "car1": ["LEX-01", "NAV-02"],
+      "note": "CAR1: the invitation was not built. It is now on the first screen for every grade (switch)."
+    },
+    "LE2.17": {
+      "relation": "closed",
+      "car1": ["LEX-01", "NAV-02"],
+      "note": "As LE2.16: the quiet alternative was built later (switch)."
+    },
+    "LE2.19": {
+      "relation": "same",
+      "car1": ["LEX-07"],
+      "note": "Same subject: approved direction, nothing measured, nothing built."
+    },
+    "LE2.23": {
+      "relation": "partly",
+      "car1": ["LEX-01", "SEC-25"],
+      "note": "CAR1's invitation item asks for an equal 'something else'. It says nothing on being punished for saying no."
+    },
+    "LE3.06": {
+      "relation": "same",
+      "car1": ["EDI-01", "EDI-02", "EDI-14"],
+      "note": "Same subject. See the conflict about Grade 6 fractions."
+    },
+    "LE3.14": {
+      "relation": "same",
+      "car1": ["EDI-01", "EDI-15", "CUR-15", "CUR-16"],
+      "note": "CAR1 and the register agree: skill-level knowledge exists for Grade 6 fractions, and most subjects have no teaching journey."
+    },
+    "LE3.17": {
+      "relation": "closed",
+      "car1": ["LEX-05", "ASM-17"],
+      "note": "CAR1: My Progress was not built. It is now (switch, web)."
+    },
+    "LE3.18": {
+      "relation": "same",
+      "car1": ["LEX-04", "EXP-14"],
+      "note": "CAR1: a meaningful end was not built. It is now, with the switch only. See the conflict."
+    },
+    "LE3.22": {
+      "relation": "same",
+      "car1": ["EDI-36"],
+      "note": "CAR1's EDI-36 names the research programme (#52), whose sources are not in this repository. The CAR1 half is this file."
+    },
+    "LE4.03": {
+      "relation": "partly",
+      "car1": ["EDI-27", "ASM-11"],
+      "note": "CAR1 asks for one planner over all activities. Test answers are only compared with the Brain, never used."
+    },
+    "LE4.04": {
+      "relation": "same",
+      "car1": ["CUR-28", "ASM-11"],
+      "note": "CAR1 and the register agree: the patterns are built and no teacher has reviewed them."
+    },
+    "LE4.05": {
+      "relation": "partly",
+      "car1": ["CUR-28", "CUR-05"],
+      "note": "CAR1 lists where the test patterns differ from the 2027 assessment programme. It has no item on analysing past papers."
+    },
+    "LE4.06": {
+      "relation": "partly",
+      "car1": ["CUR-19", "CUR-02", "CUR-12"],
+      "note": "CAR1 counts the bank and notes that no record of originality exists for each question."
+    },
+    "LE4.07": {
+      "relation": "partly",
+      "car1": ["ASM-01", "ASM-05", "ASM-29"],
+      "note": "CAR1 covers the question formats. It has nothing on thinking levels."
+    },
+    "LE4.09": {
+      "relation": "partly",
+      "car1": ["ASM-22", "CUR-16"],
+      "note": "CAR1 covers how many different questions each objective has. It has nothing on two comparable papers."
+    },
+    "LE4.15": {
+      "relation": "gap",
+      "car1": ["EDI-04", "ASM-13"],
+      "note": "Still true: check-ups that look for the cause exist for few topics."
+    },
+    "LE4.16": {
+      "relation": "partly",
+      "car1": ["ASM-11", "EDI-27"],
+      "note": "CAR1 asks for one next step from one planner. The step after a test was built later (switch)."
+    },
+    "LE4.19": {
+      "relation": "same",
+      "car1": ["ASM-04", "ASM-10", "MAS-14"],
+      "note": "CAR1 agrees on hints and marks. See the conflict about pictures."
+    },
+    "LE4.21": {
+      "relation": "closed",
+      "car1": ["NAV-08", "NAV-20"],
+      "note": "CAR1: parent test pages are website only and in English. Afrikaans was added later (switch)."
+    },
+    "LE4.22": {
+      "relation": "gap",
+      "car1": ["CUR-28", "LEX-06"],
+      "note": "Still true: Grades 1 to 3 have no exam pattern, and no teacher has set the lengths."
+    },
+    "LE4.23": {
+      "relation": "partly",
+      "car1": ["CUR-15", "CUR-17"],
+      "note": "CAR1 lists topics with no questions. Telling the child and parent was built later (switch)."
+    },
+    "LE4.25": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: ASM, EDI, CUR, LEX. CAR1 has nothing on real school marks."
+    },
+    "LE4.26": {
+      "relation": "closed",
+      "car1": ["ASM-11", "NAV-08"],
+      "note": "CAR1: the phone had no tests. It now has the test and the same result words (switch)."
+    },
+    "LE5.07": {
+      "relation": "same",
+      "car1": ["CAL-01", "CAL-04"],
+      "note": "CAR1 lists the family calendar and its topics as built on the website, and missing for a parent on the phone."
+    },
+    "LE5.08": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: CAL, NAV, CUR. CAR1 does not separate the school's scope from a suggested one."
+    },
+    "LE5.11": {
+      "relation": "partly",
+      "car1": ["CAL-04", "EXP-19"],
+      "note": "CAR1 lists the study plan as built on the website. It does not look at balance between subjects."
+    },
+    "LE5.12": {
+      "relation": "partly",
+      "car1": ["CAL-04", "EDI-27"],
+      "note": "CAR1 lists the study plan and the wish for one planner. It does not look at how the plan changes."
+    },
+    "LE5.24": {
+      "relation": "closed",
+      "car1": ["CAL-02", "CAL-04", "NAV-09", "NAV-20"],
+      "note": "CAR1: no calendar or plan on the phone, and English parent pages. The child's side and the Afrikaans pages came later. A parent still changes the calendar on the website only."
+    },
+    "LE6.01": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.02": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.03": {
+      "relation": "partly",
+      "car1": ["EXP-17"],
+      "note": "CAR1 only says: typed first, no made-up answers. It has nothing on question kinds, solvers or methods."
+    },
+    "LE6.04": {
+      "relation": "partly",
+      "car1": ["EXP-17"],
+      "note": "CAR1 only says that reading photographs comes later, after a legal and cost decision."
+    },
+    "LE6.05": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.06": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.07": {
+      "relation": "partly",
+      "car1": ["EXP-17"],
+      "note": "CAR1 only says: typed first, no made-up answers. It has nothing on question kinds, solvers or methods."
+    },
+    "LE6.08": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.09": {
+      "relation": "partly",
+      "car1": ["EXP-17"],
+      "note": "CAR1 only says: typed first, no made-up answers. It has nothing on question kinds, solvers or methods."
+    },
+    "LE6.10": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.11": {
+      "relation": "partly",
+      "car1": ["EXP-17", "EDI-27"],
+      "note": "CAR1 has the helper as not built, and separately asks for one planner. The link between them came later (switch)."
+    },
+    "LE6.12": {
+      "relation": "partly",
+      "car1": ["ITM-06", "ITM-08", "EXP-17"],
+      "note": "CAR1 lists the lessons and worked examples that the helper now uses again. They are still drafts."
+    },
+    "LE6.13": {
+      "relation": "partly",
+      "car1": ["MAS-17", "MAS-19"],
+      "note": "The helper shows the child's own buddy. Still true elsewhere: the website's lessons, tests and check-ups can show the lion as guide."
+    },
+    "LE6.14": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.15": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.16": {
+      "relation": "partly",
+      "car1": ["ASM-15", "EDI-02"],
+      "note": "CAR1 records the general rule that helped work is not independent. The helper follows it by storing nothing."
+    },
+    "LE6.17": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.18": {
+      "relation": "partly",
+      "car1": ["EDI-02", "EDI-05"],
+      "note": "CAR1 covers when a repeated mistake counts in check-ups and practice. It has nothing on homework."
+    },
+    "LE6.19": {
+      "relation": "partly",
+      "car1": ["ASM-15", "ASM-20", "MAS-14"],
+      "note": "CAR1 covers protected memory checks and independent work. It has nothing on homework."
+    },
+    "LE6.20": {
+      "relation": "partly",
+      "car1": ["EXP-17"],
+      "note": "CAR1 only says: typed first, no made-up answers. It has nothing on question kinds, solvers or methods."
+    },
+    "LE6.21": {
+      "relation": "partly",
+      "car1": ["EXP-17"],
+      "note": "CAR1 only says that reading photographs comes later, after a legal and cost decision."
+    },
+    "LE6.22": {
+      "relation": "partly",
+      "car1": ["SEC-15", "ASM-10"],
+      "note": "The website now has a test for new packages. The phone app's own package list still has no such test for trackers."
+    },
+    "LE6.23": {
+      "relation": "partly",
+      "car1": ["SEC-01", "EXP-17"],
+      "note": "CAR1 covers what may be stored about a child. Homework stores nothing."
+    },
+    "LE6.24": {
+      "relation": "same",
+      "car1": ["ASM-10", "SEC-25"],
+      "note": "CAR1 found no AI marking and no child chat. A test now keeps it so, on the website and the phone."
+    },
+    "LE6.25": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, EXP, ASM. CAR1 has nothing on telling parents about homework."
+    },
+    "LE6.26": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: EXP, EDI, GFX, RSP. CAR1's review items do not cover homework."
+    },
+    "LE6.27": {
+      "relation": "closed",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has one Homework Helper item, and says it is not built. It was built later (switch, drafts on)."
+    },
+    "LE6.28": {
+      "relation": "partly",
+      "car1": ["SEC-19", "EXP-17"],
+      "note": "CAR1 covers the settings refused in production. The helper has its own test for that."
+    },
+    "LE7.01": {
+      "relation": "same",
+      "car1": ["EXP-01", "EXP-02", "EXP-13"],
+      "note": "CAR1 and the register agree: one game, not in the phone's store build."
+    },
+    "LE7.02": {
+      "relation": "partly",
+      "car1": ["EXP-01", "ITM-31"],
+      "note": "CAR1 lists the game. It does not measure fun or learning."
+    },
+    "LE7.03": {
+      "relation": "partly",
+      "car1": ["EXP-01", "EXP-03"],
+      "note": "CAR1 lists the game as built. It does not look at the maths inside the play."
+    },
+    "LE7.04": {
+      "relation": "same",
+      "car1": ["EXP-01"],
+      "note": "Same subject. See the conflict about the hosted website."
+    },
+    "LE7.05": {
+      "relation": "same",
+      "car1": ["EXP-01"],
+      "note": "Same subject. See the conflict about the hosted website."
+    },
+    "LE7.06": {
+      "relation": "same",
+      "car1": ["EXP-01", "EXP-04"],
+      "note": "CAR1 records the same game on the website and the phone preview."
+    },
+    "LE7.07": {
+      "relation": "same",
+      "car1": ["EXP-03"],
+      "note": "Same subject. See the conflict about the word 'approved'."
+    },
+    "LE7.08": {
+      "relation": "same",
+      "car1": ["EXP-13"],
+      "note": "CAR1 and the register agree: only one game exists."
+    },
+    "LE7.09": {
+      "relation": "partly",
+      "car1": ["EXP-01", "EDI-27"],
+      "note": "CAR1 has no item on the game asking the Brain. It was built later (switch, web)."
+    },
+    "LE7.10": {
+      "relation": "partly",
+      "car1": ["NAV-02", "EXP-01"],
+      "note": "CAR1 lists the way into the game. It has no item on choice."
+    },
+    "LE7.11": {
+      "relation": "same",
+      "car1": ["ASM-26"],
+      "note": "CAR1 says the same: play never counts, only the separate check does."
+    },
+    "LE7.12": {
+      "relation": "same",
+      "car1": ["ASM-26"],
+      "note": "CAR1 says the same: play never counts, only the separate check does."
+    },
+    "LE7.13": {
+      "relation": "partly",
+      "car1": ["ASM-26", "EXP-01"],
+      "note": "CAR1 lists the game's check. It does not look at hints inside the game."
+    },
+    "LE7.14": {
+      "relation": "gap",
+      "car1": ["EXP-03"],
+      "note": "CAR1: no teacher review of the game is recorded. Still true."
+    },
+    "LE7.15": {
+      "relation": "same",
+      "car1": ["EXP-12"],
+      "note": "CAR1 and the register agree: the world map is not built."
+    },
+    "LE7.16": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: EXP, MAS, SEC. CAR1's sticker items (ASM-25, EXP-16) are about check-ups, not discoveries."
+    },
+    "LE7.17": {
+      "relation": "partly",
+      "car1": ["MAS-20", "EXP-15", "EXP-14"],
+      "note": "CAR1 lists dress-up as built on the website and notes the founder's decision to retire it. It is hidden with the switch on only."
+    },
+    "LE7.18": {
+      "relation": "same",
+      "car1": ["EXP-03"],
+      "note": "CAR1 lists the star decorations as built and asks whether to retire them. The register says the same is half done."
+    },
+    "LE7.19": {
+      "relation": "same",
+      "car1": ["SEC-25"],
+      "note": "CAR1 found none of these. A test now looks for them in the code."
+    },
+    "LE7.20": {
+      "relation": "same",
+      "car1": ["SEC-25"],
+      "note": "CAR1 found none of these. A test now looks for them in the code."
+    },
+    "LE7.21": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: EXP, GFX, RSP. CAR1 has no standard for games."
+    },
+    "LE7.22": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: EXP, ASM, CUR. CAR1 does not look at how game orders are made."
+    },
+    "LE7.23": {
+      "relation": "gap",
+      "car1": ["EXP-02", "LNG-13", "RSP-10"],
+      "note": "Still true: the store build has no game, and nobody has read its Afrikaans or tried it on a real phone."
+    },
+    "LE7.24": {
+      "relation": "same",
+      "car1": ["SEC-07"],
+      "note": "CAR1 covers one family never seeing another's data, for the game's routes too."
+    },
+    "LE7.25": {
+      "relation": "partly",
+      "car1": ["LEX-07"],
+      "note": "CAR1 only has measuring in general: approved direction, nothing built."
+    },
+    "LE7.26": {
+      "relation": "same",
+      "car1": ["EXP-13"],
+      "note": "CAR1 agrees: no second game."
+    },
+    "LE7.27": {
+      "relation": "partly",
+      "car1": ["ASM-26", "EDI-20"],
+      "note": "CAR1 has the game's check and the bad-day stop as separate items. The game now asks the Brain first (switch)."
+    },
+    "LE7.28": {
+      "relation": "partly",
+      "car1": ["EXP-13", "ITM-10"],
+      "note": "CAR1 names the freeze (#22) as the reason some work waits."
+    },
+    "LE7.29": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: EXP, RSP, MAS. CAR1's size item (MAS-24) is about pictures in the app, not the game."
+    },
+    "LE7.30": {
+      "relation": "same",
+      "car1": ["SEC-18", "SEC-22"],
+      "note": "CAR1 agrees: nothing is approved for production."
+    },
+    "LE8.01": {
+      "relation": "gap",
+      "car1": ["NAV-06", "NAV-17"],
+      "note": "CAR1: no parent area on the phone. One is now built, but for a made-up family only. Nobody can sign in to it."
+    },
+    "LE8.02": {
+      "relation": "partly",
+      "car1": ["SEC-07", "NAV-05"],
+      "note": "CAR1 covers the server checks. It has no item on the wall between child and parent screens."
+    },
+    "LE8.03": {
+      "relation": "partly",
+      "car1": ["NAV-06", "GFX-14"],
+      "note": "CAR1: a plain parent page with no Wraggies look. A new dashboard was built later and waits for the founder."
+    },
+    "LE8.04": {
+      "relation": "same",
+      "car1": ["NAV-06"],
+      "note": "CAR1 lists the family page with every child as built on the website."
+    },
+    "LE8.05": {
+      "relation": "closed",
+      "car1": ["NAV-07", "ASM-16"],
+      "note": "CAR1: only Grade 6 fractions had a report by level. A dashboard for every subject came later (switch)."
+    },
+    "LE8.06": {
+      "relation": "closed",
+      "car1": ["NAV-07", "ASM-16"],
+      "note": "CAR1: only Grade 6 fractions had a report by level. A dashboard for every subject came later (switch)."
+    },
+    "LE8.07": {
+      "relation": "gap",
+      "car1": ["NAV-07", "EDI-01", "EDI-05"],
+      "note": "Still true: causes are known for Grade 6 fractions only."
+    },
+    "LE8.08": {
+      "relation": "gap",
+      "car1": ["NAV-07", "EDI-29"],
+      "note": "Still true: teaching and its outcome are told for Grade 6 fractions only."
+    },
+    "LE8.09": {
+      "relation": "same",
+      "car1": ["EDI-02", "NAV-07"],
+      "note": "CAR1 records the same rule: 'not enough evidence' until there is enough."
+    },
+    "LE8.10": {
+      "relation": "closed",
+      "car1": ["ITM-07", "ASM-15"],
+      "note": "CAR1: parents did not see 'practised with help' apart. They do now (switch)."
+    },
+    "LE8.11": {
+      "relation": "partly",
+      "car1": ["NAV-07", "ASM-22"],
+      "note": "CAR1 covers the reports and how much evidence is needed. It has nothing on graphs or before and after."
+    },
+    "LE8.12": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, ASM, SEC, LEX. CAR1 has nothing on school marks."
+    },
+    "LE8.13": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, ASM, SEC, LEX. CAR1 has nothing on school marks."
+    },
+    "LE8.14": {
+      "relation": "closed",
+      "car1": ["NAV-06"],
+      "note": "CAR1: a few numbers for the week, and no monthly report anywhere. Both were built later (switch)."
+    },
+    "LE8.15": {
+      "relation": "closed",
+      "car1": ["NAV-06"],
+      "note": "CAR1: a few numbers for the week, and no monthly report anywhere. Both were built later (switch)."
+    },
+    "LE8.16": {
+      "relation": "same",
+      "car1": ["CAL-06", "ASM-12", "NAV-10"],
+      "note": "CAR1 lists it as built on the website and missing on the phone."
+    },
+    "LE8.17": {
+      "relation": "same",
+      "car1": ["NAV-09", "CAL-01", "CAL-04"],
+      "note": "CAR1 lists it as built on the website and missing on the phone."
+    },
+    "LE8.18": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, EXP, ASM. CAR1 has the helper as not built and nothing for parents about it."
+    },
+    "LE8.19": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, EXP, ASM. CAR1 has nothing on telling parents about games."
+    },
+    "LE8.20": {
+      "relation": "same",
+      "car1": ["CAL-06", "NAV-10"],
+      "note": "CAR1 lists 'Help tonight' as built on the website and missing on the phone."
+    },
+    "LE8.21": {
+      "relation": "partly",
+      "car1": ["EDI-22", "EDI-29"],
+      "note": "CAR1 found the heads-up missing before some requests. That is still so in the default Brain."
+    },
+    "LE8.22": {
+      "relation": "gap",
+      "car1": ["EDI-19", "EDI-20", "EDI-21", "EDI-22"],
+      "note": "The #51 blockers are still open in the default Brain. The register says so too."
+    },
+    "LE8.23": {
+      "relation": "same",
+      "car1": ["NAV-11"],
+      "note": "CAR1 lists the website's notifications as built, and none in the phone app."
+    },
+    "LE8.24": {
+      "relation": "same",
+      "car1": ["SEC-09", "SEC-10", "NAV-12", "NAV-14"],
+      "note": "Same subject. See the conflict about linked phones."
+    },
+    "LE8.25": {
+      "relation": "gap",
+      "car1": ["NAV-20", "LNG-09", "LNG-16"],
+      "note": "CAR1: parent pages in English only. Most are in Afrikaans now. Legal words and emails still are not."
+    },
+    "LE8.26": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: LNG, NAV. CAR1 has the child's language and the parent's pages, not a choice of the parent's own."
+    },
+    "LE8.27": {
+      "relation": "same",
+      "car1": ["NAV-17", "SEC-14"],
+      "note": "CAR1 lists sign-up as built on the website. No real email service is chosen, so a hosted site cannot send the confirming email."
+    },
+    "LE8.28": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, SEC. CAR1 has nothing on subscription or payment."
+    },
+    "LE8.29": {
+      "relation": "same",
+      "car1": ["SEC-03", "SEC-04", "SEC-05", "NAV-15", "NAV-16"],
+      "note": "CAR1 lists consent, download and delete as built on the website and missing on the phone."
+    },
+    "LE8.30": {
+      "relation": "same",
+      "car1": ["SEC-07"],
+      "note": "Same tests. CAR1 adds: no trusted independent security review is recorded. Still true."
+    },
+    "LE8.31": {
+      "relation": "partly",
+      "car1": ["EDI-29", "CUR-29"],
+      "note": "CAR1 covers the parent's words. It also warns that parents may read 'no banner' as 'a teacher checked this'. That still waits."
+    },
+    "LE8.32": {
+      "relation": "partly",
+      "car1": ["LEX-07"],
+      "note": "CAR1 only has measuring in general: approved direction, nothing built."
+    },
+    "LE8.33": {
+      "relation": "gap",
+      "car1": [
+        "NAV-06",
+        "NAV-07",
+        "NAV-08",
+        "NAV-09",
+        "NAV-10",
+        "NAV-12",
+        "NAV-13",
+        "NAV-14",
+        "NAV-15",
+        "NAV-16"
+      ],
+      "note": "CAR1 lists ten parent areas missing on the phone. Reading is now built for a made-up family. Real use is still missing."
+    },
+    "LE8.34": {
+      "relation": "same",
+      "car1": ["SEC-19", "SEC-18"],
+      "note": "CAR1 agrees: unsafe settings are refused in production."
+    },
+    "LE8.35": {
+      "relation": "partly",
+      "car1": ["NAV-06", "GFX-14"],
+      "note": "CAR1: a plain parent page with no Wraggies look. A new dashboard was built later and waits for the founder."
+    },
+    "LE8.36": {
+      "relation": "partly",
+      "car1": ["NAV-07", "ASM-22"],
+      "note": "CAR1 covers the reports and how much evidence is needed. It has nothing on graphs or before and after."
+    },
+    "LE8.37": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, ASM, EDI. CAR1 has nothing on choosing a subject or period."
+    },
+    "LE8.38": {
+      "relation": "partly",
+      "car1": ["ASM-16", "NAV-07"],
+      "note": "CAR1 covers the levels in words. It has nothing on showing them as groups."
+    },
+    "LE8.39": {
+      "relation": "partly",
+      "car1": ["NAV-07", "EDI-01"],
+      "note": "CAR1 covers the Grade 6 fractions report by skill. Records from the dashboard came later (switch)."
+    },
+    "LE8.40": {
+      "relation": "partly",
+      "car1": ["NAV-07", "ASM-22"],
+      "note": "CAR1 covers the reports and how much evidence is needed. It has nothing on graphs or before and after."
+    },
+    "LE8.41": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, GFX, EDI. CAR1 does not judge how much a parent page says or in what order."
+    },
+    "LE8.42": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, GFX, EDI. CAR1 does not judge how much a parent page says or in what order."
+    },
+    "LE8.43": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, GFX, EDI. CAR1 does not judge how much a parent page says or in what order."
+    },
+    "LE8.44": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, GFX, LEX. CAR1's audit issue (#46) is named, but no item covers parents reading graphs."
+    },
+    "LE9.01": {
+      "relation": "partly",
+      "car1": ["EDI-36", "SEC-23"],
+      "note": "CAR1 has the independent review of the Brain and the release papers. It has no single way of checking."
+    },
+    "LE9.02": {
+      "relation": "same",
+      "car1": ["EDI-36"],
+      "note": "CAR1's own links are candidate links, not a full comparison. This file adds the missing 179 rows."
+    },
+    "LE9.03": {
+      "relation": "partly",
+      "car1": ["SEC-23"],
+      "note": "CAR1 found release papers with old statuses. It has no item on one row for each requirement."
+    },
+    "LE9.04": {
+      "relation": "partly",
+      "car1": ["SEC-23"],
+      "note": "CAR1 found release papers with old statuses. It has no item on one row for each requirement."
+    },
+    "LE9.05": {
+      "relation": "gap",
+      "car1": ["ASM-29", "CUR-12", "CUR-13"],
+      "note": "Still true: no teacher review of rules, questions or answers is recorded."
+    },
+    "LE9.06": {
+      "relation": "gap",
+      "car1": ["EDI-04", "EDI-26", "EDI-36"],
+      "note": "Still true: independent evaluation of the diagnosis has not been recorded."
+    },
+    "LE9.07": {
+      "relation": "gap",
+      "car1": ["EDI-25", "EDI-26"],
+      "note": "Still true for the default Brain. The better choice exists behind a switch, for Grade 6 fractions."
+    },
+    "LE9.08": {
+      "relation": "gap",
+      "car1": ["ITM-24", "EDI-15", "CUR-10"],
+      "note": "CAR1: live lessons were never checked against the teaching rules, and all journeys are drafts."
+    },
+    "LE9.09": {
+      "relation": "partly",
+      "car1": ["ITM-24", "ASM-15"],
+      "note": "CAR1: live lessons have no 'you try' part. Taking part is recorded behind a switch, for Grade 6 fractions."
+    },
+    "LE9.10": {
+      "relation": "same",
+      "car1": ["ASM-15", "ASM-22", "EDI-14"],
+      "note": "Same subject. See the conflict about the default lesson steps."
+    },
+    "LE9.11": {
+      "relation": "gap",
+      "car1": ["ASM-20", "ASM-21"],
+      "note": "Still true: later checks work, and the transfer check is off."
+    },
+    "LE9.12": {
+      "relation": "partly",
+      "car1": ["EDI-35", "EDI-24"],
+      "note": "CAR1 covers simulated children. It has nothing on a range of learning needs."
+    },
+    "LE9.13": {
+      "relation": "partly",
+      "car1": ["EDI-26", "EDI-22"],
+      "note": "CAR1 records requests made too early in the default Brain. Those are fixed behind a switch only."
+    },
+    "LE9.14": {
+      "relation": "gap",
+      "car1": ["EDI-19", "EDI-20", "EDI-21", "EDI-22", "EDI-23"],
+      "note": "The five #51 blockers are still open in the default Brain. The register says so too."
+    },
+    "LE9.15": {
+      "relation": "same",
+      "car1": ["EDI-24", "ASM-27"],
+      "note": "Same subject. See the conflict about running by hand."
+    },
+    "LE9.16": {
+      "relation": "gap",
+      "car1": ["CUR-15", "CUR-16", "CUR-17", "EDI-15"],
+      "note": "CAR1 lists the gaps by grade and subject. They are still uneven."
+    },
+    "LE9.17": {
+      "relation": "partly",
+      "car1": ["EDI-15", "CUR-28"],
+      "note": "CAR1 covers journeys and test patterns. It has nothing on a method for each subject."
+    },
+    "LE9.18": {
+      "relation": "gap",
+      "car1": ["LNG-06", "LNG-10", "LNG-11"],
+      "note": "Still true: no first-language Afrikaans reader has checked the content."
+    },
+    "LE9.19": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, SEC, EDI, RSP. CAR1's audit issue (#46) is named, but no item covers a made-up family's whole journey."
+    },
+    "LE9.20": {
+      "relation": "gap",
+      "car1": ["RSP-06", "RSP-08", "MAS-16"],
+      "note": "Still true: no real device or screen-reader check by a person is recorded."
+    },
+    "LE9.21": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: NAV, GFX, RSP. CAR1 has nothing on parents trying the app."
+    },
+    "LE9.22": {
+      "relation": "partly",
+      "car1": ["NAV-07", "GFX-14"],
+      "note": "CAR1 covers the reports and the plain look. It has nothing on graphs."
+    },
+    "LE9.23": {
+      "relation": "partly",
+      "car1": ["EXP-17"],
+      "note": "CAR1 has the helper as not built, so it checked no answers."
+    },
+    "LE9.24": {
+      "relation": "same",
+      "car1": ["ASM-26"],
+      "note": "CAR1 says the same: play never counts, only the separate check does."
+    },
+    "LE9.25": {
+      "relation": "partly",
+      "car1": ["ASM-11", "ASM-12", "CUR-28"],
+      "note": "CAR1 covers the tests and patterns. It does not judge whether a mark may be trusted."
+    },
+    "LE9.26": {
+      "relation": "gap",
+      "car1": ["RSP-08", "RSP-11", "MAS-11"],
+      "note": "Still true: no real phone or tablet check is recorded."
+    },
+    "LE9.27": {
+      "relation": "same",
+      "car1": ["NAV-01", "EXP-05"],
+      "note": "Same subject. See the conflict about two home pages."
+    },
+    "LE9.28": {
+      "relation": "gap",
+      "car1": ["ITM-25", "RDG-20", "RDG-21", "LNG-14"],
+      "note": "Still true: no recordings exist, and the phone has no player."
+    },
+    "LE9.29": {
+      "relation": "gap",
+      "car1": ["SEC-07", "SEC-08", "SEC-24"],
+      "note": "The tests exist. Still true: no trusted independent security review, and nothing technical on record that keeps a real family off the preview."
+    },
+    "LE9.30": {
+      "relation": "same",
+      "car1": ["SEC-16", "SEC-03"],
+      "note": "CAR1 and the register agree: a lawyer has not checked it."
+    },
+    "LE9.31": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: EDI, SEC, ASM. CAR1 keeps 'built' and 'verified' apart but has no item on kinds of evidence."
+    },
+    "LE9.32": {
+      "relation": "partly",
+      "car1": ["LEX-07", "EDI-36"],
+      "note": "CAR1 only has measuring and the research programme in general. Nothing is built or approved for real children."
+    },
+    "LE9.33": {
+      "relation": "partly",
+      "car1": ["LEX-07", "EDI-36"],
+      "note": "CAR1 only has measuring and the research programme in general. Nothing is built or approved for real children."
+    },
+    "LE9.34": {
+      "relation": "partly",
+      "car1": ["LEX-07", "EDI-36"],
+      "note": "CAR1 only has measuring and the research programme in general. Nothing is built or approved for real children."
+    },
+    "LE9.35": {
+      "relation": "partly",
+      "car1": ["LEX-07", "EDI-36"],
+      "note": "CAR1 only has measuring and the research programme in general. Nothing is built or approved for real children."
+    },
+    "LE9.36": {
+      "relation": "partly",
+      "car1": ["SEC-23"],
+      "note": "CAR1 found old statuses in the release papers. It has no item on a commit and date for each row."
+    },
+    "LE9.37": {
+      "relation": "partly",
+      "car1": ["SEC-23"],
+      "note": "CAR1 found old statuses in the release papers. It has no item on a commit and date for each row."
+    },
+    "LE9.38": {
+      "relation": "partly",
+      "car1": ["SEC-18", "SEC-23"],
+      "note": "CAR1 lists what must be ready before a real family. It has no classes of failure."
+    },
+    "LE9.39": {
+      "relation": "none",
+      "car1": [],
+      "note": "Areas searched: SEC, EDI. CAR1 follows the same rule (it links issues) but has no item on it."
+    },
+    "LE9.40": {
+      "relation": "same",
+      "car1": ["SEC-18", "SEC-22"],
+      "note": "CAR1 agrees: production is approved for nothing."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# IPS4.3 revised — normal illustrated reading
+
+Founder decision, 14 December 2026: cancel the proposed illustration exposure database and permanent evidence restrictions. Approved illustrations are ordinary reading material; existing marking, help, XP, mastery and progress rules remain unchanged. No child exposure data is collected. Formal assessment policy is separate; the existing no-hints challenge presentation and written assessment flow are not changed.
+
+Ten final approved WebP files are bundled in mobile/assets/story-illustrations, copied byte-for-byte from the registered Git blobs (not the original ZIP). Exact title, full passage text, prompt and format match selects the banner; no title-only matching, no generic fallback. All 52 supported tap questions across ten stories use the existing Short story / Kortverhaal screen in normal practice. Five linked written questions remain in their existing separate flow; no written renderer added. Unknown/changed material falls back unchanged. The approved banner scrolls between title and text, 2:1, rounded corners, max 480 dp (280 compact), accessible text preserved; failed image disappears. No API call, network cost, new database or grading changes. No illustrations regenerated. Device acceptance and CI are required before claiming a verified preview.
+
+The previous IPS4.3a exposure policy is superseded; its historical audit is retained on the illustration branch. This is development only, not a release.

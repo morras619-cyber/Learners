@@ -1,0 +1,3 @@
+# Wraggies artwork integration
+
+The five created graphic assets are wired into the native dashboard and account controls. Upload the supplied `premiumGraphics.cjs` to `mobile/` on `learners-mobile-development`, replacing the empty registry. It contains five transparent mobile-sized PNG data URIs; all names, dimensions and hashes are covered by the tests. The existing native fallback remains functional until the entire bundle is available. No new package or backend change. To require uploaded art when testing, set `WRAGGIES_REQUIRE_GRAPHICS=1`. The calendar board and small wooden plaques remain existing surfaces until their artwork is approved. Do not approve visual quality until checked on a device. 

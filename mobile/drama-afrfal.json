@@ -1,0 +1,326 @@
+[
+  {
+    "passageId": "AFRFAL-G4-CORE-T4-TONEEL-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-toneel",
+    "language": "af",
+    "title": "Die towerhoed (toneel)",
+    "text": "KARAKTERS: Ben, Zinzi, Ma\n\n(Die sitkamer. Ben hou 'n ou swart hoed vas.)\n\nBEN: Zinzi, kyk! Ek het 'n towerhoed in die solder gekry!\nZINZI: (lag) 'n Towerhoed? Wys my.\nBEN: (sit die hoed op) Abrakadabra! Ek wens vir ... koek!\n(Ma kom in met 'n bord koek.)\nMA: Wie wil koek hê?\nZINZI: (verbaas) Dit werk!\nMA: (glimlag) Nee, dit is Ben se verjaardag. Veels geluk, my seun!",
+    "subtype": "stage",
+    "passageSha256": "52590ff28e076c358b059861b28ef2f5184caddd3a009ca0c9f12d242547723c",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q1",
+        "format": "choose_one",
+        "prompt": "Wat dink Ben het die hoed gedoen?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q2",
+        "format": "best_explanation",
+        "prompt": "Hoekom bring Ma eintlik koek?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q3",
+        "format": "choose_one",
+        "prompt": "Waar speel die toneel af?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q4",
+        "format": "choose_one",
+        "prompt": "Hoe word die name van die karakters in die toneelstuk geskryf?",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G4-CORE-T4-KOEKIES-AF",
+    "source": "data/questions/afrfal/grade4.json",
+    "key": "t4-koekies",
+    "language": "af",
+    "title": "Wie het die koekies geëet? (toneel)",
+    "text": "KARAKTERS: Sizwe, Ella, Oupa\n\n(Die kombuis. Op die tafel staan 'n leë koekieblik.)\n\nSIZWE: (kyk in die blik) Wie het al die koekies opgeëet?\nELLA: (skud haar kop) Nie ek nie! Ek was heeldag by die swembad.\nSIZWE: Daar is krummels op die vloer ... en hulle loop na die agterdeur.\n(Hulle volg die krummels. Buite lê die hond, Rakker, met 'n koekie in sy bek.)\nELLA: (lag) Daar is ons dief!\nOUPA: (kom in en glimlag) Gelukkig het ek nog 'n blik in die kas weggesit.",
+    "subtype": "stage",
+    "passageSha256": "4e67bb4f4a324a55fe4ad241036f9e1df45316eff4ecb50b36bf29d9a0efdd5f",
+    "questions": [
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q5",
+        "format": "choose_one",
+        "prompt": "Watter leidraad help die kinders om die 'dief' te vind?"
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q7",
+        "format": "true_false",
+        "prompt": "Ella het die koekies geëet."
+      },
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q8",
+        "format": "choose_one",
+        "prompt": "Hoe voel Ella toe sy die hond met die koekie sien?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G4-T4-02-02-Q6",
+        "format": "best_explanation",
+        "prompt": "Hoekom staan '(Die kombuis. Op die tafel staan 'n leë koekieblik.)' heel bo-aan?",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G5-CORE-T2-DRAMA-AF",
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t2-drama",
+    "language": "af",
+    "title": "Waar is Rakker? (toneel)",
+    "text": "KARAKTERS: Lwazi, Diya, mev. Venter\n\n(Die park. Lwazi sit op 'n bankie en huil.)\nDIYA: Lwazi, wat makeer?\nLWAZI: (vee sy trane af) Ek het die hek oopgelos. Nou is my hond, Rakker, weg!\nDIYA: Moenie bekommerd wees nie. Ons sal hom soek. Hoe lyk hy?\nLWAZI: Hy is klein en bruin, met een wit oor.\n(Hulle loop deur die park en roep.)\nDIYA EN LWAZI: Rakker! Rakker!\n(Mev. Venter kom aangestap met 'n klein bruin hond.)\nMEV. VENTER: Soek julle dalk hierdie rakker? Hy het my wors uit my mandjie gesteel!\nLWAZI: (spring op) Rakker! Jammer, Mevrou. Dankie, dankie!\nMEV. VENTER: (lag) Dis reg so. Maar maak volgende keer die hek toe, hoor?",
+    "subtype": "stage",
+    "passageSha256": "220a3bbbc39e4ac25fdb5067ceb31020aab413a4c687e8aec6a6a5a5af0f0330",
+    "questions": [
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom is Rakker weg?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q2",
+        "format": "choose_one",
+        "prompt": "Hoe voel Lwazi aan die begin van die toneel?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q4",
+        "format": "best_explanation",
+        "prompt": "Mev. Venter sê: 'Soek julle dalk hierdie rakker?' Hoekom is dit snaaks?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe voel Lwazi toe hy Rakker sien?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q6",
+        "format": "choose_one",
+        "prompt": "Wat doen Diya om Lwazi te help?"
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q7",
+        "format": "order",
+        "prompt": "Rangskik die gebeure in die volgorde van die toneel."
+      },
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q8",
+        "format": "true_false",
+        "prompt": "Mev. Venter is kwaad, omdat Rakker haar wors gesteel het."
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G5-T2-02-03-Q3",
+        "format": "true_false",
+        "prompt": "Die woorde tussen hakies sê wat die karakters doen en waar die toneel afspeel.",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-DRAMA-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-drama",
+    "language": "af",
+    "title": "Die antwoorde (toneel)",
+    "text": "KARAKTERS: Kabelo, Diya, mnr. Pretorius (onderwyser)\n\n(Die klaskamer, ná skool. Kabelo en Diya pak hul tasse.)\nDIYA: (fluister) Kabelo, kyk! Mnr. Pretorius het die wiskundetoets se antwoorde op sy lessenaar gelos.\nKABELO: (kyk om) Niemand is hier nie ... Ons kan gou kyk.\nDIYA: (huiwer) Ek weet nie. Dit voel nie reg nie.\nKABELO: Toe nou, Diya! Net een kykie.\n(Kabelo stap na die lessenaar. Hy steek sy hand uit, maar trek dit dan terug.)\nKABELO: (sag) Nee. Jy is reg. As ek kul, weet ek nie of ek die werk regtig verstaan nie.\n(Mnr. Pretorius kom in.)\nMNR. PRETORIUS: O, julle is nog hier! Sal julle my môre help om die toetse uit te deel?\nDIYA: (glimlag) Graag, Meneer.\n(Kabelo draai die papier op die lessenaar om en stap saam met Diya uit.)",
+    "subtype": "stage",
+    "passageSha256": "50751fc9a285606efd8c1a14bba876fab6e83a7f8a2b6bc1764cb833480f22e1",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q1",
+        "format": "choose_one",
+        "prompt": "Wat is die tema van die toneel?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Hoekom besluit Kabelo om nie na die antwoorde te kyk nie?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q4",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Diya se karakter die beste?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q5",
+        "format": "true_false",
+        "prompt": "Aan die einde van die toneel weet mnr. Pretorius dat Kabelo amper gekul het."
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q3",
+        "format": "choose_all",
+        "prompt": "Kies AL die kenmerke van 'n drama wat in die teks voorkom.",
+        "reason": "Existing pilot hold"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-W1",
+        "format": "written",
+        "prompt": "Hoekom besluit Kabelo om nie na die antwoorde te kyk nie? Wat wys dit oor hom?",
+        "reason": "Written or unsupported response"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G6-CORE-T1-BOEKDRAMA-AF",
+    "source": "data/questions/afrfal/grade6.json",
+    "key": "t1-boekdrama",
+    "language": "af",
+    "title": "Die vermiste boek (toneel)",
+    "text": "KARAKTERS: Leah (11), James (9, haar broer), Ouma Rosa\n\n(Die sitkamer. Saterdagoggend. Boeke lê oral op die vloer. Leah soek onder die bank.)\nLEAH: (benoud) Ek kan dit nêrens kry nie! Die biblioteekboek moet Maandag terug.\nJAMES: (sit op die mat en lees) Watter boek?\nLEAH: Die een met die rooi draak op die voorblad. Het jy dit gesien?\nJAMES: (kyk vinnig weg) Nee ... ek weet niks van 'n draak nie.\nOUMA ROSA: (kom in met 'n mandjie wasgoed) James, wat lê daar onder jou kussing?\n(James trek die boek stadig uit. Sy ore word rooi.)\nJAMES: Ek wou net die einde lees ... Dit is so 'n goeie storie!\nLEAH: (lag) Hoekom het jy nie net gevra nie? Ons kan dit vanaand saam klaar lees.\nOUMA ROSA: (glimlag) En Maandag neem julle twee dit saam terug biblioteek toe.",
+    "subtype": "stage",
+    "passageSha256": "d0ac2a9215ff968b00d1564b0e25568cde3d97a9c8ca134946063ca29ba45f8d",
+    "questions": [
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Watter woord beskryf Leah se stemming aan die begin van die toneel die beste?"
+      },
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q8",
+        "format": "order",
+        "prompt": "Som die toneel op: rangskik die gebeure in die regte volgorde."
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G6-T1-02-04-Q7",
+        "format": "choose_one",
+        "prompt": "Wat wys die verhoogaanwysing '(Sy ore word rooi.)' oor James?",
+        "reason": "Existing pilot hold"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T3-RADIO-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t3-radio",
+    "language": "af",
+    "title": "Radiodrama: Die stem in die nag",
+    "text": "KARAKTERS: Anele (13), Jamie (13), Verteller\n\nKLANKEFFEK: Wind wat huil. 'n Deur wat kraak.\nVERTELLER: Dit is middernag in die ou skoolkoshuis. Anele en Jamie kan nie slaap nie.\nANELE: (fluister) Jamie ... hoor jy dit?\nKLANKEFFEK: Voetstappe in die gang. Stadig. Een, twee, drie.\nJAMIE: (bang) Dit kom van die solder af!\nANELE: Almal sê daar is iets snaaks op die solder. Kom ons gaan kyk.\nJAMIE: Is jy mal? Ek bly in my bed!\nKLANKEFFEK: 'n Swaar slag. Iets wat val.\nVERTELLER: Anele neem die flitslig en sluip die trappe op. Jamie volg, met die kombers om sy skouers.\nANELE: (hard) Wie is daar?\nKLANKEFFEK: 'n Kat wat miaau.\nJAMIE: (lag van verligting) Dis net Kaptein, die koshuiskat!\nANELE: En kyk ... hy het die ou boks met trofeë omgestamp.\nVERTELLER: Die volgende oggend het die koshuisvader die boks oopgemaak. Daarin was foto's van die eerste leerders in 1952, wat almal vergeet het.",
+    "subtype": "radio",
+    "passageSha256": "19ead9af21d2f98a8fc1719da828373d9bbe74a46218b8e9bab62ad477844c45",
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q2",
+        "format": "choose_one",
+        "prompt": "Wat was die geluid op die solder werklik?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q4",
+        "format": "choose_one",
+        "prompt": "Watter atmosfeer skep die begin van die drama?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q5",
+        "format": "true_false",
+        "prompt": "Aan die einde ontdek die leerders iets van die skool se geskiedenis."
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q2",
+        "format": "choose_one",
+        "prompt": "Hersiening: Wat is die ruimte (plek) van 'Die stem in die nag'?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom het die radiodrama klankeffekte?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-W1",
+        "format": "written",
+        "prompt": "Watter klankeffek wys dat dit net die kat was, en hoe het Jamie gevoel?",
+        "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-W2",
+        "format": "written",
+        "prompt": "Vergelyk Anele en Jamie se karakters in die radiodrama.",
+        "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q3",
+        "format": "match",
+        "prompt": "Pas elke karakter by sy beskrywing.",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-01-Q6",
+        "format": "choose_one",
+        "prompt": "Wat wys die toneelaanwysing '(lag van verligting)' oor Ruan?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+      }
+    ]
+  },
+  {
+    "passageId": "AFRFAL-G7-CORE-T3-TONEEL-AF",
+    "source": "data/questions/afrfal/grade7.json",
+    "key": "t3-toneel",
+    "language": "af",
+    "title": "Toneel uit 'Die erfenis'",
+    "text": "KARAKTERS: Ouma Mavis, Kagiso (12), Lindi (14)\n\n(Ouma se sitkamer. Op die tafel lê 'n ou, gekraakte kalbas.)\nLINDI: Ouma, hoekom bewaar Ouma dié ou ding? Dit is mos stukkend.\nOUMA MAVIS: (tel dit versigtig op) Hierdie kalbas het my ouma se ouma gehad. Daarin het sy water van die rivier af gedra, elke dag, tien kilometer.\nKAGISO: Tien kilometer! Elke dag?\nOUMA MAVIS: Elke dag. Sodat haar kinders kon drink en skool toe gaan.\nLINDI: (stil) Ek kla as ek tien minute na die bus moet loop.\nOUMA MAVIS: (glimlag) Die kalbas is nie stukkend nie, my kind. Dit is vol: vol stories.\n(Kagiso neem die kalbas en hou dit soos 'n skat vas.)",
+    "subtype": "stage",
+    "passageSha256": "f25020b527fb2104f8ac32b837507aebd5a965e823011d1b0a986cb510e12891",
+    "questions": [
+      {
+        "id": "AFRFAL-G7-T3-02-03-Q1",
+        "format": "choose_one",
+        "prompt": "Hoekom bewaar Ouma Mavis die ou kalbas?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-03-Q2",
+        "format": "best_explanation",
+        "prompt": "'Die kalbas is nie stukkend nie. Dit is vol: vol stories.' Wat bedoel Ouma?"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-03-Q3",
+        "format": "choose_one",
+        "prompt": "Hoe verander Lindi se houding in die toneel?"
+      }
+    ],
+    "held": [
+      {
+        "id": "AFRFAL-G7-T3-02-03-Q4",
+        "format": "choose_one",
+        "prompt": "Wat sê die verhoogaanwysing aan die einde oor Kagiso?",
+        "reason": "Presentation-sensitive question: retain original delivery"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-03-W1",
+        "format": "written",
+        "prompt": "Hoekom sê Ouma Mavis die kalbas is “nie stukkend nie … Dit is vol: vol stories”?",
+        "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-03-W2",
+        "format": "written",
+        "prompt": "Wat is die woorde tussen hakies in die toneel, en hoekom is hulle daar?",
+        "reason": "Written or unsupported response"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-03-Q5",
+        "format": "choose_one",
+        "prompt": "Hoe ver moes die eerste eienaar van die kalbas elke dag met water loop?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+      },
+      {
+        "id": "AFRFAL-G7-T3-02-04-Q6",
+        "format": "choose_one",
+        "prompt": "Hersiening: Waar speel die toneel 'Die erfenis' af?",
+        "reason": "WUI3R: added on integration after the presentation review; existing renderer until reviewed"
+      }
+    ]
+  }
+]

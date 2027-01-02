@@ -1,0 +1,5 @@
+# RG3B.3 — approved newspaper image standard
+
+All newspaper illustrations: **546 × 656 pixels, portrait (273:328), WebP**, full image visible (contain), no baked-in text/caption/frame. This exact size matches the approved bottle-garden artwork. The native UI supplies the cream frame, existing source caption and responsive dimensions. For a 361-point article card, the approved geometry reserves a 135 × 162 point bitmap inside a 147-point-wide frame; screen points adapt to device size. No cropping/stretching. 
+
+[illustration-manifest.json](illustration-manifest.json) lists every exact passage ID, required filename, language and asset status. Upload future illustrations here using those names. After source/question review, register each static require in index.js under the passage's art key and update the manifest and asset-integrity test. The existing bottle-garden key is bottleGarden. Missing images render localized Coming soon/Binnekort in the same bitmap slot; existing captions remain readable. Do not generate or substitute random images. Board and other shared UI assets remain unchanged.

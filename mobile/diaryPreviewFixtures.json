@@ -1,0 +1,202 @@
+[
+  {
+    "source": "data/questions/afrfal/grade3.json",
+    "key": "g3t4-dagboek",
+    "id": "AFRFAL-G3-T4-03-01-Q11",
+    "language": "af",
+    "prompt": "Watter toets skryf Hannah?",
+    "options": [
+      {
+        "key": "a",
+        "text": "'n spellingtoets"
+      },
+      {
+        "key": "b",
+        "text": "'n wiskundetoets"
+      },
+      {
+        "key": "c",
+        "text": "'n leestoets"
+      }
+    ],
+    "hint": "Lees Maandag se eerste sin."
+  },
+  {
+    "source": "data/questions/enghl/grade3.json",
+    "key": "diary",
+    "id": "ENGHL-G3-T2-04-05-Q1",
+    "language": "en",
+    "prompt": "Which day was rainy?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Wednesday"
+      },
+      {
+        "key": "b",
+        "text": "Monday"
+      },
+      {
+        "key": "c",
+        "text": "Friday"
+      }
+    ],
+    "hint": "Find rainy in the diary."
+  },
+  {
+    "source": "data/questions/enghl/grade4.json",
+    "key": "t1-diary",
+    "id": "ENGHL-G4-T1-02-02-Q7",
+    "language": "en",
+    "prompt": "How did Sipho feel at the end of the day?",
+    "options": [
+      {
+        "key": "a",
+        "text": "embarrassed"
+      },
+      {
+        "key": "b",
+        "text": "nervous"
+      },
+      {
+        "key": "c",
+        "text": "angry with Kagiso"
+      },
+      {
+        "key": "d",
+        "text": "happy and proud"
+      }
+    ],
+    "hint": "Read the last paragraph. What could he not stop doing?"
+  },
+  {
+    "source": "data/questions/engfal/grade4.json",
+    "key": "t1-diary",
+    "id": "ENGFAL-G4-T1-02-02-Q7",
+    "language": "en",
+    "prompt": "How did Ayanda feel at break, before Sophie came?",
+    "options": [
+      {
+        "key": "a",
+        "text": "excited and happy"
+      },
+      {
+        "key": "b",
+        "text": "angry and cross"
+      },
+      {
+        "key": "c",
+        "text": "tired and sleepy"
+      },
+      {
+        "key": "d",
+        "text": "shy and lonely"
+      }
+    ],
+    "hint": "Read what Ayanda did at break."
+  },
+  {
+    "source": "data/questions/afrhl/grade5.json",
+    "key": "t1-dagboek",
+    "id": "AFRHL-G5-T1-02-02-Q6",
+    "language": "af",
+    "prompt": "Hoe het Kabelo gevoel toe Mia die helfte van haar broodjie vir hom gegee het?",
+    "options": [
+      {
+        "key": "a",
+        "text": "dankbaar"
+      },
+      {
+        "key": "b",
+        "text": "jaloers"
+      },
+      {
+        "key": "c",
+        "text": "kwaad"
+      },
+      {
+        "key": "d",
+        "text": "skaam oor die hond"
+      }
+    ],
+    "hint": "Lees wat Kabelo vir Mia gesê het."
+  },
+  {
+    "source": "data/questions/afrfal/grade5.json",
+    "key": "t1-dagboek",
+    "id": "AFRFAL-G5-T1-02-02-Q1",
+    "language": "af",
+    "prompt": "Wat het Jabu in pouse gedoen?",
+    "options": [
+      {
+        "key": "a",
+        "text": "Hy het sy koekie met Pieter gedeel"
+      },
+      {
+        "key": "b",
+        "text": "Hy het alleen gesit"
+      },
+      {
+        "key": "c",
+        "text": "Hy het sokker gespeel"
+      },
+      {
+        "key": "d",
+        "text": "Hy het saam met Pieter huis toe gegaan"
+      }
+    ],
+    "hint": "Lees die einde van Dinsdag se inskrywing."
+  },
+  {
+    "source": "data/questions/enghl/grade7.json",
+    "key": "t4-diary",
+    "id": "ENGHL-G7-T4-02-03-Q4",
+    "language": "en",
+    "prompt": "How does the language of the diary differ from the flyer?",
+    "options": [
+      {
+        "key": "a",
+        "text": "The diary is personal and shows feelings"
+      },
+      {
+        "key": "b",
+        "text": "The diary gives prices and phone numbers"
+      },
+      {
+        "key": "c",
+        "text": "The diary is more formal"
+      },
+      {
+        "key": "d",
+        "text": "The diary has no date"
+      }
+    ],
+    "hint": "Who is the diary written for?"
+  },
+  {
+    "source": "data/questions/engfal/grade7.json",
+    "key": "t4-diary-spelling",
+    "id": "ENGFAL-G7-T4-02-03-Q4",
+    "language": "en",
+    "prompt": "Which feature shows that this text is a diary entry?",
+    "options": [
+      {
+        "key": "a",
+        "text": "It has a subject line and an email address"
+      },
+      {
+        "key": "b",
+        "text": "It has a list of ingredients and steps"
+      },
+      {
+        "key": "c",
+        "text": "It begins with a date and 'Dear Diary'"
+      },
+      {
+        "key": "d",
+        "text": "It has a big heading, a place and a time to meet"
+      }
+    ],
+    "hint": "Look at how the text starts and who it is written to."
+  }
+]

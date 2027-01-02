@@ -1,0 +1,67 @@
+{
+  "method": "count of question templates per objective code, from data/curriculum/grade{6,7}_maths_question_templates.json",
+  "baseline": "2023/24 topic maps in repo (Maths 2026 ATP not used for Gr 6/7)",
+  "grades": {
+    "6": {
+      "question_templates_total": 102,
+      "objective_codes_in_topic_map": 100,
+      "watched_topics": {
+        "G6-T1-05": {
+          "label": "Whole numbers division (2027 Term 1 keeps Division; listed for hours/weeks check)",
+          "objectives": 6,
+          "templates": 6,
+          "objectives_with_zero_templates": []
+        },
+        "G6-T2-02": {
+          "label": "Number sentences (moved Term 2 -> Term 1 in 2027)",
+          "objectives": 3,
+          "templates": 6,
+          "objectives_with_zero_templates": []
+        },
+        "G6-T3-04": {
+          "label": "Symmetry / transformations (composite shapes and tessellations absent in 2027)",
+          "objectives": 5,
+          "templates": 3,
+          "objectives_with_zero_templates": ["G6-T3-04-03", "G6-T3-04-04"]
+        },
+        "G6-T4-02": {
+          "label": "Time (moved Term 4 -> Term 2 in 2027)",
+          "objectives": 6,
+          "templates": 5,
+          "objectives_with_zero_templates": ["G6-T4-02-02", "G6-T4-02-05"]
+        },
+        "G6-T4-05": {
+          "label": "Use all four basic operations (absent from 2027 Term 4 ATP)",
+          "objectives": 1,
+          "templates": 4,
+          "objectives_with_zero_templates": []
+        }
+      }
+    },
+    "7": {
+      "question_templates_total": 72,
+      "objective_codes_in_topic_map": 78,
+      "watched_topics": {
+        "G7-T2-05": {
+          "label": "Functions and relationships (2027 Term 2 adds Algebraic expressions before it)",
+          "objectives": 2,
+          "templates": 6,
+          "objectives_with_zero_templates": []
+        },
+        "G7-T4-03": {
+          "label": "Data handling (2027 Term 4 adds Probability; data content otherwise unchanged in heading)",
+          "objectives": 12,
+          "templates": 7,
+          "objectives_with_zero_templates": [
+            "G7-T4-03-01",
+            "G7-T4-03-02",
+            "G7-T4-03-03",
+            "G7-T4-03-04",
+            "G7-T4-03-06",
+            "G7-T4-03-12"
+          ]
+        }
+      }
+    }
+  }
+}

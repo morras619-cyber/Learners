@@ -1,0 +1,44 @@
+name: D4 targeted formatting
+on:
+  push:
+    branches: [learners-mobile-development]
+    paths: [".github/workflows/diary-d4-format.yml"]
+permissions:
+  contents: write
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: learners-mobile-development
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Format only reported files and validate
+        run: |
+          set -euo pipefail
+          files=(
+            docs/illustration/ips5/G4-01-approval-template.json
+            docs/illustration/ips5/G4-01-briefs.json
+            docs/illustration/ips5/G4-03-briefs.json
+            docs/mobile/integration/20-diary-content-audit.md
+            mobile/assets/reading/diary/README.md
+            mobile/DiaryReading.js
+            mobile/ReadingComprehension.js
+            mobile/tests/diaryAssets.test.cjs
+            mobile/tests/diaryPresentation.test.cjs
+            mobile/tests/readingAssets.test.cjs
+          )
+          npx prettier --write "${files[@]}"
+          npx prettier --check "${files[@]}"
+          git diff --check
+          git add -- "${files[@]}"
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "D4: format reported diary and illustration files"
+          git push origin HEAD:learners-mobile-development

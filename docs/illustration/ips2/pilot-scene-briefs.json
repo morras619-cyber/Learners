@@ -1,0 +1,1404 @@
+{
+  "version": "IPS2.3-v1",
+  "planVersion": "IPS1.10-v1",
+  "scope": "Proposed briefs only. Conditional does not authorize generation, display or reuse. All actual output must be reviewed against complete linked question set, including future exposures. Motifs are non-narrative title-supported details, not invented events. Founder approval in IPS2.4; deferred later-only concepts require separate timing policy.",
+  "records": [
+    {
+      "priority": 1,
+      "id": "[\"data/questions/afrfal/grade6.json\",\"t2-storie\",\"af\"]",
+      "title": "Die nuwe tekkies",
+      "textSha256": "952e2952b4c42502097b1dbc5c170f1a8dcdabeeb081895056046c1a5bf4d1c7",
+      "exactContentSha256": "b247e53e89b175d5fa77e4f7720d04336c74ecb4d099ee800340298c89c393de",
+      "sourceText": "Ayanda wou al maande lank nuwe tekkies hê: wit tekkies met 'n blou streep, net soos dié van die ander kinders in haar klas. Haar ou tekkies was geskeur, en die sool het geklap as sy loop.\n\n\"Ons het nie nou geld daarvoor nie, my kind,\" het haar ma gesê. \"Miskien in Desember.\"\n\nAyanda het besluit om self te spaar. Elke Saterdag het sy vir tannie Grace langsaan die wasgoed opgehang. Sy het R20 per keer gekry en die geld in 'n ou blikkie onder haar bed gebêre.\n\nNá drie maande het sy R240 gehad. Sy en haar ma het winkel toe gegaan. Die tekkies se prys was R220.\n\nBy die kasregister het Ayanda na haar ma gekyk. \"Ma, dit is my geld. Ek wil self betaal.\"\n\nDie kassier het geglimlag. \"Jy het hard gewerk vir hierdie tekkies, nè?\"\n\nAyanda het die nuwe tekkies dadelik aangetrek. Hulle was mooi, maar wat haar die trotsste gemaak het, was dat sy dit self verdien het.",
+      "linkedQuestionCount": 11,
+      "questions": [
+        {
+          "file": "data/questions/afrfal/grade6-written.json",
+          "id": "AFRFAL-G6-T2-02-02-W1",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "written",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoe het Ayanda geld vir die tekkies gespaar?",
+            "model": "Sy het elke Saterdag vir tannie Grace die wasgoed opgehang en R20 gekry. Sy het die geld in 'n blikkie onder haar bed gebêre.",
+            "points": [
+              "Sy het vir tannie Grace wasgoed opgehang (R20 per keer)",
+              "Sy het die geld gebêre / gespaar in 'n blikkie"
+            ]
+          },
+          "answer": null,
+          "marks": 2
+        },
+        {
+          "file": "data/questions/afrfal/grade6-written.json",
+          "id": "AFRFAL-G6-T2-02-02-W2",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "written",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Wat het Ayanda die trotsste gemaak? Hoekom?",
+            "model": "Dat sy die tekkies self verdien het, want sy het drie maande lank hard gewerk en self betaal.",
+            "points": [
+              "Dat sy die tekkies self verdien / betaal het",
+              "Sy het lank / hard daarvoor gewerk"
+            ]
+          },
+          "answer": null,
+          "marks": 2
+        },
+        {
+          "file": "data/questions/afrfal/grade6-written.json",
+          "id": "AFRFAL-G6-T2-02-02-W3",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "type_short",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoeveel geld het Ayanda oorgehad nadat sy die tekkies gekoop het?",
+            "model": "R20",
+            "points": ["R20"],
+            "accept": ["R20", "20", "R 20", "twintig rand", "r20.00", "R20,00", "20 rand"]
+          },
+          "answer": null,
+          "marks": 1
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q1",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoe het Ayanda die geld vir die tekkies gekry?",
+            "options": {
+              "a": "Sy het vir tannie Grace die wasgoed opgehang.",
+              "b": "Haar ma het dit vir haar gegee.",
+              "c": "Sy het dit op straat gekry.",
+              "d": "Sy het haar ou tekkies by die skool se mark verkoop."
+            },
+            "hint": "Lees die derde paragraaf.",
+            "why": "Ayanda het elke Saterdag vir tannie Grace die wasgoed opgehang en R20 gekry."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q2",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "best_explanation",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoekom wou Ayanda die tekkies self betaal?",
+            "options": {
+              "a": "Omdat sy trots was dat sy self daarvoor gewerk het.",
+              "b": "Omdat haar ma nie haar beursie by haar gehad het nie.",
+              "c": "Omdat die kassier gesê het sy moet."
+            },
+            "hint": "Lees die laaste paragraaf.",
+            "why": "Sy was trots dat sy self vir die tekkies gewerk het. Om self te betaal, wys dit."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q3",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Wat is die boodskap van die storie?",
+            "options": {
+              "a": "Harde werk en spaar maak 'n mens trots.",
+              "b": "Nuwe tekkies is die belangrikste ding in 'n kind se lewe.",
+              "c": "'n Mens moet altyd tot Desember wag.",
+              "d": "Wasgoed ophang is maklik."
+            },
+            "hint": "Wat het Ayanda geleer?",
+            "why": "Ayanda het hard gewerk en gespaar, en sy was trots dat sy self gekry het wat sy wou hê."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q4",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "order",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Som die storie op: rangskik die gebeure.",
+            "options": {
+              "a": "Ayanda spaar drie maande lank.",
+              "b": "Ayanda se ou tekkies is geskeur.",
+              "c": "Ayanda betaal self by die kasregister.",
+              "d": "Ayanda en haar ma gaan winkel toe."
+            },
+            "hint": "Wat gebeur eerste?",
+            "why": "Ayanda se tekkies is geskeur, sy spaar drie maande lank, sy gaan winkel toe en sy betaal self."
+          },
+          "answer": ["b", "a", "d", "c"],
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q5",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Wat beteken 'gebêre' in die sin: 'die geld in 'n ou blikkie onder haar bed gebêre'?",
+            "options": {
+              "a": "veilig weggesit",
+              "b": "uitgegee",
+              "c": "verloor",
+              "d": "getel"
+            },
+            "hint": "Hoekom sit 'n mens geld in 'n blikkie?",
+            "why": "Bêre beteken om iets veilig weg te sit."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q6",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoeveel geld het Ayanda oorgehad nadat sy die tekkies betaal het?",
+            "options": {
+              "a": "R20",
+              "b": "R240",
+              "c": "R220"
+            },
+            "hint": "Soek hoeveel sy gespaar het en wat die tekkies se prys was.",
+            "why": "Ayanda het R240 gespaar en die tekkies se prys was R220. R240 - R220 = R20 het oorgebly."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q7",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Wat beteken die woorde 'die sool het geklap as sy loop'?",
+            "options": {
+              "a": "Die onderkant van die tekkie was los en het geraas gemaak.",
+              "b": "Ayanda het met haar hande geklap elke keer as sy 'n tree gegee het.",
+              "c": "Die tekkies was te klein vir haar voete.",
+              "d": "Ayanda het baie vinnig geloop."
+            },
+            "hint": "Die sool is die deel van die skoen onder die voet. Wat gebeur met 'n geskeurde skoen?",
+            "why": "Haar tekkies was geskeur, en die sool (die onderkant) was los: dit het teen haar voet geklap as sy loop."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrfal/grade6.json",
+          "id": "AFRFAL-G6-T2-02-02-Q8",
+          "objective": "AFRFAL-G6-T2-02-02",
+          "format": "true_false",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Ayanda se ma het gesê hulle sal die tekkies dadelik gaan koop.",
+            "hint": "Lees wat Ayanda se ma in die tweede paragraaf sê.",
+            "why": "Onwaar: haar ma het gesê hulle het nie nou geld nie, 'Miskien in Desember.'"
+          },
+          "answer": "false",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "conditional-pre-answer-motif",
+        "concept": "A quietly lit, tightly cropped sneaker motif; not a shopping or earning scene.",
+        "characters": "None visible; Ayanda, mother, Grace and cashier excluded from this composition.",
+        "environment": "Neutral defocused backdrop, no identifiable room, shop or washing area.",
+        "composition": "Single partial sneaker upper, toe angled diagonally, texture in soft focus; leave side stripe, sole and condition indeterminate. No pair comparison or identifiable new/old state.",
+        "camera": "Close detail, slightly above object level; 2:1 crop.",
+        "lighting": "Soft warm daylight, subdued neutral palette; no answer-bearing white/blue combination.",
+        "exclude": "Washing, Grace, tin, bed, money, amounts, price tags, cashier, mother buying or refusing, torn or loose sole, exact shoe colours, triumphant expression, comparison, purchase or chronological events.",
+        "rationale": "Title already names sneakers; motif avoids assessed means of saving, vocabulary, arithmetic, sequence and pride. If the actual crop implies condition or purchase, defer."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 2,
+      "id": "[\"data/questions/enghl/grade1.json\",\"party\",\"en\"]",
+      "title": "The party",
+      "textSha256": "884403c4679ccac569630d15bc3c91d8270d9849bef199d5f39c4b62a9974704",
+      "exactContentSha256": "b58fa80f1a9c16a0d704f3e5e3ca979079835c967579de71c4fbbc71d82c33f9",
+      "sourceText": "Ayesha is six today. Her friends come to her party. They eat cake and play games. Ayesha says thank you.",
+      "linkedQuestionCount": 6,
+      "questions": [
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-03-Q1",
+          "objective": "ENGHL-G1-T3-03-03",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Who is six today?",
+            "options": {
+              "a": "Ayesha",
+              "b": "Thabo",
+              "c": "Mom"
+            },
+            "hint": "Read the first sentence.",
+            "why": "Ayesha is six today."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-03-Q2",
+          "objective": "ENGHL-G1-T3-03-03",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "What do they eat?",
+            "options": {
+              "a": "cake",
+              "b": "chips",
+              "c": "bread"
+            },
+            "hint": "Read the third sentence.",
+            "why": "They eat cake and play games."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-03-Q3",
+          "objective": "ENGHL-G1-T3-03-03",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "What is the story about?",
+            "options": {
+              "a": "a party",
+              "b": "a bike",
+              "c": "a dog"
+            },
+            "hint": "What happens in the story?",
+            "why": "The story is about Ayesha's party."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-05-Q1",
+          "objective": "ENGHL-G1-T3-03-05",
+          "format": "order",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Put the story in order.",
+            "options": {
+              "a": "Friends come.",
+              "b": "They eat cake.",
+              "c": "Ayesha says thank you."
+            },
+            "hint": "What happened first? Read the story again.",
+            "why": "The friends came, they ate cake, then Ayesha said thank you."
+          },
+          "answer": ["a", "b", "c"],
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-05-Q2",
+          "objective": "ENGHL-G1-T3-03-05",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Why do her friends come?",
+            "options": {
+              "a": "for her party",
+              "b": "for school",
+              "c": "to sleep"
+            },
+            "hint": "Read the second sentence.",
+            "why": "Her friends come to her party."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-05-Q3",
+          "objective": "ENGHL-G1-T3-03-05",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "How old is Ayesha?",
+            "options": {
+              "a": "six",
+              "b": "five",
+              "c": "seven"
+            },
+            "hint": "Read the first sentence.",
+            "why": "Ayesha is six today."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": "S02",
+      "sharingStatus": "blocked-pre-answer",
+      "brief": {
+        "decision": "defer-pre-answer",
+        "concept": "No distinctive pre-answer party scene established.",
+        "characters": "Ayesha is six in source; no character portrait or group in pre-answer art.",
+        "environment": "Party is source-supported but itself assessed.",
+        "composition": "No pre-answer banner. Potential later illustration: friends gathered at Ayesha's party, with cake and games, only after a separately approved non-assessment display policy.",
+        "camera": "Later-only medium-wide at child eye level; no montage.",
+        "lighting": "Later-only warm celebratory daylight.",
+        "exclude": "Party décor, cake, age numerals/candles, arrival, thanks, named-character cues, event order; no false alternative scene.",
+        "rationale": "Theme, reason for visit, food, age, protagonist and sequence are directly assessed. S02 blocked; generic art is not a substitute."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 3,
+      "id": "[\"data/questions/enghl/grade1.json\",\"bike\",\"en\"]",
+      "title": "The bike",
+      "textSha256": "c3b76ab2e0717af1fbf1fcba4a76681d73926107bbf662e19f3b5330750331be",
+      "exactContentSha256": "a804053922f007ee4da261b4f43e37f6a3bc399ef2dc7e8778f407f355402dd6",
+      "sourceText": "Thabo rides his bike fast down the hill. He falls off. Mom puts a plaster on his knee. Now Thabo rides slowly.",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-02-Q1",
+          "objective": "ENGHL-G1-T3-03-02",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Who rides a bike?",
+            "options": {
+              "a": "Thabo",
+              "b": "Mom",
+              "c": "Ayesha"
+            },
+            "hint": "Read the first sentence.",
+            "why": "Thabo rides his bike."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-04-Q1",
+          "objective": "ENGHL-G1-T3-03-04",
+          "format": "order",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Put the story in order.",
+            "options": {
+              "a": "Thabo rides fast.",
+              "b": "Thabo falls off.",
+              "c": "Mom helps Thabo."
+            },
+            "hint": "What happened first? Read the story again.",
+            "why": "Thabo rode fast, then he fell off, then Mom helped him."
+          },
+          "answer": ["a", "b", "c"],
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-04-Q2",
+          "objective": "ENGHL-G1-T3-03-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Why did Thabo fall off?",
+            "options": {
+              "a": "He rode too fast.",
+              "b": "He was asleep.",
+              "c": "He was eating."
+            },
+            "hint": "Read the first two sentences.",
+            "why": "Thabo rode fast down the hill, so he fell off."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade1.json",
+          "id": "ENGHL-G1-T3-03-04-Q3",
+          "objective": "ENGHL-G1-T3-03-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Where does Thabo ride?",
+            "options": {
+              "a": "down the hill",
+              "b": "in the sea",
+              "c": "in the house"
+            },
+            "hint": "Read the first sentence.",
+            "why": "Thabo rides his bike down the hill."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "conditional-pre-answer-motif",
+        "concept": "A close-up of a stationary bicycle wheel and partial frame as a title motif.",
+        "characters": "No rider or mother; Thabo remains out of frame.",
+        "environment": "Neutral blurred surface; do not establish hill, house or sea.",
+        "composition": "Wheel and frame detail occupy center-left; bicycle at rest, no motion trails, hill slope, damage, injury or bandage. Design colour unspecified, muted neutral.",
+        "camera": "Low close detail at wheel height; crop before handlebars/rider area.",
+        "lighting": "Soft daylight, gentle shadows, warm storybook texture.",
+        "exclude": "Thabo riding, speed, downhill route, fall, mother, plaster, knee injury, slow-riding conclusion, sequence.",
+        "rationale": "Bicycle is disclosed by title, not the assessed rider, location, cause or sequence. Actual image must not imply an event or slope."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 4,
+      "id": "[\"data/questions/afrhl/grade1.json\",\"kobus\",\"af\"]",
+      "title": "Kobus se hond",
+      "textSha256": "543d32b50e48181bc36cbe3af3cd0ba07de18137a549f010c59e14d107f1ff5d",
+      "exactContentSha256": "d9a7bc50029e552b621223bee26a5c418ace2458bc5f9f88ca1b9792b7f1fbb0",
+      "sourceText": "Kobus het 'n nuwe hond. Die hond is honger en dors. Kobus gee hom voedsel en water. Nou kwispel die hond.",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "file": "data/questions/afrhl/grade1.json",
+          "id": "AFRHL-G1-T3-04-05-Q1",
+          "objective": "AFRHL-G1-T3-04-05",
+          "format": "choose_one",
+          "term": 3,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoe voel die hond eerste?",
+            "options": {
+              "a": "Honger en dors",
+              "b": "Vol en bly",
+              "c": "Moeg en koud"
+            },
+            "hint": "Lees die tweede sin.",
+            "why": "Die hond is honger en dors."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade1.json",
+          "id": "AFRHL-G1-T3-04-05-Q2",
+          "objective": "AFRHL-G1-T3-04-05",
+          "format": "choose_one",
+          "term": 3,
+          "language": "af",
+          "payload": {
+            "prompt": "Wat wys die hond is bly?",
+            "options": {
+              "a": "Hy kwispel",
+              "b": "Hy huil",
+              "c": "Hy slaap"
+            },
+            "hint": "Lees die laaste sin.",
+            "why": "'n Hond kwispel as hy bly is."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade1.json",
+          "id": "AFRHL-G1-T3-04-05-Q3",
+          "objective": "AFRHL-G1-T3-04-05",
+          "format": "true_false",
+          "term": 3,
+          "language": "af",
+          "payload": {
+            "prompt": "Kobus sorg goed vir sy hond.",
+            "hint": "Wat gee Kobus vir die hond?",
+            "why": "Kobus gee die hond voedsel en water. Hy sorg goed vir hom."
+          },
+          "answer": "true",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade1.json",
+          "id": "AFRHL-G1-T3-04-06-Q1",
+          "objective": "AFRHL-G1-T3-04-06",
+          "format": "choose_all",
+          "term": 3,
+          "language": "af",
+          "payload": {
+            "prompt": "Wat het 'n troeteldier nodig?",
+            "options": {
+              "a": "Voedsel",
+              "b": "Water",
+              "c": "Speelgoedmotors"
+            },
+            "hint": "Wat het Kobus vir sy hond gegee?",
+            "why": "'n Troeteldier het voedsel en water nodig."
+          },
+          "answer": ["a", "b"],
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade1.json",
+          "id": "AFRHL-G1-T3-04-06-Q2",
+          "objective": "AFRHL-G1-T3-04-06",
+          "format": "choose_one",
+          "term": 3,
+          "language": "af",
+          "payload": {
+            "prompt": "Wat gee Kobus vir die hond?",
+            "options": {
+              "a": "Voedsel en water",
+              "b": "'n Bal",
+              "c": "'n Bed"
+            },
+            "hint": "Lees die derde sin.",
+            "why": "Kobus gee die hond voedsel en water."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "conditional-pre-answer-motif",
+        "concept": "Neutral portrait of an ordinary story dog, distinct from Learners mascots.",
+        "characters": "One dog, no Kobus in frame; breed, markings and size are unspecified design choices. Neutral closed mouth and relaxed posture; tail completely outside crop.",
+        "environment": "Soft indistinct neutral background; source does not specify a location.",
+        "composition": "Head and shoulders only, eye level, no tongue, tail, bowl, food, water, toys or bed. No expressive hunger, thirst, delight or distress.",
+        "camera": "Close portrait, 2:1 horizontal negative space.",
+        "lighting": "Soft neutral daylight, tactile natural fur, no mascot clothing or emblem.",
+        "exclude": "Food, water, bowl, feeding, tail wagging, hunger/thirst clues, sleeping/crying, explicit kindness or happy outcome.",
+        "rationale": "Dog identity is already in title; actual facial expression and background must not cue any assessed feeling or care behavior."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 5,
+      "id": "[\"data/questions/enghl/grade3.json\",\"surprise\",\"en\"]",
+      "title": "The surprise",
+      "textSha256": "0a38b91fadace157cb34a84f8e66c3edbb2bdba2bd5f17ebef0738784c9d8c68",
+      "exactContentSha256": "bbac1765174c1ea6ca81e9211482bfbc06b84ff224ea091aa058a61342686ce7",
+      "sourceText": "It was Nandi's birthday, but nobody said anything. Mom went to work. Dad went to the shop. Even Gran was quiet. Nandi felt sad all day.\n\nAfter school, she walked into the kitchen. \"Surprise!\" shouted everyone. There was a big chocolate cake and all her friends!\n\nGran gave her a hug. \"We wanted to surprise you,\" she said. Nandi laughed and cried at the same time.",
+      "linkedQuestionCount": 6,
+      "questions": [
+        {
+          "file": "data/questions/enghl/grade3.json",
+          "id": "ENGHL-G3-T1-03-06-Q3",
+          "objective": "ENGHL-G3-T1-03-06",
+          "format": "choose_one",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "Why was Gran so quiet?",
+            "options": {
+              "a": "She was keeping a secret.",
+              "b": "She was cross with Nandi.",
+              "c": "She did not like cake."
+            },
+            "hint": "Read what Gran says at the end.",
+            "why": "Gran said, \"We wanted to surprise you.\" She was keeping the party a secret."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade3.json",
+          "id": "ENGHL-G3-T1-03-12-Q4",
+          "objective": "ENGHL-G3-T1-03-12",
+          "format": "true_false",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "Nandi is the main character.",
+            "hint": "Who is the whole story about?",
+            "why": "True. The story is about Nandi's birthday surprise."
+          },
+          "answer": "true",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade3.json",
+          "id": "ENGHL-G3-T1-03-12-Q6",
+          "objective": "ENGHL-G3-T1-03-12",
+          "format": "choose_one",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "What is the main idea?",
+            "options": {
+              "a": "Mom goes to work",
+              "b": "a surprise party for Nandi",
+              "c": "Gran bakes some bread",
+              "d": "Nandi forgets her birthday"
+            },
+            "hint": "What happens at the end that explains the start?",
+            "why": "Everyone kept quiet to plan a surprise party for Nandi."
+          },
+          "answer": "b",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade3.json",
+          "id": "ENGHL-G3-T3-03-03-Q1",
+          "objective": "ENGHL-G3-T3-03-03",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Who is the main character?",
+            "options": {
+              "a": "Nandi",
+              "b": "Gran",
+              "c": "Dad"
+            },
+            "hint": "Who is the story about?",
+            "why": "The story is about Nandi's birthday."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade3.json",
+          "id": "ENGHL-G3-T3-03-03-Q2",
+          "objective": "ENGHL-G3-T3-03-03",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Why did nobody say anything?",
+            "options": {
+              "a": "They planned a surprise.",
+              "b": "They forgot her birthday.",
+              "c": "They were angry with her."
+            },
+            "hint": "Read what Gran says at the end.",
+            "why": "\"We wanted to surprise you.\""
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade3.json",
+          "id": "ENGHL-G3-T3-03-03-Q3",
+          "objective": "ENGHL-G3-T3-03-03",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Should they have told her?",
+            "options": {
+              "a": "No, then it was not a surprise.",
+              "b": "Yes, she would get no cake.",
+              "c": "No, she does not like cake."
+            },
+            "hint": "What would happen to the surprise if they told her?",
+            "why": "If they told her, it would not be a surprise."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "defer-pre-answer",
+        "concept": "Preserve the surprise rather than illustrate its setup or reveal.",
+        "characters": "Nandi, Gran, Mom, Dad and friends only in a separately approved later scene; no focal portrait that identifies protagonist.",
+        "environment": "Home/kitchen are source-supported; no pre-answer illustration of the party.",
+        "composition": "No pre-answer banner. Potential later image: the kitchen surprise moment, with family/friends and chocolate cake, not a sequential montage.",
+        "camera": "Later-only medium-wide at child eye level.",
+        "lighting": "Later-only warm indoor light, joyful but not exaggerated.",
+        "exclude": "Party, cake, decorations, secretive gestures, protagonist focus, Gran hiding secret, work/shop departure, sad-to-happy transition, birthday clues, any ending.",
+        "rationale": "Main character, secret, main idea and rationale for secrecy are assessed. A distinctive banner would likely signal the surprise or protagonist."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 6,
+      "id": "[\"data/questions/afrhl/grade3.json\",\"koek\",\"af\"]",
+      "title": "Die koek vir Oupa",
+      "textSha256": "292e463302b881cea790efc27b414af5fa522dac67ffd89e7692f34de1691f8e",
+      "exactContentSha256": "2cc61a6540d9c94d9cda39c7d085907ad82164ee0318cb4058d8be480e4aee86",
+      "sourceText": "Dit is Oupa Koos se verjaarsdag. Anja en haar ma bak vir hom 'n sjokoladekoek in die kombuis. Ma sit die koek in die oond. Toe lui die telefoon. Ma praat lank. Anja ruik iets. \"Ma, die koek brand!\" roep sy. Ma haal die koek gou uit. Die bokant is swart. Anja dink vinnig. Sy smeer dik sjokoladeversiersel oor die koek. Oupa eet twee stukke. \"Dit is die lekkerste koek wat ek nog geëet het!\" sê hy.",
+      "linkedQuestionCount": 8,
+      "questions": [
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q1",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "order",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Sit die gebeure in volgorde.",
+            "options": {
+              "a": "Ma sit die koek in die oond.",
+              "b": "Die telefoon lui.",
+              "c": "Anja ruik iets.",
+              "d": "Anja smeer versiersel oor die koek."
+            },
+            "hint": "Wat gebeur eerste?",
+            "why": "Die koek gaan in die oond, die telefoon lui, Anja ruik die brand, en dan smeer sy versiersel."
+          },
+          "answer": ["a", "b", "c", "d"],
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q2",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Waar speel die storie af?",
+            "options": {
+              "a": "In die kombuis",
+              "b": "By die skool",
+              "c": "In die park"
+            },
+            "hint": "Waar bak hulle die koek?",
+            "why": "Hulle bak die koek in die kombuis."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q3",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoekom het die koek gebrand?",
+            "options": {
+              "a": "Ma het lank op die telefoon gepraat",
+              "b": "Die oond was koud",
+              "c": "Oupa het dit gebak"
+            },
+            "hint": "Wat het gebeur terwyl die koek in die oond was?",
+            "why": "Ma het lank gepraat, so die koek was te lank in die oond."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q4",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoe lyk die koek toe?",
+            "options": {
+              "a": "Die bokant is swart",
+              "b": "Dit is pienk",
+              "c": "Dit is nat"
+            },
+            "hint": "Lees die sin ná Ma die koek uithaal.",
+            "why": "Die bokant is swart omdat dit gebrand het."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q5",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Vir wie bak hulle die koek?",
+            "options": {
+              "a": "Oupa Koos",
+              "b": "Ma",
+              "c": "Anja"
+            },
+            "hint": "Lees die eerste sin.",
+            "why": "Dit is Oupa Koos se verjaarsdag."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q6",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Hoekom smeer Anja versiersel?",
+            "options": {
+              "a": "Om die swart bokant toe te maak",
+              "b": "Omdat Oupa nie koek eet nie",
+              "c": "Om die oond skoon te maak"
+            },
+            "hint": "Wat was fout met die koek?",
+            "why": "Die dik versiersel maak die swart bokant toe."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q7",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "true_false",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Oupa hou van die koek.",
+            "hint": "Lees wat Oupa sê.",
+            "why": "Oupa eet twee stukke en sê dit is die lekkerste koek wat hy nog geëet het."
+          },
+          "answer": "true",
+          "marks": null
+        },
+        {
+          "file": "data/questions/afrhl/grade3.json",
+          "id": "AFRHL-G3-T2-03-03-Q8",
+          "objective": "AFRHL-G3-T2-03-03",
+          "format": "choose_one",
+          "term": 2,
+          "language": "af",
+          "payload": {
+            "prompt": "Wanneer speel die storie af?",
+            "options": {
+              "a": "Op Oupa se verjaarsdag",
+              "b": "Op Kersdag",
+              "c": "Op die eerste skooldag"
+            },
+            "hint": "Lees die eerste sin.",
+            "why": "Die storie speel af op Oupa Koos se verjaarsdag."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "defer-pre-answer",
+        "concept": "No pre-answer baking scene; protect setting, cause and resolution.",
+        "characters": "Anja, mother and Oupa Koos only in a separately approved later scene.",
+        "environment": "Kitchen is explicitly assessed; no pre-answer kitchen depiction.",
+        "composition": "No pre-answer banner. Potential later image: Oupa enjoying the finished chocolate cake, no invented details; approved display timing required.",
+        "camera": "Later-only medium scene, cake and family in balanced composition.",
+        "lighting": "Later-only warm kitchen light and natural materials.",
+        "exclude": "Kitchen, oven, phone, burnt black cake, icing hiding damage, birthday decor, Oupa recipient or enjoyment, sequence and causal cues.",
+        "rationale": "Eight questions assess nearly every distinctive scene feature; a generic cake could also misrepresent the assessed cake condition. Defer."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 7,
+      "id": "[\"data/questions/engfal/grade6.json\",\"t1-story\",\"en\"]",
+      "title": "The Phone",
+      "textSha256": "510ebd427da43385e508795062adf45a761fc144963e019ac323f375381efe49",
+      "exactContentSha256": "793c97fa4b7074a14c8f0836b4630296cd2f1a183ff3cd8518479a0a5f8289f9",
+      "sourceText": "Lwazi found a phone on the bench at the bus stop. It was a new, expensive phone.\n\n\"Finders keepers,\" said his friend Junior. \"Nobody will know.\"\n\nLwazi looked at the phone. The screen lit up: \"Mom calling.\"\n\nHe thought about his own mother, and how worried she would be if he lost something important.\n\nLwazi answered. \"Hello? I found this phone at the bus stop on Main Road.\"\n\nAn hour later, a girl and her mother came running to the bus stop. The girl hugged her phone. Her mother tried to give Lwazi R100, but he shook his head.\n\n\"I'm just glad you have it back,\" he said.",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "file": "data/questions/engfal/grade6-written.json",
+          "id": "ENGFAL-G6-T1-02-04-W1",
+          "objective": "ENGFAL-G6-T1-02-04",
+          "format": "written",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "Lwazi did not take the R100. What does this tell you about him?",
+            "model": "He is honest and kind: he helped because it was the right thing to do, not to get a reward.",
+            "points": ["Honest / kind / good", "He did not want a reward for doing the right thing"]
+          },
+          "answer": null,
+          "marks": 2
+        },
+        {
+          "file": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-04-Q1",
+          "objective": "ENGFAL-G6-T1-02-04",
+          "format": "choose_one",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "What is Lwazi's problem in the story?",
+            "options": {
+              "a": "He must decide whether to keep a phone he found",
+              "b": "He lost his own phone",
+              "c": "He missed the bus",
+              "d": "His mother is angry"
+            },
+            "hint": "What must Lwazi choose?",
+            "why": "Lwazi must decide whether to keep the phone or give it back."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-04-Q2",
+          "objective": "ENGFAL-G6-T1-02-04",
+          "format": "choose_one",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "Which word best describes Lwazi?",
+            "options": {
+              "a": "honest",
+              "b": "greedy",
+              "c": "lazy",
+              "d": "rude"
+            },
+            "hint": "What did he do with the phone and the money?",
+            "why": "He returned the phone and refused the money: he is honest."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade6.json",
+          "id": "ENGFAL-G6-T1-02-04-Q3",
+          "objective": "ENGFAL-G6-T1-02-04",
+          "format": "choose_one",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "Why did Lwazi think about his own mother?",
+            "options": {
+              "a": "He imagined how worried someone would be after losing something",
+              "b": "He wanted to phone her",
+              "c": "She had lost her phone",
+              "d": "She was at the bus stop"
+            },
+            "hint": "Read the fourth paragraph.",
+            "why": "Thinking of his mother helped him understand how the owner felt."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "conditional-pre-answer-scene",
+        "concept": "Neutral bus-stop establishing detail without the phone or a decision.",
+        "characters": "No identifiable Lwazi, Junior, girl or mothers; preferably no people.",
+        "environment": "Bench and subdued bus-stop structure on Main Road; no readable street sign, bus timetable or vehicle departure.",
+        "composition": "Wide view of an empty section of bench/shelter, no object resting on it, no bus arriving/leaving, no visible phone or owner. Do not imply the boys were absent from the story; this is environmental detail, not an event claim.",
+        "camera": "Medium-wide, eye level, quiet perspective.",
+        "lighting": "Natural balanced daylight, no dramatic moral symbolism.",
+        "exclude": "Phone on bench/in hand, screen or call text, missed bus cues, return, R100, refusal, mother, worried expression, honesty cues.",
+        "rationale": "Setting is not directly assessed, but missed bus is a distractor. Reject if actual composition suggests a missed bus or discovery; no inference of dilemma or ownership."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 8,
+      "id": "[\"data/questions/engfal/grade7.json\",\"t3-story\",\"en\"]",
+      "title": "The Old Bicycle",
+      "textSha256": "26a7970d71963fceb21464cd28edac2ed85442aed21cdbb1ff2931078cf0f6b2",
+      "exactContentSha256": "723e7cd25ce7c31e0732b972ae6f0bf0783b56a6ef4bb7ccc36bca92fc570332",
+      "sourceText": "Musa's father could not afford a new bicycle. Instead, he brought home an old, rusty one from the scrapyard.\n\nMusa was disappointed. His friends had shiny new bikes. \"I can't ride that,\" he said.\n\nHis father smiled. \"Let's fix it together.\"\n\nEvery Saturday for a month, they worked on the bicycle. They cleaned the rust, fixed the chain and painted it bright yellow.\n\nWhen it was finished, Musa rode it to school. His friends crowded around. \"Where did you buy it?\" they asked.\n\n\"We didn't buy it,\" Musa said proudly. \"My father and I built it.\"",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "file": "data/questions/engfal/grade7-written.json",
+          "id": "ENGFAL-G7-T3-02-04-W1",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "written",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "How did Musa feel about the old bicycle at first, and at the end?",
+            "model": "At first he was disappointed and did not want to ride it. At the end he was proud because he and his father built it together.",
+            "points": ["At first: disappointed / ashamed", "At the end: proud"]
+          },
+          "answer": null,
+          "marks": 2
+        },
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q1",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "How did Musa feel when he first saw the old bicycle?",
+            "options": {
+              "a": "disappointed",
+              "b": "excited",
+              "c": "proud",
+              "d": "scared"
+            },
+            "hint": "Read the second paragraph.",
+            "why": "The text says Musa was disappointed."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q2",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "How does Musa change during the story?",
+            "options": {
+              "a": "From disappointed to proud",
+              "b": "From happy to sad",
+              "c": "From proud to angry",
+              "d": "He does not change"
+            },
+            "hint": "Compare the beginning and the end.",
+            "why": "At first he is disappointed; at the end he speaks proudly."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q3",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "What is the theme of 'The Old Bicycle'?",
+            "options": {
+              "a": "Things we make with care can mean more than things we buy",
+              "b": "New bikes are always better",
+              "c": "Scrapyards are dangerous",
+              "d": "Yellow is the best colour"
+            },
+            "hint": "Why is Musa proud at the end?",
+            "why": "Building the bicycle with his father made it special."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "conditional-pre-answer-motif",
+        "concept": "Isolated old rusty bicycle detail from the opening object, no emotional or narrative outcome.",
+        "characters": "No Musa, father or friends.",
+        "environment": "Indistinct backdrop; no scrapyard or workshop identifiable.",
+        "composition": "Side close-up of weathered frame and wheel, restrained rust; no broken details invented, no tools, repaired chain, new paint or yellow final bike. No before/after contrast.",
+        "camera": "Three-quarter close detail, 2:1 framing.",
+        "lighting": "Natural soft side light; avoid bleak or triumphant symbolism.",
+        "exclude": "Disappointment, pride, father-child collaboration, repair tools, fresh yellow paint, shiny friends' bicycles, school outcome, scrapyard danger or comparative moral cues.",
+        "rationale": "Old bicycle is title/source information; assessed emotions, transformation and theme are not depicted. Written question included."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 9,
+      "id": "[\"data/questions/engfal/grade7.json\",\"t3-story-solo\",\"en\"]",
+      "title": "The Solo",
+      "textSha256": "d7951e7f95dcffdeef1eb989bae40bb71fc6f105234196370b1f88e0c74f9b43",
+      "exactContentSha256": "47a02c0fe86f40367847b80fc289cb8d0fad2a6e53dd6b057197b839e88cfcde",
+      "sourceText": "Mila had the best voice in the school choir, but she was terrified of singing alone.\n\nWhen Mr Fortuin chose her for the solo at the spring concert, her hands went cold. \"Please choose someone else,\" she begged. But Mr Fortuin only said, \"I believe in you.\"\n\nFor two weeks, Mila practised in the empty classroom at break. Her friend Pieter sat in the back row and clapped after every song, even when her voice shook.\n\nOn the night of the concert, the hall was full. Mila walked to the front. Her knees were like jelly. Then she saw Pieter in the second row, giving her a thumbs-up.\n\nShe closed her eyes and began to sing. Her voice was soft at first, then clear and strong.\n\nWhen the song ended, the hall was silent for a moment. Then everyone stood up and cheered.",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q4",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "What kind of conflict does Mila face?",
+            "options": {
+              "a": "a struggle inside herself with her fear",
+              "b": "a fight with her friend Pieter",
+              "c": "an argument with the whole choir",
+              "d": "a problem with the weather on the concert night"
+            },
+            "hint": "Who or what stands in Mila's way? Is it another person, or something in her own mind?",
+            "why": "Nobody is against Mila. Her problem is her own fear of singing alone."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q5",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "'Her knees were like jelly.' What does this simile tell us?",
+            "options": {
+              "a": "She had eaten too much jelly before the concert",
+              "b": "She felt shaky and nervous",
+              "c": "She was ready to run very fast",
+              "d": "Her legs had been hurt at practice"
+            },
+            "hint": "How does jelly move when you shake the plate?",
+            "why": "Jelly wobbles. Her knees felt wobbly because she was so nervous."
+          },
+          "answer": "b",
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q6",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "choose_one",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "What is Pieter's role in the story?",
+            "options": {
+              "a": "He sings the solo instead of Mila",
+              "b": "He teaches Mila the words of the song",
+              "c": "He supports and encourages Mila",
+              "d": "He asks Mr Fortuin to choose somebody else"
+            },
+            "hint": "Look at what Pieter does at practice and at the concert.",
+            "why": "Pieter claps after every practice song and gives Mila a thumbs-up at the concert. He supports her."
+          },
+          "answer": "c",
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q7",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "order",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "Put these events of the plot in order.",
+            "options": {
+              "a": "Mila practises in the empty classroom",
+              "b": "Mr Fortuin chooses Mila for the solo",
+              "c": "The audience stands up and cheers",
+              "d": "Mila sees Pieter's thumbs-up"
+            },
+            "hint": "Beginning, middle, climax, end.",
+            "why": "She is chosen, she practises, she sees Pieter at the concert and sings, and then the audience cheers."
+          },
+          "answer": ["b", "a", "d", "c"],
+          "marks": null
+        },
+        {
+          "file": "data/questions/engfal/grade7.json",
+          "id": "ENGFAL-G7-T3-02-04-Q8",
+          "objective": "ENGFAL-G7-T3-02-04",
+          "format": "true_false",
+          "term": 3,
+          "language": "en",
+          "payload": {
+            "prompt": "True or false: 'The Solo' is told by a first-person narrator.",
+            "hint": "Look at the words the narrator uses for Mila outside the speech marks.",
+            "why": "False. The narrator calls Mila 'she' and 'her', so it is a third-person narrator."
+          },
+          "answer": "false",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "conditional-pre-answer-scene",
+        "concept": "Neutral performance-hall architectural detail, not an event.",
+        "characters": "No Mila, Pieter, teacher, choir or audience visible.",
+        "environment": "Performance hall from source; no identifiable classroom; no seat-row clues.",
+        "composition": "Close detail of stage edge and neutral side wall/curtain material, no podium, microphone or invented instrument required; no spotlight on a soloist, audience, cheering, thumbs-up or empty classroom.",
+        "camera": "Medium close architectural framing; no first-person POV cues.",
+        "lighting": "Even ambient indoor light, avoid dramatic fear/triumph mood.",
+        "exclude": "Fear, shaking knees, jelly literalisation, internal conflict, Pieter support, selection, rehearsal, applause, sequence and narration cues.",
+        "rationale": "Hall is not assessed; no actual event or character behavior depicted. Avoid implying a specific stage arrangement beyond neutral architectural design."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    },
+    {
+      "priority": 10,
+      "id": "[\"data/questions/enghl/grade5.json\",\"t1-story\",\"en\"]",
+      "title": "Two Seeds",
+      "textSha256": "a9ff7a33e1c7979e08ec54666ebe6dfb655a1a41c9d2df8ef0d581d5a13a44fa",
+      "exactContentSha256": "c8d655d3891bc6059b3a3774915263554784d5c4c651fde151d91c5f408379ff",
+      "sourceText": "Mrs Khoza gave each learner a bean seed and a paper cup of soil. \"Look after it for three weeks,\" she said.\n\nBongani watered his seed every morning and put the cup on the sunny windowsill. Lindo forgot about his cup in a dark cupboard.\n\nAfter a week, Bongani's seed had a small green shoot. Lindo's soil was dry and bare.\n\nLindo felt embarrassed. That afternoon, he asked Bongani what he had done. Bongani showed him: a little water each day, and plenty of light.\n\nLindo moved his cup to the windowsill. Two weeks later, a pale shoot pushed through his soil. It was smaller than Bongani's, but it was growing.",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "file": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-03-Q1",
+          "objective": "ENGHL-G5-T1-02-03",
+          "format": "choose_one",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "What is the setting of the story?",
+            "options": {
+              "a": "a classroom",
+              "b": "a farm",
+              "c": "a forest",
+              "d": "a shop"
+            },
+            "hint": "Where does Mrs Khoza give out seeds?",
+            "why": "The teacher, learners and windowsill show the story happens in a classroom."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-03-Q2",
+          "objective": "ENGHL-G5-T1-02-03",
+          "format": "order",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "Put the events of the plot in order.",
+            "options": {
+              "a": "Lindo's seed starts to grow",
+              "b": "Mrs Khoza hands out seeds",
+              "c": "Lindo's soil stays dry and bare",
+              "d": "Bongani shows Lindo what he did"
+            },
+            "hint": "Beginning, problem, help, ending.",
+            "why": "The plot: the seeds are handed out, Lindo's seed does not grow, Bongani helps, and Lindo's seed grows."
+          },
+          "answer": ["b", "c", "d", "a"],
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-03-Q3",
+          "objective": "ENGHL-G5-T1-02-03",
+          "format": "best_explanation",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "What is the central idea of the story?",
+            "options": {
+              "a": "It is never too late to learn and try again",
+              "b": "Bean seeds grow in one day",
+              "c": "Cupboards are always dark"
+            },
+            "hint": "What did Lindo do after his seed did not grow?",
+            "why": "Lindo asked for help, changed what he did, and his seed grew: you can learn and try again."
+          },
+          "answer": "a",
+          "marks": null
+        },
+        {
+          "file": "data/questions/enghl/grade5.json",
+          "id": "ENGHL-G5-T1-02-03-Q8",
+          "objective": "ENGHL-G5-T1-02-03",
+          "format": "choose_one",
+          "term": 1,
+          "language": "en",
+          "payload": {
+            "prompt": "In 'Two Seeds', Bongani's seed had 'a small green shoot'. What does 'shoot' mean here?",
+            "options": {
+              "a": "a new stem growing from a seed",
+              "b": "a hard kick at the goal",
+              "c": "a quick photo of something",
+              "d": "a root growing deep down under the soil"
+            },
+            "hint": "The word has more than one meaning. Which meaning fits a growing bean seed?",
+            "why": "The story is about seeds growing. A green shoot is the new stem that pushes up out of the soil."
+          },
+          "answer": "a",
+          "marks": null
+        }
+      ],
+      "sharingGroup": null,
+      "sharingStatus": null,
+      "brief": {
+        "decision": "conditional-pre-answer-motif",
+        "concept": "Two dry bean seeds as a non-narrative title motif, no growth or setting.",
+        "characters": "No Mrs Khoza, Bongani, Lindo or learners.",
+        "environment": "Neutral seamless material, no classroom/farm/forest/shop cues.",
+        "composition": "Two ungerminated bean seeds in close detail, no soil, cup, water, light comparison, roots or shoots. Their grouping is a title motif, not a claim they were placed together.",
+        "camera": "Macro-level detail slightly above the seeds; balanced negative space.",
+        "lighting": "Soft diffuse light, no directional sunlight implying the solution.",
+        "exclude": "Classroom, teacher, cup distribution, dry/bare soil, cupboard, windowsill, watering, shoots/roots, plant growth stages, help or retry moral.",
+        "rationale": "Title and source name seeds; actual art must not distinguish outcomes, illustrate the meaning of shoot or suggest growth procedure."
+      },
+      "briefStatus": "founder-review-pending",
+      "assetId": null,
+      "approvedQuestionIds": [],
+      "preAnswerArtApproved": false
+    }
+  ]
+}

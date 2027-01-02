@@ -1,0 +1,138 @@
+[
+  {
+    "id": "S01",
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"bal\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"red-ball\",\"en\"]"
+    ],
+    "textSha256": [
+      "8cf28e10e5bdf6499d77ec11de48ed39632ead71347f769cc2c6d73a2371d54e",
+      "18214ac33726ff947dba35ed409e9152703455bfbdbdc00c1436fcbb923cac5e"
+    ],
+    "status": "blocked-pre-answer",
+    "reason": "Close translation; same Sipho, red ball, tree and father retrieval.",
+    "constraint": "No distinctive safe scene established: object, colour, tree location, rescuer and event order are assessed. Neutral decoration or post-answer art only, if a later presentation policy allows it.",
+    "linkedQuestionCount": 9,
+    "questionReview": "source question payloads (options, answers and written rubrics where applicable) reviewed; exact artwork not approved",
+    "approvedQuestionIds": []
+  },
+  {
+    "id": "S02",
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"partytjie\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"party\",\"en\"]"
+    ],
+    "textSha256": [
+      "8ab86b8a2175c84b65e82e2c2e7c95c07e341768ceeda7fcad533fd5444e6794",
+      "884403c4679ccac569630d15bc3c91d8270d9849bef199d5f39c4b62a9974704"
+    ],
+    "status": "blocked-pre-answer",
+    "reason": "Close translation; Ayesha turns six, friends visit, eat cake and play.",
+    "constraint": "Birthday theme, age, cake, friends' arrival, emotions and sequence are assessed; a literal party banner gives answers. No pre-answer shared scene established.",
+    "linkedQuestionCount": 10,
+    "questionReview": "source question payloads (options, answers and written rubrics where applicable) reviewed; exact artwork not approved",
+    "approvedQuestionIds": []
+  },
+  {
+    "id": "S03",
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"kos\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"lunch\",\"en\"]"
+    ],
+    "textSha256": [
+      "f3d2470d84169275297caf68cb27ed17eee2a1dd26d527c4ee3248acf445db4f",
+      "ee0d22dfd3bb3483478e9b21c3044debcde7047c62d6c052e847da976131023b"
+    ],
+    "status": "blocked-pre-answer",
+    "reason": "Same Naledi, Musa, dog and lunch incident; bread versus unspecified lunch, whole apple versus half.",
+    "constraint": "Dog, food, step, helper, gift and emotions are assessed. Do not combine variants or show answer-bearing actions.",
+    "linkedQuestionCount": 12,
+    "questionReview": "source question payloads (options, answers and written rubrics where applicable) reviewed; exact artwork not approved",
+    "approvedQuestionIds": []
+  },
+  {
+    "id": "S04",
+    "members": [
+      "[\"data/questions/enghl/grade6.json\",\"t3-fable\",\"en\"]",
+      "[\"data/questions/enghl/grade7.json\",\"t3-folk\",\"en\"]"
+    ],
+    "textSha256": [
+      "81acad7951d9445dcbf048c0bb1cdfd9ecde28c15aeb10f46c6d23c981076375",
+      "009e194852bfe315b6a907271190f2443d5454f3a8c9b09ccbe37a135fed4d51"
+    ],
+    "status": "conditional-shared-scene-not-approved",
+    "reason": "Same sky-feast plot, borrowed feathers, trick name and cracked shell; grade 7 specifies parrot.",
+    "constraint": "Possible restrained composition of sky and distant birds before the feast, without showing feather transfer, anthropomorphic talking/action, greed, name, feast result, fall, cracked shell or landing objects. Genre questions constrain even this scene. Actual artwork requires review.",
+    "linkedQuestionCount": 11,
+    "questionReview": "source question payloads (options, answers and written rubrics where applicable) reviewed; exact artwork not approved",
+    "approvedQuestionIds": []
+  },
+  {
+    "id": "S05",
+    "members": [
+      "[\"data/questions/afrfal/grade4.json\",\"t3-uil\",\"af\"]",
+      "[\"data/questions/afrhl/grade5.json\",\"t3-uil\",\"af\"]"
+    ],
+    "textSha256": [
+      "bd0d4d625a01aff7f9efcfbd8a170450040f1e0d653e4dd5e561a12a46bb7f2b",
+      "360bc61025477b76eb97a369294fc62d96543ef08df81b41b3ddf75eb287fb58"
+    ],
+    "status": "conditional-shared-scene-not-approved",
+    "reason": "Same loud owl and Sun's intervention; Grade 4 emphasizes pride, Grade 5 loudness and later echo.",
+    "constraint": "Possible close-up of owl on an indistinct branch, neutral posture and ambiguous time, without full forest setting, other birds' complaints, Sun's intervention, singing or night outcome. Do not depict the assessed setting or cause. No cross-variant invented event.",
+    "linkedQuestionCount": 9,
+    "questionReview": "source question payloads (options, answers and written rubrics where applicable) reviewed; exact artwork not approved",
+    "approvedQuestionIds": []
+  },
+  {
+    "id": "S06",
+    "members": [
+      "[\"data/questions/enghl/grade5.json\",\"t3-sunbird\",\"en\"]",
+      "[\"data/questions/afrfal/grade6.json\",\"t3-suikerbekkie\",\"af\"]"
+    ],
+    "textSha256": [
+      "bcf9cb59cb2c2f623c4a007bee237a5739a0f2ca401746aeb59dbe70571ce493",
+      "838b39a4bd6fbf472d10fa5899b563b8d1ee655b7f608c66362a63ab88bf1ac7"
+    ],
+    "status": "conditional-shared-scene-not-approved",
+    "reason": "Shared drought/dew/colour origin story; Hornbill only in English; flower colours differ (daisy gold versus vygie purple).",
+    "constraint": "Possible distant bird silhouette with neutral vegetation; no brown-to-colour transition, drooping flowers, dew delivery, species-specific reward flowers or inferred moral. If insufficiently story-specific, use separate or deferred art.",
+    "linkedQuestionCount": 7,
+    "questionReview": "source question payloads (options, answers and written rubrics where applicable) reviewed; exact artwork not approved",
+    "approvedQuestionIds": []
+  },
+  {
+    "id": "S07",
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"kat-boom\",\"af\"]",
+      "[\"data/questions/afrhl/grade2.json\",\"kiki\",\"af\"]"
+    ],
+    "textSha256": [
+      "cca006b1ff65dc1d19aba81aaefb73cb9ce9abd8aafe1bf103866cdee7bc0f08",
+      "3cf2ddbfcbb464a034e2ee0a2fe6d67f003310f1996080a69c560c05cb9256c5"
+    ],
+    "status": "blocked-pre-answer",
+    "reason": "Same cat rescue, father and ladder; Grade 2 adds named cat Kiki, Sipho and milk.",
+    "constraint": "Cat in tree, ladder, father, fear, ending and sequence are assessed. No distinctive safe pre-answer shared image established.",
+    "linkedQuestionCount": 7,
+    "questionReview": "source question payloads (options, answers and written rubrics where applicable) reviewed; exact artwork not approved",
+    "approvedQuestionIds": []
+  },
+  {
+    "id": "S08",
+    "members": [
+      "[\"data/questions/afrhl/grade1.json\",\"max\",\"af\"]",
+      "[\"data/questions/enghl/grade1.json\",\"max\",\"en\"]"
+    ],
+    "textSha256": [
+      "7cb0bf8a42b871ee2bd467da66c852ceb81499f44e79a26e4cf27765c1039d70",
+      "00207b57bdae1292b55f2dcd228a7a441638b0c3dd4b91f66b930c39abfda475"
+    ],
+    "status": "out-of-scope",
+    "reason": "Close descriptive translations about Lerato's cat Max.",
+    "constraint": "Both deferred by IPS1.8. Not included in banner workload; no sharing approval.",
+    "linkedQuestionCount": 10,
+    "questionReview": "prompt-review-only; excluded",
+    "approvedQuestionIds": []
+  }
+]

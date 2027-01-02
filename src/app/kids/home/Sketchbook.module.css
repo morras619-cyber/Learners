@@ -1,0 +1,625 @@
+/*
+ * The child's home in the Soft Mint look (founder's approved picture, 2 January 2027): the greeting
+ * on the mint with the child's own buddy waving over one white card, then the six pinned notes.
+ * Paper, notes and colours come from src/components/sketch/sketch.module.css. Mobile first. Every
+ * tap target is at least 48px. No outside fonts or pictures.
+ */
+.page {
+  --curves: 310px;
+  --side: 20px;
+  --hello: clamp(31px, 9.2vw, 44px);
+  --beside: 200px;
+  width: 100%;
+  min-height: 100dvh;
+  /* A tilted note's corner must never make the page scroll sideways. */
+  overflow-x: clip;
+  padding: 0 max(var(--side), env(safe-area-inset-right)) 24px
+    max(var(--side), env(safe-area-inset-left));
+  text-align: left;
+}
+
+.page > * {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.top {
+  display: flex;
+  /* Big text on a small phone: the Log out button goes to its own line, never off the screen. */
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+  min-height: 68px;
+}
+
+.logo {
+  width: 98px;
+  height: auto;
+}
+
+.warning {
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink-soft);
+}
+
+.account {
+  margin-left: auto;
+}
+
+.account button {
+  min-height: 48px;
+  min-width: 48px;
+  padding: 8px 0 8px 12px;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: right;
+  color: var(--text);
+}
+
+.hello {
+  display: flex;
+  min-height: 132px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* A long name breaks instead of pushing the page wider than the screen. */
+.hello > :first-child {
+  min-width: 0;
+  flex: 1;
+  align-self: center;
+  padding: 10px 0 22px 8px;
+}
+
+.hello h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  /* A long name gets smaller letters, so it stays in one piece beside the buddy. */
+  font-size: clamp(15px, (100vw - var(--beside)) / (var(--letters, 1) * 0.57), var(--hello));
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.hello p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* "Grade 2" stays on one line. */
+.hello p span {
+  white-space: nowrap;
+}
+
+/* The picture is cut straight at the bottom: it stands just behind the card's edge. */
+.buddy {
+  flex: none;
+  margin: 0 5px -2px 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.buddy img {
+  display: block;
+  width: auto;
+  height: 139px;
+}
+
+/* The invitation: one white card with a gold edge and a strip of tape. */
+.invite {
+  position: relative;
+  border-left: 5px solid var(--gold);
+  border-radius: 3px 3px 15px 3px;
+  background: #fff;
+  padding: 18px 18px 18px 23px;
+  box-shadow: var(--card-shadow);
+}
+
+.invite::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 22px;
+  width: 64px;
+  height: 15px;
+  transform: rotate(-3deg);
+  background: var(--tape);
+}
+
+.kicker {
+  margin: 0 0 2px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* The subject's name goes below its picture, and then breaks, before it is ever cut off (big text). */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 5.9vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0 0;
+}
+
+.choices form {
+  display: flex;
+  flex: 1 1 116px;
+}
+
+.choices a,
+.choices button {
+  display: inline-flex;
+  flex: 1 1 116px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 50px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.choices button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.go {
+  background: var(--ink);
+  color: #fff;
+}
+
+.choices .other {
+  border-color: var(--edge);
+  background: #fff;
+  color: var(--ink);
+}
+
+/* "Pinned to my page", with a fine line running to the edge. */
+.pinned {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  margin-bottom: 11px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.pinned::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+/* The notes stand on the same edges as the card above them. */
+.page > .notes {
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
+.foot {
+  margin-top: 19px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The page opens: the card is laid down, then the notes are pinned on one by one. */
+  .invite {
+    animation: lay-down 420ms ease-out backwards;
+  }
+
+  /* The buddy waits quietly, and bounces when tapped, its feet behind the card. */
+  .buddy img {
+    transform-origin: 50% 100%;
+  }
+
+  .buddy[data-hop="a"] img {
+    animation: bounce-a 600ms ease-out;
+  }
+
+  .buddy[data-hop="b"] img {
+    animation: bounce-b 600ms ease-out;
+  }
+
+  .choices a,
+  .choices button {
+    transition: scale 120ms ease;
+  }
+
+  .choices a:active,
+  .choices button:active {
+    scale: 0.97;
+  }
+
+  .notice[open],
+  .sheet[open] {
+    animation: pop-in 220ms ease-out;
+  }
+}
+
+@keyframes lay-down {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes bounce-a {
+  40% {
+    transform: scaleY(1.07) rotate(-2deg);
+  }
+
+  70% {
+    transform: scaleY(0.96);
+  }
+}
+
+@keyframes bounce-b {
+  40% {
+    transform: scaleY(1.07) rotate(2deg);
+  }
+
+  70% {
+    transform: scaleY(0.96);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+/* The subject list, opened from Learn & Practise. */
+.sheet {
+  margin: auto;
+  width: min(760px, calc(100vw - 24px));
+  max-height: calc(100dvh - 48px);
+  border-radius: 4px 4px 18px 4px;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, var(--dot) 0.75px, transparent 1px);
+  background-size: 16px 16px;
+  padding: 16px;
+  color: var(--text);
+}
+
+.sheet::backdrop,
+.notice::backdrop {
+  background: rgba(16, 91, 86, 0.4);
+}
+
+.sheetTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sheet p {
+  font-size: 18px;
+}
+
+.sheetTop button {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--edge);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* In the middle of the screen: the page's own reset takes a dialog's margins away. */
+.notice {
+  margin: auto;
+  width: 100%;
+  max-width: min(360px, calc(100vw - 32px));
+  border-radius: 4px 4px 18px 4px;
+  background: #fff;
+  padding: 22px 20px 14px;
+  color: var(--text);
+  text-align: center;
+}
+
+.notice h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.notice p {
+  margin: 8px 0 16px;
+  font-size: 18px;
+}
+
+.notice button {
+  min-height: 50px;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--ink);
+  padding: 8px 20px;
+  font-size: 17px;
+  font-weight: 850;
+  color: #fff;
+}
+
+.notice .quiet {
+  margin-top: 8px;
+  background: none;
+  color: var(--ink);
+}
+
+/* Very narrow phones (320px): the logo, the short word and Log out on one line. */
+@media (max-width: 370px) {
+  .page {
+    --side: 12px;
+    --beside: 172px;
+  }
+
+  .top {
+    column-gap: 8px;
+  }
+
+  .logo {
+    width: 88px;
+  }
+
+  .buddy img {
+    height: 116px;
+  }
+}
+
+/* Wider than a phone: the mint runs straight across, behind the card. */
+@media (min-width: 500px) {
+  .page {
+    --side: 6%;
+    --curves: 270px;
+    --hello: 44px;
+    --beside: 320px;
+    --flat: var(--mint-1);
+  }
+
+  .hello {
+    min-height: 166px;
+  }
+
+  .hello > :first-child {
+    padding-left: 12px;
+  }
+
+  .hello p {
+    font-size: 19px;
+  }
+
+  .buddy {
+    margin-right: 6%;
+  }
+
+  .buddy img {
+    height: 180px;
+  }
+
+  .invite {
+    padding: 24px 28px;
+  }
+
+  .kicker {
+    font-size: 17px;
+  }
+
+  .line {
+    font-size: 27px;
+  }
+
+  .choices {
+    max-width: 480px;
+  }
+
+  .choices a,
+  .choices button {
+    font-size: 16px;
+  }
+
+  .pinned {
+    margin-top: 32px;
+    margin-bottom: 16px;
+    font-size: 23px;
+  }
+
+  .foot {
+    margin-top: 30px;
+  }
+}
+
+@media (min-width: 730px) {
+  .page {
+    --curves: 330px;
+  }
+
+  .top {
+    min-height: 82px;
+  }
+
+  .logo {
+    width: 125px;
+  }
+
+  .account button {
+    font-size: 17px;
+  }
+
+  .hello {
+    min-height: 194px;
+  }
+
+  .buddy img {
+    height: 206px;
+  }
+
+  .line {
+    font-size: 29px;
+  }
+}
+
+/* A computer: the words and the two choices side by side. */
+@media (min-width: 1040px) {
+  .page {
+    --hello: 50px;
+  }
+
+  .hello > :first-child {
+    padding-left: 32px;
+  }
+
+  .buddy {
+    margin-right: 10%;
+  }
+
+  .invite {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 41%;
+    align-items: center;
+    gap: 24px;
+    padding: 31px 38px;
+  }
+
+  .choices {
+    gap: 14px;
+    margin: 0;
+  }
+
+  .page > .notes {
+    gap: 30px;
+  }
+}
+
+/* Short landscape phones (e.g. 568x320): a compact top, and the words beside the two choices, so
+   the invitation and its buttons are in view without scrolling. */
+@media (max-height: 430px) and (orientation: landscape) {
+  .page {
+    --curves: 180px;
+    --hello: 30px;
+  }
+
+  .top {
+    min-height: 50px;
+  }
+
+  .logo {
+    width: 84px;
+  }
+
+  .hello {
+    min-height: 88px;
+  }
+
+  .hello > :first-child {
+    padding-block: 0 8px;
+  }
+
+  .hello p {
+    margin-top: 2px;
+    font-size: 15px;
+  }
+
+  /* Left of Log out, so a horn or an ear never touches it. */
+  .buddy {
+    margin-right: 17%;
+  }
+
+  .buddy img {
+    height: 106px;
+    margin-top: -24px;
+  }
+
+  .invite {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+    padding: 16px 16px 14px 20px;
+  }
+
+  .kicker {
+    font-size: 15px;
+  }
+
+  .line {
+    font-size: 20px;
+  }
+
+  .choices {
+    margin: 0;
+  }
+}
+
+/*
+ * The grade groups (LE1.08): Grades 1-3 bigger with the buddy leading, Grade 7 calmer. The notes
+ * themselves follow in sketch.module.css. On short landscape screens the compact sizes above win,
+ * so the invitation stays in view.
+ */
+@media not ((max-height: 430px) and (orientation: landscape)) {
+  .page[data-grades="young"] .kicker {
+    font-size: 19px;
+  }
+
+  .page[data-grades="young"] .line {
+    font-size: clamp(25px, 7.5vw, 32px);
+  }
+
+  .page[data-grades="young"] .choices a,
+  .page[data-grades="young"] .choices button {
+    min-height: 64px;
+    font-size: clamp(18px, 5.4vw, 21px);
+  }
+}
+
+.page[data-grades="senior"] {
+  --hello: clamp(28px, 7vw, 42px);
+}
+
+.page[data-grades="senior"] .invite::before {
+  display: none;
+}
+
+.page[data-grades="senior"] .line {
+  font-size: clamp(20px, 5vw, 25px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page[data-grades="senior"] .invite {
+    animation: none;
+  }
+}

@@ -1,0 +1,134 @@
+main {
+  width: 1024px;
+  height: 768px;
+}
+.sky {
+  inset: -5px;
+  height: 658px;
+  background-position: 42% 55%;
+  filter: blur(2px) saturate(0.84);
+}
+.desk {
+  inset: 594px 0 0;
+  background:
+    linear-gradient(#54220266, transparent 28%),
+    center 51%/110% auto url("{{wood.webp}}");
+}
+.lip {
+  top: 589px;
+  height: 65px;
+  background-size: 108% auto;
+  background-position: 50% 30%;
+  box-shadow:
+    inset 0 3px 3px #ffe09d,
+    inset 0 -4px 5px #67270655,
+    0 4px 6px #43160055;
+}
+.hero {
+  width: 338px;
+  top: 286px;
+  left: 44px;
+  filter: drop-shadow(0 6px 4px #34180166);
+}
+.logo {
+  width: 184px;
+  top: 21px;
+  left: 119px;
+}
+.exit {
+  top: 35px;
+  left: 32px;
+  width: 54px;
+  height: 54px;
+}
+.bubble {
+  left: 74px;
+  top: 126px;
+  width: 306px;
+  padding: 21px 21px 36px;
+  font-size: 30px;
+  min-height: 120px;
+  line-height: 1.17;
+  border-radius: 34px;
+}
+.bubble:before {
+  bottom: -23px;
+  left: 49px;
+  width: 36px;
+  height: 28px;
+  clip-path: polygon(0 0, 100% 0, 24% 100%);
+  background: #fff2d7;
+}
+.sound {
+  bottom: -26px;
+  right: 15px;
+  width: 60px;
+  height: 60px;
+}
+.sound svg {
+  width: 34px;
+  height: 34px;
+}
+.slate {
+  left: 396px;
+  top: 39px;
+  width: 606px;
+  height: 677px;
+}
+.slate:before {
+  content: "";
+  position: absolute;
+  inset: auto 8px -7px;
+  height: 40px;
+  border-radius: 50%;
+  background: #341300be;
+  filter: blur(10px);
+}
+.frame {
+  border-width: 55px 50px 50px;
+  filter: drop-shadow(0 9px 7px #351500a0);
+}
+.number {
+  top: 56px;
+  font-size: 106px;
+}
+.label {
+  top: 178px;
+  font-size: 26px;
+  line-height: 35px;
+}
+.group {
+  left: 53px;
+  width: 279px;
+}
+.single {
+  right: 48px;
+  width: 195px;
+}
+.divider {
+  left: 346px;
+  top: 183px;
+  height: 421px;
+}
+.toy {
+  width: 63px;
+  height: 76px;
+  padding: 0;
+  border-radius: 17px;
+}
+.toy svg {
+  width: 45px;
+  height: auto;
+}
+.toy.rod {
+  height: 382px;
+}
+.toy.next {
+  box-shadow:
+    0 0 0 3px #fffbd7,
+    0 0 22px #ffcb4580;
+}
+.said {
+  top: 60px !important;
+  font-size: 89px;
+}

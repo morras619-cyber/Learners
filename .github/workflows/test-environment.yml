@@ -1,0 +1,352 @@
+# Wraggies temporary test environment (docs/test-environment.md).
+# A private, throwaway copy of the app for the founder's phone: its own empty database inside this
+# runner, made-up learners only, the real backend, and two Cloudflare quick tunnels (server and
+# Expo Go app). It reads one secret only, TEST_ENVIRONMENT_PASSWORD (founder-approved WUI2 exception). Everything disappears when the
+# run ends or is cancelled.
+# It never connects to the hosted database or the website hosting, and imports nothing there.
+# Founder decision, 22 December 2026: by default it is the private RELEASE CANDIDATE, run as a
+# paying family would see it: the founder's approval of the existing content is applied to this
+# throwaway database (held items stay draft) and ALLOW_DRAFT_CONTENT is false. The "drafts" choice
+# keeps the earlier development preview (draft content and the draft D1-D3 journeys).
+name: Wraggies test environment
+on:
+  # From the phone: edit and commit .github/test-environment-request on the candidate branch.
+  push:
+    branches: [wraggies-unified-candidate]
+    paths: [".github/test-environment-request"]
+  # "Run workflow" button (shown by GitHub once this file is also on the default branch).
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to keep it open"
+        type: choice
+        options: ["30", "60", "90"]
+        default: "60"
+      branch:
+        description: "Branch to test"
+        default: wraggies-unified-candidate
+      content:
+        description: "Release candidate (approved content only) or drafts (development preview)"
+        type: choice
+        options: ["release-candidate", "drafts"]
+        default: "release-candidate"
+      engine:
+        description: "Teaching engine: v4.3 is the default; v4.4 and v4.5 only for controlled synthetic testing until #51 is resolved"
+        type: choice
+        options: ["v4.3", "v4.4", "v4.5"]
+        default: "v4.3"
+      backend:
+        description: "Server: a throwaway one in this run (made-up learners), or the permanent shared preview (#15: type its address and bypass key on the phone)"
+        type: choice
+        options: ["this-run", "shared-preview"]
+        default: "this-run"
+permissions:
+  contents: read
+concurrency:
+  # One environment at a time: a new request stops the one before it.
+  group: wraggies-test-environment
+  cancel-in-progress: true
+env:
+  TEST_ENVIRONMENT: temporary
+  APP_ENV: preview
+  # Release candidate unless "drafts" was chosen (a phone request has no inputs: release candidate).
+  ALLOW_DRAFT_CONTENT: ${{ inputs.content == 'drafts' && 'true' || 'false' }}
+  # One application (founder directive, 22 December 2026): the teaching engine, early help and
+  # the Pizza Shop are on by the same defaults as production. Engines v4.4 and v4.5 are off by
+  # default until #51 is resolved (FD-0069): not complete or commercially ready; chosen only for
+  # controlled synthetic testing with these made-up children. A phone request runs v4.3.
+  RETEACH_V44: ${{ (inputs.engine == 'v4.4' || inputs.engine == 'v4.5') && 'true' || 'false' }}
+  TEACHING_V45: ${{ inputs.engine == 'v4.5' && 'true' || 'false' }}
+  MAIL_TRANSPORT: memory
+  # "shared-preview" (#15): no server, database or website in this run; the phone app is built with
+  # its Preview connection screen and talks to the integration preview. A phone request: this-run.
+  SHARED_PREVIEW: ${{ inputs.backend == 'shared-preview' && '1' || '0' }}
+  DATABASE_URL: postgresql://learners:learners_dev_password@localhost:5432/learners_testenv
+  CLOUDFLARED_IMAGE: cloudflare/cloudflared:2026.12.1@sha256:f982e967f083fdb1c6da08954f21e839e117c269f914ec84bfb364f944788cc7
+jobs:
+  environment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: learners
+          POSTGRES_PASSWORD: learners_dev_password
+          POSTGRES_DB: learners_testenv
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U learners" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.sha }}
+
+      - name: Run settings (private password from the one approved secret, never printed)
+        env:
+          MINUTES: ${{ inputs.minutes || '60' }}
+          BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.ref_name }}
+          # Founder-approved WUI2 exception (18 December 2026): this workflow alone may read this one
+          # secret. It opens only these throwaway environments with made-up learners.
+          PRIVATE_PASSWORD: ${{ secrets.TEST_ENVIRONMENT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          secret() { node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))'; }
+          AUTH=$(secret)
+          echo "::add-mask::$AUTH"
+          if [ "$SHARED_PREVIEW" = "1" ]; then
+            # No website in this run: the shared preview has its own protection and sign-in.
+            PASSWORD=$(secret)
+            echo "SELF_CHECK_ONLY=0" >> "$GITHUB_ENV"
+          elif [ "${#PRIVATE_PASSWORD}" -ge 12 ]; then
+            PASSWORD="$PRIVATE_PASSWORD"
+            echo "SELF_CHECK_ONLY=0" >> "$GITHUB_ENV"
+          else
+            # No secret saved yet: a random password nobody knows, so the run checks and stops.
+            PASSWORD=$(secret)
+            echo "SELF_CHECK_ONLY=1" >> "$GITHUB_ENV"
+          fi
+          echo "::add-mask::$PASSWORD"
+          echo "TEST_ENVIRONMENT_PASSWORD=$PASSWORD" >> "$GITHUB_ENV"
+          echo "AUTH_SECRET=$AUTH" >> "$GITHUB_ENV"
+          echo "MINUTES=$MINUTES" >> "$GITHUB_ENV"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          echo "COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Start the two tunnels (Cloudflare quick tunnels, no account)
+        run: |
+          set -euo pipefail
+          tunnel() { # name, local port -> public https address
+            docker run -d --name "$1" --network host "$CLOUDFLARED_IMAGE" \
+              tunnel --no-autoupdate --url "http://127.0.0.1:$2" > /dev/null
+            for i in $(seq 1 60); do
+              url=$(docker logs "$1" 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | head -1 || true)
+              [ -n "$url" ] && { echo "$url"; return 0; }
+              sleep 2
+            done
+            docker logs "$1" >&2; return 1
+          }
+          if [ "$SHARED_PREVIEW" != "1" ]; then
+            server=$(tunnel wraggies-server 8080)
+            echo "Server address: $server"
+            echo "SERVER_URL=$server" >> "$GITHUB_ENV"
+            echo "APP_URL=$server" >> "$GITHUB_ENV"
+          fi
+          app=$(tunnel wraggies-app 8081)
+          echo "App address: $app"
+          echo "METRO_URL=$app" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@v4
+        if: env.SHARED_PREVIEW != '1'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+        if: env.SHARED_PREVIEW != '1'
+      - name: Throwaway database in this runner (migrations, content, made-up family)
+        if: env.SHARED_PREVIEW != '1'
+        run: |
+          set -euo pipefail
+          npx prisma migrate deploy
+          npx tsx scripts/db/seed.ts
+          npx tsx scripts/test-environment/prepare.ts --password
+          # Founder approval of the existing content (22 December 2026), held items kept draft.
+          npx tsx scripts/test-environment/prepare.ts --approve
+          # Made-up Grade 6 learners for the one "Start learning" button, and what it does for each.
+          npx tsx scripts/test-environment/prepare.ts --learners | tee /tmp/learners.md
+      - run: npm run build
+        if: env.SHARED_PREVIEW != '1'
+
+      - name: Start the app behind the password gate
+        if: env.SHARED_PREVIEW != '1'
+        run: |
+          set -euo pipefail
+          nohup npx next start -p 3000 > /tmp/app.log 2>&1 &
+          echo "APP_PID=$!" >> "$GITHUB_ENV"
+          nohup node scripts/test-environment/gate.mjs 8080 3000 > /tmp/gate.log 2>&1 &
+          echo "GATE_PID=$!" >> "$GITHUB_ENV"
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SERVER_URL/api/mobile/v1/profile" || true)
+            [ "$code" = "401" ] && break
+            sleep 2
+          done
+          [ "$code" = "401" ] || { tail -50 /tmp/app.log; exit 1; }
+          echo "App reachable through the public address (phone API answers 401 without a token)."
+
+      - name: Self-check through the public address (link, PIN, board EN and AF)
+        if: env.SHARED_PREVIEW != '1'
+        run: |
+          set -euo pipefail
+          npx tsx scripts/test-environment/self-check.ts
+          npx tsx scripts/test-environment/prepare.ts --rounds
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install the phone app
+        working-directory: mobile
+        run: |
+          set -euo pipefail
+          npm ci
+          # Every test learner sees the Pizza Shop in Wraggies World. Store builds leave it out until the
+          # webview dependency and the real payload are packaged and tested (production-readiness.md).
+          # The audited game file is checked by its fingerprint.
+          npx expo install react-native-webview --npm
+          python3 ../scripts/prepare-pizza-preview.py
+
+      - name: Start the app for Expo Go (behind the second tunnel)
+        id: expo
+        working-directory: mobile
+        env:
+          # The Preview connection screen (address and bypass key typed on the phone, kept in its
+          # secure store) exists only in preview-tools builds; the shared-preview mode needs it.
+          EXPO_PUBLIC_PREVIEW_TOOLS: ${{ inputs.backend == 'shared-preview' && '1' || '0' }}
+          EXPO_PUBLIC_PIZZA_SHOP: "1"
+          # Founder (22 December 2026): Astra's A1.15 living mascot, preview only, for the device
+          # checklist (docs/review/mascot-a115/device-checklist.md). Store builds keep it off (eas.json).
+          EXPO_PUBLIC_LIVING_MASCOT: "1"
+          # Founder approval (18 December 2026): sign the app in to the founder's Expo account so
+          # Expo Go opens it while signed in. Only this step sees the token.
+          EXPO_TOKEN: ${{ secrets.Expo }}
+          CI: "1"
+        run: |
+          set -euo pipefail
+          # Shared preview: no address is built in; it is typed on the phone (never in GitHub).
+          [ "$SHARED_PREVIEW" = "1" ] || export EXPO_PUBLIC_LEARNERS_API_URL="$SERVER_URL"
+          export EXPO_PACKAGER_PROXY_URL="$METRO_URL"
+          # Production mode, as learners would run it; the Pizza Shop is the one part store builds lack.
+          nohup npx expo start --go --no-dev --minify --port 8081 > /tmp/expo.log 2>&1 &
+          pid=$!
+          echo "EXPO_PID=$pid" >> "$GITHUB_ENV"
+          host="${METRO_URL#https://}"
+          ok=""
+          for i in $(seq 1 90); do
+            kill -0 "$pid" 2>/dev/null || { cat /tmp/expo.log; exit 1; }
+            # The manifest fetched THROUGH the public tunnel must point at the tunnel itself.
+            launch=$(curl -fsS --max-time 10 -H 'expo-platform: ios' -H 'accept: application/expo+json,application/json' "$METRO_URL/" 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{console.log(JSON.parse(s).launchAsset.url)}catch{}})' || true)
+            case "$launch" in "https://$host/"*) ok=1; break;; esac
+            sleep 2
+          done
+          test -n "$ok" || { echo "Manifest: ${launch:-none}"; cat /tmp/expo.log; exit 1; }
+          # The phone app's bundle downloads through the tunnel (first build takes a minute).
+          curl -fsS --max-time 300 -o /tmp/bundle.js "$launch" || { tail -60 /tmp/expo.log; exit 1; }
+          echo "App bundle through the public address: $(wc -c < /tmp/bundle.js) bytes."
+          if [ "$SHARED_PREVIEW" = "1" ]; then
+            grep -q 'learners.preview.connection.v1' /tmp/bundle.js || { echo "Preview connection screen missing from the bundle."; exit 1; }
+          else
+            grep -q "$SERVER_URL" /tmp/bundle.js || { echo "Bundle does not point at the server tunnel."; exit 1; }
+            if grep -q -E 'LOCAL VISUAL TEST' /tmp/bundle.js; then echo "Preview-only code in the bundle."; exit 1; fi
+          fi
+          grep -q WRAGGIES_PIZZA_PREVIEW_ONLY /tmp/bundle.js || { echo "Pizza Shop missing from the bundle."; exit 1; }
+          url="exps://$host"
+          echo "address=$url" >> "$GITHUB_OUTPUT"
+          start=$(date -u +%s)
+          end=$((start + MINUTES * 60))
+          echo "END=$end" >> "$GITHUB_ENV"
+          sast() { TZ=Africa/Johannesburg date -d "@$1" '+%H:%M on %a %d %b (SAST)'; }
+          if [ "$SHARED_PREVIEW" = "1" ]; then
+            {
+              echo "## Wraggies phone app open for the shared preview (#15)"
+              echo
+              echo "| | |"
+              echo "|---|---|"
+              echo "| Expo Go link (copy into Safari) | \`$url\` |"
+              echo "| Server | The permanent integration preview (its address and bypass key are typed on the phone) |"
+              echo "| Commit | \`$COMMIT\` ($BRANCH) |"
+              echo "| Opened | $(sast "$start") |"
+              echo "| Closes | $(sast "$end"), or when you cancel this run. The app's code only: no data lives in this run. |"
+              echo
+              echo "**1. Get a link code.** On the preview website, sign in as the test-family parent and open **Account**, **Link a child's phone**. Keep the code on screen."
+              echo
+              echo "**2. Open the app.** Copy the Expo Go link above into Safari and open it in Expo Go. Scroll to the bottom and tap **Open connected learner**."
+              echo
+              echo "**3. Connect.** Type the preview's \`-git-integration-\` address and the bypass key, then tap **Verify and connect**. Both stay on this phone only."
+              echo
+              echo "**4. Link and sign in.** Type the link code, pick the test child, enter the test PIN."
+              echo
+              echo "Made-up test family only. Never paste the key, password or PIN into chat or GitHub."
+            } >> "$GITHUB_STEP_SUMMARY"
+            # The app stays open in the next step; the throwaway-server summary below is not for this mode.
+            exit 0
+          elif [ "$SELF_CHECK_ONLY" = "1" ]; then
+            {
+              echo "## Wraggies test environment: every check passed, not opened"
+              echo
+              echo "Commit \`$COMMIT\` ($BRANCH). Server tunnel, app, self-check (link, PIN, board in English and Afrikaans) and the Expo Go app bundle through its tunnel all worked."
+              echo "No TEST_ENVIRONMENT_PASSWORD secret (at least 12 characters) is saved, so this run used a random password and stops here."
+              echo "See docs/test-environment.md, Open decision."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          {
+            echo "## Wraggies test environment is open"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Expo Go link (copy into Safari) | \`$url\` |"
+            echo "| Website (parent sign-in, link a phone) | $SERVER_URL |"
+            echo "| Commit | \`$COMMIT\` ($BRANCH) |"
+            if [ "$ALLOW_DRAFT_CONTENT" = "false" ]; then
+              echo "| Content | Release candidate: founder-approved content only (not teacher-reviewed), as a paying family would see it |"
+            else
+              echo "| Content | Drafts: development preview, draft content shown with the prototype banner |"
+            fi
+            if [ "$TEACHING_V45" = "true" ]; then
+              echo "| Engine | v4.5 for synthetic testing (not complete or commercially ready, #51) |"
+            elif [ "$RETEACH_V44" = "true" ]; then
+              echo "| Engine | v4.4 for synthetic testing (not complete or commercially ready, #51) |"
+            else
+              echo "| Engine | v4.3 (the default; v4.4 and v4.5 off until #51 is resolved) |"
+            fi
+            echo "| Opened | $(sast "$start") |"
+            echo "| Closes | $(sast "$end"), or when you cancel this run |"
+            echo
+            echo "**1. Get a link code.** Open the website in Safari. Browser password: user \`tester\`, your private test password."
+            echo "Sign in as \`demo.parent@example.com\` with the same private password. Open **Account**, tap **Link a child's phone**, choose the learners (Lerato, Sipho, Marike, Ayanda, Thando, Thabo, Anri), and keep the code on screen."
+            echo
+            echo "**2. Open the app.** Copy the Expo Go link above into Safari and open it in Expo Go. On **Connect your account**, type the linking code and tap **Connect**."
+            echo
+            echo "**3. Pick a learner.** On Home, tap the one big **Today's mission** button: the app chooses the activity from that learner's own made-up evidence."
+            echo
+            echo "| Learner | Language | PIN | The button opens |"
+            echo "|---|---|---|---|"
+            cat /tmp/learners.md
+            echo
+            echo "Link Lerato, Sipho, Marike and Thabo together on one code to compare them. When an activity ends, the next one adapts; close the app and come back to carry on."
+            echo "Smart Teaching Board: Thabo (English, PIN 3579) or Anri (Afrikaans, PIN 1357), **Practice Centre**, then **Carry on**: the pens question, then 3/4 of 20."
+            echo
+            echo "Made-up learners only. Everything is deleted when this run ends. To restart, see docs/test-environment.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Website ${{ env.SERVER_URL }}"
+        if: env.SELF_CHECK_ONLY != '1' && env.SHARED_PREVIEW != '1'
+        run: echo "Website (parent sign-in, link a phone) $SERVER_URL"
+
+      - name: "Open · ${{ steps.expo.outputs.address }}"
+        if: env.SELF_CHECK_ONLY != '1'
+        run: |
+          set -euo pipefail
+          echo "Expo Go link: ${{ steps.expo.outputs.address }}"
+          echo "Server: ${SERVER_URL:-the shared preview, typed on the phone}"
+          while [ "$(date -u +%s)" -lt "$END" ]; do
+            for pid in ${APP_PID:-} ${GATE_PID:-} "$EXPO_PID"; do
+              kill -0 "$pid" 2>/dev/null || { echo "A service stopped."; tail -30 /tmp/app.log /tmp/expo.log 2>/dev/null; exit 1; }
+            done
+            tunnels="wraggies-app"; [ "$SHARED_PREVIEW" = "1" ] || tunnels="wraggies-server wraggies-app"
+            for t in $tunnels; do
+              docker inspect -f '{{.State.Running}}' "$t" | grep -q true || { echo "Tunnel $t stopped."; exit 1; }
+            done
+            sleep 20
+          done
+          echo "Time is up: closing."
+
+      - name: Close everything
+        if: always()
+        run: |
+          for pid in "${EXPO_PID:-}" "${GATE_PID:-}" "${APP_PID:-}"; do
+            [ -n "$pid" ] && kill "$pid" 2>/dev/null || true
+          done
+          docker rm -f wraggies-server wraggies-app > /dev/null 2>&1 || true
+          echo "Closed. The runner, its database and both tunnels are deleted with it."

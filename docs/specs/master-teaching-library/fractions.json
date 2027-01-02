@@ -1,0 +1,898 @@
+{
+  "version": "MTL1-fractions-draft-1",
+  "gradeScope": "Grade 6 fractions and linked prerequisite skills; age and term review pending",
+  "status": "draft-not-approved",
+  "entries": [
+    {
+      "id": "FR-001",
+      "title": {
+        "en": "What the numerator and denominator mean",
+        "af": "Wat die teller en noemer beteken"
+      },
+      "legacyIdeas": [
+        "I1"
+      ],
+      "legacyPatterns": [
+        "FRACTION_UPSIDE_DOWN"
+      ],
+      "skills": [
+        "FR5-COMPARE",
+        "FR6-COMPARE",
+        "FR5-OF",
+        "FR6-OF"
+      ],
+      "lessonId": "LESSON-FR-001-A",
+      "analogy": "chocolate-bar",
+      "steps": [
+        {
+          "action": "show-whole",
+          "text": {
+            "en": "Here is one whole chocolate bar. Before we count, decide what one whole is.",
+            "af": "Hier is een hele sjokoladestafie. Voordat ons tel, besluit wat een geheel is."
+          }
+        },
+        {
+          "action": "partition-4",
+          "text": {
+            "en": "Cut it into four equal pieces. The denominator 4 names the size of each piece: one quarter.",
+            "af": "Sny dit in vier ewe groot stukke. Die noemer 4 sê hoe groot elke deel is: een kwart."
+          }
+        },
+        {
+          "action": "select-3",
+          "text": {
+            "en": "Take three of those pieces. The numerator 3 counts how many quarter-sized pieces we have.",
+            "af": "Neem drie van daardie stukke. Die teller 3 tel hoeveel kwartstukke ons het."
+          }
+        },
+        {
+          "action": "connect-symbol",
+          "text": {
+            "en": "Three quarters is 3/4. If we turn the numbers around, 4/3 means four thirds, a different amount.",
+            "af": "Drie kwarte is 3/4. As ons die getalle omruil, beteken 4/3 vier derdes, 'n ander hoeveelheid."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "Shade 2 of 5 equal parts. Write the fraction.",
+          "af": "Kleur 2 van 5 gelyke dele in. Skryf die breuk."
+        },
+        "answer": "2/5",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "Write the fraction for 3 of 8 equal parts.",
+            "af": "Skryf die breuk vir 3 van 8 gelyke dele."
+          },
+          "answer": "3/8",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "Write the fraction for 4 of 6 equal parts.",
+            "af": "Skryf die breuk vir 4 van 6 gelyke dele."
+          },
+          "answer": "4/6",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I1-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-002",
+      "title": {
+        "en": "Equal-sized parts and identifying the whole",
+        "af": "Ewe groot dele en die geheel"
+      },
+      "legacyIdeas": [
+        "I1",
+        "I7"
+      ],
+      "legacyPatterns": [
+        "PART_TO_PART"
+      ],
+      "skills": [
+        "FR5-COMPARE",
+        "FR6-COMPARE",
+        "FR5-OF",
+        "FR6-OF"
+      ],
+      "lessonId": "LESSON-FR-002-A",
+      "analogy": "fair-sharing-and-sorting",
+      "steps": [
+        {
+          "action": "show-unequal",
+          "text": {
+            "en": "Two people get one piece each, but one piece is much bigger. Is that a fair half each? No.",
+            "af": "Twee mense kry elk een stuk, maar een stuk is baie groter. Kry elkeen 'n regverdige helfte? Nee."
+          }
+        },
+        {
+          "action": "repartition-equal",
+          "text": {
+            "en": "Make the pieces equal. Only now does each piece represent one half of this bar.",
+            "af": "Maak die stukke ewe groot. Eers nou verteenwoordig elke stuk een helfte van die stafie."
+          }
+        },
+        {
+          "action": "show-set",
+          "text": {
+            "en": "Put 3 red counters and 5 blue counters in one tray. All 8 counters form the whole set.",
+            "af": "Plaas 3 rooi tellers en 5 blou tellers in een bakkie. Al 8 tellers vorm die hele versameling."
+          }
+        },
+        {
+          "action": "count-whole",
+          "text": {
+            "en": "The red counters are 3 of all 8, not 3 of the 5 blue ones. The fraction is 3/8.",
+            "af": "Die rooi tellers is 3 van al 8, nie 3 van die 5 bloues nie. Die breuk is 3/8."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "There are 2 green and 4 yellow counters. What fraction of all counters are green?",
+          "af": "Daar is 2 groen en 4 geel tellers. Watter breuk van al die tellers is groen?"
+        },
+        "answer": "2/6",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "There are 4 red and 3 blue counters. What fraction of all counters are red?",
+            "af": "Daar is 4 rooi en 3 blou tellers. Watter breuk van al die tellers is rooi?"
+          },
+          "answer": "4/7",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "A bar is cut into two unequal pieces. Is each piece one half? Answer yes or no.",
+            "af": "'n Stafie is in twee ongelyke stukke gesny. Is elke stuk een helfte? Antwoord ja of nee."
+          },
+          "answer": "no",
+          "format": "yes-no"
+        }
+      ],
+      "alternative": "I7-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-003",
+      "title": {
+        "en": "A bigger denominator does not always mean a bigger fraction",
+        "af": "'n Groter noemer beteken nie altyd 'n groter breuk nie"
+      },
+      "legacyIdeas": [
+        "I1"
+      ],
+      "legacyPatterns": [
+        "WHOLE_NUMBER_THINKING"
+      ],
+      "skills": [
+        "FR5-COMPARE",
+        "FR6-COMPARE"
+      ],
+      "lessonId": "LESSON-FR-003-A",
+      "analogy": "same-size-pizzas",
+      "steps": [
+        {
+          "action": "show-equal-wholes",
+          "text": {
+            "en": "Start with two pizzas exactly the same size. Give one pizza to two friends and the other to eight friends.",
+            "af": "Begin met twee pizzas van presies dieselfde grootte. Deel een tussen twee maats en die ander tussen agt maats."
+          }
+        },
+        {
+          "action": "cut-and-compare",
+          "text": {
+            "en": "Take one slice from each pizza. The more equal pieces you cut the same whole into, the smaller each piece becomes.",
+            "af": "Neem een sny van elke pizza. Hoe meer gelyke stukke jy uit dieselfde geheel sny, hoe kleiner word elke stuk."
+          }
+        },
+        {
+          "action": "label",
+          "text": {
+            "en": "One half is bigger than one eighth. The 8 counts the pieces in the whole; it is not the size of one piece.",
+            "af": "Een helfte is groter as een agtste. Die 8 tel die stukke in die geheel; dit is nie die grootte van een stuk nie."
+          }
+        },
+        {
+          "action": "extend",
+          "text": {
+            "en": "If the top numbers differ as well, compare the actual amounts. Do not use the bottom numbers alone.",
+            "af": "As die tellers ook verskil, vergelyk die werklike hoeveelhede. Moenie net die noemers gebruik nie."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "Which is bigger, 1/3 or 1/6? Write the bigger fraction.",
+          "af": "Watter is groter, 1/3 of 1/6? Skryf die groter breuk."
+        },
+        "answer": "1/3",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "Which is bigger, 2/5 or 2/10?",
+            "af": "Watter is groter, 2/5 of 2/10?"
+          },
+          "answer": "2/5",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "Which is bigger, 1/4 or 1/8?",
+            "af": "Watter is groter, 1/4 of 1/8?"
+          },
+          "answer": "1/4",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I1-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-004",
+      "title": {
+        "en": "Equivalent fractions: same amount, different pieces",
+        "af": "Ekwivalente breuke: dieselfde hoeveelheid, ander stukke"
+      },
+      "legacyIdeas": [
+        "I2"
+      ],
+      "legacyPatterns": [
+        "EQUIV_ADDS_SAME_NUMBER",
+        "EQUIV_CHANGES_ONE_PART"
+      ],
+      "skills": [
+        "FR5-EQUIV",
+        "FR6-EQUIV",
+        "FR6-ADDSUB"
+      ],
+      "lessonId": "LESSON-FR-004-A",
+      "analogy": "fold-and-cut",
+      "steps": [
+        {
+          "action": "shade-half",
+          "text": {
+            "en": "Shade one half of a paper strip. The shaded length is fixed.",
+            "af": "Kleur een helfte van 'n papierstrook in. Die ingekleurde lengte bly dieselfde."
+          }
+        },
+        {
+          "action": "split-all",
+          "text": {
+            "en": "Cut every half into two equal pieces, including the unshaded half. Nothing is added or removed.",
+            "af": "Sny elke helfte in twee gelyke dele, ook die ongekleurde helfte. Niks word bygevoeg of weggeneem nie."
+          }
+        },
+        {
+          "action": "recount",
+          "text": {
+            "en": "Now there are two shaded quarters out of four quarters. 1/2 = 2/4. Both counts doubled because every part was split.",
+            "af": "Nou is daar twee ingekleurde kwarte uit vier kwarte. 1/2 = 2/4. Albei tellings het verdubbel omdat elke deel verdeel is."
+          }
+        },
+        {
+          "action": "contrast",
+          "text": {
+            "en": "Adding one to both numbers gives 2/3, which covers more than half. Changing only one number also changes the amount.",
+            "af": "As jy een by albei getalle tel, kry jy 2/3, wat meer as 'n helfte bedek. As net een getal verander, verander die hoeveelheid ook."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "2/3 = ?/6. Split each third into two.",
+          "af": "2/3 = ?/6. Verdeel elke derde in twee."
+        },
+        "answer": "4",
+        "format": "integer"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "3/4 = ?/8.",
+            "af": "3/4 = ?/8."
+          },
+          "answer": "6",
+          "format": "integer"
+        },
+        {
+          "prompt": {
+            "en": "1/3 = ?/9.",
+            "af": "1/3 = ?/9."
+          },
+          "answer": "3",
+          "format": "integer"
+        }
+      ],
+      "alternative": "I2-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-005",
+      "title": {
+        "en": "Adding the numerators and denominators",
+        "af": "Tel die tellers én noemers bymekaar"
+      },
+      "legacyIdeas": [
+        "I1",
+        "I3",
+        "I7"
+      ],
+      "legacyPatterns": [
+        "ADDS_TOPS_AND_BOTTOMS"
+      ],
+      "skills": [
+        "FR5-ADDSUB",
+        "FR6-ADDSUB"
+      ],
+      "lessonId": "LESSON-FR-005-A",
+      "analogy": "pizza-cutter",
+      "steps": [
+        {
+          "action": "show-halves-and-quarters",
+          "text": {
+            "en": "You have half of a pizza and a quarter of another identical pizza. We want the amount of pizza altogether.",
+            "af": "Jy het 'n halwe pizza en 'n kwart van nog 'n ewe groot pizza. Ons wil weet hoeveel pizza daar altesaam is."
+          }
+        },
+        {
+          "action": "notice-units",
+          "text": {
+            "en": "One large piece plus one small piece is two pieces, but they are different sizes. Counting pieces alone cannot tell us the amount.",
+            "af": "Een groot stuk plus een klein stuk is twee stukke, maar hulle verskil in grootte. Net die aantal stukke sê nie hoeveel pizza daar is nie."
+          }
+        },
+        {
+          "action": "cut-half",
+          "text": {
+            "en": "Cut the half into two quarters. Did any pizza disappear or appear? No. You still have the same amount: 2/4.",
+            "af": "Sny die helfte in twee kwarte. Het enige pizza verdwyn of bygekom? Nee. Jy het steeds dieselfde hoeveelheid: 2/4."
+          }
+        },
+        {
+          "action": "combine",
+          "text": {
+            "en": "Move the two quarters and the one quarter onto a single same-sized pizza outline. Three quarters fit.",
+            "af": "Skuif die twee kwarte en die een kwart na die buitelyn van een ewe groot pizza. Drie kwarte pas daarin."
+          }
+        },
+        {
+          "action": "explain-denominator",
+          "text": {
+            "en": "Four quarters would make a whole. The pieces are still quarters, not sixths. So 2/4 + 1/4 = 3/4. The denominator names the unit; the numerator counts the units.",
+            "af": "Vier kwarte maak 'n geheel. Die stukke is steeds kwarte, nie sesdes nie. Dus 2/4 + 1/4 = 3/4. Die noemer benoem die soort deel; die teller tel die dele."
+          }
+        },
+        {
+          "action": "check-size",
+          "text": {
+            "en": "Adding a positive amount must give more than the half we started with. 2/6 is less than half, so it cannot be right.",
+            "af": "As ons 'n positiewe hoeveelheid bytel, moet ons meer as die oorspronklike helfte kry. 2/6 is minder as 'n helfte, dus kan dit nie reg wees nie."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "1/2 + 1/8. Cut the half into eighths, then combine.",
+          "af": "1/2 + 1/8. Verdeel die helfte in agtstes en voeg die dele saam."
+        },
+        "answer": "5/8",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "1/3 + 1/6 = ?",
+            "af": "1/3 + 1/6 = ?"
+          },
+          "answer": "3/6",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "2/5 + 1/5 = ?",
+            "af": "2/5 + 1/5 = ?"
+          },
+          "answer": "3/5",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I3-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-006",
+      "title": {
+        "en": "Using a common denominator",
+        "af": "Gebruik 'n gemene noemer"
+      },
+      "legacyIdeas": [
+        "I2",
+        "I3"
+      ],
+      "legacyPatterns": [
+        "NO_COMMON_DENOMINATOR"
+      ],
+      "skills": [
+        "FR5-ADDSUB",
+        "FR6-ADDSUB"
+      ],
+      "lessonId": "LESSON-FR-006-A",
+      "analogy": "fraction-strip-scissors",
+      "steps": [
+        {
+          "action": "show",
+          "text": {
+            "en": "We have 5/6 of a strip and need to take away 1/3 of an equal whole. A third is not the same size as a sixth.",
+            "af": "Ons het 5/6 van 'n strook en moet 1/3 van 'n ewe groot geheel wegneem. 'n Derde en 'n sesde is nie ewe groot nie."
+          }
+        },
+        {
+          "action": "align",
+          "text": {
+            "en": "Lay a third next to sixths. Two sixths have exactly the same length as one third.",
+            "af": "Plaas 'n derde langs sesdes. Twee sesdes is presies so lank soos een derde."
+          }
+        },
+        {
+          "action": "rename",
+          "text": {
+            "en": "Replace 1/3 with 2/6. We have renamed the amount without changing it.",
+            "af": "Vervang 1/3 met 2/6. Ons het die hoeveelheid anders geskryf sonder om dit te verander."
+          }
+        },
+        {
+          "action": "remove",
+          "text": {
+            "en": "Use the scissors to separate two sixths from the five sixths. Three sixths remain. 5/6 − 2/6 = 3/6.",
+            "af": "Gebruik die skêr om twee sesdes van die vyf sesdes te skei. Drie sesdes bly oor. 5/6 − 2/6 = 3/6."
+          }
+        },
+        {
+          "action": "rule",
+          "text": {
+            "en": "The common denominator is the shared size of the pieces. Once the sizes match, count how many pieces remain.",
+            "af": "Die gemene noemer gee die gemeenskaplike grootte van die dele. Wanneer die groottes ooreenstem, tel hoeveel dele oorbly."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "3/4 − 1/2. Rename the half in quarters, then subtract.",
+          "af": "3/4 − 1/2. Skryf die helfte in kwarte en trek dan af."
+        },
+        "answer": "1/4",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "7/8 − 1/4 = ?",
+            "af": "7/8 − 1/4 = ?"
+          },
+          "answer": "5/8",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "1/4 + 3/8 = ?",
+            "af": "1/4 + 3/8 = ?"
+          },
+          "answer": "5/8",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I3-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-007",
+      "title": {
+        "en": "Mixed numbers and regrouping",
+        "af": "Gemengde getalle en hergroepering"
+      },
+      "legacyIdeas": [
+        "I4"
+      ],
+      "legacyPatterns": [
+        "MIXED_DROPS_WHOLE",
+        "MIXED_SUBTRACTS_BACKWARDS",
+        "MIXED_CONVERSION"
+      ],
+      "skills": [
+        "FR6-MIXED"
+      ],
+      "lessonId": "LESSON-FR-007-A",
+      "analogy": "whole-pizzas-and-slices",
+      "steps": [
+        {
+          "action": "show",
+          "text": {
+            "en": "Build 2 1/4 using two whole pizzas and one quarter. Both the wholes and the part count.",
+            "af": "Bou 2 1/4 met twee hele pizzas en een kwart. Die hele pizzas én die deel tel."
+          }
+        },
+        {
+          "action": "need",
+          "text": {
+            "en": "Take away 3/4. There is only one loose quarter. We need two more quarters to remove three.",
+            "af": "Neem 3/4 weg. Daar is net een los kwart. Ons het nog twee kwarte nodig om drie weg te neem."
+          }
+        },
+        {
+          "action": "exchange",
+          "text": {
+            "en": "Cut one whole pizza into four quarters. Nothing is lost: one whole and five quarters are the same amount as two wholes and one quarter.",
+            "af": "Sny een hele pizza in vier kwarte. Niks gaan verlore nie: een geheel en vyf kwarte is dieselfde hoeveelheid as twee gehele en een kwart."
+          }
+        },
+        {
+          "action": "remove",
+          "text": {
+            "en": "Remove three quarters. One whole and two quarters remain. So 2 1/4 − 3/4 = 1 2/4.",
+            "af": "Neem drie kwarte weg. Een geheel en twee kwarte bly oor. Dus 2 1/4 − 3/4 = 1 2/4."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "3 1/4 − 2/4 = ?",
+          "af": "3 1/4 − 2/4 = ?"
+        },
+        "answer": "2 3/4",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "2 1/5 − 3/5 = ?",
+            "af": "2 1/5 − 3/5 = ?"
+          },
+          "answer": "1 3/5",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "1 3/4 + 1 2/4 = ?",
+            "af": "1 3/4 + 1 2/4 = ?"
+          },
+          "answer": "3 1/4",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I4-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-008",
+      "title": {
+        "en": "Finding a fraction of an amount",
+        "af": "Bereken 'n breuk van 'n hoeveelheid"
+      },
+      "legacyIdeas": [
+        "I5"
+      ],
+      "legacyPatterns": [
+        "OF_DIVIDES_ONLY",
+        "OF_MULTIPLIES_BY_BOTTOM",
+        "OF_SWAPS_NUMBERS"
+      ],
+      "skills": [
+        "FR5-OF",
+        "FR6-OF"
+      ],
+      "lessonId": "LESSON-FR-008-A",
+      "analogy": "share-and-select",
+      "steps": [
+        {
+          "action": "show",
+          "text": {
+            "en": "There are 20 counters. Find 3/4 of them. The whole is all 20 counters.",
+            "af": "Daar is 20 tellers. Bereken 3/4 daarvan. Die geheel is al 20 tellers."
+          }
+        },
+        {
+          "action": "share",
+          "text": {
+            "en": "The denominator 4 tells us to share them equally into four groups. Each group contains five.",
+            "af": "Die noemer 4 sê ons moet hulle gelykop in vier groepe deel. Elke groep bevat vyf."
+          }
+        },
+        {
+          "action": "select",
+          "text": {
+            "en": "The numerator 3 tells us to take three of the groups, not just one group. Move three groups into the tray.",
+            "af": "Die teller 3 sê ons moet drie van die groepe neem, nie net een groep nie. Skuif drie groepe na die bakkie."
+          }
+        },
+        {
+          "action": "count",
+          "text": {
+            "en": "There are 5 + 5 + 5 = 15 counters. Divide to find the size of one group; multiply to count all chosen groups.",
+            "af": "Daar is 5 + 5 + 5 = 15 tellers. Deel om die grootte van een groep te kry; vermenigvuldig om al die gekose groepe te tel."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "2/3 of 18 = ?",
+          "af": "2/3 van 18 = ?"
+        },
+        "answer": "12",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "3/5 of 25 = ?",
+            "af": "3/5 van 25 = ?"
+          },
+          "answer": "15",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "2/4 of 16 = ?",
+            "af": "2/4 van 16 = ?"
+          },
+          "answer": "8",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I5-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-009",
+      "title": {
+        "en": "Comparing and ordering fraction magnitudes",
+        "af": "Vergelyk en rangskik breukgroottes"
+      },
+      "legacyIdeas": [
+        "I1",
+        "I2"
+      ],
+      "legacyPatterns": [],
+      "skills": [
+        "FR5-COMPARE",
+        "FR6-COMPARE"
+      ],
+      "lessonId": "LESSON-FR-009-A",
+      "analogy": "number-line-walk",
+      "steps": [
+        {
+          "action": "show-line",
+          "text": {
+            "en": "Draw a number line from 0 to 1. Every fraction between them is a position, not two separate numbers.",
+            "af": "Trek 'n getallelyn van 0 tot 1. Elke breuk tussen hulle is 'n posisie, nie twee afsonderlike getalle nie."
+          }
+        },
+        {
+          "action": "place-half",
+          "text": {
+            "en": "Mark 1/2 in the middle. Mark quarters and eighths using the same distance from 0 to 1.",
+            "af": "Merk 1/2 in die middel. Merk kwarte en agtstes met dieselfde afstand van 0 tot 1."
+          }
+        },
+        {
+          "action": "locate",
+          "text": {
+            "en": "Locate 3/4 and 5/8. Three quarters is at the same point as six eighths.",
+            "af": "Plaas 3/4 en 5/8. Drie kwarte lê op dieselfde punt as ses agtstes."
+          }
+        },
+        {
+          "action": "compare",
+          "text": {
+            "en": "Six eighths is farther right than five eighths. So 3/4 > 5/8. To order fractions, compare their positions from left to right.",
+            "af": "Ses agtstes lê verder regs as vyf agtstes. Dus 3/4 > 5/8. Rangskik breuke volgens hulle posisies van links na regs."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "Which is greater: 2/3 or 3/6?",
+          "af": "Watter is groter: 2/3 of 3/6?"
+        },
+        "answer": "2/3",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "Which is greater: 3/5 or 7/10?",
+            "af": "Watter is groter: 3/5 of 7/10?"
+          },
+          "answer": "7/10",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "Which is smaller: 2/4 or 3/8?",
+            "af": "Watter is kleiner: 2/4 of 3/8?"
+          },
+          "answer": "3/8",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I2-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-010",
+      "title": {
+        "en": "Choosing the operation in a word problem",
+        "af": "Kies die bewerking in 'n woordprobleem"
+      },
+      "legacyIdeas": [
+        "I8"
+      ],
+      "legacyPatterns": [
+        "STOPS_AFTER_FIRST_STEP",
+        "ANSWERS_A_DIFFERENT_QUESTION",
+        "WRONG_OPERATION"
+      ],
+      "skills": [
+        "FR6-ADDSUB",
+        "FR6-MIXED",
+        "FR6-OF",
+        "FR6-PERCENT"
+      ],
+      "lessonId": "LESSON-FR-010-A",
+      "analogy": "act-out-then-equation",
+      "steps": [
+        {
+          "action": "read-unit",
+          "text": {
+            "en": "A ribbon is 3/4 metre long. Cut off 1/4 metre. What length remains? Identify the unit: one metre.",
+            "af": "'n Lint is 3/4 meter lank. Sny 1/4 meter af. Watter lengte bly oor? Identifiseer die eenheid: een meter."
+          }
+        },
+        {
+          "action": "act",
+          "text": {
+            "en": "Put the ribbon on a metre strip. Use scissors to separate one quarter-metre piece. Watch the remaining length get shorter.",
+            "af": "Plaas die lint op 'n meterstrook. Gebruik 'n skêr om een kwartmeter af te sny. Kyk hoe die oorblywende lengte korter word."
+          }
+        },
+        {
+          "action": "choose",
+          "text": {
+            "en": "We are finding what remains, not the piece removed. The minus sign represents taking away: 3/4 − 1/4.",
+            "af": "Ons soek wat oorbly, nie die stuk wat afgesny is nie. Die minusteken verteenwoordig wegneem: 3/4 − 1/4."
+          }
+        },
+        {
+          "action": "solve-check",
+          "text": {
+            "en": "Two quarters of a metre remain. Check by joining the removed piece back: 2/4 + 1/4 = 3/4. The original length is restored.",
+            "af": "Twee kwarte van 'n meter bly oor. Kontroleer deur die afgesnyde deel terug te voeg: 2/4 + 1/4 = 3/4. Die oorspronklike lengte is herstel."
+          }
+        },
+        {
+          "action": "contrast",
+          "text": {
+            "en": "If we had joined an extra piece instead, the length would grow and we would add. Decide from what happens and what is asked, not a single keyword.",
+            "af": "As ons eerder 'n ekstra stuk bygevoeg het, sou die lengte toeneem en sou ons optel. Besluit volgens wat gebeur en wat gevra word, nie net een sleutelwoord nie."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "A jug holds 3/4 litre. Pour out 1/2 litre. How many litres remain?",
+          "af": "'n Beker bevat 3/4 liter. Gooi 1/2 liter uit. Hoeveel liter bly oor?"
+        },
+        "answer": "1/4",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "A ribbon is 5/8 metre long. Add 1/4 metre. What is the total length in metres?",
+            "af": "'n Lint is 5/8 meter lank. Voeg 1/4 meter by. Wat is die totale lengte in meter?"
+          },
+          "answer": "7/8",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "A bottle holds 7/10 litre. Remove 2/5 litre. How many litres remain?",
+            "af": "'n Bottel bevat 7/10 liter. Verwyder 2/5 liter. Hoeveel liter bly oor?"
+          },
+          "answer": "3/10",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I8-B",
+      "reviewStatus": "draft"
+    },
+    {
+      "id": "FR-011",
+      "title": {
+        "en": "Percentages represent parts out of 100",
+        "af": "Persentasies verteenwoordig dele uit 100"
+      },
+      "legacyIdeas": [
+        "I6"
+      ],
+      "legacyPatterns": [
+        "PERCENT_FROM_DIGITS",
+        "PERCENT_AS_PLAIN_NUMBER"
+      ],
+      "skills": [
+        "FR6-PERCENT"
+      ],
+      "lessonId": "LESSON-FR-011-A",
+      "analogy": "hundred-grid-and-money",
+      "steps": [
+        {
+          "action": "show-grid",
+          "text": {
+            "en": "Imagine a hundred-square grid. One square represents one out of a hundred, or one percent.",
+            "af": "Stel jou 'n honderdrooster voor. Een blokkie is een uit honderd, of een persent."
+          }
+        },
+        {
+          "action": "quarter",
+          "text": {
+            "en": "Shade one quarter of the grid. There are 25 shaded squares, so 1/4 = 25/100 = 25%.",
+            "af": "Kleur een kwart van die rooster in. Daar is 25 ingekleurde blokkies, dus 1/4 = 25/100 = 25%."
+          }
+        },
+        {
+          "action": "amount",
+          "text": {
+            "en": "25% of R40 means one quarter of R40, not R25. Share the R40 into four equal groups.",
+            "af": "25% van R40 beteken een kwart van R40, nie R25 nie. Verdeel R40 in vier gelyke groepe."
+          }
+        },
+        {
+          "action": "count",
+          "text": {
+            "en": "Each group is R10. One quarter, or 25%, of R40 is R10. The percentage describes a share, not a fixed number of rand.",
+            "af": "Elke groep is R10. Een kwart, of 25%, van R40 is R10. Die persentasie beskryf 'n deel, nie 'n vaste aantal rand nie."
+          }
+        }
+      ],
+      "guided": {
+        "prompt": {
+          "en": "25% of 60 = ?",
+          "af": "25% van 60 = ?"
+        },
+        "answer": "15",
+        "format": "fraction"
+      },
+      "independent": [
+        {
+          "prompt": {
+            "en": "50% of 30 = ?",
+            "af": "50% van 30 = ?"
+          },
+          "answer": "15",
+          "format": "fraction"
+        },
+        {
+          "prompt": {
+            "en": "20% of 40 = ?",
+            "af": "20% van 40 = ?"
+          },
+          "answer": "8",
+          "format": "fraction"
+        }
+      ],
+      "alternative": "I6-B",
+      "reviewStatus": "draft"
+    }
+  ]
+}

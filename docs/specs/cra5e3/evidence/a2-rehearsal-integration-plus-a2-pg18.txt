@@ -1,0 +1,69 @@
+== 1. Existing database, built by the older code (169afaf)
+NOTICE:  database "learners_a2_rehearsal_test" does not exist, skipping
+server: 18.7
+migrations: 35; questions: 23408; topics: 1498; objectives: 7276
+learner/parent rows recorded: 480 lines
+migrations this checkout adds: none 
+== 2. Vercel build on integration, BUILD_DATABASE_CHANGES=workflow, nothing pending
+  | Database changes: made only by the approved GitHub workflow, never by this build.
+  | Database ready for this commit (read-only check, preview).
+- Partial Prefetching enabled
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 1 error:
+./src/app
+Error: Could not find the Next.js package (next/package.json)
+Resolved from: <scratch copy of integration + A2>/src/app
+Filesystem root used for resolution: <scratch copy of integration + A2>
+
+Possible causes:
+  - node_modules is being reorganized by a concurrent install (e.g. pnpm adding a package with a `next` peer dependency). This is transient and should clear once the install completes.
+  - node_modules/next was removed, renamed, or has a broken symlink.
+  - The workspace root is incorrect — see turbopack.root in the Next.js config docs for how to configure it.
+  - In a monorepo, the Next.js package may only exist in a directory above the closest directory containing a package manager lockfile. The workspace root is detected by locating the nearest package manager lockfile.
+  - Next.js is installed globally rather than as a project dependency. This is not supported; install it locally.
+
+Note: To ensure a hermetic build and a portable cache, files outside of the workspace root are not compiled.
+
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory
+
+
+    at printBuildErrors (<shared node_modules>/next/dist/build/print-build-errors.js:134:15)
+    at turbopackBuild (<shared node_modules>/next/dist/build/turbopack-build/impl.js:160:69)
+    at async Span.traceAsyncFn (<shared node_modules>/next/dist/trace/trace.js:168:20)
+    at async <shared node_modules>/next/dist/build/index.js:994:99
+    at async Span.traceAsyncFn (<shared node_modules>/next/dist/trace/trace.js:168:20)
+    at async build (<shared node_modules>/next/dist/build/index.js:491:16)
+Command failed: next build
+FAIL  build (exit 1)
+PASS  database unchanged (whole-database checksum)
+== 3. The same build with a typo in the setting
+  | Stopped, and nothing is deployed: BUILD_DATABASE_CHANGES is "worklfow"; only "build" or "workflow" are allowed.
+PASS  typo refused (exit 1)
+PASS  database unchanged
+== 4. Workflow 'checks' job: the approval file
+  | Content version (preview): 513b74239929761d88ae8a8a9a2a0f6cba5d6fdee611ec9a18c451ee2fe2b92f
+  | Refused, nothing changed: no preview content version is approved yet (deploy/database-approval.json).
+PASS  refused without approval
+PASS  passes with a temporary approval naming this content version
+PASS  production still refused
+PASS  database unchanged
+== 5. Workflow 'apply' job (preview), steps as in database-changes.yml
+PASS  migrate deploy
+  | Curriculum unchanged since the last import: import skipped.
+  | Demo family and demo admin ready (made-up data).
+PASS  content import
+PASS  made-up preview test family
+  | Database ready for this commit (preview).
+PASS  read-only ready check says ready
+PASS  still exactly one active curriculum version
+migrations now: 35; questions: 23408
+== 6. Learner data
+rows before: 480, missing or changed: 0, new: 10
+PASS  every learner/parent row from before is still there, unchanged
+PASS  no delete recorded
+PASS  approval file restored
+
+1 CHECK(S) FAILED

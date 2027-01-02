@@ -1,0 +1,39 @@
+{
+  "version": "IPS3.1-v1",
+  "date": "2026-12-14",
+  "priority": 1,
+  "passageId": "[\"data/questions/afrfal/grade6.json\",\"t2-storie\",\"af\"]",
+  "title": "Die nuwe tekkies",
+  "textSha256": "952e2952b4c42502097b1dbc5c170f1a8dcdabeeb081895056046c1a5bf4d1c7",
+  "exactContentSha256": "b247e53e89b175d5fa77e4f7720d04336c74ecb4d099ee800340298c89c393de",
+  "linkedQuestionCount": 11,
+  "founderVisualApproval": {
+    "status": "approved",
+    "scope": "exact generated Die nuwe tekkies illustration as visual reference; user said 'Okay this is approved' after identifying Ayanda and her mother",
+    "generationId": "21ed4c59-81cf-4b7c-8f32-c5a0efb12882"
+  },
+  "master": {
+    "filename": "a_mother_s_hopeful_shoe_conversation.png",
+    "width": 1774,
+    "height": 887,
+    "bytes": 2717002,
+    "sha256": "ef52b19cdd4ecc749975862cb2267ab5ac49b710d46f4286cdd6b9836bde9fee",
+    "exception": "Native generated master below IPS2.1 minimum 1920x960; founder-approved visual retained without artificial upscaling. Hair/headwrap at top touches frame; retain approved composition."
+  },
+  "delivery": {
+    "filename": "die-nuwe-tekkies-v01.webp",
+    "width": 1440,
+    "height": 720,
+    "bytes": 145366,
+    "sha256": "5682a8381ad4c75b36ed3770d8e63cabb246f86302b1e147757caf45d195ae37",
+    "webpQuality": 78,
+    "opaque": true,
+    "visualCheck": "Resized full frame without cropping or stretching; visually inspected",
+    "repositoryBinaryStatus": "not uploaded; delivery prepared in conversation"
+  },
+  "referenceDirection": "Warm cinematic 3D storybook, tactile fabric and material detail, natural expressions, coherent lighting, story-specific scene. Reuse visual language rather than exact character identity across unrelated stories.",
+  "displayClass": "supported-reading-only",
+  "runtimeApproved": false,
+  "approvedQuestionIds": [],
+  "notes": "Illustration visibly depicts torn old sneakers; can cue vocabulary and event order. Not approved for independent assessment. Backend exposure and evidence policy, exact asset registration and device checks remain pending. Approval is for this image, not all ten briefs or automatic sharing."
+}

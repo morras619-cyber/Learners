@@ -1,0 +1,32 @@
+# Local development services. Nothing here is used in production.
+# Start with:  npm run db:up     Stop with:  npm run db:down
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: learners
+      POSTGRES_PASSWORD: learners_dev_password # local only, not a real secret
+      POSTGRES_DB: learners_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U learners -d learners_dev"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  # Mailpit catches every email the app sends locally (e.g. email verification).
+  # Open http://localhost:8025 to read them. Nothing is delivered to real inboxes.
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP
+      - "8025:8025" # web inbox
+
+volumes:
+  pgdata:

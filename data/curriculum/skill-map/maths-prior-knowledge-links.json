@@ -1,0 +1,3399 @@
+{
+  "note": "MIF1 (20 December 2026). For every ATP 'Prerequisite skill or pre-knowledge' statement of Grades 4-7 (word for word), the earlier ATP objectives that teach it. Matched by wording only. fit: same = the objective teaches all of it; part = part of it (smaller range, one of several skills); related = close but not the same. A statement with no match keeps the reason. Proposed and checked by separate AI agents; NOT teacher-reviewed. The Grade 1-3 ATPs print a 'PREVIOUS KNOWLEDGE' row per term (for example ATP G1 p.2, G3 p.11); since MIF1.1 they are imported separately in maths-previous-knowledge-g1-3.json, with six inferred links in maths-inferred-prerequisites.json.",
+  "proposedBy": "curriculum-researcher agents (Grades 4-5; Grades 6-7), 20 December 2026",
+  "reviewedBy": "separate curriculum-researcher agent (adversarial, read-only), 20 December 2026 (AI): 28 findings, applied or recorded in docs/review/mif1-review-passes.md",
+  "verification": "ai-proposed-not-teacher-reviewed",
+  "statements": [
+    {
+      "topicCode": "G4-T1-01",
+      "index": 0,
+      "text": "Counting ordering, comparing and representing the place value of three-digit numbers up to 800",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-01-04",
+          "fit": "part",
+          "why": "counting only: \"Count forwards and backwards in 1s from any number between 0 to 800\""
+        },
+        {
+          "objectiveCode": "G3-T4-05-03",
+          "fit": "part",
+          "why": "comparing only: \"Describe and compare numbers to 800 – smaller than, greater than\""
+        },
+        {
+          "objectiveCode": "G3-T4-05-02",
+          "fit": "part",
+          "why": "ordering only: \"Describe and order numbers from smallest to greatest and greatest to smallest\""
+        },
+        {
+          "objectiveCode": "G3-T4-06-03",
+          "fit": "part",
+          "why": "place value only: \"Identify and state the value of each digit\" (G3 Term 4 place value)"
+        },
+        {
+          "objectiveCode": "G3-T4-06-04",
+          "fit": "part",
+          "why": "representing place value: \"Decompose ... up to 900 into multiples of hundreds, tens and ones\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-01",
+      "index": 1,
+      "text": "Recognise the place value of digits in whole numbers to at least three-digit numbers up to 800",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-06-03",
+          "fit": "same",
+          "why": "\"Identify and state the value of each digit\"; Term 4 place-value topic reaches 999, covering 800"
+        },
+        {
+          "objectiveCode": "G3-T4-06-01",
+          "fit": "same",
+          "why": "\"Know what each digit represents\" in the Grade 3 Term 4 place value topic"
+        },
+        {
+          "objectiveCode": "G3-T4-06-04",
+          "fit": "part",
+          "why": "\"Decompose ... up to 900 into multiples of hundreds, tens and ones\" shows digit values"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-01",
+      "index": 2,
+      "text": "Round off to the nearest 10",
+      "matches": [],
+      "noMatchReason": "Not taught as an objective in Grades 1-3 ATP. Grade 3 ATP names \"rounding off in tens\" only in calculation-strategy topic headings (pp. 2, 5, 8, 11), which were not imported as objectives. Grade 4 itself teaches it in this topic (G4-T1-01-05)."
+    },
+    {
+      "topicCode": "G4-T1-02",
+      "index": 0,
+      "text": "Multiply 2, 3, 4, 5 and 10 to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-08-03",
+          "fit": "same",
+          "why": "\"Multiply numbers 1 to 10 by 2, 4, 5, 10, 3 and 5 to 100\""
+        },
+        {
+          "objectiveCode": "G3-T4-08-02",
+          "fit": "part",
+          "why": "\"Multiply 1-10 by 2 and 5 to 100\": only 2 and 5 of the five tables"
+        },
+        {
+          "objectiveCode": "G3-T4-02-05",
+          "fit": "part",
+          "why": "facts for \"two times table up to 2×10\" and \"ten times table up to 10×10\" only"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-02",
+      "index": 1,
+      "text": "Divide numbers to 100 by 2, 3, 4, 5 and 10",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-08-04",
+          "fit": "same",
+          "why": "\"Divide numbers to 99 by 2, 3, 5, 4, 10\" matches dividing to 100 by these numbers"
+        },
+        {
+          "objectiveCode": "G3-T4-08-03",
+          "fit": "part",
+          "why": "\"Divide numbers to 99 by 2, 5, 10\": three of the five divisors"
+        },
+        {
+          "objectiveCode": "G3-T4-02-05",
+          "fit": "part",
+          "why": "only \"20 ÷ 2\" and \"100 ÷ 10\" facts of the two and ten times tables"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-02",
+      "index": 2,
+      "text": "Use of appropriate symbols (+, −, ×, ÷, =)",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-08-05",
+          "fit": "part",
+          "why": "\"Addition and subtraction to 999 (+, -, =, □)\": the +, −, = symbols"
+        },
+        {
+          "objectiveCode": "G3-T3-08-03",
+          "fit": "part",
+          "why": "\"Multiply numbers 1 to 10 by 2, 4, 5, 10, 3 and 5 to 100 (×, □, =)\": the × symbol"
+        },
+        {
+          "objectiveCode": "G3-T3-08-04",
+          "fit": "part",
+          "why": "\"Divide numbers to 99 by 2, 3, 5, 4, 10 (÷, □, =)\": the ÷ symbol"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-03",
+      "index": 0,
+      "text": "Counting, ordering, comparing and representing the place value of three-digit numbers up to 800",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-01-04",
+          "fit": "part",
+          "why": "counting only: \"Count forwards and backwards in 1s from any number between 0 to 800\""
+        },
+        {
+          "objectiveCode": "G3-T4-05-03",
+          "fit": "part",
+          "why": "comparing only: \"Describe and compare numbers to 800 – smaller than, greater than\""
+        },
+        {
+          "objectiveCode": "G3-T4-05-02",
+          "fit": "part",
+          "why": "ordering only: \"Describe and order numbers from smallest to greatest and greatest to smallest\""
+        },
+        {
+          "objectiveCode": "G3-T4-06-03",
+          "fit": "part",
+          "why": "place value only: \"Identify and state the value of each digit\" (G3 Term 4 place value)"
+        },
+        {
+          "objectiveCode": "G3-T4-06-04",
+          "fit": "part",
+          "why": "representing place value: \"Decompose ... up to 900 into multiples of hundreds, tens and ones\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-03",
+      "index": 1,
+      "text": "Add up to 800",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-08-05",
+          "fit": "same",
+          "why": "\"Addition and subtraction to 800 (+, -, =, □)\": the addition part, same range"
+        },
+        {
+          "objectiveCode": "G3-T4-07-02",
+          "fit": "part",
+          "why": "in context only: \"addition and subtraction with 3 -digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-03",
+      "index": 2,
+      "text": "Subtract from 800",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-08-05",
+          "fit": "same",
+          "why": "\"Addition and subtraction to 800 (+, -, =, □)\": the subtraction part, same range"
+        },
+        {
+          "objectiveCode": "G3-T4-07-02",
+          "fit": "part",
+          "why": "in context only: \"addition and subtraction with 3 -digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-03",
+      "index": 3,
+      "text": "Recognise the place value of digits in whole numbers to at least 800",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-06-03",
+          "fit": "same",
+          "why": "\"Identify and state the value of each digit\"; Term 4 place-value topic reaches 999, covering 800"
+        },
+        {
+          "objectiveCode": "G3-T4-06-01",
+          "fit": "same",
+          "why": "\"Know what each digit represents\" in the Grade 3 Term 4 place value topic"
+        },
+        {
+          "objectiveCode": "G3-T4-06-04",
+          "fit": "part",
+          "why": "\"Decompose ... up to 900 into multiples of hundreds, tens and ones\" shows digit values"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-03",
+      "index": 4,
+      "text": "Round off to the nearest 10, 100 and 1 000",
+      "matches": [],
+      "noMatchReason": "Not taught as an objective in Grades 1-3 ATP (Grade 3 names only \"rounding off in tens\" as a calculation strategy in topic headings, not imported). Taught in the same grade and same term by G4-T1-01-05 (\"Round off to the nearest 10, 100 and 1 000\"), which falls outside the earlier-term rule."
+    },
+    {
+      "topicCode": "G4-T1-03",
+      "index": 5,
+      "text": "Adding and subtracting units, multiples of 10 and multiples of 100 to/from any three-digit number up to 800",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-02-06",
+          "fit": "part",
+          "why": "units and tens only: \"Compare numbers to 800 and say which is: 1, 2, 3, 4, 5, 10 more or ... less\""
+        },
+        {
+          "objectiveCode": "G3-T4-02-04",
+          "fit": "part",
+          "why": "smaller range: \"Add or subtract multiples of 10 from 0-100\""
+        },
+        {
+          "objectiveCode": "G3-T4-01-03",
+          "fit": "related",
+          "why": "counting \"20s, 25s, 50s, 100s to at least 1000\" supports adding multiples of 100"
+        },
+        {
+          "objectiveCode": "G3-T3-08-05",
+          "fit": "part",
+          "why": "\"Addition and subtraction to 800\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-05",
+      "index": 0,
+      "text": "Multiply 2, 3, 4, 5 and 10 to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-08-03",
+          "fit": "same",
+          "why": "\"Multiply numbers 1 to 10 by 2, 4, 5, 10, 3 and 5 to 100\""
+        },
+        {
+          "objectiveCode": "G3-T4-08-02",
+          "fit": "part",
+          "why": "\"Multiply 1-10 by 2 and 5 to 100\": only 2 and 5 of the five tables"
+        },
+        {
+          "objectiveCode": "G3-T4-02-05",
+          "fit": "part",
+          "why": "facts for \"two times table up to 2×10\" and \"ten times table up to 10×10\" only"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-05",
+      "index": 1,
+      "text": "Multiply 1 by one-digit whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-08-03",
+          "fit": "part",
+          "why": "\"Multiply numbers 1 to 10 by 2, 4, 5, 10, 3 and 5\": includes 1 x 2, 1 x 3, 1 x 4, 1 x 5 (if the ATP means the identity property, this is only related)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-05",
+      "index": 2,
+      "text": "Halving and doubling",
+      "matches": [],
+      "noMatchReason": "Not taught as an objective in Grades 1-3 ATP. Grade 3 ATP names \"doubling or halving\" / \"doubling and halving\" only as calculation strategies in topic headings (pp. 1-2, 4-5, 7-8, 10-11), not imported as objectives. Grade 4 teaches it in this same topic (G4-T1-05-04)."
+    },
+    {
+      "topicCode": "G4-T1-05",
+      "index": 3,
+      "text": "Multiplication facts for units by multiples of 10 and 100",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-02-05",
+          "fit": "related",
+          "why": "only units by 10: \"ten times table up to 10×10\"; nothing on multiples of 10 or 100"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-05",
+      "index": 4,
+      "text": "Building up and breaking down three-digit whole numbers.",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-06-05",
+          "fit": "part",
+          "why": "breaking down only: \"Decompose ... up to 999 into multiples of hundreds, tens and ones\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T1-05",
+      "index": 5,
+      "text": "Round off to the nearest 10 and estimate answers",
+      "matches": [],
+      "noMatchReason": "Not taught as an objective in Grades 1-3 ATP (rounding in tens appears only in Grade 3 strategy headings). Taught in the same grade and term by G4-T1-01-05 (rounding) and G4-T1-03-02 (\"Estimation\"), outside the earlier-term rule."
+    },
+    {
+      "topicCode": "G4-T2-02",
+      "index": 0,
+      "text": "Divide numbers to 100 by 2, 3, 4, 5 and 10",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-08-04",
+          "fit": "same",
+          "why": "\"Divide numbers to 99 by 2, 3, 5, 4, 10\" matches dividing to 100 by these numbers"
+        },
+        {
+          "objectiveCode": "G3-T4-08-03",
+          "fit": "part",
+          "why": "\"Divide numbers to 99 by 2, 5, 10\": three of the five divisors"
+        },
+        {
+          "objectiveCode": "G3-T4-02-05",
+          "fit": "part",
+          "why": "only \"20 ÷ 2\" and \"100 ÷ 10\" facts of the two and ten times tables"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-02",
+      "index": 1,
+      "text": "Halving and doubling",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-04",
+          "fit": "part",
+          "why": "Grade 4 Term 1 techniques list includes \"Doubling and halving\" (\"Use any two techniques\": this technique is one option, so part)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-02",
+      "index": 2,
+      "text": "Building up and breaking down three-digit whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-04",
+          "fit": "part",
+          "why": "Term 1 multiplication techniques include \"Building up and breaking down numbers\" (\"Use any two techniques\": this technique is one option, so part)"
+        },
+        {
+          "objectiveCode": "G4-T1-03-02",
+          "fit": "part",
+          "why": "Term 1 addition/subtraction techniques include \"Building up and breaking down numbers\" (\"Use any two techniques\": this technique is one option, so part)"
+        },
+        {
+          "objectiveCode": "G3-T4-06-05",
+          "fit": "part",
+          "why": "breaking down only: \"Decompose ... up to 999 into multiples of hundreds, tens and ones\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-02",
+      "index": 3,
+      "text": "Use multiplication and division as inverse operations",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-04",
+          "fit": "part",
+          "why": "Term 1 technique: \"Using multiplication and division as inverse operations\" (\"Use any two techniques\": this technique is one option, so part)"
+        },
+        {
+          "objectiveCode": "G3-T4-02-02",
+          "fit": "related",
+          "why": "Grade 3 mental maths bullet: \"use relationship between × and ÷\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-02",
+      "index": 4,
+      "text": "Round off to the nearest 10 and estimate answers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-01-05",
+          "fit": "part",
+          "why": "rounding only: \"Round off to the nearest 10, 100 and 1 000\""
+        },
+        {
+          "objectiveCode": "G4-T1-05-04",
+          "fit": "part",
+          "why": "estimating only: techniques list includes \"Estimation\""
+        },
+        {
+          "objectiveCode": "G4-T1-03-02",
+          "fit": "part",
+          "why": "techniques include \"Estimation\" and \"Rounding off and compensating\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-03",
+      "index": 0,
+      "text": "Investigate and extend patterns",
+      "matches": [
+        {
+          "objectiveCode": "G3-T2-13-01",
+          "fit": "part",
+          "why": "\"Copy, extend and describe simple geometric patterns\": extend, but not \"investigate\""
+        },
+        {
+          "objectiveCode": "G3-T1-11-01",
+          "fit": "part",
+          "why": "\"Copy, extend and describe – Simple patterns made of physical objects, drawings, shapes\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-03",
+      "index": 1,
+      "text": "Describe patterns in own words",
+      "matches": [
+        {
+          "objectiveCode": "G3-T2-13-01",
+          "fit": "part",
+          "why": "\"Copy, extend and describe simple geometric patterns\": describe named"
+        },
+        {
+          "objectiveCode": "G3-T1-11-03",
+          "fit": "part",
+          "why": "\"Create and describe own patterns\": describing patterns the learner made"
+        },
+        {
+          "objectiveCode": "G3-T1-11-01",
+          "fit": "part",
+          "why": "\"Copy, extend and describe – Simple patterns made of physical objects, drawings, shapes\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-04",
+      "index": 0,
+      "text": "Investigate and extend patterns",
+      "matches": [
+        {
+          "objectiveCode": "G2-T4-12-02",
+          "fit": "part",
+          "why": "\"Number patterns: copy, extend and describe to 200\"; Grade 3 ATP has no number-pattern objective"
+        },
+        {
+          "objectiveCode": "G2-T3-11-02",
+          "fit": "part",
+          "why": "\"Number patterns: Copy, extend and describe to 150 (multiples of 10, 5, 2, 3, 4)\""
+        },
+        {
+          "objectiveCode": "G3-T4-01-09",
+          "fit": "related",
+          "why": "counting \"10s, 5s and 2s, 3s, 4s ... between 0-1000\" under \"integrated with number patterns\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-04",
+      "index": 1,
+      "text": "Describe patterns in own words",
+      "matches": [
+        {
+          "objectiveCode": "G2-T4-12-02",
+          "fit": "part",
+          "why": "\"Number patterns: copy, extend and describe to 200 – create own number patterns\""
+        },
+        {
+          "objectiveCode": "G2-T3-11-02",
+          "fit": "part",
+          "why": "\"Number patterns: Copy, extend and describe to 150\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-05",
+      "index": 0,
+      "text": "Identify circles, triangles, squares and rectangles",
+      "matches": [
+        {
+          "objectiveCode": "G3-T2-10-01",
+          "fit": "same",
+          "why": "\"Range of 2D shapes (rectangles, triangles, circles, squares)\""
+        },
+        {
+          "objectiveCode": "G2-T3-13-03",
+          "fit": "part",
+          "why": "\"Recognise, name, describe, sort and compare 2d shapes\": shapes not listed"
+        },
+        {
+          "objectiveCode": "G1-T3-10-02",
+          "fit": "part",
+          "why": "\"Recognise & name: circles, triangles, squares\": no rectangles"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-05",
+      "index": 1,
+      "text": "Describe, sort and compare 2D shapes in terms of the following:\n– Shape\n– Straight sides\n– Round sides",
+      "matches": [
+        {
+          "objectiveCode": "G2-T3-13-03",
+          "fit": "part",
+          "why": "\"Recognise, name, describe, sort and compare 2d shapes – range of shapes features of shapes\""
+        },
+        {
+          "objectiveCode": "G3-T2-10-02",
+          "fit": "part",
+          "why": "\"Features of shapes\": no sorting or comparing named"
+        },
+        {
+          "objectiveCode": "G3-T2-13-02",
+          "fit": "part",
+          "why": "\"Recognise, describe 2d shapes and features\""
+        },
+        {
+          "objectiveCode": "G3-T1-15-02",
+          "fit": "related",
+          "why": "3D objects, not 2D shapes: \"Features of objects in terms of: straight sides, round sides\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T2-06",
+      "index": 0,
+      "text": "Recognise and name 3-D objects in the classroom and in pictures\n– ball shapes (spheres)\n– box shapes (prisms)\n– cylinders",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-15-01",
+          "fit": "same",
+          "why": "\"Range of 3D objects – boxes, balls, cylinders\""
+        },
+        {
+          "objectiveCode": "G2-T4-11-01",
+          "fit": "part",
+          "why": "\"3D objects, 2D shapes according to range and features\": objects not named"
+        },
+        {
+          "objectiveCode": "G2-T1-14-02",
+          "fit": "related",
+          "why": "\"which 3D objects can roll, slide (spheres, prisms)\": names spheres and prisms"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-02",
+      "index": 0,
+      "text": "Use and name unitary and non-unitary fractions in familiar contexts including halves, quarters, eighths, thirds, sixths and fifths",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-09-01",
+          "fit": "same",
+          "why": "\"Use, name unitary fractions and non-unitary fractions 1/2, 1/4, 1/3, 1/5, 1/6, 1/8, 3/4 ...\""
+        },
+        {
+          "objectiveCode": "G3-T3-09-01",
+          "fit": "same",
+          "why": "same wording in Grade 3 Term 3: unitary and non-unitary halves to eighths"
+        },
+        {
+          "objectiveCode": "G3-T4-07-04",
+          "fit": "related",
+          "why": "familiar contexts: \"Solve problems in context ... – sharing leading to fractions\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-02",
+      "index": 1,
+      "text": "Recognise fractions in diagrammatic form",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-09-02",
+          "fit": "same",
+          "why": "\"Recognise fractions in diagrammatic form\""
+        },
+        {
+          "objectiveCode": "G3-T3-09-02",
+          "fit": "same",
+          "why": "\"Recognise fractions in diagrammatic form\" (Grade 3 Term 3)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-02",
+      "index": 2,
+      "text": "Recognise that two halves or three thirds make one whole and that one half and two quarters are equivalent",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-09-01",
+          "fit": "part",
+          "why": "\"note that 2/4 = 1/2 and 4/4 and 3/3 = 1 whole\"; two halves not named"
+        },
+        {
+          "objectiveCode": "G3-T3-09-01",
+          "fit": "part",
+          "why": "same note in Term 3: \"2/4 = 1/2 and 4/4 and 3/3 = 1 whole\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-02",
+      "index": 3,
+      "text": "Write fractions as one half, two thirds",
+      "matches": [
+        {
+          "objectiveCode": "G3-T2-09-03",
+          "fit": "part",
+          "why": "unitary only: \"Write as 1 half, 1 third, 1 quarter\""
+        },
+        {
+          "objectiveCode": "G2-T2-09-03",
+          "fit": "same",
+          "why": "\"Write fractions as 1 half, 2 thirds\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-03",
+      "index": 0,
+      "text": "Collect data about the class or school to answer questions posed by the teacher",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-13-01",
+          "fit": "part",
+          "why": "\"Collect data about the class or school\"; \"to answer questions\" not named"
+        },
+        {
+          "objectiveCode": "G3-T3-14-01",
+          "fit": "part",
+          "why": "\"Collect and sort data\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-03",
+      "index": 1,
+      "text": "Organise data supplied by teacher or workbook/textbook",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-14-01",
+          "fit": "part",
+          "why": "\"Collect and sort data\": sorting is organising; teacher-supplied data not named"
+        },
+        {
+          "objectiveCode": "G3-T2-14-01",
+          "fit": "part",
+          "why": "\"Collect and sort data\" (Grade 3 Term 2)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-03",
+      "index": 2,
+      "text": "Organise data in lists, tally marks and tables",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-13-03",
+          "fit": "part",
+          "why": "tables only: \"Represent data in – Tables, bar graphs\"; no lists or tally marks"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-03",
+      "index": 3,
+      "text": "Represent data in\n– pictograph (limited to pictographs with one-to-one correspondence)\n– bar graphs",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-13-03",
+          "fit": "part",
+          "why": "bar graphs: \"Represent data in – Tables, bar graphs\""
+        },
+        {
+          "objectiveCode": "G3-T3-14-02",
+          "fit": "part",
+          "why": "\"Represent sorted data\": graph type not named"
+        },
+        {
+          "objectiveCode": "G2-T3-12-01",
+          "fit": "part",
+          "why": "pictographs: \"represent data in pictograph\""
+        },
+        {
+          "objectiveCode": "G2-T4-13-02",
+          "fit": "related",
+          "why": "\"sorted collections (pictographs with one-to-one correspondence)\": discussed, not drawn"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-03",
+      "index": 4,
+      "text": "Answer questions about data presented in\n– pictographs (limited to pictographs with one-to-one correspondence)\n– bar graphs",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-13-01",
+          "fit": "part",
+          "why": "\"Analyse data from representations provided\": graph types not named"
+        },
+        {
+          "objectiveCode": "G3-T3-14-03",
+          "fit": "part",
+          "why": "\"Analyse and interpret data\""
+        },
+        {
+          "objectiveCode": "G2-T4-13-02",
+          "fit": "part",
+          "why": "\"Name, identify, discuss, compare, sorted collections (pictographs with one-to-one correspondence)\""
+        },
+        {
+          "objectiveCode": "G2-T4-13-03",
+          "fit": "part",
+          "why": "\"Interpret data, analyse and answer questions\": graph types not named"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-04",
+      "index": 0,
+      "text": "Estimate, measure, compare, order and record mass",
+      "matches": [
+        {
+          "objectiveCode": "G3-T2-11-01",
+          "fit": "same",
+          "why": "\"Estimate, measure, compare, order, record mass using balancing scale and non-standard measures\""
+        },
+        {
+          "objectiveCode": "G2-T2-11-01",
+          "fit": "same",
+          "why": "Mass: \"Estimate, measure, compare, order, and record. (using a scale and non-standard measures)\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-04",
+      "index": 1,
+      "text": "Compare, order and record the mass of commercially packaged objects",
+      "matches": [
+        {
+          "objectiveCode": "G3-T2-11-01",
+          "fit": "part",
+          "why": "\"compare, order, record mass\"; commercially packaged objects not named"
+        },
+        {
+          "objectiveCode": "G3-T2-11-03",
+          "fit": "related",
+          "why": "\"Introduce formal units of measurement read scale: grams, kilograms\" used on packaging"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T3-05",
+      "index": 0,
+      "text": "Recognise and draw line of symmetry in 2-D geometrical and non-geometrical shapes",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-05-05",
+          "fit": "same",
+          "why": "Grade 4 Term 2: \"Recognize, draw and describe line(s) of symmetry in 2-D shapes\""
+        },
+        {
+          "objectiveCode": "G3-T2-10-03",
+          "fit": "part",
+          "why": "single word \"Symmetry\" in Grade 3 Term 2 space and shape"
+        },
+        {
+          "objectiveCode": "G2-T4-11-04",
+          "fit": "same",
+          "why": "\"recognise and draw a line in a symmetrical and 2D geometrical and non-geometrical shapes\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-01",
+      "index": 0,
+      "text": "Read dates on calendars",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-10-01",
+          "fit": "same",
+          "why": "\"Read dates on calendars, place birthdays on calendars\""
+        },
+        {
+          "objectiveCode": "G3-T1-10-01",
+          "fit": "same",
+          "why": "\"Read dates on calendars, place birthdays, public events, holidays on calendars\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-01",
+      "index": 1,
+      "text": "Place birthdays, religious festivals, public holidays, historical events and school events on a calendar",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-10-01",
+          "fit": "part",
+          "why": "\"place birthdays, public events, holidays on calendars\"; festivals, history, school events not named"
+        },
+        {
+          "objectiveCode": "G3-T4-10-01",
+          "fit": "part",
+          "why": "birthdays only: \"place birthdays on calendars\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-01",
+      "index": 2,
+      "text": "Use calendars to calculate and describe lengths of time in days or weeks or months, including the following:\n– Converting between days and weeks\n– Converting between weeks and months",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-10-03",
+          "fit": "same",
+          "why": "\"Use calendars to calculate the length of time in days and weeks, convert between days and weeks, ... weeks and months\""
+        },
+        {
+          "objectiveCode": "G3-T3-10-02",
+          "fit": "part",
+          "why": "\"Use calendars to calculate and describe length of time in days or weeks\": no months"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-01",
+      "index": 3,
+      "text": "Use clocks to calculate length of time in hours, half hours and quarters of an hour",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-12-01",
+          "fit": "part",
+          "why": "\"Use clocks to calculate length and passing of time in hours or half hours\": no quarters"
+        },
+        {
+          "objectiveCode": "G3-T4-10-02",
+          "fit": "part",
+          "why": "\"Tell 12-hour time in hours, half hours and quarter hours ... length of time\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-02",
+      "index": 0,
+      "text": "Estimate, measure, compare, order and record length using non-standard measures, e.g. hand spans, paces, pencil lengths, counters, etc.",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-12-01",
+          "fit": "part",
+          "why": "\"Estimate, measure, compare and record length using non-standard measures: handspans, paces\" (does not include \"order\")"
+        },
+        {
+          "objectiveCode": "G2-T1-10-01",
+          "fit": "part",
+          "why": "\"Estimate, measure, compare, order\": non-standard measures named in sibling G2-T1-10-02"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-02",
+      "index": 1,
+      "text": "Describe the length of objects by counting and stating the length in informal units",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-12-02",
+          "fit": "same",
+          "why": "\"Describe the length of objects and give the length in informal units\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-03",
+      "index": 0,
+      "text": "Solve problems in contexts involving length",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-03-03",
+          "fit": "related",
+          "why": "Grade 4 Term 1: \"Solve problems involving whole numbers, including ... Measurement contexts\""
+        },
+        {
+          "objectiveCode": "G2-T4-10-01",
+          "fit": "related",
+          "why": "Grade 2 Term 4 length, mass, capacity includes problem solving"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-03",
+      "index": 1,
+      "text": "Convert between the following:\n– Millimetres (mm) and centimetres (cm)\n– Centimetres (cm) and metres (m)\n– Metres (m) and kilometres (km)",
+      "matches": [],
+      "noMatchReason": "Not taught as an objective in Grades 1-3 ATP (Grade 3 Term 4 \"Length, Mass, Capacity\" topic has no imported objectives). Grade 4 teaches it in the same term (G4-T4-02-04), outside the earlier-term rule."
+    },
+    {
+      "topicCode": "G4-T4-04",
+      "index": 0,
+      "text": "Estimate, measure, compare, order and record the capacity of objects by measuring in litres, half litres and quarter litres",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-13-01",
+          "fit": "part",
+          "why": "non-standard only: \"Estimate, measure, compare and record volume using non-standard measures\""
+        },
+        {
+          "objectiveCode": "G3-T3-13-03",
+          "fit": "part",
+          "why": "\"Use language to talk about comparisons: with litres, know that 1 cup = 250 ml\""
+        },
+        {
+          "objectiveCode": "G2-T3-10-02",
+          "fit": "part",
+          "why": "\"Introducing formal measuring: Litre, ml\": no half or quarter litres"
+        },
+        {
+          "objectiveCode": "G2-T3-10-03",
+          "fit": "part",
+          "why": "\"Estimate, measure, compare, order and record the capacity of commercially packaged object\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G4-T4-04",
+      "index": 1,
+      "text": "Describe the volume on jugs where the volume is near to a numbered millilitre gradation line using almost/ nearly/close to/a bit more than/more or less than/exactly the number of litres read on the jug",
+      "matches": [
+        {
+          "objectiveCode": "G3-T3-13-03",
+          "fit": "related",
+          "why": "\"Use language to talk about comparisons: with litres\"; no jug gradation reading named"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-01",
+      "index": 0,
+      "text": "Counting ordering, comparing, and representing place value of 4-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-01-02",
+          "fit": "part",
+          "why": "\"Order, compare and represent numbers to at least four-digit numbers\": not counting or place value"
+        },
+        {
+          "objectiveCode": "G4-T1-01-01",
+          "fit": "part",
+          "why": "counting: \"Count forwards and backwards in 2s ... 100s between 0 and at least 10 000\""
+        },
+        {
+          "objectiveCode": "G4-T1-01-04",
+          "fit": "part",
+          "why": "place value: \"Recognise the place value of digits ... to at least four-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-01",
+      "index": 1,
+      "text": "Recognise the place value of digits in whole numbers to at least 4-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-01-04",
+          "fit": "same",
+          "why": "\"Recognise the place value of digits in whole numbers to at least four-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-01",
+      "index": 2,
+      "text": "Rounding off to the nearest 100",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-01-05",
+          "fit": "same",
+          "why": "\"Round off to the nearest 10, 100 and 1 000\" includes nearest 100"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-02",
+      "index": 0,
+      "text": "Multiply 2, 3, 4, 5 and 10 to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-01",
+          "fit": "part",
+          "why": "\"Multiplication of one-digit numbers by numbers up to 10\": covers 2-5 and 10 x 1 to 10 x 9, not 10 x 10 = 100"
+        },
+        {
+          "objectiveCode": "G3-T3-08-03",
+          "fit": "same",
+          "why": "\"Multiply numbers 1 to 10 by 2, 4, 5, 10, 3 and 5 to 100\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-02",
+      "index": 1,
+      "text": "Divide numbers to 100 by 2, 3, 4, 5 and 10",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-02-01",
+          "fit": "part",
+          "why": "\"Division of at least a two-digit number by a one-digit number\": no division by 10"
+        },
+        {
+          "objectiveCode": "G3-T3-08-04",
+          "fit": "same",
+          "why": "\"Divide numbers to 99 by 2, 3, 5, 4, 10\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-02",
+      "index": 2,
+      "text": "Use of appropriate symbols (+, −, ×, ÷, =)",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-02-01",
+          "fit": "related",
+          "why": "\"Write number sentences to describe problem situations\"; symbols not listed"
+        },
+        {
+          "objectiveCode": "G3-T4-08-05",
+          "fit": "part",
+          "why": "\"Addition and subtraction to 999 (+, -, =, □)\""
+        },
+        {
+          "objectiveCode": "G3-T3-08-03",
+          "fit": "part",
+          "why": "\"... (×, □, =)\": the × symbol"
+        },
+        {
+          "objectiveCode": "G3-T3-08-04",
+          "fit": "part",
+          "why": "\"... (÷, □, =)\": the ÷ symbol"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-03",
+      "index": 0,
+      "text": "Addition and subtraction of 4-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-03-01",
+          "fit": "same",
+          "why": "\"Addition and subtraction of whole numbers of at least 4-digits\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-03",
+      "index": 1,
+      "text": "Round off to the nearest 10, 100, 1 000 and estimate answers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-01-05",
+          "fit": "part",
+          "why": "rounding: \"Round off to the nearest 10, 100 and 1 000\""
+        },
+        {
+          "objectiveCode": "G4-T1-03-02",
+          "fit": "part",
+          "why": "techniques include \"Estimation\" and \"Rounding off and compensating\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-03",
+      "index": 2,
+      "text": "Adding and subtracting units, multiples of 10 and multiples of 100, 1 000 to/from any 4-digit number",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-03-01",
+          "fit": "part",
+          "why": "\"Addition and subtraction of whole numbers of at least 4-digits\"; units and multiples not singled out (adding units or multiples of 10, 100, 1 000 is a case of 4-digit addition)"
+        },
+        {
+          "objectiveCode": "G4-T1-01-01",
+          "fit": "related",
+          "why": "counting \"in ... 10s ... 100s between 0 and at least 10 000\" supports adding multiples"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-05",
+      "index": 0,
+      "text": "Multiply at least and 2-digit by 2-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-03",
+          "fit": "same",
+          "why": "\"Multiplication of at least a whole two-digit number by two-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-05",
+      "index": 1,
+      "text": "Doubling and halving",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-04",
+          "fit": "part",
+          "why": "techniques list includes \"Doubling and halving\" (\"Use any two techniques\": this technique is one option, so part)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-05",
+      "index": 2,
+      "text": "Multiplication facts for units by multiples of 10, 100 and 1 000",
+      "matches": [
+        {
+          "objectiveCode": "G3-T4-02-05",
+          "fit": "related",
+          "why": "\"ten times table up to 10x10\", as for G4-T1-05 index 3"
+        },
+        {
+          "objectiveCode": "G4-T1-05-02",
+          "fit": "related",
+          "why": "Two-digit by one-digit multiplication includes multiples of 10 times units (30 x 4). CAPS IP p.13 lists these facts in Grade 4; the 2026 G4 ATP has no objective for them (ATP gap, open question)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-05",
+      "index": 3,
+      "text": "Building up and breaking down 4-digit whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-04",
+          "fit": "part",
+          "why": "techniques include \"Building up and breaking down numbers\" (\"Use any two techniques\": this technique is one option, so part)"
+        },
+        {
+          "objectiveCode": "G4-T1-03-02",
+          "fit": "part",
+          "why": "techniques include \"Building up and breaking down numbers\" (\"Use any two techniques\": this technique is one option, so part)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-05",
+      "index": 4,
+      "text": "Round off to the nearest 10, 100 and 1 000 to estimate answers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-01-05",
+          "fit": "part",
+          "why": "rounding: \"Round off to the nearest 10, 100 and 1 000\""
+        },
+        {
+          "objectiveCode": "G4-T1-05-04",
+          "fit": "part",
+          "why": "estimating: techniques list includes \"Estimation\""
+        },
+        {
+          "objectiveCode": "G4-T1-03-02",
+          "fit": "part",
+          "why": "techniques include \"Estimation\" and \"Rounding off and compensating\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-05",
+      "index": 5,
+      "text": "Multiples of 1-digit numbers to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-05-05",
+          "fit": "same",
+          "why": "\"Multiples of one-digit numbers to at least 100\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T1-05",
+      "index": 6,
+      "text": "1 in terms of its multiplicative property",
+      "matches": [],
+      "noMatchReason": "Not taught as an objective in Grades 1-4 ATP: Grade 4 has only \"0 in terms of its additive property\" (G4-T1-02-04). Grade 5 teaches it in the same term (G5-T1-02-03), outside the earlier-term rule."
+    },
+    {
+      "topicCode": "G5-T2-02",
+      "index": 0,
+      "text": "Division of 3-digit numbers by 1-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-02-02",
+          "fit": "same",
+          "why": "\"Division of at least a whole three-digit number by one-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-02",
+      "index": 1,
+      "text": "Solve problems in financial and measurement contexts with whole numbers including sharing, grouping and rate",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-02-04",
+          "fit": "same",
+          "why": "\"Financial contexts\", \"Measurement contexts\", \"(rate)\", \"Grouping and equal sharing with remainders\""
+        },
+        {
+          "objectiveCode": "G5-T1-05-05",
+          "fit": "part",
+          "why": "Grade 5 Term 1: financial, measurement contexts and \"(rate)\"; no sharing or grouping"
+        },
+        {
+          "objectiveCode": "G4-T1-05-08",
+          "fit": "part",
+          "why": "Grade 4 Term 1: financial, measurement contexts and \"(rate)\"; no sharing or grouping"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-02",
+      "index": 2,
+      "text": "Multiples of 2-digit numbers to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-05-03",
+          "fit": "same",
+          "why": "Grade 5 Term 1: \"Multiples of 2-digits whole numbers to at least 100\""
+        },
+        {
+          "objectiveCode": "G4-T1-05-05",
+          "fit": "part",
+          "why": "one-digit only: \"Multiples of one-digit numbers to at least 100\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-02",
+      "index": 3,
+      "text": "Factors of 2-digit whole numbers to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-05-04",
+          "fit": "same",
+          "why": "Grade 5 Term 1: \"Factors of 2-digit whole numbers to at least 100\""
+        },
+        {
+          "objectiveCode": "G4-T1-05-07",
+          "fit": "same",
+          "why": "\"Factors of two-digit whole numbers to at least 100\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-02",
+      "index": 4,
+      "text": "1 in terms of its multiplicative property",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-02-03",
+          "fit": "same",
+          "why": "Grade 5 Term 1 bullet: \"1 in terms of its multiplicative property\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-03",
+      "index": 0,
+      "text": "Describe, compare and order common fractions of different denominators (halves, thirds, quarters, fifths, sixths, sevenths, eighths) fractions in diagram form",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-02-01",
+          "fit": "same",
+          "why": "\"Compare and order common fractions with different denominators (halves, thirds, ... eighths)\""
+        },
+        {
+          "objectiveCode": "G4-T3-02-02",
+          "fit": "same",
+          "why": "\"Describe and compare common fractions in diagram form\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-03",
+      "index": 1,
+      "text": "Equivalent fractions",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-02-06",
+          "fit": "same",
+          "why": "\"Recognise and use equivalent forms of common fractions (denominators which are multiples of one another)\""
+        },
+        {
+          "objectiveCode": "G3-T4-09-01",
+          "fit": "part",
+          "why": "\"note that 2/4 = 1/2\": one equivalence only"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-03",
+      "index": 2,
+      "text": "Adding fractions in context",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-02-04",
+          "fit": "part",
+          "why": "\"Addition of common fractions with same denominators\": no context named"
+        },
+        {
+          "objectiveCode": "G4-T3-02-05",
+          "fit": "part",
+          "why": "\"Solve problems in contexts involving fractions\": addition not named"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-05",
+      "index": 0,
+      "text": "Investigate and extend patterns",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-04-01",
+          "fit": "same",
+          "why": "\"Investigate and extend numeric patterns looking for relationships or rules\""
+        },
+        {
+          "objectiveCode": "G4-T2-03-01",
+          "fit": "same",
+          "why": "\"Investigate and extend geometric patterns looking for relationships or rules\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-05",
+      "index": 1,
+      "text": "Describe patterns in own words",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-04-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules ... in learners’ own words\""
+        },
+        {
+          "objectiveCode": "G4-T2-03-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules in learners’ own words\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-06",
+      "index": 0,
+      "text": "Identify circles, triangles, squares and rectangles",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-05-01",
+          "fit": "part",
+          "why": "\"Recognise, visualise and name 2-D shapes ... Triangles, Squares, Rectangles\": no circles"
+        },
+        {
+          "objectiveCode": "G4-T2-05-02",
+          "fit": "part",
+          "why": "circles only: \"Recognise, visualise and name 2-D shapes ... focusing on circles\""
+        },
+        {
+          "objectiveCode": "G3-T2-10-01",
+          "fit": "same",
+          "why": "\"Range of 2D shapes (rectangles, triangles, circles, squares)\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T2-06",
+      "index": 1,
+      "text": "Describe, sort and compare 2D shapes in terms of the following:\n– Shape\n– Straight sides\n– Round sides",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-05-03",
+          "fit": "same",
+          "why": "\"Describe, sort and compare 2-D shapes in terms of ... Straight and curved sides\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-02",
+      "index": 0,
+      "text": "Recognise, visualise and name:rectangular prisms, spheres, cylinders and pyramids",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-06-01",
+          "fit": "same",
+          "why": "\"Recognize, visualize and name 3-D objects ... rectangular prisms, spheres, cylinders, pyramids\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-02",
+      "index": 1,
+      "text": "Describe, sort and compare 3D objects in terms of:\n– Shapes of faces\n– Flat and curved surfaces",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-06-02",
+          "fit": "same",
+          "why": "\"Describe, sort and compare 3-D objects in terms of shapes of faces, flat and curved surfaces\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-02",
+      "index": 2,
+      "text": "Make 3D models using cut-out polygons",
+      "matches": [
+        {
+          "objectiveCode": "G4-T2-06-03",
+          "fit": "same",
+          "why": "\"Make 3-D models using cut out polygons\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-03",
+      "index": 0,
+      "text": "Collect data using tally marks and tables for recording",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-03-01",
+          "fit": "same",
+          "why": "\"Collect data using tally marks and tables for recording\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-03",
+      "index": 1,
+      "text": "Draw a variety of graphs to display and interpret data including pictographs (one-to-one correspondence between data and representation), bar graphs",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-03-02",
+          "fit": "same",
+          "why": "\"Draw a variety of graphs ... pictographs (one-to-one correspondence) ... bar graphs\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-03",
+      "index": 2,
+      "text": "Critically read and interpret data represented in words, pictographs, bar graphs, pie charts",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-03-03",
+          "fit": "same",
+          "why": "\"Critically read and interpret data represented in words, pictographs, bar graphs, pie charts\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-03",
+      "index": 3,
+      "text": "Analyse data by answering questions related to data categories",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-03-04",
+          "fit": "same",
+          "why": "\"Analyse data by answering questions related to data categories\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-03",
+      "index": 4,
+      "text": "Summarise data verbally and in short written paragraphs",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-03-05",
+          "fit": "same",
+          "why": "\"Summarise data verbally and in short written paragraphs\" (plus predictions)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-03",
+      "index": 5,
+      "text": "Perform simple repeated events and list possible outcomes for experiments such as tossing a coin and rolling a die",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-03-06",
+          "fit": "same",
+          "why": "\"Perform simple repeated events and list possible outcomes ... tossing a coin, rolling a die\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-04",
+      "index": 0,
+      "text": "Estimate and practically measure 2D shapes and 3D objects using measuring instruments such as rulers, metre sticks, tape measures and trundle wheels",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-02-01",
+          "fit": "same",
+          "why": "\"Estimate and practically measure 2D shapes and 3D objects ... Rulers, Metre sticks, Tape measures, Trundle wheels\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-04",
+      "index": 1,
+      "text": "Record, compare and order lengths of shapes and objects between consecutive units",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-02-02",
+          "fit": "same",
+          "why": "\"Record, compare and order lengths ... in mm, cm, m and km\" (the consecutive units)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-04",
+      "index": 2,
+      "text": "Solving problems",
+      "matches": [],
+      "noMatchReason": "Too general: \"Solving problems\" is a subheading inside the ATP cell; its content is the next statement (index 3)."
+    },
+    {
+      "topicCode": "G5-T3-04",
+      "index": 3,
+      "text": "Solve problems in contexts involving length",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-02-03",
+          "fit": "same",
+          "why": "\"Solve problems in contexts involving length\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-04",
+      "index": 4,
+      "text": "Convert between the consecutive units",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-02-04",
+          "fit": "same",
+          "why": "\"Convert between ... mm and cm, cm and m, m and km\": consecutive units"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-04",
+      "index": 5,
+      "text": "Conversions limited to whole numbers and common fractions",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-02-05",
+          "fit": "same",
+          "why": "\"Conversions limited to whole numbers and common fractions\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-05",
+      "index": 0,
+      "text": "Measure perimeter using rulers or measuring tapes",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-03-01",
+          "fit": "same",
+          "why": "\"Measure perimeter using rulers or measuring tapes\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T3-05",
+      "index": 1,
+      "text": "Find areas of regular and irregular shapes by counting squares on grids in order to develop an understanding of square units",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-03-02",
+          "fit": "same",
+          "why": "\"Find areas of regular and irregular shapes by counting squares on grids\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-01",
+      "index": 0,
+      "text": "Read, tell and write time in 12-hour and 24-hour formats on both analogue and digital instruments in hours, minutes and seconds",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-01-01",
+          "fit": "same",
+          "why": "\"Read, tell and write time in 12-hour and 24-hour formats ... Hours, Minutes, Seconds\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-01",
+      "index": 1,
+      "text": "Calculation of the number of days between any two dates within the same or consecutive years",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-01-05",
+          "fit": "same",
+          "why": "\"Calculation of the number of days between any two dates within the same or consecutive years\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-01",
+      "index": 2,
+      "text": "Calculation of time intervals where time is given in minutes or hours only",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-01-06",
+          "fit": "same",
+          "why": "\"calculation of time intervals where time is given in ... minutes and/or hours\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-01",
+      "index": 3,
+      "text": "Reading calendars",
+      "matches": [
+        {
+          "objectiveCode": "G4-T4-01-03",
+          "fit": "same",
+          "why": "\"Reading calendars\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-02",
+      "index": 0,
+      "text": "Estimate, measure, compare, order and record length using non-standard measures, e.g. hand spans, paces, pencil lengths, counters, etc.",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-12-01",
+          "fit": "part",
+          "why": "\"Estimate, measure, compare and record length using non-standard measures: handspans, paces\"; Grade 4 has no such objective (does not include \"order\")"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-02",
+      "index": 1,
+      "text": "Describe the length of objects by counting and stating the length in informal units",
+      "matches": [
+        {
+          "objectiveCode": "G3-T1-12-02",
+          "fit": "same",
+          "why": "\"Describe the length of objects and give the length in informal units\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-03",
+      "index": 0,
+      "text": "Practical measurement and estimation using bathroom scale, kitchen scale and balance.",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-04-01",
+          "fit": "same",
+          "why": "\"Estimate and practically measure 3D objects using ... bathroom scales, kitchen scales and balances\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-03",
+      "index": 1,
+      "text": "Measuring units (g and kg) converting between grams and kilograms limited to examples with whole numbers and fractions",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-04-04",
+          "fit": "same",
+          "why": "\"Convert between grams and kilograms limited to examples with whole numbers and fractions\""
+        },
+        {
+          "objectiveCode": "G4-T3-04-02",
+          "fit": "part",
+          "why": "units only: \"Record, compare and order the mass in grams (g) and kilograms (kg)\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-04",
+      "index": 0,
+      "text": "Put 2-D shapes together to make different composite 2-D shapes including some shapes with line symmetry.",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-05-01",
+          "fit": "same",
+          "why": "\"Put 2-D shapes together to make different composite 2-D shapes including some shapes with line symmetry\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-04",
+      "index": 1,
+      "text": "Pack out 2-D shapes to make tessellated patterns including some patterns with line symmetry.",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-05-02",
+          "fit": "same",
+          "why": "\"Pack out 2-D shapes to make tessellated patterns including some patterns with line symmetry\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G5-T4-04",
+      "index": 2,
+      "text": "describing patterns in nature, from modern everyday life and our cultural heritage with reference to lines of symmetry, 2-D shapes, 3-D objects",
+      "matches": [
+        {
+          "objectiveCode": "G4-T3-05-03",
+          "fit": "same",
+          "why": "\"Refer to lines, 2-D shapes, 3-D objects and lines of symmetry when describing patterns in nature ...\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-01",
+      "index": 0,
+      "text": "Counting, ordering, comparing, representing and place value of (4-6-digit numbers)",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-01-01",
+          "fit": "part",
+          "why": "\"Order, compare and represent numbers to at least 6-digit\"; no counting"
+        },
+        {
+          "objectiveCode": "G5-T1-01-02",
+          "fit": "part",
+          "why": "\"place value of digits in whole numbers to at least 6-digit numbers\""
+        },
+        {
+          "objectiveCode": "G4-T1-01-01",
+          "fit": "part",
+          "why": "counting only: \"Count forwards and backwards ... between 0 and at least 10 000\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-01",
+      "index": 1,
+      "text": "Represent odd and even numbers to at least 1 000.",
+      "matches": [
+        {
+          "objectiveCode": "G4-T1-01-03",
+          "fit": "same",
+          "why": "\"Represent odd and even numbers to at least 1 000\" - identical wording"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-02",
+      "index": 0,
+      "text": "Addition and subtraction of 5-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-03-01",
+          "fit": "same",
+          "why": "\"Addition and subtraction of whole numbers of at least 5-digits\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-02",
+      "index": 1,
+      "text": "Properties of operations with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-02-03",
+          "fit": "same",
+          "why": "\"commutative, associative and distributive properties of operations with whole numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-03",
+      "index": 0,
+      "text": "Multiplication of 3-digit by 2-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-05-01",
+          "fit": "same",
+          "why": "\"Multiplication of at least whole 3-digit by 2-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-03",
+      "index": 1,
+      "text": "Prime numbers",
+      "matches": [],
+      "noMatchReason": "No G4 or G5 objective names prime numbers. Only G6-T1-01-02 \"Represent prime numbers to at least 100\", same grade and same term (Term 1), so outside the earlier-term rule."
+    },
+    {
+      "topicCode": "G6-T1-03",
+      "index": 2,
+      "text": "Multiples of 2-digits whole numbers to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-05-03",
+          "fit": "same",
+          "why": "\"Multiples of 2-digits whole numbers to at least 100\" - identical wording"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-03",
+      "index": 3,
+      "text": "Factors of 2-digit whole numbers to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-05-04",
+          "fit": "same",
+          "why": "\"Factors of 2-digit whole numbers to at least 100\" - identical wording"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-03",
+      "index": 4,
+      "text": "Properties of operations with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-02-03",
+          "fit": "same",
+          "why": "\"commutative, associative and distributive properties of operations with whole numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-05",
+      "index": 0,
+      "text": "Division of 3-digit by 2-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-02-01",
+          "fit": "same",
+          "why": "\"Division of at least whole 3-digit by 2-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-05",
+      "index": 1,
+      "text": "Multiples of 2-digits whole numbers to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-05-03",
+          "fit": "same",
+          "why": "\"Multiples of 2-digits whole numbers to at least 100\" - identical wording"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-05",
+      "index": 2,
+      "text": "Factors of 2-digit whole numbers to at least 100",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-05-04",
+          "fit": "same",
+          "why": "\"Factors of 2-digit whole numbers to at least 100\" - identical wording"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T1-05",
+      "index": 3,
+      "text": "Properties of operations with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-02-03",
+          "fit": "same",
+          "why": "\"commutative, associative and distributive properties of operations with whole numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-02",
+      "index": 0,
+      "text": "Number sentences at the level of Grade 5",
+      "matches": [
+        {
+          "objectiveCode": "G5-T1-02-01",
+          "fit": "same",
+          "why": "Grade 5 \"Write number sentences to describe problem situations\""
+        },
+        {
+          "objectiveCode": "G5-T1-02-02",
+          "fit": "same",
+          "why": "Grade 5 \"Solve and complete number sentences by inspection, trial and improvement\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-03",
+      "index": 0,
+      "text": "Investigate and extend patterns",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-05-01",
+          "fit": "same",
+          "why": "\"Investigate and extend numeric patterns\" (constant difference or ratio)"
+        },
+        {
+          "objectiveCode": "G5-T2-04-01",
+          "fit": "same",
+          "why": "\"Investigate and extend geometric patterns\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-03",
+      "index": 1,
+      "text": "Describe patterns in own words",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-05-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules ... in learners' own words\""
+        },
+        {
+          "objectiveCode": "G5-T2-04-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules in learner's own words\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-03",
+      "index": 2,
+      "text": "Describe general rules observed in patterns",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-05-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules for sequences\" - rules observed"
+        },
+        {
+          "objectiveCode": "G5-T2-04-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules\" (geometric patterns)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-03",
+      "index": 3,
+      "text": "Determine input and output values",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-05-03",
+          "fit": "same",
+          "why": "\"Determine input values, output values and rules ... Flow diagrams, Tables\""
+        },
+        {
+          "objectiveCode": "G5-T2-04-03",
+          "fit": "same",
+          "why": "\"Determine input values, output values and rules ... using flow diagrams\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-04",
+      "index": 0,
+      "text": "Investigate and extend patterns",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-04-01",
+          "fit": "same",
+          "why": "\"Investigate and extend geometric patterns looking for relationships or rules\""
+        },
+        {
+          "objectiveCode": "G5-T2-05-01",
+          "fit": "same",
+          "why": "\"Investigate and extend numeric patterns looking for relationships or rules\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-04",
+      "index": 1,
+      "text": "Describe patterns in own words",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-04-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules in learner's own words\""
+        },
+        {
+          "objectiveCode": "G5-T2-05-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules ... in learners' own words\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-05",
+      "index": 0,
+      "text": "Whole numbers",
+      "matches": [],
+      "noMatchReason": "Too general: names the whole-number domain, not a skill. Grade 6 Term 1 whole-number topics (G6-T1-01 to G6-T1-05) and G5 Term 1 cover it broadly."
+    },
+    {
+      "topicCode": "G6-T2-05",
+      "index": 1,
+      "text": "Equal sharing",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-05-06",
+          "fit": "part",
+          "why": "Term 1 division problems list \"Grouping and equal sharing with remainders\""
+        },
+        {
+          "objectiveCode": "G5-T2-03-07",
+          "fit": "part",
+          "why": "\"Solve problems ... common fractions, including grouping and sharing\""
+        },
+        {
+          "objectiveCode": "G5-T2-02-03",
+          "fit": "part",
+          "why": "\"Grouping and equal sharing with remainders\" in whole-number problems"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-05",
+      "index": 2,
+      "text": "Fractions of whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-03-05",
+          "fit": "part",
+          "why": "\"Fractions of whole numbers which result in whole numbers\" - restricted case"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-05",
+      "index": 3,
+      "text": "Equivalence",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-03-08",
+          "fit": "part",
+          "why": "\"Recognize and use equivalent forms of common fractions\" (text truncated in ATP)"
+        },
+        {
+          "objectiveCode": "G4-T3-02-06",
+          "fit": "part",
+          "why": "\"equivalent forms of common fractions (denominators which are multiples of one another)\""
+        },
+        {
+          "objectiveCode": "G5-T2-03-06",
+          "fit": "related",
+          "why": "\"equivalence of division and fractions\" - a different equivalence"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-06",
+      "index": 0,
+      "text": "Common fractions",
+      "matches": [],
+      "noMatchReason": "Too general: names the whole common-fractions topic. Same-term G6-T2-05 (Term 2) excluded; G5 Common fractions G5-T2-03-01..08 cover the domain."
+    },
+    {
+      "topicCode": "G6-T2-06",
+      "index": 1,
+      "text": "Percentages",
+      "matches": [],
+      "noMatchReason": "No G4 or G5 objective mentions percentages. Only G6-T2-05-06 and G6-T2-05-08, same grade and same term (Term 2), outside the earlier-term rule."
+    },
+    {
+      "topicCode": "G6-T2-06",
+      "index": 2,
+      "text": "Compare and order tenths and hundredths",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-03-02",
+          "fit": "related",
+          "why": "\"Compare and order common fractions to at least twelfths\" - tenths and hundredths not reached"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-06",
+      "index": 3,
+      "text": "Fractions of whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-03-05",
+          "fit": "part",
+          "why": "\"Fractions of whole numbers which result in whole numbers\" - restricted case"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T2-06",
+      "index": 4,
+      "text": "Equivalence",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-03-08",
+          "fit": "related",
+          "why": "\"equivalent forms of common fractions\" - fraction-fraction, not fraction-decimal equivalence"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-02",
+      "index": 0,
+      "text": "Estimating, measuring, recording, comparing and ordering length",
+      "matches": [
+        {
+          "objectiveCode": "G5-T3-04-01",
+          "fit": "part",
+          "why": "\"Estimate and practically measure 2D shapes and 3D objects\""
+        },
+        {
+          "objectiveCode": "G5-T3-04-02",
+          "fit": "part",
+          "why": "\"Record, compare and order lengths ... in mm, cm, m and km\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-02",
+      "index": 1,
+      "text": "Use measuring instruments",
+      "matches": [
+        {
+          "objectiveCode": "G5-T3-04-01",
+          "fit": "same",
+          "why": "\"using measuring instruments such as ... Rulers, Metre sticks, Tape measures, Trundle wheels\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-02",
+      "index": 2,
+      "text": "Units of length",
+      "matches": [
+        {
+          "objectiveCode": "G5-T3-04-02",
+          "fit": "part",
+          "why": "\"lengths ... in millimetres (mm) and centimetres (cm), metres (m) and kilometres (km)\""
+        },
+        {
+          "objectiveCode": "G5-T3-04-04",
+          "fit": "part",
+          "why": "\"Convert between ... mm, cm, m, km\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-02",
+      "index": 3,
+      "text": "Solve problems in contexts",
+      "matches": [
+        {
+          "objectiveCode": "G5-T3-04-03",
+          "fit": "same",
+          "why": "\"Solve problems in contexts involving length\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-02",
+      "index": 4,
+      "text": "Conversions limited to whole numbers and common fractions",
+      "matches": [
+        {
+          "objectiveCode": "G5-T3-04-05",
+          "fit": "same",
+          "why": "\"Conversions limited to whole numbers and common fractions\" - identical wording"
+        },
+        {
+          "objectiveCode": "G5-T3-04-04",
+          "fit": "part",
+          "why": "\"Convert between ... millimetres, centimetres, metres, kilometres\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-03",
+      "index": 0,
+      "text": "Similarities and differences between squares and rectangles",
+      "matches": [],
+      "noMatchReason": "No G4 or G5 ATP objective compares squares and rectangles (sorting by sides cannot tell them apart). CAPS IP p.21 (Grade 5) lists 'similarities and differences between squares and rectangles'. ATP gap, flag to founder."
+    },
+    {
+      "topicCode": "G6-T3-03",
+      "index": 1,
+      "text": "Recognise and describe angles in 2D shapes:\n– Right angles\n– Angles smaller than right angles\n– Angles greater than right angles",
+      "matches": [],
+      "noMatchReason": "No G4 or G5 objective in the 2026 ATPs mentions angles. CAPS 2011 IP (PDF p152) says Grade 5 \"focus is on right angles\" - ATP gap."
+    },
+    {
+      "topicCode": "G6-T3-03",
+      "index": 2,
+      "text": "Describe, sort and compare 2D shapes in terms of\n– Straight and curved sides\n– Number of sides\n– Lengths of sides\n– Angles in shapes, limited to right angles, angles smaller than right angles and angles greater than right angles",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-06-03",
+          "fit": "part",
+          "why": "\"Describe, sort and compare 2D shapes ... Straight and curved sides, Number of sides\" only"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-04",
+      "index": 0,
+      "text": "2D shapes",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-06-01",
+          "fit": "part",
+          "why": "\"Recognise, visualise and name 2D shapes ... polygons\""
+        },
+        {
+          "objectiveCode": "G5-T2-06-03",
+          "fit": "part",
+          "why": "\"Describe, sort and compare 2D shapes\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-04",
+      "index": 1,
+      "text": "Symmetry",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-06-05",
+          "fit": "same",
+          "why": "\"Recognize, draw and describe line(s) of symmetry in 2-D shapes\""
+        },
+        {
+          "objectiveCode": "G5-T4-04-01",
+          "fit": "part",
+          "why": "\"composite 2-D shapes including shapes with line symmetry\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-04",
+      "index": 2,
+      "text": "Similarities and differences between cubes and rectangular prisms",
+      "matches": [
+        {
+          "objectiveCode": "G5-T3-02-02",
+          "fit": "same",
+          "why": "\"similarities and differences between cubes and rectangular prisms\" - identical wording"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T3-04",
+      "index": 3,
+      "text": "Describe, sort and compare 3-D objects in terms of:\n– Shape of faces\n– Number of faces\n– Flat and curved surfaces",
+      "matches": [
+        {
+          "objectiveCode": "G5-T3-02-03",
+          "fit": "same",
+          "why": "\"Describe, sort and compare 3-D objects ... shape of faces, number of faces, flat and curved surfaces\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-01",
+      "index": 0,
+      "text": "Estimating, measuring, recording, comparing and ordering mass",
+      "matches": [
+        {
+          "objectiveCode": "G5-T4-03-01",
+          "fit": "part",
+          "why": "\"Estimate and practically measure 3D objects\" with scales and balances"
+        },
+        {
+          "objectiveCode": "G5-T4-03-02",
+          "fit": "part",
+          "why": "\"Record, compare and order the mass in grams (g) and kilograms (kg)\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-01",
+      "index": 1,
+      "text": "Use measuring instruments",
+      "matches": [
+        {
+          "objectiveCode": "G5-T4-03-01",
+          "fit": "same",
+          "why": "\"using measuring instruments such as ... bathroom scales, kitchen scales and balances\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-01",
+      "index": 2,
+      "text": "Units of mass",
+      "matches": [
+        {
+          "objectiveCode": "G5-T4-03-02",
+          "fit": "part",
+          "why": "\"mass in grams (g) and kilograms (kg)\""
+        },
+        {
+          "objectiveCode": "G5-T4-03-04",
+          "fit": "part",
+          "why": "\"Convert between grams and kilograms\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-01",
+      "index": 3,
+      "text": "Solve problems in contexts",
+      "matches": [
+        {
+          "objectiveCode": "G5-T4-03-03",
+          "fit": "same",
+          "why": "\"Solve problems in contexts involving mass\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-01",
+      "index": 4,
+      "text": "Conversions limited to whole numbers and common fractions",
+      "matches": [
+        {
+          "objectiveCode": "G5-T4-03-04",
+          "fit": "same",
+          "why": "\"Convert between grams and kilograms limited to examples with whole numbers and fractions\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-02",
+      "index": 0,
+      "text": "Calculation of the number of days between any two dates within the same or consecutive years",
+      "matches": [
+        {
+          "objectiveCode": "G5-T4-01-05",
+          "fit": "same",
+          "why": "\"Calculation of the number of days between any two dates within the same or consecutive years\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-02",
+      "index": 1,
+      "text": "Calculation of time intervals where time is given in minutes or hours only",
+      "matches": [
+        {
+          "objectiveCode": "G5-T4-01-06",
+          "fit": "same",
+          "why": "\"calculation of time intervals where time is given in ... minutes and/or hours\" (broader list)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-03",
+      "index": 0,
+      "text": "Number sentences",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-02-01",
+          "fit": "same",
+          "why": "Term 2 \"Write number sentences to describe problem situations\""
+        },
+        {
+          "objectiveCode": "G6-T2-02-02",
+          "fit": "same",
+          "why": "Term 2 \"Solve and complete number sentences by inspection, trial and improvement\""
+        },
+        {
+          "objectiveCode": "G6-T2-02-03",
+          "fit": "part",
+          "why": "Term 2 \"Check solutions by substitution\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G6-T4-03",
+      "index": 1,
+      "text": "All operations with whole numbers, common fractions and decimal fractions",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-02-01",
+          "fit": "part",
+          "why": "Term 1 \"Addition and subtraction of whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-01",
+          "fit": "part",
+          "why": "Term 1 \"Multiplication of at least whole 4-digit by 3-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-05-01",
+          "fit": "part",
+          "why": "Term 1 \"Division of at least whole 4-digit by 3-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T2-05-02",
+          "fit": "part",
+          "why": "Term 2 \"Addition and subtraction of common fractions\""
+        },
+        {
+          "objectiveCode": "G6-T2-06-04",
+          "fit": "part",
+          "why": "Term 2 \"Addition and subtraction of decimal fractions\""
+        },
+        {
+          "objectiveCode": "G6-T2-06-05",
+          "fit": "part",
+          "why": "Term 2 \"Multiply decimal fractions by 10 and 100\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-01",
+      "index": 0,
+      "text": "Order, compare, represent and place value of 9-digit numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-01-01",
+          "fit": "part",
+          "why": "\"Order, compare and represent numbers up to at least 9-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-01-03",
+          "fit": "part",
+          "why": "\"place value of digits in whole numbers to at least 9-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-01",
+      "index": 1,
+      "text": "Rounding off to the nearest 5, 10, 100, 1000, 10 000, etc.",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-01-04",
+          "fit": "part",
+          "why": "\"Round off to the nearest 5, 10, 100 and 1 000\" - not 10 000"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-01",
+      "index": 2,
+      "text": "All operations with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-02-01",
+          "fit": "part",
+          "why": "\"Addition and subtraction of whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-01",
+          "fit": "part",
+          "why": "\"Multiplication of at least whole 4-digit by 3-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-05-01",
+          "fit": "part",
+          "why": "\"Division of at least whole 4-digit by 3-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-02",
+          "fit": "part",
+          "why": "\"Multiple operations on whole numbers with or without brackets\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-01",
+      "index": 3,
+      "text": "Multiples and factors of 3-digit whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-03-04",
+          "fit": "part",
+          "why": "\"Multiples of 2-digit and 3-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-05",
+          "fit": "part",
+          "why": "\"Factors of 2-digit and 3-digit whole numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-01",
+      "index": 4,
+      "text": "Prime factors of 2-digit whole numbers up to 100",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-03-06",
+          "fit": "same",
+          "why": "\"Prime factors of numbers to at least 100\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-01",
+      "index": 5,
+      "text": "Properties of operations with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-02-03",
+          "fit": "same",
+          "why": "\"commutative, associative, distributive properties of whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-07",
+          "fit": "same",
+          "why": "\"commutative, associative, distributive properties of whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-05-04",
+          "fit": "part",
+          "why": "\"distributive property of whole numbers\" only"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-01",
+      "index": 6,
+      "text": "Identity element of 0 and 1",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-02-04",
+          "fit": "part",
+          "why": "\"0 in terms of its additive property\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-08",
+          "fit": "part",
+          "why": "\"1 in terms of its multiplicative property\""
+        },
+        {
+          "objectiveCode": "G6-T1-05-05",
+          "fit": "part",
+          "why": "\"1 in terms of its multiplicative property\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-03",
+      "index": 0,
+      "text": "Ordering and comparing fractions specifically tenths and hundredths",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-05-01",
+          "fit": "same",
+          "why": "\"Compare and order common fractions, including specifically tenths and hundredths\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-03",
+      "index": 1,
+      "text": "Addition and subtraction of common fractions, including mixed numbers where one denominator is a multiple of another",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-05-02",
+          "fit": "part",
+          "why": "\"Addition and subtraction of common fractions in which one denominator is a multiple of another\""
+        },
+        {
+          "objectiveCode": "G6-T2-05-03",
+          "fit": "part",
+          "why": "\"Addition and subtraction of mixed numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-03",
+      "index": 2,
+      "text": "Recognise and use equivalent forms of common fractions with 1-digit or 2-digit denominators",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-05-07",
+          "fit": "same",
+          "why": "\"Recognise and use equivalent forms of common fractions with 1-digit or 2-digit denominators\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-03",
+      "index": 3,
+      "text": "Finding fractions of whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-05-04",
+          "fit": "same",
+          "why": "\"Fractions of whole numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-03",
+      "index": 4,
+      "text": "Finding percentages of whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-05-06",
+          "fit": "same",
+          "why": "\"Find percentages of whole numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-03",
+      "index": 5,
+      "text": "Equivalence between fractions and percentage forms of the same number",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-05-08",
+          "fit": "same",
+          "why": "\"equivalence between common fraction and percentage forms of the same number\""
+        },
+        {
+          "objectiveCode": "G6-T2-06-08",
+          "fit": "same",
+          "why": "\"equivalence between common fraction, decimal fraction and percentage forms\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-04",
+      "index": 0,
+      "text": "Count forwards and backwards in decimal fractions to at least two decimal places",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-06-01",
+          "fit": "same",
+          "why": "\"Count forwards and backwards in decimal fractions to at least two decimal places\" - identical"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-04",
+      "index": 1,
+      "text": "Compare and order decimal fractions to at least two decimal places",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-06-02",
+          "fit": "same",
+          "why": "\"Compare and order decimal fractions to at least two decimal places\" - identical"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-04",
+      "index": 2,
+      "text": "Place value of digits to at least two decimal places",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-06-03",
+          "fit": "same",
+          "why": "\"Place value of digits to at least two decimal places\" - identical"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-04",
+      "index": 3,
+      "text": "Rounding off decimal fractions to at least 1 decimal place",
+      "matches": [],
+      "noMatchReason": "No G6 (or earlier) objective rounds decimal fractions; CAPS IP Grade 6 decimals have none. CAPS SP p.23 lists 'rounding off decimal fractions to at least 1 decimal place' for Grade 7. Taught first in G7-T1-04-04."
+    },
+    {
+      "topicCode": "G7-T1-04",
+      "index": 4,
+      "text": "Addition and subtraction of decimal fractions of at least two decimal places",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-06-04",
+          "fit": "same",
+          "why": "\"Addition and subtraction of decimal fractions of at least two decimal places\" - identical"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-04",
+      "index": 5,
+      "text": "Multiplication of decimal fractions by 10 and 100",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-06-05",
+          "fit": "same",
+          "why": "\"Multiply decimal fractions by 10 and 100\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T1-04",
+      "index": 6,
+      "text": "Equivalence between fractions and percentage forms of the same number",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-05-08",
+          "fit": "same",
+          "why": "\"equivalence between common fraction and percentage forms of the same number\""
+        },
+        {
+          "objectiveCode": "G6-T2-06-08",
+          "fit": "same",
+          "why": "\"equivalence between common fraction, decimal fraction and percentage forms\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-02",
+      "index": 0,
+      "text": "All four operations with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G7-T1-01-01",
+          "fit": "same",
+          "why": "Term 1 \"Calculations using all operations with whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-02-01",
+          "fit": "part",
+          "why": "\"Addition and subtraction of whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-01",
+          "fit": "part",
+          "why": "\"Multiplication of at least whole 4-digit by 3-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-05-01",
+          "fit": "part",
+          "why": "\"Division of at least whole 4-digit by 3-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-02",
+      "index": 1,
+      "text": "Comparing whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G7-T1-01-01",
+          "fit": "same",
+          "why": "Term 1 \"Ordering and comparing whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-01-01",
+          "fit": "same",
+          "why": "\"Order, compare and represent numbers up to at least 9-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-03",
+      "index": 0,
+      "text": "Number line",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-02-02",
+          "fit": "part",
+          "why": "technique \"Using a number line\" for whole-number calculations"
+        },
+        {
+          "objectiveCode": "G5-T1-03-02",
+          "fit": "part",
+          "why": "technique \"Using a number line\" for whole-number calculations"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-03",
+      "index": 1,
+      "text": "Addition and subtraction with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-02-01",
+          "fit": "same",
+          "why": "\"Addition and subtraction of whole numbers with at least 5-digit and 6-digit numbers\""
+        },
+        {
+          "objectiveCode": "G7-T1-01-01",
+          "fit": "part",
+          "why": "Term 1 \"Calculations using all operations with whole numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-04",
+      "index": 0,
+      "text": "All operations with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G7-T1-01-01",
+          "fit": "same",
+          "why": "Term 1 \"Calculations using all operations with whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-02-01",
+          "fit": "part",
+          "why": "\"Addition and subtraction of whole numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-03-01",
+          "fit": "part",
+          "why": "\"Multiplication of at least whole 4-digit by 3-digit numbers\""
+        },
+        {
+          "objectiveCode": "G6-T1-05-01",
+          "fit": "part",
+          "why": "\"Division of at least whole 4-digit by 3-digit numbers\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-04",
+      "index": 1,
+      "text": "Addition and subtraction as inverse operations",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-02-02",
+          "fit": "part",
+          "why": "lists \"Using addition and subtraction as inverse operations\" among techniques"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-04",
+      "index": 2,
+      "text": "Multiplication and division as inverse operations (with whole numbers)",
+      "matches": [
+        {
+          "objectiveCode": "G6-T1-03-03",
+          "fit": "part",
+          "why": "lists \"Using multiplication and division as inverse operations\" among techniques"
+        },
+        {
+          "objectiveCode": "G6-T1-05-03",
+          "fit": "part",
+          "why": "lists \"Using multiplication and division as inverse operations\" among techniques"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-04",
+      "index": 3,
+      "text": "Addition and subtraction of integers",
+      "matches": [],
+      "noMatchReason": "Integers are taught only in G7-T2-03-03 \"Add and subtract with integers\", same grade and same term (Term 2), outside the earlier-term rule. No earlier-grade integers."
+    },
+    {
+      "topicCode": "G7-T2-04",
+      "index": 4,
+      "text": "Investigate and extend numeric and geometric patterns looking for relationships in patterns not limited to constant difference or ratio",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-03-01",
+          "fit": "part",
+          "why": "numeric: \"Investigate and extend numeric patterns ... not limited to a constant difference or ratio\""
+        },
+        {
+          "objectiveCode": "G6-T2-04-01",
+          "fit": "part",
+          "why": "geometric: \"Investigate and extend geometric patterns ... not limited to a constant difference or ratio\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-04",
+      "index": 5,
+      "text": "Describe the general rules for the observed relationships with patterns limited to constant difference or ratio",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-05-02",
+          "fit": "same",
+          "why": "\"Describe observed relationships or rules for sequences involving constant difference or ratio\""
+        },
+        {
+          "objectiveCode": "G6-T2-03-02",
+          "fit": "part",
+          "why": "\"Describe observed relationships or rules in learner's own words\" (numeric)"
+        },
+        {
+          "objectiveCode": "G6-T2-04-02",
+          "fit": "part",
+          "why": "\"Describe observed relationships or rules in learner's own words\" (geometric)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-05",
+      "index": 0,
+      "text": "Input and output values with whole numbers",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-03-03",
+          "fit": "same",
+          "why": "\"Determine input values, output values and rules ... flow diagrams, tables\""
+        },
+        {
+          "objectiveCode": "G6-T2-04-03",
+          "fit": "same",
+          "why": "\"Determine input values, output values and rules ... Flow diagrams, Tables\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-05",
+      "index": 1,
+      "text": "Equivalent representations of different descriptions of the same relationship or rule presented\n– Verbally\n– In a flow diagram\n– In a table\n– By a number sentence",
+      "matches": [
+        {
+          "objectiveCode": "G6-T2-03-04",
+          "fit": "same",
+          "why": "\"Determine equivalence of different descriptions ... Verbally, flow diagram, table, number sentence\""
+        },
+        {
+          "objectiveCode": "G6-T2-04-04",
+          "fit": "same",
+          "why": "\"Determine equivalence of different descriptions ... Verbally, flow diagram, table, number sentence\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-05",
+      "index": 2,
+      "text": "Rules for calculating the areas of squares and rectangles",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-06-03",
+          "fit": "same",
+          "why": "\"Develop rules for calculating the areas of squares and rectangles\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T2-05",
+      "index": 3,
+      "text": "Rules for calculating the volume of rectangular prisms",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-06-05",
+          "fit": "same",
+          "why": "\"why the volume of rectangular prisms is given by length multiplied by width multiplied by height\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-02",
+      "index": 0,
+      "text": "Straight sides and curved sides",
+      "matches": [
+        {
+          "objectiveCode": "G5-T2-06-03",
+          "fit": "same",
+          "why": "\"Describe, sort and compare 2D shapes ... Straight and curved sides\"; G6 list omits it"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-02",
+      "index": 1,
+      "text": "Types of angles and their definitions",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-03-06",
+          "fit": "part",
+          "why": "\"Recognise and name ... Acute, Right, Obtuse, Straight, Reflex, Revolution\"; no definitions stated"
+        },
+        {
+          "objectiveCode": "G6-T3-03-03",
+          "fit": "part",
+          "why": "\"compare 2D shapes in terms of ... Size of angles: Acute, Right, Obtuse ...\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-03",
+      "index": 0,
+      "text": "Naming of shapes according to the number of sides",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-03-01",
+          "fit": "part",
+          "why": "\"Regular and irregular polygons - Triangles ... pentagons, hexagons, heptagons, octagons\""
+        },
+        {
+          "objectiveCode": "G6-T3-03-03",
+          "fit": "part",
+          "why": "\"Describe, sort and compare 2D shapes in terms of Number of sides\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-03",
+      "index": 1,
+      "text": "Difference between a rectangle and a parallelogram",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-03-02",
+          "fit": "same",
+          "why": "\"Similarities and differences between rectangles and parallelograms\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-03",
+      "index": 2,
+      "text": "Types of angles",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-03-06",
+          "fit": "same",
+          "why": "\"Recognise and name the following angles ... Acute, Right, Obtuse, Straight, Reflex, Revolution\""
+        },
+        {
+          "objectiveCode": "G6-T3-03-03",
+          "fit": "part",
+          "why": "\"compare 2D shapes in terms of ... Size of angles\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-04",
+      "index": 0,
+      "text": "Symmetry",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-04-01",
+          "fit": "same",
+          "why": "\"Recognize, draw and describe lines of symmetry in 2-D shapes\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-04",
+      "index": 1,
+      "text": "Use transformation terms to describe patterns in shapes",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-04-04",
+          "fit": "same",
+          "why": "\"Refer to ... rotations and/or reflections and/or translations when describing patterns\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T3-04",
+      "index": 2,
+      "text": "Increase/decrease the sides of 2D shapes by the same ratio",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-04-05",
+          "fit": "part",
+          "why": "\"Draw enlargement and reductions of 2D shapes to compare size and shape\" - no ratio named (enlarging scales every side by the same factor; only the word ratio is missing)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T4-01",
+      "index": 0,
+      "text": "Perimeter using rulers or measuring tapes",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-06-01",
+          "fit": "same",
+          "why": "\"Measure perimeter using rulers or measuring tapes\" - identical"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T4-01",
+      "index": 1,
+      "text": "Find areas of regular and irregular shapes by counting squares on grids",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-06-02",
+          "fit": "same",
+          "why": "\"Continue to find areas of regular and irregular shapes by counting squares on grids\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T4-01",
+      "index": 2,
+      "text": "Relationship between perimeter and area of rectangles and squares",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-06-06",
+          "fit": "same",
+          "why": "\"Relationship between perimeter and area of rectangles and squares\" - identical"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T4-02",
+      "index": 0,
+      "text": "Conversions between SI units of length",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-02-04",
+          "fit": "same",
+          "why": "\"Convert between millimetres (mm), centimetres (cm), metres (m) and kilometres (km)\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T4-02",
+      "index": 1,
+      "text": "Area of 2D shapes by counting the number of squares",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-06-02",
+          "fit": "same",
+          "why": "\"find areas of regular and irregular shapes by counting squares on grids\""
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T4-02",
+      "index": 2,
+      "text": "3D objects: Volume of 3D objects by counting the number of cubes",
+      "matches": [
+        {
+          "objectiveCode": "G6-T3-06-04",
+          "fit": "related",
+          "why": "\"find volume/capacity of objects by packing or filling them\" - cubes not named"
+        },
+        {
+          "objectiveCode": "G5-T3-05-03",
+          "fit": "part",
+          "why": "\"packing or filling them ... understanding of cubic units\" (packing objects is counting unit cubes)"
+        }
+      ],
+      "noMatchReason": null
+    },
+    {
+      "topicCode": "G7-T4-03",
+      "index": 0,
+      "text": "Complete data cycle",
+      "matches": [
+        {
+          "objectiveCode": "G6-T4-04-01",
+          "fit": "part",
+          "why": "collect: \"Use tally marks and tables for recording\""
+        },
+        {
+          "objectiveCode": "G6-T4-04-04",
+          "fit": "part",
+          "why": "represent: \"Draw a variety of graphs to display and interpret data\""
+        },
+        {
+          "objectiveCode": "G6-T4-04-05",
+          "fit": "part",
+          "why": "\"Critically read and interpret data\""
+        },
+        {
+          "objectiveCode": "G6-T4-04-06",
+          "fit": "part",
+          "why": "\"Analyse data by answering questions\""
+        },
+        {
+          "objectiveCode": "G6-T4-04-07",
+          "fit": "part",
+          "why": "\"Summarise data verbally and in short written paragraphs\""
+        }
+      ],
+      "noMatchReason": null
+    }
+  ]
+}

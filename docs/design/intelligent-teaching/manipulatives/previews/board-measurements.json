@@ -1,0 +1,154 @@
+[
+  {
+    "view": "phone-portrait",
+    "value": 134,
+    "area": {
+      "x": 42,
+      "y": 148,
+      "w": 296,
+      "h": 348,
+      "labelH": 34,
+      "labelW": {
+        "flat": 93.46875,
+        "rod": 53.5625,
+        "unit": 57.09375
+      }
+    },
+    "scale": 0.47,
+    "cubePx": 12.2,
+    "target": 44
+  },
+  {
+    "view": "phone-landscape",
+    "value": 134,
+    "area": {
+      "x": 42,
+      "y": 95,
+      "w": 355,
+      "h": 232,
+      "labelH": 34,
+      "labelW": {
+        "flat": 97.765625,
+        "rod": 55.640625,
+        "unit": 59.390625
+      }
+    },
+    "scale": 0.52,
+    "cubePx": 13.5,
+    "target": 44
+  },
+  {
+    "view": "tablet-portrait",
+    "value": 134,
+    "area": {
+      "x": 63,
+      "y": 157,
+      "w": 594,
+      "h": 392,
+      "labelH": 45,
+      "labelW": {
+        "flat": 140.796875,
+        "rod": 76.5,
+        "unit": 82.21875
+      }
+    },
+    "scale": 1,
+    "cubePx": 26,
+    "target": 48
+  },
+  {
+    "view": "tablet-landscape",
+    "value": 134,
+    "area": {
+      "x": 58,
+      "y": 178,
+      "w": 490,
+      "h": 441,
+      "labelH": 45,
+      "labelW": {
+        "flat": 127.890625,
+        "rod": 70.25,
+        "unit": 75.359375
+      }
+    },
+    "scale": 0.91,
+    "cubePx": 23.7,
+    "target": 48
+  },
+  {
+    "view": "desktop",
+    "value": 134,
+    "area": {
+      "x": 64,
+      "y": 166,
+      "w": 618,
+      "h": 415,
+      "labelH": 45,
+      "labelW": {
+        "flat": 136.5,
+        "rod": 74.421875,
+        "unit": 79.9375
+      }
+    },
+    "scale": 1,
+    "cubePx": 26,
+    "target": 48
+  },
+  {
+    "view": "phone-portrait",
+    "value": 46,
+    "area": {
+      "x": 42,
+      "y": 148,
+      "w": 296,
+      "h": 348,
+      "labelH": 34,
+      "labelW": {
+        "flat": 93.46875,
+        "rod": 53.5625,
+        "unit": 57.09375
+      }
+    },
+    "scale": 1,
+    "cubePx": 26,
+    "target": 48
+  },
+  {
+    "view": "tablet-portrait",
+    "value": 305,
+    "area": {
+      "x": 63,
+      "y": 157,
+      "w": 594,
+      "h": 392,
+      "labelH": 45,
+      "labelW": {
+        "flat": 140.796875,
+        "rod": 76.5,
+        "unit": 82.21875
+      }
+    },
+    "scale": 0.61,
+    "cubePx": 15.9,
+    "target": 44
+  },
+  {
+    "view": "phone-landscape",
+    "value": 98,
+    "area": {
+      "x": 42,
+      "y": 95,
+      "w": 355,
+      "h": 232,
+      "labelH": 34,
+      "labelW": {
+        "flat": 97.765625,
+        "rod": 55.640625,
+        "unit": 59.390625
+      }
+    },
+    "scale": 0.33,
+    "cubePx": 8.6,
+    "target": 44
+  }
+]

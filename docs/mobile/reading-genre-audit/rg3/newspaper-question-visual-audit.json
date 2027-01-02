@@ -1,0 +1,1003 @@
+{
+  "baseline": "RG2C-v1",
+  "sourceCommit": "44751f681bfa6955c1461ff6e7546396a733f968",
+  "summary": {
+    "passages": 35,
+    "core": 120,
+    "eligible": 110,
+    "held": 10,
+    "written": 20
+  },
+  "decisions": [
+    {
+      "passageId": "ENGHL-G3-CORE-NEWS-EN",
+      "questionId": "ENGHL-G3-T4-04-03-Q1",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-NEWS-EN",
+      "questionId": "ENGHL-G3-T4-04-03-Q2",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-NEWS-EN",
+      "questionId": "ENGHL-G3-T4-04-06-Q4",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RIVER-EN",
+      "questionId": "ENGHL-G3-T4-04-03-Q4",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RIVER-EN",
+      "questionId": "ENGHL-G3-T4-04-03-Q5",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RIVER-EN",
+      "questionId": "ENGHL-G3-T4-04-03-Q7",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RIVER-EN",
+      "questionId": "ENGHL-G3-T4-04-03-Q8",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G3-CORE-RIVER-EN",
+      "questionId": "ENGHL-G3-T4-04-06-Q5",
+      "source": "data/questions/enghl/grade3.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-NEWS-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q1",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-NEWS-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q2",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-NEWS-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q3",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-NEWS-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q8",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q4",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q5",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q6",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G4-CORE-T4-BOTTLES-EN",
+      "questionId": "ENGHL-G4-T4-02-03-Q7",
+      "source": "data/questions/enghl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q1",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q2",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q3",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-BENCH-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q4",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline-only prediction"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-BENCH-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q5",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-BENCH-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q6",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-BENCH-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q7",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G5-CORE-T1-BENCH-EN",
+      "questionId": "ENGHL-G5-T1-02-04-Q8",
+      "source": "data/questions/enghl/grade5.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q1",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q2",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q3",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q8",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G6-T1-02-01-W1",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G6-T1-02-01-W2",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGHL-G6-T1-02-01-W3",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS2-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q4",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline and photo-caption-only prediction"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS2-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q5",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS2-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q6",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G6-CORE-T1-NEWS2-EN",
+      "questionId": "ENGHL-G6-T1-02-01-Q7",
+      "source": "data/questions/enghl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+      "questionId": "ENGHL-G7-T1-02-05-Q1",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+      "questionId": "ENGHL-G7-T1-02-05-Q2",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+      "questionId": "ENGHL-G7-T1-02-05-Q3",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+      "questionId": "ENGHL-G7-T1-02-05-Q4",
+      "source": "data/questions/enghl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+      "questionId": "ENGHL-G7-T1-02-05-W1",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G7-CORE-T1-ARTICLE-EN",
+      "questionId": "ENGHL-G7-T1-02-05-W2",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G6-WRITTEN-SUMMARY-T1-EN",
+      "questionId": "ENGHL-G6-T1-03-01-W1",
+      "source": "data/questions/enghl/grade6-written.json",
+      "format": "on_paper",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGHL-G7-WRITTEN-SUMMARY-T1-EN",
+      "questionId": "ENGHL-G7-T1-02-04-W9",
+      "source": "data/questions/enghl/grade7-written.json",
+      "format": "on_paper",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-NEWS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q1",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-NEWS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q2",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-NEWS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q3",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q4",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q5",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q6",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q7",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G4-CORE-T4-BLANKETS-EN",
+      "questionId": "ENGFAL-G4-T4-02-03-Q8",
+      "source": "data/questions/engfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q1",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q2",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q3",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q4",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline-only prediction"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q5",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q6",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q7",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G5-CORE-T1-RIVER-EN",
+      "questionId": "ENGFAL-G5-T1-02-04-Q8",
+      "source": "data/questions/engfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q1",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q2",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q3",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q4",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-W1",
+      "source": "data/questions/engfal/grade6-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-W2",
+      "source": "data/questions/engfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-W3",
+      "source": "data/questions/engfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q5",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline and photo-only prediction"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q6",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q7",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-CORE-T1-NEWS-RIVER-EN",
+      "questionId": "ENGFAL-G6-T1-02-01-Q8",
+      "source": "data/questions/engfal/grade6.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "questionId": "ENGFAL-G7-T1-02-05-Q4",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "questionId": "ENGFAL-G7-T1-02-05-Q5",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "questionId": "ENGFAL-G7-T1-02-05-Q6",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "questionId": "ENGFAL-G7-T1-02-05-Q7",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G7-CORE-T1-NEWS-GARDEN-EN",
+      "questionId": "ENGFAL-G7-T1-02-05-Q8",
+      "source": "data/questions/engfal/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "ENGFAL-G6-WRITTEN-T1-SUMMARY-EN",
+      "questionId": "ENGFAL-G6-T1-03-01-W1",
+      "source": "data/questions/engfal/grade6-written.json",
+      "format": "on_paper",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BOME-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q6",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BOME-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q7",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G2-CORE-BOME-AF",
+      "questionId": "AFRHL-G2-T4-04-03-Q8",
+      "source": "data/questions/afrhl/grade2.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q1",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q2",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q3",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q4",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q5",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q6",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q7",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G4-CORE-T4-KOERANT2-AF",
+      "questionId": "AFRHL-G4-T4-02-03-Q8",
+      "source": "data/questions/afrhl/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q1",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q2",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q3",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q4",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline-only prediction"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q5",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q6",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q7",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G5-CORE-T1-BOME-AF",
+      "questionId": "AFRHL-G5-T1-02-04-Q8",
+      "source": "data/questions/afrhl/grade5.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q1",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q2",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q3",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q4",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Dateline meaning assessed; location icon would reveal answer"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q8",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-W1",
+      "source": "data/questions/afrhl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-W2",
+      "source": "data/questions/afrhl/grade6-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRHL-G6-T1-02-01-W3",
+      "source": "data/questions/afrhl/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q5",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline-only prediction"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q6",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G6-CORE-T1-BOEKBUS-AF",
+      "questionId": "AFRHL-G6-T1-02-01-Q7",
+      "source": "data/questions/afrhl/grade6.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
+      "questionId": "AFRHL-G7-T1-02-05-Q5",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
+      "questionId": "AFRHL-G7-T1-02-05-Q6",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
+      "questionId": "AFRHL-G7-T1-02-05-Q7",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G7-CORE-T1-BERIG-AF",
+      "questionId": "AFRHL-G7-T1-02-05-Q8",
+      "source": "data/questions/afrhl/grade7.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRHL-G7-WRITTEN-OPSOM-MIS-AF",
+      "questionId": "AFRHL-G7-T1-02-04-W9",
+      "source": "data/questions/afrhl/grade7-written.json",
+      "format": "on_paper",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-KOERANT-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q1",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-KOERANT-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q2",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-KOERANT-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q3",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "match",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-KOERANT-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q4",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q5",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q6",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q7",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-CORE-T4-DAKTUIN-AF",
+      "questionId": "AFRFAL-G4-T4-02-03-Q8",
+      "source": "data/questions/afrfal/grade4.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q1",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q2",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q3",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q4",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "true_false",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q5",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q6",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline-only prediction"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q7",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G5-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G5-T1-02-04-Q8",
+      "source": "data/questions/afrfal/grade5.json",
+      "format": "choose_all",
+      "status": "held-existing",
+      "reason": "Identifying article features; location icon would reveal one"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q1",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q2",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q3",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q4",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q5",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-W1",
+      "source": "data/questions/afrfal/grade6-written.json",
+      "format": "type_short",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-W2",
+      "source": "data/questions/afrfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-KOERANT-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-W3",
+      "source": "data/questions/afrfal/grade6-written.json",
+      "format": "written",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q6",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "held-existing",
+      "reason": "Headline and photo-description-only prediction"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q7",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "choose_one",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G6-CORE-T1-TUINBERIG-AF",
+      "questionId": "AFRFAL-G6-T1-02-01-Q8",
+      "source": "data/questions/afrfal/grade6.json",
+      "format": "best_explanation",
+      "status": "eligible"
+    },
+    {
+      "passageId": "AFRFAL-G4-WRITTEN-OPSOM-BOME-AF",
+      "questionId": "AFRFAL-G4-T4-03-03-W1",
+      "source": "data/questions/afrfal/grade4-written.json",
+      "format": "on_paper",
+      "status": "written-path-unchanged"
+    },
+    {
+      "passageId": "AFRFAL-G7-WRITTEN-OPSOM-HOUER-AF",
+      "questionId": "AFRFAL-G7-T1-02-04-W9",
+      "source": "data/questions/afrfal/grade7-written.json",
+      "format": "on_paper",
+      "status": "written-path-unchanged"
+    }
+  ]
+}

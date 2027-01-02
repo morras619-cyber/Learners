@@ -1,0 +1,1094 @@
+{
+  "note": "121 invented answers from the audit of 26 December 2026 (docs/review/written-marking-audit.md, Annex A). 'fair' is what an AI judged a fair teacher would do: it is NOT a teacher's mark and must never be used as one. 'then' is what the marking function did at commit 0bb7a48. These answers have been seen, so they may not serve as hidden cases of a later benchmark (#139).",
+  "cases": [
+    {
+      "n": 1,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "en",
+      "answer": "Photosynthesis.",
+      "tries": "capital and full stop",
+      "fair": "mark",
+      "then": "right"
+    },
+    {
+      "n": 2,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "en",
+      "answer": "photosinthesis",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 3,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "en",
+      "answer": "fotosinthesis",
+      "tries": "spelt as it sounds",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 4,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "en",
+      "answer": "photosynthasise",
+      "tries": "2+ letter slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 5,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "en",
+      "answer": "respiration",
+      "tries": "wrong word",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 6,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "en",
+      "answer": "it is photosynthesis",
+      "tries": "full sentence",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 7,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "af",
+      "answer": "fotosintesis",
+      "tries": "slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 8,
+      "question": "NST-G6-T1-01-01-W1",
+      "language": "af",
+      "answer": "photosynthesis",
+      "tries": "English word in Afrikaans",
+      "fair": "judge",
+      "then": "wrong"
+    },
+    {
+      "n": 9,
+      "question": "NST-G6-T1-04-06-W1",
+      "language": "en",
+      "answer": "decomposors",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 10,
+      "question": "NST-G6-T1-04-06-W1",
+      "language": "en",
+      "answer": "decomposeres",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 11,
+      "question": "NST-G6-T1-04-06-W1",
+      "language": "en",
+      "answer": "decompossers",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 12,
+      "question": "NST-G6-T1-04-06-W1",
+      "language": "en",
+      "answer": "dicomposars",
+      "tries": "2-letter slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 13,
+      "question": "NST-G6-T1-04-06-W1",
+      "language": "en",
+      "answer": "bacteria",
+      "tries": "related right idea",
+      "fair": "judge",
+      "then": "wrong"
+    },
+    {
+      "n": 14,
+      "question": "NST-G6-T3-02-01-W1",
+      "language": "en",
+      "answer": "insulator",
+      "tries": "opposite",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 15,
+      "question": "NST-G6-T3-02-01-W1",
+      "language": "en",
+      "answer": "conducter",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 16,
+      "question": "NST-G6-T3-02-01-W1",
+      "language": "af",
+      "answer": "geleiers",
+      "tries": "plural",
+      "fair": "mark",
+      "then": "right"
+    },
+    {
+      "n": 17,
+      "question": "NST-G6-T3-02-01-W1",
+      "language": "af",
+      "answer": "isolator",
+      "tries": "opposite",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 18,
+      "question": "NST-G6-T1-01-03-W1",
+      "language": "af",
+      "answer": "setmeel",
+      "tries": "Afrikaans synonym",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 19,
+      "question": "NST-G6-T1-01-02-W1",
+      "language": "en",
+      "answer": "light, water, carbon dioxide",
+      "tries": "list without 'and'",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 20,
+      "question": "NST-G6-T1-01-02-W1",
+      "language": "en",
+      "answer": "sun, water and air",
+      "tries": "close idea",
+      "fair": "judge",
+      "then": "parent"
+    },
+    {
+      "n": 21,
+      "question": "NST-G6-T1-01-02-W1",
+      "language": "en",
+      "answer": "soil, water and sunlight",
+      "tries": "one item wrong",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 22,
+      "question": "NST-G6-T1-01-02-W1",
+      "language": "af",
+      "answer": "sonlig, water en CO2",
+      "tries": "formula for name",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 23,
+      "question": "NST-G6-T2-03-08-W1",
+      "language": "en",
+      "answer": "saturated soloution",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 24,
+      "question": "NST-G6-T2-03-08-W1",
+      "language": "en",
+      "answer": "unsaturated solution",
+      "tries": "opposite",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 25,
+      "question": "NST-G6-T2-03-08-W1",
+      "language": "en",
+      "answer": "not a saturated solution",
+      "tries": "'not'",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 26,
+      "question": "NST-G6-T4-02-03-W1",
+      "language": "en",
+      "answer": "365",
+      "tries": "number without unit",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 27,
+      "question": "NST-G6-T4-02-03-W1",
+      "language": "en",
+      "answer": "365,25 days",
+      "tries": "decimal comma",
+      "fair": "mark",
+      "then": "right"
+    },
+    {
+      "n": 28,
+      "question": "NST-G6-T4-02-03-W1",
+      "language": "af",
+      "answer": "365.25 dae",
+      "tries": "decimal point",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 29,
+      "question": "NST-G6-T4-02-03-W1",
+      "language": "en",
+      "answer": "365 hours",
+      "tries": "wrong unit",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 30,
+      "question": "NST-G6-T4-02-03-W1",
+      "language": "en",
+      "answer": "24 hours",
+      "tries": "wrong",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 31,
+      "question": "NST-G6-T4-02-03-W1",
+      "language": "en",
+      "answer": "twelve months",
+      "tries": "same in other words",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 32,
+      "question": "NST-G6-T3-04-10-W1",
+      "language": "en",
+      "answer": "coal",
+      "tries": "wrong",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 33,
+      "question": "NST-G6-T3-04-10-W1",
+      "language": "en",
+      "answer": "using the wind to turn turbines",
+      "tries": "other words",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 34,
+      "question": "NST-G6-T3-04-10-W1",
+      "language": "en",
+      "answer": "i dont know",
+      "tries": "I don't know",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 35,
+      "question": "NS-G7-T1-01-04-W2",
+      "language": "en",
+      "answer": "breathing",
+      "tries": "common mix-up",
+      "fair": "judge",
+      "then": "wrong"
+    },
+    {
+      "n": 36,
+      "question": "NS-G7-T1-01-04-W2",
+      "language": "en",
+      "answer": "resperation",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 37,
+      "question": "NS-G7-T1-02-07-W1",
+      "language": "en",
+      "answer": "vertibrates",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 38,
+      "question": "NS-G7-T1-02-07-W1",
+      "language": "en",
+      "answer": "vertabrets",
+      "tries": "2+ letter slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 39,
+      "question": "NS-G7-T1-02-07-W1",
+      "language": "en",
+      "answer": "invertebrates",
+      "tries": "opposite",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 40,
+      "question": "NS-G7-T1-02-07-W1",
+      "language": "af",
+      "answer": "gewerwelde diere",
+      "tries": "two words",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 41,
+      "question": "NS-G7-T2-01-04-W1",
+      "language": "en",
+      "answer": "fe",
+      "tries": "small letter symbol",
+      "fair": "judge",
+      "then": "wrong"
+    },
+    {
+      "n": 42,
+      "question": "NS-G7-T2-01-04-W1",
+      "language": "en",
+      "answer": "Iron",
+      "tries": "name, not symbol",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 43,
+      "question": "NS-G7-T4-02-05-W1",
+      "language": "en",
+      "answer": "gravitational",
+      "tries": "other form of the word",
+      "fair": "judge",
+      "then": "wrong"
+    },
+    {
+      "n": 44,
+      "question": "NS-G7-T2-01-02-W1",
+      "language": "en",
+      "answer": "Mendelev",
+      "tries": "name slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 45,
+      "question": "SSG-G6-T1-01-03-W1",
+      "language": "en",
+      "answer": "equater",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 46,
+      "question": "SSG-G6-T1-01-03-W1",
+      "language": "en",
+      "answer": "ekwator",
+      "tries": "spelt as it sounds",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 47,
+      "question": "SSG-G6-T1-01-03-W1",
+      "language": "af",
+      "answer": "ekwator",
+      "tries": "Afrikaans synonym",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 48,
+      "question": "SSG-G6-T3-01-05-W1",
+      "language": "en",
+      "answer": "deforistasion",
+      "tries": "2+ letter slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 49,
+      "question": "SSG-G6-T3-01-05-W1",
+      "language": "en",
+      "answer": "afforestation",
+      "tries": "opposite",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 50,
+      "question": "SSG-G7-T2-01-04-W2",
+      "language": "en",
+      "answer": "sunami",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 51,
+      "question": "SSG-G7-T2-01-04-W2",
+      "language": "af",
+      "answer": "sunami",
+      "tries": "slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 52,
+      "question": "SSG-G7-T2-01-02-W2",
+      "language": "en",
+      "answer": "magma",
+      "tries": "known mix-up",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 53,
+      "question": "SSG-G6-T4-01-06-W2",
+      "language": "en",
+      "answer": "nothern cape",
+      "tries": "slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 54,
+      "question": "SSG-G6-T2-01-02-W2",
+      "language": "en",
+      "answer": "gold and platinum",
+      "tries": "two right answers",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 55,
+      "question": "SSH-G7-T3-01-06-W2",
+      "language": "en",
+      "answer": "Hugenots",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 56,
+      "question": "SSH-G7-T3-01-06-W2",
+      "language": "en",
+      "answer": "Hughanots",
+      "tries": "2-letter slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 57,
+      "question": "SSH-G7-T3-01-06-W2",
+      "language": "af",
+      "answer": "Hugenotes",
+      "tries": "slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 58,
+      "question": "SSH-G6-T2-01-02-W1",
+      "language": "en",
+      "answer": "Renaisance",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 59,
+      "question": "SSH-G6-T2-01-02-W1",
+      "language": "af",
+      "answer": "Renaissans",
+      "tries": "spelt with an Afrikaans ending",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 60,
+      "question": "SSH-G6-T2-01-02-W1",
+      "language": "en",
+      "answer": "Renasance",
+      "tries": "2-letter slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 61,
+      "question": "SSH-G6-T3-01-03-W1",
+      "language": "en",
+      "answer": "1996",
+      "tries": "wrong year",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 62,
+      "question": "SSH-G6-T3-01-03-W1",
+      "language": "en",
+      "answer": "27/04/1994",
+      "tries": "date as numbers",
+      "fair": "mark",
+      "then": "refused"
+    },
+    {
+      "n": 63,
+      "question": "SSH-G6-T3-01-03-W2",
+      "language": "en",
+      "answer": "Mandella",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 64,
+      "question": "SSH-G6-T4-01-07-W1",
+      "language": "en",
+      "answer": "Chris Barnerd",
+      "tries": "name slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 65,
+      "question": "SSH-G7-T2-01-02-W2",
+      "language": "en",
+      "answer": "coffee",
+      "tries": "not on the list, arguable",
+      "fair": "judge",
+      "then": "parent"
+    },
+    {
+      "n": 66,
+      "question": "EMS-G7-T1-02-01-W1",
+      "language": "en",
+      "answer": "trading",
+      "tries": "close idea",
+      "fair": "judge",
+      "then": "wrong"
+    },
+    {
+      "n": 67,
+      "question": "EMS-G7-T1-02-01-W1",
+      "language": "af",
+      "answer": "ruil handel",
+      "tries": "split compound",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 68,
+      "question": "EMS-G7-T2-02-01-W2",
+      "language": "en",
+      "answer": "captial",
+      "tries": "letters swapped",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 69,
+      "question": "LO-G7-T2-01-01-W3",
+      "language": "en",
+      "answer": "Constetution",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 70,
+      "question": "LO-G7-T2-01-01-W3",
+      "language": "en",
+      "answer": "Constatusion",
+      "tries": "2-letter slip",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 71,
+      "question": "TECH-G7-T2-02-01-W2",
+      "language": "en",
+      "answer": "bracing",
+      "tries": "right synonym",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 72,
+      "question": "TECH-G7-T1-02-02-W2",
+      "language": "af",
+      "answer": "draaipunt",
+      "tries": "right synonym",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 73,
+      "question": "TECH-G7-T1-02-02-W2",
+      "language": "en",
+      "answer": "fulcram",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 74,
+      "question": "TECH-G7-T1-02-02-W2",
+      "language": "en",
+      "answer": "load",
+      "tries": "wrong part",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 75,
+      "question": "ENGHL-G7-T1-02-01-W3",
+      "language": "en",
+      "answer": "2%",
+      "tries": "% sign",
+      "fair": "mark",
+      "then": "refused"
+    },
+    {
+      "n": 76,
+      "question": "ENGHL-G7-T1-02-01-W3",
+      "language": "en",
+      "answer": "2 out of 100",
+      "tries": "same in other words",
+      "fair": "judge",
+      "then": "parent"
+    },
+    {
+      "n": 77,
+      "question": "ENGHL-G7-T3-02-05-W2",
+      "language": "en",
+      "answer": "80l",
+      "tries": "no space before unit",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 78,
+      "question": "ENGHL-G7-T4-02-02-W2",
+      "language": "en",
+      "answer": "half an hour",
+      "tries": "close, wrong",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 79,
+      "question": "ENGHL-G7-T2-04-02-W2",
+      "language": "en",
+      "answer": "the drummers' sticks",
+      "tries": "wrong apostrophe",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 80,
+      "question": "ENGHL-G7-T3-04-01-W1",
+      "language": "en",
+      "answer": "Naledi said \"You took it to your room.\"",
+      "tries": "comma missing",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 81,
+      "question": "ENGHL-G7-T1-04-03-W1",
+      "language": "en",
+      "answer": "tightfisted",
+      "tries": "synonym",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 82,
+      "question": "ENGHL-G7-T1-04-03-W1",
+      "language": "en",
+      "answer": "kind",
+      "tries": "wrong meaning",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 83,
+      "question": "ENGHL-G6-T1-04-03-W2",
+      "language": "en",
+      "answer": "to tell a secret by accident",
+      "tries": "same in other words",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 84,
+      "question": "ENGHL-G6-T1-04-03-W2",
+      "language": "en",
+      "answer": "to keep a secret",
+      "tries": "right word, wrong meaning",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 85,
+      "question": "ENGHL-G7-T1-04-01-W1",
+      "language": "en",
+      "answer": "worse",
+      "tries": "wrong form",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 86,
+      "question": "ENGFAL-G7-T1-04-01-W2",
+      "language": "en",
+      "answer": "Precious dances at school.",
+      "tries": "copied question",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 87,
+      "question": "ENGFAL-G7-T4-04-04-W1",
+      "language": "en",
+      "answer": "does Anna live in Germany.",
+      "tries": "no question mark",
+      "fair": "no mark",
+      "then": "right"
+    },
+    {
+      "n": 88,
+      "question": "ENGFAL-G7-T4-04-04-W1",
+      "language": "en",
+      "answer": "Is Anna living in Germany?",
+      "tries": "other right form",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 89,
+      "question": "ENGFAL-G7-T2-04-02-W1",
+      "language": "en",
+      "answer": "Karabo was hugged from Kgosi.",
+      "tries": "wrong word",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 90,
+      "question": "ENGFAL-G6-T2-02-02-W2",
+      "language": "en",
+      "answer": "he fixd the radio",
+      "tries": "1-letter slip",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 91,
+      "question": "ENGFAL-G6-T2-02-02-W2",
+      "language": "en",
+      "answer": "he broke the radio",
+      "tries": "right words, wrong meaning",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 92,
+      "question": "ENGFAL-G6-T2-02-02-W2",
+      "language": "en",
+      "answer": "Because Ethan can repair things like a radio",
+      "tries": "right idea, other words",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 93,
+      "question": "ENGFAL-G6-T2-02-02-W2",
+      "language": "en",
+      "answer": "Why did Granny call Ethan the engineer",
+      "tries": "copied question",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 94,
+      "question": "ENGFAL-G6-T3-04-01-W2",
+      "language": "en",
+      "answer": "Neo isn't late.",
+      "tries": "short form",
+      "fair": "mark",
+      "then": "right"
+    },
+    {
+      "n": 95,
+      "question": "ENGFAL-G6-T1-04-01-W1",
+      "language": "en",
+      "answer": "childrens",
+      "tries": "wrong plural (spelling tested)",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 96,
+      "question": "AFRFAL-G6-T3-04-02-W1",
+      "language": "af",
+      "answer": "toneelspeler",
+      "tries": "the usual Afrikaans word",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 97,
+      "question": "AFRFAL-G6-T1-04-04-W1",
+      "language": "af",
+      "answer": "yskoud",
+      "tries": "accepted in Grade 7, not Grade 6",
+      "fair": "mark",
+      "then": "wrong"
+    },
+    {
+      "n": 98,
+      "question": "AFRFAL-G6-T2-02-02-W3",
+      "language": "af",
+      "answer": "R20",
+      "tries": "money",
+      "fair": "mark",
+      "then": "right"
+    },
+    {
+      "n": 99,
+      "question": "AFRFAL-G6-T2-02-02-W3",
+      "language": "af",
+      "answer": "R20.00",
+      "tries": "decimal point",
+      "fair": "mark",
+      "then": "right"
+    },
+    {
+      "n": 100,
+      "question": "AFRFAL-G6-T2-02-02-W3",
+      "language": "af",
+      "answer": "R200",
+      "tries": "ten times too much",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 101,
+      "question": "AFRFAL-G6-T2-02-02-W3",
+      "language": "af",
+      "answer": "sy het R20 oor",
+      "tries": "full sentence",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 102,
+      "question": "AFRFAL-G6-T1-04-01-W1",
+      "language": "af",
+      "answer": "kinder",
+      "tries": "wrong plural (spelling tested)",
+      "fair": "no mark",
+      "then": "wrong"
+    },
+    {
+      "n": 103,
+      "question": "AFRFAL-G7-T1-04-01-W1",
+      "language": "af",
+      "answer": "kindere",
+      "tries": "wrong plural (spelling not marked as tested)",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 104,
+      "question": "AFRFAL-G7-T4-04-04-W1",
+      "language": "af",
+      "answer": "Ruan is nie bang.",
+      "tries": "second 'nie' missing",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 105,
+      "question": "AFRFAL-G7-T4-04-04-W2",
+      "language": "af",
+      "answer": "Neem Anele die flitslig.",
+      "tries": "no question mark",
+      "fair": "no mark",
+      "then": "right"
+    },
+    {
+      "n": 106,
+      "question": "AFRHL-G6-T2-04-02-W1",
+      "language": "af",
+      "answer": "Oupa het gesit op sy bankie.",
+      "tries": "word order",
+      "fair": "judge",
+      "then": "parent"
+    },
+    {
+      "n": 107,
+      "question": "AFRHL-G7-T3-02-05-W2",
+      "language": "af",
+      "answer": "17:00",
+      "tries": "time",
+      "fair": "mark",
+      "then": "right"
+    },
+    {
+      "n": 108,
+      "question": "AFRHL-G7-T1-04-02-W1",
+      "language": "af",
+      "answer": "iemand fnuik",
+      "tries": "wrong word",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 109,
+      "question": "AFRHL-G7-T1-04-02-W1",
+      "language": "af",
+      "answer": "om iemand te mislei",
+      "tries": "synonym",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 110,
+      "question": "AFRHL-G7-T1-04-02-W1",
+      "language": "af",
+      "answer": "ek weet nie",
+      "tries": "I don't know",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 111,
+      "question": "AFRHL-G7-T2-04-04-W1",
+      "language": "af",
+      "answer": "weet nie",
+      "tries": "I don't know",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 112,
+      "question": "NS-G7-T2-01-04-W1",
+      "language": "en",
+      "answer": "",
+      "tries": "empty",
+      "fair": "no mark",
+      "then": "refused"
+    },
+    {
+      "n": 113,
+      "question": "NS-G7-T3-03-03-W1",
+      "language": "en",
+      "answer": "conduction, convection, radiation",
+      "tries": "full list, 3 marks",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 114,
+      "question": "NS-G7-T3-03-03-W1",
+      "language": "en",
+      "answer": "conduction and radiation",
+      "tries": "2 of 3",
+      "fair": "part marks",
+      "then": "parent"
+    },
+    {
+      "n": 115,
+      "question": "SSG-G6-T1-01-04-W1",
+      "language": "en",
+      "answer": "Southern because it is below the equator and eastern because it is right of the prime meridian",
+      "tries": "full answer",
+      "fair": "mark",
+      "then": "parent"
+    },
+    {
+      "n": 116,
+      "question": "TECH-G7-T4-04-01-W1",
+      "language": "en",
+      "answer": "it must burn easily and be strong",
+      "tries": "one point opposite",
+      "fair": "part marks",
+      "then": "parent"
+    },
+    {
+      "n": 117,
+      "question": "SSG-G6-T4-01-03-W1",
+      "language": "en",
+      "answer": "idk",
+      "tries": "I don't know",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 118,
+      "question": "ENGHL-G7-T1-02-04-W1",
+      "language": "en",
+      "answer": "It is a fact because she said it",
+      "tries": "wrong",
+      "fair": "no mark",
+      "then": "parent"
+    },
+    {
+      "n": 119,
+      "question": "EMS-G7-T4-02-03-W1",
+      "language": "en",
+      "answer": "A savings club. Each month R10 000 goes to one member",
+      "tries": "number with 5 digits",
+      "fair": "mark",
+      "then": "refused"
+    },
+    {
+      "n": 120,
+      "question": "SSH-G6-T1-01-05-W2",
+      "language": "en",
+      "answer": "the king lived on the hill + the poor people lived below",
+      "tries": "plus sign",
+      "fair": "mark",
+      "then": "refused"
+    },
+    {
+      "n": 121,
+      "question": "AFRFAL-G6-T1-02-05-W1",
+      "language": "af",
+      "answer": "metafoor want die son is rond en geel soos 'n goue bal",
+      "tries": "full answer",
+      "fair": "mark",
+      "then": "parent"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+DIFFER K01-sub-pattern-pv-check-right SUB-001 expected: possible  got: persistent   notRuledOut:  [case flags contract]
+DIFFER K01-sub-pattern-pv-check-right PV-001 expected: persistent  got: possible   notRuledOut: SUB-001 [case flags contract]
+AGREE  K01-sub-pattern-pv-check-right FLU-001 expected: no conclusion  got: no conclusion   notRuledOut: SUB-001,reading-the-question,isolated-error [case flags contract]
+  leads AGREE  expected: none got: none
+AGREE  K02-sub-and-pv-both SUB-001 expected: possible  got: possible   notRuledOut: PV-001 
+AGREE  K02-sub-and-pv-both PV-001 expected: persistent  got: persistent   notRuledOut:  
+  leads DIFFER expected: none got: check-earlier-first:PV-001:
+AGREE  K03-dec-persistent-pv-never-asked DEC-001 expected: persistent  got: persistent   notRuledOut:  [case flags contract]
+AGREE  K03-dec-persistent-pv-never-asked PV-001 expected: no conclusion  got: no conclusion   notRuledOut: isolated-error [case flags contract]
+  leads DIFFER expected: same-idea-elsewhere:DEC-001:FR-003 | same-idea-elsewhere:DEC-001:PV-001 got: check-earlier-first:DEC-001: | same-idea-elsewhere:DEC-001:FR-003 | same-idea-elsewhere:DEC-001:PV-001
+AGREE  K04-dec-opposite-rule DEC-001 expected: not supported  got: not supported   notRuledOut: DEC-SHORTER,guessing-on-choices,reading-the-question,isolated-error [case flags contract]
+  leads AGREE  expected: none got: none
+AGREE  K05-dec-same-question-repeated DEC-001 expected: possible  got: possible   notRuledOut: isolated-error 
+  leads AGREE  expected: none got: none
+AGREE  K06-op-whole-story-also-wrong OP-001 expected: persistent  got: persistent   notRuledOut:  [case flags contract]
+  leads DIFFER expected: same-idea-elsewhere:OP-001:DEC-001 got: check-earlier-first:OP-001: | same-idea-elsewhere:OP-001:DEC-001
+AGREE  K07-op-two-choice-taps-above-grade OP-001 expected: likely  got: likely   notRuledOut:  [case flags contract]
+  leads DIFFER expected: same-idea-elsewhere:OP-001:DEC-001 got: check-earlier-first:OP-001: | same-idea-elsewhere:OP-001:DEC-001
+AGREE  K08-wp-grade1-classic-contrast WP-001 expected: persistent (still developing) got: persistent (still developing)  notRuledOut:  [case flags contract]
+  leads AGREE  expected: same-idea-elsewhere:WP-001:EQ-001 got: same-idea-elsewhere:WP-001:EQ-001
+AGREE  K09-wp-wrong-after-teaching-and-hint WP-001 expected: possible  got: possible   notRuledOut: LANG-001,reading-the-question,isolated-error [case flags contract]
+  leads AGREE  expected: none got: none
+AGREE  K10-reading-load-lang-unreachable WP-001 expected: possible  got: possible   notRuledOut: LANG-001,reading-the-question,isolated-error [case flags contract]
+AGREE  K10-reading-load-lang-unreachable EQ-001 expected: no conclusion  got: no conclusion   notRuledOut: EQ-ADDS-ALL,FLU-001,guessing-on-choices,reading-the-question,isolated-error [case flags contract]
+AGREE  K10-reading-load-lang-unreachable LANG-001 expected: no conclusion  got: no conclusion   notRuledOut: reading-the-question,isolated-error [case flags contract]
+  leads AGREE  expected: reading-load:: got: reading-load::
+AGREE  K11-reading-load-blocked-by-one-slip WP-001 expected: possible  got: possible   notRuledOut: LANG-001,reading-the-question,isolated-error [case flags contract]
+AGREE  K11-reading-load-blocked-by-one-slip FLU-001 expected: possible  got: possible  (conflicting) notRuledOut: isolated-error [case flags contract]
+AGREE  K11-reading-load-blocked-by-one-slip LANG-001 expected: no conclusion  got: no conclusion   notRuledOut: reading-the-question,isolated-error [case flags contract]
+  leads AGREE  expected: none got: none
+DIFFER K12-eq-likely-then-tap-rights EQ-001 expected: possible  got: likely   notRuledOut:  [case flags contract]
+  leads AGREE  expected: none got: none
+AGREE  K13-eq-adds-all EQ-001 expected: possible  got: possible   notRuledOut: EQ-ADDS-ALL,guessing-on-choices,isolated-error [case flags contract]
+  leads AGREE  expected: none got: none
+AGREE  K14-flu-but-objects-wrong FLU-001 expected: likely  got: likely   notRuledOut:  [case flags contract]
+DIFFER K14-flu-but-objects-wrong CNT-001 expected: no conclusion  got: possible   notRuledOut: guessing-on-choices,isolated-error [case flags contract]
+  leads AGREE  expected: none got: none
+AGREE  K15-flu-slips-become-resolved FLU-001 expected: resolved (still developing) got: resolved (still developing)  notRuledOut:  [case flags contract]
+  leads AGREE  expected: none got: none
+AGREE  K16-cnt-grade1-rights-after-teaching CNT-001 expected: likely (still developing) got: likely (still developing)  notRuledOut:  
+  leads AGREE  expected: none got: none
+AGREE  K17-cnt-proper-recovery CNT-001 expected: resolved  got: resolved   notRuledOut:  
+  leads AGREE  expected: none got: none
+AGREE  K18-pv-grade1-on-grade2-probes PV-001 expected: persistent (still developing) got: persistent (still developing)  notRuledOut:  [case flags contract]
+  leads DIFFER expected: none got: check-earlier-first:PV-001:
+DIFFER K19-meas-recovery-one-sitting MEAS-001 expected: possible  got: likely   notRuledOut:  
+  leads AGREE  expected: none got: none
+AGREE  K20-meas-units-invisible MEAS-001 expected: no conclusion (still developing) got: no conclusion (still developing)  notRuledOut: MEAS-UNITS,reading-the-question,isolated-error [case flags contract]
+  leads AGREE  expected: none got: none
+stage 24/29; stillDeveloping 29/29; leads 15/20; whole cases 11/20

@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "batchId": "G4-01",
+  "stage": "Grades 4–7 banner program",
+  "sourceSnapshot": "519d07de41b59cb70a19d1d99d3c11a09a21a001",
+  "sourceBankGitBlobShas": {
+    "data/questions/afrhl/grade4.json": "81819923ce5d064f60fa86a6e4eb838201d0b2a5",
+    "data/questions/afrfal/grade4.json": "6e7bd491c40e0ddc445e60b100f134b7a52e39e8",
+    "data/questions/enghl/grade4.json": "74201465d377ea8169cf784307e493da7ec6aaa2",
+    "data/questions/engfal/grade4.json": "56be3a8d55d1ae24f1b10cb2952d81370dd2a5ad"
+  },
+  "approvalStatus": "pending-art-review",
+  "artDirection": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.",
+  "delivery": {
+    "width": 1440,
+    "height": 720,
+    "codec": "WEBP",
+    "maxBytes": 153600,
+    "ratio": "2:1",
+    "opaque": true
+  },
+  "entries": [
+    {
+      "priority": 1,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-novelette",
+      "language": "af",
+      "title": "Uit 'Mariska en die verlore hondjie' - Hoofstuk 2",
+      "text": "Mariska het oral gesoek. Sy het onder die bed gekyk, agter die wasgoedlyn en selfs in die ou kruiwa. Maar Kolletjie was nêrens nie.\n\nTrane het oor haar wange gerol. \"Kolletjie is nog so klein,\" het sy vir haar broer, Johan, gesê. \"Hy ken nie die strate nie.\"\n\nJohan het haar hand vasgehou. \"Kom ons maak plakkate,\" het hy gesê. \"Ons sit dit by die winkel en by die kerk op.\"\n\nDie volgende oggend het die telefoon gelui. Dit was tannie Sanna van die bakkery. \"Ek dink ek het iets van julle hier,\" het sy gelag. \"Hy eet al my broodkrummels op!\"",
+      "filename": "g4-afrhl-mariska-en-die-verlore-hondjie-v01.webp",
+      "inputFile": "g4-afrhl-mariska-en-die-verlore-hondjie-v01.png",
+      "exactContentSha256": "0ecff5456f0417ec1c4dd276e8f65defb0544a9f13264741e3e4518635c02874",
+      "questionSetSha256": "5dfb4ee9ccaaf2ef89396eeef2c60a0fbb4674eb07dab0e5b562eec8441825f8",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T1-02-02-Q1",
+          "format": "choose_one",
+          "prompt": "Hoe voel Mariska aan die begin van die uittreksel?"
+        },
+        {
+          "id": "AFRHL-G4-T1-02-02-Q2",
+          "format": "match",
+          "prompt": "Gebruik die skryfraam. Pas elke vraag by sy antwoord."
+        },
+        {
+          "id": "AFRHL-G4-T1-02-02-Q3",
+          "format": "best_explanation",
+          "prompt": "Hoekom het tannie Sanna gelag?"
+        }
+      ],
+      "scene": "Mariska and Johan search a home yard beside a clothesline and an old wheelbarrow. Frame them from a slight distance, faces focused rather than overtly distressed. The puppy is not visible.",
+      "sourceFacts": [
+        "Mariska and her brother Johan",
+        "clothesline",
+        "old wheelbarrow",
+        "search for Kolletjie"
+      ],
+      "artisticChoices": [
+        "ordinary South African home yard, daytime, children about 9–11; clothing unspecified"
+      ],
+      "exclude": [
+        "puppy or bakery",
+        "bread crumbs",
+        "posters or telephone",
+        "visible tears or exaggerated sadness"
+      ],
+      "reviewNote": "Do not reveal where Kolletjie is found or the siblings’ plan.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Mariska and Johan search a home yard beside a clothesline and an old wheelbarrow. Frame them from a slight distance, faces focused rather than overtly distressed. The puppy is not visible.\nRequired context: Mariska and her brother Johan; clothesline; old wheelbarrow; search for Kolletjie.\nDesign choices: ordinary South African home yard, daytime, children about 9–11; clothing unspecified.\nExclude: puppy or bakery; bread crumbs; posters or telephone; visible tears or exaggerated sadness.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 2,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t1-verhaal",
+      "language": "af",
+      "title": "Die verjaarsdagkoek",
+      "text": "Francois wou vir sy ma 'n verjaarsdagkoek bak. Hy het alles mooi afgemeet: meel, suiker, eiers en melk. Maar toe hy die koek uit die oond haal, het dit in die middel ingesak soos 'n plat pannekoek.\n\nFrancois se oë het gebrand. \"Nou is alles bederf,\" het hy gefluister.\n\nSy suster, Lize, het na die koek gekyk. \"Nee wat,\" het sy gesê. \"Ons sny dit in blokkies en maak 'n poeding met vla en vrugte.\"\n\nToe Ma daardie aand by die huis kom, het daar 'n groot bak op die tafel gestaan. \"Wat 'n heerlike verrassing!\" het sy gesê, en sy het vir Francois en Lize 'n drukkie gegee.",
+      "filename": "g4-afrhl-die-verjaarsdagkoek-v01.webp",
+      "inputFile": "g4-afrhl-die-verjaarsdagkoek-v01.png",
+      "exactContentSha256": "03bfa8d8afa0821b926620235e848ac7cced263ed7e2f82bc0027fd4437e2fb4",
+      "questionSetSha256": "66cc77a3e54314d09f71778085cfd885764ca4466ea97f9bf845a13e9fd2362e",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T1-02-03-Q1",
+          "format": "choose_one",
+          "prompt": "Wie is die hoofkarakter in die verhaal?"
+        },
+        {
+          "id": "AFRHL-G4-T1-02-03-Q2",
+          "format": "choose_one",
+          "prompt": "Die koek het ingesak 'soos 'n plat pannekoek'. Wat beteken dit?"
+        },
+        {
+          "id": "AFRHL-G4-T1-02-03-Q3",
+          "format": "best_explanation",
+          "prompt": "Watter woord beskryf Lize die beste?"
+        }
+      ],
+      "scene": "Francois and Lize in a home kitchen before baking, with flour, sugar, eggs and milk on a worktop. Empty cake tin and oven in background.",
+      "sourceFacts": ["Francois", "sister Lize", "flour, sugar, eggs, milk", "home baking"],
+      "artisticChoices": ["warm domestic kitchen, approximate ages and clothing unspecified"],
+      "exclude": [
+        "sunken or finished cake",
+        "custard, fruit dessert or mother's reaction",
+        "exaggerated failure or helpful rescue"
+      ],
+      "reviewNote": "Keep the failed cake, simile and Lize’s solution for the text.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Francois and Lize in a home kitchen before baking, with flour, sugar, eggs and milk on a worktop. Empty cake tin and oven in background.\nRequired context: Francois; sister Lize; flour, sugar, eggs, milk; home baking.\nDesign choices: warm domestic kitchen, approximate ages and clothing unspecified.\nExclude: sunken or finished cake; custard, fruit dessert or mother's reaction; exaggerated failure or helpful rescue.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 3,
+      "source": "data/questions/afrhl/grade4.json",
+      "key": "t3-mite",
+      "language": "af",
+      "title": "Hoekom die uil snags wakker bly",
+      "text": "Lank, lank gelede het al die voëls bedags gewerk en snags geslaap. Net Uil was anders. Hy het altyd gesê: \"Ek is die slimste voël in die bos. Ek hoef nie na ander te luister nie.\"\n\nEen dag het Arend al die voëls bymekaargeroep. \"'n Groot storm kom,\" het hy gesê. \"Ons moet vanmiddag ons neste sterk maak.\" Al die voëls het takkies en gras gaan haal. Maar Uil het net op sy tak gesit en geslaap.\n\nDaardie nag het die storm gekom. Uil se nes het weggewaai, en hy moes die hele nag wakker sit en die takke vashou.\n\nVan daardie dag af slaap Uil bedags, en snags sit hy wakker en uitkyk. As jy in die nag \"Hoe-hoe!\" hoor, vra Uil steeds vir homself: \"Hoe kon ek nie geluister het nie?\"",
+      "filename": "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.webp",
+      "inputFile": "g4-afrhl-hoekom-die-uil-snags-wakker-bly-v01.png",
+      "exactContentSha256": "2d48dc27ae9b446e875a0c1a9f0c58b080921c1da6d9431f1cb5be57734d3645",
+      "questionSetSha256": "43fc53454be63aa7d9cbdc905937dfabceb2308c797dde8752a496e56a08156f",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "AFRHL-G4-T3-02-01-Q1",
+          "format": "choose_one",
+          "prompt": "Wat is die boodskap (moraal) van die storie?"
+        },
+        {
+          "id": "AFRHL-G4-T3-02-01-Q2",
+          "format": "true_false",
+          "prompt": "'n Uil wat praat en ander voëls bymekaar roep, is 'n onrealistiese gebeurtenis in die storie."
+        },
+        {
+          "id": "AFRHL-G4-T3-02-01-Q3",
+          "format": "best_explanation",
+          "prompt": "Hoekom noem ons hierdie storie 'n mite?"
+        }
+      ],
+      "scene": "Broad daylight woodland scene with Uil perched on a branch and Arend and a few other birds at a distance, before any storm or nest-building.",
+      "sourceFacts": ["Uil", "Arend", "other woodland birds", "daylight"],
+      "artisticChoices": ["woodland species and lighting unspecified; mythic but naturalistic"],
+      "exclude": [
+        "night scene",
+        "storm, ruined nest or nest repair",
+        "talking speech bubbles",
+        "explicit moral"
+      ],
+      "reviewNote": "No visual explanation of the myth's origin or lesson.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Broad daylight woodland scene with Uil perched on a branch and Arend and a few other birds at a distance, before any storm or nest-building.\nRequired context: Uil; Arend; other woodland birds; daylight.\nDesign choices: woodland species and lighting unspecified; mythic but naturalistic.\nExclude: night scene; storm, ruined nest or nest repair; talking speech bubbles; explicit moral.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 4,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-novelle",
+      "language": "af",
+      "title": "Uit 'Mia en die Muis' - Hoofstuk 1",
+      "text": "Mia het haar skooltas oopgemaak. Daar, tussen haar boeke, sit 'n klein grys muis!\n\n\"Eek!\" skree Mia. Die hele klas kyk na haar.\n\nDie muis spring uit die tas en hardloop onder juffrou Mokoena se tafel in.\n\n\"Moenie bang wees nie,\" sê Juffrou. \"Hy is net honger.\" Sy sit 'n stukkie kaas op die vloer.\n\nDie muis kom stadig uit. Hy eet die kaas. Mia glimlag. Sy is nie meer bang nie.\n\n\"Kan ons hom hou, Juffrou?\" vra sy.",
+      "filename": "g4-afrfal-mia-en-die-muis-v01.webp",
+      "inputFile": "g4-afrfal-mia-en-die-muis-v01.png",
+      "exactContentSha256": "11879047770bce111f228a3bd6e3327681b41ffaed17b49905c978ad8e3b8b68",
+      "questionSetSha256": "985fd930c9dbebca89014c376229dce9dbd596dba1f9a7aa422f301df02a1a1d",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T1-02-02-Q1",
+          "format": "choose_one",
+          "prompt": "Wat kry Mia in haar skooltas?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-02-Q2",
+          "format": "choose_one",
+          "prompt": "Hoe voel Mia aan die einde?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-02-Q3",
+          "format": "match",
+          "prompt": "Beantwoord die vrae oor die uittreksel."
+        }
+      ],
+      "scene": "Over-the-shoulder view of Mia seated in a classroom, reaching toward her schoolbag. Books and desks create a recognisable school setting. Bag contents remain concealed.",
+      "sourceFacts": ["Mia", "schoolbag", "books", "classroom"],
+      "artisticChoices": [
+        "classroom design and clothing unspecified; teacher may remain out of frame"
+      ],
+      "exclude": [
+        "visible mouse",
+        "cheese",
+        "mouse under teacher's table",
+        "Mia's final smile or fear reaction"
+      ],
+      "reviewNote": "Do not reveal the discovery, escape route or ending.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Over-the-shoulder view of Mia seated in a classroom, reaching toward her schoolbag. Books and desks create a recognisable school setting. Bag contents remain concealed.\nRequired context: Mia; schoolbag; books; classroom.\nDesign choices: classroom design and clothing unspecified; teacher may remain out of frame.\nExclude: visible mouse; cheese; mouse under teacher's table; Mia's final smile or fear reaction.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 5,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t1-kortverhaal",
+      "language": "af",
+      "title": "Die rooi bal",
+      "text": "Sipho het 'n nuwe rooi bal gekry. Hy speel elke dag daarmee in die straat.\n\nEen middag skop hy die bal te hard. Dit vlieg oor die muur in ou mev. Pillay se tuin in.\n\nSipho is bang. Mev. Pillay is altyd stil, en haar hond is groot.\n\nHy klop aan die hek. Mev. Pillay maak oop. Sy hou die rooi bal in haar hand.\n\n\"Is dit joune?\" vra sy. Sy glimlag. \"Ek het ook graag sokker gespeel toe ek klein was.\"\n\nVan daardie dag af speel Sipho en mev. Pillay se hond saam in die straat.",
+      "filename": "g4-afrfal-die-rooi-bal-v01.webp",
+      "inputFile": "g4-afrfal-die-rooi-bal-v01.png",
+      "exactContentSha256": "288ad14d8d147f8a774da3ef613011c956e015182cde31e00e27a1426a273dfb",
+      "questionSetSha256": "a449a2f29002a26c995061f5e074e72139f4f86462e25387078f6ca0282fdc16",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q1",
+          "format": "choose_one",
+          "prompt": "Hoekom is Sipho bang?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q2",
+          "format": "choose_one",
+          "prompt": "Watter woord beskryf mev. Pillay aan die einde van die storie?"
+        },
+        {
+          "id": "AFRFAL-G4-T1-02-03-Q3",
+          "format": "order",
+          "prompt": "Rangskik die gebeure van die storie."
+        }
+      ],
+      "scene": "Sipho playing with one red ball on a quiet residential street before it crosses the wall. Use a wide scene with garden walls and houses, no moving cars.",
+      "sourceFacts": ["Sipho", "one red ball", "street", "garden wall"],
+      "artisticChoices": ["daytime, residential setting, clothing and ball design unspecified"],
+      "exclude": ["ball over the wall", "dog", "Mrs Pillay", "returned ball or visible fear"],
+      "reviewNote": "Do not show why he is afraid or how the story resolves.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Sipho playing with one red ball on a quiet residential street before it crosses the wall. Use a wide scene with garden walls and houses, no moving cars.\nRequired context: Sipho; one red ball; street; garden wall.\nDesign choices: daytime, residential setting, clothing and ball design unspecified.\nExclude: ball over the wall; dog; Mrs Pillay; returned ball or visible fear.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 6,
+      "source": "data/questions/afrfal/grade4.json",
+      "key": "t4-vlieer",
+      "language": "af",
+      "title": "Oupa se vlieër",
+      "text": "Lwazi en sy oupa het 'n vlieër van papier en stokkies gemaak. Dit was rooi en geel, met 'n lang stert.\n\nOp Saterdag het die wind gewaai. Hulle het na die oop veld agter die skool gestap. \"Hou die tou styf vas,\" het Oupa gesê.\n\nDie vlieër het opgestyg, hoër en hoër, tot dit soos 'n klein voëltjie in die lug gelyk het. Lwazi het gejuig.\n\nSkielik het die tou gebreek. Die vlieër het in 'n hoë boom vasgehaak. Lwazi se lip het gebewe.\n\n\"Moenie bekommerd wees nie,\" het Oupa gesê. \"Ons maak môre 'n nuwe een, nog groter.\" Lwazi het geglimlag. Hy kon nie wag nie.",
+      "filename": "g4-afrfal-oupa-se-vlieer-v01.webp",
+      "inputFile": "g4-afrfal-oupa-se-vlieer-v01.png",
+      "exactContentSha256": "78e367b4d37dbb065b449722b4c1f50f639248ef95eedf3be8eb9695967dfdb4",
+      "questionSetSha256": "1369755d9eb46f379295446956d09649eac364ddfbbc8b51d578a311244ed287",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q5",
+          "format": "choose_one",
+          "prompt": "'... tot dit soos 'n klein voëltjie in die lug gelyk het.' Wat wil die skrywer hiermee wys?"
+        },
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q6",
+          "format": "choose_one",
+          "prompt": "'Lwazi se lip het gebewe.' Hoe voel hy op hierdie oomblik?"
+        },
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q7",
+          "format": "order",
+          "prompt": "Vertel die storie oor: rangskik die gebeure."
+        },
+        {
+          "id": "AFRFAL-G4-T4-02-01-Q8",
+          "format": "choose_one",
+          "prompt": "Wat beteken 'opgestyg' in die storie?"
+        }
+      ],
+      "scene": "Lwazi and his grandfather walking into an open field behind the school carrying the completed red-and-yellow paper-and-stick kite with a long tail. Kite held at ground level.",
+      "sourceFacts": [
+        "Lwazi",
+        "Oupa",
+        "red-and-yellow paper kite",
+        "long tail",
+        "open field behind school"
+      ],
+      "artisticChoices": ["windy daylight, school in distant background, clothing unspecified"],
+      "exclude": [
+        "kite already high in sky",
+        "broken string",
+        "kite trapped in tree",
+        "sad expression or new kite"
+      ],
+      "reviewNote": "Keep the sequence, meaning of ascent and emotional turning point for the reading.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Lwazi and his grandfather walking into an open field behind the school carrying the completed red-and-yellow paper-and-stick kite with a long tail. Kite held at ground level.\nRequired context: Lwazi; Oupa; red-and-yellow paper kite; long tail; open field behind school.\nDesign choices: windy daylight, school in distant background, clothing unspecified.\nExclude: kite already high in sky; broken string; kite trapped in tree; sad expression or new kite.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 7,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-novelette",
+      "language": "en",
+      "title": "From 'Sipho and the Big Match' - Chapter 3",
+      "text": "Sipho tied his laces twice. His hands were shaking. Today was the final, and the whole school was watching.\n\n\"You can do it,\" said his best friend, Kagiso. \"Just play like you do at break.\"\n\nThe whistle blew. Sipho ran onto the field. The grass was wet, and the ball was quick and slippery. In the first minute he fell on his bottom, and some children laughed.\n\nSipho stood up and wiped the mud off his knees. He remembered Kagiso's words. He took a deep breath and ran after the ball again.",
+      "filename": "g4-enghl-sipho-and-the-big-match-v01.webp",
+      "inputFile": "g4-enghl-sipho-and-the-big-match-v01.png",
+      "exactContentSha256": "2a2bfc0c01bdbf9d4e33d794e193a6f33abd9d0213c95e26bfaf4dbc09fdf676",
+      "questionSetSha256": "6ded88c12d0e83b62e54e5f1f82364fa0f289f93e76b7e43b54d064c01aa4af7",
+      "linkedQuestionCount": 4,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T1-02-02-Q1",
+          "format": "choose_one",
+          "prompt": "How does Sipho feel at the start of the extract?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-02-Q2",
+          "format": "match",
+          "prompt": "Use the summary questions. Match each question to its answer."
+        },
+        {
+          "id": "ENGHL-G4-T1-02-02-Q3",
+          "format": "best_explanation",
+          "prompt": "Why did Sipho get up and run after the ball again?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-02-Q4",
+          "format": "choose_one",
+          "prompt": "Why did some children laugh during the match?"
+        }
+      ],
+      "scene": "Sipho and Kagiso at the edge of a school sports field preparing for a match. Low-key wide view with football boots and distant spectators, before play begins.",
+      "sourceFacts": ["Sipho", "best friend Kagiso", "school sports field", "match preparation"],
+      "artisticChoices": ["school football kit, field layout and spectators' clothing unspecified"],
+      "exclude": [
+        "shaking hands or overt nervousness",
+        "slip or fall",
+        "mud on knees",
+        "children laughing or recovery"
+      ],
+      "reviewNote": "Setting is legitimate context; do not reveal the cause of laughter, feelings or decision to persevere.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Sipho and Kagiso at the edge of a school sports field preparing for a match. Low-key wide view with football boots and distant spectators, before play begins.\nRequired context: Sipho; best friend Kagiso; school sports field; match preparation.\nDesign choices: school football kit, field layout and spectators' clothing unspecified.\nExclude: shaking hands or overt nervousness; slip or fall; mud on knees; children laughing or recovery.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 8,
+      "source": "data/questions/enghl/grade4.json",
+      "key": "t1-story",
+      "language": "en",
+      "title": "The Clever Hen",
+      "text": "A hen lived on a farm near Bloemfontein. Every night a jackal came to the farm, looking for a meal.\n\nOne night the jackal saw the hen sitting high on the roof. \"Come down, friend,\" said the jackal sweetly. \"All the animals are friends now. There is a new rule.\"\n\nThe hen looked down the road. \"How wonderful!\" she said. \"Then you will not mind the farmer's dogs. They are running this way to tell you the good news.\"\n\nThe jackal's ears went flat. \"I must go,\" he said quickly, and he ran away into the dark.\n\nThe hen smiled and went to sleep.",
+      "filename": "g4-enghl-the-clever-hen-v01.webp",
+      "inputFile": "g4-enghl-the-clever-hen-v01.png",
+      "exactContentSha256": "e9420a9a3b60bba4f6822839b025990df6d914eaf7b59efef0b697f8437068af",
+      "questionSetSha256": "c2a9ddfd31d811019c6d7d2c7d4d6db44402f67e6fc2b335facce8b79571b4e4",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "ENGHL-G4-T1-02-03-Q1",
+          "format": "choose_one",
+          "prompt": "Who is the main character in the story?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-03-Q2",
+          "format": "choose_one",
+          "prompt": "In the story, the jackal speaks 'sweetly'. What does 'sweetly' mean here?"
+        },
+        {
+          "id": "ENGHL-G4-T1-02-03-Q3",
+          "format": "best_explanation",
+          "prompt": "Why did the jackal run away?"
+        }
+      ],
+      "scene": "A hen perched on a farm roof near Bloemfontein at dusk, with a jackal standing calmly at ground level in the middle distance.",
+      "sourceFacts": ["hen", "farm near Bloemfontein", "roof", "jackal"],
+      "artisticChoices": ["farm architecture and exact species details unspecified"],
+      "exclude": [
+        "dogs",
+        "jackal fleeing or scared",
+        "speech bubbles",
+        "explicit trick or outcome"
+      ],
+      "reviewNote": "Title character and setting are context; do not reveal the hen’s tactic or why the jackal runs away.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: A hen perched on a farm roof near Bloemfontein at dusk, with a jackal standing calmly at ground level in the middle distance.\nRequired context: hen; farm near Bloemfontein; roof; jackal.\nDesign choices: farm architecture and exact species details unspecified.\nExclude: dogs; jackal fleeing or scared; speech bubbles; explicit trick or outcome.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 9,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-novelette",
+      "language": "en",
+      "title": "From 'Thabo and the Lost Goat'",
+      "text": "Thabo looked everywhere. The goat was not in the kraal. It was not near the river.\n\n\"Gogo will be so sad,\" he said. Gogo loved that little white goat.\n\nThen Thabo heard a sound: \"Meh-eh-eh!\" It came from the old mango tree.\n\nHe looked up. The goat was standing on a low branch, eating mango leaves!\n\nThabo laughed. \"You clever goat! How did you get up there?\"",
+      "filename": "g4-engfal-thabo-and-the-lost-goat-v01.webp",
+      "inputFile": "g4-engfal-thabo-and-the-lost-goat-v01.png",
+      "exactContentSha256": "1c553dc461649ffad20a7880138125c6a1227f3549f6e1199b223b93ff2194a0",
+      "questionSetSha256": "345e4a413a0ebb80412947f5e1f391f1ad248a5b6f6597476cb542b435d41e35",
+      "linkedQuestionCount": 5,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q1",
+          "format": "choose_one",
+          "prompt": "Who is the main character?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q2",
+          "format": "choose_one",
+          "prompt": "Where did Thabo find the goat?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q3",
+          "format": "choose_one",
+          "prompt": "How did Thabo feel at the end?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q4",
+          "format": "choose_one",
+          "prompt": "How did Thabo find out where the goat was?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-02-Q5",
+          "format": "choose_one",
+          "prompt": "Thabo looked in the kraal. Which dictionary meaning of 'kraal' fits the story?"
+        }
+      ],
+      "scene": "Thabo searching a rural homestead path, looking ahead; use a wide view with ordinary buildings and vegetation, but no distinct search destination.",
+      "sourceFacts": ["Thabo", "search for Gogo's little white goat"],
+      "artisticChoices": [
+        "rural homestead setting and clothing are artistic choices; no specific place is asserted"
+      ],
+      "exclude": [
+        "goat visible anywhere",
+        "mango tree or branch",
+        "kraal clearly depicted",
+        "river, footprints, sound lettering",
+        "laughter or reunion"
+      ],
+      "reviewNote": "Do not give away the location, sound clue, dictionary answer or ending.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Thabo searching a rural homestead path, looking ahead; use a wide view with ordinary buildings and vegetation, but no distinct search destination.\nRequired context: Thabo; search for Gogo's little white goat.\nDesign choices: rural homestead setting and clothing are artistic choices; no specific place is asserted.\nExclude: goat visible anywhere; mango tree or branch; kraal clearly depicted; river, footprints, sound lettering; laughter or reunion.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    },
+    {
+      "priority": 10,
+      "source": "data/questions/engfal/grade4.json",
+      "key": "t1-story",
+      "language": "en",
+      "title": "The New Ball",
+      "text": "Grace got a new red ball for her birthday. She took it to school.\n\nAt break, she played alone. The other children watched her.\n\nThen Grace had an idea. She kicked the ball to Sam. Sam kicked it to Ayesha. Soon everyone was playing together.\n\n\"Sharing is more fun,\" Grace said with a big smile.",
+      "filename": "g4-engfal-the-new-ball-v01.webp",
+      "inputFile": "g4-engfal-the-new-ball-v01.png",
+      "exactContentSha256": "9719ce55b9842790c8d653c71bf2d169cbfd3def0c489b08cdb16558ba67a87a",
+      "questionSetSha256": "1fae47660e247b179b0e4a0f99cde658eb4c76e917157368432a33b250ef2152",
+      "linkedQuestionCount": 3,
+      "questions": [
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q1",
+          "format": "choose_one",
+          "prompt": "What did Grace get for her birthday?"
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q2",
+          "format": "order",
+          "prompt": "Put the story in order."
+        },
+        {
+          "id": "ENGFAL-G4-T1-02-03-Q3",
+          "format": "choose_one",
+          "prompt": "What is the lesson of the story?"
+        }
+      ],
+      "scene": "Grace at the edge of a school playground at break, with Sam, Ayesha and other children loosely scattered in the background. Her hands and the gift remain out of sight, with an open composition.",
+      "sourceFacts": ["Grace", "school playground", "break time", "Sam and Ayesha"],
+      "artisticChoices": [
+        "school clothing, playground design and character appearances unspecified"
+      ],
+      "exclude": [
+        "visible red ball or birthday gift",
+        "passing or group play",
+        "celebratory expression",
+        "explicit moral or sequence panels"
+      ],
+      "reviewNote": "The birthday gift and sharing outcome are directly assessed; illustrate the setting instead.",
+      "prompt": "Original polished 3D animated storybook artwork consistent with the approved Learners banners, but slightly more mature for Grade 4 (roughly ages 9–11): believable child proportions, grounded expressions, tactile materials, layered cinematic composition and natural lighting. South African settings where supported, no caricatures or assumed ethnicity from names. Choose varied believable appearances for human review; story facts take precedence. Wide true 2:1 landscape, full-bleed opaque artwork, figures and critical details inside 8% horizontal and 10% vertical safe margins. No written text, captions, logos, watermarks, borders, app UI, mascot or split panels. Avoid visual answers, plot resolutions, and explicit clues targeted by linked questions; setting and title context only where necessary. No reuse based only on similar titles.\nScene: Grace at the edge of a school playground at break, with Sam, Ayesha and other children loosely scattered in the background. Her hands and the gift remain out of sight, with an open composition.\nRequired context: Grace; school playground; break time; Sam and Ayesha.\nDesign choices: school clothing, playground design and character appearances unspecified.\nExclude: visible red ball or birthday gift; passing or group play; celebratory expression; explicit moral or sequence panels.",
+      "visualApproved": false,
+      "artStatus": "brief-ready-awaiting-art"
+    }
+  ]
+}

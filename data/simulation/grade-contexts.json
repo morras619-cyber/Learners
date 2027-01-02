@@ -1,0 +1,156 @@
+{
+  "note": "Synthetic learner simulation (S1): what a learner of each grade is ASSUMED to manage before individual variation. These are SIMULATION ASSUMPTIONS awaiting teacher validation, not CAPS requirements, unless a source is given. Grades 8-12 are here only so the architecture accepts them; Learners has no content for them (CLAUDE.md: Grades 1-7).",
+  "status": "assumption_awaiting_teacher_validation",
+  "grades": [
+    {
+      "grade": 1,
+      "band": "foundation",
+      "comfortableWords": 6,
+      "symbolExtraError": 0.25,
+      "source": "6 words: the existing Grade 1-3 instruction limit (Stage 35)"
+    },
+    {
+      "grade": 2,
+      "band": "foundation",
+      "comfortableWords": 6,
+      "symbolExtraError": 0.25,
+      "source": "6 words: the existing Grade 1-3 instruction limit (Stage 35)"
+    },
+    {
+      "grade": 3,
+      "band": "foundation",
+      "comfortableWords": 6,
+      "symbolExtraError": 0.2,
+      "source": "6 words: the existing Grade 1-3 instruction limit (Stage 35)"
+    },
+    {
+      "grade": 4,
+      "band": "intermediate",
+      "comfortableWords": 20,
+      "symbolExtraError": 0.12,
+      "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+    },
+    {
+      "grade": 5,
+      "band": "intermediate",
+      "comfortableWords": 26,
+      "symbolExtraError": 0.1,
+      "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+    },
+    {
+      "grade": 6,
+      "band": "intermediate",
+      "comfortableWords": 34,
+      "symbolExtraError": 0.08,
+      "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+    },
+    {
+      "grade": 7,
+      "band": "senior",
+      "comfortableWords": 40,
+      "symbolExtraError": 0.05,
+      "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+    },
+    {
+      "grade": 8,
+      "band": "senior",
+      "comfortableWords": 44,
+      "symbolExtraError": 0.04,
+      "source": "assumption (architecture only)"
+    },
+    {
+      "grade": 9,
+      "band": "senior",
+      "comfortableWords": 48,
+      "symbolExtraError": 0.03,
+      "source": "assumption (architecture only)"
+    },
+    {
+      "grade": 10,
+      "band": "fet",
+      "comfortableWords": 52,
+      "symbolExtraError": 0.03,
+      "source": "assumption (architecture only)"
+    },
+    {
+      "grade": 11,
+      "band": "fet",
+      "comfortableWords": 56,
+      "symbolExtraError": 0.02,
+      "source": "assumption (architecture only)"
+    },
+    {
+      "grade": 12,
+      "band": "fet",
+      "comfortableWords": 60,
+      "symbolExtraError": 0.02,
+      "source": "assumption (architecture only)"
+    }
+  ],
+  "vocabulary": {
+    "note": "Words in fraction questions and the grade from which a typical learner is ASSUMED to know them. Assumption awaiting teacher validation, except where a source is given.",
+    "terms": [
+      {
+        "term": "half",
+        "grade": 1,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      },
+      {
+        "term": "halves",
+        "grade": 2,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      },
+      {
+        "term": "equal",
+        "grade": 2,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      },
+      {
+        "term": "fraction",
+        "grade": 3,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      },
+      {
+        "term": "mixed number",
+        "grade": 4,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      },
+      {
+        "term": "whole number",
+        "grade": 4,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      },
+      {
+        "term": "percentage",
+        "grade": 6,
+        "source": "CAPS Intermediate Phase Mathematics 2011, p.266 (percentages in Grade 6)"
+      },
+      {
+        "term": "%",
+        "grade": 6,
+        "source": "CAPS Intermediate Phase Mathematics 2011, p.266 (percentages in Grade 6)"
+      },
+      {
+        "term": "simplest form",
+        "grade": 6,
+        "source": "assumption; CAPS p.227 says rules for simplifying are not expected (open curriculum question)"
+      },
+      {
+        "term": "denominator",
+        "grade": 7,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      },
+      {
+        "term": "numerator",
+        "grade": 7,
+        "source": "assumption, calibrated: a typical reader of Grade 6 can read Learners' own Grade 6 questions (longest 33 words, measured 9 December 2026); other grades scaled around it"
+      }
+    ]
+  },
+  "levels": {
+    "note": "How a learner's own level moves them away from their grade's typical context.",
+    "readingCapacity": { "low": 0.55, "mid": 1, "high": 1.5 },
+    "vocabularyGradeShift": { "low": -2, "mid": 0, "high": 1 },
+    "abstractFactor": { "low": 1.8, "mid": 1, "high": 0.3 }
+  }
+}

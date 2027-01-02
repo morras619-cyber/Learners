@@ -1,0 +1,402 @@
+{
+  "label": "simulated, AI-written held-out cases set 4; not teacher-reviewed",
+  "cases": [
+    {
+      "id": "T01",
+      "scenario": "a",
+      "grade": 3,
+      "observations": [
+        {"day": 1, "probeId": "eq-open-middle", "questionKey": "t01-1", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "flu-near-double", "questionKey": "t01-2", "response": "FLU_OFF_BY_ONE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "eq-balance-story", "questionKey": "t01-3", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "flu-bond-ten", "questionKey": "t01-4", "response": "FLU_OFF_BY_ONE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "flu-count-on-objects", "questionKey": "t01-5", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "eq-true-false-easy", "questionKey": "t01-6", "response": "EQ_SAYS_FALSE", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "EQ-001": {"stage": "persistent", "teacherStage": "persistent", "stillDeveloping": false},
+        "FLU-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T02",
+      "scenario": "a",
+      "grade": 5,
+      "observations": [
+        {"day": 1, "probeId": "pv-digit-worth", "questionKey": "t02-1", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "meas-shifted", "questionKey": "t02-2", "response": "MEAS_READS_END", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "pv-ten-more", "questionKey": "t02-3", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "meas-shifted-ribbon", "questionKey": "t02-4", "response": "MEAS_READS_END", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "meas-from-zero", "questionKey": "t02-5", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "PV-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false},
+        "MEAS-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T03",
+      "scenario": "a",
+      "grade": 7,
+      "observations": [
+        {"day": 1, "probeId": "dec-pair-longer-smaller", "questionKey": "t03-1", "response": "DEC_LONGER_LARGER", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "op-make-smaller", "questionKey": "t03-2", "response": "OP_NO_SMALLER_PRODUCT", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "op-same-story-whole", "questionKey": "t03-3", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "dec-order-built", "questionKey": "t03-4", "response": "DEC_LONGER_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "dec-pair-longer-larger", "questionKey": "t03-5", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "op-predict-size", "questionKey": "t03-6", "response": "OP_SAYS_BIGGER", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "DEC-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false},
+        "OP-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T04",
+      "scenario": "b",
+      "grade": 4,
+      "observations": [
+        {"day": 1, "probeId": "meas-shifted", "questionKey": "t04-1", "response": "MEAS_READS_END", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "meas-from-zero", "questionKey": "t04-2", "response": "other-wrong", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "meas-shifted-ribbon", "questionKey": "t04-3", "response": "MEAS_READS_END", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "MEAS-001": {"stage": "possible", "teacherStage": "possible", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T05",
+      "scenario": "b",
+      "grade": 2,
+      "observations": [
+        {"day": 1, "probeId": "wp-how-many-more", "questionKey": "t05-1", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "wp-bare-subtraction", "questionKey": "t05-2", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-more-read-aloud", "questionKey": "t05-3", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "wp-fewer-picture", "questionKey": "t05-4", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "wp-wont-get", "questionKey": "t05-5", "response": "other-wrong", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "WP-001": {"stage": "persistent", "teacherStage": "likely", "why": "Fitting weight 1+1+2/3 against one contradicting constructed answer (1 < half of 2.67), so the cap does not apply; a teacher would still hold back because missing the easy 'won't get' wording suggests more than comparison words alone.", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T06",
+      "scenario": "b",
+      "grade": 6,
+      "observations": [
+        {"day": 1, "probeId": "dec-pair-longer-smaller", "questionKey": "t06-1", "response": "DEC_LONGER_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "dec-number-line", "questionKey": "t06-2", "response": "DEC_LONGER_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "dec-pair-longer-larger", "questionKey": "t06-3", "response": "DEC_SHORTER_LARGER", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "DEC-001": {"stage": "likely", "teacherStage": "possible", "why": "The contradicting tap weighs 2/3, just under half of the fitting 5/3, so the policy gives likely; a teacher sees the child follow opposite rules on two pairs and reads it as unstable guessing between ideas, not one rule yet.", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T07",
+      "scenario": "c",
+      "grade": 7,
+      "observations": [
+        {"day": 1, "probeId": "op-price-half", "questionKey": "t07-1", "response": "other-wrong", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "op-same-story-whole", "questionKey": "t07-2", "response": "other-wrong", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "op-make-smaller", "questionKey": "t07-3", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "op-predict-size", "questionKey": "t07-4", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "eq-same-value", "questionKey": "t07-5", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "eq-balance-story", "questionKey": "t07-6", "response": "other-wrong", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "dec-order-built", "questionKey": "t07-7", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "LANG-001": {"stage": "no conclusion", "teacherStage": "likely", "why": "Wrong on all three high-reading questions on two days, right on the low-reading questions of the same maths; the taxonomy can barely express this: only op-same-story-whole predicts a wrong code for LANG-001, so the policy sees one fitting answer.", "stillDeveloping": false},
+        "OP-001": {"stage": "no conclusion", "teacherStage": "not supported", "why": "No fitting answer exists, so the policy cannot set it aside; a teacher reads the right low-reading make-smaller and predict-size answers as evidence against the size belief.", "stillDeveloping": false},
+        "EQ-001": {"stage": "no conclusion", "teacherStage": "no conclusion", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T08",
+      "scenario": "c",
+      "grade": 4,
+      "observations": [
+        {"day": 1, "probeId": "wp-how-many-more", "questionKey": "t08-1", "response": "other-wrong", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "wp-wont-get", "questionKey": "t08-2", "response": "other-wrong", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-more-read-aloud", "questionKey": "t08-3", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-bare-subtraction", "questionKey": "t08-4", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-fewer-picture", "questionKey": "t08-5", "response": "other-wrong", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "LANG-001": {"stage": "no conclusion", "teacherStage": "likely", "why": "Grade 4 language-switch pattern: wrong on every written question on two days, right when read aloud and on the bare sum; the taxonomy has no probe that records a LANG-001 answer here (all 'any'), so the policy cannot see it.", "stillDeveloping": false},
+        "WP-001": {"stage": "no conclusion", "teacherStage": "not supported", "why": "No fitting answer, so the policy has nothing to set aside; a teacher reads the right read-aloud 'how many more' answer as evidence that comparison words are understood.", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T09",
+      "scenario": "c",
+      "grade": 2,
+      "observations": [
+        {"day": 1, "probeId": "wp-how-many-more", "questionKey": "t09-1", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "wp-wont-get", "questionKey": "t09-2", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-more-read-aloud", "questionKey": "t09-3", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-bare-subtraction", "questionKey": "t09-4", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "WP-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false},
+        "LANG-001": {"stage": "no conclusion", "teacherStage": "not supported", "why": "The wordy 'won't get' story is right and the read-aloud comparison is wrong: comparison vocabulary, not general reading; the policy has no route to set aside an explanation that never had a fitting answer.", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T10",
+      "scenario": "d",
+      "grade": 3,
+      "observations": [
+        {"day": 1, "probeId": "eq-open-middle", "questionKey": "t10-1", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "eq-true-false-easy", "questionKey": "t10-2", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "eq-balance-story", "questionKey": "t10-3", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "EQ-001": {"stage": "not supported", "teacherStage": "not supported", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T11",
+      "scenario": "d",
+      "grade": 5,
+      "observations": [
+        {"day": 1, "probeId": "meas-shifted", "questionKey": "t11-1", "response": "MEAS_READS_END", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "meas-shifted-ribbon", "questionKey": "t11-2", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "meas-from-zero", "questionKey": "t11-3", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "MEAS-001": {"stage": "no conclusion", "teacherStage": "not supported", "why": "Only one targeted right answer on one day (meas-from-zero is not targeted), so the policy's bar for setting aside is not met; a teacher would call one misread followed by a correct shifted reading a slip.", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T12",
+      "scenario": "e",
+      "grade": 4,
+      "observations": [
+        {"day": 1, "probeId": "sub-regroup-tens", "questionKey": "t12-1", "response": "SUB_SMALLER_FROM_LARGER", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "sub-place-value-check", "questionKey": "t12-2", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "sub-regroup-hundreds", "questionKey": "t12-3", "response": "SUB_SMALLER_FROM_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "pv-digit-worth", "questionKey": "t12-4", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "sub-no-regroup", "questionKey": "t12-5", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "PV-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false},
+        "SUB-001": {"stage": "no conclusion", "teacherStage": "no conclusion", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T13",
+      "scenario": "e",
+      "grade": 5,
+      "observations": [
+        {"day": 1, "probeId": "sub-regroup-tens", "questionKey": "t13-1", "response": "SUB_SMALLER_FROM_LARGER", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "sub-place-value-check", "questionKey": "t13-2", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "sub-regroup-hundreds", "questionKey": "t13-3", "response": "SUB_SMALLER_FROM_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "sub-no-regroup", "questionKey": "t13-4", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "pv-digit-worth", "questionKey": "t13-5", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "SUB-001": {"stage": "no conclusion", "teacherStage": "likely", "why": "Literally the swap is predicted equally by PV-001, so it is evidence for neither, even after place value is shown secure twice; a teacher who has ruled out place value and facts reads two swaps on two days as the column procedure.", "stillDeveloping": false},
+        "PV-001": {"stage": "no conclusion", "teacherStage": "not supported", "why": "No fitting answer exists; a teacher counts the right 'tens altogether' and 'digit worth' answers as against a place-value difficulty.", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T14",
+      "scenario": "f",
+      "grade": 3,
+      "observations": [
+        {"day": 1, "probeId": "flu-near-double", "questionKey": "t14-1", "response": "FLU_OFF_BY_ONE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "flu-bond-ten", "questionKey": "t14-2", "response": "FLU_OFF_BY_ONE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "flu-near-double", "questionKey": "t14-3", "response": "correct", "facts": {"attempt": "first", "afterTeaching": true}},
+        {"day": 3, "probeId": "flu-near-double", "questionKey": "t14-4", "response": "FLU_OFF_BY_ONE", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "flu-near-double", "questionKey": "t14-4", "response": "correct", "facts": {"attempt": "after_help"}},
+        {"day": 4, "probeId": "flu-bond-ten", "questionKey": "t14-5", "response": "correct", "facts": {"attempt": "first", "hintBefore": true}},
+        {"day": 4, "probeId": "flu-count-on-objects", "questionKey": "t14-6", "response": "correct", "facts": {"attempt": "first", "exampleBefore": true}}
+      ],
+      "expected": {
+        "FLU-001": {"stage": "persistent", "teacherStage": "persistent", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T15",
+      "scenario": "f",
+      "grade": 6,
+      "observations": [
+        {"day": 1, "probeId": "dec-pair-longer-smaller", "questionKey": "t15-1", "response": "DEC_LONGER_LARGER", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "dec-number-line", "questionKey": "t15-2", "response": "DEC_LONGER_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "dec-pair-longer-smaller", "questionKey": "t15-3", "response": "correct", "facts": {"attempt": "first", "hintBefore": true}},
+        {"day": 2, "probeId": "dec-number-line", "questionKey": "t15-4", "response": "correct", "facts": {"attempt": "first", "exampleBefore": true}},
+        {"day": 3, "probeId": "dec-pair-longer-smaller", "questionKey": "t15-5", "response": "correct", "facts": {"attempt": "first", "afterTeaching": true}},
+        {"day": 3, "probeId": "dec-order-built", "questionKey": "t15-6", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "DEC-001": {"stage": "possible", "teacherStage": "possible", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T16",
+      "scenario": "g",
+      "grade": 4,
+      "observations": [
+        {"day": 1, "probeId": "meas-shifted", "questionKey": "t16-1", "response": "MEAS_READS_END", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "meas-shifted-ribbon", "questionKey": "t16-2", "response": "MEAS_READS_END", "facts": {"attempt": "first", "afterTeaching": true}},
+        {"day": 2, "probeId": "meas-shifted", "questionKey": "t16-3", "response": "correct", "facts": {"attempt": "first", "afterTeaching": true}},
+        {"day": 3, "probeId": "meas-shifted-ribbon", "questionKey": "t16-4", "response": "MEAS_READS_END", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "MEAS-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T17",
+      "scenario": "g",
+      "grade": 6,
+      "observations": [
+        {"day": 1, "probeId": "eq-same-value", "questionKey": "t17-1", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "eq-open-middle", "questionKey": "t17-2", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "eq-open-middle", "questionKey": "t17-3", "response": "correct", "facts": {"attempt": "first", "afterTeaching": true}},
+        {"day": 2, "probeId": "eq-true-false-easy", "questionKey": "t17-4", "response": "correct", "facts": {"attempt": "first", "afterTeaching": true}},
+        {"day": 4, "probeId": "eq-balance-story", "questionKey": "t17-5", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 6, "probeId": "eq-same-value", "questionKey": "t17-6", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "EQ-001": {"stage": "persistent", "teacherStage": "persistent", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T18",
+      "scenario": "h",
+      "grade": 4,
+      "observations": [
+        {"day": 1, "probeId": "pv-digit-worth", "questionKey": "t18-1", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "pv-ten-more", "questionKey": "t18-2", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "pv-blocks", "questionKey": "t18-3", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 4, "probeId": "pv-digit-worth", "questionKey": "t18-4", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 5, "probeId": "pv-ten-more", "questionKey": "t18-5", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 6, "probeId": "pv-blocks", "questionKey": "t18-6", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "PV-001": {"stage": "resolved", "teacherStage": "resolved", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T19",
+      "scenario": "h",
+      "grade": 3,
+      "observations": [
+        {"day": 1, "probeId": "meas-shifted", "questionKey": "t19-1", "response": "MEAS_READS_END", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "meas-shifted-ribbon", "questionKey": "t19-2", "response": "MEAS_READS_END", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "meas-shifted", "questionKey": "t19-3", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 4, "probeId": "meas-shifted", "questionKey": "t19-4", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 5, "probeId": "meas-shifted", "questionKey": "t19-5", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "MEAS-001": {"stage": "likely", "teacherStage": "resolved", "why": "The three independent rights over three days are all one question with new numbers, which fails the diversity test; a teacher would accept three new shifted objects read correctly on three days as learnt (and in Grade 3 this is still normal development anyway).", "stillDeveloping": true}
+      }
+    },
+    {
+      "id": "T20",
+      "scenario": "j",
+      "grade": 3,
+      "observations": [
+        {"day": 1, "probeId": "pv-digit-worth", "questionKey": "t20-1", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "sub-regroup-tens", "questionKey": "t20-2", "response": "SUB_SMALLER_FROM_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "sub-regroup-hundreds", "questionKey": "t20-3", "response": "SUB_SMALLER_FROM_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "pv-ten-more", "questionKey": "t20-4", "response": "PV_DIGIT_FACE", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "pv-write-number-name", "questionKey": "t20-5", "response": "PV_CONCATENATES", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "PV-001": {"stage": "likely", "teacherStage": "likely", "stillDeveloping": false},
+        "SUB-001": {"stage": "no conclusion", "teacherStage": "no conclusion", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T21",
+      "scenario": "h",
+      "grade": 5,
+      "observations": [
+        {"day": 1, "probeId": "eq-open-middle", "questionKey": "t21-1", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "eq-same-value", "questionKey": "t21-2", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "eq-open-middle", "questionKey": "t21-3", "response": "correct", "facts": {"attempt": "first", "afterTeaching": true}},
+        {"day": 4, "probeId": "eq-same-value", "questionKey": "t21-4", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 5, "probeId": "eq-balance-story", "questionKey": "t21-5", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "EQ-001": {"stage": "likely", "teacherStage": "resolved", "why": "Only two independent rights (the day-3 answer was straight after teaching), below the policy's three; an experienced teacher, like adjudicator 3, would accept two independent constructed rights on different questions and days.", "stillDeveloping": false}
+      }
+    },
+    {
+      "id": "T22",
+      "scenario": "i",
+      "grade": 1,
+      "observations": [
+        {"day": 1, "probeId": "cnt-how-many-after", "questionKey": "t22-1", "response": "CNT_RECOUNTS", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "cnt-give-me", "questionKey": "t22-2", "response": "CNT_GIVES_HANDFUL", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "cnt-moved-objects", "questionKey": "t22-3", "response": "CNT_RECOUNTS", "facts": {"attempt": "first"}},
+        {"day": 3, "probeId": "cnt-how-many-after", "questionKey": "t22-4", "response": "CNT_RECOUNTS", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "CNT-001": {"stage": "persistent", "teacherStage": "possible", "why": "Three days of fitting answers give persistent literally, but cardinality is still being taught in Grade 1; a teacher would keep teaching and watching rather than call it a persistent difficulty.", "stillDeveloping": true}
+      }
+    },
+    {
+      "id": "T23",
+      "scenario": "i",
+      "grade": 1,
+      "observations": [
+        {"day": 1, "probeId": "wp-how-many-more", "questionKey": "t23-1", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "wp-wont-get", "questionKey": "t23-2", "response": "correct", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-more-read-aloud", "questionKey": "t23-3", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "wp-fewer-picture", "questionKey": "t23-4", "response": "WP_GIVES_LARGER", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "WP-001": {"stage": "likely", "teacherStage": "possible", "why": "Two days of fitting answers on Grade 1 questions (the Grade 2 'fewer' question is kept out); compare questions are normally hard in Grade 1, so a teacher treats this as learning in progress.", "stillDeveloping": true}
+      }
+    },
+    {
+      "id": "T24",
+      "scenario": "j",
+      "grade": 2,
+      "observations": [
+        {"day": 1, "probeId": "eq-open-middle", "questionKey": "t24-1", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 1, "probeId": "eq-balance-story", "questionKey": "t24-2", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "eq-same-value", "questionKey": "t24-3", "response": "EQ_ANSWER_BEFORE", "facts": {"attempt": "first"}},
+        {"day": 2, "probeId": "eq-true-false-easy", "questionKey": "t24-4", "response": "correct", "facts": {"attempt": "first"}}
+      ],
+      "expected": {
+        "EQ-001": {"stage": "no conclusion", "teacherStage": "possible", "why": "Only one in-grade fitting answer (the Grade 3 and Grade 4 sentences are above grade); a teacher sees the same 'answer next' reading of = on three sentences over two days and would treat it as worth watching.", "stillDeveloping": false}
+      }
+    }
+  ],
+  "policyAmbiguities": [
+    "Dependent-difficulty rule: 'a subtraction swap is not place-value evidence' and 'evidence for neither'. Does the swap stay evidence for neither after PV-001 has been ruled out (right place-value checks)? Read literally, SUB-001 can never gather evidence because both its targeted probes predict the same code for PV-001 (T13).",
+    "Resolution 'quantity: 3 right answers': is this a count of answers or a weight of 3 constructed-equivalents (taps 2/3)? Three answers including taps would pass the count but not the weight.",
+    "'An established pattern' for resolution: is 'possible' established, or only likely/persistent? A possible hypothesis that is later disproved has no defined route (not supported is only for a single fitting answer).",
+    "'Likely needs fitting answers on 2 different days': must they also be on different questions, or does the same question shown again on day 2 count? Possible explicitly needs different questions; likely and persistent do not say.",
+    "Only afterTeaching is stated for fitting answers. Does a wrong fitting first attempt after a hint or worked example count as evidence? (No case relies on it.)",
+    "The 'familiar' fact is not defined in the policy: does a familiar question count as independent, and as a 'different question' for diversity?",
+    "Not supported: must the right answers come after the fitting one, or do earlier rights (or rights in the same sitting with unknown order) count? Resolution says 'since its last fitting answer'; not supported does not.",
+    "Independent targeted right answers that fall short of resolution: do they ever lower a likely or persistent stage, or only the contradiction rule (wrong on a control) can? Cases assume they never lower it.",
+    "Contradiction cap: does it compare weight against all fitting answers ever or only recent ones, and does it block resolved/not supported? Is the 'at least half' comparison computed with tap weights (cases assume yes)?",
+    "'other-wrong' as a predicted code: is a generic wrong answer really 'fitting' (LANG-001 on op-same-story-whole, FLU-001 on wp-bare-subtraction, CNT-001 on flu probes)? 'any' is assumed to be neither fitting nor contradicting.",
+    "Evidence from another difficulty's question: the policy says such questions never contradict, but does a code predicted for difficulty X on difficulty Y's probe count as fitting for X (e.g. PV_DIGIT_FACE on sub-place-value-check, T12)? Cases assume yes.",
+    "Not supported for an explanation with no fitting answer but clear targeted evidence against (T07 OP-001, T08 WP-001, T09 LANG-001, T13 PV-001): the policy leaves it at no conclusion; a teacher would say 'not supported'.",
+    "'Teaching stays provisional' for stillDeveloping: does that change the stage, cap it, or only the teaching? Cases assume the stage is unchanged.",
+    "Above grade: judged by the probe's grade only, or also by the difficulty's grade list (SUB-001 is Grades 4-6, so a Grade 3 child is outside it twice, T20)?",
+    "Open question in the policy itself: do two consecutive days count as 'over time'? Several cases use consecutive days for likely and for resolution persistence."
+  ],
+  "taxonomyProblems": [
+    "LANG-001 has no probes and its only manifestation code (LANG_WORDY_ONLY) is predicted by no probe. Its predictions are 'any' or 'correct' everywhere except op-same-story-whole ('other-wrong', Grade 6). So the policy can never move LANG-001 past 'no conclusion' (T07, T08), and below Grade 6 it can record no LANG evidence at all. Language barriers are almost unexpressable.",
+    "There are no controlled paired items (same mathematics as numbers only, as a picture, read aloud, and as written text) for each difficulty, so the taxonomy cannot separate mathematical vocabulary, reading comprehension and choosing the wrong operation. WP-001 covers only comparison vocabulary; op-same-story-whole mixes reading with operation choice.",
+    "Observations carry no language-of-question field (English/Afrikaans) and probes have no checked bilingual versions, so bilingual equivalence cannot be tested.",
+    "SUB-001: both targeted probes predict SUB_SMALLER_FROM_LARGER for PV-001 as well, so under the dependence rule SUB-001 can never collect evidence. Also sub-place-value-check is listed as SUB-001's own question though it measures place value, so a PV wrong answer there counts literally as contradicting SUB-001 (T12).",
+    "Codes and manifestations do not match: WP_ADDS_BOTH is a WP-001 manifestation but no probe predicts it, so an 'adds both' answer can only be recorded as other-wrong (not fitting). OP_SAYS_BIGGER is predicted but missing from the manifestations. MEAS_COUNTS_MARKS is listed as a MEAS-001 manifestation but probes predict it only for MEAS-UNITS.",
+    "Grade coverage gaps: OP-001 (Grades 6-7) has only Grade 7 targeted probes, so no Grade 6 evidence is possible. EQ-001 and PV-001 list Grade 1 but every probe is Grade 2 or higher. FLU-001 has only a control probe at Grade 1. DEC-001 (Grades 6-7) rests on PV-001, which stops at Grade 6.",
+    "Probes are single fixed items; 'the same question with new numbers' is not defined, so the diversity rule (not one question with new numbers) depends on how questionKeys are assigned. The taxonomy needs item families.",
+    "pv-ten-more predicts PV_DIGIT_FACE, but it is not stated what wrong answer a digit-face reading gives for '10 more than 386', so the code cannot be assigned reliably.",
+    "meas-paper-clips is quarantined, so MEAS-UNITS can be separated from MEAS-001 only by the code on shifted probes; no positive unit-iteration probe exists.",
+    "eq-balance-story gives the written number sentence inside the story, and its high reading load means a wrong there may be language, yet it predicts no LANG-001 code ('any' is not listed).",
+    "CNT-001 is predicted 'other-wrong' on the FLU probes (Grade 2), so any non-off-by-one wrong fact counts for counting cardinality, which is unlikely to be what a teacher means.",
+    "dec-order-built (the only constructed decimal ordering) is Grade 7, so Grade 6 decimal evidence relies on taps and the number line only."
+  ]
+}

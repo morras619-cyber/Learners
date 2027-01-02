@@ -1,0 +1,79 @@
+{
+  "method": "individual question records in data/questions (prefix match on objective code); maths templates counted separately",
+  "baseline_commit": "27b238d",
+  "groups": {
+    "maths6": {
+      "G6-T2-02": {
+        "reason": "Number sentences moved Term 2 -> Term 1",
+        "question_records": 0,
+        "objectives": 0
+      },
+      "G6-T4-02": {
+        "reason": "Time moved Term 4 -> Term 2",
+        "question_records": 0,
+        "objectives": 0
+      },
+      "G6-T3-04": {
+        "reason": "Symmetry/transformations: composite shapes and tessellations absent",
+        "question_records": 0,
+        "objectives": 0
+      },
+      "G6-T4-05": {
+        "reason": "Use all four operations: absent from 2027 Term 4 ATP (removal from ATP only)",
+        "question_records": 0,
+        "objectives": 0
+      }
+    },
+    "maths7": {
+      "G7-T2-05": {
+        "reason": "Functions and relationships: algebra added before it in Term 2",
+        "question_records": 0,
+        "objectives": 0
+      },
+      "G7-T4-03": {
+        "reason": "Data handling: probability added in same term",
+        "question_records": 0,
+        "objectives": 0
+      }
+    },
+    "ss_heritage_g5": {
+      "SSH-G5-T4": {
+        "reason": "Gr5 History Term 4 heritage (skills line on public remembrance removed)",
+        "question_records": 48,
+        "objectives": 6
+      },
+      "SSG-G5-T4": {
+        "reason": "Gr5 Geography Term 4 (assessment timing and calendar only)",
+        "question_records": 56,
+        "objectives": 7
+      }
+    },
+    "ss_cape_g7": {
+      "SSH-G7-T3": {
+        "reason": "Gr7 History Term 3 Cape farming detail reduced (sorghum/millet/rainfall rationale absent)",
+        "question_records": 68,
+        "objectives": 8
+      }
+    },
+    "ss_calendar_g6": {
+      "SSH-G6": {
+        "reason": "Gr6 SS History: calendar and assessment administration only",
+        "question_records": 260,
+        "objectives": 28
+      },
+      "SSG-G6": {
+        "reason": "Gr6 SS Geography: calendar and assessment administration only",
+        "question_records": 250,
+        "objectives": 27
+      }
+    },
+    "maths6_templates_all": {
+      "template_items": 102,
+      "note": "generators; instances not enumerated"
+    },
+    "maths7_templates_all": {
+      "template_items": 72,
+      "note": "generators; instances not enumerated"
+    }
+  }
+}

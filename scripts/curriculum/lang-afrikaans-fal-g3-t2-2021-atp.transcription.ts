@@ -1,0 +1,710 @@
+/**
+ * Word-for-word transcription of the 2021 Revised Annual Teaching Plan: Afrikaans First Additional Language: Grade 3, Term 2
+ * (Afrikaans Eerste Addisionele Taal), from docs/sources/2021_ATP_Afrikaans_FAL_Grade_3_Term_2.pdf.
+ *
+ * No newer plan for this subject and grade was on the DBE website when this was made, so the
+ * 2021 revised plan is used. It is clearly labelled as such.
+ *
+ * The plan is a week grid. Each 'CAPS Topic' band is one topic, titled as printed; each cell under
+ * it is one objective, word for word, with its week(s) (and the row's name) as the concept.
+ * Guidelines, resources, assessment and other notes are in WEEKLY_NOTES (spreadsheet only, not
+ * imported). Everything here is DRAFT until a qualified teacher has checked it against the PDF.
+ *
+ * Made by reading the PDF's ruled table lines with a script (rows and columns from the rules,
+ * cells spanning several weeks kept together), checking pages against the page images, and
+ * checking by script that every printed word is kept. This file is only used to build the review
+ * spreadsheet.
+ */
+import type { Flag, TopicRow, WeeklyNote } from "./g4-maths-2026-atp.transcription";
+
+export const SOURCE = {
+  curriculumVersion: "2026 ATP",
+  documentName:
+    "2021 Revised Annual Teaching Plan: Afrikaans First Additional Language: Grade 3, Term 2",
+  documentVersion: "2021 revised ATP",
+  documentYear: 2021,
+  documentFile: "docs/sources/2021_ATP_Afrikaans_FAL_Grade_3_Term_2.pdf",
+  documentUrl:
+    "https://www.education.gov.za/Curriculum/NationalCurriculumStatementsGradesR-12/2023ATPsFP.aspx",
+  subject: "Afrikaans Eerste Addisionele Taal",
+  subjectCode: "AFRFAL",
+  grade: 3,
+};
+
+const HOURS = "Not given per topic (see the topic note)";
+
+export const TOPICS: TopicRow[] = [
+  {
+    code: "AFRFAL-G3-T2-01",
+    term: 2,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "Voorge-stelde tema",
+    atpPages: "1",
+    objectives: [
+      { concept: "Week 1", text: "Ek en my broers en susters", atpPage: 1 },
+      { concept: "Week 2", text: "Ek en my broers en susters", atpPage: 1 },
+      { concept: "Week 3", text: "Aanhouer wen", atpPage: 1 },
+      { concept: "Week 4", text: "Aanhouer wen", atpPage: 1 },
+      { concept: "Week 5", text: "Gesinne wat vir mekaar omgee/ sorg", atpPage: 1 },
+      { concept: "Week 6", text: "Gesinne wat vir mekaar omgee/ sorg", atpPage: 1 },
+      { concept: "Week 7", text: "Afknoue ry / Boelie", atpPage: 1 },
+      { concept: "Week 8", text: "Afknouer y / Boelie", atpPage: 1 },
+      { concept: "Week 9", text: "Ons is skrywers", atpPage: 1 },
+      { concept: "Week 10", text: "Ons is skrywers", atpPage: 1 },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "AFRFAL-G3-T2-02",
+    term: 2,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "LUISTER EN PRAAT",
+    atpPages: "1-3",
+    note: "Maandae, Woensdae en Vrydae\n– Begin met 'n groetvorm\n– Liedjie / Rympie (Liedjies / Rympies gegee is slegs voorbeelde - kies 'n liedjie / rympie volgens die tema wat jy gekies het\n– Oop vraag (Vraag met geen verkeerde antwoord nie)\n– Woordeskat vir die dag, en die sigwoorde.",
+    objectives: [
+      { concept: "Week 1", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 2", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 3", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 4", text: "Groetvor m", atpPage: 1 },
+      { concept: "Week 5", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 6", text: "Groetvor m", atpPage: 1 },
+      { concept: "Week 7", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 8", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 9", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 10", text: "Groetvorm", atpPage: 1 },
+      { concept: "Week 1 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      { concept: "Week 2 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      { concept: "Week 3 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      { concept: "Week 4 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      { concept: "Week 5 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      { concept: "Week 6 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      { concept: "Week 7 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      { concept: "Week 8 (Vraag van die)", text: "Liedjie / rympie\nPas jou", atpPage: 1 },
+      {
+        concept: "Week 9 (Vraag van die)",
+        text: "Liedjie / rympie\nPas jou vraag aan",
+        atpPage: 1,
+      },
+      {
+        concept: "Week 10 (Vraag van die)",
+        text: "Liedjie / rympie\nPas jou vraag aan",
+        atpPage: 1,
+      },
+      {
+        concept: "Week 1 (dag)",
+        text: "vraag aan volgens die tema en die woordeskat wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 2 (dag)",
+        text: "vraag aan volgens die tema en die woordesk at wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 3 (dag)",
+        text: "vraag aan volgens die tema en die woordesk at wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 4 (dag)",
+        text: "vraag aan volgens die tema en die woordesk at wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 5 (dag)",
+        text: "vraag aan volgens die tema en die woordeskat wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 6 (dag)",
+        text: "vraag aan volgens die tema en die woordesk at wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 7 (dag)",
+        text: "vraag aan volgens die tema en die woordes kat wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 8 (dag)",
+        text: "vraag aan volgens die tema en die woordesk at wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 9 (dag)",
+        text: "volgens die tema en die woordeska t wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 10 (dag)",
+        text: "volgens die tema en die woordeskat wat vir die week geleer is.",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 1 (Voorgestelde Woordeskat)",
+        text: "broer, suster, tipe, oudste, jongste, jonger, ouer, middel, net, moeilikheidv erwoesting, geïrriteerd, woedend",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 2 (Voorgestelde Woordeskat)",
+        text: "woede, argumente er, argument, skree, dikwels, jaloers, aandag, verward, verhouding eenders, anders, soortgelyk",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 3 (Voorgestelde Woordeskat)",
+        text: "pedaal, balans, vasbeslote, opgee, oefen, selfverseke rd, slaag, misluk, val om, skaam, kantel, geskud",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 4 (Voorgestelde Woordeskat)",
+        text: "fluitjie, skree, stomp, bedel, geleer, geduldig, uitdagend eenvoudig toeter, sluip, hou, skree",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 5 (Voorgestelde Woordeskat)",
+        text: "omgee, roosterbrood , rooster, draai, aanbod, veronderstel om, dikwels, omsien na, poppe, poppeskou dien, presteer",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 6 (Voorgestelde Woordeskat)",
+        text: "geïrriteerd, afgelei, gefokus, woedend, vries, gevries, besef, kombuis, verwagte, skottelgoed wasgoed, nuttig",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 7 (Voorgestelde Woordeskat)",
+        text: "skaam, kies op, boelie, terg, groep, enkel, alleen, spandeer tyd met, gaan voort, wreed, uitslaan, talentvol",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 8 (Voorgestelde Woordeskat)",
+        text: "mompel, verskriklik, traan, erg, kyk, toeskouer, doel, telling, vertel, beskerm, vertroue, skare",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 9 (Voorgestelde Woordeskat)",
+        text: "druk, vloek, leestekens, sin, tipe, boodskap, rekenaar, telefoon, paragraaf, letter, kaart, voltooi",
+        atpPage: 2,
+      },
+      {
+        concept: "Week 10 (Voorgestelde Woordeskat)",
+        text: "dagboek, privaat, onderwerp, duidelik, ondersoek, leidraad, speurder, agterdogtig, potlood, pen, merker, kryt",
+        atpPage: 2,
+      },
+      { concept: "Week 1 (Sigwoorde)", text: "huis, gaan, werk, waar, twee", atpPage: 2 },
+      { concept: "Week 2 (Sigwoorde)", text: "elke, week, mooi, suster, broer", atpPage: 2 },
+      { concept: "Week 3 (Sigwoorde)", text: "probeer, wou, gevoel, gevra, asseblief", atpPage: 2 },
+      { concept: "Week 4 (Sigwoorde)", text: "gehelp, vriend, kon nie, geval, weer", atpPage: 2 },
+      { concept: "Week 5 (Sigwoorde)", text: "siek, ma, gemaak, lag, beter", atpPage: 2 },
+      { concept: "Week 6 (Sigwoorde)", text: "gevoel, broer, wil, eet, vergeet", atpPage: 2 },
+      { concept: "Week 7 (Sigwoorde)", text: "idee, sokker, stewels, telling, doel", atpPage: 2 },
+      { concept: "Week 8 (Sigwoorde)", text: "hoekom, trots, nare, ontsteld, beweeg", atpPage: 2 },
+      { concept: "Week 9 (Sigwoorde)", text: "kalm, lees, daar, vuil, geheime", atpPage: 2 },
+      { concept: "Week 10 (Sigwoorde)", text: "hare, vraag, skryf, wegkruip, wie", atpPage: 2 },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "AFRFAL-G3-T2-03",
+    term: 2,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "LEES – GROEP BEGELEIDE LEES Maandae, Dinsdae, Woensdae, Donderdae , Vrydae",
+    atpPages: "4",
+    objectives: [
+      {
+        concept: "Weeks 1-10",
+        text: " Hersien jou groepe indien nodig  Verdeel jou klas in 5 groepe  Gee die res van die klas 'n aktiwiteit om te doen terwyl jy besig is met die groep vir die dag (werkskaarte ens..)  Kies teks wat geskik is vir die leesvermoë van die groep  Hersien sigwoorde wat in die teks sal verskyn  Leer leerders woord ontledings vaardighede.",
+        atpPage: 4,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "AFRFAL-G3-T2-04",
+    term: 2,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "KLANKE",
+    atpPages: "6-7",
+    note: "( Drie dae per week)\nBegin elke klankles deur die klank van die vorige week te hersien.",
+    objectives: [
+      {
+        concept: "Week 1",
+        text: "eu neus, seun, neut, reun, kleur, geur,deur, leun\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenter ing laat die leerders die woorde in hul boeke skryf.",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 2",
+        text: "-oe- boek, koek, soek, moet, soet, voel, loer, voer\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenter ing laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 3",
+        text: "ou mou, koud, sout, woud, nou, kou, lou, bou\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenter ing laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 4",
+        text: "ei eina, lei, wei, klei, trein\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenter ing laat die leerders die woorde in hul boeke skryf.",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 5",
+        text: "ui bruin, ui, huis, suis, tuin, vuil, muis, lui\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenter ing laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 6",
+        text: "Konsonant kombinasie s -lf\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenter ing laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 7",
+        text: "Konsonant kombinasie s -nt\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenteri ng laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 8",
+        text: "Konsonant kombinasie s -rk/ -rs\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenteri ng laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 9",
+        text: "Konsonant kombinasie s -rs\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenteri ng laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+      {
+        concept: "Week 10",
+        text: "Hersiening van alle k lanke wat geleer is\nMaandag:\nStel die klank en woorde bekend\nWoensdag -\nSegmenter ing en samevoegi ng\nVrydag:\nNa segmenteri ng laat die leerders die woorde in hul boeke skryf",
+        atpPage: 6,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "AFRFAL-G3-T2-05",
+    term: 2,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "Skryf",
+    atpPages: "8-9",
+    note: "Twee keer per week",
+    objectives: [
+      {
+        concept: "Week 1",
+        text: "Onderwer p: Maak 'n lys van dinge wat jy van jou broers en susters hou en waarvan jy nie hou nie\nDag 1: Dinge wat ek van my broers en susters hou:\n1. Ek hou van...\n2. Ek hou van...\n3. Ek hou van...\nDag 2: Dinge wat ek nie van my hou nie broers en susters:\n1. Ek hou nie van... 2. Ek hou nie van... 3. Ek hou nie van…",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 2",
+        text: "Op Dag 1 kan hulle die werk van die vorige week redigeer\n'n Soort kontrolelys kan help:\n1.Het jy hoofletters gebruik? 2. Het jy leestekens gebruik? 3. Het jy jou werkwoor de nagegaan?\n4. Het jy die voornaam woord Ek met 'n hoofletter geskryf?\nDag 2: \"publiseer \" hul werk.",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 3",
+        text: "onderwer p: Skryf 'n paragraaf oor 'n tydperk wanneer jy iets nuuts porbeer het.\nDag 1:\nEk wou leer...\nEk het geoefen en geoefen...\nDag 2:\nDit was... Ek het aangehou. .. Uiteindelik ...\nEk het gevoel... omdat…",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 4",
+        text: "Op Dag 1 kan hulle die werk van die vorige week redigeer\n'n Soort kontrolelys kan help:\n1.Het jy hoofletters gebruik?\n2. Het jy leestekense gebruik?\n3. Het jy jou werkwoord e nagegaan? 4. Het jy die voornaamw oord Ek met 'n hoofletter geskryf?\nDag 2: \"publiseer\" hul werk.",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 5",
+        text: "Skryf 'n lys van die manier e waarop die mense in jou gesin vir mekaar sorg. Manier e waarop mense in my familie vir my sorg: 1.\n2. 3.",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 6",
+        text: "Op Dag 1 kan hulle die werk van die vorige week redigeer\n'n Soort kontrolelys kan help:\n1.Het jy hoofletters gebruik? 2. Het jy leestekens gebruik? 3. Het jy jou werkwoor de nagegaan?\n4. Het jy die voornaam woord Ek met 'n hoofletter geskryf?\nDag 2: \"publiseer \" hul werk.",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 7",
+        text: "Onderwerp : Skryf 'n storie oor iemand op wie gepik/gebo elie was.\nDag 1:\nEendag was daar...\nHy/sy...\nDan...\nDag 2:\nHy/sy...\nUiteindelik ...\nDaarna...",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 8",
+        text: "Op Dag 1 kan hulle die werk van die vorige week redigeer\n'n Soort kontrolely s kan help:\n1.Het jy hoofletter s gebruik? 2. Het jy leestekens gebruik? 3. Het jy jou werkwoor de nagegaan ?\n4. Het jy die voornaam woord Ek met 'n hoofletter geskryf? Dag 2: \"publiseer \" hul werk.",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 9",
+        text: "Onderwerp : Skryf instruksies en vertel iemand hoe om 'n paragraaf te skryf.\nDag 1:\n'n Paragraaf is... Jy sal .... nodig hê\n:1. Eerstens...\nDag 2:\n2. Tweedens.. .\n3. Dan...\n4. Uiteindelik ...",
+        atpPage: 8,
+      },
+      {
+        concept: "Week 10",
+        text: "Op Dag 1 kan hulle die werk van die vorige week redigeer\n'n Soort kontrolelys kan help:\n1.Het jy hoofletters gebruik?\n2. Het jy leestekens gebruik?\n3. Het jy jou werkwoorde nagegaan?\n4. Het jy die voornaamwoord Ek met 'n hoofletter geskryf?\nDag 2: \"publiseer\" hul werk.",
+        atpPage: 8,
+      },
+    ],
+    priorKnowledge: [],
+  },
+  {
+    code: "AFRFAL-G3-T2-06",
+    term: 2,
+    weeks: "1-10",
+    hours: HOURS,
+    kind: "topic",
+    title: "TAALGEBRUIK",
+    atpPages: "10",
+    objectives: [
+      {
+        concept: "Week 1",
+        text: "Teenwoordi ge Tyd / Verlede tyd\nHersien 'n paar werkwoord e\nPraat, loop, sing, dans, lees, eet, hardloop, sit, kyk\nLaat leerders 'n lys van werkwoord e maak waaraan hulle kan dink.",
+        atpPage: 10,
+      },
+      { concept: "Week 2", text: "Verlede tyd", atpPage: 10 },
+      {
+        concept: "Week 3",
+        text: 'Besitlike voornaamwo orde byvoorbeel d: "Die boek se voorblad."',
+        atpPage: 10,
+      },
+      { concept: "Week 4", text: "Byvoeglike naamwoor de", atpPage: 10 },
+      {
+        concept: "Week 5",
+        text: "Telbare en ontelbare seflstandige naamwoorde\n(Jy kan 'n nommer voor telbare selfstandig e naamwoor de skryf)\n6 Eiers Melk\n3 tamaties Tee\nMeel",
+        atpPage: 10,
+      },
+      {
+        concept: "Week 6",
+        text: "Telbare en ontelbare seflstandige naamwoorde\n(Jy kan 'n nommer voor telbare selfstandig e naamwoor de skryf)\n6 Eiers\nMelk\n3 tamaties Tee\nMeel",
+        atpPage: 10,
+      },
+      { concept: "Week 7", text: "Toekomende tyd (bv. Ons sal die saad saai)", atpPage: 10 },
+      { concept: "Week 8", text: "Toekomende tyd (bv. Ons sal die saad saai", atpPage: 10 },
+      { concept: "Week 9", text: "Gebruik van voorsetsels", atpPage: 10 },
+      { concept: "Week 10", text: "Meervoude", atpPage: 10 },
+    ],
+    priorKnowledge: [],
+  },
+];
+
+export const WEEKLY_NOTES: WeeklyNote[] = [
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 1,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\n2021 Jaarlikse Onderrigplan – Kwartaal 2: AFRIKAANS EERSTE\nADDISIONELE TAAL: Graad3\nKwartaal 2\nWeek 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10\n52 dae\n1",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 1,
+    text: "Kern konsepte, vaardighede en waardes\nVoorge-stelde tema\nKABV- onderwerp\nVraag van die",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 2,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nKwartaal 2\nWeek 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10\n52 dae\n2",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 2,
+    text: "Sigwoorde\ndag\nVoorgestelde Woordeskat Die woordeskat sal afhang van die gekose tema. (Leer 4 woorde per dag)",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 3,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nKwartaal 2\nWeek 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10\n52 dae\n3",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 3,
+    text: "Kurrikulum dekking Datum voltooi",
+  },
+  {
+    term: 2,
+    kind: "Kurrikulum dekking Datum voltooi",
+    weeks: "1-10",
+    atpPage: 3,
+    text: "– Gaan voort om 'n mondelinge (luister en praat) woordeskat te ontwikkel met behulp van temas of onderwerpe.\n– Volg instruksies en gee eenvoudige instruksies.\n– Verstaan en reageer op eenvoudige vrae soos 'Wanneer ...?' 'Hoekom ...?' 'Wat ...?'\n– Verstaan en reageer op eenvoudige vrae soos 'Wanneer ...?' 'Hoekom ...?' 'Wat ...?'\n– Vra vir duidelike\n– Reageer op en maak versoeke.\n– Neem deel aan 'n kort geselsie oor 'n bekende onderwerp.\n– Identifiseer 'n voorwerp uit 'n eenvoudige mondelinge beskrywing.\n– Praat oor voorwerpe in 'n foto of foto in reaksie op onderwyser se instruksies.\n– Luister na en gee 'n eenvoudige mondelinge hervertelling.\n– Verstaan en gebruik taalstrukture in konteks: verlede tyd en voorsetsels.\n– Memoriseer en voer eenvoudige gedigte, aksie rympies en liedjies uit.\n– Speel taal speletjies, byvoorbeeld, Ek sien met my kleine ogie ......",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 4,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nKwartaal 2\nWeek 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10\n52 dae\n4",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 4,
+    text: "Kurrikulumd ekking Datum voltooi\nCAPS Topic\nKern konsepte, vaardighede en waardes",
+  },
+  {
+    term: 2,
+    kind: "Kurrikulumd ekking Datum voltooi",
+    weeks: "1-10",
+    atpPage: 4,
+    text: " Lees hardop uit eie boek in 'n begeleide leesgroep saam met die onderwyser. Die hele groep lees dieselfde storie of nie- fiksie teks met die onderwyser.  Gebruik die leesstrategieë wat in die Huistaal geleer word om sin te maak en self te monitor wanneer jy lees (klanke, konteks leidrade, strukturele analise, sigwoorde).  Lees met toenemende vlotheid en uitdrukking.  Toon 'n begrip van leestekens wanneer jy hardop lees.  Begin om 'n sig woordeskat te bou uit die begeleide, gedeelde en onafhanklike lees.",
+  },
+  {
+    term: 2,
+    kind: "Page text",
+    weeks: "",
+    atpPage: 5,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nKABV – LEES – GEDEELDE LEES\nonderwerp\nDinsdag en Donderdag\nKern Dinsdag 1 Dinsdag 2- Dinsdag 1 Dinsdag 2- Dinsdag 1 Dinsdag 2- Dinsdag 1 Dinsdag 2- Dinsdag 1 Dinsdag 2-\nkonsepte, Voorlees Tweede Voorlees Tweede Voorlees Tweede Voorlees Tweede Voorlees Tweede\nvaardighede lees lees lees lees lees\nDonderdag Donderdag Donderdag Donderdag Donderdag\nen waardes\n– Eerste Donderdag – Eerste Donderdag – Eerste Donderdag – Eerste Donderdag – Eerste Donderda\nLees 2 – Nalees Lees 2 – Nalees Lees 2 – Nalees Lees 2 – Nalees Lees g 2 –\naktiwiteit aktiwiteit aktiwiteit aktiwiteit Nalees\naktiwiteit\nKurrikulum  Luister na kort verhale, persoonlike vertellings of nie-fiksietekste, byvoorbeeld feitelike vertellings, instruksies, inligtingsverslae,\ndekking vertel of gelees van 'n Grootboek of geïllustreerde plakkaat vir genot.\n Luister na stories en persoonlike vertellings en beantwoord begrip vrae.\n Voorspel wat volgende sal gebeur in 'n storie of persoonlike hervertelling (Wat dink jy sal volgende gebeur?)\n Spreek gevoelens uit oor die storie (Het jy van die storie gehou? Hoekom/Hoekom nie?)\n Vertel die storie oor.\n Luister na 'n nie-fiksie teks soos 'n feitelike hertelling of inligtingsverslag, byvoorbeeld Groeiende Plante, en beantwoord\nbegripsvrae, byvoorbeeld, 'Wat het jy nodig om 'n plant te laat groei?'\n Met die onderwyser se hulp, gee 'n eenvoudige opsomming van die nie-fiksie teks.\nDatum voltooi\n5",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 6,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nKwartaal 2\nWeek 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10\n52 dae\n6",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 6,
+    text: "Kern konsepte, vaardighede en waardes\nKABV- onderwerp",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 7,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\n7",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 7,
+    text: "Kurrikulum dekking Datum voltooi",
+  },
+  {
+    term: 2,
+    kind: "Kurrikulum dekking Datum voltooi",
+    weeks: "1-10",
+    atpPage: 7,
+    text: "– Herken ten minste drie nuwe tweeevokaalkombinasies (bv. ‘eu’ soos in neus, ‘oe’ soos in moet, en diftonge soos ou, ei, ui)\n– Bou en klank woorde met klanke wat reeds aangeleer is\n– Gebruik konsonantkombinasies om woorde te bou en op te breek (. bv fl-es, kr-ap, pl-uk, pr-uim)\n– Herken bekende rymklanke (bv. bly, gly, ry, vy, sy)\n– Onderskei tussen lang vokaalklanke soos: boot, muur, kaas, lees: en kort vokaalklanke soos: kas, bos, les.",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 8,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nKwartaal 2\nWeek 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10\n52 dae\n8",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 8,
+    text: "KABV- onderwerp\nKern konsepte, vaardighede en waardes",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 9,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\n9",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 9,
+    text: "Kurrikulum dekking\nDatum voltooi",
+  },
+  {
+    term: 2,
+    kind: "Kurrikulum dekking",
+    weeks: "1-10",
+    atpPage: 9,
+    text: "– Gebruik handskrifvaardighede wat in Huistaal onderrig word\n– Skryf toenemend komplekse lyste met opskrifte, byvoorbeeld, Dinge wat plante nodig het: water, grond, lug, sonlig\n– Met leiding, skryf 'n eenvoudige stel instruksies, byvoorbeeld hoe om 'n plant te laat groei\n– Skryf 'n paragraaf van 4–6 sinne oor 'n bekende onderwerp\n– Organiseer inligting in 'n grafiek, tabel of staafgrafiek, byvoorbeeld die lewensiklus van 'n plant\n– Gebruik die skryfproses (opstel, skryf, redigering en publisering)\n– Gebruik leestekens wat reeds in Huistaal onderrig is (stopteken, kommas, vraagtekens, uitroeptekens en kommapunt)\n– Spel algemene woorde korrek en poog om onbekende woorde te spel deur klanke kennis te gebruik\n– Bou eie woordbank en persoonlike woordeboek\n– Gebruik kinders se woordeboeke (eentalig en tweetalig)\n– Verstaan en gebruik die teenwoordige, toekomende en verlede tyd.\n– Telbare en ontelbare selfstandige naamwoorde, byvoorbeeld bottels / water",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 10,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nKwartaal 2\nWeek 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10\n52 dae\n10",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 10,
+    text: "NAKV ONDERWERP\nKurrikulum dekking",
+  },
+  {
+    term: 2,
+    kind: "Page heading",
+    weeks: "",
+    atpPage: 11,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\n11",
+  },
+  {
+    term: 2,
+    kind: "Row headings",
+    weeks: "",
+    atpPage: 11,
+    text: "Datum voltooi\nUitbreidings aktiwiteite\nVereiste Voorkennis\nHulpbronne (behalwe handboek) om leer te verbeter\nAssessering vir leer (Informele Assessering)\nSGA Assessering van leer (Formele Assessering)",
+  },
+  {
+    term: 2,
+    kind: "Datum voltooi",
+    weeks: "1-10",
+    atpPage: 11,
+    text: "– Hersien sommige van die grammatika wat informeel in Graad R tot 2 gedek is",
+  },
+  {
+    term: 2,
+    kind: "Uitbreidings aktiwiteite",
+    weeks: "1",
+    atpPage: 11,
+    text: "Teken 'n foto van jou broers en susters en skryf 'n sin wat jy van hulle hou.",
+  },
+  {
+    term: 2,
+    kind: "Uitbreidings aktiwiteite",
+    weeks: "3",
+    atpPage: 11,
+    text: "Teken 'n prentjie van iets wat jy wil leer.",
+  },
+  {
+    term: 2,
+    kind: "Uitbreidings aktiwiteite",
+    weeks: "4",
+    atpPage: 11,
+    text: "Teken 'n prentjie van jouself waar jy oefen om iets te leer doen.",
+  },
+  {
+    term: 2,
+    kind: "Uitbreidings aktiwiteite",
+    weeks: "5",
+    atpPage: 11,
+    text: "Tken ‘n prentjie waar jy vir iemand in jou gesin sorg/omgee .",
+  },
+  {
+    term: 2,
+    kind: "Uitbreidings aktiwiteite",
+    weeks: "6",
+    atpPage: 11,
+    text: "Teken 'n prentjie waar jy hulpvaardig is.",
+  },
+  {
+    term: 2,
+    kind: "Uitbreidings aktiwiteite",
+    weeks: "7",
+    atpPage: 11,
+    text: "Teken 'n foto van iemand wat geboelie word.",
+  },
+  {
+    term: 2,
+    kind: "Uitbreidings aktiwiteite",
+    weeks: "8",
+    atpPage: 11,
+    text: "Teken jou gesig om te wys jy was ontsteld toe jou maat jou terg.",
+  },
+  {
+    term: 2,
+    kind: "Vereiste Voorkennis",
+    weeks: "1-10",
+    atpPage: 11,
+    text: "Kennis van die tema kan 'n positiewe kenmerk wees.\nGebruik vrae om voorafkennis te bepaal.",
+  },
+  {
+    term: 2,
+    kind: "Hulpbronne (behalwe handboek) om leer te verbeter",
+    weeks: "1-10",
+    atpPage: 11,
+    text: "Grootboeke, Flitskaarte, Prente, Plakkate, storieboeke\nWerksvelle vir leerders om te gebruik terwyl 'n groep besig is met groepbegeleide lees\nWerklikhede/ Realia",
+  },
+  {
+    term: 2,
+    kind: "Assessering vir leer (Informele Assessering)",
+    weeks: "1-10",
+    atpPage: 11,
+    text: "– Die aktiwiteite moet waargeneem en geassesseer word tydens daaglikse lesaktiwiteite in Tale.\n– Elke vaardigheid is nie bedoel om 'n assesseringsaktiwiteit te wees nie, maar moet eerder verseker dat leerders geleenthede gebied word om hierdie vaardighede mondeling en prakties te demonstreer.\n– Dit moet informeel en deurlopend gedoen word.",
+  },
+  {
+    term: 2,
+    kind: "SGA Assessering van leer (Formele Assessering)",
+    weeks: "1-10",
+    atpPage: 11,
+    text: "– Die aktiwiteite moet waargeneem en geassesseer word tydens daaglikse lesaktiwiteite in Tale.\n– Elke vaardigheid is nie bedoel om 'n assesseringsaktiwiteit te wees nie, maar moet eerder verseker dat leerders geleenthede gebied word om hierdie vaardighede oraal en prakties te demonstreer.\n– Rubrieke, kontrolelyste en skryfaktiwiteite kan gebruik word.\n– Assessering kan slegs plaasvind as die konsepte geleer is en leerders genoeg tyd gehad het om te oefen.",
+  },
+  {
+    term: 2,
+    kind: "Page text",
+    weeks: "",
+    atpPage: 12,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nASSESSERING: KWARTAAL 2\nPROGRAM VAN ASSESSERING:\nEAT: GRAAD 3 TERMYN 2\nKomponent Watter vaardighede sal geassesseer word Vorm van Assesseringsinstrument Puntetoekenning Datum Datum\nassessering (Voorstel) wat voltooi\nvoltooi\nmoet\nword\nLuister en  Demonstreer begrip van woordeskat deur na voorwerpe in die Waarneming/ Rubriek 7 Teen week\nPraat klaskamer of in 'n prentjie te wys in reaksie op vrae van die prakties en 7 9\nonderwyser. mondeling\n Reageer op eenvoudige vrae nadat jy na 'n nie-fiksieteks geluister\nhet.\nBasislyn-assessering Kontrolelys nvt\nOnderwyser notas: Elke vaardigheid is nie bedoel om 'n assesseringsaktiwiteit te wees nie, eerder om te verseker dat jou leerders geleenthede kry om hierdie vaardighede\nmondeling in daaglikse lesse te demonstreer. Teen week 9 moet jy die kontrolelys kan voltooi en elke leerder op 2 vaardighede volgens die rubriek kan assesseer. Op SASAMS gee\nons 1 punt vir luister en praat\nKlanke Konsonant tweeklanke Waarneming Rubriek 8 Teen week\nMondeling Basislyn Assessering / prakties & Kontrolelys nvt 9\nMondeling\nOnderwyser notas: Elke vaardigheid is nie bedoel om 'n assesseringsaktiwiteit te wees nie, eerder om te verseker dat jou leerders geleenthede kry om hierdie vaardighede\nmondeling in daaglikse lesse te demonstreer. Mondelinge Klank vaardighede sal tydens daaglikse les aktiwiteite waargeneem en geassesseer word. Teen week 9 moet jy elke leerder\ndienooreenkomstig kan assesseer deur die aangehegte kontrolelys en rubriek te gebruik. Op SASAMS gee ons 1 punt vir Klanke.\nLees  Beantwoord eenvoudige mondelinge vrae oor 'n storie Waarneming Rubriek / Kontrolelys 5 Teen week\nMondeling  Basislyn Assessering & Mondeling 9\nOnderwysersnotas: Elke vaardigheid is nie bedoel om 'n assesseringsaktiwiteit te wees nie, eerder om te verseker dat jou leerders geleenthede kry om hierdie vaardighede\nmondeling in daaglikse lesse te demonstreer. Leerders sal tydens u daaglikse klasaktiwiteite op hierdie leesvaardighede waargeneem en geassesseer word en teen week 9 moet u\nelke kind volgens die rubriek kan assesseer. Op SASAMS gee ons 1 punt vir luister en praat.\n12",
+  },
+  {
+    term: 2,
+    kind: "Page text",
+    weeks: "",
+    atpPage: 13,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nSkryf  Skryf 'n paragraaf van 4-6 sinne. Skriftelik Klaswerkboek 12 (afhangende Teen week\n Basislyn Assessering van rubriek 9\ngebruik)\nOnderwysersnota: Skryfvaardighede moet tydens gedeelde leeslesse waargeneem word en teen Week 9 moet jy die kontrolelys kan voltooi op grond van jou waarnemings. Daar is\ngeen formele skryfaktiwiteit en n opname op SASAMS nie.\nTOTALE TELLING: Punte sal op SASAMS ingelees word. Die punte sal erwerkv word om vlak 1-7 op rapport aan te dui.\n13",
+  },
+  {
+    term: 2,
+    kind: "Page text",
+    weeks: "",
+    atpPage: 14,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nASSESSERING VIR LEER: SGA PUNTELYS\nEAT GRAAD 3: KWARTAAL 2 Rubriek\nLees\nLuister & Praat Klanke Taalgebruik Kommentaar\nMondeling Skriftelik\nDatum f )\no i\ne k - u\ng 3 i ; 0\niuinn\ne 8 e\nd n s ) ; ; - i a\nl l d\nuakfu 0 e v\npeue\no v e - - e 7 r\nt r ( doeod\nv ( r\ngbtdvr\nneseoeoroe\nenieeekreet\nisigomwook\neGstite\nmknkwlegkwe\niaekl\nn f : oedeeMr\n' m - k n t 0 tuoimr\nfrfnrr\noeiiir 7 itvr , a o\neilbd - rseoe\nesneoketoak\nm 0 sksy\nptrkikN\nGnfe 6 seedTe\noioni\n' r k n : : e r nk ,\n: klbk ‘ e d\ngenk ) n ' e s : i ‘i s\ntrtnug\ng a S ; irddsenkrdn i r d\nnnrlioiir d i\ninvpkrreasre r\ni : avkroevb v\nl l - oolgok n o\neeeenntpevenrte a t\n; oonuoe o\nddnkoleni ‘ diang t t n\nprrsds\nnnnskuwwreulws u w\nn i - gsoeaf\nanrtglrbte l t\no o s ; epeeopuepep\nlorniiieane n\nM m 4 KkkH 1 aSBKwTVHg 1T aL S 1 a\nPunte 5 10 5 10 10\nLeerders se\nname\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n14",
+  },
+  {
+    term: 2,
+    kind: "Page text",
+    weeks: "",
+    atpPage: 15,
+    text: "EERSTE ADDISIONELE TAAL GRAAD 3 TERMYN 2\nASSESSERING VIR LEER: RUBRIEK\nEAT GRAAD 3: KWARTAAL 2 RUBRIEK\nLUISTER EN PRAAT\nAktiwiteit 1 2 3 4 5\nDoen 'n kort Doen 'n kort Doen 'n kort Doen 'n kort Doen 'n kort\npraatjie om 'n praatjie om 'n praatjie om 'n praatjie om 'n praatjie om 'n\nopsomming oor 'n opsomming oor 'n opsomming oor 'n opsomming oor 'n opsomming oor 'n\ntema / onderwerp tema / onderwerp tema / onderwerp tema / onderwerp tema / onderwerp\n/ nie-fiksie teks na / nie-fiksie teks in / nie-fiksie teks in / nie-fiksie teks in / nie-fiksie teks in\nbaie oefening en 1 sinne aan te bied 2 sinne aan te bied 3 sinne aan te bied 4 sinne aan te bied\nhulp\nLEES\nAktiwiteit 1 2 3 4 5\nWoord Lees tusen 20-29 Herken en lees 40- Herken en lees 50- Herken en lees 60- Herken en lees\nherkenning: bekende 49 bekende 59 bekende 69 sigwoorde met meer as 70\nSigwoorde: 60-70 sigwoorde saam sigwoorde korrek sigwoorde korrek selfvertroue sigwoorde met\nwoorde met die korrek selfvertroue korrek\nonderwyseres\n15",
+  },
+];
+
+export const FLAGS: Flag[] = [
+  {
+    area: "Older edition in use",
+    issue:
+      "No 2026 or 2023/24 Annual Teaching Plan for Afrikaans First Additional Language Grade 3 was on the DBE website in December 2026. The most recent official plan is the 2021 revised plan (written for the years of catching up after COVID-19), so it is used here and clearly labelled. Is this what schools use in 2026?",
+    where: "Whole plan",
+  },
+  {
+    area: "How the plan was copied",
+    issue:
+      "The plan is a week grid. Each 'CAPS Topic' band (for example LISTENING AND SPEAKING, PHONICS, READING) is one topic, titled as printed; the rest of the band (time allocation, instructions) is the topic note. Each cell under it is one objective, word for word; its concept is its week or weeks, plus the row's name where the topic has several rows (for example 'Shared', 'Group Guided'). The general row name 'Core Concepts, Skills and Values' is left out of the concept, and long row names are shortened; every row heading is kept word for word in the 'Weekly notes' sheet. Rows printed before the first CAPS topic (the suggested themes) are a topic of their own. Bullets are written '– ', sub-bullets '◦ ', and small tables inside a cell one row per line with ' | ' between the columns. Is this split useful?",
+    where: "Whole plan",
+    decision: "Our choice; please confirm.",
+  },
+  {
+    area: "Not imported",
+    issue:
+      "The guideline pages, page headings, resources, pre-requisite knowledge, extension activities, curriculum coverage tracking, informal and formal assessment rows, assessment programmes, checklists, rubrics and phonics overviews are kept word for word in the 'Weekly notes (not imported)' sheet only.",
+    where: "Whole plan",
+  },
+  {
+    area: "Home Language or First Additional Language",
+    issue:
+      "Home Language and First Additional Language are loaded as separate subjects. A learner takes one Home Language and one First Additional Language, so the parent chooses each child's Home Language and the child sees only those two language subjects.",
+    where: "Whole plan",
+    decision: "Decided by the founder (open question 31): parents choose.",
+  },
+];

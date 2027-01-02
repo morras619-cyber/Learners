@@ -1,0 +1,425 @@
+{
+  "version": "MIF2-r2",
+  "status": "draft",
+  "verification": "drafted by the lead developer (AI); code-checked for equivalence; not teacher-reviewed",
+  "note": "MIF2 r2 controlled contrast sets (founder, 20 December 2026): the same subtraction in five representations, in English and Afrikaans, for the language comparisons in src/teaching/difficulty/r2/contrast.ts. The everyday and written forms share the same setting sentences and differ only in the question, so the reading load is controlled. Comparison subtraction only, Grades 1-3, because that is where the taxonomy has a vocabulary manifestation (WP-001). Simulation only: none is teacher-reviewed, so none is eligible for a child. The pictures are described, not drawn; a set cannot be used with a child until its picture exists and passes review.",
+  "terms": {
+    "en": [
+      "how many more",
+      "how many fewer",
+      "fewer than",
+      "more than",
+      "less than",
+      "difference",
+      "take away",
+      "subtract",
+      "minus",
+      "left over",
+      "are left",
+      "as many as"
+    ],
+    "af": [
+      "hoeveel meer",
+      "hoeveel minder",
+      "meer as",
+      "minder as",
+      "verskil",
+      "trek af",
+      "aftrek",
+      "minus",
+      "neem weg",
+      "oorbly",
+      "bly … oor",
+      "net soveel"
+    ]
+  },
+  "maxWordDifference": 5,
+  "sets": [
+    {
+      "id": "cs-birds-worms",
+      "grade": 1,
+      "objective": "G1-T1-05-03",
+      "vocabularyManifestation": "WP-001",
+      "math": {
+        "operation": "subtract",
+        "a": 7,
+        "b": 4,
+        "steps": 1
+      },
+      "answer": 3,
+      "wrongOperationAnswer": 11,
+      "term": {
+        "en": "how many more",
+        "af": "hoeveel meer"
+      },
+      "forms": {
+        "numeric": {
+          "en": "7 - 4 = __",
+          "af": "7 - 4 = __"
+        },
+        "everyday": {
+          "en": "There are 7 birds and 4 worms. Each bird wants one worm. How many birds will not get a worm?",
+          "af": "Daar is 7 voëls en 4 wurms. Elke voël wil een wurm hê. Hoeveel voëls sal nie 'n wurm kry nie?"
+        },
+        "written": {
+          "en": "There are 7 birds and 4 worms. Each bird wants one worm. How many more birds are there than worms?",
+          "af": "Daar is 7 voëls en 4 wurms. Elke voël wil een wurm hê. Hoeveel meer voëls as wurms is daar?"
+        },
+        "visual": {
+          "en": "Each bird wants one worm. How many birds will not get a worm?",
+          "af": "Elke voël wil een wurm hê. Hoeveel voëls sal nie 'n wurm kry nie?",
+          "picture": {
+            "shows": [7, 4],
+            "countable": false,
+            "description": "a nest card labelled 7 birds and a box card labelled 4 worms; no birds or worms drawn one by one"
+          }
+        }
+      },
+      "validation": {
+        "mathematicalAccuracy": {
+          "status": "ai-checked",
+          "by": "content-auditor (AI agent)",
+          "on": "2026-12-20",
+          "note": "numbers, answer and other-operation answer recomputed; no form shows its answer; picture not countable"
+        },
+        "curriculumSuitability": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "HUMAN REVIEW REQUIRED: does G1-T1-05-03 (comparing collections) cover a symbolic subtraction this early? Written forms are 17-21 words for Grade 1"
+        },
+        "developmentalAppropriateness": {
+          "status": "not-checked"
+        },
+        "bilingualEquivalence": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "AI language review done and its wording fixes applied; every Afrikaans form still needs a first-language Afrikaans teacher (HUMAN REVIEW REQUIRED)"
+        },
+        "diagnosticDiscrimination": {
+          "status": "not-checked"
+        }
+      }
+    },
+    {
+      "id": "cs-sweets",
+      "grade": 1,
+      "objective": "G1-T1-05-03",
+      "vocabularyManifestation": "WP-001",
+      "math": {
+        "operation": "subtract",
+        "a": 9,
+        "b": 5,
+        "steps": 1
+      },
+      "answer": 4,
+      "wrongOperationAnswer": 14,
+      "term": {
+        "en": "how many more",
+        "af": "hoeveel meer"
+      },
+      "forms": {
+        "numeric": {
+          "en": "9 - 5 = __",
+          "af": "9 - 5 = __"
+        },
+        "everyday": {
+          "en": "Sipho has 9 sweets. Lerato has 5 sweets. How many sweets must Lerato still get to have the same as Sipho?",
+          "af": "Sipho het 9 lekkers. Lerato het 5 lekkers. Hoeveel lekkers moet Lerato nog kry om dieselfde as Sipho te hê?"
+        },
+        "written": {
+          "en": "Sipho has 9 sweets. Lerato has 5 sweets. How many more sweets does Sipho have than Lerato?",
+          "af": "Sipho het 9 lekkers. Lerato het 5 lekkers. Hoeveel meer lekkers het Sipho as Lerato?"
+        },
+        "visual": {
+          "en": "How many sweets must Lerato still get to have the same as Sipho?",
+          "af": "Hoeveel lekkers moet Lerato nog kry om dieselfde as Sipho te hê?",
+          "picture": {
+            "shows": [9, 5],
+            "countable": false,
+            "description": "two closed jars, one labelled 9 (Sipho) and one labelled 5 (Lerato); the sweets inside are not visible"
+          }
+        }
+      },
+      "validation": {
+        "mathematicalAccuracy": {
+          "status": "ai-checked",
+          "by": "content-auditor (AI agent)",
+          "on": "2026-12-20",
+          "note": "numbers, answer and other-operation answer recomputed; no form shows its answer; picture not countable"
+        },
+        "curriculumSuitability": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "HUMAN REVIEW REQUIRED: as cs-birds-worms; 'net soveel' and 'have as many as' wording for teacher review"
+        },
+        "developmentalAppropriateness": {
+          "status": "not-checked"
+        },
+        "bilingualEquivalence": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "AI language review done and its wording fixes applied; every Afrikaans form still needs a first-language Afrikaans teacher (HUMAN REVIEW REQUIRED)"
+        },
+        "diagnosticDiscrimination": {
+          "status": "not-checked"
+        }
+      }
+    },
+    {
+      "id": "cs-cars",
+      "grade": 2,
+      "objective": "G1-T1-05-03",
+      "vocabularyManifestation": "WP-001",
+      "math": {
+        "operation": "subtract",
+        "a": 15,
+        "b": 8,
+        "steps": 1
+      },
+      "answer": 7,
+      "wrongOperationAnswer": 23,
+      "term": {
+        "en": "how many fewer",
+        "af": "hoeveel minder"
+      },
+      "forms": {
+        "numeric": {
+          "en": "15 - 8 = __",
+          "af": "15 - 8 = __"
+        },
+        "everyday": {
+          "en": "There are 15 red cars and 8 blue cars. Each blue car parks next to a red car. How many red cars have no blue car?",
+          "af": "Daar is 15 rooi motors en 8 blou motors. Elke blou motor staan langs 'n rooi motor. Hoeveel rooi motors het geen blou motor nie?"
+        },
+        "written": {
+          "en": "There are 15 red cars and 8 blue cars. Each blue car parks next to a red car. How many fewer blue cars are there than red cars?",
+          "af": "Daar is 15 rooi motors en 8 blou motors. Elke blou motor staan langs 'n rooi motor. Hoeveel minder blou motors as rooi motors is daar?"
+        },
+        "visual": {
+          "en": "Each blue car parks next to a red car. How many red cars have no blue car?",
+          "af": "Elke blou motor staan langs 'n rooi motor. Hoeveel rooi motors het geen blou motor nie?",
+          "picture": {
+            "shows": [15, 8],
+            "countable": false,
+            "description": "a parking sign labelled 15 red cars and another labelled 8 blue cars; the cars are not drawn one by one"
+          }
+        }
+      },
+      "validation": {
+        "mathematicalAccuracy": {
+          "status": "ai-checked",
+          "by": "content-auditor (AI agent)",
+          "on": "2026-12-20",
+          "note": "numbers, answer and other-operation answer recomputed; no form shows its answer; picture not countable"
+        },
+        "curriculumSuitability": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "HUMAN REVIEW REQUIRED: grade 2 set on a Grade 1 Term 1 objective (G1-T1-05-03): a teacher to choose the objective"
+        },
+        "developmentalAppropriateness": {
+          "status": "not-checked"
+        },
+        "bilingualEquivalence": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "AI language review done and its wording fixes applied; every Afrikaans form still needs a first-language Afrikaans teacher (HUMAN REVIEW REQUIRED)"
+        },
+        "diagnosticDiscrimination": {
+          "status": "not-checked"
+        }
+      }
+    },
+    {
+      "id": "cs-fruit",
+      "grade": 2,
+      "objective": "G1-T1-05-03",
+      "vocabularyManifestation": "WP-001",
+      "math": {
+        "operation": "subtract",
+        "a": 12,
+        "b": 9,
+        "steps": 1
+      },
+      "answer": 3,
+      "wrongOperationAnswer": 21,
+      "term": {
+        "en": "how many more",
+        "af": "hoeveel meer"
+      },
+      "forms": {
+        "numeric": {
+          "en": "12 - 9 = __",
+          "af": "12 - 9 = __"
+        },
+        "everyday": {
+          "en": "A basket has 12 apples and 9 pears. Each pear is put with one apple. How many apples have no pear?",
+          "af": "'n Mandjie het 12 appels en 9 pere. Elke peer word by een appel gesit. Hoeveel appels het geen peer nie?"
+        },
+        "written": {
+          "en": "A basket has 12 apples and 9 pears. Each pear is put with one apple. How many more apples than pears are in the basket?",
+          "af": "'n Mandjie het 12 appels en 9 pere. Elke peer word by een appel gesit. Hoeveel meer appels as pere is in die mandjie?"
+        },
+        "visual": {
+          "en": "Each pear is put with one apple. How many apples have no pear?",
+          "af": "Elke peer word by een appel gesit. Hoeveel appels het geen peer nie?",
+          "picture": {
+            "shows": [12, 9],
+            "countable": false,
+            "description": "a basket with two labels, 12 apples and 9 pears; the fruit is not drawn one by one"
+          }
+        }
+      },
+      "validation": {
+        "mathematicalAccuracy": {
+          "status": "ai-checked",
+          "by": "content-auditor (AI agent)",
+          "on": "2026-12-20",
+          "note": "numbers, answer and other-operation answer recomputed; no form shows its answer; picture not countable"
+        },
+        "curriculumSuitability": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "HUMAN REVIEW REQUIRED: grade 2 set on a Grade 1 Term 1 objective (G1-T1-05-03): a teacher to choose the objective"
+        },
+        "developmentalAppropriateness": {
+          "status": "not-checked"
+        },
+        "bilingualEquivalence": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "AI language review done and its wording fixes applied; every Afrikaans form still needs a first-language Afrikaans teacher (HUMAN REVIEW REQUIRED)"
+        },
+        "diagnosticDiscrimination": {
+          "status": "not-checked"
+        }
+      }
+    },
+    {
+      "id": "cs-bus",
+      "grade": 3,
+      "objective": "G3-T1-07-01",
+      "vocabularyManifestation": "WP-001",
+      "math": {
+        "operation": "subtract",
+        "a": 47,
+        "b": 23,
+        "steps": 1
+      },
+      "answer": 24,
+      "wrongOperationAnswer": 70,
+      "term": {
+        "en": "difference",
+        "af": "verskil"
+      },
+      "forms": {
+        "numeric": {
+          "en": "47 - 23 = __",
+          "af": "47 - 23 = __"
+        },
+        "everyday": {
+          "en": "A bus has 47 seats. There are 23 people on the bus. Each person sits in one seat. How many of the seats are empty?",
+          "af": "'n Bus het 47 sitplekke. Daar is 23 mense op die bus. Elke persoon sit op een sitplek. Hoeveel van die sitplekke is leeg?"
+        },
+        "written": {
+          "en": "A bus has 47 seats. There are 23 people on the bus. Each person sits in one seat. What is the difference between the number of seats and people?",
+          "af": "'n Bus het 47 sitplekke. Daar is 23 mense op die bus. Elke persoon sit op een sitplek. Wat is die verskil tussen die aantal sitplekke en mense?"
+        },
+        "visual": {
+          "en": "Each person sits in one seat. How many of the seats are empty?",
+          "af": "Elke persoon sit op een sitplek. Hoeveel van die sitplekke is leeg?",
+          "picture": {
+            "shows": [47, 23],
+            "countable": false,
+            "description": "a bus with a sign 47 seats and a ticket counter showing 23 people; the seats are not drawn one by one"
+          }
+        }
+      },
+      "validation": {
+        "mathematicalAccuracy": {
+          "status": "ai-checked",
+          "by": "content-auditor (AI agent)",
+          "on": "2026-12-20",
+          "note": "numbers, answer and other-operation answer recomputed; no form shows its answer; picture not countable"
+        },
+        "curriculumSuitability": {
+          "status": "not-checked"
+        },
+        "developmentalAppropriateness": {
+          "status": "not-checked"
+        },
+        "bilingualEquivalence": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "AI language review done and its wording fixes applied; every Afrikaans form still needs a first-language Afrikaans teacher (HUMAN REVIEW REQUIRED)"
+        },
+        "diagnosticDiscrimination": {
+          "status": "not-checked"
+        }
+      }
+    },
+    {
+      "id": "cs-pages",
+      "grade": 3,
+      "objective": "G3-T1-07-01",
+      "vocabularyManifestation": "WP-001",
+      "math": {
+        "operation": "subtract",
+        "a": 64,
+        "b": 38,
+        "steps": 1
+      },
+      "answer": 26,
+      "wrongOperationAnswer": 102,
+      "term": {
+        "en": "difference",
+        "af": "verskil"
+      },
+      "forms": {
+        "numeric": {
+          "en": "64 - 38 = __",
+          "af": "64 - 38 = __"
+        },
+        "everyday": {
+          "en": "Thandi read 64 pages. Musa read 38 pages. How many pages must Musa still read to catch up with Thandi?",
+          "af": "Thandi het 64 bladsye gelees. Musa het 38 bladsye gelees. Hoeveel bladsye moet Musa nog lees om Thandi in te haal?"
+        },
+        "written": {
+          "en": "Thandi read 64 pages. Musa read 38 pages. What is the difference between the number of pages they read?",
+          "af": "Thandi het 64 bladsye gelees. Musa het 38 bladsye gelees. Wat is die verskil tussen die aantal bladsye wat hulle gelees het?"
+        },
+        "visual": {
+          "en": "How many pages must Musa still read to catch up with Thandi?",
+          "af": "Hoeveel bladsye moet Musa nog lees om Thandi in te haal?",
+          "picture": {
+            "shows": [64, 38],
+            "countable": false,
+            "description": "two bookmarks, one labelled 64 pages (Thandi) and one labelled 38 pages (Musa); no pages drawn"
+          }
+        }
+      },
+      "validation": {
+        "mathematicalAccuracy": {
+          "status": "ai-checked",
+          "by": "content-auditor (AI agent)",
+          "on": "2026-12-20",
+          "note": "numbers, answer and other-operation answer recomputed; no form shows its answer; picture not countable"
+        },
+        "curriculumSuitability": {
+          "status": "not-checked"
+        },
+        "developmentalAppropriateness": {
+          "status": "not-checked"
+        },
+        "bilingualEquivalence": {
+          "status": "not-checked",
+          "on": "2026-12-20",
+          "note": "AI language review done and its wording fixes applied; every Afrikaans form still needs a first-language Afrikaans teacher (HUMAN REVIEW REQUIRED)"
+        },
+        "diagnosticDiscrimination": {
+          "status": "not-checked"
+        }
+      }
+    }
+  ]
+}

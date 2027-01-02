@@ -1,0 +1,292 @@
+diff --git a/src/evidence/child.ts b/src/evidence/child.ts
+index 5cfb83e..3d842ca 100644
+--- a/src/evidence/child.ts
++++ b/src/evidence/child.ts
+@@ -116,6 +116,25 @@ async function roundsOf(db: Db, learnerId: string) {
+   };
+ }
+ 
++/** The answer being marked now, before it is stored. */
++export type NextAnswer = {
++  at: Date;
++  session: string;
++  index: number;
++  objectiveId: string;
++  topicId: string;
++};
++const NEXT = "next";
++
++/** Is the answer being marked now straight after teaching of the same work, or can we not tell? */
++export async function answerNow(db: Db, learnerId: string, next: NextAnswer) {
++  const evidence = await evidenceOf(db, learnerId, [next.topicId], next);
++  return {
++    afterTeaching: !isOwn(evidence.find((a) => a.id === NEXT)!.how),
++    earlier: evidence.filter((a) => a.id !== NEXT),
++  };
++}
++
+ /**
+  * `only`: these topics' answers, where a page needs no others (a question belongs to one topic, so
+  * "seen before" and the teaching of the same work are still read whole).
+@@ -124,6 +143,7 @@ export async function evidenceOf(
+   db: Db,
+   learnerId: string,
+   only?: readonly string[],
++  next?: NextAnswer,
+ ): Promise<EvidenceAnswer[]> {
+   const mine = { learnerProfileId: learnerId };
+   const inTopics = only && { topicId: { in: [...only] } };
+@@ -351,6 +371,23 @@ export async function evidenceOf(
+     }),
+   ];
+ 
++  if (next)
++    facts.push({
++      ...next,
++      id: NEXT,
++      skillId: null,
++      skillCode: null,
++      correct: null,
++      withdrawn: false,
++      mixUpOut: false,
++      base: "own",
++      unaided: true,
++      traced: true,
++      level: null,
++      tries: [],
++      kind: "practice",
++    });
++
+   const before = (session: string, index: number, startedAt: Date) =>
+     attempts.findLast((a) => a.practiceSessionId === session && a.questionIndex < index)
+       ?.answeredAt ?? startedAt;
+@@ -489,6 +526,23 @@ const LEVELS: OwnProgress["level"][] = [
+   "building_confidence",
+   "strong",
+ ];
++/** A level, never higher than these own answers alone would give. Practised but none: started. */
++export function heldToOwn(
++  level: OwnProgress["level"],
++  own: readonly { session: string; correct: boolean | null; level: number | null }[],
++): OwnProgress["level"] {
++  const recent = own.slice(-RECENT_WINDOW);
++  const alone = computeMastery({
++    attempts: own.length,
++    sessions: new Set(own.map((a) => a.session)).size,
++    recent: recent.map((a) => a.correct === true),
++    // Work on easier questions, or with no level on record, is not "Strong".
++    atTopLevel: recent.some((a) => a.level === TOP_LEVEL),
++  }).level;
++  const atMost = alone === "not_started" ? "getting_started" : alone;
++  return LEVELS.indexOf(atMost) < LEVELS.indexOf(level) ? atMost : level;
++}
++
+ /** "cannot_tell": a difficulty was stored, and the records cannot confirm or refute it. */
+ export type Difficulty = "established" | "not_established" | "cannot_tell";
+ type DifficultyFact = Pick<
+@@ -702,12 +756,9 @@ export async function progressFromOwnWork(
+     // All of it alone: exactly what the existing rule stored. But "strong" there means the top level
+     // was reached, and an answer that kept no level cannot show that: then it is held as below.
+     if (own.length === done.length && (stored.level !== "strong" || reachedTop(own))) return stored;
+-    const alone = masteryOf(own).level;
+-    // Practised, but never yet on their own: started, and too early to tell.
+-    const atMost = alone === "not_started" ? "getting_started" : alone;
+     return {
+       ...stored,
+-      level: LEVELS.indexOf(atMost) < LEVELS.indexOf(stored.level) ? atMost : stored.level,
++      level: heldToOwn(stored.level, own),
+       sessions: Math.min(r.sessionsCount, Math.max(1, roundsIn(own))),
+     };
+   });
+diff --git a/src/evidence/practice-level.db.test.ts b/src/evidence/practice-level.db.test.ts
+new file mode 100644
+index 0000000..268cbce
+--- /dev/null
++++ b/src/evidence/practice-level.db.test.ts
+@@ -0,0 +1,89 @@
++/** Gap 7 inside a round of practice: a lesson never makes the questions harder or the level rise. */
++import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
++
++vi.mock("server-only", () => ({}));
++
++import { seedCurriculum } from "@/db/seed";
++import { resetDb, testDb } from "@/db/test-helpers";
++import { makeFamily } from "@/learning/engine/__fixtures__/journeys";
++import { getChild } from "@/lib/learners";
++import { scriptedAnswer, startPractice, submitAnswer, tutorExample } from "@/practice/session";
++
++const db = testDb();
++const DAY = 86_400_000;
++const START = new Date("2027-03-01T08:00:00Z").getTime();
++beforeAll(async () => {
++  await resetDb(db);
++  await seedCurriculum(db);
++}, 600_000);
++beforeEach(async () => {
++  await db.learnerProfile.deleteMany();
++  await db.user.deleteMany();
++});
++afterAll(() => db.$disconnect());
++
++let made = 0;
++/** A topic with one practisable objective, so every question is the same kind of work. */
++async function setUp() {
++  const f = await makeFamily(db, `level-${++made}@example.test`, "Neo");
++  const topics = await db.topic.findMany({
++    where: {
++      subject: { code: "MATH" },
++      grade: { number: 6 },
++      code: { not: "G6-T2-05" },
++      kind: "topic",
++      objectives: { some: { questions: { some: { source: "template" } } } },
++    },
++    include: { objectives: { where: { questions: { some: {} } }, select: { id: true } } },
++    orderBy: [{ term: { number: "asc" } }, { sortOrder: "asc" }],
++  });
++  const topic = topics.find((t) => t.objectives.length === 1)!;
++  expect(topic).toBeDefined();
++  return { ...f, topicId: topic.id, child: await getChild(db, f.parentId, f.childId) };
++}
++type F = Awaited<ReturnType<typeof setUp>>;
++async function round(f: F, day: number, lesson: boolean, right: (i: number) => boolean) {
++  const at = (i: number) => new Date(START + day * DAY + i * 60_000);
++  const id = await startPractice(db, f.child, f.topicId, { allowDraftContent: true, now: at(0) });
++  if (typeof id !== "string") throw new Error("no round");
++  if (lesson) await tutorExample(db, f.childId, id);
++  const ups: boolean[] = [];
++  for (let i = 0; i < 5; i++) {
++    const answer = await scriptedAnswer(db, id, i, right(i));
++    const r = await submitAnswer(db, f.childId, { sessionId: id, index: i, answer }, at(i + 1));
++    if (!r.ok) throw new Error(r.reason);
++    ups.push(r.levelUp);
++    if (!right(i)) break;
++  }
++  return ups;
++}
++const level = async (f: F) =>
++  (await db.mastery.findFirstOrThrow({ where: { learnerProfileId: f.childId } })).level;
++
++describe("everyday practice", () => {
++  it("a lesson, then all right, on three days: no climb and no level; without it: both", async () => {
++    const [taught, alone] = [await setUp(), await setUp()];
++    const ups = { taught: [] as boolean[], alone: [] as boolean[] };
++    for (const day of [0, 2, 4]) {
++      ups.taught.push(...(await round(taught, day, true, () => true)));
++      ups.alone.push(...(await round(alone, day, false, () => true)));
++    }
++    expect(ups.taught).not.toContain(true);
++    expect(ups.alone).toContain(true);
++    expect(await level(taught)).toBe("getting_started");
++    expect(await level(alone)).not.toBe("getting_started");
++  });
++
++  it("the answers and marks are stored exactly as given", async () => {
++    const f = await setUp();
++    await round(f, 0, true, () => true);
++    const rows = await db.attempt.findMany({
++      where: { learnerProfileId: f.childId },
++      orderBy: { questionIndex: "asc" },
++    });
++    expect(rows.map((r) => [r.isCorrect, r.exampleShown])).toEqual([
++      [true, true],
++      ...Array.from({ length: 4 }, () => [true, false]),
++    ]);
++  });
++});
+diff --git a/src/i18n/af.ts b/src/i18n/af.ts
+index 43371b5..a7a8ea7 100644
+--- a/src/i18n/af.ts
++++ b/src/i18n/af.ts
+@@ -492,7 +492,7 @@ export const af: Messages = {
+     gotIt: "Jy het dit! Mooi so dat jy weer probeer het.",
+     hereIsHow: "Só werk dit.",
+     nowYou: "Probeer nou hierdie een self.",
+-    twinRight: "Mooi so! Jy het dit self gedoen.",
++    twinRight: "Mooi so! Jy het die tweede een reg.",
+     twinWrong: "Hierdie een is moeilik. Kom ons hou aan oefen.",
+     shown: "Hier is die antwoord. Kom ons hou aan oefen.",
+     rightWithHelp: (n: number) =>
+diff --git a/src/i18n/en.ts b/src/i18n/en.ts
+index e13cb62..3c97c7f 100644
+--- a/src/i18n/en.ts
++++ b/src/i18n/en.ts
+@@ -513,7 +513,7 @@ export const en = {
+     gotIt: "You got it! Well done for trying again.",
+     hereIsHow: "Here's how it works.",
+     nowYou: "Now try this one on your own.",
+-    twinRight: "Well done! You did that one on your own.",
++    twinRight: "Well done! You got the second one right.",
+     twinWrong: "This one is tricky. Let's keep practising it.",
+     shown: "Here's the answer. Let's keep practising it.",
+     rightWithHelp: (n: number) =>
+diff --git a/src/practice/session.ts b/src/practice/session.ts
+index cd4c3ae..5af607d 100644
+--- a/src/practice/session.ts
++++ b/src/practice/session.ts
+@@ -27,6 +27,8 @@ import { formatNumber, parseWholeNumber, shuffle, type Rng } from "./numbers";
+ import { nextLevel, questionAtLevel, toLevel, TOP_LEVEL, LEVELS, type Level } from "./levels";
+ import type { Visual } from "./visuals";
+ import type { Facts } from "./templates";
++import { answerNow, heldToOwn } from "@/evidence/child";
++import { isOwn } from "@/evidence/classes";
+ import { explain, type Step } from "./tutor";
+ import {
+   boardView,
+@@ -1205,7 +1207,22 @@ async function submitAnswerOnce(
+   // A hint only counts as seen where there was one to open.
+   const hintBefore = (!!input.hintShown && !!item.tap?.hint && !plan.noHints) || boardSteps > 0;
+   const exampleBefore = !!plan.exampleBefore?.includes(input.index);
+-  const { independent } = independence({ attempt: "first", hintBefore, exampleBefore });
++  const unaided = independence({ attempt: "first", hintBefore, exampleBefore }).independent;
++  // Straight after teaching of the same work, in this round or another, a right answer shows that
++  // the lesson was followed, not yet that the child can do it alone (src/evidence).
++  const { afterTeaching, earlier } = await answerNow(db, learnerId, {
++    at: now,
++    session: s.id,
++    index: input.index,
++    objectiveId: slot.objectiveId,
++    topicId: s.topicId,
++  });
++  const { independent } = independence({
++    attempt: "first",
++    hintBefore,
++    exampleBefore,
++    afterTeaching,
++  });
+ 
+   // Stage 49a: a wrong first answer opens help, then another try. The answer stays secret.
+   if (!correct && helpAllowed(plan)) {
+@@ -1224,7 +1241,8 @@ async function submitAnswerOnce(
+   let levelUp = false;
+   // A supported answer leaves the level as it is: no climb, and never a drop for asking for
+   // help (Stage 49, spec section 4.10).
+-  if (plan.level && slot.variants && !plan.fixedLevel && independent) {
++  // Straight after teaching there is no climb either, but a wrong answer still makes it easier.
++  if (plan.level && slot.variants && !plan.fixedLevel && (independent || (unaided && !correct))) {
+     plan.level = nextLevel(plan.level, correct);
+     levelUp = plan.level.level > answeredAt;
+     levelNow = plan.level.level;
+@@ -1309,11 +1327,22 @@ async function submitAnswerOnce(
+         // "Strong" only counts at the ATP's own numbers, not on the easier levels.
+         atTopLevel: answeredAt === TOP_LEVEL || levelNow === TOP_LEVEL,
+       });
++      const done = earlier.filter(
++        (a) => a.kind === "practice" && a.objectiveId === slot.objectiveId,
++      );
++      const own = done.filter((a) => isOwn(a.how));
++      // All of it the child's own: the level stays exactly what the existing rule gives.
++      const allOwn = independent && own.length === done.length;
+       const data = {
+         attemptsCount: attempts,
+         correctCount: correctTotal,
+         sessionsCount: sessions.length,
+-        level: m.level,
++        level: allOwn
++          ? m.level
++          : heldToOwn(m.level, [
++              ...own,
++              ...(independent ? [{ session: s.id, correct, level: answeredAt }] : []),
++            ]),
+         needsPractice: m.needsPractice,
+         lastPractisedAt: now,
+         ...(slot.variants && { difficultyLevel: levelNow }),

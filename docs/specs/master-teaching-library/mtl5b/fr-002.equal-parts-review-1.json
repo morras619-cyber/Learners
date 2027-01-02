@@ -1,0 +1,1785 @@
+{
+  "schema": "mtl.authoring/0.3",
+  "interfaceTarget": "rc.2 provisional; partition selection, unequal geometry and counters require joint agreement",
+  "status": "draft-review-only",
+  "releaseAllowed": false,
+  "source": {
+    "mtlCommit": "a34487047104b7dad6b98b94140790c840ee94b0",
+    "registryVersion": "MTL1-fractions-draft-1",
+    "prototype": "mtl4a-foundations.html",
+    "astraCommit": "ea928d92a36d23776a0ec62a4d39c495893ade2c"
+  },
+  "struggleId": "FR-002",
+  "skillId": "FR6-COMPARE",
+  "lessonId": "LESSON-FR-002-A",
+  "lessonRevision": "equal-parts-review-1",
+  "entryFrame": "unequal",
+  "tasks": [
+    {
+      "id": "fr6.fair-share.1-4.3-4",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Compare unequal shares and make equal halves.",
+        "af": "Vergelyk ongelyke dele en maak gelyke helftes."
+      }
+    },
+    {
+      "id": "fr6.set.red3.blue5",
+      "role": "worked",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Three red circles and five blue squares form one set.",
+        "af": "Drie rooi sirkels en vyf blou vierkante vorm een versameling."
+      }
+    },
+    {
+      "id": "fr6.set.red2.blue4",
+      "role": "guided",
+      "demand": "teaching-scenario",
+      "prompt": {
+        "en": "Two red circles and four blue squares.",
+        "af": "Twee rooi sirkels en vier blou vierkante."
+      }
+    },
+    {
+      "id": "fr6.set.describe.red4.blue3",
+      "role": "independent",
+      "demand": "part-of-set",
+      "facts": {
+        "selected": 4,
+        "other": 3
+      },
+      "prompt": {
+        "en": "There are 4 red counters and 3 blue counters. What fraction of all counters is red?",
+        "af": "Daar is 4 rooi tellers en 3 blou tellers. Watter breuk van al die tellers is rooi?"
+      },
+      "answer": "4/7",
+      "responseFormat": "fraction-equivalent"
+    },
+    {
+      "id": "fr6.share.unequal.two.yes-no",
+      "role": "independent",
+      "demand": "equal-share-check",
+      "facts": {
+        "equal": false
+      },
+      "prompt": {
+        "en": "A bar is cut into two unequal pieces. Is each piece one half?",
+        "af": "'n Stafie is in twee ongelyke dele verdeel. Is elke deel 'n helfte?"
+      },
+      "answer": "no",
+      "responseFormat": "yes-no"
+    }
+  ],
+  "independentTasks": [
+    "fr6.set.describe.red4.blue3",
+    "fr6.share.unequal.two.yes-no"
+  ],
+  "historicalTasks": [],
+  "frames": [
+    {
+      "id": "unequal",
+      "stepId": "unequal",
+      "task": "fr6.fair-share.1-4.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the two pieces of the same chocolate bar.",
+        "af": "Kyk na die twee dele van dieselfde sjokoladestafie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Would both people get exactly half?",
+            "af": "Sal albei mense presies 'n helfte kry?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "share",
+          "kind": "unequalPartition",
+          "whole": "equal-length-unit",
+          "widthUnits": [
+            1,
+            3
+          ],
+          "totalUnits": 4,
+          "slots": [
+            "share.left",
+            "share.right"
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "There are two pieces, but one is bigger. A half means one of two equally sized parts, not just any two pieces.",
+            "af": "Daar is twee dele, maar een is groter. 'n Helfte beteken een van twee ewe groot dele, nie sommer enige twee dele nie."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "yes",
+            "label": {
+              "en": "Yes",
+              "af": "Ja"
+            }
+          },
+          {
+            "id": "no",
+            "label": {
+              "en": "No",
+              "af": "Nee"
+            }
+          }
+        ],
+        "correct": "no",
+        "onCorrect": "equalize",
+        "onOther": "unequal-coach"
+      }
+    },
+    {
+      "id": "unequal-coach",
+      "stepId": "unequal",
+      "task": "fr6.fair-share.1-4.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Compare their lengths. One person gets more chocolate. Two unequal pieces are not two halves.",
+            "af": "Vergelyk hulle lengtes. Een persoon kry meer sjokolade. Twee ongelyke dele is nie twee helftes nie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "share",
+          "kind": "unequalPartition",
+          "whole": "equal-length-unit",
+          "widthUnits": [
+            1,
+            3
+          ],
+          "totalUnits": 4,
+          "slots": [
+            "share.left",
+            "share.right"
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "There are two pieces, but one is bigger. A half means one of two equally sized parts, not just any two pieces.",
+            "af": "Daar is twee dele, maar een is groter. 'n Helfte beteken een van twee ewe groot dele, nie sommer enige twee dele nie."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "equalize"
+      }
+    },
+    {
+      "id": "equalize",
+      "stepId": "equalize",
+      "task": "fr6.fair-share.1-4.3-4",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look where the cut needs to go: halfway along the same bar.",
+        "af": "Kyk waar die snylyn moet wees: halfpad langs dieselfde stafie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Move the dividing line to the middle.",
+            "af": "Skuif die skeidslyn na die middel."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "share",
+          "kind": "unequalPartition",
+          "whole": "equal-length-unit",
+          "widthUnits": [
+            1,
+            3
+          ],
+          "totalUnits": 4,
+          "slots": [
+            "share.left",
+            "share.right"
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Each person should receive the same amount. Two equal lengths together must fill the original whole.",
+            "af": "Elke persoon moet ewe veel kry. Twee ewe lang dele moet saam die oorspronklike geheel vul."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "label": {
+          "en": "Make equal halves",
+          "af": "Maak gelyke helftes"
+        },
+        "kind": "repartition",
+        "object": "share",
+        "boundaryUnits": 2,
+        "totalUnits": 4,
+        "selectIndices": [
+          0
+        ],
+        "to": "fair"
+      }
+    },
+    {
+      "id": "fair",
+      "stepId": "fair",
+      "task": "fr6.fair-share.1-4.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at one of the two equal parts.",
+        "af": "Kyk na een van die twee gelyke dele."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the correct name for one share.",
+            "af": "Kies die korrekte naam vir een deel."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "share",
+          "kind": "unequalPartition",
+          "whole": "equal-length-unit",
+          "widthUnits": [
+            2,
+            2
+          ],
+          "totalUnits": 4,
+          "slots": [
+            "share.left",
+            "share.right"
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          },
+          "selectedIndices": [
+            0
+          ]
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Both parts have the same size, and together they form the whole. Now one part really is one half.",
+            "af": "Albei dele is ewe groot en vorm saam die geheel. Nou is een deel werklik 'n helfte."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Both parts have the same size, and together they form the whole. Now one part really is one half.",
+            "af": "Albei dele is ewe groot en vorm saam die geheel. Nou is een deel werklik 'n helfte."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "1/3",
+            "label": {
+              "en": "1/3",
+              "af": "1/3"
+            }
+          },
+          {
+            "id": "1/2",
+            "label": {
+              "en": "1/2",
+              "af": "1/2"
+            }
+          }
+        ],
+        "correct": "1/2",
+        "onCorrect": "fair-new-example",
+        "onOther": "fair-coach"
+      }
+    },
+    {
+      "id": "fair-coach",
+      "stepId": "fair",
+      "task": "fr6.fair-share.1-4.3-4",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two equal shares fill one whole, so each is one half.",
+            "af": "Twee gelyke dele vul een geheel, dus is elkeen 'n helfte."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "share",
+          "kind": "unequalPartition",
+          "whole": "equal-length-unit",
+          "widthUnits": [
+            2,
+            2
+          ],
+          "totalUnits": 4,
+          "slots": [
+            "share.left",
+            "share.right"
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          },
+          "selectedIndices": [
+            0
+          ]
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Both parts have the same size, and together they form the whole. Now one part really is one half.",
+            "af": "Albei dele is ewe groot en vorm saam die geheel. Nou is een deel werklik 'n helfte."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Both parts have the same size, and together they form the whole. Now one part really is one half.",
+            "af": "Albei dele is ewe groot en vorm saam die geheel. Nou is een deel werklik 'n helfte."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "fair-new-example"
+      }
+    },
+    {
+      "id": "fair-new-example",
+      "stepId": "fair",
+      "task": "fr6.fair-share.1-4.3-4",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at one of the two equal parts.",
+        "af": "Kyk na een van die twee gelyke dele."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "1",
+          "d": "2"
+        }
+      ],
+      "objects": [
+        {
+          "id": "share",
+          "kind": "unequalPartition",
+          "whole": "equal-length-unit",
+          "widthUnits": [
+            2,
+            2
+          ],
+          "totalUnits": 4,
+          "slots": [
+            "share.left",
+            "share.right"
+          ],
+          "label": {
+            "en": "One whole chocolate bar",
+            "af": "Een hele sjokoladestafie"
+          },
+          "selectedIndices": [
+            0
+          ]
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "total"
+      }
+    },
+    {
+      "id": "total",
+      "stepId": "total",
+      "task": "fr6.set.red3.blue5",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at ALL the counters in the tray, not just the blue ones.",
+        "af": "Kyk na AL die tellers in die bakkie, nie net die bloues nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Count 3 red circles plus 5 blue squares. How many counters altogether?",
+            "af": "Tel 3 rooi sirkels plus 5 blou vierkante. Hoeveel tellers altesaam?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "3 + 5",
+          "components": [
+            {
+              "id": "math0.part.0",
+              "value": "3"
+            },
+            {
+              "id": "math0.part.1",
+              "value": "+"
+            },
+            {
+              "id": "math0.part.2",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "tray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "tray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.2",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.4",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.part.0",
+            "math0.part.1",
+            "math0.part.2"
+          ],
+          "why": {
+            "en": "A fraction of a set compares a chosen part with the entire set. All the red and blue counters belong to the whole.",
+            "af": "'n Breuk van 'n versameling vergelyk 'n gekose deel met die hele versameling. Al die rooi en blou tellers behoort tot die geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2",
+            "tray.blue.0",
+            "tray.blue.1",
+            "tray.blue.2",
+            "tray.blue.3",
+            "tray.blue.4"
+          ],
+          "why": {
+            "en": "A fraction of a set compares a chosen part with the entire set. All the red and blue counters belong to the whole.",
+            "af": "'n Breuk van 'n versameling vergelyk 'n gekose deel met die hele versameling. Al die rooi en blou tellers behoort tot die geheel."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "3",
+            "label": {
+              "en": "3",
+              "af": "3"
+            }
+          },
+          {
+            "id": "5",
+            "label": {
+              "en": "5",
+              "af": "5"
+            }
+          },
+          {
+            "id": "8",
+            "label": {
+              "en": "8",
+              "af": "8"
+            }
+          }
+        ],
+        "correct": "8",
+        "onCorrect": "total-physical",
+        "onOther": "total-coach"
+      }
+    },
+    {
+      "id": "total-coach",
+      "stepId": "total",
+      "task": "fr6.set.red3.blue5",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Include both colours: 3 + 5 = 8. The whole is all eight counters.",
+            "af": "Sluit albei kleure in: 3 + 5 = 8. Die geheel is al agt tellers."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "3 + 5",
+          "components": [
+            {
+              "id": "math0.part.0",
+              "value": "3"
+            },
+            {
+              "id": "math0.part.1",
+              "value": "+"
+            },
+            {
+              "id": "math0.part.2",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "tray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "tray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.2",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.4",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.part.0",
+            "math0.part.1",
+            "math0.part.2"
+          ],
+          "why": {
+            "en": "A fraction of a set compares a chosen part with the entire set. All the red and blue counters belong to the whole.",
+            "af": "'n Breuk van 'n versameling vergelyk 'n gekose deel met die hele versameling. Al die rooi en blou tellers behoort tot die geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2",
+            "tray.blue.0",
+            "tray.blue.1",
+            "tray.blue.2",
+            "tray.blue.3",
+            "tray.blue.4"
+          ],
+          "why": {
+            "en": "A fraction of a set compares a chosen part with the entire set. All the red and blue counters belong to the whole.",
+            "af": "'n Breuk van 'n versameling vergelyk 'n gekose deel met die hele versameling. Al die rooi en blou tellers behoort tot die geheel."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "total-physical"
+      }
+    },
+    {
+      "id": "total-physical",
+      "stepId": "total",
+      "task": "fr6.set.red3.blue5",
+      "mode": "teaching",
+      "moment": "do",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at ALL the counters in the tray, not just the blue ones.",
+        "af": "Kyk na AL die tellers in die bakkie, nie net die bloues nie."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Select the three red circles, keeping all eight in the tray.",
+            "af": "Kies die drie rooi sirkels; hou al agt in die bakkie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "symbol": "3 + 5",
+          "components": [
+            {
+              "id": "math0.part.0",
+              "value": "3"
+            },
+            {
+              "id": "math0.part.1",
+              "value": "+"
+            },
+            {
+              "id": "math0.part.2",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": "math1",
+          "symbol": "="
+        },
+        {
+          "id": "math2",
+          "symbol": "?"
+        }
+      ],
+      "objects": [
+        {
+          "id": "tray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "tray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.2",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.4",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.part.0",
+            "math0.part.1",
+            "math0.part.2"
+          ],
+          "why": {
+            "en": "A fraction of a set compares a chosen part with the entire set. All the red and blue counters belong to the whole.",
+            "af": "'n Breuk van 'n versameling vergelyk 'n gekose deel met die hele versameling. Al die rooi en blou tellers behoort tot die geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2",
+            "tray.blue.0",
+            "tray.blue.1",
+            "tray.blue.2",
+            "tray.blue.3",
+            "tray.blue.4"
+          ],
+          "why": {
+            "en": "A fraction of a set compares a chosen part with the entire set. All the red and blue counters belong to the whole.",
+            "af": "'n Breuk van 'n versameling vergelyk 'n gekose deel met die hele versameling. Al die rooi en blou tellers behoort tot die geheel."
+          }
+        }
+      ],
+      "action": {
+        "id": "act",
+        "kind": "selectCounters",
+        "object": "tray",
+        "ids": [
+          "tray.red.0",
+          "tray.red.1",
+          "tray.red.2"
+        ],
+        "label": {
+          "en": "Select the red circles",
+          "af": "Kies die rooi sirkels"
+        },
+        "to": "part"
+      }
+    },
+    {
+      "id": "part",
+      "stepId": "part",
+      "task": "fr6.set.red3.blue5",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the red circles; keep all eight as the whole.",
+        "af": "Kyk na die rooi sirkels; behou al agt as die geheel."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Choose the fraction that is red.",
+            "af": "Kies die breuk wat rooi is."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "tray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "tray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.2",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.4",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2"
+          ],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "We are looking for the red part of the whole, not comparing red to blue. The other five are also part of the whole.",
+            "af": "Ons soek die rooi deel van die geheel, nie rooi in verhouding tot blou nie. Die ander vyf is ook deel van die geheel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "We are looking for the red part of the whole, not comparing red to blue. The other five are also part of the whole.",
+            "af": "Ons soek die rooi deel van die geheel, nie rooi in verhouding tot blou nie. Die ander vyf is ook deel van die geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2"
+          ],
+          "why": {
+            "en": "We are looking for the red part of the whole, not comparing red to blue. The other five are also part of the whole.",
+            "af": "Ons soek die rooi deel van die geheel, nie rooi in verhouding tot blou nie. Die ander vyf is ook deel van die geheel."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "3/5",
+            "label": {
+              "en": "3/5",
+              "af": "3/5"
+            }
+          },
+          {
+            "id": "5/8",
+            "label": {
+              "en": "5/8",
+              "af": "5/8"
+            }
+          },
+          {
+            "id": "3/8",
+            "label": {
+              "en": "3/8",
+              "af": "3/8"
+            }
+          }
+        ],
+        "correct": "3/8",
+        "onCorrect": "part-new-example",
+        "onOther": "part-coach"
+      }
+    },
+    {
+      "id": "part-coach",
+      "stepId": "part",
+      "task": "fr6.set.red3.blue5",
+      "mode": "teaching",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "There are three red circles out of eight counters in total. Use 3/8, not 3/5.",
+            "af": "Daar is drie rooi sirkels uit agt tellers altesaam. Gebruik 3/8, nie 3/5 nie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "tray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "tray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.2",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.4",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2"
+          ],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "We are looking for the red part of the whole, not comparing red to blue. The other five are also part of the whole.",
+            "af": "Ons soek die rooi deel van die geheel, nie rooi in verhouding tot blou nie. Die ander vyf is ook deel van die geheel."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "We are looking for the red part of the whole, not comparing red to blue. The other five are also part of the whole.",
+            "af": "Ons soek die rooi deel van die geheel, nie rooi in verhouding tot blou nie. Die ander vyf is ook deel van die geheel."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2"
+          ],
+          "why": {
+            "en": "We are looking for the red part of the whole, not comparing red to blue. The other five are also part of the whole.",
+            "af": "Ons soek die rooi deel van die geheel, nie rooi in verhouding tot blou nie. Die ander vyf is ook deel van die geheel."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "part-new-example"
+      }
+    },
+    {
+      "id": "part-new-example",
+      "stepId": "part",
+      "task": "fr6.set.red3.blue5",
+      "mode": "teaching",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the red circles; keep all eight as the whole.",
+        "af": "Kyk na die rooi sirkels; behou al agt as die geheel."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Let's use a different example now.",
+            "af": "Kom ons gebruik nou 'n ander voorbeeld."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "8"
+        }
+      ],
+      "objects": [
+        {
+          "id": "tray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "tray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.red.2",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "tray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "tray.blue.4",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [
+            "tray.red.0",
+            "tray.red.1",
+            "tray.red.2"
+          ],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [],
+      "action": {
+        "kind": "newExample",
+        "id": "new-example",
+        "label": {
+          "en": "Try another example",
+          "af": "Probeer nog 'n voorbeeld"
+        },
+        "to": "guided"
+      }
+    },
+    {
+      "id": "guided",
+      "stepId": "guided",
+      "task": "fr6.set.red2.blue4",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "guided-question",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look at the two red circles and four blue squares.",
+        "af": "Kyk na die twee rooi sirkels en vier blou vierkante."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "What fraction of all the counters is red?",
+            "af": "Watter breuk van al die tellers is rooi?"
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "guidedTray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "guidedTray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "guidedTray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "guidedTray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [
+            "guidedTray.red.0",
+            "guidedTray.red.1"
+          ],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedTray.red.0",
+            "guidedTray.red.1"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        }
+      ],
+      "action": {
+        "id": "choose",
+        "kind": "choose",
+        "label": {
+          "en": "Choose an answer",
+          "af": "Kies 'n antwoord"
+        },
+        "choices": [
+          {
+            "id": "2/4",
+            "label": {
+              "en": "2/4",
+              "af": "2/4"
+            }
+          },
+          {
+            "id": "2/6",
+            "label": {
+              "en": "2/6",
+              "af": "2/6"
+            }
+          },
+          {
+            "id": "4/6",
+            "label": {
+              "en": "4/6",
+              "af": "4/6"
+            }
+          }
+        ],
+        "correct": "2/6",
+        "onCorrect": "complete",
+        "onOther": "guided-coach"
+      }
+    },
+    {
+      "id": "guided-coach",
+      "stepId": "guided",
+      "task": "fr6.set.red2.blue4",
+      "mode": "guided",
+      "moment": "why",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Let's look again.",
+        "af": "Kom ons kyk weer."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Two red counters out of six in total: 2/6.",
+            "af": "Twee rooi tellers uit ses altesaam: 2/6."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "guidedTray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "guidedTray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "guidedTray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "guidedTray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [
+            "guidedTray.red.0",
+            "guidedTray.red.1"
+          ],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedTray.red.0",
+            "guidedTray.red.1"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        }
+      ],
+      "action": {
+        "kind": "continue",
+        "id": "continue",
+        "label": {
+          "en": "Continue",
+          "af": "Gaan voort"
+        },
+        "to": "complete"
+      }
+    },
+    {
+      "id": "complete",
+      "stepId": "guided",
+      "task": "fr6.set.red2.blue4",
+      "mode": "guided",
+      "moment": "check",
+      "questionKind": "none",
+      "chalkPolicy": "manual",
+      "look": {
+        "en": "Look what you learned.",
+        "af": "Kyk wat jy geleer het."
+      },
+      "prompt": [
+        {
+          "id": "instruction",
+          "text": {
+            "en": "Try two different questions on your own, or leave the lesson. There will be no teaching cues in the independent questions.",
+            "af": "Probeer twee ander vrae op jou eie, of verlaat die les. Daar sal geen onderrigleidrade in die onafhanklike vrae wees nie."
+          }
+        }
+      ],
+      "math": [
+        {
+          "id": "math0",
+          "n": "?",
+          "d": "6"
+        }
+      ],
+      "objects": [
+        {
+          "id": "guidedTray",
+          "kind": "counters",
+          "whole": "one-tray",
+          "items": [
+            {
+              "id": "guidedTray.red.0",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "guidedTray.red.1",
+              "shape": "circle",
+              "color": "red"
+            },
+            {
+              "id": "guidedTray.blue.0",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.1",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.2",
+              "shape": "square",
+              "color": "blue"
+            },
+            {
+              "id": "guidedTray.blue.3",
+              "shape": "square",
+              "color": "blue"
+            }
+          ],
+          "selectedIds": [
+            "guidedTray.red.0",
+            "guidedTray.red.1"
+          ],
+          "label": {
+            "en": "All counters form the whole",
+            "af": "Al die tellers vorm die geheel"
+          }
+        }
+      ],
+      "attention": [
+        {
+          "role": "focus",
+          "targets": [
+            "math0.n"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        },
+        {
+          "role": "hold",
+          "targets": [
+            "math0.d"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        },
+        {
+          "role": "focus",
+          "targets": [
+            "guidedTray.red.0",
+            "guidedTray.red.1"
+          ],
+          "why": {
+            "en": "Two plus four gives six counters in the whole. Only two are red.",
+            "af": "Twee plus vier gee ses tellers in die geheel. Net twee is rooi."
+          }
+        }
+      ],
+      "action": {
+        "kind": "finishTeaching",
+        "id": "finish",
+        "label": {
+          "en": "Try on my own",
+          "af": "Probeer op my eie"
+        }
+      }
+    }
+  ]
+}

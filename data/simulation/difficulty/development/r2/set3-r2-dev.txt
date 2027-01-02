@@ -1,0 +1,51 @@
+AGREE  S01-eq-and-ruler a EQ-001 expected: likely got: likely  
+AGREE  S01-eq-and-ruler a MEAS-001 expected: possible got: possible  
+DIFFER S02-sub-and-ruler a SUB-001 expected: likely got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+DIFFER S02-sub-and-ruler a PV-001 expected: not supported got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  S02-sub-and-ruler a MEAS-001 expected: possible got: possible  
+DIFFER S03-pv-mixed b PV-001 expected: not supported got: no conclusion open: isolated-error 
+AGREE  S04-eq-mixed b EQ-001 expected: possible got: possible  
+AGREE  S05-dec-mixed b DEC-001 expected: not supported got: not supported open: guessing-on-choices,isolated-error 
+DIFFER S06-language-g4 c LANG-001 expected: likely got: no conclusion open: WP-001,guessing-on-choices 
+DIFFER S06-language-g4 c WP-001 expected: not supported got: no conclusion open: LANG-001,FLU-001,guessing-on-choices 
+DIFFER S07-language-g7 c LANG-001 expected: possible got: no conclusion open: WP-001,guessing-on-choices 
+DIFFER S07-language-g7 c OP-001 expected: not supported got: no conclusion open: LANG-001,WP-001,guessing-on-choices 
+AGREE  S08-sub-slip d SUB-001 expected: no conclusion got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+AGREE  S08-sub-slip d PV-001 expected: no conclusion got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  S09-ruler-repeat d MEAS-001 expected: no conclusion got: no conclusion open: isolated-error 
+AGREE  S10-dec-slip d DEC-001 expected: no conclusion got: no conclusion open: isolated-error 
+AGREE  S11-pv-under-sub e PV-001 expected: likely got: likely  
+AGREE  S11-pv-under-sub e SUB-001 expected: no conclusion got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+DIFFER S12-counting-under-facts e CNT-001 expected: likely got: no conclusion open: isolated-error 
+AGREE  S12-counting-under-facts e FLU-001 expected: no conclusion got: no conclusion open: guessing-on-choices,LANG-001 
+AGREE  S13-wp-helped f WP-001 expected: possible got: possible  
+AGREE  S14-ruler-helped f MEAS-001 expected: likely got: likely  
+AGREE  S15-eq-recurs g EQ-001 expected: persistent got: persistent  
+DIFFER S16-sub-recurs g SUB-001 expected: persistent got: no conclusion open: FLU-001,guessing-on-choices,LANG-001 
+DIFFER S16-sub-recurs g PV-001 expected: not supported got: no conclusion open: LANG-001,guessing-on-choices 
+AGREE  S17-dec-wrong-after-teaching g DEC-001 expected: persistent got: persistent  
+DIFFER S18-ruler-resolved h MEAS-001 expected: resolved got: likely  
+AGREE  S19-eq-resolved h EQ-001 expected: resolved got: resolved  
+DIFFER S20-pv-not-yet-resolved h PV-001 expected: likely got: no conclusion open: isolated-error 
+DIFFER S21-g1-counting i CNT-001 expected: likely got: possible open: isolated-error 
+AGREE  S22-g1-comparison i WP-001 expected: possible got: possible  
+AGREE  S23-g3-ruler i MEAS-001 expected: likely got: likely  
+AGREE  S24-g2-facts i FLU-001 expected: possible got: possible  
+AGREE  S24-g2-facts i CNT-001 expected: no conclusion got: no conclusion open: CNT-ONE-TO-ONE,LANG-001,guessing-on-choices 
+
+--- scores (policy r2) ---
+readings scored 34 ; field stage
+exact stage agreement 21/34 (62%)
+precision (likely/persistent) 6/7 (86%) ; recall 6/12 (50%)
+false-positive RATE, FP / (FP + TN) 1/22 (5%)
+false DISCOVERY proportion, FP / (TP + FP) = 1 - precision 1/7 (14%)
+appropriate uncertainty (expected open, reader open) 14/14 (100%)
+coverage: expected definite conclusions reached 9/20 (45%) ; readings with any definite conclusion 9/34 (26%)
+resolution 1/2 (50%) ; premature 'resolved' 0
+stillDeveloping matches 34/34 (100%) ; proposed questions above the child's grade 0
+efficiency: answers per case 4.7 ; 'possible' readings with an informative next question 1/7 (14%)
+efficiency (profile cases): adaptive reached the target n/a with n/a questions per case; fixed order n/a with n/a
+prerequisite reasoning: origin agreement n/a ; coexistence read as a gap 0 ; causal claims 0
+language contrasts: explanation and stage agreement n/a
+provisional engineering targets (internal, not validated effectiveness): precision>=95% BELOW; recall>=85% BELOW; FP rate<=5% meets; uncertainty>=95% meets
+by scenario: a 3/5; b 2/3; c 0/4; d 4/4; e 3/4; f 2/2; g 2/4; h 1/3; i 4/5

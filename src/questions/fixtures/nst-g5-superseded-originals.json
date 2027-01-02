@@ -1,0 +1,104 @@
+{
+  "note": "The four Grade 5 NST questions as first imported (commit 78f98d8), before their marking was corrected in f7ee310. Used by superseded.db.test.ts to rebuild a database that still holds them.",
+  "questions": [
+    {
+      "id": "NST-G5-T4-01-01-Q2",
+      "objective": "NST-G5-T4-01-01",
+      "format": "word_bank",
+      "en": {
+        "prompt": "The pathway of the Earth around the Sun is called its ___.",
+        "options": {
+          "a": "orbit",
+          "b": "axis"
+        },
+        "hint": "A path in space.",
+        "why": "The Earth travels in an orbit (pathway) around the Sun."
+      },
+      "af": {
+        "prompt": "Die pad van die Aarde om die Son word sy ___ genoem.",
+        "options": {
+          "a": "wentelbaan",
+          "b": "as"
+        },
+        "hint": "'n Pad in die ruimte.",
+        "why": "Die Aarde beweeg in 'n wentelbaan (pad) om die Son."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_DAY_AND_YEAR"
+      }
+    },
+    {
+      "id": "NST-G5-T4-01-03-Q2",
+      "objective": "NST-G5-T4-01-03",
+      "format": "choose_one",
+      "en": {
+        "prompt": "What does the Earth spin around?",
+        "options": {
+          "a": "its own axis",
+          "b": "the Moon"
+        },
+        "hint": "An imaginary line through the North and South Poles.",
+        "why": "The Earth spins on its own axis."
+      },
+      "af": {
+        "prompt": "Waarom draai die Aarde?",
+        "options": {
+          "a": "sy eie as",
+          "b": "die Maan"
+        },
+        "hint": "'n Denkbeeldige lyn deur die Noord- en Suidpool.",
+        "why": "Die Aarde draai om sy eie as."
+      },
+      "answer": "a",
+      "mixUps": {
+        "b": "MIXES_UP_DAY_AND_YEAR"
+      }
+    },
+    {
+      "id": "NST-G5-T4-03-04-Q1",
+      "objective": "NST-G5-T4-03-04",
+      "format": "choose_one",
+      "en": {
+        "prompt": "Which rock is used to make cement?",
+        "options": {
+          "a": "limestone",
+          "b": "shale",
+          "c": "sandstone"
+        },
+        "hint": "It starts with 'lime'.",
+        "why": "Limestone is used to make cement."
+      },
+      "af": {
+        "prompt": "Watter rots word gebruik om sement te maak?",
+        "options": {
+          "a": "kalksteen",
+          "b": "skalie",
+          "c": "sandsteen"
+        },
+        "hint": "Dit begin met 'kalk'.",
+        "why": "Kalksteen word gebruik om sement te maak."
+      },
+      "answer": "a"
+    },
+    {
+      "id": "NST-G5-T4-03-04-Q4",
+      "objective": "NST-G5-T4-03-04",
+      "format": "true_false",
+      "en": {
+        "prompt": "Cement is made from limestone.",
+        "hint": "Which sedimentary rock is used for cement?",
+        "why": "True: limestone is used to make cement."
+      },
+      "af": {
+        "prompt": "Sement word van kalksteen gemaak.",
+        "hint": "Watter sedimentêre gesteente word vir sement gebruik?",
+        "why": "Waar: kalksteen word gebruik om sement te maak."
+      },
+      "answer": "true",
+      "mixUps": {
+        "false": "MIXES_UP_ROCK_USES"
+      }
+    }
+  ]
+}

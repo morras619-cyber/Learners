@@ -1,0 +1,1895 @@
+{
+  "version": 1,
+  "approvedBy": "founder",
+  "approvedOn": "2026-12-18",
+  "source": "docs/specs/pizza-shop-v2-ps2c6-verification.md",
+  "note": "Pizza Shop runtime map (PS2C.6, founder decisions 18 December 2026). Game-specific limits, not CAPS maxima: money R300 for Grades 4-6; Grade 7 rate inputs and results limited separately. Blocked forms are absent: G7-T1-03-08 percentage decrease, Grade 2 quarters, G5-T2-03-07 and G6-T2-05-05 sharing, G6-T2-06-08. Warm-ups (evidence false) never open a check. Grades 1-3 show no x, division or a/b symbols.",
+  "moneyLimitRand": {
+    "1": 20,
+    "2": 99,
+    "3": 99,
+    "4": 300,
+    "5": 300,
+    "6": 300
+  },
+  "cells": {
+    "1-1": [
+      {
+        "id": "g1t1-count",
+        "kind": "count",
+        "objectiveCode": "G1-T1-03-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 10
+        }
+      },
+      {
+        "id": "g1t1-share",
+        "kind": "share",
+        "objectiveCode": "G1-T1-07-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 5,
+          "divisors": [2, 3, 4, 5]
+        }
+      }
+    ],
+    "1-2": [
+      {
+        "id": "g1t2-coins",
+        "kind": "price",
+        "objectiveCode": "G1-T2-07-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 10,
+          "coins": true
+        }
+      },
+      {
+        "id": "g1t2-count",
+        "kind": "count",
+        "objectiveCode": "G1-T2-03-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20
+        }
+      },
+      {
+        "id": "g1t2-share",
+        "kind": "share",
+        "objectiveCode": "G1-T2-07-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 10,
+          "divisors": [2, 3, 4, 5]
+        }
+      }
+    ],
+    "1-3": [
+      {
+        "id": "g1t3-count",
+        "kind": "count",
+        "objectiveCode": "G1-T3-03-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20
+        }
+      },
+      {
+        "id": "g1t3-share",
+        "kind": "share",
+        "objectiveCode": "G1-T3-08-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 15,
+          "divisors": [2, 3, 4, 5]
+        }
+      },
+      {
+        "id": "g1t3-money",
+        "kind": "price",
+        "objectiveCode": "G1-T3-08-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20,
+          "coins": true
+        }
+      }
+    ],
+    "1-4": [
+      {
+        "id": "g1t4-count",
+        "kind": "count",
+        "objectiveCode": "G1-T4-03-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20
+        }
+      },
+      {
+        "id": "g1t4-share",
+        "kind": "share",
+        "objectiveCode": "G1-T4-08-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20,
+          "divisors": [2, 3, 4, 5]
+        }
+      },
+      {
+        "id": "g1t4-money",
+        "kind": "change",
+        "objectiveCode": "G1-T4-08-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20,
+          "tenders": [5, 10, 20]
+        }
+      }
+    ],
+    "2-1": [
+      {
+        "id": "g2t1-count",
+        "kind": "count",
+        "objectiveCode": "G2-T1-03-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20
+        }
+      },
+      {
+        "id": "g2t1-share",
+        "kind": "share",
+        "objectiveCode": "G2-T1-07-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20,
+          "divisors": [2]
+        }
+      },
+      {
+        "id": "g2t1-money",
+        "kind": "price",
+        "objectiveCode": "G2-T1-07-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20
+        }
+      }
+    ],
+    "2-2": [
+      {
+        "id": "g2t2-thirds",
+        "kind": "unit",
+        "objectiveCode": "G2-T2-09-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 5],
+          "words": true
+        }
+      },
+      {
+        "id": "g2t2-halves",
+        "kind": "unit",
+        "objectiveCode": "G2-T2-09-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2],
+          "words": true
+        }
+      },
+      {
+        "id": "g2t2-share",
+        "kind": "share",
+        "objectiveCode": "G2-T2-07-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 30,
+          "divisors": [2, 5]
+        }
+      },
+      {
+        "id": "g2t2-money",
+        "kind": "change",
+        "objectiveCode": "G2-T2-07-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 50,
+          "tenders": [10, 20, 50]
+        }
+      },
+      {
+        "id": "g2t2-count",
+        "kind": "count",
+        "objectiveCode": "G2-T2-03-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 20
+        }
+      }
+    ],
+    "2-3": [
+      {
+        "id": "g2t3-share",
+        "kind": "share",
+        "objectiveCode": "G2-T3-07-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 40,
+          "divisors": [2, 4, 5]
+        }
+      },
+      {
+        "id": "g2t3-money",
+        "kind": "change",
+        "objectiveCode": "G2-T3-07-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 75,
+          "tenders": [10, 20, 50]
+        }
+      },
+      {
+        "id": "g2t3-thirds",
+        "kind": "unit",
+        "objectiveCode": "G2-T2-09-01",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 5],
+          "words": true
+        }
+      },
+      {
+        "id": "g2t3-halves",
+        "kind": "unit",
+        "objectiveCode": "G2-T2-09-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2],
+          "words": true
+        }
+      }
+    ],
+    "2-4": [
+      {
+        "id": "g2t4-share",
+        "kind": "share",
+        "objectiveCode": "G2-T4-07-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 50,
+          "divisors": [2, 3, 4, 5]
+        }
+      },
+      {
+        "id": "g2t4-money",
+        "kind": "change",
+        "objectiveCode": "G2-T4-07-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "tenders": [20, 50]
+        }
+      },
+      {
+        "id": "g2t4-thirds",
+        "kind": "unit",
+        "objectiveCode": "G2-T2-09-01",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 5],
+          "words": true
+        }
+      },
+      {
+        "id": "g2t4-halves",
+        "kind": "unit",
+        "objectiveCode": "G2-T2-09-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2],
+          "words": true
+        }
+      }
+    ],
+    "3-1": [
+      {
+        "id": "g3t1-money",
+        "kind": "change",
+        "objectiveCode": "G3-T1-07-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "tenders": [20, 50]
+        }
+      },
+      {
+        "id": "g3t1-slice",
+        "kind": "slicePrice",
+        "objectiveCode": "G3-T1-07-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "factorMax": 10,
+          "unit": [2, 3, 4, 5]
+        }
+      },
+      {
+        "id": "g3t1-unit",
+        "kind": "unit",
+        "objectiveCode": "G3-T1-09-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5],
+          "words": true
+        }
+      },
+      {
+        "id": "g3t1-share",
+        "kind": "share",
+        "objectiveCode": "G3-T1-07-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 50,
+          "divisors": [2, 5, 10]
+        }
+      }
+    ],
+    "3-2": [
+      {
+        "id": "g3t2-unit",
+        "kind": "unit",
+        "objectiveCode": "G3-T2-09-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8],
+          "words": true
+        }
+      },
+      {
+        "id": "g3t2-money",
+        "kind": "change",
+        "objectiveCode": "G3-T2-07-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "tenders": [20, 50]
+        }
+      },
+      {
+        "id": "g3t2-share",
+        "kind": "share",
+        "objectiveCode": "G3-T2-07-06",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 50,
+          "divisors": [2, 4, 5, 10]
+        }
+      },
+      {
+        "id": "g3t2-portion",
+        "kind": "portion",
+        "objectiveCode": "G3-T2-07-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 50,
+          "denominators": [2, 4, 5, 10],
+          "unitOnly": true,
+          "words": true
+        }
+      }
+    ],
+    "3-3": [
+      {
+        "id": "g3t3-nonunit",
+        "kind": "nonunit",
+        "objectiveCode": "G3-T3-09-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8],
+          "words": true
+        }
+      },
+      {
+        "id": "g3t3-equiv",
+        "kind": "equivalent",
+        "objectiveCode": "G3-T3-09-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4],
+          "maxFactor": 2,
+          "words": true
+        }
+      },
+      {
+        "id": "g3t3-money",
+        "kind": "change",
+        "objectiveCode": "G3-T3-07-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "tenders": [20, 50]
+        }
+      },
+      {
+        "id": "g3t3-share",
+        "kind": "share",
+        "objectiveCode": "G3-T3-07-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 75,
+          "divisors": [2, 3, 4, 5]
+        }
+      },
+      {
+        "id": "g3t3-portion",
+        "kind": "portion",
+        "objectiveCode": "G3-T3-07-04",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 75,
+          "denominators": [2, 3, 4, 5],
+          "unitOnly": true,
+          "words": true
+        }
+      }
+    ],
+    "3-4": [
+      {
+        "id": "g3t4-nonunit",
+        "kind": "nonunit",
+        "objectiveCode": "G3-T4-09-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8],
+          "words": true
+        }
+      },
+      {
+        "id": "g3t4-equiv",
+        "kind": "equivalent",
+        "objectiveCode": "G3-T4-09-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4],
+          "maxFactor": 2,
+          "words": true
+        }
+      },
+      {
+        "id": "g3t4-money",
+        "kind": "slicePrice",
+        "objectiveCode": "G3-T4-07-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "factorMax": 10,
+          "unit": [2, 3, 4, 5, 10]
+        }
+      },
+      {
+        "id": "g3t4-share",
+        "kind": "share",
+        "objectiveCode": "G3-T4-07-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "divisors": [2, 5, 10]
+        }
+      },
+      {
+        "id": "g3t4-portion",
+        "kind": "portion",
+        "objectiveCode": "G3-T4-07-04",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 99,
+          "denominators": [2, 3, 4, 5, 10],
+          "unitOnly": true,
+          "words": true
+        }
+      }
+    ],
+    "4-1": [
+      {
+        "id": "g4t1-price",
+        "kind": "price",
+        "objectiveCode": "G4-T1-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g4t1-change",
+        "kind": "change",
+        "objectiveCode": "G4-T1-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "tenders": [50, 100, 200]
+        }
+      },
+      {
+        "id": "g4t1-balance",
+        "kind": "balance",
+        "objectiveCode": "G4-T1-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g4t1-slice",
+        "kind": "slicePrice",
+        "objectiveCode": "G4-T1-05-08",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "factorMax": 10,
+          "unit": [2, 3, 4, 5, 10],
+          "divide": true
+        }
+      }
+    ],
+    "4-2": [
+      {
+        "id": "g4t2-share",
+        "kind": "share",
+        "objectiveCode": "G4-T2-02-04",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "divisors": [2, 3, 4, 5, 6, 7, 8, 9],
+          "money": true
+        }
+      }
+    ],
+    "4-3": [
+      {
+        "id": "g4t3-compare",
+        "kind": "compare",
+        "objectiveCode": "G4-T3-02-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 7, 8],
+          "modes": ["unit", "related"]
+        }
+      },
+      {
+        "id": "g4t3-name",
+        "kind": "nonunit",
+        "objectiveCode": "G4-T3-02-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 7, 8]
+        }
+      },
+      {
+        "id": "g4t3-add",
+        "kind": "likeAdd",
+        "objectiveCode": "G4-T3-02-04",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 7, 8]
+        }
+      },
+      {
+        "id": "g4t3-portion",
+        "kind": "portion",
+        "objectiveCode": "G4-T3-02-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 100,
+          "denominators": [2, 3, 4, 5, 6, 7, 8],
+          "unitOnly": true
+        }
+      },
+      {
+        "id": "g4t3-sharefrac",
+        "kind": "shareFraction",
+        "objectiveCode": "G4-T3-02-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "maxPeople": 8,
+          "maxThings": 7
+        }
+      },
+      {
+        "id": "g4t3-equiv",
+        "kind": "equivalent",
+        "objectiveCode": "G4-T3-02-06",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4],
+          "maxFactor": 2,
+          "maxDenominator": 8
+        }
+      }
+    ],
+    "4-4": [
+      {
+        "id": "g4t1-price-rev4",
+        "kind": "price",
+        "objectiveCode": "G4-T1-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g4t1-change-rev4",
+        "kind": "change",
+        "objectiveCode": "G4-T1-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "tenders": [50, 100, 200]
+        }
+      },
+      {
+        "id": "g4t1-balance-rev4",
+        "kind": "balance",
+        "objectiveCode": "G4-T1-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g4t1-slice-rev4",
+        "kind": "slicePrice",
+        "objectiveCode": "G4-T1-05-08",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "factorMax": 10,
+          "unit": [2, 3, 4, 5, 10],
+          "divide": true
+        }
+      },
+      {
+        "id": "g4t3-compare-rev4",
+        "kind": "compare",
+        "objectiveCode": "G4-T3-02-01",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 7, 8],
+          "modes": ["unit", "related"]
+        }
+      },
+      {
+        "id": "g4t3-name-rev4",
+        "kind": "nonunit",
+        "objectiveCode": "G4-T3-02-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 7, 8]
+        }
+      },
+      {
+        "id": "g4t3-add-rev4",
+        "kind": "likeAdd",
+        "objectiveCode": "G4-T3-02-04",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 7, 8]
+        }
+      },
+      {
+        "id": "g4t3-portion-rev4",
+        "kind": "portion",
+        "objectiveCode": "G4-T3-02-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 100,
+          "denominators": [2, 3, 4, 5, 6, 7, 8],
+          "unitOnly": true
+        }
+      },
+      {
+        "id": "g4t3-sharefrac-rev4",
+        "kind": "shareFraction",
+        "objectiveCode": "G4-T3-02-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "maxPeople": 8,
+          "maxThings": 7
+        }
+      },
+      {
+        "id": "g4t3-equiv-rev4",
+        "kind": "equivalent",
+        "objectiveCode": "G4-T3-02-06",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4],
+          "maxFactor": 2,
+          "maxDenominator": 8
+        }
+      }
+    ],
+    "5-1": [
+      {
+        "id": "g5t1-price",
+        "kind": "price",
+        "objectiveCode": "G5-T1-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g5t1-change",
+        "kind": "change",
+        "objectiveCode": "G5-T1-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "tenders": [50, 100, 200]
+        }
+      },
+      {
+        "id": "g5t1-balance",
+        "kind": "balance",
+        "objectiveCode": "G5-T1-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g5t1-slice",
+        "kind": "slicePrice",
+        "objectiveCode": "G5-T1-05-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "factorMax": 12,
+          "unit": [2, 3, 4, 5, 6, 10, 12],
+          "divide": true
+        }
+      }
+    ],
+    "5-2": [
+      {
+        "id": "g5t2-compare",
+        "kind": "compare",
+        "objectiveCode": "G5-T2-03-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "modes": ["same", "unit", "related"]
+        }
+      },
+      {
+        "id": "g5t2-add",
+        "kind": "likeAdd",
+        "objectiveCode": "G5-T2-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-sub",
+        "kind": "fractionSubtract",
+        "objectiveCode": "G5-T2-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-mixed",
+        "kind": "mixed",
+        "objectiveCode": "G5-T2-03-04",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g5t2-portion",
+        "kind": "portion",
+        "objectiveCode": "G5-T2-03-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 120,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-equiv",
+        "kind": "equivalent",
+        "objectiveCode": "G5-T2-03-08",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6],
+          "maxFactor": 2,
+          "maxDenominator": 12
+        }
+      }
+    ],
+    "5-3": [
+      {
+        "id": "g5t2-compare-rev3",
+        "kind": "compare",
+        "objectiveCode": "G5-T2-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "modes": ["same", "unit", "related"]
+        }
+      },
+      {
+        "id": "g5t2-add-rev3",
+        "kind": "likeAdd",
+        "objectiveCode": "G5-T2-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-sub-rev3",
+        "kind": "fractionSubtract",
+        "objectiveCode": "G5-T2-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-mixed-rev3",
+        "kind": "mixed",
+        "objectiveCode": "G5-T2-03-04",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g5t2-portion-rev3",
+        "kind": "portion",
+        "objectiveCode": "G5-T2-03-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 120,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-equiv-rev3",
+        "kind": "equivalent",
+        "objectiveCode": "G5-T2-03-08",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6],
+          "maxFactor": 2,
+          "maxDenominator": 12
+        }
+      }
+    ],
+    "5-4": [
+      {
+        "id": "g5t2-compare-rev4",
+        "kind": "compare",
+        "objectiveCode": "G5-T2-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "modes": ["same", "unit", "related"]
+        }
+      },
+      {
+        "id": "g5t2-add-rev4",
+        "kind": "likeAdd",
+        "objectiveCode": "G5-T2-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-sub-rev4",
+        "kind": "fractionSubtract",
+        "objectiveCode": "G5-T2-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-mixed-rev4",
+        "kind": "mixed",
+        "objectiveCode": "G5-T2-03-04",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g5t2-portion-rev4",
+        "kind": "portion",
+        "objectiveCode": "G5-T2-03-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 120,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g5t2-equiv-rev4",
+        "kind": "equivalent",
+        "objectiveCode": "G5-T2-03-08",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6],
+          "maxFactor": 2,
+          "maxDenominator": 12
+        }
+      }
+    ],
+    "6-1": [
+      {
+        "id": "g6t1-price",
+        "kind": "price",
+        "objectiveCode": "G6-T1-02-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g6t1-change",
+        "kind": "change",
+        "objectiveCode": "G6-T1-02-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "tenders": [50, 100, 200]
+        }
+      },
+      {
+        "id": "g6t1-balance",
+        "kind": "balance",
+        "objectiveCode": "G6-T1-02-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g6t1-slice",
+        "kind": "slicePrice",
+        "objectiveCode": "G6-T1-03-09",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "factorMax": 12,
+          "unit": [2, 3, 4, 5, 6, 10, 12, 15, 20, 25],
+          "divide": true
+        }
+      }
+    ],
+    "6-2": [
+      {
+        "id": "g6t2-compare",
+        "kind": "compare",
+        "objectiveCode": "G6-T2-05-01",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "modes": ["same", "unit", "related"]
+        }
+      },
+      {
+        "id": "g6t2-add",
+        "kind": "relatedAdd",
+        "objectiveCode": "G6-T2-05-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-sub",
+        "kind": "relatedSubtract",
+        "objectiveCode": "G6-T2-05-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-mixed",
+        "kind": "mixed",
+        "objectiveCode": "G6-T2-05-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g6t2-portion",
+        "kind": "portion",
+        "objectiveCode": "G6-T2-05-04",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 240,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-percent",
+        "kind": "discountAmount",
+        "objectiveCode": "G6-T2-05-06",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "percents": [10, 20, 25, 50, 75]
+        }
+      },
+      {
+        "id": "g6t2-equiv",
+        "kind": "equivalent",
+        "objectiveCode": "G6-T2-05-07",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10],
+          "maxFactor": 5,
+          "maxDenominator": 99
+        }
+      },
+      {
+        "id": "g6t2-convert",
+        "kind": "toPercent",
+        "objectiveCode": "G6-T2-05-08",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4, 5, 10, 20, 25, 50]
+        }
+      },
+      {
+        "id": "g6t2-decimal",
+        "kind": "decimal",
+        "objectiveCode": "G6-T2-06-04",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "places": 2,
+          "maxWhole": 20
+        }
+      }
+    ],
+    "6-3": [
+      {
+        "id": "g6t2-compare-rev3",
+        "kind": "compare",
+        "objectiveCode": "G6-T2-05-01",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "modes": ["same", "unit", "related"]
+        }
+      },
+      {
+        "id": "g6t2-add-rev3",
+        "kind": "relatedAdd",
+        "objectiveCode": "G6-T2-05-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-sub-rev3",
+        "kind": "relatedSubtract",
+        "objectiveCode": "G6-T2-05-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-mixed-rev3",
+        "kind": "mixed",
+        "objectiveCode": "G6-T2-05-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g6t2-portion-rev3",
+        "kind": "portion",
+        "objectiveCode": "G6-T2-05-04",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 240,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-percent-rev3",
+        "kind": "discountAmount",
+        "objectiveCode": "G6-T2-05-06",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "percents": [10, 20, 25, 50, 75]
+        }
+      },
+      {
+        "id": "g6t2-equiv-rev3",
+        "kind": "equivalent",
+        "objectiveCode": "G6-T2-05-07",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10],
+          "maxFactor": 5,
+          "maxDenominator": 99
+        }
+      },
+      {
+        "id": "g6t2-convert-rev3",
+        "kind": "toPercent",
+        "objectiveCode": "G6-T2-05-08",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4, 5, 10, 20, 25, 50]
+        }
+      },
+      {
+        "id": "g6t2-decimal-rev3",
+        "kind": "decimal",
+        "objectiveCode": "G6-T2-06-04",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "places": 2,
+          "maxWhole": 20
+        }
+      }
+    ],
+    "6-4": [
+      {
+        "id": "g6t1-price-rev4",
+        "kind": "price",
+        "objectiveCode": "G6-T1-02-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g6t1-change-rev4",
+        "kind": "change",
+        "objectiveCode": "G6-T1-02-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "tenders": [50, 100, 200]
+        }
+      },
+      {
+        "id": "g6t1-balance-rev4",
+        "kind": "balance",
+        "objectiveCode": "G6-T1-02-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g6t1-slice-rev4",
+        "kind": "slicePrice",
+        "objectiveCode": "G6-T1-03-09",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "factorMax": 12,
+          "unit": [2, 3, 4, 5, 6, 10, 12, 15, 20, 25],
+          "divide": true
+        }
+      },
+      {
+        "id": "g6t2-compare-rev4",
+        "kind": "compare",
+        "objectiveCode": "G6-T2-05-01",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "modes": ["same", "unit", "related"]
+        }
+      },
+      {
+        "id": "g6t2-add-rev4",
+        "kind": "relatedAdd",
+        "objectiveCode": "G6-T2-05-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-sub-rev4",
+        "kind": "relatedSubtract",
+        "objectiveCode": "G6-T2-05-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-mixed-rev4",
+        "kind": "mixed",
+        "objectiveCode": "G6-T2-05-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g6t2-portion-rev4",
+        "kind": "portion",
+        "objectiveCode": "G6-T2-05-04",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 240,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g6t2-percent-rev4",
+        "kind": "discountAmount",
+        "objectiveCode": "G6-T2-05-06",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 300,
+          "percents": [10, 20, 25, 50, 75]
+        }
+      },
+      {
+        "id": "g6t2-equiv-rev4",
+        "kind": "equivalent",
+        "objectiveCode": "G6-T2-05-07",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10],
+          "maxFactor": 5,
+          "maxDenominator": 99
+        }
+      },
+      {
+        "id": "g6t2-convert-rev4",
+        "kind": "toPercent",
+        "objectiveCode": "G6-T2-05-08",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4, 5, 10, 20, 25, 50]
+        }
+      },
+      {
+        "id": "g6t2-decimal-rev4",
+        "kind": "decimal",
+        "objectiveCode": "G6-T2-06-04",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "places": 2,
+          "maxWhole": 20
+        }
+      }
+    ],
+    "7-1": [
+      {
+        "id": "g7t1-warm",
+        "kind": "price",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g7t1-discount",
+        "kind": "discountFinal",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "percents": [5, 10, 15, 20, 25, 30, 50]
+        }
+      },
+      {
+        "id": "g7t1-rate",
+        "kind": "rate",
+        "objectiveCode": "G7-T1-01-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "countMax": 9,
+          "unitMin": 15,
+          "unitMax": 90,
+          "inputMax": 720,
+          "resultMax": 810
+        }
+      },
+      {
+        "id": "g7t1-percent",
+        "kind": "toPercent",
+        "objectiveCode": "G7-T1-03-07",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4, 5, 10, 20, 25, 50]
+        }
+      },
+      {
+        "id": "g7t1-add",
+        "kind": "unrelatedAdd",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-sub",
+        "kind": "unrelatedSubtract",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-mixed",
+        "kind": "mixed",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g7t1-multiply",
+        "kind": "multiplyFraction",
+        "objectiveCode": "G7-T1-03-03",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10]
+        }
+      },
+      {
+        "id": "g7t1-portion",
+        "kind": "portion",
+        "objectiveCode": "G7-T1-03-09",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-decimal",
+        "kind": "decimal",
+        "objectiveCode": "G7-T1-04-05",
+        "role": "current",
+        "evidence": true,
+        "params": {
+          "places": 3,
+          "maxWhole": 10,
+          "kg": true
+        }
+      },
+      {
+        "id": "g7t1-equiv",
+        "kind": "equivalent",
+        "objectiveCode": "G7-T1-03-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "maxFactor": 6,
+          "maxDenominator": 99
+        }
+      }
+    ],
+    "7-2": [
+      {
+        "id": "g7t1-warm-rev2",
+        "kind": "price",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g7t1-discount-rev2",
+        "kind": "discountFinal",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "percents": [5, 10, 15, 20, 25, 30, 50]
+        }
+      },
+      {
+        "id": "g7t1-rate-rev2",
+        "kind": "rate",
+        "objectiveCode": "G7-T1-01-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "countMax": 9,
+          "unitMin": 15,
+          "unitMax": 90,
+          "inputMax": 720,
+          "resultMax": 810
+        }
+      },
+      {
+        "id": "g7t1-percent-rev2",
+        "kind": "toPercent",
+        "objectiveCode": "G7-T1-03-07",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4, 5, 10, 20, 25, 50]
+        }
+      },
+      {
+        "id": "g7t1-add-rev2",
+        "kind": "unrelatedAdd",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-sub-rev2",
+        "kind": "unrelatedSubtract",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-mixed-rev2",
+        "kind": "mixed",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g7t1-multiply-rev2",
+        "kind": "multiplyFraction",
+        "objectiveCode": "G7-T1-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10]
+        }
+      },
+      {
+        "id": "g7t1-portion-rev2",
+        "kind": "portion",
+        "objectiveCode": "G7-T1-03-09",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-decimal-rev2",
+        "kind": "decimal",
+        "objectiveCode": "G7-T1-04-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "places": 3,
+          "maxWhole": 10,
+          "kg": true
+        }
+      },
+      {
+        "id": "g7t1-equiv-rev2",
+        "kind": "equivalent",
+        "objectiveCode": "G7-T1-03-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "maxFactor": 6,
+          "maxDenominator": 99
+        }
+      }
+    ],
+    "7-3": [
+      {
+        "id": "g7t1-warm-rev3",
+        "kind": "price",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g7t1-discount-rev3",
+        "kind": "discountFinal",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "percents": [5, 10, 15, 20, 25, 30, 50]
+        }
+      },
+      {
+        "id": "g7t1-rate-rev3",
+        "kind": "rate",
+        "objectiveCode": "G7-T1-01-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "countMax": 9,
+          "unitMin": 15,
+          "unitMax": 90,
+          "inputMax": 720,
+          "resultMax": 810
+        }
+      },
+      {
+        "id": "g7t1-percent-rev3",
+        "kind": "toPercent",
+        "objectiveCode": "G7-T1-03-07",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4, 5, 10, 20, 25, 50]
+        }
+      },
+      {
+        "id": "g7t1-add-rev3",
+        "kind": "unrelatedAdd",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-sub-rev3",
+        "kind": "unrelatedSubtract",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-mixed-rev3",
+        "kind": "mixed",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g7t1-multiply-rev3",
+        "kind": "multiplyFraction",
+        "objectiveCode": "G7-T1-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10]
+        }
+      },
+      {
+        "id": "g7t1-portion-rev3",
+        "kind": "portion",
+        "objectiveCode": "G7-T1-03-09",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-decimal-rev3",
+        "kind": "decimal",
+        "objectiveCode": "G7-T1-04-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "places": 3,
+          "maxWhole": 10,
+          "kg": true
+        }
+      },
+      {
+        "id": "g7t1-equiv-rev3",
+        "kind": "equivalent",
+        "objectiveCode": "G7-T1-03-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "maxFactor": 6,
+          "maxDenominator": 99
+        }
+      }
+    ],
+    "7-4": [
+      {
+        "id": "g7t1-warm-rev4",
+        "kind": "price",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "max": 300
+        }
+      },
+      {
+        "id": "g7t1-discount-rev4",
+        "kind": "discountFinal",
+        "objectiveCode": "G7-T1-01-06",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "percents": [5, 10, 15, 20, 25, 30, 50]
+        }
+      },
+      {
+        "id": "g7t1-rate-rev4",
+        "kind": "rate",
+        "objectiveCode": "G7-T1-01-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "countMax": 9,
+          "unitMin": 15,
+          "unitMax": 90,
+          "inputMax": 720,
+          "resultMax": 810
+        }
+      },
+      {
+        "id": "g7t1-percent-rev4",
+        "kind": "toPercent",
+        "objectiveCode": "G7-T1-03-07",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 4, 5, 10, 20, 25, 50]
+        }
+      },
+      {
+        "id": "g7t1-add-rev4",
+        "kind": "unrelatedAdd",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-sub-rev4",
+        "kind": "unrelatedSubtract",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-mixed-rev4",
+        "kind": "mixed",
+        "objectiveCode": "G7-T1-03-02",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8]
+        }
+      },
+      {
+        "id": "g7t1-multiply-rev4",
+        "kind": "multiplyFraction",
+        "objectiveCode": "G7-T1-03-03",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10]
+        }
+      },
+      {
+        "id": "g7t1-portion-rev4",
+        "kind": "portion",
+        "objectiveCode": "G7-T1-03-09",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "max": 1000,
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12]
+        }
+      },
+      {
+        "id": "g7t1-decimal-rev4",
+        "kind": "decimal",
+        "objectiveCode": "G7-T1-04-05",
+        "role": "revision",
+        "evidence": true,
+        "params": {
+          "places": 3,
+          "maxWhole": 10,
+          "kg": true
+        }
+      },
+      {
+        "id": "g7t1-equiv-rev4",
+        "kind": "equivalent",
+        "objectiveCode": "G7-T1-03-06",
+        "role": "warmup",
+        "evidence": false,
+        "params": {
+          "denominators": [2, 3, 4, 5, 6, 8, 10, 12],
+          "maxFactor": 6,
+          "maxDenominator": 99
+        }
+      }
+    ]
+  }
+}

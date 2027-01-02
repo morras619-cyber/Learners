@@ -1,0 +1,15 @@
+A-CAL-1 download check, 2026-12-24T04:03:05Z. Each row: register id, HTTP status, sha256 of the download, whether it equals the stored file, URL.
+SS4-2027 200 30fa359694e6842e3fa5ffff268b6a8a7c16c5a4851c6fa89ff40efc2d5fef1e same https://www.education.gov.za/Portals/0/Documents/curriculum%20docs/2027%20ATPs/ATP%202027%20Gr%204%20Social%20Sciences.pdf
+SS5-2027 200 7cfabbe6bacbb05481861e3f74119aef81022d8f13e22424585b79bbd7768557 same https://www.education.gov.za/Portals/0/Documents/curriculum%20docs/2027%20ATPs/ATP%202027%20Gr%205%20Social%20Sciences.pdf
+SS6-2027 200 4b1221346aca37a46b40374b150e11808f95c0035c988c9729d0a0db00fd0746 same https://www.education.gov.za/Portals/0/Documents/curriculum%20docs/2027%20ATPs/ATP%202027%20Gr%206%20Social%20Sciences.pdf
+SS7-2027 200 5bc4a5c5487b15930ea0fec4cc2781329ea5675faccb06e0e8cd3905d958434a same https://www.education.gov.za/Portals/0/Documents/curriculum%20docs/2027%20ATPs/ATP%202027%20Gr%207%20Social%20Sciences%20.pdf?ver=2026-12-03-161438-880
+
+Guessed addresses for files without a direct register URL (not found):
+404 https://www.education.gov.za/Portals/0/Documents/curriculum%20docs/2027%20ATPs/ATP%202027%20Gr%206%20Mathematics.pdf
+404 https://www.education.gov.za/Portals/0/Documents/curriculum%20docs/2027%20ATPs/ATP%202027%20Gr%207%20Mathematics.pdf
+DBE ATP index page: 403
+
+Added 2026-12-24T04:03:58Z: the calendar and two CAPS documents (register ids, URLs from the register):
+CAL-2027 200 342efede8a3061f134442e0c5beaf64f47b44eb26ec14c5d9cf04a57ad2e551a same https://www.education.gov.za/Portals/0/Documents/Publications/2025/Published%202027%20School%20Calendar.pdf
+CAPS-SP-MATHS-7-9-2011 200 64dcd19ee1d67109ff4172d9b098259954a2e77a55aeae0d11ee7ec033b0d8f8 same https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20SP%20%20MATHEMATICS%20GR%207-9.pdf
+CAPS-IP-SS-4-6-2011 200 8f3d900799c699ba95aa86a38182948fcd970288c4c933006e59ab0122846222 same https://www.education.gov.za/Portals/0/CD/National%20Curriculum%20Statements%20and%20Vocational/CAPS%20IP%20%20SOCIAL%20SCIENCES%20%20WEB.pdf?ver=2015-01-27-161443-493

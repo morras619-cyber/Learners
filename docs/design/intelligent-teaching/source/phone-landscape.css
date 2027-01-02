@@ -1,0 +1,162 @@
+main {
+  width: 845px;
+  height: 390px;
+}
+.sky {
+  inset: -5px;
+  height: 355px;
+  background-position: center 58%;
+  filter: blur(1.75px) saturate(0.84);
+}
+.desk {
+  inset: 318px 0 0;
+  background:
+    linear-gradient(#66320d44, transparent 42%),
+    center 51%/107% auto url("{{wood.webp}}");
+}
+.lip {
+  top: 311px;
+  height: 36px;
+  background-size: 108% auto;
+  background-position: 50% 30%;
+  box-shadow:
+    inset 0 2px 2px #ffe09d,
+    inset 0 -4px 4px #67270640,
+    0 4px 5px #43160033;
+}
+.hero {
+  width: 249px;
+  top: 87px;
+  left: 47px;
+  filter: drop-shadow(0 4px 2px #34180160);
+}
+.logo {
+  width: 140px;
+  top: 9px;
+  left: 123px;
+}
+.exit {
+  top: 17px;
+  left: 62px;
+}
+.bubble {
+  left: 233px;
+  top: 48px;
+  width: 156px;
+  padding: 15px 9px 26px;
+  font-size: 20px;
+  min-height: 111px;
+  line-height: 1.16;
+  z-index: 2;
+  border-radius: 24px;
+}
+.bubble:before {
+  bottom: 11px;
+  left: 0px;
+  transform: translate(-4px, 15px) rotate(-24deg);
+  background: #fff3d9;
+}
+.sound {
+  bottom: -26px;
+  right: 12px;
+}
+.slate {
+  left: 383px;
+  top: 3px;
+  width: 439px;
+  height: 363px;
+}
+.slate:before {
+  content: "";
+  position: absolute;
+  inset: auto 6px -6px;
+  height: 28px;
+  border-radius: 50%;
+  background: #341300b0;
+  filter: blur(6px);
+}
+.frame {
+  border-width: 47px 42px 37px;
+}
+.number {
+  top: 25px;
+  font-size: 65px;
+}
+.label {
+  top: 95px;
+  font-size: 19px;
+}
+.group {
+  left: 41px;
+  width: 204px;
+}
+.single {
+  right: 41px;
+  width: 136px;
+}
+.divider {
+  left: 251px;
+  top: 98px;
+  height: 222px;
+}
+.toy {
+  width: 46px;
+  height: 48px;
+  padding: 0;
+}
+.toy.rod {
+  height: 214px;
+}
+.toy svg {
+  width: 26px;
+  height: auto;
+}
+.said {
+  font-size: 52px;
+}
+
+.frame {
+  border-width: 30px 34px 28px;
+}
+.hero {
+  left: 38px;
+  width: 244px;
+  top: 92px;
+}
+.logo {
+  width: 130px;
+  left: 139px;
+  top: 6px;
+}
+.bubble {
+  left: 232px;
+  top: 78px;
+  width: 148px;
+  font-size: 19px;
+}
+.number {
+  top: 35px;
+  font-size: 55px;
+}
+.toy svg {
+  width: 24px;
+}
+.toy.rod {
+  height: 202px;
+}
+
+.hero {
+  left: 37px;
+  width: 238px;
+  top: 97px;
+}
+.bubble {
+  left: 234px;
+  width: 145px;
+}
+.toy.rod {
+  height: 204px;
+}
+.said {
+  top: 34px !important;
+}
