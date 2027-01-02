@@ -251,8 +251,7 @@ export const howTo6Af: HowTo6Messages = {
     swap: (d, many, left) => `${d} ${many} maak 1 hele. ${left} bly oor.`,
     wholes: (sum, answer) => `Dan die heles: ${sum}. Dit is dus ${answer}.`,
     so: (sum) => `Dus is ${sum}.`,
-    yoursTake:
-      "Sny jou stukke ewe groot. Is daar genoeg om weg te neem? Nee? Sny dan 1 hele op.",
+    yoursTake: "Sny jou stukke ewe groot. Is daar genoeg om weg te neem? Nee? Sny dan 1 hele op.",
     yoursAdd: "Sny jou stukke ewe groot. Tel dan op. Is daar genoeg vir nog 1 hele?",
 
     altLine: (x, y) => `'n Getallelyn met spronge van ${x} tot by ${y}.`,

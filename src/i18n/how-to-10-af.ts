@@ -25,8 +25,7 @@ export const howTo10Af: HowTo10Messages = {
     altThree: "Drie reguit lyne onder mekaar: met twee kolletjies, met een, en met geen nie.",
     draw: (segment) => `Nog 'n manier: teken hulle. Begin hier en stop daar: 'n ${segment}.`,
     tapOn: "Tik om aan te gaan sonder om te stop.",
-    goOn: (ray, line) =>
-      `Stop net aan een kant: 'n ${ray}. Stop aan geen kant nie: 'n ${line}.`,
+    goOn: (ray, line) => `Stop net aan een kant: 'n ${ray}. Stop aan geen kant nie: 'n ${line}.`,
     askRuler: "Watter een kan 'n liniaal van punt tot punt meet?",
     first: "Die eerste",
     second: "Die tweede",
