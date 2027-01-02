@@ -8,20 +8,19 @@
  * The screen only builds the answer ("b", "a,c", "a:1,b:2", the word); the server marks it.
  */
 import { useState } from "react";
-import { BTN_CHECK, CHOICE, SOFT_SHADOW } from "@/components/kids/ui";
+import { Backspace, Check } from "@/components/kids/icons";
+import { usePracticeLook } from "@/components/kids/practice-look";
+import { BTN_CHECK, CHOICE } from "@/components/kids/ui";
 import { useQuestionLook } from "@/components/sketch/QuestionLook";
+import type { Messages } from "@/i18n";
+import type { TapView } from "@/questions/formats";
 
 /**
  * A tap button that can be "chosen" (picked, or part of a pair). CHOICE has its own white
- * background and thin ring, which would hide the chosen look, so these set both themselves.
+ * background and thin ring, which would hide the chosen look, so these set both themselves
+ * (tapIdle, tapChosen and pairs in practice-look.ts).
  */
-const TAP =
-  "min-h-16 w-full rounded-[20px] p-2 font-extrabold text-[#1b2540] transition active:translate-y-0.5";
-const TAP_IDLE = "bg-white ring-1 ring-[#d9d4ec] shadow-[0_4px_0_#d9d4ec]";
-const TAP_CHOSEN = "bg-[#d8f3ef] ring-4 ring-[#16756e] shadow-[0_2px_0_#16756e]";
-import { Backspace, Check } from "@/components/kids/icons";
-import type { TapView } from "@/questions/formats";
-import type { Messages } from "@/i18n";
+const TAP = "min-h-16 w-full p-2 font-extrabold";
 
 type Props = {
   tap: TapView;
@@ -34,29 +33,21 @@ type Props = {
   triedLabel?: string;
 };
 
-/** One colour (and number) per matched pair, so a child sees which two belong together. */
-const PAIR_COLOURS = [
-  { card: "bg-[#d8f3ef] ring-4 ring-[#16756e]", badge: "bg-[#16756e]" },
-  { card: "bg-[#fde7c8] ring-4 ring-[#b36b00]", badge: "bg-[#b36b00]" },
-  { card: "bg-[#e4e0fb] ring-4 ring-[#5b4fc9]", badge: "bg-[#5b4fc9]" },
-  { card: "bg-[#fbdde4] ring-4 ring-[#b8304f]", badge: "bg-[#b8304f]" },
-  { card: "bg-[#dff1d2] ring-4 ring-[#3b7a1e]", badge: "bg-[#3b7a1e]" },
-];
-
 const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("");
 /** Letters Afrikaans words need beyond a-z. */
 const AFRIKAANS_LETTERS = ["é", "è", "ê", "ë", "î", "ï", "ô", "û"];
 
 function CheckButton({ disabled, label }: { disabled: boolean; label: string }) {
   const look = useQuestionLook();
+  const part = usePracticeLook();
   return (
     <button
       type="submit"
       disabled={disabled}
-      className={look?.check ?? `${BTN_CHECK} disabled:opacity-50`}
+      className={(look && `${look.check} ${part.act}`) ?? `${BTN_CHECK} disabled:opacity-50`}
     >
       <span
-        className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "text-[#105b56]" : "text-[#21a03a]"}`}
+        className={`flex h-9 w-9 items-center justify-center rounded-full bg-white ${look ? "shrink-0 text-[#105b56]" : "text-[#21a03a]"}`}
       >
         <Check className="h-6 w-6" />
       </span>
@@ -77,7 +68,7 @@ const LONG_WORDS = "[overflow-wrap:anywhere]";
 /** Only in the two narrow columns of a match: a hyphen, and only in a long word. */
 const NARROW_WORDS = `${LONG_WORDS} hyphens-auto [hyphenate-limit-chars:10_4_4]`;
 
-const NOTE = "text-center text-lg font-semibold text-zinc-700";
+const NOTE = "text-center text-lg font-semibold";
 
 export function TapAnswer({ tap, pending, onSend, t, ruledOut, triedLabel }: Props) {
   switch (tap.format) {
@@ -125,6 +116,7 @@ function Face({ o, showWords }: { o: TapView["options"][number]; showWords?: boo
 
 /** One tap answers: choose one, best explanation, word bank, true or false. */
 function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omit<Props, "t">) {
+  const part = usePracticeLook();
   const look = useQuestionLook();
   const twoShort = tap.format === "true_false";
   const pictures = tap.options.some((o) => o.emoji);
@@ -144,7 +136,7 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
             disabled={pending || tried}
             data-tried={tried || undefined}
             onClick={() => onSend(o.key)}
-            className={`${look?.choice ?? CHOICE} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"} ${sentences ? "text-left" : ""} ${tried ? "line-through opacity-40" : ""}`}
+            className={`${look?.choice ?? CHOICE} ${part.words} px-4 ${twoShort ? "text-3xl" : pictures ? "py-3 text-2xl" : "text-xl"} ${sentences ? "text-left" : ""} ${tried ? "line-through opacity-40" : ""}`}
           >
             <Face o={o} showWords={tap.showWords} />
             {tried && <span className="sr-only"> ({triedLabel})</span>}
@@ -156,6 +148,7 @@ function ChooseOne({ tap, pending, onSend, ruledOut = [], triedLabel = "" }: Omi
 }
 
 function ChooseAll({ tap, pending, onSend, t }: Props) {
+  const part = usePracticeLook();
   const look = useQuestionLook();
   const words = look ? LONG_WORDS : "";
   const two = look?.grades === "young" && tap.options.some((o) => o.emoji);
@@ -170,7 +163,7 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
         onSend(picked.join(","));
       }}
     >
-      <p className={NOTE}>{t.tapAll}</p>
+      <p className={`${NOTE} ${part.soft}`}>{t.tapAll}</p>
       <div
         className={`grid w-full gap-3 ${two ? "grid-cols-2" : "grid-cols-1"}`}
         data-testid="choices"
@@ -183,15 +176,13 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
               type="button"
               aria-pressed={on}
               onClick={() => toggle(o.key)}
-              className={`${TAP} flex items-center gap-3 ${two ? "px-2 text-lg" : "px-4 text-left text-xl"} ${words} ${
-                on ? TAP_CHOSEN : TAP_IDLE
+              className={`${TAP} ${part.tap} flex items-center gap-3 ${two ? "px-2 text-lg" : "px-4 text-left text-xl"} ${words} ${
+                on ? part.tapChosen : part.tapIdle
               }`}
             >
               <span
                 aria-hidden
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-2 ${
-                  on ? "bg-[#16756e] text-white ring-[#16756e]" : "bg-white ring-[#b9b3d4]"
-                }`}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${part.tick(on)}`}
               >
                 {on && <Check className="h-5 w-5" />}
               </span>
@@ -206,6 +197,7 @@ function ChooseAll({ tap, pending, onSend, t }: Props) {
 }
 
 function PutInOrder({ tap, pending, onSend, t }: Props) {
+  const part = usePracticeLook();
   const look = useQuestionLook();
   const [order, setOrder] = useState<string[]>([]);
   const text = (k: string) => tap.options.find((o) => o.key === k)?.text ?? k;
@@ -218,11 +210,11 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
         onSend(order.join(","));
       }}
     >
-      <p className={NOTE}>{t.tapInOrder}</p>
+      <p className={`${NOTE} ${part.soft}`}>{t.tapInOrder}</p>
       <ol
         aria-label={t.yourOrder}
         data-testid="your-order"
-        className={`flex w-full flex-col gap-2 rounded-[22px] bg-white p-3 ring-1 ring-[#d9d4ec] ${SOFT_SHADOW}`}
+        className={`flex w-full flex-col gap-2 p-3 ${part.order}`}
       >
         {/* Calm: only the next empty place, not a list of empty boxes. */}
         {(look ? tap.options.slice(0, order.length + 1) : tap.options).map((_, i) => {
@@ -231,7 +223,7 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
             <li key={i} className="flex items-center gap-3">
               <span
                 aria-hidden
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e4e0fb] text-xl font-extrabold text-[#2d2670]"
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl font-extrabold ${part.orderNumber}`}
               >
                 {i + 1}
               </span>
@@ -239,12 +231,12 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
                 <button
                   type="button"
                   onClick={() => setOrder((o) => o.filter((x) => x !== k))}
-                  className={`min-h-12 flex-1 rounded-[16px] bg-[#d8f3ef] px-3 text-left text-xl font-bold text-[#1b2540] ring-2 ring-[#16756e] ${look ? LONG_WORDS : ""}`}
+                  className={`min-h-12 flex-1 px-3 text-left text-xl font-bold ${part.orderPlaced} ${look ? LONG_WORDS : ""}`}
                 >
                   {text(k)}
                 </button>
               ) : (
-                <span className="min-h-12 flex-1 rounded-[16px] border-2 border-dashed border-[#d9d4ec]" />
+                <span className={`min-h-12 flex-1 border-2 border-dashed ${part.orderEmpty}`} />
               )}
             </li>
           );
@@ -257,7 +249,9 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
               key={o.key}
               type="button"
               onClick={() => setOrder((x) => [...x, o.key])}
-              className={look ? `${look.choice} text-left text-xl` : `${CHOICE} px-4 text-xl`}
+              className={
+                look ? `${look.choice} ${part.words} text-left text-xl` : `${CHOICE} px-4 text-xl`
+              }
             >
               {o.text}
             </button>
@@ -268,7 +262,7 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
         <button
           type="button"
           onClick={() => setOrder([])}
-          className="min-h-12 text-lg font-bold text-[#2d2670] underline"
+          className={`min-h-12 text-lg font-bold ${part.startAgain}`}
         >
           {t.startAgain}
         </button>
@@ -279,6 +273,7 @@ function PutInOrder({ tap, pending, onSend, t }: Props) {
 }
 
 function Match({ tap, pending, onSend, t }: Props) {
+  const part = usePracticeLook();
   const [pairs, setPairs] = useState<Record<string, string>>({});
   const [chosen, setChosen] = useState<string | null>(null);
   const targets = tap.targets ?? [];
@@ -308,15 +303,18 @@ function Match({ tap, pending, onSend, t }: Props) {
     });
     setChosen(null);
   }
+  // Soft Mint: every card keeps room at the top for the number, so it never covers the words and
+  // the cards stay where they are when two are paired.
+  const room = part.mint ? "pt-4 pb-3" : "";
   const look = (n: number, chosenNow: boolean) =>
-    n >= 0 ? PAIR_COLOURS[n % PAIR_COLOURS.length].card : chosenNow ? TAP_CHOSEN : TAP_IDLE;
+    n >= 0 ? part.pairs[n % part.pairs.length].card : chosenNow ? part.tapChosen : part.tapIdle;
   const badge = (n: number) =>
     n >= 0 && (
       <span
         aria-hidden
-        className={`absolute -top-2 -left-2 flex h-8 w-8 items-center justify-center rounded-full text-lg font-extrabold text-white ${
-          PAIR_COLOURS[n % PAIR_COLOURS.length].badge
-        }`}
+        className={`absolute -left-2 flex items-center justify-center rounded-full text-lg font-extrabold text-white ${
+          part.mint ? "-top-4 h-7 w-7" : "-top-2 h-8 w-8"
+        } ${part.pairs[n % part.pairs.length].badge}`}
       >
         {n + 1}
       </span>
@@ -334,7 +332,7 @@ function Match({ tap, pending, onSend, t }: Props) {
         );
       }}
     >
-      <p className={NOTE}>{t.tapToMatch}</p>
+      <p className={`${NOTE} ${part.soft}`}>{t.tapToMatch}</p>
       <div className="grid w-full grid-cols-2 gap-3" data-testid="match">
         <div className="flex flex-col gap-3">
           {tap.options.map((o) => {
@@ -345,7 +343,7 @@ function Match({ tap, pending, onSend, t }: Props) {
                 type="button"
                 aria-pressed={chosen === o.key || n >= 0}
                 onClick={() => tapLeft(o.key)}
-                className={`${TAP} relative px-2 text-lg ${words} ${look(n, chosen === o.key)}`}
+                className={`${TAP} ${part.tap} relative px-2 text-lg ${room} ${words} ${look(n, chosen === o.key)}`}
               >
                 {badge(n)}
                 {n >= 0 && <span className="sr-only">{n + 1}: </span>}
@@ -364,7 +362,7 @@ function Match({ tap, pending, onSend, t }: Props) {
                 type="button"
                 aria-pressed={n >= 0}
                 onClick={() => tapRight(o.key)}
-                className={`${TAP} relative px-2 text-lg ${words} ${look(n, false)}`}
+                className={`${TAP} ${part.tap} relative px-2 text-lg ${room} ${words} ${look(n, false)}`}
               >
                 {badge(n)}
                 {n >= 0 && <span className="sr-only">{n + 1}: </span>}
@@ -381,7 +379,7 @@ function Match({ tap, pending, onSend, t }: Props) {
             setPairs({});
             setChosen(null);
           }}
-          className="min-h-12 text-lg font-bold text-[#2d2670] underline"
+          className={`min-h-12 text-lg font-bold ${part.startAgain}`}
         >
           {t.startAgain}
         </button>
@@ -392,6 +390,7 @@ function Match({ tap, pending, onSend, t }: Props) {
 }
 
 function Spell({ tap, pending, onSend, t }: Props) {
+  const part = usePracticeLook();
   // Calm: on a very narrow phone one key less in a row, so every key is still 48px wide.
   const look = useQuestionLook();
   const [word, setWord] = useState("");
@@ -404,14 +403,14 @@ function Spell({ tap, pending, onSend, t }: Props) {
         onSend(word);
       }}
     >
-      <p className={NOTE}>{t.spellIt}</p>
+      <p className={`${NOTE} ${part.soft}`}>{t.spellIt}</p>
       <output
         data-testid="spelled"
         aria-label={t.yourAnswer}
         lang={tap.wordLanguage}
-        className="ring-brand-teal flex min-h-16 w-full items-center justify-center rounded-[20px] bg-white text-4xl font-extrabold tracking-wide ring-4"
+        className={`flex min-h-16 w-full items-center justify-center text-4xl font-extrabold tracking-wide ${part.typed}`}
       >
-        {word || <span className="text-zinc-300">?</span>}
+        {word || <span className={part.wanted}>?</span>}
       </output>
       <div
         role="group"
@@ -425,7 +424,7 @@ function Spell({ tap, pending, onSend, t }: Props) {
             key={k}
             type="button"
             onClick={() => setWord((w) => (w.length < 20 ? w + k : w))}
-            className="flex min-h-12 items-center justify-center rounded-[14px] bg-white text-2xl font-extrabold text-[#1b2540] shadow-[0_3px_0_#d9d4ec] ring-1 ring-[#d9d4ec] active:translate-y-0.5"
+            className={`flex min-h-12 items-center justify-center text-2xl font-extrabold ${part.letter}`}
           >
             {k}
           </button>
@@ -434,7 +433,7 @@ function Spell({ tap, pending, onSend, t }: Props) {
           type="button"
           aria-label={t.deleteKey}
           onClick={() => setWord((w) => w.slice(0, -1))}
-          className="col-span-2 flex min-h-12 items-center justify-center rounded-[14px] bg-[#f3f1fb] shadow-[0_3px_0_#d9d4ec] ring-1 ring-[#d9d4ec]"
+          className={`col-span-2 flex min-h-12 items-center justify-center ${part.letterDelete}`}
         >
           <Backspace className="h-7 w-7" />
         </button>
@@ -450,6 +449,7 @@ function Spell({ tap, pending, onSend, t }: Props) {
  * fine: the server marks the word they make.
  */
 function BuildWord({ tap, pending, onSend, t }: Props) {
+  const part = usePracticeLook();
   const [used, setUsed] = useState<string[]>([]);
   const text = (k: string) => tap.options.find((o) => o.key === k)?.text ?? "";
   return (
@@ -460,13 +460,13 @@ function BuildWord({ tap, pending, onSend, t }: Props) {
         onSend(used.join(","));
       }}
     >
-      <p className={NOTE}>{t.makeWord}</p>
+      <p className={`${NOTE} ${part.soft}`}>{t.makeWord}</p>
       <output
         data-testid="built"
         aria-label={t.yourAnswer}
-        className="ring-brand-teal flex min-h-20 w-full items-center justify-center rounded-[20px] bg-white text-5xl font-extrabold tracking-widest ring-4"
+        className={`flex min-h-20 w-full items-center justify-center text-5xl font-extrabold tracking-widest ${part.typed}`}
       >
-        {used.length ? used.map(text).join("") : <span className="text-zinc-300">?</span>}
+        {used.length ? used.map(text).join("") : <span className={part.wanted}>?</span>}
       </output>
       <div
         role="group"
@@ -482,7 +482,7 @@ function BuildWord({ tap, pending, onSend, t }: Props) {
               type="button"
               disabled={gone}
               onClick={() => setUsed((u) => [...u, o.key])}
-              className="flex min-h-16 min-w-16 items-center justify-center rounded-[18px] bg-white px-3 text-4xl font-extrabold text-[#1b2540] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] active:translate-y-0.5 disabled:opacity-30"
+              className={`flex min-h-16 min-w-16 items-center justify-center px-3 text-4xl font-extrabold disabled:opacity-30 ${part.tile}`}
             >
               {o.text}
             </button>
@@ -493,7 +493,7 @@ function BuildWord({ tap, pending, onSend, t }: Props) {
           aria-label={t.deleteKey}
           disabled={used.length === 0}
           onClick={() => setUsed((u) => u.slice(0, -1))}
-          className="flex min-h-16 min-w-16 items-center justify-center rounded-[18px] bg-[#f3f1fb] shadow-[0_4px_0_#d9d4ec] ring-1 ring-[#d9d4ec] disabled:opacity-40"
+          className={`flex min-h-16 min-w-16 items-center justify-center disabled:opacity-40 ${part.tileDelete}`}
         >
           <Backspace className="h-8 w-8" />
         </button>

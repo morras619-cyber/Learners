@@ -24,23 +24,27 @@ import type { WordLessonView } from "@/practice/words/open";
 import { ArrowLeft, ArrowRight, Close } from "./icons";
 import { Sheet } from "./MoneyPics";
 import { ScenePic, sizeOf, spotOf } from "./SubjectPics";
-import { BTN_DONE, BTN_PRIMARY, BTN_QUIET, Mascot, SOFT_SHADOW } from "./ui";
+import { Guide } from "./Guide";
+import { usePracticeLook } from "./practice-look";
 
 /** A small phone: everything a little closer together, still 48 px to tap. */
 const SHORT = "[@media(max-height:700px)]:min-h-12! [@media(max-height:700px)]:text-xl!";
-const KEY =
-  "min-h-12 rounded-[16px] bg-white px-3 py-1.5 leading-snug font-bold text-[#1b2540] shadow-[0_3px_0_#d9d4ec] ring-2 ring-[#d9d4ec] active:translate-y-0.5 disabled:active:translate-y-0";
+const KEY = "min-h-12 px-3 py-1.5 leading-snug font-bold";
+const KEY_OLD = "active:translate-y-0.5 disabled:active:translate-y-0";
 
 type Subject = NonNullable<WordLessonView["subject"]>;
 type Walked = { at: string; trail: string[] };
 
 export function SubjectTutor({
   lesson,
+  avatarKey,
   language,
   onWay,
   onClose,
 }: {
   lesson: WordLessonView & { subject: Subject };
+  /** The child's own buddy, who explains in the Soft Mint look. */
+  avatarKey: string;
   /** The child's own language, for the buttons. The lesson is in the language of the question. */
   language: string;
   /** The child changed to the other way of explaining (true), or back (false). */
@@ -49,6 +53,8 @@ export function SubjectTutor({
 }) {
   const { subject, language: lang } = lesson;
   const ui = messagesFor(language).tutorUi;
+  const look = usePracticeLook();
+  const key = `${KEY} ${look.cardFlat} ${look.mint ? "" : KEY_OLD}`;
   const words = doItMessagesFor(language);
   const howTo = howToMessagesFor(language);
   const own = lang === "af" ? AF : EN;
@@ -163,16 +169,16 @@ export function SubjectTutor({
       aria-labelledby="subject-tutor-title"
       data-testid="subject-tutor"
       data-kind={subject.kind}
-      className="fixed inset-0 z-50 flex justify-center overflow-y-auto bg-[#0b3f3b]/60"
+      className={`fixed inset-0 z-50 flex justify-center overflow-y-auto ${look.over}`}
     >
       <div
         ref={card}
-        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? "bg-[#f6f5f1]" : "bg-brand-cream"}`}
+        className={`flex h-fit min-h-dvh w-full max-w-md flex-col ${older ? look.windowOlder : look.window}`}
       >
-        <div className="bg-brand-teal flex items-center gap-2 px-4 py-1.5 text-white">
+        <div className={`flex items-center gap-2 px-4 py-1.5 ${look.head}`}>
           <h2 id="subject-tutor-title" className="min-w-0 flex-1 text-left leading-tight">
             <span
-              className={`block text-base font-bold text-white/85 ${act ? "[@media(max-height:600px)]:sr-only" : ""}`}
+              className={`block text-base font-bold ${look.headSoft} ${act ? "[@media(max-height:600px)]:sr-only" : ""}`}
             >
               <span className="sr-only">{ui.title} </span>
               {act ? ui.example : ui.yourQuestion}
@@ -188,22 +194,24 @@ export function SubjectTutor({
             type="button"
             onClick={onClose}
             aria-label={ui.close}
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/30 active:bg-white/20"
+            className={`flex h-12 w-12 shrink-0 items-center justify-center ${look.close}`}
           >
             <Close className="h-6 w-6" />
           </button>
         </div>
 
-        <div className="flex flex-1 flex-col gap-2 bg-inherit px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1">
+        <div
+          className={`flex flex-1 flex-col gap-2 px-3 pt-1.5 max-[350px]:px-1.5 [@media(max-height:600px)]:gap-1 ${look.body}`}
+        >
           <div className="flex items-center gap-3">
-            <p className="text-base font-extrabold text-[#1b2540]" data-testid="tutor-part">
+            <p className={`text-base font-extrabold ${look.words}`} data-testid="tutor-part">
               {part}
             </p>
             <div className="flex h-2 flex-1 gap-1" aria-hidden>
               {steps.map((_, k) => (
                 <span
                   key={k}
-                  className={`flex-1 rounded-full ${k <= i ? "bg-brand-teal" : "bg-[#e0dacb]"}`}
+                  className={`flex-1 rounded-full ${k <= i ? look.stepOn : look.stepOff}`}
                 />
               ))}
             </div>
@@ -212,21 +220,23 @@ export function SubjectTutor({
             </p>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className={`flex items-center ${look.mint ? "gap-2" : "gap-1"}`}>
             {!older && (
-              <Mascot className="h-14 w-14 shrink-0 [@media(max-height:700px)]:h-12 [@media(max-height:700px)]:w-12" />
+              <Guide
+                avatarKey={avatarKey}
+                happy={last}
+                className="h-14 w-14 shrink-0 [@media(max-height:700px)]:h-12 [@media(max-height:700px)]:w-12"
+              />
             )}
             <div aria-live="polite" aria-atomic lang={lang} className="min-w-0 flex-1">
               <p
                 key={`${second}-${i}-${said}-${done}`}
                 data-testid="tutor-says"
                 data-state={done ? "say" : tried.length > 0 ? "look-again" : "ask"}
-                className={`text-left text-lg leading-snug font-bold text-[#1b2540] [@media(max-height:600px)]:text-base ${
+                className={`text-left text-lg leading-snug font-bold [@media(max-height:600px)]:text-base ${
                   older
-                    ? "border-brand-teal border-l-4 bg-white px-3 py-2"
-                    : `tutor-pop rounded-[20px] bg-white px-3 py-2 ring-1 ${SOFT_SHADOW} ${
-                        !done && tried.length > 0 ? "ring-[#ffc83d]" : "ring-black/5"
-                      }`
+                    ? `px-3 py-2 ${look.strip}`
+                    : `tutor-pop rounded-[20px] px-3 py-2 ${look.saying(!done && tried.length > 0)}`
                 }`}
               >
                 {bubble}
@@ -275,7 +285,7 @@ export function SubjectTutor({
             <div
               lang={lang}
               data-testid="own-question"
-              className={`flex flex-1 flex-col justify-center gap-2 bg-white p-4 text-[#1b2540] ring-1 ring-black/5 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`}
+              className={`flex flex-1 flex-col justify-center gap-2 p-4 ${look.words} ${look.scene(older)}`}
             >
               <p
                 className={`text-center leading-snug font-extrabold ${subject.question.length > 90 ? "text-lg" : "text-2xl"}`}
@@ -287,7 +297,7 @@ export function SubjectTutor({
                   {subject.choices.map((c) => (
                     <li
                       key={c}
-                      className="rounded-xl bg-[#f3f4f8] px-3 py-1.5 text-center text-base leading-snug font-bold"
+                      className={`px-3 py-1.5 text-center text-base leading-snug font-bold ${look.shown}`}
                     >
                       {c}
                     </li>
@@ -300,7 +310,7 @@ export function SubjectTutor({
             <p
               lang={lang}
               data-testid="tutor-note"
-              className="px-1 text-center text-base leading-tight font-semibold text-[#4a5573] [@media(max-height:600px)]:text-sm [@media(max-height:600px)]:leading-tight"
+              className={`px-1 text-center text-base leading-tight font-semibold [@media(max-height:600px)]:text-sm [@media(max-height:600px)]:leading-tight ${look.mint ? look.soft : "text-[#4a5573]"}`}
             >
               {note}
             </p>
@@ -329,7 +339,7 @@ export function SubjectTutor({
                       else if (act?.kind === "pick" && k === act.right) finish();
                       else no(String(k), o.reply);
                     }}
-                    className={`${KEY} text-lg max-[350px]:text-base ${
+                    className={`${key} text-lg max-[350px]:text-base ${
                       short && options.length === 3 && k === 2 ? "col-span-2" : ""
                     } ${
                       right
@@ -358,7 +368,7 @@ export function SubjectTutor({
                   data-walk={b.dir}
                   aria-label={b.label}
                   onClick={() => walk(b.dir)}
-                  className={`${KEY} text-2xl font-extrabold ${
+                  className={`${key} text-2xl font-extrabold ${
                     {
                       N: "col-start-2",
                       W: "col-start-1 row-start-2",
@@ -377,21 +387,21 @@ export function SubjectTutor({
             <button
               type="button"
               onClick={() => go(0, !second)}
-              className={`${BTN_QUIET} ${SHORT}`}
+              className={`${look.quiet} ${SHORT}`}
             >
               {second ? howTo.firstWay : howTo.anotherWay}
             </button>
           )}
 
           {/* Always in sight: a long step scrolls behind the buttons. */}
-          <div className="sticky bottom-0 z-10 -mx-3 mt-auto bg-inherit max-[350px]:-mx-1.5">
+          <div className={`sticky bottom-0 z-10 -mx-3 mt-auto max-[350px]:-mx-1.5 ${look.foot}`}>
             <div className="flex gap-3 px-3 pt-1 pb-2.5">
               {last ? (
                 <>
                   <button
                     type="button"
                     onClick={() => go(0)}
-                    className={`${BTN_QUIET} ${SHORT} flex-1`}
+                    className={`${look.quiet} ${SHORT} flex-1`}
                   >
                     {ui.again}
                   </button>
@@ -399,7 +409,7 @@ export function SubjectTutor({
                     ref={nextRef}
                     type="button"
                     onClick={onClose}
-                    className={`${BTN_DONE} ${SHORT} flex-1 px-2! whitespace-nowrap`}
+                    className={`${look.done} ${SHORT} flex-1 px-2! whitespace-nowrap`}
                   >
                     {ui.done}
                   </button>
@@ -411,7 +421,7 @@ export function SubjectTutor({
                       type="button"
                       onClick={() => go(i - 1)}
                       aria-label={ui.back}
-                      className={`${BTN_QUIET} ${SHORT} w-16! shrink-0 px-0!`}
+                      className={`${look.quiet} ${SHORT} w-16! shrink-0 px-0!`}
                     >
                       <ArrowLeft className="h-7 w-7" />
                     </button>
@@ -421,7 +431,7 @@ export function SubjectTutor({
                       ref={nextRef}
                       type="button"
                       onClick={() => go(i + 1)}
-                      className={`${BTN_PRIMARY} ${SHORT} whitespace-nowrap`}
+                      className={`${look.main} ${SHORT} whitespace-nowrap`}
                     >
                       {ui.next} <ArrowRight className="h-6 w-6 shrink-0" />
                     </button>
@@ -430,7 +440,7 @@ export function SubjectTutor({
                       type="button"
                       data-testid="run"
                       onClick={() => finish(act.options[guess].reply)}
-                      className={`${BTN_PRIMARY} ${SHORT}`}
+                      className={`${look.main} ${SHORT}`}
                     >
                       <span lang={lang}>{act.run}</span>
                     </button>
@@ -439,7 +449,7 @@ export function SubjectTutor({
                       type="button"
                       onClick={() => finish()}
                       data-testid="act-show-me"
-                      className={`${BTN_QUIET} ${SHORT}`}
+                      className={`${look.quiet} ${SHORT}`}
                     >
                       {words.showMe}
                     </button>
@@ -448,7 +458,9 @@ export function SubjectTutor({
               )}
             </div>
             {/* This window covers the page's own notice. */}
-            <PrototypeBanner language={toLanguage(language)} compact />
+            <div className={look.notice}>
+              <PrototypeBanner language={toLanguage(language)} compact />
+            </div>
           </div>
         </div>
       </div>
@@ -468,6 +480,7 @@ function Board({
   older: boolean;
   children: React.ReactNode;
 }) {
+  const look = usePracticeLook();
   // Words to read stay as large as the other words; a long letter scrolls.
   if (scene.kind === "pages")
     return (
@@ -491,7 +504,7 @@ function Board({
         ))}
       </div>
     );
-  const box = `flex min-h-40 w-full flex-1 bg-white p-1.5 ring-1 ring-black/5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${older ? "rounded-xl" : `rounded-[24px] ${SOFT_SHADOW}`}`;
+  const box = `flex min-h-40 w-full flex-1 p-1.5 [@media((min-height:601px)_and_(max-height:700px))]:min-h-32 [@media(max-height:600px)]:min-h-24 ${look.scene(older)}`;
   if (scene.kind === "sheet")
     return (
       <div data-testid="tutor-scene" lang={lang} className={`${box} items-center`}>
